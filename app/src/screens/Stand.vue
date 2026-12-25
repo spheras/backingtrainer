@@ -6,25 +6,28 @@ import { pieceFiles, pieceInfo } from '../core/content'
 import { kids, offline, patchState, pieces, profile, record, saveState, settings, speaker, stateOf, toast } from '../core/state'
 import { engine, type PassPlan } from '../audio/engine'
 import { layoutScore, loadScore, type Parsed } from '../score/client'
-import { Stage } from '../fx/stage'
+import { Director } from '../fx/director'
+import { rgb, type Staff } from '../fx'
+import { Cursor } from '../fx/cursor'
 import { back, guards, route } from '../core/nav'
 import Icon from '../ui/Icon.vue'
 import Sheet from '../ui/Sheet.vue'
 import Slider from '../ui/Slider.vue'
 import Toggle from '../ui/Toggle.vue'
 import SpeakerSheet from '../ui/SpeakerSheet.vue'
+import Graphics from '../ui/Graphics.vue'
 import Results from './Results.vue'
 
 const props = defineProps<{ card: PieceCard }>()
 const e = engine(), listen = route.listen
-const view = ref<HTMLElement>(), paper = ref<HTMLElement>(), score = ref<HTMLElement>(), cur = ref<HTMLElement>(), cv = ref<HTMLCanvasElement>(), line = ref<HTMLElement>()
+const view = ref<HTMLElement>(), paper = ref<HTMLElement>(), score = ref<HTMLElement>(), glass = ref<HTMLElement>(), line = ref<HTMLElement>(), marks = ref<HTMLElement>()
 const phase = ref<'loading' | 'ready' | 'playing' | 'failed'>('loading'), progress = ref(0), error = ref(''), count = ref(0), counting = ref(false), sheet = ref<'' | 'speed' | 'mix' | 'view' | 'speaker' | 'loop'>('')
 const info = shallowRef<PieceInfo>(), parsed = shallowRef<Parsed>(), done = shallowRef<Session | null>(null)
 const st = stateOf(props.card.id), startRate = listen ? 1 : clamp(st.rate, 0.4, 1.3)
 const rate = ref(startRate), pos = ref(0), loop = ref<[number, number] | null>(null), picking = ref<0 | 1 | 2>(0), ramp = reactive({ on: false, every: 2 }), live = ref(startRate), lap = ref(0)
-const fx = computed(() => settings.fx), night = computed(() => settings.paper === 'night')
+const night = computed(() => settings.paper === 'night')
 const rects = shallowRef<{ x: number; y: number; w: number; h: number; s: number }[]>([]), tags = shallowRef<{ x: number; y: number; t: string }[]>([])
-let map: TimeMap, stage: Stage | null = null, alive = true, raf = 0, fullBar = 4, beat = 1
+let map: TimeMap, stage: Director | null = null, cursor: Cursor | null = null, alive = true, raf = 0, fullBar = 4, beat = 1
 
 /* ── Loading ─────────────────────────────────────────── */
 async function open() {
@@ -48,9 +51,9 @@ async function open() {
 function transposition(semis: number) { const N: Record<number, string> = { 2: 'M2', 9: 'M6', '-3': '-m3', 12: 'P8', 7: 'P5', 14: 'M9', 21: 'M13', '-12': '-P8' }; return N[semis] ?? '' }
 
 /* ── The page: one SVG per line of music, measured once ── */
-interface Point { q: number; end: number; rest: boolean; x: number; s: number; els: SVGElement[]; beams: SVGElement[]; box: [number, number, number, number]; hue: number }
-interface Sys { t: number; b: number; r: number; l: number }
-let pts: Point[] = [], sys: Sys[] = [], W = 0, H = 0, scroll = 0, lay = 0, ox = 0
+interface Point { q: number; end: number; rest: boolean; x: number; s: number; els: SVGElement[]; all: SVGElement[]; box: [number, number, number, number]; y: number }
+interface Sys { t: number; b: number; r: number; l: number; y: number[]; th: number }
+let pts: Point[] = [], sys: Sys[] = [], W = 0, H = 0, lay = 0, ox = 0
 async function layout() {
   const n = ++lay, w = score.value!.clientWidth; if (!w || !parsed.value) return
   const small = Math.min(w, view.value!.clientHeight) < 480, zoom = settings.zoom * (small ? 1.05 : w > 1000 ? 1.5 : 1.3) * (kids.value ? 1.15 : 1)
@@ -65,24 +68,28 @@ function measure() {
   const divs = [...score.value!.querySelectorAll<HTMLElement>('.sys')], byId = new Map<string, SVGElement>()
   sys = divs.map(d => {
     d.querySelectorAll<SVGElement>('g[id]').forEach(g => byId.set(g.id, g))
-    const l = [...d.querySelectorAll('g.staff>path')].map(R), t = Math.min(...l.map(r => r.top)) - P.top, b = Math.max(...l.map(r => r.bottom)) - P.top
-    return { t, b, l: Math.min(...l.map(r => r.left)) - P.left, r: Math.max(...l.map(r => r.right)) - P.left }
+    const l = [...d.querySelectorAll('g.staff>path')].map(R), y = [...new Set(l.map(r => Math.round((r.top + r.height / 2 - P.top) * 4) / 4))].sort((a, b) => a - b).filter((v, i, a) => !i || v - a[i - 1] > 2)
+    const m = d.querySelector<SVGPathElement>('g.staff>path'), th = +(m?.getAttribute('stroke-width') ?? 13) * (m?.getScreenCTM()?.a ?? 0.1)
+    return { t: Math.min(...l.map(r => r.top)) - P.top, b: Math.max(...l.map(r => r.bottom)) - P.top, y: y.slice(0, 5), th, l: Math.min(...l.map(r => r.left)) - P.left, r: Math.max(...l.map(r => r.right)) - P.left }
   })
   const where = (g: Element) => divs.indexOf(g.closest('.sys') as HTMLElement)
-  const p = parsed.value!, names: typeof tags.value = []
+  const p = parsed.value!, names: typeof tags.value = [], dashes = new Map<Element, SVGElement[]>()
+  const inBar = (g: Element) => { const m = g.closest('g.measure'); if (!m) return []; let l = dashes.get(m); if (!l) dashes.set(m, (l = [...m.querySelectorAll<SVGElement>('.lineDash,.ledgerLines path')])); return l }
   pts = []
   for (const ev of p.events) {
     const els = ev.ids.map(i => byId.get(i)).filter(Boolean) as SVGElement[]; if (!els.length) continue
     const heads = els.map(g => g.querySelector('.notehead') ?? g), r = R(heads[0]), s = where(els[0]), top = Math.min(...heads.map(h => R(h).top)), bot = Math.max(...heads.map(h => R(h).bottom))
-    const beams = els.map(g => g.closest('g.beam')).filter((b, i) => b && [...b.querySelectorAll('g.note')].pop() === els[i]) as SVGElement[]
-    pts.push({ q: ev.q, end: ev.end, rest: ev.rest, x: r.left + r.width / 2 - P.left, s, els, beams, box: [r.left - P.left, r.right - P.left, top - P.top, bot - P.top], hue: (ev.q / 12) % 1 })
+    // The beam goes with its last note, and the short lines above or below the staff with the note that sits on them
+    const beams = els.map(g => g.closest('g.beam')).filter((b, i) => b && [...b.querySelectorAll('g.note')].pop() === els[i]).flatMap(b => [...b!.children].filter(c => c.localName === 'polygon')) as SVGElement[]
+    const short = ev.rest ? [] : els.flatMap((g, i) => { const h = R(heads[i]), x = h.left + h.width / 2; return inBar(g).filter(d => { const b = R(d); return b.left < x && b.right > x && b.width < h.width * 2.5 }) })
+    pts.push({ q: ev.q, end: ev.end, rest: ev.rest, x: r.left + r.width / 2 - P.left, s, els, all: [...new Set([...els, ...beams, ...short])], box: [r.left - P.left, r.right - P.left, top - P.top, bot - P.top], y: r.top + r.height / 2 - P.top })
   }
   const seen = new Set<string>(), under = sys.map(s => s.b + 12)
   for (const [, g] of byId) if (g.classList.contains('note')) { const s = where(g); if (s >= 0) under[s] = Math.max(under[s], R(g).bottom - P.top + 7) }
   for (const ev of p.events) if (!ev.rest) for (const id of ev.ids) { const g = byId.get(id); if (!g || seen.has(id) || !p.names[id]) continue; seen.add(id); const r = R(g.querySelector('.notehead') ?? g); names.push({ x: r.left + r.width / 2 - P.left, y: under[where(g)], t: p.names[id] }) }
   tags.value = names
   rects.value = p.bars.map(b => { const g = byId.get(b.id); if (!g) return { x: 0, y: 0, w: 0, h: 0, s: 0 }; const l = [...g.querySelectorAll('g.staff>path')].map(R), s = where(g), x = Math.min(...l.map(r => r.left)) - P.left; return { x, y: sys[s].t, w: Math.max(...l.map(r => r.right)) - P.left - x, h: sys[s].b - sys[s].t, s } })
-  cursorH = -1; lastSys = -1; stage?.size(W, H); draw(true)
+  cursor!.layout(pts, sys, p.end, beat); lastSys = -1; stage?.size(W, H); for (const g of gone) for (const x of pts.find(k => k.q === g.q)?.all ?? []) x.classList.add('ash'); draw(true)
 }
 let rt = 0
 const relayout = () => { clearTimeout(rt); rt = window.setTimeout(() => { if (phase.value !== 'loading') void layout() }, 140) }
@@ -90,17 +97,16 @@ const ro = new ResizeObserver(relayout)
 watch(() => settings.zoom, relayout)
 
 /* ── Drawing ─────────────────────────────────────────── */
-let lit: Point | null = null, lastSys = -1, cursorH = -1, manual = 0, anim = 0, idx = 0
-function draw(jump = false) {
-  if (!pts.length || !cur.value || !map) return
+let lit: Point | null = null, lastSys = -1, manual = 0, anim = 0, idx = 0
+function draw(jump = false, dt = 0) {
+  if (!pts.length || !map) return
   const w = phase.value === 'playing' ? e.where() : null, q = w ? map.pos(w.media) : pos.value
   if (idx >= pts.length || pts[idx].q > q) idx = 0
   while (idx + 1 < pts.length && pts[idx + 1].q <= q + 1e-6) idx++
-  const a = pts[idx], b = pts[idx + 1], S = sys[a.s], x1 = b && b.s === a.s ? b.x : S.r, f = clamp((q - a.q) / Math.max(1e-6, (b ? b.q : parsed.value!.end) - a.q), 0, 1), h = S.b - S.t
-  if (cursorH !== h) { cursorH = h; cur.value.style.height = h * 1.9 + 'px' }
-  cur.value.style.transform = `translate(${(a.x + (x1 - a.x) * f).toFixed(1)}px,${(S.t - h * 0.45).toFixed(1)}px)`
-  const on = w?.state === 'play' && !a.rest ? a : null
-  if (on !== lit) { lit?.els.forEach(g => g.classList.remove('on')); on?.els.forEach(g => g.classList.add('on')); if (on) sound(on); lit = on }
+  const a = pts[idx], moving = w?.state === 'play'
+  cursor!.draw(q, moving ? (map.pos(w!.media + 0.1) - q) * 10 * w!.rate : 0, dt)
+  const on = moving && !a.rest ? a : null
+  if (on !== lit) { lit?.els.forEach(g => g.classList.remove('on')); on?.els.forEach(g => g.classList.add('on')); lit = on }
   if (line.value) line.value.style.transform = `scaleX(${clamp(q / parsed.value!.end, 0, 1)})`
   const c = pts[Math.min(idx + 2, pts.length - 1)]
   const next = loop.value && w && c.q >= parsed.value!.bars[loop.value[1]].end ? a : c
@@ -114,30 +120,45 @@ function glide(to: number, now = false) {
   requestAnimationFrame(f)
 }
 
-/* ── Effects: what is about to sound is known, so it is lit a moment early and lands on the beat ── */
-let bi = 0, fi = 0
-function sound(a: Point) {
-  if (!stage || !settings.fx) return
-  const y = paper.value!.offsetTop - scroll; stage.ripple(ox + a.x, y + (sys[a.s].t + sys[a.s].b) / 2, a.hue)
-  if (settings.fx === 2) { stage.burst(ox + a.box[0], ox + a.box[1], y + a.box[2], y + a.box[3], a.hue); if (!loop.value && !kids.value) for (const g of [...a.els, ...a.beams]) g.classList.add('gone') }
+/* ── Effects: they are told what sounds; what they do with it is their business ── */
+let bi = 0, si = 0, top = 0, gone: { q: number; els: SVGElement[]; back: number }[] = [], strung = false, out = 0
+const ungone = () => { gone = []; score.value?.querySelectorAll('.ash').forEach(g => g.classList.remove('ash')) }
+function sound(w: ReturnType<typeof e.where>) {
+  if (!stage?.on || w.state !== 'play') return
+  const V = view.value!.getBoundingClientRect(), up = paper.value!.offsetTop - top, sec = (q: number) => (w.media - map.sec(q)) / w.rate
+  for (; si < pts.length && sec(pts[si].q) >= 0; si++) {
+    const p = pts[si], age = sec(p.q), life = age - sec(p.end); if (p.rest) continue
+    if (age < 0.3) stage.note({ els: p.all, left: V.left, top: V.top, x: ox + p.x, y: up + p.y, life, age })
+    if (stage.info?.eats) { for (const g of p.all) { g.classList.remove('back'); g.classList.add('ash') } gone.push({ q: p.q, els: p.all, back: loop.value || kids.value ? w.media + (Math.max(0.5, life * 1.08) + 0.3) * w.rate : Infinity }) }
+  }
+  // In a passage that repeats, the notes are needed again: they come back as soon as their smoke has gone
+  while (gone.length && gone[0].back <= w.media) for (const g of gone.shift()!.els) { g.classList.remove('ash'); g.classList.add('back') }
+  const B = info.value!.band; while (bi < B.length && sec(B[bi][1]) > 0.3) bi++
+  for (; bi < B.length && sec(B[bi][1]) >= 0; bi++) stage.band(0.1)
 }
-function ahead(w: ReturnType<typeof e.where>) {
-  const i = info.value; if (!stage || settings.fx !== 2 || !i || w.state !== 'play') return
-  const to = (q: number) => (map.sec(q) - w.media) / w.rate, B = i.band, end = plan(w.pass)?.to ?? Infinity
-  while (bi < B.length && to(B[bi][1]) < -0.1) bi++
-  while (fi < i.fire.length && to(i.fire[fi]) < 0.2) fi++
-  for (; bi < B.length; bi++) { const t = to(B[bi][1]); if (t > 0.1 || map.sec(B[bi][1]) > end) break; stage.rise(Math.max(0, t), B[bi][3], B[bi][2] >= 1.5) }
-  for (; fi < i.fire.length; fi++) { const t = to(i.fire[fi]); if (t > 1.1 || map.sec(i.fire[fi]) > end) break; stage.firework(t, fi === i.fire.length - 1 ? 6 : 3) }
+/** The lines of the staffs on screen, for the effects that move them */
+function lines() {
+  const on = !!stage?.info?.staffs && phase.value === 'playing' && performance.now() > manual; if (on !== strung) { strung = on; score.value?.classList.toggle('strung', on); if (!on) stage?.staffs([]) }
+  if (!on) return
+  const up = paper.value!.offsetTop - top, l: Staff[] = []; for (const s of sys) if (s.b + up > -60 && s.t + up < H + 60) l.push({ x0: ox + s.l, x1: ox + s.r, th: s.th, y: s.y.map(y => y + up) }); stage!.staffs(l)
 }
-const ungone = () => score.value?.querySelectorAll('.gone').forEach(g => g.classList.remove('gone'))
-function effects() {
-  if (!settings.fx) { stage?.stop(); ungone(); return }
-  if (!stage && cv.value) { stage = Stage.make(cv.value); if (!stage) { settings.fx = 0; toast('Este dispositivo no puede mostrar los efectos'); return } stage.palette(props.card.palette, props.card.ambience) }
-  if (settings.fx < 2) ungone()
-  stage!.paper = !night.value
-  stage!.size(W || view.value!.clientWidth, H || view.value!.clientHeight); stage!.setLevel(settings.fx as 1 | 2); stage!.start()
+function animate(w: ReturnType<typeof e.where>, dt: number, ms: number) {
+  if (!stage) return
+  const t = view.value!.scrollTop; if (t !== top) { stage.shift(t - top); top = t }
+  sound(w); lines(); stage.frame(dt); if (ms) stage.watch(ms); if (settings.fps && fps.value !== stage.fps) fps.value = stage.fps
 }
-watch([fx, night], effects)
+/** The smoke goes with the music, not at once */
+function still() { if (!stage) return; lines(); if (!stage.on) return; const id = ++out; glass.value?.classList.add('off'); setTimeout(() => { if (id === out) { stage?.clear(); glass.value?.classList.remove('off') } }, 320) }
+const fps = ref(0), look = () => { const n = night.value, p = props.card.palette; stage?.look({ night: n, ink: rgb(n ? '#f7f0e1' : '#1d1815'), palette: [rgb(p[0]), rgb(p[1]), rgb(p[2])] }) }
+async function effects() {
+  if (!stage) return; ungone(); const id = settings.fx, ok = await stage.use(id); look(); lines()
+  if (!ok && alive && settings.fx === id) { settings.fx = 'none'; toast('Este dispositivo no puede mostrar ese efecto') }
+}
+function theatre() {
+  stage = new Director(glass.value!); stage.grade(settings.quality, settings.detail); stage.onLevel = d => { settings.detail = d }
+  stage.onGiveUp = () => { ungone(); settings.fx = 'none'; toast('He quitado los efectos para que la música vaya fina') }; void effects()
+}
+watch(() => settings.fx, effects); watch(night, look); watch(() => settings.quality, q => stage?.grade(q, settings.detail))
 
 /* ── Playing ─────────────────────────────────────────── */
 let from: Bar, sess = fresh(), prev = 0, lastPass = 0, lock: WakeLockSentinel | null = null, plans: (PassPlan | null)[] = []
@@ -163,25 +184,25 @@ async function play(at?: number) {
     await e.start(plan, slow, listen ? 0.3 : settings.wait)
   } catch (x) { phase.value = 'ready'; toast('No se ha podido arrancar el audio: ' + (x instanceof Error ? x.message : x)); return }
   if (!alive || phase.value !== 'playing') { e.stop(); return }
-  prev = 0; lastPass = 0; lap.value = 0; live.value = rateOf(0); idx = 0; lastSys = -1; manual = 0; seek(); stage?.clear(); ungone(); sess.rate = live.value
+  prev = 0; lastPass = 0; lap.value = 0; live.value = rateOf(0); idx = 0; lastSys = -1; manual = 0; seek(); out++; glass.value?.classList.remove('off'); stage?.clear(); ungone(); sess.rate = live.value
   cancelAnimationFrame(raf); raf = requestAnimationFrame(tick)
   if (settings.keepAwake) navigator.wakeLock?.request('screen').then(l => { if (phase.value === 'playing') lock = l; else void l.release() }, () => {})
 }
-function seek() { bi = 0; fi = 0 }
+function seek() { bi = 0; const q = map.pos(plans[lastPass]?.from ?? 0); si = 0; while (si < pts.length && pts[si].q < q - 1e-3) si++; top = view.value!.scrollTop }
 function tick(t: number) {
   if (phase.value !== 'playing') return
   raf = requestAnimationFrame(tick)
-  const w = e.where(), q = map.pos(w.media), dt = prev ? Math.min(0.1, (t - prev) / 1000) : 0; prev = t
+  const w = e.where(), q = map.pos(w.media), ms = prev ? t - prev : 0, dt = Math.min(0.1, ms / 1000); prev = t
   if (w.state === 'count') { counting.value = true; count.value = w.beat < 0 ? 0 : (w.beat % Math.max(1, Math.round(fullBar / beat))) + 1 } else counting.value = false
   if (w.pass !== lastPass) { lastPass = w.pass; lap.value = w.pass; live.value = w.rate; sess.rate = w.rate; sess.loops++; heat(...loop.value!); idx = 0; lastSys = -1; seek(); ungone() }
   if (w.state === 'play') { sess.seconds += dt; sess.start = Math.min(sess.start, q); sess.min = Math.min(sess.min, q); sess.max = Math.max(sess.max, q) }
-  draw(); ahead(w); if (stage) stage.energy = lit ? 0.7 : 0.25
+  draw(false, dt); animate(w, dt, ms)
   if (w.state === 'done') finish()
 }
 function halt() {
   if (phase.value !== 'playing') return
   const w = e.where(), q = map.pos(w.media); e.stop(); cancelAnimationFrame(raf); phase.value = 'ready'; counting.value = false; void lock?.release(); lock = null
-  lit?.els.forEach(g => g.classList.remove('on')); lit = null; ungone()
+  lit?.els.forEach(g => g.classList.remove('on')); lit = null; ungone(); still()
   pos.value = loop.value ? parsed.value!.bars[loop.value[0]].q : w.state === 'count' ? from.q : barAt(parsed.value!.bars, q).q
   draw()
 }
@@ -203,7 +224,7 @@ async function finish() {
   const p = parsed.value!, first = p.events.find(x => !x.rest)?.q ?? 0, whole = !loop.value && sess.start <= barAt(p.bars, first).q + 1e-6
   halt(); pos.value = 0; lastSys = -1; manual = 0; draw()
   if (listen) { back(); return }
-  const s = await closeSession(whole); if (whole && s) { if (settings.fx === 2) stage?.firework(0.1, 5); done.value = s }
+  const s = await closeSession(whole); if (whole && s) done.value = s
 }
 function again(r?: number, passage?: [number, number]) { done.value = null; if (r) setRate(r); if (passage) setLoop(passage); else { loop.value = null; pos.value = 0 } void play() }
 
@@ -239,8 +260,8 @@ const hidden = () => { if (document.hidden) { pause(); void closeSession(false) 
 const devices = () => { if (phase.value === 'playing') pause(); toast('Ha cambiado la salida de sonido', 'Ajustar', () => (sheet.value = 'speaker')) }
 e.onInterrupt = () => { if (phase.value === 'playing') { pause(); toast('El sonido se ha interrumpido') } }
 
-onMounted(() => { guards.add(guard); addEventListener('keydown', key); document.addEventListener('visibilitychange', hidden); navigator.mediaDevices?.addEventListener?.('devicechange', devices); ro.observe(view.value!); view.value!.addEventListener('scroll', () => { scroll = view.value?.scrollTop ?? 0 }, { passive: true }); effects(); void open() })
-onBeforeUnmount(() => { alive = false; halt(); e.stop(); void closeSession(false); guards.delete(guard); removeEventListener('keydown', key); document.removeEventListener('visibilitychange', hidden); navigator.mediaDevices?.removeEventListener?.('devicechange', devices); ro.disconnect(); cancelAnimationFrame(raf); stage?.dispose(); stage = null; e.onInterrupt = () => {}; delete (window as any).__stand })
+onMounted(() => { guards.add(guard); addEventListener('keydown', key); document.addEventListener('visibilitychange', hidden); navigator.mediaDevices?.addEventListener?.('devicechange', devices); ro.observe(view.value!); cursor = new Cursor(marks.value!); theatre(); void open() })
+onBeforeUnmount(() => { alive = false; halt(); e.stop(); void closeSession(false); guards.delete(guard); removeEventListener('keydown', key); document.removeEventListener('visibilitychange', hidden); navigator.mediaDevices?.removeEventListener?.('devicechange', devices); ro.disconnect(); cancelAnimationFrame(raf); stage?.stop(); stage = null; e.onInterrupt = () => {}; delete (window as any).__stand })
 
 const bpm = computed(() => Math.round(((info.value?.bpm ?? 0) * live.value) / (info.value?.beat ?? 1))), figure = computed(() => ({ 1.5: '♩.', 1: '♩', 0.5: '♪', 2: '𝅗𝅥' })[info.value?.beat ?? 1] ?? '♩')
 const next = computed(() => { const l = pieces.value.filter(p => p.id !== props.card.id && (!kids.value || p.kids)); return l.filter(p => p.collection === props.card.collection && !stateOf(p.id).completed)[0] ?? l.find(p => p.level === props.card.level && !stateOf(p.id).completed) ?? null })
@@ -248,18 +269,18 @@ const looped = computed(() => (loop.value ? rects.value.slice(loop.value[0], loo
 const label = computed(() => (loop.value ? (loop.value[0] === loop.value[1] ? `Compás ${loop.value[0] + 1}` : `Compases ${loop.value[0] + 1}–${loop.value[1] + 1}`) : 'Repetir'))
 const rated = (r: Rating) => { if (done.value) done.value = { ...done.value, rating: r } }
 /* for the automatic checks */
-;(window as any).__stand = { get s() { return { phase: phase.value, q: phase.value === 'playing' ? map.pos(e.where().media) : pos.value, where: phase.value === 'playing' ? e.where() : null, rate: live.value, loop: loop.value, systems: sys.length, points: pts.length, bars: parsed.value?.bars.length } }, play, pause, setLoop, setRate, ramp, e, sec: (q: number) => map.sec(q), quality: () => stage?.quality, parsed: () => parsed.value, info: () => info.value }
+;(window as any).__stand = { get s() { return { phase: phase.value, q: phase.value === 'playing' ? map.pos(e.where().media) : pos.value, where: phase.value === 'playing' ? e.where() : null, rate: live.value, loop: loop.value, systems: sys.length, points: pts.length, bars: parsed.value?.bars.length } }, play, pause, setLoop, setRate, ramp, e, sec: (q: number) => map.sec(q), fx: () => ({ on: stage?.on, id: stage?.info?.id, detail: stage?.detail, fps: stage?.fps, gone: gone.length }), parsed: () => parsed.value, info: () => info.value }
 </script>
 
 <template>
-  <div class="stand" :class="{ night, playing: phase === 'playing', show: fx === 2, kids }">
+  <div class="stand" :class="{ night, playing: phase === 'playing', kids }">
     <div ref="view" class="view" @click="tap" @wheel.passive="hands" @touchmove.passive="hands">
-      <div class="roll"><div class="glass"><canvas v-show="fx > 0" ref="cv" /></div>
+      <div class="roll"><div ref="glass" class="glass" />
       <div ref="paper" class="paper" :class="{ named: settings.names || kids }">
         <i v-for="(r, i) in looped" :key="i" class="lp" :class="{ a: i === 0, z: i === looped.length - 1 }" :style="{ transform: `translate(${r.x}px,${r.y - r.h * 0.5}px)`, width: r.w + 'px', height: r.h * 2 + 'px' }" />
+        <div v-show="phase === 'ready' || phase === 'playing'" ref="marks" class="curs" :class="settings.cursor" aria-hidden="true" />
         <div ref="score" class="score" />
         <template v-if="settings.names || kids"><span v-for="(t, i) in tags" :key="i" class="tag" :style="{ transform: `translate(${t.x}px,${t.y}px)` }"><b>{{ t.t }}</b></span></template>
-        <div v-show="phase === 'ready' || phase === 'playing'" ref="cur" class="cur" />
       </div></div>
     </div>
     <div class="line"><i ref="line" /></div>
@@ -273,7 +294,7 @@ const rated = (r: Rating) => { if (done.value) done.value = { ...done.value, rat
       <template v-if="!kids && !listen"><button class="btn round soft" aria-label="Altavoz" @click="sheet = 'speaker'"><Icon name="speaker" /></button><button class="btn round soft" aria-label="Partitura y efectos" @click="sheet = 'view'"><Icon name="text" /></button></template>
     </header>
 
-    <div v-if="phase === 'playing'" class="live"><span class="num">{{ Math.round(live * 100) }} %</span><span v-if="loop">Vuelta {{ lap + 1 }}</span><button aria-label="Pausa" @click.stop="pause"><Icon name="pause" :size="26" /></button></div>
+    <div v-if="phase === 'playing'" class="live"><span v-if="settings.fps" class="num fps">{{ fps }}</span><span class="num">{{ Math.round(live * 100) }} %</span><span v-if="loop">Vuelta {{ lap + 1 }}</span><button aria-label="Pausa" @click.stop="pause"><Icon name="pause" :size="26" /></button></div>
     <footer v-if="phase === 'ready' && !picking && !done" class="ctl">
       <template v-if="kids"><button class="btn soft" :aria-pressed="rate < 1" :class="{ sel: rate < 1 }" @click="setRate(0.7)">Despacio</button><button class="btn main big" @click="play()"><Icon name="play" :size="30" />Tocar</button><button class="btn soft" :class="{ sel: rate >= 1 }" @click="setRate(1)">Normal</button><button class="btn round soft" aria-label="Volumen" @click="sheet = 'mix'"><Icon name="volume" /></button></template>
       <template v-else>
@@ -308,8 +329,7 @@ const rated = (r: Rating) => { if (done.value) done.value = { ...done.value, rat
     <Sheet v-if="sheet === 'view'" title="Partitura" @close="sheet = ''">
       <label class="vol">Tamaño de las notas<Slider label="Tamaño" :min="70" :max="170" :step="10" :model-value="Math.round(settings.zoom * 100)" @update:model-value="settings.zoom = $event / 100" /></label>
       <Toggle v-model="settings.names" label="Nombres de las notas" />
-      <h3>Efectos</h3><div class="row wrap"><button v-for="(n, i) in ['Ninguno', 'Suaves', 'Espectaculares']" :key="n" class="chip" :aria-pressed="settings.fx === i" @click="settings.fx = i as 0 | 1 | 2">{{ n }}</button></div>
-      <h3>Fondo</h3><div class="row wrap"><button class="chip" :aria-pressed="settings.paper === 'paper'" @click="settings.paper = 'paper'">Papel</button><button class="chip" :aria-pressed="settings.paper === 'night'" @click="settings.paper = 'night'">Noche</button></div>
+      <Graphics brief />
     </Sheet>
     <SpeakerSheet v-if="sheet === 'speaker'" @close="sheet = ''" />
     <Results v-if="done && info" :session="done" :info="info" :next="next" @rated="rated" @again="again" @leave="back()" />
@@ -318,15 +338,19 @@ const rated = (r: Rating) => { if (done.value) done.value = { ...done.value, rat
 
 <style scoped>
 .stand{position:absolute;inset:0;overflow:hidden;background:#f2e9d5;color:#1d1815;--mk:#cf3d17}
-.stand.night{background:#0a1a21;color:#f7f0e1;--mk:#ffc46b}
+.stand.night{background:radial-gradient(120% 90% at 30% 15%,#17303a,#0a1a21 60%,#081318);color:#f7f0e1;--mk:#ffc46b}
 /* The paper scrolls with the notes; the light and the ink stay on the glass, between the two */
 .roll{position:relative;min-height:100%;background:url(../assets/paper.webp) 0 0/768px}.night .roll{background:none}
-.glass{position:absolute;inset:0;pointer-events:none}canvas{position:sticky;top:0;display:block;width:100%;height:100vh;height:100dvh}
+.glass{position:absolute;inset:0;pointer-events:none}.glass.off{opacity:0;transition:opacity .3s}.glass :deep(canvas){position:sticky;top:0;display:block;width:100%;height:100vh;height:100dvh}
 .view{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;cursor:pointer}.view::-webkit-scrollbar{display:none}
 .paper{position:relative;max-width:1320px;margin:0 auto;padding:calc(92px + var(--st)) calc(10px + var(--sr)) 60vh calc(10px + var(--sl))}
 .score{color:inherit}.score :deep(svg){display:block;width:100%;height:auto;color:inherit;fill:currentColor}.score :deep(.sys){contain:layout style;will-change:transform}.score :deep(.sys+.sys){margin-top:6px}.named .score :deep(.sys+.sys){margin-top:26px}
-.score :deep(g.on){color:var(--mk);fill:var(--mk);stroke:var(--mk)}.score :deep(.gone:not(.on)),.score :deep(g.beam.gone>polygon){opacity:.22}
-.cur{position:absolute;left:0;top:0;width:3px;margin-left:-1.5px;border-radius:2px;background:var(--mk);opacity:.85;pointer-events:none;will-change:transform}.cur::before{content:"";position:absolute;inset:0 -9px;background:var(--mk);opacity:.16;border-radius:8px}
+.score :deep(g.on){color:var(--mk);fill:var(--mk);stroke:var(--mk)}.score :deep(.ash),.score.strung :deep(g.staff>path){visibility:hidden}.score :deep(.back){animation:back .5s ease-out}
+/* The cursor lies under the notes: a soft column of colour, and behind it the way it came. No masks: the first one that moves stops the screen for a moment */
+.curs{position:absolute;left:0;top:0;pointer-events:none}.curs.none{display:none}.curs :deep(.cur){position:absolute;left:0;top:0;width:0;will-change:transform,opacity}
+.curs :deep(.cur::before){content:"";position:absolute;inset:0 auto 0 -17px;width:34px;background:radial-gradient(closest-side,color-mix(in srgb,var(--mk) 62%,#0000),color-mix(in srgb,var(--mk) 24%,#0000) 42%,color-mix(in srgb,var(--mk) 7%,#0000) 72%,#0000)}
+.curs :deep(i){position:absolute;inset:8% 0 8% auto;width:190px;transform-origin:100% 0;transform:scaleX(.01);will-change:transform;background:radial-gradient(100% 50% at 100% 50%,color-mix(in srgb,var(--mk) 34%,#0000),color-mix(in srgb,var(--mk) 13%,#0000) 55%,#0000)}
+.curs.soft :deep(i),.curs.line :deep(i){display:none}.curs.line :deep(.cur::before){left:-1px;width:2px;background:var(--mk)}
 .lp{position:absolute;left:0;top:0;background:var(--mk);opacity:.15}.lp.a{border-radius:14px 0 0 14px}.lp.z{border-radius:0 14px 14px 0}.lp.a.z{border-radius:14px}
 .tag{position:absolute;left:0;top:0;width:0;pointer-events:none}.tag b{position:absolute;transform:translateX(-50%);font:600 14px/1 var(--display);opacity:.85}.kids .tag b{font-size:17px}
 .line{position:absolute;inset:auto 0 0;height:4px}.line i{display:block;height:100%;background:var(--mk);transform-origin:0 0;transform:scaleX(0)}
@@ -338,12 +362,12 @@ const rated = (r: Rating) => { if (done.value) done.value = { ...done.value, rat
 .stand .btn.sel{background:var(--amber);color:#2a1c04}
 .ctl{position:absolute;left:50%;bottom:calc(18px + var(--sb));transform:translateX(-50%);display:flex;align-items:center;justify-content:center;gap:10px;animation:rise .4s var(--ease);max-width:calc(100% - 20px)}.go{width:84px;height:84px;border-radius:42px;padding:0;flex:none;box-shadow:0 8px 26px #0005}.go svg{margin-left:3px}
 .pick{background:#17212b;color:#f7f0e1;border-radius:34px;padding:9px 9px 9px 24px;font-weight:600}.night .pick{background:#1f4550}.pick .btn.soft{background:#ffffff22}
-.live{position:absolute;right:calc(14px + var(--sr));top:calc(12px + var(--st));display:flex;align-items:center;gap:14px;font-weight:600;font-size:16px;padding-left:18px;border-radius:26px;background:#17212b26}.night .live{background:#0a1a21a6}.live button{width:50px;height:50px;display:grid;place-items:center}
+.live{position:absolute;right:calc(14px + var(--sr));top:calc(12px + var(--st));display:flex;align-items:center;gap:14px;font-weight:600;font-size:16px;padding-left:18px;border-radius:26px;background:#17212b26}.night .live{background:#0a1a21a6}.fps{opacity:.6;font-size:15px}.live button{width:50px;height:50px;display:grid;place-items:center}
 .wait{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:16px;text-align:center;padding:24px;background:inherit}.wait h2{font-size:32px}.wait .dim{color:inherit;opacity:.75}.bar{width:min(300px,70vw);height:8px;border-radius:4px;background:#7777;overflow:hidden}.bar i{display:block;height:100%;background:var(--coral);transform-origin:0 0;transition:transform .3s}
 .night .wait{background:#0a1a21}.count{position:absolute;inset:0;display:grid;place-items:center;font:800 min(46vh,46vw)/1 var(--display);color:var(--mk);pointer-events:none;opacity:.5}
 .pop-enter-active{transition:transform .28s var(--ease),opacity .12s}.pop-leave-active{transition:opacity .16s}.pop-enter-from{transform:scale(1.35);opacity:0}.pop-leave-to{opacity:0}
 .spd{display:flex;align-items:center;justify-content:center;gap:26px;margin-bottom:6px}.spd div{text-align:center;min-width:130px}.spd b{display:block;font:800 48px/1 var(--display)}.wrap{flex-wrap:wrap;gap:8px;margin:6px 0 14px}.vol{display:block;font-weight:600;margin-bottom:4px}h3{font-size:19px;margin:16px 0 4px}.acts{margin-top:18px;flex-wrap:wrap}
-@keyframes rise{from{transform:translate(-50%,40px);opacity:0}}
+@keyframes back{from{opacity:0}}@keyframes rise{from{transform:translate(-50%,40px);opacity:0}}
 @media (max-width:560px){.ctl{gap:7px}.ctl .btn:not(.go,.big,.round){padding:0 15px}.lbl{max-width:92px;overflow:hidden;text-overflow:ellipsis}.opt{display:none}.go{width:76px;height:76px}.kids .ctl .btn{padding:0 14px}.kids .ctl .btn.round{padding:0}}
 @media (max-height:480px){.paper{padding-top:calc(64px + var(--st))}.go{width:64px;height:64px}.ctl{bottom:calc(10px + var(--sb))}.top{padding-top:8px}}
 </style>

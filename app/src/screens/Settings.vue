@@ -11,6 +11,7 @@ import Sheet from '../ui/Sheet.vue'
 import Toggle from '../ui/Toggle.vue'
 import Slider from '../ui/Slider.vue'
 import ProfileForm from '../ui/ProfileForm.vue'
+import Graphics from '../ui/Graphics.vue'
 import SpeakerSheet from '../ui/SpeakerSheet.vue'
 const sheet = ref<'' | 'new' | 'edit' | 'speaker' | 'drop' | 'credits'>(''), getting = ref(''), stopIt = ref(false), file = ref<HTMLInputElement>()
 const left = computed(() => pieces.value.filter(p => !offline.value.has(p.id))), mb = computed(() => Math.round(left.value.reduce((a, p) => a + p.size, 0) / 1e6))
@@ -39,8 +40,8 @@ async function full() { try { if (document.fullscreenElement) await document.exi
     <section class="panel"><h2>Quién toca</h2><div class="ps"><button v-for="p in profiles" :key="p.id" class="p press" :aria-pressed="p.id === profile?.id" @click="p.id === profile?.id ? (sheet = 'edit') : change(p)"><i :style="{ background: p.color }">{{ p.name[0]?.toUpperCase() }}</i><b>{{ p.name }}</b><small>{{ p.id === profile?.id ? 'Editar' : p.kids ? 'Infantil' : 'Cambiar' }}</small></button><button class="p press" @click="sheet = 'new'"><i class="add"><Icon name="plus" /></i><b>Otra persona</b><small>&nbsp;</small></button></div></section>
     <section class="panel"><h2>Sonido</h2><button class="it" @click="sheet = 'speaker'"><Icon name="speaker" /><span class="grow"><b>Altavoz: {{ speaker.name }}</b><small>{{ speaker.delay === null ? 'Retardo automático. Ajústalo si usas Bluetooth.' : `Retardo de ${Math.round(speaker.delay * 1000)} ms` }}</small></span></button>
       <Toggle v-model="settings.keepAwake" label="No apagar la pantalla mientras suena" /></section>
-    <section class="panel"><h2>Partitura</h2><label class="vol">Tamaño de las notas<Slider label="Tamaño de las notas" :min="70" :max="170" :step="10" :model-value="Math.round(settings.zoom * 100)" @update:model-value="settings.zoom = $event / 100" /></label>
-      <h3>Efectos</h3><div class="ch"><button v-for="(n, i) in ['Ninguno', 'Suaves', 'Espectaculares']" :key="n" class="chip" :aria-pressed="settings.fx === i" @click="settings.fx = i as 0 | 1 | 2">{{ n }}</button></div><Toggle v-if="!kids" v-model="settings.names" label="Nombres de las notas" /></section>
+    <section class="panel"><h2>Partitura</h2><label class="vol">Tamaño de las notas<Slider label="Tamaño de las notas" :min="70" :max="170" :step="10" :model-value="Math.round(settings.zoom * 100)" @update:model-value="settings.zoom = $event / 100" /></label><Toggle v-if="!kids" v-model="settings.names" label="Nombres de las notas" /></section>
+    <section class="panel gfx"><h2>Aspecto y rendimiento</h2><Graphics /></section>
     <section class="panel"><h2>En este dispositivo</h2>
       <button v-if="installable" class="it" @click="install()"><Icon name="download" /><span class="grow"><b>Instalar la app</b><small>Con su icono y a pantalla completa</small></span></button>
       <button v-if="!standalone" class="it" @click="full"><Icon name="full" /><span class="grow"><b>Pantalla completa</b></span></button>
@@ -57,6 +58,6 @@ async function full() { try { if (document.fullscreenElement) await document.exi
   </div>
 </template>
 <style scoped>
-h1{font-size:clamp(28px,5vw,40px);margin-bottom:20px}h2{font-size:21px;margin-bottom:10px}h3{font-size:17px;margin:8px 0}section{margin-bottom:12px}.ps{display:flex;flex-wrap:wrap;gap:16px}.p{width:92px;text-align:center}.p i{display:grid;place-items:center;width:68px;height:68px;border-radius:50%;margin:0 auto 8px;color:#1b0d08;font:800 28px var(--display)}.p .add{background:var(--card2);color:var(--ink)}.p[aria-pressed=true] i{box-shadow:0 0 0 3px var(--card),0 0 0 6px var(--ink)}.p b{display:block;overflow:hidden;text-overflow:ellipsis;font-weight:600;line-height:1.2}.p small{color:var(--dim);font-size:15px}
-.it{display:flex;align-items:center;gap:16px;width:100%;min-height:60px;text-align:left;padding:8px 0}.it b{display:block;font-weight:600}.it small{color:var(--dim);font-size:15px;display:block}.vol{font-weight:600}.ch{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}.ch .chip{background:var(--card2);color:var(--ink)}.ch .chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}.cr{width:100%}.cred p{margin-bottom:12px}
+h1{font-size:clamp(28px,5vw,40px);margin-bottom:20px}h2{font-size:21px;margin-bottom:10px}section{margin-bottom:12px}.ps{display:flex;flex-wrap:wrap;gap:16px}.p{width:92px;text-align:center}.p i{display:grid;place-items:center;width:68px;height:68px;border-radius:50%;margin:0 auto 8px;color:#1b0d08;font:800 28px var(--display)}.p .add{background:var(--card2);color:var(--ink)}.p[aria-pressed=true] i{box-shadow:0 0 0 3px var(--card),0 0 0 6px var(--ink)}.p b{display:block;overflow:hidden;text-overflow:ellipsis;font-weight:600;line-height:1.2}.p small{color:var(--dim);font-size:15px}
+.it{display:flex;align-items:center;gap:16px;width:100%;min-height:60px;text-align:left;padding:8px 0}.it b{display:block;font-weight:600}.it small{color:var(--dim);font-size:15px;display:block}.vol{font-weight:600}.gfx :deep(.chip){background:var(--card2);color:var(--ink)}.gfx :deep(.chip[aria-pressed=true]){background:var(--ink);color:var(--bg)}.cr{width:100%}.cred p{margin-bottom:12px}
 </style>

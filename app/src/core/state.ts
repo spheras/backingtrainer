@@ -5,7 +5,7 @@ import { applySession, newState } from './practice'
 import { catalogue, stored, tidy } from './content'
 
 const DEFAULTS: Settings = {
-  zoom: 1, paper: 'paper', fx: 1, names: false, volBand: 0.9, volSolo: 0.7, volClick: 0.7, click: false, countIn: 1, wait: 0, loopBreath: true, a4: 440,
+  zoom: 1, paper: 'paper', names: false, fx: 'smoke', quality: 'auto', detail: 1, cursor: 'trail', fps: false, ear: false, volBand: 0.9, volSolo: 0.7, volClick: 0.7, click: false, countIn: 1, wait: 0, loopBreath: true, a4: 440,
   speakers: [{ id: 'device', name: 'Este dispositivo', delay: null }], speaker: 'device', keepAwake: true,
 }
 export const settings = reactive<Settings>({ ...DEFAULTS })
@@ -31,6 +31,7 @@ export const dismiss = (id: number) => { toasts.value = toasts.value.filter(t =>
 let saving = 0
 export async function boot() {
   Object.assign(settings, (await getKV<Partial<Settings>>('settings')) ?? {})
+  if (typeof settings.fx !== 'string') settings.fx = settings.fx === 0 ? 'none' : 'smoke'            // saved by the first version, as a number
   watch(settings, () => { clearTimeout(saving); saving = window.setTimeout(() => void setKV('settings', settings).catch(() => toast('No se han podido guardar los ajustes: el navegador no deja escribir')), 250) }, { deep: true })
   profiles.value = await (await db()).getAll('profiles')
   const last = await getKV<string>('profile'), p = profiles.value.find(x => x.id === last) ?? profiles.value[0]

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, reactive } from 'vue'
 import type { Profile } from '../core/types'
-import { COLORS, profiles, saveProfile, enter, settings, toast } from '../core/state'
+import { COLORS, profiles, saveProfile, enter, toast } from '../core/state'
 import { LEVELS } from '../core/practice'
 const p = defineProps<{ edit?: Profile; first?: boolean }>()
 const emit = defineEmits<{ done: [] }>()
@@ -10,7 +10,7 @@ const f = reactive({ name: p.edit?.name ?? '', kids: p.edit?.kids ?? false, leve
 const tr = computed(() => INST.find(i => i[0] === f.instrument)![1])
 async function save() {
   const x: Profile = { id: p.edit?.id ?? 'p' + Date.now().toString(36), created: p.edit?.created ?? Date.now(), ...f, name: f.name.trim() || 'Músico', level: f.kids ? 1 : f.level, transpose: tr.value }
-  try { await saveProfile(x); if (!p.edit) { await enter(x); if (f.kids && p.first) settings.fx = 2; void navigator.storage?.persist?.().catch(() => {}) } emit('done') } catch { toast('El navegador no deja guardar datos. ¿Estás en una ventana privada?') }
+  try { await saveProfile(x); if (!p.edit) { await enter(x); void navigator.storage?.persist?.().catch(() => {}) } emit('done') } catch { toast('El navegador no deja guardar datos. ¿Estás en una ventana privada?') }
 }
 </script>
 <template>

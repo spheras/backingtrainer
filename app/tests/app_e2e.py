@@ -82,7 +82,7 @@ def turn(a):
     a.enter(); a.open('Londonderry'); a.g.evaluate('__stand.play(40)'); time.sleep(5)
     for w, h in ((820, 1180), (390, 844), (844, 390), (1180, 820)):
         a.g.set_viewport_size({'width': w, 'height': h}); time.sleep(1.6); s = a.st()
-        r = a.g.evaluate("(() => { const c = document.querySelector('.cur').getBoundingClientRect(), n = document.querySelector('g.note.on'); const b = n?.querySelector('.notehead').getBoundingClientRect(); return { inside: c.top > 0 && c.bottom < innerHeight && c.left > 0 && c.right < innerWidth, on: !b || (c.left > b.left - 12 && b.top > c.top - 40 && b.bottom < c.bottom + 40), over: document.querySelector('.view').scrollWidth > innerWidth + 1 } })()"); assert s['phase'] == 'playing' and r['inside'] and r['on'] and not r['over'], (w, h, r)
+        r = a.g.evaluate("(() => { const c = [...document.querySelectorAll('.cur')].sort((a, b) => b.style.opacity - a.style.opacity)[0].getBoundingClientRect(), n = document.querySelector('g.note.on'); const b = n?.querySelector('.notehead').getBoundingClientRect(); return { inside: c.top > 0 && c.bottom < innerHeight && c.left > 0 && c.right < innerWidth, on: !b || (c.left > b.left - 12 && b.top > c.top - 40 && b.bottom < c.bottom + 40), over: document.querySelector('.view').scrollWidth > innerWidth + 1 } })()"); assert s['phase'] == 'playing' and r['inside'] and r['on'] and not r['over'], (w, h, r)
         a.shot(f'turn{w}')
 
 def kids(a):
@@ -92,12 +92,13 @@ def kids(a):
     b = a.g.locator('nav .hold').bounding_box(); a.g.mouse.move(b['x'] + 30, b['y'] + 20); a.g.mouse.down(); time.sleep(1.8); a.g.mouse.up(); a.g.wait_for_selector('h1:text("Ajustes")')
 
 def smooth(a):
-    "frames with every effect on and the processor slowed down 4 and 6 times"
-    a.enter(); a.open('gruta'); a.g.click('[aria-label="Partitura y efectos"]'); a.g.click('text=Espectaculares'); a.g.keyboard.press('Escape'); time.sleep(.4); cdp = a.c.new_cdp_session(a.g)
-    for k in (1, 4, 6):
+    "frames with each effect and the processor slowed down 4 and 6 times"
+    a.enter(); a.open('gruta'); cdp = a.c.new_cdp_session(a.g)
+    for name, k in (('Humo', 1), ('Humo', 4), ('Humo', 6), ('Cuerdas', 6)):
+        a.g.click('[aria-label="Partitura y efectos"]'); a.g.click(f'dialog >> text="{name}"'); a.g.keyboard.press('Escape'); time.sleep(.5)
         cdp.send('Emulation.setCPUThrottlingRate', {'rate': k}); a.g.evaluate('__stand.play(104)'); time.sleep(1.5)
-        d = a.g.evaluate("new Promise(ok => { const d = []; let l = 0; const f = t => { if (l) d.push(t - l); l = t; if (d.length < 600) requestAnimationFrame(f); else ok(d) }; requestAnimationFrame(f) })"); q = a.g.evaluate('__stand.quality()'); a.g.evaluate('__stand.pause()'); time.sleep(.4)
-        m = sorted(d)[len(d) // 2]; late = sum(x > m * 1.6 for x in d) / len(d); print(f'   CPU/{k}: {1000 / m:.0f} fps, late frames {late:.1%}, worst {max(d):.0f} ms, quality {q}'); assert m < 18 and late < .05
+        d = a.g.evaluate("new Promise(ok => { const d = []; let l = 0; const f = t => { if (l) d.push(t - l); l = t; if (d.length < 480) requestAnimationFrame(f); else ok(d) }; requestAnimationFrame(f) })"); q = a.g.evaluate('__stand.fx()'); a.g.evaluate('__stand.pause()'); time.sleep(.4)
+        m = sorted(d)[len(d) // 2]; late = sum(x > m * 1.6 for x in d) / len(d); print(f'   {name}, CPU/{k}: {1000 / m:.0f} fps, late frames {late:.1%}, worst {max(d):.0f} ms, {q}'); assert q['on']; assert m < 18 and late < .05
 
 def private(a):
     "without a database it still plays, and says that nothing will be remembered"

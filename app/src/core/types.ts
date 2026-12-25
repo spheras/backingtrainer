@@ -41,7 +41,11 @@ export interface Profile {
   instrument: string; transpose: number; goal: number
 }
 export interface Settings {
-  zoom: number; paper: 'paper' | 'night'; fx: 0 | 1 | 2; names: boolean
+  zoom: number; paper: 'paper' | 'night'; names: boolean
+  /** id of an effect in fx/index.ts, or 'none' */ fx: string; quality: 'auto' | 'low' | 'mid' | 'high'
+  /** what automatic quality ended up with on this device */ detail: number
+  cursor: 'trail' | 'soft' | 'line' | 'none'; fps: boolean
+  /** judge the playing with the microphone */ ear: boolean
   volBand: number; volSolo: number; volClick: number; click: boolean
   countIn: 0 | 1 | 2; wait: 0 | 3 | 6; loopBreath: boolean; a4: number
   speakers: Speaker[]; speaker: string; keepAwake: boolean
