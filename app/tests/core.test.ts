@@ -1,0 +1,49 @@
+import { describe, expect, it } from 'vitest'
+import { TimeMap, SmoothClock, barAt, beatsOf, countIn, interp, mmss } from '../src/core/time'
+import { applySession, hardest, monday, newState, nextRate, perDay, starsFor, suggest } from '../src/core/practice'
+import { checkBackup } from '../src/core/db'
+import type { Bar, Session } from '../src/core/types'
+
+const bar = (i: number, q: number, end: number, beat = 1, first = false): Bar => ({ i, q, end, id: 'm' + i, beats: beatsOf(q, end, beat, first) })
+const S = (x: Partial<Session>): Session => ({ profile: 'a', piece: 'p', title: 'P', at: Date.UTC(2026, 11, 20, 12), seconds: 60, rate: 1, from: 0, to: 8, completed: true, solo: true, loops: 0, ...x })
+
+describe('time map', () => {
+  const m = new TimeMap([0, 4, 8], [1, 3, 7])
+  it('goes both ways', () => { expect(m.sec(2)).toBe(2); expect(m.sec(6)).toBe(5); for (const q of [0, 1.3, 4, 7.9, 8]) expect(m.pos(m.sec(q))).toBeCloseTo(q, 9) })
+  it('goes on at the last tempo outside the map', () => { expect(m.sec(9)).toBe(8); expect(m.sec(-2)).toBe(0) })
+  it('refuses maps that go back', () => { expect(() => new TimeMap([0, 1, 1], [0, 1, 2])).toThrow(); expect(() => new TimeMap([0, 1], [2, 1])).toThrow() })
+  it('steady tempo', () => { const s = TimeMap.steady(120, 0.5, 8); expect(s.sec(8)).toBeCloseTo(4.5) })
+  it('from taps, extended to the whole piece', () => { const t = TimeMap.taps([[4, 3], [8, 5], [12, 7.4]], 16); expect(t.sec(0)).toBeCloseTo(1); expect(t.sec(10)).toBeCloseTo(6.2); expect(t.sec(16)).toBeCloseTo(9.8) })
+  it('ignores a repeated tap', () => { expect(TimeMap.taps([[0, 1], [4, 0.9], [8, 5]], 8).sec(8)).toBe(5) })
+  it('interp with one point', () => expect(interp(3, [1], [7])).toBe(7))
+})
+describe('bars', () => {
+  const bars = [bar(0, 0, 1, 1, true), bar(1, 1, 5), bar(2, 5, 9)]
+  it('finds the bar', () => { expect(barAt(bars, 0).i).toBe(0); expect(barAt(bars, 0.99).i).toBe(0); expect(barAt(bars, 1).i).toBe(1); expect(barAt(bars, 99).i).toBe(2) })
+  it('beats of compound and pick-up bars', () => { expect(beatsOf(0, 3, 1.5)).toEqual([0, 1.5]); expect(beatsOf(0, 0.5, 1.5, true)).toEqual([0.5].filter(x => x < 0.5)); expect(beatsOf(0, 2.5, 1, true)).toEqual([0.5, 1.5]) })
+  const map = TimeMap.steady(60, 0, 9)
+  it('counts one bar at the speed of the passage', () => { const c = countIn(map, bars, bars[1], 1, 0.5, 4, 1); expect(c.beats.map(b => b.n)).toEqual([1, 2, 3, 4]); expect(c.length).toBeCloseTo(8) })
+  it('counts the missing beats before a pick-up', () => { const c = countIn(map, bars, bars[0], 1, 1, 4, 1); expect(c.beats.map(b => b.n)).toEqual([1, 2, 3, 4, 1, 2, 3]); expect(c.length).toBeCloseTo(7) })
+  it('can be silent', () => expect(countIn(map, bars, bars[1], 0, 1, 4, 1).length).toBe(0))
+})
+describe('smooth clock', () => {
+  it('filters the steps of the audio clock and follows real jumps', () => {
+    const c = new SmoothClock(); let worst = 0
+    for (let i = 0; i < 600; i++) { const t = i / 60, a = Math.floor(t / 0.0213) * 0.0213; const v = c.read(a, 100 + t); if (i > 60) worst = Math.max(worst, Math.abs(v - t)) }
+    expect(worst).toBeLessThan(0.025); expect(c.jumps).toBe(0); expect(c.read(50, 110)).toBeCloseTo(50); expect(c.jumps).toBe(1)
+  })
+})
+describe('practice', () => {
+  it('stars', () => { expect(starsFor({ completed: false, rate: 1, solo: false })).toBe(0); expect(starsFor({ completed: true, rate: 0.7, solo: false })).toBe(1); expect(starsFor({ completed: true, rate: 1, solo: true })).toBe(2); expect(starsFor({ completed: true, rate: 1, solo: false })).toBe(3) })
+  it('keeps the best of every session', () => { let s = applySession(newState('a', 'p'), S({ rate: 0.8, rating: 'clean' })); s = applySession(s, S({ rate: 0.6 })); expect([s.best, s.clean, s.plays, s.seconds, s.rate]).toEqual([0.8, 0.8, 2, 120, 0.6]) })
+  it('suggests a speed', () => { expect(nextRate(0.7, 'clean')).toBe(0.8); expect(nextRate(0.9, 'clean')).toBe(0.95); expect(nextRate(0.4, 'lost')).toBe(0.4); expect(nextRate(1.3, 'clean')).toBe(1.3); expect(nextRate(0.8, 'some')).toBe(0.8) })
+  it('minutes per day', () => { const now = new Date(2026, 11, 25, 9).getTime(); const d = perDay([S({ at: new Date(2026, 11, 24, 23, 59).getTime() }), S({ at: new Date(2026, 11, 24, 0, 1).getTime() })], 3, now); expect(d.map(x => x.minutes)).toEqual([0, 2, 0]) })
+  it('weeks start on monday', () => { expect(monday(new Date(2026, 11, 27, 20)).getDate()).toBe(21); expect(monday(new Date(2026, 11, 21)).getDate()).toBe(21) })
+  it('finds the hardest passage', () => { expect(hardest({ 3: 2 }, 20)).toBeNull(); expect(hardest({ 9: 5, 10: 4, 8: 1 }, 20)).toEqual([8, 11]); expect(hardest({ 0: 5 }, 3)).toEqual([0, 2]); expect(hardest({ 19: 7 }, 20)).toEqual([16, 19]) })
+  it('suggests what was left half way', () => { const c = (id: string, level: number) => ({ id, level, kids: false }); const r = suggest([c('hard', 5), c('mine', 2), c('new', 2), c('done', 2)], { mine: { ...newState('a', 'mine'), plays: 1 }, done: { ...newState('a', 'done'), completed: 2 } }, 2); expect(r.map(x => x.id)).toEqual(['mine', 'new', 'done', 'hard']) })
+  it('time', () => expect(mmss(65.9)).toBe('1:05'))
+})
+describe('backup', () => {
+  it('rejects anything else', () => { expect(() => checkBackup({})).toThrow(); expect(() => checkBackup(null)).toThrow(); expect(() => checkBackup({ app: 'backingtrainer', version: 1, profiles: [{}], states: [], sessions: [] })).toThrow() })
+  it('accepts a good one', () => expect(checkBackup({ app: 'backingtrainer', version: 1, made: 0, profiles: [], states: [], sessions: [], settings: null }).version).toBe(1))
+})

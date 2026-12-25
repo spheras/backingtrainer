@@ -1,0 +1,32 @@
+import { nextTick, reactive, ref } from 'vue'
+
+export type Tab = 'library' | 'progress' | 'tuner' | 'settings'
+export interface Route { tab: Tab; piece: string | null; stand: boolean; importing: boolean; listen: boolean; loop: [number, number] | null }
+const HOME: Route = { tab: 'library', piece: null, stand: false, importing: false, listen: false, loop: null }
+export const route = reactive<Route>({ ...HOME })
+/** A screen may refuse to be left (somebody is playing) and pause instead */
+export const guards = new Set<() => boolean>()
+
+type Move = 'open' | 'close' | 'tab'
+const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches
+async function change(kind: Move, f: () => void) {
+  const d = document as Document & { startViewTransition?: (cb: () => Promise<void>) => { finished: Promise<void> } }
+  if (!d.startViewTransition || calm() || document.hidden) { f(); return }
+  const el = document.documentElement; el.dataset.move = kind
+  const t = d.startViewTransition(async () => { f(); await nextTick() })
+  await t.finished.catch(() => {}); if (el.dataset.move === kind) delete el.dataset.move
+}
+
+// Our own stack is the truth. The browser history only lends us the back button and the back gesture.
+const stack: Route[] = []
+const snap = (): Route => JSON.parse(JSON.stringify(route))
+const push = () => { try { history.pushState({ bt: 1 }, ''); return true } catch { return false } }
+export const depth = ref(0)
+
+export function go(x: Partial<Route>) { stack.push(snap()); depth.value = stack.length; push(); return change('open', () => Object.assign(route, x)) }
+/** Changes screen without leaving a step to come back to */
+export function swap(x: Partial<Route>, drop = 0) { stack.splice(stack.length - drop, drop); depth.value = stack.length; return change('open', () => Object.assign(route, x)) }
+export function tab(t: Tab) { if (route.tab === t && !stack.length) return; stack.length = 0; depth.value = 0; void change('tab', () => Object.assign(route, HOME, { tab: t })) }
+function leave() { const to = stack.pop(); depth.value = stack.length; if (to) void change('close', () => Object.assign(route, to)); else if (route.tab !== 'library') { push(); void change('tab', () => Object.assign(route, HOME)) } }
+export function back() { if (!stack.length) return leave(); let real = false; try { real = history.state?.bt === 1 } catch { /* sandboxed page */ } if (real) history.back(); else leave() }
+export function startNav() { window.addEventListener('popstate', () => { for (const g of guards) if (g()) { push(); return } leave() }) }

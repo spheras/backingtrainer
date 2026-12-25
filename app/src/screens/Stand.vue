@@ -1,0 +1,349 @@
+<script setup lang="ts">
+import { computed, nextTick, onBeforeUnmount, onMounted, reactive, ref, shallowRef, watch } from 'vue'
+import type { Bar, PieceCard, PieceInfo, Rating, Session } from '../core/types'
+import { TimeMap, barAt, clamp, countIn } from '../core/time'
+import { pieceFiles, pieceInfo } from '../core/content'
+import { kids, offline, patchState, pieces, profile, record, saveState, settings, speaker, stateOf, toast } from '../core/state'
+import { engine, type PassPlan } from '../audio/engine'
+import { layoutScore, loadScore, type Parsed } from '../score/client'
+import { Stage } from '../fx/stage'
+import { back, guards, route } from '../core/nav'
+import Icon from '../ui/Icon.vue'
+import Sheet from '../ui/Sheet.vue'
+import Slider from '../ui/Slider.vue'
+import Toggle from '../ui/Toggle.vue'
+import SpeakerSheet from '../ui/SpeakerSheet.vue'
+import Results from './Results.vue'
+
+const props = defineProps<{ card: PieceCard }>()
+const e = engine(), listen = route.listen
+const view = ref<HTMLElement>(), paper = ref<HTMLElement>(), score = ref<HTMLElement>(), cur = ref<HTMLElement>(), cv = ref<HTMLCanvasElement>(), line = ref<HTMLElement>()
+const phase = ref<'loading' | 'ready' | 'playing' | 'failed'>('loading'), progress = ref(0), error = ref(''), count = ref(0), counting = ref(false), sheet = ref<'' | 'speed' | 'mix' | 'view' | 'speaker' | 'loop'>('')
+const info = shallowRef<PieceInfo>(), parsed = shallowRef<Parsed>(), done = shallowRef<Session | null>(null)
+const st = stateOf(props.card.id), startRate = listen ? 1 : clamp(st.rate, 0.4, 1.3)
+const rate = ref(startRate), pos = ref(0), loop = ref<[number, number] | null>(null), picking = ref<0 | 1 | 2>(0), ramp = reactive({ on: false, every: 2 }), live = ref(startRate), lap = ref(0)
+const fx = computed(() => settings.fx), night = computed(() => settings.paper === 'night')
+const rects = shallowRef<{ x: number; y: number; w: number; h: number; s: number }[]>([]), tags = shallowRef<{ x: number; y: number; t: string }[]>([])
+let map: TimeMap, stage: Stage | null = null, alive = true, raf = 0, fullBar = 4, beat = 1
+
+/* ── Loading ─────────────────────────────────────────── */
+async function open() {
+  try {
+    const i = await pieceInfo(props.card); info.value = i
+    const tr = profile.value?.transpose ?? 0, name = tr ? transposition(tr) : ''
+    const f = await pieceFiles(props.card, p => (progress.value = p * 0.8)); if (!alive) return
+    const [p] = await Promise.all([loadScore({ data: f.score, transpose: name, beat: i.beat }), e.load(f.backing, f.solo)]); if (!alive) return
+    progress.value = 0.95; parsed.value = p; map = new TimeMap(i.map.q, i.map.t); fullBar = (p.meter[0] * 4) / p.meter[1]; beat = i.beat
+    offline.value = new Set([...offline.value, props.card.id])
+    if (route.loop) loop.value = [clamp(route.loop[0], 0, p.bars.length - 1), clamp(route.loop[1], 0, p.bars.length - 1)]
+    pos.value = loop.value ? p.bars[loop.value[0]].q : 0
+    volumes(); await layout(); if (!alive) return
+    phase.value = 'ready'; draw()
+    if (e.canStretch) void e.prepare().catch(() => {})
+    else if (rate.value !== 1) { rate.value = live.value = 1; toast('En esta página no se puede cambiar la velocidad: hace falta una dirección https') }
+    if (listen) void play()
+  } catch (x) { if (alive) { phase.value = 'failed'; error.value = navigator.onLine === false ? 'No hay conexión y esta pieza aún no está descargada.' : x instanceof Error ? x.message : String(x) } }
+}
+/** Written pitch for transposing instruments, as an interval Verovio understands */
+function transposition(semis: number) { const N: Record<number, string> = { 2: 'M2', 9: 'M6', '-3': '-m3', 12: 'P8', 7: 'P5', 14: 'M9', 21: 'M13', '-12': '-P8' }; return N[semis] ?? '' }
+
+/* ── The page: one SVG per line of music, measured once ── */
+interface Point { q: number; end: number; rest: boolean; x: number; s: number; els: SVGElement[]; beams: SVGElement[]; box: [number, number, number, number]; hue: number }
+interface Sys { t: number; b: number; r: number; l: number }
+let pts: Point[] = [], sys: Sys[] = [], W = 0, H = 0, scroll = 0, lay = 0, ox = 0
+async function layout() {
+  const n = ++lay, w = score.value!.clientWidth; if (!w || !parsed.value) return
+  const small = Math.min(w, view.value!.clientHeight) < 480, zoom = settings.zoom * (small ? 1.05 : w > 1000 ? 1.5 : 1.3) * (kids.value ? 1.15 : 1)
+  const r = await layoutScore({ width: w, zoom }); if (n !== lay || !alive) return
+  score.value!.innerHTML = r.systems.map(s => `<div class="sys">${s}</div>`).join('')
+  await nextTick(); measure()
+}
+function measure() {
+  const P = paper.value!.getBoundingClientRect(), V = view.value!.getBoundingClientRect(), box = new Map<Element, DOMRect>()
+  const R = (el: Element) => { let r = box.get(el); if (!r) box.set(el, (r = el.getBoundingClientRect())); return r }
+  W = V.width; H = V.height; ox = P.left - V.left
+  const divs = [...score.value!.querySelectorAll<HTMLElement>('.sys')], byId = new Map<string, SVGElement>()
+  sys = divs.map(d => {
+    d.querySelectorAll<SVGElement>('g[id]').forEach(g => byId.set(g.id, g))
+    const l = [...d.querySelectorAll('g.staff>path')].map(R), t = Math.min(...l.map(r => r.top)) - P.top, b = Math.max(...l.map(r => r.bottom)) - P.top
+    return { t, b, l: Math.min(...l.map(r => r.left)) - P.left, r: Math.max(...l.map(r => r.right)) - P.left }
+  })
+  const where = (g: Element) => divs.indexOf(g.closest('.sys') as HTMLElement)
+  const p = parsed.value!, names: typeof tags.value = []
+  pts = []
+  for (const ev of p.events) {
+    const els = ev.ids.map(i => byId.get(i)).filter(Boolean) as SVGElement[]; if (!els.length) continue
+    const heads = els.map(g => g.querySelector('.notehead') ?? g), r = R(heads[0]), s = where(els[0]), top = Math.min(...heads.map(h => R(h).top)), bot = Math.max(...heads.map(h => R(h).bottom))
+    const beams = els.map(g => g.closest('g.beam')).filter((b, i) => b && [...b.querySelectorAll('g.note')].pop() === els[i]) as SVGElement[]
+    pts.push({ q: ev.q, end: ev.end, rest: ev.rest, x: r.left + r.width / 2 - P.left, s, els, beams, box: [r.left - P.left, r.right - P.left, top - P.top, bot - P.top], hue: (ev.q / 12) % 1 })
+  }
+  const seen = new Set<string>(), under = sys.map(s => s.b + 12)
+  for (const [, g] of byId) if (g.classList.contains('note')) { const s = where(g); if (s >= 0) under[s] = Math.max(under[s], R(g).bottom - P.top + 7) }
+  for (const ev of p.events) if (!ev.rest) for (const id of ev.ids) { const g = byId.get(id); if (!g || seen.has(id) || !p.names[id]) continue; seen.add(id); const r = R(g.querySelector('.notehead') ?? g); names.push({ x: r.left + r.width / 2 - P.left, y: under[where(g)], t: p.names[id] }) }
+  tags.value = names
+  rects.value = p.bars.map(b => { const g = byId.get(b.id); if (!g) return { x: 0, y: 0, w: 0, h: 0, s: 0 }; const l = [...g.querySelectorAll('g.staff>path')].map(R), s = where(g), x = Math.min(...l.map(r => r.left)) - P.left; return { x, y: sys[s].t, w: Math.max(...l.map(r => r.right)) - P.left - x, h: sys[s].b - sys[s].t, s } })
+  cursorH = -1; lastSys = -1; stage?.size(W, H); draw(true)
+}
+let rt = 0
+const relayout = () => { clearTimeout(rt); rt = window.setTimeout(() => { if (phase.value !== 'loading') void layout() }, 140) }
+const ro = new ResizeObserver(relayout)
+watch(() => settings.zoom, relayout)
+
+/* ── Drawing ─────────────────────────────────────────── */
+let lit: Point | null = null, lastSys = -1, cursorH = -1, manual = 0, anim = 0, idx = 0
+function draw(jump = false) {
+  if (!pts.length || !cur.value || !map) return
+  const w = phase.value === 'playing' ? e.where() : null, q = w ? map.pos(w.media) : pos.value
+  if (idx >= pts.length || pts[idx].q > q) idx = 0
+  while (idx + 1 < pts.length && pts[idx + 1].q <= q + 1e-6) idx++
+  const a = pts[idx], b = pts[idx + 1], S = sys[a.s], x1 = b && b.s === a.s ? b.x : S.r, f = clamp((q - a.q) / Math.max(1e-6, (b ? b.q : parsed.value!.end) - a.q), 0, 1), h = S.b - S.t
+  if (cursorH !== h) { cursorH = h; cur.value.style.height = h * 1.9 + 'px' }
+  cur.value.style.transform = `translate(${(a.x + (x1 - a.x) * f).toFixed(1)}px,${(S.t - h * 0.45).toFixed(1)}px)`
+  const on = w?.state === 'play' && !a.rest ? a : null
+  if (on !== lit) { lit?.els.forEach(g => g.classList.remove('on')); on?.els.forEach(g => g.classList.add('on')); if (on) sound(on); lit = on }
+  if (line.value) line.value.style.transform = `scaleX(${clamp(q / parsed.value!.end, 0, 1)})`
+  const c = pts[Math.min(idx + 2, pts.length - 1)]
+  const next = loop.value && w && c.q >= parsed.value!.bars[loop.value[1]].end ? a : c
+  if ((jump || next.s !== lastSys) && performance.now() > manual) { lastSys = next.s; glide(paper.value!.offsetTop + sys[next.s].t - H * (H < 420 ? 0.26 : 0.3), jump && !w) }
+}
+const hands = () => { manual = performance.now() + 4000; anim++ }
+function glide(to: number, now = false) {
+  const v = view.value!, from = v.scrollTop, t = performance.now(), id = ++anim; to = clamp(to, 0, v.scrollHeight - v.clientHeight)
+  if (now || Math.abs(to - from) < 2 || matchMedia('(prefers-reduced-motion:reduce)').matches) { v.scrollTop = to; return }
+  const f = () => { if (id !== anim) return; const k = Math.min(1, (performance.now() - t) / 700), x = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; v.scrollTop = from + (to - from) * x; if (k < 1) requestAnimationFrame(f) }
+  requestAnimationFrame(f)
+}
+
+/* ── Effects: what is about to sound is known, so it is lit a moment early and lands on the beat ── */
+let bi = 0, fi = 0
+function sound(a: Point) {
+  if (!stage || !settings.fx) return
+  const y = paper.value!.offsetTop - scroll; stage.ripple(ox + a.x, y + (sys[a.s].t + sys[a.s].b) / 2, a.hue)
+  if (settings.fx === 2) { stage.burst(ox + a.box[0], ox + a.box[1], y + a.box[2], y + a.box[3], a.hue); if (!loop.value && !kids.value) for (const g of [...a.els, ...a.beams]) g.classList.add('gone') }
+}
+function ahead(w: ReturnType<typeof e.where>) {
+  const i = info.value; if (!stage || settings.fx !== 2 || !i || w.state !== 'play') return
+  const to = (q: number) => (map.sec(q) - w.media) / w.rate, B = i.band, end = plan(w.pass)?.to ?? Infinity
+  while (bi < B.length && to(B[bi][1]) < -0.1) bi++
+  while (fi < i.fire.length && to(i.fire[fi]) < 0.2) fi++
+  for (; bi < B.length; bi++) { const t = to(B[bi][1]); if (t > 0.1 || map.sec(B[bi][1]) > end) break; stage.rise(Math.max(0, t), B[bi][3], B[bi][2] >= 1.5) }
+  for (; fi < i.fire.length; fi++) { const t = to(i.fire[fi]); if (t > 1.1 || map.sec(i.fire[fi]) > end) break; stage.firework(t, fi === i.fire.length - 1 ? 6 : 3) }
+}
+const ungone = () => score.value?.querySelectorAll('.gone').forEach(g => g.classList.remove('gone'))
+function effects() {
+  if (!settings.fx) { stage?.stop(); ungone(); return }
+  if (!stage && cv.value) { stage = Stage.make(cv.value); if (!stage) { settings.fx = 0; toast('Este dispositivo no puede mostrar los efectos'); return } stage.palette(props.card.palette, props.card.ambience) }
+  if (settings.fx < 2) ungone()
+  stage!.paper = !night.value
+  stage!.size(W || view.value!.clientWidth, H || view.value!.clientHeight); stage!.setLevel(settings.fx as 1 | 2); stage!.start()
+}
+watch([fx, night], effects)
+
+/* ── Playing ─────────────────────────────────────────── */
+let from: Bar, sess = fresh(), prev = 0, lastPass = 0, lock: WakeLockSentinel | null = null, plans: (PassPlan | null)[] = []
+function fresh() { return { seconds: 0, min: Infinity, max: 0, start: Infinity, loops: 0, rate: 1 } }
+const TARGET = 1
+function rateOf(n: number) { return ramp.on && loop.value ? Math.max(rate.value, Math.min(TARGET, Math.round((rate.value + Math.floor(n / ramp.every) * 0.05) * 100) / 100)) : rate.value }
+function plan(n: number): PassPlan | null {
+  if (plans[n] !== undefined) return plans[n]
+  const p = parsed.value!, L = loop.value, a = L ? p.bars[L[0]] : from, z = L ? p.bars[L[1]].end : p.end
+  if (!L && n > 0) return (plans[n] = null)
+  const r = rateOf(n), first = p.events.find(x => !x.rest)?.q ?? 0, intro = a.i === 0 && first >= fullBar - 1e-6
+  const c = countIn(map, p.bars, a, n === 0 ? (listen || intro ? 0 : settings.countIn) : settings.loopBreath ? 1 : 0, r, fullBar, beat)
+  const A = map.sec(a.q), Z = map.sec(z), clicks = p.bars.filter(b => b.q >= a.q - 1e-6 && b.q < z - 1e-6).flatMap(b => b.beats.map((q, k) => ({ at: map.sec(q), strong: k === 0 && (b.i > 0 || b.end - b.q >= fullBar - 1e-6) })))
+  return (plans[n] = { from: Math.max(0, A), to: Z, rate: r, count: c.beats.map(b => b.at), accents: Math.max(1, Math.round(fullBar / beat)), countLength: c.length, tail: L ? 0.3 : Math.max(0.3, (e.duration - Z) / r - 0.05), clicks })
+}
+async function play(at?: number) {
+  if (phase.value !== 'ready' || picking.value) return
+  const p = parsed.value!; sheet.value = ''; done.value = null
+  from = barAt(p.bars, at ?? pos.value); if (!loop.value && from.i === p.bars.length - 1) from = p.bars[0]
+  plans = []; const slow = rate.value !== 1 || (ramp.on && !!loop.value && rate.value < TARGET)
+  try {
+    phase.value = 'playing'; e.delay = speaker.value.delay; volumes()
+    await e.start(plan, slow, listen ? 0.3 : settings.wait)
+  } catch (x) { phase.value = 'ready'; toast('No se ha podido arrancar el audio: ' + (x instanceof Error ? x.message : x)); return }
+  if (!alive || phase.value !== 'playing') { e.stop(); return }
+  prev = 0; lastPass = 0; lap.value = 0; live.value = rateOf(0); idx = 0; lastSys = -1; manual = 0; seek(); stage?.clear(); ungone(); sess.rate = live.value
+  cancelAnimationFrame(raf); raf = requestAnimationFrame(tick)
+  if (settings.keepAwake) navigator.wakeLock?.request('screen').then(l => { if (phase.value === 'playing') lock = l; else void l.release() }, () => {})
+}
+function seek() { bi = 0; fi = 0 }
+function tick(t: number) {
+  if (phase.value !== 'playing') return
+  raf = requestAnimationFrame(tick)
+  const w = e.where(), q = map.pos(w.media), dt = prev ? Math.min(0.1, (t - prev) / 1000) : 0; prev = t
+  if (w.state === 'count') { counting.value = true; count.value = w.beat < 0 ? 0 : (w.beat % Math.max(1, Math.round(fullBar / beat))) + 1 } else counting.value = false
+  if (w.pass !== lastPass) { lastPass = w.pass; lap.value = w.pass; live.value = w.rate; sess.rate = w.rate; sess.loops++; heat(...loop.value!); idx = 0; lastSys = -1; seek(); ungone() }
+  if (w.state === 'play') { sess.seconds += dt; sess.start = Math.min(sess.start, q); sess.min = Math.min(sess.min, q); sess.max = Math.max(sess.max, q) }
+  draw(); ahead(w); if (stage) stage.energy = lit ? 0.7 : 0.25
+  if (w.state === 'done') finish()
+}
+function halt() {
+  if (phase.value !== 'playing') return
+  const w = e.where(), q = map.pos(w.media); e.stop(); cancelAnimationFrame(raf); phase.value = 'ready'; counting.value = false; void lock?.release(); lock = null
+  lit?.els.forEach(g => g.classList.remove('on')); lit = null; ungone()
+  pos.value = loop.value ? parsed.value!.bars[loop.value[0]].q : w.state === 'count' ? from.q : barAt(parsed.value!.bars, q).q
+  draw()
+}
+function pause() {
+  if (phase.value !== 'playing') return
+  const q = map.pos(e.where().media), b = barAt(parsed.value!.bars, q)
+  halt(); if (sess.seconds > 3 && !listen && !loop.value) heat(b.i, b.i)
+}
+const toggle = () => (phase.value === 'playing' ? pause() : void play())
+function heat(a: number, b: number) { if (listen) return; const s = stateOf(props.card.id), h = { ...s.heat }; for (let i = a; i <= b; i++) h[i] = (h[i] ?? 0) + 1; void saveState({ ...s, heat: h }) }
+
+/** One session is one visit to the stand, or one time through the piece */
+async function closeSession(completed: boolean): Promise<Session | null> {
+  const s = sess, p = parsed.value; sess = fresh()
+  if (listen || !p || !profile.value || (s.seconds < 8 && !completed)) return null
+  return record({ profile: profile.value.id, piece: props.card.id, title: props.card.title, at: Date.now(), seconds: Math.round(s.seconds), rate: s.rate, from: barAt(p.bars, Math.min(s.min, p.end)).i, to: barAt(p.bars, s.max).i, completed, solo: settings.volSolo > 0.02 && e.hasSolo, loops: s.loops })
+}
+async function finish() {
+  const p = parsed.value!, first = p.events.find(x => !x.rest)?.q ?? 0, whole = !loop.value && sess.start <= barAt(p.bars, first).q + 1e-6
+  halt(); pos.value = 0; lastSys = -1; manual = 0; draw()
+  if (listen) { back(); return }
+  const s = await closeSession(whole); if (whole && s) { if (settings.fx === 2) stage?.firework(0.1, 5); done.value = s }
+}
+function again(r?: number, passage?: [number, number]) { done.value = null; if (r) setRate(r); if (passage) setLoop(passage); else { loop.value = null; pos.value = 0 } void play() }
+
+/* ── Controls ────────────────────────────────────────── */
+function volumes() { e.volume('band', settings.volBand); e.volume('solo', listen ? 0.8 : settings.volSolo); e.volume('click', settings.click ? settings.volClick : 0) }
+watch(() => [settings.volBand, settings.volSolo, settings.volClick, settings.click], volumes)
+function setRate(r: number) { rate.value = live.value = Math.round(clamp(r, 0.4, 1.3) * 100) / 100; void patchState(props.card.id, { rate: rate.value }) }
+function setLoop(l: [number, number] | null) { loop.value = l ? [Math.min(...l), Math.max(...l)] : null; if (loop.value) pos.value = parsed.value!.bars[loop.value[0]].q; void patchState(props.card.id, { loop: loop.value ?? undefined }); lastSys = -1; draw() }
+function pick() { sheet.value = ''; picking.value = 1; loop.value = null }
+let first = 0
+function tap(ev: MouseEvent) {
+  if (phase.value === 'playing') { pause(); return }
+  if (phase.value !== 'ready') return
+  const P = paper.value!.getBoundingClientRect(), x = ev.clientX - P.left, y = ev.clientY - P.top, p = parsed.value!
+  let s = 0; sys.forEach((k, i) => { if (Math.abs(y - (k.t + k.b) / 2) < Math.abs(y - (sys[s].t + sys[s].b) / 2)) s = i })
+  const hit = rects.value.map((r, i) => ({ r, i })).filter(({ r }) => r.w && r.s === s && x >= r.x - 14 && x <= r.x + r.w + 4).map(z => z.i); if (!hit.length) return
+  const b = hit.find(i => i >= (picking.value === 2 ? first : barAt(p.bars, pos.value).i)) ?? hit[0]
+  if (picking.value === 1) { first = b; loop.value = [b, b]; picking.value = 2 } else if (picking.value === 2) { picking.value = 0; setLoop([first, b]) } else { if (loop.value && (b < loop.value[0] || b > loop.value[1])) loop.value = null; pos.value = p.bars[b].q; draw() }
+}
+function step(d: number) { const p = parsed.value; if (!p) return; const was = phase.value === 'playing'; if (was) pause(); const b = barAt(p.bars, pos.value).i; pos.value = p.bars[clamp(b + d, 0, p.bars.length - 1)].q; loop.value = null; draw() }
+function key(ev: KeyboardEvent) {
+  if (sheet.value || done.value || (ev.target as HTMLElement).closest('input,select') || ev.ctrlKey || ev.metaKey || ev.altKey) return
+  const k = ev.key, on: Record<string, () => void> = {
+    ' ': toggle, Enter: toggle, PageDown: toggle, ArrowDown: toggle, MediaPlayPause: toggle,
+    PageUp: () => { if (phase.value === 'playing') { const q = from.q; halt(); pos.value = loop.value ? pos.value : q } void play() }, ArrowUp: () => on.PageUp(),
+    ArrowLeft: () => step(-1), ArrowRight: () => step(1), Home: () => step(-9999), '+': () => phase.value === 'ready' && setRate(rate.value + 0.05), '-': () => phase.value === 'ready' && setRate(rate.value - 0.05),
+    m: () => (settings.click = !settings.click), l: () => phase.value === 'ready' && (loop.value ? setLoop(null) : pick()), Escape: () => back(),
+  }
+  const f = on[k] ?? on[k.toLowerCase()]; if (f && !ev.repeat) { ev.preventDefault(); f() }
+}
+const guard = () => { if (phase.value === 'playing') { pause(); if (!listen) return true } if (picking.value) { picking.value = 0; loop.value = null; return true } return false }
+const hidden = () => { if (document.hidden) { pause(); void closeSession(false) } }
+const devices = () => { if (phase.value === 'playing') pause(); toast('Ha cambiado la salida de sonido', 'Ajustar', () => (sheet.value = 'speaker')) }
+e.onInterrupt = () => { if (phase.value === 'playing') { pause(); toast('El sonido se ha interrumpido') } }
+
+onMounted(() => { guards.add(guard); addEventListener('keydown', key); document.addEventListener('visibilitychange', hidden); navigator.mediaDevices?.addEventListener?.('devicechange', devices); ro.observe(view.value!); view.value!.addEventListener('scroll', () => { scroll = view.value?.scrollTop ?? 0 }, { passive: true }); effects(); void open() })
+onBeforeUnmount(() => { alive = false; halt(); e.stop(); void closeSession(false); guards.delete(guard); removeEventListener('keydown', key); document.removeEventListener('visibilitychange', hidden); navigator.mediaDevices?.removeEventListener?.('devicechange', devices); ro.disconnect(); cancelAnimationFrame(raf); stage?.dispose(); stage = null; e.onInterrupt = () => {}; delete (window as any).__stand })
+
+const bpm = computed(() => Math.round(((info.value?.bpm ?? 0) * live.value) / (info.value?.beat ?? 1))), figure = computed(() => ({ 1.5: '♩.', 1: '♩', 0.5: '♪', 2: '𝅗𝅥' })[info.value?.beat ?? 1] ?? '♩')
+const next = computed(() => { const l = pieces.value.filter(p => p.id !== props.card.id && (!kids.value || p.kids)); return l.filter(p => p.collection === props.card.collection && !stateOf(p.id).completed)[0] ?? l.find(p => p.level === props.card.level && !stateOf(p.id).completed) ?? null })
+const looped = computed(() => (loop.value ? rects.value.slice(loop.value[0], loop.value[1] + 1) : []))
+const label = computed(() => (loop.value ? (loop.value[0] === loop.value[1] ? `Compás ${loop.value[0] + 1}` : `Compases ${loop.value[0] + 1}–${loop.value[1] + 1}`) : 'Repetir'))
+const rated = (r: Rating) => { if (done.value) done.value = { ...done.value, rating: r } }
+/* for the automatic checks */
+;(window as any).__stand = { get s() { return { phase: phase.value, q: phase.value === 'playing' ? map.pos(e.where().media) : pos.value, where: phase.value === 'playing' ? e.where() : null, rate: live.value, loop: loop.value, systems: sys.length, points: pts.length, bars: parsed.value?.bars.length } }, play, pause, setLoop, setRate, ramp, e, sec: (q: number) => map.sec(q), quality: () => stage?.quality, parsed: () => parsed.value, info: () => info.value }
+</script>
+
+<template>
+  <div class="stand" :class="{ night, playing: phase === 'playing', show: fx === 2, kids }">
+    <div ref="view" class="view" @click="tap" @wheel.passive="hands" @touchmove.passive="hands">
+      <div class="roll"><div class="glass"><canvas v-show="fx > 0" ref="cv" /></div>
+      <div ref="paper" class="paper" :class="{ named: settings.names || kids }">
+        <i v-for="(r, i) in looped" :key="i" class="lp" :class="{ a: i === 0, z: i === looped.length - 1 }" :style="{ transform: `translate(${r.x}px,${r.y - r.h * 0.5}px)`, width: r.w + 'px', height: r.h * 2 + 'px' }" />
+        <div ref="score" class="score" />
+        <template v-if="settings.names || kids"><span v-for="(t, i) in tags" :key="i" class="tag" :style="{ transform: `translate(${t.x}px,${t.y}px)` }"><b>{{ t.t }}</b></span></template>
+        <div v-show="phase === 'ready' || phase === 'playing'" ref="cur" class="cur" />
+      </div></div>
+    </div>
+    <div class="line"><i ref="line" /></div>
+
+    <div v-if="phase === 'loading' || phase === 'failed'" class="wait"><template v-if="phase === 'loading'"><h2>{{ card.title }}</h2><div class="bar"><i :style="{ transform: `scaleX(${Math.max(0.03, progress)})` }" /></div><p class="dim">Preparando la banda…</p></template><template v-else><h2>No se ha podido abrir</h2><p>{{ error }}</p><button class="btn main" @click="back()">Volver</button></template></div>
+    <Transition name="pop"><div v-if="counting && count" :key="count" class="count" aria-hidden="true">{{ count }}</div></Transition>
+
+    <header class="top" :inert="phase === 'playing'">
+      <button class="btn round soft" aria-label="Volver" @click="back()"><Icon name="back" /></button>
+      <div class="grow ttl"><h1>{{ card.title }}</h1><p>{{ card.composer }}</p></div>
+      <template v-if="!kids && !listen"><button class="btn round soft" aria-label="Altavoz" @click="sheet = 'speaker'"><Icon name="speaker" /></button><button class="btn round soft" aria-label="Partitura y efectos" @click="sheet = 'view'"><Icon name="text" /></button></template>
+    </header>
+
+    <div v-if="phase === 'playing'" class="live"><span class="num">{{ Math.round(live * 100) }} %</span><span v-if="loop">Vuelta {{ lap + 1 }}</span><button aria-label="Pausa" @click.stop="pause"><Icon name="pause" :size="26" /></button></div>
+    <footer v-if="phase === 'ready' && !picking && !done" class="ctl">
+      <template v-if="kids"><button class="btn soft" :aria-pressed="rate < 1" :class="{ sel: rate < 1 }" @click="setRate(0.7)">Despacio</button><button class="btn main big" @click="play()"><Icon name="play" :size="30" />Tocar</button><button class="btn soft" :class="{ sel: rate >= 1 }" @click="setRate(1)">Normal</button><button class="btn round soft" aria-label="Volumen" @click="sheet = 'mix'"><Icon name="volume" /></button></template>
+      <template v-else>
+        <button class="btn round soft opt" aria-label="Ir al principio" :disabled="!pos" @click="step(-9999)"><Icon name="start" /></button>
+        <button class="btn soft" :disabled="!e.canStretch" @click="sheet = 'speed'"><Icon name="speed" /><span class="num">{{ Math.round(rate * 100) }} %</span></button>
+        <button class="btn main go" aria-label="Tocar" @click="play()"><Icon name="play" :size="30" /></button>
+        <button class="btn soft" :class="{ sel: loop }" @click="loop ? (sheet = 'loop') : pick()"><Icon name="loop" /><span class="lbl">{{ label }}</span></button>
+        <button class="btn round soft" aria-label="Volúmenes y metrónomo" @click="sheet = 'mix'"><Icon name="volume" /></button>
+      </template>
+    </footer>
+    <footer v-if="picking" class="ctl pick"><span>{{ picking === 1 ? 'Toca el primer compás del trozo' : 'Ahora toca el último' }}</span><button class="btn soft" @click="picking = 0; loop = null">Cancelar</button></footer>
+
+    <Sheet v-if="sheet === 'speed'" title="Velocidad" @close="sheet = ''">
+      <div class="spd"><button class="btn round soft" aria-label="Más lento" @click="setRate(rate - 0.05)"><Icon name="minus" /></button><div><b class="num">{{ Math.round(rate * 100) }} %</b><span class="dim num">{{ figure }} = {{ bpm }}</span></div><button class="btn round soft" aria-label="Más rápido" @click="setRate(rate + 0.05)"><Icon name="plus" /></button></div>
+      <Slider label="Velocidad" :min="40" :max="130" :step="5" :model-value="Math.round(rate * 100)" @update:model-value="setRate($event / 100)" />
+      <div class="row wrap"><button v-for="r in [60, 70, 80, 90, 100]" :key="r" class="chip" :aria-pressed="Math.round(rate * 100) === r" @click="setRate(r / 100)">{{ r }} %</button></div>
+      <p class="dim small">La banda va más despacio pero no desafina.</p>
+    </Sheet>
+    <Sheet v-if="sheet === 'mix'" title="Volúmenes" @close="sheet = ''">
+      <label class="vol">Banda<Slider label="Banda" :min="0" :max="100" :model-value="Math.round(settings.volBand * 100)" @update:model-value="settings.volBand = $event / 100" /></label>
+      <label v-if="e.hasSolo" class="vol">{{ card.instrument }} guía<Slider label="Flauta guía" :min="0" :max="100" :model-value="Math.round(settings.volSolo * 100)" @update:model-value="settings.volSolo = $event / 100" /></label>
+      <Toggle v-model="settings.click" label="Metrónomo" /><label v-if="settings.click" class="vol">Metrónomo<Slider label="Volumen del metrónomo" :min="0" :max="100" :model-value="Math.round(settings.volClick * 100)" @update:model-value="settings.volClick = $event / 100" /></label>
+      <template v-if="!kids"><h3>Antes de empezar</h3><div class="row wrap"><button v-for="n in ([0, 1, 2] as const)" :key="n" class="chip" :aria-pressed="settings.countIn === n" @click="settings.countIn = n">{{ ['Sin claqueta', 'Un compás', 'Dos compases'][n] }}</button></div>
+        <h3>Tiempo para coger el instrumento</h3><div class="row wrap"><button v-for="n in ([0, 3, 6] as const)" :key="n" class="chip" :aria-pressed="settings.wait === n" @click="settings.wait = n">{{ n ? n + ' segundos' : 'Ninguno' }}</button></div></template>
+    </Sheet>
+    <Sheet v-if="sheet === 'loop'" :title="label" @close="sheet = ''">
+      <Toggle v-model="ramp.on" label="Subir la velocidad sola" :note="`Un 5 % más cada ${ramp.every === 1 ? 'vuelta' : ramp.every + ' vueltas'}, hasta el 100 %`" />
+      <div v-if="ramp.on" class="row wrap"><button v-for="n in [1, 2, 4]" :key="n" class="chip" :aria-pressed="ramp.every === n" @click="ramp.every = n">Cada {{ n === 1 ? 'vuelta' : n + ' vueltas' }}</button></div>
+      <Toggle v-model="settings.loopBreath" label="Un compás de claqueta entre vueltas" note="Para respirar y colocarte" />
+      <div class="row acts"><button class="btn soft grow" @click="setLoop(null); pick()">Elegir otro trozo</button><button class="btn soft grow" @click="setLoop(null); sheet = ''">Tocar entera</button></div>
+    </Sheet>
+    <Sheet v-if="sheet === 'view'" title="Partitura" @close="sheet = ''">
+      <label class="vol">Tamaño de las notas<Slider label="Tamaño" :min="70" :max="170" :step="10" :model-value="Math.round(settings.zoom * 100)" @update:model-value="settings.zoom = $event / 100" /></label>
+      <Toggle v-model="settings.names" label="Nombres de las notas" />
+      <h3>Efectos</h3><div class="row wrap"><button v-for="(n, i) in ['Ninguno', 'Suaves', 'Espectaculares']" :key="n" class="chip" :aria-pressed="settings.fx === i" @click="settings.fx = i as 0 | 1 | 2">{{ n }}</button></div>
+      <h3>Fondo</h3><div class="row wrap"><button class="chip" :aria-pressed="settings.paper === 'paper'" @click="settings.paper = 'paper'">Papel</button><button class="chip" :aria-pressed="settings.paper === 'night'" @click="settings.paper = 'night'">Noche</button></div>
+    </Sheet>
+    <SpeakerSheet v-if="sheet === 'speaker'" @close="sheet = ''" />
+    <Results v-if="done && info" :session="done" :info="info" :next="next" @rated="rated" @again="again" @leave="back()" />
+  </div>
+</template>
+
+<style scoped>
+.stand{position:absolute;inset:0;overflow:hidden;background:#f2e9d5;color:#1d1815;--mk:#cf3d17}
+.stand.night{background:#0a1a21;color:#f7f0e1;--mk:#ffc46b}
+/* The paper scrolls with the notes; the light and the ink stay on the glass, between the two */
+.roll{position:relative;min-height:100%;background:url(../assets/paper.webp) 0 0/768px}.night .roll{background:none}
+.glass{position:absolute;inset:0;pointer-events:none}canvas{position:sticky;top:0;display:block;width:100%;height:100vh;height:100dvh}
+.view{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;cursor:pointer}.view::-webkit-scrollbar{display:none}
+.paper{position:relative;max-width:1320px;margin:0 auto;padding:calc(92px + var(--st)) calc(10px + var(--sr)) 60vh calc(10px + var(--sl))}
+.score{color:inherit}.score :deep(svg){display:block;width:100%;height:auto;color:inherit;fill:currentColor}.score :deep(.sys){contain:layout style;will-change:transform}.score :deep(.sys+.sys){margin-top:6px}.named .score :deep(.sys+.sys){margin-top:26px}
+.score :deep(g.on){color:var(--mk);fill:var(--mk);stroke:var(--mk)}.score :deep(.gone:not(.on)),.score :deep(g.beam.gone>polygon){opacity:.22}
+.cur{position:absolute;left:0;top:0;width:3px;margin-left:-1.5px;border-radius:2px;background:var(--mk);opacity:.85;pointer-events:none;will-change:transform}.cur::before{content:"";position:absolute;inset:0 -9px;background:var(--mk);opacity:.16;border-radius:8px}
+.lp{position:absolute;left:0;top:0;background:var(--mk);opacity:.15}.lp.a{border-radius:14px 0 0 14px}.lp.z{border-radius:0 14px 14px 0}.lp.a.z{border-radius:14px}
+.tag{position:absolute;left:0;top:0;width:0;pointer-events:none}.tag b{position:absolute;transform:translateX(-50%);font:600 14px/1 var(--display);opacity:.85}.kids .tag b{font-size:17px}
+.line{position:absolute;inset:auto 0 0;height:4px}.line i{display:block;height:100%;background:var(--mk);transform-origin:0 0;transform:scaleX(0)}
+.top{position:absolute;inset:0 0 auto;display:flex;align-items:center;gap:10px;padding:calc(12px + var(--st)) calc(14px + var(--sr)) 26px calc(14px + var(--sl));transition:transform .45s var(--ease),opacity .3s}
+.top::before{content:"";position:absolute;inset:0;z-index:-1;background:url(../assets/paper.webp) 0 0/768px;-webkit-mask:linear-gradient(#000 55%,#0000);mask:linear-gradient(#000 55%,#0000)}
+.night .top::before{background:#0a1a21e6}.playing .top{transform:translateY(-100%);opacity:0;pointer-events:none}
+.ttl{min-width:0}.ttl h1{font-size:21px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ttl p{font-size:15px;opacity:.72;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stand .btn.soft{background:#17212b;color:#f7f0e1}.night .btn.soft{background:#1f4550}.stand .top .btn.soft{background:#17212b18;color:inherit}.night .top .btn.soft{background:#ffffff1a}
+.stand .btn.sel{background:var(--amber);color:#2a1c04}
+.ctl{position:absolute;left:50%;bottom:calc(18px + var(--sb));transform:translateX(-50%);display:flex;align-items:center;justify-content:center;gap:10px;animation:rise .4s var(--ease);max-width:calc(100% - 20px)}.go{width:84px;height:84px;border-radius:42px;padding:0;flex:none;box-shadow:0 8px 26px #0005}.go svg{margin-left:3px}
+.pick{background:#17212b;color:#f7f0e1;border-radius:34px;padding:9px 9px 9px 24px;font-weight:600}.night .pick{background:#1f4550}.pick .btn.soft{background:#ffffff22}
+.live{position:absolute;right:calc(14px + var(--sr));top:calc(12px + var(--st));display:flex;align-items:center;gap:14px;font-weight:600;font-size:16px;padding-left:18px;border-radius:26px;background:#17212b26}.night .live{background:#0a1a21a6}.live button{width:50px;height:50px;display:grid;place-items:center}
+.wait{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:16px;text-align:center;padding:24px;background:inherit}.wait h2{font-size:32px}.wait .dim{color:inherit;opacity:.75}.bar{width:min(300px,70vw);height:8px;border-radius:4px;background:#7777;overflow:hidden}.bar i{display:block;height:100%;background:var(--coral);transform-origin:0 0;transition:transform .3s}
+.night .wait{background:#0a1a21}.count{position:absolute;inset:0;display:grid;place-items:center;font:800 min(46vh,46vw)/1 var(--display);color:var(--mk);pointer-events:none;opacity:.5}
+.pop-enter-active{transition:transform .28s var(--ease),opacity .12s}.pop-leave-active{transition:opacity .16s}.pop-enter-from{transform:scale(1.35);opacity:0}.pop-leave-to{opacity:0}
+.spd{display:flex;align-items:center;justify-content:center;gap:26px;margin-bottom:6px}.spd div{text-align:center;min-width:130px}.spd b{display:block;font:800 48px/1 var(--display)}.wrap{flex-wrap:wrap;gap:8px;margin:6px 0 14px}.vol{display:block;font-weight:600;margin-bottom:4px}h3{font-size:19px;margin:16px 0 4px}.acts{margin-top:18px;flex-wrap:wrap}
+@keyframes rise{from{transform:translate(-50%,40px);opacity:0}}
+@media (max-width:560px){.ctl{gap:7px}.ctl .btn:not(.go,.big,.round){padding:0 15px}.lbl{max-width:92px;overflow:hidden;text-overflow:ellipsis}.opt{display:none}.go{width:76px;height:76px}.kids .ctl .btn{padding:0 14px}.kids .ctl .btn.round{padding:0}}
+@media (max-height:480px){.paper{padding-top:calc(64px + var(--st))}.go{width:64px;height:64px}.ctl{bottom:calc(10px + var(--sb))}.top{padding-top:8px}}
+</style>

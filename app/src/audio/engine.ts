@@ -1,0 +1,162 @@
+import createStretch, { type StretchNode } from 'signalsmith-stretch'
+import stretchUrl from '../../node_modules/signalsmith-stretch/SignalsmithStretch.mjs?url'
+import { SmoothClock } from '../core/time'
+
+createStretch.moduleUrl = new URL(stretchUrl, document.baseURI).href
+
+/** One run over a stretch of the recording: a count-in and then music from `from` to `to` (seconds of the recording) */
+export interface PassPlan { from: number; to: number; rate: number; count: number[]; accents: number; countLength: number; tail: number; clicks: { at: number; strong: boolean }[] }
+interface Pass extends PassPlan { n: number; start: number; play: number; end: number; nodes: AudioScheduledSourceNode[]; next: number }
+interface Order { output: number; active: boolean; input?: number; rate?: number }
+export interface Where { state: 'count' | 'play' | 'done'; media: number; pass: number; rate: number; beat: number }
+
+const EDGE = 0.07                                  // sampled notes start sounding a little before their beat
+
+/**
+ * Plays backing and solo from a single clock. At normal speed the recording is played untouched;
+ * at any other speed both go through one time-stretcher, so they can never drift apart.
+ */
+export class Engine {
+  ctx: AudioContext
+  private bandGain: GainNode; private soloGain: GainNode; private clickGain: GainNode; private out: GainNode
+  private backing: AudioBuffer | null = null; private solo: AudioBuffer | null = null
+  private stretch: StretchNode | null = null; private stretching: Promise<StretchNode> | null = null
+  private passes: Pass[] = []; private plan: ((n: number) => PassPlan | null) | null = null; private timer = 0; private n = 0
+  private clock = new SmoothClock(); private exhausted = false; private gen = 0
+  private orders: Order[] = []; private pending: Order | null = null
+  playing = false; delay: number | null = null
+  onInterrupt: () => void = () => {}
+
+  constructor() {
+    this.ctx = new AudioContext({ latencyHint: 'playback' })
+    const c = this.ctx; this.out = c.createGain(); this.out.connect(c.destination)
+    this.bandGain = c.createGain(); this.soloGain = c.createGain(); this.clickGain = c.createGain()
+    for (const g of [this.bandGain, this.soloGain, this.clickGain]) g.connect(this.out)
+    c.addEventListener('statechange', () => { if (this.playing && c.state !== 'running') this.onInterrupt() })
+  }
+
+  /** Must be called from a tap: browsers keep audio silent until then */
+  unlock() { return this.ctx.state === 'running' ? Promise.resolve() : this.ctx.resume() }
+  /** Speed changes need a secure page (https or localhost) */
+  get canStretch() { return !!this.ctx.audioWorklet }
+
+  async load(backing: ArrayBuffer, solo: ArrayBuffer | null) {
+    this.stop(); this.freeStretch()
+    const [b, s] = await Promise.all([this.ctx.decodeAudioData(backing), solo ? this.ctx.decodeAudioData(solo) : null])
+    this.backing = b; this.solo = s
+    return b.duration
+  }
+  get duration() { return this.backing?.duration ?? 0 }
+  get hasSolo() { return !!this.solo }
+
+  volume(what: 'band' | 'solo' | 'click', v: number) { const g = { band: this.bandGain, solo: this.soloGain, click: this.clickGain }[what]; g.gain.setTargetAtTime(v * v * (what === 'click' ? 1 : 1.25), this.ctx.currentTime, 0.03) }
+
+  /** Loads the time-stretcher ahead of time, so that the first slow start is immediate */
+  prepare(): Promise<StretchNode> {
+    if (!this.backing) return Promise.reject(new Error('Falta el audio'))
+    if (this.stretching) return this.stretching
+    const b = this.backing, s = this.solo, gen = this.gen
+    return (this.stretching = (async () => {
+      const node = await createStretch(this.ctx, { numberOfInputs: 1, numberOfOutputs: 1, outputChannelCount: [3] })
+      const pad = (x: Float32Array) => { const y = new Float32Array(b.length); y.set(x.subarray(0, b.length)); return y }
+      await node.addBuffers([pad(b.getChannelData(0)), pad(b.getChannelData(Math.min(1, b.numberOfChannels - 1))), s ? pad(s.getChannelData(0)) : new Float32Array(b.length)])
+      const split = this.ctx.createChannelSplitter(3), merge = this.ctx.createChannelMerger(2)
+      node.connect(split); split.connect(merge, 0, 0); split.connect(merge, 1, 1); merge.connect(this.bandGain); split.connect(this.soloGain, 2)
+      if (gen !== this.gen) { node.disconnect(); void node.dropBuffers() } else this.stretch = node
+      return node
+    })())
+  }
+  private freeStretch() { this.gen++; const s = this.stretch; this.stretch = null; this.stretching = null; if (s) { s.disconnect(); void s.dropBuffers() } }
+
+  /** `plan(n)` describes the n-th pass, or null when there are no more */
+  async start(plan: (n: number) => PassPlan | null, stretch: boolean, wait = 0) {
+    this.stop()
+    if (!this.backing) return
+    await this.unlock()
+    const first = plan(0); if (!first) return
+    if (stretch) await this.prepare()
+    this.plan = plan; this.n = 0; this.exhausted = false; this.playing = true; this.clock.reset()
+    this.add(this.ctx.currentTime + 0.22 + wait)
+    this.timer = window.setInterval(() => this.pump(), 60); this.pump()
+  }
+
+  private add(at: number) {
+    const p = this.plan?.(this.n)
+    if (!p || !this.backing) { this.exhausted = true; return }
+    if (p.rate !== 1 && !this.stretch) throw new Error('El cambio de velocidad no está listo')
+    const play = at + p.countLength, len = (p.to - p.from) / p.rate
+    const x: Pass = { ...p, n: this.n++, start: at, play, end: play + len, nodes: [], next: 0 }
+    const pre = Math.min(EDGE, p.from), t0 = play - pre / p.rate, t1 = x.end + p.tail
+    if (p.rate === 1) {
+      for (const [buf, g] of [[this.backing, this.bandGain], [this.solo, this.soloGain]] as const) {
+        if (!buf) continue
+        const s = this.ctx.createBufferSource(), e = this.ctx.createGain(); s.buffer = buf; s.connect(e).connect(g)
+        e.gain.setValueAtTime(p.from > 0.7 ? 0 : 1, t0); e.gain.linearRampToValueAtTime(1, t0 + 0.03)
+        e.gain.setValueAtTime(1, x.end); e.gain.linearRampToValueAtTime(0, t1); s.start(t0, p.from - pre); s.stop(t1 + 0.01); x.nodes.push(s)
+      }
+    } else {
+      const stop = this.orders.at(-1) ?? this.pending
+      if (stop && !stop.active && stop.output > t0 - 0.2) { this.orders = this.orders.filter(o => o !== stop); this.pending = null }   // no gap: go straight on
+      this.orders.push({ output: t0, active: true, input: p.from - pre, rate: p.rate }, { output: t1, active: false }); this.obey()
+    }
+    p.count.forEach((c, k) => this.tick(at + c, k % p.accents === 0, 1.4))
+    this.passes.push(x)
+  }
+
+  private pump() {
+    this.obey(); const now = this.ctx.currentTime, last = this.passes[this.passes.length - 1]
+    for (const p of this.passes) {
+      while (p.next < p.clicks.length) { const c = p.clicks[p.next], t = p.play + (c.at - p.from) / p.rate; if (t > now + 0.5) break; if (t > now) this.tick(t, c.strong, 1, this.clickGain); p.next++ }
+    }
+    if (last && !this.exhausted && now > last.end - 1.2) this.add(last.end)
+    while (this.passes.length > 2 && now > this.passes[0].end + 2) this.passes.shift()
+  }
+
+  /** The stretcher only remembers one future order: a new one replaces whatever was still to come. So they are handed over one by one. */
+  private obey() {
+    const now = this.ctx.currentTime
+    if (this.pending && this.pending.output > now) return
+    this.pending = this.orders.shift() ?? null; if (this.pending) void this.stretch?.schedule(this.pending)
+  }
+
+  private tick(at: number, strong: boolean, level = 1, to: AudioNode = this.out) {
+    const c = this.ctx, o = c.createOscillator(), g = c.createGain(); o.type = 'triangle'; o.frequency.setValueAtTime(strong ? 1760 : 1175, at)
+    g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime((strong ? 0.5 : 0.32) * level, at + 0.002); g.gain.exponentialRampToValueAtTime(0.0008, at + 0.07)
+    o.connect(g).connect(to); o.start(at); o.stop(at + 0.09); this.passes[this.passes.length - 1]?.nodes.push(o)
+  }
+
+  /** Seconds between asking for a sound and hearing it: what the user set for this speaker, or what the browser says */
+  get reported() { return this.ctx.outputLatency || this.ctx.baseLatency || 0 }
+  get lag() { return this.delay ?? this.reported }
+
+  /** What is being heard right now. Smooth enough to draw with. */
+  where(): Where {
+    const t = this.clock.read(this.ctx.currentTime, performance.now() / 1000) - this.lag
+    let p = this.passes[0]
+    if (!p) return { state: 'done', media: 0, pass: 0, rate: 1, beat: -1 }
+    for (const x of this.passes) if (x.start <= t) p = x
+    if (t < p.play) { let b = -1; p.count.forEach((c, i) => { if (p.start + c <= t) b = i }); return { state: 'count', media: p.from, pass: p.n, rate: p.rate, beat: b } }
+    const media = p.from + (t - p.play) * p.rate
+    if (media >= p.to && this.exhausted && p === this.passes[this.passes.length - 1]) return { state: 'done', media: p.to, pass: p.n, rate: p.rate, beat: -1 }
+    return { state: 'play', media: Math.min(media, p.to), pass: p.n, rate: p.rate, beat: -1 }
+  }
+  /** Seconds from now until a moment of the recording is heard (negative if it already was) */
+  until(media: number) { const w = this.where(); return (media - w.media) / w.rate }
+
+  stop() {
+    clearInterval(this.timer); const now = this.ctx.currentTime
+    if (this.playing) {
+      const g = this.out.gain; g.cancelScheduledValues(now); g.setValueAtTime(1, now); g.linearRampToValueAtTime(0, now + 0.04); g.setValueAtTime(0, now + 0.12); g.linearRampToValueAtTime(1, now + 0.16)
+      for (const p of this.passes) for (const s of p.nodes) try { s.stop(now + 0.05) } catch { /* already over */ }
+      void this.stretch?.schedule({ output: now, active: false })
+    }
+    this.passes = []; this.orders = []; this.pending = null; this.playing = false; this.plan = null
+  }
+  close() { this.stop(); this.freeStretch(); this.backing = this.solo = null; void this.ctx.close() }
+}
+
+let one: Engine | null = null
+export const engine = () => (one ??= new Engine())
+/* for the automatic checks */
+;(window as unknown as { __app: Engine | null }).__app = null
+Object.defineProperty(window, '__app', { get: () => one })

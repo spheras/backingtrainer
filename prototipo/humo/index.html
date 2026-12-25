@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Notas de humo</title><link rel="icon" href="data:,">
+<meta name="claude:search" content="Laboratorio de efectos para una partitura: mientras suena la música, cada nota escrita se consume y se convierte en humo durante el tiempo que dura. Se puede elegir pieza, papel o noche y la velocidad del tiempo.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box}html,body{height:100%;margin:0;overflow:hidden}body{background:#f2e9d5 url(paper.webp) 0 0/768px;color:#1d1815;font:16px/1.4 Georgia,serif;transition:background-color .5s}
+body.night{background:radial-gradient(120% 90% at 30% 20%,#14202b,#0a0f16 70%);color:#efe6d3}
+#view{position:absolute;inset:0;overflow:hidden}#paper{position:absolute;left:50%;top:0;transform-origin:0 0;will-change:transform}#paper svg{display:block;width:100%;height:auto;margin-bottom:26px;fill:currentColor;color:inherit}
+#fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.ash,.taut g.staff>path{visibility:hidden}
+#bar{position:absolute;inset:auto 0 0;padding:14px 18px calc(16px + env(safe-area-inset-bottom));display:flex;gap:22px;align-items:center;justify-content:center;transition:opacity .5s;flex-wrap:wrap}
+.on #bar{opacity:0}.on #bar:hover,.on #bar:focus-within{opacity:1}button{font:inherit;color:inherit;background:none;border:0;min-height:44px;padding:0 6px;cursor:pointer;opacity:.6}button[aria-pressed=true]{opacity:1;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}#go{opacity:1;font-size:22px;font-style:italic;min-width:92px}
+#msg{position:absolute;inset:auto 0 45%;text-align:center}
+</style></head><body>
+<div id="view"><div id="paper"></div></div><canvas id="fx"></canvas><p id="msg" hidden></p>
+<div id="bar"><span id="ps"></span><button id="go">Tocar</button><button id="night" aria-pressed="false">Noche</button><button id="slow" aria-pressed="false">Humo a cámara lenta</button></div>
+<script type="module">
+import { Smoke } from './smoke.js'
+const $ = i => document.getElementById(i), PIECES = { 'la-manana': 'La mañana', greensleeves: 'Greensleeves', 'rey-montana': 'El rey de la montaña' }
+const fx = Smoke.make($('fx')); if (!fx) { $('msg').hidden = false; $('msg').textContent = 'Este aparato no puede calcular el humo.' }
+let D, pts = [], sys = [], ac, nodes = [], t0 = 0, playing = false, idx = 0, top = 0, goal = 0, last = 0, bi = 0, row = 0, slow = 1, loading = 0
+const at = q => { const { q: Q, t: T } = D.map; let a = 0, b = Q.length - 1; while (b - a > 1) { const m = (a + b) >> 1; Q[m] <= q ? a = m : b = m } return T[a] + (T[b] - T[a]) * Math.min(1, (q - Q[a]) / (Q[b] - Q[a])) }
+async function open(id) {
+  const n = ++loading; stop(); const d = await (await fetch(id + '.json')).json(); if (n !== loading) return; D = d; D.id = id; $('paper').innerHTML = D.systems.join(''); for (const b of $('ps').children) b.setAttribute('aria-pressed', b.dataset.p === id); if (fx) { const c = D.palette[2]; fx.color = [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16) / 255) } layout()
+}
+function layout() {
+  if (!D) return; const w = innerWidth, W = Math.min(1180, w), P = $('paper'); P.style.width = W - 40 + 'px'; P.style.marginLeft = -(W - 40) / 2 + 'px'; top = goal = 0; place(); fx?.size(w, innerHeight)
+  const R = e => e.getBoundingClientRect(); sys = [...P.children].filter(x => x.localName === 'svg').map(s => { const r = R(s); const L = [...s.querySelectorAll('g.staff>path')].map(R), y = [...new Set(L.map(l => Math.round((l.top + l.height / 2 - offset()) * 4) / 4))].sort((a, b) => a - b).filter((v, i, a) => !i || v - a[i - 1] > 2), m = s.querySelector('g.staff>path')
+    return { el: s, t: r.top - offset(), h: r.height, x0: Math.min(...L.map(l => l.left)), x1: Math.max(...L.map(l => l.right)), y: y.slice(0, 5), th: +(m?.getAttribute('stroke-width') ?? 13) * (m?.getScreenCTM()?.a ?? .1) } })
+  pts = D.events.map(e => { const els = e.ids.map(i => document.getElementById(i)).filter(Boolean); const beams = els.map(g => g.closest('g.beam')).filter((b, i) => b && [...b.querySelectorAll('g.note')].pop() === els[i]).flatMap(b => [...b.children].filter(x => x.localName === 'polygon' )); const y = els[0] ? R(els[0]).top - offset() : 0
+    const dash = els.flatMap(g => { const h = g.querySelector('.notehead'); if (!h) return []; const r = R(h), m = g.closest('g.measure'); return [...(m?.querySelectorAll('.lineDash,.ledgerLines path') ?? [])].filter(x => { const b = R(x); return b.left < r.left + r.width / 2 && b.right > r.left + r.width / 2 && b.width < r.width * 2.5 }) })
+    return { t: at(e.q), end: at(e.end), els: [...els, ...beams, ...new Set(dash)], s: els[0] ? sys.findIndex(s => y >= s.t - 4 && y < s.t + s.h + 22) : -1 } })
+}
+const offset = () => innerHeight * .2 - top, place = () => { $('paper').style.transform = `translateY(${offset()}px)` }
+function fresh() { document.querySelectorAll('.ash').forEach(e => e.classList.remove('ash')); idx = 0; bi = 0; row = 0; top = goal = 0; place(); fx?.clear() }
+function frame(t, dt) {
+  while (idx < pts.length && pts[idx].t <= t + dt / 2) { const p = pts[idx++]; if (!p.els.length) continue; if (p.s >= 0) row = p.s, goal = Math.max(goal, sys[p.s].t); const age = Math.max(0, t - p.t)
+    if (fx && age < .3) { fx.burn(p.els, 0, 0, Math.min(3.2, Math.max(.5, (p.end - p.t) * 1.08)), age) } p.els.forEach(e => e.classList.add('ash')) }
+  while (bi < D.band.length && at(D.band[bi][1]) <= t) { fx && (fx.gust = Math.min(1, fx.gust + .10)); bi++ }
+  const was = top; top += (goal - top) * (1 - Math.exp(-dt * 3.2)); if (Math.abs(goal - top) < .3) top = goal; if (top !== was) { place(); fx?.shift(top - was) }
+  if (fx) { const on = sys.filter((s, i) => i === row || i === row + 1 || (i === row - 1 && Math.abs(goal - top) > .3)); for (const s of sys) s.el.classList.toggle('taut', on.includes(s)); fx.staffs = on.map(s => ({ x0: s.x0, x1: s.x1, th: s.th, y: s.y.map(y => y + offset()) })) }
+  fx?.step(dt * slow)
+}
+let raf = 0; function loop(n) { raf = requestAnimationFrame(loop); const dt = last ? Math.min(.05, (n - last) / 1000) : 1 / 60; if (last && playing && document.visibilityState === 'visible') fx?.watch(n - last); last = n; const t = playing ? ac.currentTime - (ac.outputLatency || 0) - t0 : -1; frame(t, dt); if (playing && t > D.map.t.at(-1) + 3) stop() }
+function stop() { playing = false; nodes.forEach(n => { try { n.stop() } catch {} }); nodes = []; document.body.classList.remove('on'); $('go').textContent = 'Tocar' }
+$('go').onclick = async () => {
+  if (playing) return stop(); ac ??= new AudioContext(); void ac.resume(); const id = D.id; $('go').textContent = 'Preparando'; try { D.snd ??= await Promise.all(['backing', 'solo'].map(async f => ac.decodeAudioData(await (await fetch(`${id}-${f}.mp3`)).arrayBuffer()))) } catch { $('go').textContent = 'Sin sonido'; return } if (D.id !== id) return
+  fresh(); t0 = ac.currentTime + .25; nodes = D.snd.map((b, i) => { const n = ac.createBufferSource(), v = ac.createGain(); v.gain.value = i ? .75 : .9; n.buffer = b; n.connect(v).connect(ac.destination); n.start(t0); return n }); playing = true; document.body.classList.add('on'); $('go').textContent = 'Parar' }
+const night = v => { document.body.classList.toggle('night', v); $('night').setAttribute('aria-pressed', v); if (fx) { fx.night = v; fx.ink = v ? [.937, .902, .827] : [.114, .094, .082] } }
+$('night').onclick = () => night(!fx?.night); $('slow').onclick = () => { slow = slow === 1 ? .35 : 1; $('slow').setAttribute('aria-pressed', slow !== 1) }
+for (const [id, n] of Object.entries(PIECES)) { const b = document.createElement('button'); b.dataset.p = id; b.textContent = n; b.onclick = () => open(id); $('ps').append(b) }
+addEventListener('resize', () => { stop(); fresh(); layout() })
+window.lab = { open, night, fresh, frame, manual: () => cancelAnimationFrame(raf), fx, at: q => at(q) }
+await open('la-manana'); raf = requestAnimationFrame(loop)
+</script></body></html>

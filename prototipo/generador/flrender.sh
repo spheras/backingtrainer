@@ -1,0 +1,1 @@
+powershell -NoProfile -Command "if(Get-Process FL64 -EA SilentlyContinue){'FL already open';exit 3}; \$p=Start-Process 'C:\Program Files\Image-Line\FL Studio 21\FL64.exe' -ArgumentList '/R','/Ewav',('\"'+(Resolve-Path '$1').Path+'\"') -PassThru; if(-not \$p.WaitForExit(90000)){'timeout';\$p.Kill()}else{'rendered'}"

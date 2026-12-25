@@ -33,3 +33,20 @@ $RECYCLE.BIN/
 .DS_Store
 Thumbs.db
 UserInterfaceState.xcuserstate
+
+# v2
+.tools/
+app/public/content/
+!app/src/plugins/
+tools/samples/
+tools/build/
+tools/.venv/
+__pycache__/
+app/public/content/
+app/dist/
+app/node_modules/
+prototipo/**/*.mp3
+prototipo/**/*.mp4
+prototipo/**/*.flp
+prototipo/greensleeves.html
+prototipo/prueba-dispositivo/index.html

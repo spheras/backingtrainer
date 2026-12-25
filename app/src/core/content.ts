@@ -1,0 +1,71 @@
+import type { PieceCard, PieceInfo } from './types'
+import { db } from './db'
+
+const ROOT = new URL('./content/', document.baseURI).href
+const STORE = 'bt-content-v1'
+const store = async () => { try { return 'caches' in self ? await caches.open(STORE) : null } catch { return null } }
+
+/** Pieces are kept after the first use, so they work without a connection. `rev` changes when a piece is rendered again. */
+async function get(url: string, onBytes?: (f: number) => void): Promise<ArrayBuffer> {
+  const c = await store(), hit = await c?.match(url)
+  if (hit) { onBytes?.(1); return hit.arrayBuffer() }
+  const r = await fetch(url)
+  if (!r.ok) throw new Error(`No se ha podido descargar (${r.status})`)
+  const total = +(r.headers.get('content-length') ?? 0)
+  let buf: ArrayBuffer
+  if (r.body && total && onBytes) {
+    const rd = r.body.getReader(), parts: Uint8Array[] = []; let n = 0
+    for (;;) { const { done, value } = await rd.read(); if (done) break; parts.push(value); n += value.length; onBytes(Math.min(1, n / total)) }
+    const all = new Uint8Array(n); let o = 0; for (const p of parts) { all.set(p, o); o += p.length } buf = all.buffer
+  } else buf = await r.arrayBuffer()
+  if (c) try { await c.put(url, new Response(buf.slice(0), { headers: { 'content-type': r.headers.get('content-type') ?? 'application/octet-stream' } })) } catch { /* no room: it will be downloaded again */ }
+  return buf
+}
+
+let index: PieceCard[] = []
+export async function catalogue(): Promise<PieceCard[]> {
+  if (!index.length) {
+    const url = ROOT + 'index.json', c = await store()
+    try {
+      const r = await fetch(url, { cache: 'no-cache' }); if (!r.ok) throw new Error(String(r.status))
+      const t = await r.text(); index = JSON.parse(t).pieces; await c?.put(url, new Response(t)).catch(() => {})
+    } catch (e) { const hit = await c?.match(url); if (!hit) throw e; index = (await hit.json()).pieces }
+  }
+  const own = (await (await db()).getAll('pieces')).map(p => ({ ...p.info, imported: true }))
+  return [...own, ...index]
+}
+
+const file = (c: PieceCard, f: string) => `${ROOT}${c.id}/${f}?v=${c.rev}`
+export async function pieceInfo(card: PieceCard): Promise<PieceInfo> {
+  if (card.imported) return (await (await db()).get('pieces', card.id))!.info
+  const x = JSON.parse(new TextDecoder().decode(await get(file(card, 'piece.json'))))
+  return { ...card, ...x, hasSolo: true }
+}
+
+export interface PieceFiles { score: ArrayBuffer; backing: ArrayBuffer; solo: ArrayBuffer | null }
+export async function pieceFiles(card: PieceCard, progress: (f: number) => void = () => {}): Promise<PieceFiles> {
+  if (card.imported) {
+    const p = (await (await db()).get('pieces', card.id))!
+    return { score: await p.score.arrayBuffer(), backing: await p.backing.arrayBuffer(), solo: p.solo ? await p.solo.arrayBuffer() : null }
+  }
+  const done = [0, 0, 0], tell = (i: number, w: number) => (f: number) => { done[i] = f * w; progress(done[0] + done[1] + done[2]) }
+  const [score, backing, solo] = await Promise.all([get(file(card, 'score.musicxml'), tell(0, 0.05)), get(file(card, 'backing.mp3'), tell(1, 0.6)), get(file(card, 'solo.mp3'), tell(2, 0.35))])
+  return { score, backing, solo }
+}
+
+export async function stored(cards: PieceCard[]): Promise<Set<string>> {
+  const c = await store(), out = new Set(cards.filter(x => x.imported).map(x => x.id))
+  if (!c) return out
+  const keys = new Set((await c.keys()).map(r => r.url))
+  for (const x of cards) if (!x.imported && ['piece.json', 'score.musicxml', 'backing.mp3', 'solo.mp3'].every(f => keys.has(file(x, f)))) out.add(x.id)
+  return out
+}
+export const canStore = () => 'caches' in self
+export async function download(card: PieceCard, progress?: (f: number) => void) { await get(file(card, 'piece.json')); await pieceFiles(card, progress) }
+
+/** Forgets the old renderings of pieces that have changed */
+export async function tidy(cards: PieceCard[]) {
+  const c = await store(); if (!c || !cards.length) return
+  const rev = new Map(cards.map(x => [x.id, x.rev]))
+  for (const r of await c.keys()) { const u = new URL(r.url), id = u.pathname.split('/').at(-2)!; const v = u.searchParams.get('v'); if (v && rev.get(id) !== v) await c.delete(r) }
+}

@@ -1,0 +1,6 @@
+verovio==6.5.0
+mido
+numpy
+scipy
+soundfile
+music21

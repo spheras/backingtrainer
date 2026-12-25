@@ -1,0 +1,57 @@
+"""Writes the solo part as MusicXML and proves that Verovio, which draws it in the app, reads exactly the same notes."""
+import re
+from music21 import stream, note, meter, key as mkey, duration, clef, interval, pitch as mpitch, metadata
+import verovio
+
+LAT = dict(zip('CDEFGAB', ('Do', 'Re', 'Mi', 'Fa', 'Sol', 'La', 'Si')))
+
+
+def keyname(k):
+    k = mkey.Key(k); a = {-1: '♭', 0: '', 1: '♯'}[int(k.tonic.alter)]
+    return f"{LAT[k.tonic.step]}{a} {'mayor' if k.mode == 'major' else 'menor'}"
+
+
+def write(p, path):
+    part = stream.Part(id='Flauta'); part.partName = 'Flauta'; k = mkey.Key(p.key)
+    part.insert(0, clef.TrebleClef()); part.insert(0, k); part.insert(0, meter.TimeSignature(f'{p.meter[0]}/{p.meter[1]}'))
+    move = None
+    if p.shift:
+        a = mpitch.Pitch(mkey.Key(p.wkey).tonic.name + '4'); b = mpitch.Pitch(k.tonic.name + '4')
+        while b.midi - a.midi < p.shift: b.octave += 1
+        while b.midi - a.midi > p.shift: b.octave -= 1
+        assert b.midi - a.midi == p.shift, f'{p.id}: shift {p.shift} does not go from {p.wkey} to {p.key}'
+        move = interval.Interval(a, b)
+    t = 0; d = 1.0
+    for tok in p.melody.replace('|', ' ').split():
+        nm, _, dur = tok.partition(':'); d = float(dur) if dur else d
+        x = note.Rest() if nm == 'R' else note.Note(nm[0] + nm[1:-1].replace('b', '-') + nm[-1])
+        if nm != 'R' and move: x.pitch = x.pitch.transpose(move)
+        x.duration = duration.Duration(d); part.insert(t, x); t += d
+    q = part.makeNotation()
+    s = stream.Score(); s.metadata = metadata.Metadata(title=p.title, composer=p.composer); s.insert(0, q)
+    s.write('musicxml', str(path))
+    x = path.read_text(encoding='utf-8').replace(' print-object="no" print-spacing="yes"', '')
+    x = re.sub(r'<accidental>natural</accidental>\s*(?=<)', lambda m: m.group(0), x)
+    path.write_text(x, encoding='utf-8')
+
+
+def verify(path, expected=None):
+    """-> [[q, dur, midi], ...], end, bars   as the app will see them"""
+    v = verovio.toolkit(); v.setOptions({'breaks': 'none', 'header': 'none', 'footer': 'none'})
+    assert v.loadFile(str(path)), f'{path}: Verovio cannot read it'
+    v.renderToMIDI(); tm = v.renderToTimemap({'includeMeasures': True, 'includeRests': True}); on, out, bars = {}, [], []
+    for e in tm:
+        q = e['qstamp']
+        for i in e.get('off', []):
+            if i in on: a, m = on.pop(i); out.append([round(a, 4), round(q - a, 4), m])
+        if 'measureOn' in e: bars.append(round(q, 4))
+        for i in e.get('on', []):
+            m = v.getMIDIValuesForElement(i); on[i] = (q, m['pitch'])
+    out.sort(); end = tm[-1]['qstamp']
+    if expected is not None:
+        want = sorted([round(q, 4), m] for q, d, m in expected)
+        # Verovio reports each tied piece of a note; only the first one has to match an onset
+        got = {(q, m) for q, d, m in out}; miss = [w for w in want if tuple(w) not in got]
+        starts = {q for q, m in want}; extra = [x for x in out if x[0] not in starts and not any(q < x[0] < q + d + 1e-3 and m == x[2] for q, d, m in expected)]
+        assert not miss and not extra, f'{path}: score and performance differ. missing {miss[:5]} extra {extra[:5]}'
+    return out, end, bars

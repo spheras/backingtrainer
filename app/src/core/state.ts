@@ -1,0 +1,77 @@
+import { computed, reactive, ref, shallowRef, watch } from 'vue'
+import type { PieceCard, PieceState, Profile, Session, Settings, Speaker } from './types'
+import { db, getKV, plain, setKV } from './db'
+import { applySession, newState } from './practice'
+import { catalogue, stored, tidy } from './content'
+
+const DEFAULTS: Settings = {
+  zoom: 1, paper: 'paper', fx: 1, names: false, volBand: 0.9, volSolo: 0.7, volClick: 0.7, click: false, countIn: 1, wait: 0, loopBreath: true, a4: 440,
+  speakers: [{ id: 'device', name: 'Este dispositivo', delay: null }], speaker: 'device', keepAwake: true,
+}
+export const settings = reactive<Settings>({ ...DEFAULTS })
+export const profiles = ref<Profile[]>([])
+export const profile = ref<Profile | null>(null)
+export const pieces = shallowRef<PieceCard[]>([])
+export const states = reactive<Record<string, PieceState>>({})
+export const sessions = shallowRef<Session[]>([])
+export const offline = ref<Set<string>>(new Set())
+export const kids = computed(() => !!profile.value?.kids)
+export const speaker = computed<Speaker>(() => settings.speakers.find(s => s.id === settings.speaker) ?? settings.speakers[0])
+export const COLORS = ['#ff7a59', '#ffb454', '#5fd0b8', '#7fb2ff', '#c79bff', '#ff8fb1']
+export const loadError = ref('')
+
+export const toasts = ref<{ id: number; text: string; action?: string; run?: () => void }[]>([])
+let tn = 0
+export function toast(text: string, action?: string, run?: () => void) {
+  const id = ++tn; toasts.value = [...toasts.value.slice(-1), { id, text, action, run }]
+  setTimeout(() => dismiss(id), action ? 9000 : 4200)
+}
+export const dismiss = (id: number) => { toasts.value = toasts.value.filter(t => t.id !== id) }
+
+let saving = 0
+export async function boot() {
+  Object.assign(settings, (await getKV<Partial<Settings>>('settings')) ?? {})
+  watch(settings, () => { clearTimeout(saving); saving = window.setTimeout(() => void setKV('settings', settings).catch(() => toast('No se han podido guardar los ajustes: el navegador no deja escribir')), 250) }, { deep: true })
+  profiles.value = await (await db()).getAll('profiles')
+  const last = await getKV<string>('profile'), p = profiles.value.find(x => x.id === last) ?? profiles.value[0]
+  if (p) await enter(p)
+  await refreshPieces()
+}
+export async function refreshPieces() {
+  try { pieces.value = await catalogue(); loadError.value = ''; offline.value = await stored(pieces.value); void tidy(pieces.value.filter(p => !p.imported)) }
+  catch { loadError.value = 'No se ha podido cargar la biblioteca. Comprueba la conexión y vuelve a intentarlo.' }
+}
+
+export async function enter(p: Profile) {
+  const d = await db()
+  for (const k of Object.keys(states)) delete states[k]
+  for (const s of await d.getAllFromIndex('states', 'profile', p.id)) states[s.piece] = s
+  sessions.value = await d.getAllFromIndex('sessions', 'profile', p.id)
+  profile.value = p; await setKV('profile', p.id)
+}
+export async function saveProfile(p: Profile) {
+  await (await db()).put('profiles', plain(p)); const i = profiles.value.findIndex(x => x.id === p.id)
+  profiles.value = i < 0 ? [...profiles.value, p] : profiles.value.map(x => (x.id === p.id ? p : x))
+  if (profile.value?.id === p.id) profile.value = p
+}
+export async function removeProfile(id: string) {
+  const d = await db(), tx = d.transaction(['profiles', 'states', 'sessions'], 'readwrite')
+  await tx.objectStore('profiles').delete(id)
+  for (const s of ['states', 'sessions'] as const) for (const k of await tx.objectStore(s).index('profile').getAllKeys(id)) await tx.objectStore(s).delete(k as never)
+  await tx.done; profiles.value = profiles.value.filter(p => p.id !== id)
+  if (profile.value?.id === id) { profile.value = null; if (profiles.value[0]) await enter(profiles.value[0]) }
+}
+
+export const stateOf = (piece: string) => states[piece] ?? newState(profile.value?.id ?? '', piece)
+export async function saveState(s: PieceState) { states[s.piece] = s; if (profile.value) await (await db()).put('states', plain(s)) }
+export const patchState = (piece: string, x: Partial<PieceState>) => saveState({ ...stateOf(piece), ...x })
+
+/** Heat is written as it happens; the rest of the state when the session ends */
+export async function record(s: Session): Promise<Session> {
+  const id = await (await db()).add('sessions', plain(s)); const done = { ...s, id: id as number }
+  sessions.value = [...sessions.value, done]; await saveState(applySession(stateOf(s.piece), done)); return done
+}
+export async function rate(s: Session) {
+  await (await db()).put('sessions', plain(s)); sessions.value = sessions.value.map(x => (x.id === s.id ? s : x))
+  const st = { ...stateOf(s.piece) }; if (s.rating === 'clean' && s.completed) { st.clean = Math.max(st.clean, s.rate); await saveState(st) }
+}
