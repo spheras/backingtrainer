@@ -61,13 +61,12 @@ export class Engine {
   prepare(): Promise<StretchNode> {
     if (!this.backing) return Promise.reject(new Error('Falta el audio'))
     if (this.stretching) return this.stretching
-    const b = this.backing, s = this.solo, gen = this.gen, rows = [b.getChannelData(0), b.getChannelData(Math.min(1, b.numberOfChannels - 1)), s?.getChannelData(0)], step = 10 * b.sampleRate
+    const b = this.backing, s = this.solo, gen = this.gen, rows = [b.getChannelData(0), b.getChannelData(Math.min(1, b.numberOfChannels - 1)), s?.getChannelData(0)]
     const fill = async () => {
       const node = await (this.node ??= this.make()); await node.dropBuffers()
-      for (let i = 0; i < b.length && gen === this.gen; i += step) {       // piece by piece: handing it over in one go needs the whole of it twice more
-        const n = Math.min(step, b.length - i)
-        await node.addBuffers(rows.map(r => { const y = new Float32Array(n); if (r) y.set(r.subarray(i, i + n)); return y }))
-      }
+      if (gen !== this.gen) return node
+      const own = rows.map(r => { const y = new Float32Array(b.length); if (r) y.set(r.subarray(0, b.length)); return y })
+      await node.addBuffers(own, own.map(y => y.buffer))                   // all in one piece (it breaks where two meet), and handed over, not copied
       if (gen === this.gen) this.stretch = node
       return node
     }

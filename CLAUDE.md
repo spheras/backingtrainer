@@ -25,8 +25,9 @@ Un archivo en `app/src/fx/` que cumpla `Effect` (`types.ts`) y una línea en `in
 ## Lo que no se ve en el código
 - Se maneja con el dedo: todo control mide al menos 40 px y los gestos del atril (pellizcar, dos toques, mantener y arrastrar) están en `core/touch.ts`. Escenario `touch`.
 - Un único reloj: el del audio. Cursor, metrónomo, bucles y efectos salen de `TimeMap` (`core/time.ts`). Nada lleva su propio temporizador.
-- `signalsmith-stretch`: necesita `numberOfInputs: 1` (con 0 no suena nada) y solo admite una orden futura pendiente. Por eso `audio/engine.ts` tiene su cola de órdenes.
+- `signalsmith-stretch`: necesita `numberOfInputs: 1` (con 0 no suena nada) y solo admite una orden futura pendiente, y el audio se le da en un único bloque (en varios se queda mudo). Por eso `audio/engine.ts` tiene su cola de órdenes.
 - En MIDI, soltar una nota apaga todas las de su altura, también la que acaba de empezar: `restrike` (`render.py`) suelta cada una antes de que se repita. Y sfizz se salta notas sin avisar si el disco va tarde: `play` repite la toma hasta que dos salgan idénticas.
+- Una pieza de cinco minutos ocupa 160 MB de audio ya descomprimido, y el cambio de velocidad necesita otro tanto: solo se prepara si hace falta, y todo se suelta al salir del atril.
 - La partitura se dibuja en un worker, un SVG por sistema, cada uno en su capa. Juntarlos vuelve a dar tirones.
 - El papel se desplaza con las notas; el lienzo de los efectos queda fijo entre ambos (`.glass`).
 - Nada de `mask` en el cursor: la primera vez que se mueve para la pantalla un cuarto de segundo.
