@@ -5,7 +5,7 @@ import { applySession, newState } from './practice'
 import { catalogue, stored, tidy } from './content'
 
 const DEFAULTS: Settings = {
-  zoom: 1, paper: 'paper', names: false, fx: 'smoke', quality: 'auto', detail: 1, cursor: 'trail', fps: false, ear: false, volBand: 0.9, volSolo: 0.7, volClick: 0.7, click: false, countIn: 1, wait: 0, loopBreath: true, a4: 440,
+  zoom: 1, paper: 'paper', names: false, fx: 'smoke', quality: 'auto', detail: 1, cursor: 'trail', fps: false, ear: false, shown: false, volBand: 0.9, volSolo: 0.7, volClick: 0.7, click: false, countIn: 1, wait: 0, loopBreath: true, a4: 440,
   speakers: [{ id: 'device', name: 'Este dispositivo', delay: null }], speaker: 'device', keepAwake: true,
 }
 export const settings = reactive<Settings>({ ...DEFAULTS })
@@ -74,5 +74,5 @@ export async function record(s: Session): Promise<Session> {
 }
 export async function rate(s: Session) {
   await (await db()).put('sessions', plain(s)); sessions.value = sessions.value.map(x => (x.id === s.id ? s : x))
-  const st = { ...stateOf(s.piece) }; if (s.rating === 'clean' && s.completed) { st.clean = Math.max(st.clean, s.rate); await saveState(st) }
+  const st = { ...stateOf(s.piece) }; if (!s.completed) return; if (s.rating === 'clean') st.clean = Math.max(st.clean, s.rate); if (s.accuracy !== undefined) st.acc = s.accuracy; await saveState(st)
 }

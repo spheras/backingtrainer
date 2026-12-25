@@ -3,12 +3,16 @@ import { computed, nextTick, onBeforeUnmount, onMounted, reactive, ref, shallowR
 import type { Bar, PieceCard, PieceInfo, Rating, Session } from '../core/types'
 import { TimeMap, barAt, clamp, countIn } from '../core/time'
 import { pieceFiles, pieceInfo } from '../core/content'
-import { kids, offline, patchState, pieces, profile, record, saveState, settings, speaker, stateOf, toast } from '../core/state'
+import { kids, offline, patchState, pieces, profile, rate as saveRating, record, saveState, settings, speaker, stateOf, toast } from '../core/state'
 import { engine, type PassPlan } from '../audio/engine'
 import { layoutScore, loadScore, type Parsed } from '../score/client'
 import { Director } from '../fx/director'
 import { rgb, type Staff } from '../fx'
 import { Cursor } from '../fx/cursor'
+import { Ear, type Expected, type Heard, type Report } from '../audio/ear'
+import { NOTES } from '../audio/pitch'
+import { LATE, arrow, brackets, circle, plural, ratingFor } from '../core/verdict'
+import { fingers } from '../core/touch'
 import { back, guards, route } from '../core/nav'
 import Icon from '../ui/Icon.vue'
 import Sheet from '../ui/Sheet.vue'
@@ -21,7 +25,7 @@ import Results from './Results.vue'
 const props = defineProps<{ card: PieceCard }>()
 const e = engine(), listen = route.listen
 const view = ref<HTMLElement>(), paper = ref<HTMLElement>(), score = ref<HTMLElement>(), glass = ref<HTMLElement>(), line = ref<HTMLElement>(), marks = ref<HTMLElement>()
-const phase = ref<'loading' | 'ready' | 'playing' | 'failed'>('loading'), progress = ref(0), error = ref(''), count = ref(0), counting = ref(false), sheet = ref<'' | 'speed' | 'mix' | 'view' | 'speaker' | 'loop'>('')
+const phase = ref<'loading' | 'ready' | 'playing' | 'failed'>('loading'), progress = ref(0), error = ref(''), count = ref(0), counting = ref(false), sheet = ref<'' | 'speed' | 'mix' | 'view' | 'speaker' | 'loop' | 'ear'>('')
 const info = shallowRef<PieceInfo>(), parsed = shallowRef<Parsed>(), done = shallowRef<Session | null>(null)
 const st = stateOf(props.card.id), startRate = listen ? 1 : clamp(st.rate, 0.4, 1.3)
 const rate = ref(startRate), pos = ref(0), loop = ref<[number, number] | null>(null), picking = ref<0 | 1 | 2>(0), ramp = reactive({ on: false, every: 2 }), live = ref(startRate), lap = ref(0)
@@ -58,8 +62,9 @@ async function layout() {
   const n = ++lay, w = score.value!.clientWidth; if (!w || !parsed.value) return
   const small = Math.min(w, view.value!.clientHeight) < 480, zoom = settings.zoom * (small ? 1.05 : w > 1000 ? 1.5 : 1.3) * (kids.value ? 1.15 : 1)
   const r = await layoutScore({ width: w, zoom }); if (n !== lay || !alive) return
-  score.value!.innerHTML = r.systems.map(s => `<div class="sys">${s}</div>`).join('')
+  paper.value!.style.transform = ''; score.value!.innerHTML = r.systems.map(s => `<div class="sys">${s}</div>`).join('')
   await nextTick(); measure()
+  if (keep) { const k = rects.value[keep.bar], y = keep.y; keep = null; if (k && phase.value !== 'playing') { anim++; view.value!.scrollTop = paper.value!.offsetTop + k.y + k.h / 2 - y } else manual = 0 }
 }
 function measure() {
   const P = paper.value!.getBoundingClientRect(), V = view.value!.getBoundingClientRect(), box = new Map<Element, DOMRect>()
@@ -89,12 +94,31 @@ function measure() {
   for (const ev of p.events) if (!ev.rest) for (const id of ev.ids) { const g = byId.get(id); if (!g || seen.has(id) || !p.names[id]) continue; seen.add(id); const r = R(g.querySelector('.notehead') ?? g); names.push({ x: r.left + r.width / 2 - P.left, y: under[where(g)], t: p.names[id] }) }
   tags.value = names
   rects.value = p.bars.map(b => { const g = byId.get(b.id); if (!g) return { x: 0, y: 0, w: 0, h: 0, s: 0 }; const l = [...g.querySelectorAll('g.staff>path')].map(R), s = where(g), x = Math.min(...l.map(r => r.left)) - P.left; return { x, y: sys[s].t, w: Math.max(...l.map(r => r.right)) - P.left - x, h: sys[s].b - sys[s].t, s } })
-  cursor!.layout(pts, sys, p.end, beat); lastSys = -1; stage?.size(W, H); for (const g of gone) for (const x of pts.find(k => k.q === g.q)?.all ?? []) x.classList.add('ash'); draw(true)
+  cursor!.layout(pts, sys, p.end, beat); lastSys = -1; stage?.size(W, H); for (const g of gone) for (const x of pts.find(k => k.q === g.q)?.all ?? []) x.classList.add('ash'); drawn.value++; draw(true)
 }
 let rt = 0
 const relayout = () => { clearTimeout(rt); rt = window.setTimeout(() => { if (phase.value !== 'loading') void layout() }, 140) }
 const ro = new ResizeObserver(relayout)
 watch(() => settings.zoom, relayout)
+
+/* ── Fingers ─────────────────────────────────────────── */
+let keep: { bar: number; y: number } | null = null, zoom0 = 1, held = -1
+const size = ref(0), small = (z: number) => Math.round(clamp(z, 0.7, 1.7) * 20) / 20
+/** The bar under a point of the screen, or the nearest one in that line */
+function barUnder(cx: number, cy: number): number {
+  const P = paper.value!.getBoundingClientRect(), x = cx - P.left, y = cy - P.top; if (!sys.length) return -1
+  let s = 0; sys.forEach((k, i) => { if (Math.abs(y - (k.t + k.b) / 2) < Math.abs(y - (sys[s].t + sys[s].b) / 2)) s = i })
+  let b = -1, d = Infinity; rects.value.forEach((r, i) => { if (!r.w || r.s !== s) return; const k = Math.max(0, r.x - x, x - r.x - r.w); if (k < d - 1e-6) { d = k; b = i } }); return b
+}
+const touch = {
+  pinch(x: number, y: number) { const V = view.value!.getBoundingClientRect(), P = paper.value!.getBoundingClientRect(); zoom0 = settings.zoom; size.value = zoom0; keep = { bar: barUnder(x, y), y: y - V.top }; manual = performance.now() + 4000; anim++; paper.value!.style.transformOrigin = `${x - P.left}px ${y - P.top}px` },
+  spread(k: number) { if (!size.value) return; const z = clamp(zoom0 * k, 0.7, 1.7); size.value = z; paper.value!.style.transform = `scale(${(z / zoom0).toFixed(3)})` },
+  release() { const z = small(size.value || zoom0); size.value = 0; manual = performance.now() + 1500; if (z === settings.zoom) { keep = null; paper.value!.style.transform = '' } else settings.zoom = z },
+  hold(x: number, y: number) { if (phase.value !== 'ready' || kids.value || done.value) return false; const b = barUnder(x, y); if (b < 0) return false; held = b; picking.value = 0; loop.value = [b, b]; return true },
+  drag(x: number, y: number) { const b = barUnder(x, y); if (b < 0 || held < 0) return; const v = view.value!, V = v.getBoundingClientRect(); if (y > V.bottom - 70) v.scrollTop += 8; else if (y < V.top + 70) v.scrollTop -= 8; if (loop.value![0] !== Math.min(held, b) || loop.value![1] !== Math.max(held, b)) loop.value = [Math.min(held, b), Math.max(held, b)] },
+  drop() { if (held < 0) return; held = -1; manual = performance.now() + 1500; setLoop(loop.value); learnt() },
+}
+const coarse = matchMedia('(pointer:coarse)').matches, learnt = () => { settings.shown = true }
 
 /* ── Drawing ─────────────────────────────────────────── */
 let lit: Point | null = null, lastSys = -1, manual = 0, anim = 0, idx = 0
@@ -160,6 +184,33 @@ function theatre() {
 }
 watch(() => settings.fx, effects); watch(night, look); watch(() => settings.quality, q => stage?.grade(q, settings.detail))
 
+/* ── The ear: it listens while playing and speaks when it is over ── */
+const ear = new Ear(), hears = computed(() => settings.ear && !listen), micError = ref(''), report = shallowRef<Report | null>(null), thinking = ref(false), told = shallowRef<{ q: number; h: Heard }[]>([])
+let micAt = 0, judged = 0
+async function open_ear(): Promise<boolean> {
+  if (ear.on) return true; micError.value = ''; micAt = performance.now()
+  try { await e.unlock(); await ear.open(e.ctx, e.output); micAt = performance.now(); if (!alive || !settings.ear) { ear.close(); return false } return true } catch (x) { micError.value = (x as Error).message; settings.ear = false; return false }
+}
+watch(() => settings.ear, v => { volumes(); if (!v) ear.close(); else void open_ear() })
+const forget = () => { judged++; report.value = null; told.value = []; thinking.value = false }
+/** Judges the last time through, up to now. Called before the engine forgets it. */
+async function assess(): Promise<Report | null> {
+  const solo = info.value?.solo ?? [], now = e.ctx.currentTime - e.lag - 0.15, id = ++judged; if (!ear.on || !solo.length) return null
+  const of = (l: (typeof e.log)[number]) => solo.flatMap(([q, d, midi]) => { const a = map.sec(q), b = map.sec(q + d), t1 = l.play + (Math.min(b, l.to) - l.from) / l.rate; return a >= l.from - 0.02 && a < l.to - 0.02 && t1 < now ? [{ q, n: { t0: l.play + (a - l.from) / l.rate, t1, midi } as Expected }] : [] })
+  const runs = e.log.map(l => ({ l, x: of(l) })), full = Math.max(0, ...runs.map(r => r.x.length)), last = runs.reverse().find(r => r.x.length >= full * 0.6); if (!last || last.x.length < 5) return null
+  thinking.value = true
+  try { await new Promise(ok => setTimeout(ok, 450)); const r = await ear.judge(last.x.map(x => x.n), last.l.start - 0.3); if (id !== judged || !alive) return null; report.value = r; told.value = r.deaf ? [] : last.x.map((x, i) => ({ q: x.q, h: r.notes[i] })); return r } catch { return null } finally { if (id === judged) thinking.value = false }
+}
+/** Bars with mistakes count as bars that resist */
+function resist() { const p = parsed.value!, bars = new Set(told.value.filter(t => t.h.v === 'wrong' || t.h.v === 'missing').map(t => barAt(p.bars, t.q).i)); if (!bars.size) return; const s = stateOf(props.card.id), h = { ...s.heat }; for (const b of bars) h[b] = (h[b] ?? 0) + 1; void saveState({ ...s, heat: h }) }
+const drawn = ref(0), off = (h: Heard) => h.v === 'ok' && Math.abs(h.off ?? 0) > LATE
+const pencil = computed(() => { void drawn.value; return kids.value ? [] : told.value.flatMap(({ q, h }) => {
+  const p = h.v === 'wrong' || h.v === 'missing' || off(h) ? pts.find(k => !k.rest && Math.abs(k.q - q) < 0.01) : null; if (!p) return []
+  const w = p.box[1] - p.box[0], y = p.y, seed = Math.round(q * 24) + 7, up = y > (sys[p.s].t + sys[p.s].b) / 2
+  return [h.v === 'wrong' ? { q, d: circle(p.x, y, w * 1.25, w * 1.1, seed), x: p.x, y: up ? y + w * 2.5 : y - w * 1.6, t: NOTES[(((h.midi! + (profile.value?.transpose ?? 0)) % 12) + 12) % 12] } : h.v === 'missing' ? { q, d: brackets(p.x, y, w * 1.15, w * 1.15, seed), x: 0, y: 0, t: '' } : { q, d: arrow(p.x, up ? y + w * 1.9 : y - w * 1.9, h.off! > 0 ? 1 : -1, seed), x: 0, y: 0, t: '' }]
+}) })
+const early = computed(() => told.value.filter(t => off(t.h) && t.h.off! < 0).length), tardy = computed(() => told.value.filter(t => off(t.h) && t.h.off! > 0).length)
+
 /* ── Playing ─────────────────────────────────────────── */
 let from: Bar, sess = fresh(), prev = 0, lastPass = 0, lock: WakeLockSentinel | null = null, plans: (PassPlan | null)[] = []
 function fresh() { return { seconds: 0, min: Infinity, max: 0, start: Infinity, loops: 0, rate: 1 } }
@@ -176,7 +227,8 @@ function plan(n: number): PassPlan | null {
 }
 async function play(at?: number) {
   if (phase.value !== 'ready' || picking.value) return
-  const p = parsed.value!; sheet.value = ''; done.value = null
+  const p = parsed.value!; sheet.value = ''; done.value = null; forget()
+  if (hears.value && info.value?.solo.length && !ear.on) { if (!(await open_ear())) toast(micError.value || 'No se ha podido abrir el micrófono'); if (!alive || phase.value !== 'ready') return }
   from = barAt(p.bars, at ?? pos.value); if (!loop.value && from.i === p.bars.length - 1) from = p.bars[0]
   plans = []; const slow = rate.value !== 1 || (ramp.on && !!loop.value && rate.value < TARGET)
   try {
@@ -184,7 +236,7 @@ async function play(at?: number) {
     await e.start(plan, slow, listen ? 0.3 : settings.wait)
   } catch (x) { phase.value = 'ready'; toast('No se ha podido arrancar el audio: ' + (x instanceof Error ? x.message : x)); return }
   if (!alive || phase.value !== 'playing') { e.stop(); return }
-  prev = 0; lastPass = 0; lap.value = 0; live.value = rateOf(0); idx = 0; lastSys = -1; manual = 0; seek(); out++; glass.value?.classList.remove('off'); stage?.clear(); ungone(); sess.rate = live.value
+  ear.clear(); prev = 0; lastPass = 0; lap.value = 0; live.value = rateOf(0); idx = 0; lastSys = -1; manual = 0; seek(); out++; glass.value?.classList.remove('off'); stage?.clear(); ungone(); sess.rate = live.value
   cancelAnimationFrame(raf); raf = requestAnimationFrame(tick)
   if (settings.keepAwake) navigator.wakeLock?.request('screen').then(l => { if (phase.value === 'playing') lock = l; else void l.release() }, () => {})
 }
@@ -209,6 +261,7 @@ function halt() {
 function pause() {
   if (phase.value !== 'playing') return
   const q = map.pos(e.where().media), b = barAt(parsed.value!.bars, q)
+  if (ear.on && alive && !document.hidden) void assess().then(r => { if (r?.deaf) toast('Esta vez no te he oído bien. Prueba con auriculares o acércate al micrófono'); else if (r) resist() })
   halt(); if (sess.seconds > 3 && !listen && !loop.value) heat(b.i, b.i)
 }
 const toggle = () => (phase.value === 'playing' ? pause() : void play())
@@ -218,29 +271,32 @@ function heat(a: number, b: number) { if (listen) return; const s = stateOf(prop
 async function closeSession(completed: boolean): Promise<Session | null> {
   const s = sess, p = parsed.value; sess = fresh()
   if (listen || !p || !profile.value || (s.seconds < 8 && !completed)) return null
-  return record({ profile: profile.value.id, piece: props.card.id, title: props.card.title, at: Date.now(), seconds: Math.round(s.seconds), rate: s.rate, from: barAt(p.bars, Math.min(s.min, p.end)).i, to: barAt(p.bars, s.max).i, completed, solo: settings.volSolo > 0.02 && e.hasSolo, loops: s.loops })
+  return record({ profile: profile.value.id, piece: props.card.id, title: props.card.title, at: Date.now(), seconds: Math.round(s.seconds), rate: s.rate, from: barAt(p.bars, Math.min(s.min, p.end)).i, to: barAt(p.bars, s.max).i, completed, solo: settings.volSolo > 0.02 && e.hasSolo && !hears.value, loops: s.loops })
 }
 async function finish() {
   const p = parsed.value!, first = p.events.find(x => !x.rest)?.q ?? 0, whole = !loop.value && sess.start <= barAt(p.bars, first).q + 1e-6
-  halt(); pos.value = 0; lastSys = -1; manual = 0; draw()
+  const hearing = assess(); halt(); pos.value = 0; lastSys = -1; manual = 0; draw()
   if (listen) { back(); return }
   const s = await closeSession(whole); if (whole && s) done.value = s
+  const r = await hearing; if (!r || r.deaf) return; resist(); if (s && whole) { const x = { ...s, accuracy: r.accuracy, rating: ratingFor(r.accuracy) }; await saveRating(x); if (done.value?.id === s.id) done.value = x }
 }
 function again(r?: number, passage?: [number, number]) { done.value = null; if (r) setRate(r); if (passage) setLoop(passage); else { loop.value = null; pos.value = 0 } void play() }
 
 /* ── Controls ────────────────────────────────────────── */
-function volumes() { e.volume('band', settings.volBand); e.volume('solo', listen ? 0.8 : settings.volSolo); e.volume('click', settings.click ? settings.volClick : 0) }
+function volumes() { e.volume('band', settings.volBand); e.volume('solo', listen ? 0.8 : hears.value ? 0 : settings.volSolo); e.volume('click', settings.click ? settings.volClick : 0) }
 watch(() => [settings.volBand, settings.volSolo, settings.volClick, settings.click], volumes)
 function setRate(r: number) { rate.value = live.value = Math.round(clamp(r, 0.4, 1.3) * 100) / 100; void patchState(props.card.id, { rate: rate.value }) }
 function setLoop(l: [number, number] | null) { loop.value = l ? [Math.min(...l), Math.max(...l)] : null; if (loop.value) pos.value = parsed.value!.bars[loop.value[0]].q; void patchState(props.card.id, { loop: loop.value ?? undefined }); lastSys = -1; draw() }
 function pick() { sheet.value = ''; picking.value = 1; loop.value = null }
-let first = 0
+let first = 0, last = { x: 0, y: 0, t: -1e4 }
 function tap(ev: MouseEvent) {
   if (phase.value === 'playing') { pause(); return }
   if (phase.value !== 'ready') return
   const P = paper.value!.getBoundingClientRect(), x = ev.clientX - P.left, y = ev.clientY - P.top, p = parsed.value!
   let s = 0; sys.forEach((k, i) => { if (Math.abs(y - (k.t + k.b) / 2) < Math.abs(y - (sys[s].t + sys[s].b) / 2)) s = i })
   const hit = rects.value.map((r, i) => ({ r, i })).filter(({ r }) => r.w && r.s === s && x >= r.x - 14 && x <= r.x + r.w + 4).map(z => z.i); if (!hit.length) return
+  const twice = !picking.value && Math.hypot(ev.clientX - last.x, ev.clientY - last.y) < 34 && ev.timeStamp - last.t < 380; last = { x: ev.clientX, y: ev.clientY, t: twice ? -1e4 : ev.timeStamp }; manual = performance.now() + 1500      // the page stays under the finger
+  if (twice) { learnt(); void play(); return }
   const b = hit.find(i => i >= (picking.value === 2 ? first : barAt(p.bars, pos.value).i)) ?? hit[0]
   if (picking.value === 1) { first = b; loop.value = [b, b]; picking.value = 2 } else if (picking.value === 2) { picking.value = 0; setLoop([first, b]) } else { if (loop.value && (b < loop.value[0] || b > loop.value[1])) loop.value = null; pos.value = p.bars[b].q; draw() }
 }
@@ -255,13 +311,14 @@ function key(ev: KeyboardEvent) {
   }
   const f = on[k] ?? on[k.toLowerCase()]; if (f && !ev.repeat) { ev.preventDefault(); f() }
 }
+let unhand = () => {}
 const guard = () => { if (phase.value === 'playing') { pause(); if (!listen) return true } if (picking.value) { picking.value = 0; loop.value = null; return true } return false }
-const hidden = () => { if (document.hidden) { pause(); void closeSession(false) } }
-const devices = () => { if (phase.value === 'playing') pause(); toast('Ha cambiado la salida de sonido', 'Ajustar', () => (sheet.value = 'speaker')) }
+const hidden = () => { if (document.hidden) { pause(); ear.close(); void closeSession(false) } }
+const devices = () => { if (performance.now() - micAt < 2500) return; if (phase.value === 'playing') pause(); toast('Ha cambiado la salida de sonido', 'Ajustar', () => (sheet.value = 'speaker')) }
 e.onInterrupt = () => { if (phase.value === 'playing') { pause(); toast('El sonido se ha interrumpido') } }
 
-onMounted(() => { guards.add(guard); addEventListener('keydown', key); document.addEventListener('visibilitychange', hidden); navigator.mediaDevices?.addEventListener?.('devicechange', devices); ro.observe(view.value!); cursor = new Cursor(marks.value!); theatre(); void open() })
-onBeforeUnmount(() => { alive = false; halt(); e.stop(); void closeSession(false); guards.delete(guard); removeEventListener('keydown', key); document.removeEventListener('visibilitychange', hidden); navigator.mediaDevices?.removeEventListener?.('devicechange', devices); ro.disconnect(); cancelAnimationFrame(raf); stage?.stop(); stage = null; e.onInterrupt = () => {}; delete (window as any).__stand })
+onMounted(() => { guards.add(guard); addEventListener('keydown', key); document.addEventListener('visibilitychange', hidden); navigator.mediaDevices?.addEventListener?.('devicechange', devices); ro.observe(view.value!); unhand = fingers(view.value!, touch); cursor = new Cursor(marks.value!); theatre(); void open() })
+onBeforeUnmount(() => { alive = false; halt(); ear.close(); e.stop(); void closeSession(false); guards.delete(guard); removeEventListener('keydown', key); document.removeEventListener('visibilitychange', hidden); navigator.mediaDevices?.removeEventListener?.('devicechange', devices); ro.disconnect(); unhand(); cancelAnimationFrame(raf); stage?.stop(); stage = null; e.onInterrupt = () => {}; delete (window as any).__stand })
 
 const bpm = computed(() => Math.round(((info.value?.bpm ?? 0) * live.value) / (info.value?.beat ?? 1))), figure = computed(() => ({ 1.5: '♩.', 1: '♩', 0.5: '♪', 2: '𝅗𝅥' })[info.value?.beat ?? 1] ?? '♩')
 const next = computed(() => { const l = pieces.value.filter(p => p.id !== props.card.id && (!kids.value || p.kids)); return l.filter(p => p.collection === props.card.collection && !stateOf(p.id).completed)[0] ?? l.find(p => p.level === props.card.level && !stateOf(p.id).completed) ?? null })
@@ -269,7 +326,7 @@ const looped = computed(() => (loop.value ? rects.value.slice(loop.value[0], loo
 const label = computed(() => (loop.value ? (loop.value[0] === loop.value[1] ? `Compás ${loop.value[0] + 1}` : `Compases ${loop.value[0] + 1}–${loop.value[1] + 1}`) : 'Repetir'))
 const rated = (r: Rating) => { if (done.value) done.value = { ...done.value, rating: r } }
 /* for the automatic checks */
-;(window as any).__stand = { get s() { return { phase: phase.value, q: phase.value === 'playing' ? map.pos(e.where().media) : pos.value, where: phase.value === 'playing' ? e.where() : null, rate: live.value, loop: loop.value, systems: sys.length, points: pts.length, bars: parsed.value?.bars.length } }, play, pause, setLoop, setRate, ramp, e, sec: (q: number) => map.sec(q), fx: () => ({ on: stage?.on, id: stage?.info?.id, detail: stage?.detail, fps: stage?.fps, gone: gone.length }), parsed: () => parsed.value, info: () => info.value }
+;(window as any).__stand = { get s() { return { phase: phase.value, q: phase.value === 'playing' ? map.pos(e.where().media) : pos.value, where: phase.value === 'playing' ? e.where() : null, rate: live.value, loop: loop.value, systems: sys.length, points: pts.length, bars: parsed.value?.bars.length } }, play, pause, setLoop, setRate, ramp, e, sec: (q: number) => map.sec(q), fx: () => ({ on: stage?.on, id: stage?.info?.id, detail: stage?.detail, fps: stage?.fps, gone: gone.length }), told: () => told.value, report: () => report.value, ear, parsed: () => parsed.value, info: () => info.value }
 </script>
 
 <template>
@@ -280,9 +337,11 @@ const rated = (r: Rating) => { if (done.value) done.value = { ...done.value, rat
         <i v-for="(r, i) in looped" :key="i" class="lp" :class="{ a: i === 0, z: i === looped.length - 1 }" :style="{ transform: `translate(${r.x}px,${r.y - r.h * 0.5}px)`, width: r.w + 'px', height: r.h * 2 + 'px' }" />
         <div v-show="phase === 'ready' || phase === 'playing'" ref="marks" class="curs" :class="settings.cursor" aria-hidden="true" />
         <div ref="score" class="score" />
+        <svg v-if="pencil.length && phase === 'ready'" class="pen" aria-hidden="true"><g v-for="m in pencil" :key="m.q"><path :d="m.d" /><text v-if="m.t" :x="m.x" :y="m.y">{{ m.t }}</text></g></svg>
         <template v-if="settings.names || kids"><span v-for="(t, i) in tags" :key="i" class="tag" :style="{ transform: `translate(${t.x}px,${t.y}px)` }"><b>{{ t.t }}</b></span></template>
       </div></div>
     </div>
+    <div v-if="size" class="size num" aria-hidden="true">{{ Math.round(size * 100) }} %</div>
     <div class="line"><i ref="line" /></div>
 
     <div v-if="phase === 'loading' || phase === 'failed'" class="wait"><template v-if="phase === 'loading'"><h2>{{ card.title }}</h2><div class="bar"><i :style="{ transform: `scaleX(${Math.max(0.03, progress)})` }" /></div><p class="dim">Preparando la banda…</p></template><template v-else><h2>No se ha podido abrir</h2><p>{{ error }}</p><button class="btn main" @click="back()">Volver</button></template></div>
@@ -291,20 +350,23 @@ const rated = (r: Rating) => { if (done.value) done.value = { ...done.value, rat
     <header class="top" :inert="phase === 'playing'">
       <button class="btn round soft" aria-label="Volver" @click="back()"><Icon name="back" /></button>
       <div class="grow ttl"><h1>{{ card.title }}</h1><p>{{ card.composer }}</p></div>
-      <template v-if="!kids && !listen"><button class="btn round soft" aria-label="Altavoz" @click="sheet = 'speaker'"><Icon name="speaker" /></button><button class="btn round soft" aria-label="Partitura y efectos" @click="sheet = 'view'"><Icon name="text" /></button></template>
+      <template v-if="!kids && !listen"><button v-if="info?.solo.length" class="btn round soft" :class="{ sel: settings.ear }" aria-label="Escucharme al tocar" :aria-pressed="settings.ear" @click="sheet = 'ear'"><Icon name="mic" /></button><button class="btn round soft" aria-label="Altavoz" @click="sheet = 'speaker'"><Icon name="speaker" /></button><button class="btn round soft" aria-label="Partitura y efectos" @click="sheet = 'view'"><Icon name="text" /></button></template>
     </header>
 
-    <div v-if="phase === 'playing'" class="live"><span v-if="settings.fps" class="num fps">{{ fps }}</span><span class="num">{{ Math.round(live * 100) }} %</span><span v-if="loop">Vuelta {{ lap + 1 }}</span><button aria-label="Pausa" @click.stop="pause"><Icon name="pause" :size="26" /></button></div>
+    <div v-if="phase === 'playing'" class="live"><span v-if="settings.fps" class="num fps">{{ fps }}</span><Icon v-if="hears" name="mic" :size="20" /><span class="num">{{ Math.round(live * 100) }} %</span><span v-if="loop">Vuelta {{ lap + 1 }}</span><button aria-label="Pausa" @click.stop="pause"><Icon name="pause" :size="26" /></button></div>
     <footer v-if="phase === 'ready' && !picking && !done" class="ctl">
       <template v-if="kids"><button class="btn soft" :aria-pressed="rate < 1" :class="{ sel: rate < 1 }" @click="setRate(0.7)">Despacio</button><button class="btn main big" @click="play()"><Icon name="play" :size="30" />Tocar</button><button class="btn soft" :class="{ sel: rate >= 1 }" @click="setRate(1)">Normal</button><button class="btn round soft" aria-label="Volumen" @click="sheet = 'mix'"><Icon name="volume" /></button></template>
       <template v-else>
         <button class="btn round soft opt" aria-label="Ir al principio" :disabled="!pos" @click="step(-9999)"><Icon name="start" /></button>
         <button class="btn soft" :disabled="!e.canStretch" @click="sheet = 'speed'"><Icon name="speed" /><span class="num">{{ Math.round(rate * 100) }} %</span></button>
         <button class="btn main go" aria-label="Tocar" @click="play()"><Icon name="play" :size="30" /></button>
-        <button class="btn soft" :class="{ sel: loop }" @click="loop ? (sheet = 'loop') : pick()"><Icon name="loop" /><span class="lbl">{{ label }}</span></button>
+        <button class="btn soft" :class="{ sel: loop }" @click="loop ? (sheet = 'loop') : pick()"><Icon name="loop" /><span class="lbl">{{ label }}</span><span class="lbl sh num">{{ loop ? (loop[0] === loop[1] ? loop[0] + 1 : `${loop[0] + 1}–${loop[1] + 1}`) : 'Repetir' }}</span></button>
         <button class="btn round soft" aria-label="Volúmenes y metrónomo" @click="sheet = 'mix'"><Icon name="volume" /></button>
       </template>
     </footer>
+    <div v-if="phase === 'ready' && !done && !picking && !kids && (thinking || (report && !report.deaf))" class="said" role="status"><span v-if="thinking">Repasando lo que has tocado…</span><template v-else-if="report"><b class="num">{{ Math.floor(report.accuracy * 100) }} %</b><span v-if="!report.wrong && !report.missing">Todas en su sitio</span>
+      <span v-if="report.wrong"><svg viewBox="0 0 22 22"><path :d="circle(11, 11, 8, 7, 3)" /></svg>{{ plural(report.wrong, 'cambiada', 'cambiadas') }}</span><span v-if="report.missing"><svg viewBox="0 0 22 22"><path :d="brackets(11, 11, 8, 7, 3)" /></svg>{{ report.missing }} sin sonar</span><span v-if="tardy"><svg viewBox="0 0 26 22"><path :d="arrow(12, 11, 1, 3)" /></svg>{{ plural(tardy, 'tarde', 'tarde') }}</span><span v-if="early"><svg viewBox="0 0 26 22"><path :d="arrow(13, 11, -1, 3)" /></svg>{{ plural(early, 'pronto', 'pronto') }}</span><button aria-label="Borrar las marcas" @click="forget"><Icon name="close" :size="20" /></button></template></div>
+    <div v-if="phase === 'ready' && coarse && !settings.shown && !kids && !listen && !done && !picking && !loop && !thinking && !report" class="said tips"><ul><li><b>Pellizca</b> para agrandar la partitura</li><li><b>Toca dos veces</b> para tocar desde ahí</li><li><b>Mantén y arrastra</b> para repetir un trozo</li></ul><button class="btn soft" @click="learnt">Entendido</button></div>
     <footer v-if="picking" class="ctl pick"><span>{{ picking === 1 ? 'Toca el primer compás del trozo' : 'Ahora toca el último' }}</span><button class="btn soft" @click="picking = 0; loop = null">Cancelar</button></footer>
 
     <Sheet v-if="sheet === 'speed'" title="Velocidad" @close="sheet = ''">
@@ -315,7 +377,7 @@ const rated = (r: Rating) => { if (done.value) done.value = { ...done.value, rat
     </Sheet>
     <Sheet v-if="sheet === 'mix'" title="Volúmenes" @close="sheet = ''">
       <label class="vol">Banda<Slider label="Banda" :min="0" :max="100" :model-value="Math.round(settings.volBand * 100)" @update:model-value="settings.volBand = $event / 100" /></label>
-      <label v-if="e.hasSolo" class="vol">{{ card.instrument }} guía<Slider label="Flauta guía" :min="0" :max="100" :model-value="Math.round(settings.volSolo * 100)" @update:model-value="settings.volSolo = $event / 100" /></label>
+      <label v-if="e.hasSolo && !hears" class="vol">{{ card.instrument }} guía<Slider label="Flauta guía" :min="0" :max="100" :model-value="Math.round(settings.volSolo * 100)" @update:model-value="settings.volSolo = $event / 100" /></label>
       <Toggle v-model="settings.click" label="Metrónomo" /><label v-if="settings.click" class="vol">Metrónomo<Slider label="Volumen del metrónomo" :min="0" :max="100" :model-value="Math.round(settings.volClick * 100)" @update:model-value="settings.volClick = $event / 100" /></label>
       <template v-if="!kids"><h3>Antes de empezar</h3><div class="row wrap"><button v-for="n in ([0, 1, 2] as const)" :key="n" class="chip" :aria-pressed="settings.countIn === n" @click="settings.countIn = n">{{ ['Sin claqueta', 'Un compás', 'Dos compases'][n] }}</button></div>
         <h3>Tiempo para coger el instrumento</h3><div class="row wrap"><button v-for="n in ([0, 3, 6] as const)" :key="n" class="chip" :aria-pressed="settings.wait === n" @click="settings.wait = n">{{ n ? n + ' segundos' : 'Ninguno' }}</button></div></template>
@@ -331,8 +393,13 @@ const rated = (r: Rating) => { if (done.value) done.value = { ...done.value, rat
       <Toggle v-model="settings.names" label="Nombres de las notas" />
       <Graphics brief />
     </Sheet>
+    <Sheet v-if="sheet === 'ear'" title="Escucharme al tocar" @close="sheet = ''">
+      <Toggle v-model="settings.ear" label="Usar el micrófono" note="Al parar verás en la partitura qué notas han salido distintas" />
+      <p v-if="micError" role="alert" class="er">{{ micError }}</p>
+      <p class="dim small tip">Cuanto menos oiga el micrófono a la banda, mejor te oye a ti: lo ideal son unos auriculares, o el altavoz lejos y tú cerca. Si no está seguro de una nota, no la cuenta.</p><p class="dim small tip">La flauta guía se calla mientras te escucha. El sonido no se guarda ni sale de este dispositivo.</p>
+    </Sheet>
     <SpeakerSheet v-if="sheet === 'speaker'" @close="sheet = ''" />
-    <Results v-if="done && info" :session="done" :info="info" :next="next" @rated="rated" @again="again" @leave="back()" />
+    <Results v-if="done && info" :session="done" :info="info" :next="next" :report="report" :thinking="thinking" @look="done = null" @rated="rated" @again="again" @leave="back()" />
   </div>
 </template>
 
@@ -342,7 +409,7 @@ const rated = (r: Rating) => { if (done.value) done.value = { ...done.value, rat
 /* The paper scrolls with the notes; the light and the ink stay on the glass, between the two */
 .roll{position:relative;min-height:100%;background:url(../assets/paper.webp) 0 0/768px}.night .roll{background:none}
 .glass{position:absolute;inset:0;pointer-events:none}.glass.off{opacity:0;transition:opacity .3s}.glass :deep(canvas){position:sticky;top:0;display:block;width:100%;height:100vh;height:100dvh}
-.view{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;cursor:pointer}.view::-webkit-scrollbar{display:none}
+.view{position:absolute;inset:0;touch-action:pan-y;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;cursor:pointer}.view::-webkit-scrollbar{display:none}
 .paper{position:relative;max-width:1320px;margin:0 auto;padding:calc(92px + var(--st)) calc(10px + var(--sr)) 60vh calc(10px + var(--sl))}
 .score{color:inherit}.score :deep(svg){display:block;width:100%;height:auto;color:inherit;fill:currentColor}.score :deep(.sys){contain:layout style;will-change:transform}.score :deep(.sys+.sys){margin-top:6px}.named .score :deep(.sys+.sys){margin-top:26px}
 .score :deep(g.on){color:var(--mk);fill:var(--mk);stroke:var(--mk)}.score :deep(.ash),.score.strung :deep(g.staff>path){visibility:hidden}.score :deep(.back){animation:back .5s ease-out}
@@ -353,13 +420,16 @@ const rated = (r: Rating) => { if (done.value) done.value = { ...done.value, rat
 .curs.soft :deep(i),.curs.line :deep(i){display:none}.curs.line :deep(.cur::before){left:-1px;width:2px;background:var(--mk)}
 .lp{position:absolute;left:0;top:0;background:var(--mk);opacity:.15}.lp.a{border-radius:14px 0 0 14px}.lp.z{border-radius:0 14px 14px 0}.lp.a.z{border-radius:14px}
 .tag{position:absolute;left:0;top:0;width:0;pointer-events:none}.tag b{position:absolute;transform:translateX(-50%);font:600 14px/1 var(--display);opacity:.85}.kids .tag b{font-size:17px}
+.pen{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:visible;animation:back .5s ease}.pen path,.said path{fill:none;stroke:#b8321f;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;opacity:.86}.pen text{font:700 15px var(--display);fill:#b8321f;text-anchor:middle}.night .pen path,.night .said path{stroke:#ff9d7a}.night .pen text{fill:#ff9d7a}
+.said{position:absolute;left:50%;bottom:calc(118px + var(--sb));transform:translateX(-50%);display:flex;align-items:center;gap:6px 18px;flex-wrap:wrap;justify-content:center;width:max-content;max-width:calc(100% - 24px);padding:6px 10px 6px 20px;min-height:52px;border-radius:26px;background:#fbf5e6;color:#1d1815;box-shadow:0 4px 18px #0003;font-weight:600;font-size:16px;animation:rise .4s var(--ease)}.night .said{background:#1f4550;color:#f7f0e1}.said b{font:800 24px var(--display)}.said span{display:inline-flex;align-items:center;gap:5px}.said svg{height:22px}.said button{width:44px;height:44px;display:grid;place-items:center;opacity:.7}.tips{padding:14px 14px 14px 22px;gap:12px 22px}.tips ul{margin:0;padding:0;list-style:none;font-weight:400;line-height:1.55}.tips b{font:600 1em var(--body)}.said .btn{width:auto;height:auto;display:inline-flex;opacity:1}
+.size{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:14px 26px;border-radius:30px;background:#17212be6;color:#f7f0e1;font:800 34px/1 var(--display);pointer-events:none}.er{color:#ffc4b3;margin:6px 0}.tip{margin-top:12px}
 .line{position:absolute;inset:auto 0 0;height:4px}.line i{display:block;height:100%;background:var(--mk);transform-origin:0 0;transform:scaleX(0)}
-.top{position:absolute;inset:0 0 auto;display:flex;align-items:center;gap:10px;padding:calc(12px + var(--st)) calc(14px + var(--sr)) 26px calc(14px + var(--sl));transition:transform .45s var(--ease),opacity .3s}
+.top{isolation:isolate;position:absolute;inset:0 0 auto;display:flex;align-items:center;gap:10px;padding:calc(12px + var(--st)) calc(14px + var(--sr)) 26px calc(14px + var(--sl));transition:transform .45s var(--ease),opacity .3s}
 .top::before{content:"";position:absolute;inset:0;z-index:-1;background:url(../assets/paper.webp) 0 0/768px;-webkit-mask:linear-gradient(#000 55%,#0000);mask:linear-gradient(#000 55%,#0000)}
 .night .top::before{background:#0a1a21e6}.playing .top{transform:translateY(-100%);opacity:0;pointer-events:none}
 .ttl{min-width:0}.ttl h1{font-size:21px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ttl p{font-size:15px;opacity:.72;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .stand .btn.soft{background:#17212b;color:#f7f0e1}.night .btn.soft{background:#1f4550}.stand .top .btn.soft{background:#17212b18;color:inherit}.night .top .btn.soft{background:#ffffff1a}
-.stand .btn.sel{background:var(--amber);color:#2a1c04}
+.stand .btn.sel,.stand .top .btn.sel{background:var(--amber);color:#2a1c04}
 .ctl{position:absolute;left:50%;bottom:calc(18px + var(--sb));transform:translateX(-50%);display:flex;align-items:center;justify-content:center;gap:10px;animation:rise .4s var(--ease);max-width:calc(100% - 20px)}.go{width:84px;height:84px;border-radius:42px;padding:0;flex:none;box-shadow:0 8px 26px #0005}.go svg{margin-left:3px}
 .pick{background:#17212b;color:#f7f0e1;border-radius:34px;padding:9px 9px 9px 24px;font-weight:600}.night .pick{background:#1f4550}.pick .btn.soft{background:#ffffff22}
 .live{position:absolute;right:calc(14px + var(--sr));top:calc(12px + var(--st));display:flex;align-items:center;gap:14px;font-weight:600;font-size:16px;padding-left:18px;border-radius:26px;background:#17212b26}.night .live{background:#0a1a21a6}.fps{opacity:.6;font-size:15px}.live button{width:50px;height:50px;display:grid;place-items:center}
@@ -368,6 +438,7 @@ const rated = (r: Rating) => { if (done.value) done.value = { ...done.value, rat
 .pop-enter-active{transition:transform .28s var(--ease),opacity .12s}.pop-leave-active{transition:opacity .16s}.pop-enter-from{transform:scale(1.35);opacity:0}.pop-leave-to{opacity:0}
 .spd{display:flex;align-items:center;justify-content:center;gap:26px;margin-bottom:6px}.spd div{text-align:center;min-width:130px}.spd b{display:block;font:800 48px/1 var(--display)}.wrap{flex-wrap:wrap;gap:8px;margin:6px 0 14px}.vol{display:block;font-weight:600;margin-bottom:4px}h3{font-size:19px;margin:16px 0 4px}.acts{margin-top:18px;flex-wrap:wrap}
 @keyframes back{from{opacity:0}}@keyframes rise{from{transform:translate(-50%,40px);opacity:0}}
-@media (max-width:560px){.ctl{gap:7px}.ctl .btn:not(.go,.big,.round){padding:0 15px}.lbl{max-width:92px;overflow:hidden;text-overflow:ellipsis}.opt{display:none}.go{width:76px;height:76px}.kids .ctl .btn{padding:0 14px}.kids .ctl .btn.round{padding:0}}
-@media (max-height:480px){.paper{padding-top:calc(64px + var(--st))}.go{width:64px;height:64px}.ctl{bottom:calc(10px + var(--sb))}.top{padding-top:8px}}
+.sh{display:none}
+@media (max-width:560px){.lbl{display:none}.sh{display:inline}.ctl{gap:7px}.ctl .btn:not(.go,.big,.round){padding:0 15px}.opt{display:none}.go{width:76px;height:76px}.kids .ctl .btn{padding:0 14px}.kids .ctl .btn.round{padding:0}}
+@media (max-height:480px){.said{bottom:calc(84px + var(--sb));min-height:44px;padding-block:0}.paper{padding-top:calc(64px + var(--st))}.go{width:64px;height:64px}.ctl{bottom:calc(10px + var(--sb))}.top{padding-top:8px}}
 </style>

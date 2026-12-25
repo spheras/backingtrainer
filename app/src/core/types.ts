@@ -26,6 +26,7 @@ export interface Session {
   id?: number; profile: string; piece: string; title: string; at: number
   /** seconds with music sounding */ seconds: number
   rate: number; from: number; to: number; completed: boolean; solo: boolean; loops: number; rating?: Rating
+  /** 0 to 1: written notes that were heard, if the app was listening */ accuracy?: number
 }
 export interface PieceState {
   key: string; profile: string; piece: string
@@ -34,6 +35,7 @@ export interface PieceState {
   stars: number; fav: boolean
   /** bar index -> how often it was repeated or stopped at */ heat: Record<number, number>
   loop?: [number, number]
+  /** accuracy of the last time it was listened to from start to end */ acc?: number
 }
 export interface Speaker { id: string; name: string; delay: number | null }
 export interface Profile {
@@ -46,6 +48,7 @@ export interface Settings {
   /** what automatic quality ended up with on this device */ detail: number
   cursor: 'trail' | 'soft' | 'line' | 'none'; fps: boolean
   /** judge the playing with the microphone */ ear: boolean
+  /** the gestures of the stand have been explained */ shown: boolean
   volBand: number; volSolo: number; volClick: number; click: boolean
   countIn: 0 | 1 | 2; wait: 0 | 3 | 6; loopBreath: boolean; a4: number
   speakers: Speaker[]; speaker: string; keepAwake: boolean

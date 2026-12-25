@@ -3,7 +3,7 @@
  --st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px)}
 .kids{--bg:#10405a;--bg2:#15506e;--card:#1b6080;--card2:#257695;--dim:#c3dde6;--r:30px;--gap:20px}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body,#app{height:100%}html{overscroll-behavior:none;touch-action:manipulation}
+html,body,#app{height:100%}html{overscroll-behavior:none;touch-action:pan-x pan-y}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.45 var(--body);overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-text-size-adjust:none}
 h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1.08;margin:0;letter-spacing:-.01em;text-wrap:balance}
 p{margin:0;text-wrap:pretty}

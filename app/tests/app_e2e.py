@@ -100,11 +100,49 @@ def smooth(a):
         d = a.g.evaluate("new Promise(ok => { const d = []; let l = 0; const f = t => { if (l) d.push(t - l); l = t; if (d.length < 480) requestAnimationFrame(f); else ok(d) }; requestAnimationFrame(f) })"); q = a.g.evaluate('__stand.fx()'); a.g.evaluate('__stand.pause()'); time.sleep(.4)
         m = sorted(d)[len(d) // 2]; late = sum(x > m * 1.6 for x in d) / len(d); print(f'   {name}, CPU/{k}: {1000 / m:.0f} fps, late frames {late:.1%}, worst {max(d):.0f} ms, {q}'); assert q['on']; assert m < 18 and late < .05
 
+MIC = """navigator.mediaDevices.getUserMedia = async () => { const e = __app, c = e.ctx, d = c.createMediaStreamDestination(), l = c.createDelay(1), g = c.createGain(); l.delayTime.value = .15; g.gain.value = .3; e.output.connect(l).connect(g).connect(d); window.__mic = d; return d.stream }
+window.__flute = wrong => { (window.__old ?? []).forEach(s => s.stop()); window.__old = []; const e = __app, c = e.ctx, l = e.log[0], v = c.createGain(); v.gain.value = .9; v.connect(__mic); __stand.info().solo.forEach(([q, d, m], i) => { const a = __stand.sec(q), n = __stand.sec(q + d) - a, x = i in wrong ? wrong[i] : 0; if (x === null || a < l.from - .01) return; const s = c.createBufferSource(), g = c.createGain(), t = l.play + a - l.from + .17; s.buffer = e.solo; s.playbackRate.value = 2 ** (x / 12); s.connect(g).connect(v); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(1, t + .01); g.gain.setValueAtTime(1, t + n - .02); g.gain.linearRampToValueAtTime(0, t + n); s.start(t, a); s.stop(t + n + .01); __old.push(s) }) }"""
+
+def ear(a):
+    "listens to a flute with three mistakes and a missing note, with the band sounding in the same microphone"
+    a.c.add_init_script("addEventListener('DOMContentLoaded', () => { " + MIC + " })"); a.enter(); a.open('Cumpleaños'); a.g.click('[aria-label="Escucharme al tocar"]'); a.g.click('dialog [role=switch]'); time.sleep(.8); a.shot('ear1'); assert a.g.evaluate('__stand.ear.on'); a.g.keyboard.press('Escape'); time.sleep(.4)
+    bad = {3: 2, 8: None, 12: -1, 17: 1}; js = 'x => __flute(x)'; arg = {str(k): v for k, v in bad.items()}
+    def play(): a.g.evaluate('__stand.play()'); a.g.evaluate(js, arg)
+    def verdicts(): return a.g.evaluate("__stand.told().map(t => [t.h.v, t.h.midi ?? null, t.h.off ?? null])")
+    play(); time.sleep(13); a.g.evaluate('__stand.pause()'); a.wait('__stand.report()', 15); time.sleep(.7); a.shot('ear2'); v = verdicts(); print('   paused:', len(v), 'notes,', [(i, *x[:2]) for i, x in enumerate(v) if x[0] != 'ok']); assert len(v) > 6 and v[3][0] == 'wrong' and sum(x[0] == 'ok' for x in v) >= len(v) - 4 and a.g.locator('.pen path').count() >= 1
+    a.g.evaluate('__stand.e.where()'); a.g.evaluate("document.querySelector('[aria-label=\"Ir al principio\"]').click()"); play(); a.wait('document.querySelector(".res .pc")', 70); time.sleep(.6); a.shot('ear3'); v = verdicts(); r = a.g.evaluate('__stand.report()'); midi = a.g.evaluate('__stand.info().solo.map(n => n[2])')
+    print('   whole:', {k: (round(x, 3) if isinstance(x, float) else x) for k, x in r.items() if k != 'notes'}); assert r['leak'] and abs(r['delay'] - .15) < .08
+    for i, x in bad.items(): assert v[i][0] == ('missing' if x is None else 'wrong') and (x is None or v[i][1] == midi[i] + x), (i, x, v[i])
+    assert all(x[0] == 'ok' or i in bad for i, x in enumerate(v)), [(i, x) for i, x in enumerate(v) if x[0] != 'ok']; s = a.db('sessions')[-1]; assert abs(s['accuracy'] - (len(v) - 4) / len(v)) < .001 and s['rating'], s
+    a.g.click('text=Ver los fallos'); time.sleep(.6); a.shot('ear4'); assert a.g.locator('.pen path').count() == 4
+
+def touch(a):
+    "with fingers, on a phone: pinch, hold and drag, two taps; and nothing too small for a fingertip"
+    g = a.g; g.set_viewport_size({'width': 390, 'height': 844}); cdp = a.c.new_cdp_session(g); cdp.send('Emulation.setEmitTouchEventsForMouse', {'enabled': False}); cdp.send('Emulation.setTouchEmulationEnabled', {'enabled': True, 'maxTouchPoints': 5}); tiny = {}
+    def fingers(kind, *pts): cdp.send('Input.dispatchTouchEvent', {'type': kind, 'touchPoints': [{'x': x, 'y': y, 'id': i} for i, (x, y) in enumerate(pts)]})
+    def audit(where):
+        for t in g.evaluate("[...document.querySelectorAll('button,input[type=range],select')].filter(e => { const r = e.getBoundingClientRect(); return r.width && r.top < innerHeight && r.bottom > 0 && !e.closest('[inert]') && (r.width < 40 || r.height < 40) }).map(e => (e.ariaLabel || e.innerText || e.className).slice(0, 30) + ' ' + Math.round(e.getBoundingClientRect().width) + 'x' + Math.round(e.getBoundingClientRect().height))"): tiny.setdefault(where, []).append(t)
+    a.enter(); audit('library'); [(g.click(f'nav >> text={t}'), time.sleep(.6), audit(t)) for t in ('Progreso', 'Afinador', 'Ajustes')]; g.click('nav >> text=Biblioteca'); time.sleep(.5); a.open('Greensleeves', False); audit('piece'); g.click('.acts .main'); a.ready(); time.sleep(1.2); audit('stand'); over = lambda: g.evaluate("[...document.querySelectorAll('.ctl button')].some(b => { const r = b.getBoundingClientRect(); return r.width && (r.left < 0 || r.right > innerWidth) })"); assert not over(); a.shot('touch1')
+    bar = lambda i: g.evaluate("i => { const b = document.getElementById(__stand.parsed().bars[i].id).querySelector('g.staff>path').getBoundingClientRect(); return [b.left + b.width / 2, b.top + 12] }", i); before = a.st()['systems']
+    fingers('touchStart', (150, 400)); fingers('touchStart', (150, 400), (240, 400))
+    for k in range(1, 9): fingers('touchMove', (150 - 5 * k, 400), (240 + 5 * k, 400)); time.sleep(.03)
+    a.shot('touch2'); assert g.locator('.size').is_visible(); fingers('touchEnd'); time.sleep(1.2); a.shot('touch3'); s = a.st(); assert s['systems'] > before and s['phase'] == 'ready' and g.locator('.size').count() == 0 and g.evaluate("document.querySelector('.paper').style.transform") == '' and g.evaluate('visualViewport.scale') == 1, s
+    x, y = bar(5); fingers('touchStart', (x, y)); time.sleep(.55); X, Y = bar(8)
+    for k in range(1, 11): fingers('touchMove', (x + (X - x) * k / 10, y + (Y - y) * k / 10)); time.sleep(.03)
+    a.shot('touch4'); fingers('touchEnd'); time.sleep(.4); assert a.st()['loop'] == [5, 8] and a.st()['phase'] == 'ready', a.st(); a.shot('touch5'); assert not over(), 'the controls do not fit'
+    top = g.evaluate("document.querySelector('.view').scrollTop"); fingers('touchStart', (200, 600))
+    for k in range(1, 9): fingers('touchMove', (200, 600 - 30 * k)); time.sleep(.02)
+    fingers('touchEnd'); time.sleep(1.4); assert g.evaluate("document.querySelector('.view').scrollTop") > top + 100 and a.st()['phase'] == 'ready', 'one finger must scroll'
+    n = g.evaluate("__stand.parsed().bars.findIndex(b => { if (b.i < 9) return false; const r = document.getElementById(b.id).querySelector('g.staff>path').getBoundingClientRect(); return r.top > 250 && r.left > 10 })"); x, y = bar(n)
+    for _ in 1, 2: fingers('touchStart', (x, y)); fingers('touchEnd'); time.sleep(.02)
+    a.wait('__stand.s.phase=="playing"'); time.sleep(2.5); q = a.st()['q']; b = g.evaluate('i => { const b = __stand.parsed().bars[i]; return [b.q, b.end] }', n); assert b[0] - 3.1 <= q <= b[1] + 6, (n, b, q); a.shot('touch6')
+    fingers('touchStart', (200, 500)); fingers('touchEnd'); time.sleep(.5); assert a.st()['phase'] == 'ready', 'a tap must pause'; print('   smaller than 40 px:', tiny or 'nothing')
+
 def private(a):
     "without a database it still plays, and says that nothing will be remembered"
     a.c.add_init_script("for (const k of ['indexedDB', 'caches', 'localStorage']) Object.defineProperty(window, k, { get() { throw new DOMException('no', 'SecurityError') } }); navigator.serviceWorker.register = async () => { throw new DOMException('no', 'SecurityError') }"); a.enter(); a.open('Nana'); a.g.click('.go'); time.sleep(2); assert a.st()['phase'] == 'playing'; a.g.evaluate('__stand.pause()'); a.errors.clear()
 
-ALL = [private, finish, loops, everything, bring, offline, turn, kids, smooth]
+ALL = [private, finish, loops, everything, bring, offline, turn, kids, ear, touch, smooth]
 if __name__ == '__main__':
     names = [x for x in sys.argv[1:] if '/' not in x]; bad = 0
     with sync_playwright() as p:

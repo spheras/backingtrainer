@@ -15,19 +15,18 @@ export interface Report {
   /** seconds the player tends to come after (or before, negative) the band; null when it cannot be known */ lean: number | null
   /** cents against the band */ tuning: number | null
 }
-const N = 4096, HOP = 512, SHORT = 1024
 const median = (a: ArrayLike<number>) => { if (!a.length) return 0; const s = Float64Array.from(a as number[]).sort(), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2 }
 const WEIGHT = [1, 0.8, 0.6, 0.35]
 
 /** Delay of the speaker in the microphone, by the phase of both. `sure`: how far the peak stands out. */
 export function echo(mic: ArrayLike<number>, ref: ArrayLike<number>, sr: number, max = 0.9): { delay: number; sure: number } {
-  const n = 65536, f = new FFT(n), sumR = new Float32Array(n), sumI = new Float32Array(n), re = new Float32Array(n), im = new Float32Array(n), w = hann(n), blocks = Math.max(1, Math.min(24, Math.floor(mic.length / (n / 2)) - 1)), hop = Math.max(1, Math.floor((mic.length - n) / blocks)); let used = 0
+  const n = sr > 16000 ? 65536 : 32768, f = new FFT(n), sumR = new Float32Array(n), sumI = new Float32Array(n), re = new Float32Array(n), im = new Float32Array(n), w = hann(n), blocks = Math.max(1, Math.min(24, Math.floor(mic.length / (n / 2)) - 1)), hop = Math.max(1, Math.floor((mic.length - n) / blocks)); let used = 0
   for (let b = 0; b <= blocks; b++) {
     const at = Math.max(0, b * hop); if (b && at + n > mic.length) break
     let e = 0; for (let i = 0; i < n; i++) { re[i] = (mic[at + i] ?? 0) * w[i]; im[i] = (ref[at + i] ?? 0) * w[i]; e += im[i] * im[i] } if (e < 1e-4) continue
     f.run(re, im); used++
     for (let k = 1; k < n / 2; k++) {
-      if (k * sr < 150 * n || k * sr > 7000 * n) continue
+      if (k * sr < 150 * n || k * sr > Math.min(7000, sr * 0.45) * n) continue
       const j = n - k, mr = (re[k] + re[j]) / 2, mi = (im[k] - im[j]) / 2, rr = (im[k] + im[j]) / 2, ri = (re[j] - re[k]) / 2, x = mr * rr + mi * ri, y = mi * rr - mr * ri, m = Math.sqrt(x * x + y * y) + 1e-9; sumR[k] += x / m; sumI[k] += y / m
     }
   }
@@ -38,14 +37,15 @@ export function echo(mic: ArrayLike<number>, ref: ArrayLike<number>, sr: number,
 }
 
 export function judge(mic: ArrayLike<number>, ref: ArrayLike<number>, sr: number, expected: Expected[], progress: (p: number) => void = () => {}): Report {
+  const N = sr > 16000 ? 4096 : 2048, HOP = N / 8, SHORT = N / 4                         // about 170 ms: enough to tell two semitones apart from the lowest note
   const frames = Math.max(0, Math.floor((mic.length - N) / HOP) + 1), bins = N / 2, empty = (): Report => ({ notes: expected.map(() => ({ v: 'doubt' })), ok: 0, wrong: 0, missing: 0, doubt: expected.length, accuracy: 0, deaf: true, leak: false, delay: 0, lean: null, tuning: null })
   if (!frames || !expected.length) return empty()
   const { delay, sure } = echo(mic, ref, sr), leak = sure > 9; progress(0.1)
 
-  // Only up to 7 kHz: enough for the fourth harmonic of the highest notes that matter
-  const top = Math.min(bins, Math.ceil((7000 * N) / sr)), M: Float32Array[] = [], B: Float32Array[] = [], f = new FFT(N), w = hann(N), X = new Float32Array(bins), Y = new Float32Array(bins), late = leak ? Math.round(delay * sr) : 0
+  // Up to 7 kHz, or as far as the recording goes
+  const top = Math.min(bins, Math.ceil((7000 * N) / sr), Math.floor(bins * 0.93)), M: Float32Array[] = [], B: Float32Array[] = [], f = new FFT(N), w = hann(N), X = new Float32Array(bins), Y = new Float32Array(bins), late = leak ? Math.round(delay * sr) : 0
   const slice = new Float32Array(N), other = new Float32Array(N)
-  for (let i = 0; i < frames; i++) { const at = i * HOP; for (let k = 0; k < N; k++) { slice[k] = mic[at + k]; other[k] = ref[at + k - late] ?? 0 } f.pair(slice, other, 0, w, X, Y); M.push(X.slice(0, top)); B.push(Y.slice(0, top)); if (i % 400 === 0) progress(0.1 + (0.6 * i) / frames) }
+  for (let i = 0; i < frames; i++) { const at = i * HOP; for (let k = 0; k < N; k++) { slice[k] = mic[at + k]; other[k] = ref[at + k - late] ?? 0 } f.pair(slice, other, 0, w, X, Y); M.push(X.slice(0, top)); B.push(Y.slice(0, top)); if (i % 200 === 0) progress(0.1 + (0.6 * i) / frames) }
 
   /** How much of a note there is in a spectrum */
   let tune = 0
@@ -58,9 +58,9 @@ export function judge(mic: ArrayLike<number>, ref: ArrayLike<number>, sr: number
   const quiet: number[] = []; for (let i = 0; i < frames; i++) if (!busy[i]) quiet.push(i)
   const H = new Float32Array(top)
   if (leak) {
-    const raw = new Float32Array(top).fill(-1), few = quiet.length >= 30, use = few ? quiet : Array.from({ length: frames }, (_, i) => i), r: number[] = [], b: number[] = []
+    const raw = new Float32Array(top).fill(-1), few = quiet.length >= 30, all = few ? quiet : Array.from({ length: frames }, (_, i) => i), use = all.length > 260 ? Array.from({ length: 260 }, (_, i) => all[Math.floor((i * all.length) / 260)]) : all, b = new Float32Array(use.length), r: number[] = []
     for (let k = 1; k < top; k++) {
-      b.length = r.length = 0; for (const i of use) b.push(B[i][k]); const sorted = [...b].sort((x, y) => x - y), floor = Math.max(1e-4, sorted[Math.floor(sorted.length * 0.6)]); for (let j = 0; j < use.length; j++) if (b[j] >= floor) r.push(M[use[j]][k] / b[j])
+      r.length = 0; for (let j = 0; j < use.length; j++) b[j] = B[use[j]][k]; const sorted = b.slice().sort(), floor = Math.max(1e-4, sorted[Math.floor(sorted.length * 0.6)]); for (let j = 0; j < use.length; j++) if (b[j] >= floor) r.push(M[use[j]][k] / b[j])
       if (r.length >= 6) { r.sort((x, y) => x - y); raw[k] = Math.min(10, r[Math.floor(r.length * (few ? 0.6 : 0.25))] * (few ? 1 : 1.5)) }
     }
     let lastGood = 0; for (let k = 0; k < top; k++) if (raw[k] < 0) raw[k] = lastGood; else lastGood = raw[k]
@@ -76,9 +76,13 @@ export function judge(mic: ArrayLike<number>, ref: ArrayLike<number>, sr: number
   const fit = (from: number, to: number) => { let best = from, top = -1; const some = expected.length > 160 ? expected.filter((_, i) => i % Math.ceil(expected.length / 160) === 0) : expected; for (let d = from; d <= to + 1e-9; d += 0.02) { let s = 0; for (const e of some) { const m = at(Math.min(e.t1, e.t0 + 0.5) / 2 + e.t0 / 2 + d), a = strength(P[m], e.midi), o = Math.max(strength(P[m], e.midi - 1), strength(P[m], e.midi + 1), strength(P[m], e.midi - 2), strength(P[m], e.midi + 2)); s += a > o * 1.2 ? 1 : 0 } if (s > top + 0.5) { top = s; best = d } else if (s > top - 0.5) best += 0.01 } return best }
   if (!leak) D = fit(0, 0.6); else { const d = fit(Math.max(0, D0 - 0.12), D0 + 0.2); D = D0 + (d - D0) * 0.6 }            // most people play a little behind or ahead
 
-  // A flute is rarely at exactly 440
+  // A flute is rarely at exactly 440. Read on the first harmonic high enough to be measured with care, and straight from the microphone
   const cents: number[] = []
-  for (const e of expected) { if (e.t1 - e.t0 < 0.2) continue; const i = at((e.t0 + e.t1) / 2 + D), f0 = 440 * 2 ** ((e.midi - 69) / 12), c = (f0 * N) / sr, a = Math.floor(c * 2 ** (-0.6 / 12)), b = Math.ceil(c * 2 ** (0.6 / 12)); if (b + 1 >= top) continue; let k = a; for (let j = a; j <= b; j++) if (P[i][j] > P[i][k]) k = j; const y0 = P[i][k - 1], y1 = P[i][k], y2 = P[i][k + 1]; if (y1 <= 0 || y1 < 4 * L[i][k]) continue; const z = (y0 - y2) / (2 * (y0 - 2 * y1 + y2) || 1); cents.push(1200 * Math.log2(((k + Math.max(-0.5, Math.min(0.5, z))) * sr) / N / f0)) }
+  for (const e of expected) {
+    if (e.t1 - e.t0 < 0.2) continue; const i = at((e.t0 + e.t1) / 2 + D), f0 = 440 * 2 ** ((e.midi - 69) / 12), h = Math.max(1, Math.ceil(700 / f0)), c = (f0 * h * N) / sr, a = Math.floor(c * 2 ** (-0.6 / 12)), b = Math.ceil(c * 2 ** (0.6 / 12)); if (b + 1 >= top) continue
+    const m = M[i]; let k = a; for (let j = a; j <= b; j++) if (m[j] > m[k]) k = j
+    if (k === a || k === b || m[k] < 5 * L[i][k] || m[k] < 1e-3) continue; const y0 = Math.log(m[k - 1] + 1e-9), y1 = Math.log(m[k]), y2 = Math.log(m[k + 1] + 1e-9); cents.push(1200 * Math.log2(((k + (y0 - y2) / (2 * (y0 - 2 * y1 + y2) || 1)) * sr) / N / h / f0))
+  }
   if (cents.length >= 8) tune = Math.max(-45, Math.min(45, median(cents))) / 100
 
   // Every note: what is there against what should be there
@@ -117,5 +121,5 @@ export function judge(mic: ArrayLike<number>, ref: ArrayLike<number>, sr: number
   const usual = offs.length >= 6 ? median(offs.map(o => o.off)) : null; if (usual !== null) for (const o of offs) out[o.n].off = o.off - usual
   const count = (v: Verdict) => out.filter(x => x.v === v).length, ok = count('ok'), wrong = count('wrong'), missing = count('missing'), doubt = count('doubt'), sure2 = ok + wrong + missing
   progress(1)
-  return { notes: out, ok, wrong, missing, doubt, accuracy: sure2 ? ok / sure2 : 0, deaf: ok < Math.max(3, 0.2 * out.length) || sure2 < 0.4 * out.length, leak, delay, lean: leak && usual !== null ? usual - delay : null, tuning: cents.length >= 8 ? Math.round(tune * 100) : null }
+  return { notes: out, ok, wrong, missing, doubt, accuracy: sure2 ? ok / sure2 : 0, deaf: ok < Math.max(3, 0.2 * out.length) || sure2 < 0.4 * out.length, leak, delay: leak ? delay : 0, lean: leak && usual !== null ? usual - delay : null, tuning: cents.length >= 8 ? Math.round(tune * 100) : null }
 }

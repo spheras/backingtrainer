@@ -24,6 +24,7 @@ export class Engine {
   private passes: Pass[] = []; private plan: ((n: number) => PassPlan | null) | null = null; private timer = 0; private n = 0
   private clock = new SmoothClock(); private exhausted = false; private gen = 0
   private orders: Order[] = []; private pending: Order | null = null
+  /** When each pass sounded, in seconds of the audio clock */ log: { n: number; start: number; play: number; from: number; to: number; rate: number }[] = []
   playing = false; delay: number | null = null
   onInterrupt: () => void = () => {}
 
@@ -35,6 +36,8 @@ export class Engine {
     c.addEventListener('statechange', () => { if (this.playing && c.state !== 'running') this.onInterrupt() })
   }
 
+  /** Everything the app plays, mixed */
+  get output(): AudioNode { return this.out }
   /** Must be called from a tap: browsers keep audio silent until then */
   unlock() { return this.ctx.state === 'running' ? Promise.resolve() : this.ctx.resume() }
   /** Speed changes need a secure page (https or localhost) */
@@ -75,7 +78,7 @@ export class Engine {
     await this.unlock()
     const first = plan(0); if (!first) return
     if (stretch) await this.prepare()
-    this.plan = plan; this.n = 0; this.exhausted = false; this.playing = true; this.clock.reset()
+    this.plan = plan; this.n = 0; this.exhausted = false; this.log = []; this.playing = true; this.clock.reset()
     this.add(this.ctx.currentTime + 0.22 + wait)
     this.timer = window.setInterval(() => this.pump(), 60); this.pump()
   }
@@ -100,7 +103,7 @@ export class Engine {
       this.orders.push({ output: t0, active: true, input: p.from - pre, rate: p.rate }, { output: t1, active: false }); this.obey()
     }
     p.count.forEach((c, k) => this.tick(at + c, k % p.accents === 0, 1.4))
-    this.passes.push(x)
+    this.passes.push(x); this.log.push({ n: x.n, start: at, play, from: p.from, to: p.to, rate: p.rate })
   }
 
   private pump() {
@@ -112,10 +115,11 @@ export class Engine {
     while (this.passes.length > 2 && now > this.passes[0].end + 2) this.passes.shift()
   }
 
-  /** The stretcher only remembers one future order: a new one replaces whatever was still to come. So they are handed over one by one. */
+  /** The stretcher only remembers one future order: a new one replaces whatever was still to come. So they are handed over one by one,
+   *  and only once the previous one is well under way: in the very instant it begins, the next one would still wipe it out and the whole pass would be silent. */
   private obey() {
     const now = this.ctx.currentTime
-    if (this.pending && this.pending.output > now) return
+    if (this.pending && this.pending.output > now - 0.08) return
     this.pending = this.orders.shift() ?? null; if (this.pending) void this.stretch?.schedule(this.pending)
   }
 
