@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest'
 import { TimeMap, SmoothClock, barAt, beatsOf, countIn, interp, mmss } from '../src/core/time'
 import { applySession, hardest, monday, newState, nextRate, perDay, starsFor, suggest } from '../src/core/practice'
 import { arrange, byline } from '../src/core/catalog'
+import { nothing, options, pick, signature } from '../src/core/filter'
+import { fits } from '../src/core/instruments'
 import { checkBackup } from '../src/core/db'
 import type { Bar, PieceCard, Session } from '../src/core/types'
 
@@ -66,4 +68,18 @@ describe('the whole catalogue', () => {
     expect(show(arrange(l, 'recent', false, id => ({ a: now - 9 * 864e5, c: now - 1000 })[id] ?? 0, now))).toEqual(['Últimos 7 días: c', 'Último mes: a', 'Sin tocar todavía: b'])
   })
   it('never loses a piece', () => { const l = Array.from({ length: 40 }, (_, i) => C('p' + i, { level: (i * 7) % 6, duration: i * 11, composer: ['', 'X Y', 'Z'][i % 3], keyName: ['', 'La menor'][i % 2] })); for (const s of ['level', 'author', 'title', 'time', 'key', 'kind', 'recent'] as const) { const g = arrange(l, s); expect(g.flatMap(x => x.list).length).toBe(40); expect(new Set(g.map(x => x.name)).size).toBe(g.length) } })
+})
+
+describe('filters of the catalogue', () => {
+  const P = (id: string, o: object) => ({ id, title: id, subtitle: '', composer: '', collection: 'Bailes', kids: false, level: 1, duration: 60, bpm: 90, keyName: 'Do mayor', palette: ['', '', ''], ambience: 'none', instrument: 'Flauta', range: [62, 74], contour: [], size: 0, rev: '', ...o }) as never
+  const l = [P('a', {}), P('b', { level: 2, range: [60, 90], keyName: 'Si♭ mayor' }), P('c', { level: 2, alone: true, duration: 200, keyName: 'Mi menor' }), P('d', { level: 3, imported: true, keyName: '' })], ids = (x: { id: string }[]) => x.map(p => p.id).join('')
+  it('widens inside a facet and narrows across them', () => {
+    expect(ids(pick(l, nothing(), {}))).toBe('abcd'); expect(ids(pick(l, { ...nothing(), level: ['1', '2'] }, {}))).toBe('abc'); expect(ids(pick(l, { ...nothing(), level: ['1', '2'], instrument: ['Oboe'] }, {}))).toBe('ac')
+    expect(ids(pick(l, { ...nothing(), mark: ['done'] }, { b: { plays: 2, completed: 1 } as never }))).toBe('b'); expect(ids(pick(l, { ...nothing(), kind: ['Las mías'] }, {}))).toBe('d')
+  })
+  it('the number beside each option is what choosing it would show', () => {
+    for (const c of [nothing(), { ...nothing(), level: ['2'] }, { ...nothing(), instrument: ['Violín'], band: ['band'] }]) { const o = options(l, c, {}); for (const id of Object.keys(o) as (keyof typeof o)[]) for (const x of o[id]) expect(x.n).toBe(pick(l, { ...c, [id]: [x.value] }, {}).length) }
+  })
+  it('a score belongs to every instrument it fits', () => { expect(fits({ range: [62, 74] })).toHaveLength(8); expect(fits({ range: [60, 90] })).toEqual(['Flauta']); expect(fits({ range: [40, 90] })).toEqual([]) })
+  it('counts sharps and flats', () => { expect(['Do mayor', 'La menor', 'Si♭ mayor', 'Fa♯ mayor', 'Do menor', 'Do♯ menor', ''].map(signature)).toEqual([0, 0, -2, 6, -3, 4, null]) })
 })

@@ -3,11 +3,11 @@ import { computed, reactive } from 'vue'
 import type { Profile } from '../core/types'
 import { COLORS, profiles, saveProfile, enter, toast } from '../core/state'
 import { LEVELS } from '../core/practice'
+import { INSTRUMENTS } from '../core/instruments'
 const p = defineProps<{ edit?: Profile; first?: boolean }>()
 const emit = defineEmits<{ done: [] }>()
-const INST = [['Flauta', 0], ['Flauta de pico', 0], ['Violín', 0], ['Oboe', 0], ['Clarinete', 2], ['Trompeta', 2], ['Saxo tenor', 14], ['Saxo alto', 9]] as const
 const f = reactive({ name: p.edit?.name ?? '', kids: p.edit?.kids ?? false, level: p.edit?.level ?? 2, color: p.edit?.color ?? COLORS[profiles.value.length % COLORS.length], instrument: p.edit?.instrument ?? 'Flauta', goal: p.edit?.goal ?? 0 })
-const tr = computed(() => INST.find(i => i[0] === f.instrument)![1])
+const tr = computed(() => INSTRUMENTS.find(i => i.name === f.instrument)?.transpose ?? 0)
 async function save() {
   const x: Profile = { id: p.edit?.id ?? 'p' + Date.now().toString(36), created: p.edit?.created ?? Date.now(), ...f, name: f.name.trim() || 'Músico', level: f.kids ? 1 : f.level, transpose: tr.value }
   try { await saveProfile(x); if (!p.edit) { await enter(x); void navigator.storage?.persist?.().catch(() => {}) } emit('done') } catch { toast('El navegador no deja guardar datos. ¿Estás en una ventana privada?') }
@@ -19,7 +19,7 @@ async function save() {
     <div class="cs" role="group" aria-label="Color"><button v-for="c in COLORS" :key="c" type="button" :style="{ background: c }" :aria-pressed="f.color === c" :aria-label="'Color ' + (COLORS.indexOf(c) + 1)" @click="f.color = c" /></div>
     <div class="two"><button type="button" class="opt" :aria-pressed="!f.kids" @click="f.kids = false"><b>Completo</b><span>Todas las piezas y todos los controles</span></button><button type="button" class="opt" :aria-pressed="f.kids" @click="f.kids = true"><b>Infantil</b><span>Botones grandes, estrellas y nombres de las notas</span></button></div>
     <template v-if="!f.kids"><h3>¿Qué tal lees?</h3><div class="ch"><button v-for="n in 5" :key="n" type="button" class="chip" :aria-pressed="f.level === n" @click="f.level = n">{{ LEVELS[n] }}</button></div></template>
-    <h3>Instrumento</h3><div class="ch"><button v-for="i in INST" :key="i[0]" type="button" class="chip" :aria-pressed="f.instrument === i[0]" @click="f.instrument = i[0]">{{ i[0] }}</button></div>
+    <h3>Instrumento</h3><div class="ch"><button v-for="i in INSTRUMENTS" :key="i.name" type="button" class="chip" :aria-pressed="f.instrument === i.name" @click="f.instrument = i.name">{{ i.name }}</button></div>
     <p v-if="tr" class="dim small">La partitura se escribe transportada para que suene con la banda. Algunas piezas pueden quedar altas.</p>
     <template v-if="edit"><h3>Objetivo a la semana</h3><div class="ch"><button v-for="g in [0, 30, 60, 120, 240]" :key="g" type="button" class="chip" :aria-pressed="f.goal === g" @click="f.goal = g">{{ g ? (g < 60 ? g + ' min' : g / 60 + ' h') : 'Ninguno' }}</button></div></template>
     <button class="btn main big go">{{ edit ? 'Guardar' : 'Empezar' }}</button>

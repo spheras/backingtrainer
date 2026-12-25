@@ -11,15 +11,17 @@ const p = defineProps<{ pieces: PieceCard[]; opened: string | null }>()
 const emit = defineEmits<{ open: [PieceCard] }>()
 const sort = computed<Sort>(() => (settings.sort in SORTS ? settings.sort : 'level') as Sort)
 const groups = computed(() => arrange(p.pieces, sort.value, settings.reverse, id => states[id]?.last ?? 0))
-function by(k: Sort) { if (k !== sort.value) { settings.sort = k; settings.reverse = false } }
-const under = (c: PieceCard) => [sort.value === 'author' && c.subtitle ? '' : c.composer, c.subtitle, c.alone ? 'sin banda' : ''].filter(Boolean).join(' · ')
+/** Touching the order in use turns it round */
+function by(k: Sort) { if (k === sort.value) settings.reverse = !settings.reverse; else { settings.sort = k; settings.reverse = false } }
+const total = computed(() => { const m = Math.round(p.pieces.reduce((a, c) => a + c.duration, 0) / 60); return m < 60 ? `${m} min` : `${Math.floor(m / 60)} h ${m % 60} min` })
+const under = (c: PieceCard) => [c.subtitle && (sort.value === 'author' || c.subtitle.includes(c.composer)) ? '' : c.composer, c.subtitle, c.alone ? 'sin banda' : ''].filter(Boolean).join(' · ')
 </script>
 <template>
-  <div class="bar"><span id="by" class="dim">Ordenar por</span><button class="turn" :aria-pressed="settings.reverse" aria-label="Al revés" @click="settings.reverse = !settings.reverse"><Icon :name="settings.reverse ? 'up' : 'down'" :size="20" />{{ settings.reverse ? 'Al revés' : 'En orden' }}</button></div>
-  <div class="hs chips" role="group" aria-labelledby="by"><button v-for="(name, k) in SORTS" :key="k" class="chip" :aria-pressed="sort === k" @click="by(k)">{{ name }}</button></div>
+  <p class="sum"><b class="num">{{ pieces.length }}</b> {{ pieces.length === 1 ? 'pieza' : 'piezas' }} <span>· {{ total }} de música</span></p>
+  <div class="hs chips" role="group" aria-label="Ordenar por"><button v-for="(name, k) in SORTS" :key="k" class="chip" :aria-pressed="sort === k" :title="sort === k ? 'Toca para darle la vuelta' : undefined" @click="by(k)">{{ name }}<Icon v-if="sort === k" :name="settings.reverse ? 'up' : 'down'" :size="16" /><span v-if="sort === k" class="sr">{{ settings.reverse ? 'al revés' : 'en orden' }}</span></button></div>
   <section v-for="g in groups" :key="g.name">
     <h2><Level v-if="g.level" :n="g.level" /><span>{{ g.name }}</span><small class="num">{{ g.list.length }}</small></h2>
-    <div class="list"><button v-for="c in g.list" :key="c.id" class="it" @click="emit('open', c)">
+    <div class="list"><button v-for="c in g.list" :key="c.id" :data-id="c.id" class="it" @click="emit('open', c)">
       <span class="art" :style="opened === c.id ? { viewTransitionName: 'cover' } : undefined"><Cover :card="c" /></span>
       <span class="tx"><b>{{ c.title }}</b><span>{{ under(c) }}</span></span>
       <Icon v-if="stateOf(c.id).fav" name="heart" fill :size="18" class="fav" />
@@ -28,8 +30,8 @@ const under = (c: PieceCard) => [sort.value === 'author' && c.subtitle ? '' : c.
   </section>
 </template>
 <style scoped>
-.bar{display:flex;align-items:center;justify-content:space-between;margin-top:14px}.turn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 4px 0 12px;font-weight:600;color:var(--amber)}
-.chips{gap:8px}
+.sum{margin-top:20px;color:var(--dim)}.sum b{font:800 26px/1 var(--display);color:var(--ink);margin-right:3px}
+.chips{gap:8px;margin-top:6px}.chip{display:inline-flex;align-items:center;gap:6px}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 h2{position:sticky;top:calc(-20px - var(--st));z-index:1;display:flex;align-items:center;gap:12px;font-size:21px;margin:18px calc(-20px - var(--sr)) 0 calc(-20px - var(--sl));padding:calc(12px + var(--st)) calc(20px + var(--sr)) 10px calc(20px + var(--sl));background:var(--bg)}
 h2 small{font:600 15px var(--body);color:var(--dim)}
 .list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr));column-gap:28px}
@@ -38,4 +40,5 @@ h2 small{font:600 15px var(--body);color:var(--dim)}
 .tx b{font:700 18px/1.15 var(--display);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.tx span{color:var(--dim);font-size:15px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .end{display:grid;justify-items:end;gap:5px;color:var(--dim);font-size:15px;flex:none}.fav{color:var(--coral)}
 @media (min-width:900px){h2{margin-inline:-36px;padding-inline:36px}}
+@media (min-width:1080px){h2,.chips{margin-inline:0;padding-inline:0}.chips{flex-wrap:wrap}}
 </style>

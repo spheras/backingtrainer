@@ -70,6 +70,8 @@ class Piece:
     swing: bool = False
     level: int = 0                  # 0 = computed
     rights: str = 'Dominio público. Arreglo propio, GPL-3.0.'
+    band: dict = field(default_factory=dict)    # instrument -> [[q, dur, midi]]: the accompaniment the composer wrote, instead of an arrangement
+    pedal: tuple = ()               # (q, dur) of every time the piano pedal goes down
     extra: dict = field(default_factory=dict)   # hand-written lines: instrument -> text
 
     @property

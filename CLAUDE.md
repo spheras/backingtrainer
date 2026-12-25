@@ -13,9 +13,15 @@ La versión nueva vive en `app/` (la app) y `tools/` (la fábrica de piezas). `s
 1. En `tools/bt/pieces.py`, un `add(...)` con melodía, acordes, secciones y estilo (campos en `Piece`, `music.py`; estilos en `arrange.py`).
 2. En `tools/`: `.venv/Scripts/python -m bt.build <id>` (con `PYTHONIOENCODING=utf-8`). Genera `app/public/content/<id>/` y `index.json`. Falla si lo que suena no coincide con la partitura o si una nota mantenida no se oye.
 3. En `app/`: `npm run build`.
+- `bt/folk.py`: melodías populares de la Nottingham Music Database (`scores/nottingham.abc`), una línea en `LIST` cada una; tonalidad, secciones y banda se deducen. `bt/lied.py`: canciones de OpenScore (CC0) con su piano original; `python -m bt.lied <carpeta de MusicXML> <id>` guarda lo necesario en `scores/songs`. Las dos se graban con `bt.build <id>`.
+- Fuentes nuevas: licencia compatible y autores con los derechos vencidos en España (fallecidos antes de 1987, 80 años). Colección Essen, no: su licencia no deja.
+- Tocar `arrange.py` o `render.py` da por caducadas todas las piezas de `bt.build`: sin ids, las graba todas otra vez.
 - `bt/legacy.py` trae el catálogo de 2017 (rama `origin/compositions`): `python -m bt.legacy <carpeta> [id ...]`. Despliega las repeticiones en el orden en que suena el MIDI, corta por movimientos y acepta acompañamiento en mp3. El usuario también puede añadir sus MusicXML, con o sin audio, desde la propia app.
 - `alone`: pieza para uno, sin acompañamiento (`backing.mp3` no existe). Suena la flauta guía y, si se quiere, el metrónomo. Si tampoco hay grabación del solo, `audio/voice.ts` lo toca en el momento.
 - `tools/samples/` (sonidos y sfizz) y `app/public/content/` no están en git.
+
+## Catálogo
+Filtros con recuento en `core/filter.ts` (una faceta nueva es una entrada en `FACETS`) y orden en `core/catalog.ts`. Los instrumentos (transporte y tesitura cómoda) están en `core/instruments.ts`: cada partitura sale en todos aquellos en los que cabe.
 
 ## Añadir un efecto
 Un archivo en `app/src/fx/` que cumpla `Effect` (`types.ts`) y una línea en `index.ts`. `Director` pone el lienzo, reparte la calidad y lo quita si falla o va lento. El atril solo cuenta lo que pasa. Papeles, colores de las notas y cursores: `fx/looks.ts` (los papeles se dibujan en `tools/bt/paper.py`; la prueba `looks` exige que los colores se lean en todos).
@@ -28,6 +34,7 @@ Un archivo en `app/src/fx/` que cumpla `Effect` (`types.ts`) y una línea en `in
 - Un único reloj: el del audio. Cursor, metrónomo, bucles y efectos salen de `TimeMap` (`core/time.ts`). Nada lleva su propio temporizador.
 - `signalsmith-stretch`: necesita `numberOfInputs: 1` (con 0 no suena nada) y solo admite una orden futura pendiente, y el audio se le da en un único bloque (en varios se queda mudo). Por eso `audio/engine.ts` tiene su cola de órdenes.
 - En MIDI, soltar una nota apaga todas las de su altura, también la que acaba de empezar: `restrike` (`render.py`) suelta cada una antes de que se repita. Y sfizz se salta notas sin avisar si el disco va tarde: `play` repite la toma hasta que dos salgan idénticas.
+- Los finales se apagan solos: `farewell` (`render.py`) deja sonar la última nota y la app no da la pieza por acabada hasta que calla (`tail`).
 - Una pieza de cinco minutos ocupa 160 MB de audio ya descomprimido, y el cambio de velocidad necesita otro tanto: solo se prepara si hace falta, y todo se suelta al salir del atril.
 - La partitura se dibuja en un worker, un SVG por sistema, cada uno en su capa. Juntarlos vuelve a dar tirones.
 - El papel se desplaza con las notas; el lienzo de los efectos queda fijo entre ambos (`.glass`).

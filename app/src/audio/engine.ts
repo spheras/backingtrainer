@@ -158,7 +158,8 @@ export class Engine {
     for (const x of this.passes) if (x.start <= t) p = x
     if (t < p.play) { let b = -1; p.count.forEach((c, i) => { if (p.start + c <= t) b = i }); return { state: 'count', media: p.from, pass: p.n, rate: p.rate, beat: b } }
     const media = p.from + (t - p.play) * p.rate
-    if (media >= p.to && this.exhausted && p === this.passes[this.passes.length - 1]) return { state: 'done', media: p.to, pass: p.n, rate: p.rate, beat: -1 }
+    // The last bar is not the end of the sound: what still rings is part of the piece
+    if (t >= p.end + p.tail && this.exhausted && p === this.passes[this.passes.length - 1]) return { state: 'done', media: p.to, pass: p.n, rate: p.rate, beat: -1 }
     return { state: 'play', media: Math.min(media, p.to), pass: p.n, rate: p.rate, beat: -1 }
   }
   /** Seconds from now until a moment of the recording is heard (negative if it already was) */

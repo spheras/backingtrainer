@@ -183,6 +183,17 @@ def pedal(spans, sec):
     return cc + [(sec(spans[-1][0] + spans[-1][1]) + .5, 64, 0)]
 
 
+RING = {'piano': 4.5, 'harp': 4, 'glock': 3, 'marimba': 2, 'pvln': 1.5, 'pvla': 1.5, 'pvc': 2, 'pcb': 2.2}       # seconds the last chord is left to die by itself
+FADE = {'flute': .7}                                                                                         # and what bows and breath take to go; the rest, 1.9
+
+
+def farewell(inst, ev, last):
+    """The notes that close the piece are not cut with the bar: they go out into the silence. -> events, seconds where the sound starts to go or None"""
+    if inst == 'perc' or not any(b > last - .2 for _, b, *_ in ev): return ev, None
+    more = RING.get(inst) or FADE.get(inst, 1.9)
+    return [(a, b + more, n, v) if b > last - .2 else (a, b, n, v) for a, b, n, v in ev], None if inst in RING else last - .05
+
+
 def level(x):
     e = envelope(x); m = e[e > e.max() * .05]; return 20 * np.log10(np.sqrt((m ** 2).mean()) + 1e-9)
 
@@ -196,12 +207,18 @@ def hall(seconds=1.7):
 def perform(p, parts, sec, solo, tag, trim=None):
     """-> solo (mono), backing (stereo), dry solo"""
     rnd = random.Random(zlib.crc32(p.id.encode())); dyn = dynamics(p); atk = attacks(['flute', *parts]); sec.bar = p.bar
-    N = int((sec(p.end) + 3.2) * SR); ir = hall(1.7 if not p.kids else 1.0)
+    N = int((sec(p.end) + 6) * SR); ir = hall(1.7 if not p.kids else 1.0)
     todo = {'flute': solo, **parts}; trim = trim or {}
-    ped = pedal(p.spans(), sec) if p.style in ('ballad', 'waltz', 'elise') and not p.kids else ()
+    ped = pedal(p.pedal, sec) if p.pedal else pedal(p.spans(), sec) if p.style in ('ballad', 'waltz', 'elise') and not p.kids else ()
+
+    last = max(sec(q + d) for v in todo.values() for q, d, _ in v)
 
     def one(i):
-        cc = list(ped) if i == 'piano' else []; ev = events(i, todo[i], sec, dyn, atk[i], rnd, cc); x = play(i, ev, tag, cc)[:N]
+        cc = list(ped) if i == 'piano' else []; ev = events(i, todo[i], sec, dyn, atk[i], rnd, cc); ev, goes = farewell(i, ev, last)
+        if goes: cc = [c for c in cc if c[1] != 64 or c[0] < goes]
+        elif i in RING: cc = [c for c in cc if c[1] != 64 or c[0] < last - .3]
+        x = play(i, ev, tag, cc)[:N].copy()
+        if goes: a = int(goes * SR); k = np.arange(max(0, len(x) - a)) / SR / FADE.get(i, 1.9); x[a:] *= (np.cos(np.minimum(1, k) * math.pi / 2) ** 2).astype('f4')[:, None]
         if INST[i][4]: gone = missing(x, ev); assert not gone, f'{i}: {len(gone)} of {len(ev)} notes cannot be heard: {gone[:6]}'
         return np.pad(x, ((0, N - len(x)), (0, 0)))
     with ThreadPoolExecutor(3) as ex: raw = dict(zip(todo, ex.map(one, todo)))
@@ -213,14 +230,15 @@ def perform(p, parts, sec, solo, tag, trim=None):
         y = x + wet * np.stack([fftconvolve(x[:, c], ir[:, c])[:N] for c in (0, 1)], 1)
         if i == 'flute': fl = y.mean(1)
         else: acc += y.astype('f4')
-    return (*master(fl.astype('f4'), acc), dry)
+    fl, acc = master(fl.astype('f4'), acc); e = envelope(acc + fl[:, None]); end = min(N, int(max(np.nonzero(e > e.max() * 10 ** (-52 / 20))[0][-1] + .15 * SR, (sec(p.end) + 1.2) * SR)))
+    return fl[:end], acc[:end], dry
 
 
 def master(fl, acc, target=-19.0):
     """Same loudness for every piece; one gain curve for both stems so that they always add up without clipping"""
     mix = acc + fl[:, None]; g = 10 ** ((target - level(mix)) / 20); peak = np.abs(mix).max(1) * g
     need = np.minimum(1, .89 / np.maximum(maximum_filter1d(peak, int(.012 * SR)), 1e-9)); need = uniform_filter1d(need, int(.012 * SR))
-    fade = np.ones(len(fl), 'f4'); n = int(1.6 * SR); fade[-n:] = np.linspace(1, 0, n) ** 2; k = (g * need * fade).astype('f4')
+    fade = np.ones(len(fl), 'f4'); n = int(1.2 * SR); fade[-n:] = np.linspace(1, 0, n) ** 2; k = (g * need * fade).astype('f4')
     fl, acc = fl * k, acc * k[:, None]
     assert np.isfinite(acc).all() and np.abs(acc + fl[:, None]).max() < 1
     return fl, acc

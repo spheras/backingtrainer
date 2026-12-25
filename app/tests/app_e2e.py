@@ -14,7 +14,9 @@ class App:
         if kids: s.g.click('text=Infantil')
         s.g.click('text=Empezar'); s.g.wait_for_selector('.hero,.k')
     def open(s, title, stand=True):
-        s.g.click(f'.c:has-text("{title}"), .k:has-text("{title}")'); s.g.wait_for_selector('.pc h1')
+        c = f'.c:has-text("{title}"), .k:has-text("{title}")'                    # each row of the first page shows a few: the rest, by their name
+        if not s.g.locator(c).count(): s.g.fill('input[type=search]', title); c = f'.it:has-text("{title}")'
+        s.g.locator(c).first.click(); s.g.wait_for_selector('.pc h1')
         if stand: s.g.click('.acts .main'); s.ready()
     def ready(s): s.g.wait_for_function('window.__stand&&__stand.s.phase=="ready"', timeout=30000)
     def s(s): pass
@@ -49,7 +51,7 @@ def everything(a):
     "opens every piece: what is drawn is what sounds   (PART=1/3 opens one third)"
     a.enter(); idx = json.loads((CONTENT / 'index.json').read_text(encoding='utf8'))['pieces']; bad = []; slow = 0; k, n = map(int, os.environ.get('PART', '1/1').split('/'))
     for p in idx[k - 1::n]:
-        a.g.fill('input[type=search]', p['title']); a.g.click(f'.grid .c:has-text("{p["title"]}")'); a.g.wait_for_selector('.pc h1'); t = time.time(); a.g.click('.acts .main'); a.ready(); slow = max(slow, time.time() - t)
+        a.g.fill('input[type=search]', p['title']); a.g.click(f'.it:has(b:text-is("{p["title"]}"))'); a.g.wait_for_selector('.pc h1'); t = time.time(); a.g.click('.acts .main'); a.ready(); slow = max(slow, time.time() - t)
         r = a.g.evaluate("(() => { const i = __stand.info(), p = __stand.parsed(); const k = p.notes.filter(n => n[1] > 0).map(n => n[0].toFixed(2) + '/' + n[2]), have = new Set(k); return { id: i.id, end: Math.abs(p.end - i.end), miss: i.solo.filter(n => !have.has(n[0].toFixed(2) + '/' + n[2])).length, n: i.solo.length, bars: [i.bars, p.bars.length], pts: __stand.s.points, dur: Math.abs(__stand.e.duration - i.duration), over: document.documentElement.scrollWidth > innerWidth , junk: [...document.querySelectorAll('.score text')].some(t => /dynamics|undefined|NaN/.test(t.textContent)) } })()")
         why = [k for k, x in dict(id=r['id'] != p['id'], end=r['end'] > .01, notes=r['miss'], points=r['pts'] < 10, bars=r['bars'][0] != r['bars'][1], duration=r['dur'] > .1, overflow=r['over'], text=r['junk']).items() if x]
         if why: bad.append((p['id'], why, r))
@@ -62,18 +64,24 @@ def catalogue(a):
     shown = "[...document.querySelectorAll('.it b')].map(e => e.textContent)"; heads = "[...document.querySelectorAll('section h2>span:not(.lv)')].map(e => e.textContent)"
     for name in ('Autor', 'Título', 'Duración', 'Tonalidad', 'Colección', 'Lo último', 'Nivel'):
         g.click(f'.chips .chip:has-text("{name}")'); assert sorted(g.evaluate(shown)) == ids, name; h = g.evaluate(heads); assert len(set(h)) == len(h), (name, h); print('  ', name, h[:5], '...'); a.shot('cat-' + name)
-    g.click('[aria-label="Al revés"]'); assert g.evaluate(heads)[0] == 'Reto'; g.fill('input[type=search]', 'bach'); n = g.evaluate(shown); assert 5 < len(n) < 15, n; g.fill('input[type=search]', '')
-    g.click('.chips .chip:has-text("Fácil")'); assert g.evaluate(heads) == ['Fácil']; g.click('.chips .chip:has-text("Todo")')
+    g.click('.chips .chip:has-text("Nivel")'); assert g.evaluate(heads)[0] == 'Reto'; g.fill('input[type=search]', 'bach'); n = g.evaluate(shown); assert 5 < len(n) < 15, n; g.fill('input[type=search]', '')
+    P = json.loads((CONTENT / 'index.json').read_text(encoding='utf8'))['pieces']; ask = lambda f: sorted(p['title'] for p in P if f(p)); now = lambda: sorted(g.evaluate(shown)); num = lambda: int(g.inner_text('.sum b')); panel = lambda t: g.click(f'dialog .o:has-text("{t}")')
+    assert num() == len(P); g.click('.lvs button:has-text("Fácil")'); assert g.evaluate(heads) == ['Fácil'] and now() == ask(lambda p: p['level'] == 2) and num() == len(now()); a.shot('cat-level')
+    g.click('aside .o:has-text("Oboe")'); assert now() == ask(lambda p: p['level'] == 2 and p['range'][0] >= 58 and p['range'][1] <= 86); g.click('aside .o:has-text("Oboe")'); g.set_viewport_size({'width': 390, 'height': 844}); assert not g.locator('aside').is_visible()
+    g.click('[aria-label^="Filtros"]'); g.wait_for_selector('dialog'); n = int(g.inner_text('dialog .o:has-text("Trompeta") .num')); panel('Trompeta'); assert n == num() and now() == ask(lambda p: p['level'] == 2 and p['range'][0] >= 54 and p['range'][1] <= 80); panel('Intermedio'); a.shot('cat-filters')
+    assert now() == ask(lambda p: p['level'] in (2, 3) and p['range'][0] >= 54 and p['range'][1] <= 80); assert g.inner_text('.foot .main') == f'Ver {num()} piezas'; g.click('.foot .main'); assert g.locator('.marks .chip').count() == 3
+    g.click('.marks .chip:has-text("Trompeta")'); assert now() == ask(lambda p: p['level'] in (2, 3)); g.click('text=Quitar todos'); assert now() == ids; g.fill('input[type=search]', 'zzz'); g.click('text=Ver todo'); assert now() == ids
+    g.click('.two button:has-text("Para ti")'); g.click('.i:has-text("Oboe")'); assert now() == ask(lambda p: p['range'][0] >= 58 and p['range'][1] <= 86); g.click('.two button:has-text("Para ti")'); g.wait_for_selector('.hero'); g.click('.hd button >> nth=0'); assert g.locator('.marks .chip').count() == 1 and now() == ask(lambda p: p['collection'] == g.inner_text('.marks .chip')); g.click('text=Quitar todos')
     g.evaluate("document.querySelector('.screen').scrollTop = 900"); time.sleep(.3); assert g.evaluate("(() => { const s = document.querySelector('.screen').getBoundingClientRect(); return [...document.querySelectorAll('section h2')].some(h => Math.abs(h.getBoundingClientRect().top - s.top) < 2) })()"), 'the heading does not stay'
-    y = g.evaluate("document.querySelector('.screen').scrollTop"); g.locator('.it').nth(20).click(); g.wait_for_selector('.pc h1'); time.sleep(.6); g.click('.pc [aria-label=Volver]'); g.wait_for_selector('.it'); time.sleep(.6); assert abs(g.evaluate("document.querySelector('.screen').scrollTop") - y) < 400
-    small = g.evaluate("[...document.querySelectorAll('button')].filter(e => { const r = e.getBoundingClientRect(); return r.width && r.height < 40 }).map(e => e.textContent)"); assert not small, small
+    g.locator('.it').nth(20).scroll_into_view_if_needed(); time.sleep(.3); y = g.evaluate("document.querySelector('.screen').scrollTop"); g.locator('.it').nth(20).click(); g.wait_for_selector('.pc h1'); time.sleep(.6); g.click('.pc [aria-label=Volver]'); g.wait_for_selector('.it'); time.sleep(.6); assert abs(g.evaluate("document.querySelector('.screen').scrollTop") - y) < 100
+    g.click('[aria-label^="Filtros"]'); g.wait_for_selector('dialog .foot'); small = g.evaluate("[...document.querySelectorAll('button')].filter(e => { const r = e.getBoundingClientRect(); return r.width && r.height < 40 }).map(e => e.textContent)"); assert not small, small; g.keyboard.press('Escape')
     g.reload(); g.wait_for_selector('.it'); assert g.evaluate(heads)[0] == 'Reto'
 
 def bring(a):
     "adds a piece of one's own, at a steady tempo and by tapping"
     d = CONTENT / 'estrellita'; info = json.loads((d / 'piece.json').read_text(encoding='utf8')); a.enter()
     for mode in ('steady', 'tap'):
-        a.g.click('text=Añadir la mía'); f = a.g.locator('input[type=file]'); f.nth(0).set_input_files(str(d / 'score.musicxml')); f.nth(1).set_input_files(str(d / 'backing.mp3')); f.nth(2).set_input_files(str(d / 'solo.mp3')); a.g.click('text=Seguir'); a.g.wait_for_selector('text=Casar la partitura')
+        a.g.click('[aria-label="Añadir la mía"]'); f = a.g.locator('input[type=file]'); f.nth(0).set_input_files(str(d / 'score.musicxml')); f.nth(1).set_input_files(str(d / 'backing.mp3')); f.nth(2).set_input_files(str(d / 'solo.mp3')); a.g.click('text=Seguir'); a.g.wait_for_selector('text=Casar la partitura')
         if mode == 'steady': a.g.fill('[aria-label="Pulsos por minuto"]', '104'); a.g.fill('[aria-label="Inicio en segundos"]', '0.6'); a.g.click('text=Comprobar'); time.sleep(4); a.shot('import1'); assert 'Compás 2' in a.g.inner_text('.acts'), a.g.inner_text('.acts')
         else:
             a.g.click('text=El tempo se mueve'); a.g.click('text=Empezar a marcar'); bar = 4 * 60 / 104; pad = a.g.locator('.pad')
@@ -88,12 +96,12 @@ LEVEL = "new Promise(ok => { const e = __stand.e, a = e.ctx.createAnalyser(), b 
 
 def alone(a):
     "scores for one: nobody plays along; the melody and the metronome do, at any speed, and one's own scores need no audio"
-    g = a.g; a.enter(); g.click('text="Sin banda"'); assert 'Flauta para Hugo' in g.inner_text('.grid'); g.click('.grid .c >> nth=0'); g.wait_for_selector('text=a solas'); a.shot('alone1'); g.click('.acts .main'); a.ready(); a.shot('alone2')
+    g = a.g; a.enter(); g.click('[aria-label^="Filtros"]'); g.click('dialog .o:has-text("Sin banda")'); g.click('.foot .main'); g.wait_for_selector('dialog', state='detached'); assert 'Flauta para Hugo' in g.inner_text('.cat'); g.click('.it >> nth=0'); g.wait_for_selector('text=a solas'); a.shot('alone1'); g.click('.acts .main'); a.ready(); a.shot('alone2')
     band = "(() => [__stand.e.hasBand, __stand.e.hasSolo, __stand.parsed().bars.length])()"; assert g.evaluate(band)[:2] == [False, True]
     def hears(): a.g.evaluate('__stand.play(12)'); a.wait('__stand.s.where&&__stand.s.where.state=="play"'); v = g.evaluate(LEVEL); g.evaluate('__stand.pause()'); return v
     v = [hears()]; g.evaluate('__stand.setRate(.8)'); v.append(hears()); print('   heard at 100 and 80 %:', [round(x, 3) for x in v]); assert min(v) > .03
     b = g.locator('.solo [aria-label="Metrónomo"]'); b.click(); assert b.get_attribute('aria-pressed') == 'true'; g.click('[aria-label="Volúmenes y metrónomo"]'); assert 'Banda' not in g.inner_text('dialog'); g.keyboard.press('Escape'); time.sleep(.4)
-    g.go_back(); g.wait_for_selector('.pc'); g.go_back(); g.wait_for_selector('.chips'); g.click('text=Añadir la mía'); g.locator('input[type=file]').nth(0).set_input_files(str(CONTENT / 'estrellita/score.musicxml')); g.click('text="Seguir"'); g.wait_for_selector('text=¿A qué tempo?'); g.fill('[aria-label="Pulsos por minuto"]', '96'); g.click('text=Escuchar cómo queda'); time.sleep(3.2); assert 'Compás 2' in g.inner_text('.acts'), g.inner_text('.acts'); a.shot('alone3')
+    g.go_back(); g.wait_for_selector('.pc'); g.go_back(); g.wait_for_selector('.chips'); g.click('[aria-label="Añadir la mía"]'); g.locator('input[type=file]').nth(0).set_input_files(str(CONTENT / 'estrellita/score.musicxml')); g.click('text="Seguir"'); g.wait_for_selector('text=¿A qué tempo?'); g.fill('[aria-label="Pulsos por minuto"]', '96'); g.click('text=Escuchar cómo queda'); time.sleep(3.2); assert 'Compás 2' in g.inner_text('.acts'), g.inner_text('.acts'); a.shot('alone3')
     g.locator('.acts .main').click(); g.fill('.l input >> nth=0', 'A solas'); g.click('text=Guardar'); g.wait_for_selector('.pc h1'); g.click('.acts .main'); a.ready(); assert abs(g.evaluate('__stand.sec(40) - __stand.sec(0)') - 40 * 60 / 96) < .01
     v = [hears()]; g.evaluate('__stand.setRate(.7)'); v.append(hears()); print('   one of mine:', [round(x, 3) for x in v]); assert min(v) > .03; a.shot('alone4'); assert g.locator('.solo').inner_text().strip().startswith('Con guía')
 
@@ -143,7 +151,7 @@ def ear(a):
     print('   whole:', {k: (round(x, 3) if isinstance(x, float) else x) for k, x in r.items() if k != 'notes'}); assert r['leak'] and abs(r['delay'] - .15) < .08
     for i, x in bad.items(): assert v[i][0] == ('missing' if x is None else 'wrong') and (x is None or v[i][1] == midi[i] + x), (i, x, v[i])
     assert all(x[0] == 'ok' or i in bad for i, x in enumerate(v)), [(i, x) for i, x in enumerate(v) if x[0] != 'ok']; s = a.db('sessions')[-1]; assert abs(s['accuracy'] - (len(v) - 4) / len(v)) < .001 and s['rating'], s
-    a.g.click('text=Ver los fallos'); time.sleep(.6); a.shot('ear4'); assert a.g.locator('.pen path').count() == 4
+    a.g.click('text=Ver los fallos'); a.wait('__stand.told().filter(t => t.h.v == "wrong" || t.h.v == "missing").length == 4 && document.querySelectorAll(".pen path").length >= 4', 8); a.shot('ear4')
 
 def touch(a):
     "with fingers, on a phone: pinch, hold and drag, two taps; and nothing too small for a fingertip"

@@ -269,7 +269,7 @@ function tick(t: number) {
   const w = e.where(), q = map.pos(w.media), ms = prev ? t - prev : 0, dt = Math.min(0.1, ms / 1000); prev = t
   if (w.state === 'count') { counting.value = true; count.value = w.beat < 0 ? 0 : (w.beat % Math.max(1, Math.round(fullBar / beat))) + 1 } else counting.value = false
   if (w.pass !== lastPass) { lastPass = w.pass; lap.value = w.pass; live.value = w.rate; sess.rate = w.rate; sess.loops++; heat(...loop.value!); idx = 0; lastSys = -1; seek(); ungone() }
-  if (w.state === 'play') { sess.seconds += dt; sess.start = Math.min(sess.start, q); sess.min = Math.min(sess.min, q); sess.max = Math.max(sess.max, q) }
+  if (w.state === 'play' && w.media < (plans[w.pass]?.to ?? Infinity)) { sess.seconds += dt; sess.start = Math.min(sess.start, q); sess.min = Math.min(sess.min, q); sess.max = Math.max(sess.max, q) }
   draw(false, dt); animate(w, dt, ms)
   if (w.state === 'done') finish()
 }
@@ -282,7 +282,7 @@ function halt() {
 }
 function pause() {
   if (phase.value !== 'playing') return
-  const q = map.pos(e.where().media), b = barAt(parsed.value!.bars, q)
+  const w = e.where(), q = map.pos(w.media), b = barAt(parsed.value!.bars, q); if (!loop.value && q >= parsed.value!.end - 1e-3) { void finish(); return }        // only the last note was still ringing
   if (ear.on && alive && !document.hidden) void assess().then(r => { if (r?.deaf) toast('Esta vez no te he oído bien. Prueba con auriculares o acércate al micrófono'); else if (r) resist() })
   halt(); if (sess.seconds > 3 && !listen && !loop.value) heat(b.i, b.i)
 }

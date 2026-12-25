@@ -166,7 +166,7 @@ def one(folder, o):
     rights = MINE if o.get('private') else o.get('rights') or 'Obra en dominio público. ' + o.get('by', 'Partitura del catálogo de 2017.')
     meta = dict(id=p.id, title=p.title, subtitle=p.subtitle, composer=p.composer, collection=p.collection, kids=False, bpm=round(bpm, 1), meter=list(sig), beat=p.beat, swing=False, key=p.key, bars=len(bars), duration=round(len(fl) / render.SR, 2),
                 instrument='Flauta', palette=list(o['palette']), ambience=o['ambience'], fire=[], about=o['about'], rights=rights, credits=build.CREDITS, private=bool(o.get('private')), alone=alone,
-                parts=['Grabación'] if o.get('mp3') else list({render.INST[k][6]: 0 for k in parts}), band=[[k, round(q, 3), round(x, 3), n] for k, v in parts.items() for q, x, n in v], recipe='legacy5' if alone else 'legacy4')
+                parts=['Grabación'] if o.get('mp3') else list({render.INST[k][6]: 0 for k in parts}), band=[[k, round(q, 3), round(x, 3), n] for k, v in parts.items() for q, x, n in v], recipe='legacy6')
     m = build.package(d, meta, solo, sec, end)
     return f"{p.id:20} nivel {m['level']} ({m['points']}) {m['duration']:.0f}s {len(bars)} compases a {bpm:.0f}, coincide {same:.0%} flauta {med:+.0f} ms ({len(err)}/{len(solo)})"
 

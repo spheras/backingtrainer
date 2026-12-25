@@ -29,7 +29,7 @@ def recipe(p):
 
 
 def one(p):
-    t0 = time.time(); d = OUT / p.id; d.mkdir(parents=True, exist_ok=True); solo = p.notes(); parts = arrange(p)
+    t0 = time.time(); d = OUT / p.id; d.mkdir(parents=True, exist_ok=True); solo = p.notes(); parts = p.band or arrange(p)
     score.write(p, d / 'score.musicxml'); _, end, bars = score.verify(d / 'score.musicxml', solo)
     assert abs(end - p.end) < 1e-6 and len(bars) == p.bars, f'{p.id}: the score lasts {end} quarters in {len(bars)} bars, the music {p.end} in {p.bars}'
     sec = render.clock(p); fl, acc, dry = render.perform(p, parts, sec, solo, p.id)
@@ -45,7 +45,7 @@ def one(p):
 
 
 def index():
-    order = ['Primeros pasos', 'Fiesta', 'Navidad', 'Calentar', 'Canciones del mundo', 'Jazz y swing', 'Grandes melodías', 'Repertorio']
+    order = ['Primeros pasos', 'Fiesta', 'Calentar', 'Canciones del mundo', 'Irlanda y Escocia', 'Bailes', 'Navidad', 'Jazz y swing', 'Grandes melodías', 'Canciones de concierto', 'Música antigua', 'Repertorio']
     L = []
     for f in OUT.glob('*/piece.json'):
         m = json.loads(f.read_text(encoding='utf-8')); s = m['solo']; k = max(1, len(s) // 28)
@@ -55,7 +55,7 @@ def index():
 
 
 def main(ids):
-    from .pieces import ALL
+    from . import folk, lied, pieces; ALL = pieces.ALL + folk.pieces() + lied.pieces(ids); assert len({p.id for p in ALL}) == len(ALL)
     def stale(p):
         f = OUT / p.id / 'piece.json'; return not f.exists() or json.loads(f.read_text(encoding='utf-8')).get('recipe') != recipe(p)
     todo = [p for p in ALL if (p.id in ids if ids else stale(p))]; bad = 0

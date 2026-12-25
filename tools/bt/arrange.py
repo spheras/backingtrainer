@@ -193,10 +193,82 @@ def elise(p):
     return P
 
 
+def second(p, inst, least=3):
+    """A second voice under the melody, in thirds and sixths, once the band is warm. -> [[q, dur, midi], ...]"""
+    from music21 import key as mkey
+    scale = {x.pitchClass for x in mkey.Key(p.key).pitches}; S = p.spans(); out = []; lo = 58; last = None
+    for q, d, m in p.notes():
+        s = next((x for x in reversed(S) if x[0] <= q + 1e-6), S[0])
+        if p.sections[s[4]].level < least: continue
+        chord = set(s[2]); strong = abs(q % 1) < 1e-6 or d >= 1
+        c = [x for x in range(m - 9, m - 2) if x % 12 in (chord if strong else chord | scale) and (m - x) in (3, 4, 5, 7, 8, 9) and x >= lo]
+        if not c: continue
+        x = min(c, key=lambda x: (abs(x - (m - 4)) + (0 if last is None else .35 * abs(x - last)), x)); out.append([q, d, x]); last = x
+    return out
+
+
+def jig(p):
+    """Three quavers to the beat: bass on the beat, chords on the way to the next"""
+    P = defaultdict(list); pad = Pad(); prev = 67; S = p.spans(); last = p.bars - 1
+    for i, (q, d, pcs, bass, s) in enumerate(S):
+        lv = p.sections[s].level; v = voicing(prev, pcs, 57, 72); prev = v[-1]; root = low(bass, 31); fifth = near(root + 5, [pcs[2]], 28, 43)
+        if q >= last * p.bar - 1e-6:
+            if q % p.bar < 1e-6: P['harp'] += [[q + k * .09, p.bar - k * .09, x] for k, x in enumerate([low(bass, 43)] + v + [v[0] + 12])]; P['pcb'].append([q, p.bar, root]); pad.add(P, q, p.bar, pcs, bass, True); lv >= 2 and P['perc'].append([q, .5, 36])
+            continue
+        up = [low(bass, 45)] + v
+        for k in range(int(round(d / 1.5))):
+            at = q + 1.5 * k; P['pcb'].append([at, 1.2, root if k % 2 == 0 else fifth])
+            if lv <= 2: P['harp'] += [[at + j * .5, .5, up[(j + (k % 2)) % len(up)]] for j in range(3)]
+            else: P['harp'] += [[at + j * .5, .45, x] for j in (1, 2) for x in v[:2 if j == 1 else 3]]
+            if lv >= 2: P['perc'] += [[at, .5, 36], [at + 1, .4, 54]]
+            if lv >= 3: P['perc'].append([at + .5, .3, 53]); P['pvla'] += [[at + 1, .3, x] for x in v[:2]]
+            if lv >= 4: P['pvln'].append([at + 1, .3, v[-1] + 12])
+        if lv >= 2: pad.add(P, q, d, pcs, bass, lv >= 3)
+    P['svn'] += second(p, 'svn'); return P
+
+
+def reel(p):
+    """Bass and chord in turns, as a dance band does; the unit is half a beat when the tune is written in short notes"""
+    P = defaultdict(list); pad = Pad(); prev = 67; S = p.spans(); last = p.bars - 1; u = 1 if p.bar >= 3 and p.bpm >= 120 else .5
+    for i, (q, d, pcs, bass, s) in enumerate(S):
+        lv = p.sections[s].level; v = voicing(prev, pcs, 57, 72); prev = v[-1]; root = low(bass, 31); fifth = near(root + 5, [pcs[2]], 28, 43)
+        if q >= last * p.bar - 1e-6:
+            if q % p.bar < 1e-6: P['piano'] += [[q, p.bar, x] for x in [low(bass, 43)] + v]; P['pcb'].append([q, p.bar, root]); pad.add(P, q, p.bar, pcs, bass, True); lv >= 2 and P['perc'].append([q, .5, 36])
+            continue
+        for k in range(int(round(d / u))):
+            at = q + u * k; n = int(round((at % p.bar) / u))
+            if n % 2 == 0:
+                P['pcb'].append([at, .9 * u, root if n % 4 == 0 or k == 0 else fifth])
+                if lv >= 2: P['perc'].append([at, .5 * u, 36])
+            else:
+                if lv >= 1: P['piano'] += [[at, .5 * u, x] for x in v]
+                if lv >= 2: P['perc'].append([at, .5 * u, 54 if lv < 4 else 38])
+            if lv <= 1: P['harp'] += [[at + j * u / 2, u / 2, ([low(bass, 48)] + v)[(k * 2 + j) % 4]] for j in (0, 1)]
+            if lv >= 3: P['perc'].append([at + u / 2, .25 * u, 53]); P['pvla'].append([at + u / 2, .3 * u, v[n % 3]])
+        if lv >= 2: pad.add(P, q, d, pcs, bass, lv >= 3)
+    P['svn'] += second(p, 'svn'); return P
+
+
+def carol(p):
+    P = hymn(p); S = p.spans()
+    for i, (q, d, pcs, bass, s) in enumerate(S):
+        lv = p.sections[s].level
+        if (lv == 0 or lv >= 3) and q < (p.bars - 1) * p.bar - 1e-6: P['glock'] += [[q + k, 1, near(86 - 3 * (k % 2), pcs, 79, 93)] for k in range(int(d))]
+    P['clar'] += second(p, 'clar'); return P
+
+
+def vals(p):
+    P = waltz(p); P['clar'] += second(p, 'clar', 2); return P
+
+
+def air(p):
+    P = ballad(p); P['clar' if p.extra.get('reed') else 'svn'] += second(p, 'svn'); return P
+
+
 def fixed(p): return {k: [n[:] for n in v] for k, v in p.extra['fixed'].items()}
 
 
-STYLES = dict(fixed=fixed, ballad=ballad, lullaby=lullaby, waltz=waltz, kidsband=kidsband, swing=swing, hymn=hymn, troll=troll, elise=elise)
+STYLES = dict(fixed=fixed, ballad=ballad, lullaby=lullaby, waltz=waltz, kidsband=kidsband, swing=swing, hymn=hymn, troll=troll, elise=elise, jig=jig, reel=reel, carol=carol, air=air, vals=vals)
 
 
 def tie(notes):

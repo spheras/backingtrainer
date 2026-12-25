@@ -1,6 +1,7 @@
 """Writes the solo part as MusicXML and proves that Verovio, which draws it in the app, reads exactly the same notes."""
 import re
-from music21 import stream, note, meter, key as mkey, duration, clef, interval, pitch as mpitch, metadata
+from music21 import stream, note, tie, meter, key as mkey, duration, clef, interval, pitch as mpitch, metadata
+from music21.common import opFrac
 import verovio
 
 LAT = dict(zip('CDEFGAB', ('Do', 'Re', 'Mi', 'Fa', 'Sol', 'La', 'Si')))
@@ -9,6 +10,15 @@ LAT = dict(zip('CDEFGAB', ('Do', 'Re', 'Mi', 'Fa', 'Sol', 'La', 'Si')))
 def keyname(k):
     k = mkey.Key(k); a = {-1: '♭', 0: '', 1: '♯'}[int(k.tonic.alter)]
     return f"{LAT[k.tonic.step]}{a} {'mayor' if k.mode == 'major' else 'menor'}"
+
+
+def pieces(t, d, beat=1.0):
+    """A note with thirds of a beat in it is written beat by beat, tied: a triplet that swallows a half note cannot be read"""
+    odd = lambda x: abs(x * 16 - round(x * 16)) > 1e-3; out = []
+    if not odd(t) and not odd(d): return [d]
+    while d > 1e-4:
+        step = min(d, beat - t % beat if t % beat > 1e-4 and beat - t % beat > 1e-4 else max(beat, d // beat * beat)); out.append(step); t += step; d -= step
+    return out
 
 
 def write(p, path):
@@ -24,9 +34,12 @@ def write(p, path):
     t = 0; d = 1.0
     for tok in p.melody.replace('|', ' ').split():
         nm, _, dur = tok.partition(':'); d = float(dur) if dur else d
-        x = note.Rest() if nm == 'R' else note.Note(nm[0] + nm[1:-1].replace('b', '-') + nm[-1])
-        if nm != 'R' and move: x.pitch = x.pitch.transpose(move)
-        x.duration = duration.Duration(d); part.insert(t, x); t += d
+        cut = pieces(t, d) if p.meter[1] == 4 else [d]
+        for i, k in enumerate(cut):
+            x = note.Rest() if nm == 'R' else note.Note(nm[0] + nm[1:-1].replace('b', '-') + nm[-1])
+            if nm != 'R' and move: x.pitch = x.pitch.transpose(move)
+            if nm != 'R' and len(cut) > 1: x.tie = tie.Tie('start' if i == 0 else 'stop' if i == len(cut) - 1 else 'continue')
+            x.duration = duration.Duration(opFrac(k)); part.insert(opFrac(t), x); t = float(opFrac(t + k))
     q = part.makeNotation()
     s = stream.Score(); s.metadata = metadata.Metadata(title=p.title, composer=p.composer); s.insert(0, q)
     s.write('musicxml', str(path))
