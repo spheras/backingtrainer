@@ -12,8 +12,9 @@ import { engine, type PassPlan } from '../audio/engine'
 import { layoutScore, loadScore, type Parsed } from '../score/client'
 import { Director } from '../fx/director'
 import { rgb, type Staff } from '../fx'
-import { DO, colours, pageStyle, paperOf, toneOf } from '../fx/looks'
-import { Cursor } from '../fx/cursor'
+import { DO, colours, pageStyle, paperOf, inkOf, toneOf } from '../fx/looks'
+import { Cursor, Frame } from '../fx/cursor'
+import { voice } from '../audio/voice'
 import { Ear, type Expected, type Heard, type Report } from '../audio/ear'
 import { NOTES } from '../audio/pitch'
 import { LATE, arrow, brackets, circle, plural, ratingFor } from '../core/verdict'
@@ -35,9 +36,9 @@ const info = shallowRef<PieceInfo>(), parsed = shallowRef<Parsed>(), done = shal
 const st = stateOf(props.card.id), startRate = listen ? 1 : clamp(st.rate, 0.4, 1.3)
 const rate = ref(startRate), pos = ref(0), loop = ref<[number, number] | null>(null), picking = ref<0 | 1 | 2>(0), ramp = reactive({ on: false, every: 2 }), live = ref(startRate), lap = ref(0)
 const page = computed(() => paperOf(settings.paper)), night = computed(() => !!page.value.night), cols = computed(() => colours(settings.hue, page.value))
-const dress = computed(() => ({ ...pageStyle(page.value), '--tone': toneOf(settings.tone), ...Object.fromEntries(cols.value.map((c, i) => ['--c' + i, c])) }))
+const dress = computed(() => ({ ...pageStyle(page.value), '--tone': toneOf(settings.tone), '--lit': inkOf(settings.tone, page.value), ...Object.fromEntries(cols.value.map((c, i) => ['--c' + i, c])) }))
 const rects = shallowRef<{ x: number; y: number; w: number; h: number; s: number }[]>([]), tags = shallowRef<{ x: number; y: number; t: string }[]>([])
-let map: TimeMap, stage: Director | null = null, cursor: Cursor | null = null, alive = true, raf = 0, fullBar = 4, beat = 1
+let map: TimeMap, stage: Director | null = null, cursor: Cursor | null = null, frame: Frame | null = null, alive = true, raf = 0, fullBar = 4, beat = 1
 
 /* ── Loading ─────────────────────────────────────────── */
 async function open() {
@@ -45,8 +46,9 @@ async function open() {
     const i = await pieceInfo(props.card); info.value = i
     const tr = profile.value?.transpose ?? 0, name = tr ? transposition(tr) : ''
     const f = await pieceFiles(props.card, p => (progress.value = p * 0.8)); if (!alive) return
-    const [p] = await Promise.all([loadScore({ data: f.score, transpose: name, beat: i.beat }), e.load(f.backing, f.solo)]); if (!alive) return
-    progress.value = 0.95; parsed.value = p; map = new TimeMap(i.map.q, i.map.t); fullBar = (p.meter[0] * 4) / p.meter[1]; beat = i.beat
+    map = new TimeMap(i.map.q, i.map.t); const guide = f.solo ?? (f.backing ? null : voice(i.solo, q => map.sec(q), e.ctx.sampleRate, i.duration))
+    const [p] = await Promise.all([loadScore({ data: f.score, transpose: name, beat: i.beat }), e.load(f.backing, guide)]); if (!alive) return
+    progress.value = 0.95; parsed.value = p; fullBar = (p.meter[0] * 4) / p.meter[1]; beat = i.beat
     offline.value = new Set([...offline.value, props.card.id])
     if (route.loop) loop.value = [clamp(route.loop[0], 0, p.bars.length - 1), clamp(route.loop[1], 0, p.bars.length - 1)]
     pos.value = loop.value ? p.bars[loop.value[0]].q : 0
@@ -140,8 +142,9 @@ function draw(jump = false, dt = 0) {
   const w = phase.value === 'playing' ? e.where() : null, q = w ? map.pos(w.media) : pos.value
   if (idx >= pts.length || pts[idx].q > q) idx = 0
   while (idx + 1 < pts.length && pts[idx + 1].q <= q + 1e-6) idx++
-  const a = pts[idx], moving = w?.state === 'play'
-  cursor!.draw(q, moving ? (map.pos(w!.media + 0.1) - q) * 10 * w!.rate : 0, dt)
+  const a = pts[idx], moving = w?.state === 'play', speed = moving ? (map.pos(w!.media + 0.1) - q) * 10 * w!.rate : 0, b = pts[idx + 1]
+  if (settings.cursor === 'frame') frame!.draw(a, b && !(loop.value && b.q >= parsed.value!.bars[loop.value[1]].end - 1e-6) ? b : null, sys, q, speed, settings.hue !== 'none' && a.hue >= 0 ? cols.value[a.hue] : '')
+  else cursor!.draw(q, speed, dt)
   const on = moving && !a.rest ? a : null
   if (on !== lit) { lit?.els.forEach(g => g.classList.remove('on')); on?.els.forEach(g => g.classList.add('on')); lit = on }
   if (line.value) line.value.style.transform = `scaleX(${clamp(q / parsed.value!.end, 0, 1)})`
@@ -197,10 +200,13 @@ function theatre() {
   stage = new Director(glass.value!); stage.grade(settings.quality, settings.detail); stage.onLevel = d => { settings.detail = d }
   stage.onGiveUp = () => { ungone(); settings.fx = 'none'; toast('He quitado los efectos para que la música vaya fina') }; void effects()
 }
-watch(() => settings.fx, effects); watch(() => [settings.paper, settings.hue], () => { look(); paint() }); watch(() => settings.quality, q => stage?.grade(q, settings.detail))
+watch(() => settings.fx, effects); watch(() => [settings.paper, settings.hue], () => { look(); paint(); draw() }); watch(() => settings.cursor, () => draw()); watch(() => settings.quality, q => stage?.grade(q, settings.detail))
 
 /* ── The ear: it listens while playing and speaks when it is over ── */
 const ear = new Ear(), hears = computed(() => settings.ear && !listen), hush = computed(() => hears.value && !settings.guide), micError = ref(''), report = shallowRef<Report | null>(null), thinking = ref(false), told = shallowRef<{ q: number; h: Heard }[]>([])
+/** The solo instrument of the recording: with the microphone on it has a switch of its own, off until asked for */
+const solo = computed(() => (hears.value ? settings.guide : settings.solo) && settings.volSolo > 0.02)
+function setSolo(on = !solo.value) { if (hears.value) settings.guide = on; else settings.solo = on; if (on && settings.volSolo <= 0.02) settings.volSolo = 0.7 }
 let micAt = 0, judged = 0
 async function open_ear(): Promise<boolean> {
   if (ear.on) return true; micError.value = ''; micAt = performance.now()
@@ -244,7 +250,7 @@ async function play(at?: number) {
   if (phase.value !== 'ready' || picking.value) return
   const p = parsed.value!; sheet.value = ''; done.value = null; forget()
   if (hears.value && info.value?.solo.length && !ear.on) { if (!(await open_ear())) toast(micError.value || 'No se ha podido abrir el micrófono'); if (!alive || phase.value !== 'ready') return }
-  if (hush.value && ear.on && e.hasSolo && settings.volSolo > 0.02 && !hushed) { hushed = true; toast('La flauta guía se calla mientras te escucho', 'Que suene', () => { settings.guide = true }) }
+  if (hush.value && ear.on && e.hasSolo && settings.solo && settings.volSolo > 0.02 && !hushed) { hushed = true; toast('La flauta guía se calla mientras te escucho', 'Que suene', () => setSolo(true)) }
   from = barAt(p.bars, at ?? pos.value); if (!loop.value && from.i === p.bars.length - 1) from = p.bars[0]
   plans = []; const slow = rate.value !== 1 || (ramp.on && !!loop.value && rate.value < TARGET)
   try {
@@ -287,7 +293,7 @@ function heat(a: number, b: number) { if (listen) return; const s = stateOf(prop
 async function closeSession(completed: boolean): Promise<Session | null> {
   const s = sess, p = parsed.value; sess = fresh()
   if (listen || !p || !profile.value || (s.seconds < 8 && !completed)) return null
-  return record({ profile: profile.value.id, piece: props.card.id, title: props.card.title, at: Date.now(), seconds: Math.round(s.seconds), rate: s.rate, from: barAt(p.bars, Math.min(s.min, p.end)).i, to: barAt(p.bars, s.max).i, completed, solo: settings.volSolo > 0.02 && e.hasSolo && !hush.value, loops: s.loops })
+  return record({ profile: profile.value.id, piece: props.card.id, title: props.card.title, at: Date.now(), seconds: Math.round(s.seconds), rate: s.rate, from: barAt(p.bars, Math.min(s.min, p.end)).i, to: barAt(p.bars, s.max).i, completed, solo: solo.value && e.hasSolo, loops: s.loops })
 }
 async function finish() {
   const p = parsed.value!, first = p.events.find(x => !x.rest)?.q ?? 0, whole = !loop.value && sess.start <= barAt(p.bars, first).q + 1e-6
@@ -299,8 +305,8 @@ async function finish() {
 function again(r?: number, passage?: [number, number]) { done.value = null; if (r) setRate(r); if (passage) setLoop(passage); else { loop.value = null; pos.value = 0 } void play() }
 
 /* ── Controls ────────────────────────────────────────── */
-function volumes() { e.volume('band', settings.volBand); e.volume('solo', listen ? 0.8 : hush.value ? 0 : settings.volSolo); e.volume('click', settings.click ? settings.volClick : 0) }
-watch(() => [settings.guide, settings.volBand, settings.volSolo, settings.volClick, settings.click], volumes)
+function volumes() { e.volume('band', settings.volBand); e.volume('solo', listen ? 0.8 : solo.value ? settings.volSolo : 0); e.volume('click', settings.click ? settings.volClick : 0) }
+watch(() => [solo.value, settings.volBand, settings.volSolo, settings.volClick, settings.click], volumes)
 function setRate(r: number) { rate.value = live.value = Math.round(clamp(r, 0.4, 1.3) * 100) / 100; void patchState(props.card.id, { rate: rate.value }) }
 function setLoop(l: [number, number] | null) { loop.value = l ? [Math.min(...l), Math.max(...l)] : null; if (loop.value) pos.value = parsed.value!.bars[loop.value[0]].q; void patchState(props.card.id, { loop: loop.value ?? undefined }); lastSys = -1; draw() }
 function pick() { sheet.value = ''; picking.value = 1; loop.value = null }
@@ -323,7 +329,7 @@ function key(ev: KeyboardEvent) {
     ' ': toggle, Enter: toggle, PageDown: toggle, ArrowDown: toggle, MediaPlayPause: toggle,
     PageUp: () => { if (phase.value === 'playing') { const q = from.q; halt(); pos.value = loop.value ? pos.value : q } void play() }, ArrowUp: () => on.PageUp(),
     ArrowLeft: () => step(-1), ArrowRight: () => step(1), Home: () => step(-9999), '+': () => phase.value === 'ready' && setRate(rate.value + 0.05), '-': () => phase.value === 'ready' && setRate(rate.value - 0.05),
-    m: () => (settings.click = !settings.click), l: () => phase.value === 'ready' && (loop.value ? setLoop(null) : pick()), Escape: () => back(),
+    m: () => (settings.click = !settings.click), f: () => { if (e.hasSolo && !listen) setSolo() }, l: () => phase.value === 'ready' && (loop.value ? setLoop(null) : pick()), Escape: () => back(),
   }
   const f = on[k] ?? on[k.toLowerCase()]; if (f && !ev.repeat) { ev.preventDefault(); f() }
 }
@@ -333,7 +339,7 @@ const hidden = () => { if (document.hidden) { pause(); ear.close(); void closeSe
 const devices = () => { if (performance.now() - micAt < 2500) return; if (phase.value === 'playing') pause(); toast('Ha cambiado la salida de sonido', 'Ajustar', () => (sheet.value = 'speaker')) }
 e.onInterrupt = () => { if (phase.value === 'playing') { pause(); toast('El sonido se ha interrumpido') } }
 
-onMounted(() => { guards.add(guard); addEventListener('keydown', key); document.addEventListener('visibilitychange', hidden); navigator.mediaDevices?.addEventListener?.('devicechange', devices); ro.observe(view.value!); unhand = fingers(view.value!, touch); cursor = new Cursor(marks.value!); theatre(); void open() })
+onMounted(() => { guards.add(guard); addEventListener('keydown', key); document.addEventListener('visibilitychange', hidden); navigator.mediaDevices?.addEventListener?.('devicechange', devices); ro.observe(view.value!); unhand = fingers(view.value!, touch); cursor = new Cursor(marks.value!); frame = new Frame(marks.value!); theatre(); void open() })
 onBeforeUnmount(() => { alive = false; halt(); ear.close(); e.stop(); void closeSession(false); e.unload(); guards.delete(guard); removeEventListener('keydown', key); document.removeEventListener('visibilitychange', hidden); navigator.mediaDevices?.removeEventListener?.('devicechange', devices); ro.disconnect(); unhand(); cancelAnimationFrame(raf); stage?.stop(); stage = null; e.onInterrupt = () => {}; delete (window as any).__stand })
 
 const bpm = computed(() => Math.round(((info.value?.bpm ?? 0) * live.value) / (info.value?.beat ?? 1))), figure = computed(() => ({ 1.5: '♩.', 1: '♩', 0.5: '♪', 2: '𝅗𝅥' })[info.value?.beat ?? 1] ?? '♩')
@@ -352,15 +358,16 @@ const rated = (r: Rating) => { if (done.value) done.value = { ...done.value, rat
       <div ref="paper" class="paper" :class="{ named: settings.names || kids }">
         <i v-for="(r, i) in looped" :key="i" class="lp" :class="{ a: i === 0, z: i === looped.length - 1 }" :style="{ transform: `translate(${r.x}px,${r.y - r.h * 0.5}px)`, width: r.w + 'px', height: r.h * 2 + 'px' }" />
         <div v-show="phase === 'ready' || phase === 'playing'" ref="marks" class="curs" :class="[settings.cursor, { bare: !settings.tail }]" aria-hidden="true" />
-        <div ref="score" class="score" :class="{ hued: settings.hue !== 'none', plain: settings.tone === 'white' }" />
+        <div ref="score" class="score" :class="{ hued: settings.hue !== 'none', lit: settings.lit }" />
         <svg v-if="pencil.length && phase === 'ready'" class="pen" aria-hidden="true"><g v-for="m in pencil" :key="m.q"><path :d="m.d" /><text v-if="m.t" :x="m.x" :y="m.y">{{ m.t }}</text></g></svg>
         <template v-if="settings.names || kids"><span v-for="(t, i) in tags" :key="i" class="tag" :style="{ transform: `translate(${t.x}px,${t.y}px)` }"><b>{{ t.t }}</b></span></template>
       </div></div>
     </div>
     <div v-if="size" class="size num" aria-hidden="true">{{ Math.round(size * 100) }} %</div>
     <div class="line"><i ref="line" /></div>
+    <div v-if="e.hasSolo && !listen && !picking && !done && (phase === 'ready' || phase === 'playing')" class="solo"><button class="btn" :aria-pressed="solo" @click="setSolo()"><Icon :name="solo ? 'music' : 'nomusic'" />{{ solo ? 'Con' : 'Sin' }} {{ card.instrument === 'Solo' ? 'guía' : card.instrument.toLowerCase() }}</button><button v-if="card.alone" class="btn round" aria-label="Metrónomo" :aria-pressed="settings.click" @click="settings.click = !settings.click"><Icon name="metronome" /></button></div>
 
-    <div v-if="phase === 'loading' || phase === 'failed'" class="wait"><template v-if="phase === 'loading'"><h2>{{ card.title }}</h2><div class="bar"><i :style="{ transform: `scaleX(${Math.max(0.03, progress)})` }" /></div><p class="dim">Preparando la banda…</p></template><template v-else><h2>No se ha podido abrir</h2><p>{{ error }}</p><button class="btn main" @click="back()">Volver</button></template></div>
+    <div v-if="phase === 'loading' || phase === 'failed'" class="wait"><template v-if="phase === 'loading'"><h2>{{ card.title }}</h2><div class="bar"><i :style="{ transform: `scaleX(${Math.max(0.03, progress)})` }" /></div><p class="dim">{{ card.alone ? 'Preparando la partitura…' : 'Preparando la banda…' }}</p></template><template v-else><h2>No se ha podido abrir</h2><p>{{ error }}</p><button class="btn main" @click="back()">Volver</button></template></div>
     <Transition name="pop"><div v-if="counting && count" :key="count" class="count" aria-hidden="true">{{ count }}</div></Transition>
 
     <header class="top" :inert="phase === 'playing'">
@@ -389,11 +396,11 @@ const rated = (r: Rating) => { if (done.value) done.value = { ...done.value, rat
       <div class="spd"><button class="btn round soft" aria-label="Más lento" @click="setRate(rate - 0.05)"><Icon name="minus" /></button><div><b class="num">{{ Math.round(rate * 100) }} %</b><span class="dim num">{{ figure }} = {{ bpm }}</span></div><button class="btn round soft" aria-label="Más rápido" @click="setRate(rate + 0.05)"><Icon name="plus" /></button></div>
       <Slider label="Velocidad" :min="40" :max="130" :step="5" :model-value="Math.round(rate * 100)" @update:model-value="setRate($event / 100)" />
       <div class="row wrap"><button v-for="r in [60, 70, 80, 90, 100]" :key="r" class="chip" :aria-pressed="Math.round(rate * 100) === r" @click="setRate(r / 100)">{{ r }} %</button></div>
-      <p class="dim small">La banda va más despacio pero no desafina.</p>
+      <p class="dim small">Cambia el tempo, pero no la afinación.</p>
     </Sheet>
     <Sheet v-if="sheet === 'mix'" title="Volúmenes" @close="sheet = ''">
-      <label class="vol">Banda<Slider label="Banda" :min="0" :max="100" :model-value="Math.round(settings.volBand * 100)" @update:model-value="settings.volBand = $event / 100" /></label>
-      <div v-if="e.hasSolo && hush" class="row quiet"><span class="grow"><b>{{ card.instrument }} guía</b><small class="dim">Callada mientras te escucho por el micrófono</small></span><button class="btn soft" @click="settings.guide = true">Que suene</button></div>
+      <label v-if="e.hasBand" class="vol">Banda<Slider label="Banda" :min="0" :max="100" :model-value="Math.round(settings.volBand * 100)" @update:model-value="settings.volBand = $event / 100" /></label>
+      <div v-if="e.hasSolo && !solo" class="row quiet"><span class="grow"><b>{{ card.instrument }} guía</b><small class="dim">{{ hush ? 'Callada mientras te escucho por el micrófono' : 'Quitada: tocas tú' }}</small></span><button class="btn soft" @click="setSolo(true)">Que suene</button></div>
       <label v-else-if="e.hasSolo" class="vol">{{ card.instrument }} guía<Slider label="Flauta guía" :min="0" :max="100" :model-value="Math.round(settings.volSolo * 100)" @update:model-value="settings.volSolo = $event / 100" /></label>
       <Toggle v-model="settings.click" label="Metrónomo" /><label v-if="settings.click" class="vol">Metrónomo<Slider label="Volumen del metrónomo" :min="0" :max="100" :model-value="Math.round(settings.volClick * 100)" @update:model-value="settings.volClick = $event / 100" /></label>
       <template v-if="!kids"><h3>Antes de empezar</h3><div class="row wrap"><button v-for="n in ([0, 1, 2] as const)" :key="n" class="chip" :aria-pressed="settings.countIn === n" @click="settings.countIn = n">{{ ['Sin claqueta', 'Un compás', 'Dos compases'][n] }}</button></div>
@@ -430,9 +437,11 @@ const rated = (r: Rating) => { if (done.value) done.value = { ...done.value, rat
 .view{position:absolute;inset:0;touch-action:pan-y;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;cursor:pointer}.view::-webkit-scrollbar{display:none}
 .paper{position:relative;max-width:1320px;margin:0 auto;padding:calc(92px + var(--st)) calc(10px + var(--sr)) 60vh calc(10px + var(--sl))}
 .score{color:inherit}.score :deep(svg){display:block;width:100%;height:auto;color:inherit;fill:currentColor}.score :deep(.sys){contain:layout style;will-change:transform}.score :deep(.sys+.sys){margin-top:6px}.named .score :deep(.sys+.sys){margin-top:26px}
-.score:not(.hued,.plain) :deep(g.on){color:var(--mk);fill:var(--mk);stroke:var(--mk)}.score :deep(.ash),.score.strung :deep(g.staff>path){visibility:hidden}.score :deep(.back){animation:back .5s ease-out}
+.score.lit:not(.hued) :deep(g.on){color:var(--lit);fill:var(--lit);stroke:var(--lit)}.score.lit :deep(g.on .notehead){transform:scale(1.22);transform-box:fill-box;transform-origin:center}.score :deep(.ash),.score.strung :deep(g.staff>path){visibility:hidden}.score :deep(.back){animation:back .5s ease-out}
 /* The cursor lies under the notes, and behind it the way it came. No masks: the first one that moves stops the screen for a moment */
-.curs{position:absolute;left:0;top:0;pointer-events:none}.curs.none{display:none}.curs :deep(.cur){position:absolute;left:0;top:0;width:0;will-change:transform,opacity}
+.curs{position:absolute;left:0;top:0;pointer-events:none}.curs.none,.curs.frame :deep(.cur),.curs:not(.frame) :deep(.fr){display:none}
+.curs :deep(.fr){position:absolute;left:0;top:0;border-radius:9px;background:color-mix(in srgb,var(--tone) 24%,#0000);box-shadow:inset 0 0 0 2.5px color-mix(in srgb,var(--tone) 88%,var(--pen));will-change:transform}
+.curs :deep(.cur){position:absolute;left:0;top:0;width:0;will-change:transform,opacity}
 .curs :deep(.cur::before){content:"";position:absolute;inset:0 auto 0 calc(var(--w)/-2);width:var(--w);border-radius:0 8px 8px 0;background:color-mix(in srgb,var(--tone) 62%,#0000);box-shadow:0 0 0 1px color-mix(in srgb,var(--pen) 13%,#0000),0 3px 14px color-mix(in srgb,var(--pen) 15%,#0000)}
 .curs :deep(i){position:absolute;inset:0 calc(var(--w)/2) 0 auto;width:230px;transform-origin:100% 0;transform:scaleX(.01);will-change:transform;background:linear-gradient(270deg,color-mix(in srgb,var(--tone) 62%,#0000),color-mix(in srgb,var(--tone) 46%,#0000) 24%,color-mix(in srgb,var(--tone) 20%,#0000) 58%,color-mix(in srgb,var(--tone) 5%,#0000) 86%,#0000)}.curs.block:not(.bare) :deep(.cur::before){clip-path:inset(-24px -24px -24px 0)}
 .curs.bare :deep(i){display:none}.curs.bare :deep(.cur::before){border-radius:8px}.curs.line :deep(i),.curs.glow :deep(i){right:0}.curs.line :deep(.cur::before){left:-1.5px;width:3px;border-radius:2px;background:var(--tone)}
@@ -453,6 +462,8 @@ const rated = (r: Rating) => { if (done.value) done.value = { ...done.value, rat
 .stand .btn.soft{background:#17212b;color:#f7f0e1}.night .btn.soft{background:var(--key)}.stand .top .btn.soft{background:#17212b18;color:inherit}.night .top .btn.soft{background:#ffffff1a}
 .stand .btn.sel,.stand .top .btn.sel{background:var(--amber);color:#2a1c04}
 .ctl{position:absolute;left:50%;bottom:calc(18px + var(--sb));transform:translateX(-50%);display:flex;align-items:center;justify-content:center;gap:10px;animation:rise .4s var(--ease);max-width:calc(100% - 20px)}.go{width:84px;height:84px;border-radius:42px;padding:0;flex:none;box-shadow:0 8px 26px #0005}.go svg{margin-left:3px}
+/* Always in the same corner, playing or not: it is found without looking */
+.stand .solo{position:absolute;left:calc(18px + var(--sl));bottom:calc(32px + var(--sb));display:flex;gap:10px}.stand .solo .btn{min-height:56px;padding:0 22px 0 18px;border-radius:28px;background:#17212b;color:#f7f0e1;box-shadow:0 4px 16px #0003}.stand .solo .round{width:56px;padding:0}.stand.night .solo .btn{background:var(--key)}.stand .solo .btn[aria-pressed=true]{background:var(--amber);color:#2a1c04}
 .pick{background:#17212b;color:#f7f0e1;border-radius:34px;padding:9px 9px 9px 24px;font-weight:600}.night .pick{background:var(--key)}.pick .btn.soft{background:#ffffff22}
 .live{position:absolute;right:calc(14px + var(--sr));top:calc(12px + var(--st));display:flex;align-items:center;gap:14px;font-weight:600;font-size:16px;padding-left:18px;border-radius:26px;background:#17212b26}.night .live{background:color-mix(in srgb,var(--edge) 66%,#0000)}.fps{opacity:.6;font-size:15px}.live button{width:50px;height:50px;display:grid;place-items:center}
 .wait{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:16px;text-align:center;padding:24px;background:var(--edge)}.wait h2{font-size:32px}.wait .dim{color:inherit;opacity:.75}.bar{width:min(300px,70vw);height:8px;border-radius:4px;background:#7777;overflow:hidden}.bar i{display:block;height:100%;background:var(--coral);transform-origin:0 0;transition:transform .3s}
@@ -461,6 +472,7 @@ const rated = (r: Rating) => { if (done.value) done.value = { ...done.value, rat
 .spd{display:flex;align-items:center;justify-content:center;gap:26px;margin-bottom:6px}.spd div{text-align:center;min-width:130px}.spd b{display:block;font:800 48px/1 var(--display)}.wrap{flex-wrap:wrap;gap:8px;margin:6px 0 14px}.vol{display:block;font-weight:600;margin-bottom:4px}h3{font-size:19px;margin:16px 0 4px}.acts{margin-top:18px;flex-wrap:wrap}
 @keyframes back{from{opacity:0}}@keyframes rise{from{transform:translate(-50%,40px);opacity:0}}
 .sh{display:none}
+@media (max-width:880px){.stand .solo{bottom:calc(112px + var(--sb))}.said{bottom:calc(180px + var(--sb))}}
 @media (max-width:560px){.lbl{display:none}.sh{display:inline}.ctl{gap:7px}.ctl .btn:not(.go,.big,.round){padding:0 15px}.opt{display:none}.go{width:76px;height:76px}.kids .ctl .btn{padding:0 14px}.kids .ctl .btn.round{padding:0}}
-@media (max-height:480px){.said{bottom:calc(84px + var(--sb));min-height:44px;padding-block:0}.paper{padding-top:calc(64px + var(--st))}.go{width:64px;height:64px}.ctl{bottom:calc(10px + var(--sb))}.top{padding-top:8px}}
+@media (max-height:480px){.stand .solo{bottom:calc(82px + var(--sb))}.stand .solo .btn{min-height:46px}.said{bottom:calc(136px + var(--sb));min-height:44px;padding-block:0}.paper{padding-top:calc(64px + var(--st))}.go{width:64px;height:64px}.ctl{bottom:calc(10px + var(--sb))}.top{padding-top:8px}}
 </style>

@@ -5,7 +5,7 @@ export interface PieceCard {
   id: string; title: string; subtitle: string; composer: string; collection: string
   kids: boolean; level: number; duration: number; bpm: number; keyName: string
   palette: [string, string, string]; ambience: Ambience; instrument: string; range: [number, number]
-  contour: number[]; size: number; rev: string; imported?: boolean
+  contour: number[]; size: number; rev: string; imported?: boolean; /** a score for one: nobody plays along */ alone?: boolean
 }
 
 /** Everything about a piece. Positions are quarter notes from the first bar; `map` turns them into seconds of audio. */
@@ -43,13 +43,16 @@ export interface Profile {
   instrument: string; transpose: number; goal: number
 }
 export interface Settings {
+  /** the library shows the whole catalogue, in this order (core/catalog.ts) */ whole: boolean; sort: string; reverse: boolean
   zoom: number; /** id of a paper in fx/looks.ts */ paper: string; names: boolean; /** colours of the notes */ hue: 'none' | 'names' | 'height'
   /** id of an effect in fx/index.ts, or 'none' */ fx: string; quality: 'auto' | 'low' | 'mid' | 'high'
   /** what automatic quality ended up with on this device */ detail: number
   /** bars a note waits before the effect takes it */ late: number
-  cursor: 'block' | 'glow' | 'line' | 'none'; /** the cursor leaves a tail */ tail: boolean; /** its colour, in fx/looks.ts */ tone: string; fps: boolean
+  cursor: 'frame' | 'block' | 'glow' | 'line' | 'none'; /** the ones that glide leave a tail */ tail: boolean; /** its colour, in fx/looks.ts */ tone: string; /** the note that sounds takes that colour */ lit: boolean; fps: boolean
+  /** which defaults these settings have known, to bring the looks up to date once */ look: number
   /** judge the playing with the microphone */ ear: boolean; /** and let the guide sound meanwhile */ guide: boolean
   /** the gestures of the stand have been explained */ shown: boolean
+  /** the solo instrument of the recording sounds */ solo: boolean
   volBand: number; volSolo: number; volClick: number; click: boolean
   countIn: 0 | 1 | 2; wait: 0 | 3 | 6; loopBreath: boolean; a4: number
   speakers: Speaker[]; speaker: string; keepAwake: boolean

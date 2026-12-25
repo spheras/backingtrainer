@@ -13,7 +13,8 @@ La versión nueva vive en `app/` (la app) y `tools/` (la fábrica de piezas). `s
 1. En `tools/bt/pieces.py`, un `add(...)` con melodía, acordes, secciones y estilo (campos en `Piece`, `music.py`; estilos en `arrange.py`).
 2. En `tools/`: `.venv/Scripts/python -m bt.build <id>` (con `PYTHONIOENCODING=utf-8`). Genera `app/public/content/<id>/` y `index.json`. Falla si lo que suena no coincide con la partitura o si una nota mantenida no se oye.
 3. En `app/`: `npm run build`.
-- `bt/legacy.py` trae el catálogo de 2017 (rama `origin/compositions`): `python -m bt.legacy <carpeta> [id ...]`. Despliega las repeticiones en el orden en que suena el MIDI, corta por movimientos y acepta acompañamiento en mp3. `bt/hugo.py` es el acompañamiento escrito para «Flauta para Hugo». El usuario también puede añadir MusicXML + mp3 desde la propia app.
+- `bt/legacy.py` trae el catálogo de 2017 (rama `origin/compositions`): `python -m bt.legacy <carpeta> [id ...]`. Despliega las repeticiones en el orden en que suena el MIDI, corta por movimientos y acepta acompañamiento en mp3. El usuario también puede añadir sus MusicXML, con o sin audio, desde la propia app.
+- `alone`: pieza para uno, sin acompañamiento (`backing.mp3` no existe). Suena la flauta guía y, si se quiere, el metrónomo. Si tampoco hay grabación del solo, `audio/voice.ts` lo toca en el momento.
 - `tools/samples/` (sonidos y sfizz) y `app/public/content/` no están en git.
 
 ## Añadir un efecto

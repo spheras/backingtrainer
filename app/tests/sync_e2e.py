@@ -1,6 +1,6 @@
 """Plays a track of clicks through the real audio engine and measures, on the real audio output, whether each click sounds when the cursor thinks it does.
 Needs the app served (npx vite preview --port 4173) and:  pip install playwright"""
-import io, json, math, struct, sys, wave
+import base64, io, json, math, struct, sys, wave
 from playwright.sync_api import sync_playwright
 SR = 44100
 def clicks():
@@ -8,7 +8,7 @@ def clicks():
     for k in range(1, 58):
         for i in range(700): x[k * SR // 2 + i] = math.sin(i * 2 * math.pi * 1800 / SR) * math.exp(-i / 90) * .8
     b = io.BytesIO(); w = wave.open(b, 'wb'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes(struct.pack(f'<{n}h', *(int(v * 32767) for v in x))); w.close(); return b.getvalue()
-JS = """async ([wav, rate, secs]) => { const e = __stand.e; await e.load(new Uint8Array(wav).buffer, null); const c = e.ctx; await e.unlock();
+JS = """async ([wav, rate, secs]) => { const e = __stand.e; await e.load(await (await fetch(__wav)).arrayBuffer(), null); const c = e.ctx; await e.unlock();
  const code = 'registerProcessor("rec", class extends AudioWorkletProcessor { process(i) { const x = i[0][0]; if (x) this.port.postMessage([currentTime, x.slice()]); return true } })';
  if (!window.__rec) { await c.audioWorklet.addModule(URL.createObjectURL(new Blob([code], { type: 'text/javascript' }))); window.__rec = 1 }
  const r = new AudioWorkletNode(c, 'rec'), got = []; r.port.onmessage = m => got.push(m.data); e.volume('band', .9); e.bandGain.connect(r); r.connect(c.destination);
@@ -22,13 +22,13 @@ LOOP = LOOP[:LOOP.index("const out = []")] + "return all.map(x => [7, 8, 9, 10].
 rates = [float(x) for x in sys.argv[1:]] or [1, .7, .5, 1.2]
 with sync_playwright() as p:
     b = p.chromium.launch(channel='chrome', args=['--autoplay-policy=no-user-gesture-required', '--mute-audio']); g = b.new_page(); g.goto('http://127.0.0.1:4173/'); g.wait_for_selector('form'); g.fill('input[type=text]', 'T'); g.click('text=Empezar')
-    g.click('.hero'); g.click('.acts .main'); g.wait_for_function('window.__stand&&__stand.s.phase=="ready"', timeout=30000); wav = list(clicks()); bad = 0
+    g.click('.hero'); g.click('.acts .main'); g.wait_for_function('window.__stand&&__stand.s.phase=="ready"', timeout=30000); g.evaluate('x => { window.__wav = x }', 'data:audio/wav;base64,' + base64.b64encode(clicks()).decode()); bad = 0      # as numbers it took so much memory that the tab died
     for r in rates:
-        e = g.evaluate(JS, [wav, r, 11]); miss = e.count(None); v = sorted(x for x in e if x is not None); h = len(v) // 2
+        e = g.evaluate(JS, [None, r, 11]); miss = e.count(None); v = sorted(x for x in e if x is not None); h = len(v) // 2
         ok = miss == 0 and len(v) > 5 and abs(v[h]) < 15 and max(map(abs, v)) < 30; bad += not ok
         print(f"{'ok ' if ok else 'BAD'} speed {r}: {len(v)} clicks, median {v[h] if v else 0:+.1f} ms, worst {max(map(abs, v), default=0):.1f} ms, lost {miss}, first {e[0]}, last {e[-1]}")
     for rs, gap in (([.7, .85, 1, 1], .8), ([.8, .8, .8], 0), ([1, 1, 1], 0)):
         if len(sys.argv) > 1: break
-        r = g.evaluate(LOOP, [wav, rs, gap]); v = [x for q in r for x in q]; ok = len(r) == len(rs) and None not in v and max(map(abs, v)) < 30; bad += not ok
+        r = g.evaluate(LOOP, [None, rs, gap]); v = [x for q in r for x in q]; ok = len(r) == len(rs) and None not in v and max(map(abs, v)) < 30; bad += not ok
         print(f"{'ok ' if ok else 'BAD'} loop {rs} pause {gap}: worst {max((abs(x) for x in v if x is not None), default=0):.1f} ms, lost {v.count(None)}, passes {len(r)}")
     b.close(); sys.exit(bad)

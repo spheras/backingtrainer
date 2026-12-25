@@ -56,6 +56,19 @@ def everything(a):
         a.g.click('.top [aria-label=Volver]'); a.g.wait_for_selector('.pc'); a.g.click('.pc [aria-label=Volver]'); a.g.wait_for_selector('input[type=search]')
     print('   slowest to open: %.1f s' % slow); assert not bad, bad
 
+def catalogue(a):
+    "the whole catalogue: every piece under a heading, whatever the order, and the choice is remembered"
+    ids = sorted(p['title'] for p in json.loads((CONTENT / 'index.json').read_text(encoding='utf8'))['pieces']); a.enter(); g = a.g; g.click('.two button:has-text("Todas")')
+    shown = "[...document.querySelectorAll('.it b')].map(e => e.textContent)"; heads = "[...document.querySelectorAll('section h2>span:not(.lv)')].map(e => e.textContent)"
+    for name in ('Autor', 'Título', 'Duración', 'Tonalidad', 'Colección', 'Lo último', 'Nivel'):
+        g.click(f'.chips .chip:has-text("{name}")'); assert sorted(g.evaluate(shown)) == ids, name; h = g.evaluate(heads); assert len(set(h)) == len(h), (name, h); print('  ', name, h[:5], '...'); a.shot('cat-' + name)
+    g.click('[aria-label="Al revés"]'); assert g.evaluate(heads)[0] == 'Reto'; g.fill('input[type=search]', 'bach'); n = g.evaluate(shown); assert 5 < len(n) < 15, n; g.fill('input[type=search]', '')
+    g.click('.chips .chip:has-text("Fácil")'); assert g.evaluate(heads) == ['Fácil']; g.click('.chips .chip:has-text("Todo")')
+    g.evaluate("document.querySelector('.screen').scrollTop = 900"); time.sleep(.3); assert g.evaluate("(() => { const s = document.querySelector('.screen').getBoundingClientRect(); return [...document.querySelectorAll('section h2')].some(h => Math.abs(h.getBoundingClientRect().top - s.top) < 2) })()"), 'the heading does not stay'
+    y = g.evaluate("document.querySelector('.screen').scrollTop"); g.locator('.it').nth(20).click(); g.wait_for_selector('.pc h1'); time.sleep(.6); g.click('.pc [aria-label=Volver]'); g.wait_for_selector('.it'); time.sleep(.6); assert abs(g.evaluate("document.querySelector('.screen').scrollTop") - y) < 400
+    small = g.evaluate("[...document.querySelectorAll('button')].filter(e => { const r = e.getBoundingClientRect(); return r.width && r.height < 40 }).map(e => e.textContent)"); assert not small, small
+    g.reload(); g.wait_for_selector('.it'); assert g.evaluate(heads)[0] == 'Reto'
+
 def bring(a):
     "adds a piece of one's own, at a steady tempo and by tapping"
     d = CONTENT / 'estrellita'; info = json.loads((d / 'piece.json').read_text(encoding='utf8')); a.enter()
@@ -71,6 +84,19 @@ def bring(a):
         a.g.evaluate('__stand.play(16)'); time.sleep(1.5); assert a.st()['phase'] == 'playing'; a.g.evaluate('__stand.pause()'); a.g.go_back(); a.g.wait_for_selector('.pc'); a.g.go_back(); a.g.wait_for_selector('.hero')
     n = [x['info']['title'] for x in a.db('pieces')]; assert len(n) == 2, n; a.g.reload(); a.g.wait_for_selector('.hero'); a.shot('import4'); assert 'Mi pieza tap' in a.g.inner_text('main'), a.g.inner_text('main')[:400]
 
+LEVEL = "new Promise(ok => { const e = __stand.e, a = e.ctx.createAnalyser(), b = new Float32Array(2048); let m = 0, n = 0; e.soloGain.connect(a); const f = () => { a.getFloatTimeDomainData(b); for (const x of b) m = Math.max(m, Math.abs(x)); if (++n < 50) setTimeout(f, 40); else { e.soloGain.disconnect(a); ok(m) } }; setTimeout(f, 300) })"
+
+def alone(a):
+    "scores for one: nobody plays along; the melody and the metronome do, at any speed, and one's own scores need no audio"
+    g = a.g; a.enter(); g.click('text="Sin banda"'); assert 'Flauta para Hugo' in g.inner_text('.grid'); g.click('.grid .c >> nth=0'); g.wait_for_selector('text=a solas'); a.shot('alone1'); g.click('.acts .main'); a.ready(); a.shot('alone2')
+    band = "(() => [__stand.e.hasBand, __stand.e.hasSolo, __stand.parsed().bars.length])()"; assert g.evaluate(band)[:2] == [False, True]
+    def hears(): a.g.evaluate('__stand.play(12)'); a.wait('__stand.s.where&&__stand.s.where.state=="play"'); v = g.evaluate(LEVEL); g.evaluate('__stand.pause()'); return v
+    v = [hears()]; g.evaluate('__stand.setRate(.8)'); v.append(hears()); print('   heard at 100 and 80 %:', [round(x, 3) for x in v]); assert min(v) > .03
+    b = g.locator('.solo [aria-label="Metrónomo"]'); b.click(); assert b.get_attribute('aria-pressed') == 'true'; g.click('[aria-label="Volúmenes y metrónomo"]'); assert 'Banda' not in g.inner_text('dialog'); g.keyboard.press('Escape'); time.sleep(.4)
+    g.go_back(); g.wait_for_selector('.pc'); g.go_back(); g.wait_for_selector('.chips'); g.click('text=Añadir la mía'); g.locator('input[type=file]').nth(0).set_input_files(str(CONTENT / 'estrellita/score.musicxml')); g.click('text="Seguir"'); g.wait_for_selector('text=¿A qué tempo?'); g.fill('[aria-label="Pulsos por minuto"]', '96'); g.click('text=Escuchar cómo queda'); time.sleep(3.2); assert 'Compás 2' in g.inner_text('.acts'), g.inner_text('.acts'); a.shot('alone3')
+    g.locator('.acts .main').click(); g.fill('.l input >> nth=0', 'A solas'); g.click('text=Guardar'); g.wait_for_selector('.pc h1'); g.click('.acts .main'); a.ready(); assert abs(g.evaluate('__stand.sec(40) - __stand.sec(0)') - 40 * 60 / 96) < .01
+    v = [hears()]; g.evaluate('__stand.setRate(.7)'); v.append(hears()); print('   one of mine:', [round(x, 3) for x in v]); assert min(v) > .03; a.shot('alone4'); assert g.locator('.solo').inner_text().strip().startswith('Con guía')
+
 def offline(a):
     "without a connection, what has been opened once still plays"
     a.enter(); a.open('Martinillo'); a.g.go_back(); a.g.wait_for_selector('.pc'); a.g.evaluate('navigator.serviceWorker.ready.then(() => 1)'); time.sleep(4); a.c.set_offline(True); a.g.reload(); a.g.wait_for_selector('.hero', timeout=15000)
@@ -82,7 +108,7 @@ def turn(a):
     a.enter(); a.open('Londonderry'); a.g.evaluate('__stand.play(40)'); time.sleep(5)
     for w, h in ((820, 1180), (390, 844), (844, 390), (1180, 820)):
         a.g.set_viewport_size({'width': w, 'height': h}); time.sleep(1.6); s = a.st()
-        r = a.g.evaluate("(() => { const c = [...document.querySelectorAll('.cur')].sort((a, b) => b.style.opacity - a.style.opacity)[0].getBoundingClientRect(), n = document.querySelector('g.note.on'); const b = n?.querySelector('.notehead').getBoundingClientRect(); return { inside: c.top > 0 && c.bottom < innerHeight && c.left > 0 && c.right < innerWidth, on: !b || (c.left > b.left - 12 && b.top > c.top - 40 && b.bottom < c.bottom + 40), over: document.querySelector('.view').scrollWidth > innerWidth + 1 } })()"); assert s['phase'] == 'playing' and r['inside'] and r['on'] and not r['over'], (w, h, r)
+        r = a.g.evaluate("(() => { const c = document.querySelector('.fr').getBoundingClientRect(), n = document.querySelector('g.note.on'); const b = n?.querySelector('.notehead').getBoundingClientRect(); return { inside: c.top > 0 && c.bottom < innerHeight && c.left > 0 && c.right < innerWidth, on: !b || (c.left < b.left && c.right > b.right && c.top < b.top && c.bottom > b.bottom), over: document.querySelector('.view').scrollWidth > innerWidth + 1 } })()"); assert s['phase'] == 'playing' and r['inside'] and r['on'] and not r['over'], (w, h, r)
         a.shot(f'turn{w}')
 
 def kids(a):
@@ -94,11 +120,11 @@ def kids(a):
 def smooth(a):
     "frames with each effect and the processor slowed down 4 and 6 times"
     a.enter(); a.open('gruta'); cdp = a.c.new_cdp_session(a.g)
-    for name, k in (('Humo', 1), ('Humo', 4), ('Humo', 6), ('Cuerdas', 6)):
-        a.g.click('[aria-label="Partitura y efectos"]'); a.g.click(f'dialog >> text="{name}"'); a.g.keyboard.press('Escape'); time.sleep(.5)
+    for name, k in (('Ninguno', 6), ('Humo', 1), ('Humo', 4), ('Humo', 6), ('Cuerdas', 6)):
+        a.g.click('[aria-label="Partitura y efectos"]'); [a.g.click('dialog .exp') for _ in '1' if a.g.get_attribute('dialog .exp', 'aria-expanded') == 'false']; a.g.click(f'dialog .fx >> text="{name}"'); a.g.keyboard.press('Escape'); time.sleep(.5)
         cdp.send('Emulation.setCPUThrottlingRate', {'rate': k}); a.g.evaluate('__stand.play(104)'); time.sleep(1.5)
         d = a.g.evaluate("new Promise(ok => { const d = []; let l = 0; const f = t => { if (l) d.push(t - l); l = t; if (d.length < 480) requestAnimationFrame(f); else ok(d) }; requestAnimationFrame(f) })"); q = a.g.evaluate('__stand.fx()'); a.g.evaluate('__stand.pause()'); time.sleep(.4)
-        m = sorted(d)[len(d) // 2]; late = sum(x > m * 1.6 for x in d) / len(d); print(f'   {name}, CPU/{k}: {1000 / m:.0f} fps, late frames {late:.1%}, worst {max(d):.0f} ms, {q}'); assert q['on']; assert m < 18 and late < .05
+        m = sorted(d)[len(d) // 2]; late = sum(x > m * 1.6 for x in d) / len(d); print(f'   {name}, CPU/{k}: {1000 / m:.0f} fps, late frames {late:.1%}, worst {max(d):.0f} ms, {q}'); assert q['on'] or name == 'Ninguno'; assert m < 18 and late < .05
 
 MIC = """navigator.mediaDevices.getUserMedia = async () => { const e = __app, c = e.ctx, d = c.createMediaStreamDestination(), l = c.createDelay(1), g = c.createGain(); l.delayTime.value = .15; g.gain.value = .3; e.output.connect(l).connect(g).connect(d); window.__mic = d; return d.stream }
 window.__flute = wrong => { (window.__old ?? []).forEach(s => s.stop()); window.__old = []; const e = __app, c = e.ctx, l = e.log[0], v = c.createGain(); v.gain.value = .9; v.connect(__mic); __stand.info().solo.forEach(([q, d, m], i) => { const a = __stand.sec(q), n = __stand.sec(q + d) - a, x = i in wrong ? wrong[i] : 0; if (x === null || a < l.from - .01) return; const s = c.createBufferSource(), g = c.createGain(), t = l.play + a - l.from + .17; s.buffer = e.solo; s.playbackRate.value = 2 ** (x / 12); s.connect(g).connect(v); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(1, t + .01); g.gain.setValueAtTime(1, t + n - .02); g.gain.linearRampToValueAtTime(0, t + n); s.start(t, a); s.stop(t + n + .01); __old.push(s) }) }"""
@@ -125,7 +151,13 @@ def touch(a):
     def fingers(kind, *pts): cdp.send('Input.dispatchTouchEvent', {'type': kind, 'touchPoints': [{'x': x, 'y': y, 'id': i} for i, (x, y) in enumerate(pts)]})
     def audit(where):
         for t in g.evaluate("[...document.querySelectorAll('button,input[type=range],select')].filter(e => { const r = e.getBoundingClientRect(); return r.width && r.top < innerHeight && r.bottom > 0 && !e.closest('[inert]') && (r.width < 40 || r.height < 40) }).map(e => (e.ariaLabel || e.innerText || e.className).slice(0, 30) + ' ' + Math.round(e.getBoundingClientRect().width) + 'x' + Math.round(e.getBoundingClientRect().height))"): tiny.setdefault(where, []).append(t)
-    a.enter(); audit('library'); [(g.click(f'nav >> text={t}'), time.sleep(.6), audit(t)) for t in ('Progreso', 'Afinador', 'Ajustes')]; g.click('nav >> text=Biblioteca'); time.sleep(.5); a.open('Greensleeves', False); audit('piece'); g.click('.acts .main'); a.ready(); time.sleep(1.2); audit('stand'); over = lambda: g.evaluate("[...document.querySelectorAll('.ctl button')].some(b => { const r = b.getBoundingClientRect(); return r.width && (r.left < 0 || r.right > innerWidth) })"); assert not over(); a.shot('touch1')
+    a.enter(); audit('library'); wide = {}; side = lambda n: wide.setdefault(n, g.evaluate("(() => { const s = document.querySelector('.screen'); return s.scrollWidth - s.clientWidth })()")); side('Para ti')
+    g.evaluate("document.querySelectorAll('section')[1].scrollIntoView({ block: 'center' })"); time.sleep(.4)
+    y = g.locator('section h2').nth(1).bounding_box()['y'] + 12; g.evaluate("window.__row = [...document.querySelectorAll('section .hs')][1]"); at = lambda: g.evaluate("[document.querySelector('.screen').scrollLeft, __row.scrollLeft, document.querySelector('section h2').getBoundingClientRect().left]"); was = at()
+    fingers('touchStart', (300, y)); [(fingers('touchMove', (300 - 25 * k, y)), time.sleep(.02)) for k in range(1, 10)]; assert at() == was, ('a heading drags the page', was, at()); fingers('touchEnd'); time.sleep(.3)
+    fingers('touchStart', (300, y + 110)); [(fingers('touchMove', (300 - 25 * k, y + 110)), time.sleep(.02)) for k in range(1, 10)]; fingers('touchEnd'); time.sleep(.5); assert at()[1] > 60 and at()[0] == 0, ('the row must move', at())
+    g.click('text="Todas"'); time.sleep(.5); side('Todas'); audit('Todas'); g.click('text="Para ti"')
+    [(g.click(f'nav >> text={t}'), time.sleep(.6), audit(t), side(t)) for t in ('Progreso', 'Afinador', 'Ajustes')]; g.click('nav >> text=Biblioteca'); time.sleep(.5); assert not any(wide.values()), wide; a.open('Greensleeves', False); audit('piece'); g.click('.acts .main'); a.ready(); time.sleep(1.2); audit('stand'); over = lambda: g.evaluate("[...document.querySelectorAll('.ctl button')].some(b => { const r = b.getBoundingClientRect(); return r.width && (r.left < 0 || r.right > innerWidth) })"); assert not over(); a.shot('touch1')
     bar = lambda i: g.evaluate("i => { const b = document.getElementById(__stand.parsed().bars[i].id).querySelector('g.staff>path').getBoundingClientRect(); return [b.left + b.width / 2, b.top + 12] }", i); before = a.st()['systems']
     fingers('touchStart', (150, 400)); fingers('touchStart', (150, 400), (240, 400))
     for k in range(1, 9): fingers('touchMove', (150 - 5 * k, 400), (240 + 5 * k, 400)); time.sleep(.03)
@@ -144,24 +176,43 @@ def touch(a):
 def looks(a):
     "papers, colours of the notes, the cursor, and notes that go some bars after they sound"
     g = a.g; a.enter(); KV = "x => new Promise(ok => { const r = indexedDB.open('backingtrainer'); r.onsuccess = () => { const t = r.result.transaction('kv', 'readwrite').objectStore('kv'); const q = x ? t.put(x, 'settings') : t.get('settings'); q.onsuccess = () => { r.result.close(); ok(q.result) } } })"
-    g.evaluate(KV, {'cursor': 'trail', 'paper': 'night', 'volBand': .5}); g.reload(); g.wait_for_selector('.hero'); a.open('Greensleeves'); assert g.locator('.curs.block').count() == 1 and g.locator('.stand.night').count() == 1, 'settings of an older version'
+    g.evaluate(KV, {'cursor': 'trail', 'paper': 'night', 'volBand': .5}); g.reload(); g.wait_for_selector('.hero'); a.open('Greensleeves'); assert g.locator('.curs.frame').count() == 1 and g.evaluate('__stand.fx().on') is not True and g.locator('.stand.night').count() == 1, 'settings of an older version'
     g.click('[aria-label="Partitura y efectos"]'); seen = set()
     for n in ('Crema', 'Blanco', 'Pergamino', 'Reciclado', 'Acuarela', 'Noche', 'Pizarra', 'Nogal', 'Negro'):
         g.click(f'dialog .pp >> text="{n}"'); time.sleep(.15); seen.add(g.evaluate("(() => { const s = getComputedStyle(document.querySelector('.stand')), r = getComputedStyle(document.querySelector('.roll')); const L = c => { const [r, g, b] = c.match(/[\\d.]+/g).map(x => (x /= 255) <= .04045 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4); return .2126 * r + .7152 * g + .0722 * b }, d = document.createElement('i'); d.style.color = s.getPropertyValue('--edge'); document.body.append(d); const p = L(getComputedStyle(d).color), worst = Math.min(...[...'0123456'].map(i => { d.style.color = s.getPropertyValue('--c' + i); const c = L(getComputedStyle(d).color); return (Math.max(c, p) + .05) / (Math.min(c, p) + .05) })); d.remove(); window.__worst = Math.min(window.__worst ?? 99, worst); return s.color + r.backgroundImage })()"))
     assert len(seen) == 9, seen; w = g.evaluate('__worst'); print('   weakest colour against its paper:', round(w, 1), 'to 1'); assert w >= 3
     g.click('dialog .pp >> text="Crema"'); g.click('dialog >> text="Por nombre"'); time.sleep(.2); c = g.evaluate("(() => { const m = {}; for (const [id, n] of Object.entries(__stand.parsed().names)) { const e = document.getElementById(id)?.querySelector('.notehead'); if (e) (m[n] ??= new Set()).add(getComputedStyle(e).color) } return Object.fromEntries(Object.entries(m).map(([k, v]) => [k, [...v]])) })()"); assert len(c) >= 6 and all(len(v) == 1 for v in c.values()) and len({v[0] for v in c.values()}) == len(c), c
-    g.click('dialog >> text="Un compás después"'); time.sleep(.5); g.keyboard.press('Escape'); time.sleep(.4); k = g.evaluate(KV); assert k['paper'] == 'paper' and k['hue'] == 'names' and k['late'] == 1 and k['volBand'] == .5, k
+    g.click('dialog .exp'); g.click('dialog .fx >> text="Humo"'); g.click('dialog >> text="Un compás después"'); time.sleep(.5); g.keyboard.press('Escape'); time.sleep(.4); k = g.evaluate(KV); assert k['paper'] == 'paper' and k['hue'] == 'names' and k['late'] == 1 and k['volBand'] == .5, k
     gone = "(() => { const s = __stand.s, ids = __stand.parsed().events.filter(e => !e.rest).map(e => ({ q: e.q, off: document.getElementById(e.ids[0]).classList.contains('ash') })); return { q: s.q, off: Math.max(...ids.filter(i => i.off).map(i => i.q), -1), next: Math.min(...ids.filter(i => !i.off && i.q >= 12).map(i => i.q)), n: ids.filter(i => i.off).length } })()"
     g.evaluate('__stand.play(12)'); a.wait('__stand.s.where&&__stand.s.q>18.5&&__stand.s.where.state=="play"', 30); r = g.evaluate(gone); a.shot('looks'); print('   one bar later:', r); assert r['n'] and r['off'] <= r['q'] - 3 + .1 and r['next'] >= r['q'] - 3 - .25, r
     g.evaluate('__stand.pause()'); time.sleep(.4); assert g.evaluate(gone)['n'] == 0; g.evaluate('__stand.setLoop([5,5])'); g.evaluate('__stand.play()'); most = 0; t = time.time()
     while time.time() - t < 9: most = max(most, g.evaluate(gone)['n']); time.sleep(.1)
     assert most >= 2, 'in a passage of one bar the notes must go too'; g.evaluate('__stand.pause()')
 
+def cursor(a):
+    "the rectangle is around the note that sounds, and that note is painted, on every paper"
+    g = a.g; a.enter(); a.open('Greensleeves'); look = """(() => { const f = document.querySelector('.fr').getBoundingClientRect(), n = document.querySelector('g.note.on'); if (!n) return null; const h = n.querySelector('.notehead'), b = h.getBoundingClientRect(), s = __stand.parsed().events.filter(e => !e.rest && e.q <= __stand.s.q + 1e-6).pop(), next = __stand.parsed().events.find(e => e.q > s.q), left = next ? next.q - __stand.s.q : 9
+      return { left, since: __stand.s.q - s.q, right: s.ids.includes(n.id), in: f.left < b.left && f.right > b.right && f.top < b.top && f.bottom > b.bottom, col: getComputedStyle(h).color, pen: getComputedStyle(document.querySelector('.stand')).color, many: document.querySelectorAll('g.note.on').length } })()"""
+    g.evaluate('__stand.play(8)'); a.wait('__stand.s.where&&__stand.s.where.state=="play"'); seen = []
+    t = time.time()
+    while time.time() - t < 8: r = g.evaluate(look); r and seen.append(r); time.sleep(.02)
+    a.shot('cursor'); still = [r for r in seen if r['left'] > .12 and r['since'] > .08]; print(f'   {len(still)} looks, {seen[0]["col"]}'); assert len(still) > 25 and all(r['in'] and r['right'] and r['col'] != r['pen'] for r in still), [r for r in still if not (r['in'] and r['right'])][:3]
+    g.evaluate('__stand.pause()'); time.sleep(.3); assert g.locator('g.note.on').count() == 0
+
+def solo(a):
+    "one button puts the solo instrument in and out, also while it plays, on every size, and it is remembered"
+    g = a.g; a.enter(); a.open('Greensleeves'); b = g.locator('.solo button >> nth=0'); assert b.inner_text() == 'Con flauta'
+    for w, h in ((360, 640), (390, 844), (667, 375), (844, 390), (820, 1180), (1180, 820)):
+        g.set_viewport_size({'width': w, 'height': h}); time.sleep(.5); a.shot(f'solo{w}')
+        r = g.evaluate("(() => { const R = s => [...document.querySelectorAll(s)].map(e => e.getBoundingClientRect()).filter(r => r.width), b = R('.solo button')[0]; return { big: b.height >= 44 && b.width >= 100, inside: b.left >= 0 && b.right <= innerWidth && b.top > 0 && b.bottom <= innerHeight, hit: R('.ctl button,.top button,.said').some(r => r.left < b.right && r.right > b.left && r.top < b.bottom && r.bottom > b.top) } })()"); assert r['big'] and r['inside'] and not r['hit'], (w, h, r)
+    g.evaluate('__stand.play(9)'); a.wait('__stand.s.where&&__stand.s.where.state=="play"'); on = g.evaluate(LEVEL); b.click(); time.sleep(.4); off = g.evaluate(LEVEL); assert a.st()['phase'] == 'playing' and b.inner_text() == 'Sin flauta'; a.shot('solo-off'); b.click(); time.sleep(.4); again = g.evaluate(LEVEL); print('   with, without, with:', [round(x, 3) for x in (on, off, again)]); assert on > .03 and off < .001 and again > .03
+    b.click(); time.sleep(.5); g.evaluate('__stand.pause()'); g.reload(); g.wait_for_selector('.hero'); a.open('Nana'); assert b.inner_text() == 'Sin flauta'; g.click('[aria-label="Volúmenes y metrónomo"]'); g.click('dialog >> text="Que suene"'); g.keyboard.press('Escape'); assert b.inner_text() == 'Con flauta'
+
 def private(a):
     "without a database it still plays, and says that nothing will be remembered"
     a.c.add_init_script("for (const k of ['indexedDB', 'caches', 'localStorage']) Object.defineProperty(window, k, { get() { throw new DOMException('no', 'SecurityError') } }); navigator.serviceWorker.register = async () => { throw new DOMException('no', 'SecurityError') }"); a.enter(); a.open('Nana'); a.g.click('.go'); time.sleep(2); assert a.st()['phase'] == 'playing'; a.g.evaluate('__stand.pause()'); a.errors.clear()
 
-ALL = [private, finish, loops, everything, bring, offline, turn, kids, ear, touch, looks, smooth]
+ALL = [private, finish, loops, everything, catalogue, bring, offline, turn, kids, alone, ear, touch, cursor, solo, looks, smooth]
 if __name__ == '__main__':
     names = [x for x in sys.argv[1:] if '/' not in x]; bad = 0
     with sync_playwright() as p:

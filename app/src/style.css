@@ -28,9 +28,10 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border:0;border-radiu
 .chip{min-height:42px;padding:0 17px;border-radius:21px;background:var(--card);color:var(--dim);font-weight:600;font-size:16px;white-space:nowrap;transition:background-color .2s,color .2s;flex:none}
 .chip[aria-pressed=true],.chip[aria-selected=true]{background:var(--ink);color:var(--bg)}
 .row{display:flex;align-items:center;gap:12px}.grow{flex:1;min-width:0}.dim{color:var(--dim)}.num{font-variant-numeric:tabular-nums}.small{font-size:15px}
-.screen{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;padding:calc(20px + var(--st)) calc(20px + var(--sr)) calc(28px + var(--sb)) calc(20px + var(--sl))}
+.screen{position:absolute;inset:0;overflow:hidden auto;overscroll-behavior:contain;scrollbar-width:none;padding:calc(20px + var(--st)) calc(20px + var(--sr)) calc(28px + var(--sb)) calc(20px + var(--sl))}
 .screen::-webkit-scrollbar,.hs::-webkit-scrollbar{display:none}
-.hs{display:flex;gap:var(--gap);overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain;scroll-snap-type:x proximity;margin:0 calc(-20px - var(--sr)) 0 calc(-20px - var(--sl));padding:4px calc(20px + var(--sr)) 4px calc(20px + var(--sl));scroll-padding:0 20px}
+/* `relative`: what is placed inside must stay inside, or it makes the whole page wider */
+.hs{position:relative;display:flex;gap:var(--gap);overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain;scroll-snap-type:x proximity;margin:0 calc(-20px - var(--sr)) 0 calc(-20px - var(--sl));padding:4px calc(20px + var(--sr)) 4px calc(20px + var(--sl));scroll-padding:0 20px}
 .hs>*{scroll-snap-align:start;flex:none}
 .panel{background:var(--card);border-radius:var(--r);padding:20px}
 .wide{max-width:1180px;margin-inline:auto}.mid{max-width:760px;margin-inline:auto}

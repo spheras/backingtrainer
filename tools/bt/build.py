@@ -18,7 +18,7 @@ def quarters(sec, end, step):
 def package(d, meta, solo, sec, end, step=.25):
     q, t = quarters(sec, end, step); lvl, why, pts, rng = level.grade(solo, sec, meta['key'])
     meta = {**meta, 'level': meta.get('level') or lvl, 'reasons': why, 'points': pts, 'range': rng, 'keyName': score.keyname(meta['key']), 'end': end, 'map': {'q': q, 't': t},
-            'solo': [[round(a, 4), round(b, 4), c] for a, b, c in solo], 'files': {'score': 'score.musicxml', 'backing': 'backing.mp3', 'solo': 'solo.mp3'}}
+            'solo': [[round(a, 4), round(b, 4), c] for a, b, c in solo], 'files': {'score': 'score.musicxml', 'solo': 'solo.mp3', **({} if meta.get('alone') else {'backing': 'backing.mp3'})}}
     (d / 'piece.json').write_text(json.dumps(meta, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
     return meta
 
@@ -49,7 +49,7 @@ def index():
     L = []
     for f in OUT.glob('*/piece.json'):
         m = json.loads(f.read_text(encoding='utf-8')); s = m['solo']; k = max(1, len(s) // 28)
-        L.append({x: m[x] for x in ('id', 'title', 'subtitle', 'composer', 'collection', 'kids', 'level', 'duration', 'bpm', 'keyName', 'palette', 'ambience', 'instrument', 'range')} | {'contour': [n[2] for n in s[::k]][:32], 'size': sum(x.stat().st_size for x in f.parent.iterdir()), 'rev': m['recipe']})
+        L.append({x: m[x] for x in ('id', 'title', 'subtitle', 'composer', 'collection', 'kids', 'level', 'duration', 'bpm', 'keyName', 'palette', 'ambience', 'instrument', 'range')} | {'contour': [n[2] for n in s[::k]][:32], 'size': sum(x.stat().st_size for x in f.parent.iterdir()), 'rev': m['recipe']} | ({'alone': True} if m.get('alone') else {}))
     L.sort(key=lambda m: (order.index(m['collection']) if m['collection'] in order else 99, m['level'], m['title']))
     (OUT / 'index.json').write_text(json.dumps({'version': 1, 'pieces': L}, ensure_ascii=False, indent=1), encoding='utf-8'); print(len(L), 'pieces in the index')
 

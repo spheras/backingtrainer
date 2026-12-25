@@ -46,3 +46,20 @@ export class Cursor {
     for (const e of this.el) { const o = +e.style.opacity; if (o < 0.05) continue; const g = e.cloneNode(true) as HTMLElement; g.classList.add('ghost'); this.host.append(g); g.animate([{ opacity: o }, { opacity: 0 }], { duration: 260, easing: 'ease-out' }).onfinish = () => g.remove(); e.animate([{ opacity: 0 }, {}], { duration: 200 }) }
   }
 }
+
+export interface Mark { q: number; s: number; rest: boolean; /** left, right, top and bottom of its heads */ box: [number, number, number, number] }
+/** A rectangle around the note that sounds. It leaves just before the next one, so that it lands with the sound and not after it. */
+export class Frame {
+  private el = document.createElement('div'); private at = ''; private size = ''
+  constructor(host: HTMLElement) { this.el.className = 'fr'; host.append(this.el) }
+  private place(m: Mark, r: Row): [number, number, number, number] {
+    const h = r.b - r.t, [a, b, t, u] = m.box, w = Math.max(h * 0.62, (b - a) * 1.9), y = Math.min(r.t - h * 0.3, t - h * 0.24); return [(a + b - w) / 2, y, w, Math.max(r.b + h * 0.3, u + h * 0.24) - y]
+  }
+  /** `next`: where it goes afterwards, if it goes anywhere. `speed`: quarters per second, 0 when nothing moves. `hue`: the colour of the note, if it has one */
+  draw(now: Mark, next: Mark | null, rows: Row[], q: number, speed: number, hue = '') {
+    const a = this.place(now, rows[now.s]), away = next && next.s === now.s && speed ? Math.min(0.07 * speed, (next.q - now.q) * 0.35) : 0, k = away ? Math.min(1, Math.max(0, 1 - (next!.q - q) / away)) : 0, b = k ? this.place(next!, rows[now.s]) : a
+    const [x, y, w, h] = a.map((v, i) => v + (b[i] - v) * k * k * (3 - 2 * k)), at = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`, size = `${w.toFixed(1)}/${h.toFixed(1)}/${now.rest}/${hue}`
+    if (at !== this.at) this.el.style.transform = this.at = at
+    if (size !== this.size) { this.size = size; const s = this.el.style; s.width = w.toFixed(1) + 'px'; s.height = h.toFixed(1) + 'px'; s.opacity = now.rest ? '.4' : '1'; if (hue) s.setProperty('--tone', hue); else s.removeProperty('--tone') }
+  }
+}

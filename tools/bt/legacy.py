@@ -5,7 +5,7 @@ from pathlib import Path
 from concurrent.futures import ProcessPoolExecutor
 import xml.etree.ElementTree as ET
 import mido, numpy as np, soundfile as sf
-from . import render, score, build, hugo
+from . import render, score, build
 from .music import Piece, Section as S
 
 MM = 'Transcripción de Mike Magatagan.'
@@ -13,6 +13,7 @@ BACH = 'Johann Sebastian Bach'
 MINE = 'Obra con derechos de autor: solo para uso personal, no se publica.'       # `private`: tools/publish.py leaves these out
 
 # n: number in the old catalogue; tracks: MIDI track -> instrument; mp3: recorded accompaniment instead of tracks
+# alone: a piece for one, without accompaniment
 # order: bars of the score (first, last) in the order in which the accompaniment plays them; at: quarter of the MIDI where it starts (movements)
 OLD = [
     dict(n='00001', id='mozart-andante', title='Andante en Do', subtitle='KV 315', composer='Wolfgang Amadeus Mozart', key='C', tracks={1: 'piano', 2: 'piano'}, palette=('#174a3a', '#7a9b57', '#ffe9b0'), ambience='petals',
@@ -29,8 +30,8 @@ OLD = [
          about='El tema del oboe que abre el acto de los cisnes, sobre los arpegios del arpa.'),
     dict(n='00002', id='rosalina', title='El observatorio de Rosalina', subtitle='Super Mario Galaxy', composer='Koji Kondo y Mahito Yokota', key='D', tracks={1: 'harp'}, palette=('#131a4a', '#5a6fd0', '#ffe9b8'), ambience='stars', private=True, order=[(0, 23), (8, 39), (8, 23)],
          about='El vals del observatorio, con el arpa en el papel de la segunda flauta.'),
-    dict(n='00003', id='flauta-para-hugo', title='Flauta para Hugo', subtitle='Vals', composer='José Amuedo', key='C', tracks={}, band=hugo.band, sig=(3, 4), palette=('#0f3d4c', '#3aa0a0', '#ffe2a8'), ambience='fireflies', order=[(0, 61), (51, 56), (62, 104), (34, 56), (62, 64), (105, 142)], rights='Obra de José Amuedo, con licencia CC BY-SA.',
-         about='Un vals escrito para flauta sola, ahora con arpa, piano y cuerda. Al final cambia a cuatro por cuatro: que no te pille.'),
+    dict(n='00003', id='flauta-para-hugo', title='Flauta para Hugo', subtitle='Vals', composer='José Amuedo', key='C', tracks={}, alone=True, sig=(3, 4), palette=('#0f3d4c', '#3aa0a0', '#ffe2a8'), ambience='fireflies', order=[(0, 61), (51, 56), (62, 104), (34, 56), (62, 64), (105, 142)], rights='Obra de José Amuedo, con licencia CC BY-SA.',
+         about='Un vals escrito para flauta sola. Al final cambia a cuatro por cuatro: que no te pille.'),
     dict(n='00004', id='married-life', title='Married Life', subtitle='Up', composer='Michael Giacchino', key='F', tracks={1: 'piano', 2: 'piano'}, palette=('#2c3f6b', '#e58a5b', '#fff0c4'), ambience='petals', private=True,
          about='El vals de la película Up, con piano.'),
     dict(n='00005', id='minueto-duo', title='Minueto en Fa', subtitle='A dos voces', composer='Christian Petzold', key='F', tracks={1: 'clar'}, palette=('#4a2f1b', '#b98b4e', '#fff0cf'), ambience='petals', order=[(0, 15), (0, 15), (16, 31), (16, 31)],
@@ -153,22 +154,19 @@ def one(folder, o):
     secs = [S(4, 2)] + [S(8, [1, 2, 3, 2][i % 4]) for i in range(n // 8)]; left = n - sum(s.bars for s in secs)
     while left < 0: secs.pop(); left = n - sum(s.bars for s in secs)
     if left: secs.append(S(left, 1))
-    if o.get('band'):
-        parts, lv = o['band']([[a, b - a] for a, b in zip(bars, bars[1:] + [end])], [k for a, b in o['order'] for k in range(a, b + 1)]); secs = []
-        for x in [lv[max(j for j, a in enumerate(bars) if a <= k * bar + 1e-6)] for k in range(n)]:
-            if secs and secs[-1].level == x: secs[-1].bars += 1
-            else: secs.append(S(1, x))
     p = Piece(id=o['id'], title=o['title'], composer=o['composer'], collection='Repertorio', bpm=bpm, meter=sig, key=o['key'], melody='', chords=' | '.join(['C'] * n), sections=secs, style='legacy', beat=o.get('beat', 1), rubato=0, ritard=2, subtitle=o['subtitle'])
     sec = Steady(bpm, o.get('first', 0.)) if o.get('mp3') else render.clock(p); fl, acc, dry = render.perform(p, parts, sec, solo, p.id); err = render.onsets(dry, solo, sec); med = float(np.median(err)); assert abs(med) < 30, f'{p.id}: {med} ms'
     if o.get('mp3'):
         x, sr = sf.read(f['.mp3'], always_2d=True, dtype='float32'); assert sr == render.SR
         x = np.repeat(x, 2, 1) if x.shape[1] == 1 else x; N = max(len(x), len(fl)); x = np.pad(x, ((0, N - len(x)), (0, 0))); fl = np.pad(fl, (0, N - len(fl)))
         fl, acc = render.master(fl * 10 ** ((render.level(x) + 1 - render.level(fl[:, None])) / 20), x)
-    render.save(d / 'solo.mp3', fl); render.save(d / 'backing.mp3', acc)
+    render.save(d / 'solo.mp3', fl); alone = bool(o.get('alone'))
+    if alone: (d / 'backing.mp3').unlink(missing_ok=True)
+    else: render.save(d / 'backing.mp3', acc)
     rights = MINE if o.get('private') else o.get('rights') or 'Obra en dominio público. ' + o.get('by', 'Partitura del catálogo de 2017.')
     meta = dict(id=p.id, title=p.title, subtitle=p.subtitle, composer=p.composer, collection=p.collection, kids=False, bpm=round(bpm, 1), meter=list(sig), beat=p.beat, swing=False, key=p.key, bars=len(bars), duration=round(len(fl) / render.SR, 2),
-                instrument='Flauta', palette=list(o['palette']), ambience=o['ambience'], fire=[], about=o['about'], rights=rights, credits=build.CREDITS, private=bool(o.get('private')),
-                parts=['Grabación'] if o.get('mp3') else list({render.INST[k][6]: 0 for k in parts}), band=[[k, round(q, 3), round(x, 3), n] for k, v in parts.items() for q, x, n in v], recipe='legacy4')
+                instrument='Flauta', palette=list(o['palette']), ambience=o['ambience'], fire=[], about=o['about'], rights=rights, credits=build.CREDITS, private=bool(o.get('private')), alone=alone,
+                parts=['Grabación'] if o.get('mp3') else list({render.INST[k][6]: 0 for k in parts}), band=[[k, round(q, 3), round(x, 3), n] for k, v in parts.items() for q, x, n in v], recipe='legacy5' if alone else 'legacy4')
     m = build.package(d, meta, solo, sec, end)
     return f"{p.id:20} nivel {m['level']} ({m['points']}) {m['duration']:.0f}s {len(bars)} compases a {bpm:.0f}, coincide {same:.0%} flauta {med:+.0f} ms ({len(err)}/{len(solo)})"
 

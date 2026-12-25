@@ -1,14 +1,15 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, ref } from 'vue'
 import { settings } from '../core/state'
 import { EFFECTS } from '../fx'
 import { CURSORS, DO, GOES, HUES, PAPERS, TONES, colours, pageStyle, paperOf } from '../fx/looks'
+import Icon from './Icon.vue'
 import Sample from './Sample.vue'
 import Toggle from './Toggle.vue'
 /** How the stand looks while playing. The same controls in the settings and on the stand. */
 defineProps<{ brief?: boolean }>()
 const QUALITY = [['auto', 'Automática'], ['low', 'Alto rendimiento'], ['mid', 'Equilibrada'], ['high', 'Máxima']] as const
-const all = [{ id: 'none', name: 'Ninguno', note: 'Solo la partitura', eats: false }, ...EFFECTS], now = computed(() => all.find(e => e.id === settings.fx))
+const trying = ref(settings.fx !== 'none'), all = [{ id: 'none', name: 'Ninguno', note: 'Solo la partitura', eats: false }, ...EFFECTS], now = computed(() => all.find(e => e.id === settings.fx))
 const why = computed(() => ({ auto: 'Empieza al máximo y baja sola si a este aparato le cuesta.', low: 'Efectos con menos detalle. Para móviles modestos o para ahorrar batería.', mid: 'Un poco menos de detalle, casi igual de bonito.', high: 'Todo el detalle siempre, aunque vaya justo.' })[settings.quality])
 const cols = computed(() => colours('names', paperOf(settings.paper)))
 </script>
@@ -18,16 +19,21 @@ const cols = computed(() => colours('names', paperOf(settings.paper)))
   <h3>Color de las notas</h3><div class="ch"><button v-for="h in HUES" :key="h.id" class="chip" :aria-pressed="settings.hue === h.id" @click="settings.hue = h.id">{{ h.name }}</button></div><p class="dim small">{{ HUES.find(h => h.id === settings.hue)?.note }}</p>
   <div v-if="settings.hue === 'names'" class="key" :style="{ background: paperOf(settings.paper).edge }"><b v-for="(n, i) in DO" :key="n" :style="{ color: cols[i] }">{{ n }}</b></div>
   <h3>Cursor</h3><div class="ch"><button v-for="[k, n] in CURSORS" :key="k" class="chip" :aria-pressed="settings.cursor === k" @click="settings.cursor = k">{{ n }}</button></div>
-  <template v-if="settings.cursor !== 'none'"><div class="to" role="group" aria-label="Color del cursor"><button v-for="[k, n, c] in TONES" :key="k" :aria-label="n" :aria-pressed="settings.tone === k" @click="settings.tone = k"><i :style="{ background: c }" /></button></div><Toggle v-model="settings.tail" label="Deja una estela al pasar" /></template>
+  <template v-if="settings.cursor !== 'none'"><div class="to" role="group" aria-label="Color del cursor"><button v-for="[k, n, c] in TONES" :key="k" :aria-label="n" :aria-pressed="settings.tone === k" @click="settings.tone = k"><i :style="{ background: c }" /></button></div><Toggle v-if="settings.cursor !== 'frame'" v-model="settings.tail" label="Deja una estela al pasar" /></template>
+  <Toggle v-model="settings.lit" label="Pintar la nota que suena" />
+  <button class="exp" :aria-expanded="trying" @click="trying = !trying"><span class="grow"><b>Experimental</b><small class="dim">Notas que se evaporan y otros efectos en pruebas</small></span><Icon :name="trying ? 'minus' : 'plus'" /></button>
+  <template v-if="trying">
   <h3>Efecto de las notas</h3><div class="ch fx"><button v-for="e in all" :key="e.id" class="chip" :aria-pressed="settings.fx === e.id" @click="settings.fx = e.id">{{ e.name }}</button></div><p class="dim small">{{ now?.note }}</p>
   <template v-if="now?.eats"><h3>Cuándo se va la nota</h3><div class="ch"><button v-for="[k, n] in GOES" :key="k" class="chip" :aria-pressed="settings.late === k" @click="settings.late = k">{{ n }}</button></div></template>
   <template v-if="settings.fx !== 'none'"><h3>Calidad</h3><div class="ch"><button v-for="[k, n] in QUALITY" :key="k" class="chip" :aria-pressed="settings.quality === k" @click="settings.quality = k; settings.detail = 1">{{ n }}</button></div><p class="dim small">{{ why }}</p></template>
+  </template>
   <Toggle v-if="!brief" v-model="settings.fps" label="Ver los fotogramas por segundo" note="Un número en la esquina mientras tocas" />
 </template>
 <style scoped>
 h3{font-size:18px;margin:18px 0 8px}.ch{display:flex;flex-wrap:wrap;gap:8px}p{margin:8px 0 0}.see{position:sticky;top:8px;z-index:2;margin-top:12px;border-radius:18px;box-shadow:0 6px 18px #0006}
 .pp{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:12px 10px}.pp button{font-size:15px;font-weight:600;color:var(--dim);text-align:center}.pp i{display:block;height:58px;border-radius:14px;margin-bottom:5px;overflow:hidden;background:var(--page);color:var(--pen);box-shadow:inset 0 0 0 1px #ffffff1f}.pp svg{display:block;width:100%;height:100%;background:var(--tile) 0 0/300px}
 .pp [aria-pressed=true]{color:var(--ink)}.pp [aria-pressed=true] i{box-shadow:0 0 0 3px var(--bg2),0 0 0 6px var(--amber)}
+.exp{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;margin-top:20px;padding:12px 0;border-top:1px solid #ffffff1f;text-align:left}.exp b{display:block;font-size:18px}.exp small{font-size:15px}
 .key{display:flex;justify-content:space-between;max-width:420px;margin-top:10px;padding:8px 16px;border-radius:12px}.key b{font:700 17px var(--display)}
 .to{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 2px -4px}.to button{width:46px;height:46px;display:grid;place-items:center}.to i{width:32px;height:32px;border-radius:50%;box-shadow:inset 0 0 0 1px #0003}.to [aria-pressed=true] i{box-shadow:0 0 0 3px var(--bg2),0 0 0 6px var(--ink)}
 </style>

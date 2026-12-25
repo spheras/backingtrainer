@@ -37,7 +37,10 @@ const deeper = (c: string, k: number) => '#' + [1, 3, 5].map(i => Math.round(par
 export const colours = (h: Hue, p: Paper) => (h === 'height' ? HEIGHT : SCHOOL)[p.night ? 'dark' : 'day'].map(c => (p.deep ? deeper(c, p.deep) : c))
 
 export const TONES = [['white', 'Blanco', '#ffffff'], ['amber', 'Ámbar', '#ffb02e'], ['red', 'Rojo', '#f0502d'], ['green', 'Verde', '#2fb878'], ['blue', 'Azul', '#3f97f0'], ['violet', 'Violeta', '#9a6bf0']] as const
+/** The same colours as ink, to be read on light papers and on dark ones. White cannot be: a note is painted red instead. */
+const INKS: Record<string, [string, string]> = { amber: ['#b05a00', '#ffb02e'], red: ['#d81e0c', '#ff6d4d'], green: ['#0b7d4b', '#4fdc95'], blue: ['#1668c4', '#6fb6ff'], violet: ['#6f3fd0', '#b99aff'] }
+export const inkOf = (id: string, p: Paper) => { const c = (INKS[id] ?? INKS.red)[p.night ? 1 : 0]; return p.deep ? deeper(c, p.deep) : c }
 export const toneOf = (id: string) => (TONES.find(t => t[0] === id) ?? TONES[0])[2]
-export const CURSORS = [['block', 'Rectángulo'], ['glow', 'Luz'], ['line', 'Línea'], ['none', 'Ninguno']] as const
+export const CURSORS = [['frame', 'Rectángulo'], ['block', 'Franja'], ['glow', 'Luz'], ['line', 'Línea'], ['none', 'Ninguno']] as const
 /** Bars between the moment a note sounds and the moment it goes */
 export const GOES = [[0, 'Al tocarla'], [1, 'Un compás después'], [2, 'Dos compases después'], [4, 'Cuatro compases después']] as const

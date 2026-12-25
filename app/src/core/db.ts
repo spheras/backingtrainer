@@ -1,7 +1,7 @@
 import { openDB, type DBSchema, type IDBPDatabase } from 'idb'
 import type { PieceInfo, PieceState, Profile, Session } from './types'
 
-export interface ImportedPiece { id: string; info: PieceInfo; score: Blob; backing: Blob; solo?: Blob }
+export interface ImportedPiece { id: string; info: PieceInfo; score: Blob; backing?: Blob; solo?: Blob }
 interface Schema extends DBSchema {
   kv: { key: string; value: unknown }
   profiles: { key: string; value: Profile }

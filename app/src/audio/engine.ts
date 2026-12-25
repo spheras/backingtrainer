@@ -43,15 +43,20 @@ export class Engine {
   /** Speed changes need a secure page (https or localhost) */
   get canStretch() { return !!this.ctx.audioWorklet }
 
-  async load(backing: ArrayBuffer, solo: ArrayBuffer | null) {
+  /** Any of the two may be missing, but not both. A solo made on the spot comes as samples at the rate of `ctx`. */
+  async load(backing: ArrayBuffer | null, solo: ArrayBuffer | Float32Array<ArrayBuffer> | null) {
     this.unload(); const gen = this.gen                       // one piece at a time: a long one takes 150 MB once decoded
-    const b = await this.ctx.decodeAudioData(backing), s = solo ? await this.ctx.decodeAudioData(solo) : null      // one after the other: decoding takes twice the memory for a moment
+    const made = solo instanceof Float32Array ? this.ctx.createBuffer(1, solo.length, this.ctx.sampleRate) : null; made?.copyToChannel(solo as Float32Array<ArrayBuffer>, 0)
+    const b = backing && await this.ctx.decodeAudioData(backing), s = made ?? (solo ? await this.ctx.decodeAudioData(solo as ArrayBuffer) : null)      // one after the other: decoding takes twice the memory for a moment
     if (gen === this.gen) { this.backing = b; this.solo = s }
-    return b.duration
+    return (b ?? s)?.duration ?? 0
   }
   /** Gives the memory back as soon as a piece is left */
   unload() { this.stop(); this.freeStretch(); this.backing = this.solo = null }
-  get duration() { return this.backing?.duration ?? 0 }
+  /** What sets the length: the band or, if there is none, the solo */
+  private get main() { return this.backing ?? this.solo }
+  get duration() { return this.main?.duration ?? 0 }
+  get hasBand() { return !!this.backing }
   get hasSolo() { return !!this.solo }
 
   volume(what: 'band' | 'solo' | 'click', v: number) { const g = { band: this.bandGain, solo: this.soloGain, click: this.clickGain }[what]; g.gain.setTargetAtTime(v * v * (what === 'click' ? 1 : 1.25), this.ctx.currentTime, 0.03) }
@@ -59,13 +64,13 @@ export class Engine {
   /** Fills the time-stretcher. It needs its own copy of the audio, so it only happens when a speed other than the written one is in sight.
    *  There is a single stretcher for the whole session and its orders go in a queue. */
   prepare(): Promise<StretchNode> {
-    if (!this.backing) return Promise.reject(new Error('Falta el audio'))
+    const main = this.main; if (!main) return Promise.reject(new Error('Falta el audio'))
     if (this.stretching) return this.stretching
-    const b = this.backing, s = this.solo, gen = this.gen, rows = [b.getChannelData(0), b.getChannelData(Math.min(1, b.numberOfChannels - 1)), s?.getChannelData(0)]
+    const b = this.backing, s = this.solo, gen = this.gen, rows = [b?.getChannelData(0), b?.getChannelData(Math.min(1, b.numberOfChannels - 1)), s?.getChannelData(0)]
     const fill = async () => {
       const node = await (this.node ??= this.make()); await node.dropBuffers()
       if (gen !== this.gen) return node
-      const own = rows.map(r => { const y = new Float32Array(b.length); if (r) y.set(r.subarray(0, b.length)); return y })
+      const own = rows.map(r => { const y = new Float32Array(main.length); if (r) y.set(r.subarray(0, main.length)); return y })
       await node.addBuffers(own, own.map(y => y.buffer))                   // all in one piece (it breaks where two meet), and handed over, not copied
       if (gen === this.gen) this.stretch = node
       return node
@@ -86,7 +91,7 @@ export class Engine {
   /** `plan(n)` describes the n-th pass, or null when there are no more */
   async start(plan: (n: number) => PassPlan | null, stretch: boolean, wait = 0) {
     this.stop()
-    if (!this.backing) return
+    if (!this.main) return
     await this.unlock()
     const first = plan(0); if (!first) return
     if (stretch) await this.prepare()
@@ -97,7 +102,7 @@ export class Engine {
 
   private add(at: number) {
     const p = this.plan?.(this.n)
-    if (!p || !this.backing) { this.exhausted = true; return }
+    if (!p || !this.main) { this.exhausted = true; return }
     if (p.rate !== 1 && !this.stretch) throw new Error('El cambio de velocidad no está listo')
     const play = at + p.countLength, len = (p.to - p.from) / p.rate
     const x: Pass = { ...p, n: this.n++, start: at, play, end: play + len, nodes: [], next: 0 }

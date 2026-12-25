@@ -4,7 +4,7 @@ import type { Bar, ScoreEvent } from '../core/types'
 import { beatsOf } from '../core/time'
 
 export interface LoadRequest { data: ArrayBuffer; transpose: string; beat: number }
-export interface Parsed { events: ScoreEvent[]; bars: Bar[]; end: number; notes: [number, number, number][]; meter: [number, number]; title: string; composer: string; staves: number; names: Record<string, string> }
+export interface Parsed { events: ScoreEvent[]; bars: Bar[]; end: number; notes: [number, number, number][]; meter: [number, number]; /** quarters per minute, if the score says so */ tempo: number; title: string; composer: string; staves: number; names: Record<string, string> }
 export interface LayoutRequest { width: number; zoom: number }
 export interface Laid { systems: string[] }
 
@@ -53,7 +53,7 @@ function read(req: LoadRequest): Parsed {
   const tag = (n: string) => (new RegExp(`<${n}[^>]*>(?:\\s*<[^>]+>)*\\s*([^<]+)`).exec(text)?.[1] ?? '').trim()
   const LAT: Record<string, string> = { c: 'Do', d: 'Re', e: 'Mi', f: 'Fa', g: 'Sol', a: 'La', b: 'Si' }, names: Record<string, string> = {}
   for (const m of mei.matchAll(/<note [^>]*>/g)) { const id = /xml:id="([^"]+)"/.exec(m[0]), p = /pname="([a-g])"/.exec(m[0]); if (id && p) names[id[1]] = LAT[p[1]] }
-  return { names, events, bars, end, notes: notes.sort((a, b) => a[0] - b[0]), meter, title: tag('work-title') || tag('movement-title'), composer: tag('creator type="composer"'), staves: (mei.match(/<staffDef /g) ?? []).length }
+  return { names, events, bars, end, notes: notes.sort((a, b) => a[0] - b[0]), meter, tempo: +(/midi\.bpm="([\d.]+)"/.exec(mei)?.[1] ?? 0), title: tag('work-title') || tag('movement-title'), composer: tag('creator type="composer"'), staves: (mei.match(/<staffDef /g) ?? []).length }
 }
 
 function lay(r: LayoutRequest): Laid {

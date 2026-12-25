@@ -4,7 +4,7 @@ import type { Rating } from './types'
 /** How far from its moment a note has to be, in seconds, to be worth mentioning */
 export const LATE = 0.09
 export const ratingFor = (accuracy: number): Rating => (accuracy >= 0.95 ? 'clean' : accuracy >= 0.75 ? 'some' : 'lost')
-export const lean = (r: Report) => (r.lean === null || Math.abs(r.lean) < 0.055 ? '' : r.lean > 0 ? 'Vas un pelín por detrás de la banda.' : 'Te adelantas un poco a la banda.')
+export const lean = (r: Report) => (r.lean === null || Math.abs(r.lean) < 0.055 ? '' : r.lean > 0 ? 'Vas un pelín por detrás.' : 'Te adelantas un poco.')
 export const tuned = (r: Report) => (r.tuning === null || Math.abs(r.tuning) < 15 ? '' : `Tu instrumento suena ${r.tuning > 0 ? 'alto' : 'bajo'}: unos ${Math.abs(r.tuning)} cents.`)
 export const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`
 

@@ -1,8 +1,9 @@
 import { describe, expect, it } from 'vitest'
 import { TimeMap, SmoothClock, barAt, beatsOf, countIn, interp, mmss } from '../src/core/time'
 import { applySession, hardest, monday, newState, nextRate, perDay, starsFor, suggest } from '../src/core/practice'
+import { arrange, byline } from '../src/core/catalog'
 import { checkBackup } from '../src/core/db'
-import type { Bar, Session } from '../src/core/types'
+import type { Bar, PieceCard, Session } from '../src/core/types'
 
 const bar = (i: number, q: number, end: number, beat = 1, first = false): Bar => ({ i, q, end, id: 'm' + i, beats: beatsOf(q, end, beat, first) })
 const S = (x: Partial<Session>): Session => ({ profile: 'a', piece: 'p', title: 'P', at: Date.UTC(2026, 11, 20, 12), seconds: 60, rate: 1, from: 0, to: 8, completed: true, solo: true, loops: 0, ...x })
@@ -46,4 +47,23 @@ describe('practice', () => {
 describe('backup', () => {
   it('rejects anything else', () => { expect(() => checkBackup({})).toThrow(); expect(() => checkBackup(null)).toThrow(); expect(() => checkBackup({ app: 'backingtrainer', version: 1, profiles: [{}], states: [], sessions: [] })).toThrow() })
   it('accepts a good one', () => expect(checkBackup({ app: 'backingtrainer', version: 1, made: 0, profiles: [], states: [], sessions: [], settings: null }).version).toBe(1))
+})
+
+describe('the whole catalogue', () => {
+  const C = (id: string, x: Partial<PieceCard> = {}): PieceCard => ({ id, title: id, subtitle: '', composer: '', collection: 'A', kids: false, level: 1, duration: 60, bpm: 60, keyName: 'Do mayor', palette: ['', '', ''], ambience: 'none', instrument: 'Flauta', range: [60, 72], contour: [], size: 1, rev: '', ...x })
+  const show = (g: ReturnType<typeof arrange>) => g.map(x => `${x.name}: ${x.list.map(p => p.title).join(' ')}`)
+  it('looks composers up by surname', () => {
+    expect(['Ludwig van Beethoven', 'Atribuida a J. S. Bach', 'Patty y Mildred Hill', 'Koji Kondo y Mahito Yokota', 'Tradicional irlandesa', 'BackingTrainer', ' '].map(byline)).toEqual(['Beethoven, Ludwig van', 'Bach, J. S.', 'Hill, Patty y Mildred', 'Kondo, Koji y Mahito Yokota', 'Tradicional', 'BackingTrainer', 'Sin autor'])
+    expect(show(arrange([C('b', { composer: 'Johann Sebastian Bach' }), C('z', { composer: 'Carl Philipp Bach' }), C('a', { composer: 'Atribuida a J. S. Bach' })], 'author'))).toEqual(['Bach, Carl Philipp: z', 'Bach, Johann Sebastian: a b'])
+  })
+  it('sorts numbers and accents as people do, also backwards', () => {
+    const l = [C('Obra 10'), C('Obra 2'), C('¿Ícaro?'), C('Ibis')]; expect(show(arrange(l, 'title'))).toEqual(['I: Ibis ¿Ícaro?', 'O: Obra 2 Obra 10']); expect(show(arrange(l, 'title', true))).toEqual(['O: Obra 10 Obra 2', 'I: ¿Ícaro? Ibis'])
+  })
+  it('level, duration, key and last played', () => {
+    const l = [C('a', { level: 5, duration: 250, keyName: 'Mi menor' }), C('b', { level: 1, keyName: 'Mi♭ mayor' }), C('c', { level: 1, duration: 130, keyName: 'Do mayor' })], now = 1e12
+    expect(show(arrange(l, 'level'))).toEqual(['Primeras notas: b c', 'Reto: a']); expect(show(arrange(l, 'level', true))).toEqual(['Reto: a', 'Primeras notas: b c'])
+    expect(show(arrange(l, 'time'))).toEqual(['Hasta 2 minutos: b', 'De 2 a 4 minutos: c', 'Más de 4 minutos: a']); expect(show(arrange(l, 'key'))).toEqual(['Do mayor: c', 'Mi♭ mayor: b', 'Mi menor: a'])
+    expect(show(arrange(l, 'recent', false, id => ({ a: now - 9 * 864e5, c: now - 1000 })[id] ?? 0, now))).toEqual(['Últimos 7 días: c', 'Último mes: a', 'Sin tocar todavía: b'])
+  })
+  it('never loses a piece', () => { const l = Array.from({ length: 40 }, (_, i) => C('p' + i, { level: (i * 7) % 6, duration: i * 11, composer: ['', 'X Y', 'Z'][i % 3], keyName: ['', 'La menor'][i % 2] })); for (const s of ['level', 'author', 'title', 'time', 'key', 'kind', 'recent'] as const) { const g = arrange(l, s); expect(g.flatMap(x => x.list).length).toBe(40); expect(new Set(g.map(x => x.name)).size).toBe(g.length) } })
 })

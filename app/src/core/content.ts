@@ -42,14 +42,14 @@ export async function pieceInfo(card: PieceCard): Promise<PieceInfo> {
   return { ...card, ...x, hasSolo: true }
 }
 
-export interface PieceFiles { score: ArrayBuffer; backing: ArrayBuffer; solo: ArrayBuffer | null }
+export interface PieceFiles { score: ArrayBuffer; /** null: a piece for one */ backing: ArrayBuffer | null; solo: ArrayBuffer | null }
 export async function pieceFiles(card: PieceCard, progress: (f: number) => void = () => {}): Promise<PieceFiles> {
   if (card.imported) {
     const p = (await (await db()).get('pieces', card.id))!
-    return { score: await p.score.arrayBuffer(), backing: await p.backing.arrayBuffer(), solo: p.solo ? await p.solo.arrayBuffer() : null }
+    return { score: await p.score.arrayBuffer(), backing: p.backing ? await p.backing.arrayBuffer() : null, solo: p.solo ? await p.solo.arrayBuffer() : null }
   }
   const done = [0, 0, 0], tell = (i: number, w: number) => (f: number) => { done[i] = f * w; progress(done[0] + done[1] + done[2]) }
-  const [score, backing, solo] = await Promise.all([get(file(card, 'score.musicxml'), tell(0, 0.05)), get(file(card, 'backing.mp3'), tell(1, 0.6)), get(file(card, 'solo.mp3'), tell(2, 0.35))])
+  const [score, backing, solo] = await Promise.all([get(file(card, 'score.musicxml'), tell(0, 0.05)), card.alone ? null : get(file(card, 'backing.mp3'), tell(1, 0.6)), get(file(card, 'solo.mp3'), tell(2, card.alone ? 0.95 : 0.35))])
   return { score, backing, solo }
 }
 
@@ -57,7 +57,7 @@ export async function stored(cards: PieceCard[]): Promise<Set<string>> {
   const c = await store(), out = new Set(cards.filter(x => x.imported).map(x => x.id))
   if (!c) return out
   const keys = new Set((await c.keys()).map(r => r.url))
-  for (const x of cards) if (!x.imported && ['piece.json', 'score.musicxml', 'backing.mp3', 'solo.mp3'].every(f => keys.has(file(x, f)))) out.add(x.id)
+  for (const x of cards) if (!x.imported && ['piece.json', 'score.musicxml', 'solo.mp3', ...(x.alone ? [] : ['backing.mp3'])].every(f => keys.has(file(x, f)))) out.add(x.id)
   return out
 }
 export const canStore = () => 'caches' in self

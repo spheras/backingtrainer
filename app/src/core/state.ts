@@ -5,7 +5,7 @@ import { applySession, newState } from './practice'
 import { catalogue, stored, tidy } from './content'
 
 const DEFAULTS: Settings = {
-  zoom: 1, paper: 'paper', names: false, fx: 'smoke', quality: 'auto', detail: 1, late: 1, hue: 'none', cursor: 'block', tail: true, tone: 'white', fps: false, ear: false, guide: false, shown: false, volBand: 0.9, volSolo: 0.7, volClick: 0.7, click: false, countIn: 1, wait: 0, loopBreath: true, a4: 440,
+  whole: false, sort: 'level', reverse: false, zoom: 1, paper: 'paper', names: false, fx: 'none', quality: 'auto', detail: 1, late: 1, hue: 'none', cursor: 'frame', tail: true, tone: 'red', lit: true, look: 1, fps: false, ear: false, guide: false, shown: false, solo: true, volBand: 0.9, volSolo: 0.7, volClick: 0.7, click: false, countIn: 1, wait: 0, loopBreath: true, a4: 440,
   speakers: [{ id: 'device', name: 'Este dispositivo', delay: null }], speaker: 'device', keepAwake: true,
 }
 export const settings = reactive<Settings>({ ...DEFAULTS })
@@ -30,9 +30,9 @@ export const dismiss = (id: number) => { toasts.value = toasts.value.filter(t =>
 
 let saving = 0
 export async function boot() {
-  const kept = (await getKV<Partial<Settings>>('settings')) ?? {}; if (!('tail' in kept)) delete kept.cursor             // the cursors of the first versions had other names
+  const kept = (await getKV<Partial<Settings>>('settings')) ?? {}
+  if (!kept.look) { delete kept.cursor; delete kept.fx; if (kept.tone === 'white') delete kept.tone }            // until then the notes went up in smoke and the cursor glided: now both are a choice
   Object.assign(settings, kept)
-  if (typeof settings.fx !== 'string') settings.fx = settings.fx === 0 ? 'none' : 'smoke'            // saved by the first version, as a number
   watch(settings, () => { clearTimeout(saving); saving = window.setTimeout(() => void setKV('settings', settings).catch(() => toast('No se han podido guardar los ajustes: el navegador no deja escribir')), 250) }, { deep: true })
   profiles.value = await (await db()).getAll('profiles')
   const last = await getKV<string>('profile'), p = profiles.value.find(x => x.id === last) ?? profiles.value[0]
