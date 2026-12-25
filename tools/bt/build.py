@@ -55,7 +55,7 @@ def index():
 
 
 def main(ids):
-    from . import folk, lied, pieces; ALL = pieces.ALL + folk.pieces() + lied.pieces(ids); assert len({p.id for p in ALL}) == len(ALL)
+    from . import folk, lied, pieces, world; ALL = pieces.ALL + folk.pieces() + world.pieces() + lied.pieces(ids); assert len({p.id for p in ALL}) == len(ALL)
     def stale(p):
         f = OUT / p.id / 'piece.json'; return not f.exists() or json.loads(f.read_text(encoding='utf-8')).get('recipe') != recipe(p)
     todo = [p for p in ALL if (p.id in ids if ids else stale(p))]; bad = 0

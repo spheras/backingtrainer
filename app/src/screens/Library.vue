@@ -9,7 +9,7 @@ const rows: Record<number, number> = {}
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
 import type { PieceCard } from '../core/types'
-import { suggest } from '../core/practice'
+import { christmas, suggest } from '../core/practice'
 import { chosen, kindOf, options, pick, type FacetId } from '../core/filter'
 import { fits, INSTRUMENTS } from '../core/instruments'
 import { mmss } from '../core/time'
@@ -42,8 +42,9 @@ function only(id: FacetId, v: string) { clear(); choice[id] = [v]; settings.whol
 const players = computed(() => { const n = new Map<string, number>(); for (const p of all.value) for (const i of fits(p)) n.set(i, (n.get(i) ?? 0) + 1); return INSTRUMENTS.map(i => ({ name: i.name as string, n: n.get(i.name) ?? 0 })).filter(i => i.n).sort((a, b) => +(b.name === profile.value?.instrument) - +(a.name === profile.value?.instrument)) })
 const last = computed(() => { const s = Object.values(states).filter(x => x.last).sort((a, b) => b.last - a.last).map(x => pieces.value.find(p => p.id === x.piece)).find(Boolean); return s ?? null })
 const hero = computed(() => last.value ?? suggest(all.value.filter(p => !p.imported), states, profile.value?.level ?? 1, 1, kids.value)[0])
-const ideas = computed(() => suggest(all.value.filter(p => p.id !== hero.value?.id), states, profile.value?.level ?? 1, 8, kids.value))
-const groups = computed(() => { const m = new Map<string, PieceCard[]>(); for (const p of all.value) { const k = kindOf(p); m.set(k, [...(m.get(k) ?? []), p]) } return [...m] })
+const CAROLS = 'Navidad', season = christmas(), day = Math.floor(Date.now() / 864e5)
+const ideas = computed(() => suggest(all.value.filter(p => p.id !== hero.value?.id && (season || p.collection !== CAROLS)), states, profile.value?.level ?? 1, 8, kids.value, day))
+const groups = computed(() => { const m = new Map<string, PieceCard[]>(); if (season && all.value.some(p => kindOf(p) === CAROLS)) m.set(CAROLS, []); for (const p of all.value) { const k = kindOf(p); m.set(k, [...(m.get(k) ?? []), p]) } return [...m] })
 /** Covers in each row of the first page: the rest are one touch away */
 const SOME = 10
 const openPiece = (p: PieceCard) => go({ piece: p.id })

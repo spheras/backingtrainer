@@ -106,10 +106,11 @@ def speller(tonic, minor):
 def tonics(pc, minor): return (MAJOR[(pc + 3) % 12], ) if minor else (MAJOR[pc], )
 
 
-def build(row):
-    title, pid, name, coll, style, bpm, subtitle, about, o = row; t = abc.tunes(SRC)[title][o.get('n', 0)]
-    if o.get('order'): t = {**t, 'Y': o['order']}
-    notes, chords, total, meter, (tonic, minor), u, square = abc.read(t); bar = meter[0] * 4 / meter[1]; u = float(u); minor = bool(o.get('minor', minor))
+def build(row, data=None, rights=RIGHTS):
+    title, pid, name, coll, style, bpm, subtitle, about, o = row
+    if not data:
+        t = abc.tunes(SRC)[title][o.get('n', 0)]; data = abc.read({**t, 'Y': o['order']} if o.get('order') else t)
+    notes, chords, total, meter, (tonic, minor), u, square = data; bar = meter[0] * 4 / meter[1]; u = float(u); minor = bool(o.get('minor', minor))
     assert square > .9, f'{pid}: only {square:.0%} of the bar lines are in their place'
     notes = [[float(q) - u, float(d), m] for q, d, m in notes]; chords = [[float(q) - u, c] for q, c in chords]; n = math.ceil((float(total) - u) / bar - .02); L = n * bar
     if o.get('minor'):                                                         # written with the signature of its relative or of another mode: the last note is the one that rules
@@ -153,7 +154,7 @@ def build(row):
         for j in range(c): secs.append(S(min(g, n - j * g), max(1, min(4, round(1 + 3 * (r * c + j) / max(1, times * c - 1))))))
     z = zlib.crc32(pid.encode()); pal = PAL.get(style, PAL['reel']); key = (k[0].lower() + k[1:].replace('b', '-')) if minor else k.replace('b', '-')
     return Piece(id=pid, title=name, composer=o.get('by', 'Tradicional'), collection=coll, bpm=bpm, meter=meter, key=key, melody=' '.join(mel), chords=' | '.join(head + rows * times), sections=secs, style=style, beat=beat, kids=bool(o.get('kids')),
-                 subtitle=subtitle, about=about, palette=pal[z % len(pal)], ambience=AMB.get(style, 'fireflies'), rubato=.5 if style in ('air', 'vals') else .25 if style == 'carol' else 0, ritard=2 if style in ('air', 'vals', 'carol') else 1.5, rights=RIGHTS)
+                 subtitle=subtitle, about=about, palette=pal[z % len(pal)], ambience=AMB.get(style, 'fireflies'), rubato=.5 if style in ('air', 'vals') else .25 if style == 'carol' else 0, ritard=2 if style in ('air', 'vals', 'carol') else 1.5, rights=rights)
 
 
 def pieces(): return [build(r) for r in LIST]

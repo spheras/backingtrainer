@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { TimeMap, SmoothClock, barAt, beatsOf, countIn, interp, mmss } from '../src/core/time'
-import { applySession, hardest, monday, newState, nextRate, perDay, starsFor, suggest } from '../src/core/practice'
+import { applySession, christmas, hardest, monday, newState, nextRate, perDay, starsFor, suggest } from '../src/core/practice'
 import { arrange, byline } from '../src/core/catalog'
 import { nothing, options, pick, signature } from '../src/core/filter'
 import { fits } from '../src/core/instruments'
@@ -44,6 +44,9 @@ describe('practice', () => {
   it('weeks start on monday', () => { expect(monday(new Date(2026, 11, 27, 20)).getDate()).toBe(21); expect(monday(new Date(2026, 11, 21)).getDate()).toBe(21) })
   it('finds the hardest passage', () => { expect(hardest({ 3: 2 }, 20)).toBeNull(); expect(hardest({ 9: 5, 10: 4, 8: 1 }, 20)).toEqual([8, 11]); expect(hardest({ 0: 5 }, 3)).toEqual([0, 2]); expect(hardest({ 19: 7 }, 20)).toEqual([16, 19]) })
   it('suggests what was left half way', () => { const c = (id: string, level: number) => ({ id, level, kids: false }); const r = suggest([c('hard', 5), c('mine', 2), c('new', 2), c('done', 2)], { mine: { ...newState('a', 'mine'), plays: 1 }, done: { ...newState('a', 'done'), completed: 2 } }, 2); expect(r.map(x => x.id)).toEqual(['mine', 'new', 'done', 'hard']) })
+  it('suggestions of equal merit take turns, day by day', () => { const c = Array.from({ length: 40 }, (_, i) => ({ id: 'p' + i, level: i < 30 ? 2 : 4, kids: false })), on = (d: number) => suggest(c, {}, 2, 8, false, d).map(x => x.id)
+    expect(on(1)).toEqual(on(1)); expect(new Set([1, 2, 3, 4, 5].flatMap(on)).size).toBeGreaterThan(15); expect(on(3).every(x => +x.slice(1) < 30)).toBe(true) })
+  it('knows when it is Christmas', () => { const at = (m: number, d: number) => christmas(new Date(2026, m - 1, d)); expect([at(11, 14), at(11, 15), at(12, 25), at(1, 6), at(1, 7), at(7, 1)]).toEqual([false, true, true, true, false, false]) })
   it('time', () => expect(mmss(65.9)).toBe('1:05'))
 })
 describe('backup', () => {
