@@ -184,7 +184,7 @@ def pedal(spans, sec):
 
 
 RING = {'piano': 4.5, 'harp': 4, 'glock': 3, 'marimba': 2, 'pvln': 1.5, 'pvla': 1.5, 'pvc': 2, 'pcb': 2.2}       # seconds the last chord is left to die by itself
-FADE = {'flute': .7}                                                                                         # and what bows and breath take to go; the rest, 1.9
+FADE = {'flute': 1.5}                                                                                        # and what bows and breath take to go; the rest, 1.9
 
 
 def farewell(inst, ev, last):
