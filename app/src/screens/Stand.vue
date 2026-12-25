@@ -52,8 +52,7 @@ async function open() {
     pos.value = loop.value ? p.bars[loop.value[0]].q : 0
     volumes(); await layout(); if (!alive) return
     phase.value = 'ready'; draw()
-    if (e.canStretch) void e.prepare().catch(() => {})
-    else if (rate.value !== 1) { rate.value = live.value = 1; toast('En esta página no se puede cambiar la velocidad: hace falta una dirección https') }
+    if (!e.canStretch && rate.value !== 1) { rate.value = live.value = 1; toast('En esta página no se puede cambiar la velocidad: hace falta una dirección https') }
     if (listen) void play()
   } catch (x) { if (alive) { phase.value = 'failed'; error.value = navigator.onLine === false ? 'No hay conexión y esta pieza aún no está descargada.' : x instanceof Error ? x.message : String(x) } }
 }
@@ -113,6 +112,7 @@ let rt = 0
 const relayout = () => { clearTimeout(rt); rt = window.setTimeout(() => { if (phase.value !== 'loading') void layout() }, 140) }
 const ro = new ResizeObserver(relayout)
 watch(() => settings.zoom, relayout)
+watch(() => phase.value === 'ready' && e.canStretch && (sheet.value === 'speed' || rate.value !== 1), y => { if (y) void e.prepare().catch(() => {}) })     // before it is needed, but only if it is going to be
 
 /* ── Fingers ─────────────────────────────────────────── */
 let keep: { bar: number; y: number } | null = null, zoom0 = 1, held = -1
@@ -334,7 +334,7 @@ const devices = () => { if (performance.now() - micAt < 2500) return; if (phase.
 e.onInterrupt = () => { if (phase.value === 'playing') { pause(); toast('El sonido se ha interrumpido') } }
 
 onMounted(() => { guards.add(guard); addEventListener('keydown', key); document.addEventListener('visibilitychange', hidden); navigator.mediaDevices?.addEventListener?.('devicechange', devices); ro.observe(view.value!); unhand = fingers(view.value!, touch); cursor = new Cursor(marks.value!); theatre(); void open() })
-onBeforeUnmount(() => { alive = false; halt(); ear.close(); e.stop(); void closeSession(false); guards.delete(guard); removeEventListener('keydown', key); document.removeEventListener('visibilitychange', hidden); navigator.mediaDevices?.removeEventListener?.('devicechange', devices); ro.disconnect(); unhand(); cancelAnimationFrame(raf); stage?.stop(); stage = null; e.onInterrupt = () => {}; delete (window as any).__stand })
+onBeforeUnmount(() => { alive = false; halt(); ear.close(); e.stop(); void closeSession(false); e.unload(); guards.delete(guard); removeEventListener('keydown', key); document.removeEventListener('visibilitychange', hidden); navigator.mediaDevices?.removeEventListener?.('devicechange', devices); ro.disconnect(); unhand(); cancelAnimationFrame(raf); stage?.stop(); stage = null; e.onInterrupt = () => {}; delete (window as any).__stand })
 
 const bpm = computed(() => Math.round(((info.value?.bpm ?? 0) * live.value) / (info.value?.beat ?? 1))), figure = computed(() => ({ 1.5: '♩.', 1: '♩', 0.5: '♪', 2: '𝅗𝅥' })[info.value?.beat ?? 1] ?? '♩')
 const next = computed(() => { const l = pieces.value.filter(p => p.id !== props.card.id && (!kids.value || p.kids)); return l.filter(p => p.collection === props.card.collection && !stateOf(p.id).completed)[0] ?? l.find(p => p.level === props.card.level && !stateOf(p.id).completed) ?? null })

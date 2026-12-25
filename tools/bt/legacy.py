@@ -120,7 +120,7 @@ def expand(text, o):
                 if bl.findtext('bar-style') in ('light-heavy', 'heavy-light') and k != bars.index(bars[-1]): m.remove(bl)
             for d in m.findall('direction'):
                 w = ' '.join(e.text or '' for e in d.iter('words'))
-                if d.find('.//segno') is not None or d.find('.//coda') is not None or re.search(r'D\. ?[CS]\.|Coda|Fine', w): m.remove(d); continue
+                if w.strip() in ('*', 'v.9') or d.find('.//segno') is not None or d.find('.//coda') is not None or re.search(r'D\. ?[CS]\.|Coda|Fine', w): m.remove(d); continue
                 for e in d.findall('sound'):
                     for t in ('dacapo', 'dalsegno', 'fine', 'tocoda', 'coda', 'segno', 'forward-repeat'): e.attrib.pop(t, None)
             part.append(m); last = k

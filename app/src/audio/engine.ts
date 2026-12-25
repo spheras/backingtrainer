@@ -20,7 +20,7 @@ export class Engine {
   ctx: AudioContext
   private bandGain: GainNode; private soloGain: GainNode; private clickGain: GainNode; private out: GainNode
   private backing: AudioBuffer | null = null; private solo: AudioBuffer | null = null
-  private stretch: StretchNode | null = null; private stretching: Promise<StretchNode> | null = null
+  private stretch: StretchNode | null = null; private stretching: Promise<StretchNode> | null = null; private node: Promise<StretchNode> | null = null; private filling: Promise<unknown> = Promise.resolve()
   private passes: Pass[] = []; private plan: ((n: number) => PassPlan | null) | null = null; private timer = 0; private n = 0
   private clock = new SmoothClock(); private exhausted = false; private gen = 0
   private orders: Order[] = []; private pending: Order | null = null
@@ -44,32 +44,45 @@ export class Engine {
   get canStretch() { return !!this.ctx.audioWorklet }
 
   async load(backing: ArrayBuffer, solo: ArrayBuffer | null) {
-    this.stop(); this.freeStretch()
-    const [b, s] = await Promise.all([this.ctx.decodeAudioData(backing), solo ? this.ctx.decodeAudioData(solo) : null])
-    this.backing = b; this.solo = s
+    this.unload(); const gen = this.gen                       // one piece at a time: a long one takes 150 MB once decoded
+    const b = await this.ctx.decodeAudioData(backing), s = solo ? await this.ctx.decodeAudioData(solo) : null      // one after the other: decoding takes twice the memory for a moment
+    if (gen === this.gen) { this.backing = b; this.solo = s }
     return b.duration
   }
+  /** Gives the memory back as soon as a piece is left */
+  unload() { this.stop(); this.freeStretch(); this.backing = this.solo = null }
   get duration() { return this.backing?.duration ?? 0 }
   get hasSolo() { return !!this.solo }
 
   volume(what: 'band' | 'solo' | 'click', v: number) { const g = { band: this.bandGain, solo: this.soloGain, click: this.clickGain }[what]; g.gain.setTargetAtTime(v * v * (what === 'click' ? 1 : 1.25), this.ctx.currentTime, 0.03) }
 
-  /** Loads the time-stretcher ahead of time, so that the first slow start is immediate */
+  /** Fills the time-stretcher. It needs its own copy of the audio, so it only happens when a speed other than the written one is in sight.
+   *  There is a single stretcher for the whole session and its orders go in a queue. */
   prepare(): Promise<StretchNode> {
     if (!this.backing) return Promise.reject(new Error('Falta el audio'))
     if (this.stretching) return this.stretching
-    const b = this.backing, s = this.solo, gen = this.gen
-    return (this.stretching = (async () => {
-      const node = await createStretch(this.ctx, { numberOfInputs: 1, numberOfOutputs: 1, outputChannelCount: [3] })
-      const pad = (x: Float32Array) => { const y = new Float32Array(b.length); y.set(x.subarray(0, b.length)); return y }
-      await node.addBuffers([pad(b.getChannelData(0)), pad(b.getChannelData(Math.min(1, b.numberOfChannels - 1))), s ? pad(s.getChannelData(0)) : new Float32Array(b.length)])
-      const split = this.ctx.createChannelSplitter(3), merge = this.ctx.createChannelMerger(2)
-      node.connect(split); split.connect(merge, 0, 0); split.connect(merge, 1, 1); merge.connect(this.bandGain); split.connect(this.soloGain, 2)
-      if (gen !== this.gen) { node.disconnect(); void node.dropBuffers() } else this.stretch = node
+    const b = this.backing, s = this.solo, gen = this.gen, rows = [b.getChannelData(0), b.getChannelData(Math.min(1, b.numberOfChannels - 1)), s?.getChannelData(0)], step = 10 * b.sampleRate
+    const fill = async () => {
+      const node = await (this.node ??= this.make()); await node.dropBuffers()
+      for (let i = 0; i < b.length && gen === this.gen; i += step) {       // piece by piece: handing it over in one go needs the whole of it twice more
+        const n = Math.min(step, b.length - i)
+        await node.addBuffers(rows.map(r => { const y = new Float32Array(n); if (r) y.set(r.subarray(i, i + n)); return y }))
+      }
+      if (gen === this.gen) this.stretch = node
       return node
-    })())
+    }
+    this.stretching = this.queue(fill); this.stretching.catch(() => { if (gen === this.gen) this.stretching = null })
+    return this.stretching
   }
-  private freeStretch() { this.gen++; const s = this.stretch; this.stretch = null; this.stretching = null; if (s) { s.disconnect(); void s.dropBuffers() } }
+  private queue<T>(job: () => Promise<T>): Promise<T> { const p = this.filling.then(job); this.filling = p.catch(() => {}); return p }
+  private async make() {
+    try {
+      const node = await createStretch(this.ctx, { numberOfInputs: 1, numberOfOutputs: 1, outputChannelCount: [3] }), split = this.ctx.createChannelSplitter(3), merge = this.ctx.createChannelMerger(2)
+      node.connect(split); split.connect(merge, 0, 0); split.connect(merge, 1, 1); merge.connect(this.bandGain); split.connect(this.soloGain, 2)
+      return node
+    } catch (x) { this.node = null; throw x }
+  }
+  private freeStretch() { this.gen++; this.stretch = null; const had = this.stretching; this.stretching = null; if (had) void this.queue(async () => { await (await this.node)?.dropBuffers() }).catch(() => {}) }
 
   /** `plan(n)` describes the n-th pass, or null when there are no more */
   async start(plan: (n: number) => PassPlan | null, stretch: boolean, wait = 0) {
@@ -156,7 +169,7 @@ export class Engine {
     }
     this.passes = []; this.orders = []; this.pending = null; this.playing = false; this.plan = null
   }
-  close() { this.stop(); this.freeStretch(); this.backing = this.solo = null; void this.ctx.close() }
+  close() { this.unload(); void this.ctx.close() }
 }
 
 let one: Engine | null = null

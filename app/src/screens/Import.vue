@@ -47,7 +47,7 @@ async function save() {
   try { await (await db()).put('pieces', { id, info: JSON.parse(JSON.stringify(info)), score: files.score!, backing: files.backing!, ...(files.solo ? { solo: files.solo } : {}) }); await refreshPieces(); void swap({ importing: false, piece: id }) } catch (x) { toast((x as Error).name === 'QuotaExceededError' ? 'No queda sitio en el dispositivo' : 'No se ha podido guardar la pieza') } finally { busy.value = false }
 }
 const key = (ev: KeyboardEvent) => { if (running.value === 'tap' && ev.key === ' ') { ev.preventDefault(); if (!ev.repeat) mark() } }
-addEventListener('keydown', key); onBeforeUnmount(() => { halt(); removeEventListener('keydown', key) })
+addEventListener('keydown', key); onBeforeUnmount(() => { halt(); e.unload(); removeEventListener('keydown', key) })
 </script>
 <template>
   <div class="screen"><div class="mid">
