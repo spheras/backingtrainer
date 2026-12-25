@@ -47,14 +47,17 @@ const FR: Record<string, string> = {
  vec4 n=texture(N,u);vec2 f=fine*((7.+13.*old)*n.xy+(3.+2.*old)*n.zw);vec2 v=texture(V,u).xy+f;
  vec2 b=u-dt*v/R-shift/R,e=(.6+1.5*old)/R;vec4 d=max(vec4(0),cr(b));d=mix(d,(texture(D,b+vec2(e.x,e.y))+texture(D,b-vec2(e.x,e.y))+texture(D,b+vec2(e.x,-e.y))+texture(D,b+vec2(-e.x,e.y)))*.25,min(.9,dt*(1.+9.*old)*soft));float k=exp(-dt*(.26+.55*old)*fade),q=max(0.,d.r*k-dt*.010);o=vec4(q,d.g*exp(-dt*1.9),d.ba*(q/max(d.r,1e-4)));}`,
  emit: HEAD + NOISE + SOLID + `in vec2 l;uniform float p0,p1,gain;uniform vec2 dye;void main(){float h;float d=max(0.,left(l,p1,p0,h)-left(l,p1,p1,h))*gain;o=vec4(d,d,d*dye);}`,
- smoke: HEAD + `uniform sampler2D D;uniform vec2 R;uniform float night,tinted;uniform vec3 C,A0,A1,A2;void main(){vec2 s=vec2(textureSize(D,0)),u=gl_FragCoord.xy/s,c=1.6/s;vec4 h=texture(D,u);float d=h.r,age=1.-clamp(h.g/max(d,.02),0.,1.);
+ smoke: HEAD + `uniform sampler2D D;uniform vec2 R;uniform float night,tinted,hued;uniform vec3 C,A0,A1,A2;
+ // With coloured notes the two spare channels carry the share of red and green instead of a place in the palette
+ vec3 dye(vec2 m){if(hued<.5)return mix(mix(A0,A1,m.x),A2,m.y);vec3 c=vec3(m,max(0.,1.-m.x-m.y));c/=max(max(c.r,c.g),max(c.b,.01));return c*mix(.74,1.,night);}
+ void main(){vec2 s=vec2(textureSize(D,0)),u=gl_FragCoord.xy/s,c=1.6/s;vec4 h=texture(D,u);float d=h.r,age=1.-clamp(h.g/max(d,.02),0.,1.);
  vec2 g=vec2(texture(D,u+vec2(c.x,0)).r-texture(D,u-vec2(c.x,0)).r,texture(D,u+vec2(0,c.y)).r-texture(D,u-vec2(0,c.y)).r);float lit=clamp(dot(g,normalize(vec2(.6,-.8)))*1.5/(d+.25),-1.,1.);
  float thick=1.-exp(-d*2.1);
  if(night<.5){float sh=0.;for(int i=0;i<7;i++){float n=float(i)*2.4;sh+=texture(D,u+(vec2(-6.,10.)+5.5*sqrt(float(i)/6.)*vec2(cos(n),sin(n)))/R).r/7.;}sh=(1.-exp(-sh*1.2))*.13;
-  vec2 m=clamp(h.ba/max(d,1e-3),0.,1.);vec3 tint=mix(mix(A0,A1,m.x),A2,m.y);if(tinted>.5){thick=min(1.,thick*(.72+1.1*clamp(length(g)*2.2/(d+.15),0.,1.)));}
+  vec2 m=clamp(h.ba/max(d,1e-3),0.,1.);vec3 tint=dye(m);if(tinted>.5){thick=min(1.,thick*(.72+1.1*clamp(length(g)*2.2/(d+.15),0.,1.)));}
   vec3 ink=mix(mix(vec3(.38,.40,.44),vec3(.105,.085,.075),smoothstep(.12,.85,thick)),mix(tint,tint*.55,smoothstep(.45,1.,thick)),tinted);ink+=lit*vec3(.17,.165,.15)*(.4+thick);float a=thick*.93;
   o=vec4(clamp(ink,0.,1.)*a,a);o+=vec4(vec3(.20,.12,.06)*sh,sh)*(1.-o.a);}
- else{vec2 m=clamp(h.ba/max(d,1e-3),0.,1.);vec3 tint=mix(mix(A0,A1,m.x),A2,m.y);tint=tint/max(max(tint.r,tint.g),tint.b);vec3 cold=mix(vec3(.62,.72,.86),tint,tinted),k=mix(mix(C*1.15,tint,tinted),cold,smoothstep(.15,.95,age))*(.62+.55*lit+.25*thick);float a=thick*.78;o=vec4(max(vec3(0),k)*a+mix(C*vec3(1.,.72,.42),tint*.8,tinted)*h.g*.30,a*.8);}}`,
+ else{vec2 m=clamp(h.ba/max(d,1e-3),0.,1.);vec3 tint=dye(m);tint=tint/max(max(tint.r,tint.g),tint.b);vec3 cold=mix(vec3(.62,.72,.86),tint,tinted),k=mix(mix(C*1.15,tint,tinted),cold,smoothstep(.15,.95,age))*(.62+.55*lit+.25*thick);float a=thick*.78;o=vec4(max(vec3(0),k)*a+mix(C*vec3(1.,.72,.42),tint*.8,tinted)*h.g*.30,a*.8);}}`,
  glyph: HEAD + NOISE + SOLID + `in vec2 l;uniform float p1,night;uniform vec3 ink,C;void main(){float h;float s=left(l,p1,p1,h);vec3 ember=night>.5?mix(C,vec3(1.,.93,.78),.35)*1.5:vec3(.62,.20,.06);vec3 c=mix(ink,ember,h*(night>.5?1.:.85));o=vec4(c*s,s);}`,
 }
 
@@ -78,7 +81,7 @@ class Pair {
   drop() { for (const x of new Set([this.a, this.b])) { this.g.deleteTexture(x.t); this.g.deleteFramebuffer(x.f) } }
 }
 function smoothEdges(g: G) { for (const [k, v] of [[g.TEXTURE_MIN_FILTER, g.LINEAR], [g.TEXTURE_MAG_FILTER, g.LINEAR], [g.TEXTURE_WRAP_S, g.CLAMP_TO_EDGE], [g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE]]) g.texParameteri(g.TEXTURE_2D, k, v) }
-interface Burning { tex: WebGLTexture; x: number; y: number; w: number; h: number; hx: number; hy: number; born: number; life: number; p: number; seed: number; ang: number; dye: [number, number] }
+interface Burning { tex: WebGLTexture; x: number; y: number; w: number; h: number; hx: number; hy: number; born: number; life: number; p: number; seed: number; ang: number; dye: [number, number]; ink?: RGB }
 type Value = number | ArrayLike<number> | Tex | WebGLTexture
 const CELL = 5, PAD = 26, STAY = 4.5                 // pixels per cell of the wind, margin around a glyph, seconds a cloud lasts
 
@@ -88,7 +91,7 @@ export class Fluid implements Effect {
   private D?: Pair; private V?: Pair; private Q?: Pair; private B?: Pair; private N?: Pair
   private notes: Burning[] = []; private free: WebGLTexture[] = []; private boxes: number[][] = []; private dirty = false
   private w = 0; private h = 0; private k = 1; private time = 0; private dy = 0; private gust = 0; private seed = 3; private n = 0; private lost = false
-  private lk: Look = { night: false, ink: [0.114, 0.094, 0.082], palette: [[0, 0, 0], [0, 0, 0], [1, 0.8, 0.5]] }
+  private lk: Look = { night: false, ink: [0.114, 0.094, 0.082], palette: [[0, 0, 0], [0, 0, 0], [1, 0.8, 0.5]], hued: false }
 
   static make(cv: HTMLCanvasElement, kind: keyof typeof RECIPES): Fluid | null {
     const g = cv.getContext('webgl2', { alpha: true, antialias: false, depth: false, premultipliedAlpha: true })
@@ -143,7 +146,7 @@ export class Fluid implements Effect {
   }
 
   /** Takes the exact shape of the note, from the same outlines the page is drawn with */
-  note({ els, left, top, x, y, life, age }: Struck) {
+  note({ els, left, top, x, y, life, age, hue }: Struck) {
     if (!this.D || this.lost) return
     const leaves = (els.flatMap(e => [...e.querySelectorAll('use,path,polygon,rect,ellipse,circle')]).concat(els.filter(e => e.matches('polygon,path,use'))) as SVGGraphicsElement[]).filter(e => !e.closest('defs')); if (!leaves.length) return
     let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; for (const e of leaves) { const r = e.getBoundingClientRect(); x0 = Math.min(x0, r.left); y0 = Math.min(y0, r.top); x1 = Math.max(x1, r.right); y1 = Math.max(y1, r.bottom) }
@@ -160,13 +163,13 @@ export class Fluid implements Effect {
     }
     const g = this.g, tex = this.free.pop() ?? g.createTexture()!; g.activeTexture(g.TEXTURE0); g.bindTexture(g.TEXTURE_2D, tex); g.pixelStorei(g.UNPACK_FLIP_Y_WEBGL, true); g.texImage2D(g.TEXTURE_2D, 0, g.RGBA, g.RGBA, g.UNSIGNED_BYTE, this.pen); g.pixelStorei(g.UNPACK_FLIP_Y_WEBGL, false); smoothEdges(g)
     // pen pixels are whole: the box has to be exactly as large as the drawing
-    this.seed = (this.seed * 1.7 + 11.3) % 97; const j = this.n++ % 3
-    this.notes.push({ tex, x: ox - left, y: oy - top, w: this.pen.width / k, h: this.pen.height / k, hx: x, hy: y, born: this.time - age, life: Math.min(3.2, Math.max(0.5, life * 1.08)), p: 0, seed: this.seed, ang: 2.4 + Math.sin(this.seed) * 1.1, dye: [j === 1 ? 1 : 0, j === 2 ? 1 : 0] })
+    this.seed = (this.seed * 1.7 + 11.3) % 97; const j = this.n++ % 3, own = hue ?? this.lk.ink, sum = own[0] + own[1] + own[2] || 1
+    this.notes.push({ tex, x: ox - left, y: oy - top, w: this.pen.width / k, h: this.pen.height / k, hx: x, hy: y, born: this.time - age, life: Math.min(3.2, Math.max(0.5, life * 1.08)), p: 0, seed: this.seed, ang: 2.4 + Math.sin(this.seed) * 1.1, ink: hue, dye: this.lk.hued ? [own[0] / sum, own[1] / sum] : [j === 1 ? 1 : 0, j === 2 ? 1 : 0] })
   }
 
   frame(dt: number) {
     const { D, V, Q, B, N } = this; if (!D || !V || !Q || !B || !N || this.lost) return
-    const g = this.g, { lift, swirl, fine, soft, fade, gain, tinted, steps } = this.r, { night, ink, palette } = this.lk; dt = Math.min(dt, 1 / 24); this.time += dt; this.gust *= Math.exp(-dt * 5); const R = [this.w, this.h], up = this.dy, shift = [0, up]; this.dy = 0
+    const g = this.g, { lift, swirl, fine, soft, fade, gain, steps } = this.r, { night, ink, palette, hued } = this.lk, tinted = hued ? 1 : this.r.tinted; dt = Math.min(dt, 1 / 24); this.time += dt; this.gust *= Math.exp(-dt * 5); const R = [this.w, this.h], up = this.dy, shift = [0, up]; this.dy = 0
     // Only the part of the screen with smoke is computed
     if (up) for (const x of this.boxes) { x[1] += up; x[3] += up }
     if (this.notes.length) { const b = this.notes.reduce((a, n) => [Math.min(a[0], n.x), Math.min(a[1], this.h - n.y - n.h), Math.max(a[2], n.x + n.w), Math.max(a[3], this.h - n.y)], [1e9, 1e9, -1e9, -1e9]), rise = lift[1] > 0; this.boxes.push([b[0] - 130, b[1] - (rise ? 50 : 170), b[2] + 90, b[3] + (rise ? 210 : 90), this.time]) }
@@ -183,9 +186,9 @@ export class Fluid implements Effect {
     g.bindFramebuffer(g.FRAMEBUFFER, D.b.f); g.clearColor(0, 0, 0, 0); g.clear(g.COLOR_BUFFER_BIT); g.enable(g.SCISSOR_TEST); g.scissor(...sc); this.pass('carry', D.b, { D: D.a, V: V.a, N: N.a, R, shift, dt, fine, soft, fade }); D.swap()
     g.enable(g.BLEND); g.blendFunc(g.ONE, g.ONE)
     for (const n of this.notes) { const p = Math.max(0, Math.min(1, (this.time - n.born) / n.life)), p1 = Math.pow(p, 0.82); this.pass('emit', D.a, { ...this.uni(n), p0: n.p, p1, gain, dye: n.dye }, true); n.p = p1 }
-    const C = palette[2]; g.disable(g.SCISSOR_TEST); g.bindFramebuffer(g.FRAMEBUFFER, null); g.clear(g.COLOR_BUFFER_BIT); g.disable(g.BLEND); g.enable(g.SCISSOR_TEST); g.scissor(...sc); this.pass('smoke', null, { D: D.a, R, night: +night, C, tinted, A0: this.tint(0), A1: this.tint(1), A2: this.tint(2) })
+    const C = palette[2]; g.disable(g.SCISSOR_TEST); g.bindFramebuffer(g.FRAMEBUFFER, null); g.clear(g.COLOR_BUFFER_BIT); g.disable(g.BLEND); g.enable(g.SCISSOR_TEST); g.scissor(...sc); this.pass('smoke', null, { D: D.a, R, night: +night, C, tinted, hued: +hued, A0: this.tint(0), A1: this.tint(1), A2: this.tint(2) })
     g.enable(g.BLEND); g.blendFunc(g.ONE, g.ONE_MINUS_SRC_ALPHA)
-    for (const n of this.notes) this.pass('glyph', null, { ...this.uni(n), p1: n.p, night: +night, ink, C }, true)
+    for (const n of this.notes) this.pass('glyph', null, { ...this.uni(n), p1: n.p, night: +night, ink: n.ink ?? ink, C }, true)
     g.disable(g.SCISSOR_TEST); g.disable(g.BLEND)
     this.notes = this.notes.filter(n => n.p < 1 || (this.free.push(n.tex), false))
   }

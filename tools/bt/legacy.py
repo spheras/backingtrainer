@@ -49,7 +49,7 @@ def one(folder, o):
     render.save(d / 'solo.mp3', fl); render.save(d / 'backing.mp3', acc)
     meta = dict(id=p.id, title=p.title, subtitle=p.subtitle, composer=p.composer, collection=p.collection, kids=False, bpm=round(bpm, 1), meter=list(sig), beat=p.beat, swing=False, key=p.key, bars=len(bars), duration=round(len(fl) / render.SR, 2),
                 instrument='Flauta', palette=list(o['palette']), ambience=o['ambience'], fire=[], about=o['about'], rights='Obra en dominio público. Transcripción del catálogo de 2017: autoría por revisar antes de publicarla.', credits=build.CREDITS,
-                parts=list({render.INST[k][6]: 0 for k in parts}), band=[[k, round(q, 3), round(x, 3), n] for k, v in parts.items() for q, x, n in v], recipe='legacy2')
+                parts=list({render.INST[k][6]: 0 for k in parts}), band=[[k, round(q, 3), round(x, 3), n] for k, v in parts.items() for q, x, n in v], recipe='legacy3')
     m = build.package(d, meta, solo, sec, end); print(f"{p.id:20} nivel {m['level']} ({m['points']}) {m['duration']:.0f}s coincide {same:.0%} flauta {med:+.0f} ms ({len(err)}/{len(solo)}) {'; '.join(m['reasons'])}", flush=True)
 
 

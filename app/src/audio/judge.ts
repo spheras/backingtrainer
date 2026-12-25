@@ -115,7 +115,8 @@ export function judge(mic: ArrayLike<number>, ref: ArrayLike<number>, sr: number
     if (out[x.n].v !== 'ok' || x.len < 0.16 || x.hide[4] > 0.25 * x.own) continue; const prev = expected[x.n - 1]; if (prev && prev.midi === x.e.midi && x.e.t0 - prev.t1 < 0.08) continue
     const f0 = 440 * 2 ** ((x.e.midi - 69 + tune) / 12), from = x.e.t0 + D - 0.24, step = 0.008, lv: number[] = []
     for (let t = from; t < x.e.t0 + D + Math.min(0.36, x.len); t += step) { const a = Math.round(t * sr) - SHORT / 2; let p = 0; for (const h of [1, 2]) { const w = (2 * Math.PI * f0 * h) / sr, c = 2 * Math.cos(w); let s1 = 0, s2 = 0; for (let i = 0; i < SHORT; i++) { const s0 = (mic[a + i] ?? 0) * hs[i] + c * s1 - s2; s2 = s1; s1 = s0 } p += Math.sqrt(Math.max(0, s1 * s1 + s2 * s2 - c * s1 * s2)) } lv.push(p) }
-    const high = [...lv].sort((a, b) => a - b)[Math.floor(lv.length * 0.8)], i = lv.findIndex((v, k) => v > high * 0.5 && (lv[k + 4] ?? v) > high * 0.5); if (i < 2 || lv[0] > high * 0.35) continue
+    const high = [...lv].sort((a, b) => a - b)[Math.floor(lv.length * 0.8)], low = lv.slice(0, 31).findLastIndex(v => v < high * 0.35), i = lv.findIndex((v, k) => k > low && v > high * 0.5 && (lv[k + 4] ?? v) > high * 0.5); if (i < 2 ||        // what sounds and stops before its moment is the note before
+      lv[0] > high * 0.35) continue
     offs.push({ n: x.n, off: from + i * step - x.e.t0 })
   }
   const usual = offs.length >= 6 ? median(offs.map(o => o.off)) : null; if (usual !== null) for (const o of offs) out[o.n].off = o.off - usual

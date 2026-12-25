@@ -33,6 +33,8 @@ INST = {
     'ob': (V + 'OboeSusVib.sfz', -30, .2, .25, 1, .8, 'Oboe'),
     'fag': (V + 'BassoonVib.sfz', -28, .15, .22, 1, .9, 'Fagot'),
 }
+MISSING = 20                                                  # dB under its peers at which a sustained note counts as not played
+SKIP = .16                                                    # seconds of the flute's sample that controller 20 can skip
 LEVELS = [.46, .52, .62, .74, .84]
 
 
@@ -49,10 +51,27 @@ def midi(ev, cc, path, bend=0):
     tr.append(mido.MetaMessage('end_of_track', time=4000)); m.save(path)
 
 
+def tongued():
+    """The flute with a shorter tail, and with controller 20 choosing how much of its slow breath is skipped: fast notes would end before they were heard"""
+    f = SAMPLES / INST['flute'][0]; g = f.with_name('FluteTongue.sfz'); s = f.read_text(); assert 'ampeg_release=0.7' in s and 'ampeg_attack=0.001' in s
+    s = s.replace('ampeg_release=0.7', 'ampeg_release=0.22').replace('ampeg_attack=0.001', f'ampeg_attack=0.012\noffset_cc20={int(SKIP * SR)}')
+    if not g.exists() or g.read_text() != s: g.write_text(s)
+
+
 def play(inst, ev, tag, cc=()):
+    """sfizz silently skips notes when the disk is late with a sample, different ones each time: a take is good when two in a row are identical"""
+    x = take(inst, ev, tag, cc)
+    for _ in range(6):
+        y = take(inst, ev, tag, cc)
+        if x.shape == y.shape and np.abs(x - y).max() < 1e-4: return y
+        x = y
+    raise RuntimeError(f'{inst}: no two takes are alike')
+
+
+def take(inst, ev, tag, cc):
     d = BUILD / 'stems'; d.mkdir(parents=True, exist_ok=True); f = d / f'{tag}_{inst}'
     midi(ev, cc, f'{f}.mid', int(8191 * 12 / 200) if inst == 'harp' else 0)
-    r = subprocess.run([str(EXE), '--sfz', str(SAMPLES / INST[inst][0]), '--midi', f'{f}.mid', '--wav', f'{f}.wav', '-s', str(SR), '-p', '256', '--use-eot'], capture_output=True, text=True)
+    r = subprocess.run([str(EXE), '--sfz', str((SAMPLES / INST[inst][0]).with_name('FluteTongue.sfz') if inst == 'flute' else SAMPLES / INST[inst][0]), '--midi', f'{f}.mid', '--wav', f'{f}.wav', '-s', str(SR), '-p', '256', '--use-eot'], capture_output=True, text=True)
     if r.returncode: raise RuntimeError(f'{inst}: {r.stdout}{r.stderr}')
     x = sf.read(f'{f}.wav', always_2d=True, dtype='float32')[0]
     os.remove(f'{f}.wav'); os.remove(f'{f}.mid')
@@ -79,7 +98,7 @@ def attacks(insts):
             assert e.max() > 1e-4, f'{i} is silent at {n}'
             r[n] = round(min(.16, float(np.argmax(e > .5 * e.max()) / SR)), 4)
         return r
-    todo = [i for i in insts if i not in known]
+    todo = [i for i in insts if i not in known]; tongued()
     with ThreadPoolExecutor(3) as ex: known.update(zip(todo, ex.map(one, todo)))
     if todo: f.write_text(json.dumps(known, indent=0))
     return {i: {int(k): v for k, v in known[i].items()} for i in insts}
@@ -125,20 +144,37 @@ def dynamics(p):
     return dyn
 
 
-def events(inst, notes, sec, dyn, atk, rnd, breaths=()):
+def events(inst, notes, sec, dyn, atk, rnd, cc=None):
+    """cc: a list that receives the controllers the notes need"""
     sus, share = INST[inst][4], INST[inst][5]; ev = []; notes = sorted(notes)
     top = max(q for q, *_ in notes)
     for k, (q, d, n) in enumerate(notes):
         v = min(1, dyn(q)) * share; j = rnd.gauss(0, .003 if inst in ('flute', 'perc', 'pcb') else .006)
         roll = .04 * sum(1 for x in notes if x[0] == q and x[2] < n) if inst in ('piano', 'harp') and q == top else 0
-        late = atk.get(n) or atk[min(atk, key=lambda x: abs(x - n))]; a = sec(q) - late + j + roll; b = sec(q + d) - late + (.05 if sus else -.01)
+        late = atk.get(n) or atk[min(atk, key=lambda x: abs(x - n))]; long = sec(q + d) - sec(q)
+        if cc is not None and inst == 'flute':                    # fast notes are tongued: straight into the sound
+            skip = max(0, late - .035) * min(1, max(0, (.75 - long) / .4)); late -= skip; cc.append((max(0, sec(q) - late + j - .003), 20, round(127 * min(1, skip / SKIP))))
+        a = sec(q) - late + j + roll; b = sec(q + d) - late + (.05 if sus else -.01)
         nxt = notes[k + 1] if k + 1 < len(notes) else None
         if inst == 'flute':
             v = .35 + .6 * v
             if nxt and nxt[2] == n and nxt[0] - q - d < .01: b = a + (b - a) * .8           # tongue repeated notes
             elif d >= 1 and nxt and abs(((q + d) % (4 * sec.bar)) - 0) < .01: b -= .12       # breath
         ev.append((max(0, a), max(a + .07, b), n, int(min(118, max(16, v * 127 + rnd.gauss(0, 3))))))
-    return ev
+    return restrike(ev, .045 if inst == 'flute' else .015)
+
+
+def restrike(ev, gap):
+    """A note-off silences every voice of its pitch, also the one that has just begun: each note must be off before its pitch sounds again."""
+    out, last = [], {}
+    for a, b, n, v in sorted(ev):
+        k = last.get(n); last[n] = len(out)
+        if k is not None and out[k][1] > a - gap:
+            a0, b0, _, v0 = out[k]; b = max(b, b0)                    # two voices on one key: it stays down until the last one leaves
+            if a - a0 < .045: out[k] = [a0, b, n, max(v, v0)]; last[n] = k; continue
+            out[k][1] = max(a0 + .03, a - gap)
+        out.append([a, b, n, v])
+    return out
 
 
 def pedal(spans, sec):
@@ -165,7 +201,8 @@ def perform(p, parts, sec, solo, tag, trim=None):
     ped = pedal(p.spans(), sec) if p.style in ('ballad', 'waltz', 'elise') and not p.kids else ()
 
     def one(i):
-        x = play(i, events(i, todo[i], sec, dyn, atk[i], rnd), tag, ped if i == 'piano' else ())[:N]
+        cc = list(ped) if i == 'piano' else []; ev = events(i, todo[i], sec, dyn, atk[i], rnd, cc); x = play(i, ev, tag, cc)[:N]
+        if INST[i][4]: gone = missing(x, ev); assert not gone, f'{i}: {len(gone)} of {len(ev)} notes cannot be heard: {gone[:6]}'
         return np.pad(x, ((0, N - len(x)), (0, 0)))
     with ThreadPoolExecutor(3) as ex: raw = dict(zip(todo, ex.map(one, todo)))
     dry = raw['flute'].copy(); fl = None; acc = np.zeros((N, 2), 'f4')
@@ -192,6 +229,17 @@ def master(fl, acc, target=-19.0):
 def save(path, x): sf.write(str(path), x, SR, format='MP3', subtype='MPEG_LAYER_III', compression_level=.4)
 
 
+def missing(x, ev):
+    """Notes that were asked for and cannot be heard: [seconds, pitch, dB under the same pitch elsewhere]"""
+    m = x.mean(1); got = {}
+    for a, b, n, v in ev:
+        i, j = int((a + (b - a) * .4) * SR), int(min(b, a + .6) * SR); w = m[i:max(j, i + int(.04 * SR))]
+        if len(w) < 256: continue
+        f = 440 * 2 ** ((n - 69) / 12); t = np.arange(len(w)) / SR; h = np.hanning(len(w)); e = sum(abs(np.dot(w * h, np.exp(-2j * np.pi * f * k * t))) for k in (1, 2, 3)) / h.sum()
+        got.setdefault(n, []).append((a, 20 * math.log10(e + 1e-9) - 20 * math.log10(v / 127)))
+    return [[round(a, 2), n, round(e - top)] for n, L in got.items() for top in [np.percentile([e for _, e in L], 75)] for a, e in L if e < top - MISSING]
+
+
 def onsets(x, notes, sec):
     """How late (ms) every note is heard with respect to the map"""
     hop, w = 64, 1024; m = x if x.ndim == 1 else x.mean(1); fr = np.lib.stride_tricks.sliding_window_view(m, w)[::hop]; win = np.hanning(w).astype('f4')
@@ -200,7 +248,7 @@ def onsets(x, notes, sec):
         if d * (sec(q + 1) - sec(q)) < .22: continue
         c = int((sec(q) * SR - w / 2) / hop); a = max(0, c - 60); seg = np.abs(np.fft.rfft(fr[a:c + 140] * win, axis=1))
         f0 = 440 * 2 ** ((n - 69) / 12); e = seg[:, [int(round(f0 * h / df)) for h in (1, 2)]].sum(1); z = c - a
-        lo = e[:z].min(); pk = e[z:].max()
+        dip = int(np.argmin(e[:z + 1])); lo = e[dip]; pk = e[z:].max()               # a repeated note is heard after the silence before it
         if pk < 4 * lo: continue
-        err.append((np.argmax(e > lo + .5 * (pk - lo)) - z) * hop / SR * 1000)
+        err.append((dip + np.argmax(e[dip:] > lo + .5 * (pk - lo)) - z) * hop / SR * 1000)
     return np.array(err)

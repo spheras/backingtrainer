@@ -144,7 +144,7 @@ def swing(p):
         for at in ((1.0, 2.5) if i % 2 == 0 else (.5, 3.0)):
             if at < d: P['piano'] += [[q + at, .45, x] for x in v]
         if lv >= 3:
-            c = near(74, pcs, 67, 81); P['clar'] += [[q, d * .6, c], [q + d - 1.5, .4, near(c - 3, pcs, 62, 81)]]; P['horn'].append([q, d, near(60, pcs, 55, 66)])
+            c = near(74, pcs, 67, 81); P['clar'] += [[q, d * .6, c], [q + d - 1.5, .7, near(c - 3, pcs, 62, 81)]]; P['horn'].append([q, d, near(60, pcs, 55, 66)])
     return P
 
 

@@ -1,3 +1,7 @@
+<script lang="ts">
+/** said once, not in every piece */
+let hushed = false
+</script>
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, reactive, ref, shallowRef, watch } from 'vue'
 import type { Bar, PieceCard, PieceInfo, Rating, Session } from '../core/types'
@@ -8,6 +12,7 @@ import { engine, type PassPlan } from '../audio/engine'
 import { layoutScore, loadScore, type Parsed } from '../score/client'
 import { Director } from '../fx/director'
 import { rgb, type Staff } from '../fx'
+import { DO, colours, pageStyle, paperOf, toneOf } from '../fx/looks'
 import { Cursor } from '../fx/cursor'
 import { Ear, type Expected, type Heard, type Report } from '../audio/ear'
 import { NOTES } from '../audio/pitch'
@@ -29,7 +34,8 @@ const phase = ref<'loading' | 'ready' | 'playing' | 'failed'>('loading'), progre
 const info = shallowRef<PieceInfo>(), parsed = shallowRef<Parsed>(), done = shallowRef<Session | null>(null)
 const st = stateOf(props.card.id), startRate = listen ? 1 : clamp(st.rate, 0.4, 1.3)
 const rate = ref(startRate), pos = ref(0), loop = ref<[number, number] | null>(null), picking = ref<0 | 1 | 2>(0), ramp = reactive({ on: false, every: 2 }), live = ref(startRate), lap = ref(0)
-const night = computed(() => settings.paper === 'night')
+const page = computed(() => paperOf(settings.paper)), night = computed(() => !!page.value.night), cols = computed(() => colours(settings.hue, page.value))
+const dress = computed(() => ({ ...pageStyle(page.value), '--tone': toneOf(settings.tone), ...Object.fromEntries(cols.value.map((c, i) => ['--c' + i, c])) }))
 const rects = shallowRef<{ x: number; y: number; w: number; h: number; s: number }[]>([]), tags = shallowRef<{ x: number; y: number; t: string }[]>([])
 let map: TimeMap, stage: Director | null = null, cursor: Cursor | null = null, alive = true, raf = 0, fullBar = 4, beat = 1
 
@@ -55,9 +61,9 @@ async function open() {
 function transposition(semis: number) { const N: Record<number, string> = { 2: 'M2', 9: 'M6', '-3': '-m3', 12: 'P8', 7: 'P5', 14: 'M9', 21: 'M13', '-12': '-P8' }; return N[semis] ?? '' }
 
 /* ── The page: one SVG per line of music, measured once ── */
-interface Point { q: number; end: number; rest: boolean; x: number; s: number; els: SVGElement[]; all: SVGElement[]; box: [number, number, number, number]; y: number }
+interface Point { q: number; end: number; rest: boolean; x: number; s: number; els: SVGElement[]; all: SVGElement[]; box: [number, number, number, number]; y: number; hue: number }
 interface Sys { t: number; b: number; r: number; l: number; y: number[]; th: number }
-let pts: Point[] = [], sys: Sys[] = [], W = 0, H = 0, lay = 0, ox = 0
+let heads: { g: SVGElement; name: number; high: number }[] = [], pts: Point[] = [], sys: Sys[] = [], W = 0, H = 0, lay = 0, ox = 0
 async function layout() {
   const n = ++lay, w = score.value!.clientWidth; if (!w || !parsed.value) return
   const small = Math.min(w, view.value!.clientHeight) < 480, zoom = settings.zoom * (small ? 1.05 : w > 1000 ? 1.5 : 1.3) * (kids.value ? 1.15 : 1)
@@ -87,14 +93,21 @@ function measure() {
     // The beam goes with its last note, and the short lines above or below the staff with the note that sits on them
     const beams = els.map(g => g.closest('g.beam')).filter((b, i) => b && [...b.querySelectorAll('g.note')].pop() === els[i]).flatMap(b => [...b!.children].filter(c => c.localName === 'polygon')) as SVGElement[]
     const short = ev.rest ? [] : els.flatMap((g, i) => { const h = R(heads[i]), x = h.left + h.width / 2; return inBar(g).filter(d => { const b = R(d); return b.left < x && b.right > x && b.width < h.width * 2.5 }) })
-    pts.push({ q: ev.q, end: ev.end, rest: ev.rest, x: r.left + r.width / 2 - P.left, s, els, all: [...new Set([...els, ...beams, ...short])], box: [r.left - P.left, r.right - P.left, top - P.top, bot - P.top], y: r.top + r.height / 2 - P.top })
+    pts.push({ q: ev.q, end: ev.end, rest: ev.rest, x: r.left + r.width / 2 - P.left, s, els, all: [...new Set([...els, ...beams, ...short])], box: [r.left - P.left, r.right - P.left, top - P.top, bot - P.top], y: r.top + r.height / 2 - P.top, hue: 0 })
   }
   const seen = new Set<string>(), under = sys.map(s => s.b + 12)
   for (const [, g] of byId) if (g.classList.contains('note')) { const s = where(g); if (s >= 0) under[s] = Math.max(under[s], R(g).bottom - P.top + 7) }
   for (const ev of p.events) if (!ev.rest) for (const id of ev.ids) { const g = byId.get(id); if (!g || seen.has(id) || !p.names[id]) continue; seen.add(id); const r = R(g.querySelector('.notehead') ?? g); names.push({ x: r.left + r.width / 2 - P.left, y: under[where(g)], t: p.names[id] }) }
   tags.value = names
+  heads = Object.entries(p.names).flatMap(([id, n]) => { const g = byId.get(id), s = g && sys[where(g)]; if (!s) return []; const r = R(g.querySelector('.notehead') ?? g); return [{ g, name: DO.indexOf(n), high: Math.round((s.b - (r.top + r.height / 2 - P.top)) / ((s.b - s.t) / 8 || 1)) }] }); paint()
   rects.value = p.bars.map(b => { const g = byId.get(b.id); if (!g) return { x: 0, y: 0, w: 0, h: 0, s: 0 }; const l = [...g.querySelectorAll('g.staff>path')].map(R), s = where(g), x = Math.min(...l.map(r => r.left)) - P.left; return { x, y: sys[s].t, w: Math.max(...l.map(r => r.right)) - P.left - x, h: sys[s].b - sys[s].t, s } })
   cursor!.layout(pts, sys, p.end, beat); lastSys = -1; stage?.size(W, H); for (const g of gone) for (const x of pts.find(k => k.q === g.q)?.all ?? []) x.classList.add('ash'); drawn.value++; draw(true)
+}
+/** Gives every note its colour, by its name or by how high it is in this piece */
+function paint() {
+  const l = heads.map(h => h.high), lo = Math.min(...l), up = Math.max(1, Math.max(...l) - lo), of = new Map<Element, number>()
+  for (const h of heads) { const c = settings.hue === 'height' ? Math.round(((h.high - lo) / up) * 6) : h.name; of.set(h.g, c); for (let i = 0; i < 7; i++) h.g.classList.toggle('c' + i, i === c) }
+  for (const p of pts) p.hue = of.get(p.els[0]) ?? -1
 }
 let rt = 0
 const relayout = () => { clearTimeout(rt); rt = window.setTimeout(() => { if (phase.value !== 'loading') void layout() }, 140) }
@@ -149,11 +162,13 @@ let bi = 0, si = 0, top = 0, gone: { q: number; els: SVGElement[]; back: number 
 const ungone = () => { gone = []; score.value?.querySelectorAll('.ash').forEach(g => g.classList.remove('ash')) }
 function sound(w: ReturnType<typeof e.where>) {
   if (!stage?.on || w.state !== 'play') return
-  const V = view.value!.getBoundingClientRect(), up = paper.value!.offsetTop - top, sec = (q: number) => (w.media - map.sec(q)) / w.rate
-  for (; si < pts.length && sec(pts[si].q) >= 0; si++) {
-    const p = pts[si], age = sec(p.q), life = age - sec(p.end); if (p.rest) continue
-    if (age < 0.3) stage.note({ els: p.all, left: V.left, top: V.top, x: ox + p.x, y: up + p.y, life, age })
-    if (stage.info?.eats) { for (const g of p.all) { g.classList.remove('back'); g.classList.add('ash') } gone.push({ q: p.q, els: p.all, back: loop.value || kids.value ? w.media + (Math.max(0.5, life * 1.08) + 0.3) * w.rate : Infinity }) }
+  const V = view.value!.getBoundingClientRect(), up = paper.value!.offsetTop - top, L = loop.value, hued = settings.hue !== 'none', sec = (q: number) => (w.media - map.sec(q)) / w.rate
+  // An effect that takes the notes away may wait some bars, so that they can still be read; never so many that a short passage ends first
+  const late = stage.info?.eats ? fullBar * (L ? Math.min(settings.late, (L[1] - L[0] + 1) / 2) : settings.late) : 0
+  for (; si < pts.length && sec(pts[si].q + late) >= 0; si++) {
+    const p = pts[si], age = sec(p.q + late), life = (map.sec(p.end) - map.sec(p.q)) / w.rate, y = up + p.y; if (p.rest) continue
+    if (age < 0.3 && y > -90 && y < H + 90) stage.note({ els: p.all, hue: hued && p.hue >= 0 ? rgb(cols.value[p.hue]) : undefined, left: V.left, top: V.top, x: ox + p.x, y, life, age })
+    if (stage.info?.eats) { for (const g of p.all) { g.classList.remove('back'); g.classList.add('ash') } gone.push({ q: p.q, els: p.all, back: L || kids.value ? w.media + (Math.max(0.5, life * 1.08) + 0.3) * w.rate : Infinity }) }
   }
   // In a passage that repeats, the notes are needed again: they come back as soon as their smoke has gone
   while (gone.length && gone[0].back <= w.media) for (const g of gone.shift()!.els) { g.classList.remove('ash'); g.classList.add('back') }
@@ -173,7 +188,7 @@ function animate(w: ReturnType<typeof e.where>, dt: number, ms: number) {
 }
 /** The smoke goes with the music, not at once */
 function still() { if (!stage) return; lines(); if (!stage.on) return; const id = ++out; glass.value?.classList.add('off'); setTimeout(() => { if (id === out) { stage?.clear(); glass.value?.classList.remove('off') } }, 320) }
-const fps = ref(0), look = () => { const n = night.value, p = props.card.palette; stage?.look({ night: n, ink: rgb(n ? '#f7f0e1' : '#1d1815'), palette: [rgb(p[0]), rgb(p[1]), rgb(p[2])] }) }
+const fps = ref(0), look = () => { const p = props.card.palette; stage?.look({ night: night.value, hued: settings.hue !== 'none', ink: rgb(page.value.ink), palette: [rgb(p[0]), rgb(p[1]), rgb(p[2])] }) }
 async function effects() {
   if (!stage) return; ungone(); const id = settings.fx, ok = await stage.use(id); look(); lines()
   if (!ok && alive && settings.fx === id) { settings.fx = 'none'; toast('Este dispositivo no puede mostrar ese efecto') }
@@ -182,10 +197,10 @@ function theatre() {
   stage = new Director(glass.value!); stage.grade(settings.quality, settings.detail); stage.onLevel = d => { settings.detail = d }
   stage.onGiveUp = () => { ungone(); settings.fx = 'none'; toast('He quitado los efectos para que la música vaya fina') }; void effects()
 }
-watch(() => settings.fx, effects); watch(night, look); watch(() => settings.quality, q => stage?.grade(q, settings.detail))
+watch(() => settings.fx, effects); watch(() => [settings.paper, settings.hue], () => { look(); paint() }); watch(() => settings.quality, q => stage?.grade(q, settings.detail))
 
 /* ── The ear: it listens while playing and speaks when it is over ── */
-const ear = new Ear(), hears = computed(() => settings.ear && !listen), micError = ref(''), report = shallowRef<Report | null>(null), thinking = ref(false), told = shallowRef<{ q: number; h: Heard }[]>([])
+const ear = new Ear(), hears = computed(() => settings.ear && !listen), hush = computed(() => hears.value && !settings.guide), micError = ref(''), report = shallowRef<Report | null>(null), thinking = ref(false), told = shallowRef<{ q: number; h: Heard }[]>([])
 let micAt = 0, judged = 0
 async function open_ear(): Promise<boolean> {
   if (ear.on) return true; micError.value = ''; micAt = performance.now()
@@ -229,6 +244,7 @@ async function play(at?: number) {
   if (phase.value !== 'ready' || picking.value) return
   const p = parsed.value!; sheet.value = ''; done.value = null; forget()
   if (hears.value && info.value?.solo.length && !ear.on) { if (!(await open_ear())) toast(micError.value || 'No se ha podido abrir el micrófono'); if (!alive || phase.value !== 'ready') return }
+  if (hush.value && ear.on && e.hasSolo && settings.volSolo > 0.02 && !hushed) { hushed = true; toast('La flauta guía se calla mientras te escucho', 'Que suene', () => { settings.guide = true }) }
   from = barAt(p.bars, at ?? pos.value); if (!loop.value && from.i === p.bars.length - 1) from = p.bars[0]
   plans = []; const slow = rate.value !== 1 || (ramp.on && !!loop.value && rate.value < TARGET)
   try {
@@ -271,7 +287,7 @@ function heat(a: number, b: number) { if (listen) return; const s = stateOf(prop
 async function closeSession(completed: boolean): Promise<Session | null> {
   const s = sess, p = parsed.value; sess = fresh()
   if (listen || !p || !profile.value || (s.seconds < 8 && !completed)) return null
-  return record({ profile: profile.value.id, piece: props.card.id, title: props.card.title, at: Date.now(), seconds: Math.round(s.seconds), rate: s.rate, from: barAt(p.bars, Math.min(s.min, p.end)).i, to: barAt(p.bars, s.max).i, completed, solo: settings.volSolo > 0.02 && e.hasSolo && !hears.value, loops: s.loops })
+  return record({ profile: profile.value.id, piece: props.card.id, title: props.card.title, at: Date.now(), seconds: Math.round(s.seconds), rate: s.rate, from: barAt(p.bars, Math.min(s.min, p.end)).i, to: barAt(p.bars, s.max).i, completed, solo: settings.volSolo > 0.02 && e.hasSolo && !hush.value, loops: s.loops })
 }
 async function finish() {
   const p = parsed.value!, first = p.events.find(x => !x.rest)?.q ?? 0, whole = !loop.value && sess.start <= barAt(p.bars, first).q + 1e-6
@@ -283,8 +299,8 @@ async function finish() {
 function again(r?: number, passage?: [number, number]) { done.value = null; if (r) setRate(r); if (passage) setLoop(passage); else { loop.value = null; pos.value = 0 } void play() }
 
 /* ── Controls ────────────────────────────────────────── */
-function volumes() { e.volume('band', settings.volBand); e.volume('solo', listen ? 0.8 : hears.value ? 0 : settings.volSolo); e.volume('click', settings.click ? settings.volClick : 0) }
-watch(() => [settings.volBand, settings.volSolo, settings.volClick, settings.click], volumes)
+function volumes() { e.volume('band', settings.volBand); e.volume('solo', listen ? 0.8 : hush.value ? 0 : settings.volSolo); e.volume('click', settings.click ? settings.volClick : 0) }
+watch(() => [settings.guide, settings.volBand, settings.volSolo, settings.volClick, settings.click], volumes)
 function setRate(r: number) { rate.value = live.value = Math.round(clamp(r, 0.4, 1.3) * 100) / 100; void patchState(props.card.id, { rate: rate.value }) }
 function setLoop(l: [number, number] | null) { loop.value = l ? [Math.min(...l), Math.max(...l)] : null; if (loop.value) pos.value = parsed.value!.bars[loop.value[0]].q; void patchState(props.card.id, { loop: loop.value ?? undefined }); lastSys = -1; draw() }
 function pick() { sheet.value = ''; picking.value = 1; loop.value = null }
@@ -330,13 +346,13 @@ const rated = (r: Rating) => { if (done.value) done.value = { ...done.value, rat
 </script>
 
 <template>
-  <div class="stand" :class="{ night, playing: phase === 'playing', kids }">
+  <div class="stand" :class="{ night, playing: phase === 'playing', kids }" :style="dress">
     <div ref="view" class="view" @click="tap" @wheel.passive="hands" @touchmove.passive="hands">
       <div class="roll"><div ref="glass" class="glass" />
       <div ref="paper" class="paper" :class="{ named: settings.names || kids }">
         <i v-for="(r, i) in looped" :key="i" class="lp" :class="{ a: i === 0, z: i === looped.length - 1 }" :style="{ transform: `translate(${r.x}px,${r.y - r.h * 0.5}px)`, width: r.w + 'px', height: r.h * 2 + 'px' }" />
-        <div v-show="phase === 'ready' || phase === 'playing'" ref="marks" class="curs" :class="settings.cursor" aria-hidden="true" />
-        <div ref="score" class="score" />
+        <div v-show="phase === 'ready' || phase === 'playing'" ref="marks" class="curs" :class="[settings.cursor, { bare: !settings.tail }]" aria-hidden="true" />
+        <div ref="score" class="score" :class="{ hued: settings.hue !== 'none', plain: settings.tone === 'white' }" />
         <svg v-if="pencil.length && phase === 'ready'" class="pen" aria-hidden="true"><g v-for="m in pencil" :key="m.q"><path :d="m.d" /><text v-if="m.t" :x="m.x" :y="m.y">{{ m.t }}</text></g></svg>
         <template v-if="settings.names || kids"><span v-for="(t, i) in tags" :key="i" class="tag" :style="{ transform: `translate(${t.x}px,${t.y}px)` }"><b>{{ t.t }}</b></span></template>
       </div></div>
@@ -377,7 +393,8 @@ const rated = (r: Rating) => { if (done.value) done.value = { ...done.value, rat
     </Sheet>
     <Sheet v-if="sheet === 'mix'" title="Volúmenes" @close="sheet = ''">
       <label class="vol">Banda<Slider label="Banda" :min="0" :max="100" :model-value="Math.round(settings.volBand * 100)" @update:model-value="settings.volBand = $event / 100" /></label>
-      <label v-if="e.hasSolo && !hears" class="vol">{{ card.instrument }} guía<Slider label="Flauta guía" :min="0" :max="100" :model-value="Math.round(settings.volSolo * 100)" @update:model-value="settings.volSolo = $event / 100" /></label>
+      <div v-if="e.hasSolo && hush" class="row quiet"><span class="grow"><b>{{ card.instrument }} guía</b><small class="dim">Callada mientras te escucho por el micrófono</small></span><button class="btn soft" @click="settings.guide = true">Que suene</button></div>
+      <label v-else-if="e.hasSolo" class="vol">{{ card.instrument }} guía<Slider label="Flauta guía" :min="0" :max="100" :model-value="Math.round(settings.volSolo * 100)" @update:model-value="settings.volSolo = $event / 100" /></label>
       <Toggle v-model="settings.click" label="Metrónomo" /><label v-if="settings.click" class="vol">Metrónomo<Slider label="Volumen del metrónomo" :min="0" :max="100" :model-value="Math.round(settings.volClick * 100)" @update:model-value="settings.volClick = $event / 100" /></label>
       <template v-if="!kids"><h3>Antes de empezar</h3><div class="row wrap"><button v-for="n in ([0, 1, 2] as const)" :key="n" class="chip" :aria-pressed="settings.countIn === n" @click="settings.countIn = n">{{ ['Sin claqueta', 'Un compás', 'Dos compases'][n] }}</button></div>
         <h3>Tiempo para coger el instrumento</h3><div class="row wrap"><button v-for="n in ([0, 3, 6] as const)" :key="n" class="chip" :aria-pressed="settings.wait === n" @click="settings.wait = n">{{ n ? n + ' segundos' : 'Ninguno' }}</button></div></template>
@@ -395,8 +412,9 @@ const rated = (r: Rating) => { if (done.value) done.value = { ...done.value, rat
     </Sheet>
     <Sheet v-if="sheet === 'ear'" title="Escucharme al tocar" @close="sheet = ''">
       <Toggle v-model="settings.ear" label="Usar el micrófono" note="Al parar verás en la partitura qué notas han salido distintas" />
+      <Toggle v-if="settings.ear && e.hasSolo" v-model="settings.guide" label="Que suene también la flauta guía" note="Solo con auriculares: por un altavoz la confundiría contigo" />
       <p v-if="micError" role="alert" class="er">{{ micError }}</p>
-      <p class="dim small tip">Cuanto menos oiga el micrófono a la banda, mejor te oye a ti: lo ideal son unos auriculares, o el altavoz lejos y tú cerca. Si no está seguro de una nota, no la cuenta.</p><p class="dim small tip">La flauta guía se calla mientras te escucha. El sonido no se guarda ni sale de este dispositivo.</p>
+      <p class="dim small tip">Cuanto menos oiga el micrófono a la banda, mejor te oye a ti: lo ideal son unos auriculares, o el altavoz lejos y tú cerca. Si no está seguro de una nota, no la cuenta.</p><p class="dim small tip">El sonido no se guarda ni sale de este dispositivo.</p>
     </Sheet>
     <SpeakerSheet v-if="sheet === 'speaker'" @close="sheet = ''" />
     <Results v-if="done && info" :session="done" :info="info" :next="next" :report="report" :thinking="thinking" @look="done = null" @rated="rated" @again="again" @leave="back()" />
@@ -404,37 +422,41 @@ const rated = (r: Rating) => { if (done.value) done.value = { ...done.value, rat
 </template>
 
 <style scoped>
-.stand{position:absolute;inset:0;overflow:hidden;background:#f2e9d5;color:#1d1815;--mk:#cf3d17}
-.stand.night{background:radial-gradient(120% 90% at 30% 15%,#17303a,#0a1a21 60%,#081318);color:#f7f0e1;--mk:#ffc46b}
+.stand{position:absolute;inset:0;overflow:hidden;background:var(--page);color:var(--pen);--mk:#cf3d17}
+.stand.night{--mk:#ffc46b;--key:color-mix(in srgb,var(--edge) 78%,#fff)}
 /* The paper scrolls with the notes; the light and the ink stay on the glass, between the two */
-.roll{position:relative;min-height:100%;background:url(../assets/paper.webp) 0 0/768px}.night .roll{background:none}
+.roll{position:relative;min-height:100%;background:var(--tile) 0 0/768px}
 .glass{position:absolute;inset:0;pointer-events:none}.glass.off{opacity:0;transition:opacity .3s}.glass :deep(canvas){position:sticky;top:0;display:block;width:100%;height:100vh;height:100dvh}
 .view{position:absolute;inset:0;touch-action:pan-y;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;cursor:pointer}.view::-webkit-scrollbar{display:none}
 .paper{position:relative;max-width:1320px;margin:0 auto;padding:calc(92px + var(--st)) calc(10px + var(--sr)) 60vh calc(10px + var(--sl))}
 .score{color:inherit}.score :deep(svg){display:block;width:100%;height:auto;color:inherit;fill:currentColor}.score :deep(.sys){contain:layout style;will-change:transform}.score :deep(.sys+.sys){margin-top:6px}.named .score :deep(.sys+.sys){margin-top:26px}
-.score :deep(g.on){color:var(--mk);fill:var(--mk);stroke:var(--mk)}.score :deep(.ash),.score.strung :deep(g.staff>path){visibility:hidden}.score :deep(.back){animation:back .5s ease-out}
-/* The cursor lies under the notes: a soft column of colour, and behind it the way it came. No masks: the first one that moves stops the screen for a moment */
+.score:not(.hued,.plain) :deep(g.on){color:var(--mk);fill:var(--mk);stroke:var(--mk)}.score :deep(.ash),.score.strung :deep(g.staff>path){visibility:hidden}.score :deep(.back){animation:back .5s ease-out}
+/* The cursor lies under the notes, and behind it the way it came. No masks: the first one that moves stops the screen for a moment */
 .curs{position:absolute;left:0;top:0;pointer-events:none}.curs.none{display:none}.curs :deep(.cur){position:absolute;left:0;top:0;width:0;will-change:transform,opacity}
-.curs :deep(.cur::before){content:"";position:absolute;inset:0 auto 0 -17px;width:34px;background:radial-gradient(closest-side,color-mix(in srgb,var(--mk) 62%,#0000),color-mix(in srgb,var(--mk) 24%,#0000) 42%,color-mix(in srgb,var(--mk) 7%,#0000) 72%,#0000)}
-.curs :deep(i){position:absolute;inset:8% 0 8% auto;width:190px;transform-origin:100% 0;transform:scaleX(.01);will-change:transform;background:radial-gradient(100% 50% at 100% 50%,color-mix(in srgb,var(--mk) 34%,#0000),color-mix(in srgb,var(--mk) 13%,#0000) 55%,#0000)}
-.curs.soft :deep(i),.curs.line :deep(i){display:none}.curs.line :deep(.cur::before){left:-1px;width:2px;background:var(--mk)}
+.curs :deep(.cur::before){content:"";position:absolute;inset:0 auto 0 calc(var(--w)/-2);width:var(--w);border-radius:0 8px 8px 0;background:color-mix(in srgb,var(--tone) 62%,#0000);box-shadow:0 0 0 1px color-mix(in srgb,var(--pen) 13%,#0000),0 3px 14px color-mix(in srgb,var(--pen) 15%,#0000)}
+.curs :deep(i){position:absolute;inset:0 calc(var(--w)/2) 0 auto;width:230px;transform-origin:100% 0;transform:scaleX(.01);will-change:transform;background:linear-gradient(270deg,color-mix(in srgb,var(--tone) 62%,#0000),color-mix(in srgb,var(--tone) 46%,#0000) 24%,color-mix(in srgb,var(--tone) 20%,#0000) 58%,color-mix(in srgb,var(--tone) 5%,#0000) 86%,#0000)}.curs.block:not(.bare) :deep(.cur::before){clip-path:inset(-24px -24px -24px 0)}
+.curs.bare :deep(i){display:none}.curs.bare :deep(.cur::before){border-radius:8px}.curs.line :deep(i),.curs.glow :deep(i){right:0}.curs.line :deep(.cur::before){left:-1.5px;width:3px;border-radius:2px;background:var(--tone)}
+.curs.glow :deep(.cur::before){left:-20px;width:40px;border-radius:0;box-shadow:none;background:radial-gradient(closest-side,color-mix(in srgb,var(--tone) 78%,#0000),color-mix(in srgb,var(--tone) 34%,#0000) 45%,color-mix(in srgb,var(--tone) 9%,#0000) 74%,#0000)}
+.curs.glow :deep(i){background:radial-gradient(100% 50% at 100% 50%,color-mix(in srgb,var(--tone) 42%,#0000),color-mix(in srgb,var(--tone) 16%,#0000) 55%,#0000)}
+.score.hued :deep(g.c0){color:var(--c0);fill:var(--c0);stroke:var(--c0)}.score.hued :deep(g.c1){color:var(--c1);fill:var(--c1);stroke:var(--c1)}.score.hued :deep(g.c2){color:var(--c2);fill:var(--c2);stroke:var(--c2)}.score.hued :deep(g.c3){color:var(--c3);fill:var(--c3);stroke:var(--c3)}.score.hued :deep(g.c4){color:var(--c4);fill:var(--c4);stroke:var(--c4)}.score.hued :deep(g.c5){color:var(--c5);fill:var(--c5);stroke:var(--c5)}.score.hued :deep(g.c6){color:var(--c6);fill:var(--c6);stroke:var(--c6)}
 .lp{position:absolute;left:0;top:0;background:var(--mk);opacity:.15}.lp.a{border-radius:14px 0 0 14px}.lp.z{border-radius:0 14px 14px 0}.lp.a.z{border-radius:14px}
 .tag{position:absolute;left:0;top:0;width:0;pointer-events:none}.tag b{position:absolute;transform:translateX(-50%);font:600 14px/1 var(--display);opacity:.85}.kids .tag b{font-size:17px}
 .pen{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:visible;animation:back .5s ease}.pen path,.said path{fill:none;stroke:#b8321f;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;opacity:.86}.pen text{font:700 15px var(--display);fill:#b8321f;text-anchor:middle}.night .pen path,.night .said path{stroke:#ff9d7a}.night .pen text{fill:#ff9d7a}
-.said{position:absolute;left:50%;bottom:calc(118px + var(--sb));transform:translateX(-50%);display:flex;align-items:center;gap:6px 18px;flex-wrap:wrap;justify-content:center;width:max-content;max-width:calc(100% - 24px);padding:6px 10px 6px 20px;min-height:52px;border-radius:26px;background:#fbf5e6;color:#1d1815;box-shadow:0 4px 18px #0003;font-weight:600;font-size:16px;animation:rise .4s var(--ease)}.night .said{background:#1f4550;color:#f7f0e1}.said b{font:800 24px var(--display)}.said span{display:inline-flex;align-items:center;gap:5px}.said svg{height:22px}.said button{width:44px;height:44px;display:grid;place-items:center;opacity:.7}.tips{padding:14px 14px 14px 22px;gap:12px 22px}.tips ul{margin:0;padding:0;list-style:none;font-weight:400;line-height:1.55}.tips b{font:600 1em var(--body)}.said .btn{width:auto;height:auto;display:inline-flex;opacity:1}
+.said{position:absolute;left:50%;bottom:calc(118px + var(--sb));transform:translateX(-50%);display:flex;align-items:center;gap:6px 18px;flex-wrap:wrap;justify-content:center;width:max-content;max-width:calc(100% - 24px);padding:6px 10px 6px 20px;min-height:52px;border-radius:26px;background:#fbf5e6;color:#1d1815;box-shadow:0 4px 18px #0003;font-weight:600;font-size:16px;animation:rise .4s var(--ease)}.night .said{background:var(--key);color:#f7f0e1}.said b{font:800 24px var(--display)}.said span{display:inline-flex;align-items:center;gap:5px}.said svg{height:22px}.said button{width:44px;height:44px;display:grid;place-items:center;opacity:.7}.tips{padding:14px 14px 14px 22px;gap:12px 22px}.tips ul{margin:0;padding:0;list-style:none;font-weight:400;line-height:1.55}.tips b{font:600 1em var(--body)}.said .btn{width:auto;height:auto;display:inline-flex;opacity:1}
+.quiet{margin:6px 0 14px}.quiet small{display:block;font-size:15px;font-weight:400}
 .size{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:14px 26px;border-radius:30px;background:#17212be6;color:#f7f0e1;font:800 34px/1 var(--display);pointer-events:none}.er{color:#ffc4b3;margin:6px 0}.tip{margin-top:12px}
 .line{position:absolute;inset:auto 0 0;height:4px}.line i{display:block;height:100%;background:var(--mk);transform-origin:0 0;transform:scaleX(0)}
 .top{isolation:isolate;position:absolute;inset:0 0 auto;display:flex;align-items:center;gap:10px;padding:calc(12px + var(--st)) calc(14px + var(--sr)) 26px calc(14px + var(--sl));transition:transform .45s var(--ease),opacity .3s}
-.top::before{content:"";position:absolute;inset:0;z-index:-1;background:url(../assets/paper.webp) 0 0/768px;-webkit-mask:linear-gradient(#000 55%,#0000);mask:linear-gradient(#000 55%,#0000)}
-.night .top::before{background:#0a1a21e6}.playing .top{transform:translateY(-100%);opacity:0;pointer-events:none}
+.top::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--edge) var(--tile) 0 0/768px;-webkit-mask:linear-gradient(#000 55%,#0000);mask:linear-gradient(#000 55%,#0000)}
+.playing .top{transform:translateY(-100%);opacity:0;pointer-events:none}
 .ttl{min-width:0}.ttl h1{font-size:21px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ttl p{font-size:15px;opacity:.72;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.stand .btn.soft{background:#17212b;color:#f7f0e1}.night .btn.soft{background:#1f4550}.stand .top .btn.soft{background:#17212b18;color:inherit}.night .top .btn.soft{background:#ffffff1a}
+.stand .btn.soft{background:#17212b;color:#f7f0e1}.night .btn.soft{background:var(--key)}.stand .top .btn.soft{background:#17212b18;color:inherit}.night .top .btn.soft{background:#ffffff1a}
 .stand .btn.sel,.stand .top .btn.sel{background:var(--amber);color:#2a1c04}
 .ctl{position:absolute;left:50%;bottom:calc(18px + var(--sb));transform:translateX(-50%);display:flex;align-items:center;justify-content:center;gap:10px;animation:rise .4s var(--ease);max-width:calc(100% - 20px)}.go{width:84px;height:84px;border-radius:42px;padding:0;flex:none;box-shadow:0 8px 26px #0005}.go svg{margin-left:3px}
-.pick{background:#17212b;color:#f7f0e1;border-radius:34px;padding:9px 9px 9px 24px;font-weight:600}.night .pick{background:#1f4550}.pick .btn.soft{background:#ffffff22}
-.live{position:absolute;right:calc(14px + var(--sr));top:calc(12px + var(--st));display:flex;align-items:center;gap:14px;font-weight:600;font-size:16px;padding-left:18px;border-radius:26px;background:#17212b26}.night .live{background:#0a1a21a6}.fps{opacity:.6;font-size:15px}.live button{width:50px;height:50px;display:grid;place-items:center}
-.wait{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:16px;text-align:center;padding:24px;background:inherit}.wait h2{font-size:32px}.wait .dim{color:inherit;opacity:.75}.bar{width:min(300px,70vw);height:8px;border-radius:4px;background:#7777;overflow:hidden}.bar i{display:block;height:100%;background:var(--coral);transform-origin:0 0;transition:transform .3s}
-.night .wait{background:#0a1a21}.count{position:absolute;inset:0;display:grid;place-items:center;font:800 min(46vh,46vw)/1 var(--display);color:var(--mk);pointer-events:none;opacity:.5}
+.pick{background:#17212b;color:#f7f0e1;border-radius:34px;padding:9px 9px 9px 24px;font-weight:600}.night .pick{background:var(--key)}.pick .btn.soft{background:#ffffff22}
+.live{position:absolute;right:calc(14px + var(--sr));top:calc(12px + var(--st));display:flex;align-items:center;gap:14px;font-weight:600;font-size:16px;padding-left:18px;border-radius:26px;background:#17212b26}.night .live{background:color-mix(in srgb,var(--edge) 66%,#0000)}.fps{opacity:.6;font-size:15px}.live button{width:50px;height:50px;display:grid;place-items:center}
+.wait{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:16px;text-align:center;padding:24px;background:var(--edge)}.wait h2{font-size:32px}.wait .dim{color:inherit;opacity:.75}.bar{width:min(300px,70vw);height:8px;border-radius:4px;background:#7777;overflow:hidden}.bar i{display:block;height:100%;background:var(--coral);transform-origin:0 0;transition:transform .3s}
+.count{position:absolute;inset:0;display:grid;place-items:center;font:800 min(46vh,46vw)/1 var(--display);color:var(--mk);pointer-events:none;opacity:.5}
 .pop-enter-active{transition:transform .28s var(--ease),opacity .12s}.pop-leave-active{transition:opacity .16s}.pop-enter-from{transform:scale(1.35);opacity:0}.pop-leave-to{opacity:0}
 .spd{display:flex;align-items:center;justify-content:center;gap:26px;margin-bottom:6px}.spd div{text-align:center;min-width:130px}.spd b{display:block;font:800 48px/1 var(--display)}.wrap{flex-wrap:wrap;gap:8px;margin:6px 0 14px}.vol{display:block;font-weight:600;margin-bottom:4px}h3{font-size:19px;margin:16px 0 4px}.acts{margin-top:18px;flex-wrap:wrap}
 @keyframes back{from{opacity:0}}@keyframes rise{from{transform:translate(-50%,40px);opacity:0}}

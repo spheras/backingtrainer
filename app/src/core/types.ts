@@ -43,11 +43,12 @@ export interface Profile {
   instrument: string; transpose: number; goal: number
 }
 export interface Settings {
-  zoom: number; paper: 'paper' | 'night'; names: boolean
+  zoom: number; /** id of a paper in fx/looks.ts */ paper: string; names: boolean; /** colours of the notes */ hue: 'none' | 'names' | 'height'
   /** id of an effect in fx/index.ts, or 'none' */ fx: string; quality: 'auto' | 'low' | 'mid' | 'high'
   /** what automatic quality ended up with on this device */ detail: number
-  cursor: 'trail' | 'soft' | 'line' | 'none'; fps: boolean
-  /** judge the playing with the microphone */ ear: boolean
+  /** bars a note waits before the effect takes it */ late: number
+  cursor: 'block' | 'glow' | 'line' | 'none'; /** the cursor leaves a tail */ tail: boolean; /** its colour, in fx/looks.ts */ tone: string; fps: boolean
+  /** judge the playing with the microphone */ ear: boolean; /** and let the guide sound meanwhile */ guide: boolean
   /** the gestures of the stand have been explained */ shown: boolean
   volBand: number; volSolo: number; volClick: number; click: boolean
   countIn: 0 | 1 | 2; wait: 0 | 3 | 6; loopBreath: boolean; a4: number

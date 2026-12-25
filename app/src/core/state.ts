@@ -5,7 +5,7 @@ import { applySession, newState } from './practice'
 import { catalogue, stored, tidy } from './content'
 
 const DEFAULTS: Settings = {
-  zoom: 1, paper: 'paper', names: false, fx: 'smoke', quality: 'auto', detail: 1, cursor: 'trail', fps: false, ear: false, shown: false, volBand: 0.9, volSolo: 0.7, volClick: 0.7, click: false, countIn: 1, wait: 0, loopBreath: true, a4: 440,
+  zoom: 1, paper: 'paper', names: false, fx: 'smoke', quality: 'auto', detail: 1, late: 1, hue: 'none', cursor: 'block', tail: true, tone: 'white', fps: false, ear: false, guide: false, shown: false, volBand: 0.9, volSolo: 0.7, volClick: 0.7, click: false, countIn: 1, wait: 0, loopBreath: true, a4: 440,
   speakers: [{ id: 'device', name: 'Este dispositivo', delay: null }], speaker: 'device', keepAwake: true,
 }
 export const settings = reactive<Settings>({ ...DEFAULTS })
@@ -30,7 +30,8 @@ export const dismiss = (id: number) => { toasts.value = toasts.value.filter(t =>
 
 let saving = 0
 export async function boot() {
-  Object.assign(settings, (await getKV<Partial<Settings>>('settings')) ?? {})
+  const kept = (await getKV<Partial<Settings>>('settings')) ?? {}; if (!('tail' in kept)) delete kept.cursor             // the cursors of the first versions had other names
+  Object.assign(settings, kept)
   if (typeof settings.fx !== 'string') settings.fx = settings.fx === 0 ? 'none' : 'smoke'            // saved by the first version, as a number
   watch(settings, () => { clearTimeout(saving); saving = window.setTimeout(() => void setKV('settings', settings).catch(() => toast('No se han podido guardar los ajustes: el navegador no deja escribir')), 250) }, { deep: true })
   profiles.value = await (await db()).getAll('profiles')

@@ -1,13 +1,12 @@
 import { Glide } from '../core/glide'
 
-export type CursorKind = 'trail' | 'soft' | 'line' | 'none'
 export interface Stop { q: number; x: number; s: number }
 export interface Row { t: number; b: number; r: number }
 interface Path { g: Glide; from: number; in: number; out: number; to: number; y: number; h: number; x0: number }
-const TAIL = 190, ease = (t: number) => { t = Math.min(1, Math.max(0, t)); return t * t * (3 - 2 * t) }
+const TAIL = 230, ease = (t: number) => { t = Math.min(1, Math.max(0, t)); return t * t * (3 - 2 * t) }
 
 /**
- * The light that reads along. Between notes it glides without jerks; at the end of a line it fades out
+ * What reads along. Between notes it glides without jerks; at the end of a line it fades out
  * while another one is already coming in on the next, so the eye is led there instead of being surprised.
  */
 export class Cursor {
@@ -35,8 +34,8 @@ export class Cursor {
     const last = this.paths.length - 1, on: number[] = this.paths.flatMap((p, i) => ((q >= p.from || i === 0) && (q < p.to || i === last) ? [i] : [])).slice(0, 2)
     for (let k = 0; k < 2; k++) {                                   // even lines use one element and odd ones the other
       const i = on.find(n => n % 2 === k) ?? -1, e = this.el[k]; if (i < 0) { if (this.row[k] !== -1) { e.style.opacity = '0'; this.row[k] = -1 } continue }
-      const p = this.paths[i], [x, v] = p.g.at(q), want = speed ? Math.min(TAIL, Math.max(0, v * speed * 0.85), Math.max(0, x - p.x0 + 24)) : 0
-      if (this.row[k] !== i) { this.row[k] = i; e.style.height = p.h.toFixed(1) + 'px'; this.long[k] = 0 }
+      const p = this.paths[i], [x, v] = p.g.at(q), want = speed ? Math.min(TAIL, Math.max(0, v * speed * 1.7), Math.max(0, x - p.x0 + 24)) : 0
+      if (this.row[k] !== i) { this.row[k] = i; e.style.height = p.h.toFixed(1) + 'px'; e.style.setProperty('--w', (p.h * 0.42).toFixed(1) + 'px'); this.long[k] = 0 }
       this.long[k] += (want - this.long[k]) * (jump ? 1 : 1 - Math.exp(-dt * 5))
       e.style.opacity = (p.in > p.from ? ease((q - p.from) / (p.in - p.from)) : 1) * (i < last && p.to > p.out ? 1 - ease((q - p.out) / (p.to - p.out)) : 1) + ''
       e.style.transform = `translate(${x.toFixed(2)}px,${p.y.toFixed(1)}px)`; this.tail[k].style.transform = `scaleX(${Math.max(0.01, this.long[k] / TAIL).toFixed(3)})`

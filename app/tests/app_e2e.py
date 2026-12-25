@@ -50,8 +50,8 @@ def everything(a):
     a.enter(); idx = json.loads((CONTENT / 'index.json').read_text(encoding='utf8'))['pieces']; bad = []; slow = 0
     for p in idx:
         a.g.fill('input[type=search]', p['title']); a.g.click(f'.grid .c:has-text("{p["title"]}")'); a.g.wait_for_selector('.pc h1'); t = time.time(); a.g.click('.acts .main'); a.ready(); slow = max(slow, time.time() - t)
-        r = a.g.evaluate("(() => { const i = __stand.info(), p = __stand.parsed(); const k = p.notes.filter(n => n[1] > 0).map(n => n[0].toFixed(2) + '/' + n[2]), have = new Set(k); return { id: i.id, end: Math.abs(p.end - i.end), miss: i.solo.filter(n => !have.has(n[0].toFixed(2) + '/' + n[2])).length, n: i.solo.length, bars: [i.bars, p.bars.length], pts: __stand.s.points, dur: Math.abs(__stand.e.duration - i.duration), over: document.documentElement.scrollWidth > innerWidth } })()")
-        why = [k for k, x in dict(id=r['id'] != p['id'], end=r['end'] > .01, notes=r['miss'], points=r['pts'] < 10, bars=r['bars'][0] != r['bars'][1], duration=r['dur'] > .1, overflow=r['over']).items() if x]
+        r = a.g.evaluate("(() => { const i = __stand.info(), p = __stand.parsed(); const k = p.notes.filter(n => n[1] > 0).map(n => n[0].toFixed(2) + '/' + n[2]), have = new Set(k); return { id: i.id, end: Math.abs(p.end - i.end), miss: i.solo.filter(n => !have.has(n[0].toFixed(2) + '/' + n[2])).length, n: i.solo.length, bars: [i.bars, p.bars.length], pts: __stand.s.points, dur: Math.abs(__stand.e.duration - i.duration), over: document.documentElement.scrollWidth > innerWidth , junk: [...document.querySelectorAll('.score text')].some(t => /dynamics|undefined|NaN/.test(t.textContent)) } })()")
+        why = [k for k, x in dict(id=r['id'] != p['id'], end=r['end'] > .01, notes=r['miss'], points=r['pts'] < 10, bars=r['bars'][0] != r['bars'][1], duration=r['dur'] > .1, overflow=r['over'], text=r['junk']).items() if x]
         if why: bad.append((p['id'], why, r))
         a.g.click('.top [aria-label=Volver]'); a.g.wait_for_selector('.pc'); a.g.click('.pc [aria-label=Volver]'); a.g.wait_for_selector('input[type=search]')
     print('   slowest to open: %.1f s' % slow); assert not bad, bad
@@ -109,6 +109,9 @@ def ear(a):
     bad = {3: 2, 8: None, 12: -1, 17: 1}; js = 'x => __flute(x)'; arg = {str(k): v for k, v in bad.items()}
     def play(): a.g.evaluate('__stand.play()'); a.g.evaluate(js, arg)
     def verdicts(): return a.g.evaluate("__stand.told().map(t => [t.h.v, t.h.midi ?? null, t.h.off ?? null])")
+    solo = "new Promise(ok => { const e = __stand.e, a = e.ctx.createAnalyser(), b = new Float32Array(2048); let m = 0, n = 0; e.soloGain.connect(a); const f = () => { a.getFloatTimeDomainData(b); for (const x of b) m = Math.max(m, Math.abs(x)); if (++n < 60) setTimeout(f, 40); else { e.soloGain.disconnect(a); ok(m) } }; setTimeout(f, 300) })"
+    a.g.evaluate('__stand.play(9)'); a.wait('__stand.s.where&&__stand.s.where.state=="play"'); a.g.wait_for_selector('text=La flauta guía se calla'); q = a.g.evaluate(solo); a.g.click('text="Que suene"'); time.sleep(.3); r = a.g.evaluate(solo); print('   guide:', round(q, 3), 'and, when asked for,', round(r, 3)); assert q < .001 and r > .03; a.g.evaluate('__stand.pause()'); time.sleep(.5)
+    a.g.click('[aria-label="Escucharme al tocar"]'); a.g.click('dialog >> text=Que suene también'); a.g.keyboard.press('Escape'); time.sleep(.4); a.g.evaluate("document.querySelector('[aria-label=\"Ir al principio\"]').click()")
     play(); time.sleep(13); a.g.evaluate('__stand.pause()'); a.wait('__stand.report()', 15); time.sleep(.7); a.shot('ear2'); v = verdicts(); print('   paused:', len(v), 'notes,', [(i, *x[:2]) for i, x in enumerate(v) if x[0] != 'ok']); assert len(v) > 6 and v[3][0] == 'wrong' and sum(x[0] == 'ok' for x in v) >= len(v) - 4 and a.g.locator('.pen path').count() >= 1
     a.g.evaluate('__stand.e.where()'); a.g.evaluate("document.querySelector('[aria-label=\"Ir al principio\"]').click()"); play(); a.wait('document.querySelector(".res .pc")', 70); time.sleep(.6); a.shot('ear3'); v = verdicts(); r = a.g.evaluate('__stand.report()'); midi = a.g.evaluate('__stand.info().solo.map(n => n[2])')
     print('   whole:', {k: (round(x, 3) if isinstance(x, float) else x) for k, x in r.items() if k != 'notes'}); assert r['leak'] and abs(r['delay'] - .15) < .08
@@ -138,11 +141,27 @@ def touch(a):
     a.wait('__stand.s.phase=="playing"'); time.sleep(2.5); q = a.st()['q']; b = g.evaluate('i => { const b = __stand.parsed().bars[i]; return [b.q, b.end] }', n); assert b[0] - 3.1 <= q <= b[1] + 6, (n, b, q); a.shot('touch6')
     fingers('touchStart', (200, 500)); fingers('touchEnd'); time.sleep(.5); assert a.st()['phase'] == 'ready', 'a tap must pause'; print('   smaller than 40 px:', tiny or 'nothing')
 
+def looks(a):
+    "papers, colours of the notes, the cursor, and notes that go some bars after they sound"
+    g = a.g; a.enter(); KV = "x => new Promise(ok => { const r = indexedDB.open('backingtrainer'); r.onsuccess = () => { const t = r.result.transaction('kv', 'readwrite').objectStore('kv'); const q = x ? t.put(x, 'settings') : t.get('settings'); q.onsuccess = () => { r.result.close(); ok(q.result) } } })"
+    g.evaluate(KV, {'cursor': 'trail', 'paper': 'night', 'volBand': .5}); g.reload(); g.wait_for_selector('.hero'); a.open('Greensleeves'); assert g.locator('.curs.block').count() == 1 and g.locator('.stand.night').count() == 1, 'settings of an older version'
+    g.click('[aria-label="Partitura y efectos"]'); seen = set()
+    for n in ('Crema', 'Blanco', 'Pergamino', 'Reciclado', 'Acuarela', 'Noche', 'Pizarra', 'Nogal', 'Negro'):
+        g.click(f'dialog .pp >> text="{n}"'); time.sleep(.15); seen.add(g.evaluate("(() => { const s = getComputedStyle(document.querySelector('.stand')), r = getComputedStyle(document.querySelector('.roll')); const L = c => { const [r, g, b] = c.match(/[\\d.]+/g).map(x => (x /= 255) <= .04045 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4); return .2126 * r + .7152 * g + .0722 * b }, d = document.createElement('i'); d.style.color = s.getPropertyValue('--edge'); document.body.append(d); const p = L(getComputedStyle(d).color), worst = Math.min(...[...'0123456'].map(i => { d.style.color = s.getPropertyValue('--c' + i); const c = L(getComputedStyle(d).color); return (Math.max(c, p) + .05) / (Math.min(c, p) + .05) })); d.remove(); window.__worst = Math.min(window.__worst ?? 99, worst); return s.color + r.backgroundImage })()"))
+    assert len(seen) == 9, seen; w = g.evaluate('__worst'); print('   weakest colour against its paper:', round(w, 1), 'to 1'); assert w >= 3
+    g.click('dialog .pp >> text="Crema"'); g.click('dialog >> text="Por nombre"'); time.sleep(.2); c = g.evaluate("(() => { const m = {}; for (const [id, n] of Object.entries(__stand.parsed().names)) { const e = document.getElementById(id)?.querySelector('.notehead'); if (e) (m[n] ??= new Set()).add(getComputedStyle(e).color) } return Object.fromEntries(Object.entries(m).map(([k, v]) => [k, [...v]])) })()"); assert len(c) >= 6 and all(len(v) == 1 for v in c.values()) and len({v[0] for v in c.values()}) == len(c), c
+    g.click('dialog >> text="Un compás después"'); time.sleep(.5); g.keyboard.press('Escape'); time.sleep(.4); k = g.evaluate(KV); assert k['paper'] == 'paper' and k['hue'] == 'names' and k['late'] == 1 and k['volBand'] == .5, k
+    gone = "(() => { const s = __stand.s, ids = __stand.parsed().events.filter(e => !e.rest).map(e => ({ q: e.q, off: document.getElementById(e.ids[0]).classList.contains('ash') })); return { q: s.q, off: Math.max(...ids.filter(i => i.off).map(i => i.q), -1), next: Math.min(...ids.filter(i => !i.off && i.q >= 12).map(i => i.q)), n: ids.filter(i => i.off).length } })()"
+    g.evaluate('__stand.play(12)'); a.wait('__stand.s.where&&__stand.s.q>18.5&&__stand.s.where.state=="play"', 30); r = g.evaluate(gone); a.shot('looks'); print('   one bar later:', r); assert r['n'] and r['off'] <= r['q'] - 3 + .1 and r['next'] >= r['q'] - 3 - .25, r
+    g.evaluate('__stand.pause()'); time.sleep(.4); assert g.evaluate(gone)['n'] == 0; g.evaluate('__stand.setLoop([5,5])'); g.evaluate('__stand.play()'); most = 0; t = time.time()
+    while time.time() - t < 9: most = max(most, g.evaluate(gone)['n']); time.sleep(.1)
+    assert most >= 2, 'in a passage of one bar the notes must go too'; g.evaluate('__stand.pause()')
+
 def private(a):
     "without a database it still plays, and says that nothing will be remembered"
     a.c.add_init_script("for (const k of ['indexedDB', 'caches', 'localStorage']) Object.defineProperty(window, k, { get() { throw new DOMException('no', 'SecurityError') } }); navigator.serviceWorker.register = async () => { throw new DOMException('no', 'SecurityError') }"); a.enter(); a.open('Nana'); a.g.click('.go'); time.sleep(2); assert a.st()['phase'] == 'playing'; a.g.evaluate('__stand.pause()'); a.errors.clear()
 
-ALL = [private, finish, loops, everything, bring, offline, turn, kids, ear, touch, smooth]
+ALL = [private, finish, loops, everything, bring, offline, turn, kids, ear, touch, looks, smooth]
 if __name__ == '__main__':
     names = [x for x in sys.argv[1:] if '/' not in x]; bad = 0
     with sync_playwright() as p:

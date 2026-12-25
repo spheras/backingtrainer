@@ -11,13 +11,13 @@ La versión nueva vive en `app/` (la app) y `tools/` (la fábrica de piezas). `s
 
 ## Añadir una pieza
 1. En `tools/bt/pieces.py`, un `add(...)` con melodía, acordes, secciones y estilo (campos en `Piece`, `music.py`; estilos en `arrange.py`).
-2. En `tools/`: `.venv/Scripts/python -m bt.build <id>` (con `PYTHONIOENCODING=utf-8`). Genera `app/public/content/<id>/` y `index.json`. Falla si lo que suena no coincide con la partitura.
+2. En `tools/`: `.venv/Scripts/python -m bt.build <id>` (con `PYTHONIOENCODING=utf-8`). Genera `app/public/content/<id>/` y `index.json`. Falla si lo que suena no coincide con la partitura o si una nota mantenida no se oye.
 3. En `app/`: `npm run build`.
 - `bt/legacy.py` convierte piezas del catálogo antiguo. El usuario también puede añadir MusicXML + mp3 desde la propia app.
 - `tools/samples/` (sonidos y sfizz) y `app/public/content/` no están en git.
 
 ## Añadir un efecto
-Un archivo en `app/src/fx/` que cumpla `Effect` (`types.ts`) y una línea en `index.ts`. `Director` pone el lienzo, reparte la calidad y lo quita si falla o va lento. El atril solo cuenta lo que pasa.
+Un archivo en `app/src/fx/` que cumpla `Effect` (`types.ts`) y una línea en `index.ts`. `Director` pone el lienzo, reparte la calidad y lo quita si falla o va lento. El atril solo cuenta lo que pasa. Papeles, colores de las notas y cursores: `fx/looks.ts` (los papeles se dibujan en `tools/bt/paper.py`; la prueba `looks` exige que los colores se lean en todos).
 
 ## Publicar
 `npm run build` y `python tools/publish.py [carpeta]`: deja la app en la rama local `gh-pages`, en su carpeta, sin tocar el resto ni subir nada. Las seis piezas de «Repertorio» se quedan fuera hasta saber quién las transcribió.
@@ -26,8 +26,9 @@ Un archivo en `app/src/fx/` que cumpla `Effect` (`types.ts`) y una línea en `in
 - Se maneja con el dedo: todo control mide al menos 40 px y los gestos del atril (pellizcar, dos toques, mantener y arrastrar) están en `core/touch.ts`. Escenario `touch`.
 - Un único reloj: el del audio. Cursor, metrónomo, bucles y efectos salen de `TimeMap` (`core/time.ts`). Nada lleva su propio temporizador.
 - `signalsmith-stretch`: necesita `numberOfInputs: 1` (con 0 no suena nada) y solo admite una orden futura pendiente. Por eso `audio/engine.ts` tiene su cola de órdenes.
+- En MIDI, soltar una nota apaga todas las de su altura, también la que acaba de empezar: `restrike` (`render.py`) suelta cada una antes de que se repita. Y sfizz se salta notas sin avisar si el disco va tarde: `play` repite la toma hasta que dos salgan idénticas.
 - La partitura se dibuja en un worker, un SVG por sistema, cada uno en su capa. Juntarlos vuelve a dar tirones.
-- El papel (`src/assets/paper.webp`, lo genera `python -m bt.paper`) se desplaza con las notas; el lienzo de los efectos queda fijo entre ambos (`.glass`).
+- El papel se desplaza con las notas; el lienzo de los efectos queda fijo entre ambos (`.glass`).
 - Nada de `mask` en el cursor: la primera vez que se mueve para la pantalla un cuarto de segundo.
 - El micrófono y lo que suena se graban con las mismas muestras (`tap.worklet.js`): así el retardo se mide solo y vale a cualquier velocidad. Se juzga al parar, en un worker (`audio/judge.ts`), y ante la duda no se marca nada.
 - Todo debe seguir funcionando sin base de datos, sin caché y sin service worker (escenario `private`).
