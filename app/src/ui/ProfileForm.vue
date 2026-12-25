@@ -26,7 +26,7 @@ async function save() {
   </form>
 </template>
 <style scoped>
-.l{display:block;font-weight:600}.l input{margin-top:6px;font-size:19px;font-weight:400}.cs{display:flex;gap:12px;margin:16px 0}.cs button{width:44px;height:44px;border-radius:50%;transition:transform .2s var(--ease)}.cs [aria-pressed=true]{box-shadow:0 0 0 3px var(--bg2),0 0 0 6px var(--ink)}
+.l{display:block;font-weight:600}.l input{margin-top:6px;font-size:19px;font-weight:400}.cs{display:flex;flex-wrap:wrap;gap:12px;margin:16px 0}.cs button{width:44px;height:44px;border-radius:50%;transition:transform .2s var(--ease)}.cs [aria-pressed=true]{box-shadow:0 0 0 3px var(--bg2),0 0 0 6px var(--ink)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.opt{text-align:left;padding:16px;border-radius:20px;background:var(--card);border:3px solid #0000;transition:border-color .2s}.opt b{display:block;font:700 20px var(--display)}.opt span{color:var(--dim);font-size:15px;line-height:1.3;display:block;margin-top:4px}.opt[aria-pressed=true]{border-color:var(--amber)}
 h3{font-size:18px;margin:20px 0 8px}.ch{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}.go{width:100%;margin-top:22px}
 </style>

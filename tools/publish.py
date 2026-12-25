@@ -4,10 +4,10 @@ Everything else in the branch stays as it is. Then:  git push origin gh-pages"""
 import json, shutil, subprocess, sys, tempfile
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent; DIST = ROOT / 'app/dist'; WHERE = sys.argv[1] if len(sys.argv) > 1 else 'v2'
-HOLD = {'mozart-andante', 'lago-cisnes', 'massenet-meditation', 'faure-sicilienne', 'pequenos-cisnes', 'chopin-nocturno'}      # from the 2017 catalogue: who transcribed them is still to be confirmed
+HOLD = {f.parent.name for f in (DIST / 'content').glob('*/piece.json') if json.loads(f.read_text(encoding='utf8')).get('private')}      # still under copyright: only for the copy at home
 git = lambda *a, cwd=ROOT: subprocess.run(['git', *a], cwd=cwd, check=True, capture_output=True, text=True, encoding='utf8').stdout.strip()
 
-assert (DIST / 'index.html').exists(), 'falta compilar: npm run build'
+assert (DIST / 'index.html').exists(), 'falta compilar: npm run build'; assert HOLD, 'no se sabe qué piezas son privadas: python -m bt.legacy'
 assert WHERE.strip('/. ') == WHERE and WHERE, 'hace falta una carpeta'
 if subprocess.run(['git', 'rev-parse', '-q', '--verify', 'refs/heads/gh-pages'], cwd=ROOT, capture_output=True).returncode: git('branch', 'gh-pages', 'origin/gh-pages')
 tmp = Path(tempfile.mkdtemp(prefix='bt-pages-')) / 'site'; git('worktree', 'add', str(tmp), 'gh-pages')

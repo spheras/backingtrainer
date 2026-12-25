@@ -6,21 +6,21 @@ La versión nueva vive en `app/` (la app) y `tools/` (la fábrica de piezas). `s
 ## Abrir y probar
 - `abrir-app.cmd`: compila y sirve por https en el ordenador y en la wifi. El cambio de velocidad y el micrófono solo funcionan con https o localhost.
 - Node portátil: `export PATH=/e/BackingTrainer/.tools/node:$PATH`. En `app/`: `npm run dev | build | check | test`.
-- Pruebas de extremo a extremo (Python con playwright y Chrome instalado; sirven `dist/` en el puerto 4173): `python tests/app_e2e.py [escenario]` y `python tests/sync_e2e.py`. `smooth` mide fotogramas: solo vale con el ordenador desocupado.
+- Pruebas de extremo a extremo (Python con playwright y Chrome instalado; sirven `dist/` en el puerto 4173): `python tests/app_e2e.py [escenario]` (`PART=1/3` reparte `everything`) y `python tests/sync_e2e.py`. `smooth` mide fotogramas: solo vale con el ordenador desocupado.
 - El oído se mide con grabaciones simuladas: en `tools/`, `python -m bt.earcases DIR [pieza ...]`; en `app/`, `node tests/ear_bench.mjs DIR`. Lo que no puede empeorar es «right marked as mistake».
 
 ## Añadir una pieza
 1. En `tools/bt/pieces.py`, un `add(...)` con melodía, acordes, secciones y estilo (campos en `Piece`, `music.py`; estilos en `arrange.py`).
 2. En `tools/`: `.venv/Scripts/python -m bt.build <id>` (con `PYTHONIOENCODING=utf-8`). Genera `app/public/content/<id>/` y `index.json`. Falla si lo que suena no coincide con la partitura o si una nota mantenida no se oye.
 3. En `app/`: `npm run build`.
-- `bt/legacy.py` convierte piezas del catálogo antiguo. El usuario también puede añadir MusicXML + mp3 desde la propia app.
+- `bt/legacy.py` trae el catálogo de 2017 (rama `origin/compositions`): `python -m bt.legacy <carpeta> [id ...]`. Despliega las repeticiones en el orden en que suena el MIDI, corta por movimientos y acepta acompañamiento en mp3. `bt/hugo.py` es el acompañamiento escrito para «Flauta para Hugo». El usuario también puede añadir MusicXML + mp3 desde la propia app.
 - `tools/samples/` (sonidos y sfizz) y `app/public/content/` no están en git.
 
 ## Añadir un efecto
 Un archivo en `app/src/fx/` que cumpla `Effect` (`types.ts`) y una línea en `index.ts`. `Director` pone el lienzo, reparte la calidad y lo quita si falla o va lento. El atril solo cuenta lo que pasa. Papeles, colores de las notas y cursores: `fx/looks.ts` (los papeles se dibujan en `tools/bt/paper.py`; la prueba `looks` exige que los colores se lean en todos).
 
 ## Publicar
-`npm run build` y `python tools/publish.py [carpeta]`: deja la app en la rama local `gh-pages`, en su carpeta, sin tocar el resto ni subir nada. Las seis piezas de «Repertorio» se quedan fuera hasta saber quién las transcribió.
+`npm run build` y `python tools/publish.py [carpeta]`: deja la app en la rama local `gh-pages`, en su carpeta, sin tocar el resto ni subir nada. Las piezas con `private` (derechos de autor vigentes: Rosalina, Married Life, Água de beber, Misty) se quedan fuera; en casa sí están.
 
 ## Lo que no se ve en el código
 - Se maneja con el dedo: todo control mide al menos 40 px y los gestos del atril (pellizcar, dos toques, mantener y arrastrar) están en `core/touch.ts`. Escenario `touch`.
