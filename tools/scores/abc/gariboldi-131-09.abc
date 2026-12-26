@@ -1,0 +1,17 @@
+X:9
+T:Andantino mosso
+C:Giuseppe Gariboldi
+M:2/4
+L:1/8
+K:Bb
+V:1
+"^Andantino mosso"!p!B2 !<(!(3(cd!<)!e) | !>(!(d2!>)!B)z | !>(!(c2!>)!f)z | Lf2-fz | g2 !<(!(3(ba!<)!g) | !>(!(f2!>)!d)z | e2 !<(!(3(gf!<)!e) |
+!>(!d2-!>)!dz | (d'3/2a/) !dim!(c'3/2b/) | (a3/2g/) (3(fec) | (3(BAB) (d3/2c/) | B2-Bz | !mf!(3(ABc) (3(cdc) | (a3/2f/ c'3/2)c'/ |
+(d'3/2c'/) (3(c'ba) | g2-gz | (3(GAB) (3(BcB) | (=e3/2c/) (g3/2e/) | b3/2-b/ (3(bag) | f2z2 | (3(ABc) (3(cdc) |
+(a3/2f/ c'3/2)c'/ | (d'3/2c'/) (3(c'ba) | d'2-d'z | (3(=e'd').c' (3(ba).g | (3(d'c').b (3(ag).f | (3(=ed).c (3(BA).G | (3!<(!.F!,!(=E!<)!F) (3!>(!(^FG)!>)!.A |
+!p!B2 !<(!(3(cd!<)!e) | !>(!(d2!>)!B)z | !>(!(c2!>)!f)z | !>(!f2-!>)!fz | g2 !<(!(3(ba!<)!g) | (f2d)z | (3!<(!(ede (3gf!<)!e) | !>(!d2-!>)!dz |
+(d'3/2a/) (c'3/2b/) | (3(ag).f (3(ed).c | (3(BAB) (d3/2c/) || "^Più mosso"!p!B!,!f .f.f | .g.f .g.f | .g.f .d'.c' | .b.a .g.f |
+!>(!{(fg}(f!>)!e/)z/ .e.e | .f.e .f.e | .f.e .c'.b | .a.g .f.e | !>(!{(ef}(e!>)!d/)z/ !<(!.d.d | .e.d .g!<)!.^f | !>(!{(ab}(a!>)!g/)z/ !<(!.d.d |
+.e.d .g!<)!.^f | !>(!{(ab}(a!>)!g/)z/ .a.b | .c'.b.a.g | .f.d'.c'.b | .a.f.g.a | !p!.b!,!(f/g/ f).d' | .b(f/g/ f).d' |
+.c'(f/g/ f).=e | .f.^f.g.a | .b!,!(f/g/ f).d' | .b(f/g/ f).d' | .c'(f/g/ f).=e | !<(!.f.^f.g.a | .b!,!.c'.d'!<)!.e' |
+.f'!cresc!.f.g.a | .b!,!.c.d.e | .f.F.G.A | .Bz (3(BF).B | (3(dB).d (3(fd).f | .bzHz |]

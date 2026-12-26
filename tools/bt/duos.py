@@ -451,7 +451,7 @@ def performed(bars, sec, beat, sh, above=False):
                 g = (
                     force
                     * (1.07 if x < 0.01 else 1.02 if x % beat < 0.01 else 0.97)
-                    * (1.22 if "accent" in n.marks else 1)
+                    * (1.22 if {"accent", "marcato"} & set(n.marks) else 1)
                     * (1 + 0.004 * (n.midi - 76))
                     * (1 + 0.03 * rnd.standard_normal())
                     * (1 if n.d > 0.3 else 0.94)

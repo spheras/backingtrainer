@@ -1,6 +1,6 @@
 """Scores copied by hand from old editions, in ABC notation (a file each in scores/abc), turned into MusicXML and into notes.
-What is understood, which is what these editions use: X T C Q M L K V lines, notes with ^ = _ and octaves, lengths, rests z and Z, ties -, slurs ( ), triplets (3 (or (3:2:n for n unequal notes), grace {..} (crushed before the beat, and with a length, {f2}, leaning on it; at the end of a bar, they finish its last note; {>ef} finishes the note before it anywhere, under a slur),
-.staccato, and before a note: L accent, T trill, H fermata, M tenuto, !p! !f! !cresc! !<(! !<)! !>(! !>)! !prall! !mordent!, "^words", and after a note !,! to breathe, bars | || |] |: :| [1 [2, and [K:..] [M:..] [L:..] in between; & where a slur ends and the next begins under the same beam.
+What is understood, which is what these editions use: X T C Q M L K V lines, notes with ^ = _ and octaves, lengths, rests z and Z, ties -, slurs ( ), triplets (3 (or (3:2:n for n unequal notes), grace {..} (crushed before the beat, and with a length, {f2}, leaning on it; {(fg} with a slur of their own to it, where another slur begins; at the end of a bar, they finish its last note; {>ef} finishes the note before it anywhere, under a slur),
+.staccato, and before a note: L accent, T trill, H fermata, M tenuto, !p! !f! !cresc! !<(! !<)! !>(! !>)! !prall! !mordent! !marcato!, "^words", and after a note !,! to breathe, bars | || |] |: :| [1 [2, and [K:..] [M:..] [L:..] in between; & where a slur ends and the next begins under the same beam.
   python -m bt.copied FILE [OMR.mxl ...]      checks the bars and, against what a machine read in the same page, the notes"""
 
 import re
@@ -48,6 +48,7 @@ class Note:
     words: list = field(default_factory=list)
     grace: list = field(default_factory=list)
     lean: F = F(0)  # the written length of small notes that lean on the beat; 0 if they are crushed before it
+    joined: bool = False  # the small notes have a slur of their own, besides the one that begins on their note
     after: list = field(
         default_factory=list
     )  # the small notes that finish a trill, written before the bar line
@@ -86,7 +87,7 @@ def sharps(k):
 
 
 def voice(text, meter, unit, key):
-    lean = F(0)
+    lean, joined = F(0), False
     bars, cur, at, alters, begins, marks, words, grace, triple, start, ending = (
         [],
         [],
@@ -164,6 +165,7 @@ def voice(text, meter, unit, key):
             ]
         elif v("grace"):
             long = re.search(r"\d", v("grace"))
+            joined = v("grace")[1] == "("
             lean = length(re.search(r"[\d/]+", v("grace"))[0]) * unit if long else F(0)
             grace = [
                 pitch(a, n, o)
@@ -197,6 +199,7 @@ def voice(text, meter, unit, key):
                 words=words,
                 grace=grace,
                 lean=lean,
+                joined=joined,
             )
             if v("name"):
                 n.name, n.alter, n.octave = pitch(v("acc"), v("name"), v("oct"))
@@ -205,7 +208,7 @@ def voice(text, meter, unit, key):
             gap = False
             q += d
             triple = max(0, triple - 1)
-            begins, marks, words, grace, lean = 0, [], [], [], F(0)
+            begins, marks, words, grace, lean, joined = 0, [], [], [], F(0), False
         elif v("bar"):
             b = v("bar")
             if cur and grace:
@@ -445,11 +448,12 @@ def musicxml(head, bars, path, name="Flute", times=None):
                     if over[id(x)][1] is not None:
                         z.accidental = pitch.Accidental(over[id(x)][1])
                     y.expressions.append(z)
-                elif w in ("staccato", "accent", "tenuto", "breath"):
+                elif w in ("staccato", "accent", "marcato", "tenuto", "breath"):
                     y.articulations.append(
                         {
                             "staccato": A.Staccato,
                             "accent": A.Accent,
+                            "marcato": A.StrongAccent,
                             "tenuto": A.Tenuto,
                             "breath": A.BreathMark,
                         }[w]()
@@ -473,7 +477,7 @@ def musicxml(head, bars, path, name="Flute", times=None):
                     old = max(0, old - 1)
                 if x.bound and not slur:
                     part.insert(0, spanner.Slur([y, *last]))
-                if tiny and not slur:
+                if tiny and (x.joined or not slur):
                     z = spanner.Slur(tiny + [y])
                     part.insert(0, z)
                 if hair is not None:
