@@ -1147,10 +1147,11 @@ def work(a):
     g = a.g
     a.enter()
     g.fill("input[type=search]", "spirituoso")
-    a.wait('document.querySelectorAll(".it b").length==2')
+    a.wait('document.querySelectorAll(".it b").length==3')
     assert sorted(g.locator(".it b").all_text_contents()) == [
         "Fantasía n.º 6",
         "Fantasía n.º 8",
+        "Sonata canónica n.º 3",
     ]
     g.fill("input[type=search]", "")
     a.open("Fantasía n.º 6", False)

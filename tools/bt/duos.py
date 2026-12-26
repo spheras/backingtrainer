@@ -8,7 +8,7 @@ from pathlib import Path
 
 import numpy as np
 
-from . import build, continuo, copied, level, render, score, voice
+from . import build, check, continuo, copied, duets, level, render, score, voice
 from .recipe import fingerprint
 
 HERE = Path(__file__).resolve().parent.parent / "scores/abc"
@@ -309,6 +309,7 @@ LIST += [
         about="By Frederick the Great’s flute teacher. Scales and arpeggios in D major, the most comfortable key on the instrument: a luxury warm-up.",
     )
 ]
+LIST += duets.LIST
 FORCE = {
     "pp": 0.3,
     "p": 0.42,
@@ -370,6 +371,9 @@ def performed(bars, sec, beat):
     """-> the notes of the score [q, d, midi, strength], ties joined, and the same as they are played, with their ornaments, staccatos and breaths"""
     N = [n for b in bars for n in b.notes]
     start = {id(n): float(b.q) for b in bars for n in b.notes}
+    keys = {
+        id(b.notes[0]): b.key for b in bars if b.key is not None
+    }  # a trill goes to the next note of the key of its bar
     out, sung = [], []
     force, hair, slurs, tied = FORCE["mf"], None, 0, False
     ends = {}
@@ -382,6 +386,8 @@ def performed(bars, sec, beat):
     rnd = np.random.default_rng(5)
     for i, n in enumerate(N):
         q, d = float(n.q), float(n.d)
+        if id(n) in keys:
+            tune(keys[id(n)])
         for w in n.words:
             if w in FORCE:
                 base = force = FORCE[w]
@@ -436,6 +442,13 @@ def performed(bars, sec, beat):
                     sung.append([q + (c - 1) * w, d - (c - 1) * w, n.midi, g])
                 else:
                     sung.append([q, long, n.midi, g])
+                if n.after:
+                    w = 0.085 / (sec(q + d) - sec(q + d - 0.25)) * 0.25
+                    a = q + d - w * len(n.after)
+                    while len(sung) > 1 and sung[-1][0] >= a:
+                        sung.pop()
+                    sung[-1][1] = min(sung[-1][1], a - sung[-1][0])
+                    sung += [[a + w * j, w, PCS(y), g * 0.85] for j, y in enumerate(n.after)]
             tied = n.tie
         else:
             tied = False
@@ -454,6 +467,11 @@ def PCS(y):
 SCALE = set()
 
 
+def tune(sh):
+    SCALE.clear()
+    SCALE.update((7 * sh + x) % 12 for x in (0, 2, 4, 5, 7, 9, 11))
+
+
 def one(o):
     head, voices = copied.read(HERE / f"{o['abc']}.abc")
     bad = copied.faults(voices)
@@ -466,16 +484,15 @@ def one(o):
     end = float(max(b.q + sum(n.d for n in b.notes) for b in voices[0]))
     sec = Clock(o, voices, end)
     key = o.get("key") or key_of(voices, sh)
-    SCALE.clear()
-    SCALE.update((7 * f + x) % 12 for f in [sh] for x in (0, 2, 4, 5, 7, 9, 11))
     beat = o.get("beat", 1)
     parts = []
     for k, bars in enumerate(voices):
         f = d / ("score2.musicxml" if k else "score.musicxml")
         copied.musicxml(head, bars, f, "Flute" + (f" {k + 1}" if len(voices) > 1 else ""))
+        tune(sh)
         solo, sung = performed(bars, sec, beat)
         seen, last, drawn = score.verify(f)
-        same(o["id"], seen, solo, sum(len(n.grace) for b in bars for n in b.notes))
+        same(o["id"], seen, solo, sum(len(n.grace + n.after) for b in bars for n in b.notes))
         assert abs(last - end) < 1e-3 and len(drawn) == len(bars), (
             f"{o['id']}: drawn {last} quarters in {len(drawn)} bars, written {end} in {len(bars)}"
         )
@@ -535,6 +552,7 @@ def one(o):
 def same(id, seen, mine, tiny):
     """What Verovio draws is what was copied: every note at its moment, and beyond them only the second halves of the ties and the ornaments"""
     want = {(round(q, 2), m) for q, _, m, _ in mine}
+    seen = check.on_time(seen, mine)
     got = {(round(q, 2), m) for q, _, m in seen}
     more = [
         x
@@ -552,7 +570,11 @@ def key_of(voices, sh):
     low = [n for b in voices[-1] for n in b.notes if n.name][-1]
     major = "Gb Db Ab Eb Bb F C G D A E B F#".split()[sh + 6]
     minor = "eb bb f c g d a e b f# c# g# d#".split()[sh + 6]
-    return minor.replace("b", "-") if low.midi % 12 == (sh * 7 + 9) % 12 else major.replace("b", "-")
+    return (
+        minor[0] + minor[1:].replace("b", "-")
+        if low.midi % 12 == (sh * 7 + 9) % 12
+        else major.replace("b", "-")
+    )
 
 
 def recipe(o):
@@ -565,6 +587,4 @@ if __name__ == "__main__":
         if len(sys.argv) < 2 or o["id"] in sys.argv[1:]:
             print(one(o), flush=True)
     build.index()
-    from . import check
-
     sys.exit(check.main(sys.argv[1:] or [o["id"] for o in LIST]))

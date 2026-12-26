@@ -1,0 +1,30 @@
+X:1
+T:Canonic Sonata No. 6, 3
+C:Georg Philipp Telemann
+%From "XIIX Canons melodieux", Paris 1738, where only one part is printed: the second flute reads the same line 2 bars later,
+%and stops at the sign near the end, on a note that is held here until both finish. Its wedges are written as dots.
+M:3/8
+L:1/16
+K:Am
+V:1
+(f2e2).d2 | c2(Bc)A2 | B2T^G4 | A4z2 | d2TB4 | c2cdec | f2e2d2 | e2efge | a2(a^g)&(ab) | e4z2 | (f2e2)d2 | c2(Bc)A2 | B2T^G4 | A2(d2c2) | (f2e2)d2 |
+c2(Bc)A2 | B2E2^G2 | A4z2 | E2TB4 | c2A2a2 | g2(fe)&(fg) | Te4f2 | e2(dc)&(de) | c2G2B2 | c2f4 | Te4d2 | (ef/g/) A2TB2 | c2g2G2 | c2f4 | Te4d2 |
+(ef/g/) A2TB2 | c2g2G2 | g2(fe)&(de) | c4z2 | (Bdc2).B2 | (ced2).c2 | (f2e2)d2 | c2(Bc)A2 | B2E2^G2 | A4z2 | d2TB4 | c2cdec | f2e2d2 | e2efge |
+a2(a^g)&(ab) | e4z2 | (f2e2)d2 | c2(Bc)A2 | B2T^G4 | A2(d2c2) | (f2e2)d2 | c2(Bc)A2 | B2E2^G2 | A4z2 | Z | [K:A] c4f2 | e4a2 | e4d2 | (c2B2A2) |
+(G2F2E2) | A4c2 | B4d2 | (cAe2)z2 | (dBE2)z2 | A2(AG)&(AF) | G2(dB)&(AB) | c4f2 | e4a2 | e4d2 | (c2B2A2) | (G2F2E2) | A4c2 | B4d2 | (cAe2)z2 |
+(dBE2)z2 | A2(cB)&(cA) | (Bf)&(ed)&(cB) | A4z2 | Z | c'4e2 | b4e2 | a2(ga)&(ba) | g2(fg)&(ag) | f4B2 | e4E2 | B4a2 | (g2f2e2) | (^d2c2B2) | b6 | a6 |
+(gfg2).e2 | (fef2).^d2 | e4c2 | B4A2 | (GFE2)A2 | G4c2 | B4f2 | (e2^d2e2) | a6 | Tg6 | c'4e2 | b4e2 | a2(ga)&(ba) | g2(fg)&(ag) | f4B2 | e4E2 |
+B4a2 | (g2f2e2) | (^d2c2B2) | b6 | a6 | (gfg2).e2 | (fef2).^d2 | e4z2 | (a6 | g4)(=g2 | f4)(=f2 | e2)d2c2 | d4G2 | A4z2 | [K:C] (f2e2)d2 | c2(Bc)A2 |
+B2T^G4 | A4z2 | d2TB4 | c2cdec | f2e2d2 | e2efge | a2(a^g)&(ab) | e4z2 | (f2e2)d2 | c2(Bc)A2 | B2T^G4 | A2(d2c2) | (f2e2)d2 | c2(Bc)A2 | B2E2^G2 |
+A4z2 | E2(ed)&(cB) | A6 |]
+V:2
+Z | Z | (f2e2).d2 | c2(Bc)A2 | B2T^G4 | A4z2 | d2TB4 | c2cdec | f2e2d2 | e2efge | a2(a^g)&(ab) | e4z2 | (f2e2)d2 | c2(Bc)A2 | B2T^G4 | A2(d2c2) |
+(f2e2)d2 | c2(Bc)A2 | B2E2^G2 | A4z2 | E2TB4 | c2A2a2 | g2(fe)&(fg) | Te4f2 | e2(dc)&(de) | c2G2B2 | c2f4 | Te4d2 | (ef/g/) A2TB2 | c2g2G2 | c2f4 |
+Te4d2 | (ef/g/) A2TB2 | c2g2G2 | g2(fe)&(de) | c4z2 | (Bdc2).B2 | (ced2).c2 | (f2e2)d2 | c2(Bc)A2 | B2E2^G2 | A4z2 | d2TB4 | c2cdec | f2e2d2 |
+e2efge | a2(a^g)&(ab) | e4z2 | (f2e2)d2 | c2(Bc)A2 | B2T^G4 | A2(d2c2) | (f2e2)d2 | c2(Bc)A2 | B2E2^G2 | A4z2 | Z | [K:A] c4f2 | e4a2 | e4d2 |
+(c2B2A2) | (G2F2E2) | A4c2 | B4d2 | (cAe2)z2 | (dBE2)z2 | A2(AG)&(AF) | G2(dB)&(AB) | c4f2 | e4a2 | e4d2 | (c2B2A2) | (G2F2E2) | A4c2 | B4d2 |
+(cAe2)z2 | (dBE2)z2 | A2(cB)&(cA) | (Bf)&(ed)&(cB) | A4z2 | Z | c'4e2 | b4e2 | a2(ga)&(ba) | g2(fg)&(ag) | f4B2 | e4E2 | B4a2 | (g2f2e2) |
+(^d2c2B2) | b6 | a6 | (gfg2).e2 | (fef2).^d2 | e4c2 | B4A2 | (GFE2)A2 | G4c2 | B4f2 | (e2^d2e2) | a6 | Tg6 | c'4e2 | b4e2 | a2(ga)&(ba) |
+g2(fg)&(ag) | f4B2 | e4E2 | B4a2 | (g2f2e2) | (^d2c2B2) | b6 | a6 | (gfg2).e2 | (fef2).^d2 | e4z2 | (a6 | g4)(=g2 | f4)(=f2 | e2)d2c2 | d4G2 | A4z2 |
+[K:C] (f2e2)d2 | c2(Bc)A2 | B2T^G4 | A4z2 | d2TB4 | c2cdec | f2e2d2 | e2efge | a2(a^g)&(ab) | e4z2 | (f2e2)d2 | c2(Bc)A2 | B2T^G4 | A2(d2c2) |
+(f2e2)d2 | c2(Bc)A2 | B2E2^G2 | A6 |]

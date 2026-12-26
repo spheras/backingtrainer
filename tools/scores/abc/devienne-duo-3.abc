@@ -1,0 +1,11 @@
+X:1
+T:Duet No. 3
+C:François Devienne
+%From his method for the flute, 1794. The wedges of the old edition are written as dots, its crosses as trills.
+M:6/8
+L:1/8
+K:C
+V:1
+|: g3 e3 | c3 (cd).e | f3 d3 | B3 (GA).B | c2c d2d | e2e f2f | (ef).g (gf).e | {e}d6 :|: (f2e) d2d | (ef).g (gf).e | f2e d2d | (ef).g g2z | a3 (c'b).a | g2g a2a | (gf).e (dc).B | {d}c6 :|
+V:2
+|: (EG).c (EG).c | (EG).c E2z | (GB).d (GB).d | (GB).d G2F | E2E B2B | c2c d2d | (cd).e (ed).c | {c}B6 :|: (d2c) B2B | (cd).e (ed).c | d2c B2B | (cd).e e2z | f3 (ag).f | e2e f2f | (ed).c G2G | {F}E6 :|

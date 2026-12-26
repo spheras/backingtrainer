@@ -1,5 +1,5 @@
 """Scores copied by hand from old editions, in ABC notation (a file each in scores/abc), turned into MusicXML and into notes.
-What is understood, which is what these editions use: X T C Q M L K V lines, notes with ^ = _ and octaves, lengths, rests z and Z, ties -, slurs ( ), triplets (3, grace {..},
+What is understood, which is what these editions use: X T C Q M L K V lines, notes with ^ = _ and octaves, lengths, rests z and Z, ties -, slurs ( ), triplets (3, grace {..} (at the end of a bar, they finish its last note),
 .staccato, and before a note: L accent, T trill, H fermata, M tenuto, !p! !f! !cresc! !<(! !<)! !>(! !>)!, "^words", bars | || |] |: :| [1 [2, and [K:..] [M:..] [L:..] in between; & where a slur ends and the next begins under the same beam.
   python -m bt.copied FILE [OMR.mxl ...]      checks the bars and, against what a machine read in the same page, the notes"""
 
@@ -46,6 +46,9 @@ class Note:
     marks: list = field(default_factory=list)
     words: list = field(default_factory=list)
     grace: list = field(default_factory=list)
+    after: list = field(
+        default_factory=list
+    )  # the small notes that finish a trill, written before the bar line
     apart: bool = True
 
     @property
@@ -174,6 +177,8 @@ def voice(text, meter, unit, key):
             begins, marks, words, grace = 0, [], [], []
         elif v("bar"):
             b = v("bar")
+            if cur and grace:
+                cur[-1].after, grace = grace, []
             if cur:
                 bars.append(
                     Bar(
@@ -286,6 +291,22 @@ def beams(row):
         y.beams = B
 
 
+def small(names):
+    """The small notes of an ornament"""
+    from music21 import note
+
+    out = [
+        note.Note(
+            f"{g[0]}{'#' * g[1] if g[1] > 0 else '-' * -g[1]}{g[2]}",
+            type="16th" if len(names) > 1 else "eighth",
+        ).getGrace()
+        for g in names
+    ]
+    if len(out) > 1:
+        beams([(z, 2, False) for z in out])  # slashed even so: the others Verovio puts on the beat
+    return out
+
+
 def musicxml(head, bars, path, name="Flute", times=None):
     from music21 import articulations as A
     from music21 import (
@@ -335,15 +356,7 @@ def musicxml(head, bars, path, name="Flute", times=None):
                 else note.Rest()
             )
             y.duration = duration.Duration(x.d)
-            tiny = [
-                note.Note(
-                    f"{g[0]}{'#' * g[1] if g[1] > 0 else '-' * -g[1]}{g[2]}",
-                    type="16th" if len(x.grace) > 1 else "eighth",
-                ).getGrace()
-                for g in x.grace
-            ]
-            if len(tiny) > 1:
-                beams([(z, 2, False) for z in tiny])  # slashed even so: the others Verovio puts on the beat
+            tiny, last = small(x.grace), small(x.after)
             for z in tiny:
                 m.insert(t, z)
             for w in x.words:
@@ -410,6 +423,8 @@ def musicxml(head, bars, path, name="Flute", times=None):
                 )
             )
             t += x.d
+            for z in last:
+                m.insert(t, z)
         beams(row)
         if t < b.size:
             m.paddingLeft = float(b.size - t) if n_ == 0 else 0

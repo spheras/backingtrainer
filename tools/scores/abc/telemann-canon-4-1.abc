@@ -1,0 +1,24 @@
+X:1
+T:Canonic Sonata No. 4, 1
+C:Georg Philipp Telemann
+%From "XIIX Canons melodieux", Paris 1738, where only one part is printed: the second flute reads the same line 3 bars later,
+%and stops at the sign near the end, on a note that is held here until both finish. Its wedges are written as dots.
+M:3/4
+L:1/16
+K:Dm
+V:1
+z2a2d2f2 {f}.e4 | A2d2^c2d2 {g}.f4 | e2(b2a2)&(f2g2)&(e2 | d4) F2D2G2E2 | F4 z4 T^G4 | A4 z4 T^c4 | d2A2 (AFEF)(BGFG) | A2d2 (d=BAB)(eBAB) |
+c2g2 (gede)(aede) | f4 z4 (gede) | f4 z4 (gdcd) | e4 z4 (fc_Bc) | (dBAB)(cAGA)(BGFG) | A2f2 fedc T=B4 | z2c2 c_BAG F4 | B4 F4 TE4 | F2c'2f2a2 {a}g4 |
+c2f2e2f2 {b}a4 | g2(d'2c'2)&(a2b2)&(g2 | f4) z2f2c2b2 | {b}a4 z2c2F2f2 | e2d2e2f2g2e2 | f2ed .c4 .c4 | c2de .f4 .f4 | G2A=B c4 z4 | =B2cd e2d2c2B2 |
+A2=Bc d2f2a2c2 | {c}T=B6 (A^G) A2(BA) | ^G4 E4 T^G4 | A4 z4 T^D4 | E2e2e2e2e2e2 | E2d2^G2A2=B2E2 | z2e2A2c2 {c}.=B4 | E2A2^G2A2 {d}.c4 |
+=B2(f2e2)&(c2d2)&(B2 | A4) z4 d4- | d2ec =B2cA a4- | a2a2 g2(fe) {g}f2(ed) | {f}e2(dc) {a}g2(fe) {g}f2(ed) | e2A2 z4 f2d2 | b6 (ag) {b}a2(gf) |
+{a}g2(fe) {d}^c4 d4 | A4 F2D2 A4 | G2F2E2B2A2B2 | G4 A4 z4 | z2a2d2f2 {f}.e4 | A2d2^c2d2 {g}.f4 | e2(b2a2)&(f2g2)&(e2 | d4) F2D2G2E2 | F4 z4 T^G4 |
+A4 z4 T^c4 | (d^cd).D (dcd).D (dcd).D | (d^cde)(dcde)(dcde) | (^c=BA2)(_bag2) Te4 | d4 D4 c4 | B4 A4 G4 | A4 G4 A4 | D8 z4 |]
+V:2
+Z | Z | Z | z2a2d2f2 {f}.e4 | A2d2^c2d2 {g}.f4 | e2(b2a2)&(f2g2)&(e2 | d4) F2D2G2E2 | F4 z4 T^G4 | A4 z4 T^c4 | d2A2 (AFEF)(BGFG) |
+A2d2 (d=BAB)(eBAB) | c2g2 (gede)(aede) | f4 z4 (gede) | f4 z4 (gdcd) | e4 z4 (fc_Bc) | (dBAB)(cAGA)(BGFG) | A2f2 fedc T=B4 | z2c2 c_BAG F4 |
+B4 F4 TE4 | F2c'2f2a2 {a}g4 | c2f2e2f2 {b}a4 | g2(d'2c'2)&(a2b2)&(g2 | f4) z2f2c2b2 | {b}a4 z2c2F2f2 | e2d2e2f2g2e2 | f2ed .c4 .c4 | c2de .f4 .f4 |
+G2A=B c4 z4 | =B2cd e2d2c2B2 | A2=Bc d2f2a2c2 | {c}T=B6 (A^G) A2(BA) | ^G4 E4 T^G4 | A4 z4 T^D4 | E2e2e2e2e2e2 | E2d2^G2A2=B2E2 | z2e2A2c2 {c}.=B4 |
+E2A2^G2A2 {d}.c4 | =B2(f2e2)&(c2d2)&(B2 | A4) z4 d4- | d2ec =B2cA a4- | a2a2 g2(fe) {g}f2(ed) | {f}e2(dc) {a}g2(fe) {g}f2(ed) | e2A2 z4 f2d2 |
+b6 (ag) {b}a2(gf) | {a}g2(fe) {d}^c4 d4 | A4 F2D2 A4 | G2F2E2B2A2B2 | G4 A4 z4 | z2a2d2f2 {f}.e4 | A2d2^c2d2 {g}.f4 | e2(b2a2)&(f2g2)&(e2 |
+d4) F2D2G2E2 | F4 z4 T^G4 | A4 z4 T^c4 | (d^cd).D (dcd).D (dcd).D | (d^cde)(dcde)(dcde) | (^c=BA2)(_bag2) Te4 | d8 z4 |]

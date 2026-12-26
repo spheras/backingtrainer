@@ -1,0 +1,26 @@
+X:1
+T:Canonic Sonata No. 3, 3
+C:Georg Philipp Telemann
+%From "XIIX Canons melodieux", Paris 1738, where only one part is printed: the second flute reads the same line 1 bar later,
+%and stops at the sign near the end, on a note that is held here until both finish. Its wedges are written as dots.
+M:12/8
+L:1/8
+K:D
+V:1
+dcd | e3 cBc d2D fef | g3 ede fdf aAa | aAa aAa a3 .F3 | .G3 .A3 DFA dcd | e3 cBc d2D fef | g3 ede fdf aga | bge c'bc' d'2d .f3 | .g3 Ta3 b3 dDd |
+dDd dDd dDd FAd | GBd Acd D3 z3 | (e3- e2f/g/) Tf2e d3- | d3 c6 TB2A | ^G3 T^A3 B2F d3- | d3 TcBc d2c TB2A | T^G3 A2E (.f.f.f) (.f.f.f) |
+Tf3 e6 T^d3 | eBB ^gBB fBB aBB | ^g2b e3 z z =d d3- | dcB cBA B3 T^GFG | A3 z3 d3 TBAB | cea cea fef dcd | ecA ecA d3 TB3 | A3 z3 z3 dcd |
+e3 cBc d2D fef | g3 ede fdf aAa | aAa aAa a3 .F3 | .G3 .A3 DFA dcd | e3 cBc d2D fef | g3 ede fdf aga | bge c'bc' d'2d .f3 | .g3 Ta3 b3 dDd |
+dDd dDd dDd FAd | GBd Acd D3 z3 | B3- BAG FDF AFA | dfe Tf2g a3 D3 | z3 d=cB cde dec | BAB G6 TF3 | G3 gfg ^cBc fef | B^AB e^de T^A3 =A3 |
+^G3 =G3 F2f c2^d | e2E B2c d2D a3- | a3 ^g6 fce | ^dfd eB=d cec A3- | A3 ^G6 FAc | Bcd cdB A^GA c3 | def efd c3 ae=g | fga gaf e2A Tc'3 |
+d'2d d'2d A3 gfe | .f(agfed) (cBA) .B3 | .A3 z3 z3 dcd | e3 cBc d2D fef | g3 ede fdf aAa | aAa aAa a3 .F3 | .G3 .A3 DFA dcd | e3 cBc d2D fef |
+g3 ede fdf aga | bge c'bc' d'2d .f3 | .g3 Ta3 b3 dDd | dDd dDd dDd FAd | GBd Acd D3 .F3 | .G3 .A3 D3 z3 |]
+V:2
+z3 | z6z3 dcd | e3 cBc d2D fef | g3 ede fdf aAa | aAa aAa a3 .F3 | .G3 .A3 DFA dcd | e3 cBc d2D fef | g3 ede fdf aga | bge c'bc' d'2d .f3 |
+.g3 Ta3 b3 dDd | dDd dDd dDd FAd | GBd Acd D3 z3 | (e3- e2f/g/) Tf2e d3- | d3 c6 TB2A | ^G3 T^A3 B2F d3- | d3 TcBc d2c TB2A |
+T^G3 A2E (.f.f.f) (.f.f.f) | Tf3 e6 T^d3 | eBB ^gBB fBB aBB | ^g2b e3 z z =d d3- | dcB cBA B3 T^GFG | A3 z3 d3 TBAB | cea cea fef dcd |
+ecA ecA d3 TB3 | A3 z3 z3 dcd | e3 cBc d2D fef | g3 ede fdf aAa | aAa aAa a3 .F3 | .G3 .A3 DFA dcd | e3 cBc d2D fef | g3 ede fdf aga |
+bge c'bc' d'2d .f3 | .g3 Ta3 b3 dDd | dDd dDd dDd FAd | GBd Acd D3 z3 | B3- BAG FDF AFA | dfe Tf2g a3 D3 | z3 d=cB cde dec | BAB G6 TF3 |
+G3 gfg ^cBc fef | B^AB e^de T^A3 =A3 | ^G3 =G3 F2f c2^d | e2E B2c d2D a3- | a3 ^g6 fce | ^dfd eB=d cec A3- | A3 ^G6 FAc | Bcd cdB A^GA c3 |
+def efd c3 ae=g | fga gaf e2A Tc'3 | d'2d d'2d A3 gfe | .f(agfed) (cBA) .B3 | .A3 z3 z3 dcd | e3 cBc d2D fef | g3 ede fdf aAa | aAa aAa a3 .F3 |
+.G3 .A3 DFA dcd | e3 cBc d2D fef | g3 ede fdf aga | bge c'bc' d'2d .f3 | .g3 Ta3 b3 dDd | dDd dDd dDd FAd | GBd Acd D3 z3 |]

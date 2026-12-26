@@ -1,0 +1,24 @@
+X:1
+T:Canonic Sonata No. 4, 3
+C:Georg Philipp Telemann
+%From "XIIX Canons melodieux", Paris 1738, where only one part is printed: the second flute reads the same line 2 bars later,
+%and stops at the sign near the end, on a note that is held here until both finish. Its wedges are written as dots.
+M:4/4
+L:1/8
+K:Dm
+V:1
+d2f2 | Te2d2^c2d2 | A4 a4 | A4 g2f2 | Te4 d2f2 | Te2d2^c2d2 | A4 B2A2 | G2F2 E2DE | F2D2 .d4 | .e4 T^c4 | d4 defd | g2e2 efge | f2(ag) fgaf |
+b2g2 gabg | a2f2 Tc4 | Tc4 Tc4 | Tc4 a2F2 | g2E2f2d2 | e2c2f2A2 | B8- | B2(AG) Acfa | Tg2f2e2f2 | c4 c'4 | c4 b2a2 | Tg4 f2a2 | Tg2f2e2f2 | c4 d2c2 |
+B2A2 G2FG | A2F2 .f4 | .g4 Te4 | f4 f2ga | b2 g4 fg | a2A2d2f2 | Te2d2^c2d2 | A4 a4 | A4 g2f2 | Te4 d2f2 | Te2d2^c2d2 | A4 B2A2 | G2F2 E2DE |
+F2D2 .d4 | .e4 T^c4 | [K:D] d4 (f2d2) | (g2e2)(g2e2) | (f2d2)(A2=c2) | (B2d2)(^c2e2) | d4 (fefe) | d4 (AGAG) | (F2D2)(d2A2) | (F2D2)(F2D2) |
+A4 (FEFD) | A4 (dcdB) | (cBcA) (dcdB) | (cBcA) (.f2.a2) | Te4 (.f2.a2) | Te4 d2(dB) | c2(ce) d2(dB) | =c4 B2^g2 | A2a2B2^g2 | A2a2 (dBAB) |
+(=cA^GA) (dBAB) | (=cA^GA) =F2D2 | A4 A2=f2 | [K:Dm] e2(d^c) d2f2 | Te2d2^c2d2 | A4 a4 | A4 g2f2 | Te4 d2f2 | Te2d2^c2d2 | A4 B2A2 | G2F2 E2DE |
+F2D2 .d4 | .e4 T^c4 | (def).e dcBA | GABG A2A2 | D4 z4 |]
+V:2
+z4 | Z | z4 d2f2 | Te2d2^c2d2 | A4 a4 | A4 g2f2 | Te4 d2f2 | Te2d2^c2d2 | A4 B2A2 | G2F2 E2DE | F2D2 .d4 | .e4 T^c4 | d4 defd | g2e2 efge |
+f2(ag) fgaf | b2g2 gabg | a2f2 Tc4 | Tc4 Tc4 | Tc4 a2F2 | g2E2f2d2 | e2c2f2A2 | B8- | B2(AG) Acfa | Tg2f2e2f2 | c4 c'4 | c4 b2a2 | Tg4 f2a2 |
+Tg2f2e2f2 | c4 d2c2 | B2A2 G2FG | A2F2 .f4 | .g4 Te4 | f4 f2ga | b2 g4 fg | a2A2d2f2 | Te2d2^c2d2 | A4 a4 | A4 g2f2 | Te4 d2f2 | Te2d2^c2d2 |
+A4 B2A2 | G2F2 E2DE | F2D2 .d4 | .e4 T^c4 | [K:D] d4 (f2d2) | (g2e2)(g2e2) | (f2d2)(A2=c2) | (B2d2)(^c2e2) | d4 (fefe) | d4 (AGAG) | (F2D2)(d2A2) |
+(F2D2)(F2D2) | A4 (FEFD) | A4 (dcdB) | (cBcA) (dcdB) | (cBcA) (.f2.a2) | Te4 (.f2.a2) | Te4 d2(dB) | c2(ce) d2(dB) | =c4 B2^g2 | A2a2B2^g2 |
+A2a2 (dBAB) | (=cA^GA) (dBAB) | (=cA^GA) =F2D2 | A4 A2=f2 | [K:Dm] e2(d^c) d2f2 | Te2d2^c2d2 | A4 a4 | A4 g2f2 | Te4 d2f2 | Te2d2^c2d2 | A4 B2A2 |
+G2F2 E2DE | F2D2 .d4 | .e4 T^c4 | d4 z4 |]

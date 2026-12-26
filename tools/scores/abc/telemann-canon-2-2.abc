@@ -1,0 +1,16 @@
+X:1
+T:Canonic Sonata No. 2, 2
+C:Georg Philipp Telemann
+%From "XIIX Canons melodieux", Paris 1738, where only one part is printed: the second flute reads the same line 2 bars later,
+%and stops at the sign near the end, on a note that is held here until both finish. Its wedges are written as dots.
+M:3/4
+L:1/8
+K:Gm
+V:1
+B3/2e/ .d2 .c2 | F3/2A/ {A}B2 z2 | b3/2a//g// .f2 .e2 | Te2 d2 z2 | (dF)&(dF)&(cF) | (BF)&(BF)&(dB) | T(f3/2=e/) f2 z2 | T(f3/2=e/) f2 z2 |
+(Ad)&(cA)&(BG) | (Ad)&(cA)&(BG) | (FB)&(AF)&(G=E) | FB(AF)&(G=E) | c6- | c3 A B2 | (AGF).A .c._e | {e}Td3 c d2 | c2 .f2 z2 | f2 b2 B2 | e3 dec |
+Td3 cdB | c2 F2 A2 | B2 b2 z2 | .e2 .d2 Tc2 | B2 .A2 z2 | .G2 .F2 TE2 | D4 z2 |]
+V:2
+Z | Z | B3/2e/ .d2 .c2 | F3/2A/ {A}B2 z2 | b3/2a//g// .f2 .e2 | Te2 d2 z2 | (dF)&(dF)&(cF) | (BF)&(BF)&(dB) | T(f3/2=e/) f2 z2 | T(f3/2=e/) f2 z2 |
+(Ad)&(cA)&(BG) | (Ad)&(cA)&(BG) | (FB)&(AF)&(G=E) | FB(AF)&(G=E) | c6- | c3 A B2 | (AGF).A .c._e | {e}Td3 c d2 | c2 .f2 z2 | f2 b2 B2 | e3 dec |
+Td3 cdB | c2 F2 A2 | B2 b2 z2 | .e2 .d2 Tc2 | B4 z2 |]

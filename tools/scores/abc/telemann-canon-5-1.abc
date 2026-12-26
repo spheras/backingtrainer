@@ -1,0 +1,28 @@
+X:1
+T:Canonic Sonata No. 5, 1
+C:Georg Philipp Telemann
+%From "XIIX Canons melodieux", Paris 1738, where only one part is printed: the second flute reads the same line 3 bars later,
+%and stops at the sign near the end, on a note that is held here until both finish. Its wedges are written as dots.
+M:2/4
+L:1/16
+K:A
+V:1
+e2 | (d4c2)f2 | (A4G2)&(Bc/d/) | c2B2A2TG2 | A2(g2a2)&(^D2 | E2)&(^d2e2)&(G2 | A2)&(Bc/d/) c2e2 | (d4c2)f2 | (A4G2)&(Bc/d/) | c2B2A2TG2 | A2a2 TA4 |
+z2 e2 TE4 | z2 d2c2TB2 | A2(cB) A2a2 | (a4g2)b2 | (f4e2)g2 | f2(ag) f2e2 | ^d2B2 e4 | ^d2B2 g4 | a2(fg) a4 | z2 b2g2e2 | f2(^d2e2)G2 | F4 Tf4 |
+e2B2e2g2 | A2(cB) c2B2 | A2(Bc) B2A2 | G2B2G2E2 | c2^D2 E4- | E4 ^D4 | E4 z4 | z4 z2 c2 | (B4A2)B2 | (A4G2)&(FE) | (F2G2A2)^D2 | E2e2e2E2 |
+E4 z2 e2 | (d4c2)f2 | (A4G2)&(Bc/d/) | c2B2A2TG2 | A2(g2a2)&(^D2 | E2)&(^d2e2)&(G2 | A2)&(Bc/d/) c2e2 | (d4c2)f2 | (A4G2)&(Bc/d/) | c2B2A2TG2 |
+A2a2 TA4 | z2 e2 TE4 | z2 d2c2TB2 | A2(cd cdcd) | .c2(cd cdcd) | .c2f2e2d2 | c2(ef efef) | .e2(ef efef) | e2a2g2f2 | e2c2d2B2 | c2A2d2B2 |
+c2A2 z2 d2 | ca=g2- gfed | ea=g2- gfed | e2a2d2f2 | A4 a4 | A4 a4 | A2c2 d4- | d2ed c2BA | f2ed c2BA | a6 b2 | f4 Te4 | d4 a4 | A2c2 d4- | d4 Tc4 |
+d4 z2 f2 | e2A2 z2 f2 | e2A2 z2 e2 | fedc B2A2 | G2A2 e2A2 | G2A2 e2A2 | d2(fe) d2c2 | B2 c4 de | B2 c4 de | B2(dc) B2A2 | G2A2 E2F2 | G4 A2D2 |
+E4 E4 | E4 z2 e2 | (d4c2)f2 | (A4G2)&(Bc/d/) | c2B2A2TG2 | A2(g2a2)&(^D2 | E2)&(^d2e2)&(G2 | A2)&(Bc/d/) c2e2 | (d4c2)f2 | (A4G2)&(Bc/d/) |
+c2B2A2TG2 | A2a2 TA4 | z2 e2 TE4 | z2 d2c2TB2 | A4 z2 f2 | G4 z2 c2 | D4 E4 | A4 z4 |]
+V:2
+z2 | Z | Z | z4z2 e2 | (d4c2)f2 | (A4G2)&(Bc/d/) | c2B2A2TG2 | A2(g2a2)&(^D2 | E2)&(^d2e2)&(G2 | A2)&(Bc/d/) c2e2 | (d4c2)f2 | (A4G2)&(Bc/d/) |
+c2B2A2TG2 | A2a2 TA4 | z2 e2 TE4 | z2 d2c2TB2 | A2(cB) A2a2 | (a4g2)b2 | (f4e2)g2 | f2(ag) f2e2 | ^d2B2 e4 | ^d2B2 g4 | a2(fg) a4 | z2 b2g2e2 |
+f2(^d2e2)G2 | F4 Tf4 | e2B2e2g2 | A2(cB) c2B2 | A2(Bc) B2A2 | G2B2G2E2 | c2^D2 E4- | E4 ^D4 | E4 z4 | z4 z2 c2 | (B4A2)B2 | (A4G2)&(FE) |
+(F2G2A2)^D2 | E2e2e2E2 | E4 z2 e2 | (d4c2)f2 | (A4G2)&(Bc/d/) | c2B2A2TG2 | A2(g2a2)&(^D2 | E2)&(^d2e2)&(G2 | A2)&(Bc/d/) c2e2 | (d4c2)f2 |
+(A4G2)&(Bc/d/) | c2B2A2TG2 | A2a2 TA4 | z2 e2 TE4 | z2 d2c2TB2 | A2(cd cdcd) | .c2(cd cdcd) | .c2f2e2d2 | c2(ef efef) | .e2(ef efef) | e2a2g2f2 |
+e2c2d2B2 | c2A2d2B2 | c2A2 z2 d2 | ca=g2- gfed | ea=g2- gfed | e2a2d2f2 | A4 a4 | A4 a4 | A2c2 d4- | d2ed c2BA | f2ed c2BA | a6 b2 | f4 Te4 | d4 a4 |
+A2c2 d4- | d4 Tc4 | d4 z2 f2 | e2A2 z2 f2 | e2A2 z2 e2 | fedc B2A2 | G2A2 e2A2 | G2A2 e2A2 | d2(fe) d2c2 | B2 c4 de | B2 c4 de | B2(dc) B2A2 |
+G2A2 E2F2 | G4 A2D2 | E4 E4 | E4 z2 e2 | (d4c2)f2 | (A4G2)&(Bc/d/) | c2B2A2TG2 | A2(g2a2)&(^D2 | E2)&(^d2e2)&(G2 | A2)&(Bc/d/) c2e2 | (d4c2)f2 |
+(A4G2)&(Bc/d/) | c2B2A2TG2 | A2a2 TA4 | z2 e2 TE4 | z2 d2c2TB2 | A4 z4 |]
