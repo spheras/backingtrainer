@@ -44,6 +44,15 @@ describe('the two languages', () => {
     expect(used.length).toBeGreaterThan(250);
     expect([...new Set(used.filter(([, x]) => !(x in ES)).map((x) => x.join(': ')))]).toEqual([]);
   });
+  it('and so are the tables of the teacher, which are translated on being shown', () => {
+    const src = readFileSync('src/core/teacher.ts', 'utf8');
+    for (const name of ['KINDS', 'TIPS']) {
+      const table = src.match(new RegExp(String.raw`export const ${name}\b[^=]*= ([[{][\s\S]*?\n[\]}])`))![1],
+        l = [...table.matchAll(new RegExp(STR, 'g'))].map((m) => m[1].replace(/\\(.)/g, '$1'));
+      expect(l.length).toBeGreaterThan(4);
+      expect(l.filter((x) => !(x in ES))).toEqual([]);
+    }
+  });
   it('with the same gaps', () =>
     expect(Object.entries(ES).filter(([a, b]) => gaps(a) !== gaps(b))).toEqual([]));
   it('fills them, and leaves alone what it does not know', () => {

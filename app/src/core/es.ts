@@ -1145,6 +1145,7 @@ export const ES: Record<string, string> = {
   Day: 'Día',
   Time: 'Hora',
   Work: 'Obra',
+  Study: 'Estudio',
   'Speed (%)': 'Velocidad (%)',
   'From bar': 'Del compás',
   'To bar': 'Al compás',
