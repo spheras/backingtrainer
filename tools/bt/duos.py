@@ -3,7 +3,7 @@
 import json, re, sys
 from pathlib import Path
 import numpy as np
-from . import build, copied, level, render, score, voice
+from . import build, continuo, copied, level, render, score, voice
 
 HERE = Path(__file__).resolve().parent.parent / 'scores/abc'; LEAD = .6
 KOEHLER = 'Edición antigua en dominio público: 40 dúos progresivos op. 55 de Ernesto Köhler (Zimmermann, Leipzig), copiada nota a nota para esta app del ejemplar de la biblioteca Sibley (Universidad de Rochester).'
@@ -21,6 +21,23 @@ LIST = [
     dict(id='chopin-mazurca-duo', level=4, abc='koehler-55-25', title='Mazurca', subtitle='Op. 7 n.º 1, a dúo', composer='Fryderyk Chopin', bpm=152, palette=('#4b2140', '#c9668a', '#ffe6c9'), ambience='petals', rights=KOEHLER,
          about='La mazurca más famosa de Chopin para dos flautas, en Do mayor. Puntillos con brío, tresillo ligero y el peso en el segundo o el tercer tiempo, como en el baile.'),
 ]
+LLEDO = 'Obra en dominio público. Edición de Llorenç Lledó en LilyPond, con licencia CC BY-SA 4.0, pasada a esta app.'
+TELEMANN = dict(composer='Georg Philipp Telemann', rights=LLEDO, collection='Flauta sola')
+# tempo: another speed from that bar on, counted as played
+for n, key, look, moves in [
+    (2, 'La menor', dict(palette=('#26203f', '#8a6fa8', '#ffe2c4'), ambience='stars'), [
+        ('Grave y Vivace', 4, dict(bpm=54, tempo={12: 108}), 'Once compases lentos y libres, como quien empieza a contar algo, y de pronto un Vivace a dos voces: tu flauta hace la grave y la aguda. Toca cada una con su propio color.'),
+        ('Adagio', 4, dict(bpm=44), 'Nueve compases en Do mayor, llenos de adornos escritos. Cuenta en corcheas al principio: los tresillos y las fusas han de sonar improvisados, pero caen a tiempo.'),
+        ('Allegro', 4, dict(bpm=88), 'Una danza con sus dos repeticiones. Busca las notas graves que hacen de bajo y apóyate en ellas; lo demás, ligero.')]),
+    (6, 'Re menor', dict(palette=('#3a1a1a', '#b0603f', '#ffe7bf'), ambience='petals'), [
+        ('Dolce', 4, dict(bpm=66), 'La flauta canta y se acompaña a sí misma: el Re grave es el bajo, y las corcheas ligadas, la melodía. Respira después de cada bajo y nunca en mitad de la ligadura.'),
+        ('Allegro', 5, dict(bpm=92), 'Una fuga para una sola flauta. El tema son las seis primeras notas: cada vez que vuelva, arriba o abajo, que se reconozca.'),
+        ('Spirituoso', 3, dict(bpm=168, beat=2), 'Un rondó: el estribillo vuelve siempre igual y entre medias hay tres paseos distintos. Es la puerta de entrada a estas fantasías; empieza por aquí.')]),
+    (8, 'Mi menor', dict(palette=('#132f3a', '#4f93a0', '#f6e6c2'), ambience='fireflies'), [
+        ('Largo', 5, dict(bpm=46), 'Dos voces que se contestan a saltos. Practica solo las notas graves, luego solo las agudas, y júntalas al final. Los compases marcados piano son un eco.'),
+        ('Spirituoso', 5, dict(bpm=120, beat=1.5), 'Una giga, siempre de tres en tres. Las dos primeras notas, cortas y firmes, anuncian el tema cada vez que vuelve. Decide de antemano dónde respiras.'),
+        ('Allegro', 4, dict(bpm=104), 'Una danza a contrapié: el acento cae donde no se espera, en la segunda corchea. Cuenta bien los tres tiempos y deja que la nota larga empuje.')])]:
+    LIST += [dict(TELEMANN, **look, **how, id=f'telemann-fantasia-{n}-{k}', abc=f'telemann-fantasia-{n}-{k}', title=f'Fantasía n.º {n} · {k}', subtitle=f'{key} · {name}', key='C' if (n, k) == (2, 2) else {2: 'a', 6: 'd', 8: 'e'}[n], level=lvl, about=about) for k, (name, lvl, how, about) in enumerate(moves, 1)]
 FORCE = {'pp': .3, 'p': .42, 'mp': .52, 'mf': .62, 'f': .8, 'ff': .95, 'sf': .9, 'fz': .9, 'sfz': .95}
 
 
@@ -42,7 +59,9 @@ class Clock:
         held = {(float(n.q), float(n.q + n.d)) for v in voices for b in v for n in b.notes if 'fermata' in n.marks}
         last = (g > end - bar) & (f == 1); f[last] = 1 - .3 * (g[last] - end + bar) / bar
         for a, b in held: f[(g >= a - 1e-6) & (g < b - 1e-6)] *= .5 if b - a < 2 else .7
-        self.g, self.t = g, LEAD + np.r_[0, np.cumsum(st * 60 / (o['bpm'] * f[:-1]))]
+        bpm = np.full(len(g), float(o['bpm']))
+        for n, x in o.get('tempo', {}).items(): new = float(voices[0][n - 1].q); bpm[g >= new - 1e-6] = x; near = (g >= new - bar) & (g < new - 1e-6); f[near] = 1 - .25 * (g[near] - new + bar) / bar
+        self.g, self.t = g, LEAD + np.r_[0, np.cumsum(st * 60 / (bpm * f)[:-1])]
     def __call__(self, q): return float(np.interp(q, self.g, self.t))
 
 
@@ -89,7 +108,7 @@ PCS = lambda y: copied.PC[y[0]] + y[1] + 12 * (y[2] + 1); SCALE = set()
 
 
 def one(o):
-    head, voices = copied.read(HERE / f"{o['abc']}.abc"); bad = copied.faults(voices); assert not bad, bad; d = build.OUT / o['id']; d.mkdir(parents=True, exist_ok=True); num, den = map(int, head['M'].split('/')); sh = copied.sharps(head['K'])
+    head, voices = copied.read(HERE / f"{o['abc']}.abc"); bad = copied.faults(voices); assert not bad, bad; voices = [continuo.laid(v) for v in voices]; d = build.OUT / o['id']; d.mkdir(parents=True, exist_ok=True); num, den = map(int, head['M'].split('/')); sh = copied.sharps(head['K'])
     end = float(max(b.q + sum(n.d for n in b.notes) for b in voices[0])); sec = Clock(o, voices, end); key = o.get('key') or key_of(voices, sh); SCALE.clear(); SCALE.update((7 * f + x) % 12 for f in [sh] for x in (0, 2, 4, 5, 7, 9, 11)); beat = o.get('beat', 1)
     parts = []
     for k, bars in enumerate(voices):

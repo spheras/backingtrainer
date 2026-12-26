@@ -276,3 +276,12 @@ haendel-do-2|Sonata in C · 2|HWV 365 · Allegro|The flute and the bass hand the
 haendel-do-3|Sonata in C · 3|HWV 365 · Larghetto|The heart of the sonata, in A minor. The cello repeats its steps and you sing above it with very few notes: it is all in the sound.
 haendel-do-4|Sonata in C · 4|HWV 365 · Tempo di Gavotta|A dance for two, with repeats. Even, light quavers; the second time, try giving each part another colour.
 haendel-do-5|Sonata in C · 5|HWV 365 · Allegro|The finale, in dance time and full of trills. Begin with short ones: three or four notes are enough. The bass never stops, but you may breathe.
+telemann-fantasia-2-1|Fantasia No. 2 · 1|A minor · Grave and Vivace|Eleven slow, free bars, like someone about to tell a story, and then a Vivace in two voices: your flute plays both the low one and the high one. Give each its own colour.
+telemann-fantasia-2-2|Fantasia No. 2 · 2|A minor · Adagio|Nine bars in C major, full of written-out ornaments. Count in quavers at first: the triplets and the fast notes should sound improvised, yet land on time.
+telemann-fantasia-2-3|Fantasia No. 2 · 3|A minor · Allegro|A dance with both its repeats. Look for the low notes that act as a bass and lean on them; keep everything else light.
+telemann-fantasia-6-1|Fantasia No. 6 · 1|D minor · Dolce|The flute sings and accompanies itself: the low D is the bass, and the slurred quavers are the tune. Breathe after each bass note, never in the middle of a slur.
+telemann-fantasia-6-2|Fantasia No. 6 · 2|D minor · Allegro|A fugue for a single flute. The theme is the first six notes: each time it comes back, high or low, let it be recognised.
+telemann-fantasia-6-3|Fantasia No. 6 · 3|D minor · Spirituoso|A rondo: the refrain always comes back the same, with three different walks in between. It is the way into these fantasias; start here.
+telemann-fantasia-8-1|Fantasia No. 8 · 1|E minor · Largo|Two voices answering each other in leaps. Practise only the low notes, then only the high ones, and put them together at the end. The bars marked piano are an echo.
+telemann-fantasia-8-2|Fantasia No. 8 · 2|E minor · Spirituoso|A gigue, always in threes. The first two notes, short and firm, announce the theme each time it returns. Decide beforehand where you will breathe.
+telemann-fantasia-8-3|Fantasia No. 8 · 3|E minor · Allegro|A dance on the wrong foot: the accent falls where you do not expect it, on the second quaver. Count the three beats well and let the long note push.
