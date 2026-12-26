@@ -1,0 +1,18 @@
+X:20
+T:Andante cantabile
+C:Giuseppe Gariboldi
+M:3/4
+L:1/8
+K:F
+V:1
+"^Andante cantabile""_dolce"(F2{(GF}E3/2F/) (G3/2A/) | (B2{(cB}A3/2B/) (c3/2d/ | e)!,!(cde) "_Ten."(a3/2g/) | f!,! !<(!(c=Bcd!<)!e) | !p!(f2{(gf}e3/2f/) (g3/2a/) |
+(b2{(c'b}a3/2b/) (c'3/2d'/ | !<(!e')!,!(c'!<)!d'!>(!c'b!>)!g | f)&!p!(ABc F)z | !<(!(GA=Bcd!<)!e) | (agfd=B)!,!G | !<(!{(fg}(fedc=B!<)!c) |
+!>(!(^c2!>)!d3)!,!G | !<(!(GA=Bcd!<)!e) | !>(!(agfd=B!>)!G) | !>(!(f!>)!e/)z/ !>(!(d'!>)!c'/)z/ !>(!(d!>)!g/)z/ | !>(!!>)!c4z2 |
+!<(!(d'/^c'/e'/!<)!d'/ !>(!=c'/_b/a/!>)!g/) .^f.g | !<(!(c'/=b/d'/!<)!c'/ !>(!_b/a/g/!>)!f/) .e!,!.f | !<(!(b/a/c'/!<)!b/ !>(!a/g/f/!>)!e/) .^d.e | !>(!{(bc'}(b!>)!a/)z/ !>(!{(ga}(g!>)!f/)z/ !>(!{(de}(d!>)!c/)!,!z/ |
+!<(!(d'/^c'/e'/!<)!d'/ !>(!=c'/_b/a/!>)!g/) .^f.g | !<(!(c'/=b/d'/!<)!c'/ !>(!_b/a/g/!>)!f/) .e!,!.f | !<(!(b/a/c'/!<)!b/ !>(!a/g/f/e/ d/c/B/!>)!G/ | F)!,! "_riten."!<(!(.f.g.a.b!<)!.c') || [K:Bb]
+"^a tempo"!mf!(d'3/2e'/) (d'2f)z | !sf!(g/^f/g/a/g2) (a3/2b/) | !<(!(c'3/2=b/) (c'3/2d'/) (e'3/2!<)!=e'/) | !>(!(g'4!>)!f')z | !p!(d'3/2e'/) (d'2f)z | {(a}!sf!(g/^f/g/a/ g)z (a3/2b/) |
+!<(!(c'/=b/c'/d'/ !<)!e') !p!(.f.g.a | .b2)z "_riten. poco a poco".d'.^f.d' | {(a}!sf!(g/^f/g/a/ g) .d'.f.d' | .g2z .c'.=e.c' | !<(!(f/g/a/!<)!g/ !>(!f/=e/d/!>)!c/) !>(!(c/B/G/!>)!c//)Hz// || [K:F]
+"^a tempo""_dolce"(F2{(GF}E3/2F/) (G3/2A/) | (B2{(cB}A3/2B/) (c3/2d/ | e)!,!(cde) "_Ten."(a3/2g/) | f!,! !<(!(c=Bcd!<)!e) | !p!(f2{(gf}e3/2f/) (g3/2a/) | (b2{(c'b}a3/2b/) (c'3/2d'/ |
+e')!,!!<(!(c'=bc'd'!<)!e' | f'/)!,!!p!.a/(a/b/ c'/).a/(a/b/ c')Ld' | Lb/.g/(g/a/ b/).g/(g/a/ b)Lc' | La/!,!.f/(f/g/ a/).f/(f/g/ a)Lb | Lg/(c/=B/c/ _d/c/B/c/ a)Lg |
+Lf/!,!.a/(a/b/ c'/).a/(a/b/ c')Ld' | Lb/.g/(g/a/ b/).g/(g/a/ b)Lc' | La/!,!.f/(f/g/ a/).f/(f/g/ a)Lb | (g/a/g/f/ e/f/e/d/ c/B/A/G/ |
+F)!,!(A/B/ c)&(c'/d'/ c'/b/a/g/ | f)&(A/B/ c)!,!(c'/d'/ c'/b/a/g/) | !<(!(f2{(gf}e3/2f/) (g3/2a/) | (b2{(c'b}a3/2b/) (c'3/2!<)!d'/) | e'2z2!f!Lc'2 | Lf'2Lf2Hz2 |]

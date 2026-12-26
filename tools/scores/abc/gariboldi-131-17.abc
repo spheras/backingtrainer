@@ -1,0 +1,18 @@
+X:17
+T:Allegro
+C:Giuseppe Gariboldi
+M:2/4
+L:1/8
+K:Em
+V:1
+"^Allegro"!p!"_scherzando".bz.bz | .ez.ez | {(g}!sf!(f^efg | f)&(gaf | g)z.gz | .fz.fz | .e!<(!(B^c^d | efg!<)!a |
+!p!b)z.bz | .ez.ez | {(g}!sf!(f^efg | f)&(gaf | g)z.gz | (gfe^d | e)z!f!(b/a/g/f/ | e2)z2 | !p!.d'z.d'z |
+(d'c'bd' | c')z.c'z | (c'bac' | b)z.bz | (bagf | efge) | (f2B)z | !p!.d'z.d'z | (d'c'bd' | c')z.c'z |
+(c'bac' | bagb | agfa | gfe^d | e2)z2 | "^Majeur".bz.bz | .ez.ez | {(^g}!sf!(f^ef^g | f^gaf |
+^g)z.gz | .fz.fz | .e!<(!(B^c^d | ef^g!<)!a | !p!b)z.bz | .ez.ez | {(^g}(f^ef^g | f^gaf | ^g)z.gz | (^gfe^d |
+e)z!f!(b/a/^g/f/ | e2)z2 | !p!.=d'z.d'z | (d'^c'bd' | ^c')z.c'z | (^c'bac' | b)z.bz | (ba^gb | a)&!<(!(EA^c |
+ea^c'!<)!e' | =d')z.d'z | (d'^c'bd' | ^c')z.c'z | .=c'z.c'z | !<(!(b=c'b!<)!c' | !>(!bc'b!>)!c' | b)&!<(!(B^A!<)!B | !>(!cB^A!>)!B |
+"^Mineur"!p!b)z.bz | .ez.ez | {(g}!sf!(f^efg | f)&(gaf | g)z.gz | .fz.fz | .e!<(!(B^c^d | efg!<)!a | b)z.bz | .ez.ez |
+{(g}!sf!(f^efg | f)&(gaf | g)z.gz | (gfe^d | e)!,! !p!"_e cresc."(B^AB | cB^AB | f)&(B^AB | cB^AB | g)!,!(B^AB |
+cB^AB | !<(!bc'b!<)!c' | !>(!bag!>)!f | e)!,! !p!"_e cresc."(B^AB | cB^AB | f)&(B^AB | cB^AB | g)!,!(B^AB | cB^AB |
+!<(!bc'b!<)!c' | !>(!bag!>)!f | e)z!sf!(B/A/G/F/ | E)z!sf!(b/a/g/f/ | e)z!sf!(B/A/G/F/ | E)z(b/a/g/f/ | e)z!f!Le'2 |]

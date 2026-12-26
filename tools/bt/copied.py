@@ -1,6 +1,6 @@
 """Scores copied by hand from old editions, in ABC notation (a file each in scores/abc), turned into MusicXML and into notes.
 What is understood, which is what these editions use: X T C Q M L K V lines, notes with ^ = _ and octaves, lengths, rests z and Z, ties -, slurs ( ), triplets (3 (or (3:2:n for n unequal notes), grace {..} (crushed before the beat, and with a length, {f2}, leaning on it; {(fg} with a slur of their own to it, where another slur begins; at the end of a bar, they finish its last note; {>ef} finishes the note before it anywhere, under a slur),
-.staccato, and before a note: L accent, T trill, H fermata, M tenuto, !p! !f! !cresc! !<(! !<)! !>(! !>)! !prall! !mordent! !marcato!, "^words", and after a note !,! to breathe, bars | || |] |: :| [1 [2, and [K:..] [M:..] [L:..] in between; & where a slur ends and the next begins under the same beam.
+.staccato, and before a note: L accent, T trill, H fermata, M tenuto, !p! !f! !cresc! !<(! !<)! !>(! !>)! !prall! !mordent! !marcato!, "^words", and after a note !,! to breathe, bars | || |] |: :| [1 [2, and [K:..] [M:..] [L:..] in between; & where a slur ends and the next begins under the same beam, and after a rest that the beam passes over.
   python -m bt.copied FILE [OMR.mxl ...]      checks the bars and, against what a machine read in the same page, the notes"""
 
 import re
@@ -48,12 +48,13 @@ class Note:
     words: list = field(default_factory=list)
     grace: list = field(default_factory=list)
     lean: F = F(0)  # the written length of small notes that lean on the beat; 0 if they are crushed before it
-    joined: bool = False  # the small notes have a slur of their own, besides the one that begins on their note
+    joined: bool = False  # whether they have a slur of their own, besides the one that begins on their note
     after: list = field(
         default_factory=list
     )  # the small notes that finish a trill, written before the bar line
     bound: bool = False  # and whether a slur joins them to their note
     apart: bool = True
+    under: bool = False  # a rest that the beam of its neighbours passes over
 
     @property
     def midi(s):
@@ -127,6 +128,8 @@ def voice(text, meter, unit, key):
         v = m.group
         if v("skip") or v("open") and text[m.start() - 1] == ")":
             gap = True
+        if v("join") and cur and not cur[-1].name:
+            cur[-1].under = True
         if v("skip") or v("join"):
             continue
         if v("deco") == "!,!":  # the comma of the print, after the note where the air is taken
@@ -486,25 +489,26 @@ def musicxml(head, bars, path, name="Flute", times=None):
                 part.insert(0, hair)
                 hair = None
             m.insert(t, y)
-            row.append(
-                (
-                    y,
-                    {
-                        F(1, 2): 1,
-                        F(3, 4): 1,
-                        F(1, 4): 2,
-                        F(3, 8): 2,
-                        F(1, 8): 3,
-                        F(1, 16): 4,
-                        F(1, 3): 1,
-                        F(1, 6): 2,
-                        F(1, 12): 3,
-                    }.get(x.d, 0)
-                    if x.name
-                    else 0,
-                    x.apart or six and t % F(3, 2) == 0,
+            if not x.under:
+                row.append(
+                    (
+                        y,
+                        {
+                            F(1, 2): 1,
+                            F(3, 4): 1,
+                            F(1, 4): 2,
+                            F(3, 8): 2,
+                            F(1, 8): 3,
+                            F(1, 16): 4,
+                            F(1, 3): 1,
+                            F(1, 6): 2,
+                            F(1, 12): 3,
+                        }.get(x.d, 0)
+                        if x.name
+                        else 0,
+                        x.apart or six and t % F(3, 2) == 0,
+                    )
                 )
-            )
             t += x.d
             for z in last:
                 m.insert(t, z)
