@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { t, tone } from '../core/i18n'
 import { onBeforeUnmount, ref } from 'vue'
 import { engine } from '../audio/engine'
 import { NOTES, pitch, toHz, toNote } from '../audio/pitch'
@@ -9,10 +10,10 @@ let stream: MediaStream | null = null, src: MediaStreamAudioSourceNode | null = 
 async function listen() {
   if (busy) return; busy = true; error.value = ''
   try {
-    if (!navigator.mediaDevices?.getUserMedia) throw new Error('El micrófono solo funciona en direcciones https.')
+    if (!navigator.mediaDevices?.getUserMedia) throw new Error(t('El micrófono solo funciona en direcciones https.'))
     const e = engine(); await e.unlock(); stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } })
     src = e.ctx.createMediaStreamSource(stream); an = e.ctx.createAnalyser(); an.fftSize = 4096; src.connect(an); on.value = true; trace = []; loop()
-  } catch (x) { error.value = x instanceof DOMException && x.name === 'NotAllowedError' ? (window.top !== window ? 'Esta página de prueba no puede usar el micrófono. En la app instalada sí funciona.' : 'Sin permiso para usar el micrófono. Puedes dárselo en los ajustes del navegador.') : x instanceof DOMException ? 'No se encuentra ningún micrófono.' : (x as Error).message } finally { busy = false }
+  } catch (x) { error.value = x instanceof DOMException && x.name === 'NotAllowedError' ? (window.top !== window ? t('Esta página de prueba no puede usar el micrófono. En la app instalada sí funciona.') : t('Sin permiso para usar el micrófono. Puedes dárselo en los ajustes del navegador.')) : x instanceof DOMException ? t('No se encuentra ningún micrófono.') : (x as Error).message } finally { busy = false }
 }
 function stop() { cancelAnimationFrame(raf); src?.disconnect(); stream?.getTracks().forEach(t => t.stop()); stream = null; on.value = false; note.value = null; steady.value = null }
 const buf = new Float32Array(4096)
@@ -41,16 +42,16 @@ const ok = () => !!note.value && Math.abs(shown.value) < 6
 </script>
 <template>
   <div class="screen"><div class="mid">
-    <h1>Afinador</h1>
+    <h1>{{ t('Afinador') }}</h1>
     <div class="panel main" :class="{ ok: ok() }">
-      <template v-if="on"><div class="n"><b>{{ note ? note.name : '–' }}</b><sub v-if="note">{{ note.octave }}</sub></div>
+      <template v-if="on"><div class="n"><b>{{ note ? tone(note.name) : '–' }}</b><sub v-if="note">{{ note.octave }}</sub></div>
         <div class="sc"><i v-for="k in 21" :key="k" :class="{ c: k === 11 }" /><span v-show="note" :style="{ transform: `translateX(${Math.max(-50, Math.min(50, shown))}cqw)` }" /></div>
-        <p class="num big">{{ !note ? 'Toca una nota larga' : ok() ? 'Afinada' : `${Math.abs(Math.round(shown))} cents ${shown > 0 ? 'alta' : 'baja'}` }}</p><canvas ref="cv" aria-hidden="true" /><p class="dim">{{ steady === null ? 'La línea dibuja cómo se mueve tu nota' : steady < 5 ? 'Muy estable' : steady < 12 ? 'Con vibrato o algo de movimiento' : 'Se mueve bastante: apoya más el aire' }}</p><button class="btn soft" @click="stop">Parar</button></template>
-      <template v-else><Icon name="mic" :size="54" /><p>Toca una nota y mira si está alta o baja, y si se mantiene quieta.</p><p v-if="error" role="alert" class="er">{{ error }}</p><button class="btn main big" @click="listen">Empezar</button></template>
+        <p class="num big">{{ !note ? t('Toca una nota larga') : ok() ? t('Afinada') : t(shown > 0 ? '{0} cents alta' : '{0} cents baja', Math.abs(Math.round(shown))) }}</p><canvas ref="cv" aria-hidden="true" /><p class="dim">{{ steady === null ? t('La línea dibuja cómo se mueve tu nota') : steady < 5 ? t('Muy estable') : steady < 12 ? t('Con vibrato o algo de movimiento') : t('Se mueve bastante: apoya más el aire') }}</p><button class="btn soft" @click="stop">{{ t('Parar') }}</button></template>
+      <template v-else><Icon name="mic" :size="54" /><p>{{ t('Toca una nota y mira si está alta o baja, y si se mantiene quieta.') }}</p><p v-if="error" role="alert" class="er">{{ error }}</p><button class="btn main big" @click="listen">{{ t('Empezar') }}</button></template>
     </div>
-    <div class="panel"><div class="row"><h2 class="grow">Nota de referencia</h2><button v-if="drone !== null" class="btn soft" @click="quiet">Silencio</button></div><div class="keys"><button v-for="m in 12" :key="m" class="chip" :aria-pressed="drone === m + 66" @click="hold(m + 66)">{{ NOTES[(m + 66) % 12] }}</button></div>
-      <div class="row a4"><span class="grow">La central</span><button class="btn round soft" aria-label="Bajar" @click="settings.a4 = Math.max(430, settings.a4 - 1)"><Icon name="minus" /></button><b class="num">{{ settings.a4 }} Hz</b><button class="btn round soft" aria-label="Subir" @click="settings.a4 = Math.min(450, settings.a4 + 1)"><Icon name="plus" /></button></div>
-      <p v-if="profile?.transpose" class="dim small">Los nombres son de sonido real, no las notas escritas para {{ profile.instrument.toLowerCase() }}.</p><p v-if="settings.a4 !== 440" class="dim small">Las bandas de la biblioteca están afinadas a 440 Hz.</p></div>
+    <div class="panel"><div class="row"><h2 class="grow">{{ t('Nota de referencia') }}</h2><button v-if="drone !== null" class="btn soft" @click="quiet">{{ t('Silencio') }}</button></div><div class="keys"><button v-for="m in 12" :key="m" class="chip" :aria-pressed="drone === m + 66" @click="hold(m + 66)">{{ tone(NOTES[(m + 66) % 12]) }}</button></div>
+      <div class="row a4"><span class="grow">{{ t('La central') }}</span><button class="btn round soft" :aria-label="t('Bajar')" @click="settings.a4 = Math.max(430, settings.a4 - 1)"><Icon name="minus" /></button><b class="num">{{ t('{0} Hz', settings.a4) }}</b><button class="btn round soft" :aria-label="t('Subir')" @click="settings.a4 = Math.min(450, settings.a4 + 1)"><Icon name="plus" /></button></div>
+      <p v-if="profile?.transpose" class="dim small">{{ t('Los nombres son de sonido real, no las notas escritas para {0}.', t(profile.instrument).toLowerCase()) }}</p><p v-if="settings.a4 !== 440" class="dim small">{{ t('Las bandas de la biblioteca están afinadas a 440 Hz.') }}</p></div>
   </div></div>
 </template>
 <style scoped>

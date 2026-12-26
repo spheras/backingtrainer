@@ -1,12 +1,12 @@
 import type { Report } from '../audio/judge'
 import type { Rating } from './types'
+import { t } from './i18n'
 
 /** How far from its moment a note has to be, in seconds, to be worth mentioning */
 export const LATE = 0.09
 export const ratingFor = (accuracy: number): Rating => (accuracy >= 0.95 ? 'clean' : accuracy >= 0.75 ? 'some' : 'lost')
-export const lean = (r: Report) => (r.lean === null || Math.abs(r.lean) < 0.055 ? '' : r.lean > 0 ? 'Vas un pelín por detrás.' : 'Te adelantas un poco.')
-export const tuned = (r: Report) => (r.tuning === null || Math.abs(r.tuning) < 15 ? '' : `Tu instrumento suena ${r.tuning > 0 ? 'alto' : 'bajo'}: unos ${Math.abs(r.tuning)} cents.`)
-export const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`
+export const lean = (r: Report) => (r.lean === null || Math.abs(r.lean) < 0.055 ? '' : r.lean > 0 ? t('Vas un pelín por detrás.') : t('Te adelantas un poco.'))
+export const tuned = (r: Report) => (r.tuning === null || Math.abs(r.tuning) < 15 ? '' : t(r.tuning > 0 ? 'Tu instrumento suena alto: unos {0} cents.' : 'Tu instrumento suena bajo: unos {0} cents.', Math.abs(r.tuning)))
 
 /** Pencil strokes: a circle that does not quite close, a pair of brackets, an arrow. The same note always gets the same stroke. */
 const wob = (seed: number) => { let s = (seed * 9301 + 49297) % 233280; return (k: number) => { s = (s * 9301 + 49297) % 233280; return (s / 233280 - 0.5) * k } }

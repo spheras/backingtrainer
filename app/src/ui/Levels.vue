@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { t } from '../core/i18n'
 import { computed } from 'vue'
 import type { Option } from '../core/filter'
 /** How many pieces there are of each level, as bars that can be touched to keep only those */
@@ -7,7 +8,7 @@ const emit = defineEmits<{ toggle: [string] }>()
 const top = computed(() => Math.max(1, ...p.options.map(o => o.n))), some = computed(() => p.options.some(o => o.on))
 </script>
 <template>
-  <div class="lvs" role="group" aria-label="Nivel"><button v-for="o in options" :key="o.value" :aria-pressed="o.on" :class="{ off: some && !o.on }" @click="emit('toggle', o.value)"><b class="num">{{ o.n }}</b><i><u :style="{ transform: `scaleY(${o.n / top})` }" /></i><span>{{ o.label }}</span></button></div>
+  <div class="lvs" role="group" :aria-label="t('Nivel')"><button v-for="o in options" :key="o.value" :aria-pressed="o.on" :class="{ off: some && !o.on }" @click="emit('toggle', o.value)"><b class="num">{{ o.n }}</b><i><u :style="{ transform: `scaleY(${o.n / top})` }" /></i><span>{{ t(o.label) }}</span></button></div>
 </template>
 <style scoped>
 .lvs{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;margin:18px 0 4px;max-width:620px}

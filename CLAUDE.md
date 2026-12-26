@@ -26,6 +26,9 @@ La versión nueva vive en `app/` (la app) y `tools/` (la fábrica de piezas). `s
 ## Catálogo
 Filtros con recuento en `core/filter.ts` (una faceta nueva es una entrada en `FACETS`) y orden en `core/catalog.ts`. Los instrumentos (transporte y tesitura cómoda) están en `core/instruments.ts`: cada partitura sale en todos aquellos en los que cabe.
 
+## Idiomas
+Español si el navegador está en español; inglés para todos los demás; se puede elegir en Ajustes. El texto se escribe en español dentro de `t('…')` (`core/i18n.ts`) y su traducción es una línea en `core/en.ts`. Listas y datos siguen en español por dentro y se traducen al pintarlos. Título, subtítulo y comentario de cada pieza en inglés: una línea `id|título|subtítulo|comentario` en `tools/texts/en.txt` (`bt.build` avisa si falta). Lo vigilan `tests/i18n.test.ts` y los escenarios `english` y `panels`.
+
 ## Añadir un efecto
 Un archivo en `app/src/fx/` que cumpla `Effect` (`types.ts`) y una línea en `index.ts`. `Director` pone el lienzo, reparte la calidad y lo quita si falla o va lento. El atril solo cuenta lo que pasa. Papeles, colores de las notas y cursores: `fx/looks.ts` (los papeles se dibujan en `tools/bt/paper.py`; la prueba `looks` exige que los colores se lean en todos).
 

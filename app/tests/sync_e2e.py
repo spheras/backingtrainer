@@ -21,7 +21,7 @@ LOOP = JS.replace("[wav, rate, secs]", "[wav, rates, gap]").replace("await e.sta
 LOOP = LOOP[:LOOP.index("const out = []")] + "return all.map(x => [7, 8, 9, 10].map(k => { const want = x.play + (k * .5 - from) / x.rate, w = env.filter(v => v[0] > want - .12 && v[0] < want + .12), top = Math.max(...w.map(v => v[1])); return top < .02 ? null : (w.find(v => v[1] > top * .5)[0] - want) * 1000 })) }"
 join = 'join' in sys.argv; rates = [float(x) for x in sys.argv[1:] if x != 'join'] or [1, .7, .5, 1.2]                  # join: only the solo that joins later
 with sync_playwright() as p:
-    b = p.chromium.launch(channel='chrome', args=['--autoplay-policy=no-user-gesture-required', '--mute-audio']); g = b.new_page(); g.goto('http://127.0.0.1:4173/'); g.wait_for_selector('form'); g.fill('input[type=text]', 'T'); g.click('text=Empezar')
+    b = p.chromium.launch(channel='chrome', args=['--autoplay-policy=no-user-gesture-required', '--mute-audio']); g = b.new_page(locale='es-ES'); g.goto('http://127.0.0.1:4173/'); g.wait_for_selector('form'); g.fill('input[type=text]', 'T'); g.click('text=Empezar')
     g.click('.hero'); g.click('.acts .main'); g.wait_for_function('window.__stand&&__stand.s.phase=="ready"', timeout=30000); g.evaluate('x => { window.__wav = x }', 'data:audio/wav;base64,' + base64.b64encode(clicks()).decode()); bad = 0      # as numbers it took so much memory that the tab died
     for r in [] if join else rates:
         e = g.evaluate(JS, [None, r, 11]); miss = e.count(None); v = sorted(x for x in e if x is not None); h = len(v) // 2

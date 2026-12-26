@@ -5,9 +5,9 @@ from playwright.sync_api import sync_playwright
 URL = 'http://127.0.0.1:4173/'; ROOT = Path(__file__).resolve().parent.parent; CONTENT = ROOT / 'public/content'; SHOTS = Path(sys.argv[1]) if len(sys.argv) > 1 and '/' in sys.argv[1] else None
 
 class App:
-    def __init__(s, p, size=(1180, 820), gpu=False, mobile=False):
+    def __init__(s, p, size=(1180, 820), gpu=False, mobile=False, locale='es-ES'):
         s.b = p.chromium.launch(channel='chrome', args=['--autoplay-policy=no-user-gesture-required', '--mute-audio'] + (['--enable-gpu'] if gpu else []))
-        s.c = s.b.new_context(viewport={'width': size[0], 'height': size[1]}, has_touch=True, locale='es-ES', device_scale_factor=2 if mobile else 1); s.g = s.c.new_page(); s.errors = []
+        s.c = s.b.new_context(viewport={'width': size[0], 'height': size[1]}, has_touch=True, locale=locale, device_scale_factor=2 if mobile else 1); s.g = s.c.new_page(); s.errors = []
         s.g.on('pageerror', lambda e: s.errors.append(str(e)[:300])); s.g.on('console', lambda m: m.type == 'error' and s.errors.append(m.text[:300]))
     def enter(s, name='Ana', kids=False):
         s.g.goto(URL); s.g.wait_for_selector('form'); s.g.fill('input[type=text]', name)
@@ -234,17 +234,48 @@ def taste(a):
     g = a.g; g.add_init_script("const P = HTMLMediaElement.prototype, o = P.play; P.play = function () { window.__snd = this; return o.call(this) }"); a.enter(); a.open('Greensleeves', False); b = g.locator('.acts button >> nth=1'); assert b.inner_text() == 'Oír una muestra'
     b.click(); a.wait('window.__snd&&__snd.currentTime>.5'); assert b.inner_text() == 'Parar la muestra' and 15 < g.evaluate('__snd.duration') < 24; a.shot('taste'); b.click(); assert g.evaluate('__snd.paused') and b.inner_text() == 'Oír una muestra'; b.click(); a.wait('__snd.currentTime>.3'); g.click('.acts .main'); a.ready(); assert g.evaluate('__snd.paused')
 
+SPANISH = r"[¿¡ñ«»]|\b(el|los|las|un|una|del|para|con|que|por|sin|voz|nota|notas|tocar|pieza|piezas|nivel|flauta|cuerdas?|banda|popular|tradicional|cada|todo|todas|mano|de)\b|[a-z](ción|dad)\b"; FINE = ['Español', 'Language · Idioma'] + [x for p in json.loads((CONTENT / 'en.json').read_text(encoding='utf8')).values() for x in (p['title'], p['subtitle']) if len(x) > 8]
+def leftovers(a, where, left):
+    time.sleep(.4); a.shot('en-' + where); T = a.g.evaluate("""re => { const r = new RegExp(re, 'iu'), out = [], w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); while (w.nextNode()) { const e = w.currentNode.parentElement; if (!e.closest('script,style,.score')) out.push(w.currentNode.textContent.trim()) }
+      for (const e of document.querySelectorAll('[aria-label],[placeholder],[title]')) for (const k of ['aria-label', 'placeholder', 'title']) e.getAttribute(k) && out.push(e.getAttribute(k)); return [...new Set(out)].filter(x => r.test(x)) }""", SPANISH)
+    for x in T:
+        if not any(f in x for f in FINE): left.setdefault(x, where)
+def start(a): a.g.goto(URL); a.g.wait_for_selector('form'); a.g.fill('input[type=text]', 'Ana'); a.g.click('text=Start'); a.g.wait_for_selector('.hero')
+
+def english(a):
+    "a browser in German gets the app in English, with no Spanish left anywhere; Spanish can be chosen and is remembered"
+    g = a.g; left = {}; see = lambda w: leftovers(a, w, left); g.goto(URL); g.wait_for_selector('form'); see('start'); assert g.evaluate('document.documentElement.lang') == 'en'; start(a); see('home'); g.click('.two button >> nth=1'); see('all')
+    for i in range(g.locator('.chips .chip').count()): g.locator('.chips .chip').nth(i).click(); see(f'sort{i}')
+    for x in ('für elise', 'para elisa'): g.fill('input[type=search]', x); assert g.locator('.it').count() == 1, x
+    g.fill('input[type=search]', ''); g.set_viewport_size({'width': 390, 'height': 844}); g.click('[aria-label^="Filters"]'); see('filters'); g.keyboard.press('Escape'); g.set_viewport_size({'width': 1180, 'height': 820}); g.click('.two button >> nth=0')
+    a.open('Happy Birthday'); g.evaluate('__stand.setRate(1.3)'); g.click('.go'); a.wait('document.querySelector(".res")', 60); see('result'); g.click('.res .quiet'); g.wait_for_selector('.pc'); g.click('[aria-label=Back]'); g.wait_for_selector('nav')
+    for n in ('Progress', 'Tuner', 'Settings'): g.click(f'nav >> text={n}'); see(n)
+    g.click('nav >> text=Library'); g.click('[aria-label="Add my own"]'); see('own'); g.go_back(); g.wait_for_selector('nav'); g.click('nav >> text=Settings'); g.click('.chip:has-text("Español")'); g.wait_for_selector('nav >> text=Biblioteca'); time.sleep(.6); g.reload(); g.wait_for_selector('.hero'); assert 'Biblioteca' in g.inner_text('nav') and g.evaluate('document.documentElement.lang') == 'es'; a.open('Las mañanitas', False)
+    assert not left, left
+
+def panels(a):
+    "no Spanish left in the page of a piece nor in any panel of the stand"
+    g = a.g; left = {}; start(a)
+    for name in ('Greensleeves', 'Andantino lamentoso', 'Flute for Hugo'):
+        k = name[:5]; a.open(name, False); leftovers(a, 'piece-' + k, left); g.click('.acts .main'); a.ready(); leftovers(a, 'stand-' + k, left)
+        for bar in ('.top', '.ctl'):
+            for i, b in enumerate(g.locator(bar + ' button:visible').element_handles()):
+                if not b.is_visible() or not b.is_enabled() or b.get_attribute('aria-label') == 'Back' or 'go' in (b.get_attribute('class') or '').split(): continue
+                b.click(); time.sleep(.2); e = g.locator('dialog .exp'); e.count() and e.first.click(); leftovers(a, f'{bar[1:]}{i}-{k}', left); g.locator('dialog[open]').count() and g.keyboard.press('Escape'); time.sleep(.2)
+        g.goto(URL); g.wait_for_selector('.hero')
+    assert not left, left
+
 def private(a):
     "without a database it still plays, and says that nothing will be remembered"
     a.c.add_init_script("for (const k of ['indexedDB', 'caches', 'localStorage']) Object.defineProperty(window, k, { get() { throw new DOMException('no', 'SecurityError') } }); navigator.serviceWorker.register = async () => { throw new DOMException('no', 'SecurityError') }"); a.enter(); a.open('Nana'); a.g.click('.go'); time.sleep(2); assert a.st()['phase'] == 'playing'; a.g.evaluate('__stand.pause()'); a.errors.clear()
 
-ALL = [private, finish, loops, everything, catalogue, bring, offline, turn, kids, alone, ear, touch, cursor, solo, taste, duet, looks, smooth]
+ALL = [english, panels, private, finish, loops, everything, catalogue, bring, offline, turn, kids, alone, ear, touch, cursor, solo, taste, duet, looks, smooth]
 if __name__ == '__main__':
     names = [x for x in sys.argv[1:] if '/' not in x]; bad = 0
     with sync_playwright() as p:
         for f in ALL:
             if names and f.__name__ not in names: continue
-            a = App(p, gpu=f is smooth, mobile=f is smooth); t = time.time()
+            a = App(p, gpu=f is smooth, mobile=f is smooth, locale='de-DE' if f in (english, panels) else 'es-ES'); t = time.time()
             try: f(a); assert not a.errors, a.errors[:4]; print(f'ok   {f.__name__}: {f.__doc__} ({time.time() - t:.0f} s)')
             except Exception as e: bad += 1; a.shot('FAIL-' + f.__name__); print(f'FAIL {f.__name__}: {type(e).__name__} {str(e)[:900]}\n     line {traceback.extract_tb(e.__traceback__)[1 if len(traceback.extract_tb(e.__traceback__)) > 1 else 0].lineno}  page errors: {a.errors[:4]}')
             a.b.close()

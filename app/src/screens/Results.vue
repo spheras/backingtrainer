@@ -1,8 +1,9 @@
 <script setup lang="ts">
+import { plural, t } from '../core/i18n'
 import { computed, ref, watch } from 'vue'
 import type { PieceCard, PieceInfo, Rating, Session } from '../core/types'
 import type { Report } from '../audio/judge'
-import { lean, plural, ratingFor, tuned } from '../core/verdict'
+import { lean, ratingFor, tuned } from '../core/verdict'
 import { RATINGS, hardest, nextRate, starsFor } from '../core/practice'
 import { kids, rate as saveRating, stateOf } from '../core/state'
 import { swap } from '../core/nav'
@@ -12,7 +13,7 @@ const p = defineProps<{ session: Session; info: PieceInfo; next: PieceCard | nul
 const emit = defineEmits<{ rated: [r: Rating]; again: [rate?: number, passage?: [number, number]]; leave: []; look: [] }>()
 const pct = computed(() => Math.round(p.session.rate * 100)), stars = computed(() => starsFor(p.session)), mine = ref<Rating | null>(null)
 const hard = computed(() => hardest(stateOf(p.info.id).heat, p.info.bars)), after = computed(() => (mine.value ? nextRate(p.session.rate, mine.value) : p.session.rate))
-const tip = computed(() => stars.value === 1 ? 'Toca a velocidad normal y ganas otra estrella.' : stars.value === 2 ? 'Quita la flauta guía y consigue la tercera.' : '¡Tú y la banda, sin ayuda!')
+const tip = computed(() => stars.value === 1 ? t('Toca a velocidad normal y ganas otra estrella.') : stars.value === 2 ? t('Quita la flauta guía y consigue la tercera.') : t('¡Tú y la banda, sin ayuda!'))
 const heard = computed(() => (p.report && !p.report.deaf ? p.report : null)), pc = computed(() => Math.floor((heard.value?.accuracy ?? 0) * 100))
 const bits = computed(() => { const r = heard.value; return r ? [r.wrong && plural(r.wrong, 'cambiada', 'cambiadas'), r.missing && plural(r.missing, 'sin sonar', 'sin sonar'), r.doubt && plural(r.doubt, 'que no he oído bien', 'que no he oído bien')].filter(Boolean).join(' · ') : '' })
 watch(heard, r => { if (r) mine.value = ratingFor(r.accuracy) }, { immediate: true })
@@ -20,21 +21,21 @@ function choose(r: Rating) { mine.value = r; emit('rated', r); void saveRating({
 function follow() { void swap({ piece: p.next!.id, stand: false, loop: null }, 1) }
 </script>
 <template>
-  <div class="res" role="dialog" aria-modal="true" aria-label="Final de la pieza">
+  <div class="res" role="dialog" aria-modal="true" :aria-label="t('Final de la pieza')">
     <div class="box">
-      <template v-if="kids"><Stars :n="stars" :size="72" pop /><h2>{{ ['', '¡Muy bien!', '¡Genial!', '¡Bravo!'][stars] }}</h2><p v-if="heard && heard.accuracy > .5">He oído {{ heard.ok }} notas en su sitio.</p><p>{{ tip }}</p>
-        <div class="acts"><button class="btn main big" @click="emit('again')"><Icon name="play" :size="28" />Otra vez</button><button v-if="next" class="btn big soft" @click="follow">Siguiente</button><button class="btn big soft" @click="emit('leave')">Salir</button></div></template>
+      <template v-if="kids"><Stars :n="stars" :size="72" pop /><h2>{{ ['', t('¡Muy bien!'), t('¡Genial!'), t('¡Bravo!')][stars] }}</h2><p v-if="heard && heard.accuracy > .5">{{ t('He oído {0} notas en su sitio.', heard.ok) }}</p><p>{{ tip }}</p>
+        <div class="acts"><button class="btn main big" @click="emit('again')"><Icon name="play" :size="28" />{{ t('Otra vez') }}</button><button v-if="next" class="btn big soft" @click="follow">{{ t('Siguiente') }}</button><button class="btn big soft" @click="emit('leave')">{{ t('Salir') }}</button></div></template>
       <template v-else>
-        <template v-if="heard"><p class="pc num">{{ pc }} %</p><h2>de las notas, al {{ pct }} % de velocidad</h2><p v-if="bits" class="dim">{{ bits }}</p><p v-if="lean(heard) || tuned(heard)" class="dim">{{ lean(heard) }} {{ tuned(heard) }}</p></template>
-        <h2 v-else>De principio a fin, al {{ pct }} %</h2>
-        <div v-if="thinking" class="th" role="status"><i /><p>Repasando lo que has tocado…</p></div>
-        <template v-else-if="!mine"><p v-if="report?.deaf" class="dim">Esta vez no te he oído bien. Prueba con auriculares, o acércate más al micrófono y baja la banda.</p><p class="dim">¿Cómo ha salido?</p><div class="acts"><button v-for="(t, r) in RATINGS" :key="r" class="btn soft" @click="choose(r as Rating)">{{ t }}</button></div></template>
-        <template v-else><p class="dim">{{ mine === 'clean' ? (after > session.rate ? 'Ya la tienes a esta velocidad. Prueba un poco más rápido.' : 'Ya la dominas.') : mine === 'lost' ? 'Baja un poco y deja que las notas lleguen solas.' : 'Una vuelta más a la misma velocidad suele bastar.' }}</p>
-          <div class="acts col"><button class="btn main" @click="emit('again', after)"><Icon name="play" />Otra vez al {{ Math.round(after * 100) }} %</button>
-            <button v-if="heard && heard.wrong + heard.missing" class="btn soft" @click="emit('look')"><Icon name="text" />Ver los fallos en la partitura</button>
-            <button v-if="hard && mine !== 'clean'" class="btn soft" @click="emit('again', undefined, hard)"><Icon name="loop" />Repetir los compases {{ hard[0] + 1 }}–{{ hard[1] + 1 }}</button>
-            <button v-if="next && mine === 'clean'" class="btn soft" @click="follow">Siguiente: {{ next.title }}</button></div></template>
-        <button class="btn quiet" @click="emit('leave')">Salir</button>
+        <template v-if="heard"><p class="pc num">{{ pc }} %</p><h2>{{ t('de las notas, al {0} % de velocidad', pct) }}</h2><p v-if="bits" class="dim">{{ bits }}</p><p v-if="lean(heard) || tuned(heard)" class="dim">{{ lean(heard) }} {{ tuned(heard) }}</p></template>
+        <h2 v-else>{{ t('De principio a fin, al {0} %', pct) }}</h2>
+        <div v-if="thinking" class="th" role="status"><i /><p>{{ t('Repasando lo que has tocado…') }}</p></div>
+        <template v-else-if="!mine"><p v-if="report?.deaf" class="dim">{{ t('Esta vez no te he oído bien. Prueba con auriculares, o acércate más al micrófono y baja la banda.') }}</p><p class="dim">{{ t('¿Cómo ha salido?') }}</p><div class="acts"><button v-for="(name, r) in RATINGS" :key="r" class="btn soft" @click="choose(r as Rating)">{{ t(name) }}</button></div></template>
+        <template v-else><p class="dim">{{ mine === 'clean' ? (after > session.rate ? t('Ya la tienes a esta velocidad. Prueba un poco más rápido.') : t('Ya la dominas.')) : mine === 'lost' ? t('Baja un poco y deja que las notas lleguen solas.') : t('Una vuelta más a la misma velocidad suele bastar.') }}</p>
+          <div class="acts col"><button class="btn main" @click="emit('again', after)"><Icon name="play" />{{ t('Otra vez al {0} %', Math.round(after * 100)) }}</button>
+            <button v-if="heard && heard.wrong + heard.missing" class="btn soft" @click="emit('look')"><Icon name="text" />{{ t('Ver los fallos en la partitura') }}</button>
+            <button v-if="hard && mine !== 'clean'" class="btn soft" @click="emit('again', undefined, hard)"><Icon name="loop" />{{ t('Repetir los compases {0}–{1}', hard[0] + 1, hard[1] + 1) }}</button>
+            <button v-if="next && mine === 'clean'" class="btn soft" @click="follow">{{ t('Siguiente: {0}', next.title) }}</button></div></template>
+        <button class="btn quiet" @click="emit('leave')">{{ t('Salir') }}</button>
       </template>
     </div>
   </div>

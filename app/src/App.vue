@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { t } from './core/i18n'
 import { computed, defineAsyncComponent, ref, watch } from 'vue'
 import { dismiss, kids, pieces, profile, toasts } from './core/state'
 import { route, tab, type Tab } from './core/nav'
@@ -12,16 +13,16 @@ const card = computed(() => pieces.value.find(p => p.id === route.piece) ?? null
 watch(() => route.piece, (n, o) => { last.value = n ?? o ?? null }, { flush: 'sync' })
 watch(kids, k => document.documentElement.classList.toggle('kids', k), { immediate: true })
 const all: { id: Tab; icon: string; name: string }[] = [{ id: 'library', icon: 'library', name: 'Biblioteca' }, { id: 'progress', icon: 'progress', name: 'Progreso' }, { id: 'tuner', icon: 'tuner', name: 'Afinador' }, { id: 'settings', icon: 'settings', name: 'Ajustes' }]
-const tabs = computed(() => all.filter(t => !kids.value || t.id !== 'settings')), deep = computed(() => !!card.value || route.importing)
+const tabs = computed(() => all.filter(x => !kids.value || x.id !== 'settings')), deep = computed(() => !!card.value || route.importing)
 let t0 = 0; const holding = ref(false)
 const press = () => { holding.value = true; t0 = window.setTimeout(() => { holding.value = false; tab('settings') }, 1500) }, release = () => { clearTimeout(t0); holding.value = false }
 </script>
 <template>
-  <main v-if="!profile" class="screen hello"><div class="card"><h1>BackingTrainer</h1><p class="dim">Lee la partitura. La banda la pones tú detrás.</p><ProfileForm first @done="tab('library')" /></div></main>
+  <main v-if="!profile" class="screen hello"><div class="card"><h1>BackingTrainer</h1><p class="dim">{{ t('Lee la partitura. La banda la pones tú detrás.') }}</p><ProfileForm first @done="tab('library')" /></div></main>
   <template v-else-if="card && route.stand"><Stand :key="card.id" :card="card" /></template>
   <div v-else class="shell" :class="{ deep }">
     <main class="body"><Piece v-if="card" :key="card.id" :card="card" /><Import v-else-if="route.importing" /><Library v-else-if="route.tab === 'library'" :opened="last" /><Progress v-else-if="route.tab === 'progress'" /><Tuner v-else-if="route.tab === 'tuner'" /><Settings v-else /></main>
-    <nav v-if="!deep" aria-label="Secciones"><button v-for="t in tabs" :key="t.id" :aria-current="route.tab === t.id ? 'page' : undefined" @click="tab(t.id)"><span><Icon :name="t.icon" /></span>{{ t.name }}</button><button v-if="kids" class="hold" :class="{ holding }" @pointerdown="press" @pointerup="release" @pointerleave="release" @contextmenu.prevent @keydown.enter="tab('settings')"><span><Icon name="user" /></span>{{ holding ? 'Mantén…' : 'Mayores' }}</button></nav>
+    <nav v-if="!deep" :aria-label="t('Secciones')"><button v-for="x in tabs" :key="x.id" :aria-current="route.tab === x.id ? 'page' : undefined" @click="tab(x.id)"><span><Icon :name="x.icon" /></span>{{ t(x.name) }}</button><button v-if="kids" class="hold" :class="{ holding }" @pointerdown="press" @pointerup="release" @pointerleave="release" @contextmenu.prevent @keydown.enter="tab('settings')"><span><Icon name="user" /></span>{{ holding ? t('Mantén…') : t('Mayores') }}</button></nav>
   </div>
   <div class="toasts" aria-live="polite"><TransitionGroup name="t"><div v-for="t in toasts" :key="t.id" class="toast"><span>{{ t.text }}</span><button v-if="t.action" @click="t.run?.(); dismiss(t.id)">{{ t.action }}</button></div></TransitionGroup></div>
 </template>

@@ -35,6 +35,13 @@ export async function catalogue(): Promise<PieceCard[]> {
   return [...own, ...index]
 }
 
+export type Texts = Record<string, { title?: string; subtitle?: string; about?: string }>
+/** Titles and comments in English. Without them the Spanish ones stay. */
+export async function english(): Promise<Texts> {
+  const url = ROOT + 'en.json', c = await store()
+  try { const r = await fetch(url, { cache: 'no-cache' }); if (!r.ok) throw new Error(String(r.status)); const s = await r.text(); await c?.put(url, new Response(s)).catch(() => {}); return JSON.parse(s) } catch { const hit = await c?.match(url); return hit ? hit.json() : {} }
+}
+
 const file = (c: PieceCard, f: string) => `${ROOT}${c.id}/${f}?v=${c.rev}`
 /** What makes up a piece, apart from its page. In a duet, a score for each voice. */
 const parts = (c: PieceCard) => ['score.musicxml', ...(c.duo ? ['score2.musicxml'] : c.alone ? [] : ['backing.mp3'])]

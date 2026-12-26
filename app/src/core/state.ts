@@ -2,16 +2,19 @@ import { computed, reactive, ref, shallowRef, watch } from 'vue'
 import type { PieceCard, PieceState, Profile, Session, Settings, Speaker } from './types'
 import { db, getKV, plain, setKV } from './db'
 import { applySession, newState } from './practice'
-import { catalogue, stored, tidy } from './content'
+import { catalogue, english, stored, tidy, type Texts } from './content'
+import { lang, speak, t } from './i18n'
 
 const DEFAULTS: Settings = {
-  whole: false, sort: 'level', reverse: false, zoom: 1, paper: 'paper', names: false, fx: 'none', quality: 'auto', detail: 1, late: 1, hue: 'none', cursor: 'frame', tail: true, tone: 'red', lit: true, look: 1, fps: false, ear: false, shown: false, volBand: 0.9, volSolo: 0.7, volClick: 0.7, click: false, countIn: 1, wait: 0, loopBreath: true, a4: 440,
+  lang: 'auto', whole: false, sort: 'level', reverse: false, zoom: 1, paper: 'paper', names: false, fx: 'none', quality: 'auto', detail: 1, late: 1, hue: 'none', cursor: 'frame', tail: true, tone: 'red', lit: true, look: 1, fps: false, ear: false, shown: false, volBand: 0.9, volSolo: 0.7, volClick: 0.7, click: false, countIn: 1, wait: 0, loopBreath: true, a4: 440,
   speakers: [{ id: 'device', name: 'Este dispositivo', delay: null }], speaker: 'device', keepAwake: true,
 }
 export const settings = reactive<Settings>({ ...DEFAULTS })
 export const profiles = ref<Profile[]>([])
 export const profile = ref<Profile | null>(null)
-export const pieces = shallowRef<PieceCard[]>([])
+const raw = shallowRef<PieceCard[]>([]), texts = shallowRef<Texts>({})
+/** The catalogue, with its titles in the language in use. The Spanish ones are kept in `es`, to be found by them too. */
+export const pieces = computed(() => (lang.value === 'es' ? raw.value : raw.value.map(p => { const x = texts.value[p.id]; return x && !p.imported ? { ...p, ...x, es: `${p.title} ${p.subtitle}` } : p })))
 export const states = reactive<Record<string, PieceState>>({})
 export const sessions = shallowRef<Session[]>([])
 export const offline = ref<Set<string>>(new Set())
@@ -23,16 +26,16 @@ export const loadError = ref('')
 export const toasts = ref<{ id: number; text: string; action?: string; run?: () => void }[]>([])
 let tn = 0
 export function toast(text: string, action?: string, run?: () => void) {
-  const id = ++tn; toasts.value = [...toasts.value.slice(-1), { id, text, action, run }]
+  const id = ++tn; toasts.value = [...toasts.value.slice(-1), { id, text: t(text), action: action && t(action), run }]
   setTimeout(() => dismiss(id), action ? 9000 : 4200)
 }
-export const dismiss = (id: number) => { toasts.value = toasts.value.filter(t => t.id !== id) }
+export const dismiss = (id: number) => { toasts.value = toasts.value.filter(x => x.id !== id) }
 
 let saving = 0
 export async function boot() {
   const kept = (await getKV<Partial<Settings>>('settings')) ?? {}
   if (!kept.look) { delete kept.cursor; delete kept.fx; if (kept.tone === 'white') delete kept.tone }            // until then the notes went up in smoke and the cursor glided: now both are a choice
-  Object.assign(settings, kept)
+  Object.assign(settings, kept); speak(settings.lang); watch(() => settings.lang, async l => { speak(l); await refreshPieces() })
   watch(settings, () => { clearTimeout(saving); saving = window.setTimeout(() => void setKV('settings', settings).catch(() => toast('No se han podido guardar los ajustes: el navegador no deja escribir')), 250) }, { deep: true })
   profiles.value = await (await db()).getAll('profiles')
   const last = await getKV<string>('profile'), p = profiles.value.find(x => x.id === last) ?? profiles.value[0]
@@ -40,7 +43,7 @@ export async function boot() {
   await refreshPieces()
 }
 export async function refreshPieces() {
-  try { pieces.value = await catalogue(); loadError.value = ''; offline.value = await stored(pieces.value); void tidy(pieces.value.filter(p => !p.imported)) }
+  try { if (lang.value === 'en' && !Object.keys(texts.value).length) texts.value = await english(); raw.value = await catalogue(); loadError.value = ''; offline.value = await stored(raw.value); void tidy(raw.value.filter(p => !p.imported)) }
   catch { loadError.value = 'No se ha podido cargar la biblioteca. Comprueba la conexión y vuelve a intentarlo.' }
 }
 

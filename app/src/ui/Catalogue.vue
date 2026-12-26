@@ -1,7 +1,8 @@
 <script setup lang="ts">
+import { t, tone } from '../core/i18n'
 import { computed } from 'vue'
 import type { PieceCard } from '../core/types'
-import { arrange, SORTS, type Sort } from '../core/catalog'
+import { arrange, folk, SORTS, type Sort } from '../core/catalog'
 import { mmss } from '../core/time'
 import { settings, stateOf, states } from '../core/state'
 import Cover from './Cover.vue'
@@ -14,13 +15,13 @@ const groups = computed(() => arrange(p.pieces, sort.value, settings.reverse, id
 /** Touching the order in use turns it round */
 function by(k: Sort) { if (k === sort.value) settings.reverse = !settings.reverse; else { settings.sort = k; settings.reverse = false } }
 const total = computed(() => { const m = Math.round(p.pieces.reduce((a, c) => a + c.duration, 0) / 60); return m < 60 ? `${m} min` : `${Math.floor(m / 60)} h ${m % 60} min` })
-const under = (c: PieceCard) => [c.subtitle && (sort.value === 'author' || c.subtitle.includes(c.composer)) ? '' : c.composer, c.subtitle, c.duo ? 'a dúo' : c.alone ? 'sin banda' : ''].filter(Boolean).join(' · ')
+const under = (c: PieceCard) => [c.subtitle && (sort.value === 'author' || c.subtitle.includes(c.composer) || folk(c)) ? '' : t(c.composer), c.subtitle, c.duo ? t('a dúo') : c.alone ? t('sin banda') : ''].filter(Boolean).join(' · ')
 </script>
 <template>
-  <p class="sum"><b class="num">{{ pieces.length }}</b> {{ pieces.length === 1 ? 'pieza' : 'piezas' }} <span>· {{ total }} de música</span></p>
-  <div class="hs chips" role="group" aria-label="Ordenar por"><button v-for="(name, k) in SORTS" :key="k" class="chip" :aria-pressed="sort === k" :title="sort === k ? 'Toca para darle la vuelta' : undefined" @click="by(k)">{{ name }}<Icon v-if="sort === k" :name="settings.reverse ? 'up' : 'down'" :size="16" /><span v-if="sort === k" class="sr">{{ settings.reverse ? 'al revés' : 'en orden' }}</span></button></div>
+  <p class="sum"><b class="num">{{ pieces.length }}</b> {{ t(pieces.length === 1 ? 'pieza' : 'piezas') }} <span>{{ t('· {0} de música', total) }}</span></p>
+  <div class="hs chips" role="group" :aria-label="t('Ordenar por')"><button v-for="(name, k) in SORTS" :key="k" class="chip" :aria-pressed="sort === k" :title="sort === k ? t('Toca para darle la vuelta') : undefined" @click="by(k)">{{ t(name) }}<Icon v-if="sort === k" :name="settings.reverse ? 'up' : 'down'" :size="16" /><span v-if="sort === k" class="sr">{{ settings.reverse ? t('al revés') : t('en orden') }}</span></button></div>
   <section v-for="g in groups" :key="g.name">
-    <h2><Level v-if="g.level" :n="g.level" /><span>{{ g.name }}</span><small class="num">{{ g.list.length }}</small></h2>
+    <h2><Level v-if="g.level" :n="g.level" /><span>{{ tone(t(g.name)) }}</span><small class="num">{{ g.list.length }}</small></h2>
     <div class="list"><button v-for="c in g.list" :key="c.id" :data-id="c.id" class="it" @click="emit('open', c)">
       <span class="art" :style="opened === c.id ? { viewTransitionName: 'cover' } : undefined"><Cover :card="c" /></span>
       <span class="tx"><b>{{ c.title }}</b><span>{{ under(c) }}</span></span>

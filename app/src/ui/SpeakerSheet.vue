@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { t } from '../core/i18n'
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import Sheet from './Sheet.vue'
 import Icon from './Icon.vue'
@@ -24,14 +25,14 @@ function add() { const n = name.value.trim(); if (!n) return; const id = 's' + D
 function drop(id: string) { settings.speakers = settings.speakers.filter(s => s.id !== id); if (settings.speaker === id) settings.speaker = 'device' }
 </script>
 <template>
-  <Sheet title="Altavoz" @close="$emit('close')">
-    <div class="row wrap"><button v-for="s in settings.speakers" :key="s.id" class="chip" :aria-pressed="s.id === settings.speaker" @click="settings.speaker = s.id">{{ s.name }}</button><button class="chip" @click="adding = !adding"><Icon name="plus" :size="18" style="vertical-align:-4px" /> Otro</button></div>
-    <form v-if="adding" class="row add" @submit.prevent="add"><input v-model="name" type="text" maxlength="24" placeholder="Altavoz del salón" aria-label="Nombre del altavoz"><button class="btn main">Añadir</button></form>
-    <p class="dim">La bola debe cruzar la línea justo cuando oyes el golpe. Si el golpe llega tarde, sube el retardo.</p>
+  <Sheet :title="t('Altavoz')" @close="$emit('close')">
+    <div class="row wrap"><button v-for="s in settings.speakers" :key="s.id" class="chip" :aria-pressed="s.id === settings.speaker" @click="settings.speaker = s.id">{{ t(s.name) }}</button><button class="chip" @click="adding = !adding"><Icon name="plus" :size="18" style="vertical-align:-4px" /> {{ t('Otro') }}</button></div>
+    <form v-if="adding" class="row add" @submit.prevent="add"><input v-model="name" type="text" maxlength="24" :placeholder="t('Altavoz del salón')" :aria-label="t('Nombre del altavoz')"><button class="btn main">{{ t('Añadir') }}</button></form>
+    <p class="dim">{{ t('La bola debe cruzar la línea justo cuando oyes el golpe. Si el golpe llega tarde, sube el retardo.') }}</p>
     <div ref="lane" class="lane"><b /><div ref="ball" class="ball" /></div>
-    <div class="row"><button class="btn round soft" aria-label="Bajar 10 milisegundos" @click="set(ms - 10)"><Icon name="minus" /></button><Slider class="grow" label="Retardo" :min="0" :max="600" :step="5" :model-value="ms" @update:model-value="set" /><button class="btn round soft" aria-label="Subir 10 milisegundos" @click="set(ms + 10)"><Icon name="plus" /></button></div>
-    <div class="row foot"><output class="num grow">{{ ms }} ms<small v-if="speaker.delay === null" class="dim"> · calculado por el navegador</small></output>
-      <button v-if="speaker.id !== 'device'" class="btn soft" @click="drop(speaker.id)">Quitar</button><button v-else-if="speaker.delay !== null" class="btn soft" @click="set(null)">Automático</button></div>
+    <div class="row"><button class="btn round soft" :aria-label="t('Bajar 10 milisegundos')" @click="set(ms - 10)"><Icon name="minus" /></button><Slider class="grow" :label="t('Retardo')" :min="0" :max="600" :step="5" :model-value="ms" @update:model-value="set" /><button class="btn round soft" :aria-label="t('Subir 10 milisegundos')" @click="set(ms + 10)"><Icon name="plus" /></button></div>
+    <div class="row foot"><output class="num grow">{{ t('{0} ms', ms) }}<small v-if="speaker.delay === null" class="dim"> {{ t('· calculado por el navegador') }}</small></output>
+      <button v-if="speaker.id !== 'device'" class="btn soft" @click="drop(speaker.id)">{{ t('Quitar') }}</button><button v-else-if="speaker.delay !== null" class="btn soft" @click="set(null)">{{ t('Automático') }}</button></div>
   </Sheet>
 </template>
 <style scoped>

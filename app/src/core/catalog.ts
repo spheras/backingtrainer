@@ -9,6 +9,8 @@ export interface Group { name: string; level?: number; list: PieceCard[] }
 
 const words = new Intl.Collator('es', { numeric: true, sensitivity: 'base', ignorePunctuation: true }).compare
 
+/** «Popular vasca» already says that nobody signs it */
+export const folk = (c: PieceCard) => /^tradicional/i.test(c.composer) && /popular|tradicional|traditional/i.test(c.subtitle)
 /** «Ludwig van Beethoven» -> «Beethoven, Ludwig van»: people look composers up by their surname */
 export function byline(composer: string): string {
   const c = composer.trim().replace(/^atribuid[ao] a /i, ''); if (!c) return 'Sin autor'

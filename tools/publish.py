@@ -14,6 +14,7 @@ tmp = Path(tempfile.mkdtemp(prefix='bt-pages-')) / 'site'; git('worktree', 'add'
 try:
     to = tmp / WHERE; shutil.rmtree(to, ignore_errors=True); shutil.copytree(DIST, to, ignore=lambda d, n: [x for x in n if Path(d).name == 'content' and x in HOLD])
     i = to / 'content/index.json'; d = json.loads(i.read_text(encoding='utf8')); d['pieces'] = [p for p in d['pieces'] if p['id'] not in HOLD]; i.write_text(json.dumps(d, ensure_ascii=False, separators=(',', ':')), encoding='utf8'); (tmp / '.nojekyll').touch()
+    e = to / 'content/en.json'; e.write_text(json.dumps({k: v for k, v in json.loads(e.read_text(encoding='utf8')).items() if k not in HOLD}, ensure_ascii=False, separators=(',', ':')), encoding='utf8')
     git('-c', 'core.autocrlf=false', 'add', '-A', '-f', WHERE, '.nojekyll', cwd=tmp); outside = [f for f in git('diff', '--cached', '--name-only', cwd=tmp).splitlines() if not f.startswith(WHERE + '/') and f != '.nojekyll']; assert not outside, outside
     if git('status', '--porcelain', cwd=tmp): git('commit', '-m', f'BackingTrainer 2 in /{WHERE}/ ({git("rev-parse", "--short", "HEAD")})', cwd=tmp)
     size = sum(f.stat().st_size for f in to.rglob('*') if f.is_file()); print(f"{len(d['pieces'])} piezas, {size / 1e6:.0f} MB en gh-pages:/{WHERE}/, commit {git('rev-parse', '--short', 'gh-pages')}. Sin subir.")

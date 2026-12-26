@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { t, tone } from '../core/i18n'
 import { computed, ref } from 'vue'
 import { settings } from '../core/state'
 import { EFFECTS } from '../fx'
@@ -10,24 +11,24 @@ import Toggle from './Toggle.vue'
 defineProps<{ brief?: boolean }>()
 const QUALITY = [['auto', 'Automática'], ['low', 'Alto rendimiento'], ['mid', 'Equilibrada'], ['high', 'Máxima']] as const
 const trying = ref(settings.fx !== 'none'), all = [{ id: 'none', name: 'Ninguno', note: 'Solo la partitura', eats: false }, ...EFFECTS], now = computed(() => all.find(e => e.id === settings.fx))
-const why = computed(() => ({ auto: 'Empieza al máximo y baja sola si a este aparato le cuesta.', low: 'Efectos con menos detalle. Para móviles modestos o para ahorrar batería.', mid: 'Un poco menos de detalle, casi igual de bonito.', high: 'Todo el detalle siempre, aunque vaya justo.' })[settings.quality])
+const why = computed(() => ({ auto: t('Empieza al máximo y baja sola si a este aparato le cuesta.'), low: t('Efectos con menos detalle. Para móviles modestos o para ahorrar batería.'), mid: t('Un poco menos de detalle, casi igual de bonito.'), high: t('Todo el detalle siempre, aunque vaya justo.') })[settings.quality])
 const cols = computed(() => colours('names', paperOf(settings.paper)))
 </script>
 <template>
   <div class="see"><Sample /></div>
-  <h3>Papel</h3><div class="pp" role="group" aria-label="Papel"><button v-for="p in PAPERS" :key="p.id" :aria-pressed="settings.paper === p.id" :style="pageStyle(p)" @click="settings.paper = p.id"><i><svg viewBox="0 0 60 34"><path d="M4 9H56M4 14H56M4 19H56M4 24H56M4 29H56" stroke="currentColor" stroke-width=".7" /><ellipse cx="29" cy="21.5" rx="3.6" ry="2.6" transform="rotate(-20 29 21.5)" fill="currentColor" /><path d="M32.3 21V6" stroke="currentColor" /></svg></i>{{ p.name }}</button></div>
-  <h3>Color de las notas</h3><div class="ch"><button v-for="h in HUES" :key="h.id" class="chip" :aria-pressed="settings.hue === h.id" @click="settings.hue = h.id">{{ h.name }}</button></div><p class="dim small">{{ HUES.find(h => h.id === settings.hue)?.note }}</p>
-  <div v-if="settings.hue === 'names'" class="key" :style="{ background: paperOf(settings.paper).edge }"><b v-for="(n, i) in DO" :key="n" :style="{ color: cols[i] }">{{ n }}</b></div>
-  <h3>Cursor</h3><div class="ch"><button v-for="[k, n] in CURSORS" :key="k" class="chip" :aria-pressed="settings.cursor === k" @click="settings.cursor = k">{{ n }}</button></div>
-  <template v-if="settings.cursor !== 'none'"><div class="to" role="group" aria-label="Color del cursor"><button v-for="[k, n, c] in TONES" :key="k" :aria-label="n" :aria-pressed="settings.tone === k" @click="settings.tone = k"><i :style="{ background: c }" /></button></div><Toggle v-if="settings.cursor !== 'frame'" v-model="settings.tail" label="Deja una estela al pasar" /></template>
-  <Toggle v-model="settings.lit" label="Pintar la nota que suena" />
-  <button class="exp" :aria-expanded="trying" @click="trying = !trying"><span class="grow"><b>Experimental</b><small class="dim">Notas que se evaporan y otros efectos en pruebas</small></span><Icon :name="trying ? 'minus' : 'plus'" /></button>
+  <h3>{{ t('Papel') }}</h3><div class="pp" role="group" :aria-label="t('Papel')"><button v-for="p in PAPERS" :key="p.id" :aria-pressed="settings.paper === p.id" :style="pageStyle(p)" @click="settings.paper = p.id"><i><svg viewBox="0 0 60 34"><path d="M4 9H56M4 14H56M4 19H56M4 24H56M4 29H56" stroke="currentColor" stroke-width=".7" /><ellipse cx="29" cy="21.5" rx="3.6" ry="2.6" transform="rotate(-20 29 21.5)" fill="currentColor" /><path d="M32.3 21V6" stroke="currentColor" /></svg></i>{{ t(p.name) }}</button></div>
+  <h3>{{ t('Color de las notas') }}</h3><div class="ch"><button v-for="h in HUES" :key="h.id" class="chip" :aria-pressed="settings.hue === h.id" @click="settings.hue = h.id">{{ t(h.name) }}</button></div><p class="dim small">{{ t(HUES.find(h => h.id === settings.hue)?.note ?? '') }}</p>
+  <div v-if="settings.hue === 'names'" class="key" :style="{ background: paperOf(settings.paper).edge }"><b v-for="(n, i) in DO" :key="n" :style="{ color: cols[i] }">{{ tone(n) }}</b></div>
+  <h3>{{ t('Cursor') }}</h3><div class="ch"><button v-for="[k, n] in CURSORS" :key="k" class="chip" :aria-pressed="settings.cursor === k" @click="settings.cursor = k">{{ t(n) }}</button></div>
+  <template v-if="settings.cursor !== 'none'"><div class="to" role="group" :aria-label="t('Color del cursor')"><button v-for="[k, n, c] in TONES" :key="k" :aria-label="t(n)" :aria-pressed="settings.tone === k" @click="settings.tone = k"><i :style="{ background: c }" /></button></div><Toggle v-if="settings.cursor !== 'frame'" v-model="settings.tail" :label="t('Deja una estela al pasar')" /></template>
+  <Toggle v-model="settings.lit" :label="t('Pintar la nota que suena')" />
+  <button class="exp" :aria-expanded="trying" @click="trying = !trying"><span class="grow"><b>{{ t('Experimental') }}</b><small class="dim">{{ t('Notas que se evaporan y otros efectos en pruebas') }}</small></span><Icon :name="trying ? 'minus' : 'plus'" /></button>
   <template v-if="trying">
-  <h3>Efecto de las notas</h3><div class="ch fx"><button v-for="e in all" :key="e.id" class="chip" :aria-pressed="settings.fx === e.id" @click="settings.fx = e.id">{{ e.name }}</button></div><p class="dim small">{{ now?.note }}</p>
-  <template v-if="now?.eats"><h3>Cuándo se va la nota</h3><div class="ch"><button v-for="[k, n] in GOES" :key="k" class="chip" :aria-pressed="settings.late === k" @click="settings.late = k">{{ n }}</button></div></template>
-  <template v-if="settings.fx !== 'none'"><h3>Calidad</h3><div class="ch"><button v-for="[k, n] in QUALITY" :key="k" class="chip" :aria-pressed="settings.quality === k" @click="settings.quality = k; settings.detail = 1">{{ n }}</button></div><p class="dim small">{{ why }}</p></template>
+  <h3>{{ t('Efecto de las notas') }}</h3><div class="ch fx"><button v-for="e in all" :key="e.id" class="chip" :aria-pressed="settings.fx === e.id" @click="settings.fx = e.id">{{ t(e.name) }}</button></div><p class="dim small">{{ t(now?.note ?? '') }}</p>
+  <template v-if="now?.eats"><h3>{{ t('Cuándo se va la nota') }}</h3><div class="ch"><button v-for="[k, n] in GOES" :key="k" class="chip" :aria-pressed="settings.late === k" @click="settings.late = k">{{ t(n) }}</button></div></template>
+  <template v-if="settings.fx !== 'none'"><h3>{{ t('Calidad') }}</h3><div class="ch"><button v-for="[k, n] in QUALITY" :key="k" class="chip" :aria-pressed="settings.quality === k" @click="settings.quality = k; settings.detail = 1">{{ t(n) }}</button></div><p class="dim small">{{ why }}</p></template>
   </template>
-  <Toggle v-if="!brief" v-model="settings.fps" label="Ver los fotogramas por segundo" note="Un número en la esquina mientras tocas" />
+  <Toggle v-if="!brief" v-model="settings.fps" :label="t('Ver los fotogramas por segundo')" :note="t('Un número en la esquina mientras tocas')" />
 </template>
 <style scoped>
 h3{font-size:18px;margin:18px 0 8px}.ch{display:flex;flex-wrap:wrap;gap:8px}p{margin:8px 0 0}.see{position:sticky;top:8px;z-index:2;margin-top:12px;border-radius:18px;box-shadow:0 6px 18px #0006}

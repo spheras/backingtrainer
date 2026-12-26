@@ -7,6 +7,7 @@ let top = 0, by: { id: string; y: number } | null = null
 const rows: Record<number, number> = {}
 </script>
 <script setup lang="ts">
+import { plural, t } from '../core/i18n'
 import { computed, nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
 import type { PieceCard } from '../core/types'
 import { christmas, suggest } from '../core/practice'
@@ -32,7 +33,7 @@ onMounted(() => { el.value!.scrollTop = top; settle(); hs().forEach((r, i) => { 
 onBeforeUnmount(() => { top = el.value!.scrollTop; const r = [...el.value!.querySelectorAll<HTMLElement>('.it')].find(x => x.getBoundingClientRect().top > 60); by = r && top ? { id: r.dataset.id!, y: r.getBoundingClientRect().top } : null; hs().forEach((r, i) => { rows[i] = r.scrollLeft }) })
 const flat = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
 const all = computed(() => pieces.value.filter(p => !kids.value || p.kids || p.imported))
-const looked = computed(() => { const q = flat(text.value.trim()).split(/\s+/).filter(Boolean); return q.length ? all.value.filter(p => { const t = flat(`${p.title} ${p.subtitle} ${p.composer} ${p.collection}`); return q.every(w => t.includes(w)) }) : all.value })
+const looked = computed(() => { const q = flat(text.value.trim()).split(/\s+/).filter(Boolean); return q.length ? all.value.filter(p => { const w = flat(`${p.title} ${p.subtitle} ${p.composer} ${t(p.composer)} ${t(p.collection)} ${p.es ?? ''}`); return q.every(x => w.includes(x)) }) : all.value })
 const found = computed(() => pick(looked.value, choice, states)), opts = computed(() => options(looked.value, choice, states)), marks = computed(() => chosen(choice)), panel = ref(false)
 /** The whole catalogue is on view: because it was asked for, or because something is being looked for */
 const whole = computed(() => settings.whole || !!text.value.trim() || !!marks.value.length)
@@ -48,36 +49,36 @@ const groups = computed(() => { const m = new Map<string, PieceCard[]>(); if (se
 /** Covers in each row of the first page: the rest are one touch away */
 const SOME = 10
 const openPiece = (p: PieceCard) => go({ piece: p.id })
-const hi = computed(() => { const h = new Date().getHours(); return h < 6 ? 'Buenas noches' : h < 13 ? 'Buenos días' : h < 21 ? 'Buenas tardes' : 'Buenas noches' })
+const hi = computed(() => { const h = new Date().getHours(); return h < 6 ? t('Buenas noches') : h < 13 ? t('Buenos días') : h < 21 ? t('Buenas tardes') : t('Buenas noches') })
 const cover = (p: PieceCard, o: string | null) => (o === p.id ? { viewTransitionName: 'cover' } : undefined)
 </script>
 <template>
   <div ref="el" class="screen">
     <div class="wide">
-      <header class="row head"><h1 class="grow">{{ hi }}<template v-if="profile">, {{ profile.name }}</template></h1><component :is="kids ? 'span' : 'button'" v-if="profile" class="who" :style="{ background: profile.color }" :aria-label="`Perfil de ${profile.name}`" @click="!kids && tab('settings')">{{ profile.name[0]?.toUpperCase() }}</component></header>
-      <div v-if="loadError" class="panel err"><p>{{ loadError }}</p><button class="btn" @click="refreshPieces()">Reintentar</button></div>
+      <header class="row head"><h1 class="grow">{{ hi }}<template v-if="profile">, {{ profile.name }}</template></h1><component :is="kids ? 'span' : 'button'" v-if="profile" class="who" :style="{ background: profile.color }" :aria-label="t('Perfil de {0}', profile.name)" @click="!kids && tab('settings')">{{ profile.name[0]?.toUpperCase() }}</component></header>
+      <div v-if="loadError" class="panel err"><p>{{ t(loadError) }}</p><button class="btn" @click="refreshPieces()">{{ t('Reintentar') }}</button></div>
 
       <template v-if="kids"><div class="grid big"><button v-for="(p, i) in all" :key="p.id" class="k press" :style="{ '--d': Math.min(i, 10) * 40 + 'ms' }" @click="openPiece(p)"><span class="art" :style="cover(p, opened)"><Cover :card="p" /></span><b>{{ p.title }}</b><Stars :n="stateOf(p.id).stars" :size="28" /></button></div></template>
       <template v-else>
-        <div class="two" role="group" aria-label="Qué se ve"><button :aria-pressed="!whole" @click="clear(); settings.whole = false">Para ti</button><button :aria-pressed="whole" @click="settings.whole = true">Todas <span class="num">{{ all.length }}</span></button></div>
-        <button v-if="hero && !whole" class="hero press" @click="openPiece(hero)"><Cover :card="hero" wide /><span class="ov"><small>{{ last ? 'Sigue donde lo dejaste' : 'Para empezar' }}</small><strong>{{ hero.title }}</strong><span class="row">{{ hero.composer }}<Level :n="hero.level" /><span v-if="last" class="num">{{ Math.round(stateOf(hero.id).rate * 100) }} %</span></span></span></button>
-        <div class="find"><label class="s"><Icon name="search" :size="20" /><input v-model="text" type="search" placeholder="Título o compositor" aria-label="Buscar"></label>
-          <button class="btn round fb" :class="{ on: marks.length, side: whole }" :aria-label="marks.length ? `Filtros, ${marks.length} en uso` : 'Filtros'" @click="panel = true"><Icon name="filter" /><b v-if="marks.length" class="num">{{ marks.length }}</b></button><button class="btn round" aria-label="Añadir la mía" @click="go({ importing: true })"><Icon name="plus" /></button></div>
+        <div class="two" role="group" :aria-label="t('Qué se ve')"><button :aria-pressed="!whole" @click="clear(); settings.whole = false">{{ t('Para ti') }}</button><button :aria-pressed="whole" @click="settings.whole = true">{{ t('Todas') }} <span class="num">{{ all.length }}</span></button></div>
+        <button v-if="hero && !whole" class="hero press" @click="openPiece(hero)"><Cover :card="hero" wide /><span class="ov"><small>{{ last ? t('Sigue donde lo dejaste') : t('Para empezar') }}</small><strong>{{ hero.title }}</strong><span class="row">{{ t(hero.composer) }}<Level :n="hero.level" /><span v-if="last" class="num">{{ Math.round(stateOf(hero.id).rate * 100) }} %</span></span></span></button>
+        <div class="find"><label class="s"><Icon name="search" :size="20" /><input v-model="text" type="search" :placeholder="t('Título o compositor')" :aria-label="t('Buscar')"></label>
+          <button class="btn round fb" :class="{ on: marks.length, side: whole }" :aria-label="marks.length ? t('Filtros, {0} en uso', marks.length) : t('Filtros')" @click="panel = true"><Icon name="filter" /><b v-if="marks.length" class="num">{{ marks.length }}</b></button><button class="btn round" :aria-label="t('Añadir la mía')" @click="go({ importing: true })"><Icon name="plus" /></button></div>
         <div v-if="whole" class="cat">
           <aside><Filters :options="opts" @toggle="toggle" /></aside>
           <div>
             <Levels :options="opts.level" @toggle="toggle('level', $event)" />
-            <div v-if="marks.length" class="marks"><button v-for="m in marks" :key="m.id + m.value" class="chip" :aria-label="`Quitar ${m.label}`" @click="toggle(m.id, m.value)">{{ m.label }}<Icon name="close" :size="15" /></button><button class="lnk" @click="clear()">Quitar todos</button></div>
+            <div v-if="marks.length" class="marks"><button v-for="m in marks" :key="m.id + m.value" class="chip" :aria-label="t('Quitar {0}', t(m.label))" @click="toggle(m.id, m.value)">{{ t(m.label) }}<Icon name="close" :size="15" /></button><button class="lnk" @click="clear()">{{ t('Quitar todos') }}</button></div>
             <Catalogue v-if="found.length" :pieces="found" :opened="opened" @open="openPiece" />
-            <p v-else class="none">Nada por aquí con esos filtros. <button class="lnk" @click="clear()">Ver todo</button></p>
+            <p v-else class="none">{{ t('Nada por aquí con esos filtros.') }} <button class="lnk" @click="clear()">{{ t('Ver todo') }}</button></p>
           </div>
         </div>
         <template v-else>
-          <section v-if="ideas.length"><h2>A tu medida</h2><div class="hs"><button v-for="p in ideas" :key="p.id" class="c press" @click="openPiece(p)"><span class="art"><Cover :card="p" /></span><b>{{ p.title }}</b><span class="m"><Level :n="p.level" />{{ mmss(p.duration) }}</span></button></div></section>
-          <section><h2>Por instrumento</h2><div class="hs ins"><button v-for="i in players" :key="i.name" class="i press" @click="only('instrument', i.name)"><Instrument :name="i.name" :size="46" /><b>{{ i.name }}</b><span class="num">{{ i.n }} {{ i.n === 1 ? 'pieza' : 'piezas' }}</span></button></div></section>
-          <section v-for="[name, list] in groups" :key="name"><h2 class="hd"><span>{{ name }}</span><button v-if="list.length > SOME" @click="only('kind', name)">Ver las <span class="num">{{ list.length }}</span><Icon name="next" :size="18" /></button></h2><div class="hs"><button v-for="p in list.slice(0, SOME)" :key="p.id" class="c press" @click="openPiece(p)"><span class="art" :style="cover(p, opened)"><Cover :card="p" /></span><b>{{ p.title }}</b><span class="m"><Level :n="p.level" />{{ p.composer }}</span></button></div></section>
+          <section v-if="ideas.length"><h2>{{ t('A tu medida') }}</h2><div class="hs"><button v-for="p in ideas" :key="p.id" class="c press" @click="openPiece(p)"><span class="art"><Cover :card="p" /></span><b>{{ p.title }}</b><span class="m"><Level :n="p.level" />{{ mmss(p.duration) }}</span></button></div></section>
+          <section><h2>{{ t('Por instrumento') }}</h2><div class="hs ins"><button v-for="i in players" :key="i.name" class="i press" @click="only('instrument', i.name)"><Instrument :name="i.name" :size="46" /><b>{{ t(i.name) }}</b><span class="num">{{ plural(i.n, 'pieza', 'piezas') }}</span></button></div></section>
+          <section v-for="[name, list] in groups" :key="name"><h2 class="hd"><span>{{ t(name) }}</span><button v-if="list.length > SOME" @click="only('kind', name)">{{ t('Ver las') }} <span class="num">{{ list.length }}</span><Icon name="next" :size="18" /></button></h2><div class="hs"><button v-for="p in list.slice(0, SOME)" :key="p.id" class="c press" @click="openPiece(p)"><span class="art" :style="cover(p, opened)"><Cover :card="p" /></span><b>{{ p.title }}</b><span class="m"><Level :n="p.level" />{{ t(p.composer) }}</span></button></div></section>
         </template>
-        <Sheet v-if="panel" title="Filtros" @close="panel = false"><Filters :options="opts" level @toggle="toggle" /><div class="foot"><button class="btn soft" :disabled="!marks.length" @click="clear()">Quitar todos</button><button class="btn main" @click="panel = false">{{ found.length === 1 ? 'Ver la pieza' : `Ver ${found.length} piezas` }}</button></div></Sheet>
+        <Sheet v-if="panel" :title="t('Filtros')" @close="panel = false"><Filters :options="opts" level @toggle="toggle" /><div class="foot"><button class="btn soft" :disabled="!marks.length" @click="clear()">{{ t('Quitar todos') }}</button><button class="btn main" @click="panel = false">{{ found.length === 1 ? t('Ver la pieza') : t('Ver {0} piezas', found.length) }}</button></div></Sheet>
       </template>
     </div>
   </div>

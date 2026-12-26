@@ -6,6 +6,7 @@ export interface PieceCard {
   kids: boolean; level: number; duration: number; bpm: number; keyName: string
   palette: [string, string, string]; ambience: Ambience; instrument: string; range: [number, number]
   contour: number[]; size: number; rev: string; imported?: boolean; /** a score for one: nobody plays along */ alone?: boolean; /** two voices and no recording: one is for the player, the other is played on the spot */ duo?: boolean
+  /** in another language: what it is about, and how it is called in Spanish */ about?: string; es?: string
 }
 
 /** Everything about a piece. Positions are quarter notes from the first bar; `map` turns them into seconds of audio. */
@@ -43,6 +44,7 @@ export interface Profile {
   instrument: string; transpose: number; goal: number
 }
 export interface Settings {
+  /** 'auto': the one of the browser */ lang: 'auto' | 'es' | 'en'
   /** the library shows the whole catalogue, in this order (core/catalog.ts) */ whole: boolean; sort: string; reverse: boolean
   zoom: number; /** id of a paper in fx/looks.ts */ paper: string; names: boolean; /** colours of the notes */ hue: 'none' | 'names' | 'height'
   /** id of an effect in fx/index.ts, or 'none' */ fx: string; quality: 'auto' | 'low' | 'mid' | 'high'

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { t } from '../core/i18n'
 import { FACETS, type FacetId, type Option } from '../core/filter'
 import { profile } from '../core/state'
 import Instrument from './Instrument.vue'
@@ -8,8 +9,8 @@ const emit = defineEmits<{ toggle: [FacetId, string] }>()
 </script>
 <template>
   <div class="fs">
-    <template v-for="(f, id) in FACETS" :key="id"><section v-if="(id !== 'level' || level) && options[id].length > 1" :aria-label="f.name"><h3>{{ f.name }}</h3>
-      <div class="os"><button v-for="o in options[id]" :key="o.value" class="chip o" :class="{ zero: !o.n }" :aria-pressed="o.on" @click="emit('toggle', id, o.value)"><Instrument v-if="id === 'instrument'" :name="o.value" :size="24" />{{ o.label }}<small v-if="id === 'instrument' && o.value === profile?.instrument">el tuyo</small><span class="num">{{ o.n }}</span></button></div></section></template>
+    <template v-for="(f, id) in FACETS" :key="id"><section v-if="(id !== 'level' || level) && options[id].length > 1" :aria-label="t(f.name)"><h3>{{ t(f.name) }}</h3>
+      <div class="os"><button v-for="o in options[id]" :key="o.value" class="chip o" :class="{ zero: !o.n }" :aria-pressed="o.on" @click="emit('toggle', id, o.value)"><Instrument v-if="id === 'instrument'" :name="o.value" :size="24" />{{ t(o.label) }}<small v-if="id === 'instrument' && o.value === profile?.instrument">{{ t('el tuyo') }}</small><span class="num">{{ o.n }}</span></button></div></section></template>
   </div>
 </template>
 <style scoped>
