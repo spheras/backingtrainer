@@ -4,3 +4,4 @@ numpy
 scipy
 soundfile
 music21
+resvg-py

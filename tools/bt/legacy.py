@@ -5,7 +5,7 @@ from pathlib import Path
 from concurrent.futures import ProcessPoolExecutor
 import xml.etree.ElementTree as ET
 import mido, numpy as np, soundfile as sf
-from . import render, score, build
+from . import check, render, score, tidy, build
 from .music import Piece, Section as S
 
 MM = 'Transcripción de Mike Magatagan.'
@@ -136,7 +136,7 @@ class Steady:
 
 def one(folder, o):
     f = {x.suffix: x for x in Path(folder).iterdir() if x.name.startswith(f"[{o['n']}]")}; m = mido.MidiFile(f['.mid']); d = build.OUT / o['id']; d.mkdir(parents=True, exist_ok=True)
-    (d / 'score.musicxml').write_text(expand(f['.xml'].read_text(encoding='utf-8'), o), encoding='utf-8'); solo, end, bars = score.verify(d / 'score.musicxml')
+    (d / 'score.musicxml').write_text(expand(f['.xml'].read_text(encoding='utf-8'), o), encoding='utf-8'); tidy.tidy(d / 'score.musicxml', False); solo, end, bars = score.verify(d / 'score.musicxml'); written = check.read(d / 'score.musicxml')[1][0][3]
     solo = [[q, x, n] for q, x, n in solo if x > 0]                            # grace notes stay in the score
     at = 0 if not o.get('mov') else o['mov'][0]; heard = lambda k: [[q - at, min(x, end - q + at), n] for q, x, n in track(m, k) if at - .01 <= q < at + end - .01]
     parts = {}
@@ -164,7 +164,7 @@ def one(folder, o):
     if alone: (d / 'backing.mp3').unlink(missing_ok=True)
     else: render.save(d / 'backing.mp3', acc)
     rights = MINE if o.get('private') else o.get('rights') or 'Obra en dominio público. ' + o.get('by', 'Partitura del catálogo de 2017.')
-    meta = dict(id=p.id, title=p.title, subtitle=p.subtitle, composer=p.composer, collection=p.collection, kids=False, bpm=round(bpm, 1), meter=list(sig), beat=p.beat, swing=False, key=p.key, bars=len(bars), duration=round(len(fl) / render.SR, 2),
+    meta = dict(id=p.id, title=p.title, subtitle=p.subtitle, composer=p.composer, collection=p.collection, kids=False, bpm=round(bpm, 1), meter=list(written), beat=p.beat, swing=False, key=p.key, bars=len(bars), duration=round(len(fl) / render.SR, 2),
                 instrument='Flauta', palette=list(o['palette']), ambience=o['ambience'], fire=[], about=o['about'], rights=rights, credits=build.CREDITS, private=bool(o.get('private')), alone=alone,
                 parts=['Grabación'] if o.get('mp3') else list({render.INST[k][6]: 0 for k in parts}), band=[[k, round(q, 3), round(x, 3), n] for k, v in parts.items() for q, x, n in v], recipe='legacy7')
     m = build.package(d, meta, solo, fl, sec, end)
@@ -177,4 +177,4 @@ if __name__ == '__main__':
         for o, f in [(o, ex.submit(one, sys.argv[1], o)) for o in OLD if len(sys.argv) < 3 or o['id'] in sys.argv[2:]]:
             try: print(f.result(), flush=True)
             except Exception as e: print('FAILED', o['id'], type(e).__name__, e, flush=True)
-    build.index()
+    build.index(); sys.exit(check.main(sys.argv[2:] or [o['id'] for o in OLD]))

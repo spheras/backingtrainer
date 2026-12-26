@@ -3,9 +3,10 @@ import { describe, expect, it } from 'vitest'
 import { TimeMap, SmoothClock, barAt, beatsOf, countIn, interp, mmss } from '../src/core/time'
 import { applySession, christmas, hardest, monday, newState, nextRate, perDay, starsFor, suggest } from '../src/core/practice'
 import { arrange, byline } from '../src/core/catalog'
-import { FACES, portrait } from '../src/core/portraits'
+import { FACES, portrait, SCENES } from '../src/core/portraits'
+import { style } from '../src/core/eras'
 import { person } from '../src/core/people'
-import { chosen, nothing, options, pick, signature } from '../src/core/filter'
+import { chosen, nothing, options, pulses, pick, signature } from '../src/core/filter'
 import { fits } from '../src/core/instruments'
 import { checkBackup } from '../src/core/db'
 import type { Bar, PieceCard, Session } from '../src/core/types'
@@ -73,7 +74,7 @@ describe('the whole catalogue', () => {
     expect(show(arrange(l, 'time'))).toEqual(['Hasta 2 minutos: b', 'De 2 a 4 minutos: c', 'Más de 4 minutos: a']); expect(show(arrange(l, 'key'))).toEqual(['Do mayor: c', 'Mi♭ mayor: b', 'Mi menor: a'])
     expect(show(arrange(l, 'recent', false, id => ({ a: now - 9 * 864e5, c: now - 1000 })[id] ?? 0, now))).toEqual(['Últimos 7 días: c', 'Último mes: a', 'Sin tocar todavía: b'])
   })
-  it('never loses a piece', () => { const l = Array.from({ length: 40 }, (_, i) => C('p' + i, { level: (i * 7) % 6, duration: i * 11, composer: ['', 'X Y', 'Z'][i % 3], keyName: ['', 'La menor'][i % 2] })); for (const s of ['level', 'author', 'title', 'time', 'key', 'kind', 'recent'] as const) { const g = arrange(l, s); expect(g.flatMap(x => x.list).length).toBe(40); expect(new Set(g.map(x => x.name)).size).toBe(g.length) } })
+  it('never loses a piece', () => { const l = Array.from({ length: 40 }, (_, i) => C('p' + i, { level: (i * 7) % 6, duration: i * 11, composer: ['', 'X Y', 'Z'][i % 3], keyName: ['', 'La menor'][i % 2] })); for (const s of ['level', 'author', 'style', 'title', 'time', 'pace', 'key', 'kind', 'recent'] as const) { const g = arrange(l, s); expect(g.flatMap(x => x.list).length).toBe(40); expect(new Set(g.map(x => x.name)).size).toBe(g.length) } })
 })
 
 describe('filters of the catalogue', () => {
@@ -91,7 +92,10 @@ describe('filters of the catalogue', () => {
     expect(o.map(x => `${x.label} ${x.n}`)).toEqual(['Bach, Johann Sebastian 2', 'Schumann, Clara 1', 'Schumann, Robert 1', 'Tradicional 1']); const c = { ...nothing(), author: [o[0].value], letter: ['B'] }
     expect(ids(pick(m, c, {}))).toBe('b'); expect(chosen(c, m).map(x => x.label)).toEqual(['Bach, Johann Sebastian', 'B'])
   })
+  it('the speed is that of the pulse, whatever the metre', () => { expect([P('a', { bpm: 84, beat: 1.5 }), P('b', { bpm: 152, beat: 2 }), P('c', { bpm: 66, beat: 0.5 }), P('d', { bpm: 140 })].map(pulses)).toEqual([56, 76, 44, 140]); expect(arrange([P('x', { bpm: 140 }), P('y', { bpm: 60 })], 'pace').map(g => `${g.name}: ${ids(g.list)}`)).toEqual(['Lenta, hasta 71: y', 'Rápida, desde 132: x']) })
+  it('everybody in the catalogue has a style', () => { const l = JSON.parse(readFileSync('public/content/index.json', 'utf8')).pieces as PieceCard[]; expect([...new Set(l.filter(p => !style(p)).map(p => person(p.composer)))]).toEqual([]) })
   it('every portrait is somebody in the catalogue, and has its picture', () => { const who = new Set((JSON.parse(readFileSync('public/content/index.json', 'utf8')).pieces as { composer: string }[]).map(p => person(p.composer))); for (const k of Object.keys(FACES)) { expect(who, k).toContain(k); expect(portrait(k), k).toBeTruthy() } })
+  it('every picture made for a piece is of one that exists', () => { const l = JSON.parse(readFileSync('public/content/index.json', 'utf8')).pieces as { id: string }[]; expect(SCENES.filter(s => !l.some(p => p.id === s))).toEqual([]); expect(SCENES).toContain('greensleeves') })
   it('a score belongs to every instrument it fits', () => { expect(fits({ range: [62, 74] })).toHaveLength(8); expect(fits({ range: [60, 90] })).toEqual(['Flauta']); expect(fits({ range: [40, 90] })).toEqual([]) })
   it('counts sharps and flats', () => { expect(['Do mayor', 'La menor', 'Si♭ mayor', 'Fa♯ mayor', 'Do menor', 'Do♯ menor', ''].map(signature)).toEqual([0, 0, -2, 6, -3, 4, null]) })
 })

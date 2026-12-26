@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { t } from './core/i18n'
 import { computed, defineAsyncComponent, ref, watch } from 'vue'
-import { childish, dismiss, kids, pieces, profile, toasts, works } from './core/state'
+import { dismiss, kids, pieces, profile, toasts, works } from './core/state'
 import { route, tab, type Tab } from './core/nav'
 import Library from './screens/Library.vue'
 import Piece from './screens/Piece.vue'
@@ -25,7 +25,7 @@ const DRAWN: Record<string, string> = { library: 'books', progress: 'trophy', tu
   <div v-else class="shell" :class="{ deep }">
     <Meadow v-if="kids" />
     <main class="body"><Work v-if="card?.moves" :key="card.id" :card="card" /><Piece v-else-if="card" :key="card.id" :card="card" /><Import v-else-if="route.importing" /><Library v-else-if="route.tab === 'library'" :opened="last" /><Progress v-else-if="route.tab === 'progress'" /><Tuner v-else-if="route.tab === 'tuner'" /><Settings v-else /></main>
-    <nav v-if="!deep" :aria-label="t('Secciones')"><button v-for="x in all" :key="x.id" :aria-current="route.tab === x.id ? 'page' : undefined" @click="tab(x.id)"><span><img v-if="kids" :src="pic(DRAWN[x.id])" alt=""><Icon v-else :name="x.icon" /></span>{{ kids && x.id === 'progress' ? t('Mis premios') : kids && x.id === 'library' ? t('Canciones') : t(x.name) }}</button><button v-if="kids" class="grown" @click="childish(false)"><span><Icon name="user" :size="30" /></span>{{ t('Mayores') }}</button></nav>
+    <nav v-if="!deep" :aria-label="t('Secciones')"><button v-for="x in all" :key="x.id" :aria-current="route.tab === x.id ? 'page' : undefined" @click="tab(x.id)"><span><img v-if="kids" :src="pic(DRAWN[x.id])" alt=""><Icon v-else :name="x.icon" /></span>{{ kids && x.id === 'progress' ? t('Mis premios') : kids && x.id === 'library' ? t('Canciones') : t(x.name) }}</button></nav>
   </div>
   <div class="toasts" aria-live="polite"><TransitionGroup name="t"><div v-for="t in toasts" :key="t.id" class="toast"><span>{{ t.text }}</span><button v-if="t.action" @click="t.run?.(); dismiss(t.id)">{{ t.action }}</button></div></TransitionGroup></div>
 </template>

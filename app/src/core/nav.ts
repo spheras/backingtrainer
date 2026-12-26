@@ -10,10 +10,11 @@ export const guards = new Set<() => boolean>()
 type Move = 'open' | 'close' | 'tab'
 const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches
 async function change(kind: Move, f: () => void) {
-  const d = document as Document & { startViewTransition?: (cb: () => Promise<void>) => { finished: Promise<void> } }
+  const d = document as Document & { startViewTransition?: (cb: () => Promise<void>) => { ready: Promise<void>; finished: Promise<void> } }
   if (!d.startViewTransition || calm() || document.hidden) { f(); return }
   const el = document.documentElement; el.dataset.move = kind
   const t = d.startViewTransition(async () => { f(); await nextTick() })
+  t.ready.catch(() => {})                                                       // another change came before this one was drawn
   await t.finished.catch(() => {}); if (el.dataset.move === kind) delete el.dataset.move
 }
 

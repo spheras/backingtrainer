@@ -9,4 +9,8 @@ const PICS = import.meta.glob('../assets/people/*.webp', { eager: true, query: '
 export const portrait = (key: string): string | undefined => PICS[`../assets/people/${WHO[key]}.webp`]
 export const face = (composer: string) => portrait(person(composer))
 export const FACES = WHO
+/** Pictures made for a piece, by its id: assets/scenes, one file each (`tools/bt/scene.py`). They go before the portrait. */
+const MADE = import.meta.glob('../assets/scenes/*.webp', { eager: true, query: '?url', import: 'default' }) as Record<string, string>
+export const SCENES = Object.keys(MADE).map(k => k.split('/').pop()!.replace('.webp', ''))
+export const figure = (c: { id: string; composer: string }): string | undefined => MADE[`../assets/scenes/${c.id}.webp`] ?? face(c.composer)
 export const PAINTERS = 'E. G. Haussmann (Bach), J. K. Stieler (Beethoven), C. Brasch (Brahms), É. Reutlinger (Chaikovski), L.-A. Bisson (Chopin), F. Hanfstaengl (Clara Schumann, Wagner), J. S. Sargent (Fauré), Bayard & Bertall (Gounod), S. Stief (Gruber), B. Denner (Händel), T. Hardy (Haydn), M. D. Oppenheim (Hensel), J. J. Williams (Liliʻuokalani), E. Pirou (Massenet), J. N. della Croce (Mozart), J. Closterman (Purcell), J. F. Gerhard (Quantz), H. Manuel (Satie), W. A. Rieder (Schubert), J. Kriehuber (Schumann), C. F. Doerr (Silcher), Ellis & Walery (Sullivan), V. D. Preisler (Telemann), C. Bardua (Weber)'

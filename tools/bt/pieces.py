@@ -107,7 +107,7 @@ add(id='amazing-grace', title='Amazing Grace', composer='Tradicional', collectio
 
 fj = json.loads((Path(__file__).parent / 'greensleeves.json').read_text())
 add(id='greensleeves', title='Greensleeves', composer='Tradicional inglesa', collection='Canciones del mundo', bpm=75, meter=(6, 8), beat=1.5, key='e', style='fixed', rubato=1, ritard=4,
-    subtitle='Siglo XVI', about='Se la atribuyeron a Enrique VIII, pero es anterior a la leyenda. Tema, estribillo, una variación en semicorcheas y vuelta.',
+    subtitle='Siglo XVI', about='Se la atribuyeron a Enrique VIII, pero es solo una leyenda. Tema, estribillo, una variación en semicorcheas y vuelta.',
     melody=fj['melody'], shift=7 - 12 * 0, wkey='a', chords=fj['chords'], sections=[S(4, 0), S(8, 1), S(8, 3), S(8, 2), S(8, 4), S(4, 2)], extra={'fixed': fj['parts']}, palette=BOSQUE, ambience='fireflies', fire=(28, 32))
 
 v = 'B4:1.5 A4:.5 B4 E5 D5 B4 | A4:.5 G4 E4:1.5 G4:.5 B4 C5 | D5:1.5 E5:.5 D5 B4 G4 B4 | A4:2.5 F#4:.5 G4 A4 | B4:1.5 A4:.5 B4 E5 D5 B4 | A4:.5 G4 E4:1.5 F#4:.5 G4 A4 | B4:1.5 C5:.5 B4 A4 G4 A4 | G4:2.5 D5:.5 E5 F#5'

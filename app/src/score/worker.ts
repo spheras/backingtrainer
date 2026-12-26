@@ -25,6 +25,8 @@ function read(req: LoadRequest): Parsed {
   transpose = req.transpose; loaded = false; setup(1200, 1)
   const head = new Uint8Array(req.data.slice(0, 2)), zip = head[0] === 0x50 && head[1] === 0x4b
   const text = zip ? '' : new TextDecoder(head[0] === 0xff && head[1] === 0xfe ? 'utf-16le' : head[0] === 0xfe && head[1] === 0xff ? 'utf-16be' : 'utf-8').decode(req.data).replace(/<part-name[^>]*>[^<]*<\/part-name>/g, '<part-name print-object="no"></part-name>').replace(/<part-abbreviation[^>]*>[^<]*<\/part-abbreviation>/g, '')
+    // Editions leave out the number of a triplet when the one before already has it: whoever is learning needs them all
+    .replace(/(<tuplet\b[^>]*?) show-number="none"/g, '$1')
     // Some programs write marks they do not understand as this word, and it would be printed over the music
     .replace(/<direction[ >](?:(?!<\/direction>)[^])*?<\/direction>/g, d => (/<other-dynamics[^>]*?(\/>|>\s*(other-dynamics)?\s*<\/other-dynamics>)/.test(d) && !/<(words|wedge|metronome|segno|coda)[ />]|<sound(?! dynamics="[^"]*"\s*\/>)/.test(d) ? '' : d))
   if (!(zip ? kit.loadZipDataBuffer(req.data) : kit.loadData(text))) throw new Error('No se entiende la partitura. Prueba a exportarla como MusicXML.')

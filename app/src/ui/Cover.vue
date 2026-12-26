@@ -1,12 +1,12 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import type { PieceCard } from '../core/types'
-import { face } from '../core/portraits'
-/** Every cover is drawn from its own piece: the hills are the melody, and its first notes hang in the sky. Whoever wrote it, if there is a portrait, stands before the sun, in the colours of the piece. */
+import { figure } from '../core/portraits'
+/** Every cover is drawn from its own piece: the hills are the melody, and its first notes hang in the sky. The picture made for it, or whoever wrote it if there is a portrait, stands before the sun, in the colours of the piece. */
 const p = defineProps<{ card: PieceCard; wide?: boolean }>()
 const id = computed(() => 'c' + p.card.id.replace(/\W/g, '') + (p.wide ? 'w' : ''))
 const W = computed(() => (p.wide ? 640 : 300))
-const who = computed(() => face(p.card.composer))
+const who = computed(() => figure(p.card))
 /** From black to white, through the colours of the piece: one table for each channel */
 const tint = computed(() => { const c = p.card.palette.map(h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255)), mix = (a: number, b: number, k: number) => a + (b - a) * k; return [0, 1, 2].map(i => [c[0][i] * 0.55, mix(c[0][i], c[1][i], 0.62), mix(c[1][i], c[2][i], 0.62), mix(c[2][i], 1, 0.45)].map(x => x.toFixed(3)).join(' ')) })
 function rng(s: string) { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return () => { h = Math.imul(h ^ (h >>> 15), 2246822507); h = Math.imul(h ^ (h >>> 13), 3266489909); h ^= h >>> 16; return (h >>> 0) / 4294967296 } }
@@ -18,7 +18,7 @@ const art = computed(() => {
   const night = ['stars', 'snow', 'fireflies'].includes(c.ambience)
   const dots = Array.from({ length: night ? (p.wide ? 60 : 34) : p.wide ? 26 : 14 }, () => ({ x: r() * w, y: r() * (night ? 210 : 280), r: 0.7 + r() * (c.ambience === 'bubbles' ? 5 : c.ambience === 'snow' ? 2.4 : 1.6), o: 0.25 + r() * 0.6 }))
   const size = p.wide ? 236 : 300, x = p.wide ? 372 : -8 + 16 * r(), y = p.wide ? 62 : 4          // the wide one loses its top and its bottom on most screens
-  return { x, y, size, hills: [hill(212, 58, 0.55, 0.45), hill(246, 60, 0.25, 0.5), man && !p.wide ? hill(292, 40, 0, 0.42) : hill(286, 66, 0, 0.42)], notes, dots, sun: man ? { x: x + size / 2, y: y + size * 0.4 - 60, r: size * 0.35 } : { x: w * (0.22 + 0.56 * r()), y: 74 + r() * 50, r: 30 + r() * 20 }, line: notes.map((n, i) => `${i ? 'L' : 'M'}${n.x.toFixed(1)} ${n.y.toFixed(1)}`).join('') }
+  return { x, y, size, hills: [hill(212, 58, 0.55, 0.45), hill(246, 60, 0.25, 0.5), man && !p.wide ? hill(292, 40, 0, 0.42) : hill(man ? 290 : 286, man ? 30 : 66, 0, 0.42)], notes, dots, sun: man ? { x: x + size / 2, y: y + size * 0.4 - 60, r: size * 0.35 } : { x: w * (0.22 + 0.56 * r()), y: 74 + r() * 50, r: 30 + r() * 20 }, line: notes.map((n, i) => `${i ? 'L' : 'M'}${n.x.toFixed(1)} ${n.y.toFixed(1)}`).join('') }
 })
 </script>
 <template>

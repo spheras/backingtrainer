@@ -161,4 +161,4 @@ if __name__ == '__main__':
     sys.stdout.reconfigure(encoding='utf-8')
     for o in LIST:
         if len(sys.argv) < 2 or o['id'] in sys.argv[1:]: print(one(o), flush=True)
-    build.index()
+    build.index(); from . import check; sys.exit(check.main(sys.argv[1:] or [o['id'] for o in LIST]))

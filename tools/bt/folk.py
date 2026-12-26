@@ -153,7 +153,7 @@ def build(row, data=None, rights=RIGHTS):
         g = min(8, n) if n % 8 == 0 or n > 12 else n; c = n // g + (n % g > 0)
         for j in range(c): secs.append(S(min(g, n - j * g), max(1, min(4, round(1 + 3 * (r * c + j) / max(1, times * c - 1))))))
     z = zlib.crc32(pid.encode()); pal = PAL.get(style, PAL['reel']); key = (k[0].lower() + k[1:].replace('b', '-')) if minor else k.replace('b', '-')
-    return Piece(id=pid, title=name, composer=o.get('by', 'Tradicional'), collection=coll, bpm=bpm, meter=meter, key=key, melody=' '.join(mel), chords=' | '.join(head + rows * times), sections=secs, style=style, beat=beat, kids=bool(o.get('kids')),
+    return Piece(id=pid, title=name, composer=o.get('by', 'Tradicional'), collection=coll, bpm=bpm, meter=meter, key=key, melody=' '.join(mel), chords=' | '.join(head + rows * times), sections=secs, style=style, beat=2.0 if meter == (3, 2) else beat, kids=bool(o.get('kids')),
                  subtitle=subtitle, about=about, palette=pal[z % len(pal)], ambience=AMB.get(style, 'fireflies'), rubato=.5 if style in ('air', 'vals') else .25 if style == 'carol' else 0, ritard=2 if style in ('air', 'vals', 'carol') else 1.5, rights=rights)
 
 

@@ -3,7 +3,7 @@ export type Ambience = 'fireflies' | 'stars' | 'snow' | 'petals' | 'bubbles' | '
 /** What the library needs to know about a piece */
 export interface PieceCard {
   id: string; title: string; subtitle: string; composer: string; collection: string
-  kids: boolean; level: number; duration: number; bpm: number; keyName: string
+  kids: boolean; level: number; duration: number; /** quarters a minute */ bpm: number; /** quarters in each tick of the metronome */ beat?: number; keyName: string
   palette: [string, string, string]; ambience: Ambience; instrument: string; range: [number, number]
   contour: number[]; size: number; rev: string; imported?: boolean; /** a score for one: nobody plays along */ alone?: boolean; /** two voices and no recording: one is for the player, the other is played on the spot */ duo?: boolean
   /** in another language: what it is about, and how it is called in Spanish */ about?: string; es?: string

@@ -130,6 +130,7 @@ def beams(row):
 def musicxml(head, bars, path, name='Flauta', times=None):
     from music21 import articulations as A, bar, clef, duration, dynamics, expressions as E, key, layout, metadata, meter, note, spanner, stream, tie
     from music21.stream import makeNotation
+    from . import tidy
     six = head['M'] in ('6/8', '9/8', '12/8'); order = times or range(len(bars)); part = stream.Part(id=name); part.partName = name; slur, hair, at = [], None, F(0); left = 0
     for n_, i in enumerate(order):
         b = bars[i]; m = stream.Measure(number=n_ + (0 if sum(x.d for x in bars[0].notes) < bars[0].size else 1)); seam = n_ > 0 and i != order[n_ - 1] + 1
@@ -170,7 +171,7 @@ def musicxml(head, bars, path, name='Flauta', times=None):
         part.append(m)
     for m in part.getElementsByClass('Measure'): makeNotation.makeTupletBrackets(m, inPlace=True)
     part.makeAccidentals(inPlace=True, cautionaryNotImmediateRepeat=False); s = stream.Score(); s.metadata = metadata.Metadata(title=head.get('T', ''), composer=head.get('C', '')); s.insert(0, part)
-    s.write('musicxml', str(path), makeNotation=False)
+    s.write('musicxml', str(path), makeNotation=False); tidy.tidy(path, False)
 
 
 def omr(paths):

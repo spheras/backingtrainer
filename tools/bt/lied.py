@@ -27,7 +27,7 @@ LIST = [
     (6650166, 'aloha-oe', 'Aloha ʻOe', 'Hawái, 1878', 'Reina Liliʻuokalani', 84, 'water', 'La despedida más famosa del Pacífico la escribió la última reina de Hawái.', dict(coll=WORLD, staves=[0, 3, 4], order=[(0, 22), (0, 22)])),
     (6445119, 'doncella-lodi', 'La doncella de Lodi', 'The Maid of Lodi', 'William Shield', 100, 'sun', 'Una melodía italiana que Shield puso de moda en Londres hacia 1795.', {}),
     (5087944, 'violetas', 'Las violetas', 'Die Veilchen', 'Louise Reichardt', 72, 'rose', 'Miniatura de una compositora que vivió de sus canciones y de sus clases en Hamburgo.', {}),
-    (5001965, 'flores-primavera', 'Flores de primavera', 'Frühlingsblumen', 'Louise Reichardt', 84, 'rose', 'Corta, clara y sin complicaciones: para tocarla con una sonrisa.', {}),
+    (5001965, 'flores-primavera', 'Flores de primavera', 'Frühlingsblumen', 'Louise Reichardt', 96, 'rose', 'Corta, clara y sin complicaciones: para tocarla con una sonrisa.', {}),
     (5654342, 'domingo', 'Domingo', 'Sonntag, Op. 47 n.º 3', BRA, 112, 'sun', 'En toda la semana no he visto a mi amor; hoy, a la puerta de la iglesia, sí. Aire de canción popular.', {}),
     (5098632, 'golondrinas-brahms', 'Se van las golondrinas', 'Volkslied, Op. 7 n.º 4', BRA, 76, 'dusk', 'Brahms joven imitando una canción del pueblo.', {}),
     (5654485, 'herrero', 'El herrero', 'Der Schmied, Op. 19 n.º 4', BRA, 138, 'party', 'El piano es el martillo; tú, quien lo oye desde la ventana. Enérgica y muy corta.', dict(dry=1)),
@@ -41,11 +41,11 @@ LIST = [
     (5014023, 'organillero', 'El organillero', 'Der Leiermann, Viaje de invierno n.º 24', SCH, 66, 'snow', 'Un viejo toca descalzo sobre el hielo y nadie lo escucha. Casi nada en el papel y todo en el aire.', dict(level=2)),
     (4919879, 'eres-el-reposo', 'Eres el reposo', 'Du bist die Ruh, D. 776', SCH, 33, 'night', 'Muy lenta y muy desnuda. Las dos subidas del final son una prueba de sonido.', dict(level=3)),
     (6486443, 'canto-caminante', 'Canto nocturno del caminante', 'Wandrers Nachtlied, D. 768', SCH, 44, 'wood', 'Sobre todas las cumbres hay calma. Catorce compases perfectos.', dict(level=2)),
-    (5098612, 'pescadora', 'La muchacha pescadora', 'Das Fischermädchen, D. 957', SCH, 84, 'water', 'Una barcarola: deja que el seis por ocho te meza.', {}),
+    (5098612, 'pescadora', 'La muchacha pescadora', 'Das Fischermädchen, D. 957', SCH, 100, 'water', 'Una barcarola: deja que el seis por ocho te meza.', {}),
     (4985965, 'junto-al-mar', 'Junto al mar', 'Am Meer, D. 957', SCH, 66, 'dusk', 'Frases largas sobre acordes muy quietos, y dos tormentas.', {}),
-    (4978382, 'no-guardo-rencor', 'No te guardo rencor', 'Ich grolle nicht, Op. 48 n.º 7', SCHU, 84, 'dusk', 'Dice que no guarda rencor, pero el piano martillea cada corchea. Mucho sonido.', {}),
+    (4978382, 'no-guardo-rencor', 'No te guardo rencor', 'Ich grolle nicht, Op. 48 n.º 7', SCHU, 84, 'dusk', 'Dice que no guarda rencor, pero el piano martillea cada corchea. Mucho sonido.', {'small': True}),
     (4987640, 'noche-de-luna', 'Noche de luna', 'Mondnacht, Op. 39 n.º 5', SCHU, 48, 'night', 'Era como si el cielo hubiera besado la tierra en silencio. La misma frase, cada vez más lejos.', dict(level=3)),
-    (6885211, 'dedicatoria', 'Dedicatoria', 'Widmung, Op. 25 n.º 1', SCHU, 144, 'rose', 'El regalo de boda de Schumann a Clara. Impulso, calma en el centro, e impulso otra vez.', {}),
+    (6885211, 'dedicatoria', 'Dedicatoria', 'Widmung, Op. 25 n.º 1', SCHU, 144, 'rose', 'El regalo de boda de Schumann a Clara. Impulso, calma en el centro, e impulso otra vez.', {'small': True}),
     (6891758, 'nogal', 'El nogal', 'Der Nussbaum, Op. 25 n.º 3', SCHU, 84, 'wood', 'El árbol susurra delante de la casa: tú y el piano os pasáis la misma frase.', dict(level=3)),
     (6909797, 'flor-de-loto', 'La flor de loto', 'Die Lotosblume, Op. 25 n.º 7', SCHU, 104, 'night', 'La flor teme al sol y se abre para la luna. Una sola curva de principio a fin.', dict(level=3)),
     (6917116, 'nana-escocesa', 'Nana de las tierras altas', 'Hochländisches Wiegenlied, Op. 25 n.º 14', SCHU, 76, 'wood', 'Schumann imagina una nana escocesa sobre versos de Robert Burns.', dict(order=[(0, 13), (1, 13)])),
@@ -70,8 +70,8 @@ LIST = [
 LOUD = {'ppp': 0, 'pp': 0, 'p': 1, 'mp': 1, 'mf': 2, 'f': 3, 'ff': 4, 'fff': 4, 'sf': None, 'sfz': None, 'fp': 1, 'fz': None, 'rf': None, 'rfz': None, 'sfp': None}
 
 
-def extract(path, order=None, staves=None, last=None):
-    """What this program needs of a song: one voice, the piano, and how loud each bar is. order: bars (first, last) as they are played, where the repeats are beyond the reader. staves: those that count. last: how long a bar really is, where the score forgets a rest"""
+def extract(path, order=None, staves=None, last=None, small=False):
+    """What this program needs of a song: one voice, the piano, and how loud each bar is. order: bars (first, last) as they are played, where the repeats are beyond the reader. staves: those that count. last: how long a bar really is, where the score forgets a rest. small: the small notes, how an ornament is played or a higher way that suits the flute, are taken"""
     from music21 import converter, dynamics, key as mkey
     s = converter.parse(str(path)); parts = [p for i, p in enumerate(s.parts) if not staves or i in staves]; first = [m for m in parts[0].getElementsByClass('Measure')]
     ts = {x.ratioString for p in parts for x in p.recurse().getElementsByClass('TimeSignature')}; assert len(ts) == 1, f'{ts}'
@@ -83,16 +83,21 @@ def extract(path, order=None, staves=None, last=None):
     for ms in zip(*parts): at.append(end); end += size.get(id(ms[0])) or max(F(m.highestTime).limit_denominator(48) for m in ms)            # some staves leave a bar unfinished
     lead = first[0].duration.quarterLength; pad = (bar - F(lead).limit_denominator(48)) % bar
 
+    def sung(m):
+        """A bar with two voices in the stave of the singer: the second is another way of singing it, in small notes, and it must not slip in between the notes of the first (the one with the words)"""
+        vs = [v for v in ([*v.notes] for v in m.voices) if any(not e.duration.isGrace for e in v)]; own = max(vs, key=lambda v: sum(bool(e.lyric) for e in v), default=None) if not small else None
+        return [e for e in m.flatten().notes if own is None or any(e is x for x in own)]
+
     def notes(p, one):
         out, open_ = [], {}
-        for t0, e in ((t0, e) for t0, m in zip(at, p) for e in m.flatten().notes):
+        for t0, e in ((t0, e) for t0, m in zip(at, p) for e in (sung(m) if one else m.flatten().notes)):
             if e.duration.isGrace or e.quarterLength <= 0: continue
             q, d = t0 + F(e.offset).limit_denominator(48) + pad, F(e.quarterLength).limit_denominator(48); ns = list(e.notes) if e.isChord and not hasattr(e, 'chordKindStr') or e.isChord else [e] if e.isNote else []
             for n in ([max(ns, key=lambda n: n.pitch.midi)] if one and ns else ns):
                 k = n.pitch.midi; t = n.tie.type if n.tie else e.tie.type if e.tie else None
                 if t in ('stop', 'continue') and k in open_ and abs(open_[k][0] + open_[k][1] - q) < F(1, 40): open_[k][1] += d
                 else: x = [q, d, n.pitch.nameWithOctave.replace('-', 'b') if one else k]; out.append(x); open_[k] = x
-        return sorted(out, key=lambda x: (x[0], str(x[2])))
+        return sorted(out, key=lambda x: (x[0], -pitch(x[2]) if one else x[2]))
     solo = notes(parts[0], True); clean = []
     for x in solo:                                                             # a second voice in the same stave is left out
         if clean and x[0] < clean[-1][0] + clean[-1][1]:
@@ -153,7 +158,7 @@ def pieces(ids=()): return [build(r) for r in LIST if (SRC / f'{r[1]}.json').exi
 
 def keep(job):
     path, pid, o = job
-    try: d = extract(path, **{k: o[k] for k in ('order', 'staves', 'last') if k in o}); (SRC / f'{pid}.json').write_text(json.dumps(d, separators=(',', ':')), encoding='utf-8'); return f"{pid:22} {d['meter']} {d['bars']} bars, {len(d['solo'])}+{len(d['band'])} notes, {d['sharps']} sharps ({d['keys']} signatures), {len(d['loud'])} dynamics, {d['strange']}"
+    try: d = extract(path, **{k: o[k] for k in ('order', 'staves', 'last', 'small') if k in o}); (SRC / f'{pid}.json').write_text(json.dumps(d, separators=(',', ':')), encoding='utf-8'); return f"{pid:22} {d['meter']} {d['bars']} bars, {len(d['solo'])}+{len(d['band'])} notes, {d['sharps']} sharps ({d['keys']} signatures), {len(d['loud'])} dynamics, {d['strange']}"
     except Exception as e: return f'FAILED {pid} {type(e).__name__} {str(e)[:200]}'
 
 

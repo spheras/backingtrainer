@@ -1,0 +1,255 @@
+"""Reviews finished pieces as a music teacher and an engraver would, from the files that the app opens (not from the recipe: whatever made them, the rules are the same).
+python -m bt.check [id ...] [--quick] [--all]     --quick: without opening the audio; --all: also the remarks
+ERROR: it is wrong and must not be published. WARNING: look at it, and correct it or be able to say why not. Remark: worth knowing.
+A rule that a piece breaks on purpose goes in EXCUSED, with the reason."""
+import json, re, sys, xml.etree.ElementTree as ET
+from collections import Counter, defaultdict
+from concurrent.futures import ProcessPoolExecutor
+from fractions import Fraction as F
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent; OUT = ROOT.parent / 'app/public/content'
+TYPE = {'breve': 8, 'whole': 4, 'half': 2, 'quarter': 1, 'eighth': F(1, 2), '16th': F(1, 4), '32nd': F(1, 8), '64th': F(1, 16), '128th': F(1, 32)}
+PC = {'C': 0, 'D': 2, 'E': 4, 'F': 5, 'G': 7, 'A': 9, 'B': 11}; SHARP, FLAT = 'FCGDAEB', 'BEADGCF'; ACC = {'sharp': 1, 'flat': -1, 'natural': 0, 'double-sharp': 2, 'sharp-sharp': 2, 'flat-flat': -2}
+LOW, HIGH = 59, 98                                                             # B3 (with the B foot) and D7
+EXCUSED = {}                                                                   # (id, rule): why
+
+
+class Note:
+    """One written note or rest: bar (its number as printed), t: quarters from the start of the bar, d: how long"""
+    __slots__ = 'bar t d midi name type dots tup num show rest acc tie beams grace voice chord size meter whole el measure'.split()
+
+
+def read(path): return load(path)[1:]
+
+
+def load(path):
+    """-> the file, [Note], [bar: number, length written, length it should have, meter]"""
+    root = ET.parse(path).getroot(); part = root.find('part'); div, meter, sharps, notes, bars = 1, (4, 4), 0, [], []; keys = []
+    for m in part.findall('measure'):
+        pos = top = F(0); last = F(0); mine = []; open_ = {}
+        for e in m:
+            if e.tag == 'attributes':
+                div = int(e.findtext('divisions') or div); x = e.find('time'); meter = (int(x.findtext('beats')), int(x.findtext('beat-type'))) if x is not None else meter; k = e.find('key'); sharps = int(k.findtext('fifths')) if k is not None else sharps
+            elif e.tag == 'backup': pos -= F(int(e.findtext('duration')), div)
+            elif e.tag == 'forward': pos += F(int(e.findtext('duration')), div)
+            elif e.tag == 'note':
+                n = Note(); n.el = e; n.measure = m; n.bar = m.get('number'); n.grace = e.find('grace') is not None; n.chord = e.find('chord') is not None; n.d = F(0) if n.grace else F(int(e.findtext('duration') or 0), div); n.t = last if n.chord else pos; n.voice = (e.findtext('staff') or '1') + '/' + (e.findtext('voice') or '1')
+                n.type = e.findtext('type'); n.dots = len(e.findall('dot')); n.rest = e.find('rest') is not None; p = e.find('pitch'); n.name = p is not None and (p.findtext('step'), int(float(p.findtext('alter') or 0)), int(p.findtext('octave'))) or None; n.midi = PC[n.name[0]] + n.name[1] + 12 * (n.name[2] + 1) if n.name else None
+                n.whole = n.rest and (e.find('rest').get('measure') == 'yes' or n.type is None); a = e.findtext('accidental'); n.acc = ACC.get(a, a) if a else None; n.tie = {x.get('type') for x in e.findall('tie')}; n.beams = {x.get('number'): x.text for x in e.findall('beam')}; tm = e.find('time-modification')
+                n.num = (int(tm.findtext('actual-notes')), int(tm.findtext('normal-notes'))) if tm is not None else None; marks = e.findall('.//tuplet')
+                for x in marks:
+                    if x.get('type') == 'start': open_[n.voice] = x.get('show-number') != 'none'
+                n.tup = n.voice in open_; n.show = open_.get(n.voice); n.meter = meter
+                for x in marks:
+                    if x.get('type') == 'stop': open_.pop(n.voice, None)
+                if not n.grace and not n.chord: last = pos; pos += n.d; top = max(top, pos)
+                if e.get('print-object') != 'no': mine.append(n)
+        size = F(meter[0] * 4, meter[1]); bars.append([m.get('number'), top, size, meter, sharps]); notes += mine; keys.append(sharps)
+    # An upbeat, and a bar that a repeat cuts in two, are counted from where they really start
+    off = {}
+    for i, (no, top, size, *_ ) in enumerate(bars):
+        if top < size: off[no] = size - top if i == 0 or bars[i - 1][1] == size - top and i - 1 not in [j for j, b in enumerate(bars) if b[0] in off and off[b[0]]] else F(0)
+    for n in notes: n.t += off.get(n.bar, 0); n.size = F(n.meter[0] * 4, n.meter[1])
+    return root, notes, bars
+
+
+def groups(notes):
+    """The brackets of the triplets and their like: [[note, ...], ...]"""
+    out, g = [], None
+    for n in notes:
+        if n.grace: continue
+        if n.num is None: g = None; continue
+        kinds = {x.get('type') for x in n.el.findall('.//tuplet')}
+        if 'start' in kinds: g = []
+        if g is not None: g.append(n)
+        if 'stop' in kinds and g: out.append(g); g = None
+    return out
+
+
+def cuts(g):
+    """Where a bracket ought to be two: the notes on a pulse in the middle of it"""
+    return [n for n in g[1:] if n.t % pulse(n.meter) == 0]
+
+
+def pulse(meter):
+    """How long each pulse is, in quarters: three quavers in 6/8, 9/8 and 12/8"""
+    return F(3, 2) if meter[1] == 8 and meter[0] % 3 == 0 else F(6, 8) if meter[1] == 16 and meter[0] % 3 == 0 else F(4, meter[1])
+
+
+def hides(n):
+    """Whether a rest or a note covers the beginning of a pulse that the reader needs to see"""
+    p = pulse(n.meter) if n.meter[1] != 2 else F(1); a, b = n.t, n.t + n.d; first = (a // p + 1) * p
+    if n.whole or n.d >= n.size or b <= first: return p == F(3, 2) and n.rest and n.d == 1 and a % p == F(1, 2)
+    if a % p == 0:
+        whole = n.d % p == 0
+        if p == F(3, 2): return not whole
+        half = n.meter in ((4, 4), (2, 2), (12, 8)) and a < 2 < b and a % 2 != 0
+        return n.rest and (not whole or half) or not n.rest and half and n.d not in (2, 3)
+    if n.rest or p == F(3, 2): return True
+    return a % p != F(1, 2) * p or b - first > first - a or n.meter in ((4, 4), (2, 2)) and first == 2           # a short syncopation is the only thing that may cross
+
+
+def ours(m):
+    """Whether we wrote the score. The one of an edition keeps its long notes and its beams as they were"""
+    return not (m.get('duo') or m['recipe'].startswith('legacy') or m['collection'] in ('Sonatas', 'Estudios', 'Flauta sola', 'Dúos de flauta'))
+
+
+def notation(path, say, mine=True):
+    notes, bars = read(path); by = defaultdict(list)
+    for n in notes: by[n.bar, n.voice].append(n)
+    for (bar, v), L in by.items():
+        if len({x.voice for x in notes if x.bar == bar}) == 1:
+            want = next(b for b in bars if b[0] == bar); i = bars.index(want); short = want[1] != want[2]
+            pair = short and (i and bars[i - 1][1] + want[1] == want[2] or i + 1 < len(bars) and bars[i + 1][1] + want[1] == want[2]); edge = i in (0, len(bars) - 1) and want[1] < want[2]
+            if short and not pair and not edge and abs(want[1] - want[2]) > F(1, 32): say('ERROR', 'bar-length', bar, f'{float(want[1]):g} negras en un {want[3][0]}/{want[3][1]}')
+    for n in notes:
+        if n.grace: continue
+        if n.type and not n.whole:
+            k = TYPE[n.type] * (2 - F(1, 2 ** n.dots)); k = k * n.num[1] / n.num[0] if n.num else k
+            if abs(k - n.d) > F(1, 40): say('ERROR', 'length', n.bar, f'se dibuja {float(k):g} y dura {float(n.d):g}')
+        if n.num and not n.tup: say('ERROR', 'tuplet', n.bar, 'nota de grupo irregular fuera de su grupo')
+        elif n.num and not n.show: say('REMARK', 'tuplet-hidden', n.bar, 'el número del grupo está oculto en el archivo (la app lo pone)')
+        if n.num is None and hides(n): say('WARNING' if mine or n.rest else 'REMARK', 'rest-hides-beat' if n.rest else 'note-hides-beat', n.bar, f"{'silencio' if n.rest else 'nota'} de {float(n.d):g} en el {float(n.t):g} de un {n.meter[0]}/{n.meter[1]}")
+    for g in groups(notes):
+        if mine and cuts(g): say('WARNING', 'tuplet-wide', g[0].bar, 'un solo corchete para varios pulsos')
+    # What the reader would play, from the key and the accidentals of the bar, against what the note is
+    key = {b[0]: b[4] for b in bars}; state, bar = {}, None; tied = set(); prev = {}
+    for n in notes:
+        if n.name is None: continue
+        if n.bar != bar: bar = n.bar; s = key[bar]; sig = {x: 1 for x in SHARP[:max(0, s)]} | {x: -1 for x in FLAT[:max(0, -s)]}; state = {}
+        l, alt, o = n.name
+        if mine and n.acc is not None and state.get((l, o)) == n.acc and not n.el.find('accidental').attrib: say('WARNING', 'said-twice', bar, f'{l}{o}: la alteración ya estaba en este compás')
+        if n.acc is not None: state[l, o] = n.acc
+        shown = state.get((l, o), sig.get(l, 0))
+        if shown != alt and not ('stop' in n.tie): say('ERROR', 'accidental', bar, f'{l}{o} se lee con {shown:+d} y es {alt:+d}')
+        elif n.acc is not None and shown != alt: say('ERROR', 'accidental', bar, f'{l}{o}: la alteración escrita no es la de la nota')
+        if abs(alt) > 1: say('REMARK', 'double', bar, f'{l}{alt:+d}')
+    # Ties go to the same note, just after
+    line = [n for n in notes if not n.grace and not n.chord and n.voice == notes[0].voice]
+    for a, b in zip(line, line[1:]):
+        if 'start' in a.tie and (b.midi != a.midi or 'stop' not in b.tie) and not any(x.bar == b.bar and x.midi == a.midi and 'stop' in x.tie for x in notes): say('ERROR', 'tie', a.bar, 'una ligadura de unión no llega a la misma nota')
+    # Beams open and close, and do not run over the middle of the bar
+    for (bar, v), L in by.items():
+        L = [n for n in L if not n.grace and not n.chord]; on = None
+        for n in L:
+            k = n.beams.get('1')
+            if k == 'begin': on = n
+            elif k in ('continue', 'end') and on is None: say('ERROR', 'beam', bar, 'barra que no empieza')
+            if k and on is not None:
+                p = pulse(n.meter); mid = p == F(3, 2) and on.t // p != n.t // p or n.meter == (4, 4) and on.t < 2 <= n.t
+                if mid and k == 'end': say('WARNING' if mine else 'REMARK', 'beam-hides-beat', bar, 'la barra pasa por encima de un pulso')
+            if k == 'end': on = None
+        if on is not None: say('ERROR', 'beam', bar, 'barra que no termina')
+        flags = [n for n in L if n.midi and n.type in ('eighth', '16th', '32nd')]; p = pulse(bars[0][3])
+        for a, b in zip(L, L[1:]):
+            if a in flags and b in flags and not a.beams and not b.beams and a.t % p == 0 and b.t // p == a.t // p and b.d <= F(1, 2): say('WARNING', 'unbeamed', bar, 'corcheas sueltas que se leen mejor unidas'); break
+    ms = [n.midi for n in notes if n.midi]; lo, hi = min(ms), max(ms)
+    if lo < LOW or hi > HIGH: say('ERROR', 'range', '', f'fuera de la flauta: de {lo} a {hi}')
+    elif lo < 60 or hi > 96: say('REMARK', 'range', '', f'en el borde de la flauta: de {lo} a {hi}')
+    return notes, bars
+
+
+def app_reads(path, m, k, say):
+    """What the app will draw, against what will sound"""
+    from . import score
+    import verovio
+    seen, end, bars = score.verify(path); solo = [n[:3] for n in (m['second'] if k else m['solo'])]
+    want = {(round(q, 2), p) for q, _, p in solo}; got = {(round(q, 2), p) for q, _, p in seen}
+    if want - got: say('ERROR', 'sound', '', f'suenan notas que no están escritas: {sorted(want - got)[:4]}')
+    more = [x for x in seen if x[1] > .1 and (round(x[0], 2), x[2]) not in want and not any(q - .01 < x[0] < q + d + .01 and p == x[2] for q, d, p in solo)]
+    if more: say('ERROR', 'sound', '', f'notas escritas que no suenan: {more[:4]}')
+    if abs(end - m['end']) > .01 or len(bars) != m['bars']: say('ERROR', 'size', '', f"la partitura dura {end} negras en {len(bars)} compases y la ficha dice {m['end']} en {m['bars']}")
+    v = verovio.toolkit(); v.setOptions({'breaks': 'auto', 'pageWidth': 2500, 'pageHeight': 100, 'adjustPageHeight': True, 'header': 'none', 'footer': 'none'}); v.loadFile(str(path)); junk = re.compile(r'>[^<]*(dynamics|undefined|NaN)[^<]*<')
+    for i in range(v.getPageCount()):
+        if junk.search(re.sub(r'<desc>.*?</desc>', '', v.renderToSVG(i + 1), flags=re.S)): say('ERROR', 'junk', '', 'hay texto basura en la partitura'); break
+
+
+# A slow 3/8 may be counted in quavers
+def music(m, notes, bars, xml, say):
+    from music21 import key as mkey
+    k = mkey.Key(m['key']); solo = m['solo']; t = m['map']; sec = lambda q: next((a + (b - a) * (q - x) / (y - x) for x, y, a, b in zip(t['q'], t['q'][1:], t['t'], t['t'][1:]) if x <= q <= y), t['t'][-1])
+    if bars[0][4] != k.sharps: say('WARNING', 'key', '', f"la armadura tiene {bars[0][4]:+d} y la ficha dice {m['keyName']}")
+    scale = {p.pitchClass for p in k.pitches} | ({(k.tonic.pitchClass + 11) % 12, (k.tonic.pitchClass + 9) % 12} if k.mode == 'minor' else set()); out = sum(n[2] % 12 not in scale for n in solo) / len(solo)
+    if out > .25: say('WARNING', 'key', '', f'{out:.0%} de las notas son ajenas a {m["keyName"]}')
+    if (solo[-1][2] - k.tonic.pitchClass) % 12 not in (0, 3, 4, 7): say('REMARK', 'ending', '', 'no termina en una nota del acorde de tónica')
+    if [bars[0][3][0], bars[0][3][1]] != m['meter']: say('WARNING', 'meter', '', f"{bars[0][3]} y la ficha dice {m['meter']}")
+    if float(pulse(bars[0][3])) != m['beat'] and not (bars[0][3][1] == 4 and m['beat'] == 2) and not (bars[0][3] == (3, 8) and m['beat'] == .5): say('WARNING', 'beat', '', f"el metrónomo marca {m['beat']:g} negras en un {bars[0][3][0]}/{bars[0][3][1]}")
+    # Somebody has to breathe: how long the flute goes on without a rest or a moment to steal
+    since, worst, where = solo[0][0], 0, 0
+    for a, b in zip(solo, solo[1:]):
+        gap = sec(b[0]) - sec(a[0] + a[1])
+        if gap > .12 or sec(a[0] + a[1]) - sec(a[0]) > .9: since = b[0]
+        s = sec(b[0]) - sec(since)
+        if s > worst: worst, where = s, since
+    if worst > 14: say('REMARK', 'breath', next((b[0] for b, q in zip(bars, spots(bars)) if q + float(b[1]) > where), ''), f'{worst:.0f} segundos sin sitio para respirar')
+    short = min((sec(q + d) - sec(q) for q, d, *_ in solo), default=1)
+    if short < .055: say('WARNING' if ours(m) else 'REMARK', 'too-fast', '', f'la nota más corta dura {short * 1000:.0f} ms: imposible de tocar')
+    if m['duration'] < 45: say('REMARK', 'short', '', f"dura {m['duration']:.0f} segundos: ¿está entera?")
+    if not re.search(r'<(slur|dynamics|staccato|tenuto|accent|wedge|breath-mark|fermata)\b', xml): say('REMARK', 'bare', '', 'sin ligaduras, matices ni articulaciones')
+    if not 1 <= m['level'] <= 5: say('ERROR', 'level', '', str(m['level']))
+
+
+def spots(bars):
+    q = 0.; out = []
+    for b in bars: out.append(q); q += float(b[1])
+    return out
+
+
+def card(m, d, texts, say):
+    for k in ('title', 'composer', 'collection', 'about', 'rights'):
+        if not str(m.get(k, '')).strip(): say('ERROR', 'card', '', f'falta «{k}»')
+    if m['id'] not in texts: say('ERROR', 'english', '', 'sin textos en inglés (tools/texts/en.txt)')
+    if len(set(m['palette'])) < 3: say('WARNING', 'palette', '', 'faltan colores')
+    if m.get('alone') or m.get('duo'):
+        if not (d / 'sample.mp3').exists(): say('ERROR', 'audio', '', 'sin muestra')
+    for f in ([] if m.get('alone') or m.get('duo') else ['backing.mp3']) + ['sample.mp3', 'score.musicxml'] + (['score2.musicxml'] if m.get('duo') else []):
+        if not (d / f).exists(): say('ERROR', 'files', '', f'falta {f}')
+
+
+def audio(m, d, say):
+    import numpy as np, soundfile as sf
+    f = d / 'backing.mp3'
+    if not f.exists(): return
+    x, sr = sf.read(f, always_2d=True, dtype='float32'); n = len(x) / sr; peak = float(np.abs(x).max())
+    if abs(n - m['duration']) > .3: say('ERROR', 'audio', '', f"el acompañamiento dura {n:.1f} s y la ficha dice {m['duration']}")
+    if m['map']['t'][-1] > n + .05: say('ERROR', 'audio', '', 'el acompañamiento acaba antes que la partitura')
+    if peak > 1.02: say('WARNING', 'audio', '', f'satura ({peak:.2f})')
+    tail = float(np.sqrt((x[-int(.08 * sr):] ** 2).mean())); loud = float(np.sqrt((x ** 2).mean()))
+    if tail > .05 * loud + 1e-4: say('WARNING', 'ending-cut', '', 'el final no llega al silencio')
+    if not .02 < loud < .3: say('WARNING', 'audio', '', f'volumen raro ({loud:.3f})')
+
+
+def one(job):
+    id, quick, texts = job; d = OUT / id; out = []; m = json.loads((d / 'piece.json').read_text(encoding='utf-8'))
+    def say(kind, rule, bar, what):
+        if (id, rule) not in EXCUSED: out.append((kind, rule, bar, what))
+    try:
+        card(m, d, texts, say)
+        for k, f in enumerate(('score.musicxml', 'score2.musicxml')):
+            if not (d / f).exists(): continue
+            notes, bars = notation(d / f, say, ours(m))
+            if not k: music(m, notes, bars, (d / f).read_text(encoding='utf-8'), say)
+            app_reads(d / f, m, k, say)
+        if not quick: audio(m, d, say)
+    except Exception as e: out.append(('ERROR', 'crash', '', f'{type(e).__name__}: {e}'))
+    return id, m['title'], out
+
+
+def main(args):
+    quick, every = '--quick' in args, '--all' in args; ids = [a for a in args if a[:2] != '--'] or sorted(p.parent.name for p in OUT.glob('*/piece.json')); texts = {x.split('|')[0] for x in (ROOT / 'texts/en.txt').read_text(encoding='utf-8').splitlines()}
+    total = Counter(); pieces = defaultdict(set); bad = 0
+    with ProcessPoolExecutor(4) as ex:
+        for id, title, out in ex.map(one, [(i, quick, texts) for i in ids], chunksize=4 if len(ids) > 20 else 1):
+            groups = defaultdict(list)
+            for kind, rule, bar, what in out: groups[kind, rule].append((bar, what)); total[kind, rule] += 1; pieces[kind, rule].add(id)
+            show = {k: v for k, v in groups.items() if every or k[0] != 'REMARK'}; bad += any(k[0] == 'ERROR' for k in groups)
+            if show: print(f'\n{id} · {title}')
+            for (kind, rule), L in sorted(show.items()): b = list(dict.fromkeys(x for x, _ in L if x)); print(f"   {kind:8} {rule}: {L[0][1]}{f'   [{len(L)}] compases ' + ', '.join(b[:14]) + (' …' if len(b) > 14 else '') if b else ''}")
+    print(f'\n{len(ids)} piezas, {bad} con errores')
+    for (kind, rule), n in sorted(total.items(), key=lambda x: (x[0][0], -x[1])): print(f'   {kind:8} {rule:18} {n:5} en {len(pieces[kind, rule])} piezas')
+    return bad
+
+
+if __name__ == '__main__':
+    sys.stdout.reconfigure(encoding='utf-8'); sys.exit(1 if main(sys.argv[1:]) else 0)

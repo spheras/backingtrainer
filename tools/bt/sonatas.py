@@ -13,7 +13,7 @@ HAENDEL = dict(composer='Georg Friedrich Händel', rights=MUTOPIA, collection='S
 # bpm: quarters a minute; low: who doubles the bass; beat: what the metronome ticks; light: detached keyboard; levels: how loud each stretch is (bars, 0-4), the last one until the end
 LIST = [dict(HAENDEL, id=f'haendel-do-{k}', abc=f'haendel-365-{k}', title=f'Sonata en Do · {k}', subtitle=f'HWV 365 · {name}', bpm=bpm, beat=beat, light=light, about=about, levels=levels, low='fag' if light else 'vc', level=(3, 4, 3, 4, 4)[k - 1], key='a' if k == 3 else 'C') for k, name, bpm, beat, light, levels, about in [
     (1, 'Larghetto', 50, 1, 0, [(8, 2), (4, 1), (6, 2), (6, 3)], 'La primera de cinco escenas. Notas largas que se desperezan en arpegio y puntillos que caminan. Termina en suspenso: pide que llegue el Allegro.'),
-    (2, 'Allegro', 100, 1.5, 1, [(26, 2), (21, 3), (26, 2), (22, 1), (37, 3)], 'La flauta y el bajo se pasan la melodía. Los ligados de un compás al siguiente son la gracia de la pieza: no los acentúes al llegar.'),
+    (2, 'Allegro', 100, 1.5, 1, [(26, 2), (21, 3), (26, 2), (22, 1), (37, 3)], 'La flauta y el bajo se pasan la melodía. Las notas unidas de un compás al siguiente son la gracia de la pieza: no las acentúes al llegar.'),
     (3, 'Larghetto', 60, 1, 0, [(8, 1), (15, 2), (9, 1), (11, 2)], 'El corazón de la sonata, en La menor. El violonchelo repite su paso y tú cantas encima, con muy pocas notas: todo está en el sonido.'),
     (4, 'Tempo di Gavotta', 152, 2, 1, [(5, 2), (5, 1), (18, 2), (18, 1), (200, 3)], 'Un baile a dos, con repeticiones. Corcheas iguales y ligeras; la segunda vez, prueba a tocar cada parte con otro color.'),
     (5, 'Allegro', 70, 1.5, 1, [(16, 3), (16, 1), (16, 2), (16, 3)], 'El final, a ritmo de danza y lleno de trinos. Los trinos empiezan cortos: tres o cuatro notas bastan. El bajo no para, tú sí respiras.')]]
@@ -53,4 +53,4 @@ if __name__ == '__main__':
         for o, r in [(o, ex.submit(one, o)) for o in todo]:
             try: print(r.result(), flush=True)
             except Exception as e: bad += 1; import traceback; print('FAILED', o['id'], type(e).__name__, e, traceback.format_exc()[-700:], flush=True)
-    build.index(); sys.exit(bad)
+    build.index(); from . import check; sys.exit(bad + check.main([o['id'] for o in todo]))

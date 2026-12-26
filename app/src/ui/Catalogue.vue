@@ -3,7 +3,7 @@ import { t, tone } from '../core/i18n'
 import { computed } from 'vue'
 import type { PieceCard } from '../core/types'
 import { arrange, BAR, folk, SORTS, type Sort } from '../core/catalog'
-import type { FacetId, Option } from '../core/filter'
+import { pulses, type FacetId, type Option } from '../core/filter'
 import { mmss } from '../core/time'
 import { settings, standing } from '../core/state'
 import Bar from './Bar.vue'
@@ -30,7 +30,7 @@ const under = (c: PieceCard) => [c.subtitle && (sort.value === 'author' || c.sub
       <span class="art" :style="opened === c.id ? { viewTransitionName: 'cover' } : undefined"><Cover :card="c" /></span>
       <span class="tx"><b>{{ c.title }}</b><span>{{ under(c) }}</span></span>
       <Icon v-if="standing[c.id]?.fav" name="heart" fill :size="18" class="fav" />
-      <span class="end"><Level :n="c.level" /><span class="num">{{ mmss(c.duration) }}</span></span>
+      <span class="end"><Level :n="c.level" /><span class="num">{{ sort === 'pace' ? `${pulses(c)}/min` : mmss(c.duration) }}</span></span>
     </button></div>
   </section>
 </template>

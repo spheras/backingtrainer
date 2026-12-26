@@ -62,8 +62,8 @@ def everything(a):
         if no.isdigit(): a.g.click(f'.it:has(b:text-is("{name}"))'); a.g.click(f'.mv >> nth={int(no) - 1}'); a.g.wait_for_selector('dl')
         else: a.g.click(f'.it:has(b:text-is("{p["title"]}")):has-text("{p["subtitle"]}")')
         a.g.wait_for_selector('.pc h1'); t = time.time(); a.g.click('.acts .main'); a.ready(); slow = max(slow, time.time() - t)
-        r = a.g.evaluate("(() => { const i = __stand.info(), p = __stand.parsed(); const k = p.notes.filter(n => n[1] > 0).map(n => n[0].toFixed(2) + '/' + n[2]), have = new Set(k); return { id: i.id, end: Math.abs(p.end - i.end), miss: i.solo.filter(n => !have.has(n[0].toFixed(2) + '/' + n[2])).length, n: i.solo.length, bars: [i.bars, p.bars.length], pts: __stand.s.points, dur: Math.abs(__stand.e.duration - i.duration), over: document.documentElement.scrollWidth > innerWidth , junk: [...document.querySelectorAll('.score text')].some(t => /dynamics|undefined|NaN/.test(t.textContent)) } })()")
-        why = [k for k, x in dict(id=r['id'] != p['id'], end=r['end'] > .01, notes=r['miss'], points=r['pts'] < 10, bars=r['bars'][0] != r['bars'][1], duration=r['dur'] > .1, overflow=r['over'], text=r['junk']).items() if x]
+        r = a.g.evaluate("(() => { const i = __stand.info(), p = __stand.parsed(); const k = p.notes.filter(n => n[1] > 0).map(n => n[0].toFixed(2) + '/' + n[2]), have = new Set(k); return { id: i.id, end: Math.abs(p.end - i.end), miss: i.solo.filter(n => !have.has(n[0].toFixed(2) + '/' + n[2])).length, n: i.solo.length, bars: [i.bars, p.bars.length], bare: document.querySelectorAll('.score g.tuplet').length - document.querySelectorAll('.score g.tupletNum').length, pts: __stand.s.points, dur: Math.abs(__stand.e.duration - i.duration), over: document.documentElement.scrollWidth > innerWidth , junk: [...document.querySelectorAll('.score text')].some(t => /dynamics|undefined|NaN/.test(t.textContent)) } })()")
+        why = [k for k, x in dict(id=r['id'] != p['id'], end=r['end'] > .01, notes=r['miss'], points=r['pts'] < 10, triplets=r['bare'], bars=r['bars'][0] != r['bars'][1], duration=r['dur'] > .1, overflow=r['over'], text=r['junk']).items() if x]
         if why: bad.append((p['id'], why, r))
         a.g.click('.top [aria-label=Volver]'); a.g.wait_for_selector('.pc dl'); a.g.click('.pc [aria-label=Volver]')
         if no.isdigit(): a.g.wait_for_selector('.mv'); a.g.click('.pc [aria-label=Volver]')
@@ -74,7 +74,7 @@ def catalogue(a):
     "the whole catalogue: every piece under a heading, whatever the order, and the choice is remembered"
     ids = sorted(p['title'] for p in gathered()); a.enter(); g = a.g; g.click('.two button:has-text("Todas")')
     shown = "[...document.querySelectorAll('.it b')].map(e => e.textContent)"; heads = "[...document.querySelectorAll('section h2>span:not(.lv)')].map(e => e.textContent)"
-    for name in ('Autor', 'Título', 'Duración', 'Tonalidad', 'Colección', 'Lo último', 'Nivel'):
+    for name in ('Autor', 'Estilo', 'Título', 'Duración', 'Velocidad', 'Tonalidad', 'Colección', 'Lo último', 'Nivel'):
         g.click(f'.chips .chip:has-text("{name}")'); assert sorted(g.evaluate(shown)) == ids, name; h = g.evaluate(heads); assert len(set(h)) == len(h), (name, h); print('  ', name, h[:5], '...'); a.shot('cat-' + name)
     g.click('.chips .chip:has-text("Nivel")'); assert g.evaluate(heads)[0] == 'Reto'; g.fill('input[type=search]', 'bach'); n = g.evaluate(shown); assert 5 < len(n) < len(ids) / 5, n; g.fill('input[type=search]', '')
     P = gathered(); ask = lambda f: sorted(p['title'] for p in P if f(p)); now = lambda: sorted(g.evaluate(shown)); num = lambda: int(g.inner_text('.sum b')); panel = lambda t: g.click(f'dialog .o:has-text("{t}")')
@@ -137,11 +137,10 @@ def turn(a):
         a.shot(f'turn{w}')
 
 def kids(a):
-    "children's mode: stars, and one touch to change to the complete one and back"
+    "children's mode: stars, and a switch in the settings to change to the complete one and back"
     a.enter('Leo', True); assert 'Greensleeves' not in a.g.inner_text('main'); a.open('Tres notas'); assert a.st()['rate'] == .7; a.g.evaluate('__stand.setRate(1.3)'); a.g.click('.ctl .main'); a.wait('document.querySelector(".res")', 60); time.sleep(1.5); a.shot('kids'); assert '¡Bravo!' in a.g.inner_text('.res')
     a.g.click('.res >> text=Siguiente'); a.g.wait_for_selector('.pc h1'); assert 'Tres notas' not in a.g.inner_text('.pc h1'); a.g.click('[aria-label=Volver]'); a.g.wait_for_selector('.k'); g = a.g; assert g.evaluate("[...document.querySelectorAll('img')].every(i => i.getAttribute('src'))") and not a.errors
-    on = lambda: g.evaluate("document.documentElement.classList.contains('kids')"); g.click('nav .grown'); g.wait_for_selector('.hero'); assert not on() and a.db('profiles')[0]['kids'] is False; time.sleep(.5); a.shot('grown'); g.click('.mode'); g.wait_for_selector('.k'); assert on()
-    g.click('nav >> text=Ajustes'); g.click('[role=switch]:has-text("Modo infantil")'); g.wait_for_selector('.hero'); assert not on(); g.reload(); g.wait_for_selector('.hero'); g.click('.mode'); g.wait_for_selector('.k'); time.sleep(.5); a.shot('kids-home')
+    on = lambda: g.evaluate("document.documentElement.classList.contains('kids')"); g.click('nav >> text=Ajustes'); g.click('[role=switch]:has-text("Modo infantil")'); g.wait_for_selector('.hero'); assert not on() and a.db('profiles')[0]['kids'] is False; time.sleep(.5); a.shot('grown'); g.reload(); g.wait_for_selector('.hero'); g.click('.mode'); g.wait_for_selector('.k'); time.sleep(.5); a.shot('kids-home')
 
 def smooth(a):
     "frames with each effect and the processor slowed down 4 and 6 times"
