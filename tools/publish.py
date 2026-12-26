@@ -33,7 +33,8 @@ if subprocess.run(
 ).returncode:
     git("branch", "gh-pages", "origin/gh-pages")
 tmp = Path(tempfile.mkdtemp(prefix="bt-pages-")) / "site"
-git("worktree", "add", str(tmp), "gh-pages")
+# As it is there: with the line ends of Windows, old/ would look changed
+git("-c", "core.autocrlf=false", "worktree", "add", str(tmp), "gh-pages")
 try:
     assert (tmp / "old").is_dir(), "the first version is not in old/"
     assert not KEPT & {x.name for x in DIST.iterdir()}, "the app would write over what is not its own"
