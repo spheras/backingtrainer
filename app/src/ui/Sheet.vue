@@ -19,7 +19,7 @@ function down(e: PointerEvent) {
 function move(e: PointerEvent) {
   if (y0 !== null && el.value) {
     dy = Math.max(0, e.clientY - y0);
-    el.value.style.translate = `0 ${dy}px`;
+    el.value.style.transform = `translateY(${dy}px)`;
   }
 }
 function up() {
@@ -27,7 +27,7 @@ function up() {
   y0 = null;
   if (dy > 90) shut();
   else {
-    el.value.style.translate = '';
+    el.value.style.transform = '';
   }
   dy = 0;
 }
@@ -53,8 +53,7 @@ dialog {
   margin: 0 auto;
   width: min(640px, 100%);
   max-width: none;
-  max-height: calc(100vh - 24px - var(--st));
-  max-height: calc(100dvh - 24px - var(--st));
+  max-height: calc(var(--tall) - 24px - var(--st));
   padding: 0;
   border: 0;
   border-radius: 28px 28px 0 0;
@@ -63,7 +62,7 @@ dialog {
   overflow: auto;
   overscroll-behavior: contain;
   animation: up 0.34s var(--ease);
-  transition: translate 0.2s var(--ease);
+  transition: transform 0.2s var(--ease);
 }
 .in {
   padding: 0 22px calc(24px + var(--sb));

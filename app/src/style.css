@@ -23,6 +23,13 @@
   --sb: env(safe-area-inset-bottom, 0px);
   --sl: env(safe-area-inset-left, 0px);
   --sr: env(safe-area-inset-right, 0px);
+  --tall: 100vh;
+}
+/* What is seen, without the bars of the browser. Two lines in the same rule are not enough: with a variable inside, the older browsers take the last one and lose both. */
+@supports (height: 100dvh) {
+  :root {
+    --tall: 100dvh;
+  }
 }
 .kids {
   color-scheme: light;

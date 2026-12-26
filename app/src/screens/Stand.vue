@@ -2144,8 +2144,7 @@ const rated = (r: Rating) => {
   top: 0;
   display: block;
   width: 100%;
-  height: 100vh;
-  height: 100dvh;
+  height: var(--tall);
 }
 .view {
   position: absolute;

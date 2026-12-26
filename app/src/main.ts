@@ -25,7 +25,10 @@ if (able()) {
       console.error(e);
       toast('The browser does not allow data to be saved: your progress will not be remembered');
     })
-    .finally(() => createApp(App).mount('#app'));
+    .finally(() => {
+      createApp(App).mount('#app');
+      document.getElementById('late')?.remove();
+    });
 }
 // What index.html says to browsers that are too old, without waiting
 else document.getElementById('late')!.style.visibility = 'visible';
