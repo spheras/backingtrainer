@@ -1,0 +1,25 @@
+% Choudens, pp. 232-233, Bizet's own reduction without the line that the flute takes. The pedal is the one of the print, renewed in every bar
+M:4/4
+L:1/8
+K:Eb
+V:rh piano w=1.12
+!pp!z8 | z8 | z8 | z8 | z8 | z8 | !,!z8 | z8 |
+z8 | z8 | z8 | z6 !to:.94!z2 | !at!(E3F AGFE | B2 (3cGc B2) z(B | cd e2-)(edcG | GB{FG}F3/2E/ F2 B,2) |
+!,!(E3F AGFE | B2 (3cGc B2) z(B | cd e2-)(egfe | dccd cBcd | e2) (fg bgfe | dfcd !to:.93!{cd}cBFG | !at![EB_d]2) z2 !p![_DE]4- | [_DE]8 |
+!,![CE_G]2 z2 [_GA]4 | [C_G]6 [CG]2 | !,![CEF=A]2 z2 !cresc![E=A]4 | e2 z2 z4 & [Fc]4 c4 | [eg]8 & B4 [eg]4 | [Be]4 [GB]2 z2 & g z z2 z4 | [EA]4 z4 | !f![DFA]2 z2 !to:.88!z2 (A,2 |
+!at!G,) z z2 !dim!z4 | B2 z2 [DA]2 z2 | !,!e8 & E3F AGFE | [Bb]2 z2 !to:.88![da]2 z2 | !at!!pp![egb]3 (F AGFE | B3 c !dim!edcB) | !,!b4 e4 | !to:.8!f4 g4 |
+!at!!ppp![gbe']8- | !to:.9![gbe']8- | !at![gbe'] z Hz2 z4 |]
+V:th piano clef=bass w=1.18
+z8 | z8 | z8 | z8 | z8 | z8 | z8 | z8 |
+z8 | z8 | z8 | z8 | z8 | z8 | z8 | z8 |
+z8 | z8 | z8 | z8 | z8 | z8 | E,3 (F, A,G,F,E, | B,2 (3CE,C B,2-) B, z |
+A,3 (B, _DCB,A, | E2 (3FA,F E2-) E z | (C,3 D, F,E,D,C, | =A,2 (3_B,C,B, =A,2-) A, z | (E,3 F, _A,G,F,E, | B,2 (3CE,C B,2-) B, z | (F,2 (3G,C,G, F,2-) F, z | (B,2 (3CF,C B,2) z2 |
+z8 | z8 | z8 | z8 | z8 | z8 | z8 | z8 |
+z8 | z8 | z8 |]
+V:lh piano clef=bass
+!P!.E,,.B,,.G,.B, .[EG].B,.G,.B,, | !P!.E,,.B,,.G,.B, .[EG].B,.G,.B,, | !P!.E,,.B,,.G,.B, .[EG].B,.G,.B,, | !P!.E,,.B,,.G,.B, .[EG].B,.G,.B,, | !P!.E,,.B,,.G,.B, .[EG].B,.G,.B,, | !P!.E,,.B,,.A,.B, .[DA].B,.A,.B,, | !P!.E,,.B,,.G,.B, .[EG].B,.G,.B,, | !P!.E,,.B,,.G,.B, .[EG].B,.G,.B,, |
+!P!.E,,.C,.G,.B, .[CG].B,.G,.C, | !P!.F,,.E,.[=A,E].E, !P!.G,,.D,.[B,D].D, | !P!.C,,.C,.G,.B, .[EG].B,.G,.C, | !P!.F,,.F,.[=A,CE].F, !P!.B,,.F,.[_A,D].B,, | !P!.E,,.B,,.G,.B, .[EG].B,.G,.B,, | !P!.E,,.B,,.G,.B, .[EG].B,.G,.B,, | !P!.E,,.B,,.G,.B, .[EG].B,.G,.B,, | !P!.E,,.B,,.[B,,A,] z z2 !*!z2 |
+!P!.E,,.B,,.G,.B, .[EG].B,.G,.B,, | !P!.E,,.B,,.G,.B, .[EG].B,.G,.B,, | !P!.E,,.C,.G,.B, .[CG].B,.G,.C, | !P!.F,,.E,.[=A,E].E, !P!.G,,.D,.[B,D].D, | !P!.C,,.C,.G,.B, .[EG].B,.G,.C, | !P!.F,,.E,.[=A,E].E, !P!.B,,.F,.[_A,D].B,, | !P!E,, z !*!z2 z4 | z4 z2 !P!(E,2 |
+!P!A,,) z z2 !*!z4 & A,8 | z4 !P!z2 !*!z2 | !P!F,,8 & z2 !*!z6 | z4 !P!F,4 | !P!B,,8 & z2 !*!z6 | !P!B,,2 z2 z2 !*!z2 | !P!B,,8 | !P!B,,2 z2 z2 !*![B,,F,]2 |
+!P!E,G,B,G, !P!D,[E,G,]B,[E,G,] & E,4 D,4 | !P!C,[E,G,]B,[E,G,] !P!B,,[D,A,]B,[D,A,] & C,4 B,,4 | !P!E,G,B,G, !P!D,[E,G,]B,[E,G,] & E,4 D,4 | !P!C,[E,G,]B,[E,G,] !P!B,,[D,A,]B,[D,A,] & C,4 B,,4 | !P!.E,,.B,,.G,.B, .[EG].B,.G,.B,, | !P!.E,,.B,,.G,.B, .[EG].B,.G,.B,, | !P!.E,,.B,,.G,.B, .[EG].B,.G,.B,, | !P!.E,,.B,,.G,.B, .[EG].B,.G,.B,, |
+!P!.E,,.B,,.G,.B, .[EG] z z2 | .E,,.B,,.G,.B, .[EG] z z2 | .{E,,}E, z Hz2 z4 |]
