@@ -375,12 +375,46 @@ def app_reads(path, m, k, say):
 
 
 # A slow 3/8 may be counted in quavers
+def struck(solo, notes, bars):
+    """Which notes of `solo` are only the end of a tie: {its place: that of the note it goes on from}"""
+    ends = defaultdict(list)
+    at, k, measure = F(0), 0, notes[0].measure
+    for n in notes:
+        if n.measure is not measure:
+            at, k, measure = at + bars[k][1], k + 1, n.measure
+        if "stop" in n.tie and not n.grace:
+            ends[n.midi].append(float(at + n.t))
+    out, last = {}, {}
+    for i, (q, d, n, *_) in enumerate(solo):
+        if n in last and abs(last[n][1] - q) < 0.03 and any(abs(x - q) < 0.03 for x in ends[n]):
+            out[i] = last[n][0]
+        last[n] = (out.get(i, i), q + d)
+    return out
+
+
+def joined(solo, notes, bars):
+    """What is tied sounds once"""
+    ends = struck(solo, notes, bars)
+    out = [list(x) for x in solo]
+    for i, k in ends.items():
+        out[k][1] = round(solo[i][0] + solo[i][1] - solo[k][0], 4)
+    return [x for i, x in enumerate(out) if i not in ends]
+
+
 def music(m, notes, bars, xml, say):
     from music21 import key as mkey
 
     k = mkey.Key(m["key"])
     solo = m["solo"]
     t = m["map"]
+    twice = struck(solo, notes, bars)
+    if twice:
+        say(
+            "ERROR",
+            "struck",
+            "",
+            f"{len(twice)} tied notes are played again, the first at quarter {solo[min(twice)][0]:g}",
+        )
 
     def sec(q):
         return next(

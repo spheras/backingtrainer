@@ -14,6 +14,7 @@ export interface Parsed {
   bars: Bar[];
   end: number;
   notes: [number, number, number][];
+  /** what is to be played: what is tied is one note */ solo: [number, number, number][];
   meter: [number, number];
   /** quarters per minute, if the score says so */ tempo: number;
   title: string;
@@ -108,9 +109,14 @@ function read(req: LoadRequest): Parsed {
   const written = (id: string) => kit.getNotatedIdForElement(id) || id;
   const events: ScoreEvent[] = [],
     notes: [number, number, number][] = [],
+    solo: [number, number, number][] = [],
     on = new Map<string, number>(),
     marks: { q: number; id: string }[] = [];
   let end = 0;
+  // The notes where a tie ends: they do not sound again, they go on
+  const mei = kit.getMEI() as string,
+    goesOn = new Set([...mei.matchAll(/<tie [^>]*?endid="#([^"]+)"/g)].map((m) => m[1])),
+    tails = new Map<number, [number, number, number]>();
   for (const e of tm) {
     end = Math.max(end, e.qstamp);
     for (const id of e.off ?? [])
@@ -118,7 +124,15 @@ function read(req: LoadRequest): Parsed {
         const q = on.get(id)!;
         on.delete(id);
         const m = kit.getMIDIValuesForElement(id);
-        if (m && m.pitch) notes.push([q, e.qstamp - q, m.pitch]);
+        if (!m?.pitch) continue;
+        notes.push([q, e.qstamp - q, m.pitch]);
+        const before = goesOn.has(written(id)) ? tails.get(m.pitch) : undefined;
+        if (before && Math.abs(before[0] + before[1] - q) < 0.02) before[1] = e.qstamp - before[0];
+        else {
+          const n: [number, number, number] = [q, e.qstamp - q, m.pitch];
+          solo.push(n);
+          tails.set(m.pitch, n);
+        }
       }
     if (e.measureOn) marks.push({ q: e.qstamp, id: written(e.measureOn) });
     for (const id of e.on ?? []) on.set(id, e.qstamp);
@@ -129,8 +143,7 @@ function read(req: LoadRequest): Parsed {
   events.forEach((e, i) => {
     e.end = events[i + 1]?.q ?? end;
   });
-  const mei = kit.getMEI() as string,
-    sig = /<meterSig[^>]*?>/.exec(mei)?.[0] ?? '',
+  const sig = /<meterSig[^>]*?>/.exec(mei)?.[0] ?? '',
     num = (k: string, d: number) => +(new RegExp(`${k}="(\\d+)"`).exec(sig)?.[1] ?? d);
   const def = /<scoreDef[^>]*>/.exec(mei)?.[0] ?? '',
     pick = (k: string, d: number) => num(k, +(new RegExp(`meter\\.${k}="(\\d+)"`).exec(def)?.[1] ?? d));
@@ -168,6 +181,7 @@ function read(req: LoadRequest): Parsed {
     bars,
     end,
     notes: notes.sort((a, b) => a[0] - b[0]),
+    solo: solo.sort((a, b) => a[0] - b[0]),
     meter,
     tempo: +(/midi\.bpm="([\d.]+)"/.exec(mei)?.[1] ?? 0),
     title: tag('work-title') || tag('movement-title'),

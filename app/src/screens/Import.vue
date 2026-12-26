@@ -114,7 +114,7 @@ async function run(kind: 'tap' | 'check') {
   halt();
   if (alone.value && map.value) {
     await e.load(null, null, long());
-    await e.join(await voice(parsed.value!.notes, (q) => map.value!.sec(q), e.ctx, long()));
+    await e.join(await voice(parsed.value!.solo, (q) => map.value!.sec(q), e.ctx, long()));
   }
   e.delay = speaker.value.delay;
   e.volume('band', 0.9);
@@ -177,7 +177,7 @@ const bar = computed(() =>
 function toSave() {
   halt();
   if (!map.value) return;
-  meta.level = grade(parsed.value!.notes, map.value);
+  meta.level = grade(parsed.value!.solo, map.value);
   step.value = 3;
 }
 async function save() {
@@ -185,7 +185,7 @@ async function save() {
     m = map.value!,
     id = 'mia-' + Date.now().toString(36);
   busy.value = true;
-  const ps = p.notes.map((n) => n[2]),
+  const ps = p.solo.map((n) => n[2]),
     PAL: [string, string, string][] = [
       ['#12343b', '#2c7a7b', '#ffb454'],
       ['#2b2050', '#7a5cc4', '#ffc2d4'],
@@ -220,7 +220,7 @@ async function save() {
     bars: p.bars.length,
     end: p.end,
     map: { q: m.q, t: m.t },
-    solo: p.notes,
+    solo: p.solo,
     band: [],
     parts: [],
     fire: [p.bars[p.bars.length - 1].q],

@@ -45,9 +45,13 @@ const DRAWN: Record<string, string> = {
 <template>
   <main v-if="!profile" class="screen hello">
     <div class="card">
-      <img :src="'./icons/stand.webp'" alt="" width="132" height="132" />
-      <h1>BackingTrainer</h1>
-      <p class="dim">{{ t('You read the score. The band plays behind you.') }}</p>
+      <header>
+        <img :src="'./icons/stand.webp'" alt="" />
+        <div>
+          <h1>BackingTrainer</h1>
+          <p>{{ t('You read the score. The band plays behind you.') }}</p>
+        </div>
+      </header>
       <ProfileForm first @done="tab('library')" />
     </div>
   </main>
@@ -198,13 +202,23 @@ nav button:active span {
   width: min(560px, 100%);
   --card: #1c414b;
 }
+.card header {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 3vw, 22px);
+  margin-bottom: 24px;
+}
+.card header img {
+  width: clamp(84px, 22vw, 124px);
+}
 .card h1 {
-  font-size: clamp(38px, 9vw, 58px);
+  font-size: clamp(30px, 8.4vw, 54px);
   font-weight: 800;
 }
-.card > p {
-  font-size: 19px;
-  margin: 8px 0 26px;
+.card header p {
+  font-size: clamp(16px, 4.4vw, 19px);
+  line-height: 1.35;
+  margin-top: 6px;
   color: #cfe0e2;
 }
 .toasts {

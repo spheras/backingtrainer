@@ -533,6 +533,7 @@ def one(folder, o):
     solo, end, bars = score.verify(d / "score.musicxml")
     written = check.read(d / "score.musicxml")[1][0][3]
     solo = [[q, x, n] for q, x, n in solo if x > 0]  # grace notes stay in the score
+    solo = check.joined(solo, *check.read(d / "score.musicxml"))
     at = 0 if not o.get("mov") else o["mov"][0]
 
     def heard(k):

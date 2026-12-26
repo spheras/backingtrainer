@@ -141,3 +141,17 @@ with tempfile.TemporaryDirectory() as tmp:
             assert tidy.tidy(f) and not faults(f), (name, faults(f))
             assert not tidy.tidy(f), f"{name}: tidying twice is not the same as once"
         print("ok  ", name)
+
+# What is tied is played once
+with tempfile.TemporaryDirectory() as tmp:
+    f = Path(tmp) / "x.musicxml"
+    half = N("G", 18, "quarter", "<dot/>")
+    tied = [half.replace("</duration>", f'</duration><tie type="{k}"/>') for k in ("start", "stop")]
+    f.write_text(XML % "".join(tied), encoding="utf-8")
+    read = check.read(f)
+    twice = [[0.0, 1.5, 79, 0.5], [1.5, 1.5, 79, 0.4]]
+    assert check.struck(twice, *read) == {1: 0}
+    assert check.joined(twice, *read) == [[0.0, 3.0, 79, 0.5]] and not check.struck([[0.0, 3.0, 79]], *read)
+    f.write_text(XML % (half * 2), encoding="utf-8")
+    assert not check.struck(twice, *check.read(f))
+    print("ok   a tied note is played once, and a repeated one twice")
