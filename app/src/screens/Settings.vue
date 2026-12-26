@@ -266,8 +266,11 @@ async function full() {
       ><div class="cred">
         <p>{{ t('BackingTrainer is free software, under the GPL-3.0 licence.') }}</p>
         <p>
-          <b>{{ t('Piano:') }}</b>
+          <b>{{ t('Piano:') }}</b> {{ t('Piano in 162, by Ivy Audio.') }}
           {{ t('Salamander Grand Piano V3, by Alexander Holm, under the CC BY 3.0 licence.') }}
+        </p>
+        <p>
+          <b>{{ t('Flute:') }}</b> {{ t('Cams Flute, by Campbell Barton.') }}
         </p>
         <p>
           <b>{{ t('Orchestra:') }}</b> {{ t('VSCO 2 Community Edition, by Versilian Studios (CC0).') }}

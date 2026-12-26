@@ -22,8 +22,8 @@ EXE = next(iter((SAMPLES / "sfizz").rglob("sfizz_render*")), None)
 V = "vsco/"
 # sfz file, level dB, pan, reverb, sustained?, velocity share, name shown in the app
 INST = {
-    "flute": (V + "FluteSusVib.sfz", -21, 0, 0.22, 1, 1, "Flute"),
-    "piano": ("piano/Salamander Grand Piano V3.sfz", -23.5, -0.12, 0.13, 0, 0.8, "Piano"),
+    "flute": ("flute/flute.sfz", -21, 0, 0.22, 1, 1, "Flute"),
+    "piano": ("ivy/close.sfz", -23.5, -0.12, 0.13, 0, 0.8, "Piano"),
     "harp": (V + "Harp.sfz", -27, 0.35, 0.25, 0, 0.95, "Harp"),
     "vln": (V + "ViolinEnsSusVib.sfz", -28, -0.4, 0.32, 1, 1, "Violins"),
     "vla": (V + "ViolaEnsSusVib.sfz", -29, 0.15, 0.32, 1, 1, "Violas"),
@@ -68,19 +68,6 @@ def midi(ev, cc, path, bend=0):
     m.save(path)
 
 
-def tongued():
-    """The flute with a shorter tail, and with controller 20 choosing how much of its slow breath is skipped: fast notes would end before they were heard"""
-    f = SAMPLES / INST["flute"][0]
-    g = f.with_name("FluteTongue.sfz")
-    s = f.read_text()
-    assert "ampeg_release=0.7" in s and "ampeg_attack=0.001" in s
-    s = s.replace("ampeg_release=0.7", "ampeg_release=0.22").replace(
-        "ampeg_attack=0.001", f"ampeg_attack=0.012\noffset_cc20={int(SKIP * SR)}"
-    )
-    if not g.exists() or g.read_text() != s:
-        g.write_text(s)
-
-
 def play(inst, ev, tag, cc=()):
     """sfizz silently skips notes when the disk is late with a sample, different ones each time: a take is good when two in a row are identical"""
     x = take(inst, ev, tag, cc)
@@ -101,11 +88,7 @@ def take(inst, ev, tag, cc):
         [
             str(EXE),
             "--sfz",
-            str(
-                (SAMPLES / INST[inst][0]).with_name("FluteTongue.sfz")
-                if inst == "flute"
-                else SAMPLES / INST[inst][0]
-            ),
+            str(SAMPLES / INST[inst][0]),
             "--midi",
             f"{f}.mid",
             "--wav",
@@ -174,13 +157,13 @@ def attacks(insts):
             r[n] = round(min(0.16, float(np.argmax(e > 0.5 * e.max()) / SR)), 4)
         return r
 
-    todo = [i for i in insts if i not in known]
-    tongued()
+    names = {i: f"{i} {INST[i][0]}" for i in insts}  # another sound, another attack
+    todo = [i for i in insts if names[i] not in known]
     with ThreadPoolExecutor(3) as ex:
-        known.update(zip(todo, ex.map(one, todo)))
+        known.update(zip([names[i] for i in todo], ex.map(one, todo)))
     if todo:
         f.write_text(json.dumps(known, indent=0))
-    return {i: {int(k): v for k, v in known[i].items()} for i in insts}
+    return {i: {int(k): v for k, v in known[names[i]].items()} for i in insts}
 
 
 class Clock:

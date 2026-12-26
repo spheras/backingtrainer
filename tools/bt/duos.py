@@ -511,7 +511,7 @@ def one(o):
         fire=[],
         about=o["about"],
         rights=o["rights"],
-        credits="Sounds: VSCO 2 Community Edition (Versilian Studios, CC0).",
+        credits="Sounds: Cams Flute (Campbell Barton).",
         parts=[],
         band=[],
         recipe=recipe(o),

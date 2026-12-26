@@ -1,5 +1,5 @@
-"""The flute that guides is not recorded: the app plays it on the spot (app/src/audio/voice.ts) from nine real notes and the loudness of each one in the performance.
-  python -m bt.voice pack            makes app/src/assets/flute.mp3 and flute.json out of the VSCO samples
+"""The flute that guides is not recorded: the app plays it on the spot (app/src/audio/voice.ts) from six real notes and the loudness of each one in the performance.
+  python -m bt.voice pack            makes app/src/assets/flute.mp3 and flute.json out of tools/samples/flute (`bt.sounds`)
 `loudness` measures what the app needs from a performance; `live` is the same player, to test with."""
 
 import json
@@ -8,23 +8,12 @@ from functools import lru_cache
 
 import numpy as np
 import soundfile as sf
-from scipy.signal import fftconvolve, oaconvolve
+from scipy.signal import oaconvolve
 
 from . import render as R
 
 SR = R.SR
 HOME = R.ROOT.parent / "app/src/assets"
-NOTES = [
-    ("C3_v1_1", 60, "R"),
-    ("E3_v1_1", 64, "L"),
-    ("A3_v1_1", 69, "LR"),
-    ("C4_v1_2", 72, "L"),
-    ("E4_v1_2", 76, "LR"),
-    ("A4_v1_1", 81, "LR"),
-    ("C5_v1_1", 84, "R"),
-    ("E5_v1_1", 88, "L"),
-    ("C6_v1_1", 96, "L"),
-]  # and the microphone that hears it steadiest
 MARK, GAP, OUT, LAST = (
     0.1,
     0.1,
@@ -39,50 +28,22 @@ def pack():
     k = np.arange(-40, 41)
     mark[int(MARK * SR) + k] = 0.9 * np.exp(-((k / 6.0) ** 2))
     out, tones, at = [mark], [], len(mark)
-    for name, midi, mic in NOTES:
-        x, r = sf.read(
-            R.SAMPLES / "vsco/Woodwinds/Flute/susvib" / f"LDFlute_susvib_{name}.wav",
-            dtype="float32",
-            always_2d=True,
-        )
-        assert r == SR
-        x = x[:, ["LR".index(c) for c in mic]].mean(1)
-        x = x / (8 * np.sqrt((x[int(0.3 * SR) : 2 * SR] ** 2).mean()))
+    for n in json.loads((R.SAMPLES / "flute/tones.json").read_text(encoding="utf-8")):
+        x = sf.read(R.SAMPLES / "flute" / n["file"], dtype="float32")[0]
+        x = x / (8 * np.sqrt((x[int(0.3 * SR) : int(1.5 * SR)] ** 2).mean()))
         e = R.envelope(x[:, None])
         atk = float(np.argmax(e > 0.5 * e[: int(0.6 * SR)].max()) / SR)
-        w = int(0.16 * SR)
-        best = (-9,)
-        alive = np.nonzero(e > 0.55 * np.median(e[SR // 2 : 2 * SR]))[0][-1]
-        stop = min(alive - w, int(5 * SR))
-        for b in range(
-            int(2.6 * SR), stop, int(0.02 * SR)
-        ):  # where it can go back without being noticed: the same wave and the same strength
-            tail = x[b - w : b]
-            lo, hi = int(0.7 * SR), b - int(1.4 * SR)
-            seg = x[lo:hi]
-            dot = fftconvolve(seg, tail[::-1], "valid")
-            c = np.cumsum(np.r_[0, (seg.astype("f8") ** 2)])
-            en = c[w:] - c[:-w]
-            r_ = dot / np.sqrt(en * (tail**2).sum()) - 0.5 * np.abs(0.5 * np.log(en / (tail**2).sum()))
-            i = int(np.argmax(r_))
-            if r_[i] > best[0]:
-                best = (float(r_[i]), lo + i + w, b)
-        like, a, b = best
-        f = np.linspace(0, 1, w, dtype="f4")
-        y = x[:b].copy()
-        y[b - w :] = y[b - w :] * (1 - f) + x[a - w : a] * f
-        y = np.r_[y, x[a : a + int(0.03 * SR)]]
         tones.append(
             dict(
-                midi=midi, at=round(at / SR, 5), loop=[round(a / SR, 5), round(b / SR, 5)], atk=round(atk, 4)
+                midi=n["midi"],
+                at=round(at / SR, 5),
+                loop=[round(k / SR, 5) for k in n["loop"]],
+                atk=round(atk, 4),
             )
         )
-        print(
-            name, midi, f"sounds at {atk * 1000:.0f} ms, repeats {a / SR:.2f}-{b / SR:.2f}, alike {like:.3f}"
-        )
-        assert like > 0.9, "the repetition would be heard"
-        out += [y, np.zeros(int(GAP * SR), "f4")]
-        at += len(y) + int(GAP * SR)
+        print(n["file"], f"sounds at {atk * 1000:.0f} ms")
+        out += [x, np.zeros(int(GAP * SR), "f4")]
+        at += len(x) + int(GAP * SR)
     x = np.concatenate(out)
     sf.write(HOME / "flute.mp3", x, SR, format="MP3", subtype="MPEG_LAYER_III", compression_level=0.45)
     (HOME / "flute.json").write_text(json.dumps(tones), encoding="utf-8")

@@ -4,7 +4,7 @@ Every piece is made by `tools/`: from a melody, an old edition or a free transcr
 
 ## Set up
 
-Python 3.10 or later, a virtual environment in `tools/.venv`, and the sounds in `tools/samples/` (Salamander Grand Piano, VSCO 2 CE and the sfizz player), which are not in git. Pieces without a recording (studies, works for flute alone, duets) need no sounds.
+Python 3.10 or later, a virtual environment in `tools/.venv`, and the sounds in `tools/samples/` (Piano in 162 and Cams Flute, prepared by `python -m bt.sounds`, VSCO 2 CE and the sfizz player), which are not in git. Pieces without a recording (studies, works for flute alone, duets) need no sounds.
 
 ## What makes up a piece
 

@@ -51,4 +51,4 @@ Corrections of scores are as welcome as code: say which piece, which bar and, if
 
 ## Licence
 
-The code is under the [GPL-3.0](LICENSE). Each piece says where its score comes from and its own licence, and the app shows it. Sounds: Salamander Grand Piano (Alexander Holm, CC BY 3.0) and VSCO 2 Community Edition (Versilian Studios, CC0). The rest of the credits are in the settings of the app.
+The code is under the [GPL-3.0](LICENSE). Each piece says where its score comes from and its own licence, and the app shows it. Sounds: Piano in 162 (Ivy Audio), Cams Flute (Campbell Barton) and VSCO 2 Community Edition (Versilian Studios, CC0). The rest of the credits are in the settings of the app.

@@ -20,7 +20,7 @@
 
 ## The guide flute
 
-It is not recorded: `audio/voice.ts` plays it on the spot from nine real notes (`assets/flute.mp3`, made by `python -m bt.voice`) and the strength of each note, which `bt/voice.py` measures in the performance of the factory (the fourth number of each note of `solo`). Both files are the same instrument: what changes in one changes in the other. It is off by default and is not prepared until somebody asks for it; meanwhile the music waits, showing the percentage, and goes on from the same bar.
+It is not recorded: `audio/voice.ts` plays it on the spot from six real notes (`assets/flute.mp3`, made by `python -m bt.voice`) and the strength of each note, which `bt/voice.py` measures in the performance of the factory (the fourth number of each note of `solo`). Both files are the same instrument: what changes in one changes in the other. It is off by default and is not prepared until somebody asks for it; meanwhile the music waits, showing the percentage, and goes on from the same bar.
 
 ## The score
 

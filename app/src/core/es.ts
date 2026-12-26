@@ -113,6 +113,11 @@ export const ES: Record<string, string> = {
   '2 to 4 minutes': 'De 2 a 4 minutos',
   'Over 4 minutes': 'Más de 4 minutos',
   'Sharps or flats': 'Sostenidos o bemoles',
+  'No sharps or flats': 'Sin sostenidos ni bemoles',
+  sharp: 'sostenido',
+  sharps: 'sostenidos',
+  flat: 'bemol',
+  flats: 'bemoles',
   One: 'Uno',
   Two: 'Dos',
   Three: 'Tres',
@@ -460,8 +465,11 @@ export const ES: Record<string, string> = {
   'BackingTrainer is free software, under the GPL-3.0 licence.':
     'BackingTrainer es software libre, con licencia GPL-3.0.',
   'Piano:': 'Piano:',
+  'Piano in 162, by Ivy Audio.': 'Piano in 162, de Ivy Audio.',
   'Salamander Grand Piano V3, by Alexander Holm, under the CC BY 3.0 licence.':
     'Salamander Grand Piano V3, de Alexander Holm, con licencia CC BY 3.0.',
+  'Flute:': 'Flauta:',
+  'Cams Flute, by Campbell Barton.': 'Cams Flute, de Campbell Barton.',
   'Orchestra:': 'Orquesta:',
   'VSCO 2 Community Edition, by Versilian Studios (CC0).':
     'VSCO 2 Community Edition, de Versilian Studios (CC0).',
@@ -654,6 +662,9 @@ export const ES: Record<string, string> = {
     'Obra en dominio público. Edición de Llorenç Lledó en LilyPond, con licencia CC BY-SA 4.0, pasada a esta app.',
   'Old edition in the public domain: 40 Progressive Duets op. 55 by Ernesto Köhler (Zimmermann, Leipzig), copied note by note for this app from the one in the Sibley Library (University of Rochester).':
     'Edición antigua en dominio público: 40 dúos progresivos op. 55 de Ernesto Köhler (Zimmermann, Leipzig), copiada nota a nota para esta app del ejemplar de la biblioteca Sibley (Universidad de Rochester).',
+  'Sounds: Piano in 162 (Ivy Audio), Cams Flute (Campbell Barton) and VSCO 2 Community Edition (Versilian Studios, CC0).':
+    'Sonidos: Piano in 162 (Ivy Audio), Cams Flute (Campbell Barton) y VSCO 2 Community Edition (Versilian Studios, CC0).',
+  'Sounds: Cams Flute (Campbell Barton).': 'Sonidos: Cams Flute (Campbell Barton).',
   'Sounds: Salamander Grand Piano (Alexander Holm, CC BY 3.0) and VSCO 2 Community Edition (Versilian Studios, CC0).':
     'Sonidos: Salamander Grand Piano (Alexander Holm, CC BY 3.0) y VSCO 2 Community Edition (Versilian Studios, CC0).',
   'Sounds: VSCO 2 Community Edition (Versilian Studios, CC0).':

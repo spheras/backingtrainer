@@ -17,7 +17,7 @@ from .recipe import fingerprint
 
 OUT = render.ROOT.parent / "app" / "public" / "content"
 TEXTS = Path(__file__).resolve().parent.parent / "texts"
-CREDITS = "Sounds: Salamander Grand Piano (Alexander Holm, CC BY 3.0) and VSCO 2 Community Edition (Versilian Studios, CC0)."
+CREDITS = "Sounds: Piano in 162 (Ivy Audio), Cams Flute (Campbell Barton) and VSCO 2 Community Edition (Versilian Studios, CC0)."
 
 
 def quarters(sec, end, step):
