@@ -220,6 +220,10 @@ def everything(a):
     "opens every piece: what is drawn is what sounds   (PART=1/3 opens one third)"
     a.enter()
     idx = spanish()
+    if os.environ.get("ONLY"):  # some pieces: the beginnings of their ids
+        idx = [
+            p for p in idx if p["id"].startswith(tuple(os.environ["ONLY"].split(",")))
+        ]
     bad = []
     slow = 0
     k, n = map(int, os.environ.get("PART", "1/1").split("/"))

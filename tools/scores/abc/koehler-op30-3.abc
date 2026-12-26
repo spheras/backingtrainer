@@ -1,0 +1,19 @@
+% Zimmermann Z. 108, pp. 3-5
+X:1
+T:Barcarole
+C:Ernesto Köhler
+M:2/4
+L:1/8
+K:G
+V:1
+"^Andantino con molta espressione"z4 | z4 | z4 | z4 | z4 | z4 | z4 | z4 | z4 | z4 | z4 || z4 | z4 |
+"_dolce"(b2 a2 | g2) d2 | (f3 e) | d4 | d2 (e3/2d/) | g3 g | (g2 {ag}fg) | "_rit."(a2 ^a2) |
+"^a tempo"(b2 =a2 | g2) d2 | (f3 e | d4) | d2 (e3/2d/) | g2 (g3/2a/) | b2 (c'3/2f/) | g4 ||
+"^Più agitato"!f!LA2 LB2 | L^c2 Lg2 | =f2 (e3/2d/) | "_accelerando sempre più"a4 | B2 ^c2 | ^d2 a2 | g2 (f3/2e/) |
+b4 | !f!"_allargando"b2 (^a3/2b/) | e'4 | _b2 (a3/2b/) | d'4 | ^f2 (^e3/2f/) | ^c'2 b2 |
+(a3 e) | f4 | "_agitato come prima"LA2 LB2 | L^c2 Lg2 | =f2 (e3/2d/) | a4 | B2 ^c2 |
+^d2 a2 | g2 (f3/2e/) | b4 | !f!"_allargando"b2 (^a3/2b/) | e'4 | _b2 (a3/2b/) | d'4 | ^f2 (^e3/2f/) |
+^c'2 b2 | "_rit."(a3 ^c) | d2 z !p!d | "^Tempo I"(b2 a2 | g2) d2 | (f3 e) | d4 | d2 (e3/2d/) |
+g3 g | (g2 {ag}fg) | "_rit."(a2 ^a2) | "^a tempo"(b2 =a2 | g2) d2 | (f3 e) | d4 | d2 (e3/2d/) |
+g2 (g3/2a/ | b2) (c'3/2f/ | g4) | d2 (b3/2a/) | d'4 | d2 (a3/2g/) | d'4 | d2 (b3/2a/) |
+d'4 | "_diminuendo"d2 (a3/2b/) | g4- | g4- | g4- | "_morendo"g4- | g2 z2 | z4 | Hz4 |]

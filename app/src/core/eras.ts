@@ -15,12 +15,12 @@ const WHO: Record<string, string> = Object.fromEntries(
   (
     [
       [BAR, 'Bach/JS Handel/GF Telemann/GP Pachelbel/J Purcell/H Petzold/C O’Carolan/T Liguori/A Quantz/JJ'],
-      [CLA, 'Haydn/J Mozart/WA Beethoven/L Shield/W Zelter/CF Schulz/JA Devienne/F'],
+      [CLA, 'Haydn/J Mozart/WA Beethoven/L Shield/W Zelter/CF Schulz/JA Devienne/F Gluck/CW'],
       [
         ROM,
-        'Schubert/F Schumann/R Schumann/C Hensel/F Reichardt/L Cornelius/P Brahms/J Weber/CM Silcher/F Gruber/FX Werner/H Chopin/F Grieg/E Dvořák/A Tchaikovsky/PI Wagner/R Gounod/C Viardot/P Massenet/J Holmès/A Andersen/J Köhler/E Fauré/G Elgar/E Sullivan/A Tegnér/A Ebel/E Gauntlett/HJ',
+        'Schubert/F Schumann/R Schumann/C Hensel/F Reichardt/L Cornelius/P Brahms/J Weber/CM Silcher/F Gruber/FX Werner/H Chopin/F Grieg/E Dvořák/A Tchaikovsky/PI Wagner/R Gounod/C Viardot/P Massenet/J Holmès/A Andersen/J Köhler/E Fauré/G Elgar/E Sullivan/A Tegnér/A Ebel/E Gauntlett/HJ Bizet/G',
       ],
-      [NEW, 'Satie/E Garner/E Kondo/KM Giacchino/M Jobim/AC Amuedo/J BackingTrainer/'],
+      [NEW, 'Satie/E Garner/E Kondo/KM Giacchino/M Jobim/AC Amuedo/J BackingTrainer/ Nielsen/C'],
       [
         POP,
         'Foster/S Work/HC Cottrau/T Dacre/H Gonzaga/C Lyra/JW Winner/J Ridley/G Macpherson/C Bland/JA Skinner/JS Liliʻuokalani/Q Hill/PM Simon/LV Pierpont/JL',

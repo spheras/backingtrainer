@@ -1,0 +1,45 @@
+% Zimmermann Z. 4890, pp. 2-5: "Harfe oder Piano" and the small notes "Cello oder Viola", which also takes the held voice of the harp in bars 27-30 and 35-42. The print forgets the bass clef of the lower stave after the middle of bar 48: bar 49 and the first chord of 50 are read in it, as the upper stave asks
+M:3/4
+L:1/8
+K:Eb
+V:rh harp w=1.0
+!p!z B,EB,GB, | z B,EB,GB, | z B,EB,FB, | z B,GB,GB, | z B,DB,EB, | z B,FB,DB, | z G,CG,EG, | z F,CF,EF, | z A,DB,AB, | z B,EB,GB, |
+!mp!z B,EB,FB, | z B,EB,EB, | z B,DB,EB, | z B,FB,DB, | z G,CG,EG, | z F,CF,EF, | z A,DB,AB, | z B,EB, !to:.94!GB, |
+!at!!p!DB,FB,DB, | EB,GB,EB, | !<(!FB,AB,F!<)!B, | !>(!(GcAGE!>)!C | !p!D)B,FB,DB, | EB,GB,!cresc!EB, |
+^FD=ADFD | !sf![B,B]2 !to:.9!z4 | !at!!p!_DEG_dGE | CEFcFE | B,=DABAD | [G,B,E]!<(!B,EGB!<)!E |
+!,!!p!DB,FB,DB, | EB,G!<(!B,EB, | FB,AB,F!<)!B, | !mf!G[eg]!>(![ce][Ac][GB]!>)![EG] | !p![DF]GFBDB | EBGBEB | ^Fd!cresc!=AdFd | [DGB] z z2 z2 |
+EG_d!cresc!edG | EAecAF | DBABDB | !f!GEB,!to:.9!G,E, z ||
+|: !,!!at!!f!LR[Acea]2 LR[Acea]2 LR[_degb]2 | L[ceac']3/2b/ a/g/f/e/ _d/c/B/A/ | .[Ge]2 .[Ge]2 .[Af].[Bg] | L([ca]/g/)a/c'/ L([ca]/g/).a/.c'/ a z :|
+|: LR[Acf]2 LR[Acf]2 LR[c=eg]2 | ([cfa]/b/)c'/b/ (a/b/).a/.g/ f/a/g/f/ | L[GB_e]2 L[GBe]2 L[B=df]2 | L([Beg]/a/)b/a/ g/f/e/=d/ e/=e/f/g/ |
+LR[cea]2 LR[cea]2 LR[_degb]2 | L([ceac']3/2b/) a/g/f/e/ _d/c/B/A/ | [Ge]2 [Ge]2 [Af][Bg] |[1 L([ca]/g/)a/c'/ L([ca]/g/)a/c'/ a z :|[2 (a/g/)a/c'/ a !to:.85!z z2 |
+!at!!mp!z B,EB,FB, | z B,EB,EB, | z B,DB,EB, | z B,FB,DB, | z G,CG,EG, | z F,CF,EF, | z A,DB,AB, | z B,EB, !to:.94!GB, |
+!at!!p!DB,FB,DB, | EB,GB,EB, | F!<(!B,AB,F!<)!B, | !>(!GcA!>)!GEC | !p!DB,FB,DB, | EB,GB,E!cresc!B, | ^FD=ADFD | !sf![B,B]2 !to:.9!z4 | !at!!p!_DEG_dGE & _D6 |
+CEFcFE | B,=DABAD & B,6- | [EG]EB,!to:.9!G,E, z & B, z z2 z2 | !,!!at!!p!z B,EB,FB, | z B,GB,EB, |
+z B,DB,EB, | z B,FB,DB, | z G,EC !dim!!to:.9!G z | z F,ECF z | [B,DA]2 !to:.75![B,DA]2 [B,DA]2 | !at!!pp![B,EG]BG!to:.8!EB,G, | z6 | z6 |]
+V:lh harp clef=bass w=1.05
+E, z z2 z2 | E, z z2 z2 | E, z z2 z2 | E, z z2 z2 | B,, z z2 z2 | B,, z z2 z2 | C, z z2 z2 | A,, z z2 z2 | B,, z z2 z2 | E, z z2 z2 |
+E, z z2 z2 | E, z z2 z2 | B,, z z2 z2 | B,, z z2 z2 | C, z z2 z2 | A,, z z2 z2 | B,, z z2 z2 | E, z z2 z2 |
+[B,,,B,,]2 z2 B,,2 | [B,,,B,,]2 z2 B,,2 | [B,,,B,,]2 z2 B,,2 | [B,,,B,,]2 z2 z2 | [B,,,B,,]2 z2 B,,2 | [E,,E,]2 z2 [E,,E,]2 |
+[D,,D,]2 z2 [D,,D,]2 | [G,,D,]2 z2 z2 | [E,,E,]2 z2 [E,,E,]2 | [A,,A,]2 z2 [A,,,A,,]2 | [B,,,B,,]2 z2 [B,,,B,,]2 | [E,,E,]2 z2 z2 |
+[B,,,B,,]2 z2 [B,,,B,,]2 | [B,,,B,,]2 z2 [B,,,B,,]2 | [B,,,B,,]2 z2 [B,,,B,,]2 | [B,,G,][EG][CE][A,C][G,B,][E,G,] | [B,,D,F,]2 z2 B,,2 | [E,,E,]2 z2 [E,,E,]2 | [D,,D,]2 z2 [D,,D,]2 | [G,,G,] z z2 z2 |
+E,2 z2 E,2 | [A,,A,]2 z2 A,,2 | B,,2 z2 B,,2 | G,E,B,,G,,E,, z & E,2 z2 z2 ||
+|: LR[A,,C,E,A,]2 LR[C,E,A,C]2 LR[E,G,B,E]2 | [A,,C,E,A,]2 c/B/A/G/ F/E/_D/C/ | .[E,B,_D]2 .[E,B,D]2 .[E,CE].[E,B,D] | [A,C]2 [A,,C,E,A,]2 z2 :|
+|: LR[C,F,A,C]2 L[CF]2 LR[C,=E,G,C]2 | [F,,A,,C,F,]2 (c/_d/)c/B/ A/c/B/A/ | LB,2 L[B,E]2 LR[B,,=D,F,B,]2 | [E,,G,,B,,E,]_d/c/ B/A/G/F/ E/_D/C/B,/ |
+A,2 LR[C,E,A,C]2 LR[E,G,B,E]2 | [A,,C,E,A,]2 c/B/A/G/ F/E/_D/C/ | L[E,B,_D]2 L[E,B,D]2 L[E,CE]L[E,B,D] |[1 L[A,C]2 L[A,,C,E,A,]2 z2 :|[2 [A,C]2 z2 z2 |
+E, z z2 z2 | E, z z2 z2 | B,, z z2 z2 | B,, z z2 z2 | C, z z2 z2 | A,, z z2 z2 | B,, z z2 z2 | E,2 z2 z2 |
+[B,,,B,,]2 z2 B,,2 | [B,,,B,,]2 z2 B,,2 | [B,,,B,,]2 z2 B,,2 | [B,,,B,,]2 z2 z2 | [B,,,B,,]2 z2 B,,2 | [E,,E,]2 z2 [E,,E,]2 | [D,,D,]2 z2 [D,,D,]2 | [G,,D,]2 z2 z2 | [E,,E,]2 z2 [E,,E,]2 |
+[A,,A,]2 z2 [A,,,A,,]2 | [B,,,B,,]2 z2 [B,,,B,,]2 | E,E,B,,G,,E,, z | E, z z2 z2 | E, z z2 z2 |
+B,, z z2 z2 | B,, z z2 z2 | C,2 z2 z2 | A,,2 z2 z2 | B,,2 B,,2 B,,2 | E,,2 z2 z2 | E,B,G,E,B,,G,, | HE,,4 z2 |]
+V:vc vc clef=bass w=1.1
+z6 | z6 | z6 | z6 | z6 | z6 | z6 | z6 | z6 | z6 |
+z6 | z6 | z6 | z6 | z6 | z6 | z6 | z6 |
+z6 | z6 | z6 | z6 | z6 | z6 |
+z6 | z6 | (_D6 | C2) z2 z2 | B,6- | B,2 z2 z2 |
+z6 | z6 | z6 | z6 | B,6- | B, z z2 z2 | D6- | D z z2 z2 |
+(_D6 | C2) z2 z2 | B,6- | B, z z2 z2 ||
+|: z6 | z6 | z6 | z6 :|
+|: z6 | z6 | z6 | z6 | z6 | z6 | z6 |[1 z6 :|[2 z2 !p!(ECB,A,) |
+(G,3 E, A,3/2F,/) | (B,3 E B,G,) | (F,3 A, G,3/2B,/) | (B,=A, _A,2) z2 | (G,3/2E/) E2- (3(EDE) | C2-C z z2 | (B,4 D,2 | E,2) z2 z2 |
+z2 (F,G, A,2) | z2 (G,A, B,2) | z2 (A,B,CD) | (B,2 E3) G, | (G,2 F,2) z A, | (A,2 G,C B,3/2) z/ | z2 D3 D | L(D6 | E4) E3/2E/ |
+(F3 E DC) | (DCB,=A, _A,3/2F,/) | E,2-E, z z2 | z6 | z6 |
+z6 | z6 | z6 | z6 | z6 | z6 | z6 | z6 |]

@@ -208,6 +208,7 @@ def ours(m):
     return not (
         m.get("duo")
         or m["recipe"].startswith("legacy")
+        or m["recipe"].endswith("r")  # recital.py: copied note by note from an old edition
         or m["collection"] in ("Sonatas", "Studies", "Solo flute", "Flute duets")
     )
 
