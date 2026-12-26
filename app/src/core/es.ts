@@ -767,6 +767,8 @@ export const ES: Record<string, string> = {
     'Edición antigua en dominio público: 18 pequeños estudios op. 41 de Joachim Andersen (Leichssenring, Hamburgo), copiada nota a nota para esta app del ejemplar de la Biblioteca Real de Dinamarca.',
   'Old edition in the public domain: Études mignonnes op. 131 by Giuseppe Gariboldi (Alphonse Leduc, Paris, 1877), copied note by note for this app from the one in the Bibliothèque nationale de France.':
     'Edición antigua en dominio público: Études mignonnes op. 131 de Giuseppe Gariboldi (Alphonse Leduc, París, 1877), copiada nota a nota para esta app del ejemplar de la Biblioteca Nacional de Francia.',
+  'Old edition in the public domain: Thirty easy and progressive studies by Giuseppe Gariboldi (Augener & Co., London, 1892), copied note by note for this app.':
+    'Edición antigua en dominio público: Treinta estudios fáciles y progresivos de Giuseppe Gariboldi (Augener & Co., Londres, 1892), copiada nota a nota para esta app.',
   'Work in the public domain. Edition by Jacob Shapiro at Mutopia from the manuscript, CC0.':
     'Obra en dominio público. Edición de Jacob Shapiro en Mutopia a partir del manuscrito, CC0.',
   'Work in the public domain. Edition by Björn Sothmann at Mutopia from the Copenhagen manuscript, CC BY-SA 4.0, brought into this app.':

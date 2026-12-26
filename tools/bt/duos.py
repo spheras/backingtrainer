@@ -340,6 +340,7 @@ LIST += [
     for n, key, name, how, lvl, about in solos.STUDIES
 ]
 FORCE = {
+    "ppp": 0.22,
     "pp": 0.3,
     "p": 0.42,
     "mp": 0.52,
