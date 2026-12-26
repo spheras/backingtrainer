@@ -54,6 +54,9 @@ Boehm's 24 studies op. 37 with his own piano (5).
 - The figured basses are realised by us, also where a modern one is offered for free: there is no doubt then about whose it is.
 - TheSession forbids its data to language models: it is not opened.
 
+- Non-commercial editions (CC BY-NC, CC BY-NC-SA) are used, because the app is free. This opens Richard Shann's 1,354 baroque sources in Denemo
+  (`search/machine-readable.md`), Tobis Notenarchiv and Couperin's concerts by DCMLab, which the searches had put aside. ND stays out.
+
 ## For a person
 IMSLP lets nobody but people download. In order of worth: Köhler op. 33 II-III, Gariboldi op. 131 and 132, Gaubert's Madrigal,
 Pattápio Silva op. 2, 4, 5 and 9, Kelly's Serenade op. 7, Harty's In Ireland, the recordings of piano alone for Seitz op. 22, and Kolodin's for
