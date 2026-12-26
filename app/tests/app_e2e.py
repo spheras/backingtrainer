@@ -801,6 +801,32 @@ def ear(a):
         and sum(x[0] == "ok" for x in v) >= len(v) - 4
         and a.g.locator(".pen path").count() >= 1
     )
+    # What was played can be heard again, at its place in the score, and the band is silent
+    a.g.click('text="Escucharme"')
+    a.wait('__stand.s.where && __stand.s.where.state == "play"')
+    heard = a.g.evaluate(
+        """new Promise(ok => { const e = __stand.e, n = e.ctx.createAnalyser(), b = e.ctx.createAnalyser(); n.fftSize = b.fftSize = 4096; e.out.connect(n); e.bandGain.connect(b)
+        const d = new Float32Array(n.frequencyBinCount), t = new Float32Array(4096), out = [], solo = __stand.info().solo; let band = 0
+        const f = () => { const w = __stand.s.where; if (!w || out.length > 60) { e.out.disconnect(n); e.bandGain.disconnect(b); return ok([out, band]) }
+          n.getFloatFrequencyData(d); b.getFloatTimeDomainData(t); for (const x of t) band = Math.max(band, Math.abs(x))
+          const i = solo.findIndex(([q, l]) => w.media > __stand.sec(q) + 0.16 && w.media < __stand.sec(q + l) - 0.03)
+          if (i >= 0) { let k = 40; for (let j = 40; j < 400; j++) if (d[j] > d[k]) k = j; out.push([i, 69 + 12 * Math.log2(k * e.ctx.sampleRate / 4096 / 440) - solo[i][2]]) }
+          setTimeout(f, 60) }; f() })"""
+    )
+    # its first harmonic is often the strongest: an octave away is the same note
+    near = [abs((x + 6) % 12 - 6) < 0.7 for i, x in heard[0] if i not in bad]
+    print("   heard again:", len(near), "looks,", sum(near), "in their place; band", heard[1])
+    assert len(near) > 15 and sum(near) > 0.75 * len(near) and heard[1] < 1e-4
+    assert a.g.locator(".pen path").count() >= 1
+    a.shot("ear-again")
+    seconds = a.g.evaluate("__stand.pause(), __stand.s.phase")
+    assert seconds == "ready"
+    b = a.g.evaluate("(() => { const r = document.getElementById(__stand.parsed().bars[5].id).querySelector('g.staff>path').getBoundingClientRect(); return [r.left + r.width / 2, r.top + 8, __stand.parsed().bars[5].q] })()")
+    a.g.mouse.click(*b[:2])
+    a.wait(f"__stand.s.where && __stand.s.q >= {b[2]} && __stand.s.q < {b[2] + 3}")
+    a.g.keyboard.press("Space")
+    a.g.click('text="Volver a tocar"')
+    a.g.wait_for_selector('text="Escucharme"')
     a.g.evaluate("__stand.e.where()")
     a.g.evaluate("document.querySelector('[aria-label=\"Ir al principio\"]').click()")
     play()

@@ -331,6 +331,54 @@ export class Engine {
     p.nodes.push(s);
   }
 
+  /** Plays what the player played instead of the piece, and `where()` goes through the score with it.
+   *  `at`: the second of the take where the moment `from` of the recording is heard. */
+  replay(
+    take: AudioBuffer,
+    at: number,
+    run: { from: number; to: number; rate: number; speed: number },
+    level = 1,
+  ) {
+    this.stop();
+    this.log = [];
+    this.playing = true;
+    this.exhausted = true;
+    this.clock.reset();
+    const lead = Math.min(0.3, Math.max(0, at)),
+      start = this.ctx.currentTime + 0.2,
+      play = start + lead,
+      end = play + (run.to - run.from) / run.rate,
+      s = this.ctx.createBufferSource(),
+      g = this.ctx.createGain();
+    s.buffer = take;
+    s.connect(g).connect(this.out);
+    g.gain.setValueAtTime(0, start);
+    g.gain.linearRampToValueAtTime(level, start + 0.04);
+    g.gain.setValueAtTime(level, end + 0.3);
+    g.gain.linearRampToValueAtTime(0, end + 0.6);
+    s.start(start, Math.max(0, at - lead));
+    s.stop(end + 0.65);
+    this.passes = [
+      {
+        from: run.from,
+        to: run.to,
+        rate: run.speed,
+        pace: run.rate,
+        count: [],
+        accents: 1,
+        countLength: lead,
+        tail: 0.6,
+        clicks: [],
+        n: 0,
+        start,
+        play,
+        end,
+        nodes: [s],
+        next: 0,
+      },
+    ];
+  }
+
   private pump() {
     this.bandSlow.obey();
     this.soloSlow.obey();

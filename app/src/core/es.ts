@@ -355,8 +355,13 @@ export const ES: Record<string, string> = {
     'Solo con auriculares: por un altavoz la confundiría contigo',
   'The less the microphone hears of the band, the better it hears you: headphones are ideal, or the speaker far away and you close by. When it is not sure of a note, it does not count it.':
     'Cuanto menos oiga el micrófono a la banda, mejor te oye a ti: lo ideal son unos auriculares, o el altavoz lejos y tú cerca. Si no está seguro de una nota, no la cuenta.',
-  'The sound is not kept and never leaves this device.':
-    'El sonido no se guarda ni sale de este dispositivo.',
+  'What you play is kept only until you play again or leave the piece, and it never leaves this device.':
+    'Lo que tocas se guarda solo hasta que vuelvas a tocar o salgas de la pieza, y nunca sale de este dispositivo.',
+  'Listen to myself': 'Escucharme',
+  Listen: 'Escuchar',
+  'Your take': 'Tu toma',
+  'Back to playing': 'Volver a tocar',
+  'Touch a bar to listen from there': 'Toca un compás para oírlo desde ahí',
   'Bar {0}': 'Compás {0}',
   'Bars {0}–{1}': 'Compases {0}–{1}',
   'The speed cannot be changed on this page: it needs an https address':
