@@ -62,4 +62,4 @@ export const figure = (c: { id: string; composer: string }): string | undefined 
 export const PAINTERS =
   'E. G. Haussmann (Bach), J. K. Stieler (Beethoven), É. Carjat (Bizet), J.-S. Duplessis (Gluck), G. Lindstrøm (Nielsen), C. Brasch (Brahms), É. Reutlinger (Tchaikovsky), L.-A. Bisson (Chopin), J.-L. David (attr., Devienne), F. Hanfstaengl (Clara Schumann, Wagner), Bayard & Bertall (Gounod), S. Stief (Gruber), B. Denner (Handel), M. D. Oppenheim (Hensel), E. Pirou (Massenet), J. N. della Croce (Mozart), J. F. Gerhard (Quantz), H. Manuel (Satie), W. A. Rieder (Schubert), J. Kriehuber (Schumann), C. F. Doerr (Silcher), Ellis & Walery (Sullivan), V. D. Preisler (Telemann), C. Bardua (Weber)';
 /** Engravings made for the app with an image generator (`tools/bt/drawn.py`) */
-export const DRAWN = 'Fauré, Gonzaga, Haydn, Liliʻuokalani, Purcell, Tegnér, Work';
+export const DRAWN = 'Fauré, Gonzaga, Haydn, Köhler, Liliʻuokalani, Purcell, Tegnér, Work';
