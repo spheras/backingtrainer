@@ -1,0 +1,16 @@
+X:16
+T:Allegro
+C:Giuseppe Gariboldi
+M:4/4
+L:1/8
+K:C
+V:1
+"^Allegro"!p!c4 !<(!A2 (B!<)!c) | !>(!(e4!>)!d2)!,!g2 | (f2e)z ((e2d3/2)c/) | (d2-d)&(e/f/ g)z !<(!(G2 | c4) (A2!<)!F2) |
+!>(!(e4d)!,!(.c!>)!.B.A) | !<(!(G4!<)!g)!,!!>(!(.f.e!>)!.d | .c)z !<(!(e2g2)!<)!c'2 | !>(!(b3/2a/)!>)!g2z (.a.g.f | .e)!,!!<(!(Gce g)&(eg)!<)!.c' |
+!>(!(b3/2a/)!>)!g2z (de)&(.^f | .g)z (b2a2) (d2 | g)&(.a.b.g) (e2^f2 | g)z (B2A)z (D2 |
+G)&(.A.B.c .d)z L(d2 | G)&(ba).g .=f(ag).f | .e!,!(g.f).e .d(GAB) | !p!c4!,! !<(!A2 (B!<)!c) | !>(!(e4!>)!d2)!,!g2 |
+(f2e)z ((e2d3/2)c/) | (d2-d)&(e/f/ g)z (G2 | c4) _B4 | (A2f2)!,!(.e2.d2) | ((G4g4) |
+c)z .B.A LG2 .A.B | .c.d.e.f .g.f.e.d | .cz .B.A LG2 .A.B | .c.d.e.f .g.^g.a.b |
+.c'2!,! !p!.b.a L.g3/2.a/ .g.f | .e3/2.f/ .e.d .c.B.A.B | .c2!,! !p!.b.a L.g3/2.a/ .g.f | L.e3/2.f/ .e.d .c.B.A.B |
+.cz .G(f e).c.B(a | g2)!,! (GA B)&(gab | c')z .G(f e).c.B(a | g)!,!(cde fgab |
+c') !<(!.g.f.g .e.g.d.g | .e!,!.G.F.G .E(GAB | !<)!c)z !f!.G.G .c.c .e.e | Lg2!,! .c.c .e.e .g.g | Lc'2z2Lc2z2 | LHc4Hz4 |]

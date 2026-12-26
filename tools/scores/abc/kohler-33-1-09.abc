@@ -1,0 +1,19 @@
+X:9
+T:Allegretto
+C:Ernesto Köhler
+M:3/8
+L:1/8
+K:Gm
+V:1
+"^Allegretto""_martellate"!wedge!b/!wedge!b/!wedge!a/!wedge!a/!wedge!g/!wedge!g/ | !wedge!d'/!wedge!b/!wedge!g/!wedge!d/!wedge!B/!wedge!G/ | e'/d'/e'/g'/f'/e'/ | d'/G/B/d/g/b/ | c'/e'/a/b/=b/c'/ |
+_b/d'/g/^g/a/b/ | a/g/^f/g/f/g/ | a ^c/d/c/d/ | b/b/a/a/g/g/ | d'/b/g/d/B/G/ | e'/d'/e'/g'/f'/e'/ |
+d'/G/B/d/g/b/ | c'/e'/a/b/=b/c'/ | _b/d'/g/^g/a/b/ | a/d'/d/=e/^f/d/ | gz/g/g/g/ | (Lg/f/).e/.A/ (!prall!G/F/) |
+e/F/^F/G/^G/A/ | (g/f/).d/.B/ (!prall!G/F/) | d/F/F/B/B/d/ | d/c/c/=E/G/c/ | d/c/c/_E/F/A/ | c/B/A/B/g/d/ |
+fz/b/b/b/ | (b/a/)g/^c/ (!prall!B/A/) | g/A/B/=B/c/^c/ | (b/a/)f/d/ (!prall!B/A/) | f/A/A/d/d/f/ | f/=e/e/e/^c/A/ |
+b/a/a/a/=b/^c'/ | !f!d' d'/a/^f/d'/ | e' e'/b/g/e'/ | g'zg' | (f'2e') | !p!d' d/A/^F/d/ | e e/B/G/e/ |
+gzg | (f2e) | dz/!p!^c/!<(!d/c/ | d/^c/d/c/d/c/ | d/^F/F/A/A/!<)!c/ | c/d/"_rall."d/!>(!^f/a/!>)!c'/ | "_a tempo"b/b/a/a/g/g/ |
+d'/b/g/d/B/G/ | e'/d'/e'/g'/f'/e'/ | d'/G/B/d/g/b/ | c'/e'/a/b/=b/c'/ | _b/d'/g/^g/a/b/ |
+a/g/^f/g/f/g/ | a ^c/d/c/d/ | b/b/a/a/g/g/ | d'/b/g/d/B/G/ | e'/d'/e'/g'/f'/e'/ | d'/G/B/d/g/b/ |
+c'/e'/a/b/=b/c'/ | _b/d'/g/^g/a/b/ | a/d'/d/=e/^f/d/ | gz/g'/d'/b/ | a/^g/a/e'/d'/^f/ | gz/b/a/g/ |
+^f/e/d/c/B/A/ | Gz/g/d/B/ | A/^G/A/e/d/^F/ | Gz/B/A/G/ | ^F/E/D/F/A/d/ | G ^F/G/A/B/ |
+!<(!^c/d/^f/g/a/!<)!b/ | d' A/!<(!B/^c/d/ | ^f/g/a/b/^c'/!<)!d'/ | !f!g' d'/b/g/d/ | B/d'/b/g/d/B/ | Gzz |]

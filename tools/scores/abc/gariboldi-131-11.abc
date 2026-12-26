@@ -1,0 +1,17 @@
+X:11
+T:Andante
+C:Giuseppe Gariboldi
+M:4/4
+L:1/8
+K:A
+V:1
+"^Andante""_dolce"!<(!(A2c2e2) (a3/2g/) | (f2d2)!,! (b2a2) | (g2!<)!d'2!>(!c'3)!>)!b | !p!(bagf e)!,! !<(!!<)!(d!>(!c!>)!B) | !<(!(A2c2e2) (a3/2g/) |
+(f2d2)!,! (b2a2) | (g2!<)!f'2!>(!e'3)!>)!g | (3!<(!a!,!(c!<)!d (3!>(!eBc !>)!A2)z2 | .Az (LA3/2_B//A//) (=G2A2) | (=c3_B) E2z2 |
+._Bz (LB3/2=c//B//) (A2B2) | (e3d) =F2z2 | .=cz (Lc3/2d//c//) (=B2c2) | (=g3=f) (ed=c_B) | A2!,! (=G3/2=F/) (EF_B3/2A/) |
+.=Gz !<(!!<)!(=c2!>(!=B2!>)!_B)z | !p!.Az (LA3/2_B//A//) (=G2A2) | (=c3_B) E2z2 | ._Bz (LB3/2=c//B//) (A2B2) | (e3d) =F2z2 |
+.=cz (Lc3/2d//c//) (=B2c2) | !<(!(e3!<)!^g) !>(!!>)!a4 | "_riten."!marcato!e2 !marcato!e3/2!marcato!e/ LEzHLE2 | "^a tempo"!p!"_e dolce"!<(!(A2^c2e2) (a3/2^g/) | (f2d2)!,! (b2a2) |
+(g2!<)!d'2!>(!c'3)!>)!b | !p!(bagf e)!,! !<(!!<)!(d!>(!c!>)!B) | !<(!(A2c2e2) (a3/2g/) | (f2d2)!,! (b2a2) | (g2!<)!f'2!>(!e'3)!>)!g | "^Poco più"a!,!!p!!<(!(cde) (fe)&(b!<)!a) |
+!>(!(d'c').f'.e' .d'.c'.b!>)!.a | !<(!.g!,!(e^de =feg!<)!e | !>(!b).c'.b.a .g.f.e!>)!.d | .c!,!(c^Bc ^e)&(cBc | f)&(c^Bc g)&(cBc |
+a)!,!(B^AB ^d)&(BAB | e)&(B^AB f)&(BAB | g)!,!(e^de =d')&(e^de | c')&(e^de =d')&(e^de | c')!,!(aga e')&(aga |
+d')&(aga e')&(aga | d')!,!(f^ef d')&(=f=ef | c')&(e^de d')&(=fef | c')!,!(cde =f).b.b.b | .a(bc'd' e').e.f.g |
+"^1º Tempo"!<(!(a2c'2e'2-!<)!e')z | !<(!(g2b2e'2-!<)!e')z | !pp!(A2c2e2-e)z | (G2B2e2-e)z | !<(!!<)!(e8 | !>(!!>)!A6)Hz2 |]

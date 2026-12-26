@@ -1,0 +1,18 @@
+X:16
+T:Allegretto
+C:Giuseppe Gariboldi
+M:6/8
+L:1/8
+K:G
+V:1
+"^Allegretto"!mf!!<(!(d | !<)!b2)b b2b | !<(!b!,!(c'!<)!b !>(!ag!>)!f) | e3/2f/g f3/2g/a | !<(!g!,!(^cd !<)!_e2) (Ld | !p!b2)b b2b |
+!<(!b!,!(c'!<)!b !>(!ag!>)!f) | e3/2f/g f3/2g/a | g!p!(db g)z !p!"_e scherzando"(3(a/b/a/ | g2)(3(a/b/a/ g2)(3(=f/g/f/ | e2)(3(d/e/d/ c)zB |
+(ABc) (e2d) | (cea g)z !p!(3(a/b/a/ | g2)(3(a/b/a/ g2)(3(=f/g/f/ | e2)(3(d/e/d/ c)zB | !<(!(A/B/c/d/e/=f/ g/^f/g/^g/a/!<)!b/ |
+c'2)z z2!<(!(d | !<)!b2)b b2b | !<(!b!,!(c'!<)!b !>(!ag!>)!f) | e3/2f/g f3/2g/a | !<(!g!,!(^c!<)!d !>(!_e2) (!>)!d | !p!b2)b b2b |
+!<(!b!,!(c'!<)!b !>(!ag!>)!f) | e3/2f/g f3/2g/a | g !<(!(AB ^cd!<)!e | f)z(f b2)a | {(b}!sf!(a/g/f/a/g)z !<(!(^ce |
+!<)!g)z(g ^c'2)b | {(^c'}!sf!(b/a/^g/b/a)z (fa | d'2)d' !>(!(d'2!>)!^c') | !>(!(^c'2!>)!b) !>(!(b2!>)!a) | !>(!(a2!>)!g) !>(!(g2!>)!f) | !>(!(fe!>)!^c) !>(!{(Bc}B2!,!(!>)!A |
+f2)(f b2)a | {(b}!sf!(a/g/f/a/g)z !<(!(^ce | !<)!g)z(g ^c'2)b | {(^c'}!sf!(b/a/^g/b/a)z !<(!(fa | !<)!d'2)d' !>(!(d'2!>)!^c') |
+!>(!(e'2!>)!d')!,! !cresc!(b2g) | fga (b2^c') | d'!<(!(de fg!<)!a | b2)b b2b | !<(!b!,!(c'!<)!b !>(!ag!>)!f) | e3/2f/g f3/2g/a |
+!<(!g!,!(^c!<)!d !>(!_e2) (!>)!d | !p!b2)b b2b | !<(!b!,!(c'!<)!b !>(!ag!>)!f) | e3/2f/g f3/2g/a | g!,!!p!(^a/b/c'/b/ d)&(a/b/c'/b/ | d)&(^a/b/c'/b/ e'/d'/c'/b/=a/g/ |
+f)!,!(d/e/f/g/ a)&(f/g/a/b/ | c')&(d/e/f/g/ a/b/c'/d'/e'/d'/ | b)!,!!p!(^a/b/c'/b/ d)&(a/b/c'/b/ | d)&(^a/b/c'/b/ e'/d'/c'/b/=a/g/ |
+f)!,!(d/e/f/g/ a)&(f/g/a/b/ | c')&!<(!(d/e/f/g/ a/b/c'/d'/e'/!<)!f'/ | g')!,!.b.c' !cresc!(d'/e'/d'/c'/b/a/ | g).b.c' (d'/e'/d'/c'/b/a/ | g2)z !f!g'2z | Hg3Hzz |]

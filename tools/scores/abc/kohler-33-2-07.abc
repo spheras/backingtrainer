@@ -1,0 +1,29 @@
+X:7
+T:Allegretto
+C:Ernesto Köhler
+M:3/8
+L:1/8
+K:D
+V:1
+"^Allegretto"!p!"_e ben staccato".d'/.a/.f/.d/.a/(f/ | b/).g/.d/.B/ G | .g/.e/.c/.A/.e/(c/ | f/).d/.A/.F/ D | .d'/.b/.f/.d/.b/(f/ | c'/).^a/.f/.c/ ^A |
+"_rall."^G/^A/B/c/ d3/4c// | (F2- F//G//^G//A// | "^a tempo"d'/)a/f/d/a/(f/ | b/)g/d/B/ G | g/e/c/A/e/(c/ | f/)d/A/F/ D |
+d'/b/f/d/b/(f/ | f'/)d'/b/f/ d | e/(E/F/)"_rall."d/^G/c/ | A z/A/^G/A/ | "^a tempo"=g/(A/B/)g/c/g/ | !prall!(f/d/)A/F/ D/B/ |
+a/(B/c/)a/^d/a/ | !prall!(g/e/)B/G/ E/(b/ | !f!e'/).d'/.c'/.b/.^a/.b/ | c'/(^E/F/).G/.F/(c'/ | e'/).d'/.c'/.b/.^a/.b/ | c'/(^E/F/).G/.F/(^a/ | c'/)&(^E/F/).G/.F/(^a/ |
+c'/)&(^E/F/)G/F/(^a/ | c'/)&!,!(^E/F/)G/F/^E/ | F/G/F/^E/F/G/ | ^G/A/B/c/d/"_allargando"^d/ | e/f/g/a/b/(c'/ | "_a tempo"d'/).a/.f/.d/a/(f/ | b/)g/d/B/ G |
+g/e/c/A/e/(c/ | f/)d/A/F/ D | d'/a/f/d/d'/a/ | "_incalzando"_e'/_b/g/_e/e'/b/ | =e'/=b/^g/=e/e'/b/ | =f'/d'/b/=f/d'/^g/ |
+(a/a'/)g'/f'/e'/d'/ | c'/b/a/g/e/a/ | d/!<(!F/A/d/f/!<)!a/ | d' Hz !f!d || [K:G] "^L'istesso tempo""_espressivo"b3/&(B/c/^c/) | (d/^c/d/f/a3/4g//) |
+g3/&(B/c/^c/ | d/^c/d/^d/f3/4e//) | e3/&(F/A/c/ | _e3/)&(F/A/c/ | =e3/)&(d/"_rall."^c/d/ | ^c/d/e/f/g/a/ |
+"^a tempo"b3/)&(B/c/^c/ | d/^c/d/f/a3/4g// | g3/)&(B/c/^c/ | d/^c/d/^d/f3/4e// | e3/)&(F/A/c/ | _e3/)&(F/A/c/ |
+=e/d/^c/d/A/B/ | G) z !p!d | b3/&(B/c/^c/ | d/^c/d/f/a3/4g//) | g3/&(B/c/^c/ | d/^c/d/^d/f3/4e//) |
+e3/&(F/A/c/ | _e3/)&(F/A/c/ | =e3/)&(d/"_rall."^c/d/ | ^c/d/e/f/g/a/) | "^a tempo"b3/&(B/c/^c/ | d/^c/d/f/a3/4g//) |
+g3/&(B/c/^c/ | d/^c/d/^d/f3/4e//) | e3/&(F/A/c/ | _e3/)&(F/A/c/ | =e/d/^c/d/A/B/ | G) Hz (d || [K:D]
+"^Tempo I"d'/).a/.f/.d/.a/(f/ | b/).g/.d/.B/ G | g/e/c/A/e/(c/ | f/)d/A/F/ D | d'/b/f/d/b/(f/ | c'/)^a/f/c/ ^A |
+"^rall."^G/^A/B/c/d3/4c// | (F2- F//G//^G//A// | "^a tempo"d'/)a/f/d/a/(f/ | b/)g/d/B/ G | g/e/c/A/e/(c/ | f/)d/A/F/ D |
+d'/b/f/d/b/(f/ | f'/)d'/b/f/ d | e/"^rall."(E/F/)d/^G/c/ | A z/A/^G/A/ | "^a tempo"=g/(A/B/)g/c/g/ | !prall!(f/d/)A/F/ D/B/ |
+a/(B/c/)a/^d/a/ | !prall!(g/e/)B/G/ E/(b/ | !f!e'/)d'/c'/b/^a/b/ | c'/(^E/F/)G/F/(c'/ | e'/)d'/c'/b/^a/b/ | c'/(^E/F/).G/.F/(^a/ |
+c'/)&(^E/F/).G/.F/(^a/ | c'/)&(^E/F/)G/F/(^a/ | c'/)&!,!(^E/F/).G/.F/.^E/ | F/G/F/^E/F/G/ | "^allargando"^G/A/B/c/d/^d/ | e/f/g/a/b/(c'/ |
+"^a tempo"d'/)a/f/d/a/(f/ | b/)g/d/B/ G | g/e/c/A/e/(c/ | f/)d/A/F/ D | d'/a/f/d/d'/a/ | "^incalzando"_e'/_b/g/_e/e'/b/ |
+=e'/=b/^g/=e/e'/b/ | =f'/d'/b/=f/d'/^g/ | !ff!(a/a'/).g'/.f'/.e'/.d'/ | "_rall."c'/b/a/g/e/a/ | "^a tempo"d/(f/g/^g/b/a/) | Lf'/(f/g/^g/b/a/) |
+Le'/(e/^e/f/a/g/) | (Lc'/g/)&(Lb/e/)&(Lg/c/) | Ld/(F/G/^G/B/A/) | Lf/(F/G/^G/B/A/) | Le/(E/^E/F/A/G/) | (Lc/G/)&(LB/E/)&(LG/C/) |
+(D/F/G/^G/B/A/) | (F/A/d/^e/g/f/) | (A/d/f/^g/b/a/) | (d/f/a/c'/e'/d'/) | !pp!"_morendo"(f'/d'/a/f/a/d'/) | f'/(d'/a/f/a/d'/) |
+(f'/d'/a/f/a/d'/) | f' z z | z (C/G/A/c/ | a) z z | z (D/F/A/d/ | d') z z |]

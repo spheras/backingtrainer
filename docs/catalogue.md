@@ -36,7 +36,7 @@ A piece is in one of the two and never moves: progress hangs from its place. A s
 | `bt/folk.py` | tunes of the Nottingham Music Database (`scores/nottingham.abc`) | a line in `LIST`; key, sections and band are worked out |
 | `bt/world.py` | songs of many countries, from Wikipedia | melody and chords in `scores/world.txt`, and a line in `LIST` |
 | `bt/lied.py` | songs of OpenScore (CC0) with their original piano | `python -m bt.lied <folder of MusicXML> <id>` keeps what is needed in `scores/songs`; a line in `LIST` |
-| `bt/duos.py` | studies, works for flute alone and duets, copied by hand from old editions | `scores/abc/*.abc` (notation in `copied.py`) and a line in `LIST` (those of Devienne and the canonic sonatas are in `bt/duets.py`; the Telemann fantasias and most of the Andersen studies, in `bt/solos.py`) |
+| `bt/duos.py` | studies, works for flute alone and duets, copied by hand from old editions | `scores/abc/*.abc` (notation in `copied.py`) and a line in `LIST` (those of Devienne and the canonic sonatas are in `bt/duets.py`; the Telemann fantasias and most of the Andersen studies, in `bt/solos.py`; the books of studies of Gariboldi and Köhler, in `bt/etudes.py`, where a new book is a table of rows, its line in `PRINTS` and a call to `book`) |
 | `bt/sonatas.py` | baroque sonatas: flute and bass from the source, our own keyboard | chords in `scores/abc/*.chords`, suggested by `python -m bt.continuo` and corrected by hand, or read from the composer’s figures (Philidor) (`-`: the keyboard is silent, where the bass rests; `sus4`: a fourth that the figures ask for, over the bass; `F5`: a bare fifth, where the flute has a fourth that would grate). A figure 4/2 is a seventh chord over its seventh (`Bm7b5`), not a `sus4`. `bt.check` compares the chord that sounds with this file. What is played and said of the sonatas from Shann’s editions is in `bt/shann.py` |
 | `bt/recital.py` | works for flute with the piano, the harp or the strings that the composer wrote, both copied by hand | `scores/abc/NAME.abc` with the flute, `NAME.band` with every stave of the others (notation at the top of the module) and an entry in `LIST`; `python -m bt.recital --draw NAME FOLDER` draws the whole score, to be compared with the print |
 | `bt/ly.py` | simple LilyPond (Mutopia and others) into `scores/abc` | `part=N` takes one movement, `part=N-M` several in one; German names and *do re mi* are read too, and a plan of bars kept apart from the notes, or several staves in one `\relative` |
@@ -46,7 +46,21 @@ A piece is in one of the two and never moves: progress hangs from its place. A s
 
 The first four are recorded with `python -m bt.build <id>`, the others with their own module. All of them fail if what sounds is not what is written or if a held note cannot be heard, and run the checker at the end.
 
-In hand copies, the spaces of the text split the beams, and small notes `{..}` are crushed before the beat; with a length, `{f2}`, they lean on it and take half of the note (look at the print: with a slash or without); and just before a bar line they finish the trill of the last note. `played` is what sounds (ornaments, staccatos, breaths) and `solo` what is written. French books put a cross for the trill (it starts from the note above: `above=True` in the line of the piece) and a wavy line for the short shake. The note above is that of the key and of the bar; where the music has gone somewhere else, `!_tr!`, `!=tr!` or `!^tr!` before the T (or before `!prall!`) says it, and it is drawn and played. A rondeau and a dance with its double are written out as they are played, with their marks (Refrain, Couplet, Rondeau II), and without repeats the second time. `python -m bt.copied file.abc [reading.mxl]` checks the bars and compares them with what a machine read (Audiveris).
+In hand copies, the spaces of the text split the beams, and small notes `{..}` are crushed before the beat; with a length, `{f2}`, they lean on it and take half of the note (look at the print: with a slash or without); and just before a bar line they finish the trill of the last note. `played` is what sounds (ornaments, staccatos, breaths) and `solo` what is written. French books put a cross for the trill (it starts from the note above: `above=True` in the line of the piece) and a wavy line for the short shake. The note above is that of the key and of the bar; where the music has gone somewhere else, `!_!`, `!=!` or `!^!` before the T (or before `!prall!`) says it, and it is drawn and played. A rondeau and a dance with its double are written out as they are played, with their marks (Refrain, Couplet, Rondeau II), and without repeats the second time. `python -m bt.copied file.abc [reading.mxl]` checks the bars and compares them with what a machine read (Audiveris).
+
+The rest of the notation is at the top of `copied.py`. What the books of studies added to it:
+
+| In the copy | What it is |
+|---|---|
+| `!,!` after a note | the comma of the print: a breath, which comes out of the note before it |
+| `!marcato!` `!wedge!` | the upright accent and the staccato wedge |
+| `!^!` `!=!` `!_!` before `!prall!`, `T` or `!turn!` | the accidental over the sign (under it in a turn, where it is for the lower note) |
+| `!turn!` | a turn between this note and the next one, played at the end of the note |
+| `{(fg}` `{&fg}` | small notes with a slur of their own, or with none because the slur that ends covers them |
+| `z&` `)&(` | the beam goes on over a rest, or where a slur ends and the next one begins |
+| `[M:13/8 free]` | a bar of cadenza: it lasts that long and no metre is drawn; `[M:6/8 free]` goes back without drawing it either |
+
+The words of the print also move the clock (`Clock` in `duos.py`): *rit.*, *rall.* and *allargando* slow down, *stringendo*, *accelerando* and *incalzando* press on, until *a tempo*, *Tempo I*, *l’istesso tempo* or a new speed in the row (`tempo={bar: crotchets a minute}`, where an upbeat is bar 1).
 
 ## Checker and tidier
 

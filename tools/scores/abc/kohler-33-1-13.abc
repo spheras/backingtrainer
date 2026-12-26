@@ -1,0 +1,20 @@
+X:13
+T:Andantino
+C:Ernesto Köhler
+M:6/8
+L:1/8
+K:Bm
+V:1
+"^Andantino"!p!"_a guisa di Barcarola"(f2^e fdB) | (^e2g f3) | (d'c'b fdB) | (c{e}d3/2c/) .F/.^A/.B/.c/.d/.e/ | (f2^e fdB) |
+(^e2g f3) | Lc!<(!L^dL^e LfL^g!<)!La | (c'3/2b/a/^g/ f2)z | !mf!"_un poco più agitato"(=g2f ge^A) | (f2^e f3) | (e2^d ecF) |
+(d2c d3) | !p!"_diminuendo"(d2c dBG) | (d2c dBF) | "_e rall."(c2^B c)L^eLb | ^a3-Ha2F | "_a tempo"(f2^e fdB) | (^e2g f3) |
+(d'c'b fdB) | (c{e}d3/2c/) .F/.^A/.B/.c/.d/.e/ | (f2^e fdB) | (^e2g f3) | "_stentate"LfL^gL^a LbLc'Ld' | "_diminuendo"(f'3/2e'/d'/c'/ b2)Hz || [M:2/4]
+"^Più mosso""_con grazia"(f/d/B/f/ ^e/d/B/e/ | f/d/B/)&Ld'/ Lc'/Lb/La/Lg/ | (f/d/B/f/ ^e/d/B/e/ | f/d/B/)&Lb/ L^a/Lb/Lc'/Ld'/ |
+(e'/g/e/d'/ c'/e/c/b/ | ^a/c/^A/)&L^^g/ La/Lb/La/L=g/ | (f/^A/F/f/ e/A/F/e/ | d/^A/E/)&L^B/ "_un poco rit."Lc/Le/Ld/Lc/ | "_a tempo"{B}(f/d/B/f/ ^e/d/B/e/ |
+f/d/B/)&Ld'/ Lc'/Lb/La/Lg/ | (f/d/B/f/ ^e/d/B/e/ | f/d/B/)&Lb/ L^a/Lb/Lc'/Ld'/ | (e'/g/e/d'/ c'/e/c/b/ | ^a/c/^A/)&L^^g/ La/Lb/La/L=g/ |
+(f/^A/F/f/ e/A/F/e/ | d/^A/E/)&L^B/ Lc/Le/Ld/Lc/ | (B/F/D/^A/ B/F/D/A/ | B3/2)LB/ Lc/Ld/Le/Lf/ | (g/d/B/f/ g/d/B/f/ |
+g/d/B/f/ g/b/)&La/Lg/ | (f/d/B/^e/ f/d/B/e/ | f/d/B/^e/ f/b/)&La/Lg/ | (f/c/^A/^e/ f/c/A/e/ | f/c/^A/^e/ f/c'/)&Lf/L=e/ |
+!<(!(d/c/B/^A/ B/A/B/A/ | B/^B/c/d/ ^d/e/^e/!<)!f/) | (g/d/B/f/ g/d/B/f/ | g/d/B/f/ g/b/)&La/Lg/ | (f/d/B/^e/ f/d/B/e/ |
+f/d/B/^e/ f/b/)&La/Lg/ | (f/c/^A/^e/ f/c/A/e/ | f/c/^A/^e/ f/)&L=e/Ld/Lc/ | (B/F/D/^A/ B/F/D/A/ | LB/G/E/^A/ B/G/E/A/ |
+B/F/D/^A/ B/F/D/A/ | LB/G/E/^A/ B/G/E/A/ | B/F/D/^A/ B/F/D/^A/ | "_stringendo"B/F/D/^A/ B/F/D/c/ |
+d/B/F/^e/ f/d/B/^a/ | b/f/d/c'/ d'/b/f/^e'/ | f')z (c'/d'/)&(^a/b/) | (f/g/)z(^A/f/)z | z2!p!bz | Bzz2 |]

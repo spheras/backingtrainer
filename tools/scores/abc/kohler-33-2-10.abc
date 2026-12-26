@@ -1,0 +1,19 @@
+X:10
+T:Adagio patetico
+C:Ernesto Köhler
+M:6/8
+L:1/8
+K:C
+V:1
+"^Adagio patetico"!p!"_con molta espressione"!^!!turn!(e3 a3/)&(e/c/B/) | (A3 {&^GBA}^G2) z | !^!!turn!(A2 B3/4)c// (!^!!turn!dd3/4e//) (g//f//d//B//) | A3/2(^D//E// F//E//=d//c// B3/2).c/ .d3/4.^d// | (e2- e/(3d//c//B// A2) (L^C |
+D-D/)!,!&(F/A/d/) (f-(3f/e/d/) (3{(e}(d/c/B/ | c)&(^GA)!,! (3(B//A//^G//(3A//F//D//) (3(F//E//^D//(3E//c//B//) (3(G//E//^D//(3:2:3E//"_rall."Hf3/8e///) | "_a tempo"(B2- B//A//c//B// A2) z |
+!f!"_piena voce"(G2 B3/4A//) (A-(3A/G/F/) (3{(G}(F/E/D/) | C-C/(E/G/c/) e/z//&.B// (d//c//)&(f//e// a//).g//.e//.c// | (!^!!turn!G2 =f3/4e//) (e//d//)&(d//c//) (c//B//)&(B//A//) (A//G//)&(G//F//) |
+(^D-D/E/G/F/ E) z3/4c// B3/4A// | (A-A/^G/B/A/) (c-!<(!c/B/d/^c/) | (e-e/d/!<)!f/e/) g-g/(f/d/B/) | (A^G3/4)&(E// ^D//E//F//E//) (BA3/4)&(E// ^D//E//F//E//) |
+(c-c/!>(!B/d/!>)!c/ B) z//!<(!(e//^f//^g// a//!<)!b//c'//d'// | !f!"_ma dolce"!^!!turn!(e'3) a'3/)&(e'/c'/b/) | (a3 {&^gb^g}^g) z z | (!^!!turn!a2 b3/4).c'// (!^!!turn!d'-d'3/4(e'// g'//))&Lf'//Ld'//Lb// |
+a3/2(^d//e// f//e//=d'//c'// !<(!b3/2)c'/ d'3/4!<)!^d'// | !f!e'-e'//!<(!(a//b//c'// d'//e'//!<)!^f'//^g'// a'//)&!p!"_(come eco)"(a//b//c'// d'//e'//^f'//g'// !<(!a'3/4)!<)!a'// | (_b'//a'//^g'//a'//) (e'//f'//=g'//f'//) (e'//f'//)&(^c'//d'//) (e'//d'//^c'//d'//) (^a//=b//=c'//b// "_stentate"a//)Lb//Ld'//Lf'// |
+(f'2 "_allargando"^g3/4)g// a7/4g// (3(a/d'/c'/) | "_un poco più mosso"b3 z/(^d/e/^g/c'/b/) | (a/^g/a/c'/f'/e'/) (^d'/e'/)&(b/c'/)&(^g/a/) | (b3/2^a//=a// ^g//=g//^f//=f// e/)&(^d/e/^g/c'/b/) |
+(a/^g/a/c'/f'/e'/) (^d'/e'/)&(b/c'/)&(^g/a/) | e'/"_stringendo"^d'e'f'e'd'(e'/ | "_rall."e'/)^d'e'f'^f'g'^g'/ || [K:A] "^Un poco più mosso"!f!"_con passione"(a'3 g'2f' | e')&(ab c')&(g'3/2f'/) | e'3- e'2 (d'/c'/ |
+b3/2)&(^D/E/!>(!G/ B/c/=d/e/f/!>)!g/) | !p!(a3 g2f | e)&(AB c)&(g3/2f/) | e-e/(^d/e/^e/ g/f/e/f/c/=d/) | B3-B z !p!d | c3-c(c'b) |
+(b2a) ("_accelerando e cresc."agf) | (e-e/^d/e/f/ e)&(e'3/2=d'/) | (d'2!<(!c') (c'b!<)!a) | (f'/e'/)!marcato!.d'/!marcato!.c'/!marcato!.b/!marcato!.a/ !marcato!.g/!marcato!.f/!marcato!.e/!marcato!.d/!marcato!.c/!marcato!.B/ | (f/!>(!e/^d/e/c'/g/ a/^e/g/!>)!f/=d/B/) |
+(f/e/^d/e/^B/c/ =d/c/G/=B/A/F/) | [M:13/8 free] HE z/"_Cadenza"(E/^D/E/ A/G/^^F/G/ c/B/"_ad lib"^f/^e/ =e/)&(G/^d/G/ =d/G/B/)&(E/ {^FE^DE}Hc3/2B/) | [M:6/8 free]
+"^I tempo"!p!A3/2(^D/E/G/ A/^B/c/^d/e/a/) | c'3/2(^B/c/^d/ e/^g/a/^b/c'/e'/) | a'2 z !p!A2A | HA2 z z2 z |]

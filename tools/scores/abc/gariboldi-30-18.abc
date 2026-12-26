@@ -1,0 +1,16 @@
+X:18
+T:Allegro moderato
+C:Giuseppe Gariboldi
+M:2/4
+L:1/8
+K:G
+V:1
+"^Allegro moderato"!p!.B.c !>(!(3(dc!>)!B) | .A.B !>(!(3(cB!>)!A) | .G.A !>(!(3(BA!>)!G) | (3.F!,!!<(!.G.A (3.B.c!<)!.d | .e.f !>(!(3(gf!>)!e) | .d.e !>(!(3(fe!>)!d) |
+.c.d (3(edc | B)!,!.G .D.G | !p!(3(AB).c (3(Bc).d | (3(cd).e (3(db)!,!.g | (3(fg).a (3(ga).b | (3(ab).c' (3(ba)!,!.g |
+(3(ed).c (3(BA).G | (3(ed).c (3(BA).G | (3(Ee)!,!.d (3.c.B.A | LG2z2 | !p!.F.A (3(ded) | .G.A (3(efe)!,! | .F.A (3(fed) |
+(3(d^cB) (3(BAG) | !p!.F!,!.A (3(ded) | .G.A (3(efe) | !<(!(3(FA).d (3(fe)!,!!<)!.a | !>(!(3(aba (3g).f!>)!.e | !p!(3(fAd f)!,!.A |
+(3(gA^c g).A | !<(!(3(adf a)!,!!<)!.d' | !>(!(3(d'^c'!>)!b) !>(!(3(ba!>)!g) | !p!(3(fAd f)!,!.A | (3(gA^c g).A | (3(ab).a (3(gf).e |
+!>(!(3.d!,!(ed (3=c)!>)!.B.A | .B!,!.c (3(dcB) | .A.B !>(!(3(cB!>)!A) | .G.A !>(!(3(BA!>)!G) | (3.F!,!!<(!.G.A (3.B.c!<)!.d | .e.f !>(!(3(gf!>)!e) |
+.d.e !>(!(3(fe!>)!d) | .c.d !>(!(3(ed!>)!c | (3B)!,! (DG (3Bdg |: (3b) (DG (3Bdg | (3b)!,! (DG (3Bdg | (3b)(^ab (3d'c'b |
+(3=a)!,! (DA (3cdf | (3a) (DA (3cdf | (3a)!,! (DA (3cdf | (3a)(^ga (3c'ba |[1 (3=g)!,! (DG (3Bdg :|[2 (3=g)!,! (ba (3gfe | (3ded (3cBA |
+(3G)!,! (ba (3gfe | (3ded (3cBA | !cresc!(3G)!,! (DG (3BGB | (3dBd (3gdg | (3b)!,! (GB (3dBd | (3gdg (3bgb | d')z z2 | !f!Lf'2z2 | !ff!Hg'4 |]

@@ -186,7 +186,7 @@ with tempfile.TemporaryDirectory() as tmp:
 # A trill over tied notes with a flat of its own: the flat is drawn, the trill goes up to it, it lasts for all of them and the small notes end it
 with tempfile.TemporaryDirectory() as tmp:
     f = Path(tmp) / "x.abc"
-    f.write_text("X:1\nM:3/4\nL:1/8\nK:C\n=B2 !_tr!TA4- | A4 {^GA}f2 |]\n", encoding="utf-8")
+    f.write_text("X:1\nM:3/4\nL:1/8\nK:C\n=B2 !_!TA4- | A4 {^GA}f2 |]\n", encoding="utf-8")
     head, voices = copied.read(f)
     x = f.with_suffix(".musicxml")
     copied.musicxml(head, voices[0], x)
@@ -398,6 +398,9 @@ with tempfile.TemporaryDirectory() as tmp:
     assert [m for *_, m, _ in trill[:4]] == [72, 71, 72, 71] and trill[-2][2] == 71
     assert [m for *_, m, _ in heard(H + "TB4 A2 |]\n", above=False)[:3]] == [71, 72, 71]
     assert [m for *_, m, _ in heard(H + "!prall!B2 A4 |]\n")] == [72, 71, 72, 71, 69]
+    assert [m for *_, m, _ in heard(H + "!^!!prall!B2 A4 |]\n")] == [73, 71, 73, 71, 69]
+    assert [m for *_, m, _ in heard(H + "!^!!turn!d2 A4 |]\n")] == [74, 76, 74, 73, 74, 69]
+    assert [m for *_, m, _ in heard(H + "!^!!turn!d2 d4 |]\n")] == [74, 76, 74, 73, 74]
     assert [m for *_, m, _ in heard(H + "!mordent!B2 A4 |]\n")] == [71, 69, 71, 69]
     lean = heard(H + "{c2}B4 A2 |]\n")
     assert [m for *_, m, _ in lean] == [72, 71, 69] and abs(lean[1][0] - 1) < 0.02, lean
@@ -406,7 +409,7 @@ with tempfile.TemporaryDirectory() as tmp:
     print("ok   how the French marks sound")
 
 # the sign over an ornament: what the bar has changed, what the music around asks for, and nothing that music21 thinks of
-lines = "=c2d2 TB2 | A4 T^A2 | !=tr!TE4 !prall!E2 | c4- !prall!c2 |]"
+lines = "=c2d2 TB2 | A4 T^A2 | !=!TE4 !prall!E2 | c4- !prall!c2 |]"
 with tempfile.TemporaryDirectory() as tmp:
     f = Path(tmp) / "x.abc"
     f.write_text(f"X:1\nM:3/4\nL:1/8\nK:D\n{lines}\n", encoding="utf-8")
@@ -423,7 +426,7 @@ print("ok   the signs over the ornaments")
 with tempfile.TemporaryDirectory() as tmp:
     f = Path(tmp) / "x.abc"
     f.write_text(
-        "X:1\nM:3/4\nL:1/8\nK:C\n!<(!c2 !<)!!>(!d2 !>)!e2 | (6c/d/e/f/g/a/ !breath!c4 |]\n", encoding="utf-8"
+        "X:1\nM:3/4\nL:1/8\nK:C\n!<(!c2 !<)!!>(!d2 !>)!e2 | (6c/d/e/f/g/a/ !,!c4 |]\n", encoding="utf-8"
     )
     head, voices = copied.read(f)
     assert not copied.faults(voices)

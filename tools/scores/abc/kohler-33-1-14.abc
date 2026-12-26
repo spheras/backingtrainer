@@ -1,0 +1,19 @@
+X:14
+T:Allegro
+C:Ernesto Köhler
+M:4/4
+L:1/8
+K:A
+V:1
+"^Allegro"!f!(LE/c/A/c/ c'/c/A/c/ LE/c/L^D/c/ LE/c/LF/c/) | (LE/c/A/c/ c'/c/A/c/ LE/c/L^D/c/ LE/c/LF/c/) | (LE/c/A/c/ c'/c/A/c/) (LE/c/A/c/ e'/c/A/c/) | (f'/e'/c'/a/) (b/a/e/c/) (d/c/A/E/ ^D/E/A/c/) |
+(d/B/G/B/ d'/B/G/B/ LE/B/L^D/B/ LE/B/LF/B/) | (LE/B/G/B/ d'/B/G/B/ LE/B/L^D/B/ LE/B/LF/B/) | (LE/B/G/B/ d'/B/G/B/) (LE/B/G/B/ f'/B/G/B/) | (g'/f'/e'/d'/ b/g/e/d/ B/G/E/^D/ E/^E/F/G/) |
+(A/E/A/c/ c'/c/A/c/ LE/c/L^D/c/ LE/c/LA/c/) | (LE/c/A/c/ c'/c/A/c/ LE/c/L^D/c/ LE/c/LA/c/) | (LF/c/A/c/ c'/c/A/c/ LF/c/L^E/c/ LF/c/LA/c/) | (LF/c/A/c/ c'/c/A/c/ LF/c/L^E/c/ LF/c/LA/c/) |
+!<(!(D/C/D/F/ B/^A/B/d/ f/^e/f/b/ d'/c'/d'/!<)!f'/) | (D/C/D/F/ !<(!B/^A/B/d/ f/^e/f/b/ !<)!d')z | (^D/^^C/D/F/ B/^A/B/^d/ f/^e/f/b/ ^d'/^^c'/d'/f'/) | !<(!(^D/^^C/D/F/ B/^A/B/^d/ f/^e/f/b/ !<)!^d')z |
+(e'/^d'/e'/g'/) (b/e'/)&(g/b/) (a/g/a/c'/) (f/a/)&(^d/f/) | (e/^d/e/g/) (B/e/)&(G/B/) (A/G/A/c/) (F/A/)&(^D/F/) | (E/^D/E/G/ B/^A/B/G/) !<(!(e/^d/e/g/ b/^a/b/g/ | !<)!e') (^d/e/ "_allargando"d/e/d/e/ d/e/d/e/ d/e/^e/f/) || [K:C]
+!p!"_dolce"=g.e/.g/ (e//g//e//c//G/E/) a.e/.g/ (e//g//e//c//G/E/) | .g/(e/g/)Le'/ Ld'/(e/g/)Ld'/ Lc'/(e/g/)Lc'/ Lb/(c/f/)Lb/ | .b.^g/.a/ (f//a//f//d//A/F/) .a.e/.f/ (d//f//d//A//F/D/) | .G(^F/G/ B/d/=f/g/ b/d'/=f'/e'/ d'/c'/b/a/) |
+g.e/.g/ (e//g//e//c//G/E/) .a.e/.g/ (e//g//e//c//G/E/) | .g/(e/g/)Le'/ Le'/(e/g/)L^c'/ Lc'/(A/c/)L_b/ La/(A/c/)Lg/ | .=f.d/.f/ (d//f//d//A//F/D/) .^f.^d/.f/ (d//f//d//A//^F/^D/) | EA/(^c/ "_rall."^f/e/a/^f'/ e'/d'/b/^g/ e/d/B/^G/) || [K:A]
+!f!"_a tempo"(A/E/A/c/ c'/c/A/c/ LE/c/L^D/c/ LE/c/LF/c/) | (LE/c/A/c/ c'/c/A/c/ LE/c/L^D/c/ LE/c/LF/c/) | (LE/c/A/c/ c'/c/A/c/) (LE/c/A/c/ e'/c/A/c/) | (f'/e'/c'/a/) (b/a/e/c/) (d/c/A/E/ ^D/E/A/c/) |
+(d/B/G/B/ d'/B/G/B/ LE/B/L^D/B/ LE/B/LF/B/) | (LE/B/G/B/ d'/B/G/B/ LE/B/L^D/B/ LE/B/LF/B/) | (LE/B/G/B/ d'/B/G/B/) (LE/B/G/B/ f'/B/G/B/) | (g'/f'/e'/d'/ b/g/e/d/ B/G/E/^D/ E/^E/F/G/) |
+(A/E/A/c/ c'/c/A/c/ LE/c/L^D/c/ LE/c/LA/c/) | (LE/c/A/c/ c'/c/A/c/ LE/c/L^D/c/ LE/c/A/c/) | (LF/c/A/c/ c'/c/A/c/ LF/c/L^E/c/ LF/c/LA/c/) | (LF/c/A/c/ c'/c/A/c/ LF/c/L^E/c/ LF/c/LA/c/) |
+(D/C/D/F/ !<(!B/^A/B/d/ f/^e/f/b/ d'/c'/d'/!<)!f'/) | (D/C/D/F/ !<(!B/^A/B/d/ f/^e/f/b/ !<)!d')z | !<(!(^D/^^C/D/F/ A/G/A/=c/ f/^e/f/a/ =c'/b/c'/!<)!f'/) | !<(!(^D/^^C/D/F/ A/G/A/=c/ f/^e/f/a/ !<)!^d')z |
+!f!(e'/^d'/e'/a'/) (c'/e'/)&(a/c'/) (=d'/c'/d'/f'/) (b/d'/)&(g/b/) | (a/g/a/c'/) (e/a/)&(c/e/) (d/c/d/f/) (B/d/)&(G/B/) | !<(!(A/G/A/c/ e/^d/e/c/) (a/g/a/c'/ e'/^d'/e'/c'/) | !<)!La'zz2z4 |]

@@ -1,0 +1,17 @@
+X:10
+T:Andante mosso
+C:Giuseppe Gariboldi
+M:6/8
+L:1/8
+K:Gm
+V:1
+"^Andante mosso""_dolce"(g2a) | b3 (aba) | d'3!,! (c'ba) | (ded cBA | G2)z (g2a) | b3 (aba) |
+f'3!,! (e'd'c') | (bab) (d'2c') | b3-bzd' | (d'2^f) f2f | (^fga) (g2b) | (a2c') (b2g) | d3-dzd' |
+(d'2^f) f2f | (^fga g)&(ab | c'2)a b2g | d2z "_dim. e rall."(efe | d2)z (efe | d2)Hz "^a tempo""_dolce"g2a |
+b3 (aba) | d'3!,! (c'ba) | (ded cBA | G2)z (g2a) | b3 (aba | f'e'd' c'ba |
+g)!,!(^cd) (b2a) | g2z z2!p!g | (g2e g2)c' | (b2_a g2a) | (d'2c') (b2_a) | !>(!(^f2!>)!g) z2g | (g2e g2)c' |
+(b2_a g2f | e)&(=AB) (g2f) | e2z z2g | (g2=B c2e | d)&(!<(!^F!<)!G) (!>(!_A!>)!G)&g | (g2=B c2e | !<(!g)!,!(.g!<)!.g !>(!.g.g!>)!.g) |
+!p!(g2e g2)c' | (b2_a g2a) | (d'2c') (b2_a) | !>(!(^f2!>)!g) z2g | (g2e g2)c' | (b2=a) (gab) |
+(c'b=a d'2)d' | g2z "_dolce"(g2a) | b3 (aba) | d'3 (c'ba) | (ded cBA | G2)z (g2a) | b3 (aba |
+f'e'd' c'ba | g)&(^cd) (b2a) | g!,!!p!"_e cresc."(g/a/b/g/ a)&(a/b/c'/a/ | b)&(b/a/b/c'/ d'/e'/d'/c'/b/a/ | g)!,!(g/a/b/g/ a)&(a/b/c'/a/ |
+b)&(b/a/b/c'/ d'/e'/d'/c'/b/a/ | g/)z/(g/a/b/a/ g/^f/g/a/b/a/ | g/^f/g/a/b/a/ g/f/g/a/b/a/ | g2)z Lg'2Hz |]

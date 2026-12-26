@@ -1,0 +1,17 @@
+X:6
+T:Andantino
+C:Giuseppe Gariboldi
+M:2/4
+L:1/8
+K:Dm
+V:1
+"^Andantino"!p!(d2!cresc!e2 | f2g2) | (a2c'3/2b/) | a2z2 | !<(!(g2!<)!f2) | !>(!(e2f3/2!>)!e/) | (d4 | A2)z2 | !p!(d2e2 | f2g2) |
+!<(!(a2b3/2!<)!d'/) | !>(!c'2!,!(b3/2!>)!a/) | !dim!(g2f2) | (e2a2) | !<(!(d2f3/2!<)!a/) | !>(!d'2-!>)!d'z | !sf!"_e dim."e'(ed')&(e | c')&(eb)&(c | a)&(cg)&(c |
+f)!,! !<(!(ab!<)!c' | !sf!"_e dim."e')&(ed')&(e | c')&(eb)&(e | a)&(cg)&(c | f)zLe2 | !p!(d2e2 | f2g2) | (a2c'3/2b/) |
+a2!,!(g3/2f/) | (e2g2 | f2e2) | (d2f3/2A/) | d2z2 || [K:D] "^Majeur"!<(!(f2a2) | (b2!<)!a2) | !>(!(a2g3/2)!>)!f/ | e!,! !>(!(ba!>)!g) |
+!<(!(f2a2) | (b2!<)!a2) | !>(!(a2g3/2)!>)!f/ | e2z2 | (f2a2) | (e'2d'2) | (c'2b3/2a/) | (g2f3/2e/) | d2!,!(^G3/2A/) |
+(f2e2) | !<(!(da).a!<)!.a | !>(!(_ba).a!>)!.a!,! || [K:Dm] "^Mineur"!p!(d2!cresc!e2 | f2g2) | (a2c'3/2b/) | a2z2 | !<(!(g2!<)!f2) | !>(!(e2f3/2!>)!e/) |
+(d4 | A2)z2 | !p!(d2e2 | f2g2) | !<(!(a2b3/2!<)!d'/) | !>(!c'2!,!(b3/2!>)!a/) | (g2f2 | e2a)z | !p!d(ABA) |
+(abab | a)&(ABA) | (abab | a)!,! !cresc!(ac'b) | (agfe | defg | a)zLa2 | !p!d(ABA) |
+(abab | a)&(ABA) | (abab | a)!,! !cresc!(ac'b) | (agfe | !<(!d).e.f.g | a.b.=b.^c' | !<)!.d'!,! (aba |
+^c) (aba | d) (aba | ^c)&(aba | d)z!f!Ld'2 | La2Lf2 | LdzLd2 | LA2LF2 | LD2Ld'2 | Ld'2Hz2 |]

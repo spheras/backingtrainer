@@ -1,0 +1,16 @@
+X:30
+T:Allegro energico
+C:Giuseppe Gariboldi
+M:2/4
+L:1/8
+K:E
+V:1
+"^Allegro energico"LE!<(!.F/.G/ .A/.B/.c/.d/ | .e/.f/.g/.a/ !<)!.bz | LF!<(!.G/.A/ .B/.c/.d/.e/ | .f/.g/.a/.b/ !<)!.c'z |
+LG.A/!<(!.B/ .c/.d/.e/.f/ | .g/.a/.b/.c'/ !<)!Ld'!,!!f!Lc' | LbLaLgLf | Le/!,!.E/.G/.B/ .e/.G/.B/.e/ | .g/.B/.e/.g/ .b/.e/.g/.b/ |
+.e'z!ff!(Le/f/g/f/ | Le2)z2 | !mf!(f/g/).^a/.g/ (f/e/).d/.c/ | (B/d/).f/.b/ .f/!,!(B/d/).f/ | (F/c/).e/.f/ (^a/b/).a/.g/ |
+(f/g/).f/.e/ .dz | !p!(f/g/).^a/.g/ (f/e/).d/.c/ | (B/d/).f/.b/ .f/!,!(B/d/).f/ | (F/!cresc!c/).e/.f/ .^a/.f/.g/.a/ | .b !p!.B/.c/ B/=A/.G/.F/ |
+"_energico"LE.F/!<(!.G/ .A/.B/.c/.d/ | .e/.f/.g/.a/ !<)!.bz | LF!<(!.G/.A/ .B/.c/.d/.e/ | .f/.g/.a/.b/ !<)!.c'z | LG!<(!.A/.B/ .c/.d/.e/.f/ |
+.g/.a/.b/!<)!.c'/ Ld'!,!!f!Lc' | LbLaLgLf | Le/!,!.E/.G/.B/ .e/.G/.B/.e/ | .g/.B/.e/.g/ .b/.e/.g/.b/ | Le' .d'/.c'/ .b/.a/.g/.f/ |
+Le.d/.c/ .B/.A/.G/.F/ | LE.F/.G/ .A/.B/.c/.d/ | Le.f/.g/ .a/.b/.c'/.d'/ | Le'.d'/.c'/ .b/.a/.g/.f/ | Le.d/.c/ .B/.A/.G/.F/ |
+LE.F/.G/ .A/.B/.c/.d/ | Le.f/.g/ .a/.b/.c'/.d'/ | Le'!,! !p!"_e cresc.".B/.G/ (B/e/).g/.b/ | (g/e/).B/.G/ (B/e/).g/.b/ | (g/e/)!,!.B/.G/ "_sempre"(B/e/).g/.b/ |
+(g/e/).B/.G/ (B/e/).g/.b/ | Le'z!f!(b/g/).e/.B/ | (g/e/).B/.G/ (e/B/).G/.B/ | LEzLe'2 | Le2Le'2 | !sf!HE4 |]
