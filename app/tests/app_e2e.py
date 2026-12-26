@@ -221,6 +221,14 @@ def solo(a):
     g.evaluate('__stand.pause()'); g.go_back(); g.wait_for_selector('.pc'); g.click('.acts .main'); a.ready(); assert b.inner_text() == 'Sin flauta'; g.evaluate('__stand.setRate(.8)'); g.evaluate('__stand.play(9)'); playing(); off = level(); took = ask(); time.sleep(.4); on = level(); print(f'   at 80 %, ready in {took:.1f} s:', [round(x, 3) for x in (off, on)]); assert off < .001 and on > .03 and a.st()['phase'] == 'playing'
     g.evaluate('__stand.pause()'); b.click(); g.click('[aria-label="Volúmenes y metrónomo"]'); g.click('dialog >> text="Que suene"'); g.keyboard.press('Escape'); assert b.inner_text() == 'Con flauta'
 
+def duet(a):
+    "two flutes: one voice is for the player and the other one sounds; they can be swapped, and the choice is remembered"
+    g = a.g; a.enter(); a.open('Mazurca', False); g.wait_for_selector('text=eliges qué voz'); a.shot('duet-page'); g.click('.acts .main'); a.ready(); other = LEVEL.replace('soloGain', 'bandGain'); b = g.locator('.solo button >> nth=1'); first = lambda: g.evaluate('__stand.info().solo.slice(0, 40).map(n => n[2])')
+    def level(js): g.evaluate('__stand.play(3)'); a.wait('__stand.s.where&&__stand.s.where.state=="play"'); v = g.evaluate(js); g.evaluate('__stand.pause()'); time.sleep(.3); return v
+    one, v = first(), [level(other), level(LEVEL)]; a.shot('duet1'); assert b.inner_text() == 'Voz 1'; b.click(); a.wait('__stand.info().solo[2][2]!=' + str(one[2])); a.ready(); two = first(); v += [level(other)]; a.shot('duet2'); assert b.inner_text() == 'Voz 2' and one != two
+    g.locator('.solo button >> nth=0').click(); a.wait('__stand.e.hasSolo'); v += [level(LEVEL)]; print('   the other voice, mine, the other after swapping, mine when asked for:', [round(x, 3) for x in v]); assert min(v[0], v[2], v[3]) > .03 and v[1] < .001
+    g.evaluate('__stand.setRate(.7)'); assert level(other) > .03; g.go_back(); g.wait_for_selector('.pc'); g.click('.acts .main'); a.ready(); assert b.inner_text() == 'Voz 2' and first() == two
+
 def taste(a):
     "a sample of the piece on its page, that stops when leaving"
     g = a.g; g.add_init_script("const P = HTMLMediaElement.prototype, o = P.play; P.play = function () { window.__snd = this; return o.call(this) }"); a.enter(); a.open('Greensleeves', False); b = g.locator('.acts button >> nth=1'); assert b.inner_text() == 'Oír una muestra'
@@ -230,7 +238,7 @@ def private(a):
     "without a database it still plays, and says that nothing will be remembered"
     a.c.add_init_script("for (const k of ['indexedDB', 'caches', 'localStorage']) Object.defineProperty(window, k, { get() { throw new DOMException('no', 'SecurityError') } }); navigator.serviceWorker.register = async () => { throw new DOMException('no', 'SecurityError') }"); a.enter(); a.open('Nana'); a.g.click('.go'); time.sleep(2); assert a.st()['phase'] == 'playing'; a.g.evaluate('__stand.pause()'); a.errors.clear()
 
-ALL = [private, finish, loops, everything, catalogue, bring, offline, turn, kids, alone, ear, touch, cursor, solo, taste, looks, smooth]
+ALL = [private, finish, loops, everything, catalogue, bring, offline, turn, kids, alone, ear, touch, cursor, solo, taste, duet, looks, smooth]
 if __name__ == '__main__':
     names = [x for x in sys.argv[1:] if '/' not in x]; bad = 0
     with sync_playwright() as p:

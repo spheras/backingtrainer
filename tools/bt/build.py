@@ -53,11 +53,11 @@ def one(p):
 
 
 def index():
-    order = ['Primeros pasos', 'Fiesta', 'Calentar', 'Canciones del mundo', 'Irlanda y Escocia', 'Bailes', 'Navidad', 'Jazz y swing', 'Grandes melodías', 'Canciones de concierto', 'Música antigua', 'Repertorio']
+    order = ['Primeros pasos', 'Fiesta', 'Calentar', 'Canciones del mundo', 'Irlanda y Escocia', 'Bailes', 'Navidad', 'Jazz y swing', 'Grandes melodías', 'Canciones de concierto', 'Dúos de flauta', 'Música antigua', 'Repertorio']
     L = []
     for f in OUT.glob('*/piece.json'):
         m = json.loads(f.read_text(encoding='utf-8')); s = m['solo']; k = max(1, len(s) // 28)
-        L.append({x: m[x] for x in ('id', 'title', 'subtitle', 'composer', 'collection', 'kids', 'level', 'duration', 'bpm', 'keyName', 'palette', 'ambience', 'instrument', 'range')} | {'contour': [n[2] for n in s[::k]][:32], 'size': sum(x.stat().st_size for x in f.parent.iterdir()), 'rev': m['recipe']} | ({'alone': True} if m.get('alone') else {}))
+        L.append({x: m[x] for x in ('id', 'title', 'subtitle', 'composer', 'collection', 'kids', 'level', 'duration', 'bpm', 'keyName', 'palette', 'ambience', 'instrument', 'range')} | {'contour': [n[2] for n in s[::k]][:32], 'size': sum(x.stat().st_size for x in f.parent.iterdir()), 'rev': m['recipe']} | {x: True for x in ('alone', 'duo') if m.get(x)})
     L.sort(key=lambda m: (order.index(m['collection']) if m['collection'] in order else 99, m['level'], m['title']))
     (OUT / 'index.json').write_text(json.dumps({'version': 1, 'pieces': L}, ensure_ascii=False, indent=1), encoding='utf-8'); print(len(L), 'pieces in the index')
 

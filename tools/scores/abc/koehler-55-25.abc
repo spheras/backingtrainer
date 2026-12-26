@@ -1,0 +1,28 @@
+X:25
+T:Mazurca
+C:Fryderyk Chopin / Ernesto Köhler
+M:3/4
+L:1/8
+K:C
+V:1
+!f!G3/2G/ A2B2 | c3/2d/ e2fg | a3/2b/ (3(c'd'c' ba) | c'3/2(c'/ e4) | a3/2(a/ B4) | e3/2(e/ ^F4) |
+G3/2B/ (dfag) | e'3/2d'/ (c'a) gz | c'3/2(c'/ B4) | g3/2(g/ ^F4) | G3/2B/ (d=fed) | e3/2G/ c2 (BA) |
+G3/2G/ A2B2 | c3/2d/ e2fg | a3/2b/ (3(c'd'c' ba) | c'3/2(c'/ e4) | a3/2(a/ B4) | e3/2(e/ ^F4) |
+G3/2B/ (dfag) | e'3/2d'/ (c'a) gz | c'3/2(c'/ B4) | g3/2(g/ ^F4) | G3/2B/ (d=fed) | e3/2G/ cz (Bc) |
+(d3/2e/) d2 (^fg) | (a3/2b/) a2 (ge) | (d3/2e/) d2 (^fg) | (3(aba) (g3e) | (de) d2 (^fg) | (ab) a2 (ge) |
+(de) d2 (^fg) | (3(aba) g3/2A/ (3(g_Ag) | !f!G3/2G/ A2B2 | c3/2d/ e2fg | a3/2b/ (3(c'd'c' ba) | c'3/2(c'/ e4) |
+a3/2(a/ B4) | e3/2(e/ ^F4) | G3/2B/ (dfag) | e'3/2d'/ (c'a) gz | c'3/2(c'/ B4) | g3/2(g/ ^F4) |
+G3/2B/ (d=fed) | e3/2G/ c2 (BA) | G3/2G/ A2B2 | c3/2d/ e2fg | a3/2b/ (3(c'd'c' ba) | c'3/2(c'/ e4) |
+a3/2(a/ B4) | e3/2(e/ ^F4) | G3/2B/ (dfag) | e'3/2d'/ (c'a) gz | c'3/2(c'/ B4) | g3/2(g/ ^F4) |
+G3/2B/ (d=fed) | e3/2G/ czz2 |]
+V:2
+!f!G3/2G/ ^F2=F2 | (EGcGcE) | (FAcfAc) | C2{EG}c2{Gc}e2 | G2{DF}G2{FG}d2 | z(BcecA) |
+z(DFDBD) | (cEGEGc) | C2{DF}G2{FG}d2 | C2{EA}c2{Ac}e2 | z(fdBGB | c)zCzz2 |
+G3/2G/ ^F2=F2 | (EGcGcE) | (FAcfAc) | C2{EG}c2{Gc}e2 | G2{DF}G2{FG}d2 | z(BcecA) |
+z(DFDBD) | (cEGEGc) | C2{DF}G2{FG}d2 | C2{EA}c2{Ac}e2 | z(fdBGB | c)zCzz2 |
+z(DGBdB) | z(EGcec) | z(DGBdB) | z(EGcec) | B2 (BGDB) | c2 (cGEc) |
+B2 (BGDB) | (c^F) G2z2 | !f!G3/2G/ ^F2=F2 | (EGcGcE) | (FAcfAc) | C2{EG}c2{Gc}e2 |
+G2{DF}G2{FG}d2 | z(BcecA) | z(FDFDB) | (cEGEGc) | C2{DF}G2{FG}d2 | C2{EA}c2{Ac}e2 |
+z(fdBGB | c)zCzz2 | G3/2G/ ^F2=F2 | (EGcGcE) | (FAcfAc) | C2{EG}c2{Gc}e2 |
+G2{DF}G2{FG}d2 | z(BcecA) | z(DFDBD) | C(EGEGc) | C2{DF}G2{FG}d2 | C2{EA}c2{Ac}e2 |
+z(fdBGB | c)zCzz2 |]

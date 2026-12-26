@@ -1,0 +1,131 @@
+"""Duets for two flutes and studies for one, copied by hand from old editions (scores/abc, see copied.py). Nothing is recorded: the app plays the voices with its own flute.
+  python -m bt.duos [id ...]"""
+import json, re, sys
+from pathlib import Path
+import numpy as np
+from . import build, copied, level, render, score, voice
+
+HERE = Path(__file__).resolve().parent.parent / 'scores/abc'; LEAD = .6
+KOEHLER = 'Edición antigua en dominio público: 40 dúos progresivos op. 55 de Ernesto Köhler (Zimmermann, Leipzig), copiada nota a nota para esta app del ejemplar de la biblioteca Sibley (Universidad de Rochester).'
+LIST = [
+    dict(id='koehler-andante', level=3, abc='koehler-55-10', title='Andante en Do', subtitle='Dúo n.º 10, op. 55', composer='Ernesto Köhler', bpm=80, palette=('#1c3b57', '#6fa3b8', '#ffe8bd'), ambience='petals', rights=KOEHLER,
+         about='Una voz canta y la otra la mece con acordes desplegados. Aprende las dos: en la segunda, que las corcheas suenen iguales y sin acentos.'),
+    dict(id='koehler-moderato', level=3, abc='koehler-55-11', title='Moderato con gracia', subtitle='Dúo n.º 11, op. 55', composer='Ernesto Köhler', bpm=100, palette=('#3d2352', '#a06fb0', '#ffe3cf'), ambience='fireflies', rights=KOEHLER,
+         about='Las dos flautas se persiguen: lo que toca una lo repite la otra ocho compases después. Atención a las notas cortas entre silencios y al becuadro después del ritardando.'),
+    dict(id='koehler-cancion-alemana', level=3, abc='koehler-55-17', title='Canción alemana', subtitle='Dúo n.º 17, op. 55', composer='Ernesto Köhler', bpm=112, palette=('#27503a', '#86ad6a', '#fff0c2'), ambience='petals', rights=KOEHLER,
+         about='Una melodía popular con sus variaciones, a ritmo de vals. En la mitad las voces se cambian los papeles: la melodía pasa a la grave y la otra adorna por arriba.'),
+    dict(id='mozart-non-piu-andrai', level=4, abc='koehler-55-18', title='Non più andrai', subtitle='Las bodas de Fígaro, a dúo', composer='Wolfgang Amadeus Mozart', bpm=112, palette=('#5a1f28', '#c2714f', '#ffe9b8'), ambience='confetti', rights=KOEHLER,
+         about='El aria con la que Fígaro manda al joven Cherubino a la guerra, arreglada para dos flautas por Köhler. Ritmo de marcha: los puntillos bien marcados y los tresillos ligeros.'),
+    dict(id='koehler-lamentoso', level=4, abc='koehler-55-22', title='Andantino lamentoso', subtitle='Dúo n.º 22, op. 55', composer='Ernesto Köhler', bpm=78, beat=1.5, palette=('#101f3d', '#5b78b5', '#f8dcc0'), ambience='stars', rights=KOEHLER,
+         about='El más expresivo de la colección. La primera voz suspira de dos en dos; en la parte central, la segunda va en semicorcheas ligadas de seis en seis. Sin correr.'),
+    dict(id='chopin-mazurca-duo', level=4, abc='koehler-55-25', title='Mazurca', subtitle='Op. 7 n.º 1, a dúo', composer='Fryderyk Chopin', bpm=152, palette=('#4b2140', '#c9668a', '#ffe6c9'), ambience='petals', rights=KOEHLER,
+         about='La mazurca más famosa de Chopin para dos flautas, en Do mayor. Puntillos con brío, tresillo ligero y el peso en el segundo o el tercer tiempo, como en el baile.'),
+]
+FORCE = {'pp': .3, 'p': .42, 'mp': .52, 'mf': .62, 'f': .8, 'ff': .95, 'sf': .9, 'fz': .9, 'sfz': .95}
+
+
+class Clock:
+    """Steady, but slower where the score says so, longer on the fermatas and giving way at the end"""
+    def __init__(self, o, voices, end):
+        st = .05; g = np.arange(0, end + st / 2, st); f = np.ones(len(g)); marks = []; bar = float(voices[0][-2].size)
+        for v in voices:
+            for b in v:
+                for n in b.notes:
+                    q = float(b.q + 0) + float(n.q - b.q)
+                    for w in n.words:
+                        if re.search(r'rit|rall|allarg', w): marks.append((q, 'slow'))
+                        elif 'a tempo' in w: marks.append((q, 'back'))
+        marks = sorted(set(marks)); stop = [q for q, k in marks if k == 'back']
+        for q, k in marks:
+            if k == 'slow':
+                to = min([x for x in stop if x > q] or [q + bar]); i = (g >= q) & (g < to); f[i] = np.minimum(f[i], 1 - .32 * ((g[i] - q) / (to - q)) ** .8)
+        held = {(float(n.q), float(n.q + n.d)) for v in voices for b in v for n in b.notes if 'fermata' in n.marks}
+        last = (g > end - bar) & (f == 1); f[last] = 1 - .3 * (g[last] - end + bar) / bar
+        for a, b in held: f[(g >= a - 1e-6) & (g < b - 1e-6)] *= .5 if b - a < 2 else .7
+        self.g, self.t = g, LEAD + np.r_[0, np.cumsum(st * 60 / (o['bpm'] * f[:-1]))]
+    def __call__(self, q): return float(np.interp(q, self.g, self.t))
+
+
+def performed(bars, sec, beat):
+    """-> the notes of the score [q, d, midi, strength], ties joined, and the same as they are played, with their ornaments, staccatos and breaths"""
+    N = [n for b in bars for n in b.notes]; start = {id(n): float(b.q) for b in bars for n in b.notes}; out, sung = [], []; force, hair, slurs, tied, k = FORCE['mf'], None, 0, False, 0; ends = {}
+    for i, n in enumerate(N):                                                      # where each hairpin finishes
+        if any(w in ('<(', '>(') for w in n.words): ends[i] = next((float(m.q) for m in N[i + 1:] if any(w in ('<)', '>)') for w in m.words)), float(n.q) + 2)
+    base = force; rnd = np.random.default_rng(5)
+    for i, n in enumerate(N):
+        q, d = float(n.q), float(n.d)
+        for w in n.words:
+            if w in FORCE: base = force = FORCE[w]; hair = None
+            elif w in ('<(', '>('): hair = (q, ends[i], force, force * (1.4 if w[0] == '<' else .68))
+            elif re.search('dim', w): hair = (q, q + 6, force, force * .7)
+        if hair: a, b, x, y = hair; force = x + (y - x) * min(1, max(0, (q - a) / max(.1, b - a))); hair = hair if q < b + 4 else None
+        elif abs(force - base) > .01: force += (base - force) * .15              # after a swell, back to where it was
+        slurs += n.opens
+        if n.name:
+            inside = slurs - n.closes > 0
+            if tied: out[-1][1] += d; sung[-1][1] += d; s = sung[-1]
+            else:
+                x = q - start[id(n)]; g = force * (1.07 if x < .01 else 1.02 if x % beat < .01 else .97) * (1.22 if 'accent' in n.marks else 1) * (1 + .004 * (n.midi - 76)) * (1 + .03 * rnd.standard_normal()) * (1 if n.d > .3 else .94)
+                out.append([q, d, n.midi, g]); long = d
+                if 'staccato' in n.marks: long = min(d * .5, .5)
+                elif not inside and not n.tie: long = d * .9
+                for j, y in enumerate(n.grace):                                    # just before the beat, taken from the note before
+                    w = .085 / (sec(q) - sec(q - .25) if q >= .25 else .15) * .25; m = PCS(y); a = q - w * (len(n.grace) - j)
+                    if a < 0: continue
+                    if sung and sung[-1][0] + sung[-1][1] > a: sung[-1][1] = max(.03, a - sung[-1][0])
+                    sung.append([a, w, m, g * .8])
+                if 'trill' in n.marks:                                             # from the note itself, about twelve a second, resting on the note
+                    up = n.midi + next(u for u in (1, 2) if (n.midi + u) % 12 in SCALE); w = d / max(4, round((sec(q + d) - sec(q)) * 11 / 2) * 2); c = round(d / w)
+                    for j in range(c - 1): sung.append([q + j * w, w, up if j % 2 else n.midi, g * (.95 if j % 2 else 1)])
+                    sung.append([q + (c - 1) * w, d - (c - 1) * w, n.midi, g])
+                else: sung.append([q, long, n.midi, g])
+            tied = n.tie
+        else: tied = False
+        slurs = max(0, slurs - n.closes)
+    r = lambda L: [[round(a, 4), round(b, 4), m, round(float(g), 3)] for a, b, m, g in L]; return r(out), r(sung)
+
+
+PCS = lambda y: copied.PC[y[0]] + y[1] + 12 * (y[2] + 1); SCALE = set()
+
+
+def one(o):
+    head, voices = copied.read(HERE / f"{o['abc']}.abc"); bad = copied.faults(voices); assert not bad, bad; d = build.OUT / o['id']; d.mkdir(parents=True, exist_ok=True); num, den = map(int, head['M'].split('/')); sh = copied.sharps(head['K'])
+    end = float(max(b.q + sum(n.d for n in b.notes) for b in voices[0])); sec = Clock(o, voices, end); key = o.get('key') or key_of(voices, sh); SCALE.clear(); SCALE.update((7 * f + x) % 12 for f in [sh] for x in (0, 2, 4, 5, 7, 9, 11)); beat = o.get('beat', 1)
+    parts = []
+    for k, bars in enumerate(voices):
+        f = d / ('score2.musicxml' if k else 'score.musicxml'); copied.musicxml(head, bars, f, 'Flauta' + (f' {k + 1}' if len(voices) > 1 else '')); solo, sung = performed(bars, sec, beat); seen, last, drawn = score.verify(f); same(o['id'], seen, solo, sum(len(n.grace) for b in bars for n in b.notes))
+        assert abs(last - end) < 1e-3 and len(drawn) == len(bars), f"{o['id']}: drawn {last} quarters in {len(drawn)} bars, written {end} in {len(bars)}"; parts.append((solo, sung))
+    long = sec(end) + 2.4; y = [voice.live(s, sec, long) for _, s in parts]; g = 10 ** ((-21 - render.level(sum(y)[:, None])) / 20)                # as loud as the rest of the catalogue
+    for p in parts:
+        for L in p:
+            for n in L: n[3] = round(n[3] * g, 3)
+    q = np.arange(0, end + 1e-6, .25); lvl, why, pts, rng = level.grade([n[:3] for n in parts[0][0]], sec, key); solo = parts[0][0]
+    meta = dict(id=o['id'], title=o['title'], subtitle=o['subtitle'], composer=o['composer'], collection=o.get('collection', 'Dúos de flauta' if len(voices) > 1 else 'Estudios'), kids=False, level=o.get('level') or lvl, bpm=o['bpm'], meter=[num, den], beat=beat, swing=False, key=key,
+                bars=len(voices[0]), duration=round(long, 2), instrument='Flauta', palette=list(o['palette']), ambience=o['ambience'], fire=[], about=o['about'], rights=o['rights'], credits='Sonidos: VSCO 2 Community Edition (Versilian Studios, CC0).', parts=[], band=[], recipe=recipe(o),
+                reasons=why, points=pts, range=rng, keyName=score.keyname(key), end=end, map={'q': [round(float(x), 3) for x in q], 't': [round(sec(x), 4) for x in q]}, solo=solo, played=[s for _, s in parts], **({'second': parts[1][0], 'duo': True} if len(voices) > 1 else {'alone': True}))
+    (d / 'piece.json').write_text(json.dumps(meta, ensure_ascii=False, separators=(',', ':')), encoding='utf-8'); build.sample(d, sum(y), None, solo, sec)
+    return f"{o['id']:26} nivel {lvl} ({pts}) {long:.0f}s {len(voices[0])} compases {score.keyname(key)} {sum(f.stat().st_size for f in d.iterdir()) / 1e3:.0f} KB  {'; '.join(why)}"
+
+
+def same(id, seen, mine, tiny):
+    """What Verovio draws is what was copied: every note at its moment, and beyond them only the second halves of the ties and the ornaments"""
+    want = {(round(q, 2), m) for q, _, m, _ in mine}; got = {(round(q, 2), m) for q, _, m in seen}; more = [x for x in seen if (round(x[0], 2), x[2]) not in want and not any(q < x[0] < q + d and m == x[2] for q, d, m, _ in mine)]
+    assert want <= got and len(more) <= tiny and all(d < .1 for _, d, _ in more), f'{id}: not drawn {sorted(want - got)[:5]}, too many {more[:5]}'
+
+
+def key_of(voices, sh):
+    """Major or minor: what the piece ends on, in its lowest voice"""
+    low = [n for b in voices[-1] for n in b.notes if n.name][-1]; major = 'Gb Db Ab Eb Bb F C G D A E B F#'.split()[sh + 6]; minor = 'eb bb f c g d a e b f# c# g# d#'.split()[sh + 6]
+    return minor.replace('b', '-') if low.midi % 12 == (sh * 7 + 9) % 12 else major.replace('b', '-')
+
+
+def recipe(o):
+    import hashlib
+    return hashlib.sha1((repr(o) + (HERE / f"{o['abc']}.abc").read_text(encoding='utf-8') + ''.join((Path(__file__).parent / f).read_text(encoding='utf-8') for f in ('copied.py', 'duos.py'))).encode()).hexdigest()[:11] + 'd'
+
+
+if __name__ == '__main__':
+    sys.stdout.reconfigure(encoding='utf-8')
+    for o in LIST:
+        if len(sys.argv) < 2 or o['id'] in sys.argv[1:]: print(one(o), flush=True)
+    build.index()

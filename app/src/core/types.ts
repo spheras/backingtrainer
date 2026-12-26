@@ -12,7 +12,7 @@ export interface PieceCard {
 export interface PieceInfo extends PieceCard {
   meter: [number, number]; beat: number; swing: boolean; bars: number; end: number
   map: { q: number[]; t: number[] }
-  /** quarter, length, midi and how strongly the guide plays it */ solo: [q: number, d: number, midi: number, v?: number][]; /** the other voice of a duet */ second?: [q: number, d: number, midi: number, v?: number][]
+  /** quarter, length, midi and how strongly the guide plays it */ solo: [q: number, d: number, midi: number, v?: number][]; /** the other voice of a duet */ second?: [q: number, d: number, midi: number, v?: number][]; /** each voice as it is played, if it is not note for note: ornaments, staccatos and breaths */ played?: [q: number, d: number, midi: number, v?: number][][]
   band: [string, number, number, number][]
   parts: string[]; fire: number[]; reasons: string[]; about: string; rights: string; credits: string
   hasSolo: boolean

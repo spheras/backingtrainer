@@ -43,12 +43,12 @@ let map: TimeMap, stage: Director | null = null, cursor: Cursor | null = null, f
 /* ── Loading ─────────────────────────────────────────── */
 async function open() {
   try {
-    let i = await pieceInfo(props.card); if (part.value === 2 && i.second) i = { ...i, solo: i.second, second: i.solo }; info.value = i
+    let i = await pieceInfo(props.card); if (part.value === 2 && i.second) i = { ...i, solo: i.second, second: i.solo, played: i.played?.slice().reverse() }; info.value = i
     const tr = profile.value?.transpose ?? 0, name = tr ? transposition(tr) : ''
     const f = await pieceFiles(props.card, p => (progress.value = p * 0.8), part.value); if (!alive) return
     map = new TimeMap(i.map.q, i.map.t)
     const [p] = await Promise.all([loadScore({ data: f.score, transpose: name, beat: i.beat }), e.load(f.backing, f.solo, i.duration)]); if (!alive) return
-    if (i.second) { const other = await voice(i.second, q => map.sec(q), e.ctx, i.duration); if (!alive) return; await e.join(other, 'backing') }
+    if (i.second) { const other = await voice(i.played?.[1] ?? i.second, q => map.sec(q), e.ctx, i.duration); if (!alive) return; await e.join(other, 'backing') }
     progress.value = 0.95; parsed.value = p; fullBar = (p.meter[0] * 4) / p.meter[1]; beat = i.beat
     offline.value = new Set([...offline.value, props.card.id])
     if (route.loop) loop.value = [clamp(route.loop[0], 0, p.bars.length - 1), clamp(route.loop[1], 0, p.bars.length - 1)]
@@ -211,7 +211,7 @@ const wanted = ref(false), guide = ref(false), making = ref(false), sings = comp
 function setSolo(on = !solo.value) { if (hears.value) guide.value = on; else wanted.value = on; if (on && settings.volSolo <= 0.02) settings.volSolo = 0.7; if (on) void conjure() }
 async function conjure() {
   if (e.hasSolo || making.value) return; making.value = true
-  try { const i = info.value!, x = await voice(i.solo, q => map.sec(q), e.ctx, i.duration); if (alive) await e.join(x) } catch { wanted.value = guide.value = false; if (alive) toast('No se ha podido preparar la flauta guía') } finally { making.value = false }
+  try { const i = info.value!, x = await voice(i.played?.[0] ?? i.solo, q => map.sec(q), e.ctx, i.duration); if (alive) await e.join(x) } catch { wanted.value = guide.value = false; if (alive) toast('No se ha podido preparar la flauta guía') } finally { making.value = false }
 }
 let micAt = 0, judged = 0
 async function open_ear(): Promise<boolean> {

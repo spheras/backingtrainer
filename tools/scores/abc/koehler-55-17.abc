@@ -1,0 +1,18 @@
+X:17
+T:Allegretto
+C:Canción alemana / Ernesto Köhler
+M:3/4
+L:1/8
+K:G
+V:1
+!p!"_dolce"(bc') | (d'2b2)b2 | (b2a2)(ab) | (c'2a2)a2 | b4(bc') | (d'2b2)b2 | (b2a2)(ab) | (c'2f2)f2 | g2z2z2 | G2(BG)d2 | (c2A2)d2 |
+(c2F2)c2 | B2(dG)g2 | G2(BG)d2 | (c2A2)d2 | (c2F2)c2 | BzGz(bc') |
+(d'^c'd'e'd'b) | (b2a2)(ab) | (c'bc'd'c'a) | b2z2(bc') | (d'^c'd'g'd'b) |
+(b2a2)(ab) | (c'bc'e'd'f) | g3(bd'b) | (c'd'c'2)f2 | g3(bd'g') | (f'e').d'.c'.b.a |
+(b2d'2g2) | "_diminuendo"(a2f2c'2) | (b2g2d'2) | (a2f2).d'2 | g2z!f!"_e risoluto"GBd | g2d2b2 | G2z2z2 |]
+V:2
+!p!(ga) | (bd)(gB)(dG) | (GD)(Fc)(FG) | (Ad)(Fd)(fd) | (Gd)(gB)(ga) | (bd)(gB)(dG) | (cE)(cE)(cB) | (Ae)(dc)(AD) | (Gd)g2(dg) | (bg')d'2(bg) | (fe')c'2(af) |
+(dc')a2(fd) | (ga)b2(dg) | (bg')d'2(bg) | (fe')c'2(af) | (dc')a2(fd) | gzg'z(ga) |
+(b2g2)B2 | (dcfe)(FG) | (A2F2)f2 | (gdBd)(ga) | (b2g2)B2 |
+(dc)(Ec)(cB) | (A2e2)(dc) | (B2G2D2) | (A2F2c2) | (B2G2D2) | (A2F2).d2 |
+G3(BdB) | "_diminuendo"(cdc2)F2 | G3(Bdg) | (fe).d.c.B.A | B2z!f!"_e risoluto"BGD | B2G2d2 | B2z2z2 |]
