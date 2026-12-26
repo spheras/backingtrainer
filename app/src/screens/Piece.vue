@@ -7,7 +7,7 @@ import { folk } from '../core/catalog';
 import { mmss } from '../core/time';
 import { pieceInfo, sample } from '../core/content';
 import { db } from '../core/db';
-import { kids, offline, patchState, refreshPieces, sessions, stateOf, toast } from '../core/state';
+import { dropMarks, kids, offline, patchState, refreshPieces, sessions, stateOf, toast } from '../core/state';
 import { back, go } from '../core/nav';
 import { warmUp } from '../score/client';
 import { engine } from '../audio/engine';
@@ -65,6 +65,7 @@ function listen() {
 onBeforeUnmount(hush);
 async function remove() {
   await (await db()).delete('pieces', p.card.id);
+  await dropMarks(p.card.id);
   asking.value = false;
   await refreshPieces();
   back();

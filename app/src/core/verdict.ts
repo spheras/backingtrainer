@@ -1,6 +1,7 @@
 import type { Report } from '../audio/judge';
 import type { Rating } from './types';
 import { t } from './i18n';
+import { circle, curve, fix as f, wob } from './strokes';
 
 /** How far from its moment a note has to be, in seconds, to be worth mentioning */
 export const LATE = 0.09;
@@ -22,25 +23,8 @@ export const tuned = (r: Report) =>
         Math.abs(r.tuning),
       );
 
-/** Pencil strokes: a circle that does not quite close, a pair of brackets, an arrow. The same note always gets the same stroke. */
-const wob = (seed: number) => {
-  let s = (seed * 9301 + 49297) % 233280;
-  return (k: number) => {
-    s = (s * 9301 + 49297) % 233280;
-    return (s / 233280 - 0.5) * k;
-  };
-};
-export function circle(cx: number, cy: number, rx: number, ry: number, seed: number) {
-  const r = wob(seed),
-    a0 = -2.2 + r(0.8),
-    n = 15,
-    p = Array.from({ length: n + 1 }, (_, i) => {
-      const a = a0 + (i / n) * 6.9,
-        k = 1 + (i / n - 0.5) * 0.16 + r(0.05);
-      return [cx + Math.cos(a) * rx * k, cy + Math.sin(a) * ry * k];
-    });
-  return curve(p);
-}
+/** What the ear draws over a note: a circle, a pair of brackets, an arrow */
+export { circle };
 export function brackets(cx: number, cy: number, rx: number, ry: number, seed: number) {
   const r = wob(seed),
     one = (d: number) =>
@@ -63,16 +47,4 @@ export function arrow(cx: number, cy: number, dir: number, seed: number) {
     ]) +
     `M${f(cx + w - 6 * dir)} ${f(cy - 5 + r(1.5))}L${f(cx + w)} ${f(cy)}L${f(cx + w - 6 * dir)} ${f(cy + 5 + r(1.5))}`
   );
-}
-const f = (x: number) => x.toFixed(1);
-function curve(p: number[][]) {
-  let d = `M${f(p[0][0])} ${f(p[0][1])}`;
-  for (let i = 0; i < p.length - 1; i++) {
-    const a = p[Math.max(0, i - 1)],
-      b = p[i],
-      c = p[i + 1],
-      e = p[Math.min(p.length - 1, i + 2)];
-    d += `C${f(b[0] + (c[0] - a[0]) / 6)} ${f(b[1] + (c[1] - a[1]) / 6)} ${f(c[0] - (e[0] - b[0]) / 6)} ${f(c[1] - (e[1] - b[1]) / 6)} ${f(c[0])} ${f(c[1])}`;
-  }
-  return d;
 }

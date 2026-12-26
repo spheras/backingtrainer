@@ -1,6 +1,7 @@
 import { openDB, type DBSchema, type IDBPDatabase } from 'idb';
-import type { PieceInfo, PieceState, Profile, Session } from './types';
+import type { MarkSheet, PieceInfo, PieceState, Profile, Session } from './types';
 import { profileNow } from './once';
+import { merge } from './marks';
 
 export interface ImportedPiece {
   id: string;
@@ -15,6 +16,7 @@ interface Schema extends DBSchema {
   states: { key: string; value: PieceState; indexes: { profile: string } };
   sessions: { key: number; value: Session; indexes: { profile: string; at: number } };
   pieces: { key: string; value: ImportedPiece };
+  marks: { key: string; value: MarkSheet; indexes: { profile: string; piece: string } };
 }
 
 let open: Promise<IDBPDatabase<Schema>> | null = null;
@@ -27,15 +29,23 @@ export const db = () =>
     return memory() as unknown as IDBPDatabase<Schema>;
   }));
 const real = async () =>
-  openDB<Schema>('backingtrainer', 1, {
-    upgrade(d) {
-      d.createObjectStore('kv');
-      d.createObjectStore('profiles', { keyPath: 'id' });
-      d.createObjectStore('states', { keyPath: 'key' }).createIndex('profile', 'profile');
-      const s = d.createObjectStore('sessions', { keyPath: 'id', autoIncrement: true });
-      s.createIndex('profile', 'profile');
-      s.createIndex('at', 'at');
-      d.createObjectStore('pieces', { keyPath: 'id' });
+  openDB<Schema>('backingtrainer', 2, {
+    /** One step for each version: whoever comes from an old one only takes the steps that are missing. Creating a store that exists throws, and all that was kept would seem lost. */
+    upgrade(d, old) {
+      if (old < 1) {
+        d.createObjectStore('kv');
+        d.createObjectStore('profiles', { keyPath: 'id' });
+        d.createObjectStore('states', { keyPath: 'key' }).createIndex('profile', 'profile');
+        const s = d.createObjectStore('sessions', { keyPath: 'id', autoIncrement: true });
+        s.createIndex('profile', 'profile');
+        s.createIndex('at', 'at');
+        d.createObjectStore('pieces', { keyPath: 'id' });
+      }
+      if (old < 2) {
+        const m = d.createObjectStore('marks', { keyPath: 'key' });
+        m.createIndex('profile', 'profile');
+        m.createIndex('piece', 'piece');
+      }
     },
     blocking() {
       void open?.then((d) => d.close());
@@ -45,7 +55,13 @@ const real = async () =>
 
 function memory() {
   const data: Record<string, Map<unknown, any>> = {},
-    path: Record<string, string> = { profiles: 'id', states: 'key', sessions: 'id', pieces: 'id' };
+    path: Record<string, string> = {
+      profiles: 'id',
+      states: 'key',
+      sessions: 'id',
+      pieces: 'id',
+      marks: 'key',
+    };
   let n = 0;
   const S = (s: string) => (data[s] ??= new Map());
   const api = {
@@ -94,6 +110,7 @@ export interface Backup {
   profiles: Profile[];
   states: PieceState[];
   sessions: Session[];
+  /** not in the copies made before they existed */ marks?: MarkSheet[];
   settings: unknown;
 }
 export async function backup(): Promise<Backup> {
@@ -105,6 +122,7 @@ export async function backup(): Promise<Backup> {
     profiles: await d.getAll('profiles'),
     states: await d.getAll('states'),
     sessions: await d.getAll('sessions'),
+    marks: await d.getAll('marks'),
     settings: await d.get('kv', 'settings'),
   };
 }
@@ -115,13 +133,14 @@ export function checkBackup(x: unknown): Backup {
     !b ||
     b.app !== 'backingtrainer' ||
     b.version !== 1 ||
-    ![b.profiles, b.states, b.sessions].every(Array.isArray)
+    ![b.profiles, b.states, b.sessions, b.marks ?? []].every(Array.isArray)
   )
     throw new Error('That file is not a BackingTrainer copy');
   if (
     !b.profiles.every((p) => typeof p.id === 'string' && typeof p.name === 'string') ||
     !b.states.every((s) => typeof s.key === 'string') ||
-    !b.sessions.every((s) => typeof s.at === 'number' && typeof s.seconds === 'number')
+    !b.sessions.every((s) => typeof s.at === 'number' && typeof s.seconds === 'number') ||
+    !(b.marks ?? []).every((m) => typeof m.key === 'string' && [m.marks, m.basis].every(Array.isArray))
   )
     throw new Error('The copy is damaged');
   return b;
@@ -130,7 +149,7 @@ export function checkBackup(x: unknown): Backup {
 /** Adds a backup to what is already here. The same practice session is never counted twice. */
 export async function restore(b: Backup) {
   const d = await db(),
-    tx = d.transaction(['profiles', 'states', 'sessions'], 'readwrite');
+    tx = d.transaction(['profiles', 'states', 'sessions', 'marks'], 'readwrite');
   const have = new Set(
     (await tx.objectStore('sessions').getAll()).map((s) => `${s.profile}/${s.at}/${s.piece}`),
   );
@@ -144,5 +163,9 @@ export async function restore(b: Backup) {
       const { id: _, ...rest } = s;
       await tx.objectStore('sessions').add(rest as Session);
     }
+  for (const m of b.marks ?? []) {
+    const old = await tx.objectStore('marks').get(m.key);
+    await tx.objectStore('marks').put(old ? merge(old, m) : m);
+  }
   await tx.done;
 }

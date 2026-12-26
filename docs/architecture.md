@@ -30,6 +30,18 @@ It is not recorded: `audio/voice.ts` plays it on the spot from nine real notes (
 - The frame of the cursor is as tall as its whole line: if it followed each note, it would tremble. No `mask` on it: the first time it moves, it would stop the screen for a quarter of a second.
 - The paper scrolls with the notes; the canvas of the effects stays still between both (`.glass`).
 
+## What the player writes on the score
+
+- A mark hangs from a note, never from a place on the page: `{ q, midi }`, the quarter where the note starts and how it *sounds*. The ids of Verovio change on every load. So marks survive the zoom, a turn of the screen and another instrument.
+- `core/marks.ts` has the rules (nearest note, undo, merging two copies, and `align`, which finds each note again when a score is corrected), `core/strokes.ts` the pencil and the handwriting, `ui/jotter.ts` the drawing and the finger, and `ui/Tray.vue` the tray. `Stand.vue` only says where the notes are.
+- Each line of music carries its marks in one `<svg class="jot">` inside its `.sys`: they scroll with it, and nothing is done in each frame. What the engraver put over a note is only measured in the lines that have marks.
+- What is deleted leaves `{ id, when, gone }`, so that an old copy does not bring it back. A mark that may no longer be true after a correction gets a dashed frame until somebody touches it. Nothing is deleted silently.
+- The names of the fingerings are in `FINGERINGS` (`core/marks.ts`) and `es.ts`.
+
+## The database
+
+`core/db.ts`, version 2. A new store is one more `if (old < n)` in `upgrade`: creating one that exists throws, the app goes on in memory, and everything would seem lost (scenario `upgrade`). For the same reason an app older than the database cannot read it.
+
 ## The microphone
 
 `tap.worklet.js` records the microphone and what is sounding with the same samples, so the delay is measured by itself and any speed is fine. It is judged after stopping, in a worker (`audio/judge.ts`); when in doubt, nothing is marked. What must never get worse is a right note marked as a mistake.
