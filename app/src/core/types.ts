@@ -276,5 +276,6 @@ export interface Settings {
   /** the advice to install the app: how many times it was put off, and until when */ invite: {
     no: number;
     until: number;
+    /** the page that advises it was seen */ told?: boolean;
   };
 }

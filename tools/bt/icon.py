@@ -44,6 +44,10 @@ def main():
             pic.save(OUT / "stand.webp", quality=86, method=6)
         else:
             (pic if name == "favicon" else pic.convert("RGB")).save(OUT / f"{name}.png", optimize=True)
+    # The one of the beginning (index.html), large and as it is, for the finest screens
+    big = stand.resize((680, round(stand.height * 680 / stand.width)), Image.Resampling.LANCZOS)
+    big.save(OUT / "splash.webp", quality=82, method=6)
+    print("splash", big.size)
 
 
 if __name__ == "__main__":

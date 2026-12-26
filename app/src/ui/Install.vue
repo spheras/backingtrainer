@@ -2,27 +2,11 @@
 import { ref } from 'vue';
 import { t } from '../core/i18n';
 import { install, inviting, putOff, way } from '../core/pwa';
-import Icon from './Icon.vue';
+import { STEPS } from '../core/install';
 import Sheet from './Sheet.vue';
+import Steps from './Steps.vue';
 /** The advice to install the app: a card on the first page, or whatever is put inside, for as long as it can be installed */
 const steps = ref(false);
-const STEPS = {
-  ios: [
-    ['share', 'Tap the share button in Safari'],
-    ['plus', 'Choose “Add to Home Screen”'],
-    ['check', 'Tap “Add”, and open it from its icon'],
-  ],
-  mac: [
-    ['file', 'Open the File menu in Safari'],
-    ['plus', 'Choose “Add to Dock”'],
-    ['check', 'Tap “Add”, and open it from its icon'],
-  ],
-  menu: [
-    ['more', 'Open the menu of the browser'],
-    ['download', 'Choose “Install” or “Add to Home Screen”'],
-    ['check', 'Tap “Add”, and open it from its icon'],
-  ],
-};
 async function go() {
   if (!(await install())) steps.value = true;
 }
@@ -47,11 +31,7 @@ async function go() {
     </div>
   </aside>
   <Sheet v-if="steps && way && way !== 'ask'" :title="t('Install the app')" @close="steps = false">
-    <ol>
-      <li v-for="[icon, text] in STEPS[way]" :key="text">
-        <i><Icon :name="icon" /></i>{{ t(text) }}
-      </li>
-    </ol>
+    <Steps :list="STEPS[way]" />
   </Sheet>
 </template>
 <style scoped>
@@ -92,27 +72,5 @@ async function go() {
   .do {
     grid-column: auto;
   }
-}
-ol {
-  list-style: none;
-  padding: 0;
-  display: grid;
-  gap: 16px;
-}
-li {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  font-size: 18px;
-}
-li i {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  background: var(--card2);
-  color: var(--amber);
 }
 </style>

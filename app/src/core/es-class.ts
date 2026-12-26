@@ -92,6 +92,23 @@ export const CLASS: Record<string, string> = {
     'La primera vez, el navegador te pedirá permiso para el micrófono. Nada sale de este aparato.',
   'Hired!': '¡Contratada!',
   'I prefer to go on my own': 'Prefiero ir por mi cuenta',
+  /* The advice to install, before anything else */
+  'Install it on your phone': 'Instálala en tu móvil',
+  'Install it on your tablet': 'Instálala en tu tablet',
+  'BackingTrainer is much better as an app. It is free, and takes a moment.':
+    'BackingTrainer se disfruta mucho más como app. Es gratis y se tarda un momento.',
+  'The whole screen for the score': 'Toda la pantalla para la partitura',
+  'It opens from its own icon': 'Se abre desde su propio icono',
+  'It works without a connection, and your progress is better kept':
+    'Funciona sin conexión y tu progreso queda mejor guardado',
+  'On this device the app begins from nothing. To take your progress there, save a copy in Settings and open it in the app.':
+    'En este dispositivo, la app empieza de cero. Para llevarte tu progreso, guarda una copia en Ajustes y ábrela en la app.',
+  'Not now, go on in the browser': 'Ahora no, seguir en el navegador',
+  'If you change your mind, it is in Settings.': 'Si cambias de idea, lo tienes en Ajustes.',
+  'Done: open it from its icon': 'Ya está: ábrela desde su icono',
+  'You will find it among your apps. It may take a few seconds to appear.':
+    'La encontrarás entre tus aplicaciones. Puede tardar unos segundos en aparecer.',
+  'Go on in the browser': 'Seguir en el navegador',
   'Hello, {0}. I am {1}, and I would like to be your teacher: I would prepare your classes, listen to you and set you homework. How long do you usually have to play?':
     'Hola, {0}. Soy {1} y me gustaría ser tu profesora: te prepararía las clases, te escucharía y te mandaría deberes. ¿Cuánto rato sueles tener para tocar?',
   'You can dismiss her, give her the day off or hire her whenever you like.':

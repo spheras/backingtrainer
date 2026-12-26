@@ -9,6 +9,7 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <link rel="icon" href="./icons/favicon.png" type="image/png" />
     <link rel="apple-touch-icon" href="./icons/icon-180.png" />
+    <link rel="preload" as="image" href="./icons/splash.webp" fetchpriority="high" />
     <meta name="referrer" content="no-referrer" />
     <title>BackingTrainer</title>
     <meta
@@ -21,12 +22,108 @@
         margin: 0;
         background: #0c2027;
       }
+      /* What is seen while the rest comes: all of it is here, so that it does not wait for anything. core/splash.ts takes it away */
+      #splash {
+        position: fixed;
+        z-index: 1000;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        background: #0c2027;
+        transition: opacity 0.45s ease;
+      }
+      #splash::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: radial-gradient(75vmax 60vmax at 50% 42%, #2f8584 0%, #1c545a 38%, #0c2027 78%);
+        animation: sp-in 0.6s ease both;
+      }
+      #splash img {
+        position: relative;
+        width: min(72vw, 46vh, 400px);
+        height: auto;
+        /* The legs go out of the picture: softly */
+        -webkit-mask-image: linear-gradient(#000 88%, transparent 99%);
+        mask-image: linear-gradient(#000 88%, transparent 99%);
+        animation: sp-up 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+      }
+      #splash .word {
+        position: relative;
+        width: min(70vw, 52vh, 420px);
+        margin-top: min(4.5vh, 36px);
+        fill: #f7f0e1;
+        animation: sp-up 0.8s 0.12s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+      }
+      #splash .staff {
+        position: relative;
+        width: min(46vw, 34vh, 250px);
+        margin-top: min(4vh, 30px);
+        overflow: visible;
+        animation: sp-in 0.6s 0.3s ease both;
+      }
+      #splash .staff path {
+        stroke: rgba(247, 240, 225, 0.32);
+        stroke-width: 1;
+      }
+      #splash .staff g {
+        fill: #ff7a59;
+        animation: sp-note 2.6s calc(0.45s + var(--n) * 0.2s) cubic-bezier(0.3, 0, 0.3, 1) infinite both;
+      }
+      #splash.gone {
+        opacity: 0;
+      }
+      @keyframes sp-in {
+        from {
+          opacity: 0;
+        }
+      }
+      @keyframes sp-up {
+        from {
+          opacity: 0;
+          transform: translateY(26px);
+        }
+      }
+      @keyframes sp-note {
+        0% {
+          opacity: 0;
+          transform: translateY(-7px);
+        }
+        14%,
+        68% {
+          opacity: 1;
+          transform: none;
+        }
+        82%,
+        to {
+          opacity: 0;
+          transform: none;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #splash * {
+          animation: none !important;
+        }
+      }
       /* Only seen when the app does not manage to start: at once if main.ts knows that it cannot, or after a long wait. Never a blank page */
       #late {
         position: fixed;
-        top: 30%;
-        left: 8%;
-        right: 8%;
+        z-index: 1001;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        padding: 30vh 8% 0;
+        background: #0c2027;
         color: #f7f0e1;
         font: 18px/1.5 sans-serif;
         text-align: center;
@@ -44,6 +141,38 @@
     </style>
   </head>
   <body>
+    <div id="splash" role="img" aria-label="BackingTrainer">
+      <img src="./icons/splash.webp" width="680" height="686" alt="" decoding="sync" />
+      <!-- The name in Gabarito, already drawn: the font would come later -->
+      <svg class="word" viewBox="0 0 666 106" aria-hidden="true">
+        <path
+          d="M6 80V11.9H30.4Q38.8 11.9 43.9 14Q49 16.1 51.4 20.2Q53.7 24.4 53.7 30.6Q53.7 35.5 51.5 39.3Q49.4 43 45.7 45.1Q42 47.2 37.3 47.2L37.6 44Q43.5 44 47.4 46.2Q51.3 48.4 53.3 52.2Q55.3 56 55.3 60.8Q55.3 70.4 49.4 75.2Q43.6 80 32.2 80ZM20.6 19.4V71.8L15.4 66H32Q35.9 66 38.2 64.1Q40.4 62.2 40.4 58.9Q40.4 55.3 38.2 53.5Q36.1 51.7 32.2 51.7H15.4V39.1H30.7Q34.7 39.1 36.7 37.5Q38.7 35.9 38.7 32.5Q38.7 29.4 36.7 27.6Q34.6 25.9 30.7 25.9H15.8ZM79.1 81.3Q73.8 81.3 69.8 79.3Q65.7 77.2 63.5 73.5Q61.3 69.8 61.3 64.9Q61.3 59.7 63.7 56.1Q66.1 52.4 70.1 50.4Q74.2 48.4 79.2 48.4Q86.5 48.4 91 51.7Q95.5 55 97 61.2L90.7 60.1V48.7Q90.7 46 88.8 44Q86.9 42 82.7 42Q80 42 76.5 42.6Q73 43.3 69.3 45.1L65 34.7Q69.4 32.5 74.4 31.2Q79.5 29.9 84.8 29.9Q91.6 29.9 96.2 32.3Q100.8 34.7 103 39.1Q105.3 43.5 105.3 49.3V80H93.4L90.5 70.5L97 68.5Q95.4 74.5 90.9 77.9Q86.4 81.3 79.1 81.3ZM83.6 70.9Q86.9 70.9 88.8 69.2Q90.8 67.5 90.8 64.9Q90.8 62.1 88.8 60.5Q86.9 58.9 83.6 58.9Q80.3 58.9 78.4 60.5Q76.5 62.1 76.5 64.9Q76.5 67.5 78.4 69.2Q80.3 70.9 83.6 70.9ZM137.1 81.2Q129.6 81.2 124 77.9Q118.3 74.6 115.2 68.8Q112.1 63 112.1 55.5Q112.1 48 115.2 42.3Q118.3 36.5 124 33.2Q129.6 29.9 137.1 29.9Q145.3 29.9 151.3 33.9Q157.3 37.9 159.9 44.7L146.7 50.6Q145.3 47.5 143 45.7Q140.7 44 137.2 44Q132.8 44 129.8 47.1Q126.8 50.1 126.8 55.5Q126.8 60.9 129.8 63.9Q132.8 67 137.2 67Q140.7 67 143 65.3Q145.3 63.6 146.7 60.5L159.9 66.3Q157.3 73.1 151.2 77.2Q145.1 81.2 137.1 81.2ZM176.2 55.4V53.5L196.2 31.1H212.6L190.4 56.2L190 51.4L213.1 80H196.1ZM166.1 11.9H180.6V80H166.1ZM232.1 80H217.5V31.1H232.1ZM216.2 15.7Q216.2 11.8 218.5 9.4Q220.9 7 224.8 7Q228.7 7 231 9.4Q233.4 11.8 233.4 15.7Q233.4 19.5 231 21.8Q228.7 24.2 224.8 24.2Q220.9 24.2 218.5 21.8Q216.2 19.5 216.2 15.7ZM272.8 29.9Q277.7 29.9 280.8 31.6Q283.9 33.2 285.5 36.1Q287.2 39 287.7 42.6Q288.3 46.3 288.3 50.2V80H273.7V51Q273.7 46.8 272.2 45.5Q270.7 44.1 268.2 44.1Q266.1 44.1 263.8 45Q261.6 45.8 259.5 47.3Q257.4 48.8 255.8 50.7L253.2 43.3H257.3V80H242.7V31.1H253.5L256.5 40.8L251.5 40.4Q254.1 37.5 257.4 35.1Q260.7 32.7 264.6 31.3Q268.5 29.9 272.8 29.9ZM319.8 100Q315.9 100 311.8 98.8Q307.8 97.7 304.4 95Q301 92.2 298.7 87.7L297.9 86L308.4 80.6Q310.9 84.5 313.5 86.2Q316 87.9 320 87.9Q324.6 87.9 327.5 85Q330.4 82 330.4 76.1V62.9H331.4V43.4H330.4L334.1 31.1H345V73Q345 81.6 342 87.7Q339 93.8 333.4 96.9Q327.7 100 319.8 100ZM317.9 77.4Q311.3 77.4 306.2 74.4Q301.2 71.4 298.2 66Q295.3 60.6 295.3 53.7Q295.3 46.7 298.2 41.3Q301 36 306.1 32.9Q311.2 29.9 317.7 29.9Q323.8 29.9 328.4 32.9Q333 35.9 335.6 41.2Q338.2 46.5 338.2 53.7Q338.2 61.1 335.7 66.4Q333.2 71.7 328.6 74.6Q324.1 77.4 317.9 77.4ZM320.7 64.6Q325.3 64.6 328.2 61.5Q331.2 58.4 331.2 53.7Q331.2 48.8 328.2 45.7Q325.3 42.6 320.7 42.6Q316.1 42.6 313.1 45.7Q310.2 48.8 310.2 53.7Q310.2 58.4 313.1 61.5Q316.1 64.6 320.7 64.6ZM371.3 80V18.8H386V80ZM351.1 26V11.9H406.6V26ZM423.6 31.1 427.4 44.6V80H412.8V31.1ZM424.2 52.7 421.7 51.6V40.3L422.6 39.1Q423.8 37.4 426.1 35.2Q428.3 33 431.4 31.5Q434.4 29.9 437.6 29.9Q439.2 29.9 440.5 30.1Q441.8 30.3 442.6 30.8V44.1H439.3Q432.9 44.1 429.2 46.2Q425.6 48.2 424.2 52.7ZM464.4 81.3Q459.1 81.3 455.1 79.3Q451 77.2 448.8 73.5Q446.6 69.8 446.6 64.9Q446.6 59.7 449 56.1Q451.4 52.4 455.4 50.4Q459.5 48.4 464.5 48.4Q471.8 48.4 476.3 51.7Q480.8 55 482.3 61.2L476 60.1V48.7Q476 46 474.1 44Q472.2 42 468 42Q465.3 42 461.8 42.6Q458.3 43.3 454.6 45.1L450.3 34.7Q454.7 32.5 459.7 31.2Q464.8 29.9 470.1 29.9Q476.9 29.9 481.5 32.3Q486.1 34.7 488.3 39.1Q490.6 43.5 490.6 49.3V80H478.7L475.8 70.5L482.3 68.5Q480.7 74.5 476.2 77.9Q471.7 81.3 464.4 81.3ZM468.9 70.9Q472.2 70.9 474.1 69.2Q476.1 67.5 476.1 64.9Q476.1 62.1 474.1 60.5Q472.2 58.9 468.9 58.9Q465.6 58.9 463.7 60.5Q461.8 62.1 461.8 64.9Q461.8 67.5 463.7 69.2Q465.6 70.9 468.9 70.9ZM515.1 80H500.5V31.1H515.1ZM499.2 15.7Q499.2 11.8 501.5 9.4Q503.9 7 507.8 7Q511.7 7 514 9.4Q516.4 11.8 516.4 15.7Q516.4 19.5 514 21.8Q511.7 24.2 507.8 24.2Q503.9 24.2 501.5 21.8Q499.2 19.5 499.2 15.7ZM555.8 29.9Q560.7 29.9 563.8 31.6Q566.9 33.2 568.5 36.1Q570.2 39 570.7 42.6Q571.3 46.3 571.3 50.2V80H556.7V51Q556.7 46.8 555.2 45.5Q553.7 44.1 551.2 44.1Q549.1 44.1 546.8 45Q544.6 45.8 542.5 47.3Q540.4 48.8 538.8 50.7L536.2 43.3H540.3V80H525.7V31.1H536.5L539.5 40.8L534.5 40.4Q537.1 37.5 540.4 35.1Q543.7 32.7 547.6 31.3Q551.5 29.9 555.8 29.9ZM602.6 80.9Q595.3 80.9 589.7 77.8Q584.2 74.7 581.2 69Q578.1 63.3 578.1 55.6Q578.1 48 581.2 42.2Q584.2 36.4 589.7 33.1Q595.3 29.9 602.6 29.9Q610.1 29.9 615.6 33.3Q621.1 36.7 624.1 42.4Q627.1 48.2 627.1 55.4Q627.1 56.7 627 57.9Q626.9 59.1 626.8 59.8H589.5V49.4H615.6L613.9 53.7Q613.9 48.2 611.1 44.7Q608.4 41.2 602.7 41.2Q597.6 41.2 594.5 44.3Q591.5 47.4 591.5 52.5V58Q591.5 63.5 594.7 66.5Q597.8 69.6 603.4 69.6Q608.1 69.6 610.9 67.7Q613.6 65.8 615.5 63L625.4 68.5Q622.2 74.4 616.4 77.7Q610.6 80.9 602.6 80.9ZM645.2 31.1 649 44.6V80H634.4V31.1ZM645.8 52.7 643.3 51.6V40.3L644.2 39.1Q645.4 37.4 647.7 35.2Q649.9 33 653 31.5Q656 29.9 659.2 29.9Q660.8 29.9 662.1 30.1Q663.4 30.3 664.2 30.8V44.1H660.9Q654.5 44.1 650.8 46.2Q647.2 48.2 645.8 52.7Z"
+        />
+      </svg>
+      <svg class="staff" viewBox="0 0 200 48" aria-hidden="true">
+        <path d="M0 8.5h200M0 16.5h200M0 24.5h200M0 32.5h200M0 40.5h200" />
+        <g style="--n: 0">
+          <ellipse cx="22" cy="40.5" rx="5.4" ry="4" transform="rotate(-20 22 40.5)" />
+          <rect x="25.7" y="15.5" width="1.6" height="24" />
+        </g>
+        <g style="--n: 1">
+          <ellipse cx="61" cy="32.5" rx="5.4" ry="4" transform="rotate(-20 61 32.5)" />
+          <rect x="64.7" y="7.5" width="1.6" height="24" />
+        </g>
+        <g style="--n: 2">
+          <ellipse cx="100" cy="36.5" rx="5.4" ry="4" transform="rotate(-20 100 36.5)" />
+          <rect x="103.7" y="11.5" width="1.6" height="24" />
+        </g>
+        <g style="--n: 3">
+          <ellipse cx="139" cy="28.5" rx="5.4" ry="4" transform="rotate(-20 139 28.5)" />
+          <rect x="142.7" y="3.5" width="1.6" height="24" />
+        </g>
+        <g style="--n: 4">
+          <ellipse cx="178" cy="24.5" rx="5.4" ry="4" transform="rotate(-20 178 24.5)" />
+          <rect x="181.7" y="-0.5" width="1.6" height="24" />
+        </g>
+      </svg>
+    </div>
     <div id="app"></div>
     <div id="late">
       <p lang="en">

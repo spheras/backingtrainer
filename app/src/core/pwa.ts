@@ -32,8 +32,24 @@ export const way = computed<Way>(
 
 export const inviting = computed(() => !!offered.value && Date.now() >= settings.invite.until);
 export const putOff = () => {
-  settings.invite = later(settings.invite.no, Date.now());
+  settings.invite = { ...settings.invite, ...later(settings.invite.no, Date.now()) };
 };
+
+/**
+ * On a phone or a tablet, the first thing of all is the advice to install (screens/AsApp.vue): the browser takes a good piece of the score,
+ * and on an iPhone what is done in Safari does not go into the app. It is said once; after a no, it is only in the settings.
+ * Decided on starting: it never comes up while somebody is doing something.
+ */
+export const advised = ref(true);
+export const advise = () => {
+  const hand = byHand(navigator.userAgent, navigator.maxTouchPoints) ?? quiet(navigator.userAgent);
+  advised.value = standalone.value || !hand || hand === 'mac' || !!settings.invite.told;
+};
+export const refuse = () => {
+  advised.value = true;
+  settings.invite = { no: 3, until: Number.MAX_SAFE_INTEGER, told: true };
+};
+export const installed = computed(() => done.value);
 
 /** Opens the question of the browser. False if the steps have to be explained instead. */
 export async function install(): Promise<boolean> {

@@ -706,6 +706,64 @@ def name(a):
     a.shot("name")
 
 
+def install(a):
+    "the splash screen; and on a phone, before anything else, the advice to install: once, by the way of each browser, and never on a computer"
+    PHONE = {
+        "android": "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Mobile Safari/537.36",
+        "ios": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.2 Mobile/15E148 Safari/604.1",
+    }
+    for name, agent in PHONE.items():
+        for w, h in ((360, 640), (390, 844), (844, 390), (820, 1180)):
+            c = a.b.new_context(
+                viewport={"width": w, "height": h},
+                screen={"width": w, "height": h},
+                user_agent=agent,
+                has_touch=True,
+                locale="es-ES",
+            )
+            g = c.new_page()
+            g.on("pageerror", lambda e: a.errors.append(str(e)[:300]))
+            g.goto(URL, wait_until="commit")
+            g.wait_for_selector("#splash .word")
+            g.wait_for_selector(".as h1")
+            g.wait_for_selector("#splash", state="detached")
+            assert ("tablet" in g.inner_text(".as h1")) == (w == 820)
+            time.sleep(0.6)
+            SHOTS and g.screenshot(path=str(SHOTS / f"install-{name}-{w}.png"))
+            r = g.evaluate(
+                "(() => { const s = document.querySelector('.as'), b = [...s.querySelectorAll('button')].map(e => e.getBoundingClientRect()); return [s.scrollWidth <= innerWidth, b.every(r => r.height >= 40 && r.left >= 0 && r.right <= innerWidth), s.scrollHeight - innerHeight] })()"
+            )
+            assert r[0] and r[1], (name, w, r)
+            assert w != 390 or r[2] <= 0, "on a usual phone all of it is seen at once"
+            if w != 390:
+                c.close()
+                continue
+            if name == "android":  # the browser does not ask: the steps come up
+                assert not g.locator(".as ol").count()
+                g.click(".as >> text=Instalar >> nth=-1")
+                g.wait_for_selector(".as ol >> text=menú del navegador")
+                # and if it does ask, a yes is enough
+                g.evaluate(
+                    "(() => { const e = new Event('beforeinstallprompt'); e.prompt = async () => { window.__asked = true }; e.userChoice = Promise.resolve({ outcome: 'accepted' }); dispatchEvent(e) })()"
+                )
+                g.click(".as .main")
+                g.wait_for_selector(".as >> text=Ya está")
+                assert g.evaluate("window.__asked")
+                g.click(".as button")
+            else:
+                assert "Safari" in g.inner_text(".as ol")
+                g.click(".as >> text=Ahora no")
+            g.wait_for_selector(".hello")
+            time.sleep(0.5)
+            g.reload()
+            g.wait_for_selector(".hello")
+            assert not g.locator(".as").count()
+            c.close()
+    # A computer is not told
+    a.g.goto(URL)
+    a.g.wait_for_selector(".hello")
+
+
 def smooth(a):
     "frames with each effect and the processor slowed down 4 and 6 times"
     a.enter()
@@ -3078,6 +3136,7 @@ ALL = [
     work,
     looks,
     name,
+    install,
     smooth,
 ]
 if __name__ == "__main__":

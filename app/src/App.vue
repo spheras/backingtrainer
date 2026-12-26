@@ -6,6 +6,7 @@ import { home, route, tab, type Tab } from './core/nav';
 import { drillCard } from './core/exercises';
 import { hired, stranger, teaching } from './core/teacher';
 import { hush } from './core/speech';
+import { advised } from './core/pwa';
 import Class from './screens/Class.vue';
 import Library from './screens/Library.vue';
 import Piece from './screens/Piece.vue';
@@ -19,6 +20,7 @@ const Progress = defineAsyncComponent(() => import('./screens/Progress.vue')),
   Settings = defineAsyncComponent(() => import('./screens/Settings.vue')),
   Import = defineAsyncComponent(() => import('./screens/Import.vue')),
   Bench = defineAsyncComponent(() => import('./screens/Bench.vue')),
+  AsApp = defineAsyncComponent(() => import('./screens/AsApp.vue')),
   Welcome = defineAsyncComponent(() => import('./screens/Welcome.vue'));
 const card = computed(
     () =>
@@ -66,7 +68,8 @@ const DRAWN: Record<string, string> = {
 };
 </script>
 <template>
-  <Welcome v-if="!profile" />
+  <AsApp v-if="!advised" />
+  <Welcome v-else-if="!profile" />
   <template v-else-if="card && route.stand"><Stand :key="card.id" :card="card" /></template>
   <div v-else class="shell" :class="{ deep }">
     <Meadow v-if="kids" />

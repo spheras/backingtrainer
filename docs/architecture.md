@@ -125,6 +125,11 @@ The sessions are the only truth. `core/tutor.ts` is pure: `replay()` goes over t
 
 Spanish if the browser asks for it, English for everybody else; it can be chosen in the settings. The code and the data are in English: the text goes inside `t('…')` (`core/i18n.ts`), and its translation is a line in `core/es.ts`. Lists and data stay in English inside and are translated when they are painted. Titles and comments of the pieces in Spanish are in `tools/texts/es.txt`. `tests/i18n.test.ts` and the scenarios `english` and `panels` watch over it. What people had stored from when the data was in Spanish is read by `core/once.ts`.
 
+## The beginning
+
+- The splash screen is whole in `index.html`, with the name already drawn as an outline, so that it does not wait for the app nor for its fonts. `vite.config.ts` moves the stylesheet after it: in the head it would hold back the first drawing. `core/splash.ts` takes it away when there is a screen behind, and not before 1.6 s the first time; a touch takes it away at once.
+- On a phone or a tablet, before anything else, `screens/AsApp.vue` advises to install, once (`advise()` in `core/pwa.ts`). It goes before the first conversation because on an iPhone what is done in Safari does not go into the installed app. After a no it is only in the settings. The browser may not offer to install yet (Chrome waits for some use of the page): then the steps are explained.
+
 ## Children
 
 A light theme (`.kids` in `style.css`), covers with a character for each song (`core/friends.ts`, `ui/KidCover.vue`) and coloured notes. One goes from one mode to the other in the settings, without barriers (`childish`, in `state.ts`).

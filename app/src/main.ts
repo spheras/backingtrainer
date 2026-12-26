@@ -8,7 +8,8 @@ import { boot, toast } from './core/state';
 import { lasting } from './core/db';
 import { startAwake } from './core/awake';
 import { startNav } from './core/nav';
-import { startPwa } from './core/pwa';
+import { advise, startPwa } from './core/pwa';
+import { curtain } from './core/splash';
 
 for (const e of ['contextmenu', 'gesturestart'] as const)
   document.addEventListener(e, (x) => {
@@ -27,9 +28,11 @@ if (able()) {
       toast('The browser does not allow data to be saved: your progress will not be remembered');
     })
     .finally(() => {
+      advise();
       createApp(App).mount('#app');
       startAwake();
       document.getElementById('late')?.remove();
+      curtain();
     });
 }
 // What index.html says to browsers that are too old, without waiting

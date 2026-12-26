@@ -37,11 +37,28 @@ const policy: Plugin = {
   ],
 };
 
+/** A stylesheet in the head holds back the first drawing. After the splash screen, it only holds back what comes after it: the app. */
+const styleLast: Plugin = {
+  name: 'style-last',
+  apply: 'build',
+  enforce: 'post',
+  transformIndexHtml: {
+    order: 'post',
+    handler(html) {
+      const links = html.match(/ *<link rel="stylesheet"[^>]*>\n?/g) ?? [];
+      return links
+        .reduce((s, l) => s.replace(l, ''), html)
+        .replace('<div id="app">', `${links.map((l) => l.trim()).join('')}\n    <div id="app">`);
+    },
+  },
+};
+
 export default defineConfig({
   base: './', // works from any folder: GitHub Pages, a USB stick, a sub-path
   plugins: [
     vue(),
     policy,
+    styleLast,
     traitsOfScores(),
     // Sound at other speeds and the microphone need https, also inside the home network
     ...(process.env.BT_HTTPS ? [ssl({ name: 'backingtrainer' })] : []),
