@@ -9,12 +9,12 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <link rel="icon" href="./icons/favicon.png" type="image/png" />
     <link rel="apple-touch-icon" href="./icons/icon-180.png" />
-    <link rel="preload" as="image" href="./icons/splash.webp" fetchpriority="high" />
+    <link rel="preload" as="image" href="./icons/splash-stand.webp" fetchpriority="high" />
     <meta name="referrer" content="no-referrer" />
-    <title>BackingTrainer</title>
+    <title>Tutti Academy</title>
     <meta
       name="description"
-      content="Practise the flute reading the score while the band plays with you. Free, open source, no account, works offline."
+      content="An academy in your pocket: choose a teacher, read the score, and the band plays with you. For the flute, and more instruments to come. Free, open source, no account, works offline."
     />
     <style>
       html,
@@ -48,26 +48,55 @@
         background: radial-gradient(75vmax 60vmax at 50% 42%, #2f8584 0%, #1c545a 38%, #0c2027 78%);
         animation: sp-in 0.6s ease both;
       }
-      #splash img {
+      #splash .pic {
         position: relative;
-        width: min(72vw, 46vh, 400px);
+        width: min(68vw, 38vh, 380px);
+      }
+      #splash .pic::after {
+        content: '';
+        display: block;
+        padding-top: 128.75%;
+      }
+      #splash img {
+        position: absolute;
         height: auto;
-        /* The legs go out of the picture: softly */
-        -webkit-mask-image: linear-gradient(#000 88%, transparent 99%);
-        mask-image: linear-gradient(#000 88%, transparent 99%);
-        animation: sp-up 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+      }
+      #splash .st {
+        left: 0%;
+        top: 20.5%;
+        width: 99.72%;
+        animation: sp-up 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+      }
+      #splash .bo {
+        left: 8.75%;
+        top: 24.81%;
+        width: 82.36%;
+        animation: sp-book 0.55s 0.4s cubic-bezier(0.3, 1.3, 0.5, 1) both;
+      }
+      #splash .pl {
+        left: 37.36%;
+        top: 34.41%;
+        width: 30.14%;
+        animation: sp-play 0.45s 0.9s cubic-bezier(0.3, 1.7, 0.5, 1) both;
+      }
+      /* And the cap, on top of it all */
+      #splash .ca {
+        left: 10.97%;
+        top: 0.65%;
+        width: 78.06%;
+        animation: sp-cap 0.6s 1.25s cubic-bezier(0.3, 1.2, 0.5, 1) both;
       }
       #splash .word {
         position: relative;
-        width: min(70vw, 52vh, 420px);
-        margin-top: min(4.5vh, 36px);
+        width: min(44vw, 27vh, 236px);
+        margin-top: min(3vh, 26px);
         fill: #f7f0e1;
-        animation: sp-up 0.8s 0.12s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+        animation: sp-up 0.8s 0.25s cubic-bezier(0.2, 0.8, 0.2, 1) both;
       }
       #splash .staff {
         position: relative;
         width: min(46vw, 34vh, 250px);
-        margin-top: min(4vh, 30px);
+        margin-top: min(3.4vh, 26px);
         overflow: visible;
         animation: sp-in 0.6s 0.3s ease both;
       }
@@ -91,6 +120,33 @@
         from {
           opacity: 0;
           transform: translateY(26px);
+        }
+      }
+      @keyframes sp-book {
+        from {
+          opacity: 0;
+          transform: translateY(-34%);
+        }
+        50% {
+          opacity: 1;
+        }
+      }
+      @keyframes sp-play {
+        from {
+          opacity: 0;
+          transform: scale(0.3);
+        }
+        50% {
+          opacity: 1;
+        }
+      }
+      @keyframes sp-cap {
+        from {
+          opacity: 0;
+          transform: translateY(-46%) rotate(-9deg);
+        }
+        45% {
+          opacity: 1;
         }
       }
       @keyframes sp-note {
@@ -141,12 +197,23 @@
     </style>
   </head>
   <body>
-    <div id="splash" role="img" aria-label="BackingTrainer">
-      <img src="./icons/splash.webp" width="680" height="686" alt="" decoding="sync" />
+    <div id="splash" role="img" aria-label="Tutti Academy">
+      <!-- Four pieces that come together (tools/bt/icon.py says where each one goes) -->
+      <div class="pic">
+        <img class="st" src="./icons/splash-stand.webp" width="718" height="691" alt="" decoding="sync" />
+        <img class="bo" src="./icons/splash-book.webp" width="593" height="391" alt="" decoding="sync" />
+        <img class="pl" src="./icons/splash-play.webp" width="217" height="236" alt="" decoding="sync" />
+        <img class="ca" src="./icons/splash-cap.webp" width="562" height="306" alt="" decoding="sync" />
+      </div>
       <!-- The name in Gabarito, already drawn: the font would come later -->
-      <svg class="word" viewBox="0 0 666 106" aria-hidden="true">
+      <svg class="word" viewBox="0 0 436 226" aria-hidden="true">
         <path
-          d="M6 80V11.9H30.4Q38.8 11.9 43.9 14Q49 16.1 51.4 20.2Q53.7 24.4 53.7 30.6Q53.7 35.5 51.5 39.3Q49.4 43 45.7 45.1Q42 47.2 37.3 47.2L37.6 44Q43.5 44 47.4 46.2Q51.3 48.4 53.3 52.2Q55.3 56 55.3 60.8Q55.3 70.4 49.4 75.2Q43.6 80 32.2 80ZM20.6 19.4V71.8L15.4 66H32Q35.9 66 38.2 64.1Q40.4 62.2 40.4 58.9Q40.4 55.3 38.2 53.5Q36.1 51.7 32.2 51.7H15.4V39.1H30.7Q34.7 39.1 36.7 37.5Q38.7 35.9 38.7 32.5Q38.7 29.4 36.7 27.6Q34.6 25.9 30.7 25.9H15.8ZM79.1 81.3Q73.8 81.3 69.8 79.3Q65.7 77.2 63.5 73.5Q61.3 69.8 61.3 64.9Q61.3 59.7 63.7 56.1Q66.1 52.4 70.1 50.4Q74.2 48.4 79.2 48.4Q86.5 48.4 91 51.7Q95.5 55 97 61.2L90.7 60.1V48.7Q90.7 46 88.8 44Q86.9 42 82.7 42Q80 42 76.5 42.6Q73 43.3 69.3 45.1L65 34.7Q69.4 32.5 74.4 31.2Q79.5 29.9 84.8 29.9Q91.6 29.9 96.2 32.3Q100.8 34.7 103 39.1Q105.3 43.5 105.3 49.3V80H93.4L90.5 70.5L97 68.5Q95.4 74.5 90.9 77.9Q86.4 81.3 79.1 81.3ZM83.6 70.9Q86.9 70.9 88.8 69.2Q90.8 67.5 90.8 64.9Q90.8 62.1 88.8 60.5Q86.9 58.9 83.6 58.9Q80.3 58.9 78.4 60.5Q76.5 62.1 76.5 64.9Q76.5 67.5 78.4 69.2Q80.3 70.9 83.6 70.9ZM137.1 81.2Q129.6 81.2 124 77.9Q118.3 74.6 115.2 68.8Q112.1 63 112.1 55.5Q112.1 48 115.2 42.3Q118.3 36.5 124 33.2Q129.6 29.9 137.1 29.9Q145.3 29.9 151.3 33.9Q157.3 37.9 159.9 44.7L146.7 50.6Q145.3 47.5 143 45.7Q140.7 44 137.2 44Q132.8 44 129.8 47.1Q126.8 50.1 126.8 55.5Q126.8 60.9 129.8 63.9Q132.8 67 137.2 67Q140.7 67 143 65.3Q145.3 63.6 146.7 60.5L159.9 66.3Q157.3 73.1 151.2 77.2Q145.1 81.2 137.1 81.2ZM176.2 55.4V53.5L196.2 31.1H212.6L190.4 56.2L190 51.4L213.1 80H196.1ZM166.1 11.9H180.6V80H166.1ZM232.1 80H217.5V31.1H232.1ZM216.2 15.7Q216.2 11.8 218.5 9.4Q220.9 7 224.8 7Q228.7 7 231 9.4Q233.4 11.8 233.4 15.7Q233.4 19.5 231 21.8Q228.7 24.2 224.8 24.2Q220.9 24.2 218.5 21.8Q216.2 19.5 216.2 15.7ZM272.8 29.9Q277.7 29.9 280.8 31.6Q283.9 33.2 285.5 36.1Q287.2 39 287.7 42.6Q288.3 46.3 288.3 50.2V80H273.7V51Q273.7 46.8 272.2 45.5Q270.7 44.1 268.2 44.1Q266.1 44.1 263.8 45Q261.6 45.8 259.5 47.3Q257.4 48.8 255.8 50.7L253.2 43.3H257.3V80H242.7V31.1H253.5L256.5 40.8L251.5 40.4Q254.1 37.5 257.4 35.1Q260.7 32.7 264.6 31.3Q268.5 29.9 272.8 29.9ZM319.8 100Q315.9 100 311.8 98.8Q307.8 97.7 304.4 95Q301 92.2 298.7 87.7L297.9 86L308.4 80.6Q310.9 84.5 313.5 86.2Q316 87.9 320 87.9Q324.6 87.9 327.5 85Q330.4 82 330.4 76.1V62.9H331.4V43.4H330.4L334.1 31.1H345V73Q345 81.6 342 87.7Q339 93.8 333.4 96.9Q327.7 100 319.8 100ZM317.9 77.4Q311.3 77.4 306.2 74.4Q301.2 71.4 298.2 66Q295.3 60.6 295.3 53.7Q295.3 46.7 298.2 41.3Q301 36 306.1 32.9Q311.2 29.9 317.7 29.9Q323.8 29.9 328.4 32.9Q333 35.9 335.6 41.2Q338.2 46.5 338.2 53.7Q338.2 61.1 335.7 66.4Q333.2 71.7 328.6 74.6Q324.1 77.4 317.9 77.4ZM320.7 64.6Q325.3 64.6 328.2 61.5Q331.2 58.4 331.2 53.7Q331.2 48.8 328.2 45.7Q325.3 42.6 320.7 42.6Q316.1 42.6 313.1 45.7Q310.2 48.8 310.2 53.7Q310.2 58.4 313.1 61.5Q316.1 64.6 320.7 64.6ZM371.3 80V18.8H386V80ZM351.1 26V11.9H406.6V26ZM423.6 31.1 427.4 44.6V80H412.8V31.1ZM424.2 52.7 421.7 51.6V40.3L422.6 39.1Q423.8 37.4 426.1 35.2Q428.3 33 431.4 31.5Q434.4 29.9 437.6 29.9Q439.2 29.9 440.5 30.1Q441.8 30.3 442.6 30.8V44.1H439.3Q432.9 44.1 429.2 46.2Q425.6 48.2 424.2 52.7ZM464.4 81.3Q459.1 81.3 455.1 79.3Q451 77.2 448.8 73.5Q446.6 69.8 446.6 64.9Q446.6 59.7 449 56.1Q451.4 52.4 455.4 50.4Q459.5 48.4 464.5 48.4Q471.8 48.4 476.3 51.7Q480.8 55 482.3 61.2L476 60.1V48.7Q476 46 474.1 44Q472.2 42 468 42Q465.3 42 461.8 42.6Q458.3 43.3 454.6 45.1L450.3 34.7Q454.7 32.5 459.7 31.2Q464.8 29.9 470.1 29.9Q476.9 29.9 481.5 32.3Q486.1 34.7 488.3 39.1Q490.6 43.5 490.6 49.3V80H478.7L475.8 70.5L482.3 68.5Q480.7 74.5 476.2 77.9Q471.7 81.3 464.4 81.3ZM468.9 70.9Q472.2 70.9 474.1 69.2Q476.1 67.5 476.1 64.9Q476.1 62.1 474.1 60.5Q472.2 58.9 468.9 58.9Q465.6 58.9 463.7 60.5Q461.8 62.1 461.8 64.9Q461.8 67.5 463.7 69.2Q465.6 70.9 468.9 70.9ZM515.1 80H500.5V31.1H515.1ZM499.2 15.7Q499.2 11.8 501.5 9.4Q503.9 7 507.8 7Q511.7 7 514 9.4Q516.4 11.8 516.4 15.7Q516.4 19.5 514 21.8Q511.7 24.2 507.8 24.2Q503.9 24.2 501.5 21.8Q499.2 19.5 499.2 15.7ZM555.8 29.9Q560.7 29.9 563.8 31.6Q566.9 33.2 568.5 36.1Q570.2 39 570.7 42.6Q571.3 46.3 571.3 50.2V80H556.7V51Q556.7 46.8 555.2 45.5Q553.7 44.1 551.2 44.1Q549.1 44.1 546.8 45Q544.6 45.8 542.5 47.3Q540.4 48.8 538.8 50.7L536.2 43.3H540.3V80H525.7V31.1H536.5L539.5 40.8L534.5 40.4Q537.1 37.5 540.4 35.1Q543.7 32.7 547.6 31.3Q551.5 29.9 555.8 29.9ZM602.6 80.9Q595.3 80.9 589.7 77.8Q584.2 74.7 581.2 69Q578.1 63.3 578.1 55.6Q578.1 48 581.2 42.2Q584.2 36.4 589.7 33.1Q595.3 29.9 602.6 29.9Q610.1 29.9 615.6 33.3Q621.1 36.7 624.1 42.4Q627.1 48.2 627.1 55.4Q627.1 56.7 627 57.9Q626.9 59.1 626.8 59.8H589.5V49.4H615.6L613.9 53.7Q613.9 48.2 611.1 44.7Q608.4 41.2 602.7 41.2Q597.6 41.2 594.5 44.3Q591.5 47.4 591.5 52.5V58Q591.5 63.5 594.7 66.5Q597.8 69.6 603.4 69.6Q608.1 69.6 610.9 67.7Q613.6 65.8 615.5 63L625.4 68.5Q622.2 74.4 616.4 77.7Q610.6 80.9 602.6 80.9ZM645.2 31.1 649 44.6V80H634.4V31.1ZM645.8 52.7 643.3 51.6V40.3L644.2 39.1Q645.4 37.4 647.7 35.2Q649.9 33 653 31.5Q656 29.9 659.2 29.9Q660.8 29.9 662.1 30.1Q663.4 30.3 664.2 30.8V44.1H660.9Q654.5 44.1 650.8 46.2Q647.2 48.2 645.8 52.7Z"
+          transform="scale(2)"
+          d="M21.1 80V18.8H35.8V80ZM0.9 26V11.9H56.4V26ZM79.1 81.2Q73.7 81.2 70.3 79.6Q67 78 65.1 75.1Q63.3 72.3 62.7 68.7Q62 65 62 60.9V31.1H76.6V60.1Q76.6 64.2 78.3 65.6Q80 66.9 82.5 66.9Q84.7 66.9 86.8 66.2Q88.9 65.4 90.9 63.9Q92.9 62.5 94.5 60.4L97 67.8H92.9V31.1H107.6V80H96.7L93.7 70.3L98.7 70.7Q96.3 73.5 93.2 75.9Q90 78.4 86.5 79.8Q83 81.2 79.1 81.2ZM139.9 80.8Q131.8 80.8 127.1 76.8Q122.5 72.8 122.5 63.7V31.7L122.3 31.1L125.3 19.3H137.1V60.5Q137.1 63.9 138.7 65.4Q140.3 66.8 142.9 66.8Q144.4 66.8 145.7 66.6Q147.1 66.3 148 66V79.7Q146.3 80.2 144.3 80.5Q142.4 80.8 139.9 80.8ZM114.9 44.5V31.1H148V44.5ZM179.6 80.8Q171.5 80.8 166.8 76.8Q162.2 72.8 162.2 63.7V31.7L162 31.1L165 19.3H176.8V60.5Q176.8 63.9 178.4 65.4Q180 66.8 182.6 66.8Q184.1 66.8 185.4 66.6Q186.8 66.3 187.7 66V79.7Q186 80.2 184 80.5Q182.1 80.8 179.6 80.8ZM154.6 44.5V31.1H187.7V44.5ZM212.2 80H197.6V31.1H212.2ZM196.3 15.7Q196.3 11.8 198.6 9.4Q201 7 204.9 7Q208.8 7 211.1 9.4Q213.5 11.8 213.5 15.7Q213.5 19.5 211.1 21.8Q208.8 24.2 204.9 24.2Q201 24.2 198.6 21.8Q196.3 19.5 196.3 15.7Z"
+        />
+        <path
+          transform="translate(0 172) scale(0.649)"
+          d="M15.6 54.1H49.2V66.3H15.6ZM1.4 80 25.6 11.9H40.9L64.3 80H51.1L31.4 20.9H35.2L14.6 80ZM136.6 81.2Q126.1 81.2 118.4 76.6Q110.6 72.1 106.3 64.1Q102.1 56.2 102.1 46Q102.1 38.3 104.6 31.9Q107.2 25.4 111.8 20.7Q116.5 16 122.8 13.4Q129.1 10.8 136.6 10.8Q148.5 10.8 156.1 15.9Q163.7 21 168 30.1L155.8 34.5Q152.1 28.5 147.4 26Q142.7 23.5 136.6 23.5Q130.5 23.5 125.8 26.3Q121 29.2 118.2 34.2Q115.5 39.3 115.5 46Q115.5 52.6 118.2 57.7Q121 62.8 125.8 65.6Q130.5 68.5 136.6 68.5Q142.7 68.5 147.4 66Q152.1 63.5 155.8 57.5L168 61.9Q163.7 71 156.1 76.1Q148.5 81.2 136.6 81.2ZM219.3 54.1H252.9V66.3H219.3ZM205.1 80 229.3 11.9H244.6L268 80H254.8L235.1 20.9H238.9L218.3 80ZM310.2 80V11.9H333.6Q343.9 11.9 351.6 16Q359.2 20.1 363.5 27.7Q367.7 35.3 367.7 46Q367.7 56.8 363.4 64.4Q359.2 72 351.5 76Q343.8 80 333.5 80ZM323.3 71.9 318.4 67.5H332.6Q338.9 67.5 343.7 65.2Q348.6 62.9 351.4 58.2Q354.2 53.5 354.2 46Q354.2 38.8 351.5 34Q348.7 29.2 343.8 26.8Q339 24.4 332.7 24.4H317.7L323.3 20.4ZM420.1 52.1V39.6H447.9V52.1ZM419.8 24.3 424 19.3V72.1L419.3 67.5H453.6V80H410.9V11.9H453.6V24.3ZM494.8 80 507 11.9H518.7L535.8 59.5H535.4L552.5 11.9H564.2L576.4 80H563.1L558.2 48.9Q557.1 42.6 556.4 36.2Q555.6 29.9 555.2 23.6H558.8Q557.1 30.7 555.4 36.7Q553.8 42.6 551.6 48.8L540.7 79.1H530.5L519.6 48.8Q517.4 42.6 515.7 36.6Q514 30.7 512.4 23.6H515.9Q515.6 29.9 514.8 36.2Q514.1 42.6 513 48.9L508.1 80ZM645.8 48.8H639L657.6 11.9H671.9L647.7 58.2L648.9 49.8V80H635.8V49.8L636.8 58.2L612.8 11.9H627.3Z"
         />
       </svg>
       <svg class="staff" viewBox="0 0 200 48" aria-hidden="true">
@@ -176,12 +243,12 @@
     <div id="app"></div>
     <div id="late">
       <p lang="en">
-        BackingTrainer cannot open here. This browser is probably too old: it needs Chrome 95, Firefox 114 or
+        Tutti Academy cannot open here. This browser is probably too old: it needs Chrome 95, Firefox 114 or
         Safari 15.4, or a newer one. Updating the browser is usually enough, also on old tablets.
       </p>
       <p lang="es">
-        BackingTrainer no se puede abrir aquí. Es probable que este navegador sea demasiado antiguo: hace
-        falta Chrome 95, Firefox 114 o Safari 15.4, o uno más nuevo. Suele bastar con actualizar el navegador,
+        Tutti Academy no se puede abrir aquí. Es probable que este navegador sea demasiado antiguo: hace falta
+        Chrome 95, Firefox 114 o Safari 15.4, o uno más nuevo. Suele bastar con actualizar el navegador,
         también en tablets viejas.
       </p>
     </div>

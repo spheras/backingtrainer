@@ -1,5 +1,5 @@
 /** Long enough to be seen and not to look like a blink; counted from the beginning, so whoever waited for the download waits no more */
-const SEEN = 1600,
+const SEEN = 2200, // the picture is whole at 1.85 s
   FADE = 450;
 /** Once is enough: on loading the page again it goes as soon as it can. Without storage, it is as if it were always the first time. */
 function again(): boolean {

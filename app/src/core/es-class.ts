@@ -69,23 +69,13 @@ export const CLASS: Record<string, string> = {
   'With a teacher: {0}': 'Con profesora: {0}',
   'She prepares your class every day and guides your study. It is all worked out on this device.':
     'Te prepara la clase cada día y guía tu estudio. Todo se calcula en este aparato.',
-  'Hello! I am {0}, and if you like I will be your teacher: I prepare your classes, listen to you and tell you how to go on. What is your name?':
-    '¡Hola! Soy {0} y, si quieres, seré tu profesora: te preparo las clases, te escucho y te digo cómo seguir. ¿Cómo te llamas?',
-  'Delighted, {0}. What do you play?': 'Encantada, {0}. ¿Qué tocas?',
-  'And how far have you got? Do not be modest, nor brave: I will adjust it as we go.':
-    '¿Y hasta dónde has llegado? Sin modestia y sin exagerar: ya lo iré ajustando sobre la marcha.',
   'How long do you usually have to play?': '¿Cuánto rato sueles tener para tocar?',
-  'One last thing: may I listen to you? That way I can tell you which notes did not come out.':
-    'Una última cosa: ¿puedo escucharte? Así podré decirte qué notas no han salido.',
-  'I would prepare your classes, listen to you and set you homework. The library is yours in any case, to explore as you please. Well, {0}: am I hired?':
-    'Te prepararía las clases, te escucharía y te mandaría deberes. La biblioteca es tuya de todas formas, para que la explores a tu aire. Bueno, {0}: ¿me contratas?',
   'Your name': 'Tu nombre',
   'I am beginning: five or six notes': 'Estoy empezando: cinco o seis notas',
   'Easy tunes, within an octave': 'Melodías fáciles, dentro de una octava',
   'Whole pieces, with up to three sharps or flats': 'Piezas enteras, con hasta tres alteraciones',
   'Studies and sonatas, up to the high notes': 'Estudios y sonatas, hasta los agudos',
   'Concert repertoire': 'Repertorio de concierto',
-  'I am a child and I want songs': 'Soy peque y quiero canciones',
   'Yes, listen to me': 'Sí, escúchame',
   'Not for now': 'De momento no',
   'The first time, the browser will ask for the microphone. Nothing leaves this device.':
@@ -93,9 +83,33 @@ export const CLASS: Record<string, string> = {
   'Hired!': '¡Contratada!',
   'I prefer to go on my own': 'Prefiero ir por mi cuenta',
   /* The first page */
-  'Welcome to BackingTrainer': 'Te damos la bienvenida a BackingTrainer',
-  'Practise the flute with real music: you read the score, and the band plays with you.':
-    'Practica la flauta con música de verdad: tú lees la partitura y la banda toca contigo.',
+  'Welcome to Tutti Academy': 'Te damos la bienvenida a Tutti Academy',
+  'Welcome to Tutti Academy! I am {0}, and this is your house. Let us enrol you: what is your name?':
+    '¡Te damos la bienvenida a Tutti Academy! Soy {0}, y esta es tu casa. Vamos a inscribirte: ¿cómo te llamas?',
+  'Delighted, {0}. How would you like the academy?': 'Encantado, {0}. ¿Cómo quieres la academia?',
+  'And the important question: what would you like to play?':
+    'Y la pregunta importante: ¿qué te gustaría tocar?',
+  'Still without a teacher:': 'Aún sin profe:',
+  'Transverse flute': 'Flauta travesera',
+  Saxophone: 'Saxofón',
+  Melodica: 'Melódica',
+  'Here is who can teach you. Who will it be?': 'Te presento a quien puede enseñarte. ¿Con quién te quedas?',
+  'It is done, {0}: you are one of us. I leave you with {1}, in very good hands.':
+    'Ya está, {0}: eres de la casa. Te dejo con {1}, en muy buenas manos.',
+  'Meet {0}': 'Conocer a {0}',
+  'Then the library is yours. How far have you got with the flute?':
+    'Entonces la biblioteca es toda tuya. ¿Hasta dónde has llegado con la flauta?',
+  'Hello, {0}! I am {1}. How far have you got with the flute? Do not be modest, nor brave: I will adjust it as we go.':
+    '¡Hola, {0}! Soy {1}. ¿Hasta dónde has llegado con la flauta? Sin modestia ni exagerar, que ya lo iré ajustando.',
+  'May I listen to you? That way I can tell you which notes did not come out.':
+    '¿Puedo escucharte? Así podré decirte qué notas no han salido.',
+  'Each day I will have a class of {0} minutes ready: I listen to you, tell you what to repeat and set you homework. And the library is yours. Shall we begin?':
+    'Cada día te tendré lista una clase de {0} minutos: te escucho, te digo qué repetir y te mando deberes. Y la biblioteca es tuya. ¿Empezamos?',
+  'Let us begin': 'Empezamos',
+  'A clear sound, short exercises and music worth playing.':
+    'Un sonido limpio, ejercicios cortos y música que merezca la pena.',
+  'Practise your instrument with real music: you read the score, and the band plays with you.':
+    'Practica tu instrumento con música de verdad: tú lees la partitura y la banda toca contigo.',
   'At the speed you need, going over what resists you':
     'A la velocidad que necesites, repasando lo que se te resista',
   'It listens to you and tells you which notes did not come out':
@@ -106,8 +120,8 @@ export const CLASS: Record<string, string> = {
   /* The advice to install, before anything else */
   'Install it on your phone': 'Instálala en tu móvil',
   'Install it on your tablet': 'Instálala en tu tablet',
-  'BackingTrainer is much better as an app. It is free, and takes a moment.':
-    'BackingTrainer se disfruta mucho más como app. Es gratis y se tarda un momento.',
+  'Tutti Academy is much better as an app. It is free, and takes a moment.':
+    'Tutti Academy se disfruta mucho más como app. Es gratis y se tarda un momento.',
   'The whole screen for the score': 'Toda la pantalla para la partitura',
   'It opens from its own icon': 'Se abre desde su propio icono',
   'It works without a connection, and your progress is better kept':

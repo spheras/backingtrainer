@@ -1,5 +1,5 @@
 @echo off
-rem Builds BackingTrainer and serves it on this computer, and to the phones and tablets of the same wifi
+rem Builds Tutti Academy and serves it on this computer, and to the phones and tablets of the same wifi
 cd /d "%~dp0app"
 set "PATH=%~dp0.tools\node;%PATH%"
 set BT_HTTPS=1

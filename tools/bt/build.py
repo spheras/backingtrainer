@@ -20,11 +20,11 @@ OUT = Path(os.environ.get("BT_CONTENT", render.ROOT.parent / "app/public/content
 TEXTS = Path(__file__).resolve().parent.parent / "texts"
 # Our pieces are published as anybody else's: with the card of a library beside the list
 WHO = {
-    "id": "backingtrainer",
-    "name": "BackingTrainer",
-    "about": "The pieces that come with BackingTrainer, for the transverse flute.",
-    "by": "BackingTrainer",
-    "contact": "https://github.com/spheras/backingtrainer/issues",
+    "id": "tutti",
+    "name": "Tutti Academy",
+    "about": "The pieces that come with Tutti Academy, for the transverse flute.",
+    "by": "Tutti Academy",
+    "contact": "https://github.com/spheras/tutti-academy/issues",
     "languages": ["en", "es"],
     "licence": "GPL-3.0-only",
 }

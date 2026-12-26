@@ -1,23 +1,11 @@
 import type { PieceCard, PieceState } from './types';
 import { LEVELS } from './practice';
-import { fits, INSTRUMENTS } from './instruments';
 import { style, STYLES } from './eras';
 import { called, person } from './people';
 
-/** Ways of narrowing the catalogue. A piece may hold several values of a facet (it fits many instruments); choosing two values of one facet widens it, choosing in two facets narrows. */
+/** Ways of narrowing the catalogue. A piece may hold several values of a facet (one for each of its movements); choosing two values of one facet widens it, choosing in two facets narrows. */
 export type FacetId =
-  | 'level'
-  | 'instrument'
-  | 'mark'
-  | 'band'
-  | 'time'
-  | 'pace'
-  | 'style'
-  | 'signs'
-  | 'kind'
-  | 'author'
-  | 'key'
-  | 'letter';
+  'level' | 'mark' | 'band' | 'time' | 'pace' | 'style' | 'signs' | 'kind' | 'author' | 'key' | 'letter';
 export type Choice = Record<FacetId, string[]>;
 export interface Option {
   value: string;
@@ -86,13 +74,6 @@ export const FACETS: Record<FacetId, Facet> = {
     of: (p) => [String(p.level)],
     labels: Object.fromEntries(LEVELS.map((l, i) => [i, l]).filter(([, l]) => l)),
   },
-  instrument: {
-    name: 'Instrument',
-    // an instrument that the app does not know is still something to look for
-    of: (p) =>
-      p.library && !INSTRUMENTS.some((i) => i.name === p.instrument) ? [...fits(p), p.instrument] : fits(p),
-    labels: Object.fromEntries(INSTRUMENTS.map((i) => [i.name, i.name])),
-  },
   mark: {
     name: 'Yours',
     of: (_, s) => [...(s?.fav ? ['fav'] : []), !s?.plays ? 'new' : s.completed ? 'done' : 'half'],
@@ -134,7 +115,6 @@ export const FACETS: Record<FacetId, Facet> = {
 const IDS = Object.keys(FACETS) as FacetId[];
 export const nothing = (): Choice => ({
   level: [],
-  instrument: [],
   mark: [],
   band: [],
   time: [],

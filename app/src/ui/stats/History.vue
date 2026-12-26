@@ -44,7 +44,7 @@ const name = (d: Date) => {
 };
 const table = () =>
   saveFile(
-    `backingtrainer-${day(Date.now())}.csv`,
+    `tutti-${day(Date.now())}.csv`,
     // The mark at the beginning tells Excel that the accents are UTF-8
     '\ufeff' + csv(list.value, cardOf, t, lang.value === 'es'),
     'text/csv',

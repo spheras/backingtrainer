@@ -1,6 +1,6 @@
 ---
 name: score-reviewer
-description: Independent reviewer of BackingTrainer scores. Always use it after creating or changing a piece, before calling it finished, and to go over parts of the catalogue. Give it only the ids and, if there is one, the source; do not tell it your conclusions.
+description: Independent reviewer of Tutti Academy scores. Always use it after creating or changing a piece, before calling it finished, and to go over parts of the catalogue. Give it only the ids and, if there is one, the source; do not tell it your conclusions.
 tools: Read, Grep, Glob, Bash
 skills:
   - review-score

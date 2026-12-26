@@ -23,7 +23,7 @@ const WHO: Record<string, string> = Object.fromEntries(
         ROM,
         'Schubert/F Schumann/R Schumann/C Hensel/F Reichardt/L Cornelius/P Brahms/J Weber/CM Silcher/F Gruber/FX Werner/H Chopin/F Grieg/E Dvořák/A Tchaikovsky/PI Wagner/R Gounod/C Viardot/P Massenet/J Holmès/A Andersen/J Köhler/E Silva/P Gariboldi/G Fauré/G Elgar/E Sullivan/A Tegnér/A Ebel/E Gauntlett/HJ Bizet/G',
       ],
-      [NEW, 'Satie/E Garner/E Kondo/KM Giacchino/M Jobim/AC Amuedo/J BackingTrainer/ Nielsen/C Gaubert/P'],
+      [NEW, 'Satie/E Garner/E Kondo/KM Giacchino/M Jobim/AC Amuedo/J Nielsen/C Gaubert/P'],
       [
         POP,
         'Foster/S Work/HC Cottrau/T Dacre/H Gonzaga/C Lyra/JW Winner/J Ridley/G Macpherson/C Bland/JA Skinner/JS Liliʻuokalani/Q Hill/PM Simon/LV Pierpont/JL',
@@ -31,6 +31,7 @@ const WHO: Record<string, string> = Object.fromEntries(
     ] as [string, string][]
   ).flatMap(([s, l]) => l.split(' ').map((k) => [k, s])),
 );
+WHO['Tutti Academy/'] = NEW; // the exercises of the house
 /** '' for the scores that the family brings, when their author is not known here */
 export const style = (p: PieceCard): string =>
   byline(p.composer) === 'Traditional'

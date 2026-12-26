@@ -2,8 +2,6 @@
 import { reactive } from 'vue';
 import { t } from '../core/i18n';
 import { FACETS, type FacetId, type Option } from '../core/filter';
-import { profile } from '../core/state';
-import Instrument from './Instrument.vue';
 /** Every way of narrowing the catalogue, with what each one would leave */
 defineProps<{ options: Record<FacetId, Option[]>; level?: boolean }>();
 /** Of a long list, the most frequent ones; the rest, when asked for */
@@ -30,9 +28,7 @@ const emit = defineEmits<{ toggle: [FacetId, string] }>();
             :aria-pressed="o.on"
             @click="emit('toggle', id, o.value)"
           >
-            <Instrument v-if="id === 'instrument'" :name="o.value" :size="24" />{{ t(o.label)
-            }}<small v-if="id === 'instrument' && o.value === profile?.instrument">{{ t('yours') }}</small
-            ><span class="num">{{ o.n }}</span></button
+            {{ t(o.label) }}<span class="num">{{ o.n }}</span></button
           ><button
             v-if="some(options[id], id).length < options[id].length"
             class="chip o more"
@@ -65,17 +61,9 @@ h3 {
   padding: 0 14px;
   color: var(--ink);
 }
-.o svg {
-  margin: 0 -2px 0 -4px;
-  opacity: 0.85;
-}
 .o .num {
   color: var(--dim);
   font-weight: 500;
-}
-.o small {
-  font: 600 13px/1 var(--body);
-  opacity: 0.65;
 }
 .more {
   background: none;

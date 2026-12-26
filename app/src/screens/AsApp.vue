@@ -34,7 +34,7 @@ async function go() {
       </template>
       <template v-else>
         <h1>{{ tablet ? t('Install it on your tablet') : t('Install it on your phone') }}</h1>
-        <p>{{ t('BackingTrainer is much better as an app. It is free, and takes a moment.') }}</p>
+        <p>{{ t('Tutti Academy is much better as an app. It is free, and takes a moment.') }}</p>
         <Steps v-if="steps" class="st" :list="steps" />
         <template v-else
           ><ul>

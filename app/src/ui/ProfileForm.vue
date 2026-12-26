@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import { t } from '../core/i18n';
-import { computed, reactive } from 'vue';
+import { reactive } from 'vue';
 import type { Profile } from '../core/types';
 import { COLORS, profile, profiles, saveProfile, enter, toast } from '../core/state';
 import { LEVELS } from '../core/practice';
 import { declare, level, tutoring } from '../core/coach';
-import { INSTRUMENTS } from '../core/instruments';
+import { PLAYS } from '../core/instruments';
 const p = defineProps<{ edit?: Profile; first?: boolean }>();
 const emit = defineEmits<{ done: [] }>();
 /** The level of somebody who plays is the one the tutor has seen, and not what was said on the first day */
@@ -16,10 +16,8 @@ const f = reactive({
   kids: p.edit?.kids ?? false,
   level: shown,
   color: p.edit?.color ?? COLORS[profiles.value.length % COLORS.length],
-  instrument: p.edit?.instrument ?? 'Flute',
   goal: p.edit?.goal ?? 0,
 });
-const tr = computed(() => INSTRUMENTS.find((i) => i.name === f.instrument)?.transpose ?? 0);
 async function save() {
   const x: Profile = {
     id: p.edit?.id ?? 'p' + Date.now().toString(36),
@@ -27,7 +25,7 @@ async function save() {
     ...f,
     name: f.name.trim() || t('Musician'),
     level: p.edit && f.level === shown ? p.edit.level : f.level,
-    transpose: tr.value,
+    ...PLAYS,
   };
   try {
     if (p.edit && f.level !== shown) await declare(f.level);
@@ -86,22 +84,6 @@ async function save() {
         </button>
       </div></template
     >
-    <h3>{{ t('Instrument') }}</h3>
-    <div class="ch">
-      <button
-        v-for="i in INSTRUMENTS"
-        :key="i.name"
-        type="button"
-        class="chip"
-        :aria-pressed="f.instrument === i.name"
-        @click="f.instrument = i.name"
-      >
-        {{ t(i.name) }}
-      </button>
-    </div>
-    <p v-if="tr" class="dim small">
-      {{ t('The score is written transposed, to sound with the band. Some pieces may lie high.') }}
-    </p>
     <template v-if="edit"
       ><h3>{{ t('Weekly goal') }}</h3>
       <div class="ch">

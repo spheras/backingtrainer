@@ -1,4 +1,4 @@
-"""Takes pieces from the factory to the sources of a library: our second one, https://github.com/spheras/backingtrainer-music
+"""Takes pieces from the factory to the sources of a library: our second one, https://github.com/spheras/tutti-flute
 
     python -m bt.shelf LIBRARY [--from CONTENT] [id ...]
 

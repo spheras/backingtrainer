@@ -1,4 +1,4 @@
-# BackingTrainer: a tutor and statistics with life
+# Tutti Academy: a tutor and statistics with life
 
 Design of 2026-12-26. **Steps 1 and 2 of section 11 are built** (how, in `docs/architecture.md`); the rest is not. Sections 2 and 9 describe the app as it was before.
 

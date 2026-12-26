@@ -4,8 +4,8 @@
 id: e5xamp7elibr
 name: The example library
 about: Two pieces to see how a library is made: a song with its band, and a duet that the app plays with you.
-by: BackingTrainer
-contact: https://github.com/spheras/backingtrainer/issues
+by: Tutti Academy
+contact: https://github.com/spheras/tutti-academy/issues
 language: en
 licence: GPL-3.0-only
 instrument: Flute

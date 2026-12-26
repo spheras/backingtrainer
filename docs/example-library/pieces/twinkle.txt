@@ -4,7 +4,7 @@ subtitle: Ah! vous dirai-je, maman
 composer: Traditional, French
 about: Mozart wrote twelve variations on this tune. Here a band of marimba, bells and strings plays along.
 about.es: Mozart escribió doce variaciones sobre esta melodía. Aquí la acompaña una banda de marimba, campanitas y cuerdas.
-rights: Tune in the public domain. The arrangement was made for BackingTrainer, GPL-3.0.
+rights: Tune in the public domain. The arrangement was made for Tutti Academy, GPL-3.0.
 credits: Sounds: Salamander Grand Piano (Alexander Holm, CC BY 3.0) and VSCO 2 Community Edition (Versilian Studios, CC0).
 with: Double bass, Marimba, Glockenspiel, Percussion, Violins, Violas, Cellos
 level: 1

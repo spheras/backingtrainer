@@ -118,7 +118,7 @@ export function infoOf(x: unknown, card: PieceCard): PieceInfo
 
 ## 4. How it is used
 
-**Adding.** Settings → "Repertorios" → "Añadir". It accepts an address or the short form `user/name`, which becomes `https://user.github.io/name/`. The app reads `repository.json` and shows a sheet: name, who answers for it, number of pieces, instruments, licence, address, and "Its author answers for it, not BackingTrainer. That site will see your internet address". Nothing is added without that tap.
+**Adding.** Settings → "Repertorios" → "Añadir". It accepts an address or the short form `user/name`, which becomes `https://user.github.io/name/`. The app reads `repository.json` and shows a sheet: name, who answers for it, number of pieces, instruments, licence, address, and "Its author answers for it, not Tutti Academy. That site will see your internet address". Nothing is added without that tap.
 
 **Link and QR.** `https://<our app>/#repo=<encoded address>`. The part after `#` is not sent to any server. The template page of each repository draws this QR, so the phone's camera reads it and the app needs no scanner. The app opens the same sheet, cleans the address bar, and never adds by itself. A link opened from the camera may land in the browser and not in the installed app, which on iOS may have separate storage: the page also shows the short form to type.
 

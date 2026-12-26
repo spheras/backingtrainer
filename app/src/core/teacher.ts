@@ -31,7 +31,26 @@ import type { PieceCard, PieceInfo, Rating, Session, Today } from './types';
 
 /** The teacher in the app: the class of today, where the course goes, and what is said. The rules are in core/lesson.ts; what is worth playing, in core/tutor.ts. */
 
-export const NAME = 'Aurelia';
+/** Who there is to choose from: each teacher has an instrument. For now she lives in the app; docs/design/teachers.md
+ *  says how the next ones will come, each from a repository of their own. */
+export const TEACHERS = [
+  {
+    id: 'aurelia',
+    name: 'Aurelia',
+    instrument: 'flute',
+    says: 'A clear sound, short exercises and music worth playing.',
+  },
+];
+export const NAME = TEACHERS[0].name;
+/** What is taught here, and what will be, as soon as it has a teacher */
+export const SUBJECTS = [
+  { id: 'flute', name: 'Transverse flute' },
+  { id: 'recorder', name: 'Recorder' },
+  { id: 'melodica', name: 'Melodica' },
+  { id: 'sax', name: 'Saxophone' },
+].map((x) => ({ ...x, taught: TEACHERS.some((p) => p.instrument === x.id) }));
+/** Who receives whoever arrives: the head of the academy */
+export const HEAD = 'Maestro Tutti';
 const day = () => dayNo(Date.now());
 /** Children have their friends, and whoever prefers to go alone, the library */
 export const hired = computed(() => !!profile.value && !kids.value && tutoring.value);
@@ -49,7 +68,7 @@ export const card = (id: string): PieceCard | null => cards.value.get(id) ?? dri
 const there = (id: string) => cards.value.has(id);
 
 /* ── The course ──────────────────────────────────────── */
-/** It is written for the flute: the rest have their class without it */
+/** It is written for the flute: with another instrument there would be a class without it */
 export const course = computed(() => (profile.value?.instrument === 'Flute' ? COURSE : []));
 const log = computed(
   () =>

@@ -41,7 +41,7 @@ The selection that people fall in love with, in the order I would make them:
 
 If Richard Shann says yes: **Blavet op. 2 no. 1** first of all (its print is on archive.org), then a suite of Hotteterre and one of Boismortier’s op. 35.
 
-## Which go to backingtrainer-music
+## Which go to tutti-flute
 
 Whole books, for those who want more:
 

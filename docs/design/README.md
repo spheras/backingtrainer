@@ -7,6 +7,7 @@ Research and proposals written before the code. They say what was considered and
 | [features.md](features.md) | What would help a flute student most, in order | Agreed in general; built one by one |
 | [tutor.md](tutor.md) | Level, evolution and advice worked out from the practice; statistics | Steps 1 and 2 built. Since then, what to play is said by the teacher: class.md |
 | [class.md](class.md) | A teacher with a face, a course by units, the class of the day and homework | Built |
+| [teachers.md](teachers.md) | An academy: each teacher with an instrument, in a repository of their own | Step 1 built |
 | [exercises.md](exercises.md) | Exercises of every kind written by the app itself | Step 1 built (path, bench, drone); steps 2 to 4 not started |
 | [live-ear.md](live-ear.md) | Lighting up the right notes while playing | Proposed; after the repair of the ear |
 | [annotations.md](annotations.md) | Writing on the score | Step 1 (stamps) built; the rest, not started |

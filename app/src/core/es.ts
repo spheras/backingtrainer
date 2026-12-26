@@ -51,7 +51,6 @@ export const ES: Record<string, string> = {
   'Nothing here with those filters.': 'Nada por aquí con esos filtros.',
   'Show everything': 'Ver todo',
   'Picked for you': 'A tu medida',
-  'By instrument': 'Por instrumento',
   'See all': 'Ver las',
   'Show the piece': 'Ver la pieza',
   'Show {0} pieces': 'Ver {0} piezas',
@@ -64,7 +63,6 @@ export const ES: Record<string, string> = {
   'in order': 'en orden',
   duet: 'a dúo',
   'no band': 'sin banda',
-  yours: 'el tuyo',
   Style: 'Estilo',
   'Medieval and Renaissance': 'Medieval y renacentista',
   Baroque: 'Barroco',
@@ -108,7 +106,6 @@ export const ES: Record<string, string> = {
   'Over a month ago': 'Hace más de un mes',
   'No level': 'Sin nivel',
   'No key': 'Sin tonalidad',
-  Instrument: 'Instrumento',
   Yours: 'Lo tuyo',
   Favourites: 'Favoritas',
   'Not played': 'Sin tocar',
@@ -132,7 +129,7 @@ export const ES: Record<string, string> = {
   Three: 'Tres',
   'Four or more': 'Cuatro o más',
   Flute: 'Flauta',
-  Recorder: 'Flauta de pico',
+  Recorder: 'Flauta dulce',
   Violin: 'Violín',
   Oboe: 'Oboe',
   Clarinet: 'Clarinete',
@@ -529,8 +526,8 @@ export const ES: Record<string, string> = {
   'Delete {0}?': '¿Borrar a {0}?',
   'Their minutes, stars and speeds are lost. This cannot be undone.':
     'Se pierden sus minutos, sus estrellas y sus velocidades. No se puede deshacer.',
-  'BackingTrainer is free software, under the GPL-3.0 licence.':
-    'BackingTrainer es software libre, con licencia GPL-3.0.',
+  'Tutti Academy is free software, under the GPL-3.0 licence.':
+    'Tutti Academy es software libre, con licencia GPL-3.0.',
   'Piano:': 'Piano:',
   'Piano in 162, by Ivy Audio.': 'Piano in 162, de Ivy Audio.',
   'Salamander Grand Piano V3, by Alexander Holm, under the CC BY 3.0 licence.':
@@ -554,7 +551,7 @@ export const ES: Record<string, string> = {
   'Files cannot be saved from this test page. In the installed app they can.':
     'En esta página de prueba no se pueden guardar archivos. En la app instalada sí.',
   'Copy restored': 'Copia recuperada',
-  'That file is not a BackingTrainer copy': 'Ese archivo no es una copia de BackingTrainer',
+  'That file is not a Tutti Academy copy': 'Ese archivo no es una copia de Tutti Academy',
   'The copy is damaged': 'La copia está dañada',
   'This browser does not allow full screen': 'Este navegador no permite la pantalla completa',
   Name: 'Nombre',
@@ -565,8 +562,6 @@ export const ES: Record<string, string> = {
   'Every piece and every control': 'Todas las piezas y todos los controles',
   'Big buttons, stars and note names': 'Botones grandes, estrellas y nombres de las notas',
   'How well do you read?': '¿Qué tal lees?',
-  'The score is written transposed, to sound with the band. Some pieces may lie high.':
-    'La partitura se escribe transportada para que suene con la banda. Algunas piezas pueden quedar altas.',
   'Weekly goal': 'Objetivo a la semana',
   Musician: 'Músico',
   'The browser does not allow data to be saved. Are you in a private window?':
@@ -714,8 +709,8 @@ export const ES: Record<string, string> = {
   '({0} left out because they are not well made)': '({0} se han quedado fuera porque no están bien hechas)',
   'This library is already here, with another address: {0}. Use the new one only if whoever makes it has told you so. Your progress is kept.':
     'Esta biblioteca ya está aquí, con otra dirección: {0}. Usa la nueva solo si te lo ha dicho quien la hace. Tu progreso se conserva.',
-  'Whoever makes it answers for it, not BackingTrainer. Its site will see your internet address when you use it, as any page you visit does.':
-    'Responde de ella quien la hace, no BackingTrainer. Su sitio verá tu dirección de internet cuando la uses, como cualquier página que visitas.',
+  'Whoever makes it answers for it, not Tutti Academy. Its site will see your internet address when you use it, as any page you visit does.':
+    'Responde de ella quien la hace, no Tutti Academy. Su sitio verá tu dirección de internet cuando la uses, como cualquier página que visitas.',
   'Use the new address': 'Usar la dirección nueva',
   'Add this library': 'Añadir esta biblioteca',
   '{0} is in your library': '{0} ya está en tu biblioteca',
@@ -777,8 +772,8 @@ export const ES: Record<string, string> = {
   'Work under copyright: for personal use only, not published.':
     'Obra con derechos de autor: solo para uso personal, no se publica.',
   'Work by José Amuedo, under the CC BY-SA licence.': 'Obra de José Amuedo, con licencia CC BY-SA.',
-  'Original BackingTrainer exercise, GPL-3.0.': 'Ejercicio original de BackingTrainer, GPL-3.0.',
-  'Original BackingTrainer piece, GPL-3.0.': 'Pieza original de BackingTrainer, GPL-3.0.',
+  'Original Tutti Academy exercise, GPL-3.0.': 'Ejercicio original de Tutti Academy, GPL-3.0.',
+  'Original Tutti Academy piece, GPL-3.0.': 'Pieza original de Tutti Academy, GPL-3.0.',
   'Traditional or public domain tune, taken from the Nottingham Music Database (Eric Foxley; Jukedeck edition, GPL-3.0). Our own arrangement, GPL-3.0.':
     'Melodía tradicional o de dominio público, tomada de la Nottingham Music Database (Eric Foxley; edición de Jukedeck, GPL-3.0). Arreglo propio, GPL-3.0.',
   'Work in the public domain. Flute and bass from the edition by Björn Sothmann at Mutopia, after Chrysander’s (1879), CC BY-SA 4.0. Our own keyboard part, CC BY-SA 4.0.':

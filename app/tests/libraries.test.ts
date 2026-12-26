@@ -98,7 +98,7 @@ describe('libraries of other people', () => {
     expect(await why(L.look('ana/duets'))).toBe('broken');
     publish(A, ID, { schema: 2 });
     expect(await why(L.look('ana/duets'))).toBe('newer');
-    publish(A, 'backingtrainer');
+    publish(A, 'tutti');
     expect(await why(L.look('ana/duets'))).toMatch(/library of the app/);
     publish(A);
     web.set(A + 'library.json', ' '.repeat(70_000));

@@ -132,6 +132,9 @@ describe('the mouth', () => {
     expect(choose(l, 'es', 'es-MX')?.name).toBe('Sabina');
     expect(choose(l, 'en')?.name).toBe('Zira');
     expect(choose(l, 'fr')).toBeNull();
+    // The head of the academy is a man
+    expect(choose(l, 'es', 'es-ES', true)?.name).toBe('Pablo');
+    expect(choose(l, 'en', '', true)?.name).toBe('Zira');
   });
 });
 

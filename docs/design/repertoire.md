@@ -1,4 +1,4 @@
-# Repertoire for BackingTrainer: free flute music worth adding
+# Repertoire for Tutti Academy: free flute music worth adding
 
 Research of 2026-12-26. Nothing in the repository was changed.
 

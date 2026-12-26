@@ -1,16 +1,16 @@
 <img src="docs/icon.png" alt="" width="120" align="right">
 
-# BackingTrainer
+# Tutti Academy
 
-Play the flute from the score while a real accompaniment plays with you.
+A music academy in your pocket: choose a teacher, read the score, and a real accompaniment plays with you. The first teacher, Aurelia, teaches the **transverse flute**; others will bring their own instruments.
 
-**Try it: <https://spheras.github.io/backingtrainer/v2/>** (phone, tablet or computer; it can be installed and works offline)
+**Try it: <https://spheras.github.io/tutti-academy/>** (phone, tablet or computer; it can be installed and works offline)
 
 - Real music notation, with a cursor that never loses the music, at any speed and without changing the pitch.
 - Almost 300 pieces so far: studies, works for flute alone, duets, sonatas, songs with their original piano, and tunes from many countries. Only music in the public domain, in old editions or in new ones whose licence lets it be shared. A few of those may not be sold, and say so.
 - Loops that speed up by themselves, metronome, count-in, tuner, a guide flute that is played live, statistics of what you practise, and a teacher, if you want one: she prepares a class for the minutes you have, follows a course of 35 units, listens, decides what to repeat and sets homework.
 - It can listen to you through the microphone and mark which notes came out different. The sound never leaves your device.
-- Other instruments (violin, clarinet, saxophone…), a mode for children, and your own MusicXML files, with or without audio.
+- A mode for children, and your own MusicXML files, with or without audio.
 - In English and Spanish. No account, no server, no adverts.
 
 It is a Progressive Web App written in TypeScript and Vue, with [Verovio](https://www.verovio.org) for the engraving and [Signalsmith Stretch](https://signalsmith-audio.co.uk/code/stretch/) for the change of speed. The pieces come out of a small factory in Python that arranges, plays and checks them.
@@ -22,7 +22,7 @@ You need Node 22 or later.
 ```sh
 cd app
 npm install
-git archive origin/gh-pages v2/content | tar -x --strip-components=1 -C public   # the published pieces: they are not in this branch
+git archive origin/gh-pages:content --prefix=content/ | tar -x -C public   # the published pieces: they are not in this branch
 npm run dev
 ```
 
@@ -46,7 +46,7 @@ The microphone and the change of speed only work on `https` or `localhost`. On W
 | `docs/make-a-library.md` | how to publish your own pieces and add them to the app, step by step and without programming |
 | `docs/design/` | research and proposals |
 | `CLAUDE.md`, `.claude/` | instructions for the coding agents that help to build this |
-| `src/`, `resources/`, `etc/`… | the first version (2017, Ionic), kept as it was: <https://spheras.github.io/backingtrainer/> |
+| `src/`, `resources/`, `etc/`… | the first version (2017, Ionic), when it was called BackingTrainer, kept as it was: <https://spheras.github.io/tutti-academy/old/> |
 
 ## Contributing
 

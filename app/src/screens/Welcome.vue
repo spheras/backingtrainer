@@ -1,43 +1,88 @@
 <script setup lang="ts">
-import { computed, nextTick, reactive, ref, watch } from 'vue';
+import { computed, nextTick, onMounted, reactive, ref, watch } from 'vue';
 import { t } from '../core/i18n';
-import { INSTRUMENTS } from '../core/instruments';
+import { PLAYS } from '../core/instruments';
 import { MINUTES } from '../core/lesson';
 import { hush } from '../core/speech';
 import { COLORS, enter, profiles, saveProfile, saveTutor, settings, toast } from '../core/state';
 import { home, tab } from '../core/nav';
-import { NAME } from '../core/teacher';
+import { HEAD, NAME, SUBJECTS, TEACHERS } from '../core/teacher';
+import Face from '../ui/Face.vue';
 import { Ear } from '../audio/ear';
 import ProfileForm from '../ui/ProfileForm.vue';
 import Icon from '../ui/Icon.vue';
 import type { Pose } from '../ui/Face.vue';
+import { summon, type Bearing } from '../ui/Maestro.vue';
 import Teacher from '../ui/Teacher.vue';
 import Backdrop from '../ui/Backdrop.vue';
 import Demo from '../ui/Demo.vue';
-/** The first day: she introduces herself, asks four things and shows the place. Whoever prefers a form has it one touch away. */
-const f = reactive({ name: '', instrument: 'Flute', level: 0, minutes: 0 }),
-  /** -1: what the app is, before anybody talks */ at = ref(-1),
+/** The first day. The head of the academy receives and enrols, one chooses an instrument and a teacher, and the teacher goes on from there.
+ *  Whoever prefers a form has it one touch away. */
+const f = reactive({ name: '', kids: false, minutes: 0, instrument: '', alone: false, level: 0 }),
   form = ref(false),
   field = ref<HTMLInputElement>();
-const who = computed(() => f.name.trim() || t('Musician'));
+type Page =
+  'about' | 'name' | 'how' | 'minutes' | 'instrument' | 'teacher' | 'meet' | 'level' | 'ear' | 'begin';
+/** Children go straight to their songs, and whoever goes alone is not introduced to anybody */
+const pages = computed<Page[]>(() => [
+  'about',
+  'name',
+  'how',
+  ...(f.kids ? [] : (['minutes'] as const)),
+  'instrument',
+  ...(f.kids ? [] : (['teacher', ...(f.alone ? [] : ['meet']), 'level', 'ear'] as Page[])),
+  ...(f.kids || f.alone ? [] : (['begin'] as const)),
+]);
+const at = ref<Page>('about'),
+  who = computed(() => f.name.trim() || t('Musician')),
+  mates = computed(() => TEACHERS.filter((x) => x.instrument === f.instrument)),
+  /** Until the teacher is introduced, and if there is none, it is the head who speaks */
+  head = computed(() =>
+    f.alone || pages.value.indexOf(at.value) <= pages.value.indexOf('meet')
+      ? (BEARING[at.value] ?? 'arms')
+      : undefined,
+  );
 const says = computed(
   () =>
-    [
-      t(
-        'Hello! I am {0}, and if you like I will be your teacher: I prepare your classes, listen to you and tell you how to go on. What is your name?',
+    ({
+      about: '',
+      name: t(
+        'Welcome to Tutti Academy! I am {0}, and this is your house. Let us enrol you: what is your name?',
+        HEAD,
+      ),
+      how: t('Delighted, {0}. How would you like the academy?', who.value),
+      minutes: t('How long do you usually have to play?'),
+      instrument: t('And the important question: what would you like to play?'),
+      teacher: t('Here is who can teach you. Who will it be?'),
+      meet: t(
+        'It is done, {0}: you are one of us. I leave you with {1}, in very good hands.',
+        who.value,
         NAME,
       ),
-      t('Delighted, {0}. What do you play?', who.value),
-      t('And how far have you got? Do not be modest, nor brave: I will adjust it as we go.'),
-      t('How long do you usually have to play?'),
-      t('One last thing: may I listen to you? That way I can tell you which notes did not come out.'),
-      t(
-        'I would prepare your classes, listen to you and set you homework. The library is yours in any case, to explore as you please. Well, {0}: am I hired?',
-        who.value,
+      level: f.alone
+        ? t('Then the library is yours. How far have you got with the flute?')
+        : t(
+            'Hello, {0}! I am {1}. How far have you got with the flute? Do not be modest, nor brave: I will adjust it as we go.',
+            who.value,
+            NAME,
+          ),
+      ear: t('May I listen to you? That way I can tell you which notes did not come out.'),
+      begin: t(
+        'Each day I will have a class of {0} minutes ready: I listen to you, tell you what to repeat and set you homework. And the library is yours. Shall we begin?',
+        f.minutes,
       ),
-    ][Math.max(0, at.value)],
+    })[at.value],
 );
-const POSE: Pose[] = ['flute', 'clap', 'mind', 'cross', 'flute', 'mind'];
+const BEARING: Partial<Record<Page, Bearing>> = {
+  how: 'book',
+  minutes: 'book',
+  instrument: 'baton',
+  teacher: 'show',
+  level: 'book',
+};
+const POSE: Partial<Record<Page, Pose>> = { level: 'flute', ear: 'cross', begin: 'mind' };
+const pics = import.meta.glob<string>('../assets/instruments/*.webp', { eager: true, import: 'default' }),
+  pic = (id: string) => pics[`../assets/instruments/${id}.webp`];
 /** What there is here, in three lines */
 const DOES = [
   ['speed', 'At the speed you need, going over what resists you'],
@@ -51,9 +96,16 @@ const LEVELS: [n: number, what: string][] = [
   [4, 'Studies and sonatas, up to the high notes'],
   [5, 'Concert repertoire'],
 ];
-watch(at, () => void nextTick(() => at.value === 0 && field.value?.focus()));
-const on = () => at.value++;
-async function make(kids = false, alone = false) {
+onMounted(summon);
+watch(at, () => void nextTick(() => at.value === 'name' && field.value?.focus()));
+function on() {
+  const next = pages.value[pages.value.indexOf(at.value) + 1];
+  if (next) at.value = next;
+  else void make();
+}
+const back = () => (at.value = pages.value[pages.value.indexOf(at.value) - 1]);
+async function make() {
+  const kids = f.kids;
   try {
     const x = {
       id: 'p' + Date.now().toString(36),
@@ -62,14 +114,13 @@ async function make(kids = false, alone = false) {
       kids,
       level: kids ? 1 : f.level,
       color: COLORS[profiles.value.length % COLORS.length],
-      instrument: f.instrument,
-      transpose: INSTRUMENTS.find((i) => i.name === f.instrument)!.transpose,
+      ...PLAYS,
       goal: 0,
     };
     hush();
     await saveProfile(x);
     await enter(x);
-    if (!kids) await saveTutor({ minutes: f.minutes, off: alone });
+    if (!kids) await saveTutor({ minutes: f.minutes, off: f.alone });
     void navigator.storage?.persist?.().catch(() => {});
     await nextTick();
     tab(home.value);
@@ -89,28 +140,30 @@ function listen(yes: boolean) {
       <header>
         <img :src="'./icons/stand.webp'" alt="" />
         <div>
-          <h1>BackingTrainer</h1>
+          <h1>Tutti Academy</h1>
           <p>{{ t('You read the score. The band plays behind you.') }}</p>
         </div>
       </header>
       <ProfileForm first @done="nextTick(() => tab(home))" />
     </div>
-    <div v-else-if="at < 0" class="in about">
+    <div v-else-if="at === 'about'" class="in about">
       <Demo class="dm" />
       <div class="ab">
-        <h1>{{ t('Welcome to BackingTrainer') }}</h1>
+        <h1>{{ t('Welcome to Tutti Academy') }}</h1>
         <p>
-          {{ t('Practise the flute with real music: you read the score, and the band plays with you.') }}
+          {{
+            t('Practise your instrument with real music: you read the score, and the band plays with you.')
+          }}
         </p>
         <ul>
           <li v-for="[icon, what] in DOES" :key="what"><Icon :name="icon" />{{ t(what) }}</li>
         </ul>
-        <button class="btn main big" @click="at = 0">{{ t('Start') }}</button>
+        <button class="btn main big" @click="on">{{ t('Start') }}</button>
       </div>
     </div>
-    <div v-else class="in" :style="{ '--fig': at === 2 ? 'var(--low)' : 'var(--high)' }">
-      <Teacher class="tea" :text="says" :pose="POSE[at]" stage />
-      <form v-if="at === 0" class="a" @submit.prevent="on">
+    <div v-else class="in" :class="{ low: ['level', 'teacher', 'instrument'].includes(at) }">
+      <Teacher class="tea" :text="says" :pose="POSE[at]" :head="head" stage />
+      <form v-if="at === 'name'" class="a" @submit.prevent="on">
         <input
           ref="field"
           v-model="f.name"
@@ -121,35 +174,22 @@ function listen(yes: boolean) {
           :placeholder="t('Your name')"
         /><button class="btn main big">{{ t('Next') }}</button>
       </form>
-      <div v-else-if="at === 1" class="a ch">
+      <div v-else-if="at === 'how'" class="a">
         <button
-          v-for="i in INSTRUMENTS"
-          :key="i.name"
-          class="btn"
-          :class="i.name === 'Flute' ? 'main' : 'soft'"
+          v-for="k in [false, true]"
+          :key="+k"
+          class="btn soft op two"
           @click="
-            f.instrument = i.name;
+            f.kids = k;
             on();
           "
         >
-          {{ t(i.name) }}
+          <b>{{ k ? t('For children') : t('Complete') }}</b><small>{{
+            k ? t('Big buttons, stars and note names') : t('Every piece and every control')
+          }}</small>
         </button>
       </div>
-      <div v-else-if="at === 2" class="a">
-        <button
-          v-for="[n, what] in LEVELS"
-          :key="n"
-          class="btn soft op"
-          @click="
-            f.level = n;
-            on();
-          "
-        >
-          {{ t(what) }}</button><button class="btn soft op" @click="make(true)">
-          {{ t('I am a child and I want songs') }}
-        </button>
-      </div>
-      <div v-else-if="at === 3" class="a ch">
+      <div v-else-if="at === 'minutes'" class="a ch">
         <button
           v-for="n in MINUTES"
           :key="n"
@@ -162,7 +202,70 @@ function listen(yes: boolean) {
           {{ n }} min
         </button>
       </div>
-      <div v-else-if="at === 4" class="a">
+      <div v-else-if="at === 'instrument'" class="a">
+        <button
+          v-for="x in SUBJECTS.filter((s) => s.taught)"
+          :key="x.id"
+          class="card1 press"
+          @click="
+            f.instrument = x.id;
+            on();
+          "
+        >
+          <img :src="pic(x.id)" alt="" /><b>{{ t(x.name) }}</b
+          ><Icon name="next" />
+        </button>
+        <div class="soon">
+          <p class="dim">{{ t('Still without a teacher:') }}</p>
+          <figure v-for="x in SUBJECTS.filter((s) => !s.taught)" :key="x.id">
+            <img :src="pic(x.id)" alt="" />
+            <figcaption>{{ t(x.name) }}</figcaption>
+          </figure>
+        </div>
+      </div>
+      <div v-else-if="at === 'teacher'" class="a">
+        <button
+          v-for="x in mates"
+          :key="x.id"
+          class="prof press"
+          @click="
+            f.alone = false;
+            on();
+          "
+        >
+          <Face :size="104" />
+          <span
+            ><b>{{ x.name }}</b
+            ><em>{{ t(SUBJECTS.find((s) => s.id === x.instrument)!.name) }}</em
+            ><small>{{ t(x.says) }}</small></span
+          ><img :src="pic(x.instrument)" alt="" /></button
+        ><button
+          class="btn soft op mid"
+          @click="
+            f.alone = true;
+            on();
+          "
+        >
+          {{ t('I prefer to go on my own') }}
+        </button>
+      </div>
+      <div v-else-if="at === 'meet'" class="a">
+        <button class="btn main big" @click="on">{{ t('Meet {0}', NAME) }}</button>
+      </div>
+      <div v-else-if="at === 'level'" class="a">
+        <button
+          v-for="[n, what] in LEVELS"
+          :key="n"
+          class="btn soft op"
+          @click="
+            f.level = n;
+            on();
+          "
+        >
+          {{ t(what) }}
+        </button>
+      </div>
+      <div v-else-if="at === 'ear'" class="a">
         <button v-if="Ear.possible" class="btn main op" @click="listen(true)">
           <Icon name="ear" />{{ t('Yes, listen to me') }}</button
         ><button class="btn soft op" @click="listen(false)">{{ t('Not for now') }}</button>
@@ -171,17 +274,12 @@ function listen(yes: boolean) {
         </p>
       </div>
       <div v-else class="a">
-        <button class="btn main big" @click="make()">{{ t('Hired!') }}</button><button
-          class="btn soft op mid"
-          @click="make(false, true)"
-        >
-          {{ t('I prefer to go on my own') }}
-        </button>
+        <button class="btn main big" @click="on">{{ t('Let us begin') }}</button>
         <p class="dim">{{ t('You can dismiss her, give her the day off or hire her whenever you like.') }}</p>
       </div>
       <footer>
-        <button class="lnk" @click="at--">{{ t('Back') }}</button><button
-          v-if="at < 5"
+        <button class="lnk" @click="back">{{ t('Back') }}</button><button
+          v-if="head && at !== 'meet'"
           class="lnk"
           @click="form = true"
         >
@@ -200,8 +298,12 @@ function listen(yes: boolean) {
 .in {
   --high: 40vh;
   --low: 24vh;
+  --fig: var(--high);
   position: relative;
   width: min(560px, 100%);
+}
+.in.low {
+  --fig: var(--low);
 }
 .about {
   display: grid;
@@ -292,7 +394,7 @@ li :deep(svg) {
     gap: 0 28px;
     grid-template-rows: auto 1fr;
     align-items: start;
-    --high: 50vh;
+    --high: 45vh;
     --low: 50vh;
   }
   .in:not(.about) .tea {
@@ -313,6 +415,99 @@ li :deep(svg) {
 }
 .card {
   position: relative;
+}
+.prof {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 18px;
+  border-radius: 28px;
+  background: var(--card);
+  text-align: left;
+}
+.prof span {
+  flex: 1;
+  display: grid;
+  gap: 3px;
+}
+.prof b {
+  font: 700 26px/1.1 var(--display);
+}
+.prof em {
+  font-style: normal;
+  font-weight: 600;
+  color: var(--amber);
+}
+.prof small {
+  font-size: 16px;
+  line-height: 1.35;
+  color: var(--dim);
+  margin-top: 4px;
+}
+.prof > img {
+  height: 116px;
+  margin: -4px 0;
+}
+@media (max-width: 479px) {
+  .prof > img {
+    display: none;
+  }
+}
+.card1 {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  min-height: 116px;
+  padding: 10px 22px;
+  border-radius: 28px;
+  background: var(--card);
+  text-align: left;
+}
+.card1 img {
+  height: 104px;
+}
+.card1 b {
+  flex: 1;
+  text-align: left;
+  font: 700 24px/1.1 var(--display);
+}
+.card1 :deep(svg) {
+  flex: none;
+  color: var(--amber);
+}
+/* They are not buttons, and it has to be seen */
+.soon {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 10px;
+  text-align: center;
+}
+.soon p {
+  grid-column: 1 / -1;
+  text-align: left;
+}
+.soon figure {
+  margin: 0;
+  font-size: 15px;
+  color: var(--dim);
+}
+.soon img {
+  height: 74px;
+  opacity: 0.45;
+}
+.op.two {
+  display: grid;
+  gap: 2px;
+  padding-block: 14px;
+}
+.op.two b {
+  font: 700 20px/1.15 var(--display);
+}
+.op.two small {
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--dim);
 }
 .tea {
   margin-bottom: 26px;

@@ -72,7 +72,7 @@ It is not recorded: `audio/voice.ts` plays it on the spot from six real notes (`
 
 ## Catalogue
 
-Filters with counts are in `core/filter.ts` (a new facet is one entry in `FACETS`) and orders in `core/catalog.ts`. The filter at hand (`ui/Bar.vue`) is that of the order in use (`BAR`), and what was chosen stays when the order changes. The style of each composer is in `core/eras.ts`; a test says if somebody is missing. The movements of a work (`work-1`, “Work · 1”) are shown as a single card (`core/works.ts`, `Work.vue`) and played one after another (`route.suite`). Instruments (transposition and comfortable range) are in `core/instruments.ts`: a score is offered to every instrument it fits.
+Filters with counts are in `core/filter.ts` (a new facet is one entry in `FACETS`) and orders in `core/catalog.ts`. The filter at hand (`ui/Bar.vue`) is that of the order in use (`BAR`), and what was chosen stays when the order changes. The style of each composer is in `core/eras.ts`; a test says if somebody is missing. The movements of a work (`work-1`, “Work · 1”) are shown as a single card (`core/works.ts`, `Work.vue`) and played one after another (`route.suite`). The instrument comes with the teacher, and for now there is one, for the flute. What depends on it (transposition, comfortable range) is in `core/instruments.ts`: `OURS` says which one is played. The course, the fingerings, the live voice and what the ear expects are still those of the flute; `docs/design/teachers.md` says how they will come with each teacher.
 
 Pictures: portraits in `core/portraits.ts`, one file each in `assets/people` (public domain, cut out by `tools/bt/bust.py`; or drawn as engravings on a transparent ground, `tools/bt/drawn.py`, and then listed in `DRAWN` for the credits); the cover tints them with the colours of the piece. A picture made for one piece goes before the portrait: `python -m bt.scene picture.png <id> [left top side]` leaves it in `assets/scenes`. The icons of the app come from `docs/icon.png`: `python -m bt.icon`.
 
@@ -127,9 +127,9 @@ Spanish if the browser asks for it, English for everybody else; it can be chosen
 
 ## The beginning
 
-- The splash screen is whole in `index.html`, with the name already drawn as an outline, so that it does not wait for the app nor for its fonts. `vite.config.ts` moves the stylesheet after it: in the head it would hold back the first drawing. `core/splash.ts` takes it away when there is a screen behind, and not before 1.6 s the first time; a touch takes it away at once.
+- The splash screen is whole in `index.html`, with the name already drawn as an outline, so that it does not wait for the app nor for its fonts. `vite.config.ts` moves the stylesheet after it: in the head it would hold back the first drawing. `core/splash.ts` takes it away when there is a screen behind, and not before 2.2 s the first time, when its picture is whole: four pieces (`docs/icon-parts.webp`, `docs/icon-instruments.webp`) that `python -m bt.icon` puts in their places. A touch takes it away at once.
 - On a phone or a tablet, before anything else, `screens/AsApp.vue` advises to install, once (`advise()` in `core/pwa.ts`). It goes before the first conversation because on an iPhone what is done in Safari does not go into the installed app. After a no it is only in the settings. The browser may not offer to install yet (Chrome waits for some use of the page): then the steps are explained.
-- `screens/Welcome.vue` says first what the app is, in one page with a score that moves (`ui/Demo.vue`; `python -m bt.welcome` engraves it), and only then does the teacher come out.
+- `screens/Welcome.vue` says first what the app is, in one page with a score that moves (`ui/Demo.vue`; `python -m bt.welcome` engraves it), then who there is to learn with (`TEACHERS`), and only then does the teacher come out.
 
 ## Children
 

@@ -46,11 +46,13 @@ describe('the two languages', () => {
   });
   it('and so are the tables of the teacher, which are translated on being shown', () => {
     const src = readFileSync('src/core/teacher.ts', 'utf8');
-    for (const name of ['KINDS', 'TIPS']) {
+    for (const name of ['KINDS', 'TIPS', 'TEACHERS', 'SUBJECTS']) {
       const table = src.match(new RegExp(String.raw`export const ${name}\b[^=]*= ([[{][\s\S]*?\n[\]}])`))![1],
         l = [...table.matchAll(new RegExp(STR, 'g'))].map((m) => m[1].replace(/\\(.)/g, '$1'));
-      expect(l.length).toBeGreaterThan(4);
-      expect(l.filter((x) => !(x in ES))).toEqual([]);
+      expect(l.length).toBeGreaterThan(3);
+      expect(
+        l.filter((x) => !(x in ES) && !/^(aurelia|Aurelia|flute|sax|melodica|recorder)$/.test(x)),
+      ).toEqual([]);
     }
   });
   it('with the same gaps', () =>
@@ -74,8 +76,10 @@ describe('the two languages', () => {
     expect(t('B♭ major')).toBe('B♭ major');
   });
   it('reads what was kept from when the data was in Spanish', () => {
-    expect(profileNow({ instrument: 'Flauta de pico' } as never).instrument).toBe('Recorder');
-    expect(profileNow({ instrument: 'Oboe' } as never).instrument).toBe('Oboe');
+    expect(profileNow({ instrument: 'Clarinete', transpose: 2 } as never)).toMatchObject({
+      instrument: 'Flute',
+      transpose: 0,
+    });
     expect(speakerNow({ id: 'device', name: 'Este dispositivo', delay: null }).name).toBe('This device');
     expect(speakerNow({ id: 'x', name: 'Salón', delay: 90 }).name).toBe('Salón');
   });

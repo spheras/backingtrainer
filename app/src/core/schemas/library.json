@@ -16,7 +16,7 @@
   ],
   "properties": {
     "format": {
-      "enum": ["backingtrainer-library"]
+      "enum": ["tutti-library"]
     },
     "schema": {
       "type": "integer",
@@ -25,7 +25,7 @@
     },
     "id": {
       "type": "string",
-      "pattern": "^([a-z2-7]{12}|backingtrainer)$"
+      "pattern": "^([a-z2-7]{12}|tutti)$"
     },
     "name": {
       "type": "string",

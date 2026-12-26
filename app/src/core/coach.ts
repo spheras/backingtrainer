@@ -90,13 +90,10 @@ const now = computed<Now>(() => {
   };
 });
 const candidates = computed<Candidate[]>(() => {
-  const mine = profile.value?.instrument ?? 'Flute';
   return pieces.value.flatMap((card) => {
     const traits = asked.value[card.id];
-    // Something being played already may not fit the instrument, and that is up to the player
-    return traits && (fits(card).includes(mine) || card.imported || past.value.lives[card.id])
-      ? [{ card, traits }]
-      : [];
+    // Something being played already may go beyond the flute, and that is up to the player
+    return traits && (fits(card) || card.imported || past.value.lives[card.id]) ? [{ card, traits }] : [];
   });
 });
 

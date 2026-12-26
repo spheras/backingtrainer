@@ -3,9 +3,10 @@ import { onBeforeUnmount, ref, watch } from 'vue';
 import { t } from '../core/i18n';
 import { hush, say, speaks } from '../core/speech';
 import { settings } from '../core/state';
-import { NAME } from '../core/teacher';
+import { HEAD, NAME } from '../core/teacher';
 import Face, { type Mood, type Pose } from './Face.vue';
 import Icon from './Icon.vue';
+import Maestro, { type Bearing } from './Maestro.vue';
 /** The teacher and what she says. Touching her, she says it again, or something else (`more`). */
 const p = defineProps<{
   text: string;
@@ -14,29 +15,31 @@ const p = defineProps<{
   pose?: Pose;
   mute?: boolean;
   stage?: boolean;
+  /** it is the head of the academy who speaks, and how he stands */ head?: Bearing;
 }>();
 const emit = defineEmits<{ more: [] }>();
 const can = ref(speaks());
 watch(
   () => p.text,
-  (x) => say(x, settings.speak),
+  (x) => say(x, settings.speak, !!p.head),
   { immediate: true },
 );
 onBeforeUnmount(hush);
 function toggle() {
   settings.speak = !settings.speak;
   can.value = speaks();
-  if (settings.speak) say(p.text, true);
+  if (settings.speak) say(p.text, true, !!p.head);
   else hush();
 }
 </script>
 <template>
   <div class="te" :class="{ stage }">
-    <button class="who press" :aria-label="NAME" @click="emit('more')">
-      <Face :size="size ?? 104" :mood="mood" :pose="pose" :stage="stage" />
+    <button class="who press" :aria-label="head ? HEAD : NAME" @click="emit('more')">
+      <Maestro v-if="head" :pose="head" />
+      <Face v-else :size="size ?? 104" :mood="mood" :pose="pose" :stage="stage" />
     </button>
     <div class="say">
-      <b v-if="stage" class="nm">{{ NAME }}</b>
+      <b v-if="stage" class="nm">{{ head ? HEAD : NAME }}</b>
       <p :key="text" aria-live="polite">{{ text }}</p>
       <slot />
       <button

@@ -41,7 +41,7 @@ describe('what a library sends', () => {
       ...FORMAT.card,
       imported: true,
       moves: [1],
-      from: 'BackingTrainer',
+      from: 'Tutti Academy',
       library: 'x',
     }).shelf;
     expect(cards[0]).toMatchObject({ id: `${ID}:study-1`, library: ID, title: 'Study in C' });
@@ -72,9 +72,7 @@ describe('what a library sends', () => {
     expect(() => shelfOf(new Uint8Array([0xff, 0xfe, 0x00]).buffer, ID)).toThrow(Refused);
   });
   it('one of the future asks for another app', () =>
-    expect(() => manifestOf(send({ format: 'backingtrainer-library', schema: 2, anything: 1 }))).toThrow(
-      Newer,
-    ));
+    expect(() => manifestOf(send({ format: 'tutti-library', schema: 2, anything: 1 }))).toThrow(Newer));
   it('texts lose what cannot be seen', () => {
     expect(clean('a\u202Eb\u0000c\u200Bd\n e  f')).toBe('abcd e f');
     expect(clean('Dvořák')).toBe('Dvořák');

@@ -7,7 +7,7 @@ Built on 2026-12-26. It answers a complaint of the owner: there was plenty of go
 - **She is optional.** She is hired on the first day, or not; she can be dismissed, given the day off and hired again. Without her the app is what it was: the first page is the library, and nobody gives orders. Nothing in the library is ever closed because of her.
 - **While she is there, she is on top of one.** She says what to begin with, prepares for the score, listens, tells how it went, decides whether to repeat or go on, and sets homework. An app that only suggests was already tried (`tutor.md`) and it was not enough.
 - **She is not an artificial intelligence, and says nothing she does not know.** Every sentence comes from the score, from the sessions or from the course.
-- One teacher for now, Aurelia. Others with another character were liked as an idea: the words are together in `core/teacher.ts` and the drawings in `assets/teacher`, so that it can be done.
+- One teacher for now, Aurelia. Others with another character were liked as an idea: that is now [teachers.md](teachers.md).
 - The microphone is asked for once, and she works without it: then she asks how it went.
 
 ## The course

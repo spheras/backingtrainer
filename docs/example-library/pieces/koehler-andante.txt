@@ -5,7 +5,7 @@ subtitle.es: Dúo n.º 10, op. 55
 composer: Ernesto Köhler
 about: One voice sings and the other rocks it with broken chords. Learn both: in the second, keep the quavers even and free of accents.
 about.es: Una voz canta y la otra la mece con acordes desplegados. Aprende las dos: en la segunda, que las corcheas suenen iguales y sin acentos.
-rights: Old edition in the public domain (Zimmermann, Leipzig), copied note by note for BackingTrainer.
+rights: Old edition in the public domain (Zimmermann, Leipzig), copied note by note for Tutti Academy.
 licence: LicenseRef-Public-Domain
 bpm: 80
 colours: #1c3b57 #6fa3b8 #ffe8bd

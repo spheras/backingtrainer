@@ -1,6 +1,6 @@
-# BackingTrainer 2
+# Tutti Academy
 
-An app to practise the transverse flute, and other solo instruments, reading the score while the accompaniment plays. It is a public project: everything that is written for it (code, comments, documents, commits, data) is in English, with the texts of the app translated into Spanish. Talk to the owner in Spanish.
+An app to learn an instrument with a teacher, reading the score while the accompaniment plays. One chooses the teacher, who brings the instrument; for now there is one, Aurelia, for the transverse flute. It is a public project: everything that is written for it (code, comments, documents, commits, data) is in English, with the texts of the app translated into Spanish. Talk to the owner in Spanish.
 
 `app/` is the app and `tools/` the factory of pieces. `src/`, `resources/` and the rest of the root are the old Ionic version: do not touch them.
 
@@ -22,7 +22,8 @@ Read before touching:
 ## Rules
 
 - Never `bt.build` without ids: it records every stale piece again. Changing the code of `arrange.py` or `render.py` expires them all; comments, layout and texts do not (`bt/recipe.py`).
-- Pieces are whole works, worth playing, for flute first. Rights: `.claude/skills/create-piece/sources.md`.
+- An instrument appears only with its teacher. The app is the base, and each teacher will live in a repository of their own, as data and never as code: `docs/design/teachers.md`.
+- Pieces are whole works, worth playing, for the flute. Rights: `.claude/skills/create-piece/sources.md`.
 - Everything is used with a finger: every control is at least 40 px, no hidden gestures without a button that does the same, no flashes. Effects are optional.
 - Any text goes through `t('…')` and has its line in `core/es.ts`.
 - Everything must keep working without a database, without a cache and without a service worker (scenario `private`), and with a mouse, a pedal or a finger.
@@ -35,4 +36,4 @@ Read before touching:
 
 ## Publish
 
-`npm run build` and `python tools/publish.py [folder]` leave the app in the local `gh-pages` branch, in its folder, without touching the rest and without pushing. Pieces with `private` (still under copyright) are left out; at home they are there.
+`npm run build` and `python tools/publish.py` leave the app in the local `gh-pages` branch, without pushing; the first version stays beside it, in `old/`. Pieces with `private` (still under copyright) are left out; at home they are there.

@@ -16,7 +16,7 @@ import { FACES, portrait, SCENES } from '../src/core/portraits';
 import { style } from '../src/core/eras';
 import { person } from '../src/core/people';
 import { altered, chosen, nothing, options, pulses, pick, signature, written } from '../src/core/filter';
-import { fits } from '../src/core/instruments';
+import { fits, INSTRUMENTS } from '../src/core/instruments';
 import { checkBackup } from '../src/core/db';
 import type { Bar, PieceCard, Session } from '../src/core/types';
 
@@ -237,7 +237,7 @@ describe('the whole catalogue', () => {
         'Patty and Mildred Hill',
         'Koji Kondo and Mahito Yokota',
         'Traditional, Irish',
-        'BackingTrainer',
+        'Tutti Academy',
         ' ',
       ].map(byline),
     ).toEqual([
@@ -246,7 +246,7 @@ describe('the whole catalogue', () => {
       'Hill, Patty and Mildred',
       'Kondo, Koji and Mahito Yokota',
       'Traditional',
-      'BackingTrainer',
+      'Tutti Academy',
       'Unknown',
     ]);
     expect(
@@ -335,7 +335,7 @@ describe('filters of the catalogue', () => {
   it('widens inside a facet and narrows across them', () => {
     expect(ids(pick(l, nothing(), {}))).toBe('abcd');
     expect(ids(pick(l, { ...nothing(), level: ['1', '2'] }, {}))).toBe('abc');
-    expect(ids(pick(l, { ...nothing(), level: ['1', '2'], instrument: ['Oboe'] }, {}))).toBe('ac');
+    expect(ids(pick(l, { ...nothing(), level: ['1', '2'], time: ['Up to 2 minutes'] }, {}))).toBe('ab');
     expect(ids(pick(l, { ...nothing(), mark: ['done'] }, { b: { plays: 2, completed: 1 } as never }))).toBe(
       'b',
     );
@@ -345,7 +345,7 @@ describe('filters of the catalogue', () => {
     for (const c of [
       nothing(),
       { ...nothing(), level: ['2'] },
-      { ...nothing(), instrument: ['Violin'], band: ['band'] },
+      { ...nothing(), time: ['Up to 2 minutes'], band: ['band'] },
     ]) {
       const o = options(l, c, {});
       for (const id of Object.keys(o) as (keyof typeof o)[])
@@ -405,10 +405,10 @@ describe('filters of the catalogue', () => {
     expect(SCENES.filter((s) => !l.some((p) => p.id === s))).toEqual([]);
     expect(SCENES).toContain('greensleeves');
   });
-  it('a score belongs to every instrument it fits', () => {
-    expect(fits({ range: [62, 74] })).toHaveLength(8);
-    expect(fits({ range: [60, 90] })).toEqual(['Flute']);
-    expect(fits({ range: [40, 90] })).toEqual([]);
+  it('a score fits the flute, or another instrument, when it can reach its notes', () => {
+    expect(INSTRUMENTS.every((i) => fits({ range: [62, 74] }, i))).toBe(true);
+    expect(fits({ range: [60, 90] })).toBe(true);
+    expect(fits({ range: [59, 90] })).toBe(false);
   });
   it('counts sharps and flats', () => {
     expect(['C major', 'A minor', 'B♭ major', 'F♯ major', 'C minor', 'C♯ minor', ''].map(signature)).toEqual([

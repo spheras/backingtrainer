@@ -1,6 +1,6 @@
 # Make a library of pieces
 
-BackingTrainer comes with its own pieces. It can also open the ones that you make: you put them on a web page of yours, you tell people its address, and they add it to the app. That is a **library**. Nobody has to give you permission, and it costs nothing.
+Tutti Academy comes with its own pieces. It can also open the ones that you make: you put them on a web page of yours, you tell people its address, and they add it to the app. That is a **library**. Nobody has to give you permission, and it costs nothing.
 
 This guide is for musicians. You do not need to know how to program, nor to have used GitHub before. If you can already export a score from your music program, count on an afternoon for the first library and a few minutes for each piece after that.
 
@@ -21,7 +21,7 @@ This guide is for musicians. You do not need to know how to program, nor to have
 - **Your scores in MusicXML.** MuseScore, Sibelius, Finale, Dorico and others export it: look for *Export* and choose *MusicXML*. Both `.musicxml` and `.mxl` will do. A PDF will not: the app has to know which notes there are.
 - **An mp3 of the accompaniment**, if you want one. Without it the app opens the score just the same, for playing alone. Duets do not need it: the app plays the other voice.
 - **Python**, a free program that runs ours. Download it from [python.org](https://www.python.org/downloads/) and install it. On Windows, tick the box **Add python.exe to PATH** on the first screen.
-- **Our program**, a single file: open [library.py](https://github.com/spheras/backingtrainer-music/blob/main/library.py) and press the button that downloads it (*Download raw file*).
+- **Our program**, a single file: open [library.py](https://github.com/spheras/tutti-flute/blob/main/library.py) and press the button that downloads it (*Download raw file*).
 
 ## 2. Start your library
 
@@ -143,7 +143,7 @@ The program works out the level, from 1 (first notes) to 5. If you do not agree,
 python library.py try
 ```
 
-Leave that window open. In **Chrome or Edge, on the same computer**, open [BackingTrainer](https://spheras.github.io/backingtrainer/v2/), go to *Settings*, *Libraries*, *Add a library*, and write `localhost:8000`. If the browser asks whether the page may reach this computer, say yes.
+Leave that window open. In **Chrome or Edge, on the same computer**, open [Tutti Academy](https://spheras.github.io/tutti-academy/), go to *Settings*, *Libraries*, *Add a library*, and write `localhost:8000`. If the browser asks whether the page may reach this computer, say yes.
 
 Play every piece from beginning to end, and look at:
 
@@ -164,7 +164,7 @@ These are the steps for GitHub, which is free and works well for this. Any other
 5. Go to *Settings*, *Pages*. Under *Branch* choose `main`, leave `/ (root)` and press *Save*.
 6. Wait. The first time it takes up to ten minutes.
 
-If you use git, there is a shorter way: keep the whole folder in the repository, not only `site`, and let GitHub build and publish it each time you change something. Copy [publish.yml](https://github.com/spheras/backingtrainer-music/blob/main/.github/workflows/publish.yml) into `.github/workflows`, and in *Settings*, *Pages*, choose *GitHub Actions* as the source. That is how [backingtrainer-music](https://github.com/spheras/backingtrainer-music) works.
+If you use git, there is a shorter way: keep the whole folder in the repository, not only `site`, and let GitHub build and publish it each time you change something. Copy [publish.yml](https://github.com/spheras/tutti-flute/blob/main/.github/workflows/publish.yml) into `.github/workflows`, and in *Settings*, *Pages*, choose *GitHub Actions* as the source. That is how [tutti-flute](https://github.com/spheras/tutti-flute) works.
 
 Without git, GitHub takes 100 files at a time on that page: with more than some twenty pieces, drag the folders in several goes, and leave `index.json` and `library.json` for the last one.
 
@@ -231,7 +231,7 @@ Then choose what others may do with it:
 | The new piece does not appear | The page of the library, *Look for new pieces*. GitHub may take ten minutes |
 | The cursor drifts away | The tempo moves: mark the bars |
 
-If you do not find it here, [ask us](https://github.com/spheras/backingtrainer/issues), with the address of your library.
+If you do not find it here, [ask us](https://github.com/spheras/tutti-academy/issues), with the address of your library.
 
 ## 11. Reference
 
@@ -275,7 +275,7 @@ Each score, 3 MB. Each mp3, 20 MB and 20 minutes; the sample, 1 MB. A library, 3
 
 ### An example
 
-[backingtrainer-music](https://github.com/spheras/backingtrainer-music) is a real library made with this guide: our own second one. Look at its [library.txt](https://github.com/spheras/backingtrainer-music/blob/main/library.txt) and at its folder [pieces](https://github.com/spheras/backingtrainer-music/tree/main/pieces), and see [what comes out](https://spheras.github.io/backingtrainer-music/).
+[tutti-flute](https://github.com/spheras/tutti-flute) is a real library made with this guide: our own second one. Look at its [library.txt](https://github.com/spheras/tutti-flute/blob/main/library.txt) and at its folder [pieces](https://github.com/spheras/tutti-flute/tree/main/pieces), and see [what comes out](https://spheras.github.io/tutti-flute/).
 
 ### For programmers
 
@@ -288,6 +288,6 @@ es.json …         the texts in each of the other languages (optional)
 <piece>/          piece.json  score.musicxml  [score2.musicxml]  [backing.mp3]  [guide.mp3]  [sample.mp3]
 ```
 
-The rules are JSON Schemas, and they are inside `library.py` (`python library.py schemas FOLDER` writes them down): the app applies those very rules to whatever it opens. If you make libraries with a program of your own, `python library.py check` is what decides. BackingTrainer's own pieces are published in this same format.
+The rules are JSON Schemas, and they are inside `library.py` (`python library.py schemas FOLDER` writes them down): the app applies those very rules to whatever it opens. If you make libraries with a program of your own, `python library.py check` is what decides. Tutti Academy's own pieces are published in this same format.
 
 What does not fit the rules is not opened: a piece that is wrong is left out, and the rest of the library works. Fields that the app does not know are ignored. `schema` is 1, and will only go up if a change would leave the apps that are already installed unable to read a library.

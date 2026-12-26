@@ -1,4 +1,4 @@
-# BackingTrainer: which features would help a flute student most
+# Tutti Academy: which features would help a flute student most
 
 Research of 2026-12-26. Nothing in the repository was changed. Code is cited by file and function, not by line, because the sources were being edited meanwhile.
 Reader in mind: intermediate flautist, alone at home, phone or tablet on the stand, both hands busy.

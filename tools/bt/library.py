@@ -1,4 +1,4 @@
-"""Makes a library of pieces for BackingTrainer. This single file is all you need, with Python 3.10 or later: nothing else to install.
+"""Makes a library of pieces for Tutti Academy. This single file is all you need, with Python 3.10 or later: nothing else to install.
 
     python library.py new my-library     starts a folder with everything explained inside
     python library.py build              turns your scores into the folder `site`, ready to publish
@@ -6,7 +6,7 @@
     python library.py check ADDRESS      looks at it once published, as the app will (or at a folder)
 
 Without anything after the name (or with a double click) it starts a library, or builds the one it is in.
-The guide, step by step: docs/make-a-library.md in https://github.com/spheras/backingtrainer"""
+The guide, step by step: docs/make-a-library.md in https://github.com/spheras/tutti-academy"""
 
 import copy
 import datetime
@@ -29,9 +29,9 @@ import zipfile
 from fractions import Fraction as F
 from pathlib import Path
 
-APP = "https://spheras.github.io/backingtrainer/v2/"
+APP = "https://spheras.github.io/tutti-academy/"
 OURS = {
-    "btmusicbooks": "spheras/backingtrainer-music"
+    "btmusicbooks": "spheras/tutti-flute"
 }  # an id that may get copied with our example, and where it is right
 SCHEMA = 1  # goes up only when the apps already out there could not read what is new
 
@@ -87,9 +87,9 @@ SAID = {"title": text(120, 1), "subtitle": text(160), "about": text(1500)}
 SCHEMAS = {
     "library": record(
         "format schema id name by contact languages licence revision pieces",
-        format={"enum": ["backingtrainer-library"]},
+        format={"enum": ["tutti-library"]},
         schema=number(1, 1000, "integer"),
-        id=like("^([a-z2-7]{12}|backingtrainer)$"),
+        id=like("^([a-z2-7]{12}|tutti)$"),
         name=text(60, 1),
         about=text(400),
         by=text(80, 1),
@@ -980,7 +980,7 @@ def seal(folder, head=None):
     index = (folder / "index.json").read_bytes()
     lists = [(folder / f"{x}.json").read_bytes() for x in head["languages"][1:]]
     head = {
-        "format": "backingtrainer-library",
+        "format": "tutti-library",
         "schema": SCHEMA,
         **head,
         "updated": datetime.date.today().isoformat(),
@@ -1003,7 +1003,7 @@ def build(folder):
             if k not in lib:
                 raise Fault(f"“{k}” is missing")
         if (
-            lib["id"] == "backingtrainer"
+            lib["id"] == "tutti"
             or os.environ.get("GITHUB_REPOSITORY", home := OURS.get(lib["id"])) != home
             and home
         ):
@@ -1128,7 +1128,7 @@ def page_of(head, cards):
 <html lang="{head["languages"][0]}">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{e(head["name"])} · BackingTrainer</title>
+<title>{e(head["name"])} · Tutti Academy</title>
 <style>
 body {{ margin: 0; background: #0c2027; color: #f7f0e1; font: 18px/1.5 system-ui, sans-serif; }}
 header {{ padding: 12vh 24px 40px; background: linear-gradient({c[0]}, {c[1]}); }}
@@ -1143,7 +1143,7 @@ a {{ color: #ffb454; }}
 </style>
 <header><h1>{e(head["name"])}</h1><p>{e(head.get("about", ""))}</p></header>
 <main>
-<p>This is a library of pieces for <a href="{APP}">BackingTrainer</a>. To play them, open the app, go to Settings, Libraries, Add a library, and write this address:</p>
+<p>This is a library of pieces for <a href="{APP}">Tutti Academy</a>. To play them, open the app, go to Settings, Libraries, Add a library, and write this address:</p>
 <code id="a">the address of this page</code>
 <ul>{by}</ul>
 <p><small>{len(cards)} pieces. {e(head["by"])} answers for them: {e(head["contact"])}. Licence: {e(head["licence"])}, unless the piece says otherwise.</small></p>

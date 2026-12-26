@@ -109,7 +109,7 @@ async function away(id: string) {
     <div class="one">
       <img :src="'./icons/icon-192.png'" alt="" class="tile" />
       <div class="grow us">
-        <b>BackingTrainer</b><small>{{ plural(own, 'piece', 'pieces') }} · {{ t('always here') }}</small>
+        <b>Tutti Academy</b><small>{{ plural(own, 'piece', 'pieces') }} · {{ t('always here') }}</small>
       </div>
     </div>
     <div v-for="l in libraries" :key="l.id" class="one" :class="{ off: !l.on }">
@@ -132,7 +132,7 @@ async function away(id: string) {
     <div v-if="!libraries.some((l) => l.id === OURS.id)" class="one">
       <img :src="'./icons/stand.webp'" alt="" class="tile fit" />
       <div class="grow us">
-        <b>BackingTrainer Music</b><small>{{ t('Whole books of studies and duets. It is ours too.') }}</small>
+        <b>Tutti Flute</b><small>{{ t('Whole books of studies and duets. It is ours too.') }}</small>
         <p v-if="error && !sheet" role="alert" class="bad small">{{ t(error) }}</p>
       </div>
       <button class="btn soft" :disabled="busy" @click="find(OURS.url)">
@@ -204,7 +204,7 @@ async function away(id: string) {
       <p v-else-if="!ours({ id: found.manifest.id, url: found.url })" class="note">
         {{
           t(
-            'Whoever makes it answers for it, not BackingTrainer. Its site will see your internet address when you use it, as any page you visit does.',
+            'Whoever makes it answers for it, not Tutti Academy. Its site will see your internet address when you use it, as any page you visit does.',
           )
         }}
       </p>

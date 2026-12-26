@@ -66,7 +66,7 @@ async function getAll() {
 }
 async function save() {
   await saveFile(
-    `backingtrainer-${new Date().toISOString().slice(0, 10)}.json`,
+    `tutti-${new Date().toISOString().slice(0, 10)}.json`,
     JSON.stringify(await backup()),
     'application/json',
   );
@@ -85,7 +85,7 @@ async function load(e: Event) {
     const b = checkBackup(JSON.parse(await f.text()));
     copy.value = { b, m: await compare(b) };
   } catch (x) {
-    toast(x instanceof SyntaxError ? t('That file is not a BackingTrainer copy') : (x as Error).message);
+    toast(x instanceof SyntaxError ? t('That file is not a Tutti Academy copy') : (x as Error).message);
   }
   (e.target as HTMLInputElement).value = '';
 }
@@ -329,7 +329,7 @@ async function full() {
     <SpeakerSheet v-if="sheet === 'speaker'" @close="sheet = ''" />
     <Sheet v-if="sheet === 'credits'" :title="t('Credits and licences')" @close="sheet = ''"
       ><div class="cred">
-        <p>{{ t('BackingTrainer is free software, under the GPL-3.0 licence.') }}</p>
+        <p>{{ t('Tutti Academy is free software, under the GPL-3.0 licence.') }}</p>
         <p>
           <b>{{ t('Piano:') }}</b> {{ t('Piano in 162, by Ivy Audio.') }}
           {{ t('Salamander Grand Piano V3, by Alexander Holm, under the CC BY 3.0 licence.') }}

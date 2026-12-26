@@ -5,6 +5,7 @@ export function byline(composer: string): string {
   const c = composer.trim().replace(/^(attributed to|atribuid[ao] a) /i, '');
   if (!c) return 'Unknown';
   if (/^(traditional|anonymous|folk|tradicional|popular|an[oó]nimo)/i.test(c)) return 'Traditional';
+  if (c === 'Tutti Academy') return c; // ours: it is not a person
   const [first, ...more] = c.split(/ (?:and|y) (?=\S)/),
     one = first.includes(' ') || !more.length,
     name = one ? first : c,

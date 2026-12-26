@@ -1,6 +1,6 @@
 ---
 name: review-score
-description: Reviews one or several BackingTrainer pieces (or the whole catalogue) as an engraver and a flute teacher would. Use it after creating, copying or changing a piece, after touching any generator in `tools/bt`, and when somebody says that something reads oddly.
+description: Reviews one or several Tutti Academy pieces (or the whole catalogue) as an engraver and a flute teacher would. Use it after creating, copying or changing a piece, after touching any generator in `tools/bt`, and when somebody says that something reads oddly.
 argument-hint: "[id ...] (without ids, the whole catalogue)"
 ---
 

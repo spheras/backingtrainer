@@ -1,6 +1,6 @@
 ---
 name: create-piece
-description: Adds a new work to the BackingTrainer catalogue, from the idea to the finished and reviewed piece (choice, rights, score, accompaniment, texts, checks). Use it when new pieces, a particular work, studies or duets are asked for, or to complete one that was shortened.
+description: Adds a new work to the Tutti Academy catalogue, from the idea to the finished and reviewed piece (choice, rights, score, accompaniment, texts, checks). Use it when new pieces, a particular work, studies or duets are asked for, or to complete one that was shortened.
 argument-hint: "[work, composer or kind of piece]"
 ---
 

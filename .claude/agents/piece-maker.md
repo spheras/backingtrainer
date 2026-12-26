@@ -1,6 +1,6 @@
 ---
 name: piece-maker
-description: Adds new works to the BackingTrainer catalogue from start to finish (choice, rights, score, accompaniment, texts and checks), or completes the ones that were shortened. Use it when new pieces, more studies, more duets or a particular work are asked for. One agent per piece or per work.
+description: Adds new works to the Tutti Academy catalogue from start to finish (choice, rights, score, accompaniment, texts and checks), or completes the ones that were shortened. Use it when new pieces, more studies, more duets or a particular work are asked for. One agent per piece or per work.
 skills:
   - create-piece
 color: orange

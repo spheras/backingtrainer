@@ -13,7 +13,7 @@ import type { PieceCard } from '../src/core/types';
 
 /** The pieces, and those of the second library if it is on this computer: BOOKS says where, when it is not beside the project */
 const DIR = 'public/content',
-  BOOKS = process.env.BOOKS ?? '../.tools/backingtrainer-music/site',
+  BOOKS = process.env.BOOKS ?? '../.tools/tutti-flute/site',
   HEAD = `${OURS.id}:`,
   mine = existsSync(`${DIR}/index.json`),
   books = existsSync(`${BOOKS}/index.json`);

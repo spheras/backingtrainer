@@ -1,7 +1,7 @@
 import { ref } from 'vue';
 import { lang } from './i18n';
 
-/** The teacher speaking: how the mouth moves and, if it is wanted, aloud with the voice of the device. There is only one teacher, so all of this is one. */
+/** The teacher speaking: how the mouth moves and, if it is wanted, aloud with the voice of the device. Only one of them speaks at a time, so all of this is one. */
 export type Mouth = 'rest' | 'e' | 'a' | 'o';
 export const mouth = ref<Mouth>('rest'),
   talking = ref(false);
@@ -52,35 +52,38 @@ function move(text: string, from = 0, long = Infinity) {
 const synth = typeof speechSynthesis === 'undefined' ? null : speechSynthesis,
   known = ref(0);
 synth?.addEventListener?.('voiceschanged', () => known.value++);
-/** Names of women's voices in the usual systems: the teacher is one. Otherwise, whatever there is. */
+/** Names of women's and men's voices in the usual systems: the teacher is a woman, and the head of the academy, a man. Otherwise, whatever there is. */
 const HERS =
-  /female|mujer|google|helena|laura|elvira|sabina|dalia|paulina|m[oó]nica|marisol|zira|jenny|aria|sonia|libby|samantha|karen|moira|hazel|susan/i;
+    /female|mujer|google|helena|laura|elvira|sabina|dalia|paulina|m[oó]nica|marisol|zira|jenny|aria|sonia|libby|samantha|karen|moira|hazel|susan/i,
+  HIS =
+    /\bmale|hombre|pablo|jorge|juan|diego|[aá]lvaro|enrique|david|mark|guy|ryan|george|james|daniel|aaron|arthur/i;
 export function choose<V extends Pick<SpeechSynthesisVoice, 'lang' | 'name' | 'default'>>(
   list: readonly V[],
   l: string,
   here = '',
+  him = false,
 ): V | null {
   const worth = (v: V) =>
     +/natural|neural|enhanced|premium/i.test(v.name) * 4 +
-    +HERS.test(v.name) * 3 +
+    +(him ? HIS : HERS).test(v.name) * 3 +
     +(v.lang.replace('_', '-') === here) * 2 +
     +v.default;
   return (
     list.filter((v) => v.lang.toLowerCase().startsWith(l)).sort((a, b) => worth(b) - worth(a))[0] ?? null
   );
 }
-const voice = () =>
-  synth && known.value >= 0 ? choose(synth.getVoices(), lang.value, navigator.language) : null;
+const voice = (him = false) =>
+  synth && known.value >= 0 ? choose(synth.getVoices(), lang.value, navigator.language, him) : null;
 /** Whether this device can speak the language in use */
 export const speaks = () => !!voice();
 
 let turn = 0;
 /** Says it. Without a voice, only the mouth moves, and not for long: the text is there to be read. */
-export function say(text: string, aloud = false) {
+export function say(text: string, aloud = false, him = false) {
   hush();
   if (!text) return;
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches,
-    v = aloud ? voice() : null,
+    v = aloud ? voice(him) : null,
     mime = () => still || move(text, 0, 3600);
   if (!v) return void mime();
   const mine = ++turn,
@@ -88,6 +91,8 @@ export function say(text: string, aloud = false) {
   u.voice = v;
   u.lang = v.lang;
   u.rate = 1.02;
+  // Where there is no man's voice, at least a deeper one
+  if (him) u.pitch = HIS.test(v.name) ? 0.95 : 0.7;
   // Browsers do not let a page speak before it is touched, and they do not say so
   const mute = window.setTimeout(() => mine === turn && mime(), 900);
   u.onstart = () => {

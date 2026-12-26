@@ -142,8 +142,7 @@ export function link(s: string | undefined): URL | null {
 
 export function manifestOf(b: ArrayBuffer): Manifest {
   const x = parse(b) as { format?: unknown; schema?: unknown };
-  if (x?.format === 'backingtrainer-library' && typeof x.schema === 'number' && x.schema > KNOWN)
-    throw new Newer();
+  if (x?.format === 'tutti-library' && typeof x.schema === 'number' && x.schema > KNOWN) throw new Newer();
   const { format: _, schema: __, ...m } = take(LIBRARY as Schema, x);
   if (m.contact.startsWith('https:') && !link(m.contact)) throw new Refused('contact: not an address');
   return m;

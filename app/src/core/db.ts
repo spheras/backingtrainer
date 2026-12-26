@@ -31,6 +31,7 @@ export const db = () =>
     return memory() as unknown as IDBPDatabase<Schema>;
   }));
 const real = async () =>
+  // The first name of the app: with another one, everybody would lose what they have
   openDB<Schema>('backingtrainer', 2, {
     /** One step for each version: whoever comes from an old one only takes the steps that are missing. Creating a store that exists throws, and all that was kept would seem lost. */
     upgrade(d, old) {
@@ -155,7 +156,7 @@ export function checkBackup(x: unknown): Backup {
     b.version !== 1 ||
     ![b.profiles, b.states, b.sessions, b.marks ?? []].every(Array.isArray)
   )
-    throw new Error('That file is not a BackingTrainer copy');
+    throw new Error('That file is not a Tutti Academy copy');
   if (
     !b.profiles.every((p) => typeof p.id === 'string' && typeof p.name === 'string') ||
     !b.states.every((s) => typeof s.key === 'string') ||

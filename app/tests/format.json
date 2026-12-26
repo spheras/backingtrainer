@@ -1,7 +1,7 @@
 {
   "about": "What a library may send and what it may not. app/tests/guard.test.ts and tools/tests/library_test.py go through the same list, so that the app and the maker's program say the same. A null takes the field away.",
   "library": {
-    "format": "backingtrainer-library",
+    "format": "tutti-library",
     "schema": 1,
     "id": "k7m2q3xw4t3a",
     "name": "Clarinet Corner",

@@ -17,14 +17,13 @@ export function open(kind: string) {
 }
 </script>
 <script setup lang="ts">
-import { plural, t } from '../core/i18n';
+import { t } from '../core/i18n';
 import { computed, nextTick, onBeforeUnmount, onMounted, ref } from 'vue';
 import type { PieceCard } from '../core/types';
 import { christmas } from '../core/practice';
 import { CAROLS } from '../core/tutor';
 import { reach, tutoring } from '../core/coach';
 import { chosen, kindOf, options, pick, type FacetId } from '../core/filter';
-import { fits, INSTRUMENTS } from '../core/instruments';
 import { mmss } from '../core/time';
 import {
   kids,
@@ -44,7 +43,6 @@ import Cover from '../ui/Cover.vue';
 import KidCover from '../ui/KidCover.vue';
 import Filters from '../ui/Filters.vue';
 import Icon from '../ui/Icon.vue';
-import Instrument from '../ui/Instrument.vue';
 import Install from '../ui/Install.vue';
 import Level from '../ui/Level.vue';
 import Sheet from '../ui/Sheet.vue';
@@ -124,13 +122,6 @@ function only(id: FacetId, v: string) {
     if (el.value) el.value.scrollTop = 0;
   });
 }
-const players = computed(() => {
-  const n = new Map<string, number>();
-  for (const p of all.value) for (const i of fits(p)) n.set(i, (n.get(i) ?? 0) + 1);
-  return INSTRUMENTS.map((i) => ({ name: i.name as string, n: n.get(i.name) ?? 0 }))
-    .filter((i) => i.n)
-    .sort((a, b) => +(b.name === profile.value?.instrument) - +(a.name === profile.value?.instrument));
-});
 const last = computed(() => {
   const s = Object.values(states)
     .filter((x) => x.last)
@@ -297,15 +288,6 @@ const cover = (p: PieceCard, o: string | null) => (o === p.id ? { viewTransition
               </button>
             </div>
           </section>
-          <section>
-            <h2>{{ t('By instrument') }}</h2>
-            <div class="hs ins">
-              <button v-for="i in players" :key="i.name" class="i press" @click="only('instrument', i.name)">
-                <Instrument :name="i.name" :size="46" /><b>{{ t(i.name) }}</b
-                ><span class="num">{{ plural(i.n, 'piece', 'pieces') }}</span>
-              </button>
-            </div>
-          </section>
           <section v-for="[name, list] in groups" :key="name">
             <h2 class="hd">
               <span>{{ t(name) }}</span><button v-if="list.length > SOME" @click="only('kind', name)">
@@ -459,29 +441,6 @@ h1 {
   font: 600 16px var(--body);
   color: var(--amber);
   white-space: nowrap;
-}
-.ins {
-  gap: 12px;
-}
-.i {
-  width: 132px;
-  padding: 16px 14px 14px;
-  border-radius: var(--r);
-  background: var(--card);
-  text-align: left;
-  display: grid;
-  gap: 2px;
-}
-.i svg {
-  margin: 0 0 10px -4px;
-  color: var(--amber);
-}
-.i b {
-  font: 700 17px/1.15 var(--display);
-}
-.i .num {
-  color: var(--dim);
-  font-size: 15px;
 }
 aside {
   display: none;

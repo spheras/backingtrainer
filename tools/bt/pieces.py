@@ -41,7 +41,7 @@ hA = "G | Em | G D7 | G | G | Em | G D7 | G"
 add(
     id="tres-notas",
     title="Three notes and a train",
-    composer="BackingTrainer",
+    composer="Tutti Academy",
     collection="First steps",
     bpm=104,
     meter=(4, 4),
@@ -58,7 +58,7 @@ add(
     palette=MEADOW,
     ambience="bubbles",
     fire=(22,),
-    rights="Original BackingTrainer piece, GPL-3.0.",
+    rights="Original Tutti Academy piece, GPL-3.0.",
 )
 
 A = "A4:1 B4 C5 | B4:2 A4:1 | C5:1 D5 E5 | D5:3 | E5:1 D5 C5 | D5:1 C5 B4 | "
@@ -68,7 +68,7 @@ h = "Am | E7 | C | G | C | G | "
 add(
     id="gato-tejado",
     title="The cat on the roof",
-    composer="BackingTrainer",
+    composer="Tutti Academy",
     collection="First steps",
     bpm=126,
     meter=(3, 4),
@@ -94,7 +94,7 @@ add(
     palette=LILAC,
     ambience="stars",
     fire=(36,),
-    rights="Original BackingTrainer piece, GPL-3.0.",
+    rights="Original Tutti Academy piece, GPL-3.0.",
 )
 
 A = "G4:1 G4 D5 D5 | E5 E5 D5:2 | C5:1 C5 B4 B4 | A4 A4 G4:2"
@@ -647,7 +647,7 @@ def X(*n):
 add(
     id="notas-largas",
     title="Breathe",
-    composer="BackingTrainer",
+    composer="Tutti Academy",
     collection="Warm-ups",
     bpm=72,
     meter=(4, 4),
@@ -680,7 +680,7 @@ add(
     palette=SEA,
     ambience="bubbles",
     fire=(9,),
-    rights="Original BackingTrainer exercise, GPL-3.0.",
+    rights="Original Tutti Academy exercise, GPL-3.0.",
 )
 
 
@@ -704,7 +704,7 @@ h = "G | G | Am | Am | Bm | Bm | C | C | D7 | D7 | G | D7 | G D7 | G"
 add(
     id="escalera-swing",
     title="The swing staircase",
-    composer="BackingTrainer",
+    composer="Tutti Academy",
     collection="Warm-ups",
     bpm=132,
     meter=(4, 4),
@@ -721,5 +721,5 @@ add(
     palette=SEA,
     ambience="sparks",
     fire=(32,),
-    rights="Original BackingTrainer exercise, GPL-3.0.",
+    rights="Original Tutti Academy exercise, GPL-3.0.",
 )

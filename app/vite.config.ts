@@ -61,7 +61,7 @@ export default defineConfig({
     styleLast,
     traitsOfScores(),
     // Sound at other speeds and the microphone need https, also inside the home network
-    ...(process.env.BT_HTTPS ? [ssl({ name: 'backingtrainer' })] : []),
+    ...(process.env.BT_HTTPS ? [ssl({ name: 'tutti-academy' })] : []),
     VitePWA({
       registerType: 'prompt', // never reloads by itself: somebody may be playing
       injectRegister: false,
@@ -69,12 +69,13 @@ export default defineConfig({
       workbox: {
         globPatterns: ['**/*.{js,mjs,css,html,woff2,svg,png,webp,wasm,mp3}'],
         globIgnores: ['content/**'],
+        navigateFallbackDenylist: [/\/old\//], // the first version, which lives beside (tools/publish.py)
         maximumFileSizeToCacheInBytes: 12_000_000,
       },
       manifest: {
-        name: 'BackingTrainer',
-        short_name: 'BackingTrainer',
-        description: 'Practise reading the score with a real band behind you',
+        name: 'Tutti Academy',
+        short_name: 'Tutti',
+        description: 'Choose your teacher, read the score, and the band plays with you',
         lang: 'en',
         display: 'fullscreen',
         display_override: ['fullscreen', 'standalone'],

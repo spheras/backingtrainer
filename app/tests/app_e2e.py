@@ -84,7 +84,7 @@ class App:
                 m.type == "error"
                 and "favicon.ico"
                 not in m.location.get("url", "")  # what a bare picture asks for
-                and "backingtrainer-music" not in m.location.get("url", "")
+                and "tutti-flute" not in m.location.get("url", "")
                 and s.errors.append(m.text[:300])
             ),
         )
@@ -311,6 +311,8 @@ def catalogue(a):
         "Nivel",
     ):
         g.click(f'.chips .chip:has-text("{name}")')
+        # the first rows come at once and the rest right after
+        a.wait(f"document.querySelectorAll('.it').length >= {len(ids)}")
         l = sorted(g.evaluate(shown))
         assert l == ids, (name, len(l), len(ids), set(l) ^ set(ids))
         h = g.evaluate(heads)
@@ -343,29 +345,24 @@ def catalogue(a):
         and num() == len(now())
     )
     a.shot("cat-level")
-    g.click('aside .o:has-text("Oboe")')
-    assert now() == ask(
-        lambda p: p["level"] == 2 and p["range"][0] >= 58 and p["range"][1] <= 86
-    )
-    g.click('aside .o:has-text("Oboe")')
+    g.click('aside .o:has-text("Hasta 2 minutos")')
+    assert now() == ask(lambda p: p["level"] == 2 and p["duration"] < 120)
+    g.click('aside .o:has-text("Hasta 2 minutos")')
     g.set_viewport_size({"width": 390, "height": 844})
     assert not g.locator("aside").is_visible()
     g.click('[aria-label^="Filtros"]')
     g.wait_for_selector("dialog")
-    n = int(g.inner_text('dialog .o:has-text("Trompeta") .num'))
-    panel("Trompeta")
-    assert n == num() and now() == ask(
-        lambda p: p["level"] == 2 and p["range"][0] >= 54 and p["range"][1] <= 80
-    )
+    n = int(g.inner_text('dialog .o:has-text("Con banda") .num'))
+    panel("Con banda")
+    band = lambda p: not p.get("alone") and not p.get("duo")
+    assert n == num() and now() == ask(lambda p: p["level"] == 2 and band(p))
     panel("Intermedio")
     a.shot("cat-filters")
-    assert now() == ask(
-        lambda p: p["level"] in (2, 3) and p["range"][0] >= 54 and p["range"][1] <= 80
-    )
+    assert now() == ask(lambda p: p["level"] in (2, 3) and band(p))
     assert g.inner_text(".foot .main") == f"Ver {num()} piezas"
     g.click(".foot .main")
     assert g.locator(".marks .chip").count() == 3
-    g.click('.marks .chip:has-text("Trompeta")')
+    g.click('.marks .chip:has-text("Con banda")')
     assert now() == ask(lambda p: p["level"] in (2, 3))
     g.click("text=Quitar todos")
     assert now() == ids
@@ -399,9 +396,6 @@ def catalogue(a):
     g.click("text=Quitar todos")
     by("Nivel")
     by("Nivel")
-    g.click('.two button:has-text("Para ti")')
-    g.click('.i:has-text("Oboe")')
-    assert now() == ask(lambda p: p["range"][0] >= 58 and p["range"][1] <= 86)
     g.click('.two button:has-text("Para ti")')
     g.wait_for_selector(".hero")
     g.click("h2.hd button >> nth=0")
@@ -612,9 +606,14 @@ def turn(a):
         a.g.set_viewport_size({"width": w, "height": h})
         time.sleep(1.6)
         s = a.st()
-        r = a.g.evaluate(
-            "(() => { const c = document.querySelector('.fr').getBoundingClientRect(), n = document.querySelector('g.note.on'); const b = n?.querySelector('.notehead').getBoundingClientRect(); return { inside: c.top > 0 && c.bottom < innerHeight && c.left > 0 && c.right < innerWidth, on: !b || (c.left < b.left && c.right > b.right && c.top < b.top && c.bottom > b.bottom), over: document.querySelector('.view').scrollWidth > innerWidth + 1 } })()"
-        )
+        # Just before each note the cursor is already on its way to the next one: looked at then, it is not on any
+        for _ in range(8):
+            r = a.g.evaluate(
+                "(() => { const c = document.querySelector('.fr').getBoundingClientRect(), n = document.querySelector('g.note.on'); const b = n?.querySelector('.notehead').getBoundingClientRect(); return { inside: c.top > 0 && c.bottom < innerHeight && c.left > 0 && c.right < innerWidth, on: !b || (c.left < b.left && c.right > b.right && c.top < b.top && c.bottom > b.bottom), over: document.querySelector('.view').scrollWidth > innerWidth + 1 } })()"
+            )
+            if r["on"]:
+                break
+            time.sleep(0.07)
         assert s["phase"] == "playing" and r["inside"] and r["on"] and not r["over"], (
             w,
             h,
@@ -987,7 +986,9 @@ def follow(a):
     g.click('.solo >> text="Sígueme"')
     a.wait("__stand.ear.on")
     a.shot("follow1")
-    assert g.locator(".ctl button").count() == 2 and g.locator(".solo button").count() == 1
+    assert (
+        g.locator(".ctl button").count() == 2 and g.locator(".solo button").count() == 1
+    )
     g.click(".go")
     g.wait_for_selector('.live >> text="Toca cuando quieras"')
     time.sleep(1.2)
@@ -995,7 +996,11 @@ def follow(a):
     bars = g.evaluate("__stand.parsed().bars.map(b => b.q)")
     assert a.st()["q"] == N[0], "it waits at the first note"
     # Eight bars, a stop of three seconds, two more; from the fifth again, up to the twelfth
-    plan = [[0, bars[8], 1.2, 0], [bars[8], bars[10], 0.9, 3], [bars[4], bars[12], 1, 0.7]]
+    plan = [
+        [0, bars[8], 1.2, 0],
+        [bars[8], bars[10], 0.9, 3],
+        [bars[4], bars[12], 1, 0.7],
+    ]
     g.evaluate(
         """plan => { const e = __app, n = e.ctx.createAnalyser(), b = new Float32Array(2048); e.output.connect(n); window.__loud = 0; window.__seen = []
         window.__watch = setInterval(() => { n.getFloatTimeDomainData(b); for (const x of b) __loud = Math.max(__loud, Math.abs(x)); __seen.push([e.ctx.currentTime, __stand.s.q]) }, 30); __perform(plan) }""",
@@ -1004,7 +1009,9 @@ def follow(a):
     a.wait("__app.ctx.currentTime > __truth[14][0]")
     a.shot("follow2")
     a.wait("__app.ctx.currentTime > __over + .3", 60)
-    truth, seen, loud = g.evaluate("(clearInterval(__watch), [__truth, __seen, __loud])")
+    truth, seen, loud = g.evaluate(
+        "(clearInterval(__watch), [__truth, __seen, __loud])"
+    )
     at = lambda l, t: max((x for x in l if x[0] <= t), default=l[0])[1]
     good = late = 0
     look = [(t, q) for t, q in seen if truth[0][0] < t < truth[-1][0]]
@@ -1015,17 +1022,27 @@ def follow(a):
         good += abs(note - i) <= 1
         late += abs(note - i) > 1 and back < t < back + 4
     stop = next(t for (t, i), (u, j) in zip(truth, truth[1:]) if u - t > 3)
-    held = {max(k for k, x in enumerate(N) if x <= q + 1e-3) for t, q in seen if stop + 1 < t < stop + 3}
-    print(f"   {good} of {len(look)} looks at the note or beside it, {late} of the others after going back; loudest {loud}")
+    held = {
+        max(k for k, x in enumerate(N) if x <= q + 1e-3)
+        for t, q in seen
+        if stop + 1 < t < stop + 3
+    }
+    print(
+        f"   {good} of {len(look)} looks at the note or beside it, {late} of the others after going back; loudest {loud}"
+    )
     assert loud == 0, "it must not sound"
     assert good > 0.9 * len(look) and held == {at(truth, stop)}, (good, len(look), held)
     assert a.st()["phase"] == "playing", "a stop does not end it"
     # A finger on another bar, and it waits there
-    x, y = g.evaluate(
-        "(() => { const r = document.getElementById(__stand.parsed().bars[2].id).querySelector('g.staff>path').getBoundingClientRect(); return [r.left + r.width / 2, Math.max(r.top + 12, 130)] })()"
-    ) if g.evaluate(
-        "document.getElementById(__stand.parsed().bars[2].id).getBoundingClientRect().top > 60"
-    ) else (None, None)
+    x, y = (
+        g.evaluate(
+            "(() => { const r = document.getElementById(__stand.parsed().bars[2].id).querySelector('g.staff>path').getBoundingClientRect(); return [r.left + r.width / 2, Math.max(r.top + 12, 130)] })()"
+        )
+        if g.evaluate(
+            "document.getElementById(__stand.parsed().bars[2].id).getBoundingClientRect().top > 60"
+        )
+        else (None, None)
+    )
     if x:
         g.mouse.click(x, y)
         a.wait(f"__stand.s.q === {next(q for q in N if q >= bars[2])}")
@@ -1841,7 +1858,7 @@ def marks(a):
     time.sleep(0.4)
     assert {m["id"]: m["q"] for m in g.evaluate(MARKS)} == ids
     placed("another day")
-    # somebody else, with an instrument that reads other notes
+    # somebody else writes on a page of their own
     home = lambda: (
         g.goto(URL),
         g.wait_for_selector("nav"),
@@ -1854,7 +1871,6 @@ def marks(a):
     assert copy["version"] == 1 and len(copy["marks"][0]["marks"]) == 7
     g.click("text=Otra persona")
     g.fill("dialog input[type=text]", "Zoe")
-    g.click('dialog >> text="Clarinete"')
     g.click("dialog >> text=Empezar")
     a.alone()
     a.open("Greensleeves")
@@ -2200,14 +2216,14 @@ def second(a):
     "our second library: it comes by itself and its pieces are among ours; it can be turned off, and once removed it is only offered"
     g = a.g
     site = lend(4187)
-    home = "https://spheras.github.io/backingtrainer-music/"
+    home = "https://spheras.github.io/tutti-flute/"
 
     def answer(r):
         f = site.folder / "good" / (r.request.url[len(home) :].split("?")[0])
         body = f.read_bytes() if f.is_file() else b""
         if f.name == "library.json":
             body = body.replace(b"e5xamp7elibr", b"btmusicbooks").replace(
-                b"The example library", b"BackingTrainer Music"
+                b"The example library", b"Tutti Flute"
             )
         r.fulfill(
             status=200 if body else 404,
@@ -2215,7 +2231,7 @@ def second(a):
             headers={"Access-Control-Allow-Origin": "*"},
         )
 
-    row = '.one:has-text("BackingTrainer Music")'
+    row = '.one:has-text("Tutti Flute")'
     has = "[role=switch], " + row + " input"
     a.enter()  # the first time there is no connection to it: nothing is said
     to_settings(g)
@@ -2228,9 +2244,7 @@ def second(a):
     a.shot("second-comes")
     g.click("nav >> text=Biblioteca")
     time.sleep(0.5)
-    assert not g.locator('h2:has-text("BackingTrainer Music")').count(), (
-        "they are among ours"
-    )
+    assert not g.locator('h2:has-text("Tutti Flute")').count(), "they are among ours"
     many = lambda: g.evaluate("document.querySelector('.screen').innerText")  # noqa: E731
     on = many()
     to_settings(g)
@@ -2252,7 +2266,7 @@ def second(a):
     assert r["height"] >= 40 and r["x"] + r["width"] <= g.viewport_size["width"], r
     g.click(row + " >> text=Añadir")
     g.wait_for_selector("dialog >> text=Añadir esta biblioteca")
-    assert "no BackingTrainer" not in g.inner_text("dialog"), "it is ours"
+    assert "no Tutti Academy" not in g.inner_text("dialog"), "it is ours"
     a.shot("second-found")
     g.click("dialog .main")
     g.wait_for_selector(row + " " + has)
@@ -2571,13 +2585,28 @@ def teacher(a):
     fits(a, "hello")
     g.fill("input[type=text]", "Ana")
     g.click("text=Siguiente")
-    g.click(".ch .btn:text('Flauta')")
+    fits(a, "how")
+    g.click(".op.two >> nth=0")
+    g.click("text=20 min")
+    fits(a, "instrument")
+    assert g.locator(".card1").count() == 1 and g.locator(".soon figure").count() == 3
+    g.click(".card1")
+    fits(a, "card")
+    g.click(".prof")
+    assert "Ana" in g.inner_text(".te p")
+    g.click("text=Conocer a Aurelia")
     fits(a, "how-far")
     g.click("text=Piezas enteras")
-    g.click("text=20 min")
     g.click("text=De momento no")
     fits(a, "ready")
-    g.click("text=¡Contratada!")
+    # One can go back to any question, and what was said is kept
+    for _ in range(3):
+        g.click(".hello footer >> text=Volver")
+    assert g.locator("text=Conocer a Aurelia").count()
+    g.click("text=Conocer a Aurelia")
+    g.click("text=Piezas enteras")
+    g.click("text=De momento no")
+    g.click(".btn:has-text('Empezamos')")
     g.wait_for_selector(".day")
     assert "20 min" in g.inner_text(".day .hd")
     steps = lambda: g.locator(".strip b").all_inner_texts()

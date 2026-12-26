@@ -6,7 +6,7 @@ the first search, and still holds. Nothing in them was read note by note: that i
 
 ## The split
 
-The app keeps the **selection**: works that people know or fall in love with, always with an accompaniment. backingtrainer-music keeps the
+The app keeps the **selection**: works that people know or fall in love with, always with an accompaniment. tutti-flute keeps the
 **books**: studies, methods, sets of duets and suites, complete. Loose pieces with a recording take 1 to 3 MB; books with a live voice, 0.2 MB a piece.
 
 ## First wave
@@ -23,7 +23,7 @@ Done on 2026-12-26, with `bt/recital.py`: Gluck, the two Bizets, Köhler op. 30 
 | Braga, Capricho; Valverde, Adagio in F | flute, piano | 4 | Commons (CC BY-SA 4.0); `imslp-in-f-major-valverde-joaqun` |
 | Bach, Siciliano BWV 1031 and Badinerie; Gossec, Gavotte; Fauré, Berceuse | our own reductions where there is none | 3-5 | `search/people.md`, 18 |
 
-### For backingtrainer-music: books that a machine can already read
+### For tutti-flute: books that a machine can already read
 | Book | For | Level | Source |
 |---|---|---|---|
 | Valentine, six sonatas op. 12 | flute and bass | 2-3 | Denemo, Shann, CC BY-SA 4.0 |
@@ -34,7 +34,7 @@ Done on 2026-12-26, with `bt/recital.py`: Gluck, the two Bizets, Köhler op. 30 
 | Anne Danican Philidor, a sonata and nine suites | flute, figured bass | 2-4 | LilyPond, Kuhnen |
 | Carillon book of De Gruijtters, a choice | treble and bass | 1-3 | PDMX |
 
-### For backingtrainer-music: books to copy by hand
+### For tutti-flute: books to copy by hand
 Done on 2026-12-26, in `bt/etudes.py`: Gariboldi's twenty studies op. 131 and thirty easy and progressive ones, and Köhler's op. 33, books I and II.
 In this order (`search/studies.md` has the source of each): Köhler op. 33 III (difficult), Gariboldi's ten flower pieces with piano (2-3), Keller's
 50 progressive duets op. 62 (1-4), Berbiguier's 42 easy duets op. 72 and 59 (2-3), Andersen op. 33 (4), Köhler op. 66 (4-5), Krakamp's 118
