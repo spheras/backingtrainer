@@ -22,10 +22,10 @@ const x = (v: number) => Math.min(100, Math.max(0, ((v - 1) / 5) * 100)) + '%',
 i {
   flex: 1;
   height: 8px;
-  background: color-mix(in srgb, var(--ink) 13%, #0000);
+  background: rgb(var(--ink-rgb) / 13%);
 }
 i.on {
-  background: color-mix(in srgb, var(--ink) 26%, #0000);
+  background: rgb(var(--ink-rgb) / 26%);
 }
 i:first-child {
   border-radius: 4px 0 0 4px;

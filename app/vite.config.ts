@@ -75,7 +75,8 @@ export default defineConfig({
     }),
   ],
   worker: { format: 'es' },
-  build: { target: 'es2022', chunkSizeWarningLimit: 9000 },
+  // Old tablets too: `core/older.ts` brings what is not syntax
+  build: { target: ['chrome95', 'edge95', 'firefox114', 'safari15.4'], chunkSizeWarningLimit: 9000 },
   // The ear listens to whole recordings, and a computer with other things to do takes its time
   test: { include: ['tests/*.test.ts'], testTimeout: 30000 },
 });

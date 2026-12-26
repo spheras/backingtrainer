@@ -101,7 +101,7 @@ strong {
   width: 32px;
   height: 32px;
   border-radius: 50%;
-  background: color-mix(in srgb, var(--ink) 12%, #0000);
+  background: rgb(var(--ink-rgb) / 12%);
 }
 .wk .on {
   background: var(--teal);

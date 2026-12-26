@@ -1,3 +1,4 @@
+import { able } from './core/older'; // the first: the rest already counts on it
 import { createApp } from 'vue';
 import '@fontsource-variable/gabarito';
 import '@fontsource-variable/figtree';
@@ -12,15 +13,19 @@ for (const e of ['contextmenu', 'gesturestart'] as const)
   document.addEventListener(e, (x) => {
     if (!(x.target as HTMLElement).closest?.('input')) x.preventDefault();
   });
-startPwa();
-startNav();
-boot()
-  .then(() => {
-    if (!lasting)
-      toast('This browser does not allow data to be saved: your progress will be forgotten on closing');
-  })
-  .catch((e) => {
-    console.error(e);
-    toast('The browser does not allow data to be saved: your progress will not be remembered');
-  })
-  .finally(() => createApp(App).mount('#app'));
+if (able()) {
+  startPwa();
+  startNav();
+  boot()
+    .then(() => {
+      if (!lasting)
+        toast('This browser does not allow data to be saved: your progress will be forgotten on closing');
+    })
+    .catch((e) => {
+      console.error(e);
+      toast('The browser does not allow data to be saved: your progress will not be remembered');
+    })
+    .finally(() => createApp(App).mount('#app'));
+}
+// What index.html says to browsers that are too old, without waiting
+else document.getElementById('late')!.style.visibility = 'visible';

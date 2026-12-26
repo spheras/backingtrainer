@@ -1,4 +1,5 @@
 import { Glide } from '../core/glide';
+import { channels } from './looks';
 
 export interface Stop {
   q: number;
@@ -198,8 +199,13 @@ export class Frame {
       s.width = w.toFixed(1) + 'px';
       s.height = h.toFixed(1) + 'px';
       s.opacity = now.rest ? '.4' : '1';
-      if (hue) s.setProperty('--tone', hue);
-      else s.removeProperty('--tone');
+      if (hue) {
+        s.setProperty('--tone', hue);
+        s.setProperty('--tone-rgb', channels(hue));
+      } else {
+        s.removeProperty('--tone');
+        s.removeProperty('--tone-rgb');
+      }
     }
   }
 }

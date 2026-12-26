@@ -6,9 +6,12 @@
   --card2: #1f4550;
   --line: #ffffff1c;
   --ink: #f7f0e1;
+  --ink-rgb: 247 240 225; /* the same, for rgb(… / 40%) */
   --dim: #a8bfc2;
   --coral: #ff7a59;
+  --coral-rgb: 255 122 89;
   --amber: #ffb454;
+  --amber-rgb: 255 180 84;
   --teal: #5fd0b8;
   --on: #2a0f07;
   --r: 20px;
@@ -29,8 +32,10 @@
   --card2: #dff3ff;
   --line: #17324d1f;
   --ink: #17324d;
+  --ink-rgb: 23 50 77;
   --dim: #4a6780;
   --amber: #ffb42e;
+  --amber-rgb: 255 180 46;
   --teal: #3cc48f;
   --r: 30px;
   --gap: 20px;
@@ -126,16 +131,12 @@ input[type='range'] {
 input[type='range']::-webkit-slider-runnable-track {
   height: 8px;
   border-radius: 4px;
-  background: linear-gradient(
-    90deg,
-    var(--amber) var(--p, 50%),
-    color-mix(in srgb, var(--ink) 16%, #0000) var(--p, 50%)
-  );
+  background: linear-gradient(90deg, var(--amber) var(--p, 50%), rgb(var(--ink-rgb) / 16%) var(--p, 50%));
 }
 input[type='range']::-moz-range-track {
   height: 8px;
   border-radius: 4px;
-  background: color-mix(in srgb, var(--ink) 16%, #0000);
+  background: rgb(var(--ink-rgb) / 16%);
 }
 input[type='range']::-moz-range-progress {
   height: 8px;
@@ -250,7 +251,7 @@ input[type='range']::-moz-range-thumb {
   gap: 4px;
   padding: 4px;
   border-radius: 25px;
-  background: color-mix(in srgb, var(--ink) 9%, #0000);
+  background: rgb(var(--ink-rgb) / 9%);
 }
 .seg button {
   flex: 1;

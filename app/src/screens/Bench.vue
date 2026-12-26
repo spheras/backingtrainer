@@ -2,6 +2,7 @@
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { t, tone } from '../core/i18n';
 import { pieces, patchState, profile, settings, stateOf, states } from '../core/state';
+import { channels } from '../fx/looks';
 import { back, go } from '../core/nav';
 import { mmss } from '../core/time';
 import {
@@ -97,7 +98,12 @@ onBeforeUnmount(() => {
 <template>
   <div
     class="screen bench"
-    :style="{ '--a': paint(family)[0], '--b': paint(family)[1], '--c': paint(family)[2] }"
+    :style="{
+      '--a': paint(family)[0],
+      '--a-rgb': channels(paint(family)[0]),
+      '--b': paint(family)[1],
+      '--c': paint(family)[2],
+    }"
   >
     <div class="wide">
       <header class="row">
@@ -127,7 +133,7 @@ onBeforeUnmount(() => {
               v-for="f in FAMILIES"
               :key="f"
               :aria-pressed="f === family"
-              :style="{ '--a': paint(f)[1], '--c': paint(f)[2] }"
+              :style="{ '--a': paint(f)[1], '--a-rgb': channels(paint(f)[1]), '--c': paint(f)[2] }"
               @click="f === family || set({ kind: first(f) })"
             >
               {{ t(FAMILY_NAMES[f]) }}
@@ -278,7 +284,7 @@ h3 {
   padding: 0 16px;
   border-radius: 16px;
   font: 700 17px var(--display);
-  background: color-mix(in srgb, var(--a) 55%, var(--bg));
+  background: linear-gradient(rgb(var(--a-rgb) / 55%) 0 0), var(--bg);
   color: var(--ink);
   transition: background-color 0.2s;
 }

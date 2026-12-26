@@ -84,7 +84,7 @@ function key(e: KeyboardEvent) {
   height: 150px;
   touch-action: pan-y;
   cursor: pointer;
-  border-bottom: 1px solid color-mix(in srgb, var(--ink) 25%, #0000);
+  border-bottom: 1px solid rgb(var(--ink-rgb) / 25%);
 }
 .lv {
   position: absolute;

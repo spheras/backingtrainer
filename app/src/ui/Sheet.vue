@@ -53,6 +53,7 @@ dialog {
   margin: 0 auto;
   width: min(640px, 100%);
   max-width: none;
+  max-height: calc(100vh - 24px - var(--st));
   max-height: calc(100dvh - 24px - var(--st));
   padding: 0;
   border: 0;
@@ -83,7 +84,7 @@ h2 {
   width: 44px;
   height: 5px;
   border-radius: 3px;
-  background: color-mix(in srgb, var(--ink) 25%, #0000);
+  background: rgb(var(--ink-rgb) / 25%);
 }
 dialog::backdrop {
   background: #04101599;
