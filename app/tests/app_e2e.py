@@ -70,7 +70,14 @@ class App:
         s.g = s.c.new_page()
         s.errors = []
         s.g.on("pageerror", lambda e: s.errors.append(str(e)[:300]))
-        s.g.on("console", lambda m: m.type == "error" and s.errors.append(m.text[:300]))
+        s.g.on(
+            "console",
+            lambda m: (
+                m.type == "error"
+                and "favicon.ico" not in m.location.get("url", "")  # what a bare picture asks for
+                and s.errors.append(m.text[:300])
+            ),
+        )
 
     def enter(s, name="Ana", kids=False):
         s.g.goto(URL)
@@ -1596,11 +1603,12 @@ def marks(a):
     [(fingers("touchMove", (150 - 5 * k, 300), (240 + 5 * k, 300)), time.sleep(0.03)) for k in range(1, 9)]
     fingers("touchEnd")
     time.sleep(1.2)
+    assert len(g.evaluate(MARKS)) <= 7, "pinching has written something"
     fingers("touchStart", (180, 300))
     time.sleep(0.6)
     fingers("touchEnd")
-    assert a.st()["loop"] is None
-    assert len(g.evaluate(MARKS)) <= 7
+    time.sleep(0.2)
+    assert a.st()["loop"] is None and len(g.evaluate(MARKS)) <= 8, "a slow finger writes one mark, or none"
     placed("after pinching")
     g.go_back()
     g.wait_for_selector(".ctl")
