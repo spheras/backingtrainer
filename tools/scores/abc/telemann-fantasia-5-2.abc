@@ -1,0 +1,15 @@
+X:1
+T:Fantasia No. 5, 2
+M:9/8
+L:1/16
+K:C
+V:1
+"^Allegro"!f!.c6 .A6 .d6 | .B6 .G6 .c6 | .A6 .F6 .G6 | .c4e2 A4a2 d4^f2 | B4g2 G4f2 c4e2 | A4f2 F4e2 G4d2 | c2e2g2 A2a2g2 d2g2^f2 |
+B2^f2g2 G2g2=f2 c2f2e2 | A2e2f2 F2f2e2 G2d2B2 | c2e2g2 e2g2c'2 z6 | d2f2a2 f2a2d'2 z6 | E2^G2B2 G2B2e2 z6 | a4A2 ^f4d2 b4B2 |
+^g4E2 e4c2 a4A2 | f4D2 d4F2 e4E2 | A2c2e2 ^F2^d2e2 B2e2d2 | ^G2B2e2 E2d2B2 A2c2e2 | F2^g2a2 D2g2a2 E2a2g2 | A2c2e2 c2e2a2 z6 |
+G2^c2e2 c2e2a2 z6 | F2A2d2 f2d2f2 a2g2f2 | E2G2^c2 e2c2e2 g2f2e2 | d'4d2 b4g2 e'4e2 | ^c'4A2 a4f2 d'4d2 | _b4G2 g4_B2 a4A2 |
+d2A2c2 B2G2B2 e2G2d2 | ^c2e2c2 A2a2g2 d2f2d2 | _B2d2B2 G2e2d2 A2d2^c2 | D2d2e2 f2e2d2 z6 | c2a2g2 ^f2g2a2 z6 | B2^f2e2 ^d2e2f2 B2b2a2 |
+e2^f2g2 ^c4g2 f2g2a2 | ^d2e2^f2 B4b2 e2g2b2 | c2e2a2 A2a2c'2 B4^d2 | e2E2d2 ^c6 ^f2^F2e2 | ^d6 B2G2B2 e2B2G2 | c2A2c2 A2^F2A2 B2^D2B2 |
+E2e2^f2 g2f2e2 z6 | A2^c2e2 c2e2g2 _b2a2g2 | D2f2e2 f2e2d2 z6 | G2B2d2 B2d2f2 a2g2f2 | c'4e2 a4f2 d'4^f2 | b4G2 g4F2 c'4E2 |
+a4F2 f4A2 g4B2 | c2B2c2 A2c2f2 d2^c2d2 | B2d2g2 G2^F2G2 c2e2g2 | A2G2A2 F2A2d2 G2c2B2 | c2e2g2 e2g2c'2 z6 | ^F2d2a2 ^f2a2c'2 z6 |
+G2B2d2 B2d2f2 a2g2f2 | c2e2g2 A2^f2g2 d2g2f2 | B2d2g2 G2f2d2 c2e2g2 | F2b2c'2 A2b2c'2 G4b2 | c'2g2e2 c6 z6 ||

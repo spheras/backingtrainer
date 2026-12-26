@@ -105,11 +105,9 @@ def one(o):
     sec = duos.Clock(o, [flute, bass], end)
     beat = o["beat"]
     key = o.get("key") or duos.key_of([flute, bass], sh)
-    duos.SCALE.clear()
-    duos.SCALE.update((7 * sh + x) % 12 for x in (0, 2, 4, 5, 7, 9, 11))
     f = d / "score.musicxml"
     copied.musicxml(head, flute, f)
-    solo, sung = duos.performed(flute, sec, beat)
+    solo, sung = duos.performed(flute, sec, beat, sh)
     seen, last, drawn = score.verify(f)
     duos.same(o["id"], seen, solo, sum(len(n.grace) for b in flute for n in b.notes))
     assert abs(last - end) < 1e-3 and len(drawn) == len(flute), (last, end, len(drawn), len(flute))

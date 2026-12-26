@@ -8,7 +8,7 @@ from pathlib import Path
 
 import numpy as np
 
-from . import build, check, continuo, copied, duets, level, render, score, voice
+from . import build, check, continuo, copied, duets, level, render, score, solos, voice
 from .recipe import fingerprint
 
 HERE = Path(__file__).resolve().parent.parent / "scores/abc"
@@ -310,6 +310,35 @@ LIST += [
     )
 ]
 LIST += duets.LIST
+LIST += [
+    dict(
+        TELEMANN,
+        **look,
+        **how,
+        id=f"telemann-fantasia-{n}-{k}",
+        abc=f"telemann-fantasia-{n}-{k}",
+        title=f"Fantasia No. {n} · {k}",
+        subtitle=f"{name} · {move}",
+        key=key,
+        level=lvl,
+        about=about,
+    )
+    for n, name, key, look, moves in solos.FANTASIAS
+    for k, (move, lvl, how, about) in enumerate(moves, 1)
+]
+LIST += [
+    dict(
+        ANDERSEN,
+        **how,
+        id=f"andersen-41-{n}",
+        abc=f"andersen-41-{n:02}",
+        title=f"Study No. {n}",
+        subtitle=f"{key} · {name}",
+        level=lvl,
+        about=about,
+    )
+    for n, key, name, how, lvl, about in solos.STUDIES
+]
 FORCE = {
     "pp": 0.3,
     "p": 0.42,
@@ -356,24 +385,26 @@ class Clock:
         for a, b in held:
             f[(g >= a - 1e-6) & (g < b - 1e-6)] *= 0.5 if b - a < 2 else 0.7
         bpm = np.full(len(g), float(o["bpm"]))
-        for n, x in o.get("tempo", {}).items():
-            new = float(voices[0][n - 1].q)
+        was = 0
+        for n, x in o.get("tempo", {}).items():  # a bar, or (bar, quarters into it)
+            n, into = n if isinstance(n, tuple) else (n, 0)
+            new = float(voices[0][n - 1].q) + into
             bpm[g >= new - 1e-6] = x
-            near = (g >= new - bar) & (g < new - 1e-6)
-            f[near] = 1 - 0.25 * (g[near] - new + bar) / bar
+            wide = min(bar, (new - was) / 2)
+            near = (g >= new - wide) & (g < new - 1e-6)
+            f[near] = 1 - 0.25 * (g[near] - new + wide) / wide
+            was = new
         self.g, self.t = g, LEAD + np.r_[0, np.cumsum(st * 60 / (bpm * f)[:-1])]
 
     def __call__(self, q):
         return float(np.interp(q, self.g, self.t))
 
 
-def performed(bars, sec, beat):
-    """-> the notes of the score [q, d, midi, strength], ties joined, and the same as they are played, with their ornaments, staccatos and breaths"""
+def performed(bars, sec, beat, sh):
+    """-> the notes of the score [q, d, midi, strength], ties joined, and the same as they are played, with their ornaments, staccatos and breaths. `sh`: sharps in the key"""
     N = [n for b in bars for n in b.notes]
+    over = copied.trills(bars, sh)
     start = {id(n): float(b.q) for b in bars for n in b.notes}
-    keys = {
-        id(b.notes[0]): b.key for b in bars if b.key is not None
-    }  # a trill goes to the next note of the key of its bar
     out, sung = [], []
     force, hair, slurs, tied = FORCE["mf"], None, 0, False
     ends = {}
@@ -386,8 +417,6 @@ def performed(bars, sec, beat):
     rnd = np.random.default_rng(5)
     for i, n in enumerate(N):
         q, d = float(n.q), float(n.d)
-        if id(n) in keys:
-            tune(keys[id(n)])
         for w in n.words:
             if w in FORCE:
                 base = force = FORCE[w]
@@ -445,7 +474,7 @@ def performed(bars, sec, beat):
                         sung[-1][1] = max(0.03, a - sung[-1][0])
                     sung.append([a, w, m, g * 0.8])
                 if "trill" in n.marks:  # from the note itself, about twelve a second, resting on the note
-                    up = n.midi + next(u for u in (1, 2) if (n.midi + u) % 12 in SCALE)
+                    up = n.midi + over[id(n)][0]
                     w = d / max(4, round((sec(q + d) - sec(q)) * 11 / 2) * 2)
                     c = round(d / w)
                     for j in range(c - 1):
@@ -475,14 +504,6 @@ def PCS(y):
     return copied.PC[y[0]] + y[1] + 12 * (y[2] + 1)
 
 
-SCALE = set()
-
-
-def tune(sh):
-    SCALE.clear()
-    SCALE.update((7 * sh + x) % 12 for x in (0, 2, 4, 5, 7, 9, 11))
-
-
 def one(o):
     head, voices = copied.read(HERE / f"{o['abc']}.abc")
     bad = copied.faults(voices)
@@ -500,8 +521,7 @@ def one(o):
     for k, bars in enumerate(voices):
         f = d / ("score2.musicxml" if k else "score.musicxml")
         copied.musicxml(head, bars, f, "Flute" + (f" {k + 1}" if len(voices) > 1 else ""))
-        tune(sh)
-        solo, sung = performed(bars, sec, beat)
+        solo, sung = performed(bars, sec, beat, sh)
         seen, last, drawn = score.verify(f)
         same(
             o["id"],
@@ -586,11 +606,8 @@ def key_of(voices, sh):
     low = [n for b in voices[-1] for n in b.notes if n.name][-1]
     major = "Gb Db Ab Eb Bb F C G D A E B F#".split()[sh + 6]
     minor = "eb bb f c g d a e b f# c# g# d#".split()[sh + 6]
-    return (
-        minor[0] + minor[1:].replace("b", "-")
-        if low.midi % 12 == (sh * 7 + 9) % 12
-        else major.replace("b", "-")
-    )
+    k = minor if low.midi % 12 == (sh * 7 + 9) % 12 else major
+    return k[0] + k[1:].replace("b", "-")  # the first b of B minor is its name
 
 
 def recipe(o):

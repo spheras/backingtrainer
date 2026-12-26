@@ -1,5 +1,5 @@
 """Turns simple LilyPond (a voice in a file) into the ABC of scores/abc, so that copied.py can check it, draw it and play it.
-  python -m bt.ly OUT.abc 'title' de|nl VOICE1.ly [VOICE2.ly] [part=N]        part: a new one begins at every \\time
+  python -m bt.ly OUT.abc 'title' de|nl VOICE1.ly [VOICE2.ly] [part=N|part=N-M]        part: a new one begins at every \\time; N-M joins several in one
   A voice may be FILE.ly:name, for a `name = { ... }` with absolute pitches
 It is read as text: nothing in it is run. What it does not know stops it."""
 
@@ -14,11 +14,13 @@ TOK = re.compile(
 )
 STEP = "cdefgab"
 PC = (0, 2, 4, 5, 7, 9, 11)
+NAME = "Ab Eb Bb F C G D A E".split()
 
 
 def body(text, name=""):
     """The inside of \\relative x { ... } and x (or of name = { ... }, and nothing)"""
-    text = re.sub(r"%\{.*?%\}|%[^\n]*|\\set[^\n]*", "", text, flags=re.S)
+    text = re.sub(r"%\{.*?%\}|%[^\n]*|\\set[^\n]*|\\context[^\n]*", "", text, flags=re.S)
+    text = re.sub(r"[-^_]?\s*\\markup\s*\{[^}]*\}", "", text)
     m = re.search(
         rf"^{name}\s*=()\s*\{{" if name else r"\\relative\s+([a-h](?:is|es|s)?[',]*)\s*\{", text, re.M
     )
@@ -40,6 +42,7 @@ def events(path, de=True):
     scale = [F(1)]
     stack = []
     sung = False
+    owed = 0  # slurs that a grace note began: it is drawn with its own
 
     def name(t):
         if de and t[0] == "h":
@@ -100,6 +103,7 @@ def events(path, de=True):
                     last = k
                     few.append((n, a, k // 7))
                 out.append(("grace", few))
+                owed += (b[1] or "").count("(")
             elif c == "clef":
                 i = re.compile(r'\s*("[^"]*"|\w+)').match(s, i).end()
             elif c == "bar":
@@ -147,6 +151,8 @@ def events(path, de=True):
             k += 7 * (m["oct"].count("'") - m["oct"].count(","))
             last = k
             out.append(("note", [n, a, k // 7, d, len(scale) > 1]))
+        elif m["other"] == ")" and owed:
+            owed -= 1
         elif m["other"] in ("~", "(", ")"):
             out.append((m["other"], None))
         elif m["other"] == "{":
@@ -205,8 +211,18 @@ def abc(ev, unit=F(1, 4)):
             ([3, 0, 4, 1, 5, 2, 6] if key > 0 else [6, 2, 5, 1, 4, 0, 3])[: abs(key)], 1 if key > 0 else -1
         )
 
-    base = fresh()
-    beat = full if sig[1] == 8 and sig[0] == 3 else F(3, 2) if sig[1] == 8 else F(2) if sig[1] == 2 else F(1)
+    def pulse():
+        return (
+            full if sig[1] == 8 and sig[0] == 3 else F(3, 2) if sig[1] == 8 else F(2) if sig[1] == 2 else F(1)
+        )
+
+    def sign(n, a, o):
+        """The accidental to write, if the key and the bar do not give it already"""
+        was = seen.get((n, o), base.get(n, 0))
+        seen[(n, o)] = a
+        return "" if was == a else {0: "=", 1: "^", 2: "^^", -1: "_", -2: "__"}[a]
+
+    base, beat = fresh(), pulse()
     trip = F(0)
     bars = 0
     head = (key, sig)
@@ -220,8 +236,7 @@ def abc(ev, unit=F(1, 4)):
             tiny = (
                 "{"
                 + "".join(
-                    {0: "", 1: "^", -1: "_"}[a - base.get(n, 0)]
-                    + (STEP[n].upper() + "," * (4 - o) if o <= 4 else STEP[n] + "'" * (o - 5))
+                    sign(n, a, o) + (STEP[n].upper() + "," * (4 - o) if o <= 4 else STEP[n] + "'" * (o - 5))
                     for n, a, o in v
                 )
                 + "}"
@@ -265,7 +280,7 @@ def abc(ev, unit=F(1, 4)):
                 trip = d * 3
             real = d * F(3, 2) if three else d
             trip -= d if three else 0
-            for x in marks:
+            for x in sorted(marks, key=lambda x: x == ")"):  # the tie goes with its note
                 tail += {"~": "-", ")": ")"}.get(x, "")
             pre = "".join(
                 {"trill": "T", "prall": "T", "fermata": "H", "staccato": ".", "accent": "L", "tenuto": "M"}[x]
@@ -274,12 +289,7 @@ def abc(ev, unit=F(1, 4)):
             )
             pre = words + "(" * marks.count("(") + tiny + pre
             tiny = ""
-            acc = (
-                ""
-                if seen.get((n, o), base.get(n, 0)) == a
-                else {0: "=", 1: "^", 2: "^^", -1: "_", -2: "__"}[a]
-            )
-            seen[(n, o)] = a
+            acc = sign(n, a, o)
             assert at + d <= full, f"bar {bars}: a note over the bar line"
             low = o <= 4
             out.append(
@@ -297,8 +307,20 @@ def abc(ev, unit=F(1, 4)):
                 out[-1] = ""
             out.append({":|:": " :|: ", ":|": " :| ", "||": " || ", "|.": " |] ", "|:": " |: "}[v])
             seen.clear()
-        elif k in ("key", "time"):
-            raise AssertionError(f"{k} changes")
+        elif k == "key":
+            if v != key:
+                key = v
+                base = fresh()
+                out.append(f"[K:{NAME[v + 4]}]")
+                seen.clear()
+        elif k == "time":
+            if at and "|" not in out[-1]:  # a short bar before the change
+                out.append(" | ")
+            at, sig = F(0), v
+            full = F(sig[0] * 4, sig[1])
+            beat = pulse()
+            out.append(f"[M:{sig[0]}/{sig[1]}]")
+            seen.clear()
     text = re.sub(r"\|\s*(:\|:?|\|:|\|\||\|\])", r"\1", "".join(out))
     return re.sub(r":\|:?\s*\|:", ":|:", re.sub(r":\|:\s*$", ":|", text.strip())), head
 
@@ -314,8 +336,12 @@ def line(out, at, full, bars, seen):
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
     dst, title, tongue, *src = sys.argv[1:]
-    k = next((int(x[5:]) for x in src if x.startswith("part=")), 1)
-    V = [parts(events(f, tongue == "de"))[k - 1] for f in src if not f.startswith("part=")]
+    k, _, to = next((x[5:] for x in src if x.startswith("part=")), "1").partition("-")
+    V = [
+        sum(parts(events(f, tongue == "de"))[int(k) - 1 : int(to or k)], [])
+        for f in src
+        if not f.startswith("part=")
+    ]
     for v in V[1:]:
         if not any(k == "time" for k, _ in v):
             v.insert(0, next(x for x in V[0] if x[0] == "time"))
@@ -323,7 +349,7 @@ if __name__ == "__main__":
     key, sig = R[0][1]
     assert all(r[1] == R[0][1] for r in R), [r[1] for r in R]
     Path(dst).write_text(
-        f"X:1\nT:{title}\nM:{sig[0]}/{sig[1]}\nL:1/16\nK:{'Ab Eb Bb F C G D A E'.split()[key + 4]}\n"
+        f"X:1\nT:{title}\nM:{sig[0]}/{sig[1]}\nL:1/16\nK:{NAME[key + 4]}\n"
         + "".join(f"V:{i + 1}\n{r[0].strip()}\n" for i, r in enumerate(R)),
         encoding="utf-8",
         newline="\n",

@@ -33,7 +33,7 @@ def look(id, folder, a=0, b=0, voice=1):
         m.get("number") for m in ET.parse(f).getroot().find("part").findall("measure")
     ]  # the bars asked for are the ones that are read: with an upbeat, the first is 0
     i = ns.index(str(a)) if str(a) in ns else 0
-    j = ns.index(str(b)) if str(b) in ns else len(ns) - 1
+    j = ns.index(str(b)) if b and str(b) in ns else len(ns) - 1
     part = f"-c{a}" if i or j < len(ns) - 1 else ""
     if part:
         v.select({"measureRange": f"{i + 1}-{j + 1}"})

@@ -1,0 +1,17 @@
+X:1
+T:Fantasia No. 12, 1
+M:3/2
+L:1/16
+K:Bb
+V:1
+"^Grave"G8 (e2 d6) (c2 B6) | {A2}G24 | ^F8 (d2 c6) (B2 A6) | D24 || [M:3/4] "^Allegro"g2d2 d2d2 decd | e2c2 c2c2 cdec | d2D2 c2D2 a2BA |
+B2G2 d2G2 g2G2 | b2GA B2A2 G2F2 | =E2g2 z2c2 g2B2 | A2F2 c2F2 f2F2 | a2FG A2G2 F2=E2 | D2f2 z2B2 f2A2 | G2=E2 B2E2 =e2E2 | g2=EF G2F2 E2D2 |
+A2^c=e A2df A2eg | A2fa A2=eg A2df | A2^c=e A4 z4 | agf=e d2F2 G2=E2 | agf=e d2G2 A2F2 | bagf =efga gf_ed | ^cd=ef _ed=c_B AGF=E |
+F2a2 G2d2 A2^c2 | d2A2 D4 z4 || [M:3/2] "^Grave"d8 (b2 a6) (g2 f6) | {=e2}d24 | ^c8 (a2 g6) (f2 =e6) | A24 ||
+[M:3/4] "^Allegro"d'2a2 a2a2 abga | b2g2 g2g2 gabg | a2A2 g2A2 =e'2f=e | f2d2 (a2g2 ^f2)c2 | =BAGA Bcde f4 | e2c2 (g2f2 =e2)B2 |
+AGFG ABcd e4 | d2B2 e2G2 f2D2 | g2E2 f2D2 g2E2 | f2d2 g2E2 a2F2 | b2G2 a2F2 b2G2 | c2ef g2(e2 d2e2) | B2ef g2(e2 d2e2) | A2ef g2(e2 d2e2) |
+F2A2 c2 (=e4f2) | d2f2 b2d2 c2a2 | B2d2 g2B2 A2f2 | G2B2 e2G2 F2d2 | E2G2 c2E2 D2B2 | E2g2 f2B2 F2a2 | G2a2 b2g2 A2c'2 | B2d'c' d'2B2 F2a2 |
+G2ba b4 z4 | E2(c2 =B2c2) g2c2 | D2^FA D2GB D2Ac | D2Bd D2Ac D2GB | D2^FA D4 z4 || [M:4/4] "^Dolce"^FAce Td3c GBdg z2=F2 |
+=EGBd cg2B FAcf z4 | FBdf z4 FAcf =EGcg | Fadb caBg AfBd' Ac'Gb | Fadb caBg Agfc' Gf=eb | FAcf Fdfb FAcf z4 ||
+[M:3/4] "^Allegro"fedc B2D2 E2D2 | fedc B2D2 E2D2 | bagf edef gfed | c=Bcd edc_B AGFE | D2f2 E2B2 F2A2 | G2ga b2F2 E2g2 | D2f2 E2B2 F2a2 |
+b2f2 B4 z4 ||

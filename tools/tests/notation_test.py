@@ -99,6 +99,13 @@ cases = {
         ],
         "tie",
     ),
+    "a slur left open": (
+        [
+            N("G", 18, "quarter", '<dot/><notations><slur type="start" number="1"/></notations>'),
+            N("A", 18, "quarter", "<dot/>"),
+        ],
+        "slur-open",
+    ),
     "a sharp said twice": (
         [N("C", 18, "quarter", "<dot/><accidental>sharp</accidental>", 1)] * 2,
         "said-twice",
