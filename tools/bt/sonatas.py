@@ -107,7 +107,7 @@ def one(o):
     key = o.get("key") or duos.key_of([flute, bass], sh)
     f = d / "score.musicxml"
     copied.musicxml(head, flute, f)
-    solo, sung = duos.performed(flute, sec, beat, sh)
+    solo, sung = duos.performed(flute, sec, beat, sh, o.get("above", False))
     seen, last, drawn = score.verify(f)
     duos.same(o["id"], seen, solo, sum(len(n.grace) for b in flute for n in b.notes))
     assert abs(last - end) < 1e-3 and len(drawn) == len(flute), (last, end, len(drawn), len(flute))

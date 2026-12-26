@@ -1,6 +1,6 @@
 """Scores copied by hand from old editions, in ABC notation (a file each in scores/abc), turned into MusicXML and into notes.
-What is understood, which is what these editions use: X T C Q M L K V lines, notes with ^ = _ and octaves, lengths, rests z and Z, ties -, slurs ( ), triplets (3, grace {..} (crushed before the beat, and with a length, {f2}, leaning on it; at the end of a bar, they finish its last note),
-.staccato, and before a note: L accent, T trill, H fermata, M tenuto, !p! !f! !cresc! !<(! !<)! !>(! !>)!, "^words", bars | || |] |: :| [1 [2, and [K:..] [M:..] [L:..] in between; & where a slur ends and the next begins under the same beam.
+What is understood, which is what these editions use: X T C Q M L K V lines, notes with ^ = _ and octaves, lengths, rests z and Z, ties -, slurs ( ), triplets (3, grace {..} (crushed before the beat, and with a length, {f2}, leaning on it; at the end of a bar, they finish its last note; {>ef} finishes the note before it anywhere, under a slur),
+.staccato, and before a note: L accent, T trill, H fermata, M tenuto, !p! !f! !cresc! !<(! !<)! !>(! !>)! !prall! !mordent!, "^words", bars | || |] |: :| [1 [2, and [K:..] [M:..] [L:..] in between; & where a slur ends and the next begins under the same beam.
   python -m bt.copied FILE [OMR.mxl ...]      checks the bars and, against what a machine read in the same page, the notes"""
 
 import re
@@ -50,6 +50,7 @@ class Note:
     after: list = field(
         default_factory=list
     )  # the small notes that finish a trill, written before the bar line
+    bound: bool = False  # and whether a slur joins them to their note
     apart: bool = True
 
     @property
@@ -151,6 +152,12 @@ def voice(text, meter, unit, key):
                 cur[-1].closes += 1
             else:
                 bars[-1].notes[-1].closes += 1
+        elif v("grace") and v("grace")[1] == ">":
+            last = cur[-1] if cur else bars[-1].notes[-1]
+            last.bound = True
+            last.after = [
+                pitch(a, n, o) for a, n, o in re.findall(r"(\^\^|\^|__|_|=)?([A-Ga-g])([,']*)", v("grace"))
+            ]
         elif v("grace"):
             long = re.search(r"\d", v("grace"))
             lean = length(re.search(r"[\d/]+", v("grace"))[0]) * unit if long else F(0)
@@ -253,7 +260,7 @@ def faults(voices):
                 have != b.size
                 and not (i == 0 and have < b.size)
                 and not (b.end and have < b.size)
-                and not (i and bars[i - 1].end and have < b.size)
+                and not (i and (bars[i - 1].end or b.start) and have < b.size)
             ):
                 out.append(f"voice {v} bar {i}: {have} quarters instead of {b.size}")
     if len({tuple(b.q for b in v) for v in voices}) > 1:
@@ -287,17 +294,17 @@ def unfold(bars):
 
 
 def trills(bars, k):
-    """For each trill, by id of its note: how many semitones above is the other note, and its alteration if the bar has changed it. `k`: sharps in the key"""
+    """For each trill or prall, by id of its note: how many semitones above is the other note (for a mordent, below), and its alteration if the bar has changed it. `k`: sharps in the key"""
     out = {}
     for b in bars:
         k = k if b.key is None else b.key
         base = dict.fromkeys(("FCGDAEB" if k > 0 else "BEADGCF")[: abs(k)], 1 if k > 0 else -1)
         for i, n in enumerate(b.notes):
-            if "trill" in n.marks:
-                name = "DEFGABC"["CDEFGAB".index(n.name)]
+            if low := "mordent" in n.marks or {"trill", "prall"} & set(n.marks):
+                name = ("BCDEFGA" if low is True else "DEFGABC")["CDEFGAB".index(n.name)]
                 own = base.get(name, 0)
                 a = next((x.alter for x in reversed(b.notes[:i]) if x.name == name), own)
-                up = (PC[name] + a - PC[n.name] - n.alter) % 12
+                up = (PC[name] + a - PC[n.name] - n.alter) * (-1 if low is True else 1) % 12
                 out[id(n)] = min(2, max(1, up)), a if a != own and up in (1, 2) else None
     return out
 
@@ -418,8 +425,8 @@ def musicxml(head, bars, path, name="Flute", times=None):
             for w in x.marks:
                 if w == "fermata":
                     y.expressions.append(E.Fermata())
-                elif w == "trill":
-                    z = E.Trill()
+                elif w in ("trill", "prall", "mordent"):
+                    z = {"trill": E.Trill, "prall": E.InvertedMordent, "mordent": E.Mordent}[w]()
                     if over[id(x)][1] is not None:
                         z.accidental = pitch.Accidental(over[id(x)][1])
                     y.expressions.append(z)
@@ -444,6 +451,8 @@ def musicxml(head, bars, path, name="Flute", times=None):
                 for _ in range(x.closes):
                     slur.pop(old - 1 if old else -1)
                     old = max(0, old - 1)
+                if x.bound and not slur:
+                    part.insert(0, spanner.Slur([y, *last]))
                 if tiny and not slur:
                     z = spanner.Slur(tiny + [y])
                     part.insert(0, z)
