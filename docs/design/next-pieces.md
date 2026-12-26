@@ -35,7 +35,8 @@ Done on 2026-12-26, with `bt/recital.py`: Gluck, the two Bizets, Köhler op. 30 
 | Carillon book of De Gruijtters, a choice | treble and bass | 1-3 | PDMX |
 
 ### For backingtrainer-music: books to copy by hand
-In this order (`search/studies.md` has the source of each): Köhler op. 33 I (level 3), Gariboldi's ten flower pieces with piano (2-3), Keller's
+Done on 2026-12-26, in `bt/etudes.py`: Gariboldi's twenty studies op. 131 and thirty easy and progressive ones, and Köhler's op. 33, books I and II.
+In this order (`search/studies.md` has the source of each): Köhler op. 33 III (difficult), Gariboldi's ten flower pieces with piano (2-3), Keller's
 50 progressive duets op. 62 (1-4), Berbiguier's 42 easy duets op. 72 and 59 (2-3), Andersen op. 33 (4), Köhler op. 66 (4-5), Krakamp's 118
 progressive duets (1-4), Terschak's duos op. 131a (2-4), Lindpaintner's 50 studies op. 126, twenty of them with Altès's second flute (3-5), and
 Boehm's 24 studies op. 37 with his own piano (5).
@@ -55,7 +56,7 @@ Boehm's 24 studies op. 37 with his own piano (5).
   (what is in them and which to choose: `search/shann.md`), Tobis Notenarchiv and Couperin's concerts by DCMLab, which the searches had put aside. ND stays out.
 
 ## For a person
-IMSLP lets nobody but people download. In order of worth: Köhler op. 33 II-III, Gariboldi op. 131 and 132, Gaubert's Madrigal,
+IMSLP lets nobody but people download. In order of worth: Köhler op. 33 III, Gariboldi op. 132 (an old print, not the modern typesetting), Gaubert's Madrigal,
 Pattápio Silva op. 2, 4, 5 and 9, Kelly's Serenade op. 7, Harty's In Ireland, the recordings of piano alone for Seitz op. 22, and Kolodin's for
 Schubert D. 889.
 
