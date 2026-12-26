@@ -1,505 +1,2703 @@
 <script lang="ts">
 /** said once, not in every piece */
-let hushed = false
+let hushed = false;
 </script>
 <script setup lang="ts">
-import { plural, t, tone } from '../core/i18n'
-import { computed, nextTick, onBeforeUnmount, onMounted, reactive, ref, shallowRef, watch } from 'vue'
-import type { Bar, PieceCard, PieceInfo, Rating, Session } from '../core/types'
-import { TimeMap, barAt, clamp, countIn } from '../core/time'
-import { download, pieceFiles, pieceInfo } from '../core/content'
-import { moveName } from '../core/works'
-import { kids, offline, patchState, pieces, profile, rate as saveRating, record, saveState, settings, speaker, stateOf, toast, works } from '../core/state'
-import { engine, type PassPlan } from '../audio/engine'
-import { layoutScore, loadScore, type Parsed } from '../score/client'
-import { Director } from '../fx/director'
-import { rgb, type Staff } from '../fx'
-import { DO, colours, pageStyle, paperOf, inkOf, toneOf } from '../fx/looks'
-import { Cursor, Frame } from '../fx/cursor'
-import { voice } from '../audio/voice'
-import { Ear, type Expected, type Heard, type Report } from '../audio/ear'
-import { friend } from '../core/friends'
-import { NOTES } from '../audio/pitch'
-import { LATE, arrow, brackets, circle, ratingFor } from '../core/verdict'
-import { fingers } from '../core/touch'
-import { back, guards, route, swap } from '../core/nav'
-import Icon from '../ui/Icon.vue'
-import Sheet from '../ui/Sheet.vue'
-import Slider from '../ui/Slider.vue'
-import Toggle from '../ui/Toggle.vue'
-import SpeakerSheet from '../ui/SpeakerSheet.vue'
-import Graphics from '../ui/Graphics.vue'
-import Results from './Results.vue'
+import { plural, t, tone } from '../core/i18n';
+import { computed, nextTick, onBeforeUnmount, onMounted, reactive, ref, shallowRef, watch } from 'vue';
+import type { Bar, PieceCard, PieceInfo, Rating, Session } from '../core/types';
+import { TimeMap, barAt, clamp, countIn } from '../core/time';
+import { download, pieceFiles, pieceInfo } from '../core/content';
+import { moveName } from '../core/works';
+import {
+  kids,
+  offline,
+  patchState,
+  pieces,
+  profile,
+  rate as saveRating,
+  record,
+  saveState,
+  settings,
+  speaker,
+  stateOf,
+  toast,
+  works,
+} from '../core/state';
+import { engine, type PassPlan } from '../audio/engine';
+import { layoutScore, loadScore, type Parsed } from '../score/client';
+import { Director } from '../fx/director';
+import { rgb, type Staff } from '../fx';
+import { DO, colours, pageStyle, paperOf, inkOf, toneOf } from '../fx/looks';
+import { Cursor, Frame } from '../fx/cursor';
+import { voice } from '../audio/voice';
+import { Ear, type Expected, type Heard, type Report } from '../audio/ear';
+import { friend } from '../core/friends';
+import { NOTES } from '../audio/pitch';
+import { LATE, arrow, brackets, circle, ratingFor } from '../core/verdict';
+import { fingers } from '../core/touch';
+import { back, guards, route, swap } from '../core/nav';
+import Icon from '../ui/Icon.vue';
+import Sheet from '../ui/Sheet.vue';
+import Slider from '../ui/Slider.vue';
+import Toggle from '../ui/Toggle.vue';
+import SpeakerSheet from '../ui/SpeakerSheet.vue';
+import Graphics from '../ui/Graphics.vue';
+import Results from './Results.vue';
 
-const props = defineProps<{ card: PieceCard }>()
-const e = engine()
-const view = ref<HTMLElement>(), paper = ref<HTMLElement>(), score = ref<HTMLElement>(), glass = ref<HTMLElement>(), line = ref<HTMLElement>(), marks = ref<HTMLElement>()
-const phase = ref<'loading' | 'ready' | 'playing' | 'failed'>('loading'), progress = ref(0), error = ref(''), count = ref(0), counting = ref(false), sheet = ref<'' | 'speed' | 'mix' | 'view' | 'speaker' | 'loop' | 'ear'>('')
-const info = shallowRef<PieceInfo>(), parsed = shallowRef<Parsed>(), done = shallowRef<Session | null>(null)
-const st = stateOf(props.card.id), startRate = clamp(st.rate, 0.4, 1.3)
-const part = ref<1 | 2>(props.card.duo && st.part === 2 ? 2 : 1), rate = ref(startRate), pos = ref(0), loop = ref<[number, number] | null>(null), picking = ref<0 | 1 | 2>(0), ramp = reactive({ on: false, every: 2 }), live = ref(startRate), lap = ref(0)
+const props = defineProps<{ card: PieceCard }>();
+const e = engine();
+const view = ref<HTMLElement>(),
+  paper = ref<HTMLElement>(),
+  score = ref<HTMLElement>(),
+  glass = ref<HTMLElement>(),
+  line = ref<HTMLElement>(),
+  marks = ref<HTMLElement>();
+const phase = ref<'loading' | 'ready' | 'playing' | 'failed'>('loading'),
+  progress = ref(0),
+  error = ref(''),
+  count = ref(0),
+  counting = ref(false),
+  sheet = ref<'' | 'speed' | 'mix' | 'view' | 'speaker' | 'loop' | 'ear'>('');
+const info = shallowRef<PieceInfo>(),
+  parsed = shallowRef<Parsed>(),
+  done = shallowRef<Session | null>(null);
+const st = stateOf(props.card.id),
+  startRate = clamp(st.rate, 0.4, 1.3);
+const part = ref<1 | 2>(props.card.duo && st.part === 2 ? 2 : 1),
+  rate = ref(startRate),
+  pos = ref(0),
+  loop = ref<[number, number] | null>(null),
+  picking = ref<0 | 1 | 2>(0),
+  ramp = reactive({ on: false, every: 2 }),
+  live = ref(startRate),
+  lap = ref(0);
 /** Children read the notes by their colours too */
-const hue = computed(() => (kids.value && settings.hue === 'none' ? 'names' : settings.hue)), rider = ref<HTMLElement>()
-const page = computed(() => paperOf(settings.paper)), night = computed(() => !!page.value.night), cols = computed(() => colours(hue.value, page.value))
-const dress = computed(() => ({ ...pageStyle(page.value), '--tone': toneOf(settings.tone), '--lit': inkOf(settings.tone, page.value), ...Object.fromEntries(cols.value.map((c, i) => ['--c' + i, c])) }))
-const rects = shallowRef<{ x: number; y: number; w: number; h: number; s: number }[]>([]), tags = shallowRef<{ x: number; y: number; t: string }[]>([])
-let map: TimeMap, stage: Director | null = null, cursor: Cursor | null = null, frame: Frame | null = null, alive = true, raf = 0, fullBar = 4, beat = 1
+const hue = computed(() => (kids.value && settings.hue === 'none' ? 'names' : settings.hue)),
+  rider = ref<HTMLElement>();
+const page = computed(() => paperOf(settings.paper)),
+  night = computed(() => !!page.value.night),
+  cols = computed(() => colours(hue.value, page.value));
+const dress = computed(() => ({
+  ...pageStyle(page.value),
+  '--tone': toneOf(settings.tone),
+  '--lit': inkOf(settings.tone, page.value),
+  ...Object.fromEntries(cols.value.map((c, i) => ['--c' + i, c])),
+}));
+const rects = shallowRef<{ x: number; y: number; w: number; h: number; s: number }[]>([]),
+  tags = shallowRef<{ x: number; y: number; t: string }[]>([]);
+let map: TimeMap,
+  stage: Director | null = null,
+  cursor: Cursor | null = null,
+  frame: Frame | null = null,
+  alive = true,
+  raf = 0,
+  fullBar = 4,
+  beat = 1;
 
 /* ── Loading ─────────────────────────────────────────── */
 async function open() {
   try {
-    let i = await pieceInfo(props.card); if (part.value === 2 && i.second) i = { ...i, solo: i.second, second: i.solo, played: i.played?.slice().reverse() }; info.value = i
-    const tr = profile.value?.transpose ?? 0, name = tr ? transposition(tr) : ''
-    const f = await pieceFiles(props.card, p => (progress.value = p * 0.8), part.value); if (!alive) return
-    map = new TimeMap(i.map.q, i.map.t)
-    const [p] = await Promise.all([loadScore({ data: f.score, transpose: name, beat: i.beat }), e.load(f.backing, f.solo, i.duration)]); if (!alive) return
-    if (i.second) { const other = await voice(i.played?.[1] ?? i.second, q => map.sec(q), e.ctx, i.duration); if (!alive) return; await e.join(other, 'backing') }
-    progress.value = 0.95; parsed.value = p; fullBar = (p.meter[0] * 4) / p.meter[1]; beat = i.beat
-    offline.value = new Set([...offline.value, props.card.id])
-    if (route.loop) loop.value = [clamp(route.loop[0], 0, p.bars.length - 1), clamp(route.loop[1], 0, p.bars.length - 1)]
-    pos.value = loop.value ? p.bars[loop.value[0]].q : 0
-    volumes(); await layout(); if (!alive) return
-    phase.value = 'ready'; draw(); if (route.flowing) void play(0); else if (after.value) void download(after.value).catch(() => {})
-    if (!e.canStretch && rate.value !== 1) { rate.value = live.value = 1; toast(t('En esta página no se puede cambiar la velocidad: hace falta una dirección https')) }
-  } catch (x) { if (alive) { phase.value = 'failed'; error.value = navigator.onLine === false ? t('No hay conexión y esta pieza aún no está descargada.') : x instanceof Error ? x.message : String(x) } }
+    let i = await pieceInfo(props.card);
+    if (part.value === 2 && i.second)
+      i = { ...i, solo: i.second, second: i.solo, played: i.played?.slice().reverse() };
+    info.value = i;
+    const tr = profile.value?.transpose ?? 0,
+      name = tr ? transposition(tr) : '';
+    const f = await pieceFiles(props.card, (p) => (progress.value = p * 0.8), part.value);
+    if (!alive) return;
+    map = new TimeMap(i.map.q, i.map.t);
+    const [p] = await Promise.all([
+      loadScore({ data: f.score, transpose: name, beat: i.beat }),
+      e.load(f.backing, f.solo, i.duration),
+    ]);
+    if (!alive) return;
+    if (i.second) {
+      const other = await voice(i.played?.[1] ?? i.second, (q) => map.sec(q), e.ctx, i.duration);
+      if (!alive) return;
+      await e.join(other, 'backing');
+    }
+    progress.value = 0.95;
+    parsed.value = p;
+    fullBar = (p.meter[0] * 4) / p.meter[1];
+    beat = i.beat;
+    offline.value = new Set([...offline.value, props.card.id]);
+    if (route.loop)
+      loop.value = [clamp(route.loop[0], 0, p.bars.length - 1), clamp(route.loop[1], 0, p.bars.length - 1)];
+    pos.value = loop.value ? p.bars[loop.value[0]].q : 0;
+    volumes();
+    await layout();
+    if (!alive) return;
+    phase.value = 'ready';
+    draw();
+    if (route.flowing) void play(0);
+    else if (after.value) void download(after.value).catch(() => {});
+    if (!e.canStretch && rate.value !== 1) {
+      rate.value = live.value = 1;
+      toast(t('En esta página no se puede cambiar la velocidad: hace falta una dirección https'));
+    }
+  } catch (x) {
+    if (alive) {
+      phase.value = 'failed';
+      error.value =
+        navigator.onLine === false
+          ? t('No hay conexión y esta pieza aún no está descargada.')
+          : x instanceof Error
+            ? x.message
+            : String(x);
+    }
+  }
 }
 /** Written pitch for transposing instruments, as an interval Verovio understands */
-function transposition(semis: number) { const N: Record<number, string> = { 2: 'M2', 9: 'M6', '-3': '-m3', 12: 'P8', 7: 'P5', 14: 'M9', 21: 'M13', '-12': '-P8' }; return N[semis] ?? '' }
+function transposition(semis: number) {
+  const N: Record<number, string> = {
+    2: 'M2',
+    9: 'M6',
+    '-3': '-m3',
+    12: 'P8',
+    7: 'P5',
+    14: 'M9',
+    21: 'M13',
+    '-12': '-P8',
+  };
+  return N[semis] ?? '';
+}
 
 /* ── The page: one SVG per line of music, measured once ── */
-interface Point { q: number; end: number; rest: boolean; x: number; s: number; els: SVGElement[]; all: SVGElement[]; box: [number, number, number, number]; y: number; hue: number }
-interface Sys { t: number; b: number; r: number; l: number; y: number[]; th: number }
-let heads: { g: SVGElement; name: number; high: number }[] = [], pts: Point[] = [], sys: Sys[] = [], W = 0, H = 0, lay = 0, ox = 0
+interface Point {
+  q: number;
+  end: number;
+  rest: boolean;
+  x: number;
+  s: number;
+  els: SVGElement[];
+  all: SVGElement[];
+  box: [number, number, number, number];
+  y: number;
+  hue: number;
+  /** of the note, with its sharp or flat */ name: string;
+}
+interface Sys {
+  t: number;
+  b: number;
+  r: number;
+  l: number;
+  y: number[];
+  th: number;
+}
+let heads: { g: SVGElement; name: number; high: number }[] = [],
+  pts: Point[] = [],
+  sys: Sys[] = [],
+  W = 0,
+  H = 0,
+  lay = 0,
+  ox = 0;
 async function layout() {
-  const n = ++lay, w = score.value?.clientWidth; if (!w || !parsed.value) return
-  const small = Math.min(w, view.value!.clientHeight) < 480, zoom = settings.zoom * (small ? 1.05 : w > 1000 ? 1.5 : 1.3) * (kids.value ? 1.15 : 1)
-  const r = await layoutScore({ width: w, zoom }); if (n !== lay || !alive) return
-  paper.value!.style.transform = ''; score.value!.innerHTML = r.systems.map(s => `<div class="sys">${s}</div>`).join('')
-  await nextTick(); measure()
-  if (keep) { const k = rects.value[keep.bar], y = keep.y; keep = null; if (k && phase.value !== 'playing') { anim++; view.value!.scrollTop = paper.value!.offsetTop + k.y + k.h / 2 - y } else manual = 0 }
+  const n = ++lay,
+    w = score.value?.clientWidth;
+  if (!w || !parsed.value) return;
+  const small = Math.min(w, view.value!.clientHeight) < 480,
+    zoom = settings.zoom * (small ? 1.05 : w > 1000 ? 1.5 : 1.3) * (kids.value ? 1.15 : 1);
+  const r = await layoutScore({ width: w, zoom });
+  if (n !== lay || !alive) return;
+  paper.value!.style.transform = '';
+  score.value!.innerHTML = r.systems.map((s) => `<div class="sys">${s}</div>`).join('');
+  await nextTick();
+  measure();
+  if (keep) {
+    const k = rects.value[keep.bar],
+      y = keep.y;
+    keep = null;
+    if (k && phase.value !== 'playing') {
+      anim++;
+      view.value!.scrollTop = paper.value!.offsetTop + k.y + k.h / 2 - y;
+    } else manual = 0;
+  }
 }
 function measure() {
-  const P = paper.value!.getBoundingClientRect(), V = view.value!.getBoundingClientRect(), box = new Map<Element, DOMRect>()
-  const R = (el: Element) => { let r = box.get(el); if (!r) box.set(el, (r = el.getBoundingClientRect())); return r }
-  W = V.width; H = V.height; ox = P.left - V.left
-  const divs = [...score.value!.querySelectorAll<HTMLElement>('.sys')], byId = new Map<string, SVGElement>()
-  sys = divs.map(d => {
-    d.querySelectorAll<SVGElement>('g[id]').forEach(g => byId.set(g.id, g))
-    const l = [...d.querySelectorAll('g.staff>path')].map(R), y = [...new Set(l.map(r => Math.round((r.top + r.height / 2 - P.top) * 4) / 4))].sort((a, b) => a - b).filter((v, i, a) => !i || v - a[i - 1] > 2)
-    const m = d.querySelector<SVGPathElement>('g.staff>path'), th = +(m?.getAttribute('stroke-width') ?? 13) * (m?.getScreenCTM()?.a ?? 0.1)
-    return { t: Math.min(...l.map(r => r.top)) - P.top, b: Math.max(...l.map(r => r.bottom)) - P.top, y: y.slice(0, 5), th, l: Math.min(...l.map(r => r.left)) - P.left, r: Math.max(...l.map(r => r.right)) - P.left }
-  })
-  const where = (g: Element) => divs.indexOf(g.closest('.sys') as HTMLElement)
-  const p = parsed.value!, names: typeof tags.value = [], dashes = new Map<Element, SVGElement[]>()
-  const inBar = (g: Element) => { const m = g.closest('g.measure'); if (!m) return []; let l = dashes.get(m); if (!l) dashes.set(m, (l = [...m.querySelectorAll<SVGElement>('.lineDash,.ledgerLines path')])); return l }
-  pts = []
+  const P = paper.value!.getBoundingClientRect(),
+    V = view.value!.getBoundingClientRect(),
+    box = new Map<Element, DOMRect>();
+  const R = (el: Element) => {
+    let r = box.get(el);
+    if (!r) box.set(el, (r = el.getBoundingClientRect()));
+    return r;
+  };
+  W = V.width;
+  H = V.height;
+  ox = P.left - V.left;
+  const divs = [...score.value!.querySelectorAll<HTMLElement>('.sys')],
+    byId = new Map<string, SVGElement>();
+  sys = divs.map((d) => {
+    d.querySelectorAll<SVGElement>('g[id]').forEach((g) => byId.set(g.id, g));
+    const l = [...d.querySelectorAll('g.staff>path')].map(R),
+      y = [...new Set(l.map((r) => Math.round((r.top + r.height / 2 - P.top) * 4) / 4))]
+        .sort((a, b) => a - b)
+        .filter((v, i, a) => !i || v - a[i - 1] > 2);
+    const m = d.querySelector<SVGPathElement>('g.staff>path'),
+      th = +(m?.getAttribute('stroke-width') ?? 13) * (m?.getScreenCTM()?.a ?? 0.1);
+    return {
+      t: Math.min(...l.map((r) => r.top)) - P.top,
+      b: Math.max(...l.map((r) => r.bottom)) - P.top,
+      y: y.slice(0, 5),
+      th,
+      l: Math.min(...l.map((r) => r.left)) - P.left,
+      r: Math.max(...l.map((r) => r.right)) - P.left,
+    };
+  });
+  const where = (g: Element) => divs.indexOf(g.closest('.sys') as HTMLElement);
+  const p = parsed.value!,
+    names: typeof tags.value = [],
+    dashes = new Map<Element, SVGElement[]>();
+  const inBar = (g: Element) => {
+    const m = g.closest('g.measure');
+    if (!m) return [];
+    let l = dashes.get(m);
+    if (!l) dashes.set(m, (l = [...m.querySelectorAll<SVGElement>('.lineDash,.ledgerLines path')]));
+    return l;
+  };
+  pts = [];
   for (const ev of p.events) {
-    const els = ev.ids.map(i => byId.get(i)).filter(Boolean) as SVGElement[]; if (!els.length) continue
-    const heads = els.map(g => g.querySelector('.notehead') ?? g), r = R(heads[0]), s = where(els[0]), top = Math.min(...heads.map(h => R(h).top)), bot = Math.max(...heads.map(h => R(h).bottom))
+    const els = ev.ids.map((i) => byId.get(i)).filter(Boolean) as SVGElement[];
+    if (!els.length) continue;
+    const heads = els.map((g) => g.querySelector('.notehead') ?? g),
+      r = R(heads[0]),
+      s = where(els[0]),
+      top = Math.min(...heads.map((h) => R(h).top)),
+      bot = Math.max(...heads.map((h) => R(h).bottom));
     // The beam goes with its last note, and the short lines above or below the staff with the note that sits on them
-    const beams = els.map(g => g.closest('g.beam')).filter((b, i) => b && [...b.querySelectorAll('g.note')].pop() === els[i]).flatMap(b => [...b!.children].filter(c => c.localName === 'polygon')) as SVGElement[]
-    const short = ev.rest ? [] : els.flatMap((g, i) => { const h = R(heads[i]), x = h.left + h.width / 2; return inBar(g).filter(d => { const b = R(d); return b.left < x && b.right > x && b.width < h.width * 2.5 }) })
-    pts.push({ q: ev.q, end: ev.end, rest: ev.rest, x: r.left + r.width / 2 - P.left, s, els, all: [...new Set([...els, ...beams, ...short])], box: [r.left - P.left, r.right - P.left, top - P.top, bot - P.top], y: r.top + r.height / 2 - P.top, hue: 0 })
+    const beams = els
+      .map((g) => g.closest('g.beam'))
+      .filter((b, i) => b && [...b.querySelectorAll('g.note')].pop() === els[i])
+      .flatMap((b) => [...b!.children].filter((c) => c.localName === 'polygon')) as SVGElement[];
+    const short = ev.rest
+      ? []
+      : els.flatMap((g, i) => {
+          const h = R(heads[i]),
+            x = h.left + h.width / 2;
+          return inBar(g).filter((d) => {
+            const b = R(d);
+            return b.left < x && b.right > x && b.width < h.width * 2.5;
+          });
+        });
+    pts.push({
+      q: ev.q,
+      end: ev.end,
+      rest: ev.rest,
+      x: r.left + r.width / 2 - P.left,
+      s,
+      els,
+      all: [...new Set([...els, ...beams, ...short])],
+      box: [r.left - P.left, r.right - P.left, top - P.top, bot - P.top],
+      y: r.top + r.height / 2 - P.top,
+      hue: 0,
+      name: ev.rest || !p.names[ev.ids[0]] ? '' : p.names[ev.ids[0]] + (p.signs[ev.ids[0]] ?? ''),
+    });
   }
-  const seen = new Set<string>(), under = sys.map(s => s.b + 12)
-  for (const [, g] of byId) if (g.classList.contains('note')) { const s = where(g); if (s >= 0) under[s] = Math.max(under[s], R(g).bottom - P.top + 7) }
-  for (const ev of p.events) if (!ev.rest) for (const id of ev.ids) { const g = byId.get(id); if (!g || seen.has(id) || !p.names[id]) continue; seen.add(id); const r = R(g.querySelector('.notehead') ?? g); names.push({ x: r.left + r.width / 2 - P.left, y: under[where(g)], t: p.names[id] }) }
-  tags.value = names
-  heads = Object.entries(p.names).flatMap(([id, n]) => { const g = byId.get(id), s = g && sys[where(g)]; if (!s) return []; const r = R(g.querySelector('.notehead') ?? g); return [{ g, name: DO.indexOf(n), high: Math.round((s.b - (r.top + r.height / 2 - P.top)) / ((s.b - s.t) / 8 || 1)) }] }); paint()
-  rects.value = p.bars.map(b => { const g = byId.get(b.id); if (!g) return { x: 0, y: 0, w: 0, h: 0, s: 0 }; const l = [...g.querySelectorAll('g.staff>path')].map(R), s = where(g), x = Math.min(...l.map(r => r.left)) - P.left; return { x, y: sys[s].t, w: Math.max(...l.map(r => r.right)) - P.left - x, h: sys[s].b - sys[s].t, s } })
-  cursor!.layout(pts, sys, p.end, beat); frame!.layout(pts, sys); lastSys = -1; stage?.size(W, H); for (const g of gone) for (const x of pts.find(k => k.q === g.q)?.all ?? []) x.classList.add('ash'); drawn.value++; draw(true)
+  const seen = new Set<string>(),
+    under = sys.map((s) => s.b + 12);
+  for (const [, g] of byId)
+    if (g.classList.contains('note')) {
+      const s = where(g);
+      if (s >= 0) under[s] = Math.max(under[s], R(g).bottom - P.top + 7);
+    }
+  for (const ev of p.events)
+    if (!ev.rest)
+      for (const id of ev.ids) {
+        const g = byId.get(id);
+        if (!g || seen.has(id) || !p.names[id]) continue;
+        seen.add(id);
+        const r = R(g.querySelector('.notehead') ?? g);
+        names.push({
+          x: r.left + r.width / 2 - P.left,
+          y: under[where(g)],
+          t: p.names[id] + (p.signs[id] ?? ''),
+        });
+      }
+  tags.value = names;
+  low = under;
+  heads = Object.entries(p.names).flatMap(([id, n]) => {
+    const g = byId.get(id),
+      s = g && sys[where(g)];
+    if (!s) return [];
+    const r = R(g.querySelector('.notehead') ?? g);
+    return [
+      {
+        g,
+        name: DO.indexOf(n),
+        high: Math.round((s.b - (r.top + r.height / 2 - P.top)) / ((s.b - s.t) / 8 || 1)),
+      },
+    ];
+  });
+  paint();
+  rects.value = p.bars.map((b) => {
+    const g = byId.get(b.id);
+    if (!g) return { x: 0, y: 0, w: 0, h: 0, s: 0 };
+    const l = [...g.querySelectorAll('g.staff>path')].map(R),
+      s = where(g),
+      x = Math.min(...l.map((r) => r.left)) - P.left;
+    return { x, y: sys[s].t, w: Math.max(...l.map((r) => r.right)) - P.left - x, h: sys[s].b - sys[s].t, s };
+  });
+  cursor!.layout(pts, sys, p.end, beat);
+  frame!.layout(pts, sys);
+  lastSys = -1;
+  stage?.size(W, H);
+  for (const g of gone) for (const x of pts.find((k) => k.q === g.q)?.all ?? []) x.classList.add('ash');
+  drawn.value++;
+  draw(true);
 }
 /** Gives every note its colour, by its name or by how high it is in this piece */
 function paint() {
-  const l = heads.map(h => h.high), lo = Math.min(...l), up = Math.max(1, Math.max(...l) - lo), of = new Map<Element, number>()
-  for (const h of heads) { const c = hue.value === 'height' ? Math.round(((h.high - lo) / up) * 6) : h.name; of.set(h.g, c); for (let i = 0; i < 7; i++) h.g.classList.toggle('c' + i, i === c) }
-  for (const p of pts) p.hue = of.get(p.els[0]) ?? -1
+  const l = heads.map((h) => h.high),
+    lo = Math.min(...l),
+    up = Math.max(1, Math.max(...l) - lo),
+    of = new Map<Element, number>();
+  for (const h of heads) {
+    const c = hue.value === 'height' ? Math.round(((h.high - lo) / up) * 6) : h.name;
+    of.set(h.g, c);
+    for (let i = 0; i < 7; i++) h.g.classList.toggle('c' + i, i === c);
+  }
+  for (const p of pts) p.hue = of.get(p.els[0]) ?? -1;
 }
-let rt = 0
-const relayout = () => { clearTimeout(rt); rt = window.setTimeout(() => { if (phase.value !== 'loading') void layout() }, 140) }
-const ro = new ResizeObserver(relayout)
-watch(() => settings.zoom, relayout)
-watch(() => phase.value === 'ready' && e.canStretch && (sheet.value === 'speed' || rate.value !== 1), y => { if (y) void e.prepare().catch(() => {}) })     // before it is needed, but only if it is going to be
+let rt = 0;
+const relayout = () => {
+  clearTimeout(rt);
+  rt = window.setTimeout(() => {
+    if (phase.value !== 'loading') void layout();
+  }, 140);
+};
+const ro = new ResizeObserver(relayout);
+// The names need room between the lines, and then everything is somewhere else
+watch(() => [settings.zoom, settings.names, settings.nameNow], relayout);
+watch(
+  () => phase.value === 'ready' && e.canStretch && (sheet.value === 'speed' || rate.value !== 1),
+  (y) => {
+    if (y) void e.prepare().catch(() => {});
+  },
+); // before it is needed, but only if it is going to be
 
 /* ── Fingers ─────────────────────────────────────────── */
-let keep: { bar: number; y: number } | null = null, zoom0 = 1, held = -1
-const size = ref(0), small = (z: number) => Math.round(clamp(z, 0.7, 1.7) * 20) / 20
+let keep: { bar: number; y: number } | null = null,
+  zoom0 = 1,
+  held = -1;
+const size = ref(0),
+  small = (z: number) => Math.round(clamp(z, 0.7, 1.7) * 20) / 20;
 /** The bar under a point of the screen, or the nearest one in that line */
 function barUnder(cx: number, cy: number): number {
-  const P = paper.value!.getBoundingClientRect(), x = cx - P.left, y = cy - P.top; if (!sys.length) return -1
-  let s = 0; sys.forEach((k, i) => { if (Math.abs(y - (k.t + k.b) / 2) < Math.abs(y - (sys[s].t + sys[s].b) / 2)) s = i })
-  let b = -1, d = Infinity; rects.value.forEach((r, i) => { if (!r.w || r.s !== s) return; const k = Math.max(0, r.x - x, x - r.x - r.w); if (k < d - 1e-6) { d = k; b = i } }); return b
+  const P = paper.value!.getBoundingClientRect(),
+    x = cx - P.left,
+    y = cy - P.top;
+  if (!sys.length) return -1;
+  let s = 0;
+  sys.forEach((k, i) => {
+    if (Math.abs(y - (k.t + k.b) / 2) < Math.abs(y - (sys[s].t + sys[s].b) / 2)) s = i;
+  });
+  let b = -1,
+    d = Infinity;
+  rects.value.forEach((r, i) => {
+    if (!r.w || r.s !== s) return;
+    const k = Math.max(0, r.x - x, x - r.x - r.w);
+    if (k < d - 1e-6) {
+      d = k;
+      b = i;
+    }
+  });
+  return b;
 }
 const touch = {
-  pinch(x: number, y: number) { const V = view.value!.getBoundingClientRect(), P = paper.value!.getBoundingClientRect(); zoom0 = settings.zoom; size.value = zoom0; keep = { bar: barUnder(x, y), y: y - V.top }; manual = performance.now() + 4000; anim++; paper.value!.style.transformOrigin = `${x - P.left}px ${y - P.top}px` },
-  spread(k: number) { if (!size.value) return; const z = clamp(zoom0 * k, 0.7, 1.7); size.value = z; paper.value!.style.transform = `scale(${(z / zoom0).toFixed(3)})` },
-  release() { const z = small(size.value || zoom0); size.value = 0; manual = performance.now() + 1500; if (z === settings.zoom) { keep = null; paper.value!.style.transform = '' } else settings.zoom = z },
-  hold(x: number, y: number) { if (phase.value !== 'ready' || kids.value || done.value) return false; const b = barUnder(x, y); if (b < 0) return false; held = b; picking.value = 0; loop.value = [b, b]; return true },
-  drag(x: number, y: number) { const b = barUnder(x, y); if (b < 0 || held < 0) return; const v = view.value!, V = v.getBoundingClientRect(); if (y > V.bottom - 70) v.scrollTop += 8; else if (y < V.top + 70) v.scrollTop -= 8; if (loop.value![0] !== Math.min(held, b) || loop.value![1] !== Math.max(held, b)) loop.value = [Math.min(held, b), Math.max(held, b)] },
-  drop() { if (held < 0) return; held = -1; manual = performance.now() + 1500; setLoop(loop.value); learnt() },
-}
-const coarse = matchMedia('(pointer:coarse)').matches, learnt = () => { settings.shown = true }
+  pinch(x: number, y: number) {
+    const V = view.value!.getBoundingClientRect(),
+      P = paper.value!.getBoundingClientRect();
+    zoom0 = settings.zoom;
+    size.value = zoom0;
+    keep = { bar: barUnder(x, y), y: y - V.top };
+    manual = performance.now() + 4000;
+    anim++;
+    paper.value!.style.transformOrigin = `${x - P.left}px ${y - P.top}px`;
+  },
+  spread(k: number) {
+    if (!size.value) return;
+    const z = clamp(zoom0 * k, 0.7, 1.7);
+    size.value = z;
+    paper.value!.style.transform = `scale(${(z / zoom0).toFixed(3)})`;
+  },
+  release() {
+    const z = small(size.value || zoom0);
+    size.value = 0;
+    manual = performance.now() + 1500;
+    if (z === settings.zoom) {
+      keep = null;
+      paper.value!.style.transform = '';
+    } else settings.zoom = z;
+  },
+  hold(x: number, y: number) {
+    if (phase.value !== 'ready' || kids.value || done.value) return false;
+    const b = barUnder(x, y);
+    if (b < 0) return false;
+    held = b;
+    picking.value = 0;
+    loop.value = [b, b];
+    return true;
+  },
+  drag(x: number, y: number) {
+    const b = barUnder(x, y);
+    if (b < 0 || held < 0) return;
+    const v = view.value!,
+      V = v.getBoundingClientRect();
+    if (y > V.bottom - 70) v.scrollTop += 8;
+    else if (y < V.top + 70) v.scrollTop -= 8;
+    if (loop.value![0] !== Math.min(held, b) || loop.value![1] !== Math.max(held, b))
+      loop.value = [Math.min(held, b), Math.max(held, b)];
+  },
+  drop() {
+    if (held < 0) return;
+    held = -1;
+    manual = performance.now() + 1500;
+    setLoop(loop.value);
+    learnt();
+  },
+};
+const coarse = matchMedia('(pointer:coarse)').matches,
+  learnt = () => {
+    settings.shown = true;
+  };
 
 /* ── Drawing ─────────────────────────────────────────── */
-let lit: Point | null = null, lastSys = -1, manual = 0, anim = 0, idx = 0
-function draw(jump = false, dt = 0) {
-  if (!pts.length || !map) return
-  const w = phase.value === 'playing' ? e.where() : null, q = w ? map.pos(w.media) : pos.value
-  if (idx >= pts.length || pts[idx].q > q) idx = 0
-  while (idx + 1 < pts.length && pts[idx + 1].q <= q + 1e-6) idx++
-  const a = pts[idx], moving = w?.state === 'play', speed = moving ? (map.pos(w!.media + 0.1) - q) * 10 * w!.rate : 0, b = pts[idx + 1]
-  if (settings.cursor === 'frame') frame!.draw(a, b && !(loop.value && b.q >= parsed.value!.bars[loop.value[1]].end - 1e-6) ? b : null, sys, q, speed, hue.value !== 'none' && a.hue >= 0 ? cols.value[a.hue] : '')
-  else cursor!.draw(q, speed, dt)
-  const on = moving && !a.rest ? a : null
-  if (on !== lit) { lit?.els.forEach(g => g.classList.remove('on')); on?.els.forEach(g => g.classList.add('on')); lit = on }
-  const frac = clamp(q / parsed.value!.end, 0, 1); if (line.value) line.value.style.transform = `scaleX(${frac})`; if (rider.value) rider.value.style.transform = `translateX(${(frac * (W - 64)).toFixed(1)}px)`
-  const c = pts[Math.min(idx + 2, pts.length - 1)]
-  const next = loop.value && w && c.q >= parsed.value!.bars[loop.value[1]].end ? a : c
-  if ((jump || next.s !== lastSys) && performance.now() > manual) { lastSys = next.s; glide(paper.value!.offsetTop + sys[next.s].t - H * (H < 420 ? 0.26 : 0.3), jump && !w) }
+/** Below its line, always at the same height, so that the eye knows where to look. By hand: Vue would go over the whole stand at every note */
+const said = ref<HTMLElement>(),
+  saying = computed(() => settings.nameNow && !settings.names && !kids.value);
+let low: number[] = [];
+function say(p: Point | null) {
+  const l = said.value;
+  if (!l) return;
+  l.classList.toggle('off', !p?.name);
+  if (!p?.name) return;
+  l.firstElementChild!.textContent = tone(p.name);
+  l.style.transform = `translate(${p.x}px,${low[p.s]}px)`;
 }
-const hands = () => { manual = performance.now() + 4000; anim++ }
+let lit: Point | null = null,
+  lastSys = -1,
+  manual = 0,
+  anim = 0,
+  idx = 0;
+function draw(jump = false, dt = 0) {
+  if (!pts.length || !map) return;
+  const w = phase.value === 'playing' ? e.where() : null,
+    q = w ? map.pos(w.media) : pos.value;
+  if (idx >= pts.length || pts[idx].q > q) idx = 0;
+  while (idx + 1 < pts.length && pts[idx + 1].q <= q + 1e-6) idx++;
+  const a = pts[idx],
+    moving = w?.state === 'play',
+    speed = moving ? (map.pos(w!.media + 0.1) - q) * 10 * w!.rate : 0,
+    b = pts[idx + 1];
+  if (settings.cursor === 'frame')
+    frame!.draw(
+      a,
+      b && !(loop.value && b.q >= parsed.value!.bars[loop.value[1]].end - 1e-6) ? b : null,
+      sys,
+      q,
+      speed,
+      hue.value !== 'none' && a.hue >= 0 ? cols.value[a.hue] : '',
+    );
+  else cursor!.draw(q, speed, dt);
+  const on = moving && !a.rest ? a : null;
+  if (on !== lit) {
+    lit?.els.forEach((g) => g.classList.remove('on'));
+    on?.els.forEach((g) => g.classList.add('on'));
+    lit = on;
+    if (saying.value) say(on);
+  }
+  const frac = clamp(q / parsed.value!.end, 0, 1);
+  if (line.value) line.value.style.transform = `scaleX(${frac})`;
+  if (rider.value) rider.value.style.transform = `translateX(${(frac * (W - 64)).toFixed(1)}px)`;
+  const c = pts[Math.min(idx + 2, pts.length - 1)];
+  const next = loop.value && w && c.q >= parsed.value!.bars[loop.value[1]].end ? a : c;
+  if ((jump || next.s !== lastSys) && performance.now() > manual) {
+    lastSys = next.s;
+    glide(paper.value!.offsetTop + sys[next.s].t - H * (H < 420 ? 0.26 : 0.3), jump && !w);
+  }
+}
+const hands = () => {
+  manual = performance.now() + 4000;
+  anim++;
+};
 function glide(to: number, now = false) {
-  const v = view.value!, from = v.scrollTop, t = performance.now(), id = ++anim; to = clamp(to, 0, v.scrollHeight - v.clientHeight)
-  if (now || Math.abs(to - from) < 2 || matchMedia('(prefers-reduced-motion:reduce)').matches) { v.scrollTop = to; return }
-  const f = () => { if (id !== anim) return; const k = Math.min(1, (performance.now() - t) / 700), x = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; v.scrollTop = from + (to - from) * x; if (k < 1) requestAnimationFrame(f) }
-  requestAnimationFrame(f)
+  const v = view.value!,
+    from = v.scrollTop,
+    t = performance.now(),
+    id = ++anim;
+  to = clamp(to, 0, v.scrollHeight - v.clientHeight);
+  if (now || Math.abs(to - from) < 2 || matchMedia('(prefers-reduced-motion:reduce)').matches) {
+    v.scrollTop = to;
+    return;
+  }
+  const f = () => {
+    if (id !== anim) return;
+    const k = Math.min(1, (performance.now() - t) / 700),
+      x = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+    v.scrollTop = from + (to - from) * x;
+    if (k < 1) requestAnimationFrame(f);
+  };
+  requestAnimationFrame(f);
 }
 
 /* ── Effects: they are told what sounds; what they do with it is their business ── */
-let bi = 0, si = 0, top = 0, gone: { q: number; els: SVGElement[]; back: number }[] = [], strung = false, out = 0
-const ungone = () => { gone = []; score.value?.querySelectorAll('.ash').forEach(g => g.classList.remove('ash')) }
+let bi = 0,
+  si = 0,
+  top = 0,
+  gone: { q: number; els: SVGElement[]; back: number }[] = [],
+  strung = false,
+  out = 0;
+const ungone = () => {
+  gone = [];
+  score.value?.querySelectorAll('.ash').forEach((g) => g.classList.remove('ash'));
+};
 function sound(w: ReturnType<typeof e.where>) {
-  if (!stage?.on || w.state !== 'play') return
-  const V = view.value!.getBoundingClientRect(), up = paper.value!.offsetTop - top, L = loop.value, hued = hue.value !== 'none', sec = (q: number) => (w.media - map.sec(q)) / w.rate
+  if (!stage?.on || w.state !== 'play') return;
+  const V = view.value!.getBoundingClientRect(),
+    up = paper.value!.offsetTop - top,
+    L = loop.value,
+    hued = hue.value !== 'none',
+    sec = (q: number) => (w.media - map.sec(q)) / w.rate;
   // An effect that takes the notes away may wait some bars, so that they can still be read; never so many that a short passage ends first
-  const late = stage.info?.eats ? fullBar * (L ? Math.min(settings.late, (L[1] - L[0] + 1) / 2) : settings.late) : 0
+  const late = stage.info?.eats
+    ? fullBar * (L ? Math.min(settings.late, (L[1] - L[0] + 1) / 2) : settings.late)
+    : 0;
   for (; si < pts.length && sec(pts[si].q + late) >= 0; si++) {
-    const p = pts[si], age = sec(p.q + late), life = (map.sec(p.end) - map.sec(p.q)) / w.rate, y = up + p.y; if (p.rest) continue
-    if (age < 0.3 && y > -90 && y < H + 90) stage.note({ els: p.all, hue: hued && p.hue >= 0 ? rgb(cols.value[p.hue]) : undefined, left: V.left, top: V.top, x: ox + p.x, y, life, age })
-    if (stage.info?.eats) { for (const g of p.all) { g.classList.remove('back'); g.classList.add('ash') } gone.push({ q: p.q, els: p.all, back: L || kids.value ? w.media + (Math.max(0.5, life * 1.08) + 0.3) * w.rate : Infinity }) }
+    const p = pts[si],
+      age = sec(p.q + late),
+      life = (map.sec(p.end) - map.sec(p.q)) / w.rate,
+      y = up + p.y;
+    if (p.rest) continue;
+    if (age < 0.3 && y > -90 && y < H + 90)
+      stage.note({
+        els: p.all,
+        hue: hued && p.hue >= 0 ? rgb(cols.value[p.hue]) : undefined,
+        left: V.left,
+        top: V.top,
+        x: ox + p.x,
+        y,
+        life,
+        age,
+      });
+    if (stage.info?.eats) {
+      for (const g of p.all) {
+        g.classList.remove('back');
+        g.classList.add('ash');
+      }
+      gone.push({
+        q: p.q,
+        els: p.all,
+        back: L || kids.value ? w.media + (Math.max(0.5, life * 1.08) + 0.3) * w.rate : Infinity,
+      });
+    }
   }
   // In a passage that repeats, the notes are needed again: they come back as soon as their smoke has gone
-  while (gone.length && gone[0].back <= w.media) for (const g of gone.shift()!.els) { g.classList.remove('ash'); g.classList.add('back') }
-  const B = info.value!.band; while (bi < B.length && sec(B[bi][1]) > 0.3) bi++
-  for (; bi < B.length && sec(B[bi][1]) >= 0; bi++) stage.band(0.1)
+  while (gone.length && gone[0].back <= w.media)
+    for (const g of gone.shift()!.els) {
+      g.classList.remove('ash');
+      g.classList.add('back');
+    }
+  const B = info.value!.band;
+  while (bi < B.length && sec(B[bi][1]) > 0.3) bi++;
+  for (; bi < B.length && sec(B[bi][1]) >= 0; bi++) stage.band(0.1);
 }
 /** The lines of the staffs on screen, for the effects that move them */
 function lines() {
-  const on = !!stage?.info?.staffs && phase.value === 'playing' && performance.now() > manual; if (on !== strung) { strung = on; score.value?.classList.toggle('strung', on); if (!on) stage?.staffs([]) }
-  if (!on) return
-  const up = paper.value!.offsetTop - top, l: Staff[] = []; for (const s of sys) if (s.b + up > -60 && s.t + up < H + 60) l.push({ x0: ox + s.l, x1: ox + s.r, th: s.th, y: s.y.map(y => y + up) }); stage!.staffs(l)
+  const on = !!stage?.info?.staffs && phase.value === 'playing' && performance.now() > manual;
+  if (on !== strung) {
+    strung = on;
+    score.value?.classList.toggle('strung', on);
+    if (!on) stage?.staffs([]);
+  }
+  if (!on) return;
+  const up = paper.value!.offsetTop - top,
+    l: Staff[] = [];
+  for (const s of sys)
+    if (s.b + up > -60 && s.t + up < H + 60)
+      l.push({ x0: ox + s.l, x1: ox + s.r, th: s.th, y: s.y.map((y) => y + up) });
+  stage!.staffs(l);
 }
 function animate(w: ReturnType<typeof e.where>, dt: number, ms: number) {
-  if (!stage) return
-  const t = view.value!.scrollTop; if (t !== top) { stage.shift(t - top); top = t }
-  sound(w); lines(); stage.frame(dt); if (ms) stage.watch(ms); if (settings.fps && fps.value !== stage.fps) fps.value = stage.fps
+  if (!stage) return;
+  const t = view.value!.scrollTop;
+  if (t !== top) {
+    stage.shift(t - top);
+    top = t;
+  }
+  sound(w);
+  lines();
+  stage.frame(dt);
+  if (ms) stage.watch(ms);
+  if (settings.fps && fps.value !== stage.fps) fps.value = stage.fps;
 }
 /** The smoke goes with the music, not at once */
-function still() { if (!stage) return; lines(); if (!stage.on) return; const id = ++out; glass.value?.classList.add('off'); setTimeout(() => { if (id === out) { stage?.clear(); glass.value?.classList.remove('off') } }, 320) }
-const fps = ref(0), look = () => { const p = props.card.palette; stage?.look({ night: night.value, hued: hue.value !== 'none', ink: rgb(page.value.ink), palette: [rgb(p[0]), rgb(p[1]), rgb(p[2])] }) }
+function still() {
+  if (!stage) return;
+  lines();
+  if (!stage.on) return;
+  const id = ++out;
+  glass.value?.classList.add('off');
+  setTimeout(() => {
+    if (id === out) {
+      stage?.clear();
+      glass.value?.classList.remove('off');
+    }
+  }, 320);
+}
+const fps = ref(0),
+  look = () => {
+    const p = props.card.palette;
+    stage?.look({
+      night: night.value,
+      hued: hue.value !== 'none',
+      ink: rgb(page.value.ink),
+      palette: [rgb(p[0]), rgb(p[1]), rgb(p[2])],
+    });
+  };
 async function effects() {
-  if (!stage) return; ungone(); const id = settings.fx, ok = await stage.use(id); look(); lines()
-  if (!ok && alive && settings.fx === id) { settings.fx = 'none'; toast(t('Este dispositivo no puede mostrar ese efecto')) }
+  if (!stage) return;
+  ungone();
+  const id = settings.fx,
+    ok = await stage.use(id);
+  look();
+  lines();
+  if (!ok && alive && settings.fx === id) {
+    settings.fx = 'none';
+    toast(t('Este dispositivo no puede mostrar ese efecto'));
+  }
 }
 function theatre() {
-  stage = new Director(glass.value!); stage.grade(settings.quality, settings.detail); stage.onLevel = d => { settings.detail = d }
-  stage.onGiveUp = () => { ungone(); settings.fx = 'none'; toast(t('He quitado los efectos para que la música vaya fina')) }; void effects()
+  stage = new Director(glass.value!);
+  stage.grade(settings.quality, settings.detail);
+  stage.onLevel = (d) => {
+    settings.detail = d;
+  };
+  stage.onGiveUp = () => {
+    ungone();
+    settings.fx = 'none';
+    toast(t('He quitado los efectos para que la música vaya fina'));
+  };
+  void effects();
 }
-watch(() => settings.fx, effects); watch(() => [settings.paper, hue.value], () => { look(); paint(); draw() }); watch(() => settings.cursor, () => draw()); watch(() => settings.quality, q => stage?.grade(q, settings.detail))
+watch(() => settings.fx, effects);
+watch(
+  () => [settings.paper, hue.value],
+  () => {
+    look();
+    paint();
+    draw();
+  },
+);
+watch(
+  () => settings.cursor,
+  () => draw(),
+);
+watch(
+  () => settings.quality,
+  (q) => stage?.grade(q, settings.detail),
+);
 
 /* ── The ear: it listens while playing and speaks when it is over ── */
-const ear = new Ear(), hears = computed(() => settings.ear), hush = computed(() => hears.value && !guide.value), micError = ref(''), report = shallowRef<Report | null>(null), thinking = ref(false), told = shallowRef<{ q: number; h: Heard }[]>([])
+const ear = new Ear(),
+  hears = computed(() => settings.ear),
+  hush = computed(() => hears.value && !guide.value),
+  micError = ref(''),
+  report = shallowRef<Report | null>(null),
+  thinking = ref(false),
+  told = shallowRef<{ q: number; h: Heard }[]>([]);
 /** The solo is for the player: the guide is silent, and not even made, until it is asked for. With the microphone on it has to be asked for again. */
 /** In a duet, which voice is the player's */
-function swapVoice() { if (phase.value === 'playing') pause(); if (phase.value !== 'ready') return; const at = pos.value; part.value = part.value === 1 ? 2 : 1; wanted.value = guide.value = false; forget(); done.value = null; void patchState(props.card.id, { part: part.value }); phase.value = 'loading'; void open().then(() => { if (alive && phase.value === 'ready' && !loop.value) { pos.value = at; draw() } }) }
-const wanted = ref(false), guide = ref(false), making = ref(false), made = ref(0), sings = computed(() => !!info.value?.solo.length), solo = computed(() => (hears.value ? guide.value : wanted.value) && settings.volSolo > 0.02)
-let unwanted = false, resume = false
+function swapVoice() {
+  if (phase.value === 'playing') pause();
+  if (phase.value !== 'ready') return;
+  const at = pos.value;
+  part.value = part.value === 1 ? 2 : 1;
+  wanted.value = guide.value = false;
+  forget();
+  done.value = null;
+  void patchState(props.card.id, { part: part.value });
+  phase.value = 'loading';
+  void open().then(() => {
+    if (alive && phase.value === 'ready' && !loop.value) {
+      pos.value = at;
+      draw();
+    }
+  });
+}
+const wanted = ref(false),
+  guide = ref(false),
+  making = ref(false),
+  made = ref(0),
+  sings = computed(() => !!info.value?.solo.length),
+  solo = computed(() => (hears.value ? guide.value : wanted.value) && settings.volSolo > 0.02);
+let unwanted = false,
+  resume = false;
 /** Not that long: the player goes on without it */
-function without() { unwanted = true; making.value = false; wanted.value = guide.value = false; if (resume) void play() }
-function setSolo(on = !solo.value) { if (hears.value) guide.value = on; else wanted.value = on; if (on && settings.volSolo <= 0.02) settings.volSolo = 0.7; if (on) void conjure() }
+function without() {
+  unwanted = true;
+  making.value = false;
+  wanted.value = guide.value = false;
+  if (resume) void play();
+}
+function setSolo(on = !solo.value) {
+  if (hears.value) guide.value = on;
+  else wanted.value = on;
+  if (on && settings.volSolo <= 0.02) settings.volSolo = 0.7;
+  if (on) void conjure();
+}
 async function conjure() {
-  if (e.hasSolo || making.value) return
+  if (e.hasSolo || making.value) return;
   // The music waits for it, and goes on from the same bar
-  resume = phase.value === 'playing'; if (resume) halt(); making.value = true; made.value = 0; unwanted = false
-  try { const i = info.value!, x = await voice(i.played?.[0] ?? i.solo, q => map.sec(q), e.ctx, i.duration, f => (made.value = f)); if (alive) { made.value = 1; await e.join(x); if (rate.value !== 1) await e.prepare() } } catch { wanted.value = guide.value = false; if (alive) toast(t('No se ha podido preparar la flauta guía')) } finally { if (!unwanted) making.value = false }
-  if (resume && alive && !unwanted && phase.value === 'ready') void play()
+  resume = phase.value === 'playing';
+  if (resume) halt();
+  making.value = true;
+  made.value = 0;
+  unwanted = false;
+  try {
+    const i = info.value!,
+      x = await voice(
+        i.played?.[0] ?? i.solo,
+        (q) => map.sec(q),
+        e.ctx,
+        i.duration,
+        (f) => (made.value = f),
+      );
+    if (alive) {
+      made.value = 1;
+      await e.join(x);
+      if (rate.value !== 1) await e.prepare();
+    }
+  } catch {
+    wanted.value = guide.value = false;
+    if (alive) toast(t('No se ha podido preparar la flauta guía'));
+  } finally {
+    if (!unwanted) making.value = false;
+  }
+  if (resume && alive && !unwanted && phase.value === 'ready') void play();
 }
-let micAt = 0, judged = 0
+let micAt = 0,
+  judged = 0;
 async function open_ear(): Promise<boolean> {
-  if (ear.on) return true; micError.value = ''; micAt = performance.now()
-  try { await e.unlock(); await ear.open(e.ctx, e.output); micAt = performance.now(); if (!alive || !settings.ear) { ear.close(); return false } return true } catch (x) { micError.value = (x as Error).message; settings.ear = false; return false }
+  if (ear.on) return true;
+  micError.value = '';
+  micAt = performance.now();
+  try {
+    await e.unlock();
+    await ear.open(e.ctx, e.output);
+    micAt = performance.now();
+    if (!alive || !settings.ear) {
+      ear.close();
+      return false;
+    }
+    return true;
+  } catch (x) {
+    micError.value = (x as Error).message;
+    settings.ear = false;
+    return false;
+  }
 }
-watch(() => settings.ear, v => { volumes(); if (!v) ear.close(); else void open_ear() })
-const forget = () => { judged++; report.value = null; told.value = []; thinking.value = false }
+watch(
+  () => settings.ear,
+  (v) => {
+    volumes();
+    if (!v) ear.close();
+    else void open_ear();
+  },
+);
+const forget = () => {
+  judged++;
+  report.value = null;
+  told.value = [];
+  thinking.value = false;
+};
 /** Judges the last time through, up to now. Called before the engine forgets it. */
 async function assess(): Promise<Report | null> {
-  const solo = info.value?.solo ?? [], now = e.ctx.currentTime - e.lag - 0.15, id = ++judged; if (!ear.on || !solo.length) return null
-  const of = (l: (typeof e.log)[number]) => solo.flatMap(([q, d, midi]) => { const a = map.sec(q), b = map.sec(q + d), t1 = l.play + (Math.min(b, l.to) - l.from) / l.rate; return a >= l.from - 0.02 && a < l.to - 0.02 && t1 < now ? [{ q, n: { t0: l.play + (a - l.from) / l.rate, t1, midi } as Expected }] : [] })
-  const runs = e.log.map(l => ({ l, x: of(l) })), full = Math.max(0, ...runs.map(r => r.x.length)), last = runs.reverse().find(r => r.x.length >= full * 0.6); if (!last || last.x.length < 5) return null
-  thinking.value = true
-  try { await new Promise(ok => setTimeout(ok, 450)); const r = await ear.judge(last.x.map(x => x.n), last.l.start - 0.3); if (id !== judged || !alive) return null; report.value = r; told.value = r.deaf ? [] : last.x.map((x, i) => ({ q: x.q, h: r.notes[i] })); return r } catch { return null } finally { if (id === judged) thinking.value = false }
+  const solo = info.value?.solo ?? [],
+    now = e.ctx.currentTime - e.lag - 0.15,
+    id = ++judged;
+  if (!ear.on || !solo.length) return null;
+  const of = (l: (typeof e.log)[number]) =>
+    solo.flatMap(([q, d, midi]) => {
+      const a = map.sec(q),
+        b = map.sec(q + d),
+        t1 = l.play + (Math.min(b, l.to) - l.from) / l.rate;
+      return a >= l.from - 0.02 && a < l.to - 0.02 && t1 < now
+        ? [{ q, n: { t0: l.play + (a - l.from) / l.rate, t1, midi } as Expected }]
+        : [];
+    });
+  const runs = e.log.map((l) => ({ l, x: of(l) })),
+    full = Math.max(0, ...runs.map((r) => r.x.length)),
+    last = runs.reverse().find((r) => r.x.length >= full * 0.6);
+  if (!last || last.x.length < 5) return null;
+  thinking.value = true;
+  try {
+    await new Promise((ok) => setTimeout(ok, 450));
+    const r = await ear.judge(
+      last.x.map((x) => x.n),
+      last.l.start - 0.3,
+    );
+    if (id !== judged || !alive) return null;
+    report.value = r;
+    told.value = r.deaf ? [] : last.x.map((x, i) => ({ q: x.q, h: r.notes[i] }));
+    return r;
+  } catch {
+    return null;
+  } finally {
+    if (id === judged) thinking.value = false;
+  }
 }
 /** Bars with mistakes count as bars that resist */
-function resist() { const p = parsed.value!, bars = new Set(told.value.filter(t => t.h.v === 'wrong' || t.h.v === 'missing').map(t => barAt(p.bars, t.q).i)); if (!bars.size) return; const s = stateOf(props.card.id), h = { ...s.heat }; for (const b of bars) h[b] = (h[b] ?? 0) + 1; void saveState({ ...s, heat: h }) }
-const drawn = ref(0), off = (h: Heard) => h.v === 'ok' && Math.abs(h.off ?? 0) > LATE
-const pencil = computed(() => { void drawn.value; return kids.value ? [] : told.value.flatMap(({ q, h }) => {
-  const p = h.v === 'wrong' || h.v === 'missing' || off(h) ? pts.find(k => !k.rest && Math.abs(k.q - q) < 0.01) : null; if (!p) return []
-  const w = p.box[1] - p.box[0], y = p.y, seed = Math.round(q * 24) + 7, up = y > (sys[p.s].t + sys[p.s].b) / 2
-  return [h.v === 'wrong' ? { q, d: circle(p.x, y, w * 1.25, w * 1.1, seed), x: p.x, y: up ? y + w * 2.5 : y - w * 1.6, t: NOTES[(((h.midi! + (profile.value?.transpose ?? 0)) % 12) + 12) % 12] } : h.v === 'missing' ? { q, d: brackets(p.x, y, w * 1.15, w * 1.15, seed), x: 0, y: 0, t: '' } : { q, d: arrow(p.x, up ? y + w * 1.9 : y - w * 1.9, h.off! > 0 ? 1 : -1, seed), x: 0, y: 0, t: '' }]
-}) })
-const early = computed(() => told.value.filter(t => off(t.h) && t.h.off! < 0).length), tardy = computed(() => told.value.filter(t => off(t.h) && t.h.off! > 0).length)
+function resist() {
+  const p = parsed.value!,
+    bars = new Set(
+      told.value.filter((t) => t.h.v === 'wrong' || t.h.v === 'missing').map((t) => barAt(p.bars, t.q).i),
+    );
+  if (!bars.size) return;
+  const s = stateOf(props.card.id),
+    h = { ...s.heat };
+  for (const b of bars) h[b] = (h[b] ?? 0) + 1;
+  void saveState({ ...s, heat: h });
+}
+const drawn = ref(0),
+  off = (h: Heard) => h.v === 'ok' && Math.abs(h.off ?? 0) > LATE;
+const pencil = computed(() => {
+  void drawn.value;
+  return kids.value
+    ? []
+    : told.value.flatMap(({ q, h }) => {
+        const p =
+          h.v === 'wrong' || h.v === 'missing' || off(h)
+            ? pts.find((k) => !k.rest && Math.abs(k.q - q) < 0.01)
+            : null;
+        if (!p) return [];
+        const w = p.box[1] - p.box[0],
+          y = p.y,
+          seed = Math.round(q * 24) + 7,
+          up = y > (sys[p.s].t + sys[p.s].b) / 2;
+        return [
+          h.v === 'wrong'
+            ? {
+                q,
+                d: circle(p.x, y, w * 1.25, w * 1.1, seed),
+                x: p.x,
+                y: up ? y + w * 2.5 : y - w * 1.6,
+                t: NOTES[(((h.midi! + (profile.value?.transpose ?? 0)) % 12) + 12) % 12],
+              }
+            : h.v === 'missing'
+              ? { q, d: brackets(p.x, y, w * 1.15, w * 1.15, seed), x: 0, y: 0, t: '' }
+              : {
+                  q,
+                  d: arrow(p.x, up ? y + w * 1.9 : y - w * 1.9, h.off! > 0 ? 1 : -1, seed),
+                  x: 0,
+                  y: 0,
+                  t: '',
+                },
+        ];
+      });
+});
+const early = computed(() => told.value.filter((t) => off(t.h) && t.h.off! < 0).length),
+  tardy = computed(() => told.value.filter((t) => off(t.h) && t.h.off! > 0).length);
 
 /* ── Playing ─────────────────────────────────────────── */
-let from: Bar, sess = fresh(), prev = 0, lastPass = 0, lock: WakeLockSentinel | null = null, plans: (PassPlan | null)[] = []
-function fresh() { return { seconds: 0, min: Infinity, max: 0, start: Infinity, loops: 0, rate: 1 } }
-const TARGET = 1
-function rateOf(n: number) { return ramp.on && loop.value ? Math.max(rate.value, Math.min(TARGET, Math.round((rate.value + Math.floor(n / ramp.every) * 0.05) * 100) / 100)) : rate.value }
+let from: Bar,
+  sess = fresh(),
+  prev = 0,
+  lastPass = 0,
+  lock: WakeLockSentinel | null = null,
+  plans: (PassPlan | null)[] = [];
+function fresh() {
+  return { seconds: 0, min: Infinity, max: 0, start: Infinity, loops: 0, rate: 1 };
+}
+const TARGET = 1;
+function rateOf(n: number) {
+  return ramp.on && loop.value
+    ? Math.max(
+        rate.value,
+        Math.min(TARGET, Math.round((rate.value + Math.floor(n / ramp.every) * 0.05) * 100) / 100),
+      )
+    : rate.value;
+}
 function plan(n: number): PassPlan | null {
-  if (plans[n] !== undefined) return plans[n]
-  const p = parsed.value!, L = loop.value, a = L ? p.bars[L[0]] : from, z = L ? p.bars[L[1]].end : p.end
-  if (!L && n > 0) return (plans[n] = null)
-  const r = rateOf(n), first = p.events.find(x => !x.rest)?.q ?? 0, intro = a.i === 0 && first >= fullBar - 1e-6
-  const c = countIn(map, p.bars, a, n === 0 ? (intro ? 0 : settings.countIn) : settings.loopBreath ? 1 : 0, r, fullBar, beat)
-  const A = map.sec(a.q), Z = map.sec(z), clicks = p.bars.filter(b => b.q >= a.q - 1e-6 && b.q < z - 1e-6).flatMap(b => b.beats.map((q, k) => ({ at: map.sec(q), strong: k === 0 && (b.i > 0 || b.end - b.q >= fullBar - 1e-6) })))
-  return (plans[n] = { from: Math.max(0, A), to: Z, rate: r, count: c.beats.map(b => b.at), accents: Math.max(1, Math.round(fullBar / beat)), countLength: c.length, tail: L ? 0.3 : Math.max(0.3, (e.duration - Z) / r - 0.05), clicks })
+  if (plans[n] !== undefined) return plans[n];
+  const p = parsed.value!,
+    L = loop.value,
+    a = L ? p.bars[L[0]] : from,
+    z = L ? p.bars[L[1]].end : p.end;
+  if (!L && n > 0) return (plans[n] = null);
+  const r = rateOf(n),
+    first = p.events.find((x) => !x.rest)?.q ?? 0,
+    intro = a.i === 0 && first >= fullBar - 1e-6;
+  const c = countIn(
+    map,
+    p.bars,
+    a,
+    n === 0 ? (intro ? 0 : settings.countIn) : settings.loopBreath ? 1 : 0,
+    r,
+    fullBar,
+    beat,
+  );
+  const A = map.sec(a.q),
+    Z = map.sec(z),
+    clicks = p.bars
+      .filter((b) => b.q >= a.q - 1e-6 && b.q < z - 1e-6)
+      .flatMap((b) =>
+        b.beats.map((q, k) => ({
+          at: map.sec(q),
+          strong: k === 0 && (b.i > 0 || b.end - b.q >= fullBar - 1e-6),
+        })),
+      );
+  return (plans[n] = {
+    from: Math.max(0, A),
+    to: Z,
+    rate: r,
+    count: c.beats.map((b) => b.at),
+    accents: Math.max(1, Math.round(fullBar / beat)),
+    countLength: c.length,
+    tail: L ? 0.3 : Math.max(0.3, (e.duration - Z) / r - 0.05),
+    clicks,
+  });
 }
 async function play(at?: number) {
-  if (phase.value !== 'ready' || picking.value || coming.value || making.value) return
-  const p = parsed.value!; sheet.value = ''; done.value = null; forget()
-  if (hears.value && info.value?.solo.length && !ear.on) { if (!(await open_ear())) toast(micError.value || t('No se ha podido abrir el micrófono')); if (!alive || phase.value !== 'ready') return }
-  if (hush.value && ear.on && wanted.value && settings.volSolo > 0.02 && !hushed) { hushed = true; toast(t('La flauta guía se calla mientras te escucho'), t('Que suene'), () => setSolo(true)) }
-  from = barAt(p.bars, at ?? pos.value); if (!loop.value && from.i === p.bars.length - 1) from = p.bars[0]
-  plans = []; const slow = rate.value !== 1 || (ramp.on && !!loop.value && rate.value < TARGET)
+  if (phase.value !== 'ready' || picking.value || coming.value || making.value) return;
+  const p = parsed.value!;
+  sheet.value = '';
+  done.value = null;
+  forget();
+  if (hears.value && info.value?.solo.length && !ear.on) {
+    if (!(await open_ear())) toast(micError.value || t('No se ha podido abrir el micrófono'));
+    if (!alive || phase.value !== 'ready') return;
+  }
+  if (hush.value && ear.on && wanted.value && settings.volSolo > 0.02 && !hushed) {
+    hushed = true;
+    toast(t('La flauta guía se calla mientras te escucho'), t('Que suene'), () => setSolo(true));
+  }
+  from = barAt(p.bars, at ?? pos.value);
+  if (!loop.value && from.i === p.bars.length - 1) from = p.bars[0];
+  plans = [];
+  const slow = rate.value !== 1 || (ramp.on && !!loop.value && rate.value < TARGET);
   try {
-    phase.value = 'playing'; e.delay = speaker.value.delay; volumes()
-    await e.start(plan, slow, settings.wait)
-  } catch (x) { phase.value = 'ready'; toast(t('No se ha podido arrancar el audio: ') + (x instanceof Error ? x.message : x)); return }
-  if (!alive || phase.value !== 'playing') { e.stop(); return }
-  ear.clear(); prev = 0; lastPass = 0; lap.value = 0; live.value = rateOf(0); idx = 0; lastSys = -1; manual = 0; seek(); out++; glass.value?.classList.remove('off'); stage?.clear(); ungone(); sess.rate = live.value
-  cancelAnimationFrame(raf); raf = requestAnimationFrame(tick)
-  if (settings.keepAwake) navigator.wakeLock?.request('screen').then(l => { if (phase.value === 'playing') lock = l; else void l.release() }, () => {})
+    phase.value = 'playing';
+    e.delay = speaker.value.delay;
+    volumes();
+    await e.start(plan, slow, settings.wait);
+  } catch (x) {
+    phase.value = 'ready';
+    toast(t('No se ha podido arrancar el audio: ') + (x instanceof Error ? x.message : x));
+    return;
+  }
+  if (!alive || phase.value !== 'playing') {
+    e.stop();
+    return;
+  }
+  ear.clear();
+  prev = 0;
+  lastPass = 0;
+  lap.value = 0;
+  live.value = rateOf(0);
+  idx = 0;
+  lastSys = -1;
+  manual = 0;
+  seek();
+  out++;
+  glass.value?.classList.remove('off');
+  stage?.clear();
+  ungone();
+  sess.rate = live.value;
+  cancelAnimationFrame(raf);
+  raf = requestAnimationFrame(tick);
+  if (settings.keepAwake)
+    navigator.wakeLock?.request('screen').then(
+      (l) => {
+        if (phase.value === 'playing') lock = l;
+        else void l.release();
+      },
+      () => {},
+    );
 }
-function seek() { bi = 0; const q = map.pos(plans[lastPass]?.from ?? 0); si = 0; while (si < pts.length && pts[si].q < q - 1e-3) si++; top = view.value!.scrollTop }
+function seek() {
+  bi = 0;
+  const q = map.pos(plans[lastPass]?.from ?? 0);
+  si = 0;
+  while (si < pts.length && pts[si].q < q - 1e-3) si++;
+  top = view.value!.scrollTop;
+}
 function tick(t: number) {
-  if (phase.value !== 'playing') return
-  raf = requestAnimationFrame(tick)
-  const w = e.where(), q = map.pos(w.media), ms = prev ? t - prev : 0, dt = Math.min(0.1, ms / 1000); prev = t
-  if (w.state === 'count') { counting.value = true; count.value = w.beat < 0 ? 0 : (w.beat % Math.max(1, Math.round(fullBar / beat))) + 1 } else counting.value = false
-  if (w.pass !== lastPass) { lastPass = w.pass; lap.value = w.pass; live.value = w.rate; sess.rate = w.rate; sess.loops++; heat(...loop.value!); idx = 0; lastSys = -1; seek(); ungone() }
-  if (w.state === 'play' && w.media < (plans[w.pass]?.to ?? Infinity)) { sess.seconds += dt; sess.start = Math.min(sess.start, from.q); sess.min = Math.min(sess.min, q); sess.max = Math.max(sess.max, q) }
-  draw(false, dt); animate(w, dt, ms)
-  if (w.state === 'done') finish()
+  if (phase.value !== 'playing') return;
+  raf = requestAnimationFrame(tick);
+  const w = e.where(),
+    q = map.pos(w.media),
+    ms = prev ? t - prev : 0,
+    dt = Math.min(0.1, ms / 1000);
+  prev = t;
+  if (w.state === 'count') {
+    counting.value = true;
+    count.value = w.beat < 0 ? 0 : (w.beat % Math.max(1, Math.round(fullBar / beat))) + 1;
+  } else counting.value = false;
+  if (w.pass !== lastPass) {
+    lastPass = w.pass;
+    lap.value = w.pass;
+    live.value = w.rate;
+    sess.rate = w.rate;
+    sess.loops++;
+    heat(...loop.value!);
+    idx = 0;
+    lastSys = -1;
+    seek();
+    ungone();
+  }
+  if (w.state === 'play' && w.media < (plans[w.pass]?.to ?? Infinity)) {
+    sess.seconds += dt;
+    sess.start = Math.min(sess.start, from.q);
+    sess.min = Math.min(sess.min, q);
+    sess.max = Math.max(sess.max, q);
+  }
+  draw(false, dt);
+  animate(w, dt, ms);
+  if (w.state === 'done') finish();
 }
 function halt() {
-  if (phase.value !== 'playing') return
-  const w = e.where(), q = map.pos(w.media); e.stop(); cancelAnimationFrame(raf); phase.value = 'ready'; counting.value = false; void lock?.release(); lock = null
-  lit?.els.forEach(g => g.classList.remove('on')); lit = null; ungone(); still()
-  pos.value = loop.value ? parsed.value!.bars[loop.value[0]].q : w.state === 'count' ? from.q : barAt(parsed.value!.bars, q).q
-  draw()
+  if (phase.value !== 'playing') return;
+  const w = e.where(),
+    q = map.pos(w.media);
+  e.stop();
+  cancelAnimationFrame(raf);
+  phase.value = 'ready';
+  counting.value = false;
+  void lock?.release();
+  lock = null;
+  lit?.els.forEach((g) => g.classList.remove('on'));
+  say(null);
+  lit = null;
+  ungone();
+  still();
+  pos.value = loop.value
+    ? parsed.value!.bars[loop.value[0]].q
+    : w.state === 'count'
+      ? from.q
+      : barAt(parsed.value!.bars, q).q;
+  draw();
 }
 function pause() {
-  if (phase.value !== 'playing') return
-  const w = e.where(), q = map.pos(w.media), b = barAt(parsed.value!.bars, q); if (!loop.value && q >= parsed.value!.end - 1e-3) { void finish(); return }        // only the last note was still ringing
-  if (ear.on && alive && !document.hidden) void assess().then(r => { if (r?.deaf) toast(t('Esta vez no te he oído bien. Prueba con auriculares o acércate al micrófono')); else if (r) resist() })
-  halt(); if (sess.seconds > 3 && !loop.value) heat(b.i, b.i)
+  if (phase.value !== 'playing') return;
+  const w = e.where(),
+    q = map.pos(w.media),
+    b = barAt(parsed.value!.bars, q);
+  if (!loop.value && q >= parsed.value!.end - 1e-3) {
+    void finish();
+    return;
+  } // only the last note was still ringing
+  if (ear.on && alive && !document.hidden)
+    void assess().then((r) => {
+      if (r?.deaf) toast(t('Esta vez no te he oído bien. Prueba con auriculares o acércate al micrófono'));
+      else if (r) resist();
+    });
+  halt();
+  if (sess.seconds > 3 && !loop.value) heat(b.i, b.i);
 }
-const toggle = () => (phase.value === 'playing' ? pause() : void play())
-function heat(a: number, b: number) { const s = stateOf(props.card.id), h = { ...s.heat }; for (let i = a; i <= b; i++) h[i] = (h[i] ?? 0) + 1; void saveState({ ...s, heat: h }) }
+const toggle = () => (phase.value === 'playing' ? pause() : void play());
+function heat(a: number, b: number) {
+  const s = stateOf(props.card.id),
+    h = { ...s.heat };
+  for (let i = a; i <= b; i++) h[i] = (h[i] ?? 0) + 1;
+  void saveState({ ...s, heat: h });
+}
 
 /** One session is one visit to the stand, or one time through the piece */
 async function closeSession(completed: boolean): Promise<Session | null> {
-  const s = sess, p = parsed.value; sess = fresh()
-  if (!p || !profile.value || (s.seconds < 8 && !completed)) return null
-  return record({ profile: profile.value.id, piece: props.card.id, title: props.card.title, at: Date.now(), seconds: Math.round(s.seconds), rate: s.rate, from: barAt(p.bars, Math.min(s.min, p.end)).i, to: barAt(p.bars, s.max).i, completed, solo: solo.value, loops: s.loops })
+  const s = sess,
+    p = parsed.value;
+  sess = fresh();
+  if (!p || !profile.value || (s.seconds < 8 && !completed)) return null;
+  return record({
+    profile: profile.value.id,
+    piece: props.card.id,
+    title: props.card.title,
+    at: Date.now(),
+    seconds: Math.round(s.seconds),
+    rate: s.rate,
+    from: barAt(p.bars, Math.min(s.min, p.end)).i,
+    to: barAt(p.bars, s.max).i,
+    completed,
+    solo: solo.value,
+    loops: s.loops,
+  });
 }
 async function finish() {
-  const p = parsed.value!, first = p.events.find(x => !x.rest)?.q ?? 0, whole = !loop.value && sess.start <= barAt(p.bars, first).q + 1e-6
-  const hearing = assess(); halt(); pos.value = 0; lastSys = -1; manual = 0; draw()
-  const s = await closeSession(whole), more = whole && after.value; if (whole && s && !more) done.value = s
-  if (more) { await hearing; if (alive) { coming.value = more; leaving = window.setTimeout(proceed, 5000) } }
-  const r = await hearing; if (!r || r.deaf) return; resist(); if (s && whole) { const x = { ...s, accuracy: r.accuracy, rating: ratingFor(r.accuracy) }; await saveRating(x); if (done.value?.id === s.id) done.value = x }
+  const p = parsed.value!,
+    first = p.events.find((x) => !x.rest)?.q ?? 0,
+    whole = !loop.value && sess.start <= barAt(p.bars, first).q + 1e-6;
+  const hearing = assess();
+  halt();
+  pos.value = 0;
+  lastSys = -1;
+  manual = 0;
+  draw();
+  const s = await closeSession(whole),
+    more = whole && after.value;
+  if (whole && s && !more) done.value = s;
+  if (more) {
+    await hearing;
+    if (alive) {
+      coming.value = more;
+      leaving = window.setTimeout(proceed, 5000);
+    }
+  }
+  const r = await hearing;
+  if (!r || r.deaf) return;
+  resist();
+  if (s && whole) {
+    const x = { ...s, accuracy: r.accuracy, rating: ratingFor(r.accuracy) };
+    await saveRating(x);
+    if (done.value?.id === s.id) done.value = x;
+  }
 }
 /** In a whole work, the movement that follows: after a breath it starts by itself */
-const work = computed(() => works.value.find(w => w.moves?.some(m => m.id === props.card.id)) ?? null), after = computed(() => { const l = work.value?.moves; return route.suite && l ? l[l.findIndex(m => m.id === props.card.id) + 1] ?? null : null }), coming = shallowRef<PieceCard | null>(null); let leaving = 0
-function proceed() { clearTimeout(leaving); if (coming.value && alive) void swap({ piece: coming.value.id, stand: true, suite: true, flowing: true, loop: null }) }
-function stay() { clearTimeout(leaving); coming.value = null }
-function again(r?: number, passage?: [number, number]) { done.value = null; if (r) setRate(r); if (passage) setLoop(passage); else { loop.value = null; pos.value = 0 } void play() }
+const work = computed(() => works.value.find((w) => w.moves?.some((m) => m.id === props.card.id)) ?? null),
+  after = computed(() => {
+    const l = work.value?.moves;
+    return route.suite && l ? (l[l.findIndex((m) => m.id === props.card.id) + 1] ?? null) : null;
+  }),
+  coming = shallowRef<PieceCard | null>(null);
+let leaving = 0;
+function proceed() {
+  clearTimeout(leaving);
+  if (coming.value && alive)
+    void swap({ piece: coming.value.id, stand: true, suite: true, flowing: true, loop: null });
+}
+function stay() {
+  clearTimeout(leaving);
+  coming.value = null;
+}
+function again(r?: number, passage?: [number, number]) {
+  done.value = null;
+  if (r) setRate(r);
+  if (passage) setLoop(passage);
+  else {
+    loop.value = null;
+    pos.value = 0;
+  }
+  void play();
+}
 
 /* ── Controls ────────────────────────────────────────── */
-function volumes() { e.volume('band', settings.volBand); e.volume('solo', solo.value ? settings.volSolo : 0); e.volume('click', settings.click ? settings.volClick : 0) }
-watch(() => [solo.value, settings.volBand, settings.volSolo, settings.volClick, settings.click], volumes)
-function setRate(r: number) { rate.value = live.value = Math.round(clamp(r, 0.4, 1.3) * 100) / 100; void patchState(props.card.id, { rate: rate.value }) }
-function setLoop(l: [number, number] | null) { loop.value = l ? [Math.min(...l), Math.max(...l)] : null; if (loop.value) pos.value = parsed.value!.bars[loop.value[0]].q; void patchState(props.card.id, { loop: loop.value ?? undefined }); lastSys = -1; draw() }
-function pick() { sheet.value = ''; picking.value = 1; loop.value = null }
-let first = 0, last = { x: 0, y: 0, t: -1e4 }
+function volumes() {
+  e.volume('band', settings.volBand);
+  e.volume('solo', solo.value ? settings.volSolo : 0);
+  e.volume('click', settings.click ? settings.volClick : 0);
+}
+watch(() => [solo.value, settings.volBand, settings.volSolo, settings.volClick, settings.click], volumes);
+function setRate(r: number) {
+  rate.value = live.value = Math.round(clamp(r, 0.4, 1.3) * 100) / 100;
+  void patchState(props.card.id, { rate: rate.value });
+}
+function setLoop(l: [number, number] | null) {
+  loop.value = l ? [Math.min(...l), Math.max(...l)] : null;
+  if (loop.value) pos.value = parsed.value!.bars[loop.value[0]].q;
+  void patchState(props.card.id, { loop: loop.value ?? undefined });
+  lastSys = -1;
+  draw();
+}
+function pick() {
+  sheet.value = '';
+  picking.value = 1;
+  loop.value = null;
+}
+let first = 0,
+  last = { x: 0, y: 0, t: -1e4 };
 function tap(ev: MouseEvent) {
-  if (phase.value === 'playing') { pause(); return }
-  if (phase.value !== 'ready') return
-  const P = paper.value!.getBoundingClientRect(), x = ev.clientX - P.left, y = ev.clientY - P.top, p = parsed.value!
-  let s = 0; sys.forEach((k, i) => { if (Math.abs(y - (k.t + k.b) / 2) < Math.abs(y - (sys[s].t + sys[s].b) / 2)) s = i })
-  const hit = rects.value.map((r, i) => ({ r, i })).filter(({ r }) => r.w && r.s === s && x >= r.x - 14 && x <= r.x + r.w + 4).map(z => z.i); if (!hit.length) return
-  const twice = !picking.value && Math.hypot(ev.clientX - last.x, ev.clientY - last.y) < 34 && ev.timeStamp - last.t < 380; last = { x: ev.clientX, y: ev.clientY, t: twice ? -1e4 : ev.timeStamp }; manual = performance.now() + 1500      // the page stays under the finger
-  if (twice) { learnt(); void play(); return }
-  const b = hit.find(i => i >= (picking.value === 2 ? first : barAt(p.bars, pos.value).i)) ?? hit[0]
-  if (picking.value === 1) { first = b; loop.value = [b, b]; picking.value = 2 } else if (picking.value === 2) { picking.value = 0; setLoop([first, b]) } else { if (loop.value && (b < loop.value[0] || b > loop.value[1])) loop.value = null; pos.value = p.bars[b].q; draw() }
-}
-function step(d: number) { const p = parsed.value; if (!p) return; const was = phase.value === 'playing'; if (was) pause(); const b = barAt(p.bars, pos.value).i; pos.value = p.bars[clamp(b + d, 0, p.bars.length - 1)].q; loop.value = null; draw() }
-function key(ev: KeyboardEvent) {
-  if (coming.value && (ev.key === ' ' || ev.key === 'Enter')) { ev.preventDefault(); proceed(); return }
-  if (sheet.value || done.value || coming.value || making.value || (ev.target as HTMLElement).closest('input,select') || ev.ctrlKey || ev.metaKey || ev.altKey) return
-  const k = ev.key, on: Record<string, () => void> = {
-    ' ': toggle, Enter: toggle, PageDown: toggle, ArrowDown: toggle, MediaPlayPause: toggle,
-    PageUp: () => { if (phase.value === 'playing') { const q = from.q; halt(); pos.value = loop.value ? pos.value : q } void play() }, ArrowUp: () => on.PageUp(),
-    ArrowLeft: () => step(-1), ArrowRight: () => step(1), Home: () => step(-9999), '+': () => phase.value === 'ready' && setRate(rate.value + 0.05), '-': () => phase.value === 'ready' && setRate(rate.value - 0.05),
-    m: () => (settings.click = !settings.click), f: () => { if (sings.value) setSolo() }, l: () => phase.value === 'ready' && (loop.value ? setLoop(null) : pick()), Escape: () => back(),
+  if (phase.value === 'playing') {
+    pause();
+    return;
   }
-  const f = on[k] ?? on[k.toLowerCase()]; if (f && !ev.repeat) { ev.preventDefault(); f() }
+  if (phase.value !== 'ready') return;
+  const P = paper.value!.getBoundingClientRect(),
+    x = ev.clientX - P.left,
+    y = ev.clientY - P.top,
+    p = parsed.value!;
+  let s = 0;
+  sys.forEach((k, i) => {
+    if (Math.abs(y - (k.t + k.b) / 2) < Math.abs(y - (sys[s].t + sys[s].b) / 2)) s = i;
+  });
+  const hit = rects.value
+    .map((r, i) => ({ r, i }))
+    .filter(({ r }) => r.w && r.s === s && x >= r.x - 14 && x <= r.x + r.w + 4)
+    .map((z) => z.i);
+  if (!hit.length) return;
+  const twice =
+    !picking.value &&
+    Math.hypot(ev.clientX - last.x, ev.clientY - last.y) < 34 &&
+    ev.timeStamp - last.t < 380;
+  last = { x: ev.clientX, y: ev.clientY, t: twice ? -1e4 : ev.timeStamp };
+  manual = performance.now() + 1500; // the page stays under the finger
+  if (twice) {
+    learnt();
+    void play();
+    return;
+  }
+  const b = hit.find((i) => i >= (picking.value === 2 ? first : barAt(p.bars, pos.value).i)) ?? hit[0];
+  if (picking.value === 1) {
+    first = b;
+    loop.value = [b, b];
+    picking.value = 2;
+  } else if (picking.value === 2) {
+    picking.value = 0;
+    setLoop([first, b]);
+  } else {
+    if (loop.value && (b < loop.value[0] || b > loop.value[1])) loop.value = null;
+    pos.value = p.bars[b].q;
+    draw();
+  }
 }
-let unhand = () => {}
-const guard = () => { if (phase.value === 'playing') { pause(); return true } if (picking.value) { picking.value = 0; loop.value = null; return true } return false }
-const hidden = () => { if (document.hidden) { clearTimeout(leaving); pause(); ear.close(); void closeSession(false) } }
-const devices = () => { if (performance.now() - micAt < 2500) return; if (phase.value === 'playing') pause(); toast(t('Ha cambiado la salida de sonido'), t('Ajustar'), () => (sheet.value = 'speaker')) }
-e.onInterrupt = () => { if (phase.value === 'playing') { pause(); toast(t('El sonido se ha interrumpido')) } }
+function step(d: number) {
+  const p = parsed.value;
+  if (!p) return;
+  const was = phase.value === 'playing';
+  if (was) pause();
+  const b = barAt(p.bars, pos.value).i;
+  pos.value = p.bars[clamp(b + d, 0, p.bars.length - 1)].q;
+  loop.value = null;
+  draw();
+}
+function key(ev: KeyboardEvent) {
+  if (coming.value && (ev.key === ' ' || ev.key === 'Enter')) {
+    ev.preventDefault();
+    proceed();
+    return;
+  }
+  if (
+    sheet.value ||
+    done.value ||
+    coming.value ||
+    making.value ||
+    (ev.target as HTMLElement).closest('input,select') ||
+    ev.ctrlKey ||
+    ev.metaKey ||
+    ev.altKey
+  )
+    return;
+  const k = ev.key,
+    on: Record<string, () => void> = {
+      ' ': toggle,
+      Enter: toggle,
+      PageDown: toggle,
+      ArrowDown: toggle,
+      MediaPlayPause: toggle,
+      PageUp: () => {
+        if (phase.value === 'playing') {
+          const q = from.q;
+          halt();
+          pos.value = loop.value ? pos.value : q;
+        }
+        void play();
+      },
+      ArrowUp: () => on.PageUp(),
+      ArrowLeft: () => step(-1),
+      ArrowRight: () => step(1),
+      Home: () => step(-9999),
+      '+': () => phase.value === 'ready' && setRate(rate.value + 0.05),
+      '-': () => phase.value === 'ready' && setRate(rate.value - 0.05),
+      m: () => (settings.click = !settings.click),
+      f: () => {
+        if (sings.value) setSolo();
+      },
+      l: () => phase.value === 'ready' && (loop.value ? setLoop(null) : pick()),
+      Escape: () => back(),
+    };
+  const f = on[k] ?? on[k.toLowerCase()];
+  if (f && !ev.repeat) {
+    ev.preventDefault();
+    f();
+  }
+}
+let unhand = () => {};
+const guard = () => {
+  if (phase.value === 'playing') {
+    pause();
+    return true;
+  }
+  if (picking.value) {
+    picking.value = 0;
+    loop.value = null;
+    return true;
+  }
+  return false;
+};
+const hidden = () => {
+  if (document.hidden) {
+    clearTimeout(leaving);
+    pause();
+    ear.close();
+    void closeSession(false);
+  }
+};
+const devices = () => {
+  if (performance.now() - micAt < 2500) return;
+  if (phase.value === 'playing') pause();
+  toast(t('Ha cambiado la salida de sonido'), t('Ajustar'), () => (sheet.value = 'speaker'));
+};
+e.onInterrupt = () => {
+  if (phase.value === 'playing') {
+    pause();
+    toast(t('El sonido se ha interrumpido'));
+  }
+};
 
-onMounted(() => { guards.add(guard); addEventListener('keydown', key); document.addEventListener('visibilitychange', hidden); navigator.mediaDevices?.addEventListener?.('devicechange', devices); ro.observe(view.value!); unhand = fingers(view.value!, touch); cursor = new Cursor(marks.value!); frame = new Frame(marks.value!); theatre(); void open() })
-onBeforeUnmount(() => { alive = false; clearTimeout(leaving); halt(); ear.close(); e.stop(); void closeSession(false); e.unload(); guards.delete(guard); removeEventListener('keydown', key); document.removeEventListener('visibilitychange', hidden); navigator.mediaDevices?.removeEventListener?.('devicechange', devices); ro.disconnect(); unhand(); cancelAnimationFrame(raf); stage?.stop(); stage = null; e.onInterrupt = () => {}; delete (window as any).__stand })
+onMounted(() => {
+  guards.add(guard);
+  addEventListener('keydown', key);
+  document.addEventListener('visibilitychange', hidden);
+  navigator.mediaDevices?.addEventListener?.('devicechange', devices);
+  ro.observe(view.value!);
+  unhand = fingers(view.value!, touch);
+  cursor = new Cursor(marks.value!);
+  frame = new Frame(marks.value!);
+  theatre();
+  void open();
+});
+onBeforeUnmount(() => {
+  alive = false;
+  clearTimeout(leaving);
+  halt();
+  ear.close();
+  e.stop();
+  void closeSession(false);
+  e.unload();
+  guards.delete(guard);
+  removeEventListener('keydown', key);
+  document.removeEventListener('visibilitychange', hidden);
+  navigator.mediaDevices?.removeEventListener?.('devicechange', devices);
+  ro.disconnect();
+  unhand();
+  cancelAnimationFrame(raf);
+  stage?.stop();
+  stage = null;
+  e.onInterrupt = () => {};
+  delete (window as any).__stand;
+});
 
-const bpm = computed(() => Math.round(((info.value?.bpm ?? 0) * live.value) / (info.value?.beat ?? 1))), figure = computed(() => ({ 1.5: '♩.', 1: '♩', 0.5: '♪', 2: '𝅗𝅥' })[info.value?.beat ?? 1] ?? '♩')
-const next = computed(() => { const own = work.value?.moves, k = own?.findIndex(m => m.id === props.card.id) ?? -1; if (own?.[k + 1]) return own[k + 1]; const l = pieces.value.filter(p => p.id !== props.card.id && (!kids.value || p.kids)); return l.filter(p => p.collection === props.card.collection && !stateOf(p.id).completed)[0] ?? l.find(p => p.level === props.card.level && !stateOf(p.id).completed) ?? null })
-const looped = computed(() => (loop.value ? rects.value.slice(loop.value[0], loop.value[1] + 1) : []))
-const label = computed(() => (loop.value ? (loop.value[0] === loop.value[1] ? t('Compás {0}', loop.value[0] + 1) : t('Compases {0}–{1}', loop.value[0] + 1, loop.value[1] + 1)) : t('Repetir')))
-const rated = (r: Rating) => { if (done.value) done.value = { ...done.value, rating: r } }
+const bpm = computed(() => Math.round(((info.value?.bpm ?? 0) * live.value) / (info.value?.beat ?? 1))),
+  figure = computed(() => ({ 1.5: '♩.', 1: '♩', 0.5: '♪', 2: '𝅗𝅥' })[info.value?.beat ?? 1] ?? '♩');
+const next = computed(() => {
+  const own = work.value?.moves,
+    k = own?.findIndex((m) => m.id === props.card.id) ?? -1;
+  if (own?.[k + 1]) return own[k + 1];
+  const l = pieces.value.filter((p) => p.id !== props.card.id && (!kids.value || p.kids));
+  return (
+    l.filter((p) => p.collection === props.card.collection && !stateOf(p.id).completed)[0] ??
+    l.find((p) => p.level === props.card.level && !stateOf(p.id).completed) ??
+    null
+  );
+});
+const looped = computed(() => (loop.value ? rects.value.slice(loop.value[0], loop.value[1] + 1) : []));
+const label = computed(() =>
+  loop.value
+    ? loop.value[0] === loop.value[1]
+      ? t('Compás {0}', loop.value[0] + 1)
+      : t('Compases {0}–{1}', loop.value[0] + 1, loop.value[1] + 1)
+    : t('Repetir'),
+);
+const rated = (r: Rating) => {
+  if (done.value) done.value = { ...done.value, rating: r };
+};
 /* for the automatic checks */
-;(window as any).__stand = { get s() { return { phase: phase.value, q: phase.value === 'playing' ? map.pos(e.where().media) : pos.value, where: phase.value === 'playing' ? e.where() : null, rate: live.value, loop: loop.value, systems: sys.length, points: pts.length, bars: parsed.value?.bars.length } }, play, pause, setLoop, setRate, ramp, e, sec: (q: number) => map.sec(q), fx: () => ({ on: stage?.on, id: stage?.info?.id, detail: stage?.detail, fps: stage?.fps, gone: gone.length }), told: () => told.value, report: () => report.value, ear, parsed: () => parsed.value, info: () => info.value }
+(window as any).__stand = {
+  get s() {
+    return {
+      phase: phase.value,
+      q: phase.value === 'playing' ? map.pos(e.where().media) : pos.value,
+      where: phase.value === 'playing' ? e.where() : null,
+      rate: live.value,
+      loop: loop.value,
+      systems: sys.length,
+      points: pts.length,
+      bars: parsed.value?.bars.length,
+    };
+  },
+  play,
+  pause,
+  setLoop,
+  setRate,
+  ramp,
+  e,
+  sec: (q: number) => map.sec(q),
+  fx: () => ({
+    on: stage?.on,
+    id: stage?.info?.id,
+    detail: stage?.detail,
+    fps: stage?.fps,
+    gone: gone.length,
+  }),
+  told: () => told.value,
+  report: () => report.value,
+  ear,
+  parsed: () => parsed.value,
+  info: () => info.value,
+};
 </script>
 
 <template>
   <div class="stand" :class="{ night, playing: phase === 'playing', kids }" :style="dress">
     <div ref="view" class="view" @click="tap" @wheel.passive="hands" @touchmove.passive="hands">
-      <div class="roll"><div ref="glass" class="glass" />
-      <div ref="paper" class="paper" :class="{ named: settings.names || kids }">
-        <i v-for="(r, i) in looped" :key="i" class="lp" :class="{ a: i === 0, z: i === looped.length - 1 }" :style="{ transform: `translate(${r.x}px,${r.y - r.h * 0.5}px)`, width: r.w + 'px', height: r.h * 2 + 'px' }" />
-        <div v-show="phase === 'ready' || phase === 'playing'" ref="marks" class="curs" :class="[settings.cursor, { bare: !settings.tail }]" aria-hidden="true" />
-        <div ref="score" class="score" :class="{ hued: hue !== 'none', lit: settings.lit }" />
-        <svg v-if="pencil.length && phase === 'ready'" class="pen" aria-hidden="true"><g v-for="m in pencil" :key="m.q"><path :d="m.d" /><text v-if="m.t" :x="m.x" :y="m.y">{{ tone(m.t) }}</text></g></svg>
-        <template v-if="settings.names || kids"><span v-for="(t, i) in tags" :key="i" class="tag" :style="{ transform: `translate(${t.x}px,${t.y}px)` }"><b>{{ tone(t.t) }}</b></span></template>
-      </div></div>
+      <div class="roll">
+        <div ref="glass" class="glass" />
+        <div ref="paper" class="paper" :class="{ named: settings.names || settings.nameNow || kids }">
+          <i
+            v-for="(r, i) in looped"
+            :key="i"
+            class="lp"
+            :class="{ a: i === 0, z: i === looped.length - 1 }"
+            :style="{
+              transform: `translate(${r.x}px,${r.y - r.h * 0.5}px)`,
+              width: r.w + 'px',
+              height: r.h * 2 + 'px',
+            }"
+          />
+          <div
+            v-show="phase === 'ready' || phase === 'playing'"
+            ref="marks"
+            class="curs"
+            :class="[settings.cursor, { bare: !settings.tail }]"
+            aria-hidden="true"
+          />
+          <div ref="score" class="score" :class="{ hued: hue !== 'none', lit: settings.lit }" />
+          <svg v-if="pencil.length && phase === 'ready'" class="pen" aria-hidden="true">
+            <g v-for="m in pencil" :key="m.q">
+              <path :d="m.d" />
+              <text v-if="m.t" :x="m.x" :y="m.y">{{ tone(m.t) }}</text>
+            </g>
+          </svg>
+          <span v-if="saying" ref="said" class="tag now off" aria-hidden="true"><b /></span>
+          <template v-if="settings.names || kids"
+            ><span
+              v-for="(t, i) in tags"
+              :key="i"
+              class="tag"
+              :style="{ transform: `translate(${t.x}px,${t.y}px)` }"
+              ><b>{{ tone(t.t) }}</b></span
+            ></template
+          >
+        </div>
+      </div>
     </div>
     <div v-if="size" class="size num" aria-hidden="true">{{ Math.round(size * 100) }} %</div>
-    <div class="line"><i ref="line" /><span v-if="kids" ref="rider" class="rider"><img :src="friend(card.id)" alt="" :class="{ hop: phase === 'playing' }"></span></div>
-    <div v-if="sings && !picking && !done && (phase === 'ready' || phase === 'playing')" class="solo"><button class="btn" :aria-pressed="solo" :aria-busy="making" @click="setSolo()"><Icon :name="solo ? 'music' : 'nomusic'" :class="{ wait1: making }" />{{ solo ? t('Con') : t('Sin') }} {{ card.instrument === 'Solo' ? t('guía') : t(card.instrument).toLowerCase() }}</button><button v-if="card.duo" class="btn" :aria-label="t('Tocas la voz {0}. Cambiar de voz', part)" @click="swapVoice"><Icon name="swap" />{{ t('Voz {0}', part) }}</button><button v-if="card.alone" class="btn round" :aria-label="t('Metrónomo')" :aria-pressed="settings.click" @click="settings.click = !settings.click"><Icon name="metronome" /></button></div>
+    <div class="line">
+      <i ref="line" /><span v-if="kids" ref="rider" class="rider"
+        ><img :src="friend(card.id)" alt="" :class="{ hop: phase === 'playing' }"
+      /></span>
+    </div>
+    <div v-if="sings && !picking && !done && (phase === 'ready' || phase === 'playing')" class="solo">
+      <button class="btn" :aria-pressed="solo" :aria-busy="making" @click="setSolo()">
+        <Icon :name="solo ? 'music' : 'nomusic'" :class="{ wait1: making }" />{{ solo ? t('Con') : t('Sin') }}
+        {{ card.instrument === 'Solo' ? t('guía') : t(card.instrument).toLowerCase() }}</button
+      ><button
+        v-if="card.duo"
+        class="btn"
+        :aria-label="t('Tocas la voz {0}. Cambiar de voz', part)"
+        @click="swapVoice"
+      >
+        <Icon name="swap" />{{ t('Voz {0}', part) }}</button
+      ><button
+        v-if="card.alone"
+        class="btn round"
+        :aria-label="t('Metrónomo')"
+        :aria-pressed="settings.click"
+        @click="settings.click = !settings.click"
+      >
+        <Icon name="metronome" />
+      </button>
+    </div>
 
-    <div v-if="phase === 'loading' || phase === 'failed'" class="wait"><template v-if="phase === 'loading'"><h2>{{ card.title }}</h2><div class="bar"><i :style="{ transform: `scaleX(${Math.max(0.03, progress)})` }" /></div><p class="dim">{{ card.alone || card.duo ? t('Preparando la partitura…') : t('Preparando la banda…') }}</p></template><template v-else><h2>{{ t('No se ha podido abrir') }}</h2><p>{{ t(error) }}</p><button class="btn main" @click="back()">{{ t('Volver') }}</button></template></div>
-    <Transition name="pop"><div v-if="counting && count" :key="count" class="count" aria-hidden="true">{{ count }}</div></Transition>
+    <div v-if="phase === 'loading' || phase === 'failed'" class="wait">
+      <template v-if="phase === 'loading'"
+        ><h2>{{ card.title }}</h2>
+        <div class="bar"><i :style="{ transform: `scaleX(${Math.max(0.03, progress)})` }" /></div>
+        <p class="dim">
+          {{ card.alone || card.duo ? t('Preparando la partitura…') : t('Preparando la banda…') }}
+        </p></template
+      ><template v-else
+        ><h2>{{ t('No se ha podido abrir') }}</h2>
+        <p>{{ t(error) }}</p>
+        <button class="btn main" @click="back()">{{ t('Volver') }}</button></template
+      >
+    </div>
+    <Transition name="pop"
+      ><div v-if="counting && count" :key="count" class="count" aria-hidden="true">
+        {{ count }}
+      </div></Transition
+    >
 
     <header class="top" :inert="phase === 'playing'">
       <button class="btn round soft" :aria-label="t('Volver')" @click="back()"><Icon name="back" /></button>
-      <div class="grow ttl"><h1>{{ card.title }}</h1><p>{{ work ? moveName(card) : t(card.composer) }}</p></div>
-      <template v-if="!kids"><button v-if="info?.solo.length" class="btn round soft" :class="{ sel: settings.ear }" :aria-label="t('Escucharme al tocar')" :aria-pressed="settings.ear" @click="sheet = 'ear'"><Icon name="mic" /></button><button class="btn round soft" :aria-label="t('Altavoz')" @click="sheet = 'speaker'"><Icon name="speaker" /></button><button class="btn round soft" :aria-label="t('Partitura y efectos')" @click="sheet = 'view'"><Icon name="text" /></button></template>
+      <div class="grow ttl">
+        <h1>{{ card.title }}</h1>
+        <p>{{ work ? moveName(card) : t(card.composer) }}</p>
+      </div>
+      <template v-if="!kids"
+        ><button
+          v-if="info?.solo.length"
+          class="btn round soft"
+          :class="{ sel: settings.ear }"
+          :aria-label="t('Escucharme al tocar')"
+          :aria-pressed="settings.ear"
+          @click="sheet = 'ear'"
+        >
+          <Icon name="mic" /></button
+        ><button class="btn round soft" :aria-label="t('Altavoz')" @click="sheet = 'speaker'">
+          <Icon name="speaker" /></button
+        ><button class="btn round soft" :aria-label="t('Partitura y efectos')" @click="sheet = 'view'">
+          <Icon name="text" /></button
+      ></template>
     </header>
 
-    <div v-if="phase === 'playing'" class="live"><span v-if="settings.fps" class="num fps">{{ fps }}</span><Icon v-if="hears" name="mic" :size="20" /><span class="num">{{ Math.round(live * 100) }} %</span><span v-if="loop">{{ t('Vuelta {0}', lap + 1) }}</span><button :aria-label="t('Pausa')" @click.stop="pause"><Icon name="pause" :size="26" /></button></div>
+    <div v-if="phase === 'playing'" class="live">
+      <span v-if="settings.fps" class="num fps">{{ fps }}</span><Icon
+        v-if="hears"
+        name="mic"
+        :size="20"
+      /><span class="num">{{ Math.round(live * 100) }} %</span
+      ><span v-if="loop">{{ t('Vuelta {0}', lap + 1) }}</span
+      ><button :aria-label="t('Pausa')" @click.stop="pause"><Icon name="pause" :size="26" /></button>
+    </div>
     <footer v-if="phase === 'ready' && !picking && !done && !coming" class="ctl">
-      <template v-if="kids"><button class="btn soft" :aria-pressed="rate < 1" :class="{ sel: rate < 1 }" @click="setRate(0.7)">{{ t('Despacio') }}</button><button class="btn main big" @click="play()"><Icon name="play" :size="30" />{{ t('Tocar') }}</button><button class="btn soft" :class="{ sel: rate >= 1 }" @click="setRate(1)">{{ t('Normal') }}</button><button class="btn round soft" :aria-label="t('Volumen')" @click="sheet = 'mix'"><Icon name="volume" /></button></template>
+      <template v-if="kids"
+        ><button class="btn soft" :aria-pressed="rate < 1" :class="{ sel: rate < 1 }" @click="setRate(0.7)">
+          {{ t('Despacio') }}</button
+        ><button class="btn main big" @click="play()"><Icon name="play" :size="30" />{{ t('Tocar') }}</button
+        ><button class="btn soft" :class="{ sel: rate >= 1 }" @click="setRate(1)">{{ t('Normal') }}</button
+        ><button class="btn round soft" :aria-label="t('Volumen')" @click="sheet = 'mix'">
+          <Icon name="volume" /></button
+      ></template>
       <template v-else>
-        <button class="btn round soft opt" :aria-label="t('Ir al principio')" :disabled="!pos" @click="step(-9999)"><Icon name="start" /></button>
-        <button class="btn soft" :disabled="!e.canStretch" @click="sheet = 'speed'"><Icon name="speed" /><span class="num">{{ Math.round(rate * 100) }} %</span></button>
-        <button class="btn main go" :aria-label="t('Tocar')" @click="play()"><Icon name="play" :size="30" /></button>
-        <button class="btn soft" :class="{ sel: loop }" @click="loop ? (sheet = 'loop') : pick()"><Icon name="loop" /><span class="lbl">{{ label }}</span><span class="lbl sh num">{{ loop ? (loop[0] === loop[1] ? loop[0] + 1 : `${loop[0] + 1}–${loop[1] + 1}`) : t('Repetir') }}</span></button>
-        <button class="btn round soft" :aria-label="t('Volúmenes y metrónomo')" @click="sheet = 'mix'"><Icon name="volume" /></button>
+        <button
+          class="btn round soft opt"
+          :aria-label="t('Ir al principio')"
+          :disabled="!pos"
+          @click="step(-9999)"
+        >
+          <Icon name="start" />
+        </button>
+        <button class="btn soft" :disabled="!e.canStretch" @click="sheet = 'speed'">
+          <Icon name="speed" /><span class="num">{{ Math.round(rate * 100) }} %</span>
+        </button>
+        <button class="btn main go" :aria-label="t('Tocar')" @click="play()">
+          <Icon name="play" :size="30" />
+        </button>
+        <button class="btn soft" :class="{ sel: loop }" @click="loop ? (sheet = 'loop') : pick()">
+          <Icon name="loop" /><span class="lbl">{{ label }}</span
+          ><span class="lbl sh num">{{
+            loop ? (loop[0] === loop[1] ? loop[0] + 1 : `${loop[0] + 1}–${loop[1] + 1}`) : t('Repetir')
+          }}</span>
+        </button>
+        <button class="btn round soft" :aria-label="t('Volúmenes y metrónomo')" @click="sheet = 'mix'">
+          <Icon name="volume" />
+        </button>
       </template>
     </footer>
-    <div v-if="phase === 'ready' && !done && !picking && !kids && (thinking || (report && !report.deaf))" class="said" role="status"><span v-if="thinking">{{ t('Repasando lo que has tocado…') }}</span><template v-else-if="report"><b class="num">{{ Math.floor(report.accuracy * 100) }} %</b><span v-if="!report.wrong && !report.missing">{{ t('Todas en su sitio') }}</span>
-      <span v-if="report.wrong"><svg viewBox="0 0 22 22"><path :d="circle(11, 11, 8, 7, 3)" /></svg>{{ plural(report.wrong, 'cambiada', 'cambiadas') }}</span><span v-if="report.missing"><svg viewBox="0 0 22 22"><path :d="brackets(11, 11, 8, 7, 3)" /></svg>{{ t('{0} sin sonar', report.missing) }}</span><span v-if="tardy"><svg viewBox="0 0 26 22"><path :d="arrow(12, 11, 1, 3)" /></svg>{{ plural(tardy, 'tarde', 'tarde') }}</span><span v-if="early"><svg viewBox="0 0 26 22"><path :d="arrow(13, 11, -1, 3)" /></svg>{{ plural(early, 'pronto', 'pronto') }}</span><button :aria-label="t('Borrar las marcas')" @click="forget"><Icon name="close" :size="20" /></button></template></div>
-    <div v-if="phase === 'ready' && coarse && !settings.shown && !kids && !done && !coming && !making && !picking && !loop && !thinking && !report" class="said tips"><ul><li><b>{{ t('Pellizca') }}</b> {{ t('para agrandar la partitura') }}</li><li><b>{{ t('Toca dos veces') }}</b> {{ t('para tocar desde ahí') }}</li><li><b>{{ t('Mantén y arrastra') }}</b> {{ t('para repetir un trozo') }}</li></ul><button class="btn soft" @click="learnt">{{ t('Entendido') }}</button></div>
-    <footer v-if="picking" class="ctl pick"><span>{{ picking === 1 ? t('Toca el primer compás del trozo') : t('Ahora toca el último') }}</span><button class="btn soft" @click="picking = 0; loop = null">{{ t('Cancelar') }}</button></footer>
+    <div
+      v-if="phase === 'ready' && !done && !picking && !kids && (thinking || (report && !report.deaf))"
+      class="said"
+      role="status"
+    >
+      <span v-if="thinking">{{ t('Repasando lo que has tocado…') }}</span><template v-else-if="report"
+        ><b class="num">{{ Math.floor(report.accuracy * 100) }} %</b
+        ><span v-if="!report.wrong && !report.missing">{{ t('Todas en su sitio') }}</span>
+        <span v-if="report.wrong"
+          ><svg viewBox="0 0 22 22"><path :d="circle(11, 11, 8, 7, 3)" /></svg
+          >{{ plural(report.wrong, 'cambiada', 'cambiadas') }}</span
+        ><span v-if="report.missing"
+          ><svg viewBox="0 0 22 22"><path :d="brackets(11, 11, 8, 7, 3)" /></svg
+          >{{ t('{0} sin sonar', report.missing) }}</span
+        ><span v-if="tardy"
+          ><svg viewBox="0 0 26 22"><path :d="arrow(12, 11, 1, 3)" /></svg
+          >{{ plural(tardy, 'tarde', 'tarde') }}</span
+        ><span v-if="early"
+          ><svg viewBox="0 0 26 22"><path :d="arrow(13, 11, -1, 3)" /></svg
+          >{{ plural(early, 'pronto', 'pronto') }}</span
+        ><button :aria-label="t('Borrar las marcas')" @click="forget"><Icon name="close" :size="20" /></button
+      ></template>
+    </div>
+    <div
+      v-if="
+        phase === 'ready' &&
+        coarse &&
+        !settings.shown &&
+        !kids &&
+        !done &&
+        !coming &&
+        !making &&
+        !picking &&
+        !loop &&
+        !thinking &&
+        !report
+      "
+      class="said tips"
+    >
+      <ul>
+        <li>
+          <b>{{ t('Pellizca') }}</b> {{ t('para agrandar la partitura') }}
+        </li>
+        <li>
+          <b>{{ t('Toca dos veces') }}</b> {{ t('para tocar desde ahí') }}
+        </li>
+        <li>
+          <b>{{ t('Mantén y arrastra') }}</b> {{ t('para repetir un trozo') }}
+        </li>
+      </ul>
+      <button class="btn soft" @click="learnt">{{ t('Entendido') }}</button>
+    </div>
+    <footer v-if="picking" class="ctl pick">
+      <span>{{
+        picking === 1 ? t('Toca el primer compás del trozo') : t('Ahora toca el último')
+      }}</span><button
+        class="btn soft"
+        @click="
+          picking = 0;
+          loop = null;
+        "
+      >
+        {{ t('Cancelar') }}
+      </button>
+    </footer>
 
     <Sheet v-if="sheet === 'speed'" :title="t('Velocidad')" @close="sheet = ''">
-      <div class="spd"><button class="btn round soft" :aria-label="t('Más lento')" @click="setRate(rate - 0.05)"><Icon name="minus" /></button><div><b class="num">{{ Math.round(rate * 100) }} %</b><span class="dim num">{{ figure }} = {{ bpm }}</span></div><button class="btn round soft" :aria-label="t('Más rápido')" @click="setRate(rate + 0.05)"><Icon name="plus" /></button></div>
-      <Slider :label="t('Velocidad')" :min="40" :max="130" :step="5" :model-value="Math.round(rate * 100)" @update:model-value="setRate($event / 100)" />
-      <div class="row wrap"><button v-for="r in [60, 70, 80, 90, 100]" :key="r" class="chip" :aria-pressed="Math.round(rate * 100) === r" @click="setRate(r / 100)">{{ r }} %</button></div>
+      <div class="spd">
+        <button class="btn round soft" :aria-label="t('Más lento')" @click="setRate(rate - 0.05)">
+          <Icon name="minus" />
+        </button>
+        <div>
+          <b class="num">{{ Math.round(rate * 100) }} %</b
+          ><span class="dim num">{{ figure }} = {{ bpm }}</span>
+        </div>
+        <button class="btn round soft" :aria-label="t('Más rápido')" @click="setRate(rate + 0.05)">
+          <Icon name="plus" />
+        </button>
+      </div>
+      <Slider
+        :label="t('Velocidad')"
+        :min="40"
+        :max="130"
+        :step="5"
+        :model-value="Math.round(rate * 100)"
+        @update:model-value="setRate($event / 100)"
+      />
+      <div class="row wrap">
+        <button
+          v-for="r in [60, 70, 80, 90, 100]"
+          :key="r"
+          class="chip"
+          :aria-pressed="Math.round(rate * 100) === r"
+          @click="setRate(r / 100)"
+        >
+          {{ r }} %
+        </button>
+      </div>
       <p class="dim small">{{ t('Cambia el tempo, pero no la afinación.') }}</p>
     </Sheet>
     <Sheet v-if="sheet === 'mix'" :title="t('Volúmenes')" @close="sheet = ''">
-      <label v-if="e.hasBand" class="vol">{{ card.duo ? t('La otra flauta') : t('Banda') }}<Slider :label="t('Banda')" :min="0" :max="100" :model-value="Math.round(settings.volBand * 100)" @update:model-value="settings.volBand = $event / 100" /></label>
-      <div v-if="sings && !solo" class="row quiet"><span class="grow"><b>{{ t('{0} guía', t(card.instrument)) }}</b><small class="dim">{{ hush ? t('Callada mientras te escucho por el micrófono') : t('Quitada: tocas tú') }}</small></span><button class="btn soft" @click="setSolo(true)">{{ t('Que suene') }}</button></div>
-      <label v-else-if="sings" class="vol">{{ t('{0} guía', t(card.instrument)) }}<Slider :label="t('Flauta guía')" :min="0" :max="100" :model-value="Math.round(settings.volSolo * 100)" @update:model-value="settings.volSolo = $event / 100" /></label>
-      <Toggle v-model="settings.click" :label="t('Metrónomo')" /><label v-if="settings.click" class="vol">{{ t('Metrónomo') }}<Slider :label="t('Volumen del metrónomo')" :min="0" :max="100" :model-value="Math.round(settings.volClick * 100)" @update:model-value="settings.volClick = $event / 100" /></label>
-      <template v-if="!kids"><h3>{{ t('Antes de empezar') }}</h3><div class="row wrap"><button v-for="n in ([0, 1, 2] as const)" :key="n" class="chip" :aria-pressed="settings.countIn === n" @click="settings.countIn = n">{{ [t('Sin claqueta'), t('Un compás'), t('Dos compases')][n] }}</button></div>
-        <h3>{{ t('Tiempo para coger el instrumento') }}</h3><div class="row wrap"><button v-for="n in ([0, 3, 6] as const)" :key="n" class="chip" :aria-pressed="settings.wait === n" @click="settings.wait = n">{{ n ? t('{0} segundos', n) : t('Ninguno') }}</button></div></template>
+      <label v-if="e.hasBand" class="vol"
+        >{{ card.duo ? t('La otra flauta') : t('Banda')
+        }}<Slider
+          :label="t('Banda')"
+          :min="0"
+          :max="100"
+          :model-value="Math.round(settings.volBand * 100)"
+          @update:model-value="settings.volBand = $event / 100"
+      /></label>
+      <div v-if="sings && !solo" class="row quiet">
+        <span class="grow"
+          ><b>{{ t('{0} guía', t(card.instrument)) }}</b
+          ><small class="dim">{{
+            hush ? t('Callada mientras te escucho por el micrófono') : t('Quitada: tocas tú')
+          }}</small></span
+        ><button class="btn soft" @click="setSolo(true)">{{ t('Que suene') }}</button>
+      </div>
+      <label v-else-if="sings" class="vol"
+        >{{ t('{0} guía', t(card.instrument))
+        }}<Slider
+          :label="t('Flauta guía')"
+          :min="0"
+          :max="100"
+          :model-value="Math.round(settings.volSolo * 100)"
+          @update:model-value="settings.volSolo = $event / 100"
+      /></label>
+      <Toggle v-model="settings.click" :label="t('Metrónomo')" /><label v-if="settings.click" class="vol"
+        >{{ t('Metrónomo')
+        }}<Slider
+          :label="t('Volumen del metrónomo')"
+          :min="0"
+          :max="100"
+          :model-value="Math.round(settings.volClick * 100)"
+          @update:model-value="settings.volClick = $event / 100"
+      /></label>
+      <template v-if="!kids"
+        ><h3>{{ t('Antes de empezar') }}</h3>
+        <div class="row wrap">
+          <button
+            v-for="n in [0, 1, 2] as const"
+            :key="n"
+            class="chip"
+            :aria-pressed="settings.countIn === n"
+            @click="settings.countIn = n"
+          >
+            {{ [t('Sin claqueta'), t('Un compás'), t('Dos compases')][n] }}
+          </button>
+        </div>
+        <h3>{{ t('Tiempo para coger el instrumento') }}</h3>
+        <div class="row wrap">
+          <button
+            v-for="n in [0, 3, 6] as const"
+            :key="n"
+            class="chip"
+            :aria-pressed="settings.wait === n"
+            @click="settings.wait = n"
+          >
+            {{ n ? t('{0} segundos', n) : t('Ninguno') }}
+          </button>
+        </div></template
+      >
     </Sheet>
     <Sheet v-if="sheet === 'loop'" :title="label" @close="sheet = ''">
-      <Toggle v-model="ramp.on" :label="t('Subir la velocidad sola')" :note="t('Un 5 % más cada {0}, hasta el 100 %', ramp.every === 1 ? t('vuelta') : t('{0} vueltas', ramp.every))" />
-      <div v-if="ramp.on" class="row wrap"><button v-for="n in [1, 2, 4]" :key="n" class="chip" :aria-pressed="ramp.every === n" @click="ramp.every = n">{{ t('Cada {0}', n === 1 ? t('vuelta') : t('{0} vueltas', n)) }}</button></div>
-      <Toggle v-model="settings.loopBreath" :label="t('Un compás de claqueta entre vueltas')" :note="t('Para respirar y colocarte')" />
-      <div class="row acts"><button class="btn soft grow" @click="setLoop(null); pick()">{{ t('Elegir otro trozo') }}</button><button class="btn soft grow" @click="setLoop(null); sheet = ''">{{ t('Tocar entera') }}</button></div>
+      <Toggle
+        v-model="ramp.on"
+        :label="t('Subir la velocidad sola')"
+        :note="
+          t(
+            'Un 5 % más cada {0}, hasta el 100 %',
+            ramp.every === 1 ? t('vuelta') : t('{0} vueltas', ramp.every),
+          )
+        "
+      />
+      <div v-if="ramp.on" class="row wrap">
+        <button
+          v-for="n in [1, 2, 4]"
+          :key="n"
+          class="chip"
+          :aria-pressed="ramp.every === n"
+          @click="ramp.every = n"
+        >
+          {{ t('Cada {0}', n === 1 ? t('vuelta') : t('{0} vueltas', n)) }}
+        </button>
+      </div>
+      <Toggle
+        v-model="settings.loopBreath"
+        :label="t('Un compás de claqueta entre vueltas')"
+        :note="t('Para respirar y colocarte')"
+      />
+      <div class="row acts">
+        <button
+          class="btn soft grow"
+          @click="
+            setLoop(null);
+            pick();
+          "
+        >
+          {{ t('Elegir otro trozo') }}</button><button
+          class="btn soft grow"
+          @click="
+            setLoop(null);
+            sheet = '';
+          "
+        >
+          {{ t('Tocar entera') }}
+        </button>
+      </div>
     </Sheet>
     <Sheet v-if="sheet === 'view'" :title="t('Partitura')" @close="sheet = ''">
-      <label class="vol">{{ t('Tamaño de las notas') }}<Slider :label="t('Tamaño')" :min="70" :max="170" :step="10" :model-value="Math.round(settings.zoom * 100)" @update:model-value="settings.zoom = $event / 100" /></label>
+      <label class="vol"
+        >{{ t('Tamaño de las notas')
+        }}<Slider
+          :label="t('Tamaño')"
+          :min="70"
+          :max="170"
+          :step="10"
+          :model-value="Math.round(settings.zoom * 100)"
+          @update:model-value="settings.zoom = $event / 100"
+      /></label>
       <Toggle v-model="settings.names" :label="t('Nombres de las notas')" />
+      <Toggle
+        v-if="!settings.names && !kids"
+        v-model="settings.nameNow"
+        :label="t('Nombre de la nota que suena')"
+        :note="t('Debajo de la partitura, mientras tocas')"
+      />
       <Graphics brief />
     </Sheet>
     <Sheet v-if="sheet === 'ear'" :title="t('Escucharme al tocar')" @close="sheet = ''">
-      <Toggle v-model="settings.ear" :label="t('Usar el micrófono')" :note="t('Al parar verás en la partitura qué notas han salido distintas')" />
-      <Toggle v-if="settings.ear && sings" :model-value="guide" @update:model-value="setSolo($event)" :label="t('Que suene también la flauta guía')" :note="t('Solo con auriculares: por un altavoz la confundiría contigo')" />
+      <Toggle
+        v-model="settings.ear"
+        :label="t('Usar el micrófono')"
+        :note="t('Al parar verás en la partitura qué notas han salido distintas')"
+      />
+      <Toggle
+        v-if="settings.ear && sings"
+        :model-value="guide"
+        @update:model-value="setSolo($event)"
+        :label="t('Que suene también la flauta guía')"
+        :note="t('Solo con auriculares: por un altavoz la confundiría contigo')"
+      />
       <p v-if="micError" role="alert" class="er">{{ t(micError) }}</p>
-      <p class="dim small tip">{{ t('Cuanto menos oiga el micrófono a la banda, mejor te oye a ti: lo ideal son unos auriculares, o el altavoz lejos y tú cerca. Si no está seguro de una nota, no la cuenta.') }}</p><p class="dim small tip">{{ t('El sonido no se guarda ni sale de este dispositivo.') }}</p>
+      <p class="dim small tip">
+        {{
+          t(
+            'Cuanto menos oiga el micrófono a la banda, mejor te oye a ti: lo ideal son unos auriculares, o el altavoz lejos y tú cerca. Si no está seguro de una nota, no la cuenta.',
+          )
+        }}
+      </p>
+      <p class="dim small tip">{{ t('El sonido no se guarda ni sale de este dispositivo.') }}</p>
     </Sheet>
     <SpeakerSheet v-if="sheet === 'speaker'" @close="sheet = ''" />
-    <Transition name="pop"><div v-if="making" class="nxt mk" role="status"><small>{{ t('Preparando la flauta guía…') }}</small><strong class="num">{{ Math.round(made * 100) }} %</strong><i :style="{ transform: `scaleX(${Math.max(0.02, made)})` }" /><button class="btn soft" @click="without">{{ t('Seguir sin flauta') }}</button></div></Transition>
-    <Transition name="pop"><div v-if="coming" class="nxt" role="status"><small>{{ t('Ahora viene') }}</small><strong>{{ moveName(coming) }}</strong><i /><div class="row"><button class="btn soft" @click="stay">{{ t('Quedarme aquí') }}</button><button class="btn main" @click="proceed"><Icon name="play" />{{ t('Seguir') }}</button></div></div></Transition>
-    <Results v-if="done && info" :suite="route.suite && route.flowing" :session="done" :info="info" :next="next" :report="report" :thinking="thinking" @look="done = null" @rated="rated" @again="again" @leave="back()" />
+    <Transition name="pop"
+      ><div v-if="making" class="nxt mk" role="status">
+        <small>{{ t('Preparando la flauta guía…') }}</small><strong class="num"
+          >{{ Math.round(made * 100) }} %</strong
+        ><i :style="{ transform: `scaleX(${Math.max(0.02, made)})` }" /><button
+          class="btn soft"
+          @click="without"
+        >
+          {{ t('Seguir sin flauta') }}
+        </button>
+      </div></Transition
+    >
+    <Transition name="pop"
+      ><div v-if="coming" class="nxt" role="status">
+        <small>{{ t('Ahora viene') }}</small><strong>{{ moveName(coming) }}</strong
+        ><i />
+        <div class="row">
+          <button class="btn soft" @click="stay">{{ t('Quedarme aquí') }}</button><button
+            class="btn main"
+            @click="proceed"
+          >
+            <Icon name="play" />{{ t('Seguir') }}
+          </button>
+        </div>
+      </div></Transition
+    >
+    <Results
+      v-if="done && info"
+      :suite="route.suite && route.flowing"
+      :session="done"
+      :info="info"
+      :next="next"
+      :report="report"
+      :thinking="thinking"
+      @look="done = null"
+      @rated="rated"
+      @again="again"
+      @leave="back()"
+    />
   </div>
 </template>
 
 <style scoped>
-.stand{position:absolute;inset:0;overflow:hidden;background:var(--page);color:var(--pen);--mk:#cf3d17}
-.nxt{position:absolute;left:50%;top:50%;translate:-50% -50%;width:min(420px,calc(100% - 32px));padding:26px 26px 20px;border-radius:30px;background:var(--bg2);color:var(--ink);text-align:center;display:grid;gap:4px;z-index:6;box-shadow:0 14px 50px #0007}.nxt small{font-size:17px;color:var(--dim)}.nxt strong{font:800 34px/1.1 var(--display)}.nxt i{height:5px;border-radius:3px;margin:16px 0;background:var(--amber);transform-origin:left;animation:nxt 5s linear both}.nxt .btn{flex:1}.nxt .btn.soft{background:var(--card2);color:var(--ink)}.mk i{animation:none;transition:transform .2s linear}@keyframes nxt{from{transform:scaleX(0)}}
-.stand.night{--mk:#ffc46b;--key:color-mix(in srgb,var(--edge) 78%,#fff)}
+.stand {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--page);
+  color: var(--pen);
+  --mk: #cf3d17;
+}
+.nxt {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  width: min(420px, calc(100% - 32px));
+  padding: 26px 26px 20px;
+  border-radius: 30px;
+  background: var(--bg2);
+  color: var(--ink);
+  text-align: center;
+  display: grid;
+  gap: 4px;
+  z-index: 6;
+  box-shadow: 0 14px 50px #0007;
+}
+.nxt small {
+  font-size: 17px;
+  color: var(--dim);
+}
+.nxt strong {
+  font: 800 34px/1.1 var(--display);
+}
+.nxt i {
+  height: 5px;
+  border-radius: 3px;
+  margin: 16px 0;
+  background: var(--amber);
+  transform-origin: left;
+  animation: nxt 5s linear both;
+}
+.nxt .btn {
+  flex: 1;
+}
+.nxt .btn.soft {
+  background: var(--card2);
+  color: var(--ink);
+}
+.mk i {
+  animation: none;
+  transition: transform 0.2s linear;
+}
+@keyframes nxt {
+  from {
+    transform: scaleX(0);
+  }
+}
+.stand.night {
+  --mk: #ffc46b;
+  --key: color-mix(in srgb, var(--edge) 78%, #fff);
+}
 /* The paper scrolls with the notes; the light and the ink stay on the glass, between the two */
-.roll{position:relative;min-height:100%;background:var(--tile) 0 0/768px}
-.glass{position:absolute;inset:0;pointer-events:none}.glass.off{opacity:0;transition:opacity .3s}.glass :deep(canvas){position:sticky;top:0;display:block;width:100%;height:100vh;height:100dvh}
-.view{position:absolute;inset:0;touch-action:pan-y;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;cursor:pointer}.view::-webkit-scrollbar{display:none}
-.paper{position:relative;max-width:1320px;margin:0 auto;padding:calc(92px + var(--st)) calc(10px + var(--sr)) 60vh calc(10px + var(--sl))}
-.score{color:inherit}.score :deep(svg){display:block;width:100%;height:auto;color:inherit;fill:currentColor}.score :deep(.sys){contain:layout style;will-change:transform}.score :deep(.sys+.sys){margin-top:6px}.named .score :deep(.sys+.sys){margin-top:26px}
-.score.lit:not(.hued) :deep(g.on){color:var(--lit);fill:var(--lit);stroke:var(--lit)}.score.lit :deep(g.on .notehead){transform:scale(1.22);transform-box:fill-box;transform-origin:center}.score :deep(.ash),.score.strung :deep(g.staff>path){visibility:hidden}.score :deep(.back){animation:back .5s ease-out}
+.roll {
+  position: relative;
+  min-height: 100%;
+  background: var(--tile) 0 0/768px;
+}
+.glass {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.glass.off {
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.glass :deep(canvas) {
+  position: sticky;
+  top: 0;
+  display: block;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+}
+.view {
+  position: absolute;
+  inset: 0;
+  touch-action: pan-y;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  cursor: pointer;
+}
+.view::-webkit-scrollbar {
+  display: none;
+}
+.paper {
+  position: relative;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: calc(92px + var(--st)) calc(10px + var(--sr)) 60vh calc(10px + var(--sl));
+}
+.score {
+  color: inherit;
+}
+.score :deep(svg) {
+  display: block;
+  width: 100%;
+  height: auto;
+  color: inherit;
+  fill: currentColor;
+}
+.score :deep(.sys) {
+  contain: layout style;
+  will-change: transform;
+}
+.score :deep(.sys + .sys) {
+  margin-top: 6px;
+}
+.named .score :deep(.sys + .sys) {
+  margin-top: 26px;
+}
+.score.lit:not(.hued) :deep(g.on) {
+  color: var(--lit);
+  fill: var(--lit);
+  stroke: var(--lit);
+}
+.score.lit :deep(g.on .notehead) {
+  transform: scale(1.22);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.score :deep(.ash),
+.score.strung :deep(g.staff > path) {
+  visibility: hidden;
+}
+.score :deep(.back) {
+  animation: back 0.5s ease-out;
+}
 /* The cursor lies under the notes, and behind it the way it came. No masks: the first one that moves stops the screen for a moment */
-.curs{position:absolute;left:0;top:0;pointer-events:none}.curs.none,.curs.frame :deep(.cur),.curs:not(.frame) :deep(.fr){display:none}
-.curs :deep(.fr){position:absolute;left:0;top:0;border-radius:9px;background:color-mix(in srgb,var(--tone) 24%,#0000);box-shadow:inset 0 0 0 2.5px color-mix(in srgb,var(--tone) 88%,var(--pen));will-change:transform}
-.curs :deep(.cur){position:absolute;left:0;top:0;width:0;will-change:transform,opacity}
-.curs :deep(.cur::before){content:"";position:absolute;inset:0 auto 0 calc(var(--w)/-2);width:var(--w);border-radius:0 8px 8px 0;background:color-mix(in srgb,var(--tone) 62%,#0000);box-shadow:0 0 0 1px color-mix(in srgb,var(--pen) 13%,#0000),0 3px 14px color-mix(in srgb,var(--pen) 15%,#0000)}
-.curs :deep(i){position:absolute;inset:0 calc(var(--w)/2) 0 auto;width:230px;transform-origin:100% 0;transform:scaleX(.01);will-change:transform;background:linear-gradient(270deg,color-mix(in srgb,var(--tone) 62%,#0000),color-mix(in srgb,var(--tone) 46%,#0000) 24%,color-mix(in srgb,var(--tone) 20%,#0000) 58%,color-mix(in srgb,var(--tone) 5%,#0000) 86%,#0000)}.curs.block:not(.bare) :deep(.cur::before){clip-path:inset(-24px -24px -24px 0)}
-.curs.bare :deep(i){display:none}.curs.bare :deep(.cur::before){border-radius:8px}.curs.line :deep(i),.curs.glow :deep(i){right:0}.curs.line :deep(.cur::before){left:-1.5px;width:3px;border-radius:2px;background:var(--tone)}
-.curs.glow :deep(.cur::before){left:-20px;width:40px;border-radius:0;box-shadow:none;background:radial-gradient(closest-side,color-mix(in srgb,var(--tone) 78%,#0000),color-mix(in srgb,var(--tone) 34%,#0000) 45%,color-mix(in srgb,var(--tone) 9%,#0000) 74%,#0000)}
-.curs.glow :deep(i){background:radial-gradient(100% 50% at 100% 50%,color-mix(in srgb,var(--tone) 42%,#0000),color-mix(in srgb,var(--tone) 16%,#0000) 55%,#0000)}
-.score.hued :deep(g.c0){color:var(--c0);fill:var(--c0);stroke:var(--c0)}.score.hued :deep(g.c1){color:var(--c1);fill:var(--c1);stroke:var(--c1)}.score.hued :deep(g.c2){color:var(--c2);fill:var(--c2);stroke:var(--c2)}.score.hued :deep(g.c3){color:var(--c3);fill:var(--c3);stroke:var(--c3)}.score.hued :deep(g.c4){color:var(--c4);fill:var(--c4);stroke:var(--c4)}.score.hued :deep(g.c5){color:var(--c5);fill:var(--c5);stroke:var(--c5)}.score.hued :deep(g.c6){color:var(--c6);fill:var(--c6);stroke:var(--c6)}
-.lp{position:absolute;left:0;top:0;background:var(--mk);opacity:.15}.lp.a{border-radius:14px 0 0 14px}.lp.z{border-radius:0 14px 14px 0}.lp.a.z{border-radius:14px}
-.tag{position:absolute;left:0;top:0;width:0;pointer-events:none}.tag b{position:absolute;transform:translateX(-50%);font:600 14px/1 var(--display);opacity:.85}.kids .tag b{font-size:17px}
-.pen{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:visible;animation:back .5s ease}.pen path,.said path{fill:none;stroke:#b8321f;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;opacity:.86}.pen text{font:700 15px var(--display);fill:#b8321f;text-anchor:middle}.night .pen path,.night .said path{stroke:#ff9d7a}.night .pen text{fill:#ff9d7a}
-.said{position:absolute;left:50%;bottom:calc(118px + var(--sb));transform:translateX(-50%);display:flex;align-items:center;gap:6px 18px;flex-wrap:wrap;justify-content:center;width:max-content;max-width:calc(100% - 24px);padding:6px 10px 6px 20px;min-height:52px;border-radius:26px;background:#fbf5e6;color:#1d1815;box-shadow:0 4px 18px #0003;font-weight:600;font-size:16px;animation:rise .4s var(--ease)}.night .said{background:var(--key);color:#f7f0e1}.said b{font:800 24px var(--display)}.said span{display:inline-flex;align-items:center;gap:5px}.said svg{height:22px}.said button{width:44px;height:44px;display:grid;place-items:center;opacity:.7}.tips{padding:14px 14px 14px 22px;gap:12px 22px}.tips ul{margin:0;padding:0;list-style:none;font-weight:400;line-height:1.55}.tips b{font:600 1em var(--body)}.said .btn{width:auto;height:auto;display:inline-flex;opacity:1}
-.quiet{margin:6px 0 14px}.quiet small{display:block;font-size:15px;font-weight:400}
-.size{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:14px 26px;border-radius:30px;background:#17212be6;color:#f7f0e1;font:800 34px/1 var(--display);pointer-events:none}.er{color:#ffc4b3;margin:6px 0}.tip{margin-top:12px}
-.line{position:absolute;inset:auto 0 0;height:4px}.line i{display:block;height:100%;background:var(--mk);transform-origin:0 0;transform:scaleX(0)}
-.kids .line{height:12px;background:#17324d1f;z-index:2}.kids .line i{background:#ffb42e}.rider{position:absolute;left:0;bottom:4px;width:64px;height:64px;pointer-events:none}.rider img{width:64px;height:64px;transform-origin:50% 100%}.rider .hop{animation:hop .6s ease-in-out infinite}@keyframes hop{0%,to{transform:translateY(0) scale(1.05,.95)}50%{transform:translateY(-14px) rotate(6deg)}}
-.kids .ctl{bottom:calc(84px + var(--sb))}.stand.kids .solo{bottom:calc(88px + var(--sb))}@media (max-width:880px){.stand.kids .solo{bottom:calc(164px + var(--sb))}}@media (max-height:480px){.stand.kids .solo,.kids .ctl{bottom:calc(70px + var(--sb))}}
-.top{isolation:isolate;position:absolute;inset:0 0 auto;display:flex;align-items:center;gap:10px;padding:calc(12px + var(--st)) calc(14px + var(--sr)) 26px calc(14px + var(--sl));transition:transform .45s var(--ease),opacity .3s}
-.top::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--edge) var(--tile) 0 0/768px;-webkit-mask:linear-gradient(#000 55%,#0000);mask:linear-gradient(#000 55%,#0000)}
-.playing .top{transform:translateY(-100%);opacity:0;pointer-events:none}
-.ttl{min-width:0}.ttl h1{font-size:21px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ttl p{font-size:15px;opacity:.72;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.stand .btn.soft{background:#17212b;color:#f7f0e1}.night .btn.soft{background:var(--key)}.stand .top .btn.soft{background:#17212b18;color:inherit}.night .top .btn.soft{background:#ffffff1a}
-.stand .btn.sel,.stand .top .btn.sel{background:var(--amber);color:#2a1c04}
-.ctl{position:absolute;left:50%;bottom:calc(18px + var(--sb));transform:translateX(-50%);display:flex;align-items:center;justify-content:center;gap:10px;animation:rise .4s var(--ease);max-width:calc(100% - 20px)}.go{width:84px;height:84px;border-radius:42px;padding:0;flex:none;box-shadow:0 8px 26px #0005}.go svg{margin-left:3px}
+.curs {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+}
+.curs.none,
+.curs.frame :deep(.cur),
+.curs:not(.frame) :deep(.fr) {
+  display: none;
+}
+.curs :deep(.fr) {
+  position: absolute;
+  left: 0;
+  top: 0;
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--tone) 24%, #0000);
+  box-shadow: inset 0 0 0 2.5px color-mix(in srgb, var(--tone) 88%, var(--pen));
+  will-change: transform;
+}
+.curs :deep(.cur) {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  will-change: transform, opacity;
+}
+.curs :deep(.cur::before) {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 calc(var(--w) / -2);
+  width: var(--w);
+  border-radius: 0 8px 8px 0;
+  background: color-mix(in srgb, var(--tone) 62%, #0000);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--pen) 13%, #0000),
+    0 3px 14px color-mix(in srgb, var(--pen) 15%, #0000);
+}
+.curs :deep(i) {
+  position: absolute;
+  inset: 0 calc(var(--w) / 2) 0 auto;
+  width: 230px;
+  transform-origin: 100% 0;
+  transform: scaleX(0.01);
+  will-change: transform;
+  background: linear-gradient(
+    270deg,
+    color-mix(in srgb, var(--tone) 62%, #0000),
+    color-mix(in srgb, var(--tone) 46%, #0000) 24%,
+    color-mix(in srgb, var(--tone) 20%, #0000) 58%,
+    color-mix(in srgb, var(--tone) 5%, #0000) 86%,
+    #0000
+  );
+}
+.curs.block:not(.bare) :deep(.cur::before) {
+  clip-path: inset(-24px -24px -24px 0);
+}
+.curs.bare :deep(i) {
+  display: none;
+}
+.curs.bare :deep(.cur::before) {
+  border-radius: 8px;
+}
+.curs.line :deep(i),
+.curs.glow :deep(i) {
+  right: 0;
+}
+.curs.line :deep(.cur::before) {
+  left: -1.5px;
+  width: 3px;
+  border-radius: 2px;
+  background: var(--tone);
+}
+.curs.glow :deep(.cur::before) {
+  left: -20px;
+  width: 40px;
+  border-radius: 0;
+  box-shadow: none;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--tone) 78%, #0000),
+    color-mix(in srgb, var(--tone) 34%, #0000) 45%,
+    color-mix(in srgb, var(--tone) 9%, #0000) 74%,
+    #0000
+  );
+}
+.curs.glow :deep(i) {
+  background: radial-gradient(
+    100% 50% at 100% 50%,
+    color-mix(in srgb, var(--tone) 42%, #0000),
+    color-mix(in srgb, var(--tone) 16%, #0000) 55%,
+    #0000
+  );
+}
+.score.hued :deep(g.c0) {
+  color: var(--c0);
+  fill: var(--c0);
+  stroke: var(--c0);
+}
+.score.hued :deep(g.c1) {
+  color: var(--c1);
+  fill: var(--c1);
+  stroke: var(--c1);
+}
+.score.hued :deep(g.c2) {
+  color: var(--c2);
+  fill: var(--c2);
+  stroke: var(--c2);
+}
+.score.hued :deep(g.c3) {
+  color: var(--c3);
+  fill: var(--c3);
+  stroke: var(--c3);
+}
+.score.hued :deep(g.c4) {
+  color: var(--c4);
+  fill: var(--c4);
+  stroke: var(--c4);
+}
+.score.hued :deep(g.c5) {
+  color: var(--c5);
+  fill: var(--c5);
+  stroke: var(--c5);
+}
+.score.hued :deep(g.c6) {
+  color: var(--c6);
+  fill: var(--c6);
+  stroke: var(--c6);
+}
+.lp {
+  position: absolute;
+  left: 0;
+  top: 0;
+  background: var(--mk);
+  opacity: 0.15;
+}
+.lp.a {
+  border-radius: 14px 0 0 14px;
+}
+.lp.z {
+  border-radius: 0 14px 14px 0;
+}
+.lp.a.z {
+  border-radius: 14px;
+}
+.tag {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  pointer-events: none;
+}
+.tag b {
+  position: absolute;
+  transform: translateX(-50%);
+  font: 600 14px/1 var(--display);
+  opacity: 0.85;
+}
+.tag.now b {
+  margin-top: 4px;
+  padding: 4px 11px 5px;
+  border-radius: 14px;
+  font-size: 21px;
+  opacity: 1;
+  color: var(--edge);
+  background: var(--lit);
+}
+.tag.now.off {
+  visibility: hidden;
+}
+.kids .tag b {
+  font-size: 17px;
+}
+.pen {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+  animation: back 0.5s ease;
+}
+.pen path,
+.said path {
+  fill: none;
+  stroke: #b8321f;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.86;
+}
+.pen text {
+  font: 700 15px var(--display);
+  fill: #b8321f;
+  text-anchor: middle;
+}
+.night .pen path,
+.night .said path {
+  stroke: #ff9d7a;
+}
+.night .pen text {
+  fill: #ff9d7a;
+}
+.said {
+  position: absolute;
+  left: 50%;
+  bottom: calc(118px + var(--sb));
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 6px 18px;
+  flex-wrap: wrap;
+  justify-content: center;
+  width: max-content;
+  max-width: calc(100% - 24px);
+  padding: 6px 10px 6px 20px;
+  min-height: 52px;
+  border-radius: 26px;
+  background: #fbf5e6;
+  color: #1d1815;
+  box-shadow: 0 4px 18px #0003;
+  font-weight: 600;
+  font-size: 16px;
+  animation: rise 0.4s var(--ease);
+}
+.night .said {
+  background: var(--key);
+  color: #f7f0e1;
+}
+.said b {
+  font: 800 24px var(--display);
+}
+.said span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.said svg {
+  height: 22px;
+}
+.said button {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  opacity: 0.7;
+}
+.tips {
+  padding: 14px 14px 14px 22px;
+  gap: 12px 22px;
+}
+.tips ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-weight: 400;
+  line-height: 1.55;
+}
+.tips b {
+  font: 600 1em var(--body);
+}
+.said .btn {
+  width: auto;
+  height: auto;
+  display: inline-flex;
+  opacity: 1;
+}
+.quiet {
+  margin: 6px 0 14px;
+}
+.quiet small {
+  display: block;
+  font-size: 15px;
+  font-weight: 400;
+}
+.size {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  padding: 14px 26px;
+  border-radius: 30px;
+  background: #17212be6;
+  color: #f7f0e1;
+  font: 800 34px/1 var(--display);
+  pointer-events: none;
+}
+.er {
+  color: #ffc4b3;
+  margin: 6px 0;
+}
+.tip {
+  margin-top: 12px;
+}
+.line {
+  position: absolute;
+  inset: auto 0 0;
+  height: 4px;
+}
+.line i {
+  display: block;
+  height: 100%;
+  background: var(--mk);
+  transform-origin: 0 0;
+  transform: scaleX(0);
+}
+.kids .line {
+  height: 12px;
+  background: #17324d1f;
+  z-index: 2;
+}
+.kids .line i {
+  background: #ffb42e;
+}
+.rider {
+  position: absolute;
+  left: 0;
+  bottom: 4px;
+  width: 64px;
+  height: 64px;
+  pointer-events: none;
+}
+.rider img {
+  width: 64px;
+  height: 64px;
+  transform-origin: 50% 100%;
+}
+.rider .hop {
+  animation: hop 0.6s ease-in-out infinite;
+}
+@keyframes hop {
+  0%,
+  to {
+    transform: translateY(0) scale(1.05, 0.95);
+  }
+  50% {
+    transform: translateY(-14px) rotate(6deg);
+  }
+}
+.kids .ctl {
+  bottom: calc(84px + var(--sb));
+}
+.stand.kids .solo {
+  bottom: calc(88px + var(--sb));
+}
+@media (max-width: 880px) {
+  .stand.kids .solo {
+    bottom: calc(164px + var(--sb));
+  }
+}
+@media (max-height: 480px) {
+  .stand.kids .solo,
+  .kids .ctl {
+    bottom: calc(70px + var(--sb));
+  }
+}
+.top {
+  isolation: isolate;
+  position: absolute;
+  inset: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: calc(12px + var(--st)) calc(14px + var(--sr)) 26px calc(14px + var(--sl));
+  transition:
+    transform 0.45s var(--ease),
+    opacity 0.3s;
+}
+.top::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--edge) var(--tile) 0 0/768px;
+  -webkit-mask: linear-gradient(#000 55%, #0000);
+  mask: linear-gradient(#000 55%, #0000);
+}
+.playing .top {
+  transform: translateY(-100%);
+  opacity: 0;
+  pointer-events: none;
+}
+.ttl {
+  min-width: 0;
+}
+.ttl h1 {
+  font-size: 21px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ttl p {
+  font-size: 15px;
+  opacity: 0.72;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.stand .btn.soft {
+  background: #17212b;
+  color: #f7f0e1;
+}
+.night .btn.soft {
+  background: var(--key);
+}
+.stand .top .btn.soft {
+  background: #17212b18;
+  color: inherit;
+}
+.night .top .btn.soft {
+  background: #ffffff1a;
+}
+.stand .btn.sel,
+.stand .top .btn.sel {
+  background: var(--amber);
+  color: #2a1c04;
+}
+.ctl {
+  position: absolute;
+  left: 50%;
+  bottom: calc(18px + var(--sb));
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  animation: rise 0.4s var(--ease);
+  max-width: calc(100% - 20px);
+}
+.go {
+  width: 84px;
+  height: 84px;
+  border-radius: 42px;
+  padding: 0;
+  flex: none;
+  box-shadow: 0 8px 26px #0005;
+}
+.go svg {
+  margin-left: 3px;
+}
 /* Always in the same corner, playing or not: it is found without looking */
-.stand .solo{position:absolute;left:calc(18px + var(--sl));bottom:calc(32px + var(--sb));display:flex;gap:10px}.stand .solo .btn{min-height:56px;padding:0 22px 0 18px;border-radius:28px;background:#17212b;color:#f7f0e1;box-shadow:0 4px 16px #0003}.stand .solo .round{width:56px;padding:0}.stand.night .solo .btn{background:var(--key)}.stand .solo .btn[aria-pressed=true]{background:var(--amber);color:#2a1c04}
-.pick{background:#17212b;color:#f7f0e1;border-radius:34px;padding:9px 9px 9px 24px;font-weight:600}.night .pick{background:var(--key)}.pick .btn.soft{background:#ffffff22}
-.live{position:absolute;right:calc(14px + var(--sr));top:calc(12px + var(--st));display:flex;align-items:center;gap:14px;font-weight:600;font-size:16px;padding-left:18px;border-radius:26px;background:#17212b26}.night .live{background:color-mix(in srgb,var(--edge) 66%,#0000)}.fps{opacity:.6;font-size:15px}.live button{width:50px;height:50px;display:grid;place-items:center}
-.wait{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:16px;text-align:center;padding:24px;background:var(--edge)}.wait h2{font-size:32px}.wait .dim{color:inherit;opacity:.75}.bar{width:min(300px,70vw);height:8px;border-radius:4px;background:#7777;overflow:hidden}.bar i{display:block;height:100%;background:var(--coral);transform-origin:0 0;transition:transform .3s}
-.count{position:absolute;inset:0;display:grid;place-items:center;font:800 min(46vh,46vw)/1 var(--display);color:var(--mk);pointer-events:none;opacity:.5}
-.pop-enter-active{transition:transform .28s var(--ease),opacity .12s}.pop-leave-active{transition:opacity .16s}.pop-enter-from{transform:scale(1.35);opacity:0}.pop-leave-to{opacity:0}
-.spd{display:flex;align-items:center;justify-content:center;gap:26px;margin-bottom:6px}.spd div{text-align:center;min-width:130px}.spd b{display:block;font:800 48px/1 var(--display)}.wrap{flex-wrap:wrap;gap:8px;margin:6px 0 14px}.vol{display:block;font-weight:600;margin-bottom:4px}h3{font-size:19px;margin:16px 0 4px}.acts{margin-top:18px;flex-wrap:wrap}
-@keyframes back{from{opacity:0}}@keyframes rise{from{transform:translate(-50%,40px);opacity:0}}
-.sh{display:none}
-@media (max-width:880px){.stand .solo{bottom:calc(112px + var(--sb))}.said{bottom:calc(180px + var(--sb))}}
-@media (max-width:560px){.lbl{display:none}.sh{display:inline}.ctl{gap:7px}.ctl .btn:not(.go,.big,.round){padding:0 15px}.opt{display:none}.go{width:76px;height:76px}.kids .ctl .btn{padding:0 14px}.kids .ctl .btn.round{padding:0}}
-@media (max-height:480px){.stand .solo{bottom:calc(82px + var(--sb))}.stand .solo .btn{min-height:46px}.said{bottom:calc(136px + var(--sb));min-height:44px;padding-block:0}.paper{padding-top:calc(64px + var(--st))}.go{width:64px;height:64px}.ctl{bottom:calc(10px + var(--sb))}.top{padding-top:8px}}
+.stand .solo {
+  position: absolute;
+  left: calc(18px + var(--sl));
+  bottom: calc(32px + var(--sb));
+  display: flex;
+  gap: 10px;
+}
+.stand .solo .btn {
+  min-height: 56px;
+  padding: 0 22px 0 18px;
+  border-radius: 28px;
+  background: #17212b;
+  color: #f7f0e1;
+  box-shadow: 0 4px 16px #0003;
+}
+.stand .solo .round {
+  width: 56px;
+  padding: 0;
+}
+.stand.night .solo .btn {
+  background: var(--key);
+}
+.stand .solo .btn[aria-pressed='true'] {
+  background: var(--amber);
+  color: #2a1c04;
+}
+.pick {
+  background: #17212b;
+  color: #f7f0e1;
+  border-radius: 34px;
+  padding: 9px 9px 9px 24px;
+  font-weight: 600;
+}
+.night .pick {
+  background: var(--key);
+}
+.pick .btn.soft {
+  background: #ffffff22;
+}
+.live {
+  position: absolute;
+  right: calc(14px + var(--sr));
+  top: calc(12px + var(--st));
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-weight: 600;
+  font-size: 16px;
+  padding-left: 18px;
+  border-radius: 26px;
+  background: #17212b26;
+}
+.night .live {
+  background: color-mix(in srgb, var(--edge) 66%, #0000);
+}
+.fps {
+  opacity: 0.6;
+  font-size: 15px;
+}
+.live button {
+  width: 50px;
+  height: 50px;
+  display: grid;
+  place-items: center;
+}
+.wait {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 16px;
+  text-align: center;
+  padding: 24px;
+  background: var(--edge);
+}
+.wait h2 {
+  font-size: 32px;
+}
+.wait .dim {
+  color: inherit;
+  opacity: 0.75;
+}
+.bar {
+  width: min(300px, 70vw);
+  height: 8px;
+  border-radius: 4px;
+  background: #7777;
+  overflow: hidden;
+}
+.bar i {
+  display: block;
+  height: 100%;
+  background: var(--coral);
+  transform-origin: 0 0;
+  transition: transform 0.3s;
+}
+.count {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font: 800 min(46vh, 46vw)/1 var(--display);
+  color: var(--mk);
+  pointer-events: none;
+  opacity: 0.5;
+}
+.pop-enter-active {
+  transition:
+    transform 0.28s var(--ease),
+    opacity 0.12s;
+}
+.pop-leave-active {
+  transition: opacity 0.16s;
+}
+.pop-enter-from {
+  transform: scale(1.35);
+  opacity: 0;
+}
+.pop-leave-to {
+  opacity: 0;
+}
+.spd {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 26px;
+  margin-bottom: 6px;
+}
+.spd div {
+  text-align: center;
+  min-width: 130px;
+}
+.spd b {
+  display: block;
+  font: 800 48px/1 var(--display);
+}
+.wrap {
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 6px 0 14px;
+}
+.vol {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+h3 {
+  font-size: 19px;
+  margin: 16px 0 4px;
+}
+.acts {
+  margin-top: 18px;
+  flex-wrap: wrap;
+}
+@keyframes back {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes rise {
+  from {
+    transform: translate(-50%, 40px);
+    opacity: 0;
+  }
+}
+.sh {
+  display: none;
+}
+@media (max-width: 880px) {
+  .stand .solo {
+    bottom: calc(112px + var(--sb));
+  }
+  .said {
+    bottom: calc(180px + var(--sb));
+  }
+}
+@media (max-width: 560px) {
+  .lbl {
+    display: none;
+  }
+  .sh {
+    display: inline;
+  }
+  .ctl {
+    gap: 7px;
+  }
+  .ctl .btn:not(.go, .big, .round) {
+    padding: 0 15px;
+  }
+  .opt {
+    display: none;
+  }
+  .go {
+    width: 76px;
+    height: 76px;
+  }
+  .kids .ctl .btn {
+    padding: 0 14px;
+  }
+  .kids .ctl .btn.round {
+    padding: 0;
+  }
+}
+@media (max-height: 480px) {
+  .stand .solo {
+    bottom: calc(82px + var(--sb));
+  }
+  .stand .solo .btn {
+    min-height: 46px;
+  }
+  .said {
+    bottom: calc(136px + var(--sb));
+    min-height: 44px;
+    padding-block: 0;
+  }
+  .paper {
+    padding-top: calc(64px + var(--st));
+  }
+  .go {
+    width: 64px;
+    height: 64px;
+  }
+  .ctl {
+    bottom: calc(10px + var(--sb));
+  }
+  .top {
+    padding-top: 8px;
+  }
+}
 </style>

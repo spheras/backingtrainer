@@ -1,0 +1,9 @@
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+extend-exclude = [".venv", "samples", "build"]
+
+[tool.ruff.lint]
+# Errors, unused names, import order and the simplifications that cannot change behaviour
+select = ["E", "F", "I", "UP", "B", "C4"]
+ignore = ["E501"]

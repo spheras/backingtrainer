@@ -1,16 +1,59 @@
-import { person } from './people'
+import { person } from './people';
 /** Composers whose face is known: the files in assets/people, by the key of `person` (`tools/bt/bust.py` cuts them out, in grey, all of the same size) */
 const WHO: Record<string, string> = {
-  'Andersen/J': 'andersen', 'Bach/JS': 'bach', 'Beethoven/L': 'beethoven', 'Brahms/J': 'brahms', 'Chaikovski/PI': 'chaikovski', 'Chopin/F': 'chopin', 'Dvořák/A': 'dvorak', 'Elgar/E': 'elgar', 'Fauré/G': 'faure', 'Gonzaga/C': 'gonzaga', 'Gounod/C': 'gounod', 'Grieg/E': 'grieg',
-  'Gruber/FX': 'gruber', 'Haydn/J': 'haydn', 'Hensel/F': 'hensel', 'Holmès/A': 'holmes', 'Händel/GF': 'handel', 'Köhler/E': 'kohler', 'Ligorio/AM': 'ligorio', 'Liliʻuokalani/R': 'liliuokalani', 'Massenet/J': 'massenet', 'Mozart/WA': 'mozart', 'Purcell/H': 'purcell', 'Quantz/JJ': 'quantz',
-  'Satie/E': 'satie', 'Schubert/F': 'schubert', 'Schumann/C': 'clara', 'Schumann/R': 'schumann', 'Silcher/F': 'silcher', 'Sullivan/A': 'sullivan', 'Tegnér/A': 'tegner', 'Telemann/GP': 'telemann', 'Viardot/P': 'viardot', 'Wagner/R': 'wagner', 'Weber/CM': 'weber', 'Work/HC': 'work',
-}
-const PICS = import.meta.glob('../assets/people/*.webp', { eager: true, query: '?url', import: 'default' }) as Record<string, string>
-export const portrait = (key: string): string | undefined => PICS[`../assets/people/${WHO[key]}.webp`]
-export const face = (composer: string) => portrait(person(composer))
-export const FACES = WHO
+  'Andersen/J': 'andersen',
+  'Bach/JS': 'bach',
+  'Beethoven/L': 'beethoven',
+  'Brahms/J': 'brahms',
+  'Chaikovski/PI': 'chaikovski',
+  'Chopin/F': 'chopin',
+  'Dvořák/A': 'dvorak',
+  'Elgar/E': 'elgar',
+  'Fauré/G': 'faure',
+  'Gonzaga/C': 'gonzaga',
+  'Gounod/C': 'gounod',
+  'Grieg/E': 'grieg',
+  'Gruber/FX': 'gruber',
+  'Haydn/J': 'haydn',
+  'Hensel/F': 'hensel',
+  'Holmès/A': 'holmes',
+  'Händel/GF': 'handel',
+  'Köhler/E': 'kohler',
+  'Ligorio/AM': 'ligorio',
+  'Liliʻuokalani/R': 'liliuokalani',
+  'Massenet/J': 'massenet',
+  'Mozart/WA': 'mozart',
+  'Purcell/H': 'purcell',
+  'Quantz/JJ': 'quantz',
+  'Satie/E': 'satie',
+  'Schubert/F': 'schubert',
+  'Schumann/C': 'clara',
+  'Schumann/R': 'schumann',
+  'Silcher/F': 'silcher',
+  'Sullivan/A': 'sullivan',
+  'Tegnér/A': 'tegner',
+  'Telemann/GP': 'telemann',
+  'Viardot/P': 'viardot',
+  'Wagner/R': 'wagner',
+  'Weber/CM': 'weber',
+  'Work/HC': 'work',
+};
+const PICS = import.meta.glob('../assets/people/*.webp', {
+  eager: true,
+  query: '?url',
+  import: 'default',
+}) as Record<string, string>;
+export const portrait = (key: string): string | undefined => PICS[`../assets/people/${WHO[key]}.webp`];
+export const face = (composer: string) => portrait(person(composer));
+export const FACES = WHO;
 /** Pictures made for a piece, by its id: assets/scenes, one file each (`tools/bt/scene.py`). They go before the portrait. */
-const MADE = import.meta.glob('../assets/scenes/*.webp', { eager: true, query: '?url', import: 'default' }) as Record<string, string>
-export const SCENES = Object.keys(MADE).map(k => k.split('/').pop()!.replace('.webp', ''))
-export const figure = (c: { id: string; composer: string }): string | undefined => MADE[`../assets/scenes/${c.id}.webp`] ?? face(c.composer)
-export const PAINTERS = 'E. G. Haussmann (Bach), J. K. Stieler (Beethoven), C. Brasch (Brahms), É. Reutlinger (Chaikovski), L.-A. Bisson (Chopin), F. Hanfstaengl (Clara Schumann, Wagner), J. S. Sargent (Fauré), Bayard & Bertall (Gounod), S. Stief (Gruber), B. Denner (Händel), T. Hardy (Haydn), M. D. Oppenheim (Hensel), J. J. Williams (Liliʻuokalani), E. Pirou (Massenet), J. N. della Croce (Mozart), J. Closterman (Purcell), J. F. Gerhard (Quantz), H. Manuel (Satie), W. A. Rieder (Schubert), J. Kriehuber (Schumann), C. F. Doerr (Silcher), Ellis & Walery (Sullivan), V. D. Preisler (Telemann), C. Bardua (Weber)'
+const MADE = import.meta.glob('../assets/scenes/*.webp', {
+  eager: true,
+  query: '?url',
+  import: 'default',
+}) as Record<string, string>;
+export const SCENES = Object.keys(MADE).map((k) => k.split('/').pop()!.replace('.webp', ''));
+export const figure = (c: { id: string; composer: string }): string | undefined =>
+  MADE[`../assets/scenes/${c.id}.webp`] ?? face(c.composer);
+export const PAINTERS =
+  'E. G. Haussmann (Bach), J. K. Stieler (Beethoven), C. Brasch (Brahms), É. Reutlinger (Chaikovski), L.-A. Bisson (Chopin), F. Hanfstaengl (Clara Schumann, Wagner), J. S. Sargent (Fauré), Bayard & Bertall (Gounod), S. Stief (Gruber), B. Denner (Händel), T. Hardy (Haydn), M. D. Oppenheim (Hensel), J. J. Williams (Liliʻuokalani), E. Pirou (Massenet), J. N. della Croce (Mozart), J. Closterman (Purcell), J. F. Gerhard (Quantz), H. Manuel (Satie), W. A. Rieder (Schubert), J. Kriehuber (Schumann), C. F. Doerr (Silcher), Ellis & Walery (Sullivan), V. D. Preisler (Telemann), C. Bardua (Weber)';

@@ -1,51 +1,131 @@
-import tapUrl from './tap.worklet.js?url&no-inline'
-import type { Expected, Report } from './judge'
-export type { Expected, Heard, Report, Verdict } from './judge'
+import tapUrl from './tap.worklet.js?url&no-inline';
+import type { Expected, Report } from './judge';
+export type { Expected, Heard, Report, Verdict } from './judge';
 
 /** Opens the microphone for as long as somebody is at the stand, and asks for a verdict when they stop */
 export class Ear {
-  private stream: MediaStream | null = null; private src: MediaStreamAudioSourceNode | null = null; private node: AudioWorkletNode | null = null; private w: Worker | null = null; private n = 0; private out: AudioNode | null = null
-  private wait = new Map<number, { ok: (r: Report) => void; no: (e: Error) => void; step?: (p: number) => void }>()
-  name = ''
-  get on() { return !!this.stream?.active }
-  static get possible() { return !!navigator.mediaDevices?.getUserMedia && !!window.AudioWorkletNode }
+  private stream: MediaStream | null = null;
+  private src: MediaStreamAudioSourceNode | null = null;
+  private node: AudioWorkletNode | null = null;
+  private w: Worker | null = null;
+  private n = 0;
+  private out: AudioNode | null = null;
+  private wait = new Map<
+    number,
+    { ok: (r: Report) => void; no: (e: Error) => void; step?: (p: number) => void }
+  >();
+  name = '';
+  get on() {
+    return !!this.stream?.active;
+  }
+  static get possible() {
+    return !!navigator.mediaDevices?.getUserMedia && !!window.AudioWorkletNode;
+  }
 
   /** Throws an error with a text for the user */
   async open(ctx: AudioContext, out: AudioNode) {
-    if (this.on) return; this.close()
-    if (!Ear.possible) throw new Error('Para escucharte, la app tiene que abrirse en una dirección https.')
-    const raw = { echoCancellation: false, noiseSuppression: false, autoGainControl: false }
+    if (this.on) return;
+    this.close();
+    if (!Ear.possible) throw new Error('Para escucharte, la app tiene que abrirse en una dirección https.');
+    const raw = { echoCancellation: false, noiseSuppression: false, autoGainControl: false };
     try {
-      let s = await navigator.mediaDevices.getUserMedia({ audio: raw })
+      let s = await navigator.mediaDevices.getUserMedia({ audio: raw });
       // The microphone of a Bluetooth headset or speaker turns the music into a phone call: the one in the device is better
-      const label = s.getAudioTracks()[0]?.label ?? '', far = /bluetooth|hands-?free|manos libres|headset|airpods|buds/i
+      const label = s.getAudioTracks()[0]?.label ?? '',
+        far = /bluetooth|hands-?free|manos libres|headset|airpods|buds/i;
       if (far.test(label)) {
-        const near = (await navigator.mediaDevices.enumerateDevices()).find(d => d.kind === 'audioinput' && d.deviceId && !['default', 'communications'].includes(d.deviceId) && d.label && !far.test(d.label))
-        if (near) { s.getTracks().forEach(t => t.stop()); s = await navigator.mediaDevices.getUserMedia({ audio: { ...raw, deviceId: { exact: near.deviceId } } }) }
+        const near = (await navigator.mediaDevices.enumerateDevices()).find(
+          (d) =>
+            d.kind === 'audioinput' &&
+            d.deviceId &&
+            !['default', 'communications'].includes(d.deviceId) &&
+            d.label &&
+            !far.test(d.label),
+        );
+        if (near) {
+          s.getTracks().forEach((t) => t.stop());
+          s = await navigator.mediaDevices.getUserMedia({
+            audio: { ...raw, deviceId: { exact: near.deviceId } },
+          });
+        }
       }
-      this.stream = s; this.name = s.getAudioTracks()[0]?.label ?? ''
-      await ctx.audioWorklet.addModule(tapUrl); if (this.stream !== s) return
-      this.w = new Worker(new URL('./ear.worker.ts', import.meta.url), { type: 'module' })
-      this.w.onmessage = ({ data: d }) => { const p = this.wait.get(d.id); if (d.progress !== undefined) return p?.step?.(d.progress); this.wait.delete(d.id); if (d.report) p?.ok(d.report); else p?.no(new Error(d.error)) }
-      this.w.onerror = e => { for (const p of this.wait.values()) p.no(new Error(e.message)); this.wait.clear() }
-      this.src = ctx.createMediaStreamSource(s); this.node = new AudioWorkletNode(ctx, 'tap', { numberOfInputs: 2, numberOfOutputs: 1, outputChannelCount: [1] }); this.out = out
-      const ch = new MessageChannel(); this.node.port.postMessage({ to: ch.port1 }, [ch.port1]); this.w.postMessage({ port: ch.port2, rate: ctx.sampleRate }, [ch.port2])
-      this.src.connect(this.node, 0, 0); out.connect(this.node, 0, 1); this.node.connect(ctx.destination)                 // it gives silence; connected so that every browser runs it
+      this.stream = s;
+      this.name = s.getAudioTracks()[0]?.label ?? '';
+      await ctx.audioWorklet.addModule(tapUrl);
+      if (this.stream !== s) return;
+      this.w = new Worker(new URL('./ear.worker.ts', import.meta.url), { type: 'module' });
+      this.w.onmessage = ({ data: d }) => {
+        const p = this.wait.get(d.id);
+        if (d.progress !== undefined) return p?.step?.(d.progress);
+        this.wait.delete(d.id);
+        if (d.report) p?.ok(d.report);
+        else p?.no(new Error(d.error));
+      };
+      this.w.onerror = (e) => {
+        for (const p of this.wait.values()) p.no(new Error(e.message));
+        this.wait.clear();
+      };
+      this.src = ctx.createMediaStreamSource(s);
+      this.node = new AudioWorkletNode(ctx, 'tap', {
+        numberOfInputs: 2,
+        numberOfOutputs: 1,
+        outputChannelCount: [1],
+      });
+      this.out = out;
+      const ch = new MessageChannel();
+      this.node.port.postMessage({ to: ch.port1 }, [ch.port1]);
+      this.w.postMessage({ port: ch.port2, rate: ctx.sampleRate }, [ch.port2]);
+      this.src.connect(this.node, 0, 0);
+      out.connect(this.node, 0, 1);
+      this.node.connect(ctx.destination); // it gives silence; connected so that every browser runs it
     } catch (x) {
-      this.close(); const n = x instanceof DOMException ? x.name : ''
-      throw new Error(n === 'NotAllowedError' ? (window.top !== window ? 'Esta página de prueba no puede usar el micrófono. En la app sí funciona.' : 'Sin permiso para usar el micrófono. Puedes dárselo en los ajustes del navegador.') : n === 'NotFoundError' ? 'No se encuentra ningún micrófono.' : n ? 'No se ha podido abrir el micrófono. Puede que lo esté usando otra app.' : (x as Error).message)
+      this.close();
+      const n = x instanceof DOMException ? x.name : '';
+      throw new Error(
+        n === 'NotAllowedError'
+          ? window.top !== window
+            ? 'Esta página de prueba no puede usar el micrófono. En la app sí funciona.'
+            : 'Sin permiso para usar el micrófono. Puedes dárselo en los ajustes del navegador.'
+          : n === 'NotFoundError'
+            ? 'No se encuentra ningún micrófono.'
+            : n
+              ? 'No se ha podido abrir el micrófono. Puede que lo esté usando otra app.'
+              : (x as Error).message,
+      );
     }
   }
   /** Forget what was heard until now */
-  clear() { this.w?.postMessage({ clear: true }) }
+  clear() {
+    this.w?.postMessage({ clear: true });
+  }
   /** Notes in seconds of the audio clock. `from`: what was heard before does not count. */
   judge(notes: Expected[], from: number, step?: (p: number) => void): Promise<Report> {
-    const w = this.w; if (!w) return Promise.reject(new Error('El micrófono está cerrado'))
-    return new Promise((ok, no) => { const id = ++this.n; this.wait.set(id, { ok, no, step }); w.postMessage({ id, notes, from }) })
+    const w = this.w;
+    if (!w) return Promise.reject(new Error('El micrófono está cerrado'));
+    return new Promise((ok, no) => {
+      const id = ++this.n;
+      this.wait.set(id, { ok, no, step });
+      w.postMessage({ id, notes, from });
+    });
   }
   close() {
-    this.stream?.getTracks().forEach(t => t.stop()); this.stream = null; this.src?.disconnect(); this.src = null
-    if (this.node) { try { this.out?.disconnect(this.node) } catch { /* it was not connected yet */ } this.node.port.postMessage({ end: true }); this.node.disconnect() } this.node = null
-    this.w?.terminate(); this.w = null; for (const p of this.wait.values()) p.no(new Error('cerrado')); this.wait.clear()
+    this.stream?.getTracks().forEach((t) => t.stop());
+    this.stream = null;
+    this.src?.disconnect();
+    this.src = null;
+    if (this.node) {
+      try {
+        this.out?.disconnect(this.node);
+      } catch {
+        /* it was not connected yet */
+      }
+      this.node.port.postMessage({ end: true });
+      this.node.disconnect();
+    }
+    this.node = null;
+    this.w?.terminate();
+    this.w = null;
+    for (const p of this.wait.values()) p.no(new Error('cerrado'));
+    this.wait.clear();
   }
 }

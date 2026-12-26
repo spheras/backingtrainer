@@ -1,90 +1,203 @@
-import { computed, reactive, ref, shallowRef, watch } from 'vue'
-import type { PieceCard, PieceState, Profile, Session, Settings, Speaker } from './types'
-import { db, getKV, plain, setKV } from './db'
-import { applySession, newState } from './practice'
-import { catalogue, english, stored, tidy, worksAbout, type Texts } from './content'
-import { gather, together } from './works'
-import { lang, speak, t } from './i18n'
-import { tab } from './nav'
+import { computed, reactive, ref, shallowRef, watch } from 'vue';
+import type { PieceCard, PieceState, Profile, Session, Settings, Speaker } from './types';
+import { db, getKV, plain, setKV } from './db';
+import { applySession, newState } from './practice';
+import { catalogue, english, stored, tidy, worksAbout, type Texts } from './content';
+import { gather, together } from './works';
+import { lang, speak, t } from './i18n';
+import { tab } from './nav';
 
 const DEFAULTS: Settings = {
-  lang: 'auto', whole: false, sort: 'level', reverse: false, zoom: 1, paper: 'paper', names: false, fx: 'none', quality: 'auto', detail: 1, late: 1, hue: 'none', cursor: 'frame', tail: true, tone: 'red', lit: true, look: 1, fps: false, ear: false, shown: false, volBand: 0.9, volSolo: 0.7, volClick: 0.7, click: false, countIn: 1, wait: 0, loopBreath: true, a4: 440,
-  speakers: [{ id: 'device', name: 'Este dispositivo', delay: null }], speaker: 'device', keepAwake: true,
-}
-export const settings = reactive<Settings>({ ...DEFAULTS })
-export const profiles = ref<Profile[]>([])
-export const profile = ref<Profile | null>(null)
-const raw = shallowRef<PieceCard[]>([]), texts = shallowRef<Texts>({})
+  lang: 'auto',
+  whole: false,
+  sort: 'level',
+  reverse: false,
+  zoom: 1,
+  paper: 'paper',
+  names: false,
+  nameNow: false,
+  fx: 'none',
+  quality: 'auto',
+  detail: 1,
+  late: 1,
+  hue: 'none',
+  cursor: 'frame',
+  tail: true,
+  tone: 'red',
+  lit: true,
+  look: 1,
+  fps: false,
+  ear: false,
+  shown: false,
+  volBand: 0.9,
+  volSolo: 0.7,
+  volClick: 0.7,
+  click: false,
+  countIn: 1,
+  wait: 0,
+  loopBreath: true,
+  a4: 440,
+  speakers: [{ id: 'device', name: 'Este dispositivo', delay: null }],
+  speaker: 'device',
+  keepAwake: true,
+  invite: { no: 0, until: 0 },
+};
+export const settings = reactive<Settings>({ ...DEFAULTS });
+export const profiles = ref<Profile[]>([]);
+export const profile = ref<Profile | null>(null);
+const raw = shallowRef<PieceCard[]>([]),
+  texts = shallowRef<Texts>({});
 /** The catalogue, with its titles in the language in use. The Spanish ones are kept in `es`, to be found by them too. */
-export const pieces = computed(() => (lang.value === 'es' ? raw.value : raw.value.map(p => { const x = texts.value[p.id]; return x && !p.imported ? { ...p, ...x, es: `${p.title} ${p.subtitle}` } : p })))
+export const pieces = computed(() =>
+  lang.value === 'es'
+    ? raw.value
+    : raw.value.map((p) => {
+        const x = texts.value[p.id];
+        return x && !p.imported ? { ...p, ...x, es: `${p.title} ${p.subtitle}` } : p;
+      }),
+);
 /** The same, as it is shown: the movements of a work, together */
-export const works = computed(() => gather(pieces.value, lang.value === 'es' ? worksAbout() : Object.fromEntries(Object.entries(texts.value).map(([k, x]) => [k, x.about ?? '']))))
-export const states = reactive<Record<string, PieceState>>({})
+export const works = computed(() =>
+  gather(
+    pieces.value,
+    lang.value === 'es'
+      ? worksAbout()
+      : Object.fromEntries(Object.entries(texts.value).map(([k, x]) => [k, x.about ?? ''])),
+  ),
+);
+export const states = reactive<Record<string, PieceState>>({});
 /** With how each work is going */
-export const standing = computed<Record<string, PieceState | undefined>>(() => ({ ...states, ...Object.fromEntries(works.value.filter(w => w.moves).map(w => [w.id, together(w.id, w.moves!, states)])) }))
-export const sessions = shallowRef<Session[]>([])
-export const offline = ref<Set<string>>(new Set())
-export const kids = computed(() => !!profile.value?.kids)
-export const speaker = computed<Speaker>(() => settings.speakers.find(s => s.id === settings.speaker) ?? settings.speakers[0])
-export const COLORS = ['#ff7a59', '#ffb454', '#5fd0b8', '#7fb2ff', '#c79bff', '#ff8fb1']
-export const loadError = ref('')
+export const standing = computed<Record<string, PieceState | undefined>>(() => ({
+  ...states,
+  ...Object.fromEntries(
+    works.value.filter((w) => w.moves).map((w) => [w.id, together(w.id, w.moves!, states)]),
+  ),
+}));
+export const sessions = shallowRef<Session[]>([]);
+export const offline = ref<Set<string>>(new Set());
+export const kids = computed(() => !!profile.value?.kids);
+export const speaker = computed<Speaker>(
+  () => settings.speakers.find((s) => s.id === settings.speaker) ?? settings.speakers[0],
+);
+export const COLORS = ['#ff7a59', '#ffb454', '#5fd0b8', '#7fb2ff', '#c79bff', '#ff8fb1'];
+export const loadError = ref('');
 
-export const toasts = ref<{ id: number; text: string; action?: string; run?: () => void }[]>([])
-let tn = 0
+export const toasts = ref<{ id: number; text: string; action?: string; run?: () => void }[]>([]);
+let tn = 0;
 export function toast(text: string, action?: string, run?: () => void) {
-  const id = ++tn; toasts.value = [...toasts.value.slice(-1), { id, text: t(text), action: action && t(action), run }]
-  setTimeout(() => dismiss(id), action ? 9000 : 4200)
+  const id = ++tn;
+  toasts.value = [...toasts.value.slice(-1), { id, text: t(text), action: action && t(action), run }];
+  setTimeout(() => dismiss(id), action ? 9000 : 4200);
 }
-export const dismiss = (id: number) => { toasts.value = toasts.value.filter(x => x.id !== id) }
+export const dismiss = (id: number) => {
+  toasts.value = toasts.value.filter((x) => x.id !== id);
+};
 
-let saving = 0
+let saving = 0;
 export async function boot() {
-  const kept = (await getKV<Partial<Settings>>('settings')) ?? {}
-  if (!kept.look) { delete kept.cursor; delete kept.fx; if (kept.tone === 'white') delete kept.tone }            // until then the notes went up in smoke and the cursor glided: now both are a choice
-  Object.assign(settings, kept); speak(settings.lang); watch(() => settings.lang, async l => { speak(l); await refreshPieces() })
-  watch(settings, () => { clearTimeout(saving); saving = window.setTimeout(() => void setKV('settings', settings).catch(() => toast('No se han podido guardar los ajustes: el navegador no deja escribir')), 250) }, { deep: true })
-  profiles.value = await (await db()).getAll('profiles')
-  const last = await getKV<string>('profile'), p = profiles.value.find(x => x.id === last) ?? profiles.value[0]
-  if (p) await enter(p)
-  await refreshPieces()
+  const kept = (await getKV<Partial<Settings>>('settings')) ?? {};
+  if (!kept.look) {
+    delete kept.cursor;
+    delete kept.fx;
+    if (kept.tone === 'white') delete kept.tone;
+  } // until then the notes went up in smoke and the cursor glided: now both are a choice
+  Object.assign(settings, kept);
+  speak(settings.lang);
+  watch(
+    () => settings.lang,
+    async (l) => {
+      speak(l);
+      await refreshPieces();
+    },
+  );
+  watch(
+    settings,
+    () => {
+      clearTimeout(saving);
+      saving = window.setTimeout(
+        () =>
+          void setKV('settings', settings).catch(() =>
+            toast('No se han podido guardar los ajustes: el navegador no deja escribir'),
+          ),
+        250,
+      );
+    },
+    { deep: true },
+  );
+  profiles.value = await (await db()).getAll('profiles');
+  const last = await getKV<string>('profile'),
+    p = profiles.value.find((x) => x.id === last) ?? profiles.value[0];
+  if (p) await enter(p);
+  await refreshPieces();
 }
 export async function refreshPieces() {
-  try { if (lang.value === 'en' && !Object.keys(texts.value).length) texts.value = await english(); raw.value = await catalogue(); loadError.value = ''; offline.value = await stored(raw.value); void tidy(raw.value.filter(p => !p.imported)) }
-  catch { loadError.value = 'No se ha podido cargar la biblioteca. Comprueba la conexión y vuelve a intentarlo.' }
+  try {
+    if (lang.value === 'en' && !Object.keys(texts.value).length) texts.value = await english();
+    raw.value = await catalogue();
+    loadError.value = '';
+    offline.value = await stored(raw.value);
+    void tidy(raw.value.filter((p) => !p.imported));
+  } catch {
+    loadError.value = 'No se ha podido cargar la biblioteca. Comprueba la conexión y vuelve a intentarlo.';
+  }
 }
 
 export async function enter(p: Profile) {
-  const d = await db()
-  for (const k of Object.keys(states)) delete states[k]
-  for (const s of await d.getAllFromIndex('states', 'profile', p.id)) states[s.piece] = s
-  sessions.value = await d.getAllFromIndex('sessions', 'profile', p.id)
-  profile.value = p; await setKV('profile', p.id)
+  const d = await db();
+  for (const k of Object.keys(states)) delete states[k];
+  for (const s of await d.getAllFromIndex('states', 'profile', p.id)) states[s.piece] = s;
+  sessions.value = await d.getAllFromIndex('sessions', 'profile', p.id);
+  profile.value = p;
+  await setKV('profile', p.id);
 }
 export async function saveProfile(p: Profile) {
-  await (await db()).put('profiles', plain(p)); const i = profiles.value.findIndex(x => x.id === p.id)
-  profiles.value = i < 0 ? [...profiles.value, p] : profiles.value.map(x => (x.id === p.id ? p : x))
-  if (profile.value?.id === p.id) profile.value = p
+  await (await db()).put('profiles', plain(p));
+  const i = profiles.value.findIndex((x) => x.id === p.id);
+  profiles.value = i < 0 ? [...profiles.value, p] : profiles.value.map((x) => (x.id === p.id ? p : x));
+  if (profile.value?.id === p.id) profile.value = p;
 }
 /** From the children's mode to the complete one and back, whenever one likes */
-export async function childish(on: boolean) { if (!profile.value) return; await saveProfile({ ...profile.value, kids: on }); tab('library') }
+export async function childish(on: boolean) {
+  if (!profile.value) return;
+  await saveProfile({ ...profile.value, kids: on });
+  tab('library');
+}
 export async function removeProfile(id: string) {
-  const d = await db(), tx = d.transaction(['profiles', 'states', 'sessions'], 'readwrite')
-  await tx.objectStore('profiles').delete(id)
-  for (const s of ['states', 'sessions'] as const) for (const k of await tx.objectStore(s).index('profile').getAllKeys(id)) await tx.objectStore(s).delete(k as never)
-  await tx.done; profiles.value = profiles.value.filter(p => p.id !== id)
-  if (profile.value?.id === id) { profile.value = null; if (profiles.value[0]) await enter(profiles.value[0]) }
+  const d = await db(),
+    tx = d.transaction(['profiles', 'states', 'sessions'], 'readwrite');
+  await tx.objectStore('profiles').delete(id);
+  for (const s of ['states', 'sessions'] as const)
+    for (const k of await tx.objectStore(s).index('profile').getAllKeys(id))
+      await tx.objectStore(s).delete(k as never);
+  await tx.done;
+  profiles.value = profiles.value.filter((p) => p.id !== id);
+  if (profile.value?.id === id) {
+    profile.value = null;
+    if (profiles.value[0]) await enter(profiles.value[0]);
+  }
 }
 
-export const stateOf = (piece: string) => states[piece] ?? newState(profile.value?.id ?? '', piece)
-export async function saveState(s: PieceState) { states[s.piece] = s; if (profile.value) await (await db()).put('states', plain(s)) }
-export const patchState = (piece: string, x: Partial<PieceState>) => saveState({ ...stateOf(piece), ...x })
+export const stateOf = (piece: string) => states[piece] ?? newState(profile.value?.id ?? '', piece);
+export async function saveState(s: PieceState) {
+  states[s.piece] = s;
+  if (profile.value) await (await db()).put('states', plain(s));
+}
+export const patchState = (piece: string, x: Partial<PieceState>) => saveState({ ...stateOf(piece), ...x });
 
 /** Heat is written as it happens; the rest of the state when the session ends */
 export async function record(s: Session): Promise<Session> {
-  const id = await (await db()).add('sessions', plain(s)); const done = { ...s, id: id as number }
-  sessions.value = [...sessions.value, done]; await saveState(applySession(stateOf(s.piece), done)); return done
+  const id = await (await db()).add('sessions', plain(s));
+  const done = { ...s, id: id as number };
+  sessions.value = [...sessions.value, done];
+  await saveState(applySession(stateOf(s.piece), done));
+  return done;
 }
 export async function rate(s: Session) {
-  await (await db()).put('sessions', plain(s)); sessions.value = sessions.value.map(x => (x.id === s.id ? s : x))
-  const st = { ...stateOf(s.piece) }; if (!s.completed) return; if (s.rating === 'clean') st.clean = Math.max(st.clean, s.rate); if (s.accuracy !== undefined) st.acc = s.accuracy; await saveState(st)
+  await (await db()).put('sessions', plain(s));
+  sessions.value = sessions.value.map((x) => (x.id === s.id ? s : x));
+  const st = { ...stateOf(s.piece) };
+  if (!s.completed) return;
+  if (s.rating === 'clean') st.clean = Math.max(st.clean, s.rate);
+  if (s.accuracy !== undefined) st.acc = s.accuracy;
+  await saveState(st);
 }

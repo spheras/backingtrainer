@@ -1,65 +1,147 @@
-import { openDB, type DBSchema, type IDBPDatabase } from 'idb'
-import type { PieceInfo, PieceState, Profile, Session } from './types'
+import { openDB, type DBSchema, type IDBPDatabase } from 'idb';
+import type { PieceInfo, PieceState, Profile, Session } from './types';
 
-export interface ImportedPiece { id: string; info: PieceInfo; score: Blob; backing?: Blob; solo?: Blob }
+export interface ImportedPiece {
+  id: string;
+  info: PieceInfo;
+  score: Blob;
+  backing?: Blob;
+  solo?: Blob;
+}
 interface Schema extends DBSchema {
-  kv: { key: string; value: unknown }
-  profiles: { key: string; value: Profile }
-  states: { key: string; value: PieceState; indexes: { profile: string } }
-  sessions: { key: number; value: Session; indexes: { profile: string; at: number } }
-  pieces: { key: string; value: ImportedPiece }
+  kv: { key: string; value: unknown };
+  profiles: { key: string; value: Profile };
+  states: { key: string; value: PieceState; indexes: { profile: string } };
+  sessions: { key: number; value: Session; indexes: { profile: string; at: number } };
+  pieces: { key: string; value: ImportedPiece };
 }
 
-let open: Promise<IDBPDatabase<Schema>> | null = null
+let open: Promise<IDBPDatabase<Schema>> | null = null;
 /** False when the browser does not let us write (private windows, sandboxed pages): everything works, but is forgotten on closing */
-export let lasting = true
-export const db = () => (open ??= real().catch(e => { console.warn('Sin base de datos:', e); lasting = false; return memory() as unknown as IDBPDatabase<Schema> }))
-const real = async () => openDB<Schema>('backingtrainer', 1, {
-  upgrade(d) {
-    d.createObjectStore('kv'); d.createObjectStore('profiles', { keyPath: 'id' })
-    d.createObjectStore('states', { keyPath: 'key' }).createIndex('profile', 'profile')
-    const s = d.createObjectStore('sessions', { keyPath: 'id', autoIncrement: true }); s.createIndex('profile', 'profile'); s.createIndex('at', 'at')
-    d.createObjectStore('pieces', { keyPath: 'id' })
-  },
-  blocking() { void open?.then(d => d.close()); open = null },
-})
+export let lasting = true;
+export const db = () =>
+  (open ??= real().catch((e) => {
+    console.warn('Sin base de datos:', e);
+    lasting = false;
+    return memory() as unknown as IDBPDatabase<Schema>;
+  }));
+const real = async () =>
+  openDB<Schema>('backingtrainer', 1, {
+    upgrade(d) {
+      d.createObjectStore('kv');
+      d.createObjectStore('profiles', { keyPath: 'id' });
+      d.createObjectStore('states', { keyPath: 'key' }).createIndex('profile', 'profile');
+      const s = d.createObjectStore('sessions', { keyPath: 'id', autoIncrement: true });
+      s.createIndex('profile', 'profile');
+      s.createIndex('at', 'at');
+      d.createObjectStore('pieces', { keyPath: 'id' });
+    },
+    blocking() {
+      void open?.then((d) => d.close());
+      open = null;
+    },
+  });
 
 function memory() {
-  const data: Record<string, Map<unknown, any>> = {}, path: Record<string, string> = { profiles: 'id', states: 'key', sessions: 'id', pieces: 'id' }; let n = 0
-  const S = (s: string) => (data[s] ??= new Map())
+  const data: Record<string, Map<unknown, any>> = {},
+    path: Record<string, string> = { profiles: 'id', states: 'key', sessions: 'id', pieces: 'id' };
+  let n = 0;
+  const S = (s: string) => (data[s] ??= new Map());
   const api = {
-    get: async (s: string, k: unknown) => S(s).get(k), getAll: async (s: string) => [...S(s).values()], delete: async (s: string, k: unknown) => { S(s).delete(k) },
-    put: async (s: string, v: any, k?: unknown) => { S(s).set(k ?? v[path[s]], v) }, add: async (s: string, v: any) => { const id = v.id ?? ++n; S(s).set(id, { ...v, id }); return id },
-    getAllFromIndex: async (s: string, i: string, k: unknown) => [...S(s).values()].filter(v => v[i] === k),
-    transaction: () => ({ done: Promise.resolve(), objectStore: (s: string) => ({ get: (k: unknown) => api.get(s, k), getAll: () => api.getAll(s), put: (v: any) => api.put(s, v), add: (v: any) => api.add(s, v), delete: (k: unknown) => api.delete(s, k), index: (i: string) => ({ getAllKeys: async (k: unknown) => [...S(s)].filter(([, v]) => v[i] === k).map(([x]) => x) }) }) }),
-  }
-  return api
+    get: async (s: string, k: unknown) => S(s).get(k),
+    getAll: async (s: string) => [...S(s).values()],
+    delete: async (s: string, k: unknown) => {
+      S(s).delete(k);
+    },
+    put: async (s: string, v: any, k?: unknown) => {
+      S(s).set(k ?? v[path[s]], v);
+    },
+    add: async (s: string, v: any) => {
+      const id = v.id ?? ++n;
+      S(s).set(id, { ...v, id });
+      return id;
+    },
+    getAllFromIndex: async (s: string, i: string, k: unknown) => [...S(s).values()].filter((v) => v[i] === k),
+    transaction: () => ({
+      done: Promise.resolve(),
+      objectStore: (s: string) => ({
+        get: (k: unknown) => api.get(s, k),
+        getAll: () => api.getAll(s),
+        put: (v: any) => api.put(s, v),
+        add: (v: any) => api.add(s, v),
+        delete: (k: unknown) => api.delete(s, k),
+        index: (i: string) => ({
+          getAllKeys: async (k: unknown) => [...S(s)].filter(([, v]) => v[i] === k).map(([x]) => x),
+        }),
+      }),
+    }),
+  };
+  return api;
 }
 
 /** Vue proxies cannot be stored: strip them */
-export const plain = <T>(x: T): T => JSON.parse(JSON.stringify(x))
-export const getKV = async <T>(k: string) => (await (await db()).get('kv', k)) as T | undefined
-export const setKV = async (k: string, v: unknown) => { await (await db()).put('kv', plain(v), k) }
+export const plain = <T>(x: T): T => JSON.parse(JSON.stringify(x));
+export const getKV = async <T>(k: string) => (await (await db()).get('kv', k)) as T | undefined;
+export const setKV = async (k: string, v: unknown) => {
+  await (await db()).put('kv', plain(v), k);
+};
 
-export interface Backup { app: 'backingtrainer'; version: 1; made: number; profiles: Profile[]; states: PieceState[]; sessions: Session[]; settings: unknown }
+export interface Backup {
+  app: 'backingtrainer';
+  version: 1;
+  made: number;
+  profiles: Profile[];
+  states: PieceState[];
+  sessions: Session[];
+  settings: unknown;
+}
 export async function backup(): Promise<Backup> {
-  const d = await db()
-  return { app: 'backingtrainer', version: 1, made: Date.now(), profiles: await d.getAll('profiles'), states: await d.getAll('states'), sessions: await d.getAll('sessions'), settings: await d.get('kv', 'settings') }
+  const d = await db();
+  return {
+    app: 'backingtrainer',
+    version: 1,
+    made: Date.now(),
+    profiles: await d.getAll('profiles'),
+    states: await d.getAll('states'),
+    sessions: await d.getAll('sessions'),
+    settings: await d.get('kv', 'settings'),
+  };
 }
 
 export function checkBackup(x: unknown): Backup {
-  const b = x as Backup
-  if (!b || b.app !== 'backingtrainer' || b.version !== 1 || ![b.profiles, b.states, b.sessions].every(Array.isArray)) throw new Error('Ese archivo no es una copia de BackingTrainer')
-  if (!b.profiles.every(p => typeof p.id === 'string' && typeof p.name === 'string') || !b.states.every(s => typeof s.key === 'string') || !b.sessions.every(s => typeof s.at === 'number' && typeof s.seconds === 'number')) throw new Error('La copia está dañada')
-  return b
+  const b = x as Backup;
+  if (
+    !b ||
+    b.app !== 'backingtrainer' ||
+    b.version !== 1 ||
+    ![b.profiles, b.states, b.sessions].every(Array.isArray)
+  )
+    throw new Error('Ese archivo no es una copia de BackingTrainer');
+  if (
+    !b.profiles.every((p) => typeof p.id === 'string' && typeof p.name === 'string') ||
+    !b.states.every((s) => typeof s.key === 'string') ||
+    !b.sessions.every((s) => typeof s.at === 'number' && typeof s.seconds === 'number')
+  )
+    throw new Error('La copia está dañada');
+  return b;
 }
 
 /** Adds a backup to what is already here. The same practice session is never counted twice. */
 export async function restore(b: Backup) {
-  const d = await db(), tx = d.transaction(['profiles', 'states', 'sessions'], 'readwrite')
-  const have = new Set((await tx.objectStore('sessions').getAll()).map(s => `${s.profile}/${s.at}/${s.piece}`))
-  for (const p of b.profiles) await tx.objectStore('profiles').put(p)
-  for (const s of b.states) { const old = await tx.objectStore('states').get(s.key); if (!old || old.last <= s.last) await tx.objectStore('states').put(s) }
-  for (const s of b.sessions) if (!have.has(`${s.profile}/${s.at}/${s.piece}`)) { const { id: _, ...rest } = s; await tx.objectStore('sessions').add(rest as Session) }
-  await tx.done
+  const d = await db(),
+    tx = d.transaction(['profiles', 'states', 'sessions'], 'readwrite');
+  const have = new Set(
+    (await tx.objectStore('sessions').getAll()).map((s) => `${s.profile}/${s.at}/${s.piece}`),
+  );
+  for (const p of b.profiles) await tx.objectStore('profiles').put(p);
+  for (const s of b.states) {
+    const old = await tx.objectStore('states').get(s.key);
+    if (!old || old.last <= s.last) await tx.objectStore('states').put(s);
+  }
+  for (const s of b.sessions)
+    if (!have.has(`${s.profile}/${s.at}/${s.piece}`)) {
+      const { id: _, ...rest } = s;
+      await tx.objectStore('sessions').add(rest as Session);
+    }
+  await tx.done;
 }
