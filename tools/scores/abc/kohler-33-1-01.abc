@@ -1,0 +1,18 @@
+X:1
+T:Allegro moderato
+C:Ernesto Köhler
+M:4/4
+L:1/8
+K:C
+V:1
+"^Allegro moderato""_dolce"(gab).c' (e'bc').g | (aef).A (e2d)z | (GAG).e (da)g2 | (^fg^c).d (e2=c)z |
+(gab).c' (e'bc').g | (aef).A (e2d)z | (GAG).e (da)g2 | (^fga).b .c'2z2 | (ecB).A (^dcB).A |
+(ec'b).a (a2^g)z | (ba^gf edcB | A^GFE) (c2A)z | (ecB).A (^dcB).A | (ec'b).a (e'2b)z |
+(c'bg).e (^feB).G | (^FGA).B E2ze | (gege) E2ze | !<(!(gege geg!<)!e) | !f!(gfe')L.d' !>(!L.bL.gL.f!>)!L.d |
+"^allargando"Bz(G2{B}A2G2) | "^a tempo"(gab).c' (e'bc').g | (aef).A (e2d)z | (GAG).e (da)g2 | (^fg^c).d (e2=c)z |
+(gab).c' (e'bc').g | (aef).A (e2d)z | (GAG).e (da)g2 | (^fg"_rit."=f').d' .b.g.=f.d | "_a tempo"c2(c'b) (ba)&(ag) |
+.g(^cde f^fag) | (ec)&(c'b) (ba)&(ag) | .g(^cde f^fag) | e2(e'd') (d'^c')&(c'_b) | (_ba)&(ag) (gf)&(fe) |
+(ed^cd gfba) | (agec B)&(gfd | c2).c'.c .b.B.a.A | .g(^cde f^fag) |
+(ec).c'.c .b.B.a.A | .g(^cde f^fag) | e2.e'.e .d'.d.^c'.^c | ._b._B.a.A .g.G.f.F |
+(ed^cd) (gf)&(ba) | (agec B)&G(Hf3/2B/) | .c(EG).A .G(EG).A | .G(EG).d .c(Gc).f |
+.e(Gc).f .e(Gc).f | .e(ce).a .g(eg).d' | c'z.g'.e' (c'g).e.c | (GE).e'.c' .g(eg).c' | c4z4 |]
