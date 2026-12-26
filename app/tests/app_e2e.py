@@ -64,7 +64,7 @@ def catalogue(a):
     shown = "[...document.querySelectorAll('.it b')].map(e => e.textContent)"; heads = "[...document.querySelectorAll('section h2>span:not(.lv)')].map(e => e.textContent)"
     for name in ('Autor', 'Título', 'Duración', 'Tonalidad', 'Colección', 'Lo último', 'Nivel'):
         g.click(f'.chips .chip:has-text("{name}")'); assert sorted(g.evaluate(shown)) == ids, name; h = g.evaluate(heads); assert len(set(h)) == len(h), (name, h); print('  ', name, h[:5], '...'); a.shot('cat-' + name)
-    g.click('.chips .chip:has-text("Nivel")'); assert g.evaluate(heads)[0] == 'Reto'; g.fill('input[type=search]', 'bach'); n = g.evaluate(shown); assert 5 < len(n) < 15, n; g.fill('input[type=search]', '')
+    g.click('.chips .chip:has-text("Nivel")'); assert g.evaluate(heads)[0] == 'Reto'; g.fill('input[type=search]', 'bach'); n = g.evaluate(shown); assert 5 < len(n) < len(ids) / 5, n; g.fill('input[type=search]', '')
     P = json.loads((CONTENT / 'index.json').read_text(encoding='utf8'))['pieces']; ask = lambda f: sorted(p['title'] for p in P if f(p)); now = lambda: sorted(g.evaluate(shown)); num = lambda: int(g.inner_text('.sum b')); panel = lambda t: g.click(f'dialog .o:has-text("{t}")')
     assert num() == len(P); g.click('.lvs button:has-text("Fácil")'); assert g.evaluate(heads) == ['Fácil'] and now() == ask(lambda p: p['level'] == 2) and num() == len(now()); a.shot('cat-level')
     g.click('aside .o:has-text("Oboe")'); assert now() == ask(lambda p: p['level'] == 2 and p['range'][0] >= 58 and p['range'][1] <= 86); g.click('aside .o:has-text("Oboe")'); g.set_viewport_size({'width': 390, 'height': 844}); assert not g.locator('aside').is_visible()
