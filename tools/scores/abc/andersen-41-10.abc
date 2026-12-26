@@ -1,0 +1,19 @@
+X:1
+T:Adagio
+C:Joachim Andersen
+M:9/8
+L:1/8
+K:C#m
+V:1
+"^Adagio"!p!"_dolce"(cg=g f^g)&(Le dg)&(Lc | ^Bd)&(LA G)&(!mf!!>(!Lag fe!>)!d) | !p!(cg=g f^g)&(Le dg)&(Lc | ^Bd)&(LA G)&(!mf!!>(!Lag fe!>)!d) |
+(c!<(!E)&(L^B cG)&(Ld e!<)!c).g | !p!(^B!<(!D)&(L^^A BG)&(L^^c dB)!<)!.=a | !mf!(g!<(!e)&(L^b c'g)&(Ld' e'c')&(!<)!L^^f' | !>(!g'g)&(L^e' f'd')!>)!.^b .g.f.d |
+!p!(cg=g ^f^g)&(Le dg)&(Lc | ^Bd)&(LA G)&(!mf!!>(!Lag fe!>)!d) | !p!(cg=g f^g)&(Le dg)&(Lc | ^Bd)&(LA G)&(!<(!L^^fg a^a!<)!^b) |
+!mf!(Lc'e)&(L^b c'g)&(Ld' !cresc!e')&(L^Bc) | (LaF)&(Lg af)&(L^b c')&(L^^cd) | !f!(a^B)&(L^^f g)&(L^fg egd) | (c^Bc eg^b !f!c'3) ||
+!p!(Gd=d c^d)&(B ^Ad)&(G | ^^F^A)&(E D)&(!mf!!>(!cd ^^f^a!>)!d') | (gd'=d' c'^d')&(b ^ac')&(g | f^a)&(d c)&(!mf!!>(!gf ed!>)!^^c) |
+!p!(df)&(^c !<(!BFD FB!<)!d) | !p!(^Af)&(!<(!d ece f^a!<)!c') | (d'g')&(f' be')&(d' fc')&(b | ^ac')&(!>(!g ^^fa)&(e dc!>)!^A) |
+!p!(Gd=d c^d)&(B ^Ad)&(G | ^^F^A)&(E D)&(!mf!!>(!cd ^^f^a!>)!^d') | !p!(gd'=d' c'^d')&(b ^ac')&(g | ^^f^a)&(e d)&(!mf!e'd' c'af) |
+(g^b)&(!cresc!^e fb)&(^^F G)&(=ag) | (eg)&(^B ce)&(^^F G)&(^fe) | !f!(!>(!^Ba)&(g fg)&(e gd!>)!g) | !mf!(!>(!cd)&(^B d)&(=Ad ^^Fd!>)!G) ||
+"^Tempo I"!p!(cg=g f^g)&(Le dg)&(Lc | ^Bd)&(LA G)&(!mf!!>(!Lag fe!>)!d) | !p!(cg=g f^g)&(Le dg)&(Lc | ^Bd)&(LA G)&(!mf!!>(!Lag fe!>)!d) |
+(c!<(!E)&(L^B cG)&(Ld e!<)!c).g | !p!(^B!<(!D)&(L^^A BG)&(L^^c dB)!<)!.=a | !mf!(g!<(!e)&(L^b c'g)&(Ld' e'c')&(!<)!L^^f' | !>(!g'g)&(L^e' f'd')!>)!.^b .g.f.d |
+!p!(cg=g ^f^g)&(Le dg)&(Lc | ^Bd)&(LA G)&(!mf!!>(!Lag fe!>)!d) | !p!(cg=g f^g)&(Le dg)&(Lc | ^Bd)&(LA G)&(!<(!L^^fg a^a!<)!^b) |
+!mf!(Lc'e)&(L^b c'g)&(Ld' !cresc!e')&(L^Bc) | (LaF)&(Lg af)&(L^b c')&(L^^cd) | !f!(a^B)&(L^^f g)&(L^fg egd) | (c^Bc eg^b !f!c'3) |]

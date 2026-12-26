@@ -1,0 +1,19 @@
+X:1
+T:Allegro
+C:Joachim Andersen
+M:12/8
+L:1/8
+K:Fm
+V:1
+"^Allegro"!f!f3 !p!!<(!.F.G.A .G.A.B .A.B.c | .B.c.d .c.=d.=e .d.e.f .e.f!<)!.g | !f!.a.g.f !p!!<(!.F.G.A .G.A.B .A.B.c | .B.c.d .c.=d.=e .d.e.f .e.f!<)!.g |
+!f!.a.g.f .a.b.c' .c.B.A .A.G.F | .b.a.g .b.c'.d' .d.c.B .B.A.G | .f.=e.=d .f.g.a .a.g.f .f.e.d | .=e.=d.c .e.g.c' ._c'.b.=a ._a.=g._g |
+f3 !p!!<(!.F.G.A .G.A.B .A.B.c | .B.c.d .c.=d.=e .d.e.f .e.f!<)!.g | !f!.a.g.f !p!!<(!.F.G.A .G.A.B .A.B.c | .B.c.d .c.=d.=e .d.e.f .e.f!<)!.g |
+!f!.a.g.f .c'.=d'.=e' .f'._e'._d' .c'.=b.c' | ._b._a.g .=A.B.c .e.d.c .B._A.G | .g.f.=e .b.c'._d' .=e.=d.c .=E.F.G | .A.G.F .a.b.c' .b.a.g f3 ||
+!f!c'3 !p!!<(!.=e.=d.c .f.e.d .g.f!<)!.e | !<(!.a.g.f .=b.c'.=d' .d'.=e'.f' .f'.e'!<)!.d' | !f!.=e'.=d'.c' !p!!<(!.=e.=d.c .f.e.d .g.f.e | .a.g.f .a.b.c' .c'.b.a .a.g!<)!.f |
+!f!.=e.=d.c !>(!.=e'.f'.g' .g'.f'.e' .e'.d'!>)!.c' | !f!.f.=e.=d !>(!.f'.g'._a' .a'.g'.f' .f'.=e'!>)!.=d' | !f!!>(!.g.f.=e .b.c'!>)!._d' !f!!>(!.a.g.f ._A._B!>)!.c | !f!.b.a.g .a.g.f .=e.f.g .a.b.=b |
+c'3 !p!!<(!.=e.=d.c .f.e.d .g.f.e | .a.g.f .=b.c'.=d' .d'.=e'.f' .f'.e'!<)!.d' | !f!.=e'.=d'.c' !p!!<(!.=e.=d.c .f.e.d .g.f.e | .a.g.f .a.b.c' .c'.b.a .a.g!<)!.f |
+!f!.=e.=d.c !>(!._b.c'._d' .d'.c'.b .b._a!>)!.g | !f!.f.=e.=d !>(!._a._b.c' .c'.b.a .a.g!>)!.f | !f!!>(!.g.f.=e ._d'.c'!>)!.b !f!!>(!._a.g.f .c'.b!>)!.a | !f!!>(!.g.f.=e .f._e!>)!.=d !<(!._d.c.d .=d.e!<)!.=e ||
+!f!f3 !p!!<(!.F.G.A .G.A.B .A.B.c | .B.c.d .c.=d.=e .d.e.f .e.f!<)!.g | !f!.a.g.f !p!!<(!.F.G.A .G.A.B .A.B.c | .B.c.d .c.=d.=e .d.e.f .e.f!<)!.g |
+!f!.a.g.f .a.b.c' .c.B.A .A.G.F | .b.a.g .b.c'.d' .d.c.B .B.A.G | .f.=e.=d .f.g.a .a.g.f .f.e.d | .=e.=d.c .e.g.c' ._c'.b.=a ._a.=g._g |
+f3 !p!!<(!.F.G.A .G.A.B .A.B.c | .B.c.d .c.=d.=e .d.e.f .e.f!<)!.g | !f!.a.g.f !p!!<(!.F.G.A .G.A.B .A.B.c | .B.c.d .c.=d.=e .d.e.f .e.f!<)!.g |
+!f!.a.g.f .c'.=d'.=e' .f'._e'._d' .c'.=b.c' | ._b._a.g .=A.B.c .e.d.c .B._A.G | .g.f.=e .b.c'._d' .=e.=d.c .=E.F.G | .A.G.F .a.b.c' .b.a.g f3 |]

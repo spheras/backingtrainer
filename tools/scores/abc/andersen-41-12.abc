@@ -1,0 +1,18 @@
+X:1
+T:Andantino
+C:Joachim Andersen
+M:3/4
+L:1/16
+K:Dm
+V:1
+"^Andantino"!p!(d4- dafe dAFD) | (e4- !cresc!ebgf eBGE) | (f4- fd'ag fdAF) | (g4- ge'ba geBG) |
+!mf!(e4- e^c'ag e^cAE) | (f4- fd'af dAFD) | (^g4- gf'd'=b gfd=B) | (!>(!a4- ae'^c'a =ge^c!>)!A) |
+!p!(d4- dafe dAFD) | (e4- !cresc!ebgf eBGE) | (f4- fd'ag fdAF) | (g4- ge'ba geBG) |
+(^g4- gf'd'=b gfd=B) | (a4- ad'_ba fdAF) | !f!(a4- a^c'ag e^cAE) | (d4- dFAd fad'f') ||
+|: !p!(A4- !<(!A^GA^c ea^c'!<)!e') | !p!(A4- !<(!A^GAd fad'!<)!f') | !p!(A4- !<(!A^A=Bd f^g=b!<)!d') | (A4- !<(!A^GA^c ea^c'!<)!e') |
+!p!(A4- !<(!A^GAe =gae'!<)!g') | !p!(A4- !<(!A^GAd fad'!<)!f') | !p!(d4- !<(!d^cdf ^g=bd'!<)!f') |
+[1 (!>(!e'4- e'f'e'^c' ae^c!>)!e) :| [2 (!>(!e'4- e'g'f'e' ^c'ag!>)!e) ||
+(d4- dafe dAFD) | (e4- !cresc!ebgf eBGE) | (f4- fd'ag fdAF) | (g4- ge'ba geBG) |
+!mf!(e4- e^c'ag e^cAE) | (f4- fd'ag fdAF) | (^g4- gf'd'=b gfd=B) | (!>(!a4- ae'^c'a =ge^c!>)!A) |
+!p!(d4- dafe dAFD) | (e4- !cresc!ebgf eBGE) | (^f4- fc'af dcA^F) | (g4- gd'ba gdBG) |
+!f!(^g4- g=Bdf g=bd'f') | (!>(!a4- af'd'a fdA!>)!F) | !mf!(A4- Aage ga^c'e') | (!>(!d'4- d'afe dAF!>)!D) |]

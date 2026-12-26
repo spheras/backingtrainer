@@ -27,9 +27,9 @@ A folder in `app/public/content/<id>/`:
 | `bt/folk.py` | tunes of the Nottingham Music Database (`scores/nottingham.abc`) | a line in `LIST`; key, sections and band are worked out |
 | `bt/world.py` | songs of many countries, from Wikipedia | melody and chords in `scores/world.txt`, and a line in `LIST` |
 | `bt/lied.py` | songs of OpenScore (CC0) with their original piano | `python -m bt.lied <folder of MusicXML> <id>` keeps what is needed in `scores/songs`; a line in `LIST` |
-| `bt/duos.py` | studies, works for flute alone and duets, copied by hand from old editions | `scores/abc/*.abc` (notation in `copied.py`) and a line in `LIST` |
+| `bt/duos.py` | studies, works for flute alone and duets, copied by hand from old editions | `scores/abc/*.abc` (notation in `copied.py`) and a line in `LIST`; the Telemann fantasias and most of the Andersen studies are listed in `bt/solos.py` |
 | `bt/sonatas.py` | baroque sonatas: flute and bass from the source, our own keyboard | chords in `scores/abc/*.chords`, suggested by `python -m bt.continuo` and corrected by hand |
-| `bt/ly.py` | simple LilyPond (Mutopia and others) into `scores/abc` | `part=N` takes one movement |
+| `bt/ly.py` | simple LilyPond (Mutopia and others) into `scores/abc` | `part=N` takes one movement, `part=N-M` several in one |
 | `bt/legacy.py` | the catalogue of 2017 (branch `origin/compositions`) | `python -m bt.legacy <folder> [id ...]` |
 
 The first four are recorded with `python -m bt.build <id>`, the others with their own module. All of them fail if what sounds is not what is written or if a held note cannot be heard, and run the checker at the end.
