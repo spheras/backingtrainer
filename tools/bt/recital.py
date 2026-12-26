@@ -49,6 +49,7 @@ LIST = [
     dict(
         GLUCK,
         id="gluck-orphee-1",
+        trim={"flute": 2},
         abc="gluck-orphee-1",
         title="Dance of the Blessed Spirits · 1",
         subtitle="Orphée et Eurydice · Minuet",
