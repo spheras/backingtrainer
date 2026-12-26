@@ -70,7 +70,12 @@ async function save() {
   );
 }
 /** What was read from a file, and what it would change, until it is confirmed */
-const copy = shallowRef<{ b: Backup; m: Merge }>();
+const copy = shallowRef<{ b: Backup; m: Merge }>(),
+  /** Scores with marks in it */ written = computed(
+    () =>
+      new Set(copy.value?.b.marks?.filter((s) => s.marks.some((m) => !('gone' in m))).map((s) => s.piece))
+        .size,
+  );
 async function load(e: Event) {
   const f = (e.target as HTMLInputElement).files?.[0];
   if (!f) return;
@@ -301,6 +306,9 @@ async function full() {
                 .join(', ')
             : t('No new sessions')
         }}</b>
+      </p>
+      <p v-if="written">
+        {{ t('It also brings what is written on {0}.', plural(written, 'score', 'scores')) }}
       </p>
       <p class="dim">{{ t('It is added to what is already here: nothing of yours is lost.') }}</p>
       <div class="row" style="margin-top: 18px">

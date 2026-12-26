@@ -1119,6 +1119,9 @@ export const ES: Record<string, string> = {
   '{0} changed': '{0} cambiadas',
   '{0} deleted there': '{0} borradas allí',
   'No new sessions': 'Ninguna sesión nueva',
+  score: 'partitura',
+  scores: 'partituras',
+  'It also brings what is written on {0}.': 'Trae también lo escrito en {0}.',
   'It is added to what is already here: nothing of yours is lost.':
     'Se suma a lo que ya hay aquí: no se pierde nada tuyo.',
   'See all {0} works': 'Ver las {0} obras',

@@ -355,7 +355,7 @@ def catalogue(a):
     assert now() == ask(lambda p: p["range"][0] >= 58 and p["range"][1] <= 86)
     g.click('.two button:has-text("Para ti")')
     g.wait_for_selector(".hero")
-    g.click(".hd button >> nth=0")
+    g.click("h2.hd button >> nth=0")
     assert g.locator(".marks .chip").count() == 1 and now() == ask(
         lambda p: said(p["collection"]) == g.inner_text(".marks .chip")
     )
@@ -1540,6 +1540,8 @@ def marks(a):
     a.g.locator("input[type=file]").set_input_files(
         {"name": "c.json", "mimeType": "application/json", "buffer": json.dumps(copy).encode()}
     )
+    g.wait_for_selector("dialog >> text=lo escrito en 1 partitura")
+    g.click("dialog .main")
     g.wait_for_selector("text=Copia recuperada")
     assert sorted(len(s["marks"]) for s in a.db("marks")) == [1, 7]
     g.goto(URL.rstrip("/") + "/icons/icon-192.png")
@@ -1552,6 +1554,8 @@ def marks(a):
     g.locator("input[type=file]").set_input_files(
         {"name": "c.json", "mimeType": "application/json", "buffer": json.dumps(copy).encode()}
     )
+    g.wait_for_selector("dialog >> text=lo escrito en 1 partitura")
+    g.click("dialog .main")
     g.wait_for_selector("text=Copia recuperada")
     assert len(a.db("marks")[0]["marks"]) == 7
     # the score was corrected: a bar more at the start, and the note with the fingering is another
@@ -2456,7 +2460,7 @@ def drills(a):
     g.wait_for_selector("text=Tus obras")
     assert first not in g.inner_text(".screen")
     g.click(".seg.top >> text=Historial")
-    g.wait_for_selector(f'.screen >> text="{first}"')
+    g.wait_for_selector(f'.sr b:has-text("{first}")')
     g.click('nav button:has-text("Biblioteca")')
 
 
