@@ -17,28 +17,28 @@ Life dates: seen on the IMSLP category pages, except Lindpaintner, Henkel, G. H.
 
 ## 1. The finds, in order
 
-### 1. Gariboldi (1833-1905), "Petite école de la musique d'ensemble et d'accompagnement: bouquets mélodiques et progressifs"
+### 1. Keller (1784-1855), "Encouragement aux jeunes flûtistes": 50 duos progressifs et récréatifs op. 62
+Schott, six books in one volume. **From level 1 (half notes, C major) to level 4.**
+- Notes: Munich `bsb00146220`, 66 pp., BOTH FLUTES IN SCORE. BY-NC-SA on the images. SEEN 17 pages from no. 1 to the last (p. 55): clean, large, complete as far as I looked.
+- Why: a real ladder in one book, and pleasant from the first line: rondolettos, Tyrolienne with trio, a presto, a fughetta (no. 44). Two duets a page at the start, two pages each at the end. The best duet book of the whole search.
+
+### 2. Gariboldi (1833-1905), "Petite école de la musique d'ensemble et d'accompagnement: bouquets mélodiques et progressifs"
 Piano "with accompaniment of violin (or flute ad lib.)", Schott c. 1875. Ten flower pieces, one per key: 1 (C), Le muguet (a), La bruyère (G), La primevère (e), Le lilas (F), 6 (d), Le chèvre-feuille (D), 8 (b), Le jasmin (B flat), La pervenche (g). **Level 2-3.**
 - Notes: Munich `bsb11309698` (nos 1-5) + `bsb11309699` (nos 6-10). Scan, NoC-NC. SEEN 15 of the 22 pages of score and 3 of the flute part: crisp, black on white, score of two pages a piece and a separate flute part.
 - Why: real little pieces with a REAL piano part by the author every teacher uses, exactly the level that lacks music. Neither the web nor my IMSLP list knows the title.
 - Careful: the piano leads and the flute doubles or answers it. It will need our own thinning of the right hand, said in the credits.
 
-### 2. Boehm (1794-1881), 24 Études op. 37, WITH HIS PIANO ACCOMPANIMENT
+### 3. Boehm (1794-1881), 24 Études op. 37, WITH HIS PIANO ACCOMPANIMENT
 Schott, 1863, plate 15520, four books. **Level 5** (P2-P4 in Spain).
-- Notes: Munich `bsb11132278`, 116 pp., score and flute part together. NoC-NC. SEEN pp. 5, 7, 8, 40, 60, 90, and one at full size: sharp.
+- Notes: Munich `bsb11132278`, 116 pp., score and flute part together. NoC-NC. SEEN 27 images spread over the whole book and one at full size: sharp; score on images 5-65 (nos 1 to 24), flute part from 79 on. Every opening looked at had its piano part. Schott's 1925-30 reissues without piano: `bsb00165940`, `bsb00165946`.
 - Why: everybody studies them alone; here they come with the accompaniment the app is made of. The flute-only modern editions do not mention it. Just Flutes sells a version with piano and does not say who wrote the piano part.
-- Not checked: that all 24 piano parts and all flute pages are there (nos 1, 2, 9 and 22 seen).
+- Not checked: every single page.
 
-### 3. Lindpaintner (1791-1856), 50 Études mélodiques et progressives op. 126
+### 4. Lindpaintner (1791-1856), 50 Études mélodiques et progressives op. 126
 Richault, Paris, plate 13771.R, two books, 73 printed pages. **Level 3-5.**
 - Notes: Munich `bsb11149077`, 84 images, both books. NoC-NC. SEEN 11 pages, first to "Fine": big, sharp, complete.
 - Why: character pieces, not exercises: Cantabile, Sicilienne, Romance espagnole, themes with da capo, a last set of variations. Altès wrote second flutes to twenty of them, still on sale at Billaudot (GB7261), which is the best recommendation. IMSLP has nothing.
 - Lead: Altès died in 1895, so his second flute is free too, if an OLD edition turns up.
-
-### 4. Krakamp (1813-1883), 118 "duettini progressivi", method op. 103 part 2
-Ricordi c. 1860. **Level 1-4.** By keys, each key prepared by scales; metronome marks; both flutes in score.
-- Notes: Munich `bsb11143901`, 112 pp. (part 1, mostly text and scales: `bsb11143900`). NoC-NC. SEEN about ten pages between 6 and 90: grey but sharp.
-- Why: "the teacher plays with you" for years, a whole book of it.
 
 ### 5. Köhler (1849-1907): op. 66, 25 Romantic studies; op. 33 book I, 15 easy studies
 Zimmermann, plates 2142 and 1063. **Op. 33 I: level 3** (E4-P1). **Op. 66: level 4-5** (P2), each with a title.
@@ -46,18 +46,19 @@ Zimmermann, plates 2142 and 1063. **Op. 33 I: level 3** (E4-P1). **Op. 66: level
 - Why: the two titles most repeated in the Spanish syllabuses I read.
 - Only book I of op. 33 is there. Books II and III: a person, at IMSLP.
 
-### 6. Terschak (1832-1901), 23 easy and instructive duos op. 131a (1874)
+### 6. Krakamp (1813-1883), 118 "duettini progressivi", method op. 103 part 2
+Ricordi c. 1860. **Level 1-4.** By keys, each key prepared by scales; metronome marks; both flutes in score.
+- Notes: Munich `bsb11143901`, 112 pp. (part 1, mostly text and scales: `bsb11143900`). NoC-NC. SEEN about ten pages between 6 and 90: grey but sharp.
+- Why: "the teacher plays with you" for years, a whole book of it.
+
+### 7. Terschak (1832-1901), 23 easy and instructive duos op. 131a (1874)
 **Level 2-4**, all keys from C to B and F to D flat, in score.
 - Notes: archive.org `loc-american-sheet-mus-2024750887-easy-and-interactice-duos-composed-for-t`, files `muscopyright-107508.0001.jpg`…`0052`. PDM. SEEN the whole book: complete, colour, clean.
 
-### 7. Berbiguier (1782-1838), 36 petits duos méthodiques, faciles et chantants op. 72; 6 easy duos op. 59
+### 8. Berbiguier (1782-1838), 36 petits duos méthodiques, faciles et chantants op. 72; 6 easy duos op. 59
 **Level 2-3; op. 59, level 3.**
 - Op. 72: Munich `bsb00116308` (part 1) + `bsb00115598` (part 2), 1824, PDM, separate parts. SEEN: very legible. Second copy: mirror `imslp-easy-flute-duets-op72-berbiguier-tranquille`.
 - Op. 59: reel 4 (above) n245-257, Litolff, both flutes complete. SEEN. First edition in score, spotted: `bsb11143955`.
-
-### 8. Kummer (1795-1870): 32 Études amusantes et instructives op. 129; 24 Études mélodiques op. 110
-**Op. 129: level 3. Op. 110: level 4-5**, all keys.
-- Mirror `imslp-tudes-amusantes-et-instructives-op129-kummer-kaspar`, `imslp-etudes-mlodiques-op110-kummer-kaspar`. SEEN: excellent. Munich's op. 110 (`bsb00137818`, PDM) is stained: use it only to settle doubts.
 
 ### 9. Henkel (1780-1851), XII pièces faciles et agréables for two flutes (Schott 1819)
 **Level 2-3.** Andantino, Scherzo with Maggiore, da capo forms.
@@ -68,17 +69,31 @@ Flute with figured bass, OR with a second flute: the two accompaniments are alte
 - Munich `bsb00118494`, 32 pp., PDM. SEEN 2 pages: clear, all three staves in score. The realisation of the bass would be ours.
 - The whole method: `mthodepourlaflte00drou` (superb), or Munich `bsb00126615` (French and German, 192 pp., PDM).
 
-### 11. Andersen (1847-1909), the studies
-- Mirror, all SEEN one page each except op. 41 (which I list from the earlier round as clean): op. 41 (18, level 3-4), op. 33 (24, level 4), op. 37 (26 little caprices, level 4, pristine), op. 21 and op. 30 (24 each, level 5), op. 63 and op. 60 (24 each, level 6).
+### 11. Kummer (1795-1870): 32 Études amusantes et instructives op. 129; 24 Études mélodiques op. 110
+**Op. 129: level 3. Op. 110: level 4-5**, all keys.
+- Mirror `imslp-tudes-amusantes-et-instructives-op129-kummer-kaspar`, `imslp-etudes-mlodiques-op110-kummer-kaspar`. SEEN: excellent. Munich's op. 110 (`bsb00137818`, PDM) is stained: use it only to settle doubts.
+
+### 12. Küffner (1776-1856), "Les délassements de l'étude", easy pieces for two flutes on favourite operas
+Schott, fourteen books, each of a few potpourris. **Level 3-4** ("faciles", says the title).
+- Munich, separate parts, 14 pp. each: 1 Norma `bsb00148249`, 2 Norma and L'elisir d'amore `bsb00148250`, 3 Das Nachtlager in Granada `bsb00148920`, 4 Belisario `bsb00143394`, 5 La sonnambula `bsb00146370`, 6 I Lombardi `bsb00152221`, 7 Ernani `bsb00152223`, 8 I Capuleti (Roméo et Julie) `bsb00146372`, 9 La straniera `bsb00147061`, 10 Il trovatore `bsb00159804`, 11 La traviata `bsb00159846`, 12 Rigoletto `bsb00159855`, 13 L'étoile du nord `bsb00159931`, 14 Les vêpres siciliennes `bsb00160127`. BY-NC-SA on the images of the three asked. SEEN books 1, 3 and 11, one or two pages each: sharp. The rest LISTED.
+- Why: Verdi and Bellini everybody hums, as real duets. Norma, La traviata, Rigoletto and Il trovatore first.
+- For flute and PIANO, the same idea: Hünten and Forde, 12 duettini on operas, `bsb00126303` and `bsb00126366`, PDM: reported by searcher B; Forde's dates not given there by the library.
+
+### 13. Walckiers (1793-1866), "Collection progressive: douze petits duos dédiés aux jeunes élèves" op. 55
+Schott c. 1834. **Level 3-4.** Little sonatas in three movements. The series goes on with op. 56 for pupils, 57 for amateurs and 58 for artists (the title page says so).
+- Notes: Munich `bsb00121224`, 40 pp., PDM, separate parts, sharp; reprints `bsb00121094`, `bsb00121225`. SEEN 10 pages. This volume says "book 1": the other half of the twelve was not located.
+
+### 14. Andersen (1847-1909), the studies
+- Mirror (`imslp-etudes-for-flute-opNN-andersen-joachim`; op. 37 `imslp-little-caprices-op37-…`, op. 60 `imslp-of-virtuosity-for-flute-op60-…`, op. 63 `imslp-technical-etudes-for-flute-op63-…`), all SEEN and clean: op. 41 (18 little studies, level 4, one page each), op. 33 (24, level 4), op. 37 (26 little caprices, level 4, pristine), op. 21 and op. 30 (24 each, level 5), op. 63 and op. 60 (24 each, level 6).
 - **Already typed, on our disk** (PDMX, CC0 as declared there): op. 21 nos 1, 3, 5, 6, 10, 11, 12, 16, 17, 21, 22, 24 and op. 30 nos 1, 2, 5, 8, 11, 12, 13, 14, 16, 18, 20, 23; paths in `E/pdmx-studies.txt`. Opened as data: one staff, 32-122 bars, inside the range of the flute, slurs and dynamics present. NOT compared with the print.
 
-### 12. For the first months: Popp (1828-1902/3) op. 387, and Soussmann (1796-1848) / Popp method part 1
+### 15. For the first months: Popp (1828-1902/3) op. 387, and Soussmann (1796-1848) / Popp method part 1
 **Level 1.**
 - `ersterflotenunte00popp`: from printed p. 9, eight-bar tunes ordered by rhythm and slur; from p. 30, little studies by key. SEEN, perfect print.
 - `completemethodfo01sous` (parts 2 and 3: `…02sous`, `…03sous`), C. Fischer 1906: from the first note, p. 9. SEEN, perfect print. The English edition's reviser was not identified: copy the notes, not the texts.
 - With tunes a child knows: **Davidson's "84 duets for a shilling"** (London c. 1860), in `acompositemusicv06rugg` from image n6. In score. SEEN pp. 7 and 25. Photographs BY-NC-SA. The second part sometimes goes below C4.
 
-### 13. The rest worth having, all SEEN
+### 16. The rest worth having, all SEEN
 | Work | Level | Copy |
 |---|---|---|
 | Tillmetz (1847-1915) op. 47, 28 melodic studies as duets | 4-5 | mirror `imslp-melodische-vortrags-studien-op47-tillmetz-rudolf`, pristine score |
@@ -111,7 +126,9 @@ Flute with figured bass, OR with a second flute: the two accompaniments are alte
 
 | Author | Books | Where |
 |---|---|---|
-| Hotteterre, Corrette | methods and preludes | not searched beyond IMSLP and archive.org titles; early-music ground |
+| Hotteterre (dates not checked) | his first suite for two flutes op. 4, 1712: facsimile `hotteterre-premiere-suites-de-pieces-a-deux-dessus-oeuv.-4-dvg`, score, French clef, legible, level 4-5; methods and preludes not found open to programs | program |
+| Corrette | method: not found on archive.org | - |
+| Guillemant | six sonatas for two flutes op. 2: facsimile `guillemant-six-sonates-pour-deux-flutes-traversieres-oeuv.-2-dvg`, one page seen, sharp, level 4; dates not checked | program |
 | Quantz (1697-1773) | Solfeggi, manuscript Giedde I.16, Copenhagen | person |
 | Devienne (1759-1803) | method 1794: its 18 duets are in repertoire.md; German edition 1804 `bsb12040696`; Portuguese c. 1880 `bsb00113348`; Dorus's 1845 version `letudedelanouvel0000doru` | program |
 | Hugot & Wunderlich | method 1804 `bsb10497360`; clearest `bsb00130388` (PDM); abridged `bsb00118267` (PDM) | program |
@@ -158,10 +175,10 @@ First wave: what a program can fetch today and suits the student we have now. Th
 |---|---|---|---|
 | 1 | level 3 | **Köhler op. 33 I** (15) | one-page studies, the standard book of the rung, perfect print |
 | 2 | level 2-3 | **Gariboldi, ten flower pieces with piano** | needs accompaniment, has it; short |
-| 3 | level 2-3 | **Berbiguier op. 72** (36 duets) | first real duet book; the app plays flute 2 |
+| 3 | level 1-4 | **Keller op. 62** (50 duets) | the spine of the duets, from half notes up; the app plays flute 2 |
 | 4 | level 4 | **Andersen op. 41**, then **op. 33** | asked for from E4 to P2 |
 | 5 | level 4-5 | **Köhler op. 66** (25) | titles, atmosphere, P2 |
-| 6 | level 2-4 | **Terschak op. 131a** (23 duets) | goes with rungs 2 to 5, key by key |
+| 6 | level 2-4 | **Berbiguier op. 72** (36 duets), **Terschak op. 131a** (23) | more duets once Keller is done, Terschak for the keys |
 | 7 | level 3-5 | **Lindpaintner op. 126** (50) | our own discovery: melodic, the length of two years |
 | 8 | level 1 | **Popp op. 387**, tunes of pp. 9-29 | first months |
 | 9 | level 1-2 | **Krakamp, 118 duettini**, first keys; **Davidson**, a choice of tunes | first year, never alone |
@@ -169,7 +186,8 @@ First wave: what a program can fetch today and suits the student we have now. Th
 | 11 | level 5 | **Boehm op. 37 with piano** (24) | the jewel for the advanced student; long work: 24 piano parts |
 | 12 | level 5 | **Andersen op. 21 and 30** | 24 of the 48 already typed: correct them against the print |
 | 13 | level 4-5 | **Berbiguier 18**, **Tillmetz op. 47** (duets) | P1-P3 |
-| 14 | level 6 | **Boehm op. 26**, **Fürstenau op. 125**, **Andersen op. 60 and 63** | end of the conservatory |
+| 14 | level 3-4 | **Küffner**, opera duets: Norma, La traviata, Rigoletto, Il trovatore | a treat between studies; may go earlier |
+| 15 | level 6 | **Boehm op. 26**, **Fürstenau op. 125**, **Andersen op. 60 and 63** | end of the conservatory |
 
 When a person has downloaded them, insert: **Gariboldi op. 131, op. 132 and the 30 easy ones** at level 2-3 (before number 4), **Köhler op. 33 II** at level 4 and **III** at level 6, **Donjon** and **Demersseman op. 4** at level 5, **Andersen op. 15, Karg-Elert op. 107** and **Jeanjean** at level 6. Altès's lessons with second flute could replace numbers 8 and 9 for whoever follows a Spanish course.
 
@@ -193,6 +211,8 @@ What the syllabuses of Zamora, Villena, Ciudad Real and Tenllado ask for: E1-E2 
 - `b10277651` to `b10278383` on archive.org: two flutes and piano (Kummer, Fürstenau, Kuhlau, Briccialdi). LISTED.
 - Prill's guide to the flute literature (1899, 7,500 titles): Munich `bsb12036283`, to know what existed.
 
+- **Facsimiles of the French baroque** put on archive.org by one collector (ids ending in `-dvg`): Hotteterre op. 4, Guillemant op. 2, P. D. Philidor's suites for two flutes, Lot's three duet sonatas (1736), Wendling op. 1, Blavet, Naudot. No licence field, scanned from modern facsimile booklets: old notes, so copy the notes. Searcher B has the baroque. In the same set, Boismortier op. 6 is a MODERN typesetting and op. 17 is Schott's edition.
+
 ## 6. Traps and dead ends
 - Modern editions in disguise: the mirror's Berbiguier 18, Gariboldi 15 studies / op. 132 / op. 139, Quantz op. 2 duets, G. H. Köhler duets (1978); Lucchesi "Flötenetüden 1" (Breitkopf, on sale); De Michelis op. 25 (Ricordi 1954); Köhler op. 33 III (EMB 1980). flutetunes.com: its own typesetting, no free licence.
 - `imslp-flte-frstenau…` is a song; "Twenty choice duets" is for guitars; `imslp-flute-duets-devienne-franois` has hollow note heads.
@@ -208,4 +228,29 @@ What the syllabuses of Zamora, Villena, Ciudad Real and Tenllado ask for: E1-E2 
 ## 8. What was not checked
 - No book was read note by note; completeness was judged from the first, middle and last pages, except Terschak op. 131a, Köhler op. 33 I and 66, Berbiguier op. 59 and the Prill, seen whole or nearly.
 - Editors of the old reprints (Böhme, Fischer's revisers) were not dated.
-- Hotteterre, Corrette and the cello and violin books were hardly touched.
+- The cello and violin books were hardly touched; for Hotteterre and Corrette, only archive.org.
+
+---
+
+## 9. Summary
+
+The ten best:
+1. **Keller op. 62, fifty progressive duets**, in score, from half notes to level 4. Munich.
+2. **Gariboldi, ten flower pieces with piano** ("Petite école"), level 2-3, score and flute part. Munich.
+3. **Boehm op. 37 with Boehm's own piano part** (Schott 1863), level 5. Munich.
+4. **Lindpaintner op. 126, 50 melodic studies**, level 3-5, complete; not on IMSLP. Munich.
+5. **Köhler op. 33 I and op. 66**, levels 3 and 4-5, perfect, on a flautist's microfilm. archive.org.
+6. **Krakamp, 118 progressive duets** in score, level 1-4. Munich.
+7. **Terschak op. 131a, 23 easy duos** in score, all keys, level 2-4. archive.org.
+8. **Berbiguier op. 72 (36 duets) and op. 59 (6)**, level 2-3. Munich and archive.org.
+9. **Henkel, twelve easy pieces** for two flutes, level 2-3. Munich.
+10. **Drouet, three little graded sonatas** with figured bass or second flute, level 3-4. Munich.
+
+What surprised me:
+- Munich has scanned the archive of Schott, and programs may read it. Eight of the ten come from there, one of them in part.
+- There are studies with an accompaniment by their own author. The app need not choose between study and backing.
+- 24 of Andersen's 48 studies op. 21 and 30 were already typed on our own disk.
+- What Spanish teachers ask for first (Altès, Gariboldi op. 131 and 132) is just what programs cannot fetch: a person has to download it at IMSLP.
+
+Start with Köhler op. 33 I, Gariboldi's ten pieces and Keller: short, right for the present student, clear prints.
+Not done: nobody has read any of these books note by note, and the levels are estimates.

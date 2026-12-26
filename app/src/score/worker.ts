@@ -117,8 +117,17 @@ function read(req: LoadRequest): Parsed {
   const mei = kit.getMEI() as string,
     goesOn = new Set([...mei.matchAll(/<tie [^>]*?endid="#([^"]+)"/g)].map((m) => m[1])),
     tails = new Map<number, [number, number, number]>();
+  // Small notes take their time from the note before. After a rest there is none, and Verovio puts them on the beat and
+  // the great note late: it goes back to its place, which is where the music has it
+  const small = new Set(
+      [...mei.matchAll(/<note (?=[^>]*grace="unacc")[^>]*?xml:id="([^"]+)"/g)].map((m) => m[1]!),
+    ),
+    onGrid = (q: number) => Math.abs(q * 48 - Math.round(q * 48)) < 1e-6;
+  let late: { q: number; at: ScoreEvent; last: string[] } | undefined;
   for (const e of tm) {
     end = Math.max(end, e.qstamp);
+    const fresh = (e.on ?? []).map(written),
+      goingOn = late && e.off?.some((id) => late!.last.includes(id)) ? late : undefined;
     for (const id of e.off ?? [])
       if (on.has(id)) {
         const q = on.get(id)!;
@@ -135,9 +144,24 @@ function read(req: LoadRequest): Parsed {
         }
       }
     if (e.measureOn) marks.push({ q: e.qstamp, id: written(e.measureOn) });
+    const tiny = (e.on ?? []).filter((id) => small.has(written(id)));
+    if (goingOn && e.on?.length && !onGrid(e.qstamp)) {
+      for (const id of e.on) on.set(id, tiny.includes(id) ? e.qstamp : goingOn.q);
+      if (tiny.length) goingOn.last = tiny;
+      else {
+        // The cursor goes straight to the great note
+        goingOn.at.ids = [...new Set([...goingOn.at.ids.filter((id) => !small.has(id)), ...fresh])];
+        late = undefined;
+      }
+      continue;
+    }
     for (const id of e.on ?? []) on.set(id, e.qstamp);
-    if (e.on?.length) events.push({ q: e.qstamp, end: 0, ids: [...new Set(e.on.map(written))], rest: false });
-    else if (e.restsOn?.length) events.push({ q: e.qstamp, end: 0, ids: e.restsOn.map(written), rest: true });
+    if (e.on?.length) {
+      const at = { q: e.qstamp, end: 0, ids: [...new Set(fresh)], rest: false };
+      events.push(at);
+      late = tiny.length && onGrid(e.qstamp) ? { q: e.qstamp, at, last: tiny } : undefined;
+    } else if (e.restsOn?.length)
+      events.push({ q: e.qstamp, end: 0, ids: e.restsOn.map(written), rest: true });
   }
   if (!marks.length || !events.length) throw new Error('The score has no notes');
   events.forEach((e, i) => {
