@@ -1,0 +1,20 @@
+X:6
+T:Allegro
+C:Ernesto Köhler
+M:4/4
+L:1/8
+K:Em
+V:1
+"^Allegro"z2"_deciso"(Bb) (ee') (ff') | (gg').e'.b .g.e.B.G | E2(Bb) (ee') (dd') | (cc').a.e .c.A.B.c |
+D2(Ff) (Gg) (^G^g) | (Aa) .D.^C .D.E.F.G | A2(^G^g) (Aa) (^A^a) | (Bb).g.e' .d'.b.g.e | d2(Bb) (ee') (ff') |
+(gg').e'.b .g.e.B.G | E2(Bb) (ee') (dd') | (cc') .g.f .^e.f.a.c' | e'2(Ff) (Aa) (cc') | (Bb) .B.e .g.b.e'.g' |
+B2"_rall."(AB) (GB) (FB) | Ezb2(e'3_e') | "_a tempo"Ld'(fg^g abaf | d2)(d'f) (^c'e) (bd) | Lb(^cd^d efec |
+A2)(^g^G) (aA) (^a^A) | Lb(^cd^d efec | A2)(aA) (^gA) (=gA) | fF.G.^G .A.B.^c!<(!.d | .e.f.g.^g .a.^a.b!<)!.^c' |
+!p!Ld'(fg^g abaf | d2)(d'd) (^c'^c) (bB) | Ld'(de^e fgfd | B2)(d'd) (^c'^c) (bB) | f'(B=c^c edBF) |
+D2(Ff) (^E^e) (Ff) | L^c'(F^EF GF^A^c | ef"_rall."^ef) (d'3^c') | "_a tempo dolce"bz(B2d2f2 | b)z(B2^d2a2) | (b3^a =af^d"_dim."B) |
+Az(F2^D2B2) | "^Tempo I"E2(Bb) (ee') (ff') | (gg').e'.b .g.e.B.G | E2(Bb) (ee') (dd') | (cc').a.e .c.A.B.c |
+D2(Ff) (Gg) (^G^g) | (Aa) .D.^C .D.E.F.G | A2(^G^g) (Aa) (^A^a) | (Bb).g.e' .d'.b.g.e | d2(Bb) (ee') (ff') |
+(gg').e'.b .g.e.B.G | E2(Bb) (ee') (dd') | (cc').g.f .^e.f.a.c' | e'2(Ff) (Aa) (cc') | (Bb) .B.e gbe'g' |
+B2"_rall."(AB) (GB) (FB) | "^Più mosso"(EGBe gfe^d | f)&(c'b^a =af^db) | (EGBe gfe^d |
+f)&(cB^A =AF^DB) | (EGBe ^dfbB) | (EGBe ^dfbB) | (E^DEG) (B^ABe) |
+(gfgb) (e'^d'e'g') | (be')&(gb) (eg)&(Be) | (gb)&(eg) (Be)&(GB) | E2z2e3e | e4Hz4 |]
