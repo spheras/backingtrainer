@@ -1,0 +1,65 @@
+/* What the player writes on the score. Each line of music carries its own marks; nothing here moves by itself. */
+.stand .score .jot {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  fill: none;
+}
+.jot path {
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.jot text {
+  font: 600 1em var(--display);
+  fill: currentColor;
+  text-anchor: middle;
+}
+/* The score changed under it: somebody has to look at it */
+.jot .check.ring path,
+.jot .doubt {
+  stroke-dasharray: 5 4;
+}
+.jot .doubt {
+  stroke: currentColor;
+  stroke-width: 1.5;
+}
+.jot .graphite,
+.tray .graphite {
+  color: var(--graphite);
+}
+.jot .blue,
+.tray .blue {
+  color: var(--blue);
+}
+.jot .green,
+.tray .green {
+  color: var(--green);
+}
+.jot .violet,
+.tray .violet {
+  color: var(--violet);
+}
+.jot .star path,
+.tray .star path {
+  fill: #ffcf33;
+}
+.jot .lit {
+  fill: color-mix(in srgb, var(--amber) 42%, #0000);
+  stroke: var(--amber);
+  stroke-width: 1.5;
+}
+/* The marks need air above each line */
+.stand .paper.jotted .score .sys + .sys {
+  margin-top: 34px;
+}
+.stand .paper.jotted.named .score .sys + .sys {
+  margin-top: 58px;
+}
+.stand .paper.jotted {
+  padding-top: calc(126px + var(--st));
+}

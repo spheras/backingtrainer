@@ -639,14 +639,21 @@ def smooth(a):
         ("Humo", 4),
         ("Humo", 6),
         ("Cuerdas", 6),
+        ("Marcas", 6),
     ):
+        if name == "Marcas":  # a hundred of them, and nothing else
+            a.g.evaluate(
+                "(() => { const j = __stand.jot, k = ['breath', 'ring', 'look', 'sign', 'dynamic'], e = __stand.parsed().events.filter(e => !e.rest); j.enter(); for (let i = 0; i < 100; i++) { j.pick(k[i % 5]); const b = document.getElementById(e[i * 2].ids[0]).querySelector('.notehead').getBoundingClientRect(), p = document.querySelector('.paper').getBoundingClientRect(); j.tap(b.left + b.width / 2 - p.left, b.top + b.height / 2 - p.top) } j.leave() })()"
+            )
+            print("   marks:", a.g.locator(".jot .m").count())
+        effect = "Ninguno" if name == "Marcas" else name
         a.g.click('[aria-label="Partitura y efectos"]')
         [
             a.g.click("dialog .exp")
             for _ in "1"
             if a.g.get_attribute("dialog .exp", "aria-expanded") == "false"
         ]
-        a.g.click(f'dialog .fx >> text="{name}"')
+        a.g.click(f'dialog .fx >> text="{effect}"')
         a.g.keyboard.press("Escape")
         time.sleep(0.5)
         cdp.send("Emulation.setCPUThrottlingRate", {"rate": k})
@@ -661,7 +668,7 @@ def smooth(a):
         m = sorted(d)[len(d) // 2]
         late = sum(x > m * 1.6 for x in d) / len(d)
         print(f"   {name}, CPU/{k}: {1000 / m:.0f} fps, late frames {late:.1%}, worst {max(d):.0f} ms, {q}")
-        assert q["on"] or name == "Ninguno"
+        assert q["on"] or effect == "Ninguno"
         assert m < 18 and late < 0.05
 
 
@@ -902,6 +909,7 @@ def touch(a):
     fingers("touchEnd")
     time.sleep(0.5)
     assert a.st()["phase"] == "ready", "a tap must pause"
+    assert not a.db("marks") and not g.locator(".jot").count(), "nobody asked for a mark"
     print("   smaller than 40 px:", tiny or "nothing")
 
 
@@ -936,7 +944,7 @@ def looks(a):
         time.sleep(0.15)
         seen.add(
             g.evaluate(
-                "(() => { const s = getComputedStyle(document.querySelector('.stand')), r = getComputedStyle(document.querySelector('.roll')); const L = c => { const [r, g, b] = c.match(/[\\d.]+/g).map(x => (x /= 255) <= .04045 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4); return .2126 * r + .7152 * g + .0722 * b }, d = document.createElement('i'); d.style.color = s.getPropertyValue('--edge'); document.body.append(d); const p = L(getComputedStyle(d).color), worst = Math.min(...[...'0123456'].map(i => { d.style.color = s.getPropertyValue('--c' + i); const c = L(getComputedStyle(d).color); return (Math.max(c, p) + .05) / (Math.min(c, p) + .05) })); d.remove(); window.__worst = Math.min(window.__worst ?? 99, worst); return s.color + r.backgroundImage })()"
+                "(() => { const s = getComputedStyle(document.querySelector('.stand')), r = getComputedStyle(document.querySelector('.roll')); const L = c => { const [r, g, b] = c.match(/[\\d.]+/g).map(x => (x /= 255) <= .04045 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4); return .2126 * r + .7152 * g + .0722 * b }, d = document.createElement('i'); d.style.color = s.getPropertyValue('--edge'); document.body.append(d); const p = L(getComputedStyle(d).color), worst = Math.min(...['c0', 'c1', 'c2', 'c3', 'c4', 'c5', 'c6', 'graphite', 'blue', 'green', 'violet'].map(i => { d.style.color = s.getPropertyValue('--' + i); const c = L(getComputedStyle(d).color); return (Math.max(c, p) + .05) / (Math.min(c, p) + .05) })); d.remove(); window.__worst = Math.min(window.__worst ?? 99, worst); return s.color + r.backgroundImage })()"
             )
         )
     assert len(seen) == 9, seen
@@ -1324,11 +1332,312 @@ def panels(a):
                 e = g.locator("dialog .exp")
                 e.count() and e.first.click()
                 leftovers(a, f"{bar[1:]}{i}-{k}", left)
+                if g.locator(".tray").count():
+                    for n in range(g.locator(".tray .tools button").count()):
+                        g.click(f".tray .tools button >> nth={n}")
+                        leftovers(a, f"tray{n}-{k}", left)
+                    g.click(".tray .ok")
                 g.locator("dialog[open]").count() and g.keyboard.press("Escape")
                 time.sleep(0.2)
         g.goto(URL)
         g.wait_for_selector(".hero")
     assert not left, left
+
+
+MARKS = """(() => { const evs = __stand.parsed().events, R = e => e.getBoundingClientRect(), heads = [...document.querySelectorAll('.score .notehead')].map(R)
+  return [...document.querySelectorAll('.jot .m')].map(g => { const q = +g.dataset.q, i = evs.findIndex(e => Math.abs(e.q - q) < .003), n = document.getElementById(evs[i].ids[0]), h = R(n.querySelector('.notehead') ?? n), m = R(g), l = [...n.closest('.sys').querySelector('g.staff').querySelectorAll(':scope>path')].map(R), k = (l[4].top - l[0].top) / 4, x = m.left + m.width / 2
+    return { id: g.dataset.m, kind: [...g.classList].find(c => ['breath', 'finger', 'ring', 'sign', 'dynamic', 'look', 'text', 'star'].includes(c)), q, off: (x - h.left - h.width / 2) / k, below: (m.bottom - h.top) / k, high: (h.top - m.bottom) / k, hits: heads.filter(b => b.left < m.right && b.right > m.left && b.top < m.bottom - 1 && b.bottom > m.top + 1).length, color: getComputedStyle(g).color } }) })()"""
+
+
+def head(a, i):
+    "the middle of the i-th note"
+    return a.g.evaluate(
+        "i => { const e = __stand.parsed().events.filter(e => !e.rest)[i], b = document.getElementById(e.ids[0]).querySelector('.notehead').getBoundingClientRect(); return [b.left + b.width / 2, b.top + b.height / 2, e.q] }",
+        i,
+    )
+
+
+def marks(a):
+    "writes on the score: marks stay on their notes when it is laid out again, are kept, undone, hidden, copied, and belong to one person"
+    g = a.g
+    put = lambda i: g.mouse.click(*head(a, i)[:2])
+    tray = lambda n: g.click(f'.tray [aria-label="{n}"]')
+    seen = lambda: {m["kind"]: m for m in g.evaluate(MARKS)}
+    pen = '.top [aria-label="Escribir en la partitura"]'
+
+    def kept(n, person=0):
+        "how many marks are in the database"
+        time.sleep(0.15)
+        l = sorted(a.db("marks"), key=lambda s: s["profile"])
+        return len([m for m in l[person]["marks"] if "gone" not in m]) == n if l else n == 0
+
+    def placed(where):
+        time.sleep(0.2)
+        for k, m in seen().items():
+            assert k == "breath" or abs(m["off"]) < 1, (where, m)
+            assert k == "ring" or not m["hits"], (where, "written over a note", m)
+            assert k in ("ring", "breath") or m["high"] > -0.1, (where, "it goes over its note", m)
+
+    a.enter()
+    a.open("Greensleeves")
+    put(4)
+    time.sleep(0.6)
+    assert not a.db("marks") and not g.locator(".jot").count(), "outside the mode a tap writes nothing"
+    gap = "(() => { const s = document.querySelectorAll('.sys'); return s[1].getBoundingClientRect().top - s[0].getBoundingClientRect().bottom })()"
+    was = g.evaluate(gap)
+    g.click(pen)
+    time.sleep(0.4)
+    assert g.locator(".tray").count() == 1 and g.locator(".ctl").count() == 0 and g.evaluate(gap) > was + 20
+    put(4)
+    tray("Ojo")
+    put(8)
+    tray("Matiz")
+    put(12)
+    tray("p")
+    tray("Alteración")
+    put(6)
+    tray("Gafas")
+    put(10)
+    f = g.evaluate(
+        "__stand.parsed().events.filter(e => !e.rest).findIndex(e => __stand.parsed().notes.some(n => n[0] == e.q && [66, 78].includes(n[2])))"
+    )
+    tray("Digitación")
+    put(f)
+    tray("anular")
+    tray("Texto")
+    put(15)
+    g.keyboard.type("más lento")
+    g.keyboard.press("Enter")
+    a.shot("marks1")
+    s = seen()
+    assert len(s) == 7 and abs(s["dynamic"]["q"] - head(a, 12)[2]) < 0.01, s
+    assert s["breath"]["off"] > 0.5, "one breathes after the note"
+    placed("as written")
+    assert kept(7)
+    # the arrows, undo and redo, and the keys
+    tray("Llevar a la nota siguiente")
+    assert abs(seen()["text"]["q"] - head(a, 16)[2]) < 0.01
+    tray("Deshacer")
+    assert abs(seen()["text"]["q"] - head(a, 15)[2]) < 0.01
+    g.keyboard.press("Control+Shift+z")
+    assert abs(seen()["text"]["q"] - head(a, 16)[2]) < 0.01
+    g.keyboard.press("Delete")
+    assert "text" not in seen() and kept(6)
+    g.keyboard.press("Control+z")
+    assert "text" in seen() and kept(7)
+    # touching a mark takes it, whatever the tool
+    b = g.locator(".jot .look").bounding_box()
+    g.mouse.click(b["x"] + b["width"] / 2, b["y"] + b["height"] / 2)
+    tray("Violeta")
+    assert len(seen()) == 7 and seen()["look"]["color"] != seen()["breath"]["color"]
+    # Escape leaves the mode and not the stand
+    g.keyboard.press("Escape")
+    g.wait_for_selector(".ctl")
+    placed("out of the mode")
+    a.shot("marks2")
+    # laid out again
+    ids = {m["id"]: m["q"] for m in g.evaluate(MARKS)}
+    for w, h in ((390, 844), (820, 1180), (1180, 820)):
+        g.set_viewport_size({"width": w, "height": h})
+        time.sleep(1.2)
+        assert {m["id"]: m["q"] for m in g.evaluate(MARKS)} == ids
+        placed(w)
+        a.shot(f"marks-{w}")
+    g.click('[aria-label="Partitura y efectos"]')
+    g.fill('dialog [aria-label="Tamaño"]', "150")
+    time.sleep(1.2)
+    placed("bigger")
+    # hidden, and seen again
+    g.click('dialog >> text="Mis marcas"')
+    time.sleep(0.5)
+    assert not seen() and abs(g.evaluate(gap) - was) < 3, (g.evaluate(gap), was)
+    g.click('dialog >> text="Mis marcas"')
+    time.sleep(0.5)
+    assert len(seen()) == 7
+    g.fill('dialog [aria-label="Tamaño"]', "100")
+    # all of them out, and back
+    g.click("text=Borrar todas mis marcas")
+    time.sleep(0.6)
+    assert not seen() and kept(0)
+    g.click(".toast >> text=Deshacer")
+    time.sleep(0.5)
+    assert len(seen()) == 7 and kept(7)
+    # the pedal leaves the mode and plays, with the marks in sight
+    g.click(pen)
+    g.keyboard.press("PageDown")
+    a.wait('__stand.s.where&&__stand.s.where.state=="play"')
+    assert g.locator(".tray").count() == 0 and len(seen()) == 7
+    g.evaluate("__stand.pause()")
+    g.reload()
+    g.wait_for_selector(".hero")
+    a.open("Greensleeves")
+    time.sleep(0.4)
+    assert {m["id"]: m["q"] for m in g.evaluate(MARKS)} == ids
+    placed("another day")
+    # somebody else, with an instrument that reads other notes
+    home = lambda: (g.goto(URL), g.wait_for_selector("nav"), g.click("nav >> text=Ajustes"))
+    home()
+    with g.expect_download() as d:
+        g.click("text=Guardar una copia de tu progreso")
+    copy = json.loads(Path(d.value.path()).read_text(encoding="utf8"))
+    assert copy["version"] == 1 and len(copy["marks"][0]["marks"]) == 7
+    g.click("text=Otra persona")
+    g.fill("dialog input[type=text]", "Zoe")
+    g.click('dialog >> text="Clarinete"')
+    g.click("dialog >> text=Empezar")
+    time.sleep(0.8)
+    g.goto(URL)
+    g.wait_for_selector(".hero")
+    a.open("Greensleeves")
+    assert not seen()
+    g.click(pen)
+    time.sleep(0.4)
+    put(3)
+    time.sleep(0.3)
+    l = a.db("marks")
+    one, two = l if len(l[0]["marks"]) > 1 else l[::-1]
+    assert len(two["marks"]) == 1 and one["basis"] == two["basis"], "a mark hangs from what sounds"
+    # a copy on another device; and on this one, it does not bring back what was deleted since
+    home()
+    a.g.locator("input[type=file]").set_input_files(
+        {"name": "c.json", "mimeType": "application/json", "buffer": json.dumps(copy).encode()}
+    )
+    g.wait_for_selector("text=Copia recuperada")
+    assert sorted(len(s["marks"]) for s in a.db("marks")) == [1, 7]
+    g.goto(URL.rstrip("/") + "/icons/icon-192.png")
+    g.evaluate(
+        "new Promise((ok, no) => { const r = indexedDB.deleteDatabase('backingtrainer'); r.onsuccess = ok; r.onerror = r.onblocked = no })"
+    )
+    a.errors.clear()  # a page without an icon
+    a.enter("Nuevo")
+    g.click("nav >> text=Ajustes")
+    g.locator("input[type=file]").set_input_files(
+        {"name": "c.json", "mimeType": "application/json", "buffer": json.dumps(copy).encode()}
+    )
+    g.wait_for_selector("text=Copia recuperada")
+    assert len(a.db("marks")[0]["marks"]) == 7
+    # the score was corrected: a bar more at the start, and the note with the fingering is another
+    g.evaluate(
+        """new Promise(ok => { const r = indexedDB.open('backingtrainer'); r.onsuccess = () => { const o = r.result.transaction('marks', 'readwrite').objectStore('marks'), q = o.getAll(); q.onsuccess = () => { const s = q.result[0], f = s.marks.find(m => m.kind == 'finger'), old = x => x + 6
+          s.basis = [[0, 60], [3, 62], ...s.basis.map(([q, m]) => [old(q), q == f.at.q ? m - 1 : m])]; for (const m of s.marks) m.at = { q: old(m.at.q), midi: m === f ? m.at.midi - 1 : m.at.midi }; o.put(s).onsuccess = () => { r.result.close(); ok() } } } })"""
+    )
+    g.click(".p:has-text('Ana')")
+    time.sleep(0.5)
+    g.goto(URL)
+    g.wait_for_selector(".hero")
+    a.open("Greensleeves")
+    g.wait_for_selector("text=revisa una de tus marcas")
+    assert {m["id"]: m["q"] for m in g.evaluate(MARKS)} == ids and g.locator(".jot .check").count() == 1
+    a.shot("marks3")
+    # with fingers, on a phone: nothing too small, and scrolling or pinching leaves no marks
+    g.set_viewport_size({"width": 360, "height": 740})
+    time.sleep(1)
+    g.click('[aria-label="Partitura y efectos"]')
+    g.click('dialog >> text="Escribir en la partitura"')
+    time.sleep(0.5)
+    for n in ("Aire", "Digitación", "Ojo", "Alteración", "Matiz", "Gafas", "Texto"):
+        g.click(f'.tray .tools [aria-label="{n}"]')
+        r = g.evaluate(
+            "[...document.querySelectorAll('.tray button,.tray input')].map(e => { const r = e.getBoundingClientRect(); return [e.ariaLabel || e.innerText, r.width, r.height, r.left, r.right] }).filter(r => r[1] < 40 || r[2] < 40 || r[3] < 0 || r[4] > innerWidth)"
+        )
+        assert not r, (n, r)
+        a.shot("marks-tray-" + n)
+    cdp = a.c.new_cdp_session(g)
+    top = g.evaluate("document.querySelector('.view').scrollTop")
+
+    def fingers(kind, *pts):
+        cdp.send(
+            "Input.dispatchTouchEvent",
+            {
+                "type": kind,
+                "touchPoints": [{"x": x, "y": y, "id": i} for i, (x, y) in enumerate(pts)],
+            },
+        )
+
+    tray("Gafas")
+    fingers("touchStart", (200, 420))
+    [(fingers("touchMove", (200, 420 - 25 * k)), time.sleep(0.02)) for k in range(1, 9)]
+    fingers("touchEnd")
+    time.sleep(0.6)
+    assert g.evaluate("document.querySelector('.view').scrollTop") > top + 80, "one finger must scroll"
+    fingers("touchStart", (150, 300))
+    fingers("touchStart", (150, 300), (240, 300))
+    [(fingers("touchMove", (150 - 5 * k, 300), (240 + 5 * k, 300)), time.sleep(0.03)) for k in range(1, 9)]
+    fingers("touchEnd")
+    time.sleep(1.2)
+    fingers("touchStart", (180, 300))
+    time.sleep(0.6)
+    fingers("touchEnd")
+    assert a.st()["loop"] is None
+    assert len(g.evaluate(MARKS)) <= 7
+    placed("after pinching")
+    g.go_back()
+    g.wait_for_selector(".ctl")
+    assert g.locator(".tray").count() == 0, "the back button leaves the mode and not the stand"
+
+
+def pencils(a):
+    "the children's pencil: three big tools, and what they write is there in the complete mode"
+    g = a.g
+    a.enter("Leo", True)
+    a.open("Tres notas")
+    g.set_viewport_size({"width": 390, "height": 844})
+    time.sleep(1.2)
+    g.click('[aria-label="Escribir en la partitura"]')
+    time.sleep(0.5)
+    for i, n in enumerate(("Aire", "¡Ojo!", "Estrella")):
+        g.click(f".tray >> text={n}")
+        g.mouse.click(*head(a, 2 * i + 1)[:2])
+    time.sleep(0.2)
+    a.shot("marks-kids")
+    k = [m["kind"] for m in g.evaluate(MARKS)]
+    assert sorted(k) == ["breath", "ring", "star"], k
+    r = g.evaluate(
+        "[...document.querySelectorAll('.tray button')].map(e => { const r = e.getBoundingClientRect(); return [e.innerText, r.width, r.height, r.left, r.right] }).filter(r => r[1] < 48 || r[2] < 48 || r[3] < 0 || r[4] > innerWidth)"
+    )
+    assert not r, r
+    g.click(".tray >> text=Listo")
+    g.goto(URL)
+    g.wait_for_selector(".k")
+    g.click("nav >> text=Ajustes")
+    g.click('[role=switch]:has-text("Modo infantil")')
+    g.wait_for_selector(".hero")
+    time.sleep(0.5)
+    a.open("Tres notas")
+    time.sleep(0.4)
+    assert len(g.evaluate(MARKS)) == 3
+
+
+def upgrade(a):
+    "whoever comes from the first version of the database finds everything where it was"
+    g = a.g
+    g.goto(URL.rstrip("/") + "/icons/icon-192.png")  # the same site, without the app
+    g.evaluate(
+        """new Promise((ok, no) => { const r = indexedDB.open('backingtrainer', 1); r.onerror = no
+      r.onupgradeneeded = () => { const d = r.result; d.createObjectStore('kv'); d.createObjectStore('profiles', { keyPath: 'id' }); d.createObjectStore('states', { keyPath: 'key' }).createIndex('profile', 'profile')
+        const s = d.createObjectStore('sessions', { keyPath: 'id', autoIncrement: true }); s.createIndex('profile', 'profile'); s.createIndex('at', 'at'); d.createObjectStore('pieces', { keyPath: 'id' }) }
+      r.onsuccess = () => { const d = r.result, t = d.transaction(['kv', 'profiles', 'states', 'sessions'], 'readwrite'), o = n => t.objectStore(n)
+        o('profiles').put({ id: 'p1', name: 'Eva', kids: false, level: 3, color: '#ff7a59', created: 1, instrument: 'Flute', transpose: 0, goal: 0 }); o('kv').put('p1', 'profile'); o('kv').put({ paper: 'kraft', look: 1 }, 'settings')
+        o('states').put({ key: 'p1/greensleeves', profile: 'p1', piece: 'greensleeves', rate: 0.8, plays: 7, completed: 5, seconds: 900, last: 5, best: 0.9, clean: 0.8, stars: 3, fav: true, heat: { 4: 2 } })
+        for (let i = 0; i < 5; i++) o('sessions').add({ profile: 'p1', piece: 'greensleeves', title: 'Greensleeves', at: 1000 + i, seconds: 60, rate: 0.8, from: 0, to: 8, completed: true, solo: false, loops: 0 })
+        t.oncomplete = () => { d.close(); ok() }; t.onerror = no } })"""
+    )
+    a.errors.clear()  # a page without an icon
+    g.goto(URL)
+    g.wait_for_selector(".hero")
+    a.open("Greensleeves")
+    s = a.db("states")[0]
+    assert a.db("profiles")[0]["name"] == "Eva" and s["plays"] == 7 and s["fav"] and s["heat"] == {"4": 2}, s
+    assert len(a.db("sessions")) == 5 and a.st()["rate"] == 0.8
+    assert "#cdad82" in g.get_attribute(".stand", "style"), "the settings too"
+    assert g.evaluate(
+        "new Promise(ok => { const r = indexedDB.open('backingtrainer'); r.onsuccess = () => { const v = [r.result.version, r.result.objectStoreNames.contains('marks')]; r.result.close(); ok(v) } })"
+    ) == [2, True]
+    g.click('[aria-label="Escribir en la partitura"]')
+    time.sleep(0.4)
+    g.mouse.click(*head(a, 4)[:2])
+    time.sleep(0.3)
+    assert len(a.db("marks")[0]["marks"]) == 1
 
 
 def private(a):
@@ -1342,12 +1651,25 @@ def private(a):
     time.sleep(2)
     assert a.st()["phase"] == "playing"
     a.g.evaluate("__stand.pause()")
+    a.g.click('[aria-label="Escribir en la partitura"]')
+    time.sleep(0.4)
+    a.g.mouse.click(*head(a, 4)[:2])
+    a.g.click(".tray >> text=Listo")
+    a.g.click(".top [aria-label=Volver]")
+    a.g.wait_for_selector(".pc dl")
+    a.g.click(".acts .main")
+    a.ready()
+    time.sleep(0.4)
+    assert len(a.g.evaluate(MARKS)) == 1, "until it is closed, what is written stays"
     a.errors.clear()
 
 
 ALL = [
     english,
     panels,
+    upgrade,
+    marks,
+    pencils,
     private,
     finish,
     loops,

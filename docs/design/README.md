@@ -8,6 +8,6 @@ Research and proposals written before the code. They say what was considered and
 | [tutor.md](tutor.md) | Level, evolution and advice worked out from the practice; statistics | Agreed; not started |
 | [exercises.md](exercises.md) | Exercises of every kind written by the app itself | Agreed; first step under way |
 | [live-ear.md](live-ear.md) | Lighting up the right notes while playing | Proposed; after the repair of the ear |
-| [annotations.md](annotations.md) | Writing on the score | Agreed as optional; not started |
+| [annotations.md](annotations.md) | Writing on the score | Step 1 (stamps) built; the rest, not started |
 | [repositories.md](repositories.md) | Libraries of pieces made by other people | Agreed; not started |
 | [repertoire.md](repertoire.md) | Forty finds of free flute music, ranked | First batch chosen |

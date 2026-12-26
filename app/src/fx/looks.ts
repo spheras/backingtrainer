@@ -125,6 +125,7 @@ export const TONES = [
 ] as const;
 /** The same colours as ink, to be read on light papers and on dark ones. White cannot be: a note is painted red instead. */
 const INKS: Record<string, [string, string]> = {
+  graphite: ['#54524f', '#cdc8bc'],
   amber: ['#b05a00', '#ffb02e'],
   red: ['#d81e0c', '#ff6d4d'],
   green: ['#0b7d4b', '#4fdc95'],
@@ -135,6 +136,14 @@ export const inkOf = (id: string, p: Paper) => {
   const c = (INKS[id] ?? INKS.red)[p.night ? 1 : 0];
   return p.deep ? deeper(c, p.deep) : c;
 };
+/** The pencils of the player (ui/jotter.ts). Red is missing: it belongs to the note that sounds and to the ear. */
+export const LEADS = [
+  ['graphite', 'Pencil'],
+  ['blue', 'Blue'],
+  ['green', 'Green'],
+  ['violet', 'Violet'],
+] as const;
+export const leadStyle = (p: Paper) => Object.fromEntries(LEADS.map(([id]) => ['--' + id, inkOf(id, p)]));
 export const toneOf = (id: string) => (TONES.find((t) => t[0] === id) ?? TONES[0])[2];
 export const CURSORS = [
   ['frame', 'Rectangle'],

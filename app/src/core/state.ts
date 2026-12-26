@@ -1,7 +1,8 @@
 import { computed, reactive, ref, shallowRef, watch } from 'vue';
-import type { PieceCard, PieceState, Profile, Session, Settings, Speaker } from './types';
+import type { MarkSheet, PieceCard, PieceState, Profile, Session, Settings, Speaker } from './types';
 import { db, getKV, plain, setKV } from './db';
 import { applySession, newState } from './practice';
+import { keyOf, merge } from './marks';
 import { catalogue, spanish, stored, tidy, worksAbout, type Texts } from './content';
 import { gather, together } from './works';
 import { lang, speak, t } from './i18n';
@@ -17,6 +18,7 @@ const DEFAULTS: Settings = {
   paper: 'paper',
   names: false,
   nameNow: false,
+  marks: true,
   fx: 'none',
   quality: 'auto',
   detail: 1,
@@ -166,9 +168,9 @@ export async function childish(on: boolean) {
 }
 export async function removeProfile(id: string) {
   const d = await db(),
-    tx = d.transaction(['profiles', 'states', 'sessions'], 'readwrite');
+    tx = d.transaction(['profiles', 'states', 'sessions', 'marks'], 'readwrite');
   await tx.objectStore('profiles').delete(id);
-  for (const s of ['states', 'sessions'] as const)
+  for (const s of ['states', 'sessions', 'marks'] as const)
     for (const k of await tx.objectStore(s).index('profile').getAllKeys(id))
       await tx.objectStore(s).delete(k as never);
   await tx.done;
@@ -185,6 +187,21 @@ export async function saveState(s: PieceState) {
   if (profile.value) await (await db()).put('states', plain(s));
 }
 export const patchState = (piece: string, x: Partial<PieceState>) => saveState({ ...stateOf(piece), ...x });
+
+/* What the player writes on the scores */
+export const marksOf = async (who: string, piece: string, part: 1 | 2) =>
+  (await db()).get('marks', keyOf(who, piece, part));
+/** Together with what is there, in case the same piece is open in another window */
+export async function saveMarks(s: MarkSheet) {
+  const d = await db(),
+    old = await d.get('marks', s.key);
+  if (!old) void navigator.storage?.persist?.().catch(() => {}); // unlike the practice, a mark cannot be made again by playing
+  await d.put('marks', plain(old ? merge(s, old) : s));
+}
+export async function dropMarks(piece: string) {
+  const d = await db();
+  for (const s of await d.getAllFromIndex('marks', 'piece', piece)) await d.delete('marks', s.key);
+}
 
 /** Heat is written as it happens; the rest of the state when the session ends */
 export async function record(s: Session): Promise<Session> {

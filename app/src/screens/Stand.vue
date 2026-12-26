@@ -28,7 +28,7 @@ import { engine, type PassPlan } from '../audio/engine';
 import { layoutScore, loadScore, type Parsed } from '../score/client';
 import { Director } from '../fx/director';
 import { rgb, type Staff } from '../fx';
-import { SCALE, colours, pageStyle, paperOf, inkOf, toneOf } from '../fx/looks';
+import { SCALE, colours, leadStyle, pageStyle, paperOf, inkOf, toneOf } from '../fx/looks';
 import { Cursor, Frame } from '../fx/cursor';
 import { voice } from '../audio/voice';
 import { Ear, type Expected, type Heard, type Report } from '../audio/ear';
@@ -43,6 +43,8 @@ import Slider from '../ui/Slider.vue';
 import Toggle from '../ui/Toggle.vue';
 import SpeakerSheet from '../ui/SpeakerSheet.vue';
 import Graphics from '../ui/Graphics.vue';
+import Tray from '../ui/Tray.vue';
+import { jotter } from '../ui/jotter';
 import Results from './Results.vue';
 
 const props = defineProps<{ card: PieceCard }>();
@@ -80,6 +82,7 @@ const page = computed(() => paperOf(settings.paper)),
   cols = computed(() => colours(hue.value, page.value));
 const dress = computed(() => ({
   ...pageStyle(page.value),
+  ...leadStyle(page.value),
   '--tone': toneOf(settings.tone),
   '--lit': inkOf(settings.tone, page.value),
   ...Object.fromEntries(cols.value.map((c, i) => ['--c' + i, c])),
@@ -119,6 +122,7 @@ async function open() {
     }
     progress.value = 0.95;
     parsed.value = p;
+    await jot.load(props.card.id, part.value, p, tr);
     fullBar = (p.meter[0] * 4) / p.meter[1];
     beat = i.beat;
     offline.value = new Set([...offline.value, props.card.id]);
@@ -204,6 +208,11 @@ async function layout() {
   score.value!.innerHTML = r.systems.map((s) => `<div class="sys">${s}</div>`).join('');
   await nextTick();
   measure();
+  settle();
+  if (jot.on) jot.see();
+}
+/** What was under the eye stays there, although everything is somewhere else */
+function settle() {
   if (keep) {
     const k = rects.value[keep.bar],
       y = keep.y;
@@ -338,6 +347,7 @@ function measure() {
       x = Math.min(...l.map((r) => r.left)) - P.left;
     return { x, y: sys[s].t, w: Math.max(...l.map((r) => r.right)) - P.left - x, h: sys[s].b - sys[s].t, s };
   });
+  jot.lay(pts, sys, score.value!);
   cursor!.layout(pts, sys, p.end, beat);
   frame!.layout(pts, sys);
   lastSys = -1;
@@ -375,6 +385,48 @@ watch(
     if (y) void e.prepare().catch(() => {});
   },
 ); // before it is needed, but only if it is going to be
+
+/* ── What the player writes on the score (ui/jotter.ts) ── */
+const jot = jotter(
+  (p) => {
+    const y = paper.value!.offsetTop + p.y - view.value!.scrollTop;
+    if (y > 150 && y < H - 260) return;
+    manual = performance.now() + 1500;
+    glide(paper.value!.offsetTop + p.y - H * 0.4);
+  },
+  () => profile.value,
+);
+function jots() {
+  if (jot.on) jot.leave();
+  else if (phase.value === 'ready') {
+    sheet.value = '';
+    picking.value = 0;
+    jot.enter();
+  }
+}
+function wipe() {
+  jot.wipe();
+  sheet.value = '';
+  toast(t('Your marks on this piece have been deleted'), t('Undo'), () => alive && jot.undo());
+}
+// The marks need air between the lines, so these move apart, but not the one under the eye
+watch(
+  () => jot.seen,
+  async () => {
+    if (phase.value === 'loading' || !pts.length) return;
+    const V = view.value!.getBoundingClientRect(),
+      y = V.top + V.height * 0.4,
+      b = barUnder(V.left + V.width / 2, y),
+      r = rects.value[b],
+      P = paper.value!.getBoundingClientRect();
+    if (r && view.value!.scrollTop > 8) keep = { bar: b, y: P.top + r.y + r.h / 2 - V.top };
+    manual = performance.now() + 1500;
+    await nextTick();
+    measure();
+    jot.draw();
+    settle();
+  },
+);
 
 /* ── Fingers ─────────────────────────────────────────── */
 let keep: { bar: number; y: number } | null = null,
@@ -431,7 +483,7 @@ const touch = {
     } else settings.zoom = z;
   },
   hold(x: number, y: number) {
-    if (phase.value !== 'ready' || kids.value || done.value) return false;
+    if (phase.value !== 'ready' || kids.value || done.value || jot.on) return false;
     const b = barUnder(x, y);
     if (b < 0) return false;
     held = b;
@@ -961,6 +1013,7 @@ function plan(n: number): PassPlan | null {
 async function play(at?: number) {
   if (phase.value !== 'ready' || picking.value || coming.value || making.value) return;
   const p = parsed.value!;
+  jot.leave();
   sheet.value = '';
   done.value = null;
   forget();
@@ -1216,6 +1269,10 @@ function tap(ev: MouseEvent) {
     x = ev.clientX - P.left,
     y = ev.clientY - P.top,
     p = parsed.value!;
+  if (jot.on) {
+    jot.tap(x, y);
+    return;
+  }
   let s = 0;
   sys.forEach((k, i) => {
     if (Math.abs(y - (k.t + k.b) / 2) < Math.abs(y - (sys[s].t + sys[s].b) / 2)) s = i;
@@ -1264,6 +1321,10 @@ function key(ev: KeyboardEvent) {
   if (coming.value && (ev.key === ' ' || ev.key === 'Enter')) {
     ev.preventDefault();
     proceed();
+    return;
+  }
+  if (jot.on && !sheet.value && jot.key(ev)) {
+    ev.preventDefault();
     return;
   }
   if (
@@ -1320,6 +1381,10 @@ const guard = () => {
   if (picking.value) {
     picking.value = 0;
     loop.value = null;
+    return true;
+  }
+  if (jot.on) {
+    jot.leave();
     return true;
   }
   return false;
@@ -1432,17 +1497,22 @@ const rated = (r: Rating) => {
   told: () => told.value,
   report: () => report.value,
   ear,
+  jot,
   parsed: () => parsed.value,
   info: () => info.value,
 };
 </script>
 
 <template>
-  <div class="stand" :class="{ night, playing: phase === 'playing', kids }" :style="dress">
+  <div class="stand" :class="{ night, playing: phase === 'playing', kids, jotting: jot.on }" :style="dress">
     <div ref="view" class="view" @click="tap" @wheel.passive="hands" @touchmove.passive="hands">
       <div class="roll">
         <div ref="glass" class="glass" />
-        <div ref="paper" class="paper" :class="{ named: settings.names || settings.nameNow || kids }">
+        <div
+          ref="paper"
+          class="paper"
+          :class="{ named: settings.names || settings.nameNow || kids, jotted: jot.seen }"
+        >
           <i
             v-for="(r, i) in looped"
             :key="i"
@@ -1487,7 +1557,10 @@ const rated = (r: Rating) => {
         ><img :src="friend(card.id)" alt="" :class="{ hop: phase === 'playing' }"
       /></span>
     </div>
-    <div v-if="sings && !picking && !done && (phase === 'ready' || phase === 'playing')" class="solo">
+    <div
+      v-if="sings && !picking && !jot.on && !done && (phase === 'ready' || phase === 'playing')"
+      class="solo"
+    >
       <button class="btn" :aria-pressed="solo" :aria-busy="making" @click="setSolo()">
         <Icon :name="solo ? 'music' : 'nomusic'" :class="{ wait1: making }" />{{ solo ? t('With') : t('No') }}
         {{ card.instrument === 'Solo' ? t('guide') : t(card.instrument).toLowerCase() }}</button
@@ -1534,6 +1607,16 @@ const rated = (r: Rating) => {
         <h1>{{ card.title }}</h1>
         <p>{{ work ? moveName(card) : t(card.composer) }}</p>
       </div>
+      <button
+        v-if="phase === 'ready' && !done"
+        class="btn round soft pcl"
+        :class="{ sel: jot.on }"
+        :aria-label="t('Write on the score')"
+        :aria-pressed="jot.on"
+        @click="jots"
+      >
+        <Icon name="pencil" />
+      </button>
       <template v-if="!kids"
         ><button
           v-if="info?.solo.length"
@@ -1560,7 +1643,8 @@ const rated = (r: Rating) => {
       ><span v-if="loop">{{ t('Lap {0}', lap + 1) }}</span
       ><button :aria-label="t('Pause')" @click.stop="pause"><Icon name="pause" :size="26" /></button>
     </div>
-    <footer v-if="phase === 'ready' && !picking && !done && !coming" class="ctl">
+    <Tray v-if="jot.on && phase === 'ready' && !done && !coming" :jot="jot" @done="jot.leave()" />
+    <footer v-else-if="phase === 'ready' && !picking && !done && !coming" class="ctl">
       <template v-if="kids"
         ><button class="btn soft" :aria-pressed="rate < 1" :class="{ sel: rate < 1 }" @click="setRate(0.7)">
           {{ t('Slow') }}</button
@@ -1596,7 +1680,9 @@ const rated = (r: Rating) => {
       </template>
     </footer>
     <div
-      v-if="phase === 'ready' && !done && !picking && !kids && (thinking || (report && !report.deaf))"
+      v-if="
+        phase === 'ready' && !jot.on && !done && !picking && !kids && (thinking || (report && !report.deaf))
+      "
       class="said"
       role="status"
     >
@@ -1621,6 +1707,7 @@ const rated = (r: Rating) => {
     <div
       v-if="
         phase === 'ready' &&
+        !jot.on &&
         coarse &&
         !settings.shown &&
         !kids &&
@@ -1810,6 +1897,11 @@ const rated = (r: Rating) => {
           :model-value="Math.round(settings.zoom * 100)"
           @update:model-value="settings.zoom = $event / 100"
       /></label>
+      <button class="btn soft wr" @click="jots"><Icon name="pencil" />{{ t('Write on the score') }}</button>
+      <template v-if="jot.marks.length">
+        <Toggle v-model="settings.marks" :label="t('My marks')" />
+        <button class="btn soft" @click="wipe"><Icon name="trash" />{{ t('Delete all my marks') }}</button>
+      </template>
       <Toggle v-model="settings.names" :label="t('Note names')" />
       <Toggle
         v-if="!settings.names && !kids"
@@ -1944,6 +2036,24 @@ const rated = (r: Rating) => {
 .stand.night {
   --mk: #ffc46b;
   --key: color-mix(in srgb, var(--edge) 78%, #fff);
+}
+/* While writing there is no cursor: its frame would look like something chosen */
+.jotting .curs {
+  display: none;
+}
+/* On a phone there is no room for it in the bar: it is in the panel of the score */
+.wr {
+  display: none;
+  width: 100%;
+  margin: 4px 0 8px;
+}
+@media (max-width: 560px) {
+  .stand:not(.kids) .pcl {
+    display: none;
+  }
+  .wr {
+    display: flex;
+  }
 }
 /* The paper scrolls with the notes; the light and the ink stay on the glass, between the two */
 .roll {

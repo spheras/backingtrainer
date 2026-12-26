@@ -109,6 +109,40 @@ export interface PieceState {
   loop?: [number, number];
   /** accuracy of the last time it was listened to from start to end */ acc?: number;
 }
+/** Where a mark hangs: the quarter where the note starts and how it sounds (0: a rest) */
+export interface Hook {
+  q: number;
+  midi: number;
+}
+export type MarkKind = 'breath' | 'finger' | 'ring' | 'sign' | 'dynamic' | 'look' | 'text' | 'star';
+export type Lead = 'graphite' | 'blue' | 'green' | 'violet';
+/** Something the player wrote on the score. It hangs from a note, never from a place on the page. */
+export interface Mark {
+  id: string;
+  kind: MarkKind;
+  at: Hook;
+  /** the breath, the sign, the dynamic, the fingering or the words */ text?: string;
+  color: Lead;
+  /** last change: the newest wins when two copies meet */ when: number;
+  /** the score changed under it, and nobody has looked at it since */ check?: boolean;
+}
+/** A mark that was rubbed out, so that an old copy does not bring it back */
+export interface Gone {
+  id: string;
+  when: number;
+  gone: true;
+}
+/** The marks of one person on one voice of one piece */
+export interface MarkSheet {
+  /** profile/piece/part/layer */ key: string;
+  profile: string;
+  piece: string;
+  part: 1 | 2;
+  /** 'own'; one day, also the ones a teacher sends */ layer: string;
+  /** the notes it was written on: quarter and how they sound */ basis: [q: number, midi: number][];
+  marks: (Mark | Gone)[];
+  last: number;
+}
 export interface Speaker {
   id: string;
   name: string;
@@ -134,6 +168,7 @@ export interface Settings {
   /** id of a paper in fx/looks.ts */ paper: string;
   names: boolean;
   /** only the name of the note that sounds */ nameNow: boolean;
+  /** what the player wrote on the scores can be seen */ marks: boolean;
   /** colours of the notes */ hue: 'none' | 'names' | 'height';
   /** id of an effect in fx/index.ts, or 'none' */ fx: string;
   quality: 'auto' | 'low' | 'mid' | 'high';

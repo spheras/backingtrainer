@@ -2,6 +2,12 @@
 
 26 December 2026. Research and design only: I changed nothing in the repository. Another process was reformatting it meanwhile, so I cite functions, not line numbers.
 
+**Step 1 is built** (`core/marks.ts`, `core/strokes.ts`, `ui/jotter.ts`, `ui/Tray.vue`; scenarios `marks`, `pencils` and `upgrade`). What was decided differently:
+- On phones the speaker stays in the top bar, and the pencil is in the «Partitura» panel. Children, who have no other buttons there, always see it.
+- The words are written by a hand of the app's own (`HAND` in `strokes.ts`), not by a font. Letters it does not know (other alphabets) use the font of the app.
+- What asks to be looked at after a correction has a dashed frame: with dashed strokes the words could not be read.
+- Fingerings offered: *pulgar, 1+1, palanca* for the two lower B♭ (the high one has its own), *anular, corazón* for F♯. Still to be confirmed by a teacher.
+
 ## 0. The position
 
 **Marks are musical objects hung on notes, not drawings laid on a page.** The first version has seven stamps, placed by touching near a note and corrected with two arrows. It has no freehand; freehand comes third, with its own rules for reflowing.
