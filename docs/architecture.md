@@ -88,6 +88,14 @@ They are written on the device from a rule, and nothing is stored: `core/drills.
 - `tests/drills.ts` reads back all of them, more than fourteen thousand, as a player would: bars, accidentals, range, slurs, breaths and the last note. `tests/drills-page.ts` has Verovio draw every kind, key and range and listens to its complaints. A new fault is a line there.
 - The drone (`audio/drone.ts`) goes into the engine in the place of the band, so it follows the loops and the speed and the ear can take it away from the microphone. It has a little air on purpose: a sound that never changes does not say when it was played, and without that delay the ear took the drone for the player.
 
+## The class
+
+`docs/design/class.md` has the why. The course is in `core/course.ts`; the rules, pure and tested, in `core/lesson.ts` and `core/brief.ts`; `core/teacher.ts` puts the state of the app around them and has everything she says. `screens/Class.vue` is the first page while she is hired, and `screens/Welcome.vue` the first day.
+
+- A stand opened from the class has `lesson` in its route: then `Results.vue` obeys `verdict()`, and going back leads to the class. On children's profiles she does not appear: `ui/Friends.vue` proposes there.
+- `core/speech.ts` knows nothing about the settings, so that the tests can use it without a page: whoever calls it says whether it is aloud. `mouth` is what `ui/Face.vue` draws, with voice or without.
+- The pictures of the face are all in the page from the beginning, unseen. A mouth that has to be decoded when it is needed comes late.
+
 ## The tutor and the statistics
 
 The sessions are the only truth. `core/tutor.ts` is pure: `replay()` goes over them and gives the level of the player, the life of each work (tried, working, learnt, resting) and when it changed; `offer()` turns that into three proposals with a reason each. `core/coach.ts` puts the state of the app around it and the words. Nothing of this is stored, so a session can be edited, deleted or brought from a copy and everything follows. All the numbers are in `C`; `tests/tutor.sim.test.ts` puts four imaginary students through three months and is the net for whoever changes one. The why of each: `docs/design/tutor.md`.

@@ -37,7 +37,9 @@ const day = () => dayNo(Date.now());
 export const hired = computed(() => !!profile.value && !kids.value && tutoring.value);
 /** Given the day off, she is not seen until tomorrow, unless she is called */
 export const resting = computed(() => hired.value && tutorPrefs.value.free === day());
-export const teaching = computed(() => hired.value && !resting.value);
+/** Whoever was here before her, or filled in the form, has not been introduced yet */
+export const stranger = computed(() => hired.value && !tutorPrefs.value.minutes);
+export const teaching = computed(() => hired.value && !stranger.value && !resting.value);
 export const rest = () => saveTutor({ free: day() });
 export const call = () => saveTutor({ free: undefined });
 export const dismiss = () => saveTutor({ off: true });

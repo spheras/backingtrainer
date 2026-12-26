@@ -97,14 +97,15 @@ class App:
         if kids:
             s.g.click("text=Infantil")
         s.g.click("text=Empezar")
-        s.g.wait_for_selector(".k,.day")
-        if not kids and not teacher:
-            s.alone("Ajustes", "Con profesora", "Biblioteca")
+        s.g.wait_for_selector(".k,.meet")
+        if teacher:
+            s.g.click("text=30 min")
+        elif not kids:
+            s.alone()
 
-    def alone(s, settings, teacher, library):
-        s.g.click(f"nav >> text={settings}")
-        s.g.click(f'[role=switch]:has-text("{teacher}")')
-        s.g.click(f"nav >> text={library}")
+    def alone(s):
+        "she introduces herself, and one says no"
+        s.g.click(".meet > .btn")
         s.g.wait_for_selector(".hero")
 
     def open(s, title, stand=True):
@@ -1399,7 +1400,7 @@ def start(a):
     a.g.click(".hello footer >> text=I prefer to fill in a form")
     a.g.fill("input[type=text]", "Ana")
     a.g.click("text=Start")
-    a.g.wait_for_selector(".day")
+    a.g.wait_for_selector(".meet")
 
 
 def english(a):
@@ -1412,6 +1413,9 @@ def english(a):
     see("start")
     assert g.evaluate("document.documentElement.lang") == "en"
     start(a)
+    see("meet")
+    g.click("text=30 min")
+    g.wait_for_selector(".strip")
     for i in range(g.locator(".strip button").count()):
         g.locator(".strip button").nth(i).click()
         see(f"class{i}")
@@ -1423,7 +1427,8 @@ def english(a):
         see(x)
         g.keyboard.press("Escape")
         time.sleep(0.3)
-    a.alone("Settings", "With a teacher", "Library")
+    g.click("text=Dismiss her")
+    g.wait_for_selector(".hero")
     see("home")
     g.click(".two button >> nth=1")
     see("all")
@@ -1489,6 +1494,7 @@ def panels(a):
     g = a.g
     left = {}
     start(a)
+    a.alone()
     a.open("Fantasia No. 6", False)
     leftovers(a, "work", left)
     g.goto(URL)
@@ -1685,9 +1691,7 @@ def marks(a):
     g.fill("dialog input[type=text]", "Zoe")
     g.click('dialog >> text="Clarinete"')
     g.click("dialog >> text=Empezar")
-    time.sleep(0.8)
-    g.goto(URL)
-    g.wait_for_selector(".hero")
+    a.alone()
     a.open("Greensleeves")
     assert not seen()
     g.click(pen)
@@ -1738,7 +1742,9 @@ def marks(a):
     g.click(".p:has-text('Ana')")
     time.sleep(0.5)
     g.goto(URL)
-    g.wait_for_selector(".hero")
+    g.wait_for_selector("nav")
+    if g.locator(".meet").count():
+        a.alone()
     a.open("Greensleeves")
     g.wait_for_selector("text=revisa una de tus marcas")
     assert {m["id"]: m["q"] for m in g.evaluate(MARKS)} == ids and g.locator(
@@ -1852,7 +1858,8 @@ def upgrade(a):
     )
     a.errors.clear()  # a page without an icon
     g.goto(URL)
-    g.wait_for_selector(".hero")
+    assert "Eva" in g.inner_text(".te p")
+    a.alone()
     a.open("Greensleeves")
     s = a.db("states")[0]
     assert (
@@ -2445,9 +2452,12 @@ def teacher(a):
     a.wait("__stand.s.phase == 'playing'")
     assert not g.locator(".ad").count()
     g.wait_for_selector(".res", timeout=150000)
-    g.click(".res >> text=Limpio")
+    a.shot("ask")
+    g.click(".res >> text=Con algún fallo")
     a.shot("remark")
-    assert "Igualado" in g.inner_text(".tch")
+    # An exercise with slips is played again just the same; and one can always go on
+    assert "Casi" in g.inner_text(".tch"), g.inner_text(".tch")
+    assert "Otra vez al" in g.inner_text(".res .main")
     g.click(".res >> text=Seguir con la clase")
     a.wait("!document.querySelector('.res')")
     a.ready()
@@ -2465,7 +2475,16 @@ def teacher(a):
         g.click(".st >> text=Saltar")
         time.sleep(0.25)
     assert g.locator(".strip .ok").count() == n
-    assert "Por hoy ya está" in g.inner_text(".te p")
+    # What did not come out is homework, and it opens where it has to be played
+    assert "deberes" in g.inner_text(".te p"), g.inner_text(".te p")
+    assert first in g.inner_text(".hw")
+    fits(a, "homework")
+    # A day off, and back at once if one changes one's mind
+    g.click("text=Tómate el día libre")
+    g.wait_for_selector("text=tiene el día libre")
+    fits(a, "day-off")
+    g.click("text=Llamarla ya")
+    g.wait_for_selector(".te")
     # The road: the unit is known, or one goes to another
     unit = lambda: g.inner_text(".un h2")
     was = unit()
@@ -2487,8 +2506,10 @@ def teacher(a):
     g.wait_for_selector(".strip")
     g.locator(".strip button", has_text="Obra").click()
     assert title() == name
-    # Without her
-    a.alone("Ajustes", "Con profesora", "Biblioteca")
+    # Without her: dismissed, and nobody says anything more
+    g.click("text=Despedirla")
+    g.wait_for_selector("nav >> text=Clase", state="detached")
+    g.click("nav >> text=Biblioteca")
     assert not g.locator("nav >> text=Clase").count()
     g.reload()
     g.wait_for_selector(".hero")

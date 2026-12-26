@@ -92,6 +92,8 @@ export const CLASS: Record<string, string> = {
     'La primera vez, el navegador te pedirá permiso para el micrófono. Nada sale de este aparato.',
   'Hired!': '¡Contratada!',
   'I prefer to go on my own': 'Prefiero ir por mi cuenta',
+  'Hello, {0}. I am {1}, and I would like to be your teacher: I would prepare your classes, listen to you and set you homework. How long do you usually have to play?':
+    'Hola, {0}. Soy {1} y me gustaría ser tu profesora: te prepararía las clases, te escucharía y te mandaría deberes. ¿Cuánto rato sueles tener para tocar?',
   'You can dismiss her, give her the day off or hire her whenever you like.':
     'Puedes despedirla, darle el día libre o volver a contratarla cuando quieras.',
   'I prefer to fill in a form': 'Prefiero rellenar un formulario',

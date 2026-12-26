@@ -80,7 +80,7 @@ export const ES: Record<string, string> = {
   'Filter by: {0}': 'Filtrar por: {0}',
   'See all {0}': 'Ver los {0}',
   'Portraits:': 'Retratos:',
-  'Pictures of the pieces:': 'Ilustraciones de las piezas:',
+  'Aurelia and the pictures of the pieces:': 'Aurelia y las ilustraciones de las piezas:',
   'made for this app with Gemini, by Google.': 'hechas para esta app con Gemini, de Google.',
   'Those of {0} are engravings made for this app with Gemini, by Google.':
     'Los de {0} son grabados hechos para esta app con Gemini, de Google.',

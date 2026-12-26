@@ -364,7 +364,7 @@ async function full() {
           {{ t('The faces of {0} are imagined: free drawings, not likenesses.', IMAGINED) }}
         </p>
         <p>
-          <b>{{ t('Pictures of the pieces:') }}</b>
+          <b>{{ t('Aurelia and the pictures of the pieces:') }}</b>
           {{ t('made for this app with Gemini, by Google.') }}
         </p>
         <p>

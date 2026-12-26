@@ -11,7 +11,7 @@ import { mmss } from '../core/time';
 import { MINUTES, type Step, type Task } from '../core/lesson';
 import type { Unit } from '../core/course';
 import type { PieceCard } from '../core/types';
-import { accept, patchState, saveTutor, settings, toast, tutorPrefs } from '../core/state';
+import { accept, patchState, profile, saveTutor, settings, toast, tutorPrefs } from '../core/state';
 import { aside, cardOf, datedDay, level, offers, proposal, readmit, refuse } from '../core/coach';
 import { go } from '../core/nav';
 import { engine } from '../audio/engine';
@@ -40,6 +40,7 @@ import {
   setMinutes,
   settle,
   skip,
+  stranger,
   takeUp,
   task,
   tasks,
@@ -176,6 +177,25 @@ const dots = computed(() =>
         {{ t('She comes back tomorrow with your class ready. Today, play whatever you like.') }}
       </p>
       <button class="btn main big" @click="call()">{{ t('Call her now') }}</button>
+    </div>
+    <div v-else-if="stranger" class="meet">
+      <Teacher
+        class="tea"
+        :text="
+          t(
+            'Hello, {0}. I am {1}, and I would like to be your teacher: I would prepare your classes, listen to you and set you homework. How long do you usually have to play?',
+            profile!.name,
+            NAME,
+          )
+        "
+        :size="150"
+        pose="flute"
+      />
+      <div class="mins">
+        <button v-for="n in MINUTES" :key="n" class="btn soft" @click="setMinutes(n)">{{ n }} min</button>
+      </div>
+      <button class="btn soft" @click="leave">{{ t('I prefer to go on my own') }}</button>
+      <p class="dim">{{ t('You can dismiss her, give her the day off or hire her whenever you like.') }}</p>
     </div>
     <div v-else class="wide cl">
       <Teacher
@@ -554,6 +574,12 @@ small {
 }
 .me .acts {
   margin-top: 12px;
+}
+.meet {
+  display: grid;
+  gap: 18px;
+  width: min(660px, 100%);
+  margin: 6vh auto 0;
 }
 .off {
   display: grid;
