@@ -387,7 +387,6 @@ def musicxml(head, bars, path, name="Flute", times=None):
 
     from . import tidy
 
-    six = head["M"] in ("6/8", "9/8", "12/8")
     order = times or range(len(bars))
     over = trills(bars, sharps(head["K"]))
     part = stream.Part(id=name)
@@ -410,6 +409,7 @@ def musicxml(head, bars, path, name="Flute", times=None):
         if s and n_ and tuple(s) != time:  # going back to a repeat says nothing that is not new
             m.insert(0, meter.TimeSignature(f"{s[0]}/{s[1]}"))
         time = tuple(s or time)
+        six = time in ((6, 8), (9, 8), (12, 8))
         t = F(0)
         row = []
         for x in b.notes:
