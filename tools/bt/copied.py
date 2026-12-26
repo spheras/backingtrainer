@@ -326,7 +326,7 @@ def signs(path, bars, over):
         path.read_text(encoding="utf-8"),
     )
     assert next(todo, "none") == "none", "ornaments that are not in the score"
-    path.write_text(text, encoding="utf-8")
+    path.write_text(text, encoding="utf-8", newline="\n")
 
 
 def beams(row):
