@@ -14,7 +14,7 @@ const [OLD, BAR, CLA, ROM, NEW, POP] = STYLES;
 const WHO: Record<string, string> = Object.fromEntries(
   (
     [
-      [BAR, 'Bach/JS Handel/GF Telemann/GP Pachelbel/J Purcell/H Petzold/C O’Carolan/T Liguori/A Quantz/JJ'],
+      [BAR, 'Bach/JS Handel/GF Telemann/GP Pachelbel/J Purcell/H Petzold/C O’Carolan/T Liguori/A Quantz/JJ Valentine/R Boismortier/JB Marcello/B'],
       [CLA, 'Haydn/J Mozart/WA Beethoven/L Shield/W Zelter/CF Schulz/JA Devienne/F Gluck/CW'],
       [
         ROM,

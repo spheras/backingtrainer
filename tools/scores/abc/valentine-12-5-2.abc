@@ -1,0 +1,39 @@
+X:1
+T:Sonata in E minor, op. 12 no. 5 · 2
+M:3/8
+L:1/16
+K:G
+V:1
+eBe(gfe) |  fBf(agf) |  (gfe)fga |  b2B2b2 |  (gf) e4 |  (abc')bag |
+ (fe) d4 |  (gab)ag=f |  (ed) c4 |  (fga)gfe |  (^d/2e/2f) B4 |  (e/2f/2g) B4 |
+ (^d/2e/2f) B4 |  b2(agfe) |  (a/2g/2f) Tf4 |  e4g2 |  fbfbfb |  (g/2f/2e)gbfb |
+ (g/2f/2e)gbfb |  (gf)e2a2 |  fafaea |  (f/2e/2d)faea |  (f/2e/2d)faea |  (fe)d2g2 |
+ e(cBc)ec |  f(d^cd)fd |  g(d^cd)gd |  a2d2c'2 |  (b/2a/2g) Tf4 |  g4^g2 |
+ (ae)edcB |  (cB)A2^g2 |  (ae)edcB |  (cB)A2a2 |  (d/2c/2B) TB4 |  A4^A2 |
+ (BFB)d^cB |  (^cFc)edc |  (d^cB)cde |  f2F2f2 |  (d^cB)cdB |  (ef) g4 |
+ (^cBA)BcA |  (de) f4 |  (BAG)ABG |  (^cd) e4 |  (d^cB)cde |  f2F2f2 |
+ (d/2^c/2B) B4 |  (d/2^c/2B) B4 |  g2(fed^c) |  (d/2^c/2B) Tc4 |  B4B2 |  eBe(gfe) |
+ fBf(agf) |  (gfe)fga |  b2B2b2 |  (g/2f/2e) e4 |  (g/2f/2e) c'4 |  (f/2e/2d) d4 |
+ (f/2e/2d) b4 |  (e/2d/2c) c4 |  (e/2d/2c) a4 |  fB^dfba |  geBege |  fB^dfba |
+ (gf)e2b2 |  (c'/2b/2a) a4 |  (d'g) g4 |  (a/2g/2f) f4 |  (be) e4 |  (be) e4 |
+ (b/2a/2g)(a/2g/2f)(g/2=f/2e) |  (=f2e2)^d2 |  e2(BAGF) |  E2e2^d2 |  e2(BAGF) |  E2 (c4 |
+ c/2B/2A) (B4 |  B/2A/2G) A4- |  A2(GF)G2 |  (A/2G/2F) TF4 |  E2b2e2 |  (f/2e/2^d) e4 |
+ z2b2e2 |  (f/2e/2^d) e4 |  (c2B2)A2 |  B2(^d/2e/2f)A2- |  A2G2F2 |  (GFE)FGA |
+ B2 e4 |  (g/2f/2e) Tf4 |  e6 |
+V:2
+E,2E,2E,2 |  ^D,2D,2D,2 |  E,2E,D,C,2 |  B,,4^D,2 |  E,^D,E,F,G,E, |  C,B,, A,,4 |
+ D,C,D,E,F,D, |  B,,A,, G,,4 |  C,B,,C,D,E,D, |  C,B,, A,,4 |  B,,B,,B,,B,,B,,B,, |  E,,E,,E,,E,,E,,E,, |
+ B,,2B,A,G,F, |  E,4z2 |  A,,2 B,,4 |  E,E,E,E,E,E, |  ^D,2D,2D,2 |  E,2E,2^D,2 |
+ E,2E,2^D,2 |  E,D,^C,B,,C,A,, |  D,2D2^C2 |  D2D,2^C,2 |  D,2D2^C2 |  D4B,,2 |
+ C,2C,2C,2 |  D,2D,2D,2 |  G,,2B,2G,2 |  F,D,F,D,A,F, |  G,2D2D,2 |  G,=F,E,2D,2 |
+ C,2C,2C,2 |  A,,B,,C,2B,,2 |  A,,2A,,2A,,2 |  A,,2A,,B,,C,A,, |  D,2E,2E,,2 |  A,,2F,2E,2 |
+ D,2B,,2B,,2 |  F,2F,,2F,,2 |  B,,2B,,2B,,2 |  ^A,,F,,A,,F,,A,,F,, |  B,,4B,2 |  G,F,E,F,G,E, |
+ A,B, ^C4 |  F,E,D,E,F,D, |  G,A, B,4 |  E,D,^C,B,,C,^A,, |  B,,4B,,2 |  ^A,,F,,A,,F,,A,,F,, |
+ B,,2B,,^C,D,C, |  B,,2B,,^C,D,B,, |  E,2F,2F,,2 |  B,,2F,2F,,2 |  B,,2B,2^D,2 |  E,2E,2E,2 |
+ ^D,2D,2D,2 |  E,2E,D,C,2 |  B,,^D,B,,D,B,,D, |  E,2E,F,G,F, |  E,2A,,B,,C,A,, |  D,2B,,A,,B,,G,, |
+ D,2G,,A,,B,,G,, |  C,2A,,B,,C,A,, |  C,2C,B,,C,A,, |  B,,2B,2^D,2 |  E,2G,2E,2 |  ^D,2B,,2D,2 |
+ E,F,G,F,G,E, |  A,,B,,C,B,,C,A,, |  B,,A,,G,,A,,B,,G,, |  D,2^D,E,F,D, |  E,G,E,G,E,G, |  E,G,E,G,E,G, |
+ E,2^D,2E,2 |  A,,2A,,2B,,2 |  E,2^D,2E,2 |  G,,2A,,2B,,2 |  E,,6 |  E,2E,A,E,A, |
+ ^D,2=D,G,D,G, |  ^C,2=C,F,C,F, |  B,,4E,2 |  A,,2 B,,4 |  E,G,E,G,E,G, |  B,,2G,F,G,F, |
+ E,G,E,G,E,G, |  B,,2G,F,G,E, |  A,2G,2F,2 |  G,2 F,4 |  ^D,4D,2 |  E,4E,2 |
+ E,F,G,F,G,F, |  E,2A,,2B,,2 |  E,,6 |
