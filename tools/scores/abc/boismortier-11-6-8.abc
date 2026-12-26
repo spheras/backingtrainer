@@ -1,0 +1,33 @@
+X:1
+T:Gigues
+M:6/8
+L:1/16
+K:C
+V:1
+"^Gigue I"G2 |  c2B2A2 G4B2 |  c6- c4d2 |  e2d2c2 d2e2f2 |  Te4d2 c4g2 |  a2g2a2 f2g2a2 |
+ Tg4f2 e4g2 |  g2f2e2 d2e2c2 |  d6- d4 :|: g2 |  g2a2g2 f2g2f2 |  Te6 d4g2 |  g2a2g2 f2g2f2 |
+ Te6- e4G2 |  c2B2c2 d2c2d2 |  e2d2c2 f2e2d2 |  g2a2g2 g2f2e2 |  !prall!d4g2 G4c2 |  B4c2 f4e2 |
+ d2e2f2 g4g2 |  g2f2e2 Td4c2 |  c4g2 G4c2 |  B4c2 f4e2 |  d2e2f2 g4g2 |  g2f2e2 Td4c2 |
+ c6- c4 :| [K:Eb][M:6/8]"^Gigue II"e2 |  d2e2f2 e2d2c2 |  =B2=A2G2 c2d2e2 |  f2e2d2 e4f2 |  g6- g2e2f2 |  g2a2f2 a4g2 |
+ f2g2e2 g4f2 |  e2d2c2 !prall!=B4c2 |  d6- d4 :|: d2 |  d4G2 G4G2 |  e6- e4g2 |  f4e2 d4c2 |
+ T=B4=A2 G4g2 |  c6 Td6 |  e2f2g2 Te4d2 |  e2f2g2 Te6 |  d4g2 g4=B2 |  c4g2 g4c2 |
+ =B4g2 g4f2 |  e2d2c2 G4=B2 |  c4g2 g4=B2 |  c4g2 g4c2 |  =B4g2 g4f2 |  e2d2c2 G4=B2 |
+ c6- c4 :| [M:6/8][K:C]"^Gigue I"G2 |  c2B2A2 G4B2 |  c6- c4d2 |  e2d2c2 d2e2f2 |  Te4d2 c4g2 |  a2g2a2 f2g2a2 |
+ Tg4f2 e4g2 |  g2f2e2 d2e2c2 |  d6- d4 || g2 |  g2a2g2 f2g2f2 |  Te6 d4g2 |  g2a2g2 f2g2f2 |
+ Te6- e4G2 |  c2B2c2 d2c2d2 |  e2d2c2 f2e2d2 |  g2a2g2 g2f2e2 |  !prall!d4g2 G4c2 |  B4c2 f4e2 |
+ d2e2f2 g4g2 |  g2f2e2 Td4c2 |  c4g2 G4c2 |  B4c2 f4e2 |  d2e2f2 g4g2 |  g2f2e2 Td4c2 |
+ c6- c4 |]
+V:2
+"^Gigue I"z2 |  z12 |  z6 z4G2 |  c2B2A2 G4B2 |  c4d2 e4c2 |  f2e2f2 d2e2f2 |
+ Te4d2 c4e2 |  A2B2c2 B4A2 |  G6- G4 :|: z2 |  z6 z4g2 |  g2a2g2 f2g2f2 |  Te6 d4g2 |
+ g4G2 c4d2 |  e2d2c2 B2A2G2 |  c2B2c2 d2c2d2 |  e2f2e2 e2d2c2 |  TB6 z4g2 |  G4c2 B4c2 |
+ f2e2d2 e4e2 |  e2d2c2 TB4c2 |  c6 z4g2 |  G4c2 B4c2 |  f2e2d2 e4e2 |  e2d2c2 TB4c2 |
+ c6- c4 :| [K:Eb][M:6/8]"^Gigue II"z2 |  z6 z4e2 |  d2e2f2 e2d2c2 |  =B2=A2G2 c4d2 |  =B4G2 c4d2 |  e2f2d2 f4e2 |
+ d2e2c2 e4d2 |  c2d2e2 !prall!d4c2 |  G6- G4 :|: z2 |  z6 z4g2 |  g4c2 c4c2 |  a4g2 f4e2 |
+ d4c2 =B4G2 |  e2d2c2 =B2=A2G2 |  c4=B2 c4G2 |  c4=B2 c6 |  G6 z4g2 |  g4=B2 c4g2 |
+ g4c2 =B4g2 |  g2f2e2 Td6 |  c6 z4g2 |  g4=B2 c4g2 |  g4c2 =B4g2 |  g2f2e2 Td6 |
+ c6- c4 :| [M:6/8][K:C]"^Gigue I"z2 |  z12 |  z6 z4G2 |  c2B2A2 G4B2 |  c4d2 e4c2 |  f2e2f2 d2e2f2 |
+ Te4d2 c4e2 |  A2B2c2 B4A2 |  G6- G4 || z2 |  z6 z4g2 |  g2a2g2 f2g2f2 |  Te6 d4g2 |
+ g4G2 c4d2 |  e2d2c2 B2A2G2 |  c2B2c2 d2c2d2 |  e2f2e2 e2d2c2 |  TB6 z4g2 |  G4c2 B4c2 |
+ f2e2d2 e4e2 |  e2d2c2 TB4c2 |  c6 z4g2 |  G4c2 B4c2 |  f2e2d2 e4e2 |  e2d2c2 TB4c2 |
+ c6- c4 |]

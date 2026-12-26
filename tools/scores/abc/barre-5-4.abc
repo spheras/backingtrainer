@@ -1,0 +1,31 @@
+X:1
+T:Fugue
+M:2/2
+L:1/16
+K:Bb
+V:1
+g8 T^f4 d4 |  b8 Tb8 |  a8 d'8- |  d'8 c'8- |  c'8 b4 c'4 |  d'4 c'4 Tb4 a4 |
+ b8 a8- |  a8 g8- |  g8 T^f8{>=e^f} |  g8 d4 e4 |  f4 f4 c4 d4 |  e8 e4 f4 |
+ g4 a4 b4 c'4 |  Ta4 f4 b8 |  b8 Ta8{>=g=a} |  b8 d'4 c'4 |  b4 a4 g4 f4 |  T=e4 c4 c'8- |
+ c'8 b8- |  b8 a8 |  g8 Tg8 |  f8 z8 |  z16 |  a8 f4 d4 |
+ b8 Tb8 |  a8 d8 |  A8 d4 f4 |  =e4 g4 Tf4 e4 |  f8 =e8- |  =e8 d8- |
+ d8 T^c8{>=B^c} |  d8 z8 |  z16 |  z8 g8 |  d8 f8 |  e4 c4 g8- |
+ g8 f8- |  f8 e8 |  d8 c8 |  G8 z8 |  c8 T=B4 G4 |  e8 Te8 |
+ d8 Td8 |  c4 e4 e4 d4 |  c4 c4 c4 B4 |  A4 A4 A4 G4 |  T^F4 F4 F4 G4 |  D8 z8 |
+ d8 B4 G4 |  e8 Te8 |  d8 d8- |  d8 c8- |  c4 d4 c4 B4 |  A4 c4 TB4 A4 |
+ B8 A8- |  A8 G8- |  G8 T^F8{>=E^F} |  G4 d4 d4 =e4 |  T^f4 f4 f4 Tg4{>^f=g} |  a4 a4 a4 b4 |
+ c'8 c'8 |  b8 b8 |  a4 a4 Ta8 |  g8 ^f4 d4 |  b8 Tb8 |  a8 b2c'2b2a2 |
+ g8 a2b2a2g2 |  T^f8{>=ef} g2=f2_e2d2 |  e2f2e2d2 c2d2c2B2 |  A4 B4 TA6G2 |  G16 |]
+V:2
+z16 |  z16 |  d8 B4 G4 |  e8 Te8 |  d16 |  z16 |
+ g8 T^f4 d4 |  b8 Tb8 |  a8 Ta8 |  g8 B4 c4 |  d4 d4 A4 =B4 |  c8 c4 d4 |
+ e4 f4 g4 e4 |  f4 e4 d4 B4 |  f4 e4 f4 F4 |  B8 b4 a4 |  g4 f4 =e4 f4 |  c8 c4 c4 |
+ d4 d4 d4 d4 |  =e4 c4 f8- |  f8 T=e8{>=de} |  f8 a8 |  =e8 f8 |  T^c4 A4 a8- |
+ a8 g8- |  g8 f8 |  T=e8 d8 |  A8 z8 |  d8 T^c4 A4 |  f8 Tf8 |
+ =e8 Te8 |  d8 d8 |  A8 c8 |  T=B4 G4 z8 |  z16 |  g8 e4 c4 |
+ _a8 Ta8 |  g8 c8 |  G8 c4 e4 |  d4 f4 e4 d4 |  e8 d8- |  d8 c8- |
+ c8 T=B8{>=A=B} |  c8 z8 |  z4 e4 e4 d4 |  c4 c4 c4 B4 |  A4 A4 A4 G4 |  T^F4 F4 F4 G4 |
+ D8 d8- |  d8 c8- |  c4 c4 TB4 A4 |  G4 B4 TA4 G4 |  T^F8 z8 |  z16 |
+ G8 T^F4 D4 |  B8 TB8 |  A8 TA8 |  G8 z8 |  z4 d4 d4 =e4 |  T^f4 f4 f4 Tg4{>^f=g} |
+ a8 a8- |  a8 g8- |  g8 T^f8{>=e^f} |  g8 z8 |  z16 |  d8 B4 G4 |
+ e8 Te8 |  d2e2d2c2 B8 |  c2d2c2B2 A2B2c2G2 |  ^F4 G4 TF6G2 |  G16 |

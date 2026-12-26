@@ -1,0 +1,21 @@
+X:1
+T:Menuets
+M:3/4
+L:1/16
+K:G
+V:1
+"^Menuet I"d4 d4 d4 |  g12 |  b4 a4 g4 |  a2g2 f2e2 d4 |  g4 g4 g4 |  TB8 A4 |
+ B2c2 (Tc6Bc) |  d12 :|:  A4 A4 A4 |  B4 A2B2 G4 |  c4 B4 A4 |  B4 A2B2 G4 |
+ d4 e8 |  d4 g4 d4 |  B4 c2B2 A2B2 |  G12 :| [M:3/4] "^Menuet II"d4 e2f2 g4 |  d4 e2f2 g4 |
+ d4 d4 c4 |  !prall!B4 A2B2 G4 |  d4 e2f2 g4 |  d4 e2f2 g4 |  d4 d4 c4 |  TB12 :|:  B2A2 B2c2 d4 |  B2A2 B2c2 d4 |  B4 e2d2 c2B2 |  A2G2 A2B2 A4 |  d4 g4 b4 |  e4 a2g2 f2e2 |
+ d4 g4 !prall!f4 |  g12 :| [M:3/4] "^Menuet I"d4 d4 d4 |  g12 |  b4 a4 g4 |  a2g2 f2e2 d4 |
+ g4 g4 g4 |  TB8 A4 |  B2c2 (Tc6Bc) |  d12 ||  A4 A4 A4 |  B4 A2B2 G4 |
+ c4 B4 A4 |  B4 A2B2 G4 |  d4 e8 |  d4 g4 d4 |  B4 c2B2 A2B2 |  G12 |]
+V:2
+"^Menuet I"z12 |  G4 G4 G4 |  d8 e4 |  d8 c4 |  TB4 A2B2 G4 |  d8 F4 |
+ G4 A8 |  TF12 :|:  d8 d4 |  G4 A4 B4 |  A4 G4 F4 |  G8 G4 |
+ B4 c8 |  B8 F4 |  G4 A4 F4 |  G12 :| [M:3/4] "^Menuet II"B4 G2A2 B4 |  B4 G2A2 B4 |
+ B4 G4 F4 |  G8 G4 |  B4 G2A2 B4 |  B4 G2A2 B4 |  B4 G4 F4 |  G12 :|:  G2F2 G2A2 B4 |  G2F2 G2A2 B4 |  G4 c2B2 A2G2 |  d8 d4 |  B8 G4 |  c8 c4 |
+ B4 c2B2 A2B2 |  G12 :| [M:3/4] "^Menuet I"z12 |  G4 G4 G4 |  d8 e4 |  d8 c4 |
+ TB4 A2B2 G4 |  d8 F4 |  G4 A8 |  TF12 ||  d8 d4 |  G4 A4 B4 |
+ A4 G4 F4 |  G8 G4 |  B4 c8 |  B8 F4 |  G4 A4 F4 |  G12 |]

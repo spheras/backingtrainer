@@ -1,0 +1,21 @@
+X:1
+T:Gavotte en rondeau
+M:2/2
+L:1/16
+K:A
+V:1
+"^Refrain"c4 TB4{>=A=B} |  c4 B4 c2d2B2d2 |  Tc4 B4 e2d2e2f2 |  Td2c2d2e2 Tc2B2c2d2 |  TB8 c4 TB4{>=A=B} |  c4 B4 c2d2B2d2 |
+ Tc4 B4 e2f2e2d2 |  Tc2B2c2d2 TB6A2 |  A8 "^Couplet 1"c4 Td4{>^c=d} |  e4 c4 c2d2c2d2 |  e4 c4 e2c2d2e2 |  f2e2f2g2 f2(g/2f/2e/2f/2)g2a2 |
+ Tg4 e4 g4 Tf4{>=e^f} |  g4 f4 g2a2f2a2 |  Tg4 f4 b2c'2b2a2 |  Tg2f2g2a2 Tf6e2 |  e8 "^Refrain"c4 TB4{>=A=B} |  c4 B4 c2d2B2d2 |
+ Tc4 B4 e2d2e2f2 |  Td2c2d2e2 Tc2B2c2d2 |  TB8 c4 TB4{>=A=B} |  c4 B4 c2d2B2d2 |  Tc4 B4 e2f2e2d2 |  Tc2B2c2d2 TB6A2 |
+ A8 "^Couplet 2"e4 Te4{>=d=e} |  f4 e4 f2=g2e2g2 |  Tf4 e4 a2b2a2=g2 |  Tf2e2f2=g2 Te6d2 |  d8 f4 Tg4{>^f^g} |  a4 g4 a2b2g2b2 |
+ Ta4 g4 a2g2f2e2 |  f2e2d2c2 d2c2B2A2 |  TG8 "^Refrain"c4 TB4{>=A=B} |  c4 B4 c2d2B2d2 |  Tc4 B4 e2d2e2f2 |  Td2c2d2e2 Tc2B2c2d2 |
+ TB8 c4 TB4{>=A=B} |  c4 B4 c2d2B2d2 |  Tc4 B4 e2f2e2d2 |  Tc2B2c2d2 TB6A2 |  A8 |]
+V:2
+"^Refrain"A4 TG4 |  A4 E4 A2B2G2B2 |  A4 E4 c2B2c2d2 |  TB2A2B2c2 TA2G2A2B2 |  G8 A4 TG4 |  A4 E4 A2B2G2B2 |
+ A4 E4 c2d2c2B2 |  A2G2A2B2 TG6A2 |  A8 "^Couplet 1"A4 TB4{>=A=B} |  c4 A4 A2B2A2B2 |  c4 A4 c2A2B2c2 |  d2c2d2e2 d2c2TB2A2 |
+ e4 E4 e4 T^d4{>^c^d} |  e4 B4 e2f2^d2f2 |  e4 B4 g2a2g2f2 |  e2^d2e2f2 Td6e2 |  e8 "^Refrain"A4 TG4 |  A4 E4 A2B2G2B2 |
+ A4 E4 c2B2c2d2 |  TB2A2B2c2 TA2G2A2B2 |  G8 A4 TG4 |  A4 E4 A2B2G2B2 |  A4 E4 c2d2c2B2 |  A2G2A2B2 TG6A2 |
+ A8 "^Couplet 2"c4 Tc4{>=B^c} |  d4 A4 d2e2c2e2 |  d4 A4 f2=g2f2e2 |  d2c2d2e2 c6d2 |  d8 d4 d4 |  Tc4 B4 c2d2B2d2 |
+ Tc4 B4 c2B2c2A2 |  d2c2B2A2 G2A2G2F2 |  E8 "^Refrain"A4 TG4 |  A4 E4 A2B2G2B2 |  A4 E4 c2B2c2d2 |  TB2A2B2c2 TA2G2A2B2 |
+ G8 A4 TG4 |  A4 E4 A2B2G2B2 |  A4 E4 c2d2c2B2 |  A2G2A2B2 TG6A2 |  A8 |]

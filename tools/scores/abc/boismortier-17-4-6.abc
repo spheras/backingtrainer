@@ -1,0 +1,33 @@
+X:1
+T:Gavottes
+M:2/4
+L:1/16
+K:G
+V:1
+"^Gavotte I"g4 a3b |  a4 d4 |  e4 f4 |  g4 d4 |  e4 !prall!d3c |  d4 !prall!c3B |
+ c4 !prall!B3A |  B4 {A2}G4 |  B3c d3e |  d4 g3f |  e4 f3g |  Tf8 :|:  a4 a4 |  d6e2 |  d3c !prall!B3A |  B4 G4 |  B3c d4 |  d6e2 |
+ d3e d3e |  d8 |  e3f g3d |  e4 d3e |  !prall!c6B2 |  TA8 |
+ d4 d4 |  e6d2 |  e3g f3a |  g8 |  B3A B3c |  B3c d3e |
+ TA6G2 |  G6A2 |  B3A B3c |  B3c d3e |  TA6G2 |  G8 :| [K:Bb][M:2/4] "^Gavotte II"B3A B3c |  d4 G4 |  g4 a4 |  b8 |  a3b g3a |  T^f4 g3a |
+ d3c !prall!B3A |  B4 {A2}G4 |  d3e c3d |  !prall!B3A B3c |  Tc6d2 |  d8 :|:  A4 B4 |  c3B A3B |  c3B c3d |  c8 |  B4 c4 |  d4 c3d |
+ e3d c3B |  TA8 |  d3c d3e |  d3g ^f3g |  d3c d3e |  d8 |
+ b3a g3a |  d4 g4 |  ^f4 g4 |  a4 d4 |  B3c d3e |  c3d B3c |
+ TA6G2 |  G6A2 |  B3c d3e |  c3d B3c |  TA6G2 |  G8 :| [M:2/4][K:G] "^Gavotte I"g4 a3b |  a4 d4 |  e4 f4 |  g4 d4 |  e4 !prall!d3c |  d4 !prall!c3B |
+ c4 !prall!B3A |  B4 {A2}G4 |  B3c d3e |  d4 g3f |  e4 f3g |  Tf8 ||  a4 a4 |  d6e2 |  d3c !prall!B3A |  B4 G4 |  B3c d4 |  d6e2 |
+ d3e d3e |  d8 |  e3f g3d |  e4 d3e |  !prall!c6B2 |  TA8 |
+ d4 d4 |  e6d2 |  e3g f3a |  g8 |  B3A B3c |  B3c d3e |
+ TA6G2 |  G6A2 |  B3A B3c |  B3c d3e |  TA6G2 |  G8 |]
+V:2
+"^Gavotte I"B4 A3G |  d4 B4 |  c4 d4 |  B4 G4 |  c4 !prall!B3A |  B4 !prall!A3G |
+ A4 !prall!G3F |  G4 G4 |  G3A B3c |  B4 G4 |  c3B A3G |  d8 :|:  z8 | z8 |  a4 a4 |  d6e2 |  d3c !prall!B3A |  B4 G4 |
+ B3c B3c |  B4 G4 |  c4 B4 |  c4 B3c |  TA6G2 |  d8 |
+ B4 G4 |  c6B2 |  c3B A3c |  B8 |  G3F G3A |  G3A B3c |
+ TF6G2 |  G6F2 |  G3F G3A |  G3A B3c |  TF6G2 |  G8 :| [K:Bb][M:2/4] "^Gavotte II"G3^F G3A |  B3c d3c |  B4 ^F4 |  G3A B3G |  d4 e4 |  d6c2 |
+ B3A G3^F |  G4 G4 |  B4 A4 |  G3^F G3A |  TA6G2 |  T^F8 :|:  ^F4 G4 |  A3G ^F3G |  A3G A3B |  A4 ^F4 |  G4 A4 |  B4 A3B |
+ c3B A3G |  d8 |  B3A B3c |  B4 A4 |  B3A B3c |  B8 |
+ d3c B3A |  B6B2 |  A4 G4 |  d8 |  G3A B3c |  A3B G3A |
+ T^F6G2 |  G6^F2 |  G3A B3c |  A3B G3A |  T^F6G2 |  G8 :| [M:2/4][K:G] "^Gavotte I"B4 A3G |  d4 B4 |  c4 d4 |  B4 G4 |  c4 !prall!B3A |  B4 !prall!A3G |
+ A4 !prall!G3F |  G4 G4 |  G3A B3c |  B4 G4 |  c3B A3G |  d8 ||  z8 | z8 |  a4 a4 |  d6e2 |  d3c !prall!B3A |  B4 G4 |
+ B3c B3c |  B4 G4 |  c4 B4 |  c4 B3c |  TA6G2 |  d8 |
+ B4 G4 |  c6B2 |  c3B A3c |  B8 |  G3F G3A |  G3A B3c |
+ TF6G2 |  G6F2 |  G3F G3A |  G3A B3c |  TF6G2 |  G8 |]

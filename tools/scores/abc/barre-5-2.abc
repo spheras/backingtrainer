@@ -1,0 +1,17 @@
+X:1
+T:Allemande
+M:4/4
+L:1/16
+K:Bb
+V:1
+|:  G4 B2G2 c2A2 d2cd |  B2G2 g4 g4 T^f4{>=e^f} |  g4 d2B2 e2c2 f2ef |  d2B2 b4 b4 Ta4{>=g=a} |  b4 b2ab g2a2 b2c'b |  a2f2 a2Tgf g2Tf=e f2Ted |
+ ^c2A2 c2=e2 g8- |  g3=e agfe fagf Te3d |  d2D2 ^F2A2 d8 :|:  f4 f2gf e2d2 cedc |  =B2G2 e2c2 f2d2 g2fg |  e2c2 c'4 c'4 T=b4{>=a=b} |
+ c'4 g2c'b _agfe Td3c |  c4 e2fe d2c2 BdcB |  TA2F2 f4 f4 e4 |  e2Tdc dfed c2d2 e2fe |  d2B2 d2TcB c2TBA B2TAG |  T^F2D2 F2A2 c8- |
+ c3A dcTBA {A2}B3c Tc4{>_B=c} |  d4 d=efg e^fga f2d2 |  g4 d2ef edcB TA3G |  [1  G16 :|  [2  G4 d=efg e^fga f2d2 |  g4 d2ef edcB TA3G |
+ G16 |]
+V:2
+|:  z16 |  G4 B2G2 c2A2 d2cd |  B2G2 z2G2 A4 z2A2 |  B4 d2B2 e2c2 f2ef |  d2B2 d2f2 =e2 f4Te2{>=d=e} |  f2F2 f2T=ed e2Td^c d2G2 |
+ A8- A2A2 ^c2=e2 |  a4 T^c2A2 df=ed Tc3d |  d8 D8 :|:  d4 d2=B2 c2_B2 _A2F2 |  G4 c4 c4 T=B4{>=A=B} |  c4 e2c2 f2d2 g2fg |
+ e2c2 e2_ag fedc T=B3c |  c4 c2A2 B2A2 G2c2 |  F4 A2F2 B2G2 c2Bc |  TA2F2 B4 B4 TA4{>=G=A} |  B4 B2TAG A2TG^F G2FG |  D8- D2D2 ^F2A2 |
+ d4 T^F2D2 G3A TA3G |  T^F4 B2G2 c2A2 d2cd |  B2G2 B2cd cBAG T^F3G |  [1  G16 :|  [2  G4 B2G2 c2A2 d2cd |  B2G2 B2cd cBAG T^F3G |
+ G16 |]

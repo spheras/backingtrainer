@@ -84,6 +84,79 @@ LIST = [
             "The finale, in dance time and full of trills. Begin with short ones: three or four notes are enough. The bass never stops, but you may breathe.",
         ),
     ]
+] + [
+    dict(
+        composer="Anne Danican Philidor",
+        rights="Work in the public domain, from the first book of pieces of 1712. Flute and bass from the edition by Franz-Rudolf Kuhnen (noten.kuhnen-musik.de), CC BY-SA 3.0, compared note by note with the engraving of 1712 and corrected in four places. Our own keyboard part, after the composer’s figures, CC BY-SA 4.0.",
+        collection="Sonatas",
+        palette=("#23304f", "#a9803c", "#f6e6c4"),
+        ambience="stars",
+        id=f"philidor-re-{k}",
+        abc=f"philidor-re-{k}",
+        title=f"Sonata in D minor · {k}",
+        subtitle=name,
+        bpm=bpm,
+        beat=beat,
+        light=light,
+        about=about,
+        levels=levels,
+        low="fag" if light else "vc",
+        key="d",
+        above=True,
+        **more,
+    )
+    for k, name, bpm, beat, light, levels, more, about in [
+        (
+            1,
+            "Lentement",
+            66,
+            2,
+            0,
+            [(12, 2), (9, 3), (3, 1), (11, 3), (5, 1)],
+            dict(tempo={36: 54}),
+            "A slow song with silences in it: twice everybody stops together, so do not fill the hole. The small notes lean on the beat and take the weight of the note they lead to. The last five bars go slower still.",
+        ),
+        (
+            2,
+            "Fugue",
+            108,
+            1.5,
+            1,
+            [(14, 2), (9, 1), (10, 2), (12, 3), (6, 1)],
+            {},
+            "The bass goes first with the tune and you answer it a bar later. The end comes twice, as composers in Paris liked: the second time, quietly, like an echo.",
+        ),
+        (
+            3,
+            "Courante",
+            108,
+            1,
+            0,
+            [(9, 3), (9, 1), (23, 2), (23, 3)],
+            {},
+            "A dance that runs from chord to chord in quavers. Think of one long step in every bar and breathe where the bass moves on; in the repeats, add a trill of your own.",
+        ),
+        (
+            4,
+            "Les Notes égales et détachez",
+            112,
+            2,
+            1,
+            [(8, 2), (9, 1), (8, 2)],
+            {},
+            "The title is the instruction: equal notes, and detached. Every step comes down by half a tone over a bass that sighs. Say each crotchet with its own “tu”, as long as its neighbour. It stops on a question, and the Fugue answers it.",
+        ),
+        (
+            5,
+            "Fugue",
+            84,
+            1,
+            1,
+            [(17, 2), (15, 3), (15, 2), (11, 1), (15, 3), (7, 1)],
+            {},
+            "The finale: a cheeky tune with a run of semiquavers in its tail, thrown from the flute to the bassoon and back. Keep the quavers short and the runs come easily.",
+        ),
+    ]
 ]
 LIST += shann.LIST
 
@@ -108,7 +181,7 @@ def one(o):
     key = o.get("key") or duos.key_of([flute, bass], sh)
     f = d / "score.musicxml"
     copied.musicxml(head, flute, f)
-    solo, sung = duos.performed(flute, sec, beat, sh)
+    solo, sung = duos.performed(flute, sec, beat, sh, o.get("above", False))
     seen, last, drawn = score.verify(f)
     duos.same(o["id"], seen, solo, sum(len(n.grace) for b in flute for n in b.notes))
     assert abs(last - end) < 1e-3 and len(drawn) == len(flute), (last, end, len(drawn), len(flute))
