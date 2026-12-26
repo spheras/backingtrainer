@@ -158,6 +158,21 @@ LIST = [
         ambience="petals",
         about="A love song without words by a flautist who knew what the flute does best: sing. The piano ripples and you float above it, so think of long arches and not of beats. The middle runs in semiquavers, but it is still a song: let them flow without counting them. Take your time in the little cadenza, and let the last high B vanish.",
     ),
+    dict(
+        id="silva-serata",
+        abc="silva-serata",
+        title="Serata d'amore",
+        subtitle="Romanza op. 2",
+        composer="Pattápio Silva",
+        rights=OLD
+        + "Vieira Machado & C., Rio de Janeiro, early 20th century (plate V. M. & C. 1325), in the Petrucci Music Library (IMSLP 606276).",
+        key="G",
+        bpm=72,
+        beat=1,
+        palette=("#23304f", "#c08a5a", "#f8e2c4"),
+        ambience="stars",
+        about="An evening of love by a barber's son who became the first great flautist of Brazil, and died at twenty-six. It is an aria without words: join the wide steps upwards with the air, never with the lips alone. In the middle, let go as if you were on a stage; at the end, “lontano”, the tune comes back from far away, down in the lowest register, barely breathed.",
+    ),
 ]
 TOKEN = re.compile(
     r"(?P<deco>![^!]+!)|(?P<field>\[[KML]:[^\]]*\])|(?P<end>\[[12])|(?P<bar>\|\]|:\|:?|\|\||\|:|\|)|\((?P<tup>\d)(?::(?P<in>\d))?|(?P<open>\()|(?P<close>\))|(?P<grace>\{[^}]*\})|(?P<mark>[.LTHMR](?=[.LTHMR^_=A-Ga-gz!\[({]))|(?P<rest>[zxZ])(?P<rl>\d*/*\d*)|\[(?P<chord>[^\]]+)\](?P<cl>\d*/*\d*)(?P<ct>-)?|(?P<one>(?:\^\^|\^|__|_|=)?[A-Ga-g][,\']*)(?P<nl>\d*/*\d*)(?P<nt>-)?|(?P<over>&)|(?P<skip>\s+)"

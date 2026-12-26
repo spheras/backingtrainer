@@ -806,6 +806,8 @@ export const ES: Record<string, string> = {
     'Obra en dominio público, copiada nota a nota para esta app de una edición antigua: Wilhelm Hansen, Copenhague, 1921, Universidad de Carolina del Norte, en Internet Archive.',
   'Work in the public domain, copied note by note for this app from an old edition: Madrigal for flute and piano, a later printing of the edition of 1908, in the Petrucci Music Library (IMSLP 468067).':
     'Obra en dominio público, copiada nota a nota para esta app de una edición antigua: Madrigal para flauta y piano, una impresión posterior de la edición de 1908, en la Biblioteca Musical Petrucci (IMSLP 468067).',
+  'Work in the public domain, copied note by note for this app from an old edition: Vieira Machado & C., Rio de Janeiro, early 20th century (plate V. M. & C. 1325), in the Petrucci Music Library (IMSLP 606276).':
+    'Obra en dominio público, copiada nota a nota para esta app de una edición antigua: Vieira Machado & C., Río de Janeiro, principios del siglo XX (plancha V. M. & C. 1325), en la Biblioteca Musical Petrucci (IMSLP 606276).',
   /* Exercises */
   Exercises: 'Ejercicios',
   Exercise: 'Ejercicio',
