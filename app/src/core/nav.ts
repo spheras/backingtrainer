@@ -6,6 +6,7 @@ export interface Route {
   piece: string | null;
   stand: boolean;
   importing: boolean;
+  /** choosing an exercise */ bench: boolean;
   loop: [number, number] | null;
   /** playing a whole work, one movement after another; `flowing`: this one starts by itself */ suite: boolean;
   flowing: boolean;
@@ -15,6 +16,7 @@ const HOME: Route = {
   piece: null,
   stand: false,
   importing: false,
+  bench: false,
   loop: null,
   suite: false,
   flowing: false,

@@ -1,5 +1,6 @@
 import type { PieceCard, PieceInfo } from './types';
 import { db } from './db';
+import { drillInfo, drillScore } from './exercises';
 import { pieceNow } from './once';
 
 const ROOT = new URL('./content/', document.baseURI).href;
@@ -111,13 +112,14 @@ const parts = (c: PieceCard) => [
   ...(c.duo ? ['score2.musicxml'] : c.alone ? [] : ['backing.mp3']),
 ];
 export async function pieceInfo(card: PieceCard): Promise<PieceInfo> {
+  if (card.made) return drillInfo(card.id)!;
   if (card.imported) return (await (await db()).get('pieces', card.id))!.info;
   const x = JSON.parse(new TextDecoder().decode(await get(file(card, 'piece.json'))));
   return { ...card, ...x, hasSolo: true };
 }
 
 /** Twenty seconds of it, to know what it is about */
-export const sample = (c: PieceCard) => (c.imported ? null : file(c, 'sample.mp3'));
+export const sample = (c: PieceCard) => (c.imported || c.made ? null : file(c, 'sample.mp3'));
 
 export interface PieceFiles {
   score: ArrayBuffer;
@@ -129,6 +131,7 @@ export async function pieceFiles(
   progress: (f: number) => void = () => {},
   part = 1,
 ): Promise<PieceFiles> {
+  if (card.made) return { score: drillScore(card.id), backing: null, solo: null };
   if (card.imported) {
     const p = (await (await db()).get('pieces', card.id))!;
     return {

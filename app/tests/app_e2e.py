@@ -624,7 +624,9 @@ def name(a):
         "(() => { const p = __stand.parsed(); return Object.fromEntries(Object.keys(p.names).map(k => [k, p.names[k] + (p.signs[k] ?? '')])) })()"
     )
     do = dict(zip("CDEFGAB", ("Do", "Re", "Mi", "Fa", "Sol", "La", "Si"), strict=True))
-    assert all(x["name"] == do[want[k][0]] + want[k][1:] for k, x in seen.items()) and any("♯" in v for v in want.values())
+    assert all(x["name"] == do[want[k][0]] + want[k][1:] for k, x in seen.items()) and any(
+        "♯" in v for v in want.values()
+    )
     a.shot("name")
 
 
@@ -1257,6 +1259,17 @@ def english(a):
     for i in range(g.locator(".chips .chip").count()):
         g.locator(".chips .chip").nth(i).click()
         see(f"sort{i}")
+    g.click(".two button >> nth=2")
+    for i in range(5):
+        g.locator(".stages button").nth(i).click()
+        see(f"exercises{i}")
+    g.locator(".do").nth(0).click()
+    g.wait_for_selector(".sheet svg")
+    for i in range(5):
+        g.locator(".fam button").nth(i).click()
+        see(f"bench{i}")
+    g.click(".bench [aria-label=Back]")
+    g.click(".two button >> nth=1")
     g.fill("input[type=search]", "für elise")
     assert g.locator(".it").count() == 1
     g.fill("input[type=search]", "")
@@ -1342,6 +1355,179 @@ def private(a):
     time.sleep(2)
     assert a.st()["phase"] == "playing"
     a.g.evaluate("__stand.pause()")
+    a.g.go_back()
+    a.g.wait_for_selector(".pc")
+    a.g.go_back()
+    a.g.click('.two button:has-text("Ejercicios")')
+    a.g.click(".ex .hero")
+    a.g.click(".acts .main")
+    a.ready()
+    a.g.click(".go")
+    a.wait('__stand.s.where&&__stand.s.where.state=="play"')
+    a.g.evaluate("__stand.pause()")
+    a.errors.clear()
+
+
+def shelf(a, k=2):
+    "one of the three shelves of the library"
+    a.g.wait_for_selector(".two")
+    a.g.locator(".two button").nth(k).click()
+    k == 2 and a.g.wait_for_selector(".ex .st")
+
+
+def sounding(a):
+    "how much comes out of the app, from the beginning of the piece"
+    a.g.evaluate("__stand.play(0)")
+    a.wait('__stand.s.where&&__stand.s.where.state=="play"')
+    time.sleep(0.6)
+    v = a.g.evaluate(LEVEL.replace("e.soloGain", "e.output"))
+    a.g.evaluate("__stand.pause()")
+    return v
+
+
+def drills(a):
+    "the exercises: the path, and the stand with all that it does for a piece; they never mix with the works"
+    g = a.g
+    a.enter()
+    n = len(gathered())
+    shelf(a)
+    done, every = zip(*(map(int, x.split(" de ")) for x in g.locator(".fa small").all_inner_texts()))
+    print("   in the path:", dict(zip(g.locator(".fa b").all_inner_texts(), every)))
+    assert sum(done) == 0 and sum(every) >= 80 and len(every) == 5
+    for w, h in ((360, 740), (820, 1180), (1180, 820)):
+        g.set_viewport_size({"width": w, "height": h})
+        time.sleep(0.4)
+        a.shot(f"drills{w}")
+        r = g.evaluate(
+            "(() => { const b = [...document.querySelectorAll('.screen button')].map(e => [e, e.getBoundingClientRect()]); return { small: b.filter(([, r]) => r.height < 40 || r.width < 40).length, out: b.filter(([e, r]) => !e.closest('.fams') && (r.left < 0 || r.right > innerWidth + 1)).length, wide: document.querySelector('.screen').scrollWidth > innerWidth } })()"
+        )
+        assert not r["small"] and not r["out"] and not r["wide"], (w, r)
+    for k in range(5):
+        g.locator(".stages button").nth(k).click()
+        assert g.locator(".st").count() >= 10
+    g.locator(".fa").nth(3).click()
+    assert g.locator(".st").count() == every[3] and not g.locator(".stages").count()
+    g.locator(".fa").nth(3).click()
+    # The next step of the path, on the stand
+    first = g.inner_text(".ex .hero strong")
+    g.click(".ex .hero")
+    g.wait_for_selector(".pc h1")
+    a.shot("drills-page")
+    assert g.inner_text(".pc h1") == first and "undefined" not in g.inner_text(".pc")
+    g.click(".acts .main")
+    a.ready()
+    g.set_viewport_size({"width": 360, "height": 740})
+    time.sleep(0.5)
+    a.shot("drills-stand")
+    r = g.evaluate(
+        "[...document.querySelectorAll('.solo button')].map(e => e.getBoundingClientRect()).every(r => r.left >= 0 && r.right <= innerWidth && r.height >= 40)"
+    )
+    assert r, "the switches do not fit"
+    g.set_viewport_size({"width": 1180, "height": 820})
+    time.sleep(0.5)
+    drone = g.locator('.solo button:has-text("Bordón")')
+    assert drone.get_attribute("aria-pressed") == "true"
+    v = [sounding(a)]
+    drone.click()
+    v.append(sounding(a))
+    g.click(".solo button >> nth=0")
+    a.wait("__stand.e.hasSolo", 30)
+    v.append(sounding(a))
+    g.evaluate("__stand.setRate(.7)")
+    v.append(sounding(a))
+    g.click(".solo button >> nth=0")
+    drone.click()
+    v.append(sounding(a))
+    print("   drone, nothing, guide, guide at 70 %, drone at 70 %:", [round(x, 3) for x in v])
+    assert v[1] < 0.003 and min(v[0], v[2], v[3], v[4]) > 0.02
+    g.click('.solo [aria-label="Metrónomo"]')
+    g.click('[aria-label="Volúmenes y metrónomo"]')
+    assert "Bordón" in g.inner_text("dialog") and "Banda" not in g.inner_text("dialog")
+    a.shot("drills-mix")
+    g.keyboard.press("Escape")
+    g.wait_for_selector("dialog", state="detached")
+    g.evaluate("__stand.setRate(1.3); __stand.setLoop([0, 0]); __stand.play()")
+    a.wait("__stand.s.where&&__stand.s.where.pass>=2", 30)
+    g.evaluate("__stand.pause(); __stand.setLoop(null)")
+    g.click(".go")
+    a.wait('document.querySelector(".res")', 60)
+    g.click("text=Limpia")
+    time.sleep(0.5)
+    a.shot("drills-result")
+    assert g.locator('.res button:has-text("Siguiente")').count(), "there is a next step"
+    st = a.db("states")[0]
+    assert st["piece"].startswith("x.") and st["completed"] == 1 and st["clean"] == 1.3, st
+    assert sum(x["seconds"] for x in a.db("sessions")) > 25
+    g.locator('.res button:has-text("Siguiente")').click()
+    g.wait_for_selector(".pc h1")
+    second = g.inner_text(".pc h1")
+    assert second != first
+    g.click('[aria-label="Volver"]')
+    g.wait_for_selector(".ex .st.press")
+    assert g.inner_text(".ex .hero strong") == second and g.locator("li.done").count() == 1
+    # Neither the works nor their counts know about it, and the time counts
+    shelf(a, 1)
+    assert g.inner_text(".two button >> nth=1").split()[-1] == str(n)
+    g.fill("input[type=search]", first)
+    time.sleep(0.4)
+    assert first not in g.locator(".it b").all_inner_texts()
+    g.fill("input[type=search]", "")
+    shelf(a, 0)
+    assert first not in g.inner_text(".hero")
+    g.click('nav button:has-text("Progreso")')
+    g.wait_for_selector("h1")
+    time.sleep(0.5)
+    a.shot("drills-progress")
+    assert re.search(r"\b1\s*min", g.inner_text(".screen")), g.inner_text(".screen")[:300]
+    g.click('nav button:has-text("Biblioteca")')
+
+
+def bench(a):
+    "an exercise of one's own: kind, key, range, articulation and speed; the key left aside, and all of it without a connection"
+    g = a.g
+    a.enter()
+    shelf(a)
+    g.locator(".do").nth(0).click()
+    g.wait_for_selector(".sheet svg")
+    title = lambda: g.inner_text(".bench h1")
+    g.click('.wh g[aria-label="Fa♯ menor"]')
+    g.click('.fam button:has-text("Patrones")')
+    g.click('.chip:has-text("Sextas")')
+    g.click('.chip:has-text("Menor armónica")')
+    g.click('.chip:has-text("Dos octavas")')
+    g.click('.chip:has-text("Ligado de dos en dos")')
+    assert title() == "Sextas en Fa♯ menor armónica", title()
+    for _ in range(4):
+        g.click('.bench [aria-label="Más lento"]')
+    time.sleep(0.6)
+    a.shot("drills-bench")
+    g.click(".bench footer .main")
+    a.ready()
+    s = a.st()
+    assert (
+        abs(s["rate"] - 0.8) < 1e-6 and g.evaluate("__stand.info().id") == "x.sixths.Fs.harmonic.2.slur2"
+    ), s
+    assert g.evaluate("Object.values(__stand.parsed().signs).includes('♯')")
+    g.go_back()
+    g.wait_for_selector(".bench")
+    assert title() == "Sextas en Fa♯ menor armónica"
+    g.click('.wh g[aria-label="Fa♯ mayor"], .wh g[aria-label="Sol♭ mayor"]')
+    before = title()
+    g.click(".wh .mid button")
+    assert title() != before and {before, title()} == {"Sextas en Sol♭ mayor", "Sextas en Fa♯ mayor"}
+    g.click(".rare")
+    assert "♯ mayor" not in title() and "♭ mayor" not in title(), title()
+    # Without a connection, from the beginning
+    g.evaluate("navigator.serviceWorker.ready.then(() => 1)")
+    time.sleep(4)
+    a.c.set_offline(True)
+    g.reload()
+    g.wait_for_selector(".ex .st", timeout=15000)
+    g.locator(".do").nth(1).click()
+    g.wait_for_selector(".sheet svg")
+    g.click(".bench footer .main")
+    a.ready()
+    assert sounding(a) > 0.02
     a.errors.clear()
 
 
@@ -1358,6 +1544,8 @@ ALL = [
     turn,
     kids,
     alone,
+    drills,
+    bench,
     ear,
     touch,
     cursor,

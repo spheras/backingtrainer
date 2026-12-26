@@ -42,6 +42,7 @@ const L: Record<string, string> = {
   share: 'M12 15V3M8 6.500L12 3l4 3.500M7 10H5v11h14V10h-2',
   up: 'M12 20V4M5.500 10.500L12 4l6.500 6.500',
   down: 'M12 4v16M5.500 13.500L12 20l6.500-6.500',
+  fork: 'M12 14v8M8 2v7.500a4 4 0 0 0 8 0V2',
   full: 'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5',
 };
 </script>

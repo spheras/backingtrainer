@@ -11,6 +11,10 @@ import { tab } from './nav';
 const DEFAULTS: Settings = {
   lang: 'auto',
   whole: false,
+  drills: false,
+  bench: 'x.scale.G.major.1.legato',
+  drone: true,
+  volDrone: 0.7,
   sort: 'level',
   reverse: false,
   zoom: 1,

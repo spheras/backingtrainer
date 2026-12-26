@@ -42,6 +42,15 @@ Pictures: portraits in `core/portraits.ts`, one file each in `assets/people` (pu
 
 `index.json` has two marks for each piece: `rev`, for the recording and the score, and `words`, for its page. A word put right does not download the music again.
 
+## Exercises
+
+They are written on the device from a rule, and nothing is stored: `core/drills.ts` turns a recipe (kind, key, mode, range and articulation) into MusicXML and the same card as any piece (`made: true`), so the stand does not know the difference. `content.ts` hands them over as if they had been downloaded, and they are not in `pieces`: neither the catalogue nor its counts nor the suggestions see them.
+
+- **The recipe is the id** (`x.thirds.A.major.2.slur2`), and the progress of people hangs from it: what an id plays never changes. If a rule has to say something else, it gets a new name. A test keeps the sum of the notes of every kind.
+- The chosen path is `core/path.ts` (Spanish in `core/es-path.ts`), in the order of the levels, which are worked out from the notes as `tools/bt/level.py` does; `STAGES` says how many there are of each, and a test says if one is out of place. What the exercises are called is in `core/exercises.ts`.
+- `tests/drills.ts` reads back all of them, more than fourteen thousand, as a player would: bars, accidentals, range, slurs, breaths and the last note. `tests/drills-page.ts` has Verovio draw every kind, key and range and listens to its complaints. A new fault is a line there.
+- The drone (`audio/drone.ts`) goes into the engine in the place of the band, so it follows the loops and the speed and the ear can take it away from the microphone. It has a little air on purpose: a sound that never changes does not say when it was played, and without that delay the ear took the drone for the player.
+
 ## Languages
 
 Spanish if the browser asks for it, English for everybody else; it can be chosen in the settings. The code and the data are in English: the text goes inside `t('…')` (`core/i18n.ts`), and its translation is a line in `core/es.ts`. Lists and data stay in English inside and are translated when they are painted. Titles and comments of the pieces in Spanish are in `tools/texts/es.txt`. `tests/i18n.test.ts` and the scenarios `english` and `panels` watch over it. What people had stored from when the data was in Spanish is read by `core/once.ts`.
