@@ -156,8 +156,7 @@ def voice(text, meter, unit, key):
             ending = int(v("end")[1])
         elif v("tup"):
             six = v("tup") == "(6"
-            few = int(v("few") or 3)
-            triple = 6 if six else few
+            triple = few = 6 if six else int(v("few") or 3)
         elif v("open"):
             begins += 1
         elif v("close"):
@@ -193,7 +192,7 @@ def voice(text, meter, unit, key):
                 q,
                 d,
                 None,
-                tup=triple and (6 if six else 3),
+                tup=triple and (6 if few == 6 else 3),
                 bracket=""
                 if few == 3 or not triple
                 else "start"
@@ -392,6 +391,19 @@ def beams(row):
         y.beams = B
 
 
+def plain(m):
+    """A triplet, or a sextuplet, with a beam of its own needs only its number: the beam already says which notes they are"""
+    group = []
+    for y in m.notesAndRests:
+        if y.duration.isGrace or not y.duration.tuplets:
+            continue
+        group = [y] if y.duration.tuplets[0].type == "start" else [*group, y]
+        if y.duration.tuplets[0].type == "stop":
+            ways = [x.beams.beamsList[0].type if x.isNote and x.beams.beamsList else "" for x in group]
+            if ways[0] == "start" and ways[-1] == "stop" and set(ways[1:-1]) <= {"continue"}:
+                group[0].duration.tuplets[0].bracket = False
+
+
 def small(names, lean=0):
     """The small notes of an ornament: crushed before the beat (with a slash) or leaning on it, with the length `lean`"""
     from music21 import duration, note
@@ -470,7 +482,8 @@ def musicxml(head, bars, path, name="Flute", times=None):
             )
             y.duration = duration.Duration(x.d)
             if x.tup == 6:
-                y.duration.tuplets = (duration.Tuplet(6, 4, y.duration.type),)
+                y.duration = duration.Duration(x.d * F(3, 2))
+                y.duration.appendTuplet(duration.Tuplet(6, 4))
             elif x.tup and x.d * 3 in (F(3, 2), F(3, 4), F(3, 8)):  # dotted inside a triplet
                 y.duration = duration.Duration(x.d * F(3, 2))
                 y.duration.appendTuplet(duration.Tuplet(3, 2))
@@ -589,6 +602,8 @@ def musicxml(head, bars, path, name="Flute", times=None):
         makeNotation.makeTupletBrackets(m, inPlace=True)
     for y, mark in odd:  # music21 would join a crotchet and a quaver with the next two
         y.duration.tuplets[0].type = None if mark == "in" else mark
+    for m in part.getElementsByClass("Measure"):
+        plain(m)
     part.makeAccidentals(inPlace=True, cautionaryNotImmediateRepeat=False)
     s = stream.Score()
     s.metadata = metadata.Metadata(title=head.get("T", ""), composer=head.get("C", ""))

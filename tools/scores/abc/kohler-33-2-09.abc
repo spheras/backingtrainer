@@ -5,15 +5,15 @@ M:4/4
 L:1/8
 K:C
 V:1
-"^Allegro moderato"!mf!(CG/).E/ (F/D/).B/.E/ (c/G/).e/.c/ (B/g/).f/.d/ | (cg/).e/ (f/d/).b/.e/ (c'/g/).e'/.c'/ (b/g'/).f'/.d'/ | (c'g'/).e'/ (f'/^c'/).d'/.^a/ (b/^f/).g/.e/ (=f/^c/).d/.^A/ | (Bf'/).^c'/ (d'/^a/).b/.^f/ (g/e/).=f/.^c/ (d/^A/).B/.G/ |
-(=c/E/).e/.G/ (g/c/).e/.G/ (c/E/).e/.G/ (g/c/).e/.G/ | (F/b/).D/.b/ (F/b/).D/.b/ (F/b/).D/.b/ (F/b/).D/.b/ | (c/E/).e/.G/ (g/c/).e/.G/ (c/E/).e/.G/ (g/c/).e/.G/ | (F/b/).D/.b/ (F/b/).D/.b/ (F/b/).D/.b/ (F/b/).D/.b/ |
-!p!(c/E/G/c/) (^A/^c/^f/).A/ (B/d/f/b/) (^a/A/)&(f/^F/) | (B/d/^f/b/) (d/f/b/^f'/) (d'/b/)&(^c'/^a/) (b/f/)&(a/f/) | (bd'/)&(b/ ^a/)&(^c'/b/)&(^f/ ^e/)&(g/f/)&(d/ ^c/)&(=e/d/)&(B/ | ^A/)&(^c/B/)&(^F/ ^E/)&(=G/F/)&(B/ ^A/)&(=d/^c/)&(g/ ^f/)&(b/^a/)&^f'/ |
-(b/^F/B/d/ b/^f/d/B/ .^a/)&(^F/^A/^c/ ^f/a/^c'/^f'/) | b/(^F/B/d/ b/^f/d/B/ ^a/)&(^F/^A/^c/ ^f/a/^c'/^f'/) | (b/^a/b/^c'/ d'/c'/d'/b/) (^f/^e/f/a/ b/a/b/f/) | (d/^c/d/^e/ ^f/e/f/d/) (B/^A/B/^c/ d/c/d/B/) |
+"^Allegro moderato"!mf!(CG/).E/ (F/D/).B/.E/ (c/G/).e/.c/ (B/g/).f/.d/ | (cg/).e/ (f/d/).b/.e/ (c'/g/).e'/.c'/ (b/g'/).f'/.d'/!,! | (c'g'/).e'/ (f'/^c'/).d'/.^a/ (b/^f/).g/.e/ (=f/^c/).d/.^A/ | (Bf'/).^c'/ (d'/^a/).b/.^f/ (g/e/).=f/.^c/ (d/^A/).B/.G/ |
+(=c/E/).e/.G/ (g/c/).e/.G/ (c/E/).e/.G/ (g/c/).e/.G/ | (F/b/).D/.b/ (F/b/).D/.b/ (F/b/).D/.b/ (F/b/).D/.b/!,! | (c/E/).e/.G/ (g/c/).e/.G/ (c/E/).e/.G/ (g/c/).e/.G/ | (F/b/).D/.b/ (F/b/).D/.b/ (F/b/).D/.b/ (F/b/).D/.b/ |
+!p!(c/E/G/c/) (^A/^c/^f/).A/ (B/d/f/b/) (^a/A/)&(f/^F/) | (B/d/^f/b/) (d/f/b/^f'/) (d'/b/)&(^c'/^a/) (b/f/)&(a/f/)!,! | (bd'/)&(b/ ^a/)&(^c'/b/)&(^f/ ^e/)&(g/f/)&(d/ ^c/)&(=e/d/)&(B/ | ^A/)&(^c/B/)&(^F/ ^E/)&(=G/F/)&(B/ ^A/)&(=d/^c/)&(g/ ^f/)&(b/^a/)&^f'/ |
+(b/^F/B/d/ b/^f/d/B/ .^a/)&(^F/^A/^c/ ^f/a/^c'/^f'/) | b/(^F/B/d/ b/^f/d/B/ ^a/)&(^F/^A/^c/ ^f/a/^c'/^f'/)!,! | (b/^a/b/^c'/ d'/c'/d'/b/) (^f/^e/f/a/ b/a/b/f/) | (d/^c/d/^e/ ^f/e/f/d/) (B/^A/B/^c/ d/c/d/B/) |
 (E/G/"^cresc."B/e/) (G/B/e/g/) (B/e/g/b/) (e'/d'/^c'/b/) | (a/^f'/e'/d'/ ^c'/b/a/^g/) (b/a/=g/e/ ^c/A/G/E/) | D!p!(^F/A/ ^E/^G/F/A/ =G/B/F/A/ E/^G/F/A/) | (D/A/^F/A/ ^E/^G/F/A/ =G/B/F/A/ E/^G/F/A/) |
 (=G/E/^D/"^cresc."^F/ E/G/F/A/ G/B/A/^c/ B/=d/c/e/ | d/^f/e/g/ f/a/g/b/ a/^c'/b/d'/ c'/e'/a/c'/ | d')&!p!(^f/a/ ^e/^g/f/a/ =g/b/f/a/ e/^g/f/a/) | (a/^f'/)&(^f/a/ ^e/^g/f/a/ =g/b/f/a/ e/^g/f/a/) |
-(^F/D/F/A/ ^E/^G/F/A/ =G/B/=E/^c/ F/d/D/e/) | (^C/E/G/A/ ^c/e/g/a/ e'/d'/^c'/b/ a/g/^f/e/ | d)&(^F/d/ A/^f/d/a/ b/a/f/d/ B/A/F/E/) | (D/A/^F/d/ A/^f/d/a/ b/a/f/d/ B/A/F/D/) |
-(^C/A/E/^c/ A/e/c/a/ b/a/g/e/ c/A/G/E/) | (^C/A/E/^c/ A/e/c/a/ b/a/g/e/ c/A/G/E/) | (^D/B/^F/^d/ B/^f/d/b/ =c'/b/a/f/ d/B/A/F/) | (^D/B/^F/^d/ B/^f/d/b/ c'/b/a/f/ d/B/A/F/) |
-(E/B/G/e/ B/g/e/e'/) (E/B/G/e/ B/g/e/e'/) | (E/B/^G/e/ B/^g/e/e'/) (E/B/G/e/ B/g/e/e'/) | (A/e/c/a/) (A/c/e/a/ c'/a/e/c/) (A/e/c/A/) | (^G/e/B/^g/) (G/B/e/g/ b/g/e/B/) (G/e/B/G/) |
-(A/e/c/a/) (A/e/c/a/) (A/e/c/a/) (A/e/c/a/) | (^G/e/B/^g/) (G/e/B/g/) (G/e/B/g/) (G/e/B/g/) | (=G/=f/B/g/) (G/f/B/g/) (G/f/B/g/) (G/f/B/g/) | !<(!(G/B/d/f/ g/b/d'/!<)!f'/) !p!(d'/e'/c'/d'/ b/c'/a/b/) |
+(^F/D/F/A/ ^E/^G/F/A/ =G/B/=E/^c/ F/d/D/e/) | (^C/E/G/A/ ^c/e/g/a/ e'/d'/^c'/b/ a/g/^f/e/ | d)!,!&(^F/d/ A/^f/d/a/ b/a/f/d/ B/A/F/E/) | (D/A/^F/d/ A/^f/d/a/ b/a/f/d/ B/A/F/D/) |
+(^C/A/E/^c/ A/e/c/a/ b/a/g/e/ c/A/G/E/) | (^C/A/E/^c/ A/e/c/a/ b/a/g/e/ c/A/G/E/)!,! | (^D/B/^F/^d/ B/^f/d/b/ =c'/b/a/f/ d/B/A/F/) | (^D/B/^F/^d/ B/^f/d/b/ c'/b/a/f/ d/B/A/F/) |
+(E/B/G/e/ B/g/e/e'/) (E/B/G/e/ B/g/e/e'/) | (E/B/^G/e/ B/^g/e/e'/) (E/B/G/e/ B/g/e/e'/)!,! | (A/e/c/a/) (A/c/e/a/ c'/a/e/c/) (A/e/c/A/) | (^G/e/B/^g/) (G/B/e/g/ b/g/e/B/) (G/e/B/G/) |
+(A/e/c/a/) (A/e/c/a/) (A/e/c/a/) (A/e/c/a/) | (^G/e/B/^g/) (G/e/B/g/) (G/e/B/g/) (G/e/B/g/)!,! | (=G/=f/B/g/) (G/f/B/g/) (G/f/B/g/) (G/f/B/g/) | !<(!(G/B/d/f/ g/b/d'/!<)!f'/) !p!(d'/e'/c'/d'/ b/c'/a/b/) |
 (g/a/f/g/ e/f/d/e/ c/d/B/c/) (A/G/F/D/) | (CG/).E/ (F/D/).B/.E/ (c/G/).e/.c/ (B/g/).f/.d/ | (cg/).e/ (f/d/).b/.e/ (c'/g/).e'/.c'/ (b/g'/).f'/.d'/ | (c'g'/)c'/ (e'/g/).c'/.e/ (g/c/).c'/.e/ (g/c/).e/.G/ |
 (c/E/).e/.G/ (g/c/).e/.G/ (c/E/).e/.G/ (g/c/).e/.G/ | .C/(^D/E/^F/ G/B/c/^d/ e/^f/g/b/ c'/g/e/c/) | .C/(E/=F/^G/ A/B/c/^d/ =e/^g/a/b/ c'/a/e/c/) | .C/(^D/E/^F/ G/B/c/^d/ e/^f/g/b/ c'/g/e/c/) | C4 {EGceg}c'2 z2 |]

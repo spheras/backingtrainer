@@ -450,7 +450,7 @@ EXERCISES_1 = [
         "Allegretto marziale",
         dict(bpm=112),
         3,
-        "A march with its flag held high: two slurred, two short, and the long D like a trumpet. In the centre it changes into E minor and a bass that walks around B; lean on the notes with an accent and hide the others. After the return, low quavers ask for a round sound without any hurry.",
+        "A march with its flag held high: two slurred, two short, and the long D like a trumpet. In the centre it changes into E minor and a tune that circles round B; lean on the notes with an accent and hide the others. After the return, low quavers ask for a round sound without any hurry.",
     ),
     (
         6,
@@ -549,7 +549,7 @@ EXERCISES_2 = [
         "Allegro moderato",
         dict(bpm=80),
         4,
-        "It begins after a silence, high up, and comes down as if nothing had happened: tranquillo is the most serious word on the page. The fingers go in semitones and the slurs change place all the time, but none of that should be heard. The last page is an echo of an echo; keep the pitch while the sound goes away.",
+        "It begins after a silence, high up, and comes down as if nothing had happened: tranquillo is the most serious word on the page. The fingers go in semitones and the slurs change place all the time, but none of that should be heard. The ending is an echo of an echo; keep the pitch while the sound goes away.",
     ),
     (
         3,
@@ -557,7 +557,7 @@ EXERCISES_2 = [
         "Andante a piacere",
         dict(bpm=54, tempo={9: 96, 25: 54}),
         5,
-        "Like a cadenza, says the title: here you are the clock. Learn it first exactly in time, and only then stretch the long notes and let the quick ones run. Between the two free pages comes an Allegro in E major that is strict and full of energy; the contrast is the whole piece.",
+        "Like a cadenza, says the score: here you are the clock. Learn it first exactly in time, and only then stretch the long notes and let the quick ones run. Between the two free pages comes an Allegro in E major that is strict and full of energy; the contrast is the whole piece.",
     ),
     (
         4,
@@ -565,7 +565,7 @@ EXERCISES_2 = [
         "Allegro",
         dict(bpm=92),
         4,
-        "Two slurred semitones and two repeated notes with the tongue, always the same gesture: the slur bites and the tongue barely touches. In the middle the short trills fall exactly on the beat; without them first, and then with them, and the rhythm must not change. It goes up to a high B flat and leaves by the back door, with a quiet scale and one low A.",
+        "Two slurred notes, often a semitone, and two repeated ones, always the same gesture: the slur bites and the tongue barely touches. In the middle the short trills fall exactly on the beat. Play it first without them, then with them, and the rhythm must not change. It goes up to a high B flat and leaves by the back door, with a quiet scale and one low A.",
     ),
     (
         5,
@@ -589,7 +589,7 @@ EXERCISES_2 = [
         "Allegretto",
         dict(bpm=76, beat=1.5),
         4,
-        "Soft and very short: a tongue like a pin, and one slur to every bar that carries the last note over the bar line. That tiny slur is the grace of the tune. In G major the same flute has to sing with a dot that never hurries. The coda goes up in slurs until it vanishes.",
+        "Soft and very short: a tongue like a pin, and every two bars one slur that carries the last note over the bar line. That tiny slur is the grace of the tune. In G major the same flute has to sing with a dot that never hurries. The coda goes up in slurs until it vanishes.",
     ),
     (
         8,

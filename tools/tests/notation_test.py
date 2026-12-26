@@ -437,6 +437,7 @@ with tempfile.TemporaryDirectory() as tmp:
 assert [seen.count(f'type="{k}"') for k in ("crescendo", "diminuendo")] == [1, 1], seen
 assert seen.count("<actual-notes>6<") == 6 and seen.count("<breath-mark") == 1, seen
 assert seen.count("<tuplet ") == 2, seen
+assert 'bracket="no"' in seen, "its beam says enough"
 print("ok   two hairpins in a row, a sextuplet and a breath")
 
 # a card with an ambience that the app does not know would be left out of any library

@@ -6,7 +6,7 @@ L:1/8
 K:Am
 V:1
 "^Allegro"!p!(A/c/).e/.e/ (^d/e/).e/.e/ (A/c/).e/.e/ (d/e/).e/.e/ | (A/c/e/a/) (c'/a/e/c/) (a/e/c/A/) (e/c/A/E/) | (B/d/).e/.e/ (^d/e/).e/.e/ (B/=d/).e/.e/ (^d/e/).e/.e/ |
-(B/d/e/b/) (d'/b/e/d/) (b/e/d/B/) (^g/e/d/B/) | (A/c/).e/.e/ (^d/e/).e/.e/ (A/c/).e/.e/ (d/e/).e/.e/ | (F/A/).d/.d/ (^c/d/).d/.d/ (E/A/).=c/.c/ (B/c/).c/.c/ |
+(B/d/e/b/) (d'/b/e/d/) (b/e/d/B/) (^g/e/d/B/)!,! | (A/c/).e/.e/ (^d/e/).e/.e/ (A/c/).e/.e/ (d/e/).e/.e/ | (F/A/).d/.d/ (^c/d/).d/.d/ (E/A/).=c/.c/ (B/c/).c/.c/ |
 (D/F/).B/.B/ (^A/B/).B/.B/ (D/F/).B/.B/ (A/B/).B/.B/ | (^D/^F/)"_rit.".B/.B/ (^A/B/).B/.B/ "_diminuendo"(^d/^f/).b/.b/ (^a/b/).b/.b/ | !f!"_a tempo"(E/^G/A/^A/ B/^g/=A/^f/) (!prall!e/^d/e/g/ ^c'/b/g/e/) |
 (^d/e/^g/B/ ^A/B/e/^G/ ^^F/G/B/d/ e/^^f/g/^a/ | b)&(=a/b/ ^g/b/^f/b/ =f/b/^f/b/ e/b/^d/b/ | ^^c/b/^d/b/ ^c/b/B/b/ ^A/b/=A/b/ ^G/b/^F/b/) |
 (E/=G/A/^A/ B/=g/=A/^f/) (!prall!e/^d/e/g/ =c'/b/g/e/) | (^d/e/g/B/ ^A/B/e/G/ ^F/G/B/^D/ E/G/B/e/) | (!prall!g/^f/g/b/) (^f'/e'/b) (!prall!b/^a/b/e'/) (=a'/g'/f'/e'/) |
