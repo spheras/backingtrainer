@@ -3,6 +3,7 @@ T:Sonata in E minor, op. 12 no. 5 · 2
 M:3/8
 L:1/16
 K:G
+% Bars 78-80, corrected without a print: C and B are tied over the bar, as the A after them.
 V:1
 eBe(gfe) |  fBf(agf) |  (gfe)fga |  b2B2b2 |  (gf) e4 |  (abc')bag |
  (fe) d4 |  (gab)ag=f |  (ed) c4 |  (fga)gfe |  (^d/2e/2f) B4 |  (e/2f/2g) B4 |
@@ -16,8 +17,8 @@ eBe(gfe) |  fBf(agf) |  (gfe)fga |  b2B2b2 |  (gf) e4 |  (abc')bag |
  fBf(agf) |  (gfe)fga |  b2B2b2 |  (g/2f/2e) e4 |  (g/2f/2e) c'4 |  (f/2e/2d) d4 |
  (f/2e/2d) b4 |  (e/2d/2c) c4 |  (e/2d/2c) a4 |  fB^dfba |  geBege |  fB^dfba |
  (gf)e2b2 |  (c'/2b/2a) a4 |  (d'g) g4 |  (a/2g/2f) f4 |  (be) e4 |  (be) e4 |
- (b/2a/2g)(a/2g/2f)(g/2=f/2e) |  (=f2e2)^d2 |  e2(BAGF) |  E2e2^d2 |  e2(BAGF) |  E2 (c4 |
- c/2B/2A) (B4 |  B/2A/2G) A4- |  A2(GF)G2 |  (A/2G/2F) TF4 |  E2b2e2 |  (f/2e/2^d) e4 |
+ (b/2a/2g)(a/2g/2f)(g/2=f/2e) |  (=f2e2)^d2 |  e2(BAGF) |  E2e2^d2 |  e2(BAGF) |  E2 c4- |
+ (c/2B/2A) B4- |  (B/2A/2G) A4- |  A2(GF)G2 |  (A/2G/2F) TF4 |  E2b2e2 |  (f/2e/2^d) e4 |
  z2b2e2 |  (f/2e/2^d) e4 |  (c2B2)A2 |  B2(^d/2e/2f)A2- |  A2G2F2 |  (GFE)FGA |
  B2 e4 |  (g/2f/2e) Tf4 |  e6 |
 V:2

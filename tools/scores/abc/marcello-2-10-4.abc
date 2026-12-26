@@ -3,11 +3,12 @@ T:Sonata in A minor, op. 2 no. 10 · 4
 M:12/8
 L:1/16
 K:C
+% The slurs over pairs of notes are in neither print (Roger, Sala): taken out.
 V:1
-z4z2 e3fe2 a4e2 e3fe2 |:  b4e2 e3fe2 c'4a2 c'3ba2 |  e'6 e6 z4z2 c'3d'c'2 |  d4c'2 c'3d'c'2 (c'4b2) b3c'b2 |  c4b2 b3c'b2 (b4a2) a3ba2 |  B4a2 a3ba2 a4^g2 b6 |
- z4e2 b6 z4e2 c'6 |  z4e2 c'6 z4e2 d'6 |  z4e2 d'6- d'2c'2b2 c'2b2a2 |  a6 ^g6 a2b2c'2 f6- |  f2g2a2 b2c'2d'2 e6 c'6- |  c'2c'2b2 a2g2f2 e6 d6 |[1 c6 e3fe2 a4e2 e3fe2 :|[2 c6 g3ag2 c'4g2 g3ag2 |:  d'4g2 g3ag2 e'4c'2 e'3d'c'2 |  b6 g6 z6 g3ag2 |  A4g2 g3ag2 (g4f2) f3gf2 |  G4f2 f3gf2 (f4e2) e3fe2 |  a4a2 a3ba2 a6 b4c'2 |
- b3ag2 g4^f2 e4f2 g6- |  g2a2b2 a2b2g2 ^f2g2a2 c6- |  c2d2e2 d2e2c2 B6 g3ag2 |  A4g2 g3ag2 (g4^f2) =f3gf2 |  G4f2 f3gf2 (f4e2) e3fe2 |  a4e2 e3fe2 b4e2 e3fe2 |
- c'4a2 _b6- b2a2^g2 a2=g2f2 |  e6 a6- a2a2g2 f2e2d2 |  c6 B6 A6 f3gf2 |  G4f2 f3gf2 (f4e2) e3fe2 |  (e4d2) d3ed2 _b6- b2a2^g2 |  a6- a2b2^g2 a2=g2f2 f2e2d2 |
+z4z2 e3fe2 a4e2 e3fe2 |:  b4e2 e3fe2 c'4a2 c'3ba2 |  e'6 e6 z4z2 c'3d'c'2 |  d4c'2 c'3d'c'2 c'4b2 b3c'b2 |  c4b2 b3c'b2 b4a2 a3ba2 |  B4a2 a3ba2 a4^g2 b6 |
+ z4e2 b6 z4e2 c'6 |  z4e2 c'6 z4e2 d'6 |  z4e2 d'6- d'2c'2b2 c'2b2a2 |  a6 ^g6 a2b2c'2 f6- |  f2g2a2 b2c'2d'2 e6 c'6- |  c'2c'2b2 a2g2f2 e6 d6 |[1 c6 e3fe2 a4e2 e3fe2 :|[2 c6 g3ag2 c'4g2 g3ag2 |:  d'4g2 g3ag2 e'4c'2 e'3d'c'2 |  b6 g6 z6 g3ag2 |  A4g2 g3ag2 g4f2 f3gf2 |  G4f2 f3gf2 f4e2 e3fe2 |  a4a2 a3ba2 a6 b4c'2 |
+ b3ag2 g4^f2 e4f2 g6- |  g2a2b2 a2b2g2 ^f2g2a2 c6- |  c2d2e2 d2e2c2 B6 g3ag2 |  A4g2 g3ag2 g4^f2 =f3gf2 |  G4f2 f3gf2 f4e2 e3fe2 |  a4e2 e3fe2 b4e2 e3fe2 |
+ c'4a2 _b6- b2a2^g2 a2=g2f2 |  e6 a6- a2a2g2 f2e2d2 |  c6 B6 A6 f3gf2 |  G4f2 f3gf2 f4e2 e3fe2 |  e4d2 d3ed2 _b6- b2a2^g2 |  a6- a2b2^g2 a2=g2f2 f2e2d2 |
  d'12- d'2c'2b2 c'2b2a2 |[1 a6 ^g6 a12 | z6 g3ag2 c'4g2 g3ag2 :|[2 a6 ^g6 a12 |]
 V:2
 A,6 z6 A,6 z6 |:  ^G,6 z4z2 A,6 F,6 |  E,12 z4z2 A,6 |  ^F,6 D,6 G,12 |  E,6 C,6 F,12 |  D,6 B,,6 E,6 z4^F,2 |
