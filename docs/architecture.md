@@ -129,6 +129,7 @@ Spanish if the browser asks for it, English for everybody else; it can be chosen
 
 - The splash screen is whole in `index.html`, with the name already drawn as an outline, so that it does not wait for the app nor for its fonts. `vite.config.ts` moves the stylesheet after it: in the head it would hold back the first drawing. `core/splash.ts` takes it away when there is a screen behind, and not before 1.6 s the first time; a touch takes it away at once.
 - On a phone or a tablet, before anything else, `screens/AsApp.vue` advises to install, once (`advise()` in `core/pwa.ts`). It goes before the first conversation because on an iPhone what is done in Safari does not go into the installed app. After a no it is only in the settings. The browser may not offer to install yet (Chrome waits for some use of the page): then the steps are explained.
+- `screens/Welcome.vue` says first what the app is, in one page with a score that moves (`ui/Demo.vue`; `python -m bt.welcome` engraves it), and only then does the teacher come out.
 
 ## Children
 

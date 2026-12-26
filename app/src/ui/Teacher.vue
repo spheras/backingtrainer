@@ -7,7 +7,14 @@ import { NAME } from '../core/teacher';
 import Face, { type Mood, type Pose } from './Face.vue';
 import Icon from './Icon.vue';
 /** The teacher and what she says. Touching her, she says it again, or something else (`more`). */
-const p = defineProps<{ text: string; size?: number; mood?: Mood; pose?: Pose; mute?: boolean }>();
+const p = defineProps<{
+  text: string;
+  size?: number;
+  mood?: Mood;
+  pose?: Pose;
+  mute?: boolean;
+  stage?: boolean;
+}>();
 const emit = defineEmits<{ more: [] }>();
 const can = ref(speaks());
 watch(
@@ -24,11 +31,12 @@ function toggle() {
 }
 </script>
 <template>
-  <div class="te">
+  <div class="te" :class="{ stage }">
     <button class="who press" :aria-label="NAME" @click="emit('more')">
-      <Face :size="size ?? 104" :mood="mood" :pose="pose" />
+      <Face :size="size ?? 104" :mood="mood" :pose="pose" :stage="stage" />
     </button>
     <div class="say">
+      <b v-if="stage" class="nm">{{ NAME }}</b>
       <p :key="text" aria-live="polite">{{ text }}</p>
       <slot />
       <button
@@ -95,6 +103,38 @@ p {
 }
 .vo[aria-pressed='true'] {
   opacity: 1;
+}
+/* Standing behind what she says, as large as there is room for: `--fig`, how tall */
+.te.stage {
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+}
+.stage .who {
+  width: min(66vw, calc(var(--fig, 38vh) * 0.884), 400px);
+}
+.stage .say {
+  align-self: stretch;
+  margin-top: -14px;
+  padding: 22px 56px 18px 22px;
+  border-radius: 24px;
+  box-shadow: 0 14px 34px #0006;
+}
+.stage .say::before {
+  display: none;
+}
+.stage p {
+  font-size: 20px;
+}
+.nm {
+  position: absolute;
+  left: 18px;
+  top: -15px;
+  padding: 5px 14px 6px;
+  border-radius: 15px;
+  background: var(--amber);
+  color: var(--on);
+  font: 700 17px/1.1 var(--display);
 }
 @media (max-width: 520px) {
   .te {

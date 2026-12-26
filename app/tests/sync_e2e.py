@@ -70,6 +70,7 @@ with sync_playwright() as p:
     )
     g = b.new_page(locale="es-ES")
     g.goto(os.environ.get("BT_URL", "http://127.0.0.1:4173/"))
+    g.click(".about .btn")
     g.click("text=Prefiero rellenar un formulario")
     g.fill("input[type=text]", "T")
     g.click("text=Empezar")

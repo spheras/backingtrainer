@@ -32,6 +32,7 @@ const q = defineProps<{
   size?: number;
   mood?: Mood;
   /** a clap lasts a moment, and then she is only happy */ pose?: Pose;
+  /** large and cut out, with nothing behind: always in a gesture, which are all of the same size */ stage?: boolean;
   /** in the count of a bar: the beat, to move with it */ beat?: number;
 }>();
 const clapped = ref(false),
@@ -40,7 +41,7 @@ const clapped = ref(false),
       return clapped.value ? 'happy' : q.mood;
     },
     get pose() {
-      return clapped.value ? undefined : q.pose;
+      return !clapped.value ? q.pose : q.stage ? 'flute' : undefined;
     },
   };
 const shut = ref(false),
@@ -99,7 +100,12 @@ const MOUTHS = ['e', 'a', 'o'],
   MOODS: Mood[] = ['down', 'listen', 'serious', 'think', 'surprise', 'proud', 'wait'];
 </script>
 <template>
-  <span class="face" :class="{ posing: posed }" :style="{ '--w': (size ?? 104) + 'px' }" aria-hidden="true">
+  <span
+    class="face"
+    :class="{ posing: posed, stage }"
+    :style="{ '--w': (size ?? 104) + 'px' }"
+    aria-hidden="true"
+  >
     <Transition name="fd"
       ><span v-if="posed" :key="posed" class="in ge">
         <img
@@ -178,6 +184,21 @@ const MOUTHS = ['e', 'a', 'o'],
 .face.posing,
 .posing::before {
   border-radius: calc(var(--w) * 0.24);
+}
+.face.stage {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 760 / 860;
+  border-radius: 0;
+  overflow: visible;
+  contain: none;
+}
+.stage::before {
+  display: none;
+}
+.stage .ge {
+  left: 0;
+  width: 100%;
 }
 .in {
   position: absolute;

@@ -64,6 +64,7 @@ import Teacher from '../ui/Teacher.vue';
 import Toggle from '../ui/Toggle.vue';
 import Why from '../ui/Why.vue';
 import Face from '../ui/Face.vue';
+import Backdrop from '../ui/Backdrop.vue';
 import { Ear } from '../audio/ear';
 /** The place of the teacher: the class of today, one step in view at a time, and where the course is. All the rest is in the library. */
 const sheet = ref<'' | 'minutes' | 'works' | 'road' | 'unit' | 'level' | 'why'>(''),
@@ -179,6 +180,7 @@ const dots = computed(() =>
       <button class="btn main big" @click="call()">{{ t('Call her now') }}</button>
     </div>
     <div v-else-if="stranger" class="meet">
+      <Backdrop />
       <Teacher
         class="tea"
         :text="
@@ -188,8 +190,8 @@ const dots = computed(() =>
             NAME,
           )
         "
-        :size="150"
         pose="flute"
+        stage
       />
       <div class="mins">
         <button v-for="n in MINUTES" :key="n" class="btn soft" @click="setMinutes(n)">{{ n }} min</button>

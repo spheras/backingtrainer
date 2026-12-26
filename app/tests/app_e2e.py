@@ -92,6 +92,7 @@ class App:
     def enter(s, name="Ana", kids=False, teacher=False):
         "without the teacher the first page is the library, which is where nearly all of this happens"
         s.g.goto(URL)
+        s.g.click(".about .btn")
         s.g.click(".hello footer >> text=Prefiero rellenar un formulario")
         s.g.fill("input[type=text]", name)
         if kids:
@@ -1560,6 +1561,7 @@ def leftovers(a, where, left):
 
 def start(a):
     a.g.goto(URL)
+    a.g.click(".about .btn")
     a.g.click(".hello footer >> text=I prefer to fill in a form")
     a.g.fill("input[type=text]", "Ana")
     a.g.click("text=Start")
@@ -1572,7 +1574,7 @@ def english(a):
     left = {}
     see = lambda w: leftovers(a, w, left)
     g.goto(URL)
-    g.wait_for_selector("form")
+    g.wait_for_selector(".about")
     see("start")
     assert g.evaluate("document.documentElement.lang") == "en"
     start(a)
@@ -2564,6 +2566,8 @@ def teacher(a):
     g = a.g
     g.set_viewport_size({"width": 360, "height": 740})
     g.goto(URL)
+    fits(a, "about")
+    g.click(".about .btn")
     fits(a, "hello")
     g.fill("input[type=text]", "Ana")
     g.click("text=Siguiente")

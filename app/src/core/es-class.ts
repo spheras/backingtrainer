@@ -69,8 +69,8 @@ export const CLASS: Record<string, string> = {
   'With a teacher: {0}': 'Con profesora: {0}',
   'She prepares your class every day and guides your study. It is all worked out on this device.':
     'Te prepara la clase cada día y guía tu estudio. Todo se calcula en este aparato.',
-  'Hello! I am {0}, and I would like to be your teacher. What is your name?':
-    '¡Hola! Soy {0} y me gustaría ser tu profesora. ¿Cómo te llamas?',
+  'Hello! I am {0}, and if you like I will be your teacher: I prepare your classes, listen to you and tell you how to go on. What is your name?':
+    '¡Hola! Soy {0} y, si quieres, seré tu profesora: te preparo las clases, te escucho y te digo cómo seguir. ¿Cómo te llamas?',
   'Delighted, {0}. What do you play?': 'Encantada, {0}. ¿Qué tocas?',
   'And how far have you got? Do not be modest, nor brave: I will adjust it as we go.':
     '¿Y hasta dónde has llegado? Sin modestia y sin exagerar: ya lo iré ajustando sobre la marcha.',
@@ -92,6 +92,17 @@ export const CLASS: Record<string, string> = {
     'La primera vez, el navegador te pedirá permiso para el micrófono. Nada sale de este aparato.',
   'Hired!': '¡Contratada!',
   'I prefer to go on my own': 'Prefiero ir por mi cuenta',
+  /* The first page */
+  'Welcome to BackingTrainer': 'Te damos la bienvenida a BackingTrainer',
+  'Practise the flute with real music: you read the score, and the band plays with you.':
+    'Practica la flauta con música de verdad: tú lees la partitura y la banda toca contigo.',
+  'At the speed you need, going over what resists you':
+    'A la velocidad que necesites, repasando lo que se te resista',
+  'It listens to you and tells you which notes did not come out':
+    'Te escucha y te dice qué notas no han salido',
+  'Hundreds of works, studies and exercises for your level, free':
+    'Cientos de obras, estudios y ejercicios para tu nivel, gratis',
+  'Piano, strings, band…': 'Piano, cuerdas, banda…',
   /* The advice to install, before anything else */
   'Install it on your phone': 'Instálala en tu móvil',
   'Install it on your tablet': 'Instálala en tu tablet',
