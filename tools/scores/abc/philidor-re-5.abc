@@ -1,0 +1,35 @@
+X:1
+T:Fugue
+M:4/8
+L:1/16
+K:F
+V:1
+z2d2 f2g2 |  a4 Tf4 |  gagf efge |  fgfe d2f2 |  Te2 d4T^c2 |  d2 d4d2 |
+ T^c2A2 ded=c |  =BcdB cdc_B |  TA4 B2c2 |  d2f2 Tf3e |  fgab c'd'c'b |  abc'a fagf |
+ gfed cBAG |  F2c2 f2g2 |  a4 f4 |  gagf efge |  fgfe d2f2 |  Te2 c4T=B2 |
+ c2g2 d2f2 |  Te2gc d2gd |  e2gc T=B2d2 |  G2c2 T=B2e2 |  d2 g4fg |  agfe Td3c |
+ c6A2 |  c2f2 e2a2 |  T^g2a2 c'2d'2 |  e'4 c'4 |  d'e'd'c' =bc'd'b |  c'd'c'=b a2c'2 |
+ =b2 a4T^g2 |  a2 a4a2 |  T^g2e2 a=ba=g |  T^fefd gag=f |  edec fgfe |  d2 e4T^f2 |
+ g2g2 b2c'2 |  d'4 b4 |  c'd'c'b abc'a |  bc'ba gbag |  T^f2d'2 a2c'2 |  b2d'g a2d'a |
+ b2d'g T^f2a2 |  d2g2 T^f2b2 |  a2 d'4c'd' |  _e'd'c'b Ta3g |  g2 d4Te2 |  f2d2 f2Tg2 |
+ a4 Tf4 |  gagf efge |  fgfe dfed |  T^c4 d2e2 |  fedc T=B3A |  A=Bcd efed |
+ T^c2e2 Aeae |  fgfe dfga |  b2g2 Te2c'2 |  Ta2f2 a2b2 |  c'4 Ta4 |  bc'ba gabg |
+ abag f2a2 |  Tg2 f4Te2 |  F2B2 A2d2 |  c2 c'4T=b2 |  c'2e2 a4 |  T^g4 a2=g2 |
+ f2Te2 dfed |  T^c2a2 e2g2 |  f2ad e2ae |  f2ad ^c2e2 |  A2d2 ^c2f2 |  Te2 a4ga |
+ bagf Te3d |  d2a2 e2g2 |  f2ad e2ae |  f2ad T^c2e2 |  A2d2 T^c2f2 |  e2 a4ga |
+ bagf Te3d |  d8 |]
+V:2
+z2 D4D2 |  ^C2A,2 DED=C |  =B,CDB, CDC_B, |  A,2F,2 B,2A,2 |  G,A,B,2 A,2A,,2 |  D,,2D,2 F,2G,2 |
+ A,4 F,4 |  G,A,G,F, E,D,E,C, |  F,G,F,E, D,2C,2 |  B,,2D,2 C,2C,,2 |  F,,2F,2 E,2C,2 |  F,4 F,,4 |
+ C,2 C4C2 |  A,2 F,4E,2 |  F,4 F,,4 |  C,6B,,2 |  A,,4 =B,,4 |  C,2E,2 F,2G,2 |
+ C,4 =B,,4 |  C,4 =B,,4 |  C,4 G,2F,2 |  E,2C,2 G,2C2 |  =B,2G,2 CB,A,G, |  F,G,A,F, G,2G,,2 |
+ C,8 |  A,,2=B,,2 C,2F,2 |  E,2 A,4A,2 |  ^G,2E,2 A,=B,A,=G, |  ^F,2D,2 G,A,G,=F, |  E,4 F,2E,2 |
+ D,E,F,2 E,2E,,2 |  A,,2A,2 C2D2 |  E4 C4 |  DEDC =B,A,B,G, |  CDCB, A,G,A,F, |  B,6A,2 |
+ G,2 G,4G,2 |  ^F,2D,2 G,A,G,=F, |  E,F,G,E, F,G,F,_E, |  D,4 _E,2C,2 |  D,4 ^F,4 |  G,4 ^F,4 |
+ G,4 D2C2 |  B,2G,2 D,2G,2 |  ^F,2D,2 G,=F,_E,D, |  C,D,_E,C, D,2D,,2 |  G,,2G,2 F,2E,2 |  D,2 D4D2 |
+ ^C2A,2 DED=C |  =B,A,B,G, C2_B,2 |  A,4 B,2G,2 |  A,2G,2 F,2E,2 |  D,4 E,2E,,2 |  A,,2A,2 ^G,2E,2 |
+ A,4 ^C,4 |  D,4 B,CB,A, |  G,2A,B, C2C,2 |  F,,2 F,4F,2 |  E,2C,2 F,G,F,E, |  D,2G,F, E,F,G,E, |
+ F,G,F,E, D,2A,,2 |  B,,2D,2 C,4 |  F,2E,2 F,2B,2 |  A,2F,2 G,2G,,2 |  C,2 C4A,2 |  E2D2 ^C4 |
+ D2A,2 B,2G,2 |  A,4 ^C4 |  D4 ^C4 |  D2D,2 A,2G,2 |  F,2D,2 A,2D2 |  ^C2A,2 D4 |
+ G,4 A,2A,,2 |  D,4 ^C,4 |  D,4 ^C,4 |  D,4 A,2G,2 |  F,2D,2 A,2D2 |  ^C2A,2 D4 |
+ G,4 A,2A,,2 |  D,,8 |]

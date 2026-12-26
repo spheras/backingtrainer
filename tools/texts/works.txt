@@ -38,3 +38,4 @@ boismortier-op11-3|Eight pieces in C major, from an Allemande covered in ornamen
 boismortier-op11-4|Five pieces in C major that gain a lot from being played slowly first: a sung Prélude, peasants, a pair of rondeaux and a pair of gavottes, each with its half in the minor.
 boismortier-op11-5|The brightest of the six, in G major, with a mysterious march in G minor. Eight pieces, some of them less than a minute long: good for playing at sight with a friend.
 boismortier-op11-6|The last suite of Op. 11, in C major: a noble Prélude, an Allemande for patient players, village dances and two gigues to finish running. The Brunette is a good place to begin.
+philidor-re|A complete sonata from Philidor’s first book, printed in Paris in 1712: two songs that sigh, two fugues and a Courante. Philidor wrote it for the recorder, so it never goes below F and sits very well on the flute. The keyboard follows the figures he left over the bass.

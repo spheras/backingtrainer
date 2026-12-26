@@ -183,6 +183,20 @@ with tempfile.TemporaryDirectory() as tmp:
     print("ok   small notes at the ends of a bar")
 
 
+# The keyboard of a sonata is silent where its bass rests, and on every strong beat elsewhere
+with tempfile.TemporaryDirectory() as tmp:
+    f = Path(tmp) / "x"
+    f.with_suffix(".abc").write_text(
+        "X:1\nM:2/2\nL:1/4\nK:F\nV:1\nz A d2 | d4 |]\nV:2\nz2 z D | A,2 z2 |]\n", encoding="utf-8"
+    )
+    f.with_suffix(".chords").write_text("1\n- . . Dm | A . - .\n", encoding="utf-8")
+    rows, step = continuo.read(f.with_suffix(".chords"))
+    hand = continuo.realize(rows, step, *copied.read(f.with_suffix(".abc"))[1], F(2))["piano"]
+    assert sorted({q for q, _, _ in hand}) == [3, 4] and len(hand) == 8, hand
+    assert {m % 12 for q, _, m in hand if q == 4} == {9, 1, 4}, hand
+    print("ok   a keyboard that rests with its bass")
+
+
 # LilyPond as the engravers of French baroque music write it
 with tempfile.TemporaryDirectory() as tmp:
     f, plan, voice = (Path(tmp) / x for x in ("x.abc", "global.ily", "voix1.ily"))
@@ -221,6 +235,16 @@ with tempfile.TemporaryDirectory() as tmp:
     small = next(n for b in voices[0] for n in b.notes if n.grace)
     assert small.lean and "prall" in voices[0][2].notes[0].marks
     print("ok   do re mi, the French marks and a plan apart")
+
+    # German names and no signature, as in the print: the key is given by hand. A small note after another, and a 4/8 joined by crotchets
+    voice.write_text(
+        r"\relative c'' { \time 4/8 \afterGrace d4( { \skau a8)} b8 r | \grace{ \skad e8^\( ^(} \sn d16) cis h c d c b8\) | fis8.\tr e16 d4 \bar "
+        '"|." }',
+        encoding="utf-8",
+    )
+    lines, _ = written([ly.events(voice, True, True)], key=-1)
+    assert lines == ["1 d4{>A} B2z2 | ({e2}d^c=B=c dc_B2) | T^F3E D4 |]"], lines
+    print("ok   German names, no signature and a small note after another")
 
     # two endings of different length, and a short bar after the second
     one = french(

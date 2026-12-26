@@ -176,7 +176,7 @@ def write(rows, step, path):
 
 
 def read(path):
-    """-> [[chord] of every bar], quarters between changes. Lines that begin with % are remarks"""
+    """-> [[chord] of every bar], quarters between changes. '-' is silence; lines that begin with % are remarks"""
     l = [x for x in Path(path).read_text(encoding="utf-8").splitlines() if x and x[0] != "%"]
     step = F(l[0])
     last, rows = None, []
@@ -203,6 +203,8 @@ def realize(rows, step, bars1, bars2, beat, light=False):
         long = sum(n.d for n in b.notes)
         assert len(row) == math.ceil(long / step), f"bar at {b.q}: {row}"
         for k, c in enumerate(row):
+            if c == "-":  # the bass rests and the hand with it
+                continue
             q = b.q + k * step
             d = min(step, long - k * step)
             if spans and spans[-1][2] == c and k * step % beat and spans[-1][0] + spans[-1][1] == q:

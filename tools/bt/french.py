@@ -1,5 +1,5 @@
-"""The French duets for two equal parts: Boismortier's suites op. 17 and op. 11. What `duos.py` needs to make them, and where their notes come from.
-  python -m bt.french FOLDER [id ...]        writes scores/abc again from the LilyPond of nenuvar (FOLDER is its Boismortier/SuitesADeuxMusettes); it is read as text, never run
+"""The French duets for two equal parts: Boismortier's suites op. 17 and op. 11. What `duos.py` needs to make them, and where their notes come from. Also where the notes of Philidor's sonata come from, which is made by `sonatas.py`.
+  python -m bt.french FOLDER [abc ...]        writes scores/abc again from the LilyPond of the edition, which is read as text, never run. FOLDER is Boismortier/SuitesADeuxMusettes of nenuvar, or the first book of Philidor by Kuhnen
 In the prints a cross is a trill, a wavy line a short one, and a small note without a slash leans on the next."""
 
 import sys
@@ -703,6 +703,10 @@ FIX = {  # slips of the source, seen in the print: what it says, what is engrave
     ],
     "boismortier-17-5-4": [(" Tc4B2 |", " Te4d2 |", 2)],
     "boismortier-11-2-3": [("!prall!^f2e2 d2c2", "!prall!^f2=e2 d2c2", 1)],
+    "philidor-re-2": [(" C4 A,4 ^F,4 |", " C4 A,4 ^G,4 |", 1)],
+    "philidor-re-3": [("=B2G2 B2d2 Tc2B2", "=B2G2 d2f2 Te2d2", 1)],
+    "philidor-re-4": [("M:4/4\n", "M:2/2\n", 1)],
+    "philidor-re-5": [("|  c'2c2 a4 |", "|  c'2e2 a4 |", 1), ("|  E2D2 C4 |", "|  E2D2 ^C4 |", 1)],
 }
 ONE = {"Rondeaux": "Rondeau"}
 BOOKS = [(17, 1727, OP17), (11, 1727, OP11)]
@@ -745,7 +749,38 @@ def dance(folder, name, source):
     return [ly.dacapo(a, b, (one + " I", one + " II")) for a, b in zip(*both)]
 
 
+# Philidor's sonata, 1712: a part for the flute and another for the bass, without the flat of its key, which the print has not either
+PHILIDOR = ("Lentement", "Fugue", "Courante", "Les Notes égales et détachez", "Fugue")
+
+
+def corrected(f):
+    """What the edition misread is put right, and the result has to add up"""
+    t = f.read_text(encoding="utf-8")
+    for old, new, times in FIX.get(f.stem, ()):
+        assert t.count(old) == times, (f.stem, old, t.count(old))
+        t = t.replace(old, new)
+    f.write_text(t, encoding="utf-8", newline="\n")
+    bad = copied.faults(copied.read(f)[1])
+    assert not bad, (f.stem, bad)
+    print(f.stem)
+
+
+def philidor(folder, only):
+    for k, name in enumerate(PHILIDOR, 1):
+        f = HERE / f"philidor-re-{k}.abc"
+        if only and f.stem not in only:
+            continue
+        parts = [
+            ly.events(folder / f"Sonate_stimmen_0{k}-{x}.ly", de=True, lean=True)
+            for x in ("01-solo", "03-lh")
+        ]
+        ly.write(f, name, parts, key=-1)
+        corrected(f)
+
+
 def main(folder, only):
+    if (Path(folder) / "Sonate_stimmen_01-01-solo.ly").exists():
+        return philidor(Path(folder), only)
     for op, _, book in BOOKS:
         for n, (_, moves) in enumerate(book, 1):
             for k, (name, source, *_) in enumerate(moves, 1):
@@ -753,14 +788,7 @@ def main(folder, only):
                 if only and f.stem not in only:
                     continue
                 ly.write(f, name, dance(Path(folder), name, source))
-                t = f.read_text(encoding="utf-8")
-                for old, new, times in FIX.get(f.stem, ()):
-                    assert t.count(old) == times, (f.stem, old, t.count(old))
-                    t = t.replace(old, new)
-                f.write_text(t, encoding="utf-8", newline="\n")
-                bad = copied.faults(copied.read(f)[1])
-                assert not bad, (f.stem, bad)
-                print(f.stem, name)
+                corrected(f)
 
 
 if __name__ == "__main__":

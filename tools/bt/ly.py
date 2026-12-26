@@ -308,7 +308,13 @@ def abc(ev, unit=F(1, 4)):
 
     def pulse():
         return (
-            full if sig[1] == 8 and sig[0] == 3 else F(3, 2) if sig[1] == 8 else F(2) if sig[1] == 2 else F(1)
+            full
+            if sig[1] == 8 and sig[0] == 3
+            else F(3, 2)
+            if sig[1] == 8 and sig[0] % 3 == 0
+            else F(2)
+            if sig[1] == 2
+            else F(1)
         )
 
     def sign(n, a, o):
