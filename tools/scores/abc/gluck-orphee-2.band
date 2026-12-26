@@ -1,0 +1,33 @@
+% Peters 5518, no. 30, pp. 78-79. The marks are how it is played: the f of the print is softened, not to cover the flute
+M:3/4
+L:1/16
+K:Dm
+V:vl1 vln
+!pp!(DF)(FD) (FA)(AF) (Ad)(dA) | (GABA) (GFED) (^CDEG) | !,!(FA)(AF) (EG)(GE) (DA)(AF) | (EB)(BE) (DA)(AF) (EA)(AE) |
+(^Gd)(dG) (Gd)(dG) (Gd)(dD) | (E^c)(cE) (Ec)(cE) (Ec)(cA) | (^Gd)(dG) (Gd)(dG) (Gd)(dD) | (E^c)(cE) (Ec)(cE) !to:.86!(Ec)(cE) |
+!at!(Fd)(dA) (Ad)(dA) (G=c)(cG) | (GB)(BA) (Ac)(cA) (Ac)(cA) | !,!(Fc)(cA) (Fd)(dF) (DG)(GD) | (EG)(GE) (EG)(GE) (FA)(AF) |
+(FA)(AF) (FA)(AF) (Af)(fA) | (Af)(fA) (Af)(fA) (Gc)(cA) | (GB)(BG) (FA)(AF) (EG)(GE) | !,!(CA)(AC) (CA)(AC) (CA)(AC) |
+(CA)(A^F) (CA)(AF) (CA)(AF) | (DB)(BD) (DB)(BD) (D=B)(BD) | (D=B)(B^G) (DB)(BG) !to:.9!(DB)(BG) | !at!(E^c)(cE) (Ec)(cE) (df)(fd) | (df)(fd) (df)(fd) (Fd)(dF) |
+(Fd)(dF) (Fd)(dF) (Fd)(dF) | !mf![GB]2 [GB]4 [GB]4 [GB]2 | !pp!(G^ced) (cded) !to:.85!(^c_BAG) | !at!(Ad)(dA) (Ad)(dA) (A=c)(cA) | (Bd)(dB) (Bd)(dB) (GB)(BG) |
+(Fd)(dF) (Ad)(dA) (A^c)(cA) | !,!(Ad)(dA) (Ad)(dA) (df)(fd) | (df)(fd) (df)(fd) (Fd)(dF) | (Fd)(dF) (Fd)(dF) (Fd)(dF) | !mf![GB]2 [GB]4 [GB]4 [GB]2 |
+!pp!(G^ced) (cded) !to:.8!(^c_BAG) | !at!(Ad)(dA) (Ad)(dA) (A=c)(cA) | (Bd)(dB) (Bd)(dB) !to:.93!(GB)(BG) | (Fd)(dF) !to:.62!(Ad)(dA) (A^c)(cA) | HA4 z8 |]
+V:vl2 vln
+(A,D)(DA,) (DF)(FD) (FA)(AF) | (EFGF) (ED^CB,) (A,B,CE) | (DF)(FD) (^CE)(EC) (DF)(FD) | (^CE)(EC) (DF)(FD) (CE)(EC) |
+(DF)(FD) (DF)(FD) (DF)(FD) | (^CE)(EC) (CE)(EC) (CE)(EC) | (DF)(FD) (DF)(FD) (DF)(FD) | (^CE)(EC) (CE)(EC) (CE)(EC) |
+(DA)(AF) (FA)(AF) (EG)(GE) | (CG)(GF) (CA)(AF) (CA)(AF) | (A,F)(FC) (B,F)(FD) (G,D)(D=B,) | (G,E)(EG,) (G,E)(EC) (CF)(FC) |
+(DF)(FD) (DF)(FD) (FA)(AF) | (FA)(AF) (FA)(AF) (CG)(AF) | (DG)(GD) (CF)(FC) (B,E)(EB,) | (A,C)(CA,) (A,C)(CA,) (A,C)(CA,) |
+(A,C)(CA,) (A,C)(CA,) (A,C)(CA,) | (B,D)(DB,) (B,D)(DB,) (=B,D)(DB,) | (=B,D)(DB,) (B,D)(DB,) (B,D)(DB,) | (^CE)(EC) (CE)(EC) (Ad)(dA) | (Bd)(dB) (Bd)(dB) (DF)(FD) |
+(DF)(FD) (DF)(FD) (DF)(FD) | E2 E4 E4 E2 | (E2GF) (EFGF) (EGFE) | (DA)(AD) (DA)(AD) (DA)(AD) | (DB)(BD) (DB)(BD) (EG)(GE) |
+(D=B)(BD) (DF)(FD) (^CE)(EC) | (FA)(AF) (FA)(AF) (Ad)(dA) | (Bd)(dB) (Bd)(dB) (DF)(FD) | (DF)(FD) (DF)(FD) (DF)(FD) | E2 E4 E4 E2 |
+(E2GF) (EFGF) (EGFE) | (DA)(AD) (DA)(AD) (DA)(AD) | (DB)(BD) (DB)(BD) (EG)(GE) | (D=B)(BD) (DF)(FD) (^CE)(EC) | HF4 z8 |]
+V:vla vla clef=alto
+D4 D,4 D4 | E4 A,4 z4 | D4 E4 F4 | G4 F4 A4 | B4 z4 B,4 | A,8 A4 | B4 z4 B,4 | A,8 z4 |
+D4 D,4 E4 | F4 F,4 z4 | A,4 B,4 =B,4 | C4 C,4 A,4 | B,8 C4 | D8 E2F2 | B,4 C4 C4 | F,4 F4 _E4 |
+D4 D4 D4 | G,4 G4 =F4 | =E4 E4 E4 | A,4 A4 F4 | G8 A4 | B8 A4 | G4 G4 G4 | G8 z4 | F4 F4 ^F4 | G4 G4 G4 |
+^G4 A4 A,4 | D4 D,4 F4 | G8 A4 | B8 A4 | G4 G4 G4 | G8 z4 | F4 F4 ^F4 | G4 G4 G4 | ^G4 A4 A,4 | HD4 z8 |]
+V:vc vc clef=bass
+D,4 D,,4 D,4 | E,4 A,,4 z4 | D,4 E,4 F,4 | G,4 F,4 A,4 | B,4 z4 B,,4 | A,,8 A,4 | B,4 z4 B,,4 | A,,8 z4 |
+D,4 D,,4 E,4 | F,4 F,,4 z4 | A,,4 B,,4 =B,,4 | C,4 C,,4 A,,4 | B,,8 C,4 | D,8 E,2F,2 | B,4 C4 C,4 | F,,4 F,4 _E,4 |
+D,4 D,4 D,4 | G,,4 G,4 =F,4 | =E,4 E,4 E,4 | A,,4 A,4 F,4 | G,8 A,4 | B,8 A,4 | G,4 G,4 G,4 | G,8 z4 | F,4 F,4 ^F,4 | G,4 G,4 G,4 |
+^G,4 A,4 A,,4 | D,4 D,,4 F,4 | G,8 A,4 | B,8 A,4 | G,4 G,4 G,4 | G,8 z4 | F,4 F,4 ^F,4 | G,4 G,4 G,4 | ^G,4 A,4 A,,4 | HD,4 z8 |]
+V:cb cb =vc
