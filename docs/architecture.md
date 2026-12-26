@@ -14,6 +14,7 @@
 
 - **There is only one clock, that of the audio.** The cursor, the metronome, the loops and the effects are read from it through `TimeMap` (`core/time.ts`), which turns seconds into quarters and back. Nothing keeps a timer of its own.
 - `audio/engine.ts` plays the band and the flute through two time stretchers that receive the same orders for the same instants (`sync_e2e.py join` measures it).
+- The music follows the A chosen in the tuner (`Engine.tuning`): at normal speed the recording runs a hair faster and the clock counts it (`Pass.pace`); at any other, the stretcher moves the pitch. The ear measures from 440 Hz, and `verdict.ts` puts it against the chosen A.
 - `signalsmith-stretch` needs `numberOfInputs: 1` (with 0 nothing sounds), accepts only one pending order for the future, and wants the audio in a single block (in several it goes silent). That is why each stretcher has its own queue of orders.
 - Five minutes of music take 160 MB once decoded, and changing the speed needs as much again: it is only prepared when needed, and everything is let go on leaving the stand.
 - The app does not call a piece finished until its last note has died away (`tail`).

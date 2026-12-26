@@ -26,7 +26,7 @@ There are two official libraries, and there will not be more:
 - **The one in the app** (`app/public/content`, published with it) is a **selection**: what whoever opens it for the first time should find. Chosen pieces with an accompaniment, and a taste of everything else.
 - **[backingtrainer-music](https://github.com/spheras/backingtrainer-music)** is for **whole books**: methods, studies, sets of duets, complete collections. The app offers it in Settings, Libraries (`OURS` in `core/libraries.ts`), and it is made like the library of anybody else, so it is also the example that the guide points to.
 
-A piece is in one of the two and never moves: progress hangs from its place. To take new pieces to the second, build them with `BT_CONTENT` pointing to another folder (`bt.build`, `bt.duos` and `bt.check` obey it), and then `python -m bt.shelf <clone of backingtrainer-music> --from <folder> <id …>`, which also leaves there today's `library.py` and guide. Push it, and GitHub publishes it.
+A piece is in one of the two and never moves: progress hangs from its place. A set stays together where its first piece went: that is why the twelve fantasias of Telemann and the eighteen studies op. 41 of Andersen are in the app. To take new pieces to the second, build them with `BT_CONTENT` pointing to another folder (`bt.build`, `bt.duos` and `bt.check` obey it), and then `python -m bt.shelf <clone of backingtrainer-music> --from <folder> <id …>`, which also leaves there today's `library.py` and guide. Push it, and GitHub publishes it.
 
 ## The ways in
 
