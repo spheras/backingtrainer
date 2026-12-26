@@ -22,16 +22,19 @@ What teachers and syllabuses name most (57 sources, 14 countries) and the catalo
 | Bizet, Minuet from L'Arlésienne | flute, piano or harp | 4-5 | `minuettauslarles00bize` |
 | Nielsen, The Fog is Lifting | flute, harp | 4 | `musiktilhelgerod00niel`, pp. 9-10 of the PDF |
 | Cui, Five little duos op. 56 | flute, violin, piano | 3-4 | `imslp-petits-duos-op56-cui-csar` |
+| Mendelssohn, duets op. 63; Kinkel op. 11 | two flutes, the composer's piano | 3-4 | OpenScore, CC0 |
+| Grandval, Villanelle | voice, flute, piano | 4-5 | MuseScore, CC0 |
 | Braga, Capricho; Valverde, Adagio in F | flute, piano | 4 | Commons (CC BY-SA 4.0); `imslp-in-f-major-valverde-joaqun` |
 | Bach, Siciliano BWV 1031 and Badinerie; Gossec, Gavotte; Fauré, Berceuse | our own reductions where there is none | 3-5 | `search/people.md`, 18 |
 
 ### For backingtrainer-music: books that a machine can already read
 | Book | For | Level | Source |
 |---|---|---|---|
+| Valentine, six sonatas op. 12 | flute and bass | 2-3 | Denemo, Shann, CC BY-SA 4.0 |
 | Boismortier, 12 suites op. 11 and 17 (92 movements) | two flutes | 2-3 | LilyPond, nenuvar, CC BY-SA 4.0 |
 | Boismortier, six sonatas op. 34 | three flutes and bass | 3-4 | LilyPond, Kuhnen, CC BY-SA 3.0 |
 | La Barre, 11 suites | two flutes | 3-4 | LilyPond, Kuhnen |
-| Anne Danican Philidor, books 1 and 2 | flute, figured bass | 2-4 | LilyPond, Kuhnen |
+| Anne Danican Philidor, a sonata and nine suites | flute, figured bass | 2-4 | LilyPond, Kuhnen |
 | Carillon book of De Gruijtters, a choice | treble and bass | 1-3 | PDMX |
 
 ### For backingtrainer-music: books to copy by hand
