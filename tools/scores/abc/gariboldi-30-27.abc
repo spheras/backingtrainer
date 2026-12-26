@@ -1,0 +1,16 @@
+X:27
+T:Allegro vivace
+C:Giuseppe Gariboldi
+M:2/4
+L:1/8
+K:F#m
+V:1
+"^Allegro vivace""_marcato"!marcato!f4 | !marcato!c2!marcato!A2!,! | !marcato!F4 | !marcato!C4!,! | LF.G/!<(!.A/ .B/.c/.d/!<)!.^e/ | !<(!.f!,!LgLa!<)!Lb | !>(!(c'4 | !>)!c4)!,! |
+!f!d'(c'/b/ a/g/f/^e/) | .f.g La2!,! | !p!Ld(c/B/ A/G/F/^E/) | .F.G LA2!,! | !>(!(F/G/A/!>)!B/ c)z | !>(!(f/g/a/!>)!b/ c')z |
+!<(!(F/G/A/!<)!B/ c)&{e}Ld | Lc2z2 | "_marcato"!marcato!f4 | !marcato!c2!marcato!A2!,! | !marcato!F4 | !marcato!C4!,! | !marcato!F4 | !marcato!c4!,! | !marcato!f4- | f2z2 |
+!mf!(e/f/g/f/ e/d/c/B/) | !>(!(TA2{>GA}!>)!E)z | !>(!(Td2{>cd}!>)!E)z | !>(!(Tc2{>^Bc}!>)!E)z | (e/f/g/f/ e/d/c/B/) | TA2{>GA}!,!TB2{>AB} |
+(Tc2{>^Bc}e)z/&.d/ | !<(!!<)!(Tc4{>^Bc} | !>(!!>)!Hc'4) | "^a tempo"!marcato!f4 | !marcato!c2!marcato!A2!,! | !marcato!F4 | !marcato!C4!,! | LF.G/!<(!.A/ .B/.c/.d/!<)!.^e/ |
+!<(!.f!,!LgLa!<)!Lb | !>(!(c'4 | !>)!c4)!,! | !f!Ld'(c'/b/ a/g/f/^e/) | .f.g La2!,! | !p!Ld(c/B/ A/G/F/^E/) | .F.G A2!,! |
+(Td4{>cd} | c)zLF2 | !>(!(Td4{>cd} | !>)!c)zLF.G/!<(!.A/ | .B/.c/.d/.^e/ .f!<)!Lg | LazLF!<(!.G/.A/ |
+.B/.c/.d/.^e/ .f!<)!Lg | La!,!!cresc!(c'/b/ a/g/f/^e/ | f/g/a/g/ f/=e/d/c/ | d)!,!(f/e/ d/c/B/A/ | G/F/^E/F/ G)&Lc |
+!cresc!F/!,!(A/c/).f/ .a/(f/c/).A/ | F/(A/c/).f/ .a/(f/c/).A/ | .F/(A/c/).f/ .a/(f/c/).A/ | F/z/&!f!.F/.A/ .c/.F/.A/.c/ | Lf2Hz2 |]
