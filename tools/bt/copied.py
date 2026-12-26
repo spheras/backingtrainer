@@ -80,11 +80,10 @@ def sharps(k):
 
 
 def voice(text, meter, unit, key):
-    bars, cur, at, held, alters, begins, marks, words, grace, triple, start, ending = (
+    bars, cur, at, alters, begins, marks, words, grace, triple, start, ending = (
         [],
         [],
         F(0),
-        0,
         {},
         0,
         [],
@@ -100,7 +99,7 @@ def voice(text, meter, unit, key):
     base = {}
 
     def fresh():
-        return dict.fromkeys(("FCGDAEB" if k > 0 else "BEADGCF")[:abs(k)], 1 if k > 0 else -1)
+        return dict.fromkeys(("FCGDAEB" if k > 0 else "BEADGCF")[: abs(k)], 1 if k > 0 else -1)
 
     def pitch(acc, name, octs):
         o = (5 if name.islower() else 4) + octs.count("'") - octs.count(",")
@@ -116,7 +115,6 @@ def voice(text, meter, unit, key):
         m = TOKEN.match(text, i)
         assert m, f"what is this? ...{text[max(0, i - 30) : i]} >>> {text[i : i + 20]}"
         i = m.end()
-        g = m.lastgroup
         v = m.group
         if v("skip") or v("open") and text[m.start() - 1] == ")":
             gap = True
@@ -288,7 +286,7 @@ def beams(row):
         y.beams = B
 
 
-def musicxml(head, bars, path, name="Flauta", times=None):
+def musicxml(head, bars, path, name="Flute", times=None):
     from music21 import articulations as A
     from music21 import (
         bar,
@@ -312,7 +310,7 @@ def musicxml(head, bars, path, name="Flauta", times=None):
     order = times or range(len(bars))
     part = stream.Part(id=name)
     part.partName = name
-    slur, hair, at = [], None, F(0)
+    slur, hair = [], None
     left = 0
     for n_, i in enumerate(order):
         b = bars[i]
@@ -327,7 +325,7 @@ def musicxml(head, bars, path, name="Flauta", times=None):
         elif k is not None:
             m.insert(0, key.KeySignature(k))
         if s and n_:
-            m.insert(0, meter.TimeSignature("%d/%d" % s))
+            m.insert(0, meter.TimeSignature(f"{s[0]}/{s[1]}"))
         t = F(0)
         row = []
         for x in b.notes:
@@ -337,7 +335,6 @@ def musicxml(head, bars, path, name="Flauta", times=None):
                 else note.Rest()
             )
             y.duration = duration.Duration(x.d)
-            at_ = t
             tiny = [
                 note.Note(
                     f"{g[0]}{'#' * g[1] if g[1] > 0 else '-' * -g[1]}{g[2]}",
@@ -444,7 +441,6 @@ def omr(paths):
             for m in part.findall("measure"):
                 got = {1: [], 2: []}
                 pos = 0
-                div = 1
                 for e in m:
                     d = int(e.findtext("duration") or 0)
                     if e.tag == "backup":

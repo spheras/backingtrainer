@@ -31,10 +31,10 @@ const hard = computed(() => hardest(stateOf(p.info.id).heat, p.info.bars)),
   after = computed(() => (mine.value ? nextRate(p.session.rate, mine.value) : p.session.rate));
 const tip = computed(() =>
   stars.value === 1
-    ? t('Toca a velocidad normal y ganas otra estrella.')
+    ? t('Play at normal speed to win another star.')
     : stars.value === 2
-      ? t('Quita la flauta guía y consigue la tercera.')
-      : t('¡Tú y la banda, sin ayuda!'),
+      ? t('Turn off the guide flute and win the third.')
+      : t('You and the band, with no help!'),
 );
 const heard = computed(() => (p.report && !p.report.deaf ? p.report : null)),
   pc = computed(() => Math.floor((heard.value?.accuracy ?? 0) * 100));
@@ -42,9 +42,9 @@ const bits = computed(() => {
   const r = heard.value;
   return r
     ? [
-        r.wrong && plural(r.wrong, 'cambiada', 'cambiadas'),
-        r.missing && plural(r.missing, 'sin sonar', 'sin sonar'),
-        r.doubt && plural(r.doubt, 'que no he oído bien', 'que no he oído bien'),
+        r.wrong && plural(r.wrong, 'wrong note', 'wrong notes'),
+        r.missing && plural(r.missing, 'missing', 'missing'),
+        r.doubt && plural(r.doubt, 'I could not hear well', 'I could not hear well'),
       ]
         .filter(Boolean)
         .join(' · ')
@@ -67,7 +67,7 @@ function follow() {
 }
 </script>
 <template>
-  <div class="res" role="dialog" aria-modal="true" :aria-label="t('Final de la pieza')">
+  <div class="res" role="dialog" aria-modal="true" :aria-label="t('End of the piece')">
     <div class="box">
       <template v-if="kids"
         ><img class="fr" :src="friend(info.id)" alt="" width="150" height="150" /><Stars
@@ -75,39 +75,39 @@ function follow() {
           :size="72"
           pop
         />
-        <h2>{{ ['', t('¡Muy bien!'), t('¡Genial!'), t('¡Bravo!')][stars] }}</h2>
-        <p v-if="heard && heard.accuracy > 0.5">{{ t('He oído {0} notas en su sitio.', heard.ok) }}</p>
+        <h2>{{ ['', t('Well done!'), t('Great!'), t('Bravo!')][stars] }}</h2>
+        <p v-if="heard && heard.accuracy > 0.5">{{ t('I heard {0} notes in place.', heard.ok) }}</p>
         <p>{{ tip }}</p>
         <div class="acts">
           <button class="btn main big" @click="emit('again')">
-            <Icon name="play" :size="28" />{{ t('Otra vez') }}</button
-          ><button v-if="next" class="btn big soft" @click="follow">{{ t('Siguiente') }}</button
-          ><button class="btn big soft" @click="emit('leave')">{{ t('Salir') }}</button>
+            <Icon name="play" :size="28" />{{ t('Again') }}</button
+          ><button v-if="next" class="btn big soft" @click="follow">{{ t('Next') }}</button
+          ><button class="btn big soft" @click="emit('leave')">{{ t('Leave') }}</button>
         </div></template
       >
       <template v-else>
         <template v-if="heard"
           ><p class="pc num">{{ pc }} %</p>
-          <h2>{{ t('de las notas, al {0} % de velocidad', pct) }}</h2>
+          <h2>{{ t('of the notes, at {0}% speed', pct) }}</h2>
           <p v-if="bits" class="dim">{{ bits }}</p>
           <p v-if="lean(heard) || tuned(heard)" class="dim">{{ lean(heard) }} {{ tuned(heard) }}</p></template
         >
         <h2 v-else>
-          {{ suite ? t('La obra entera, de principio a fin') : t('De principio a fin, al {0} %', pct) }}
+          {{ suite ? t('The whole work, from beginning to end') : t('From beginning to end, at {0}%', pct) }}
         </h2>
         <div v-if="thinking" class="th" role="status">
           <i />
-          <p>{{ t('Repasando lo que has tocado…') }}</p>
+          <p>{{ t('Going over what you played…') }}</p>
         </div>
         <template v-else-if="!mine"
           ><p v-if="report?.deaf" class="dim">
             {{
               t(
-                'Esta vez no te he oído bien. Prueba con auriculares, o acércate más al micrófono y baja la banda.',
+                'I could not hear you well this time. Try headphones, or get closer to the microphone and turn the band down.',
               )
             }}
           </p>
-          <p class="dim">{{ t('¿Cómo ha salido?') }}</p>
+          <p class="dim">{{ t('How did it go?') }}</p>
           <div class="acts">
             <button v-for="(name, r) in RATINGS" :key="r" class="btn soft" @click="choose(r as Rating)">
               {{ t(name) }}
@@ -119,29 +119,29 @@ function follow() {
             {{
               mine === 'clean'
                 ? after > session.rate
-                  ? t('Ya la tienes a esta velocidad. Prueba un poco más rápido.')
-                  : t('Ya la dominas.')
+                  ? t('You have it at this speed. Try a little faster.')
+                  : t('You have mastered it.')
                 : mine === 'lost'
-                  ? t('Baja un poco y deja que las notas lleguen solas.')
-                  : t('Una vuelta más a la misma velocidad suele bastar.')
+                  ? t('Slow down a little and let the notes come by themselves.')
+                  : t('Once more at the same speed is usually enough.')
             }}
           </p>
           <div class="acts col">
             <button class="btn main" @click="emit('again', after)">
-              <Icon name="play" />{{ t('Otra vez al {0} %', Math.round(after * 100)) }}
+              <Icon name="play" />{{ t('Again at {0}%', Math.round(after * 100)) }}
             </button>
             <button v-if="heard && heard.wrong + heard.missing" class="btn soft" @click="emit('look')">
-              <Icon name="text" />{{ t('Ver los fallos en la partitura') }}
+              <Icon name="text" />{{ t('See the slips on the score') }}
             </button>
             <button v-if="hard && mine !== 'clean'" class="btn soft" @click="emit('again', undefined, hard)">
-              <Icon name="loop" />{{ t('Repetir los compases {0}–{1}', hard[0] + 1, hard[1] + 1) }}
+              <Icon name="loop" />{{ t('Repeat bars {0}–{1}', hard[0] + 1, hard[1] + 1) }}
             </button>
             <button v-if="next && mine === 'clean'" class="btn soft" @click="follow">
-              {{ t('Siguiente: {0}', next.title) }}
+              {{ t('Next: {0}', next.title) }}
             </button>
           </div></template
         >
-        <button class="btn quiet" @click="emit('leave')">{{ t('Salir') }}</button>
+        <button class="btn quiet" @click="emit('leave')">{{ t('Leave') }}</button>
       </template>
     </div>
   </div>

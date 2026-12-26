@@ -10,15 +10,15 @@ export const lean = (r: Report) =>
   r.lean === null || Math.abs(r.lean) < 0.055
     ? ''
     : r.lean > 0
-      ? t('Vas un pelín por detrás.')
-      : t('Te adelantas un poco.');
+      ? t('You are a touch behind.')
+      : t('You are rushing a little.');
 export const tuned = (r: Report) =>
   r.tuning === null || Math.abs(r.tuning) < 15
     ? ''
     : t(
         r.tuning > 0
-          ? 'Tu instrumento suena alto: unos {0} cents.'
-          : 'Tu instrumento suena bajo: unos {0} cents.',
+          ? 'Your instrument is sharp, by about {0} cents.'
+          : 'Your instrument is flat, by about {0} cents.',
         Math.abs(r.tuning),
       );
 

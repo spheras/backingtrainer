@@ -1,5 +1,6 @@
 import { openDB, type DBSchema, type IDBPDatabase } from 'idb';
 import type { PieceInfo, PieceState, Profile, Session } from './types';
+import { profileNow } from './once';
 
 export interface ImportedPiece {
   id: string;
@@ -21,7 +22,7 @@ let open: Promise<IDBPDatabase<Schema>> | null = null;
 export let lasting = true;
 export const db = () =>
   (open ??= real().catch((e) => {
-    console.warn('Sin base de datos:', e);
+    console.warn('No database:', e);
     lasting = false;
     return memory() as unknown as IDBPDatabase<Schema>;
   }));
@@ -116,13 +117,13 @@ export function checkBackup(x: unknown): Backup {
     b.version !== 1 ||
     ![b.profiles, b.states, b.sessions].every(Array.isArray)
   )
-    throw new Error('Ese archivo no es una copia de BackingTrainer');
+    throw new Error('That file is not a BackingTrainer copy');
   if (
     !b.profiles.every((p) => typeof p.id === 'string' && typeof p.name === 'string') ||
     !b.states.every((s) => typeof s.key === 'string') ||
     !b.sessions.every((s) => typeof s.at === 'number' && typeof s.seconds === 'number')
   )
-    throw new Error('La copia está dañada');
+    throw new Error('The copy is damaged');
   return b;
 }
 
@@ -133,7 +134,7 @@ export async function restore(b: Backup) {
   const have = new Set(
     (await tx.objectStore('sessions').getAll()).map((s) => `${s.profile}/${s.at}/${s.piece}`),
   );
-  for (const p of b.profiles) await tx.objectStore('profiles').put(p);
+  for (const p of b.profiles) await tx.objectStore('profiles').put(profileNow(p));
   for (const s of b.states) {
     const old = await tx.objectStore('states').get(s.key);
     if (!old || old.last <= s.last) await tx.objectStore('states').put(s);

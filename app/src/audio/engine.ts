@@ -284,7 +284,7 @@ export class Engine {
       return;
     }
     if (p.rate !== 1 && ((this.backing && !this.bandSlow.able) || (this.solo && !this.soloSlow.able)))
-      throw new Error('El cambio de velocidad no está listo');
+      throw new Error('The change of speed is not ready');
     const play = at + p.countLength,
       len = (p.to - p.from) / p.rate;
     const x: Pass = { ...p, n: this.n++, start: at, play, end: play + len, nodes: [], next: 0 };

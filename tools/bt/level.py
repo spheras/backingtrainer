@@ -2,11 +2,11 @@
 
 from music21 import key as mkey
 
-LAT = ["Do", "Do♯", "Re", "Mi♭", "Mi", "Fa", "Fa♯", "Sol", "Sol♯", "La", "Si♭", "Si"]
+NAMES = ["C", "C♯", "D", "E♭", "E", "F", "F♯", "G", "G♯", "A", "B♭", "B"]
 
 
 def name(m):
-    return f"{LAT[m % 12]}{m // 12 - 1}"
+    return f"{NAMES[m % 12]}{m // 12 - 1}"
 
 
 def grade(notes, sec, key):
@@ -22,30 +22,33 @@ def grade(notes, sec, key):
     )
     pts += r
     if hi > 79:
-        why.append(f"sube hasta el {name(ms[-1])}")
+        why.append(f"goes up to {name(ms[-1])}")
     if lo < 65:
-        why.append(f"baja hasta el {name(ms[0])}")
-    part = lambda x: sum(1 for d in durs if d < x) / len(durs)  # share of notes shorter than x seconds
+        why.append(f"goes down to {name(ms[0])}")
+
+    def part(x):
+        return sum(1 for d in durs if d < x) / len(durs)  # share of notes shorter than x seconds
+
     f = 1.5 * part(0.45) + 2.5 * part(0.27) + 3 * part(0.18)
     pts += f
     if f >= 2.4:
-        why.append("tiene pasajes rápidos")
+        why.append("has fast passages")
     elif f < 0.15:
-        why.append("notas tranquilas")
+        why.append("calm notes")
     pts += 0 if dens < 1.6 else 0.5 if dens < 2.4 else 1 if dens < 3.6 else 2
     k = mkey.Key(key)
     sh = abs(k.sharps)
     pts += [0, 0, 0.5, 1, 1.5, 2, 2.5, 3][sh]
     if sh >= 3:
-        why.append(f"{sh} {'sostenidos' if k.sharps > 0 else 'bemoles'} en la armadura")
+        why.append(f"{sh} {'sharps' if k.sharps > 0 else 'flats'} in the key signature")
     scale = {x.pitchClass for x in k.pitches}
     chrom = sum(1 for m in ms if m % 12 not in scale) / len(ms)
     pts += min(1.5, chrom * 10)
     if chrom > 0.06:
-        why.append("muchas alteraciones")
+        why.append("many accidentals")
     leaps = sum(1 for a, b in zip(notes, notes[1:]) if abs(a[2] - b[2]) > 7) / len(notes)
     pts += min(1.5, leaps * 7)
     if leaps > 0.1:
-        why.append("saltos grandes")
+        why.append("wide leaps")
     lvl = 1 if pts < 2 else 2 if pts < 4 else 3 if pts < 6 else 4 if pts < 9 else 5
-    return lvl, why[:3] or ["pocas notas y muy cercanas"], round(pts, 1), [ms[0], ms[-1]]
+    return lvl, why[:3] or ["few notes, close together"], round(pts, 1), [ms[0], ms[-1]]

@@ -23,9 +23,9 @@ export class TimeMap {
     readonly q: number[],
     readonly t: number[],
   ) {
-    if (q.length < 2 || q.length !== t.length) throw new Error('El mapa de tiempos está incompleto');
+    if (q.length < 2 || q.length !== t.length) throw new Error('The time map is incomplete');
     for (let i = 1; i < q.length; i++)
-      if (!(q[i] > q[i - 1]) || !(t[i] > t[i - 1])) throw new Error('El mapa de tiempos no avanza');
+      if (!(q[i] > q[i - 1]) || !(t[i] > t[i - 1])) throw new Error('The time map does not move forwards');
   }
   sec(q: number) {
     return interp(q, this.q, this.t);
@@ -40,7 +40,7 @@ export class TimeMap {
   /** Map from taps: some positions with the second at which they were heard. Extends the last tempos at both ends. */
   static taps(points: [number, number][], end: number) {
     const p = points.filter(([q, t], i) => i === 0 || (q > points[i - 1][0] && t > points[i - 1][1]));
-    if (p.length < 2) throw new Error('Hacen falta al menos dos marcas');
+    if (p.length < 2) throw new Error('At least two taps are needed');
     const q = p.map((x) => x[0]),
       t = p.map((x) => x[1]);
     if (q[0] > 0) {

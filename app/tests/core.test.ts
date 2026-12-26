@@ -234,10 +234,10 @@ describe('the whole catalogue', () => {
     level: 1,
     duration: 60,
     bpm: 60,
-    keyName: 'Do mayor',
+    keyName: 'C major',
     palette: ['', '', ''],
     ambience: 'none',
-    instrument: 'Flauta',
+    instrument: 'Flute',
     range: [60, 72],
     contour: [],
     size: 1,
@@ -250,21 +250,21 @@ describe('the whole catalogue', () => {
     expect(
       [
         'Ludwig van Beethoven',
-        'Atribuida a J. S. Bach',
-        'Patty y Mildred Hill',
-        'Koji Kondo y Mahito Yokota',
-        'Tradicional irlandesa',
+        'Attributed to J. S. Bach',
+        'Patty and Mildred Hill',
+        'Koji Kondo and Mahito Yokota',
+        'Traditional, Irish',
         'BackingTrainer',
         ' ',
       ].map(byline),
     ).toEqual([
       'Beethoven, Ludwig van',
       'Bach, J. S.',
-      'Hill, Patty y Mildred',
-      'Kondo, Koji y Mahito Yokota',
-      'Tradicional',
+      'Hill, Patty and Mildred',
+      'Kondo, Koji and Mahito Yokota',
+      'Traditional',
       'BackingTrainer',
-      'Sin autor',
+      'Unknown',
     ]);
     expect(
       show(
@@ -272,7 +272,7 @@ describe('the whole catalogue', () => {
           [
             C('b', { composer: 'Johann Sebastian Bach' }),
             C('z', { composer: 'Carl Philipp Bach' }),
-            C('a', { composer: 'Atribuida a J. S. Bach' }),
+            C('a', { composer: 'Attributed to J. S. Bach' }),
           ],
           'author',
         ),
@@ -280,28 +280,28 @@ describe('the whole catalogue', () => {
     ).toEqual(['Bach, Carl Philipp: z', 'Bach, Johann Sebastian: a b']);
   });
   it('sorts numbers and accents as people do, also backwards', () => {
-    const l = [C('Obra 10'), C('Obra 2'), C('¿Ícaro?'), C('Ibis')];
-    expect(show(arrange(l, 'title'))).toEqual(['I: Ibis ¿Ícaro?', 'O: Obra 2 Obra 10']);
-    expect(show(arrange(l, 'title', true))).toEqual(['O: Obra 10 Obra 2', 'I: ¿Ícaro? Ibis']);
+    const l = [C('Work 10'), C('Work 2'), C('¿Ícaro?'), C('Ibis')];
+    expect(show(arrange(l, 'title'))).toEqual(['I: Ibis ¿Ícaro?', 'W: Work 2 Work 10']);
+    expect(show(arrange(l, 'title', true))).toEqual(['W: Work 10 Work 2', 'I: ¿Ícaro? Ibis']);
   });
   it('level, duration, key and last played', () => {
     const l = [
-        C('a', { level: 5, duration: 250, keyName: 'Mi menor' }),
-        C('b', { level: 1, keyName: 'Mi♭ mayor' }),
-        C('c', { level: 1, duration: 130, keyName: 'Do mayor' }),
+        C('a', { level: 5, duration: 250, keyName: 'E minor' }),
+        C('b', { level: 1, keyName: 'E♭ major' }),
+        C('c', { level: 1, duration: 130, keyName: 'C major' }),
       ],
       now = 1e12;
-    expect(show(arrange(l, 'level'))).toEqual(['Primeras notas: b c', 'Reto: a']);
-    expect(show(arrange(l, 'level', true))).toEqual(['Reto: a', 'Primeras notas: b c']);
+    expect(show(arrange(l, 'level'))).toEqual(['First notes: b c', 'Challenge: a']);
+    expect(show(arrange(l, 'level', true))).toEqual(['Challenge: a', 'First notes: b c']);
     expect(show(arrange(l, 'time'))).toEqual([
-      'Hasta 2 minutos: b',
-      'De 2 a 4 minutos: c',
-      'Más de 4 minutos: a',
+      'Up to 2 minutes: b',
+      '2 to 4 minutes: c',
+      'Over 4 minutes: a',
     ]);
-    expect(show(arrange(l, 'key'))).toEqual(['Do mayor: c', 'Mi♭ mayor: b', 'Mi menor: a']);
+    expect(show(arrange(l, 'key'))).toEqual(['C major: c', 'E♭ major: b', 'E minor: a']);
     expect(
       show(arrange(l, 'recent', false, (id) => ({ a: now - 9 * 864e5, c: now - 1000 })[id] ?? 0, now)),
-    ).toEqual(['Últimos 7 días: c', 'Último mes: a', 'Sin tocar todavía: b']);
+    ).toEqual(['Last 7 days: c', 'Last month: a', 'Not played yet: b']);
   });
   it('never loses a piece', () => {
     const l = Array.from({ length: 40 }, (_, i) =>
@@ -309,7 +309,7 @@ describe('the whole catalogue', () => {
         level: (i * 7) % 6,
         duration: i * 11,
         composer: ['', 'X Y', 'Z'][i % 3],
-        keyName: ['', 'La menor'][i % 2],
+        keyName: ['', 'A minor'][i % 2],
       }),
     );
     for (const s of ['level', 'author', 'style', 'title', 'time', 'pace', 'key', 'kind', 'recent'] as const) {
@@ -327,15 +327,15 @@ describe('filters of the catalogue', () => {
       title: id,
       subtitle: '',
       composer: '',
-      collection: 'Bailes',
+      collection: 'Dances',
       kids: false,
       level: 1,
       duration: 60,
       bpm: 90,
-      keyName: 'Do mayor',
+      keyName: 'C major',
       palette: ['', '', ''],
       ambience: 'none',
-      instrument: 'Flauta',
+      instrument: 'Flute',
       range: [62, 74],
       contour: [],
       size: 0,
@@ -344,8 +344,8 @@ describe('filters of the catalogue', () => {
     }) as never;
   const l = [
       P('a', {}),
-      P('b', { level: 2, range: [60, 90], keyName: 'Si♭ mayor' }),
-      P('c', { level: 2, alone: true, duration: 200, keyName: 'Mi menor' }),
+      P('b', { level: 2, range: [60, 90], keyName: 'B♭ major' }),
+      P('c', { level: 2, alone: true, duration: 200, keyName: 'E minor' }),
       P('d', { level: 3, imported: true, keyName: '' }),
     ],
     ids = (x: { id: string }[]) => x.map((p) => p.id).join('');
@@ -356,13 +356,13 @@ describe('filters of the catalogue', () => {
     expect(ids(pick(l, { ...nothing(), mark: ['done'] }, { b: { plays: 2, completed: 1 } as never }))).toBe(
       'b',
     );
-    expect(ids(pick(l, { ...nothing(), kind: ['Las mías'] }, {}))).toBe('d');
+    expect(ids(pick(l, { ...nothing(), kind: ['My own'] }, {}))).toBe('d');
   });
   it('the number beside each option is what choosing it would show', () => {
     for (const c of [
       nothing(),
       { ...nothing(), level: ['2'] },
-      { ...nothing(), instrument: ['Violín'], band: ['band'] },
+      { ...nothing(), instrument: ['Violin'], band: ['band'] },
     ]) {
       const o = options(l, c, {});
       for (const id of Object.keys(o) as (keyof typeof o)[])
@@ -375,14 +375,14 @@ describe('filters of the catalogue', () => {
         P('b', { composer: 'Johann Sebastian Bach' }),
         P('c', { composer: 'Clara Schumann' }),
         P('d', { composer: 'Robert Schumann' }),
-        P('e', { composer: 'Anónimo' }),
+        P('e', { composer: 'Anonymous' }),
       ],
       o = options(m, nothing(), {}).author;
     expect(o.map((x) => `${x.label} ${x.n}`)).toEqual([
       'Bach, Johann Sebastian 2',
       'Schumann, Clara 1',
       'Schumann, Robert 1',
-      'Tradicional 1',
+      'Traditional 1',
     ]);
     const c = { ...nothing(), author: [o[0].value], letter: ['B'] };
     expect(ids(pick(m, c, {}))).toBe('b');
@@ -399,7 +399,7 @@ describe('filters of the catalogue', () => {
     ).toEqual([56, 76, 44, 140]);
     expect(
       arrange([P('x', { bpm: 140 }), P('y', { bpm: 60 })], 'pace').map((g) => `${g.name}: ${ids(g.list)}`),
-    ).toEqual(['Lenta, hasta 71: y', 'Rápida, desde 132: x']);
+    ).toEqual(['Slow, up to 71: y', 'Fast, from 132: x']);
   });
   it('everybody in the catalogue has a style', () => {
     const l = JSON.parse(readFileSync('public/content/index.json', 'utf8')).pieces as PieceCard[];
@@ -423,12 +423,18 @@ describe('filters of the catalogue', () => {
   });
   it('a score belongs to every instrument it fits', () => {
     expect(fits({ range: [62, 74] })).toHaveLength(8);
-    expect(fits({ range: [60, 90] })).toEqual(['Flauta']);
+    expect(fits({ range: [60, 90] })).toEqual(['Flute']);
     expect(fits({ range: [40, 90] })).toEqual([]);
   });
   it('counts sharps and flats', () => {
-    expect(
-      ['Do mayor', 'La menor', 'Si♭ mayor', 'Fa♯ mayor', 'Do menor', 'Do♯ menor', ''].map(signature),
-    ).toEqual([0, 0, -2, 6, -3, 4, null]);
+    expect(['C major', 'A minor', 'B♭ major', 'F♯ major', 'C minor', 'C♯ minor', ''].map(signature)).toEqual([
+      0,
+      0,
+      -2,
+      6,
+      -3,
+      4,
+      null,
+    ]);
   });
 });

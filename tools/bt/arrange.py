@@ -53,7 +53,7 @@ def ballad(p):
     prev = 69
     S = p.spans()
     last = p.bars - 1
-    for i, (q, d, pcs, bass, s) in enumerate(S):
+    for q, d, pcs, bass, s in S:
         lv = p.sections[s].level
         v = voicing(prev, pcs)
         prev = v[-1]
@@ -114,8 +114,7 @@ def waltz(p):
     prev = 69
     S = p.spans()
     last = p.bars - 1
-    done = set()
-    for i, (q, d, pcs, bass, s) in enumerate(S):
+    for q, d, pcs, bass, s in S:
         lv = p.sections[s].level
         v = voicing(prev, pcs)
         prev = v[-1]
@@ -249,7 +248,7 @@ def hymn(p):
     S = p.spans()
     last = p.bars - 1
     h = 60
-    for i, (q, d, pcs, bass, s) in enumerate(S):
+    for q, d, pcs, bass, s in S:
         lv = p.sections[s].level
         v = voicing(prev, pcs)
         prev = v[-1]
@@ -284,7 +283,7 @@ def troll(p):
     last = p.bars - 1
     prev = 64
     pad = Pad()
-    for i, (q, d, pcs, bass, s) in enumerate(S):
+    for q, d, pcs, bass, s in S:
         lv = p.sections[s].level
         v = voicing(prev, pcs, 55, 70)
         prev = v[-1]
@@ -320,7 +319,7 @@ def elise(p):
     P = defaultdict(list)
     pad = Pad()
     last = p.bars - 1
-    for i, (q, d, pcs, bass, s) in enumerate(p.spans()):
+    for q, d, pcs, bass, s in p.spans():
         lv = p.sections[s].level
         b = low(bass, 40)
         if q >= last * p.bar - 1e-6:
@@ -371,7 +370,7 @@ def jig(p):
     prev = 67
     S = p.spans()
     last = p.bars - 1
-    for i, (q, d, pcs, bass, s) in enumerate(S):
+    for q, d, pcs, bass, s in S:
         lv = p.sections[s].level
         v = voicing(prev, pcs, 57, 72)
         prev = v[-1]
@@ -416,7 +415,7 @@ def reel(p):
     S = p.spans()
     last = p.bars - 1
     u = 1 if p.bar >= 3 and p.bpm >= 120 else 0.5
-    for i, (q, d, pcs, bass, s) in enumerate(S):
+    for q, d, pcs, bass, s in S:
         lv = p.sections[s].level
         v = voicing(prev, pcs, 57, 72)
         prev = v[-1]
@@ -455,7 +454,7 @@ def reel(p):
 def carol(p):
     P = hymn(p)
     S = p.spans()
-    for i, (q, d, pcs, bass, s) in enumerate(S):
+    for q, d, pcs, _bass, s in S:
         lv = p.sections[s].level
         if (lv == 0 or lv >= 3) and q < (p.bars - 1) * p.bar - 1e-6:
             P["glock"] += [[q + k, 1, near(86 - 3 * (k % 2), pcs, 79, 93)] for k in range(int(d))]
@@ -463,7 +462,7 @@ def carol(p):
     return P
 
 
-def vals(p):
+def slow_waltz(p):
     P = waltz(p)
     P["clar"] += second(p, "clar", 2)
     return P
@@ -493,7 +492,7 @@ STYLES = dict(
     reel=reel,
     carol=carol,
     air=air,
-    vals=vals,
+    slow_waltz=slow_waltz,
 )
 
 

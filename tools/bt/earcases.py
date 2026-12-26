@@ -42,7 +42,10 @@ def clicks(ref, at, amp=0.5):
 def case(pid, seed, limit=70):
     r = np.random.default_rng(seed)
     d = json.loads((C / pid / "piece.json").read_text(encoding="utf8"))
-    at = lambda x: float(np.interp(x, d["map"]["q"], d["map"]["t"]))
+
+    def at(x):
+        return float(np.interp(x, d["map"]["q"], d["map"]["t"]))
+
     band = load(C / pid / "backing.mp3")
     solo = resample_poly(voice.live(d["solo"], at, len(band) / SR), 80, 147)
     lead = 2.4
@@ -56,7 +59,7 @@ def case(pid, seed, limit=70):
     truth = []
     lag = 0.21
     habit = 0.035
-    for a, b, m in notes:
+    for a, b, _ in notes:
         i, j = int(a * SR), min(L, int(b * SR))
         k = r.random()
         e = 0
@@ -89,7 +92,7 @@ def case(pid, seed, limit=70):
     loud = np.sqrt(np.mean(mine[np.abs(mine) > 0.02 * np.abs(mine).max()] ** 2))
     ll = np.sqrt(np.mean(leak[pre : pre + L] ** 2))
     mics = {}
-    for name, db in (("auriculares", None), ("flauta +10 dB", 10), ("igual", 0), ("altavoz +8 dB", -8)):
+    for name, db in (("headphones", None), ("flute +10 dB", 10), ("even", 0), ("speaker +8 dB", -8)):
         m = mine + (0 if db is None else leak * loud / ll * 10 ** (-db / 20))
         mics[name] = m * 0.1 / loud + r.standard_normal(len(m)) * 0.0008
     mics["nadie toca"] = leak * 0.1 / ll + r.standard_normal(len(leak)) * 0.0008

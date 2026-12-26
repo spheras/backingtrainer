@@ -43,12 +43,12 @@ async function getAll() {
   stopIt.value = false;
   const l = left.value;
   for (let i = 0; i < l.length && !stopIt.value; i++) {
-    getting.value = t('{0} de {1}', i + 1, l.length);
+    getting.value = t('{0} of {1}', i + 1, l.length);
     try {
       await download(l[i]);
       offline.value = new Set([...offline.value, l[i].id]);
     } catch {
-      toast(t('Se ha cortado la descarga. Lo que ya está se conserva.'));
+      toast(t('The download was cut off. What is already here is kept.'));
       break;
     }
   }
@@ -67,7 +67,7 @@ async function save() {
     }
   }
   if (window.top !== window)
-    return toast(t('En esta página de prueba no se pueden guardar archivos. En la app instalada sí.'));
+    return toast(t('Files cannot be saved from this test page. In the installed app they can.'));
   const a = document.createElement('a');
   a.href = URL.createObjectURL(b);
   a.download = name;
@@ -82,11 +82,9 @@ async function load(e: Event) {
     await restore(b);
     for (const p of b.profiles) await saveProfile(p);
     await enter(profiles.value.find((p) => p.id === profile.value?.id) ?? profiles.value[0]);
-    toast(t('Copia recuperada'));
+    toast(t('Copy restored'));
   } catch (x) {
-    toast(
-      x instanceof SyntaxError ? t('Ese archivo no es una copia de BackingTrainer') : (x as Error).message,
-    );
+    toast(x instanceof SyntaxError ? t('That file is not a BackingTrainer copy') : (x as Error).message);
   }
   (e.target as HTMLInputElement).value = '';
 }
@@ -95,16 +93,16 @@ async function full() {
     if (document.fullscreenElement) await document.exitFullscreen();
     else await document.documentElement.requestFullscreen({ navigationUI: 'hide' });
   } catch {
-    toast(t('Este navegador no permite la pantalla completa'));
+    toast(t('This browser does not allow full screen'));
   }
 }
 </script>
 <template>
   <div class="screen">
     <div class="mid">
-      <h1>{{ t('Ajustes') }}</h1>
+      <h1>{{ t('Settings') }}</h1>
       <section class="panel">
-        <h2>{{ t('Quién toca') }}</h2>
+        <h2>{{ t('Who is playing') }}</h2>
         <div class="ps">
           <button
             v-for="p in profiles"
@@ -115,10 +113,10 @@ async function full() {
           >
             <i :style="{ background: p.color }">{{ p.name[0]?.toUpperCase() }}</i><b>{{ p.name }}</b
             ><small>{{
-              p.id === profile?.id ? t('Editar') : p.kids ? t('Infantil') : t('Cambiar')
+              p.id === profile?.id ? t('Edit') : p.kids ? t('For children') : t('Switch')
             }}</small></button
           ><button class="p press" @click="sheet = 'new'">
-            <i class="add"><Icon name="plus" /></i><b>{{ t('Otra persona') }}</b
+            <i class="add"><Icon name="plus" /></i><b>{{ t('Someone else') }}</b
             ><small>&nbsp;</small>
           </button>
         </div>
@@ -126,49 +124,49 @@ async function full() {
       <section class="panel">
         <Toggle
           :model-value="kids"
-          :label="t('Modo infantil')"
-          :note="t('Botones grandes, estrellas y nombres de las notas')"
+          :label="t('Children’s mode')"
+          :note="t('Big buttons, stars and note names')"
           @update:model-value="childish($event)"
         />
       </section>
       <section class="panel">
-        <h2>{{ t('Sonido') }}</h2>
+        <h2>{{ t('Sound') }}</h2>
         <button class="it" @click="sheet = 'speaker'">
           <Icon name="speaker" /><span class="grow"
-            ><b>{{ t('Altavoz: {0}', t(speaker.name)) }}</b
+            ><b>{{ t('Speaker: {0}', t(speaker.name)) }}</b
             ><small>{{
               speaker.delay === null
-                ? t('Retardo automático. Ajústalo si usas Bluetooth.')
-                : t('Retardo de {0} ms', Math.round(speaker.delay * 1000))
+                ? t('Automatic delay. Adjust it if you use Bluetooth.')
+                : t('Delay of {0} ms', Math.round(speaker.delay * 1000))
             }}</small></span
           >
         </button>
         <Toggle
           v-model="settings.ear"
-          :label="t('Escucharme al tocar')"
-          :note="t('Con el micrófono, para decirte qué notas han salido. Nada sale de este dispositivo.')"
+          :label="t('Listen to me play')"
+          :note="t('With the microphone, to tell you which notes came out. Nothing leaves this device.')"
         />
-        <Toggle v-model="settings.keepAwake" :label="t('No apagar la pantalla mientras suena')" />
+        <Toggle v-model="settings.keepAwake" :label="t('Keep the screen on while playing')" />
       </section>
       <section class="panel">
-        <h2>{{ t('Partitura') }}</h2>
+        <h2>{{ t('Score') }}</h2>
         <label class="vol"
-          >{{ t('Tamaño de las notas')
+          >{{ t('Size of the notes')
           }}<Slider
-            :label="t('Tamaño de las notas')"
+            :label="t('Size of the notes')"
             :min="70"
             :max="170"
             :step="10"
             :model-value="Math.round(settings.zoom * 100)"
             @update:model-value="settings.zoom = $event / 100" /></label
-        ><Toggle v-if="!kids" v-model="settings.names" :label="t('Nombres de las notas')" />
+        ><Toggle v-if="!kids" v-model="settings.names" :label="t('Note names')" />
       </section>
       <section class="panel gfx">
         <h2>{{ lang === 'es' ? 'Idioma' : 'Language · Idioma' }}</h2>
         <div class="row" style="flex-wrap: wrap; gap: 8px">
           <button
             v-for="[k, n] in [
-              ['auto', t('El del navegador')],
+              ['auto', t('Same as the browser')],
               ['es', 'Español'],
               ['en', 'English'],
             ] as const"
@@ -182,127 +180,127 @@ async function full() {
         </div>
       </section>
       <section class="panel gfx">
-        <h2>{{ t('Aspecto y rendimiento') }}</h2>
+        <h2>{{ t('Looks and performance') }}</h2>
         <Graphics />
       </section>
       <section class="panel">
-        <h2>{{ t('En este dispositivo') }}</h2>
+        <h2>{{ t('On this device') }}</h2>
         <Install v-slot="{ go }">
           <button class="it" @click="go">
             <Icon name="download" /><span class="grow"
-              ><b>{{ t('Instalar la app') }}</b
-              ><small>{{ t('Con su icono y a pantalla completa') }}</small></span
+              ><b>{{ t('Install the app') }}</b
+              ><small>{{ t('With its own icon and full screen') }}</small></span
             >
           </button>
         </Install>
         <button v-if="!standalone" class="it" @click="full">
           <Icon name="full" /><span class="grow"
-            ><b>{{ t('Pantalla completa') }}</b></span
+            ><b>{{ t('Full screen') }}</b></span
           >
         </button>
         <template v-if="canStore()"
           ><button v-if="getting" class="it" @click="stopIt = true">
             <Icon name="close" /><span class="grow"
-              ><b class="num">{{ t('Descargando {0}', getting) }}</b
-              ><small>{{ t('Toca para parar') }}</small></span
+              ><b class="num">{{ t('Downloading {0}', getting) }}</b
+              ><small>{{ t('Tap to stop') }}</small></span
             ></button
           ><button v-else-if="left.length" class="it" @click="getAll">
             <Icon name="download" /><span class="grow"
-              ><b>{{ t('Descargar todas las piezas') }}</b
-              ><small>{{ t('{0} MB, para tocar sin conexión', mb) }}</small></span
+              ><b>{{ t('Download every piece') }}</b
+              ><small>{{ t('{0} MB, to play without a connection', mb) }}</small></span
             >
           </button>
           <div v-else class="it">
             <Icon name="check" /><span class="grow"
-              ><b>{{ t('Todas las piezas están descargadas') }}</b></span
+              ><b>{{ t('Every piece is downloaded') }}</b></span
             >
           </div></template
         >
         <button class="it" @click="save">
           <Icon name="file" /><span class="grow"
-            ><b>{{ t('Guardar una copia de tu progreso') }}</b
-            ><small>{{ t('Los datos solo están en este dispositivo') }}</small></span
+            ><b>{{ t('Save a copy of your progress') }}</b
+            ><small>{{ t('The data is only on this device') }}</small></span
           >
         </button>
         <button class="it" @click="file?.click()">
           <Icon name="loop" /><span class="grow"
-            ><b>{{ t('Recuperar una copia') }}</b></span
+            ><b>{{ t('Restore a copy') }}</b></span
           ></button
         ><input ref="file" type="file" accept="application/json,.json" hidden @change="load" />
       </section>
-      <button class="btn soft cr" @click="sheet = 'credits'">{{ t('Créditos y licencias') }}</button>
+      <button class="btn soft cr" @click="sheet = 'credits'">{{ t('Credits and licences') }}</button>
     </div>
-    <Sheet v-if="sheet === 'new'" :title="t('Otra persona')" @close="sheet = ''"
+    <Sheet v-if="sheet === 'new'" :title="t('Someone else')" @close="sheet = ''"
       ><ProfileForm
         @done="
           sheet = '';
           tab('library');
         "
     /></Sheet>
-    <Sheet v-if="sheet === 'edit' && profile" :title="t('Tu perfil')" @close="sheet = ''"
+    <Sheet v-if="sheet === 'edit' && profile" :title="t('Your profile')" @close="sheet = ''"
       ><ProfileForm :edit="profile" @done="sheet = ''" /><button
         v-if="profiles.length > 1"
         class="btn soft"
         style="width: 100%; margin-top: 10px"
         @click="sheet = 'drop'"
       >
-        {{ t('Borrar este perfil') }}
+        {{ t('Delete this profile') }}
       </button></Sheet
     >
-    <Sheet v-if="sheet === 'drop' && profile" :title="t('¿Borrar a {0}?', profile.name)" @close="sheet = ''"
-      ><p>{{ t('Se pierden sus minutos, sus estrellas y sus velocidades. No se puede deshacer.') }}</p>
+    <Sheet v-if="sheet === 'drop' && profile" :title="t('Delete {0}?', profile.name)" @close="sheet = ''"
+      ><p>{{ t('Their minutes, stars and speeds are lost. This cannot be undone.') }}</p>
       <div class="row" style="margin-top: 18px">
-        <button class="btn soft grow" @click="sheet = ''">{{ t('Conservar') }}</button><button
+        <button class="btn soft grow" @click="sheet = ''">{{ t('Keep') }}</button><button
           class="btn main grow"
           @click="
             removeProfile(profile.id);
             sheet = '';
           "
         >
-          {{ t('Borrar') }}
+          {{ t('Delete') }}
         </button>
       </div></Sheet
     >
     <SpeakerSheet v-if="sheet === 'speaker'" @close="sheet = ''" />
-    <Sheet v-if="sheet === 'credits'" :title="t('Créditos y licencias')" @close="sheet = ''"
+    <Sheet v-if="sheet === 'credits'" :title="t('Credits and licences')" @close="sheet = ''"
       ><div class="cred">
-        <p>{{ t('BackingTrainer es software libre, con licencia GPL-3.0.') }}</p>
+        <p>{{ t('BackingTrainer is free software, under the GPL-3.0 licence.') }}</p>
         <p>
           <b>{{ t('Piano:') }}</b>
-          {{ t('Salamander Grand Piano V3, de Alexander Holm, con licencia CC BY 3.0.') }}
+          {{ t('Salamander Grand Piano V3, by Alexander Holm, under the CC BY 3.0 licence.') }}
         </p>
         <p>
-          <b>{{ t('Orquesta:') }}</b> {{ t('VSCO 2 Community Edition, de Versilian Studios (CC0).') }}
+          <b>{{ t('Orchestra:') }}</b> {{ t('VSCO 2 Community Edition, by Versilian Studios (CC0).') }}
         </p>
         <p>
-          <b>{{ t('Partituras:') }}</b> {{ t('dibujadas con Verovio, de RISM Digital Center (LGPL-3.0).') }}
+          <b>{{ t('Scores:') }}</b> {{ t('drawn with Verovio, by RISM Digital Center (LGPL-3.0).') }}
         </p>
         <p>
-          <b>{{ t('Cambio de velocidad:') }}</b> {{ t('Signalsmith Stretch, de Geraint Luff (MIT).') }}
+          <b>{{ t('Change of speed:') }}</b> {{ t('Signalsmith Stretch, by Geraint Luff (MIT).') }}
         </p>
         <p>
-          <b>{{ t('Letras:') }}</b> {{ t('Gabarito y Figtree (SIL Open Font License).') }}
+          <b>{{ t('Typefaces:') }}</b> {{ t('Gabarito and Figtree (SIL Open Font License).') }}
         </p>
         <p>
-          <b>{{ t('Ilustraciones infantiles:') }}</b> {{ t('Fluent Emoji, de Microsoft (MIT).') }}
+          <b>{{ t('Children’s illustrations:') }}</b> {{ t('Fluent Emoji, by Microsoft (MIT).') }}
         </p>
         <p>
-          <b>{{ t('Retratos:') }}</b>
+          <b>{{ t('Portraits:') }}</b>
           {{
             t(
-              'obras de dominio público, de Wikimedia Commons, recortadas y teñidas. Son de {0} y autores desconocidos.',
+              'works in the public domain, from Wikimedia Commons, cut out and tinted. They are by {0} and unknown authors.',
               PAINTERS,
             )
           }}
         </p>
         <p>
-          <b>{{ t('Ilustraciones de las piezas:') }}</b>
-          {{ t('hechas para esta app con Gemini, de Google.') }}
+          <b>{{ t('Pictures of the pieces:') }}</b>
+          {{ t('made for this app with Gemini, by Google.') }}
         </p>
         <p>
           {{
             t(
-              'Las obras son de dominio público. Los arreglos son propios, salvo donde la pieza indica otra cosa.',
+              'The works are in the public domain. The arrangements are our own, unless the piece says otherwise.',
             )
           }}
         </p>

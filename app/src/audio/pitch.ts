@@ -44,7 +44,7 @@ export function pitch(
     s = (a - c) / (2 * (a - 2 * b + c) || 1);
   return { hz: sr / (p + s), clarity: b };
 }
-export const NOTES = ['Do', 'Do♯', 'Re', 'Mi♭', 'Mi', 'Fa', 'Fa♯', 'Sol', 'Sol♯', 'La', 'Si♭', 'Si'];
+export const NOTES = ['C', 'C♯', 'D', 'E♭', 'E', 'F', 'F♯', 'G', 'G♯', 'A', 'B♭', 'B'];
 export function toNote(hz: number, a4 = 440) {
   const m = 69 + 12 * Math.log2(hz / a4),
     midi = Math.round(m);

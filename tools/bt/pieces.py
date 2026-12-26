@@ -24,25 +24,25 @@ def add(**k):
     ALL.append(Piece(**k))
 
 
-NOCHE = ("#0b1f3a", "#2f5d8a", "#ffe3a3")
-BOSQUE = ("#12343b", "#2c7a5b", "#ffb454")
-AMANECER = ("#5b2a4a", "#e06c5a", "#ffd28a")
-MAR = ("#0b3350", "#1f8a9e", "#ffe08a")
-LILA = ("#2b2050", "#7a5cc4", "#ffc2d4")
-FUEGO = ("#2a1020", "#b3382c", "#ffb23e")
-CAMPO = ("#174a3a", "#5fa84f", "#ffe36e")
-NIEVE = ("#16324f", "#5f9ac0", "#fff3d6")
-TIERRA = ("#3a2418", "#b06a3b", "#ffd9a0")
+NIGHT = ("#0b1f3a", "#2f5d8a", "#ffe3a3")
+FOREST = ("#12343b", "#2c7a5b", "#ffb454")
+DAWN = ("#5b2a4a", "#e06c5a", "#ffd28a")
+SEA = ("#0b3350", "#1f8a9e", "#ffe08a")
+LILAC = ("#2b2050", "#7a5cc4", "#ffc2d4")
+FIRE = ("#2a1020", "#b3382c", "#ffb23e")
+MEADOW = ("#174a3a", "#5fa84f", "#ffe36e")
+SNOW = ("#16324f", "#5f9ac0", "#fff3d6")
+EARTH = ("#3a2418", "#b06a3b", "#ffd9a0")
 
-# ───────────────────────────────── Primeros pasos (niños)
+# ───────────────────────────────── First steps (children)
 A = "B4:1 A4 G4:2 | B4:1 A4 G4:2 | G4:1 G4 A4 A4 | B4:4 | B4:1 A4 G4:2 | B4:1 A4 G4:2 | G4:1 B4 A4 A4 | G4:4"
 B = "A4:1 A4 A4:2 | B4:1 B4 B4:2 | A4:1 A4 B4 A4 | G4:2 A4:2"
 hA = "G | Em | G D7 | G | G | Em | G D7 | G"
 add(
     id="tres-notas",
-    title="Tres notas y un tren",
+    title="Three notes and a train",
     composer="BackingTrainer",
-    collection="Primeros pasos",
+    collection="First steps",
     bpm=104,
     meter=(4, 4),
     key="G",
@@ -50,15 +50,15 @@ add(
     style="kidsband",
     rubato=0,
     ritard=1,
-    subtitle="Solo Si, La y Sol",
-    about="Con tres notas ya se puede tocar con una banda entera. El tren arranca, coge velocidad y llega a la estación.",
+    subtitle="Only B, A and G",
+    about="Three notes are enough to play with a whole band. The train sets off, gathers speed and pulls into the station.",
     melody=J([rest(8), A, B, A, "G4:1 R G4 R"]),
     chords=J(["G", "G D7", hA, "D7 | G | D7 | G D7", hA, "G"]),
     sections=[S(2, 0), S(8, 1), S(4, 2), S(8, 3), S(1, 3)],
-    palette=CAMPO,
+    palette=MEADOW,
     ambience="bubbles",
     fire=(22,),
-    rights="Pieza original de BackingTrainer, GPL-3.0.",
+    rights="Original BackingTrainer piece, GPL-3.0.",
 )
 
 A = "A4:1 B4 C5 | B4:2 A4:1 | C5:1 D5 E5 | D5:3 | E5:1 D5 C5 | D5:1 C5 B4 | "
@@ -67,9 +67,9 @@ A1, A2 = A + "C5:1 B4 A4 | B4:3", A + "B4:1 C5 B4 | A4:3"
 h = "Am | E7 | C | G | C | G | "
 add(
     id="gato-tejado",
-    title="El gato en el tejado",
+    title="The cat on the roof",
     composer="BackingTrainer",
-    collection="Primeros pasos",
+    collection="First steps",
     bpm=126,
     meter=(3, 4),
     key="a",
@@ -77,8 +77,8 @@ add(
     style="waltz",
     rubato=0,
     ritard=1.5,
-    subtitle="Cinco notas, paso a paso",
-    about="Un vals de puntillas. Las notas suben y bajan de una en una, como un gato por las tejas.",
+    subtitle="Five notes, step by step",
+    about="A waltz on tiptoe. The notes go up and down one at a time, like a cat along the tiles.",
     melody=J([rest(12), A1, A2, B, A2, "A4:1 R:2"]),
     chords=J(
         [
@@ -91,10 +91,10 @@ add(
         ]
     ),
     sections=[S(4, 0), S(8, 1), S(8, 2), S(8, 3), S(8, 3), S(1, 3)],
-    palette=LILA,
+    palette=LILAC,
     ambience="stars",
     fire=(36,),
-    rights="Pieza original de BackingTrainer, GPL-3.0.",
+    rights="Original BackingTrainer piece, GPL-3.0.",
 )
 
 A = "G4:1 G4 D5 D5 | E5 E5 D5:2 | C5:1 C5 B4 B4 | A4 A4 G4:2"
@@ -102,9 +102,9 @@ B = "D5:1 D5 C5 C5 | B4 B4 A4:2 | D5:1 D5 C5 C5 | B4 B4 A4:2"
 hA, hB = "G | C G | C G | D7 G", "G C | G D7 | G C | G D7"
 add(
     id="estrellita",
-    title="Estrellita, ¿dónde estás?",
-    composer="Tradicional francesa",
-    collection="Primeros pasos",
+    title="Twinkle, Twinkle, Little Star",
+    composer="Traditional, French",
+    collection="First steps",
     bpm=104,
     meter=(4, 4),
     key="G",
@@ -113,11 +113,11 @@ add(
     rubato=0,
     ritard=1,
     subtitle="Ah! vous dirai-je, maman",
-    about="Mozart escribió doce variaciones sobre esta melodía. Aquí la acompaña una banda de marimba, campanitas y cuerdas.",
+    about="Mozart wrote twelve variations on this tune. Here a band of marimba, bells and strings plays along.",
     melody=J([rest(8), A, B, A, rest(8), B, A, "G4:1 R G5 R"]),
     chords=J(["G | D7", hA, hB, hA, "G C | G D7", hB, hA, "G"]),
     sections=[S(2, 0), S(4, 1), S(4, 2), S(4, 2), S(2, 1), S(4, 3), S(4, 3), S(1, 3)],
-    palette=NOCHE,
+    palette=NIGHT,
     ambience="stars",
     fire=(20, 24),
 )
@@ -127,9 +127,9 @@ D = "G4:1 D4 G4:2 | G4:1 D4 G4:2"
 g = "G D7 G G | G D7 G G | G | G | G | G | G D7 G G | G D7 G G"
 add(
     id="martinillo",
-    title="Martinillo",
-    composer="Tradicional francesa",
-    collection="Primeros pasos",
+    title="Frère Jacques",
+    composer="Traditional, French",
+    collection="First steps",
     bpm=108,
     meter=(4, 4),
     key="G",
@@ -137,13 +137,13 @@ add(
     style="kidsband",
     rubato=0,
     ritard=1,
-    subtitle="Frère Jacques, en canon",
-    about="La segunda vez el clarinete te persigue: entra dos compases después que tú. ¡No te dejes despistar!",
+    subtitle="As a round",
+    about="The second time the clarinet chases you: it comes in two bars after you. Don’t let it throw you off!",
     melody=J([rest(8), R + D, rest(8), R + D, D, "G4:1 R G4 R"]),
     chords=J(["G | G D7", g, "G | G D7", g, "G D7 G G | G D7 G G", "G"]),
     sections=[S(2, 0), S(8, 1), S(2, 1), S(8, 2), S(2, 3), S(1, 3)],
     extra={"clar": J([rest(4 * 14), R + D, rest(4)])},
-    palette=AMANECER,
+    palette=DAWN,
     ambience="bubbles",
     fire=(22,),
 )
@@ -154,9 +154,9 @@ h = "G | C G | G D7 | G"
 r = J([A + "G4:3 D4:1", A + "G4:3 D4:.5 D4", C, A + "G4:4"])
 add(
     id="granja-pepito",
-    title="En la granja de Pepito",
-    composer="Tradicional",
-    collection="Primeros pasos",
+    title="Old MacDonald",
+    composer="Traditional",
+    collection="First steps",
     bpm=138,
     meter=(4, 4),
     key="G",
@@ -165,12 +165,12 @@ add(
     swing=True,
     rubato=0,
     ritard=1,
-    subtitle="Old MacDonald, con ritmo",
-    about="Ía, ía, oh. Las corcheas se tocan con balanceo, como en el jazz: la primera un poco más larga que la segunda.",
+    subtitle="With rhythm",
+    about="E-I-E-I-O. The quavers swing, as in jazz: the first a little longer than the second.",
     melody=J([rest(8), r, r, "G4:1 R G4 R"]),
     chords=J(["G | D7", h, h, bars("G", 4), h, h, h, bars("G", 4), h, "G"]),
     sections=[S(2, 0), S(8, 1), S(4, 2), S(4, 2), S(8, 2), S(4, 3), S(4, 3), S(1, 3)],
-    palette=CAMPO,
+    palette=MEADOW,
     ambience="bubbles",
     fire=(34,),
 )
@@ -181,8 +181,8 @@ hA, hB = "G | G D7 | G D7 | G", "D7 | Am | A7 | D7"
 add(
     id="claro-de-luna",
     title="Au clair de la lune",
-    composer="Tradicional francesa",
-    collection="Primeros pasos",
+    composer="Traditional, French",
+    collection="First steps",
     bpm=96,
     meter=(4, 4),
     key="G",
@@ -190,12 +190,12 @@ add(
     style="lullaby",
     rubato=0.2,
     ritard=2,
-    subtitle="A la luz de la luna",
-    about="Es la primera canción grabada de la historia: en 1860, diecisiete años antes del fonógrafo de Edison.",
+    subtitle="By the light of the moon",
+    about="The first song ever recorded: in 1860, seventeen years before Edison’s phonograph.",
     melody=J([rest(8), A, A, B, A, rest(8), B, A, "G4:4"]),
     chords=J(["G | D7", hA, hA, hB, hA, "G | D7", hB, hA, "G"]),
     sections=[S(2, 0), S(8, 1), S(4, 2), S(4, 2), S(2, 0), S(4, 3), S(4, 3), S(1, 2)],
-    palette=NOCHE,
+    palette=NIGHT,
     ambience="stars",
     fire=(24,),
 )
@@ -205,9 +205,9 @@ A = f"E4:1 D4 G4 | F#4:2 {pk} | E4:1 D4 A4 | G4:2 {pk} | D5:1 B4 G4 | F#4 E4 C5:
 h = "G | D7 | D7 | G | G | C | G G D7 | G"
 add(
     id="cumpleanos",
-    title="Cumpleaños feliz",
-    composer="Patty y Mildred Hill",
-    collection="Fiesta",
+    title="Happy Birthday",
+    composer="Patty and Mildred Hill",
+    collection="Party",
     bpm=126,
     meter=(3, 4),
     key="G",
@@ -215,12 +215,12 @@ add(
     style="waltz",
     rubato=0.15,
     ritard=2,
-    subtitle="Para tocar con tarta delante",
-    about="Apréndela y serás imprescindible en todas las fiestas. Va tres veces, cada vez con más orquesta.",
+    subtitle="To play with a cake in front of you",
+    about="Learn it and you will be needed at every party. It goes round three times, with more orchestra each time.",
     melody=J([rest(9), f"R:2 {pk}", A + f"G4:2 {pk}", A + f"G4:2 {pk}", A + "G4:3", "G4:1 R:2"]),
     chords=J(["G | G | D7 | D7", h, h, h, "G"]),
     sections=[S(4, 0), S(8, 1), S(8, 2), S(8, 3), S(1, 4)],
-    palette=AMANECER,
+    palette=DAWN,
     ambience="confetti",
     fire=(20, 26, 28),
 )
@@ -234,7 +234,7 @@ add(
     id="jingle-bells",
     title="Jingle Bells",
     composer="James Lord Pierpont",
-    collection="Navidad",
+    collection="Christmas",
     bpm=176,
     meter=(4, 4),
     key="G",
@@ -242,8 +242,8 @@ add(
     style="kidsband",
     rubato=0,
     ritard=1,
-    subtitle="Con cascabeles",
-    about="Nació en 1857 para el Día de Acción de Gracias, no para Navidad. Primero la estrofa y luego el estribillo dos veces.",
+    subtitle="With sleigh bells",
+    about="It was born in 1857 and does not mention Christmas even once. First the verse, then the chorus twice.",
     melody=J([rest(16), V, C1, C2, C1, C2, "G4:1 R G5 R"]),
     chords=J(
         [
@@ -258,7 +258,7 @@ add(
     ),
     sections=[S(4, 0), S(16, 1), S(16, 2), S(16, 3), S(1, 3)],
     extra={"bells": True},
-    palette=NIEVE,
+    palette=SNOW,
     ambience="snow",
     fire=(36, 44, 52),
 )
@@ -267,9 +267,9 @@ A = "D5:1.5 E5:.5 D5:1 | B4:3 | D5:1.5 E5:.5 D5:1 | B4:3 | A5:2 A5:1 | F#5:3 | G
 h = "G | G | G | G | D7 | D7 | G | G | C | C | G | G | C | C | G | G | D7 | D7 | G | G | G | D7 | G | G"
 add(
     id="noche-de-paz",
-    title="Noche de paz",
+    title="Silent Night",
     composer="Franz Xaver Gruber",
-    collection="Navidad",
+    collection="Christmas",
     bpm=92,
     meter=(3, 4),
     key="G",
@@ -277,16 +277,16 @@ add(
     rubato=0.5,
     ritard=3,
     subtitle="Stille Nacht, 1818",
-    about="Se estrenó en la Nochebuena de 1818, en Oberndorf, con una guitarra. Respira al final de cada verso.",
+    about="First sung on Christmas Eve 1818, in Oberndorf, with a guitar. Breathe at the end of each line.",
     melody=J([rest(12), A + "G4:3 | R:3", A + "G4:6"]),
     chords=J(["G | G | D7 | D7", h, h]),
     sections=[S(4, 0), S(8, 1), S(8, 1), S(8, 2), S(8, 2), S(8, 3), S(8, 3)],
-    palette=NIEVE,
+    palette=SNOW,
     ambience="snow",
     fire=(47,),
 )
 
-# ───────────────────────────────── Canciones del mundo
+# ───────────────────────────────── Songs of the world
 O1 = "B4:1 B4 C5 D5 | D5 C5 B4 A4 | G4 G4 A4 B4 | "
 O2 = "A4:1 A4 B4 G4 | A4:1 B4:.5 C5 B4:1 G4 | A4:1 B4:.5 C5 B4:1 A4 | G4:1 A4 D4:2"
 A1, A2 = O1 + "B4:1.5 A4:.5 A4:2", O1 + "A4:1.5 G4:.5 G4:2"
@@ -294,9 +294,9 @@ h = "G | G D7 | G | "
 hB = "D7 G | D7 G | D7 G | Em D7"
 add(
     id="oda-alegria",
-    title="Oda a la alegría",
+    title="Ode to Joy",
     composer="Ludwig van Beethoven",
-    collection="Grandes melodías",
+    collection="Great melodies",
     bpm=112,
     meter=(4, 4),
     key="G",
@@ -304,12 +304,12 @@ add(
     style="kidsband",
     rubato=0,
     ritard=1,
-    subtitle="De la Novena sinfonía",
-    about="Beethoven estaba completamente sordo cuando la escribió. Hoy es el himno de Europa.",
+    subtitle="From the Ninth Symphony",
+    about="Beethoven was completely deaf when he wrote it. Today it is the anthem of Europe.",
     melody=J([rest(8), A1, A2, O2, A2, O2, A2, "G4:1 R G5 R"]),
     chords=J(["G | D7", h + "G D7", h + "D7 G", hB, h + "D7 G", hB, h + "D7 G", "G"]),
     sections=[S(2, 0), S(8, 1), S(8, 2), S(8, 3), S(1, 3)],
-    palette=AMANECER,
+    palette=DAWN,
     ambience="confetti",
     fire=(18, 26),
 )
@@ -320,8 +320,8 @@ h = "G | G | G | G | G | G | D7 | D7 | G | G7 | C | Cm | G | D7 | G | "
 add(
     id="when-the-saints",
     title="When the Saints",
-    composer="Tradicional de Nueva Orleans",
-    collection="Jazz y swing",
+    composer="Traditional, New Orleans",
+    collection="Jazz and swing",
     bpm=164,
     meter=(4, 4),
     key="G",
@@ -329,12 +329,12 @@ add(
     swing=True,
     rubato=0,
     ritard=2,
-    subtitle="Con solo escrito",
-    about="Tema, un solo escrito nota a nota y tema otra vez, como en un club. Las corcheas van con swing.",
+    subtitle="With a written solo",
+    about="Theme, a solo written out note by note and theme again, as in a club. The quavers swing.",
     melody=J([rest(12), "R:1 G4 B4 C5", A + "R:1 G4 B4 C5", I, A + "R:4", "G5:1 R:3"]),
     chords=J(["G | Em | Am | D7", h + "D7", h + "D7", h + "D7", "G"]),
     sections=[S(4, 0), S(16, 1), S(16, 2), S(16, 3), S(1, 4)],
-    palette=FUEGO,
+    palette=FIRE,
     ambience="sparks",
     fire=(36, 52),
 )
@@ -345,20 +345,20 @@ h = "G | G | C | G | G | Em | D | D7 | G | G7 | C | G | G | D7 | G | G"
 add(
     id="amazing-grace",
     title="Amazing Grace",
-    composer="Tradicional",
-    collection="Canciones del mundo",
+    composer="Traditional",
+    collection="Songs of the world",
     bpm=84,
     meter=(3, 4),
     key="G",
     style="hymn",
     rubato=0.6,
     ritard=3,
-    subtitle="Himno de 1779",
-    about="La primera estrofa, sencilla; la segunda, adornada con notas de paso. Fraseo largo y sonido redondo.",
+    subtitle="Hymn, 1779",
+    about="The first verse plain; the second decorated with passing notes. Long phrases and a round sound.",
     melody=J([rest(9), "R:2 D4:1", g, g2]),
     chords=J(["G | C | G | D7", h, h]),
     sections=[S(4, 0), S(8, 1), S(8, 2), S(8, 3), S(8, 4)],
-    palette=TIERRA,
+    palette=EARTH,
     ambience="fireflies",
     fire=(27,),
 )
@@ -367,8 +367,8 @@ fj = json.loads((Path(__file__).parent / "greensleeves.json").read_text())
 add(
     id="greensleeves",
     title="Greensleeves",
-    composer="Tradicional inglesa",
-    collection="Canciones del mundo",
+    composer="Traditional, English",
+    collection="Songs of the world",
     bpm=75,
     meter=(6, 8),
     beat=1.5,
@@ -376,15 +376,15 @@ add(
     style="fixed",
     rubato=1,
     ritard=4,
-    subtitle="Siglo XVI",
-    about="Se la atribuyeron a Enrique VIII, pero es solo una leyenda. Tema, estribillo, una variación en semicorcheas y vuelta.",
+    subtitle="16th century",
+    about="It was credited to Henry VIII, but that is only a legend. Theme, chorus, a variation in semiquavers and back again.",
     melody=fj["melody"],
     shift=7 - 12 * 0,
     wkey="a",
     chords=fj["chords"],
     sections=[S(4, 0), S(8, 1), S(8, 3), S(8, 2), S(8, 4), S(4, 2)],
     extra={"fixed": fj["parts"]},
-    palette=BOSQUE,
+    palette=FOREST,
     ambience="fireflies",
     fire=(28, 32),
 )
@@ -395,8 +395,8 @@ hv, hc = "G G7 | C | G Em | D7 | G G7 | C Am | G D7 | G", "G C | G | G Em | D7 |
 add(
     id="londonderry",
     title="Londonderry Air",
-    composer="Tradicional irlandesa",
-    collection="Canciones del mundo",
+    composer="Traditional, Irish",
+    collection="Songs of the world",
     bpm=72,
     meter=(4, 4),
     key="G",
@@ -404,16 +404,16 @@ add(
     rubato=0.9,
     ritard=2,
     subtitle="Danny Boy",
-    about="Una de las melodías más queridas de Irlanda. Guarda aire para el Si agudo del estribillo.",
+    about="One of Ireland’s best-loved tunes. Save some air for the high B in the chorus.",
     melody=J([rest(4), "R:2.5 F#4:.5 G4 A4", v, c + "G4:2.5 D5:.5 E5 F#5", c + "G4:8"]),
     chords=J(["G | D7", hv, hc + "G", hc + "G", "G"]),
     sections=[S(2, 0), S(8, 1), S(8, 3), S(8, 4), S(1, 2)],
-    palette=CAMPO,
+    palette=MEADOW,
     ambience="fireflies",
     fire=(14, 22),
 )
 
-# ───────────────────────────────── Grandes melodías
+# ───────────────────────────────── Great melodies
 m1 = "D5:1 G4:.5 A4 B4 C5 | D5:1 G4 G4 | E5:1 C5:.5 D5 E5 F#5 | G5:1 G4 G4 | C5:1 D5:.5 C5 B4 A4 | B4:1 C5:.5 B4 A4 G4 | "
 A1, A2 = m1 + "F#4:1 G4:.5 A4 B4 G4 | A4:3", m1 + "A4:1 B4:.5 A4 G4 F#4 | G4:3"
 B = "B5:1 G5:.5 A5 B5 G5 | A5:1 D5:.5 E5 F#5 D5 | G5:1 E5:.5 F#5 G5 D5 | C#5:1 B4:.5 C#5 A4:1 | A4:.5 B4 C#5 D5 E5 F#5 | G5:1 F#5 E5 | F#5:1 A4 C#5 | D5:3 | D5:1 G4:.5 F#4 G4:1 | E5:1 G4:.5 F#4 G4:1 | D5:1 C5 B4 | A4:.5 G4 F#4 G4 A4:1 | D4:.5 E4 F#4 G4 A4 B4 | C5:1 B4 A4 | B4:.5 D5 G4:1 F#4 | G4:3"
@@ -421,21 +421,21 @@ h1 = "G | G | C | G | Am | G | "
 hB = "G | D | Em | A7 | A7 | A7 | D D A7 | D | G | C | G | D7 | D7 | D7 | G G D7 | G"
 add(
     id="minueto-sol",
-    title="Minueto en Sol",
+    title="Minuet in G",
     composer="Christian Petzold",
-    collection="Grandes melodías",
+    collection="Great melodies",
     bpm=126,
     meter=(3, 4),
     key="G",
     style="waltz",
     rubato=0.25,
     ritard=2,
-    subtitle="Del cuaderno de Anna Magdalena Bach",
-    about="Durante siglos se creyó de Bach. Es un baile: apóyate en el primer tiempo y deja ligeros los otros dos.",
+    subtitle="From the Notebook for Anna Magdalena Bach",
+    about="For centuries people thought it was by Bach. It is a dance: lean on the first beat and keep the other two light.",
     melody=J([rest(12), A1, A2, B, A1, A2]),
     chords=J(["G | C | D7 | D7", h1 + "D7 | D", h1 + "D7 | G", hB, h1 + "D7 | D", h1 + "D7 | G"]),
     sections=[S(4, 0), S(8, 1), S(8, 2), S(8, 1), S(8, 2), S(8, 2), S(8, 3)],
-    palette=LILA,
+    palette=LILAC,
     ambience="petals",
     fire=(20, 44),
 )
@@ -448,22 +448,22 @@ c5 = "A5:.5 F#5:.25 G5 A5:.5 F#5:.25 G5 A5 A4 B4 C#5 D5 E5 F#5 G5 | F#5:.5 D5:.2
 h = "D A | Bm F#m | G D | G A"
 add(
     id="canon-pachelbel",
-    title="Canon en Re",
+    title="Canon in D",
     composer="Johann Pachelbel",
-    collection="Grandes melodías",
+    collection="Great melodies",
     bpm=66,
     meter=(4, 4),
     key="D",
     style="ballad",
     rubato=0.35,
     ritard=3,
-    subtitle="El violín te imita",
-    about="El bajo repite las mismas ocho notas de principio a fin. Un violín va cuatro compases por detrás tocando lo que tú acabas de tocar.",
+    subtitle="The violin copies you",
+    about="The bass repeats the same eight notes from start to finish. A violin follows four bars behind, playing what you have just played.",
     melody=J([rest(16), c1, c2, c3, c4, c5, c1, "D5:4"]),
     chords=J([h] * 7 + ["D"]),
     sections=[S(4, 0), S(4, 1), S(4, 1), S(4, 2), S(4, 3), S(4, 4), S(4, 4), S(1, 3)],
     extra={"svn": J([rest(32), c1, c2, c3, c4, c5, rest(4)])},
-    palette=AMANECER,
+    palette=DAWN,
     ambience="petals",
     fire=(20, 24),
 )
@@ -472,17 +472,17 @@ g1 = "B4:1.5 D5:.5 D5:2 | B4:1.5 A4:.5 G4:2 | A4:1.5 B4:.5 D5:1.5 B4:.5 | A4:4 |
 hA = "G | G Em | Am G | D7 | G | G Em | D7 | "
 add(
     id="largo-nuevo-mundo",
-    title="Largo del Nuevo Mundo",
+    title="Largo from the New World",
     composer="Antonín Dvořák",
-    collection="Grandes melodías",
+    collection="Great melodies",
     bpm=66,
     meter=(4, 4),
     key="G",
     style="hymn",
     rubato=0.7,
     ritard=3,
-    subtitle="Sinfonía n.º 9, adaptación",
-    about="El famoso solo de corno inglés, escrito en Nueva York en 1893 con nostalgia de Bohemia. Notas largas y mucho aire.",
+    subtitle="Symphony No. 9, arrangement",
+    about="The famous cor anglais solo, written in New York in 1893 while longing for Bohemia. Long notes and plenty of air.",
     melody=J(
         [
             rest(8),
@@ -494,7 +494,7 @@ add(
     ),
     chords=J(["G | D7", hA + "G", "C | D Em | C D | Em", "C | D Em | C D | Em D7", hA + "G", "G"]),
     sections=[S(2, 0), S(8, 1), S(8, 3), S(8, 2), S(1, 1)],
-    palette=TIERRA,
+    palette=EARTH,
     ambience="fireflies",
     fire=(14,),
 )
@@ -503,9 +503,9 @@ n = "G4:2 E4:.5 E4 | G4:2 E4:.5 G4 | C5:1 B4 A4 | A4:1 G4 D4:.5 E4 | F4:1 D4 D4:
 h = "C | C | C | G7 | G7 | G7 | G7 | C | F | C | G7 | C | F | C | G7 | C"
 add(
     id="nana-brahms",
-    title="Nana",
+    title="Lullaby",
     composer="Johannes Brahms",
-    collection="Grandes melodías",
+    collection="Great melodies",
     bpm=80,
     meter=(3, 4),
     key="G",
@@ -514,12 +514,12 @@ add(
     style="lullaby",
     rubato=0.5,
     ritard=3,
-    subtitle="Canción de cuna, op. 49 n.º 4",
-    about="Brahms la escribió para el bebé de una amiga. Toca como si no quisieras despertar a nadie.",
+    subtitle="Cradle song, Op. 49 No. 4",
+    about="Brahms wrote it for a friend’s baby. Play as if you did not want to wake anyone.",
     melody=J([rest(9), "R:2 E4:.5 E4", n + "C4:2 E4:.5 E4", n + "C4:3"]),
     chords=J(["C | F | C | G7", h, h]),
     sections=[S(4, 0), S(8, 1), S(8, 2), S(8, 2), S(8, 3)],
-    palette=NOCHE,
+    palette=NIGHT,
     ambience="stars",
     fire=(35,),
 )
@@ -530,9 +530,9 @@ p3 = "D5:.5 B4 A4 G4 A4 B4 | D5 B4 A4 G4 A4:.25 B4 A4 B4 | D5:.5 B4 D5 E5 B4 E5 
 h = "E | E | C#m | E"
 add(
     id="la-manana",
-    title="La mañana",
+    title="Morning Mood",
     composer="Edvard Grieg",
-    collection="Grandes melodías",
+    collection="Great melodies",
     bpm=84,
     meter=(6, 8),
     beat=1.5,
@@ -540,8 +540,8 @@ add(
     style="ballad",
     rubato=0.6,
     ritard=3,
-    subtitle="De Peer Gynt, adaptación",
-    about="Un amanecer en el desierto, y el solo de flauta más famoso de la orquesta. Adaptación libre y abreviada del original.",
+    subtitle="From Peer Gynt, arrangement",
+    about="Sunrise in the desert, and the most famous flute solo in the orchestra. A free, shortened arrangement of the original.",
     melody=J(
         [
             rest(6),
@@ -555,7 +555,7 @@ add(
     ),
     chords=J(["E | B7", h, h, "G | G | Em | G", "B7 | B7 | B7 | B7", h, "E | C#m | E | E"]),
     sections=[S(2, 0), S(4, 1), S(4, 1), S(4, 2), S(4, 3), S(4, 4), S(4, 1)],
-    palette=AMANECER,
+    palette=DAWN,
     ambience="petals",
     fire=(16, 18),
 )
@@ -564,9 +564,9 @@ j1 = "B4:.5 D5 C5 C5 E5 D5 D5 G5 F#5 | G5 D5 B4 G4 A4 B4 C5 D5 E5 | D5 C5 B4 A4 
 h = "G Am G | G Em C | G Am D | D7 D7 G | G Am G | G Em Am | G D7 G"
 add(
     id="jesus-alegria",
-    title="Jesús, alegría de los hombres",
+    title="Jesu, Joy of Man’s Desiring",
     composer="Johann Sebastian Bach",
-    collection="Grandes melodías",
+    collection="Great melodies",
     bpm=108,
     meter=(9, 8),
     beat=1.5,
@@ -574,12 +574,12 @@ add(
     style="ballad",
     rubato=0.2,
     ritard=2,
-    subtitle="De la cantata BWV 147",
-    about="Tresillos que nunca se paran. Busca una respiración corta y siempre en el mismo sitio.",
+    subtitle="From Cantata BWV 147",
+    about="Triplets that never stop. Find a short breath, always in the same place.",
     melody=J(["R:3.5 G4:.5 A4", j1 + "G4:.5 G4 A4", j1 + "G4:.5 G4 A4", j1 + "G4:1.5", "G4:4.5"]),
     chords=J(["G", h, h, h, "G"]),
     sections=[S(1, 0), S(7, 1), S(7, 2), S(7, 4), S(1, 2)],
-    palette=LILA,
+    palette=LILAC,
     ambience="petals",
     fire=(15,),
 )
@@ -589,9 +589,9 @@ b = "F#4:.5 G#4 A#4 B4 C#5 A#4 C#5:1 | D5:.5 A#4 D5:1 C#5:.5 A#4 C#5:1 | F#4:.5 
 ha, hb = "Bm | C# C | Bm | D", "F# | F#aug F# | F# | F#aug F#"
 add(
     id="rey-montana",
-    title="En la gruta del rey de la montaña",
+    title="In the Hall of the Mountain King",
     composer="Edvard Grieg",
-    collection="Grandes melodías",
+    collection="Great melodies",
     bpm=104,
     meter=(4, 4),
     key="b",
@@ -599,12 +599,12 @@ add(
     rubato=0,
     ritard=0,
     accel=0.65,
-    subtitle="De Peer Gynt: ¡cada vez más rápido!",
-    about="Empieza de puntillas y acaba en estampida. Si quieres controlarla, bájale la velocidad y ve subiendo poco a poco.",
+    subtitle="From Peer Gynt: faster and faster!",
+    about="It starts on tiptoe and ends in a stampede. To keep it under control, lower the speed and work it up little by little.",
     melody=J([rest(8), a, b, a, b, a, b, a, a, "B4:1 R B5 R"]),
     chords=J(["Bm | Bm", ha, hb, ha, hb, ha, hb, ha, ha, "Bm"]),
     sections=[S(2, 0), S(8, 0), S(8, 1), S(8, 2), S(8, 3), S(1, 4)],
-    palette=FUEGO,
+    palette=FIRE,
     ambience="sparks",
     fire=(26, 30, 34),
 )
@@ -617,9 +617,9 @@ hb = "C | G | Am | E"
 to_b = e1 + "A4:.5 R:.25 B4 C5 D5"
 add(
     id="para-elisa",
-    title="Para Elisa",
+    title="Für Elise",
     composer="Ludwig van Beethoven",
-    collection="Grandes melodías",
+    collection="Great melodies",
     bpm=66,
     meter=(3, 8),
     beat=0.5,
@@ -627,32 +627,36 @@ add(
     style="elise",
     rubato=0.8,
     ritard=3,
-    subtitle="Bagatela WoO 59, adaptación",
-    about="Nadie sabe con certeza quién era Elisa. La mano izquierda es la original; poco a poco se le une la cuerda.",
+    subtitle="Bagatelle WoO 59, arrangement",
+    about="Nobody knows for certain who Elise was. The left hand is the original; little by little the strings join in.",
     melody=J(["R:1 " + pk, e1 + "A4:.5 R:.5 " + pk, to_b, eb, to_b, eb, e1 + "A4:.5 R:1", "A4:1.5"]),
     chords=J(["Am", h, h, hb, h, hb, h, "Am"]),
     sections=[S(1, 0), S(8, 1), S(8, 1), S(4, 2), S(8, 2), S(4, 3), S(8, 2), S(1, 1)],
     extra={"silent": tuple(s + k for s in (1, 9, 21, 33) for k in (0, 4))},
-    palette=LILA,
+    palette=LILAC,
     ambience="petals",
     fire=(41,),
 )
 
+
 # ───────────────────────────────── Calentar
-X = lambda *n: J([f"{x}:3 R:1" for x in n])
+def X(*n):
+    return J([f"{x}:3 R:1" for x in n])
+
+
 add(
     id="notas-largas",
-    title="Respira",
+    title="Breathe",
     composer="BackingTrainer",
-    collection="Calentar",
+    collection="Warm-ups",
     bpm=72,
     meter=(4, 4),
     key="G",
     style="ballad",
     rubato=0,
     ritard=2,
-    subtitle="Notas largas con piano y cuerda",
-    about="El ejercicio que más mejora el sonido, sin el aburrimiento de hacerlo en silencio. Escucha cómo tu nota encaja en cada acorde.",
+    subtitle="Long notes with piano and strings",
+    about="The exercise that improves your sound the most, without the boredom of doing it in silence. Listen to how your note fits into each chord.",
     melody=J(
         [
             rest(8),
@@ -673,10 +677,10 @@ add(
         ]
     ),
     sections=[S(2, 0), S(8, 1), S(8, 3), S(6, 2), S(1, 1)],
-    palette=MAR,
+    palette=SEA,
     ambience="bubbles",
     fire=(9,),
-    rights="Ejercicio original de BackingTrainer, GPL-3.0.",
+    rights="Original BackingTrainer exercise, GPL-3.0.",
 )
 
 
@@ -699,9 +703,9 @@ E = J(
 h = "G | G | Am | Am | Bm | Bm | C | C | D7 | D7 | G | D7 | G D7 | G"
 add(
     id="escalera-swing",
-    title="La escalera con swing",
+    title="The swing staircase",
     composer="BackingTrainer",
-    collection="Calentar",
+    collection="Warm-ups",
     bpm=132,
     meter=(4, 4),
     key="G",
@@ -709,13 +713,13 @@ add(
     swing=True,
     rubato=0,
     ritard=1,
-    subtitle="Escalas de cinco notas",
-    about="La escala de Sol a trocitos, subiendo un peldaño cada vez, con contrabajo y piano. Cuando salga limpia, sube la velocidad.",
+    subtitle="Five-note scales",
+    about="The G scale in little pieces, one step higher each time, with double bass and piano. Once it is clean, raise the speed.",
     melody=J([rest(16), E, E, "G4:1 R:3"]),
     chords=J(["G | Em | Am | D7", h, h, "G"]),
     sections=[S(4, 0), S(14, 1), S(14, 3), S(1, 3)],
-    palette=MAR,
+    palette=SEA,
     ambience="sparks",
     fire=(32,),
-    rights="Ejercicio original de BackingTrainer, GPL-3.0.",
+    rights="Original BackingTrainer exercise, GPL-3.0.",
 )

@@ -9,7 +9,7 @@ let top = 0,
 const rows: Record<number, number> = {};
 </script>
 <script setup lang="ts">
-import { plural, t, tone } from '../core/i18n';
+import { plural, t } from '../core/i18n';
 import { computed, nextTick, onBeforeUnmount, onMounted, ref } from 'vue';
 import type { PieceCard } from '../core/types';
 import { christmas, suggest } from '../core/practice';
@@ -80,7 +80,7 @@ const looked = computed(() => {
   return q.length
     ? all.value.filter((p) => {
         const w = flat(
-          `${p.title} ${p.subtitle} ${p.composer} ${t(p.composer)} ${t(p.collection)} ${p.es ?? ''} ${p.moves?.map((m) => m.subtitle).join(' ') ?? ''}`,
+          `${p.title} ${p.subtitle} ${p.composer} ${t(p.composer)} ${t(p.collection)} ${p.en ?? ''} ${p.moves?.map((m) => m.subtitle).join(' ') ?? ''}`,
         );
         return q.every((x) => w.includes(x));
       })
@@ -136,7 +136,7 @@ const hero = computed(
       kids.value,
     )[0],
 );
-const CAROLS = 'Navidad',
+const CAROLS = 'Christmas',
   season = christmas(),
   day = Math.floor(Date.now() / 864e5);
 const ideas = computed(() =>
@@ -169,12 +169,12 @@ const openPiece = (p: PieceCard) => go({ piece: p.id });
 const hi = computed(() => {
   const h = new Date().getHours();
   return h < 6
-    ? t('Buenas noches')
+    ? t('Good evening')
     : h < 13
-      ? t('Buenos días')
+      ? t('Good morning')
       : h < 21
-        ? t('Buenas tardes')
-        : t('Buenas noches');
+        ? t('Good afternoon')
+        : t('Good evening');
 });
 const cover = (p: PieceCard, o: string | null) => (o === p.id ? { viewTransitionName: 'cover' } : undefined);
 </script>
@@ -183,16 +183,16 @@ const cover = (p: PieceCard, o: string | null) => (o === p.id ? { viewTransition
     <div class="wide">
       <header class="row head">
         <h1 class="grow">
-          {{ kids ? t('¡Hola') : hi }}<template v-if="profile">, {{ profile.name }}</template
+          {{ kids ? t('Hello') : hi }}<template v-if="profile">, {{ profile.name }}</template
           >{{ kids ? '!' : '' }}
         </h1>
         <button v-if="profile && !kids" class="btn soft mode" @click="childish(true)">
-          <img :src="pic('bear')" alt="" width="34" height="34" />{{ t('Infantil') }}</button
+          <img :src="pic('bear')" alt="" width="34" height="34" />{{ t('For children') }}</button
         ><button
           v-if="profile"
           class="who"
           :style="{ background: profile.color }"
-          :aria-label="t('Perfil de {0}', profile.name)"
+          :aria-label="t('{0}’s profile', profile.name)"
           @click="tab('settings')"
         >
           {{ profile.name[0]?.toUpperCase() }}
@@ -200,7 +200,7 @@ const cover = (p: PieceCard, o: string | null) => (o === p.id ? { viewTransition
       </header>
       <div v-if="loadError" class="panel err">
         <p>{{ t(loadError) }}</p>
-        <button class="btn" @click="refreshPieces()">{{ t('Reintentar') }}</button>
+        <button class="btn" @click="refreshPieces()">{{ t('Try again') }}</button>
       </div>
 
       <template v-if="kids"
@@ -217,7 +217,7 @@ const cover = (p: PieceCard, o: string | null) => (o === p.id ? { viewTransition
           </button></div
       ></template>
       <template v-else>
-        <div class="two" role="group" :aria-label="t('Qué se ve')">
+        <div class="two" role="group" :aria-label="t('What is shown')">
           <button
             :aria-pressed="!whole"
             @click="
@@ -225,14 +225,14 @@ const cover = (p: PieceCard, o: string | null) => (o === p.id ? { viewTransition
               settings.whole = false;
             "
           >
-            {{ t('Para ti') }}</button><button :aria-pressed="whole" @click="settings.whole = true">
-            {{ t('Todas') }} <span class="num">{{ all.length }}</span>
+            {{ t('For you') }}</button><button :aria-pressed="whole" @click="settings.whole = true">
+            {{ t('All') }} <span class="num">{{ all.length }}</span>
           </button>
         </div>
         <Install v-if="!whole" />
         <button v-if="hero && !whole" class="hero press" @click="openPiece(hero)">
           <Cover :card="hero" wide /><span class="ov"
-            ><small>{{ last ? t('Sigue donde lo dejaste') : t('Para empezar') }}</small
+            ><small>{{ last ? t('Pick up where you left off') : t('To begin with') }}</small
             ><strong>{{ hero.title }}</strong
             ><span class="row"
               >{{ t(hero.composer) }}<Level :n="hero.level" /><span v-if="last" class="num"
@@ -246,17 +246,17 @@ const cover = (p: PieceCard, o: string | null) => (o === p.id ? { viewTransition
             ><Icon name="search" :size="20" /><input
               v-model="text"
               type="search"
-              :placeholder="t('Título o compositor')"
-              :aria-label="t('Buscar')"
+              :placeholder="t('Title or composer')"
+              :aria-label="t('Search')"
           /></label>
           <button
             class="btn round fb"
             :class="{ on: marks.length, side: whole }"
-            :aria-label="marks.length ? t('Filtros, {0} en uso', marks.length) : t('Filtros')"
+            :aria-label="marks.length ? t('Filters, {0} in use', marks.length) : t('Filters')"
             @click="panel = true"
           >
             <Icon name="filter" /><b v-if="marks.length" class="num">{{ marks.length }}</b></button
-          ><button class="btn round" :aria-label="t('Añadir la mía')" @click="go({ importing: true })">
+          ><button class="btn round" :aria-label="t('Add my own')" @click="go({ importing: true })">
             <Icon name="plus" />
           </button>
         </div>
@@ -269,22 +269,22 @@ const cover = (p: PieceCard, o: string | null) => (o === p.id ? { viewTransition
                   v-for="m in marks"
                   :key="m.id + m.value"
                   class="chip"
-                  :aria-label="t('Quitar {0}', t(m.label))"
+                  :aria-label="t('Remove {0}', t(m.label))"
                   @click="toggle(m.id, m.value)"
                 >
-                  {{ tone(t(m.label)) }}<Icon name="close" :size="15" /></button
-                ><button class="lnk" @click="clear()">{{ t('Quitar todos') }}</button>
+                  {{ t(m.label) }}<Icon name="close" :size="15" /></button
+                ><button class="lnk" @click="clear()">{{ t('Clear all') }}</button>
               </div>
               <p v-if="!found.length" class="none">
-                {{ t('Nada por aquí con esos filtros.') }}
-                <button class="lnk" @click="clear()">{{ t('Ver todo') }}</button>
+                {{ t('Nothing here with those filters.') }}
+                <button class="lnk" @click="clear()">{{ t('Show everything') }}</button>
               </p>
             </Catalogue>
           </div>
         </div>
         <template v-else>
           <section v-if="ideas.length">
-            <h2>{{ t('A tu medida') }}</h2>
+            <h2>{{ t('Picked for you') }}</h2>
             <div class="hs">
               <button v-for="p in ideas" :key="p.id" class="c press" @click="openPiece(p)">
                 <span class="art"><Cover :card="p" /></span><b>{{ p.title }}</b
@@ -293,18 +293,18 @@ const cover = (p: PieceCard, o: string | null) => (o === p.id ? { viewTransition
             </div>
           </section>
           <section>
-            <h2>{{ t('Por instrumento') }}</h2>
+            <h2>{{ t('By instrument') }}</h2>
             <div class="hs ins">
               <button v-for="i in players" :key="i.name" class="i press" @click="only('instrument', i.name)">
                 <Instrument :name="i.name" :size="46" /><b>{{ t(i.name) }}</b
-                ><span class="num">{{ plural(i.n, 'pieza', 'piezas') }}</span>
+                ><span class="num">{{ plural(i.n, 'piece', 'pieces') }}</span>
               </button>
             </div>
           </section>
           <section v-for="[name, list] in groups" :key="name">
             <h2 class="hd">
               <span>{{ t(name) }}</span><button v-if="list.length > SOME" @click="only('kind', name)">
-                {{ t('Ver las') }} <span class="num">{{ list.length }}</span><Icon name="next" :size="18" />
+                {{ t('See all') }} <span class="num">{{ list.length }}</span><Icon name="next" :size="18" />
               </button>
             </h2>
             <div class="hs">
@@ -315,12 +315,12 @@ const cover = (p: PieceCard, o: string | null) => (o === p.id ? { viewTransition
             </div>
           </section>
         </template>
-        <Sheet v-if="panel" :title="t('Filtros')" @close="panel = false"
+        <Sheet v-if="panel" :title="t('Filters')" @close="panel = false"
           ><Filters :options="opts" level @toggle="toggle" />
           <div class="foot">
             <button class="btn soft" :disabled="!marks.length" @click="clear()">
-              {{ t('Quitar todos') }}</button><button class="btn main" @click="panel = false">
-              {{ found.length === 1 ? t('Ver la pieza') : t('Ver {0} piezas', found.length) }}
+              {{ t('Clear all') }}</button><button class="btn main" @click="panel = false">
+              {{ found.length === 1 ? t('Show the piece') : t('Show {0} pieces', found.length) }}
             </button>
           </div></Sheet
         >

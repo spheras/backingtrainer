@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue';
-import { t, tone } from '../core/i18n';
+import { t } from '../core/i18n';
 import type { FacetId, Option } from '../core/filter';
 import Face from './Face.vue';
 import Levels from './Levels.vue';
@@ -8,7 +8,7 @@ import Levels from './Levels.vue';
 const p = defineProps<{ id: FacetId; name: string; options: Option[] }>();
 const emit = defineEmits<{ toggle: [string] }>();
 const some = computed(() => p.options.some((o) => o.on));
-/** «Bach, Johann Sebastian» -> «Bach» */
+/** “Bach, Johann Sebastian” -> “Bach” */
 const last = (s: string) => s.split(', ')[0];
 </script>
 <template>
@@ -19,7 +19,7 @@ const last = (s: string) => s.split(', ')[0];
     class="hs bar"
     :class="{ who: id === 'author' }"
     role="group"
-    :aria-label="t('Filtrar por: {0}', t(name))"
+    :aria-label="t('Filter by: {0}', t(name))"
   >
     <template v-if="id === 'author'"
       ><button
@@ -44,7 +44,7 @@ const last = (s: string) => s.split(', ')[0];
         :aria-pressed="o.on"
         @click="emit('toggle', o.value)"
       >
-        {{ tone(t(o.label)) }}<span class="num">{{ o.n }}</span>
+        {{ t(o.label) }}<span class="num">{{ o.n }}</span>
       </button></template
     >
   </div>

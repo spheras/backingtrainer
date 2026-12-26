@@ -16,10 +16,11 @@ startPwa();
 startNav();
 boot()
   .then(() => {
-    if (!lasting) toast('Este navegador no deja guardar datos: al cerrar se olvidará tu progreso');
+    if (!lasting)
+      toast('This browser does not allow data to be saved: your progress will be forgotten on closing');
   })
   .catch((e) => {
     console.error(e);
-    toast('El navegador no deja guardar datos: no se recordará tu progreso');
+    toast('The browser does not allow data to be saved: your progress will not be remembered');
   })
   .finally(() => createApp(App).mount('#app'));

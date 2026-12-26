@@ -13,164 +13,164 @@ from .recipe import fingerprint
 
 HERE = Path(__file__).resolve().parent.parent / "scores/abc"
 LEAD = 0.6
-KOEHLER = "Edición antigua en dominio público: 40 dúos progresivos op. 55 de Ernesto Köhler (Zimmermann, Leipzig), copiada nota a nota para esta app del ejemplar de la biblioteca Sibley (Universidad de Rochester)."
+KOEHLER = "Old edition in the public domain: 40 Progressive Duets op. 55 by Ernesto Köhler (Zimmermann, Leipzig), copied note by note for this app from the one in the Sibley Library (University of Rochester)."
 LIST = [
     dict(
         id="koehler-andante",
         level=3,
         abc="koehler-55-10",
-        title="Andante en Do",
-        subtitle="Dúo n.º 10, op. 55",
+        title="Andante in C",
+        subtitle="Duet No. 10, Op. 55",
         composer="Ernesto Köhler",
         bpm=80,
         palette=("#1c3b57", "#6fa3b8", "#ffe8bd"),
         ambience="petals",
         rights=KOEHLER,
-        about="Una voz canta y la otra la mece con acordes desplegados. Aprende las dos: en la segunda, que las corcheas suenen iguales y sin acentos.",
+        about="One voice sings and the other rocks it with broken chords. Learn both: in the second, keep the quavers even and free of accents.",
     ),
     dict(
         id="koehler-moderato",
         level=3,
         abc="koehler-55-11",
-        title="Moderato con gracia",
-        subtitle="Dúo n.º 11, op. 55",
+        title="Moderato con grazia",
+        subtitle="Duet No. 11, Op. 55",
         composer="Ernesto Köhler",
         bpm=100,
         palette=("#3d2352", "#a06fb0", "#ffe3cf"),
         ambience="fireflies",
         rights=KOEHLER,
-        about="Las dos flautas se persiguen: lo que toca una lo repite la otra ocho compases después. Atención a las notas cortas entre silencios y al becuadro después del ritardando.",
+        about="The two flutes chase each other: what one plays, the other repeats eight bars later. Watch the short notes between rests, and the natural after the ritardando.",
     ),
     dict(
         id="koehler-cancion-alemana",
         level=3,
         abc="koehler-55-17",
-        title="Canción alemana",
-        subtitle="Dúo n.º 17, op. 55",
+        title="German song",
+        subtitle="Duet No. 17, Op. 55",
         composer="Ernesto Köhler",
         bpm=112,
         palette=("#27503a", "#86ad6a", "#fff0c2"),
         ambience="petals",
         rights=KOEHLER,
-        about="Una melodía popular con sus variaciones, a ritmo de vals. En la mitad las voces se cambian los papeles: la melodía pasa a la grave y la otra adorna por arriba.",
+        about="A folk tune with its variations, in waltz time. Halfway through the voices swap roles: the tune goes to the lower one and the other decorates above.",
     ),
     dict(
         id="mozart-non-piu-andrai",
         level=4,
         abc="koehler-55-18",
         title="Non più andrai",
-        subtitle="Las bodas de Fígaro, a dúo",
+        subtitle="The Marriage of Figaro, as a duet",
         composer="Wolfgang Amadeus Mozart",
         bpm=112,
         palette=("#5a1f28", "#c2714f", "#ffe9b8"),
         ambience="confetti",
         rights=KOEHLER,
-        about="El aria con la que Fígaro manda al joven Cherubino a la guerra, arreglada para dos flautas por Köhler. Ritmo de marcha: los puntillos bien marcados y los tresillos ligeros.",
+        about="The aria in which Figaro packs young Cherubino off to war, arranged for two flutes by Köhler. March time: dotted rhythms well marked and light triplets.",
     ),
     dict(
         id="koehler-lamentoso",
         level=4,
         abc="koehler-55-22",
         title="Andantino lamentoso",
-        subtitle="Dúo n.º 22, op. 55",
+        subtitle="Duet No. 22, Op. 55",
         composer="Ernesto Köhler",
         bpm=78,
         beat=1.5,
         palette=("#101f3d", "#5b78b5", "#f8dcc0"),
         ambience="stars",
         rights=KOEHLER,
-        about="El más expresivo de la colección. La primera voz suspira de dos en dos; en la parte central, la segunda va en semicorcheas ligadas de seis en seis. Sin correr.",
+        about="The most expressive of the set. The first voice sighs two by two; in the middle section the second runs in semiquavers slurred in sixes. No rushing.",
     ),
     dict(
         id="chopin-mazurca-duo",
         level=4,
         abc="koehler-55-25",
-        title="Mazurca",
-        subtitle="Op. 7 n.º 1, a dúo",
-        composer="Fryderyk Chopin",
+        title="Mazurka",
+        subtitle="Op. 7 No. 1, as a duet",
+        composer="Frédéric Chopin",
         bpm=152,
         palette=("#4b2140", "#c9668a", "#ffe6c9"),
         ambience="petals",
         rights=KOEHLER,
-        about="La mazurca más famosa de Chopin para dos flautas, en Do mayor. Puntillos con brío, tresillo ligero y el peso en el segundo o el tercer tiempo, como en el baile.",
+        about="Chopin’s most famous mazurka for two flutes, in C major. Lively dotted rhythms, a light triplet and the weight on the second or third beat, as in the dance.",
     ),
 ]
-LLEDO = "Obra en dominio público. Edición de Llorenç Lledó en LilyPond, con licencia CC BY-SA 4.0, pasada a esta app."
-TELEMANN = dict(composer="Georg Philipp Telemann", rights=LLEDO, collection="Flauta sola")
+LLEDO = "Work in the public domain. LilyPond edition by Llorenç Lledó, CC BY-SA 4.0, brought into this app."
+TELEMANN = dict(composer="Georg Philipp Telemann", rights=LLEDO, collection="Solo flute")
 # tempo: another speed from that bar on, counted as played
 for n, key, look, moves in [
     (
         2,
-        "La menor",
+        "A minor",
         dict(palette=("#26203f", "#8a6fa8", "#ffe2c4"), ambience="stars"),
         [
             (
-                "Grave y Vivace",
+                "Grave and Vivace",
                 4,
                 dict(bpm=54, tempo={12: 108}),
-                "Once compases lentos y libres, como quien empieza a contar algo, y de pronto un Vivace a dos voces: tu flauta hace la grave y la aguda. Toca cada una con su propio color.",
+                "Eleven slow, free bars, like someone about to tell a story, and then a Vivace in two voices: your flute plays both the low one and the high one. Give each its own colour.",
             ),
             (
                 "Adagio",
                 4,
                 dict(bpm=44),
-                "Nueve compases en Do mayor, llenos de adornos escritos. Cuenta en corcheas al principio: los tresillos y las fusas han de sonar improvisados, pero caen a tiempo.",
+                "Nine bars in C major, full of written-out ornaments. Count in quavers at first: the triplets and the fast notes should sound improvised, yet land on time.",
             ),
             (
                 "Allegro",
                 4,
                 dict(bpm=88),
-                "Una danza con sus dos repeticiones. Busca las notas graves que hacen de bajo y apóyate en ellas; lo demás, ligero.",
+                "A dance with both its repeats. Look for the low notes that act as a bass and lean on them; keep everything else light.",
             ),
         ],
     ),
     (
         6,
-        "Re menor",
+        "D minor",
         dict(palette=("#3a1a1a", "#b0603f", "#ffe7bf"), ambience="petals"),
         [
             (
                 "Dolce",
                 4,
                 dict(bpm=66),
-                "La flauta canta y se acompaña a sí misma: el Re grave es el bajo, y las corcheas ligadas, la melodía. Respira después de cada bajo y nunca en mitad de la ligadura.",
+                "The flute sings and accompanies itself: the low D is the bass, and the slurred quavers are the tune. Breathe after each bass note, never in the middle of a slur.",
             ),
             (
                 "Allegro",
                 5,
                 dict(bpm=92),
-                "Una fuga para una sola flauta. El tema son las seis primeras notas: cada vez que vuelva, arriba o abajo, que se reconozca.",
+                "A fugue for a single flute. The theme is the first six notes: each time it comes back, high or low, let it be recognised.",
             ),
             (
                 "Spirituoso",
                 3,
                 dict(bpm=168, beat=2),
-                "Un rondó: el estribillo vuelve siempre igual y entre medias hay tres paseos distintos. Es la puerta de entrada a estas fantasías; empieza por aquí.",
+                "A rondo: the refrain always comes back the same, with three different walks in between. It is the way into these fantasias; start here.",
             ),
         ],
     ),
     (
         8,
-        "Mi menor",
+        "E minor",
         dict(palette=("#132f3a", "#4f93a0", "#f6e6c2"), ambience="fireflies"),
         [
             (
                 "Largo",
                 5,
                 dict(bpm=46),
-                "Dos voces que se contestan a saltos. Practica solo las notas graves, luego solo las agudas, y júntalas al final. Los compases marcados piano son un eco.",
+                "Two voices answering each other in leaps. Practise only the low notes, then only the high ones, and put them together at the end. The bars marked piano are an echo.",
             ),
             (
                 "Spirituoso",
                 5,
                 dict(bpm=120, beat=1.5),
-                "Una giga, siempre de tres en tres. Las dos primeras notas, cortas y firmes, anuncian el tema cada vez que vuelve. Decide de antemano dónde respiras.",
+                "A gigue, always in threes. The first two notes, short and firm, announce the theme each time it returns. Decide beforehand where you will breathe.",
             ),
             (
                 "Allegro",
                 4,
                 dict(bpm=104),
-                "Una danza a contrapié: el acento cae donde no se espera, en la segunda corchea. Cuenta bien los tres tiempos y deja que la nota larga empuje.",
+                "A dance on the wrong foot: the accent falls where you do not expect it, on the second quaver. Count the three beats well and let the long note push.",
             ),
         ],
     ),
@@ -182,7 +182,7 @@ for n, key, look, moves in [
             **how,
             id=f"telemann-fantasia-{n}-{k}",
             abc=f"telemann-fantasia-{n}-{k}",
-            title=f"Fantasía n.º {n} · {k}",
+            title=f"Fantasia No. {n} · {k}",
             subtitle=f"{key} · {name}",
             key="C" if (n, k) == (2, 2) else {2: "a", 6: "d", 8: "e"}[n],
             level=lvl,
@@ -192,17 +192,17 @@ for n, key, look, moves in [
     ]
 ANDERSEN = dict(
     composer="Joachim Andersen",
-    collection="Estudios",
+    collection="Studies",
     palette=("#1d3b34", "#6fa58c", "#fbeecb"),
     ambience="petals",
-    rights="Edición antigua en dominio público: 18 pequeños estudios op. 41 de Joachim Andersen (Leichssenring, Hamburgo), copiada nota a nota para esta app del ejemplar de la Biblioteca Real de Dinamarca.",
+    rights="Old edition in the public domain: 18 Small Studies op. 41 by Joachim Andersen (Leichssenring, Hamburg), copied note by note for this app from the one in the Royal Danish Library.",
 )
 LIST += [
     dict(
         ANDERSEN,
         id=f"andersen-41-{n}",
         abc=f"andersen-41-{n:02}",
-        title=f"Estudio n.º {n}",
+        title=f"Study No. {n}",
         subtitle=f"{key} · {name}",
         bpm=bpm,
         level=lvl,
@@ -211,51 +211,51 @@ LIST += [
     for n, key, name, bpm, lvl, about in [
         (
             1,
-            "Do mayor",
+            "C major",
             "Moderato",
             76,
             4,
-            "Escalas que suben como un suspiro y bajan de un tirón. Busca que las dieciséis semicorcheas suenen iguales; si alguna se atropella, baja la velocidad y sube después de cinco en cinco.",
+            "Scales that rise like a sigh and come down in one go. Make all sixteen semiquavers sound alike; if some of them trip, lower the speed and then bring it back up five by five.",
         ),
         (
             3,
-            "Sol mayor",
+            "G major",
             "Andantino",
             80,
             4,
-            "Todo en tresillos, con un arco grande en cada uno. La nota de abajo es el bajo: apóyala y deja que la de arriba salga sola, sin apretar los labios.",
+            "All in triplets, each under one wide arc. The bottom note is the bass: lean on it and let the top one come out by itself, without squeezing the lips.",
         ),
         (
             4,
-            "Mi menor",
+            "E minor",
             "Allegro animato",
             126,
             4,
-            "Cuatro notas picadas y una respuesta ligada, una y otra vez. Es para la lengua: corta, ligera y siempre en el mismo sitio.",
+            "Four tongued notes and a slurred answer, over and over. It is for the tongue: short, light and always in the same place.",
         ),
         (
             8,
-            "Fa sostenido menor",
+            "F sharp minor",
             "Allegretto",
             100,
             3,
-            "Casi una canción sin palabras. Tres sostenidos y muchos accidentales que tiran de una nota a la otra: escucha adónde quieren ir.",
+            "Almost a song without words. Three sharps and many accidentals that pull from one note to the next: listen to where they want to go.",
         ),
     ]
 ]
 BACH = dict(
     composer="Johann Sebastian Bach",
-    collection="Flauta sola",
+    collection="Solo flute",
     palette=("#3b2a1a", "#a98550", "#fff0d0"),
     ambience="fireflies",
-    rights="Obra en dominio público. Edición de Jacob Shapiro en Mutopia a partir del manuscrito, CC0.",
+    rights="Work in the public domain. Edition by Jacob Shapiro at Mutopia from the manuscript, CC0.",
 )
 LIST += [
     dict(
         BACH,
         id=f"bach-partita-{k}",
         abc=f"bach-1013-{k}",
-        title=f"Partita en La menor · {k}",
+        title=f"Partita in A minor · {k}",
         subtitle=f"BWV 1013 · {name}",
         key="a",
         bpm=bpm,
@@ -268,28 +268,28 @@ LIST += [
             "Allemande",
             72,
             5,
-            "La gran obra para flauta sola del Barroco. No hay un solo sitio previsto para respirar: marca los tuyos con lápiz antes de empezar, siempre después de una nota de llegada.",
+            "The great Baroque work for flute alone. There is not one place meant for breathing: pencil in your own before you start, always after a note of arrival.",
         ),
         (
             2,
             "Corrente",
             84,
             5,
-            "Corre, como dice su nombre, pero en tres. Los saltos esconden dos o tres voces: toca primero solo la primera nota de cada grupo y oirás la melodía.",
+            "It runs, as its name says, but in three. The leaps hide two or three voices: play only the first note of each group first, and you will hear the tune.",
         ),
         (
             3,
             "Sarabande",
             56,
             4,
-            "La puerta de entrada a la partita: lenta, noble y muy cantable. El segundo tiempo pesa más que el primero. Con las repeticiones, para adornar un poco la segunda vez.",
+            "The way into the partita: slow, noble and very singable. The second beat weighs more than the first. With the repeats, so you can decorate a little the second time.",
         ),
         (
             4,
             "Bourrée anglaise",
             80,
             5,
-            "Un baile con carácter para terminar. Las corcheas, sueltas; las semicorcheas, ligeras. Cada frase empieza antes del compás: que se note el impulso.",
+            "A dance with character to finish. Quavers detached, semiquavers light. Each phrase starts before the bar line: let that push be heard.",
         ),
     ]
 ]
@@ -297,16 +297,16 @@ LIST += [
     dict(
         id="quantz-capricho",
         abc="quantz-capricho",
-        title="Capricho en Re",
-        subtitle="Para flauta sola",
+        title="Capriccio in D",
+        subtitle="For flute alone",
         composer="Johann Joachim Quantz",
-        collection="Flauta sola",
+        collection="Solo flute",
         bpm=84,
         level=5,
         palette=("#20304f", "#7f93c7", "#ffe9c0"),
         ambience="petals",
-        rights="Obra en dominio público. Edición de Björn Sothmann en Mutopia a partir del manuscrito de Copenhague, con licencia CC BY-SA 4.0, pasada a esta app.",
-        about="Del maestro de flauta de Federico el Grande. Escalas y arpegios en Re mayor, la tonalidad más cómoda del instrumento: un calentamiento de lujo.",
+        rights="Work in the public domain. Edition by Björn Sothmann at Mutopia from the Copenhagen manuscript, CC BY-SA 4.0, brought into this app.",
+        about="By Frederick the Great’s flute teacher. Scales and arpeggios in D major, the most comfortable key on the instrument: a luxury warm-up.",
     )
 ]
 FORCE = {
@@ -371,7 +371,7 @@ def performed(bars, sec, beat):
     N = [n for b in bars for n in b.notes]
     start = {id(n): float(b.q) for b in bars for n in b.notes}
     out, sung = [], []
-    force, hair, slurs, tied, k = FORCE["mf"], None, 0, False, 0
+    force, hair, slurs, tied = FORCE["mf"], None, 0, False
     ends = {}
     for i, n in enumerate(N):  # where each hairpin finishes
         if any(w in ("<(", ">(") for w in n.words):
@@ -402,7 +402,6 @@ def performed(bars, sec, beat):
             if tied:
                 out[-1][1] += d
                 sung[-1][1] += d
-                s = sung[-1]
             else:
                 x = q - start[id(n)]
                 g = (
@@ -441,11 +440,17 @@ def performed(bars, sec, beat):
         else:
             tied = False
         slurs = max(0, slurs - n.closes)
-    r = lambda L: [[round(a, 4), round(b, 4), m, round(float(g), 3)] for a, b, m, g in L]
+
+    def r(L):
+        return [[round(a, 4), round(b, 4), m, round(float(g), 3)] for a, b, m, g in L]
+
     return r(out), r(sung)
 
 
-PCS = lambda y: copied.PC[y[0]] + y[1] + 12 * (y[2] + 1)
+def PCS(y):
+    return copied.PC[y[0]] + y[1] + 12 * (y[2] + 1)
+
+
 SCALE = set()
 
 
@@ -467,7 +472,7 @@ def one(o):
     parts = []
     for k, bars in enumerate(voices):
         f = d / ("score2.musicxml" if k else "score.musicxml")
-        copied.musicxml(head, bars, f, "Flauta" + (f" {k + 1}" if len(voices) > 1 else ""))
+        copied.musicxml(head, bars, f, "Flute" + (f" {k + 1}" if len(voices) > 1 else ""))
         solo, sung = performed(bars, sec, beat)
         seen, last, drawn = score.verify(f)
         same(o["id"], seen, solo, sum(len(n.grace) for b in bars for n in b.notes))
@@ -490,7 +495,7 @@ def one(o):
         title=o["title"],
         subtitle=o["subtitle"],
         composer=o["composer"],
-        collection=o.get("collection", "Dúos de flauta" if len(voices) > 1 else "Estudios"),
+        collection=o.get("collection", "Flute duets" if len(voices) > 1 else "Studies"),
         kids=False,
         level=o.get("level") or lvl,
         bpm=o["bpm"],
@@ -500,13 +505,13 @@ def one(o):
         key=key,
         bars=len(voices[0]),
         duration=round(long, 2),
-        instrument="Flauta",
+        instrument="Flute",
         palette=list(o["palette"]),
         ambience=o["ambience"],
         fire=[],
         about=o["about"],
         rights=o["rights"],
-        credits="Sonidos: VSCO 2 Community Edition (Versilian Studios, CC0).",
+        credits="Sounds: VSCO 2 Community Edition (Versilian Studios, CC0).",
         parts=[],
         band=[],
         recipe=recipe(o),
@@ -524,7 +529,7 @@ def one(o):
         json.dumps(meta, ensure_ascii=False, separators=(",", ":")), encoding="utf-8"
     )
     build.sample(d, sum(y), None, solo, sec)
-    return f"{o['id']:26} nivel {lvl} ({pts}) {long:.0f}s {len(voices[0])} compases {score.keyname(key)} {sum(f.stat().st_size for f in d.iterdir()) / 1e3:.0f} KB  {'; '.join(why)}"
+    return f"{o['id']:26} level {lvl} ({pts}) {long:.0f}s {len(voices[0])} bars {score.keyname(key)} {sum(f.stat().st_size for f in d.iterdir()) / 1e3:.0f} KB  {'; '.join(why)}"
 
 
 def same(id, seen, mine, tiny):

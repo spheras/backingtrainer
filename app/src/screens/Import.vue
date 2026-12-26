@@ -30,14 +30,19 @@ const parsed = shallowRef<Parsed>(),
   running = ref<'' | 'tap' | 'check'>(''),
   now = ref(0);
 const SLOTS = [
-  ['score', t('Partitura'), t('MusicXML (.musicxml, .xml o .mxl)'), '.musicxml,.xml,.mxl'],
+  ['score', t('Score'), t('MusicXML (.musicxml, .xml or .mxl)'), '.musicxml,.xml,.mxl'],
   [
     'backing',
-    t('Acompañamiento'),
-    t('Opcional: el audio de la banda, sin el solo (mp3, ogg, m4a, wav)'),
+    t('Accompaniment'),
+    t('Optional: the audio of the band, without the solo (mp3, ogg, m4a, wav)'),
     'audio/*',
   ],
-  ['solo', t('Solo de guía'), t('Opcional: solo tu instrumento, para poder subirlo y bajarlo'), 'audio/*'],
+  [
+    'solo',
+    t('Guide solo'),
+    t('Optional: only your instrument, so that it can be turned up and down'),
+    'audio/*',
+  ],
 ] as const;
 const alone = computed(() => !files.backing),
   slots = computed(() => SLOTS.filter((s) => s[0] !== 'solo' || !alone.value));
@@ -80,7 +85,7 @@ async function read() {
       try {
         await e.load(await files.backing.arrayBuffer(), files.solo ? await files.solo.arrayBuffer() : null);
       } catch {
-        throw new Error(t('Este navegador no entiende ese audio. Prueba con mp3.'));
+        throw new Error(t('This browser does not understand that audio. Try mp3.'));
       }
     parsed.value = p;
     meta.title = p.title || files.score.name.replace(/\.\w+$/, '');
@@ -191,10 +196,10 @@ async function save() {
   const k = Math.max(1, Math.floor(ps.length / 28));
   const info: PieceInfo = {
     id,
-    title: meta.title.trim() || t('Sin título'),
+    title: meta.title.trim() || t('Untitled'),
     subtitle: '',
     composer: meta.composer.trim(),
-    collection: 'Las mías',
+    collection: 'My own',
     kids: meta.kids,
     level: meta.level,
     duration: alone.value ? long() : e.duration,
@@ -240,8 +245,8 @@ async function save() {
   } catch (x) {
     toast(
       (x as Error).name === 'QuotaExceededError'
-        ? t('No queda sitio en el dispositivo')
-        : t('No se ha podido guardar la pieza'),
+        ? t('There is no room left on the device')
+        : t('The piece could not be saved'),
     );
   } finally {
     busy.value = false;
@@ -264,19 +269,15 @@ onBeforeUnmount(() => {
   <div class="screen">
     <div class="mid">
       <header class="row">
-        <button
-          class="btn round soft"
-          :aria-label="t('Volver')"
-          @click="step > 1 ? (halt(), step--) : back()"
-        >
+        <button class="btn round soft" :aria-label="t('Back')" @click="step > 1 ? (halt(), step--) : back()">
           <Icon name="back" />
         </button>
-        <h1>{{ t('Añadir una pieza') }}</h1>
+        <h1>{{ t('Add a piece') }}</h1>
       </header>
       <template v-if="step === 1"
-        ><label v-for="[k, t, n, a] in slots" :key="k" class="slot panel" :class="{ ok: files[k] }"
+        ><label v-for="[k, name, n, a] in slots" :key="k" class="slot panel" :class="{ ok: files[k] }"
           ><Icon :name="files[k] ? 'check' : k === 'score' ? 'file' : 'music'" :size="28" /><span class="grow"
-            ><b>{{ t }}</b
+            ><b>{{ name }}</b
             ><small>{{ files[k]?.name ?? n }}</small></span
           ><input type="file" :accept="a" @change="choose(k, $event)"
         /></label>
@@ -284,19 +285,19 @@ onBeforeUnmount(() => {
         <p class="dim">
           {{
             t(
-              'Con la partitura basta: si no tienes acompañamiento, la app te da el tempo y toca la melodía para que la oigas.',
+              'The score is enough: without an accompaniment, the app gives you the tempo and plays the melody for you to hear.',
             )
           }}
         </p>
         <p class="dim">
-          {{ t('Todo se queda en este dispositivo: los archivos no se envían a ningún sitio.') }}
+          {{ t('Everything stays on this device: the files are not sent anywhere.') }}
         </p>
         <button class="btn main big next" :disabled="!files.score || busy" @click="read">
-          {{ busy ? t('Leyendo…') : t('Seguir') }}
+          {{ busy ? t('Reading…') : t('Continue') }}
         </button></template
       >
       <template v-else-if="step === 2"
-        ><h2>{{ alone ? t('¿A qué tempo?') : t('Casar la partitura con el audio') }}</h2>
+        ><h2>{{ alone ? t('At what tempo?') : t('Match the score with the audio') }}</h2>
         <div v-if="!alone" class="row wrap">
           <button
             class="chip"
@@ -306,7 +307,7 @@ onBeforeUnmount(() => {
               mode = 'steady';
             "
           >
-            {{ t('Va a tempo fijo') }}</button><button
+            {{ t('Steady tempo') }}</button><button
             class="chip"
             :aria-pressed="mode === 'tap'"
             @click="
@@ -314,14 +315,14 @@ onBeforeUnmount(() => {
               mode = 'tap';
             "
           >
-            {{ t('El tempo se mueve') }}
+            {{ t('The tempo moves') }}
           </button>
         </div>
         <div v-if="mode === 'steady'" class="panel">
           <div class="row f">
-            <span class="grow">{{ t('Pulsos por minuto') }}</span><button
+            <span class="grow">{{ t('Beats per minute') }}</span><button
               class="btn round soft"
-              :aria-label="t('Menos')"
+              :aria-label="t('Less')"
               @click="bpm = Math.max(20, bpm - 1)"
             >
               <Icon name="minus" /></button
@@ -331,15 +332,15 @@ onBeforeUnmount(() => {
               min="20"
               max="300"
               step="0.1"
-              :aria-label="t('Pulsos por minuto')"
-            /><button class="btn round soft" :aria-label="t('Más')" @click="bpm = Math.min(300, bpm + 1)">
+              :aria-label="t('Beats per minute')"
+            /><button class="btn round soft" :aria-label="t('More')" @click="bpm = Math.min(300, bpm + 1)">
               <Icon name="plus" />
             </button>
           </div>
           <div v-if="!alone" class="row f">
-            <span class="grow">{{ t('Segundo en que empieza el primer compás') }}</span><button
+            <span class="grow">{{ t('Second at which the first bar begins') }}</span><button
               class="btn round soft"
-              :aria-label="t('Antes')"
+              :aria-label="t('Earlier')"
               @click="first = Math.max(0, +(first - 0.02).toFixed(2))"
             >
               <Icon name="minus" /></button
@@ -349,10 +350,10 @@ onBeforeUnmount(() => {
               min="0"
               max="60"
               step="0.01"
-              :aria-label="t('Inicio en segundos')"
+              :aria-label="t('Start, in seconds')"
             /><button
               class="btn round soft"
-              :aria-label="t('Después')"
+              :aria-label="t('Later')"
               @click="first = +(first + 0.02).toFixed(2)"
             >
               <Icon name="plus" />
@@ -361,20 +362,20 @@ onBeforeUnmount(() => {
         </div>
         <div v-else class="panel tap">
           <p>
-            {{ t('Pon la música y toca el botón al') }} <b>{{ t('empezar cada compás') }}</b>{{
-              t('. Si te cansas antes del final, el resto sigue al último tempo.')
+            {{ t('Play the music and tap the button as') }} <b>{{ t('each bar begins') }}</b>{{
+              t('. If you tire before the end, the rest follows the last tempo.')
             }}
           </p>
           <button v-if="running === 'tap'" class="pad press" @pointerdown.prevent="mark">
-            <b class="num">{{ taps.length }}</b>{{ t('de {0} compases', parsed!.bars.length) }}</button
+            <b class="num">{{ taps.length }}</b>{{ t('of {0} bars', parsed!.bars.length) }}</button
           ><button v-else class="btn soft" @click="run('tap')">
-            <Icon name="play" />{{ taps.length ? t('Marcar otra vez') : t('Empezar a marcar') }}</button
-          ><button v-if="running === 'tap'" class="btn soft" @click="halt">{{ t('Terminar') }}</button>
+            <Icon name="play" />{{ taps.length ? t('Tap again') : t('Start tapping') }}</button
+          ><button v-if="running === 'tap'" class="btn soft" @click="halt">{{ t('Finish') }}</button>
         </div>
         <p v-if="over > 1.5" class="er">
           {{
             t(
-              'Con estos datos la partitura dura {0} segundos más que el audio. Revisa el tempo.',
+              'With these figures the score lasts {0} seconds longer than the audio. Check the tempo.',
               Math.round(over),
             )
           }}
@@ -387,22 +388,22 @@ onBeforeUnmount(() => {
           >
             <Icon :name="running === 'check' ? 'pause' : 'play'" />{{
               running === 'check'
-                ? t('Compás {0}', bar)
+                ? t('Bar {0}', bar)
                 : alone
-                  ? t('Escuchar cómo queda')
-                  : t('Comprobar con metrónomo')
+                  ? t('Hear how it sounds')
+                  : t('Check with a metronome')
             }}</button
           ><button class="btn main grow" :disabled="!map || running === 'tap'" @click="toSave">
-            {{ t('Seguir') }}
+            {{ t('Continue') }}
           </button>
         </div></template
       >
       <template v-else
-        ><label class="l">{{ t('Título') }}<input v-model="meta.title" type="text" maxlength="80" /></label
+        ><label class="l">{{ t('Title') }}<input v-model="meta.title" type="text" maxlength="80" /></label
         ><label class="l"
-          >{{ t('Compositor') }}<input v-model="meta.composer" type="text" maxlength="80"
+          >{{ t('Composer') }}<input v-model="meta.composer" type="text" maxlength="80"
         /></label>
-        <h2>{{ t('Nivel') }}</h2>
+        <h2>{{ t('Level') }}</h2>
         <div class="row wrap">
           <button
             v-for="n in 5"
@@ -414,8 +415,8 @@ onBeforeUnmount(() => {
             {{ t(LEVELS[n]) }}
           </button>
         </div>
-        <p class="dim">{{ t('Propuesto a partir de las notas. Cámbialo si no te convence.') }}</p>
-        <button class="btn main big next" :disabled="busy" @click="save">{{ t('Guardar') }}</button></template
+        <p class="dim">{{ t('Suggested from the notes. Change it if you disagree.') }}</p>
+        <button class="btn main big next" :disabled="busy" @click="save">{{ t('Save') }}</button></template
       >
     </div>
   </div>

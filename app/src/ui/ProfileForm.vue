@@ -12,7 +12,7 @@ const f = reactive({
   kids: p.edit?.kids ?? false,
   level: p.edit?.level ?? 2,
   color: p.edit?.color ?? COLORS[profiles.value.length % COLORS.length],
-  instrument: p.edit?.instrument ?? 'Flauta',
+  instrument: p.edit?.instrument ?? 'Flute',
   goal: p.edit?.goal ?? 0,
 });
 const tr = computed(() => INSTRUMENTS.find((i) => i.name === f.instrument)?.transpose ?? 0);
@@ -21,7 +21,7 @@ async function save() {
     id: p.edit?.id ?? 'p' + Date.now().toString(36),
     created: p.edit?.created ?? Date.now(),
     ...f,
-    name: f.name.trim() || t('Músico'),
+    name: f.name.trim() || t('Musician'),
     level: f.level,
     transpose: tr.value,
   };
@@ -33,41 +33,41 @@ async function save() {
     }
     emit('done');
   } catch {
-    toast(t('El navegador no deja guardar datos. ¿Estás en una ventana privada?'));
+    toast(t('The browser does not allow data to be saved. Are you in a private window?'));
   }
 }
 </script>
 <template>
   <form @submit.prevent="save">
     <label class="l"
-      >{{ t('Nombre')
+      >{{ t('Name')
       }}<input
         v-model="f.name"
         type="text"
         maxlength="20"
         autocomplete="off"
-        :placeholder="t('¿Cómo te llamas?')"
+        :placeholder="t('What is your name?')"
     /></label>
-    <div class="cs" role="group" :aria-label="t('Color')">
+    <div class="cs" role="group" :aria-label="t('Colour')">
       <button
         v-for="c in COLORS"
         :key="c"
         type="button"
         :style="{ background: c }"
         :aria-pressed="f.color === c"
-        :aria-label="t('Color {0}', COLORS.indexOf(c) + 1)"
+        :aria-label="t('Colour {0}', COLORS.indexOf(c) + 1)"
         @click="f.color = c"
       />
     </div>
     <div class="two">
       <button type="button" class="opt" :aria-pressed="!f.kids" @click="f.kids = false">
-        <b>{{ t('Completo') }}</b><span>{{ t('Todas las piezas y todos los controles') }}</span></button
+        <b>{{ t('Complete') }}</b><span>{{ t('Every piece and every control') }}</span></button
       ><button type="button" class="opt" :aria-pressed="f.kids" @click="f.kids = true">
-        <b>{{ t('Infantil') }}</b><span>{{ t('Botones grandes, estrellas y nombres de las notas') }}</span>
+        <b>{{ t('For children') }}</b><span>{{ t('Big buttons, stars and note names') }}</span>
       </button>
     </div>
     <template v-if="!f.kids"
-      ><h3>{{ t('¿Qué tal lees?') }}</h3>
+      ><h3>{{ t('How well do you read?') }}</h3>
       <div class="ch">
         <button
           v-for="n in 5"
@@ -81,7 +81,7 @@ async function save() {
         </button>
       </div></template
     >
-    <h3>{{ t('Instrumento') }}</h3>
+    <h3>{{ t('Instrument') }}</h3>
     <div class="ch">
       <button
         v-for="i in INSTRUMENTS"
@@ -95,14 +95,10 @@ async function save() {
       </button>
     </div>
     <p v-if="tr" class="dim small">
-      {{
-        t(
-          'La partitura se escribe transportada para que suene con la banda. Algunas piezas pueden quedar altas.',
-        )
-      }}
+      {{ t('The score is written transposed, to sound with the band. Some pieces may lie high.') }}
     </p>
     <template v-if="edit"
-      ><h3>{{ t('Objetivo a la semana') }}</h3>
+      ><h3>{{ t('Weekly goal') }}</h3>
       <div class="ch">
         <button
           v-for="g in [0, 30, 60, 120, 240]"
@@ -112,11 +108,11 @@ async function save() {
           :aria-pressed="f.goal === g"
           @click="f.goal = g"
         >
-          {{ g ? (g < 60 ? g + ' min' : g / 60 + ' h') : t('Ninguno') }}
+          {{ g ? (g < 60 ? g + ' min' : g / 60 + ' h') : t('None') }}
         </button>
       </div></template
     >
-    <button class="btn main big go">{{ edit ? t('Guardar') : t('Empezar') }}</button>
+    <button class="btn main big go">{{ edit ? t('Save') : t('Start') }}</button>
   </form>
 </template>
 <style scoped>

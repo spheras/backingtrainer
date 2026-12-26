@@ -1,0 +1,58 @@
+# The catalogue and its factory
+
+Every piece is made by `tools/`: from a melody, an old edition or a free transcription to a score, an accompaniment and a card. The order of work and the quality asked for are in `.claude/skills/create-piece/SKILL.md`, which is as good for people as for agents; what may be used, in `sources.md` beside it.
+
+## Set up
+
+Python 3.10 or later, a virtual environment in `tools/.venv`, and the sounds in `tools/samples/` (Salamander Grand Piano, VSCO 2 CE and the sfizz player), which are not in git. Pieces without a recording (studies, works for flute alone, duets) need no sounds.
+
+## What makes up a piece
+
+A folder in `app/public/content/<id>/`:
+
+| File | |
+|---|---|
+| `piece.json` | the card: titles, level, key, the map between seconds and quarters, the notes that sound, rights |
+| `score.musicxml` | what is read (`score2.musicxml`, the second voice of a duet) |
+| `backing.mp3` | the accompaniment; missing in pieces for one (`alone`) and in duets (`duo`), where the app plays the other voice |
+| `sample.mp3` | 22 seconds to know what it is about |
+
+`index.json` is the list, and `es.json` the texts in Spanish. A piece with a recording takes 1–3 MB and GitHub Pages admits 1 GB in all; studies and duets take almost nothing.
+
+## The ways in
+
+| Module | For | To add one |
+|---|---|---|
+| `bt/pieces.py` | our own arrangements | an `add(...)` with melody, chords, sections and style (fields in `Piece`, `music.py`; styles in `arrange.py`) |
+| `bt/folk.py` | tunes of the Nottingham Music Database (`scores/nottingham.abc`) | a line in `LIST`; key, sections and band are worked out |
+| `bt/world.py` | songs of many countries, from Wikipedia | melody and chords in `scores/world.txt`, and a line in `LIST` |
+| `bt/lied.py` | songs of OpenScore (CC0) with their original piano | `python -m bt.lied <folder of MusicXML> <id>` keeps what is needed in `scores/songs`; a line in `LIST` |
+| `bt/duos.py` | studies, works for flute alone and duets, copied by hand from old editions | `scores/abc/*.abc` (notation in `copied.py`) and a line in `LIST` |
+| `bt/sonatas.py` | baroque sonatas: flute and bass from the source, our own keyboard | chords in `scores/abc/*.chords`, suggested by `python -m bt.continuo` and corrected by hand |
+| `bt/ly.py` | simple LilyPond (Mutopia and others) into `scores/abc` | `part=N` takes one movement |
+| `bt/legacy.py` | the catalogue of 2017 (branch `origin/compositions`) | `python -m bt.legacy <folder> [id ...]` |
+
+The first four are recorded with `python -m bt.build <id>`, the others with their own module. All of them fail if what sounds is not what is written or if a held note cannot be heard, and run the checker at the end.
+
+In hand copies, the spaces of the text split the beams. `played` is what sounds (ornaments, staccatos, breaths) and `solo` what is written. `python -m bt.copied file.abc [reading.mxl]` checks the bars and compares them with what a machine read (Audiveris).
+
+## Checker and tidier
+
+- `python -m bt.check [id ...]` reviews what the app opens.
+- `python -m bt.tidy [id ...]` splits rests and notes so that every beat can be seen, and adds the accidentals that are missing, without changing what sounds nor recording again.
+- `python -m bt.look <id> <folder>` draws the score as PNG.
+- `tests/notation_test.py` causes each fault on purpose.
+
+## When a piece has to be made again
+
+Each card keeps a `recipe`: a fingerprint of its musical fields and of the code it depends on (`bt/recipe.py`). Texts, colours, comments and layout do not count; a change in `arrange.py` or `render.py` expires every piece of `bt.build`. **Never run `bt.build` without ids** unless you want to record them all.
+
+## Traps
+
+- In MIDI, letting go of a note silences all those of the same pitch, also the one that has just begun: `restrike` (`render.py`) lets each go before it is repeated.
+- sfizz skips notes without a word when the disk is late: `play` repeats the take until two come out identical.
+- `farewell` lets the last note ring until it is silent.
+
+## Texts
+
+English in the recipes; Spanish in `texts/es.txt`, one line `id|title|subtitle|about` for each piece. What a work of several movements is about: `texts/works.txt` in English (`id|about`) and `es.txt` in Spanish (`id|||about`). `bt.build` says if one is missing.

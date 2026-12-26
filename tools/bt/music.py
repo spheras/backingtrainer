@@ -81,7 +81,7 @@ class Piece:
     accel: float = 0.0  # share of extra speed reached at the end
     swing: bool = False
     level: int = 0  # 0 = computed
-    rights: str = "Dominio público. Arreglo propio, GPL-3.0."
+    rights: str = "Public domain. Our own arrangement, GPL-3.0."
     band: dict = field(
         default_factory=dict
     )  # instrument -> [[q, dur, midi]]: the accompaniment the composer wrote, instead of an arrangement

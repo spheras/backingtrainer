@@ -8,18 +8,19 @@ from music21 import key as mkey
 from music21 import pitch as mpitch
 from music21.common import opFrac
 
-LAT = dict(zip("CDEFGAB", ("Do", "Re", "Mi", "Fa", "Sol", "La", "Si")))
-
 
 def keyname(k):
     k = mkey.Key(k)
     a = {-1: "♭", 0: "", 1: "♯"}[int(k.tonic.alter)]
-    return f"{LAT[k.tonic.step]}{a} {'mayor' if k.mode == 'major' else 'menor'}"
+    return f"{k.tonic.step}{a} {k.mode}"
 
 
 def pieces(t, d, beat=1.0):
     """A note with thirds of a beat in it is written beat by beat, tied: a triplet that swallows a half note cannot be read"""
-    odd = lambda x: abs(x * 16 - round(x * 16)) > 1e-3
+
+    def odd(x):
+        return abs(x * 16 - round(x * 16)) > 1e-3
+
     out = []
     if not odd(t) and not odd(d):
         return [d]
@@ -34,8 +35,8 @@ def pieces(t, d, beat=1.0):
 
 
 def write(p, path):
-    part = stream.Part(id="Flauta")
-    part.partName = "Flauta"
+    part = stream.Part(id="P1")
+    part.partName = "Flute"
     k = mkey.Key(p.key)
     part.insert(0, clef.TrebleClef())
     part.insert(0, k)

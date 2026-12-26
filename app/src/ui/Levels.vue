@@ -9,7 +9,7 @@ const top = computed(() => Math.max(1, ...p.options.map((o) => o.n))),
   some = computed(() => p.options.some((o) => o.on));
 </script>
 <template>
-  <div class="lvs" role="group" :aria-label="t('Nivel')">
+  <div class="lvs" role="group" :aria-label="t('Level')">
     <button
       v-for="o in options"
       :key="o.value"

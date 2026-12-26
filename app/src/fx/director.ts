@@ -49,7 +49,7 @@ export class Director {
     try {
       fx = await info.make(cv);
     } catch (e) {
-      console.warn('Sin efectos:', e);
+      console.warn('No effects:', e);
     }
     if (turn !== this.turn) {
       fx?.dispose();
@@ -82,7 +82,7 @@ export class Director {
       try {
         f(this.fx);
       } catch (e) {
-        console.warn('El efecto ha fallado:', e);
+        console.warn('The effect failed:', e);
         this.turn++;
         this.drop();
         this.onGiveUp();

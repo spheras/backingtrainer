@@ -21,8 +21,8 @@ export default defineConfig({
       manifest: {
         name: 'BackingTrainer',
         short_name: 'BackingTrainer',
-        description: 'Practica leyendo partituras con una banda de verdad detrás',
-        lang: 'es',
+        description: 'Practise reading the score with a real band behind you',
+        lang: 'en',
         display: 'fullscreen',
         display_override: ['fullscreen', 'standalone'],
         orientation: 'any',

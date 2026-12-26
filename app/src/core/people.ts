@@ -1,18 +1,18 @@
 import type { PieceCard } from './types';
 
-/** «Ludwig van Beethoven» -> «Beethoven, Ludwig van»: people look composers up by their surname */
+/** “Ludwig van Beethoven” -> “Beethoven, Ludwig van”: people look composers up by their surname */
 export function byline(composer: string): string {
-  const c = composer.trim().replace(/^atribuid[ao] a /i, '');
-  if (!c) return 'Sin autor';
-  if (/^(tradicional|popular|an[oó]nimo)/i.test(c)) return 'Tradicional';
-  const [first, ...more] = c.split(/ y (?=\S)/),
+  const c = composer.trim().replace(/^(attributed to|atribuid[ao] a) /i, '');
+  if (!c) return 'Unknown';
+  if (/^(traditional|anonymous|folk|tradicional|popular|an[oó]nimo)/i.test(c)) return 'Traditional';
+  const [first, ...more] = c.split(/ (?:and|y) (?=\S)/),
     one = first.includes(' ') || !more.length,
     name = one ? first : c,
-    rest = one && more.length ? ' y ' + more.join(' y ') : '';
+    rest = one && more.length ? ' and ' + more.join(' and ') : '';
   const i = name.lastIndexOf(' ');
   return i < 0 ? name + rest : `${name.slice(i + 1)}, ${name.slice(0, i)}${rest}`;
 }
-/** «Bach, J. S.» and «Bach, Johann Sebastian» are the same person; «Bach, C. P. E.» is not */
+/** “Bach, J. S.” and “Bach, Johann Sebastian” are the same person; “Bach, C. P. E.” is not */
 export const person = (composer: string) => {
   const [last, names = ''] = byline(composer).split(', ');
   return last + '/' + (names.match(/(?<![\p{L}])\p{Lu}/gu) ?? []).slice(0, 2).join('');

@@ -1,7 +1,7 @@
 import { ref } from 'vue';
-import { EN, PATTERNS } from './en';
+import { ES, NOTE, PATTERNS } from './es';
 
-/** The app is written in Spanish, and `en.ts` says the same in English. What is not there stays in Spanish; the test `i18n` looks for it. */
+/** The app is written in English, and `es.ts` says the same in Spanish. What is not there stays in English; the test `i18n` looks for it. */
 export type Lang = 'es' | 'en';
 /** The first of the languages of the browser that the app speaks; if none, English */
 export const guess = (
@@ -20,14 +20,14 @@ export function speak(l: 'auto' | Lang) {
 }
 
 /** The text in the language in use. {0}, {1}… are replaced by the rest. */
-export function t(es: string, ...args: unknown[]): string {
-  let s = es;
-  if (lang.value === 'en' && es) {
-    s = EN[es] ?? es;
-    if (s === es && !(es in EN))
+export function t(en: string, ...args: unknown[]): string {
+  let s = en;
+  if (lang.value === 'es' && en) {
+    s = ES[en] ?? en;
+    if (!(en in ES))
       for (const [r, to] of PATTERNS)
-        if (r.test(es)) {
-          s = es.replace(r, to as string);
+        if (r.test(en)) {
+          s = en.replace(r, to as string);
           break;
         }
   }
@@ -35,13 +35,5 @@ export function t(es: string, ...args: unknown[]): string {
 }
 export const plural = (n: number, one: string, many: string) => `${n} ${t(n === 1 ? one : many)}`;
 
-const DO = ['Do', 'Re', 'Mi', 'Fa', 'Sol', 'La', 'Si'],
-  C = 'CDEFGAB';
-/** «Do♯», «Si♭ mayor» or «Mi6», with the letters used in English */
-export const tone = (s: string) =>
-  lang.value === 'en'
-    ? s
-        .replace(/\b(Do|Re|Mi|Fa|Sol|La|Si)(?=[♯♭]?(\d| mayor| menor|$|[^\p{L}]))/gu, (m) => C[DO.indexOf(m)])
-        .replace(' mayor', ' major')
-        .replace(' menor', ' minor')
-    : s;
+/** The name of a note, “C♯”, as it is called in the language in use: “Do♯” */
+export const tone = (s: string) => (s && lang.value === 'es' ? NOTE(s) : s);

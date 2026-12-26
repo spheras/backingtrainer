@@ -1,14 +1,15 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { EN } from '../src/core/en';
+import { ES } from '../src/core/es';
 import { guess, plural, speak, t, tone } from '../src/core/i18n';
+import { profileNow, speakerNow } from '../src/core/once';
 
 const files = (d: string): string[] =>
   readdirSync(d, { withFileTypes: true }).flatMap((e) =>
     e.isDirectory()
       ? files(join(d, e.name))
-      : /\.(vue|ts)$/.test(e.name) && !/^(en|i18n)\.ts$/.test(e.name)
+      : /\.(vue|ts)$/.test(e.name) && !/^(es|i18n)\.ts$/.test(e.name)
         ? [join(d, e.name)]
         : [],
   );
@@ -39,57 +40,69 @@ describe('the two languages', () => {
     expect(guess([])).toBe('en');
     expect(guess(['est'])).toBe('en');
   });
-  it('all that the code says is in English too', () => {
+  it('all that the code says is in Spanish too', () => {
     expect(used.length).toBeGreaterThan(250);
-    expect([...new Set(used.filter(([, x]) => !(x in EN)).map((x) => x.join(': ')))]).toEqual([]);
+    expect([...new Set(used.filter(([, x]) => !(x in ES)).map((x) => x.join(': ')))]).toEqual([]);
   });
   it('with the same gaps', () =>
-    expect(Object.entries(EN).filter(([a, b]) => gaps(a) !== gaps(b))).toEqual([]));
+    expect(Object.entries(ES).filter(([a, b]) => gaps(a) !== gaps(b))).toEqual([]));
   it('fills them, and leaves alone what it does not know', () => {
-    speak('en');
-    expect(t('Perfil de {0}', 'Ana')).toBe('Ana’s profile');
-    expect(plural(1, 'pieza', 'piezas')).toBe('1 piece');
+    expect(t('{0}’s profile', 'Ana')).toBe('Perfil de Ana');
+    expect(plural(1, 'piece', 'pieces')).toBe('1 pieza');
     expect(t('Vals del Danubio')).toBe('Vals del Danubio');
-    speak('es');
-    expect(t('Perfil de {0}', 'Ana')).toBe('Perfil de Ana');
-  });
-  it('names the notes with letters', () => {
     speak('en');
-    expect(['Do♯', 'Si♭ mayor', 'Mi6', 'La menor'].map(tone)).toEqual(['C♯', 'B♭ major', 'E6', 'A minor']);
-    speak('es');
-    expect(tone('Si♭ mayor')).toBe('Si♭ mayor');
+    expect(t('{0}’s profile', 'Ana')).toBe('Ana’s profile');
+  });
+  it('names the notes and the keys as each language does', () => {
+    expect(['C♯', 'B♭', 'E', 'A'].map(tone)).toEqual(['Do♯', 'Si♭', 'Mi', 'La']);
+    expect(['B♭ major', 'A minor', 'goes up to E♭6'].map((x) => t(x))).toEqual([
+      'Si♭ mayor',
+      'La menor',
+      'sube hasta el Mi♭6',
+    ]);
+    speak('en');
+    expect(tone('B♭')).toBe('B♭');
+    expect(t('B♭ major')).toBe('B♭ major');
+  });
+  it('reads what was kept from when the data was in Spanish', () => {
+    expect(profileNow({ instrument: 'Flauta de pico' } as never).instrument).toBe('Recorder');
+    expect(profileNow({ instrument: 'Oboe' } as never).instrument).toBe('Oboe');
+    expect(speakerNow({ id: 'device', name: 'Este dispositivo', delay: null }).name).toBe('This device');
+    expect(speakerNow({ id: 'x', name: 'Salón', delay: 90 }).name).toBe('Salón');
   });
 });
-const C = 'public/content';
+const C = 'public/content',
+  /** Words that both languages share */ SAME = new Set(['Sonatas', 'Piano', 'Oboe', 'Violas', 'Marimba']);
 describe.skipIf(!existsSync(`${C}/index.json`))('the pieces', () => {
   const index = JSON.parse(readFileSync(`${C}/index.json`, 'utf8')).pieces as {
       id: string;
       collection: string;
       composer: string;
     }[],
-    en = JSON.parse(readFileSync(`${C}/en.json`, 'utf8'));
+    es = JSON.parse(readFileSync(`${C}/es.json`, 'utf8'));
   const info = index.map((p) => JSON.parse(readFileSync(`${C}/${p.id}/piece.json`, 'utf8')));
-  it('have title and comment in English', () =>
-    expect(index.filter((p) => !en[p.id]?.title || !en[p.id].about).map((p) => p.id)).toEqual([]));
+  it('have title and comment in Spanish', () =>
+    expect(index.filter((p) => !es[p.id]?.title || !es[p.id].about).map((p) => p.id)).toEqual([]));
   it('and what surrounds them', () => {
-    speak('en');
     const odd = new Set<string>(),
       see = (s?: string) => {
-        if (
-          s &&
-          t(s) === s &&
-          /[áéíóúñ¿¡«]|\b(el|la|los|las|de|del|para|con|y|voz|popular|cuerdas?|flauta)\b/i.test(s)
-        )
-          odd.add(s);
+        if (s && t(s) === s && !SAME.has(s)) odd.add(s);
       };
     for (const p of info) {
       see(p.collection);
-      if (/popular|siglo|an[oó]nimo|tradicional| y /i.test(p.composer)) see(p.composer);
+      see(p.keyName);
+      if (/traditional|anonymous|attributed| and /i.test(p.composer)) see(p.composer);
       see(p.rights);
+      see(p.credits);
       (p.reasons ?? []).forEach(see);
-      (p.parts ?? []).forEach((x: string | { name: string }) => see(typeof x === 'string' ? x : x.name));
-      (p.sections ?? []).forEach((x: { name: string }) => see(x.name));
+      (p.parts ?? []).forEach((x: string) => see(x));
     }
     expect([...odd]).toEqual([]);
+  });
+  it('are in English themselves', () => {
+    const texts = info.flatMap((p) => [p.collection, p.keyName, p.about, p.rights, ...p.reasons, ...p.parts]);
+    expect(
+      texts.filter((s) => /[¿¡«]|\b(el|los|las|del|con|para|una)\b/.test(s.replace(/“.*?”/g, ''))),
+    ).toEqual([]);
   });
 });

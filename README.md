@@ -1,20 +1,54 @@
-# Backing Trainer
-Train with your favourite soloist instrument thru backing tracks
+# BackingTrainer
 
-## How to Download It
-Version 1.0 ready!  You can play it directly from web here:
-https://spheras.github.io/backingtrainer/
-or go to the releases page:
-https://github.com/spheras/backingtrainer/releases
+Play the flute from the score while a real accompaniment plays with you.
 
-Now available on Google Play! 
-https://play.google.com/store/apps/details?id=com.ionicframework.backingtrainer763961
+**Try it: <https://spheras.github.io/backingtrainer/v2/>** (phone, tablet or computer; it can be installed and works offline)
 
-Note: We don't have yet the native IOS version
+- Real music notation, with a cursor that never loses the music, at any speed and without changing the pitch.
+- Almost 300 pieces so far: studies, works for flute alone, duets, sonatas, songs with their original piano, and tunes from many countries. Only music in the public domain or under a free licence.
+- Loops that speed up by themselves, metronome, count-in, tuner, a guide flute that is played live, and statistics of what you practise.
+- It can listen to you through the microphone and mark which notes came out different. The sound never leaves your device.
+- Other instruments (violin, clarinet, saxophone…), a mode for children, and your own MusicXML files, with or without audio.
+- In English and Spanish. No account, no server, no adverts.
 
-## How to Add New Compositions
-If you want to help us improving the set of compositions available, check this wiki page:
-https://github.com/spheras/backingtrainer/wiki/%5Benglish%5D-How-to-Include-new-Compositions
+It is a Progressive Web App written in TypeScript and Vue, with [Verovio](https://www.verovio.org) for the engraving and [Signalsmith Stretch](https://signalsmith-audio.co.uk/code/stretch/) for the change of speed. The pieces come out of a small factory in Python that arranges, plays and checks them.
 
-## Screenshots
-![](https://raw.githubusercontent.com/spheras/backingtrainer/master/etc/captura_1.0.gif)
+## Run it
+
+You need Node 22 or later.
+
+```sh
+cd app
+npm install
+git archive origin/gh-pages v2/content | tar -x --strip-components=1 -C public   # the published pieces: they are not in this branch
+npm run dev
+```
+
+The microphone and the change of speed only work on `https` or `localhost`. On Windows, `open-app.cmd` builds the app and serves it over https to the devices of your wifi.
+
+| | |
+|---|---|
+| `npm run build` | types and production build, in `app/dist` |
+| `npm run test` | unit tests |
+| `npm run lint` | ESLint and Prettier |
+| `python tests/app_e2e.py [scenario]` | uses the built app as a person would (needs Playwright and Chrome) |
+
+## Where things are
+
+| | |
+|---|---|
+| `app/` | the app |
+| `tools/` | the factory: from a melody or an old edition to a finished piece |
+| `docs/architecture.md` | how the app works, and the traps it avoids |
+| `docs/catalogue.md` | how to add pieces, and where their music may come from |
+| `docs/design/` | research and proposals |
+| `CLAUDE.md`, `.claude/` | instructions for the coding agents that help to build this |
+| `src/`, `resources/`, `etc/`… | the first version (2017, Ionic), kept as it was: <https://spheras.github.io/backingtrainer/> |
+
+## Contributing
+
+Corrections of scores are as welcome as code: say which piece, which bar and, if you can, what the original edition says. Before sending a piece, read `docs/catalogue.md`: it has to be whole, worth playing, and free to publish. See also the [code of conduct](CODE_OF_CONDUCT.md).
+
+## Licence
+
+The code is under the [GPL-3.0](LICENSE). Each piece says where its score comes from and its own licence, and the app shows it. Sounds: Salamander Grand Piano (Alexander Holm, CC BY 3.0) and VSCO 2 Community Edition (Versilian Studios, CC0). The rest of the credits are in the settings of the app.

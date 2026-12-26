@@ -16,8 +16,8 @@ from .arrange import arrange
 from .recipe import fingerprint
 
 OUT = render.ROOT.parent / "app" / "public" / "content"
-TEXTS = Path(__file__).resolve().parent.parent / "texts/en.txt"  # id|title|subtitle|about
-CREDITS = "Sonidos: Salamander Grand Piano (Alexander Holm, CC BY 3.0) y VSCO 2 Community Edition (Versilian Studios, CC0)."
+TEXTS = Path(__file__).resolve().parent.parent / "texts"
+CREDITS = "Sounds: Salamander Grand Piano (Alexander Holm, CC BY 3.0) and VSCO 2 Community Edition (Versilian Studios, CC0)."
 
 
 def quarters(sec, end, step):
@@ -114,7 +114,7 @@ def one(p):
         key=p.key,
         bars=p.bars,
         duration=round(len(fl) / render.SR, 2),
-        instrument="Flauta",
+        instrument="Flute",
         palette=list(p.palette),
         ambience=p.ambience,
         fire=[b * p.bar for b in p.fire],
@@ -126,27 +126,31 @@ def one(p):
         recipe=recipe(p),
     )
     m = package(d, meta, solo, fl, sec, p.end)
-    return f"{p.id:20} nivel {m['level']} ({m['points']}) {m['duration']:.0f}s  flauta {med:+.0f}±{p90:.0f} ms ({len(err)}/{len(solo)})  {sum(f.stat().st_size for f in d.iterdir()) / 1e6:.1f} MB  {time.time() - t0:.0f}s  {'; '.join(m['reasons'])}"
+    return f"{p.id:20} level {m['level']} ({m['points']}) {m['duration']:.0f}s  flute {med:+.0f}±{p90:.0f} ms ({len(err)}/{len(solo)})  {sum(f.stat().st_size for f in d.iterdir()) / 1e6:.1f} MB  {time.time() - t0:.0f}s  {'; '.join(m['reasons'])}"
+
+
+def digest(f):
+    return hashlib.sha1(f.read_bytes()).hexdigest()[:4]
 
 
 def index():
     order = [
-        "Primeros pasos",
-        "Fiesta",
-        "Calentar",
-        "Canciones del mundo",
-        "Irlanda y Escocia",
-        "Bailes",
-        "Navidad",
-        "Jazz y swing",
-        "Grandes melodías",
-        "Canciones de concierto",
+        "First steps",
+        "Party",
+        "Warm-ups",
+        "Songs of the world",
+        "Ireland and Scotland",
+        "Dances",
+        "Christmas",
+        "Jazz and swing",
+        "Great melodies",
+        "Concert songs",
         "Sonatas",
-        "Estudios",
-        "Flauta sola",
-        "Dúos de flauta",
-        "Música antigua",
-        "Repertorio",
+        "Studies",
+        "Solo flute",
+        "Flute duets",
+        "Early music",
+        "Repertoire",
     ]
     L = []
     for f in OUT.glob("*/piece.json"):
@@ -177,7 +181,8 @@ def index():
             | {
                 "contour": [n[2] for n in s[::k]][:32],
                 "size": sum(x.stat().st_size for x in f.parent.iterdir()),
-                "rev": m["recipe"] + hashlib.sha1((f.parent / "score.musicxml").read_bytes()).hexdigest()[:4],
+                "rev": m["recipe"] + digest(f.parent / "score.musicxml"),
+                "words": digest(f),
             }
             | {x: True for x in ("alone", "duo") if m.get(x)}
         )
@@ -188,32 +193,29 @@ def index():
             m["title"],
         )
     )
-    W = [
-        x.split("|") for x in (TEXTS.parent / "works.txt").read_text(encoding="utf-8").splitlines() if x
-    ]  # works in several movements: id|about|about, in English
+    works = dict(lines("works.txt"))  # works in several movements: id|about
     (OUT / "index.json").write_text(
-        json.dumps(
-            {"version": 1, "works": {w: es for w, es, _ in W}, "pieces": L}, ensure_ascii=False, indent=1
-        ),
+        json.dumps({"version": 1, "works": works, "pieces": L}, ensure_ascii=False, indent=1),
         encoding="utf-8",
     )
     print(len(L), "pieces in the index")
-    rows = [x.split("|") for x in TEXTS.read_text(encoding="utf-8").splitlines() if x]
-    T = {r[0]: dict(zip(("title", "subtitle", "about"), r[1:], strict=True)) for r in rows}
-    assert len(T) == len(rows), "repeated in en.txt"
-    lack = [m["id"] for m in L if m["id"] not in T]
-    (OUT / "en.json").write_text(
-        json.dumps(
-            {w: {"about": en} for w, _, en in W} | {m["id"]: T[m["id"]] for m in L if m["id"] in T},
-            ensure_ascii=False,
-            separators=(",", ":"),
-        ),
+    rows = lines("es.txt")  # id|title|subtitle|about, also for the works, which only have the last
+    T = {r[0]: {k: v for k, v in zip(("title", "subtitle", "about"), r[1:], strict=True) if v} for r in rows}
+    assert len(T) == len(rows), "repeated in es.txt"
+    known = {m["id"] for m in L} | works.keys()
+    (OUT / "es.json").write_text(
+        json.dumps({k: v for k, v in T.items() if k in known}, ensure_ascii=False, separators=(",", ":")),
         encoding="utf-8",
     )
-    for w in {m["id"].rsplit("-", 1)[0] for m in L if m["title"].endswith(" · 1")} - {w for w, *_ in W}:
+    for w in {m["id"].rsplit("-", 1)[0] for m in L if m["title"].endswith(" · 1")} - works.keys():
         print("WITHOUT A TEXT (tools/texts/works.txt):", w)
+    lack = sorted(known - T.keys())
     if lack:
-        print("WITHOUT ENGLISH (tools/texts/en.txt):", *lack)
+        print("WITHOUT SPANISH (tools/texts/es.txt):", *lack)
+
+
+def lines(name):
+    return [x.split("|") for x in (TEXTS / name).read_text(encoding="utf-8").splitlines() if x]
 
 
 def main(ids):

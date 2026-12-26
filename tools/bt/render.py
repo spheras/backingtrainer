@@ -22,25 +22,25 @@ EXE = next(iter((SAMPLES / "sfizz").rglob("sfizz_render*")), None)
 V = "vsco/"
 # sfz file, level dB, pan, reverb, sustained?, velocity share, name shown in the app
 INST = {
-    "flute": (V + "FluteSusVib.sfz", -21, 0, 0.22, 1, 1, "Flauta"),
+    "flute": (V + "FluteSusVib.sfz", -21, 0, 0.22, 1, 1, "Flute"),
     "piano": ("piano/Salamander Grand Piano V3.sfz", -23.5, -0.12, 0.13, 0, 0.8, "Piano"),
-    "harp": (V + "Harp.sfz", -27, 0.35, 0.25, 0, 0.95, "Arpa"),
-    "vln": (V + "ViolinEnsSusVib.sfz", -28, -0.4, 0.32, 1, 1, "Violines"),
+    "harp": (V + "Harp.sfz", -27, 0.35, 0.25, 0, 0.95, "Harp"),
+    "vln": (V + "ViolinEnsSusVib.sfz", -28, -0.4, 0.32, 1, 1, "Violins"),
     "vla": (V + "ViolaEnsSusVib.sfz", -29, 0.15, 0.32, 1, 1, "Violas"),
-    "vc": (V + "CelloEnsSusVib.sfz", -27, 0.35, 0.28, 1, 1, "Violonchelos"),
-    "cb": (V + "ContrabassSusVB.sfz", -29, 0.2, 0.2, 1, 1, "Contrabajos"),
-    "svn": (V + "SViolinVib.sfz", -25, -0.3, 0.28, 1, 0.9, "Violín"),
-    "pvln": (V + "ViolinEnsPizz.sfz", -29, -0.35, 0.25, 0, 0.9, "Violines"),
+    "vc": (V + "CelloEnsSusVib.sfz", -27, 0.35, 0.28, 1, 1, "Cellos"),
+    "cb": (V + "ContrabassSusVB.sfz", -29, 0.2, 0.2, 1, 1, "Double basses"),
+    "svn": (V + "SViolinVib.sfz", -25, -0.3, 0.28, 1, 0.9, "Violin"),
+    "pvln": (V + "ViolinEnsPizz.sfz", -29, -0.35, 0.25, 0, 0.9, "Violins"),
     "pvla": (V + "ViolaEnsPizz.sfz", -30, 0.2, 0.25, 0, 0.9, "Violas"),
-    "pvc": (V + "CelloEnsPizz.sfz", -28, 0.3, 0.22, 0, 0.95, "Violonchelos"),
-    "pcb": (V + "ContrabassPizz.sfz", -24, 0.1, 0.14, 0, 1, "Contrabajo"),
-    "glock": (V + "Glockenspiel.sfz", -32, 0.3, 0.25, 0, 0.6, "Campanitas"),
+    "pvc": (V + "CelloEnsPizz.sfz", -28, 0.3, 0.22, 0, 0.95, "Cellos"),
+    "pcb": (V + "ContrabassPizz.sfz", -24, 0.1, 0.14, 0, 1, "Double bass"),
+    "glock": (V + "Glockenspiel.sfz", -32, 0.3, 0.25, 0, 0.6, "Glockenspiel"),
     "marimba": (V + "Marimba.sfz", -27, -0.3, 0.18, 0, 0.85, "Marimba"),
-    "perc": (V + "GM-StylePerc.sfz", -30, 0.1, 0.15, 0, 0.8, "Percusión"),
-    "clar": (V + "ClarinetSus.sfz", -27, -0.25, 0.22, 1, 0.85, "Clarinete"),
-    "horn": (V + "FHornSus.sfz", -30, -0.2, 0.32, 1, 0.8, "Trompa"),
+    "perc": (V + "GM-StylePerc.sfz", -30, 0.1, 0.15, 0, 0.8, "Percussion"),
+    "clar": (V + "ClarinetSus.sfz", -27, -0.25, 0.22, 1, 0.85, "Clarinet"),
+    "horn": (V + "FHornSus.sfz", -30, -0.2, 0.32, 1, 0.8, "Horn"),
     "ob": (V + "OboeSusVib.sfz", -30, 0.2, 0.25, 1, 0.8, "Oboe"),
-    "fag": (V + "BassoonVib.sfz", -28, 0.15, 0.22, 1, 0.9, "Fagot"),
+    "fag": (V + "BassoonVib.sfz", -28, 0.15, 0.22, 1, 0.9, "Bassoon"),
 }
 MISSING = 20  # dB under its peers at which a sustained note counts as not played
 SKIP = 0.16  # seconds of the flute's sample that controller 20 can skip
@@ -299,7 +299,7 @@ def restrike(ev, gap):
 
 def pedal(spans, sec):
     cc = []
-    for q, d, *_ in spans:
+    for q, _d, *_ in spans:
         t = sec(q)
         cc += [(max(0, t - 0.04), 64, 0), (t + 0.05, 64, 110)]
     return cc + [(sec(spans[-1][0] + spans[-1][1]) + 0.5, 64, 0)]
@@ -456,7 +456,6 @@ def onsets(x, notes, sec):
     win = np.hanning(w).astype("f4")
     df = SR / w
     err = []
-    last = -9
     for q, d, n in notes:
         if d * (sec(q + 1) - sec(q)) < 0.22:
             continue

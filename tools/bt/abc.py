@@ -104,10 +104,10 @@ def read(t):
     mode = k[2].lower()[:3]
     mode = "m" if mode == "min" else mode
     fif = SHARPS[k[1]] + MODES.get(mode, 0)
-    sig = {**dict.fromkeys("FCGDAEB"[:max(0, fif)], 1), **dict.fromkeys("BEADGCF"[:max(0, -fif)], -1)}
-    order = [
-        x for x in re.sub(r"(\w)(\d)", lambda m: m[1] * int(m[2]), t.get("Y", "")).replace(" ", "")
-    ] or list(t["parts"])
+    sig = {**dict.fromkeys("FCGDAEB"[: max(0, fif)], 1), **dict.fromkeys("BEADGCF"[: max(0, -fif)], -1)}
+    order = list(re.sub(r"(\w)(\d)", lambda m: m[1] * int(m[2]), t.get("Y", "")).replace(" ", "")) or list(
+        t["parts"]
+    )
     order = [x for x in order if x in t["parts"]] or list(t["parts"])
     items = []  # ('n', dur, midi or None), ('c', symbol), ('|',)
     for name in order:

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { t, tone } from '../core/i18n';
+import { t } from '../core/i18n';
 import { computed } from 'vue';
 import type { PieceCard } from '../core/types';
 import { arrange, BAR, folk, SORTS, type Sort } from '../core/catalog';
@@ -34,25 +34,25 @@ const under = (c: PieceCard) =>
       ? ''
       : t(c.composer),
     c.subtitle,
-    c.duo ? t('a dúo') : c.alone ? t('sin banda') : '',
+    c.duo ? t('duet') : c.alone ? t('no band') : '',
   ]
     .filter(Boolean)
     .join(' · ');
 </script>
 <template>
-  <div class="hs chips" role="group" :aria-label="t('Ordenar por')">
+  <div class="hs chips" role="group" :aria-label="t('Sort by')">
     <button
       v-for="(name, k) in SORTS"
       :key="k"
       class="chip"
       :aria-pressed="sort === k"
-      :title="sort === k ? t('Toca para darle la vuelta') : undefined"
+      :title="sort === k ? t('Tap to reverse') : undefined"
       @click="by(k)"
     >
       {{ t(name) }}<Icon v-if="sort === k" :name="settings.reverse ? 'up' : 'down'" :size="16" /><span
         v-if="sort === k"
         class="sr"
-        >{{ settings.reverse ? t('al revés') : t('en orden') }}</span
+        >{{ settings.reverse ? t('reversed') : t('in order') }}</span
       >
     </button>
   </div>
@@ -64,12 +64,12 @@ const under = (c: PieceCard) =>
   />
   <slot />
   <p v-if="pieces.length" class="sum">
-    <b class="num">{{ pieces.length }}</b> {{ t(pieces.length === 1 ? 'pieza' : 'piezas') }}
-    <span>{{ t('· {0} de música', total) }}</span>
+    <b class="num">{{ pieces.length }}</b> {{ t(pieces.length === 1 ? 'piece' : 'pieces') }}
+    <span>{{ t('· {0} of music', total) }}</span>
   </p>
   <section v-for="g in groups" :key="g.name">
     <h2>
-      <Level v-if="g.level" :n="g.level" /><span>{{ tone(t(g.name)) }}</span
+      <Level v-if="g.level" :n="g.level" /><span>{{ t(g.name) }}</span
       ><small class="num">{{ g.list.length }}</small>
     </h2>
     <div class="list">

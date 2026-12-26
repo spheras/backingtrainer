@@ -12,9 +12,9 @@ from .music import Piece, Section
 from .recipe import fingerprint
 
 HERE = continuo.HERE
-MUTOPIA = "Obra en dominio público. Flauta y bajo de la edición de Björn Sothmann en Mutopia, a partir de la de Chrysander (1879), con licencia CC BY-SA 4.0. Teclado propio, CC BY-SA 4.0."
+MUTOPIA = "Work in the public domain. Flute and bass from the edition by Björn Sothmann at Mutopia, after Chrysander’s (1879), CC BY-SA 4.0. Our own keyboard part, CC BY-SA 4.0."
 HAENDEL = dict(
-    composer="Georg Friedrich Händel",
+    composer="George Frideric Handel",
     rights=MUTOPIA,
     collection="Sonatas",
     palette=("#4a2a12", "#c08a3e", "#fff1cc"),
@@ -26,7 +26,7 @@ LIST = [
         HAENDEL,
         id=f"haendel-do-{k}",
         abc=f"haendel-365-{k}",
-        title=f"Sonata en Do · {k}",
+        title=f"Sonata in C · {k}",
         subtitle=f"HWV 365 · {name}",
         bpm=bpm,
         beat=beat,
@@ -45,7 +45,7 @@ LIST = [
             1,
             0,
             [(8, 2), (4, 1), (6, 2), (6, 3)],
-            "La primera de cinco escenas. Notas largas que se desperezan en arpegio y puntillos que caminan. Termina en suspenso: pide que llegue el Allegro.",
+            "The first of five scenes. Long notes that unfold into arpeggios, and dotted rhythms that walk. It ends in suspense, asking for the Allegro.",
         ),
         (
             2,
@@ -54,7 +54,7 @@ LIST = [
             1.5,
             1,
             [(26, 2), (21, 3), (26, 2), (22, 1), (37, 3)],
-            "La flauta y el bajo se pasan la melodía. Las notas unidas de un compás al siguiente son la gracia de la pieza: no las acentúes al llegar.",
+            "The flute and the bass hand the tune to each other. The notes tied over the bar line are the charm of the piece: do not accent them when you get there.",
         ),
         (
             3,
@@ -63,7 +63,7 @@ LIST = [
             1,
             0,
             [(8, 1), (15, 2), (9, 1), (11, 2)],
-            "El corazón de la sonata, en La menor. El violonchelo repite su paso y tú cantas encima, con muy pocas notas: todo está en el sonido.",
+            "The heart of the sonata, in A minor. The cello repeats its steps and you sing above it with very few notes: it is all in the sound.",
         ),
         (
             4,
@@ -72,7 +72,7 @@ LIST = [
             2,
             1,
             [(5, 2), (5, 1), (18, 2), (18, 1), (200, 3)],
-            "Un baile a dos, con repeticiones. Corcheas iguales y ligeras; la segunda vez, prueba a tocar cada parte con otro color.",
+            "A dance for two, with repeats. Even, light quavers; the second time, try giving each part another colour.",
         ),
         (
             5,
@@ -81,7 +81,7 @@ LIST = [
             1.5,
             1,
             [(16, 3), (16, 1), (16, 2), (16, 3)],
-            "El final, a ritmo de danza y lleno de trinos. Los trinos empiezan cortos: tres o cuatro notas bastan. El bajo no para, tú sí respiras.",
+            "The finale, in dance time and full of trills. Begin with short ones: three or four notes are enough. The bass never stops, but you may breathe.",
         ),
     ]
 ]
@@ -169,7 +169,7 @@ def one(o):
         key=key,
         bars=len(flute),
         duration=round(len(fl) / render.SR, 2),
-        instrument="Flauta",
+        instrument="Flute",
         palette=list(o["palette"]),
         ambience=o["ambience"],
         fire=[],
@@ -191,7 +191,7 @@ def one(o):
     (d / "piece.json").write_text(
         json.dumps(meta, ensure_ascii=False, separators=(",", ":")), encoding="utf-8"
     )
-    return f"{o['id']:20} nivel {lvl} ({pts}) {meta['duration']:.0f}s {len(flute)} compases {score.keyname(key)} {sum(x.stat().st_size for x in d.iterdir()) / 1e6:.1f} MB  {'; '.join(why)}"
+    return f"{o['id']:20} level {lvl} ({pts}) {meta['duration']:.0f}s {len(flute)} bars {score.keyname(key)} {sum(x.stat().st_size for x in d.iterdir()) / 1e6:.1f} MB  {'; '.join(why)}"
 
 
 def recipe(o):

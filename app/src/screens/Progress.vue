@@ -49,9 +49,9 @@ const hard = computed(() =>
 const name = (d: Date) => {
   const k = Math.round((new Date().setHours(12, 0, 0, 0) - d.getTime()) / 864e5);
   return k === 0
-    ? t('Hoy')
+    ? t('Today')
     : k === 1
-      ? t('Ayer')
+      ? t('Yesterday')
       : d.toLocaleDateString(lang.value, { weekday: 'long', day: 'numeric', month: 'long' });
 };
 const starred = computed(() => Object.values(states).reduce((a, s) => a + s.stars, 0));
@@ -59,38 +59,38 @@ const starred = computed(() => Object.values(states).reduce((a, s) => a + s.star
 <template>
   <div class="screen">
     <div class="wide">
-      <h1>{{ kids ? t('Mis premios') : t('Tu progreso') }}</h1>
+      <h1>{{ kids ? t('My prizes') : t('Your progress') }}</h1>
       <div v-if="!sessions.length" class="panel empty">
         <Icon name="music" :size="44" />
-        <h2>{{ t('Aquí aparecerá lo que toques') }}</h2>
-        <p class="dim">{{ t('Minutos, velocidad y los compases que más se resisten.') }}</p>
-        <button class="btn main" @click="tab('library')">{{ t('Elegir una pieza') }}</button>
+        <h2>{{ t('What you play will show up here') }}</h2>
+        <p class="dim">{{ t('Minutes, speed and the bars that put up a fight.') }}</p>
+        <button class="btn main" @click="tab('library')">{{ t('Choose a piece') }}</button>
       </div>
       <template v-else>
         <div class="tiles">
           <div class="panel">
-            <strong class="num">{{ hm(week.min) }}</strong><span>{{ t('esta semana') }}</span>
+            <strong class="num">{{ hm(week.min) }}</strong><span>{{ t('this week') }}</span>
             <div
               v-if="profile?.goal"
               class="goal"
               role="img"
-              :aria-label="t('{0} de {1} minutos', Math.round(week.min), profile.goal)"
+              :aria-label="t('{0} of {1} minutes', Math.round(week.min), profile.goal)"
             >
               <i :style="{ width: Math.min(100, (week.min / profile.goal) * 100) + '%' }" />
             </div>
           </div>
           <div class="panel">
-            <strong class="num">{{ t('{0} de 7', week.days) }}</strong><span>{{ t('días con música') }}</span>
+            <strong class="num">{{ t('{0} of 7', week.days) }}</strong><span>{{ t('days with music') }}</span>
           </div>
           <div class="panel">
             <strong class="num">{{ kids ? starred : hm(total) }}</strong><span>{{
-              kids ? t('estrellas') : t('en total')
+              kids ? t('stars') : t('in total')
             }}</span>
           </div>
         </div>
         <section class="panel">
           <div class="row">
-            <h2 class="grow">{{ t('Minutos al día') }}</h2>
+            <h2 class="grow">{{ t('Minutes a day') }}</h2>
             <output
               ><b class="num">{{ hm(days[sel].minutes) }}</b> {{ name(days[sel].date) }}</output
             >
@@ -111,12 +111,12 @@ const starred = computed(() => Object.values(states).reduce((a, s) => a + s.star
             </button>
           </div>
           <div class="row ax dim small">
-            <span class="grow">{{ t('hace cuatro semanas') }}</span><span>{{ t('hoy') }}</span>
+            <span class="grow">{{ t('four weeks ago') }}</span><span>{{ t('today') }}</span>
           </div>
         </section>
         <div class="two">
           <section class="panel">
-            <h2>{{ t('Velocidad en cada pieza') }}</h2>
+            <h2>{{ t('Speed in each piece') }}</h2>
             <ul>
               <li v-for="x in list" :key="x.s.piece">
                 <button class="it" @click="go({ piece: x.s.piece })">
@@ -126,37 +126,37 @@ const starred = computed(() => Object.values(states).reduce((a, s) => a + s.star
                     ><span v-else class="tr"
                       ><i :style="{ width: Math.min(100, (x.s.best / 1.3) * 100) + '%' }" /><em /></span
                     ><span v-if="x.s.acc !== undefined && !kids" class="dim small">{{
-                      t('{0} % de las notas la última vez', Math.round(x.s.acc * 100))
+                      t('{0}% of the notes last time', Math.round(x.s.acc * 100))
                     }}</span></span
                   ><span class="num v">{{
-                    x.s.best ? Math.round(x.s.best * 100) + ' %' : t('a medias')
+                    x.s.best ? Math.round(x.s.best * 100) + ' %' : t('unfinished')
                   }}</span>
                 </button>
               </li>
             </ul>
-            <p v-if="!kids" class="dim small">{{ t('La raya marca la velocidad original.') }}</p>
+            <p v-if="!kids" class="dim small">{{ t('The line marks the original speed.') }}</p>
           </section>
           <div>
             <section v-if="hard.length" class="panel">
-              <h2>{{ t('Se resisten') }}</h2>
+              <h2>{{ t('Hard nuts') }}</h2>
               <ul>
                 <li v-for="x in hard" :key="x.s.piece">
                   <button class="it" @click="go({ piece: x.s.piece })">
                     <span class="grow"
                       ><b>{{ x.p!.title }}</b
-                      ><span class="dim">{{ t('Compases {0}–{1}', x.h![0] + 1, x.h![1] + 1) }}</span></span
+                      ><span class="dim">{{ t('Bars {0}–{1}', x.h![0] + 1, x.h![1] + 1) }}</span></span
                     ><Icon name="loop" />
                   </button>
                 </li>
               </ul>
             </section>
             <section class="panel">
-              <h2>{{ t('Piezas terminadas') }}</h2>
+              <h2>{{ t('Finished pieces') }}</h2>
               <div v-for="l in levels" :key="l.n" class="lv">
                 <span>{{ t(LEVELS[l.n]) }}</span><span
                   class="dots"
                   role="img"
-                  :aria-label="t('{0} de {1}', l.done, l.all)"
+                  :aria-label="t('{0} of {1}', l.done, l.all)"
                   ><i v-for="k in l.all" :key="k" :class="{ on: k <= l.done }" /></span
                 ><span class="num dim">{{ l.done }}/{{ l.all }}</span>
               </div>

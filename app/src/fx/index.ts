@@ -6,22 +6,22 @@ export { rgb } from './types';
 export const EFFECTS: EffectInfo[] = [
   {
     id: 'smoke',
-    name: 'Humo',
-    note: 'Cada nota se deshace en humo',
+    name: 'Smoke',
+    note: 'Each note turns into smoke',
     eats: true,
     make: async (cv) => (await import('./smoke')).Fluid.make(cv, 'smoke'),
   },
   {
     id: 'ink',
-    name: 'Tinta',
-    note: 'Se disuelve en los colores de la pieza',
+    name: 'Ink',
+    note: 'It dissolves into the colours of the piece',
     eats: true,
     make: async (cv) => (await import('./smoke')).Fluid.make(cv, 'ink'),
   },
   {
     id: 'strings',
-    name: 'Cuerdas',
-    note: 'El pentagrama vibra. El más ligero',
+    name: 'Strings',
+    note: 'The staff vibrates. The lightest one',
     staffs: true,
     make: async (cv) => (await import('./strings')).Strings.make(cv),
   },

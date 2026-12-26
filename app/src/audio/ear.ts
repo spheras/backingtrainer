@@ -26,7 +26,7 @@ export class Ear {
   async open(ctx: AudioContext, out: AudioNode) {
     if (this.on) return;
     this.close();
-    if (!Ear.possible) throw new Error('Para escucharte, la app tiene que abrirse en una dirección https.');
+    if (!Ear.possible) throw new Error('To listen to you, the app has to be opened on an https address.');
     const raw = { echoCancellation: false, noiseSuppression: false, autoGainControl: false };
     try {
       let s = await navigator.mediaDevices.getUserMedia({ audio: raw });
@@ -84,12 +84,12 @@ export class Ear {
       throw new Error(
         n === 'NotAllowedError'
           ? window.top !== window
-            ? 'Esta página de prueba no puede usar el micrófono. En la app sí funciona.'
-            : 'Sin permiso para usar el micrófono. Puedes dárselo en los ajustes del navegador.'
+            ? 'This test page cannot use the microphone. In the app it works.'
+            : 'No permission to use the microphone. You can give it in the settings of the browser.'
           : n === 'NotFoundError'
-            ? 'No se encuentra ningún micrófono.'
+            ? 'No microphone was found.'
             : n
-              ? 'No se ha podido abrir el micrófono. Puede que lo esté usando otra app.'
+              ? 'The microphone could not be opened. Another app may be using it.'
               : (x as Error).message,
       );
     }
@@ -101,7 +101,7 @@ export class Ear {
   /** Notes in seconds of the audio clock. `from`: what was heard before does not count. */
   judge(notes: Expected[], from: number, step?: (p: number) => void): Promise<Report> {
     const w = this.w;
-    if (!w) return Promise.reject(new Error('El micrófono está cerrado'));
+    if (!w) return Promise.reject(new Error('The microphone is closed'));
     return new Promise((ok, no) => {
       const id = ++this.n;
       this.wait.set(id, { ok, no, step });

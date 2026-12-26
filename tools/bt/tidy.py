@@ -186,7 +186,6 @@ def sung(notes):
     """What sounds, with the tied notes joined"""
     out, bars = [], {}
     at = F(0)
-    last = None
     for n in notes:
         bars.setdefault(id(n.measure), []).append(n)
     for L in bars.values():
@@ -207,6 +206,10 @@ def tidy(path, notes=True):
     part = root.find("part")
     before = sung(all_)
     n_ = 0
+    for e in (root.find("part-list/score-part"), part):  # music21 makes up another name each time
+        if e.get("id") != "P1":
+            e.set("id", "P1")
+            n_ += 1
     div = 1
     divs = {}
     for m in part.findall("measure"):
@@ -240,7 +243,6 @@ def tidy(path, notes=True):
                     at = max(i for i, y in enumerate(e) if y.tag not in ("lyric", "play", "listen")) + 1
                     e.insert(at, x)
                 ET.SubElement(x, "tuplet", type=kind, **({"bracket": "yes"} if kind == "start" else {}))
-    first = True
     for L in by.values():
         m = L[0].measure
         div = divs[id(m)]
@@ -258,7 +260,10 @@ def tidy(path, notes=True):
         while i < len(L):  # what goes together: a silence, a note with those tied to it
             n = L[i]
             j = i + 1
-            simple = lambda x: not x.grace and x.num is None and x.type is not None or x.whole
+
+            def simple(x):
+                return not x.grace and x.num is None and x.type is not None or x.whole
+
             if n.rest and simple(n) and n.el.find("notations") is None:
                 while (
                     j < len(L)
@@ -347,7 +352,6 @@ def tidy(path, notes=True):
             n_ += loose and old != [[(x.get("number"), x.text) for x in e.findall("beam")] for _, e in T]
     ET.ElementTree(root).write(path, encoding="UTF-8", xml_declaration=True)
     root, all_, bars = load(path)
-    key = {id(b): b for b in bars}
     sharps = 0
     m = None
     state = {}
@@ -363,7 +367,7 @@ def tidy(path, notes=True):
                     sharps = int(q.findtext("attributes/key/fifths"))
                 if q is m:
                     break
-            sig = dict.fromkeys(SHARP[:max(0, sharps)], 1) | dict.fromkeys(FLAT[:max(0, -sharps)], -1)
+            sig = dict.fromkeys(SHARP[: max(0, sharps)], 1) | dict.fromkeys(FLAT[: max(0, -sharps)], -1)
         l, alt, o = n.name
         if (
             notes

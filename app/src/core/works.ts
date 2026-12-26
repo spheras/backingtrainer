@@ -1,12 +1,12 @@
 import type { PieceCard, PieceState } from './types';
 import { t } from './i18n';
 
-/** What a movement is called: the last thing in its subtitle («HWV 365 · Larghetto») */
+/** What a movement is called: the last thing in its subtitle (“HWV 365 · Larghetto”) */
 export const moveName = (m: PieceCard) => m.subtitle.split(' · ').at(-1)!;
 const NTH = / · (\d+)$/,
   nth = (p: PieceCard) => +(NTH.exec(p.title)?.[1] ?? 0);
 
-/** The movements of a work («bach-partita-1», «Partita en La menor · 1») become one card, that keeps them in `moves` and stands where the first of them stood */
+/** The movements of a work (“bach-partita-1”, “Partita in A minor · 1”) become one card, that keeps them in `moves` and stands where the first of them stood */
 export function gather(cards: PieceCard[], about: Record<string, string> = {}): PieceCard[] {
   const of = new Map<string, PieceCard[]>(),
     work = (p: PieceCard) =>
@@ -31,14 +31,14 @@ export function gather(cards: PieceCard[], about: Record<string, string> = {}): 
         ...a,
         id: w,
         title: a.title.replace(NTH, ''),
-        subtitle: [...kind, t('{0} movimientos', moves.length)].join(' · '),
+        subtitle: [...kind, t('{0} movements', moves.length)].join(' · '),
         duration: sum((m) => m.duration),
         size: sum((m) => m.size),
         level: moves.map((m) => m.level).sort()[moves.length >> 1],
         range: [Math.min(...moves.map((m) => m.range[0])), Math.max(...moves.map((m) => m.range[1]))],
         moves,
         about: about[w],
-        ...(a.es ? { es: moves.map((m) => m.es).join(' ') } : {}),
+        ...(a.en ? { en: moves.map((m) => m.en).join(' ') } : {}),
       } as PieceCard,
     ];
   });

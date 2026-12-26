@@ -221,7 +221,7 @@ export class Fluid implements Effect {
     try {
       return new Fluid(cv, g, RECIPES[kind]);
     } catch (e) {
-      console.warn('Sin efectos:', e);
+      console.warn('No effects:', e);
       return null;
     }
   }

@@ -94,7 +94,7 @@ function read(req: LoadRequest): Parsed {
             : d,
         );
   if (!(zip ? kit.loadZipDataBuffer(req.data) : kit.loadData(text)))
-    throw new Error('No se entiende la partitura. Prueba a exportarla como MusicXML.');
+    throw new Error('The score cannot be understood. Try exporting it as MusicXML.');
   loaded = true;
   kit.renderToMIDI(); // fills in repeats and note times
   const tm = kit.renderToTimemap({ includeMeasures: true, includeRests: true }) as {
@@ -125,7 +125,7 @@ function read(req: LoadRequest): Parsed {
     if (e.on?.length) events.push({ q: e.qstamp, end: 0, ids: [...new Set(e.on.map(written))], rest: false });
     else if (e.restsOn?.length) events.push({ q: e.qstamp, end: 0, ids: e.restsOn.map(written), rest: true });
   }
-  if (!marks.length || !events.length) throw new Error('La partitura no tiene notas');
+  if (!marks.length || !events.length) throw new Error('The score has no notes');
   events.forEach((e, i) => {
     e.end = events[i + 1]?.q ?? end;
   });
@@ -150,8 +150,7 @@ function read(req: LoadRequest): Parsed {
     .filter((b) => b.end > b.q);
   const tag = (n: string) =>
     (new RegExp(`<${n}[^>]*>(?:\\s*<[^>]+>)*\\s*([^<]+)`).exec(text)?.[1] ?? '').trim();
-  const LAT: Record<string, string> = { c: 'Do', d: 'Re', e: 'Mi', f: 'Fa', g: 'Sol', a: 'La', b: 'Si' },
-    names: Record<string, string> = {};
+  const names: Record<string, string> = {};
   const SIGN: Record<string, string> = { s: '♯', f: '♭', ss: '𝄪', x: '𝄪', ff: '𝄫' },
     signs: Record<string, string> = {};
   for (const m of mei.matchAll(/<note [^>]*?\/>|<note [^>]*>[^]*?<\/note>/g)) {
@@ -159,7 +158,7 @@ function read(req: LoadRequest): Parsed {
       p = /pname="([a-g])"/.exec(m[0]),
       a = /\saccid(?:\.ges)?="(\w+)"/.exec(m[0]);
     if (!id || !p) continue;
-    names[id[1]] = LAT[p[1]];
+    names[id[1]] = p[1].toUpperCase();
     if (a && SIGN[a[1]]) signs[id[1]] = SIGN[a[1]];
   }
   return {
@@ -178,12 +177,12 @@ function read(req: LoadRequest): Parsed {
 }
 
 function lay(r: LayoutRequest): Laid {
-  if (!loaded) throw new Error('Falta la partitura');
+  if (!loaded) throw new Error('The score is missing');
   setup(r.width, r.zoom);
   kit.redoLayout();
   const systems = Array.from({ length: kit.getPageCount() }, (_, i) => kit.renderToSVG(i + 1) as string);
   if (!systems.every(harmless))
-    throw new Error('No se entiende la partitura. Prueba a exportarla como MusicXML.');
+    throw new Error('The score cannot be understood. Try exporting it as MusicXML.');
   return { systems };
 }
 

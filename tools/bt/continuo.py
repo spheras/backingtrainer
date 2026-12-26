@@ -74,7 +74,6 @@ def harmony(bars1, bars2, sharps, step):
     N1 = [n for b in bars1 for n in b.notes if n.name]
     N2 = [n for b in bars2 for n in b.notes if n.name]
     scale = {(7 * sharps + x) % 12 for x in (0, 2, 4, 5, 7, 9, 11)}
-    home = 7 * sharps % 12
     cells = [
         (b.q + step * k, min(step, b.q + sum(n.d for n in b.notes) - b.q - step * k), k)
         for b in bars1

@@ -28,7 +28,7 @@ import { engine, type PassPlan } from '../audio/engine';
 import { layoutScore, loadScore, type Parsed } from '../score/client';
 import { Director } from '../fx/director';
 import { rgb, type Staff } from '../fx';
-import { DO, colours, pageStyle, paperOf, inkOf, toneOf } from '../fx/looks';
+import { SCALE, colours, pageStyle, paperOf, inkOf, toneOf } from '../fx/looks';
 import { Cursor, Frame } from '../fx/cursor';
 import { voice } from '../audio/voice';
 import { Ear, type Expected, type Heard, type Report } from '../audio/ear';
@@ -134,14 +134,14 @@ async function open() {
     else if (after.value) void download(after.value).catch(() => {});
     if (!e.canStretch && rate.value !== 1) {
       rate.value = live.value = 1;
-      toast(t('En esta página no se puede cambiar la velocidad: hace falta una dirección https'));
+      toast(t('The speed cannot be changed on this page: it needs an https address'));
     }
   } catch (x) {
     if (alive) {
       phase.value = 'failed';
       error.value =
         navigator.onLine === false
-          ? t('No hay conexión y esta pieza aún no está descargada.')
+          ? t('There is no connection, and this piece has not been downloaded yet.')
           : x instanceof Error
             ? x.message
             : String(x);
@@ -324,7 +324,7 @@ function measure() {
     return [
       {
         g,
-        name: DO.indexOf(n),
+        name: SCALE.indexOf(n),
         high: Math.round((s.b - (r.top + r.height / 2 - P.top)) / ((s.b - s.t) / 8 || 1)),
       },
     ];
@@ -664,7 +664,7 @@ async function effects() {
   lines();
   if (!ok && alive && settings.fx === id) {
     settings.fx = 'none';
-    toast(t('Este dispositivo no puede mostrar ese efecto'));
+    toast(t('This device cannot show that effect'));
   }
 }
 function theatre() {
@@ -676,7 +676,7 @@ function theatre() {
   stage.onGiveUp = () => {
     ungone();
     settings.fx = 'none';
-    toast(t('He quitado los efectos para que la música vaya fina'));
+    toast(t('I have turned the effects off to keep the music smooth'));
   };
   void effects();
 }
@@ -770,7 +770,7 @@ async function conjure() {
     }
   } catch {
     wanted.value = guide.value = false;
-    if (alive) toast(t('No se ha podido preparar la flauta guía'));
+    if (alive) toast(t('The guide flute could not be prepared'));
   } finally {
     if (!unwanted) making.value = false;
   }
@@ -965,12 +965,12 @@ async function play(at?: number) {
   done.value = null;
   forget();
   if (hears.value && info.value?.solo.length && !ear.on) {
-    if (!(await open_ear())) toast(micError.value || t('No se ha podido abrir el micrófono'));
+    if (!(await open_ear())) toast(micError.value || t('The microphone could not be opened'));
     if (!alive || phase.value !== 'ready') return;
   }
   if (hush.value && ear.on && wanted.value && settings.volSolo > 0.02 && !hushed) {
     hushed = true;
-    toast(t('La flauta guía se calla mientras te escucho'), t('Que suene'), () => setSolo(true));
+    toast(t('The guide flute is silent while I listen to you'), t('Let it play'), () => setSolo(true));
   }
   from = barAt(p.bars, at ?? pos.value);
   if (!loop.value && from.i === p.bars.length - 1) from = p.bars[0];
@@ -983,7 +983,7 @@ async function play(at?: number) {
     await e.start(plan, slow, settings.wait);
   } catch (x) {
     phase.value = 'ready';
-    toast(t('No se ha podido arrancar el audio: ') + (x instanceof Error ? x.message : x));
+    toast(t('The audio could not be started: ') + (x instanceof Error ? x.message : x));
     return;
   }
   if (!alive || phase.value !== 'playing') {
@@ -1089,7 +1089,8 @@ function pause() {
   } // only the last note was still ringing
   if (ear.on && alive && !document.hidden)
     void assess().then((r) => {
-      if (r?.deaf) toast(t('Esta vez no te he oído bien. Prueba con auriculares o acércate al micrófono'));
+      if (r?.deaf)
+        toast(t('I could not hear you well this time. Try headphones, or get closer to the microphone'));
       else if (r) resist();
     });
   halt();
@@ -1334,12 +1335,12 @@ const hidden = () => {
 const devices = () => {
   if (performance.now() - micAt < 2500) return;
   if (phase.value === 'playing') pause();
-  toast(t('Ha cambiado la salida de sonido'), t('Ajustar'), () => (sheet.value = 'speaker'));
+  toast(t('The sound output has changed'), t('Adjust'), () => (sheet.value = 'speaker'));
 };
 e.onInterrupt = () => {
   if (phase.value === 'playing') {
     pause();
-    toast(t('El sonido se ha interrumpido'));
+    toast(t('The sound was interrupted'));
   }
 };
 
@@ -1393,9 +1394,9 @@ const looped = computed(() => (loop.value ? rects.value.slice(loop.value[0], loo
 const label = computed(() =>
   loop.value
     ? loop.value[0] === loop.value[1]
-      ? t('Compás {0}', loop.value[0] + 1)
-      : t('Compases {0}–{1}', loop.value[0] + 1, loop.value[1] + 1)
-    : t('Repetir'),
+      ? t('Bar {0}', loop.value[0] + 1)
+      : t('Bars {0}–{1}', loop.value[0] + 1, loop.value[1] + 1)
+    : t('Repeat'),
 );
 const rated = (r: Rating) => {
   if (done.value) done.value = { ...done.value, rating: r };
@@ -1470,11 +1471,11 @@ const rated = (r: Rating) => {
           <span v-if="saying" ref="said" class="tag now off" aria-hidden="true"><b /></span>
           <template v-if="settings.names || kids"
             ><span
-              v-for="(t, i) in tags"
+              v-for="(g, i) in tags"
               :key="i"
               class="tag"
-              :style="{ transform: `translate(${t.x}px,${t.y}px)` }"
-              ><b>{{ tone(t.t) }}</b></span
+              :style="{ transform: `translate(${g.x}px,${g.y}px)` }"
+              ><b>{{ tone(g.t) }}</b></span
             ></template
           >
         </div>
@@ -1488,19 +1489,19 @@ const rated = (r: Rating) => {
     </div>
     <div v-if="sings && !picking && !done && (phase === 'ready' || phase === 'playing')" class="solo">
       <button class="btn" :aria-pressed="solo" :aria-busy="making" @click="setSolo()">
-        <Icon :name="solo ? 'music' : 'nomusic'" :class="{ wait1: making }" />{{ solo ? t('Con') : t('Sin') }}
-        {{ card.instrument === 'Solo' ? t('guía') : t(card.instrument).toLowerCase() }}</button
+        <Icon :name="solo ? 'music' : 'nomusic'" :class="{ wait1: making }" />{{ solo ? t('With') : t('No') }}
+        {{ card.instrument === 'Solo' ? t('guide') : t(card.instrument).toLowerCase() }}</button
       ><button
         v-if="card.duo"
         class="btn"
-        :aria-label="t('Tocas la voz {0}. Cambiar de voz', part)"
+        :aria-label="t('You play part {0}. Change parts', part)"
         @click="swapVoice"
       >
-        <Icon name="swap" />{{ t('Voz {0}', part) }}</button
+        <Icon name="swap" />{{ t('Part {0}', part) }}</button
       ><button
         v-if="card.alone"
         class="btn round"
-        :aria-label="t('Metrónomo')"
+        :aria-label="t('Metronome')"
         :aria-pressed="settings.click"
         @click="settings.click = !settings.click"
       >
@@ -1513,12 +1514,12 @@ const rated = (r: Rating) => {
         ><h2>{{ card.title }}</h2>
         <div class="bar"><i :style="{ transform: `scaleX(${Math.max(0.03, progress)})` }" /></div>
         <p class="dim">
-          {{ card.alone || card.duo ? t('Preparando la partitura…') : t('Preparando la banda…') }}
+          {{ card.alone || card.duo ? t('Getting the score ready…') : t('Getting the band ready…') }}
         </p></template
       ><template v-else
-        ><h2>{{ t('No se ha podido abrir') }}</h2>
+        ><h2>{{ t('It could not be opened') }}</h2>
         <p>{{ t(error) }}</p>
-        <button class="btn main" @click="back()">{{ t('Volver') }}</button></template
+        <button class="btn main" @click="back()">{{ t('Back') }}</button></template
       >
     </div>
     <Transition name="pop"
@@ -1528,7 +1529,7 @@ const rated = (r: Rating) => {
     >
 
     <header class="top" :inert="phase === 'playing'">
-      <button class="btn round soft" :aria-label="t('Volver')" @click="back()"><Icon name="back" /></button>
+      <button class="btn round soft" :aria-label="t('Back')" @click="back()"><Icon name="back" /></button>
       <div class="grow ttl">
         <h1>{{ card.title }}</h1>
         <p>{{ work ? moveName(card) : t(card.composer) }}</p>
@@ -1538,14 +1539,14 @@ const rated = (r: Rating) => {
           v-if="info?.solo.length"
           class="btn round soft"
           :class="{ sel: settings.ear }"
-          :aria-label="t('Escucharme al tocar')"
+          :aria-label="t('Listen to me play')"
           :aria-pressed="settings.ear"
           @click="sheet = 'ear'"
         >
           <Icon name="mic" /></button
-        ><button class="btn round soft" :aria-label="t('Altavoz')" @click="sheet = 'speaker'">
+        ><button class="btn round soft" :aria-label="t('Speaker')" @click="sheet = 'speaker'">
           <Icon name="speaker" /></button
-        ><button class="btn round soft" :aria-label="t('Partitura y efectos')" @click="sheet = 'view'">
+        ><button class="btn round soft" :aria-label="t('Score and effects')" @click="sheet = 'view'">
           <Icon name="text" /></button
       ></template>
     </header>
@@ -1556,22 +1557,22 @@ const rated = (r: Rating) => {
         name="mic"
         :size="20"
       /><span class="num">{{ Math.round(live * 100) }} %</span
-      ><span v-if="loop">{{ t('Vuelta {0}', lap + 1) }}</span
-      ><button :aria-label="t('Pausa')" @click.stop="pause"><Icon name="pause" :size="26" /></button>
+      ><span v-if="loop">{{ t('Lap {0}', lap + 1) }}</span
+      ><button :aria-label="t('Pause')" @click.stop="pause"><Icon name="pause" :size="26" /></button>
     </div>
     <footer v-if="phase === 'ready' && !picking && !done && !coming" class="ctl">
       <template v-if="kids"
         ><button class="btn soft" :aria-pressed="rate < 1" :class="{ sel: rate < 1 }" @click="setRate(0.7)">
-          {{ t('Despacio') }}</button
-        ><button class="btn main big" @click="play()"><Icon name="play" :size="30" />{{ t('Tocar') }}</button
+          {{ t('Slow') }}</button
+        ><button class="btn main big" @click="play()"><Icon name="play" :size="30" />{{ t('Play') }}</button
         ><button class="btn soft" :class="{ sel: rate >= 1 }" @click="setRate(1)">{{ t('Normal') }}</button
-        ><button class="btn round soft" :aria-label="t('Volumen')" @click="sheet = 'mix'">
+        ><button class="btn round soft" :aria-label="t('Volume')" @click="sheet = 'mix'">
           <Icon name="volume" /></button
       ></template>
       <template v-else>
         <button
           class="btn round soft opt"
-          :aria-label="t('Ir al principio')"
+          :aria-label="t('Go to the beginning')"
           :disabled="!pos"
           @click="step(-9999)"
         >
@@ -1580,16 +1581,16 @@ const rated = (r: Rating) => {
         <button class="btn soft" :disabled="!e.canStretch" @click="sheet = 'speed'">
           <Icon name="speed" /><span class="num">{{ Math.round(rate * 100) }} %</span>
         </button>
-        <button class="btn main go" :aria-label="t('Tocar')" @click="play()">
+        <button class="btn main go" :aria-label="t('Play')" @click="play()">
           <Icon name="play" :size="30" />
         </button>
         <button class="btn soft" :class="{ sel: loop }" @click="loop ? (sheet = 'loop') : pick()">
           <Icon name="loop" /><span class="lbl">{{ label }}</span
           ><span class="lbl sh num">{{
-            loop ? (loop[0] === loop[1] ? loop[0] + 1 : `${loop[0] + 1}–${loop[1] + 1}`) : t('Repetir')
+            loop ? (loop[0] === loop[1] ? loop[0] + 1 : `${loop[0] + 1}–${loop[1] + 1}`) : t('Repeat')
           }}</span>
         </button>
-        <button class="btn round soft" :aria-label="t('Volúmenes y metrónomo')" @click="sheet = 'mix'">
+        <button class="btn round soft" :aria-label="t('Volumes and metronome')" @click="sheet = 'mix'">
           <Icon name="volume" />
         </button>
       </template>
@@ -1599,22 +1600,22 @@ const rated = (r: Rating) => {
       class="said"
       role="status"
     >
-      <span v-if="thinking">{{ t('Repasando lo que has tocado…') }}</span><template v-else-if="report"
+      <span v-if="thinking">{{ t('Going over what you played…') }}</span><template v-else-if="report"
         ><b class="num">{{ Math.floor(report.accuracy * 100) }} %</b
-        ><span v-if="!report.wrong && !report.missing">{{ t('Todas en su sitio') }}</span>
+        ><span v-if="!report.wrong && !report.missing">{{ t('All in place') }}</span>
         <span v-if="report.wrong"
           ><svg viewBox="0 0 22 22"><path :d="circle(11, 11, 8, 7, 3)" /></svg
-          >{{ plural(report.wrong, 'cambiada', 'cambiadas') }}</span
+          >{{ plural(report.wrong, 'wrong note', 'wrong notes') }}</span
         ><span v-if="report.missing"
           ><svg viewBox="0 0 22 22"><path :d="brackets(11, 11, 8, 7, 3)" /></svg
-          >{{ t('{0} sin sonar', report.missing) }}</span
+          >{{ t('{0} missing', report.missing) }}</span
         ><span v-if="tardy"
           ><svg viewBox="0 0 26 22"><path :d="arrow(12, 11, 1, 3)" /></svg
-          >{{ plural(tardy, 'tarde', 'tarde') }}</span
+          >{{ plural(tardy, 'late', 'late') }}</span
         ><span v-if="early"
           ><svg viewBox="0 0 26 22"><path :d="arrow(13, 11, -1, 3)" /></svg
-          >{{ plural(early, 'pronto', 'pronto') }}</span
-        ><button :aria-label="t('Borrar las marcas')" @click="forget"><Icon name="close" :size="20" /></button
+          >{{ plural(early, 'early', 'early') }}</span
+        ><button :aria-label="t('Clear the marks')" @click="forget"><Icon name="close" :size="20" /></button
       ></template>
     </div>
     <div
@@ -1635,20 +1636,20 @@ const rated = (r: Rating) => {
     >
       <ul>
         <li>
-          <b>{{ t('Pellizca') }}</b> {{ t('para agrandar la partitura') }}
+          <b>{{ t('Pinch') }}</b> {{ t('to enlarge the score') }}
         </li>
         <li>
-          <b>{{ t('Toca dos veces') }}</b> {{ t('para tocar desde ahí') }}
+          <b>{{ t('Double-tap') }}</b> {{ t('to play from there') }}
         </li>
         <li>
-          <b>{{ t('Mantén y arrastra') }}</b> {{ t('para repetir un trozo') }}
+          <b>{{ t('Hold and drag') }}</b> {{ t('to repeat a passage') }}
         </li>
       </ul>
-      <button class="btn soft" @click="learnt">{{ t('Entendido') }}</button>
+      <button class="btn soft" @click="learnt">{{ t('Got it') }}</button>
     </div>
     <footer v-if="picking" class="ctl pick">
       <span>{{
-        picking === 1 ? t('Toca el primer compás del trozo') : t('Ahora toca el último')
+        picking === 1 ? t('Tap the first bar of the passage') : t('Now tap the last one')
       }}</span><button
         class="btn soft"
         @click="
@@ -1656,25 +1657,25 @@ const rated = (r: Rating) => {
           loop = null;
         "
       >
-        {{ t('Cancelar') }}
+        {{ t('Cancel') }}
       </button>
     </footer>
 
-    <Sheet v-if="sheet === 'speed'" :title="t('Velocidad')" @close="sheet = ''">
+    <Sheet v-if="sheet === 'speed'" :title="t('Speed')" @close="sheet = ''">
       <div class="spd">
-        <button class="btn round soft" :aria-label="t('Más lento')" @click="setRate(rate - 0.05)">
+        <button class="btn round soft" :aria-label="t('Slower')" @click="setRate(rate - 0.05)">
           <Icon name="minus" />
         </button>
         <div>
           <b class="num">{{ Math.round(rate * 100) }} %</b
           ><span class="dim num">{{ figure }} = {{ bpm }}</span>
         </div>
-        <button class="btn round soft" :aria-label="t('Más rápido')" @click="setRate(rate + 0.05)">
+        <button class="btn round soft" :aria-label="t('Faster')" @click="setRate(rate + 0.05)">
           <Icon name="plus" />
         </button>
       </div>
       <Slider
-        :label="t('Velocidad')"
+        :label="t('Speed')"
         :min="40"
         :max="130"
         :step="5"
@@ -1692,13 +1693,13 @@ const rated = (r: Rating) => {
           {{ r }} %
         </button>
       </div>
-      <p class="dim small">{{ t('Cambia el tempo, pero no la afinación.') }}</p>
+      <p class="dim small">{{ t('The tempo changes, the pitch does not.') }}</p>
     </Sheet>
-    <Sheet v-if="sheet === 'mix'" :title="t('Volúmenes')" @close="sheet = ''">
+    <Sheet v-if="sheet === 'mix'" :title="t('Volumes')" @close="sheet = ''">
       <label v-if="e.hasBand" class="vol"
-        >{{ card.duo ? t('La otra flauta') : t('Banda')
+        >{{ card.duo ? t('The other flute') : t('Band')
         }}<Slider
-          :label="t('Banda')"
+          :label="t('Band')"
           :min="0"
           :max="100"
           :model-value="Math.round(settings.volBand * 100)"
@@ -1706,32 +1707,32 @@ const rated = (r: Rating) => {
       /></label>
       <div v-if="sings && !solo" class="row quiet">
         <span class="grow"
-          ><b>{{ t('{0} guía', t(card.instrument)) }}</b
+          ><b>{{ t('{0} guide', t(card.instrument)) }}</b
           ><small class="dim">{{
-            hush ? t('Callada mientras te escucho por el micrófono') : t('Quitada: tocas tú')
+            hush ? t('Silent while I listen to you through the microphone') : t('Off: you are playing')
           }}</small></span
-        ><button class="btn soft" @click="setSolo(true)">{{ t('Que suene') }}</button>
+        ><button class="btn soft" @click="setSolo(true)">{{ t('Let it play') }}</button>
       </div>
       <label v-else-if="sings" class="vol"
-        >{{ t('{0} guía', t(card.instrument))
+        >{{ t('{0} guide', t(card.instrument))
         }}<Slider
-          :label="t('Flauta guía')"
+          :label="t('Guide flute')"
           :min="0"
           :max="100"
           :model-value="Math.round(settings.volSolo * 100)"
           @update:model-value="settings.volSolo = $event / 100"
       /></label>
-      <Toggle v-model="settings.click" :label="t('Metrónomo')" /><label v-if="settings.click" class="vol"
-        >{{ t('Metrónomo')
+      <Toggle v-model="settings.click" :label="t('Metronome')" /><label v-if="settings.click" class="vol"
+        >{{ t('Metronome')
         }}<Slider
-          :label="t('Volumen del metrónomo')"
+          :label="t('Metronome volume')"
           :min="0"
           :max="100"
           :model-value="Math.round(settings.volClick * 100)"
           @update:model-value="settings.volClick = $event / 100"
       /></label>
       <template v-if="!kids"
-        ><h3>{{ t('Antes de empezar') }}</h3>
+        ><h3>{{ t('Before starting') }}</h3>
         <div class="row wrap">
           <button
             v-for="n in [0, 1, 2] as const"
@@ -1740,10 +1741,10 @@ const rated = (r: Rating) => {
             :aria-pressed="settings.countIn === n"
             @click="settings.countIn = n"
           >
-            {{ [t('Sin claqueta'), t('Un compás'), t('Dos compases')][n] }}
+            {{ [t('No count-in'), t('One bar'), t('Two bars')][n] }}
           </button>
         </div>
-        <h3>{{ t('Tiempo para coger el instrumento') }}</h3>
+        <h3>{{ t('Time to pick up your instrument') }}</h3>
         <div class="row wrap">
           <button
             v-for="n in [0, 3, 6] as const"
@@ -1752,7 +1753,7 @@ const rated = (r: Rating) => {
             :aria-pressed="settings.wait === n"
             @click="settings.wait = n"
           >
-            {{ n ? t('{0} segundos', n) : t('Ninguno') }}
+            {{ n ? t('{0} seconds', n) : t('None') }}
           </button>
         </div></template
       >
@@ -1760,13 +1761,8 @@ const rated = (r: Rating) => {
     <Sheet v-if="sheet === 'loop'" :title="label" @close="sheet = ''">
       <Toggle
         v-model="ramp.on"
-        :label="t('Subir la velocidad sola')"
-        :note="
-          t(
-            'Un 5 % más cada {0}, hasta el 100 %',
-            ramp.every === 1 ? t('vuelta') : t('{0} vueltas', ramp.every),
-          )
-        "
+        :label="t('Speed up by itself')"
+        :note="t('5% more every {0}, up to 100%', ramp.every === 1 ? t('lap') : t('{0} laps', ramp.every))"
       />
       <div v-if="ramp.on" class="row wrap">
         <button
@@ -1776,13 +1772,13 @@ const rated = (r: Rating) => {
           :aria-pressed="ramp.every === n"
           @click="ramp.every = n"
         >
-          {{ t('Cada {0}', n === 1 ? t('vuelta') : t('{0} vueltas', n)) }}
+          {{ t('Every {0}', n === 1 ? t('lap') : t('{0} laps', n)) }}
         </button>
       </div>
       <Toggle
         v-model="settings.loopBreath"
-        :label="t('Un compás de claqueta entre vueltas')"
-        :note="t('Para respirar y colocarte')"
+        :label="t('A bar of count-in between laps')"
+        :note="t('To breathe and get ready')"
       />
       <div class="row acts">
         <button
@@ -1792,83 +1788,83 @@ const rated = (r: Rating) => {
             pick();
           "
         >
-          {{ t('Elegir otro trozo') }}</button><button
+          {{ t('Choose another passage') }}</button><button
           class="btn soft grow"
           @click="
             setLoop(null);
             sheet = '';
           "
         >
-          {{ t('Tocar entera') }}
+          {{ t('Play it all') }}
         </button>
       </div>
     </Sheet>
-    <Sheet v-if="sheet === 'view'" :title="t('Partitura')" @close="sheet = ''">
+    <Sheet v-if="sheet === 'view'" :title="t('Score')" @close="sheet = ''">
       <label class="vol"
-        >{{ t('Tamaño de las notas')
+        >{{ t('Size of the notes')
         }}<Slider
-          :label="t('Tamaño')"
+          :label="t('Size')"
           :min="70"
           :max="170"
           :step="10"
           :model-value="Math.round(settings.zoom * 100)"
           @update:model-value="settings.zoom = $event / 100"
       /></label>
-      <Toggle v-model="settings.names" :label="t('Nombres de las notas')" />
+      <Toggle v-model="settings.names" :label="t('Note names')" />
       <Toggle
         v-if="!settings.names && !kids"
         v-model="settings.nameNow"
-        :label="t('Nombre de la nota que suena')"
-        :note="t('Debajo de la partitura, mientras tocas')"
+        :label="t('Name of the note that sounds')"
+        :note="t('Below the score, while you play')"
       />
       <Graphics brief />
     </Sheet>
-    <Sheet v-if="sheet === 'ear'" :title="t('Escucharme al tocar')" @close="sheet = ''">
+    <Sheet v-if="sheet === 'ear'" :title="t('Listen to me play')" @close="sheet = ''">
       <Toggle
         v-model="settings.ear"
-        :label="t('Usar el micrófono')"
-        :note="t('Al parar verás en la partitura qué notas han salido distintas')"
+        :label="t('Use the microphone')"
+        :note="t('When you stop, the score shows which notes came out different')"
       />
       <Toggle
         v-if="settings.ear && sings"
         :model-value="guide"
+        :label="t('Play the guide flute as well')"
+        :note="t('Only with headphones: through a speaker I would mistake it for you')"
         @update:model-value="setSolo($event)"
-        :label="t('Que suene también la flauta guía')"
-        :note="t('Solo con auriculares: por un altavoz la confundiría contigo')"
       />
       <p v-if="micError" role="alert" class="er">{{ t(micError) }}</p>
       <p class="dim small tip">
         {{
           t(
-            'Cuanto menos oiga el micrófono a la banda, mejor te oye a ti: lo ideal son unos auriculares, o el altavoz lejos y tú cerca. Si no está seguro de una nota, no la cuenta.',
+            'The less the microphone hears of the band, the better it hears you: headphones are ideal, or the speaker far away and you close by. When it is not sure of a note, it does not count it.',
           )
         }}
       </p>
-      <p class="dim small tip">{{ t('El sonido no se guarda ni sale de este dispositivo.') }}</p>
+      <p class="dim small tip">{{ t('The sound is not kept and never leaves this device.') }}</p>
     </Sheet>
     <SpeakerSheet v-if="sheet === 'speaker'" @close="sheet = ''" />
     <Transition name="pop"
       ><div v-if="making" class="nxt mk" role="status">
-        <small>{{ t('Preparando la flauta guía…') }}</small><strong class="num"
+        <small>{{ t('Getting the guide flute ready…') }}</small><strong class="num"
           >{{ Math.round(made * 100) }} %</strong
         ><i :style="{ transform: `scaleX(${Math.max(0.02, made)})` }" /><button
           class="btn soft"
           @click="without"
         >
-          {{ t('Seguir sin flauta') }}
+          {{ t('Go on without it') }}
         </button>
       </div></Transition
     >
     <Transition name="pop"
       ><div v-if="coming" class="nxt" role="status">
-        <small>{{ t('Ahora viene') }}</small><strong>{{ moveName(coming) }}</strong
+        <small>{{ t('Coming up') }}</small><strong>{{ moveName(coming) }}</strong
         ><i />
         <div class="row">
-          <button class="btn soft" @click="stay">{{ t('Quedarme aquí') }}</button><button
+          <button class="btn soft" @click="stay">{{ t('Stay here') }}</button><button
             class="btn main"
             @click="proceed"
           >
-            <Icon name="play" />{{ t('Seguir') }}
+            <Icon name="play" />{{ t('Continue') }}
           </button>
         </div>
       </div></Transition

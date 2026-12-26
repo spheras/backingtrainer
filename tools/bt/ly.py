@@ -50,22 +50,25 @@ def events(path, de=True):
             re.findall("es|s$", re.sub("is", "", t[1:]))
         )
 
-    near = lambda last, n: (
-        21 + n if not first else (k := last - last % 7 + n) + 7 * (k - last < -3) - 7 * (k - last > 3)
-    )
+    def near(last, n):
+        return 21 + n if not first else (k := last - last % 7 + n) + 7 * (k - last < -3) - 7 * (k - last > 3)
+
     last = (
         7 * (3 + first.count("'") - first.count(",")) + name(re.match("[a-z]+", first)[0])[0] if first else 0
     )
     if m := re.search(r"\\time\s+(\d+)/(\d+)", before):
         out.append(("time", (int(m[1]), int(m[2]))))
     major = {"c": 0, "g": 1, "d": 2, "a": 3, "e": 4, "f": -1, "b" if de else "bes": -2, "es": -3, "as": -4}
-    keyed = lambda t, mode: (
-        major[t]
-        if mode == "major"
-        else major[t] - 3
-        if t in major
-        else {"fis": 3, "cis": 4, "h" if de else "b": 2}[t]
-    )
+
+    def keyed(t, mode):
+        return (
+            major[t]
+            if mode == "major"
+            else major[t] - 3
+            if t in major
+            else {"fis": 3, "cis": 4, "h" if de else "b": 2}[t]
+        )
+
     if m := re.search(r"\\key\s+([a-h]\w*)\s*\\(\w+)", before):
         out.append(("key", keyed(m[1], m[2])))
     while i < len(s):
@@ -196,10 +199,14 @@ def abc(ev, unit=F(1, 4)):
     at = F(0)
     out = []
     seen = {}
-    fresh = lambda: dict.fromkeys(([3, 0, 4, 1, 5, 2, 6] if key > 0 else [6, 2, 5, 1, 4, 0, 3])[:abs(key)], 1 if key > 0 else -1)
+
+    def fresh():
+        return dict.fromkeys(
+            ([3, 0, 4, 1, 5, 2, 6] if key > 0 else [6, 2, 5, 1, 4, 0, 3])[: abs(key)], 1 if key > 0 else -1
+        )
+
     base = fresh()
     beat = full if sig[1] == 8 and sig[0] == 3 else F(3, 2) if sig[1] == 8 else F(2) if sig[1] == 2 else F(1)
-    slur = 0
     trip = F(0)
     bars = 0
     head = (key, sig)

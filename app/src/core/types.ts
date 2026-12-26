@@ -19,12 +19,13 @@ export interface PieceCard {
   range: [number, number];
   contour: number[];
   size: number;
-  rev: string;
+  /** mark of the recording and the score */ rev: string;
+  /** mark of its page (piece.json) */ words?: string;
   imported?: boolean;
   /** a score for one: nobody plays along */ alone?: boolean;
   /** two voices and no recording: one is for the player, the other is played on the spot */ duo?: boolean;
-  /** in another language: what it is about, and how it is called in Spanish */ about?: string;
-  es?: string;
+  /** in the language in use */ about?: string;
+  /** when that is not English: how it is called in English */ en?: string;
   /** a work in several movements, which are pieces themselves (core/works.ts) */ moves?: PieceCard[];
 }
 

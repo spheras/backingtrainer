@@ -140,7 +140,7 @@ def loudness(x, notes, sec):
     """How strongly the app has to play every note to sound like `x`"""
     N, S = score(notes, sec)
     v = []
-    for (q, d, *_), (t, rt, pos, a, b, out) in zip(N, S):
+    for (q, d, *_), (t, rt, pos, a, b, _out) in zip(N, S):
         i, j = sec(q), sec(q + d)
         L = min(b, j) - i
         lo, hi = i + min(0.09, 0.35 * L), i + max(0.5 * L, L - 0.05)

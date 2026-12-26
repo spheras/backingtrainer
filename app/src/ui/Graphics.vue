@@ -3,36 +3,36 @@ import { t, tone } from '../core/i18n';
 import { computed, ref } from 'vue';
 import { settings } from '../core/state';
 import { EFFECTS } from '../fx';
-import { CURSORS, DO, GOES, HUES, PAPERS, TONES, colours, pageStyle, paperOf } from '../fx/looks';
+import { CURSORS, SCALE, GOES, HUES, PAPERS, TONES, colours, pageStyle, paperOf } from '../fx/looks';
 import Icon from './Icon.vue';
 import Sample from './Sample.vue';
 import Toggle from './Toggle.vue';
 /** How the stand looks while playing. The same controls in the settings and on the stand. */
 defineProps<{ brief?: boolean }>();
 const QUALITY = [
-  ['auto', 'Automática'],
-  ['low', 'Alto rendimiento'],
-  ['mid', 'Equilibrada'],
-  ['high', 'Máxima'],
+  ['auto', 'Auto'],
+  ['low', 'Fast'],
+  ['mid', 'Balanced'],
+  ['high', 'Best'],
 ] as const;
 const trying = ref(settings.fx !== 'none'),
-  all = [{ id: 'none', name: 'Ninguno', note: 'Solo la partitura', eats: false }, ...EFFECTS],
+  all = [{ id: 'none', name: 'None', note: 'Just the score', eats: false }, ...EFFECTS],
   now = computed(() => all.find((e) => e.id === settings.fx));
 const why = computed(
   () =>
     ({
-      auto: t('Empieza al máximo y baja sola si a este aparato le cuesta.'),
-      low: t('Efectos con menos detalle. Para móviles modestos o para ahorrar batería.'),
-      mid: t('Un poco menos de detalle, casi igual de bonito.'),
-      high: t('Todo el detalle siempre, aunque vaya justo.'),
+      auto: t('Starts at its best and comes down by itself if this device struggles.'),
+      low: t('Effects with less detail. For modest phones, or to save battery.'),
+      mid: t('A little less detail, almost as pretty.'),
+      high: t('Always in full detail, even if it is a struggle.'),
     })[settings.quality],
 );
 const cols = computed(() => colours('names', paperOf(settings.paper)));
 </script>
 <template>
   <div class="see"><Sample /></div>
-  <h3>{{ t('Papel') }}</h3>
-  <div class="pp" role="group" :aria-label="t('Papel')">
+  <h3>{{ t('Paper') }}</h3>
+  <div class="pp" role="group" :aria-label="t('Paper')">
     <button
       v-for="p in PAPERS"
       :key="p.id"
@@ -48,7 +48,7 @@ const cols = computed(() => colours('names', paperOf(settings.paper)));
       >{{ t(p.name) }}
     </button>
   </div>
-  <h3>{{ t('Color de las notas') }}</h3>
+  <h3>{{ t('Colour of the notes') }}</h3>
   <div class="ch">
     <button
       v-for="h in HUES"
@@ -62,7 +62,7 @@ const cols = computed(() => colours('names', paperOf(settings.paper)));
   </div>
   <p class="dim small">{{ t(HUES.find((h) => h.id === settings.hue)?.note ?? '') }}</p>
   <div v-if="settings.hue === 'names'" class="key" :style="{ background: paperOf(settings.paper).edge }">
-    <b v-for="(n, i) in DO" :key="n" :style="{ color: cols[i] }">{{ tone(n) }}</b>
+    <b v-for="(n, i) in SCALE" :key="n" :style="{ color: cols[i] }">{{ tone(n) }}</b>
   </div>
   <h3>{{ t('Cursor') }}</h3>
   <div class="ch">
@@ -77,7 +77,7 @@ const cols = computed(() => colours('names', paperOf(settings.paper)));
     </button>
   </div>
   <template v-if="settings.cursor !== 'none'"
-    ><div class="to" role="group" :aria-label="t('Color del cursor')">
+    ><div class="to" role="group" :aria-label="t('Colour of the cursor')">
       <button
         v-for="[k, n, c] in TONES"
         :key="k"
@@ -88,17 +88,17 @@ const cols = computed(() => colours('names', paperOf(settings.paper)));
         <i :style="{ background: c }" />
       </button>
     </div>
-    <Toggle v-if="settings.cursor !== 'frame'" v-model="settings.tail" :label="t('Deja una estela al pasar')"
+    <Toggle v-if="settings.cursor !== 'frame'" v-model="settings.tail" :label="t('Leave a trail behind')"
   /></template>
-  <Toggle v-model="settings.lit" :label="t('Pintar la nota que suena')" />
+  <Toggle v-model="settings.lit" :label="t('Paint the note that sounds')" />
   <button class="exp" :aria-expanded="trying" @click="trying = !trying">
     <span class="grow"
       ><b>{{ t('Experimental') }}</b
-      ><small class="dim">{{ t('Notas que se evaporan y otros efectos en pruebas') }}</small></span
+      ><small class="dim">{{ t('Notes that evaporate, and other effects being tried out') }}</small></span
     ><Icon :name="trying ? 'minus' : 'plus'" />
   </button>
   <template v-if="trying">
-    <h3>{{ t('Efecto de las notas') }}</h3>
+    <h3>{{ t('Effect on the notes') }}</h3>
     <div class="ch fx">
       <button
         v-for="e in all"
@@ -112,7 +112,7 @@ const cols = computed(() => colours('names', paperOf(settings.paper)));
     </div>
     <p class="dim small">{{ t(now?.note ?? '') }}</p>
     <template v-if="now?.eats"
-      ><h3>{{ t('Cuándo se va la nota') }}</h3>
+      ><h3>{{ t('When the note goes') }}</h3>
       <div class="ch">
         <button
           v-for="[k, n] in GOES"
@@ -126,7 +126,7 @@ const cols = computed(() => colours('names', paperOf(settings.paper)));
       </div></template
     >
     <template v-if="settings.fx !== 'none'"
-      ><h3>{{ t('Calidad') }}</h3>
+      ><h3>{{ t('Quality') }}</h3>
       <div class="ch">
         <button
           v-for="[k, n] in QUALITY"
@@ -147,8 +147,8 @@ const cols = computed(() => colours('names', paperOf(settings.paper)));
   <Toggle
     v-if="!brief"
     v-model="settings.fps"
-    :label="t('Ver los fotogramas por segundo')"
-    :note="t('Un número en la esquina mientras tocas')"
+    :label="t('Show the frames per second')"
+    :note="t('A number in the corner while you play')"
   />
 </template>
 <style scoped>

@@ -57,19 +57,28 @@ assert (
 )
 
 XML = """<?xml version="1.0"?><score-partwise version="4.0"><part-list><score-part id="P1"><part-name>F</part-name></score-part></part-list><part id="P1"><measure number="1"><attributes><divisions>12</divisions><key><fifths>1</fifths></key><time><beats>6</beats><beat-type>8</beat-type></time></attributes>%s</measure><measure number="2"><note><rest measure="yes"/><duration>36</duration></note></measure></part></score-partwise>"""
-N = lambda step, d, type, extra="", alter="": (
-    f"<note><pitch><step>{step}</step>{alter and f'<alter>{alter}</alter>'}<octave>5</octave></pitch><duration>{d}</duration><type>{type}</type>{extra}</note>"
-)
-R = lambda d, type: f"<note><rest/><duration>{d}</duration><type>{type}</type></note>"
-T = lambda step, b, mark="": N(
-    step,
-    4,
-    "eighth",
-    '<time-modification><actual-notes>3</actual-notes><normal-notes>2</normal-notes></time-modification><beam number="1">'
-    + b
-    + "</beam>"
-    + (mark and f'<notations><tuplet type="{mark}"/></notations>'),
-)
+
+
+def N(step, d, type, extra="", alter=""):
+    return f"<note><pitch><step>{step}</step>{alter and f'<alter>{alter}</alter>'}<octave>5</octave></pitch><duration>{d}</duration><type>{type}</type>{extra}</note>"
+
+
+def R(d, type):
+    return f"<note><rest/><duration>{d}</duration><type>{type}</type></note>"
+
+
+def T(step, b, mark=""):
+    return N(
+        step,
+        4,
+        "eighth",
+        '<time-modification><actual-notes>3</actual-notes><normal-notes>2</normal-notes></time-modification><beam number="1">'
+        + b
+        + "</beam>"
+        + (mark and f'<notations><tuplet type="{mark}"/></notations>'),
+    )
+
+
 three = [
     N("G", 6, "eighth", '<beam number="1">begin</beam>'),
     N("A", 6, "eighth", '<beam number="1">continue</beam>'),

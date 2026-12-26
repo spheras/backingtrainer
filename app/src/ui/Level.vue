@@ -6,7 +6,7 @@ defineProps<{ n: number; text?: boolean }>();
 <template>
   <span class="lv" :title="t(LEVELS[n])"
     ><i v-for="k in 5" :key="k" :class="{ on: k <= n }" /><b v-if="text">{{ t(LEVELS[n]) }}</b
-    ><span v-else class="sr">{{ t('Nivel {0} de 5', n) }}</span></span
+    ><span v-else class="sr">{{ t('Level {0} of 5', n) }}</span></span
   >
 </template>
 <style scoped>

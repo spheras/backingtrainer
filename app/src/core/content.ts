@@ -1,5 +1,6 @@
 import type { PieceCard, PieceInfo } from './types';
 import { db } from './db';
+import { pieceNow } from './once';
 
 const ROOT = new URL('./content/', document.baseURI).href;
 const STORE = 'bt-content-v1';
@@ -11,7 +12,7 @@ const store = async () => {
   }
 };
 
-/** Pieces are kept after the first use, so they work without a connection. `rev` changes when a piece is rendered again. */
+/** Pieces are kept after the first use, so they work without a connection. `rev` changes when a piece is recorded again, `words` when its page is written again. */
 async function get(url: string, onBytes?: (f: number) => void): Promise<ArrayBuffer> {
   const c = await store(),
     hit = await c?.match(url);
@@ -20,7 +21,7 @@ async function get(url: string, onBytes?: (f: number) => void): Promise<ArrayBuf
     return hit.arrayBuffer();
   }
   const r = await fetch(url);
-  if (!r.ok) throw new Error(`No se ha podido descargar (${r.status})`);
+  if (!r.ok) throw new Error(`It could not be downloaded (${r.status})`);
   const total = +(r.headers.get('content-length') ?? 0);
   let buf: ArrayBuffer;
   if (r.body && total && onBytes) {
@@ -80,14 +81,14 @@ export async function catalogue(): Promise<PieceCard[]> {
       abouts = x.works ?? {};
     }
   }
-  const own = (await (await db()).getAll('pieces')).map((p) => ({ ...p.info, imported: true }));
+  const own = (await (await db()).getAll('pieces')).map((p) => ({ ...pieceNow(p).info, imported: true }));
   return [...own, ...index];
 }
 
 export type Texts = Record<string, { title?: string; subtitle?: string; about?: string }>;
-/** Titles and comments in English. Without them the Spanish ones stay. */
-export async function english(): Promise<Texts> {
-  const url = ROOT + 'en.json',
+/** Titles and comments in Spanish. Without them the English ones stay. */
+export async function spanish(): Promise<Texts> {
+  const url = ROOT + 'es.json',
     c = await store();
   try {
     const r = await fetch(url, { cache: 'no-cache' });
@@ -101,7 +102,9 @@ export async function english(): Promise<Texts> {
   }
 }
 
-const file = (c: PieceCard, f: string) => `${ROOT}${c.id}/${f}?v=${c.rev}`;
+/** The page of a piece has a mark of its own: a word put right there does not download the music again */
+const file = (c: PieceCard, f: string) =>
+  `${ROOT}${c.id}/${f}?v=${f === 'piece.json' ? (c.words ?? c.rev) : c.rev}`;
 /** What makes up a piece, apart from its page. In a duet, a score for each voice. */
 const parts = (c: PieceCard) => [
   'score.musicxml',
@@ -170,11 +173,11 @@ export async function download(card: PieceCard, progress?: (f: number) => void) 
 export async function tidy(cards: PieceCard[]) {
   const c = await store();
   if (!c || !cards.length) return;
-  const rev = new Map(cards.map((x) => [x.id, x.rev]));
+  const good = new Map(cards.map((x) => [x.id, [x.rev, x.words ?? x.rev]]));
   for (const r of await c.keys()) {
     const u = new URL(r.url),
       id = u.pathname.split('/').at(-2)!;
     const v = u.searchParams.get('v');
-    if (v && rev.get(id) !== v) await c.delete(r);
+    if (v && !good.get(id)?.includes(v)) await c.delete(r);
   }
 }

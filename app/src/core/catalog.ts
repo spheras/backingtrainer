@@ -7,15 +7,15 @@ export { byline } from './people';
 
 /** Ways of going through the whole catalogue: each one sorts it and splits it under headings */
 export const SORTS = {
-  level: 'Nivel',
-  author: 'Autor',
-  style: 'Estilo',
-  title: 'Título',
-  time: 'Duración',
-  pace: 'Velocidad',
-  key: 'Tonalidad',
-  kind: 'Colección',
-  recent: 'Lo último que toqué',
+  level: 'Level',
+  author: 'Composer',
+  style: 'Style',
+  title: 'Title',
+  time: 'Length',
+  pace: 'Speed',
+  key: 'Key',
+  kind: 'Collection',
+  recent: 'Last played',
 } as const;
 export type Sort = keyof typeof SORTS;
 /** What can be kept or left out, from what the order in use looks at */
@@ -39,24 +39,18 @@ export interface Group {
 const words = new Intl.Collator('es', { numeric: true, sensitivity: 'base', ignorePunctuation: true })
   .compare;
 
-/** «Popular vasca» already says that nobody signs it */
+/** “Basque folk song” already says that nobody signs it */
 export const folk = (c: PieceCard) =>
-  /^tradicional/i.test(c.composer) && /popular|tradicional|traditional/i.test(c.subtitle);
+  /^traditional/i.test(c.composer) && /popular|tradicional|traditional|folk/i.test(c.subtitle);
 
-const NOTES = ['Do', 'Re', 'Mi', 'Fa', 'Sol', 'La', 'Si'];
+const NOTES = 'CDEFGAB';
 const pitch = (k: string) => {
-  const m = /^(Do|Re|Mi|Fa|Sol|La|Si)([♭♯]?) ?(menor)?/.exec(k);
+  const m = /^([A-G])([♭♯]?) ?(minor)?/.exec(k);
   return m ? NOTES.indexOf(m[1]) * 10 + (m[2] === '♭' ? -2 : m[2] ? 2 : 0) + (m[3] ? 1 : 0) : 999;
 };
 const ago = (last: number, now: number) => {
   const d = (now - last) / 864e5;
-  return !last
-    ? 'Sin tocar todavía'
-    : d < 7
-      ? 'Últimos 7 días'
-      : d < 31
-        ? 'Último mes'
-        : 'Hace más de un mes';
+  return !last ? 'Not played yet' : d < 7 ? 'Last 7 days' : d < 31 ? 'Last month' : 'Over a month ago';
 };
 
 export function arrange(
@@ -71,13 +65,13 @@ export function arrange(
     author = (p: PieceCard) => names[person(p.composer)];
   const era = (p: PieceCard) => (STYLES.indexOf(style(p) as never) + 99) % 99; // those without one, at the end
   const by: Record<Sort, [(a: PieceCard, b: PieceCard) => number, (p: PieceCard) => string]> = {
-    level: [(a, b) => a.level - b.level, (p) => LEVELS[p.level] || 'Sin nivel'],
+    level: [(a, b) => a.level - b.level, (p) => LEVELS[p.level] || 'No level'],
     author: [(a, b) => words(author(a), author(b)), author],
-    style: [(a, b) => era(a) - era(b), (p) => style(p) || 'Otros'],
+    style: [(a, b) => era(a) - era(b), (p) => style(p) || 'Other'],
     title: [(a, b) => words(a.title, b.title), (p) => letter(p.title)],
     time: [(a, b) => a.duration - b.duration, (p) => length(p.duration)],
     pace: [(a, b) => pulses(a) - pulses(b), (p) => pace(pulses(p))],
-    key: [(a, b) => pitch(a.keyName) - pitch(b.keyName), (p) => p.keyName || 'Sin tonalidad'],
+    key: [(a, b) => pitch(a.keyName) - pitch(b.keyName), (p) => p.keyName || 'No key'],
     kind: [(a, b) => kinds.indexOf(kindOf(a)) - kinds.indexOf(kindOf(b)), kindOf],
     recent: [(a, b) => last(b.id) - last(a.id), (p) => ago(last(p.id), now)],
   };

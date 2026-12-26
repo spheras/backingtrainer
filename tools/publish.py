@@ -17,13 +17,17 @@ HOLD = {
     for f in (DIST / "content").glob("*/piece.json")
     if json.loads(f.read_text(encoding="utf8")).get("private")
 }  # still under copyright: only for the copy at home
-git = lambda *a, cwd=ROOT: subprocess.run(
-    ["git", *a], cwd=cwd, check=True, capture_output=True, text=True, encoding="utf8"
-).stdout.strip()
 
-assert (DIST / "index.html").exists(), "falta compilar: npm run build"
-assert HOLD, "no se sabe qué piezas son privadas: python -m bt.legacy"
-assert WHERE.strip("/. ") == WHERE and WHERE, "hace falta una carpeta"
+
+def git(*a, cwd=ROOT):
+    return subprocess.run(
+        ["git", *a], cwd=cwd, check=True, capture_output=True, text=True, encoding="utf8"
+    ).stdout.strip()
+
+
+assert (DIST / "index.html").exists(), "build it first: npm run build"
+assert HOLD, "which pieces are private is not known: python -m bt.legacy"
+assert WHERE.strip("/. ") == WHERE and WHERE, "a folder is needed"
 if subprocess.run(
     ["git", "rev-parse", "-q", "--verify", "refs/heads/gh-pages"], cwd=ROOT, capture_output=True
 ).returncode:
@@ -39,7 +43,7 @@ try:
     d["pieces"] = [p for p in d["pieces"] if p["id"] not in HOLD]
     i.write_text(json.dumps(d, ensure_ascii=False, separators=(",", ":")), encoding="utf8")
     (tmp / ".nojekyll").touch()
-    e = to / "content/en.json"
+    e = to / "content/es.json"
     e.write_text(
         json.dumps(
             {k: v for k, v in json.loads(e.read_text(encoding="utf8")).items() if k not in HOLD},
@@ -59,7 +63,7 @@ try:
         git("commit", "-m", f"BackingTrainer 2 in /{WHERE}/ ({git('rev-parse', '--short', 'HEAD')})", cwd=tmp)
     size = sum(f.stat().st_size for f in to.rglob("*") if f.is_file())
     print(
-        f"{len(d['pieces'])} piezas, {size / 1e6:.0f} MB en gh-pages:/{WHERE}/, commit {git('rev-parse', '--short', 'gh-pages')}. Sin subir."
+        f"{len(d['pieces'])} pieces, {size / 1e6:.0f} MB in gh-pages:/{WHERE}/, commit {git('rev-parse', '--short', 'gh-pages')}. Not pushed."
     )
 finally:
     git("worktree", "remove", "--force", str(tmp))

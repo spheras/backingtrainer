@@ -1,10 +1,10 @@
 import type { PieceState, Rating, Session } from './types';
 
-export const LEVELS = ['', 'Primeras notas', 'Fácil', 'Intermedio', 'Avanzado', 'Reto'];
+export const LEVELS = ['', 'First notes', 'Easy', 'Intermediate', 'Advanced', 'Challenge'];
 export const RATINGS: Record<Rating, string> = {
-  lost: 'Me he perdido',
-  some: 'Con algún fallo',
-  clean: 'Limpia',
+  lost: 'I got lost',
+  some: 'A few slips',
+  clean: 'Clean',
 };
 
 export const newState = (profile: string, piece: string): PieceState => ({

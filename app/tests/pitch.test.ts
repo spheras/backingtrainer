@@ -37,7 +37,7 @@ describe('tuner', () => {
     ).toBeNull();
   });
   it('names notes', () => {
-    expect(toNote(440)).toMatchObject({ midi: 69, name: 'La', octave: 4 });
+    expect(toNote(440)).toMatchObject({ midi: 69, name: 'A', octave: 4 });
     expect(toNote(442, 442).cents).toBeCloseTo(0);
   });
 });

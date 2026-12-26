@@ -26,11 +26,11 @@ function whole() {
   <div class="screen pc">
     <div class="art" style="view-transition-name: cover"><Cover :card="card" wide /></div>
     <div class="top row">
-      <button class="btn round soft" :aria-label="t('Volver')" @click="back()"><Icon name="back" /></button
+      <button class="btn round soft" :aria-label="t('Back')" @click="back()"><Icon name="back" /></button
       ><span class="grow" /><button
         class="btn round soft"
         :aria-pressed="fav"
-        :aria-label="fav ? t('Quitar de favoritas') : t('Añadir a favoritas')"
+        :aria-label="fav ? t('Remove from favourites') : t('Add to favourites')"
         @click="patchState(card.id, { fav: !fav })"
       >
         <Icon name="heart" :fill="fav" />
@@ -40,13 +40,13 @@ function whole() {
       <h1>{{ card.title }}</h1>
       <p class="sub">{{ t(card.composer) }} · {{ card.subtitle }}</p>
       <button class="btn main big all" @click="whole">
-        <Icon name="play" :size="30" />{{ t('Tocar la obra entera')
+        <Icon name="play" :size="30" />{{ t('Play the whole work')
         }}<span class="at num">{{ mmss(card.duration) }}</span>
       </button>
       <p v-if="card.about" class="about">{{ card.about }}</p>
       <h2>
-        {{ t('Movimientos')
-        }}<small v-if="done" class="num">{{ t('{0} de {1} tocados', done, moves.length) }}</small>
+        {{ t('Movements')
+        }}<small v-if="done" class="num">{{ t('{0} of {1} played', done, moves.length) }}</small>
       </h2>
       <ol>
         <li v-for="(m, i) in moves" :key="m.id">

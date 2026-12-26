@@ -1,4 +1,4 @@
-"""Uses the app as a person would.  python tests/app_e2e.py [scenario ...]   (app served at :4173, pip install playwright)"""
+"""Uses the app as a person would.  python tests/app_e2e.py [scenario ...]   (the built app served at :4173, or at BT_URL; pip install playwright)"""
 
 import json
 import os
@@ -10,16 +10,32 @@ from pathlib import Path
 
 from playwright.sync_api import sync_playwright
 
-URL = "http://127.0.0.1:4173/"
+URL = os.environ.get("BT_URL", "http://127.0.0.1:4173/")
 ROOT = Path(__file__).resolve().parent.parent
 CONTENT = ROOT / "public/content"
 SHOTS = Path(sys.argv[1]) if len(sys.argv) > 1 and "/" in sys.argv[1] else None
 
 
+def content(name="index"):
+    return json.loads((CONTENT / f"{name}.json").read_text(encoding="utf8"))
+
+
+def spanish():
+    "every piece, with the titles that a browser in Spanish shows"
+    es = content("es")
+    return [p | es[p["id"]] for p in content()["pieces"]]
+
+
+def said(en):
+    "what the app says in Spanish for a text in English"
+    s = (ROOT / "src/core/es.ts").read_text(encoding="utf8")
+    return re.search(rf"^  '?{re.escape(en)}'?:\s+'(.+)',$", s, re.M)[1]
+
+
 def gathered():
     "the catalogue as it is shown: the movements of a work make up one entry"
     out = {}
-    for p in json.loads((CONTENT / "index.json").read_text(encoding="utf8"))["pieces"]:
+    for p in spanish():
         m = re.search(r" · (\d+)$", p["title"])
         w = p["id"].rsplit("-", 1)[0] if m and p["id"].endswith("-" + m[1]) else p["id"]
         out.setdefault(w, []).append(p)
@@ -110,12 +126,7 @@ def finish(a):
     time.sleep(0.8)
     a.shot("finish1")
     ss = a.db("sessions")
-    assert (
-        len(ss) == 1
-        and ss[0]["completed"]
-        and ss[0]["rate"] == 1.3
-        and 28 < ss[0]["seconds"] < 40
-    ), ss
+    assert len(ss) == 1 and ss[0]["completed"] and ss[0]["rate"] == 1.3 and 28 < ss[0]["seconds"] < 40, ss
     a.g.click("text=Limpia")
     time.sleep(0.4)
     a.shot("finish2")
@@ -182,7 +193,7 @@ def loops(a):
 def everything(a):
     "opens every piece: what is drawn is what sounds   (PART=1/3 opens one third)"
     a.enter()
-    idx = json.loads((CONTENT / "index.json").read_text(encoding="utf8"))["pieces"]
+    idx = spanish()
     bad = []
     slow = 0
     k, n = map(int, os.environ.get("PART", "1/1").split("/"))
@@ -269,16 +280,10 @@ def catalogue(a):
     panel = lambda t: g.click(f'dialog .o:has-text("{t}")')
     assert num() == len(P)
     g.click('.lvs button:has-text("Fácil")')
-    assert (
-        g.evaluate(heads) == ["Fácil"]
-        and now() == ask(lambda p: p["level"] == 2)
-        and num() == len(now())
-    )
+    assert g.evaluate(heads) == ["Fácil"] and now() == ask(lambda p: p["level"] == 2) and num() == len(now())
     a.shot("cat-level")
     g.click('aside .o:has-text("Oboe")')
-    assert now() == ask(
-        lambda p: p["level"] == 2 and p["range"][0] >= 58 and p["range"][1] <= 86
-    )
+    assert now() == ask(lambda p: p["level"] == 2 and p["range"][0] >= 58 and p["range"][1] <= 86)
     g.click('aside .o:has-text("Oboe")')
     g.set_viewport_size({"width": 390, "height": 844})
     assert not g.locator("aside").is_visible()
@@ -291,9 +296,7 @@ def catalogue(a):
     )
     panel("Intermedio")
     a.shot("cat-filters")
-    assert now() == ask(
-        lambda p: p["level"] in (2, 3) and p["range"][0] >= 54 and p["range"][1] <= 80
-    )
+    assert now() == ask(lambda p: p["level"] in (2, 3) and p["range"][0] >= 54 and p["range"][1] <= 80)
     assert g.inner_text(".foot .main") == f"Ver {num()} piezas"
     g.click(".foot .main")
     assert g.locator(".marks .chip").count() == 3
@@ -314,9 +317,7 @@ def catalogue(a):
     bar("Bach")
     assert now() == ask(bach) and g.evaluate(heads) == ["Bach, Johann Sebastian"]
     by("Duración")
-    assert now() == ask(bach) and g.locator(".marks .chip").all_inner_texts() == [
-        "Bach, Johann Sebastian"
-    ]
+    assert now() == ask(bach) and g.locator(".marks .chip").all_inner_texts() == ["Bach, Johann Sebastian"]
     bar("Hasta 2")
     assert now() == ask(lambda p: bach(p) and short(p))
     a.shot("cat-kept")  # the filter follows the order, and what was chosen stays
@@ -324,10 +325,10 @@ def catalogue(a):
     bar("Sol mayor")
     by("Título")
     assert g.locator(".marks .chip").count() == 3 and now() == ask(
-        lambda p: bach(p) and short(p) and p["keyName"] == "Sol mayor"
+        lambda p: bach(p) and short(p) and p["keyName"] == "G major"
     )
     g.click('.marks .chip:has-text("Bach")')
-    assert now() == ask(lambda p: short(p) and p["keyName"] == "Sol mayor")
+    assert now() == ask(lambda p: short(p) and p["keyName"] == "G major")
     g.click("text=Quitar todos")
     by("Nivel")
     by("Nivel")
@@ -338,7 +339,7 @@ def catalogue(a):
     g.wait_for_selector(".hero")
     g.click(".hd button >> nth=0")
     assert g.locator(".marks .chip").count() == 1 and now() == ask(
-        lambda p: p["collection"] == g.inner_text(".marks .chip")
+        lambda p: said(p["collection"]) == g.inner_text(".marks .chip")
     )
     g.click("text=Quitar todos")
     g.evaluate("document.querySelector('.screen').scrollTop = 900")
@@ -394,9 +395,7 @@ def bring(a):
             bar = 4 * 60 / 104
             pad = a.g.locator(".pad")
             for k in range(8):
-                a.g.wait_for_function(
-                    f"__app.where().media >= {0.6 + bar * k}", polling=5
-                )
+                a.g.wait_for_function(f"__app.where().media >= {0.6 + bar * k}", polling=5)
                 a.g.keyboard.press("Space")
             a.shot("import2")
             a.g.click("text=Terminar")
@@ -450,9 +449,7 @@ def alone(a):
     g.click(".acts .main")
     a.ready()
     a.shot("alone2")
-    band = (
-        "(() => [__stand.e.hasBand, __stand.e.hasSolo, __stand.parsed().bars.length])()"
-    )
+    band = "(() => [__stand.e.hasBand, __stand.e.hasSolo, __stand.parsed().bars.length])()"
     assert g.evaluate(band)[:2] == [False, False]
 
     def hears():
@@ -482,9 +479,7 @@ def alone(a):
     g.go_back()
     g.wait_for_selector(".chips")
     g.click('[aria-label="Añadir la mía"]')
-    g.locator("input[type=file]").nth(0).set_input_files(
-        str(CONTENT / "estrellita/score.musicxml")
-    )
+    g.locator("input[type=file]").nth(0).set_input_files(str(CONTENT / "estrellita/score.musicxml"))
     g.click('text="Seguir"')
     g.wait_for_selector("text=¿A qué tempo?")
     g.fill('[aria-label="Pulsos por minuto"]', "96")
@@ -576,10 +571,7 @@ def kids(a):
     a.g.wait_for_selector(".k")
     g = a.g
     assert (
-        g.evaluate(
-            "[...document.querySelectorAll('img')].every(i => i.getAttribute('src'))"
-        )
-        and not a.errors
+        g.evaluate("[...document.querySelectorAll('img')].every(i => i.getAttribute('src'))") and not a.errors
     )
     on = lambda: g.evaluate("document.documentElement.classList.contains('kids')")
     g.click("nav >> text=Ajustes")
@@ -631,9 +623,8 @@ def name(a):
     want = g.evaluate(
         "(() => { const p = __stand.parsed(); return Object.fromEntries(Object.keys(p.names).map(k => [k, p.names[k] + (p.signs[k] ?? '')])) })()"
     )
-    assert all(x["name"] == want[k] for k, x in seen.items()) and any(
-        "♯" in v for v in want.values()
-    )
+    do = dict(zip("CDEFGAB", ("Do", "Re", "Mi", "Fa", "Sol", "La", "Si"), strict=True))
+    assert all(x["name"] == do[want[k][0]] + want[k][1:] for k, x in seen.items()) and any("♯" in v for v in want.values())
     a.shot("name")
 
 
@@ -669,9 +660,7 @@ def smooth(a):
         time.sleep(0.4)
         m = sorted(d)[len(d) // 2]
         late = sum(x > m * 1.6 for x in d) / len(d)
-        print(
-            f"   {name}, CPU/{k}: {1000 / m:.0f} fps, late frames {late:.1%}, worst {max(d):.0f} ms, {q}"
-        )
+        print(f"   {name}, CPU/{k}: {1000 / m:.0f} fps, late frames {late:.1%}, worst {max(d):.0f} ms, {q}")
         assert q["on"] or name == "Ninguno"
         assert m < 18 and late < 0.05
 
@@ -703,9 +692,7 @@ def ear(a):
         a.g.evaluate(js, arg)
 
     def verdicts():
-        return a.g.evaluate(
-            "__stand.told().map(t => [t.h.v, t.h.midi ?? null, t.h.off ?? null])"
-        )
+        return a.g.evaluate("__stand.told().map(t => [t.h.v, t.h.midi ?? null, t.h.off ?? null])")
 
     solo = "new Promise(ok => { const e = __stand.e, a = e.ctx.createAnalyser(), b = new Float32Array(2048); let m = 0, n = 0; e.soloGain.connect(a); const f = () => { a.getFloatTimeDomainData(b); for (const x of b) m = Math.max(m, Math.abs(x)); if (++n < 60) setTimeout(f, 40); else { e.soloGain.disconnect(a); ok(m) } }; setTimeout(f, 300) })"
     a.g.evaluate("__stand.play(9)")
@@ -754,17 +741,11 @@ def ear(a):
     midi = a.g.evaluate("__stand.info().solo.map(n => n[2])")
     print(
         "   whole:",
-        {
-            k: (round(x, 3) if isinstance(x, float) else x)
-            for k, x in r.items()
-            if k != "notes"
-        },
+        {k: (round(x, 3) if isinstance(x, float) else x) for k, x in r.items() if k != "notes"},
     )
     assert r["leak"] and abs(r["delay"] - 0.15) < 0.08
     for i, x in bad.items():
-        assert v[i][0] == ("missing" if x is None else "wrong") and (
-            x is None or v[i][1] == midi[i] + x
-        ), (
+        assert v[i][0] == ("missing" if x is None else "wrong") and (x is None or v[i][1] == midi[i] + x), (
             i,
             x,
             v[i],
@@ -788,9 +769,7 @@ def touch(a):
     g.set_viewport_size({"width": 390, "height": 844})
     cdp = a.c.new_cdp_session(g)
     cdp.send("Emulation.setEmitTouchEventsForMouse", {"enabled": False})
-    cdp.send(
-        "Emulation.setTouchEmulationEnabled", {"enabled": True, "maxTouchPoints": 5}
-    )
+    cdp.send("Emulation.setTouchEmulationEnabled", {"enabled": True, "maxTouchPoints": 5})
     tiny = {}
 
     def fingers(kind, *pts):
@@ -798,9 +777,7 @@ def touch(a):
             "Input.dispatchTouchEvent",
             {
                 "type": kind,
-                "touchPoints": [
-                    {"x": x, "y": y, "id": i} for i, (x, y) in enumerate(pts)
-                ],
+                "touchPoints": [{"x": x, "y": y, "id": i} for i, (x, y) in enumerate(pts)],
             },
         )
 
@@ -820,9 +797,7 @@ def touch(a):
         ),
     )
     side("Para ti")
-    g.evaluate(
-        "document.querySelectorAll('section')[1].scrollIntoView({ block: 'center' })"
-    )
+    g.evaluate("document.querySelectorAll('section')[1].scrollIntoView({ block: 'center' })")
     time.sleep(0.4)
     y = g.locator("section h2").nth(1).bounding_box()["y"] + 12
     g.evaluate("window.__row = [...document.querySelectorAll('section .hs')][1]")
@@ -836,10 +811,7 @@ def touch(a):
     fingers("touchEnd")
     time.sleep(0.3)
     fingers("touchStart", (300, y + 110))
-    [
-        (fingers("touchMove", (300 - 25 * k, y + 110)), time.sleep(0.02))
-        for k in range(1, 10)
-    ]
+    [(fingers("touchMove", (300 - 25 * k, y + 110)), time.sleep(0.02)) for k in range(1, 10)]
     fingers("touchEnd")
     time.sleep(0.5)
     assert at()[1] > 60 and at()[0] == 0, ("the row must move", at())
@@ -910,8 +882,7 @@ def touch(a):
     fingers("touchEnd")
     time.sleep(1.4)
     assert (
-        g.evaluate("document.querySelector('.view').scrollTop") > top + 100
-        and a.st()["phase"] == "ready"
+        g.evaluate("document.querySelector('.view').scrollTop") > top + 100 and a.st()["phase"] == "ready"
     ), "one finger must scroll"
     n = g.evaluate(
         "__stand.parsed().bars.findIndex(b => { if (b.i < 9) return false; const r = document.getElementById(b.id).querySelector('g.staff>path').getBoundingClientRect(); return r.top > 250 && r.left > 10 })"
@@ -924,9 +895,7 @@ def touch(a):
     a.wait('__stand.s.phase=="playing"')
     time.sleep(2.5)
     q = a.st()["q"]
-    b = g.evaluate(
-        "i => { const b = __stand.parsed().bars[i]; return [b.q, b.end] }", n
-    )
+    b = g.evaluate("i => { const b = __stand.parsed().bars[i]; return [b.q, b.end] }", n)
     assert b[0] - 3.1 <= q <= b[1] + 6, (n, b, q)
     a.shot("touch6")
     fingers("touchStart", (200, 500))
@@ -981,9 +950,7 @@ def looks(a):
         "(() => { const m = {}; for (const [id, n] of Object.entries(__stand.parsed().names)) { const e = document.getElementById(id)?.querySelector('.notehead'); if (e) (m[n] ??= new Set()).add(getComputedStyle(e).color) } return Object.fromEntries(Object.entries(m).map(([k, v]) => [k, [...v]])) })()"
     )
     assert (
-        len(c) >= 6
-        and all(len(v) == 1 for v in c.values())
-        and len({v[0] for v in c.values()}) == len(c)
+        len(c) >= 6 and all(len(v) == 1 for v in c.values()) and len({v[0] for v in c.values()}) == len(c)
     ), c
     g.click("dialog .exp")
     g.click('dialog .fx >> text="Humo"')
@@ -992,12 +959,7 @@ def looks(a):
     g.keyboard.press("Escape")
     time.sleep(0.4)
     k = g.evaluate(KV)
-    assert (
-        k["paper"] == "paper"
-        and k["hue"] == "names"
-        and k["late"] == 1
-        and k["volBand"] == 0.5
-    ), k
+    assert k["paper"] == "paper" and k["hue"] == "names" and k["late"] == 1 and k["volBand"] == 0.5, k
     gone = "(() => { const s = __stand.s, ids = __stand.parsed().events.filter(e => !e.rest).map(e => ({ q: e.q, off: document.getElementById(e.ids[0]).classList.contains('ash') })); return { q: s.q, off: Math.max(...ids.filter(i => i.off).map(i => i.q), -1), next: Math.min(...ids.filter(i => !i.off && i.q >= 12).map(i => i.q)), n: ids.filter(i => i.off).length } })()"
     g.evaluate("__stand.play(12)")
     a.wait('__stand.s.where&&__stand.s.q>18.5&&__stand.s.where.state=="play"', 30)
@@ -1037,9 +999,9 @@ def cursor(a):
     a.shot("cursor")
     still = [r for r in seen if r["left"] > 0.12 and r["since"] > 0.08]
     print(f"   {len(still)} looks, {seen[0]['col']}")
-    assert len(still) > 25 and all(
-        r["in"] and r["right"] and r["col"] != r["pen"] for r in still
-    ), [r for r in still if not (r["in"] and r["right"])][:3]
+    assert len(still) > 25 and all(r["in"] and r["right"] and r["col"] != r["pen"] for r in still), [
+        r for r in still if not (r["in"] and r["right"])
+    ][:3]
     g.evaluate("__stand.pause()")
     time.sleep(0.3)
     assert g.locator("g.note.on").count() == 0
@@ -1226,9 +1188,7 @@ def work(a):
     time.sleep(0.3)
     g.go_back()
     g.wait_for_selector(".it,.c")
-    assert [s["piece"] for s in a.db("sessions") if s["completed"]] == [
-        "telemann-fantasia-6-1"
-    ]
+    assert [s["piece"] for s in a.db("sessions") if s["completed"]] == ["telemann-fantasia-6-1"]
 
 
 def taste(a):
@@ -1243,9 +1203,7 @@ def taste(a):
     assert b.inner_text() == "Oír una muestra"
     b.click()
     a.wait("window.__snd&&__snd.currentTime>.5")
-    assert (
-        b.inner_text() == "Parar la muestra" and 15 < g.evaluate("__snd.duration") < 24
-    )
+    assert b.inner_text() == "Parar la muestra" and 15 < g.evaluate("__snd.duration") < 24
     a.shot("taste")
     b.click()
     assert g.evaluate("__snd.paused") and b.inner_text() == "Oír una muestra"
@@ -1258,10 +1216,7 @@ def taste(a):
 
 SPANISH = r"[¿¡ñ«»]|\b(el|los|las|un|una|del|para|con|que|por|sin|voz|nota|notas|tocar|pieza|piezas|nivel|flauta|cuerdas?|banda|popular|tradicional|cada|todo|todas|mano|de)\b|[a-z](ción|dad)\b"
 FINE = ["Español", "Language · Idioma"] + [
-    x
-    for p in json.loads((CONTENT / "en.json").read_text(encoding="utf8")).values()
-    for x in (p.get("title", ""), p.get("subtitle", ""))
-    if len(x) > 8
+    x for p in content()["pieces"] for x in (p.get("title", ""), p.get("subtitle", "")) if len(x) > 8
 ]
 
 
@@ -1302,9 +1257,8 @@ def english(a):
     for i in range(g.locator(".chips .chip").count()):
         g.locator(".chips .chip").nth(i).click()
         see(f"sort{i}")
-    for x in ("für elise", "para elisa"):
-        g.fill("input[type=search]", x)
-        assert g.locator(".it").count() == 1, x
+    g.fill("input[type=search]", "für elise")
+    assert g.locator(".it").count() == 1
     g.fill("input[type=search]", "")
     g.set_viewport_size({"width": 390, "height": 844})
     g.click('[aria-label^="Filters"]')
@@ -1335,10 +1289,7 @@ def english(a):
     time.sleep(0.6)
     g.reload()
     g.wait_for_selector(".hero")
-    assert (
-        "Biblioteca" in g.inner_text("nav")
-        and g.evaluate("document.documentElement.lang") == "es"
-    )
+    assert "Biblioteca" in g.inner_text("nav") and g.evaluate("document.documentElement.lang") == "es"
     a.open("Las mañanitas", False)
     assert not left, left
 

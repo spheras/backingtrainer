@@ -75,7 +75,7 @@ function drop(id: string) {
 }
 </script>
 <template>
-  <Sheet :title="t('Altavoz')" @close="$emit('close')">
+  <Sheet :title="t('Speaker')" @close="$emit('close')">
     <div class="row wrap">
       <button
         v-for="s in settings.speakers"
@@ -85,7 +85,7 @@ function drop(id: string) {
         @click="settings.speaker = s.id"
       >
         {{ t(s.name) }}</button><button class="chip" @click="adding = !adding">
-        <Icon name="plus" :size="18" style="vertical-align: -4px" /> {{ t('Otro') }}
+        <Icon name="plus" :size="18" style="vertical-align: -4px" /> {{ t('Another') }}
       </button>
     </div>
     <form v-if="adding" class="row add" @submit.prevent="add">
@@ -93,14 +93,14 @@ function drop(id: string) {
         v-model="name"
         type="text"
         maxlength="24"
-        :placeholder="t('Altavoz del salón')"
-        :aria-label="t('Nombre del altavoz')"
-      /><button class="btn main">{{ t('Añadir') }}</button>
+        :placeholder="t('Living room speaker')"
+        :aria-label="t('Name of the speaker')"
+      /><button class="btn main">{{ t('Add') }}</button>
     </form>
     <p class="dim">
       {{
         t(
-          'La bola debe cruzar la línea justo cuando oyes el golpe. Si el golpe llega tarde, sube el retardo.',
+          'The ball should cross the line just as you hear the tick. If the tick comes late, raise the delay.',
         )
       }}
     </p>
@@ -109,17 +109,17 @@ function drop(id: string) {
       <div ref="ball" class="ball" />
     </div>
     <div class="row">
-      <button class="btn round soft" :aria-label="t('Bajar 10 milisegundos')" @click="set(ms - 10)">
+      <button class="btn round soft" :aria-label="t('Lower by 10 milliseconds')" @click="set(ms - 10)">
         <Icon name="minus" /></button
       ><Slider
         class="grow"
-        :label="t('Retardo')"
+        :label="t('Delay')"
         :min="0"
         :max="600"
         :step="5"
         :model-value="ms"
         @update:model-value="set"
-      /><button class="btn round soft" :aria-label="t('Subir 10 milisegundos')" @click="set(ms + 10)">
+      /><button class="btn round soft" :aria-label="t('Raise by 10 milliseconds')" @click="set(ms + 10)">
         <Icon name="plus" />
       </button>
     </div>
@@ -127,16 +127,16 @@ function drop(id: string) {
       <output class="num grow"
         >{{ t('{0} ms', ms)
         }}<small v-if="speaker.delay === null" class="dim">
-          {{ t('· calculado por el navegador') }}</small
+          {{ t('· worked out by the browser') }}</small
         ></output
       >
       <button v-if="speaker.id !== 'device'" class="btn soft" @click="drop(speaker.id)">
-        {{ t('Quitar') }}</button><button
+        {{ t('Remove') }}</button><button
         v-else-if="speaker.delay !== null"
         class="btn soft"
         @click="set(null)"
       >
-        {{ t('Automático') }}
+        {{ t('Automatic') }}
       </button>
     </div>
   </Sheet>

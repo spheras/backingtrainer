@@ -16,9 +16,9 @@ from . import build, check, render, score, tidy
 from .music import Piece
 from .music import Section as S
 
-MM = "Transcripción de Mike Magatagan."
+MM = "Transcribed by Mike Magatagan."
 BACH = "Johann Sebastian Bach"
-MINE = "Obra con derechos de autor: solo para uso personal, no se publica."  # `private`: tools/publish.py leaves these out
+MINE = "Work under copyright: for personal use only, not published."  # `private`: tools/publish.py leaves these out
 
 # n: number in the old catalogue; tracks: MIDI track -> instrument; mp3: recorded accompaniment instead of tracks
 # alone: a piece for one, without accompaniment
@@ -27,20 +27,20 @@ OLD = [
     dict(
         n="00001",
         id="mozart-andante",
-        title="Andante en Do",
-        subtitle="KV 315",
+        title="Andante in C",
+        subtitle="K. 315",
         composer="Wolfgang Amadeus Mozart",
         key="C",
         tracks={1: "piano", 2: "piano"},
         palette=("#174a3a", "#7a9b57", "#ffe9b0"),
         ambience="petals",
-        about="Escrito para flauta y orquesta hacia 1778. Aquí te acompaña el piano, con la obra entera.",
+        about="Written for flute and orchestra around 1778. Here the piano accompanies you, and the work is complete.",
     ),
     dict(
         n="00006",
         id="faure-sicilienne",
         by=MM,
-        title="Siciliana",
+        title="Sicilienne",
         subtitle="Op. 78",
         composer="Gabriel Fauré",
         key="g",
@@ -48,78 +48,78 @@ OLD = [
         palette=("#12343b", "#2c7a7b", "#ffd9a0"),
         ambience="fireflies",
         beat=1.5,
-        about="Una danza que se balancea, de la música para Pelléas et Mélisande. Imprescindible en el repertorio de flauta.",
+        about="A dance that sways, from the music for Pelléas et Mélisande. Essential flute repertoire.",
     ),
     dict(
         n="00007",
         id="massenet-meditation",
         by=MM,
-        title="Meditación de Thaïs",
-        subtitle="Ópera Thaïs, 1894",
+        title="Meditation from Thaïs",
+        subtitle="Opera Thaïs, 1894",
         composer="Jules Massenet",
         key="D",
         tracks={1: "piano", 2: "piano"},
         palette=("#5b2a4a", "#c86b7a", "#ffe0b0"),
         ambience="petals",
-        about="El solo de violín de la ópera, que las flautas adoptaron enseguida. Frases muy largas y agudos en piano.",
+        about="The violin solo from the opera, which flautists soon made their own. Very long phrases and soft high notes.",
     ),
     dict(
         n="00008",
         id="chopin-nocturno",
         by=MM,
-        title="Nocturno",
-        subtitle="Op. 9 n.º 2",
+        title="Nocturne",
+        subtitle="Op. 9 No. 2",
         composer="Frédéric Chopin",
         key="E-",
         tracks={2: "harp", 3: "harp"},
         palette=("#0b1f3a", "#4a5fa8", "#ffe3a3"),
         ambience="stars",
         beat=1.5,
-        about="El nocturno más conocido de Chopin con el arpa en el papel del piano. Los adornos son tuyos: tómate tu tiempo.",
+        about="Chopin’s best-known nocturne, with the harp in the piano’s place. The ornaments are yours: take your time.",
     ),
     dict(
         n="00010",
         id="pequenos-cisnes",
-        title="Danza de los pequeños cisnes",
-        subtitle="El lago de los cisnes",
-        composer="Piotr Ilich Chaikovski",
+        title="Dance of the Little Swans",
+        subtitle="Swan Lake",
+        composer="Pyotr Ilyich Tchaikovsky",
         key="g",
         tracks={1: "pvln", 2: "pvla"},
         palette=("#2b2050", "#7a8fd4", "#ffe9f0"),
         ambience="bubbles",
-        about="Cuatro bailarinas cogidas de las manos. Picado corto, igual y sin correr.",
+        about="Four dancers holding hands. Short, even tonguing, and no rushing.",
     ),
     dict(
         n="00012",
         id="lago-cisnes",
-        title="El lago de los cisnes",
-        subtitle="Escena, acto II",
-        composer="Piotr Ilich Chaikovski",
+        title="Swan Lake",
+        subtitle="Scene, Act II",
+        composer="Pyotr Ilyich Tchaikovsky",
         key="b",
         tracks={1: "harp", 2: "harp"},
         palette=("#0b3350", "#3d7fa6", "#fff0c8"),
         ambience="snow",
-        about="El tema del oboe que abre el acto de los cisnes, sobre los arpegios del arpa.",
+        about="The oboe theme that opens the swans’ act, over the harp’s arpeggios.",
     ),
     dict(
         n="00002",
         id="rosalina",
-        title="El observatorio de Rosalina",
+        title="Rosalina’s Observatory",
         subtitle="Super Mario Galaxy",
-        composer="Koji Kondo y Mahito Yokota",
+        composer="Koji Kondo and Mahito Yokota",
         key="D",
         tracks={1: "harp"},
         palette=("#131a4a", "#5a6fd0", "#ffe9b8"),
         ambience="stars",
         private=True,
         order=[(0, 23), (8, 39), (8, 23)],
-        about="El vals del observatorio, con el arpa en el papel de la segunda flauta.",
+        about="The observatory waltz, with the harp taking the second flute’s part.",
     ),
     dict(
         n="00003",
         id="flauta-para-hugo",
-        title="Flauta para Hugo",
-        subtitle="Vals",
+        title="Flute for Hugo",
+        subtitle="Waltz",
         composer="José Amuedo",
         key="C",
         tracks={},
@@ -128,8 +128,8 @@ OLD = [
         palette=("#0f3d4c", "#3aa0a0", "#ffe2a8"),
         ambience="fireflies",
         order=[(0, 61), (51, 56), (62, 104), (34, 56), (62, 64), (105, 142)],
-        rights="Obra de José Amuedo, con licencia CC BY-SA.",
-        about="Un vals escrito para flauta sola. Al final cambia a cuatro por cuatro: que no te pille.",
+        rights="Work by José Amuedo, under the CC BY-SA licence.",
+        about="A waltz written for solo flute. At the end it changes to four-four: don’t get caught out.",
     ),
     dict(
         n="00004",
@@ -142,26 +142,26 @@ OLD = [
         palette=("#2c3f6b", "#e58a5b", "#fff0c4"),
         ambience="petals",
         private=True,
-        about="El vals de la película Up, con piano.",
+        about="The waltz from the film Up, with piano.",
     ),
     dict(
         n="00005",
         id="minueto-duo",
-        title="Minueto en Fa",
-        subtitle="A dos voces",
+        title="Minuet in F",
+        subtitle="In two voices",
         composer="Christian Petzold",
         key="F",
         tracks={1: "clar"},
         palette=("#4a2f1b", "#b98b4e", "#fff0cf"),
         ambience="petals",
         order=[(0, 15), (0, 15), (16, 31), (16, 31)],
-        about="El minueto del cuaderno de Anna Magdalena Bach en dúo: tú llevas la melodía y el clarinete, el bajo. Con sus repeticiones.",
+        about="The minuet from Anna Magdalena Bach’s notebook as a duet: you take the tune and the clarinet the bass. With its repeats.",
     ),
     dict(
         n="00009",
         id="vals-adios",
-        title="Vals del adiós",
-        subtitle="Op. 69 n.º 1",
+        title="Farewell Waltz",
+        subtitle="Op. 69 No. 1",
         composer="Frédéric Chopin",
         key="A-",
         tracks={1: "piano", 2: "piano"},
@@ -169,20 +169,20 @@ OLD = [
         ambience="petals",
         by=MM,
         order=[(0, 64), (33, 63), (65, 129)],
-        about="Un vals melancólico que Chopin regaló al despedirse. Los adornos, ligeros y sin prisa.",
+        about="A wistful waltz that Chopin gave as a parting gift. Keep the ornaments light and unhurried.",
     ),
     dict(
         n="00011",
         id="aus-liebe",
         title="Aus Liebe",
-        subtitle="Pasión según san Mateo, n.º 49",
+        subtitle="St Matthew Passion, No. 49",
         composer=BACH,
         key="a",
         tracks={2: "harp", 3: "harp"},
         palette=("#1c2b3a", "#5f8191", "#f6e7c8"),
         ambience="fireflies",
         by=MM,
-        about="Una de las arias con flauta más hermosas que existen. Frases larguísimas sobre un acompañamiento que apenas pisa.",
+        about="One of the most beautiful arias with flute ever written. Very long phrases over an accompaniment that barely touches the ground.",
     ),
     dict(
         n="00013",
@@ -197,13 +197,13 @@ OLD = [
         palette=("#0c4a4a", "#e0a03c", "#fff1c9"),
         ambience="fireflies",
         private=True,
-        about="El clásico de la bossa nova, con la grabación de acompañamiento del catálogo antiguo.",
+        about="The bossa nova classic, with the backing recording from the old catalogue.",
     ),
     dict(
         n="00014",
         id="ave-maria",
-        title="Ave María",
-        subtitle="Op. 52 n.º 6",
+        title="Ave Maria",
+        subtitle="Op. 52 No. 6",
         composer="Franz Schubert",
         key="B",
         tracks={1: "piano", 2: "piano"},
@@ -211,25 +211,25 @@ OLD = [
         ambience="stars",
         by=MM,
         order=[(0, 29), (4, 32)],
-        about="Notas largas sobre el arpegio constante del piano. Todo está en el aire y en el sonido.",
+        about="Long notes over the piano’s constant arpeggio. It is all in the air and the sound.",
     ),
     dict(
         n="00015",
         id="fuga-mi-menor",
-        title="Fuga en mi menor",
+        title="Fugue in E minor",
         subtitle="BWV 962",
-        composer="Atribuida a J. S. Bach",
+        composer="Attributed to J. S. Bach",
         key="e",
         tracks={1: "piano", 2: "piano"},
         palette=("#22301f", "#6f8f5a", "#f4ecc8"),
         ambience="fireflies",
         by=MM,
-        about="A tres voces: tú llevas una y el piano, las otras dos. Cuando entra el tema en otra voz, déjale sitio.",
+        about="In three voices: you take one and the piano the other two. When the theme enters in another voice, make room for it.",
     ),
     dict(
         n="00016",
         id="fuga-fa-sostenido",
-        title="Fuga en fa sostenido menor",
+        title="Fugue in F sharp minor",
         subtitle="BWV 859",
         composer=BACH,
         key="f#",
@@ -237,12 +237,12 @@ OLD = [
         palette=("#2b1d33", "#7b5c8f", "#f3e3cf"),
         ambience="snow",
         by=MM,
-        about="Del primer libro del Clave bien temperado, a cuatro voces. La flauta entra la última: cuenta bien los compases de espera.",
+        about="From the first book of The Well-Tempered Clavier, in four voices. The flute comes in last: count your rests carefully.",
     ),
     dict(
         n="00017",
         id="fuga-sol-menor",
-        title="Fuga en sol menor",
+        title="Fugue in G minor",
         subtitle="BWV 1000",
         composer=BACH,
         key="g",
@@ -250,13 +250,13 @@ OLD = [
         palette=("#3a1d1d", "#a5583f", "#ffe7c2"),
         ambience="fireflies",
         by=MM,
-        about="Escrita para laúd, que aquí es un arpa, y muy exigente: muchas notas repetidas y pocas pausas para respirar.",
+        about="Written for the lute, here played by a harp, and very demanding: many repeated notes and few places to breathe.",
     ),
     *[
         dict(
             n="00018",
             id=f"concierto-sol-{k}",
-            title=f"Concierto en Sol · {k}",
+            title=f"Concerto in G · {k}",
             subtitle=f"BWV 986 · {name}",
             composer=BACH,
             key="G",
@@ -280,7 +280,7 @@ OLD = [
                 (4, 4),
                 1,
                 None,
-                "Primer movimiento del concierto que Bach arregló para teclado. Aquí el arpa hace la guitarra del arreglo.",
+                "The first movement of the concerto Bach arranged for keyboard. Here the harp plays the guitar part of the arrangement.",
             ),
             (
                 2,
@@ -290,7 +290,7 @@ OLD = [
                 (4, 4),
                 1,
                 None,
-                "El movimiento lento, muy breve: tiempo para cantar cada nota.",
+                "The slow movement, very brief: time to make every note sing.",
             ),
             (
                 3,
@@ -300,7 +300,7 @@ OLD = [
                 (12, 8),
                 1.5,
                 (240, 280.5, 282),
-                "El final, a ritmo de giga: tres notas por pulso y sin correr.",
+                "The finale, a jig: three notes to a beat and no rushing.",
             ),
         ]
     ],
@@ -308,7 +308,7 @@ OLD = [
         dict(
             n="00019",
             id=f"sonata-la-{k}",
-            title=f"Sonata en La · {k}",
+            title=f"Sonata in A · {k}",
             subtitle=f"BWV 1015 · {name}",
             composer=BACH,
             key=key,
@@ -333,7 +333,7 @@ OLD = [
                 (6, 8),
                 1.5,
                 None,
-                "Una conversación tranquila entre la flauta y las dos manos del piano.",
+                "A quiet conversation between the flute and the pianist’s two hands.",
             ),
             (
                 2,
@@ -344,7 +344,7 @@ OLD = [
                 (3, 4),
                 1,
                 None,
-                "Mucho dedo y poco descanso. Empieza despacio y ve subiendo.",
+                "Busy fingers and little rest. Begin slowly and work it up.",
             ),
             (
                 3,
@@ -355,7 +355,7 @@ OLD = [
                 (4, 4),
                 1,
                 None,
-                "Un canon: la mano derecha del piano repite lo que tú tocas mientras la izquierda no para.",
+                "A canon: the pianist’s right hand repeats what you play while the left never stops.",
             ),
             (
                 4,
@@ -366,7 +366,7 @@ OLD = [
                 (2, 2),
                 2,
                 (596, 784, 788),
-                "El final, rápido y fugado. Con la repetición escrita.",
+                "The finale, fast and fugal. With the repeat written out.",
             ),
         ]
     ],
@@ -374,7 +374,7 @@ OLD = [
         n="00020",
         id="misty",
         title="Misty",
-        subtitle="Balada de jazz",
+        subtitle="Jazz ballad",
         composer="Erroll Garner",
         key="E-",
         mp3=True,
@@ -383,19 +383,19 @@ OLD = [
         ambience="stars",
         private=True,
         order=[(0, 32), (1, 32)],
-        about="La balada de Garner, con la grabación de acompañamiento del catálogo antiguo.",
+        about="Garner’s ballad, with the backing recording from the old catalogue.",
     ),
     dict(
         n="00021",
         id="canon-cuerda",
-        title="Canon de Pachelbel",
-        subtitle="En Re, completo y con cuerda",
+        title="Pachelbel’s Canon",
+        subtitle="In D, complete and with strings",
         composer="Johann Pachelbel",
         key="D",
         tracks={1: "svn", 2: "vln", 3: "vc"},
         palette=("#1f3a5a", "#7fa8c9", "#fff2d0"),
         ambience="petals",
-        about="El canon entero: cada voz repite lo que tú tocas dos compases después, sobre las ocho notas del violonchelo.",
+        about="The whole canon: each voice repeats what you play two bars later, over the cello’s eight notes.",
     ),
 ]
 
@@ -419,9 +419,9 @@ def expand(text, o):
     bars = part.findall("measure")
     order = o.get("order")
     if o.get("mov"):  # a movement: from the bar that starts at `mov[0]` quarters
-        at, div, sig = [], 1, 4.0  # where each bar starts, by its time signature
+        at, size, div, sig = [], 0, 1, 4.0  # where each bar starts, by its time signature
         for m in bars:
-            at.append(round((at[-1] + size) if at else 0, 4))
+            at.append(round(at[-1] + size, 4) if at else 0)
             div = int(m.findtext("attributes/divisions") or div)
             t = m.find("attributes/time")
             if t is not None:
@@ -438,9 +438,12 @@ def expand(text, o):
                 top = max(top, pos)
             size = top or sig
         end = at[-1] + size
-        ix = lambda q: next(
-            (k for k, a in enumerate(at) if abs(a - q) < 0.01), len(bars) if abs(q - end) < 0.01 else None
-        )
+
+        def ix(q):
+            return next(
+                (k for k, a in enumerate(at) if abs(a - q) < 0.01), len(bars) if abs(q - end) < 0.01 else None
+            )
+
         a, b = map(ix, o["mov"])
         assert None not in (a, b), f"{o['id']}: no bar starts at {o['mov']}"
         order = [(a, b - 1)]
@@ -531,9 +534,12 @@ def one(folder, o):
     written = check.read(d / "score.musicxml")[1][0][3]
     solo = [[q, x, n] for q, x, n in solo if x > 0]  # grace notes stay in the score
     at = 0 if not o.get("mov") else o["mov"][0]
-    heard = lambda k: [
-        [q - at, min(x, end - q + at), n] for q, x, n in track(m, k) if at - 0.01 <= q < at + end - 0.01
-    ]
+
+    def heard(k):
+        return [
+            [q - at, min(x, end - q + at), n] for q, x, n in track(m, k) if at - 0.01 <= q < at + end - 0.01
+        ]
+
     parts = {}
     for k, i in o["tracks"].items():
         for z in heard(k):
@@ -569,7 +575,7 @@ def one(folder, o):
         id=o["id"],
         title=o["title"],
         composer=o["composer"],
-        collection="Repertorio",
+        collection="Repertoire",
         bpm=bpm,
         meter=sig,
         key=o["key"],
@@ -604,7 +610,7 @@ def one(folder, o):
     rights = (
         MINE
         if o.get("private")
-        else o.get("rights") or "Obra en dominio público. " + o.get("by", "Partitura del catálogo de 2017.")
+        else o.get("rights") or "Work in the public domain. " + o.get("by", "Score from the 2017 catalogue.")
     )
     meta = dict(
         id=p.id,
@@ -620,7 +626,7 @@ def one(folder, o):
         key=p.key,
         bars=len(bars),
         duration=round(len(fl) / render.SR, 2),
-        instrument="Flauta",
+        instrument="Flute",
         palette=list(o["palette"]),
         ambience=o["ambience"],
         fire=[],
@@ -629,12 +635,12 @@ def one(folder, o):
         credits=build.CREDITS,
         private=bool(o.get("private")),
         alone=alone,
-        parts=["Grabación"] if o.get("mp3") else list({render.INST[k][6]: 0 for k in parts}),
+        parts=["Recording"] if o.get("mp3") else list({render.INST[k][6]: 0 for k in parts}),
         band=[[k, round(q, 3), round(x, 3), n] for k, v in parts.items() for q, x, n in v],
         recipe="legacy7",
     )
     m = build.package(d, meta, solo, fl, sec, end)
-    return f"{p.id:20} nivel {m['level']} ({m['points']}) {m['duration']:.0f}s {len(bars)} compases a {bpm:.0f}, coincide {same:.0%} flauta {med:+.0f} ms ({len(err)}/{len(solo)})"
+    return f"{p.id:20} level {m['level']} ({m['points']}) {m['duration']:.0f}s {len(bars)} bars at {bpm:.0f}, {same:.0%} the same, flute {med:+.0f} ms ({len(err)}/{len(solo)})"
 
 
 if __name__ == "__main__":

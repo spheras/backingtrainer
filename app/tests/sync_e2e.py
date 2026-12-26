@@ -4,6 +4,7 @@ Needs the app served (npx vite preview --port 4173) and:  pip install playwright
 import base64
 import io
 import math
+import os
 import struct
 import sys
 import wave
@@ -65,7 +66,7 @@ with sync_playwright() as p:
         channel="chrome", args=["--autoplay-policy=no-user-gesture-required", "--mute-audio"]
     )
     g = b.new_page(locale="es-ES")
-    g.goto("http://127.0.0.1:4173/")
+    g.goto(os.environ.get("BT_URL", "http://127.0.0.1:4173/"))
     g.wait_for_selector("form")
     g.fill("input[type=text]", "T")
     g.click("text=Empezar")

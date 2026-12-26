@@ -3,7 +3,7 @@ import { t } from '../core/i18n';
 defineProps<{ n: number; size?: number; pop?: boolean }>();
 </script>
 <template>
-  <span class="s" role="img" :aria-label="t('{0} de 3 estrellas', n)"
+  <span class="s" role="img" :aria-label="t('{0} of 3 stars', n)"
     ><svg
       v-for="k in 3"
       :key="k"

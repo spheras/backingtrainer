@@ -2,9 +2,10 @@ import { computed, reactive, ref, shallowRef, watch } from 'vue';
 import type { PieceCard, PieceState, Profile, Session, Settings, Speaker } from './types';
 import { db, getKV, plain, setKV } from './db';
 import { applySession, newState } from './practice';
-import { catalogue, english, stored, tidy, worksAbout, type Texts } from './content';
+import { catalogue, spanish, stored, tidy, worksAbout, type Texts } from './content';
 import { gather, together } from './works';
 import { lang, speak, t } from './i18n';
+import { profileNow, speakerNow } from './once';
 import { tab } from './nav';
 
 const DEFAULTS: Settings = {
@@ -37,7 +38,7 @@ const DEFAULTS: Settings = {
   wait: 0,
   loopBreath: true,
   a4: 440,
-  speakers: [{ id: 'device', name: 'Este dispositivo', delay: null }],
+  speakers: [{ id: 'device', name: 'This device', delay: null }],
   speaker: 'device',
   keepAwake: true,
   invite: { no: 0, until: 0 },
@@ -47,20 +48,20 @@ export const profiles = ref<Profile[]>([]);
 export const profile = ref<Profile | null>(null);
 const raw = shallowRef<PieceCard[]>([]),
   texts = shallowRef<Texts>({});
-/** The catalogue, with its titles in the language in use. The Spanish ones are kept in `es`, to be found by them too. */
+/** The catalogue, with its titles in the language in use. The English ones are kept in `en`, to be found by them too. */
 export const pieces = computed(() =>
-  lang.value === 'es'
+  lang.value === 'en'
     ? raw.value
     : raw.value.map((p) => {
         const x = texts.value[p.id];
-        return x && !p.imported ? { ...p, ...x, es: `${p.title} ${p.subtitle}` } : p;
+        return x && !p.imported ? { ...p, ...x, en: `${p.title} ${p.subtitle}` } : p;
       }),
 );
 /** The same, as it is shown: the movements of a work, together */
 export const works = computed(() =>
   gather(
     pieces.value,
-    lang.value === 'es'
+    lang.value === 'en'
       ? worksAbout()
       : Object.fromEntries(Object.entries(texts.value).map(([k, x]) => [k, x.about ?? ''])),
   ),
@@ -101,6 +102,7 @@ export async function boot() {
     delete kept.fx;
     if (kept.tone === 'white') delete kept.tone;
   } // until then the notes went up in smoke and the cursor glided: now both are a choice
+  if (kept.speakers) kept.speakers = kept.speakers.map(speakerNow);
   Object.assign(settings, kept);
   speak(settings.lang);
   watch(
@@ -117,14 +119,14 @@ export async function boot() {
       saving = window.setTimeout(
         () =>
           void setKV('settings', settings).catch(() =>
-            toast('No se han podido guardar los ajustes: el navegador no deja escribir'),
+            toast('The settings could not be saved: the browser does not allow it'),
           ),
         250,
       );
     },
     { deep: true },
   );
-  profiles.value = await (await db()).getAll('profiles');
+  profiles.value = (await (await db()).getAll('profiles')).map(profileNow);
   const last = await getKV<string>('profile'),
     p = profiles.value.find((x) => x.id === last) ?? profiles.value[0];
   if (p) await enter(p);
@@ -132,13 +134,13 @@ export async function boot() {
 }
 export async function refreshPieces() {
   try {
-    if (lang.value === 'en' && !Object.keys(texts.value).length) texts.value = await english();
+    if (lang.value === 'es' && !Object.keys(texts.value).length) texts.value = await spanish();
     raw.value = await catalogue();
     loadError.value = '';
     offline.value = await stored(raw.value);
     void tidy(raw.value.filter((p) => !p.imported));
   } catch {
-    loadError.value = 'No se ha podido cargar la biblioteca. Comprueba la conexión y vuelve a intentarlo.';
+    loadError.value = 'The library could not be loaded. Check the connection and try again.';
   }
 }
 

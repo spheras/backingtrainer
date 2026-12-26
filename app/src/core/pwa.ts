@@ -57,7 +57,7 @@ export function startPwa() {
   void import('virtual:pwa-register')
     .then(({ registerSW }) => {
       const update = registerSW({
-        onNeedRefresh: () => toast('Hay una versión nueva', 'Actualizar', () => void update(true)),
+        onNeedRefresh: () => toast('There is a new version', 'Update', () => void update(true)),
       });
     })
     .catch(() => {});

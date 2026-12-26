@@ -31,14 +31,14 @@ const emit = defineEmits<{ toggle: [FacetId, string] }>();
             @click="emit('toggle', id, o.value)"
           >
             <Instrument v-if="id === 'instrument'" :name="o.value" :size="24" />{{ t(o.label)
-            }}<small v-if="id === 'instrument' && o.value === profile?.instrument">{{ t('el tuyo') }}</small
+            }}<small v-if="id === 'instrument' && o.value === profile?.instrument">{{ t('yours') }}</small
             ><span class="num">{{ o.n }}</span></button
           ><button
             v-if="some(options[id], id).length < options[id].length"
             class="chip o more"
             @click="open[id] = true"
           >
-            {{ t('Ver los {0}', options[id].length) }}
+            {{ t('See all {0}', options[id].length) }}
           </button>
         </div>
       </section></template

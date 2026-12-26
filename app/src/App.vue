@@ -29,10 +29,10 @@ watch(
 );
 watch(kids, (k) => document.documentElement.classList.toggle('kids', k), { immediate: true });
 const all: { id: Tab; icon: string; name: string }[] = [
-  { id: 'library', icon: 'library', name: 'Biblioteca' },
-  { id: 'progress', icon: 'progress', name: 'Progreso' },
-  { id: 'tuner', icon: 'tuner', name: 'Afinador' },
-  { id: 'settings', icon: 'settings', name: 'Ajustes' },
+  { id: 'library', icon: 'library', name: 'Library' },
+  { id: 'progress', icon: 'progress', name: 'Progress' },
+  { id: 'tuner', icon: 'tuner', name: 'Tuner' },
+  { id: 'settings', icon: 'settings', name: 'Settings' },
 ];
 const deep = computed(() => !!card.value || route.importing);
 const DRAWN: Record<string, string> = {
@@ -46,7 +46,7 @@ const DRAWN: Record<string, string> = {
   <main v-if="!profile" class="screen hello">
     <div class="card">
       <h1>BackingTrainer</h1>
-      <p class="dim">{{ t('Lee la partitura. La banda la pones tú detrás.') }}</p>
+      <p class="dim">{{ t('You read the score. The band plays behind you.') }}</p>
       <ProfileForm first @done="tab('library')" />
     </div>
   </main>
@@ -65,7 +65,7 @@ const DRAWN: Record<string, string> = {
         v-else
       />
     </main>
-    <nav v-if="!deep" :aria-label="t('Secciones')">
+    <nav v-if="!deep" :aria-label="t('Sections')">
       <button
         v-for="x in all"
         :key="x.id"
@@ -74,26 +74,22 @@ const DRAWN: Record<string, string> = {
       >
         <span><img v-if="kids" :src="pic(DRAWN[x.id])" alt="" /><Icon v-else :name="x.icon" /></span
         >{{
-          kids && x.id === 'progress'
-            ? t('Mis premios')
-            : kids && x.id === 'library'
-              ? t('Canciones')
-              : t(x.name)
+          kids && x.id === 'progress' ? t('My prizes') : kids && x.id === 'library' ? t('Songs') : t(x.name)
         }}
       </button>
     </nav>
   </div>
   <div class="toasts" aria-live="polite">
     <TransitionGroup name="t"
-      ><div v-for="t in toasts" :key="t.id" class="toast">
-        <span>{{ t.text }}</span><button
-          v-if="t.action"
+      ><div v-for="m in toasts" :key="m.id" class="toast">
+        <span>{{ m.text }}</span><button
+          v-if="m.action"
           @click="
-            t.run?.();
-            dismiss(t.id);
+            m.run?.();
+            dismiss(m.id);
           "
         >
-          {{ t.action }}
+          {{ m.action }}
         </button>
       </div></TransitionGroup
     >

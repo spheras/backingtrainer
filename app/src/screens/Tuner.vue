@@ -27,7 +27,7 @@ async function listen() {
   error.value = '';
   try {
     if (!navigator.mediaDevices?.getUserMedia)
-      throw new Error(t('El micrófono solo funciona en direcciones https.'));
+      throw new Error(t('The microphone only works on https addresses.'));
     const e = engine();
     await e.unlock();
     stream = await navigator.mediaDevices.getUserMedia({
@@ -44,10 +44,10 @@ async function listen() {
     error.value =
       x instanceof DOMException && x.name === 'NotAllowedError'
         ? window.top !== window
-          ? t('Esta página de prueba no puede usar el micrófono. En la app instalada sí funciona.')
-          : t('Sin permiso para usar el micrófono. Puedes dárselo en los ajustes del navegador.')
+          ? t('This test page cannot use the microphone. In the installed app it works.')
+          : t('No permission to use the microphone. You can give it in the settings of the browser.')
         : x instanceof DOMException
-          ? t('No se encuentra ningún micrófono.')
+          ? t('No microphone was found.')
           : (x as Error).message;
   } finally {
     busy = false;
@@ -169,7 +169,7 @@ const ok = () => !!note.value && Math.abs(shown.value) < 6;
 <template>
   <div class="screen">
     <div class="mid">
-      <h1>{{ t('Afinador') }}</h1>
+      <h1>{{ t('Tuner') }}</h1>
       <div class="panel main" :class="{ ok: ok() }">
         <template v-if="on"
           ><div class="n">
@@ -184,37 +184,37 @@ const ok = () => !!note.value && Math.abs(shown.value) < 6;
           <p class="num big">
             {{
               !note
-                ? t('Toca una nota larga')
+                ? t('Play a long note')
                 : ok()
-                  ? t('Afinada')
-                  : t(shown > 0 ? '{0} cents alta' : '{0} cents baja', Math.abs(Math.round(shown)))
+                  ? t('In tune')
+                  : t(shown > 0 ? '{0} cents sharp' : '{0} cents flat', Math.abs(Math.round(shown)))
             }}
           </p>
           <canvas ref="cv" aria-hidden="true" />
           <p class="dim">
             {{
               steady === null
-                ? t('La línea dibuja cómo se mueve tu nota')
+                ? t('The line draws how your note moves')
                 : steady < 5
-                  ? t('Muy estable')
+                  ? t('Very steady')
                   : steady < 12
-                    ? t('Con vibrato o algo de movimiento')
-                    : t('Se mueve bastante: apoya más el aire')
+                    ? t('With vibrato, or moving a little')
+                    : t('It moves quite a lot: support the air more')
             }}
           </p>
-          <button class="btn soft" @click="stop">{{ t('Parar') }}</button></template
+          <button class="btn soft" @click="stop">{{ t('Stop') }}</button></template
         >
         <template v-else
           ><Icon name="mic" :size="54" />
-          <p>{{ t('Toca una nota y mira si está alta o baja, y si se mantiene quieta.') }}</p>
+          <p>{{ t('Play a note and see whether it is sharp or flat, and whether it stays still.') }}</p>
           <p v-if="error" role="alert" class="er">{{ error }}</p>
-          <button class="btn main big" @click="listen">{{ t('Empezar') }}</button></template
+          <button class="btn main big" @click="listen">{{ t('Start') }}</button></template
         >
       </div>
       <div class="panel">
         <div class="row">
-          <h2 class="grow">{{ t('Nota de referencia') }}</h2>
-          <button v-if="drone !== null" class="btn soft" @click="quiet">{{ t('Silencio') }}</button>
+          <h2 class="grow">{{ t('Reference note') }}</h2>
+          <button v-if="drone !== null" class="btn soft" @click="quiet">{{ t('Silence') }}</button>
         </div>
         <div class="keys">
           <button
@@ -228,16 +228,16 @@ const ok = () => !!note.value && Math.abs(shown.value) < 6;
           </button>
         </div>
         <div class="row a4">
-          <span class="grow">{{ t('La central') }}</span><button
+          <span class="grow">{{ t('Concert A') }}</span><button
             class="btn round soft"
-            :aria-label="t('Bajar')"
+            :aria-label="t('Lower')"
             @click="settings.a4 = Math.max(430, settings.a4 - 1)"
           >
             <Icon name="minus" /></button
           ><b class="num">{{ t('{0} Hz', settings.a4) }}</b
           ><button
             class="btn round soft"
-            :aria-label="t('Subir')"
+            :aria-label="t('Raise')"
             @click="settings.a4 = Math.min(450, settings.a4 + 1)"
           >
             <Icon name="plus" />
@@ -246,13 +246,13 @@ const ok = () => !!note.value && Math.abs(shown.value) < 6;
         <p v-if="profile?.transpose" class="dim small">
           {{
             t(
-              'Los nombres son de sonido real, no las notas escritas para {0}.',
+              'The names are of concert pitch, not the notes written for {0}.',
               t(profile.instrument).toLowerCase(),
             )
           }}
         </p>
         <p v-if="settings.a4 !== 440" class="dim small">
-          {{ t('Las bandas de la biblioteca están afinadas a 440 Hz.') }}
+          {{ t('The bands in the library are tuned to 440 Hz.') }}
         </p>
       </div>
     </div>

@@ -15,7 +15,7 @@ function worker() {
     else p?.ok(e.data.ok);
   };
   w.onerror = (e) => {
-    for (const p of wait.values()) p.no(new Error(e.message || 'No se ha podido abrir la partitura'));
+    for (const p of wait.values()) p.no(new Error(e.message || 'The score could not be opened'));
     wait.clear();
     w = null;
   };

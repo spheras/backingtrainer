@@ -8,19 +8,19 @@ import Sheet from './Sheet.vue';
 const steps = ref(false);
 const STEPS = {
   ios: [
-    ['share', 'Toca el botón de compartir de Safari'],
-    ['plus', 'Elige «Añadir a pantalla de inicio»'],
-    ['check', 'Toca «Añadir» y ábrela desde su icono'],
+    ['share', 'Tap the share button in Safari'],
+    ['plus', 'Choose “Add to Home Screen”'],
+    ['check', 'Tap “Add”, and open it from its icon'],
   ],
   mac: [
-    ['file', 'Abre el menú Archivo de Safari'],
-    ['plus', 'Elige «Añadir al Dock»'],
-    ['check', 'Toca «Añadir» y ábrela desde su icono'],
+    ['file', 'Open the File menu in Safari'],
+    ['plus', 'Choose “Add to Dock”'],
+    ['check', 'Tap “Add”, and open it from its icon'],
   ],
   menu: [
-    ['more', 'Abre el menú del navegador'],
-    ['download', 'Elige «Instalar» o «Añadir a pantalla de inicio»'],
-    ['check', 'Toca «Añadir» y ábrela desde su icono'],
+    ['more', 'Open the menu of the browser'],
+    ['download', 'Choose “Install” or “Add to Home Screen”'],
+    ['check', 'Tap “Add”, and open it from its icon'],
   ],
 };
 async function go() {
@@ -29,24 +29,24 @@ async function go() {
 </script>
 <template>
   <template v-if="$slots.default"><slot v-if="way" :go="go" /></template>
-  <aside v-else-if="inviting" class="inv" :aria-label="t('Instalar la app')">
+  <aside v-else-if="inviting" class="inv" :aria-label="t('Install the app')">
     <img :src="'./icons/icon.svg'" alt="" width="58" height="58" />
     <div class="say">
-      <b>{{ t('Instálala, gana mucho') }}</b>
+      <b>{{ t('Better as an app') }}</b>
       <p>
-        {{ t('Pantalla completa para la partitura, su propio icono, y tu progreso queda mejor guardado.') }}
+        {{ t('The full screen for the score, its own icon, and your progress better kept.') }}
       </p>
     </div>
     <div class="do">
-      <button class="btn main" @click="go">{{ t('Instalar') }}</button><button
+      <button class="btn main" @click="go">{{ t('Install') }}</button><button
         class="btn soft"
         @click="putOff"
       >
-        {{ t('Ahora no') }}
+        {{ t('Not now') }}
       </button>
     </div>
   </aside>
-  <Sheet v-if="steps && way && way !== 'ask'" :title="t('Instalar la app')" @close="steps = false">
+  <Sheet v-if="steps && way && way !== 'ask'" :title="t('Install the app')" @close="steps = false">
     <ol>
       <li v-for="[icon, text] in STEPS[way]" :key="text">
         <i><Icon :name="icon" /></i>{{ t(text) }}
