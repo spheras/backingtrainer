@@ -13,7 +13,7 @@ N = 480
 BI = {"andersen", "bach", "beethoven", "clara"}
 IS = {"schumann"}
 OVAL = {"gauntlett": (0.5, 0.42, 0.52, 0.46)}
-SKIP = {"shield", "cornelius", "gauntlett", "carolan", "bizet", "debussy", "vivaldi", "gluck"}
+SKIP = {"shield", "cornelius", "gauntlett", "carolan", "debussy", "vivaldi"}
 # face: centre x, centre y, height, as fractions of the width, height, height of the picture (when the detector fails)
 ALSO = {"purcell": (0.5, 0.46, 0.47, 0.45), "work": (0.5, 0.62, 0.6, 0.6), "silcher": (0.33, 0.5, 0.26, 1)}
 LOW = {"satie": 0.8, "faure": 0.83}

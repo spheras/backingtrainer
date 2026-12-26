@@ -105,7 +105,7 @@ LIST = [
         title="Berceuse",
         subtitle="Six characteristic pieces op. 30, no. 2",
         rights=OLD
-        + "Zimmermann, Leipzig, 1880s (plate Z. 1134), Washington University in St. Louis, in the Internet Archive.",
+        + "Zimmermann, Leipzig, late 19th century (plate Z. 1134), Washington University in St. Louis, in the Internet Archive.",
         key="F",
         bpm=78,
         beat=1.5,
@@ -120,7 +120,7 @@ LIST = [
         title="Barcarole",
         subtitle="Six characteristic pieces op. 30, no. 3",
         rights=OLD
-        + "Zimmermann, Leipzig, 1880s (plate Z. 108), Washington University in St. Louis, in the Internet Archive.",
+        + "Zimmermann, Leipzig, late 19th century (plate Z. 108), Washington University in St. Louis, in the Internet Archive.",
         key="G",
         bpm=72,
         palette=("#17475a", "#74b3bd", "#f7ecd3"),

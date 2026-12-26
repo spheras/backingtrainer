@@ -784,6 +784,18 @@ export const ES: Record<string, string> = {
     'Sonidos: Salamander Grand Piano (Alexander Holm, CC BY 3.0) y VSCO 2 Community Edition (Versilian Studios, CC0).',
   'Sounds: VSCO 2 Community Edition (Versilian Studios, CC0).':
     'Sonidos: VSCO 2 Community Edition (Versilian Studios, CC0).',
+  'Work in the public domain, copied note by note for this app from an old edition: the full score of Orpheus edited by Alfred Dörffel (1821–1905), Peters, Leipzig, in the Internet Archive.':
+    'Obra en dominio público, copiada nota a nota para esta app de una edición antigua: la partitura de orquesta de Orfeo preparada por Alfred Dörffel (1821–1905), Peters, Leipzig, en Internet Archive.',
+  'Work in the public domain, copied note by note for this app from an old edition: Zimmermann, Leipzig, late 19th century (plate Z. 1134), Washington University in St. Louis, in the Internet Archive.':
+    'Obra en dominio público, copiada nota a nota para esta app de una edición antigua: Zimmermann, Leipzig, finales del siglo XIX (plancha Z. 1134), Universidad Washington en San Luis, en Internet Archive.',
+  'Work in the public domain, copied note by note for this app from an old edition: Zimmermann, Leipzig, late 19th century (plate Z. 108), Washington University in St. Louis, in the Internet Archive.':
+    'Obra en dominio público, copiada nota a nota para esta app de una edición antigua: Zimmermann, Leipzig, finales del siglo XIX (plancha Z. 108), Universidad Washington en San Luis, en Internet Archive.',
+  "Work in the public domain, copied note by note for this app from an old edition: Bizet's own vocal score of Carmen, Choudens, Paris. Scan: Internet Archive.":
+    'Obra en dominio público, copiada nota a nota para esta app de una edición antigua: la reducción para canto y piano de Carmen hecha por el propio Bizet, Choudens, París. Escaneada por Internet Archive.',
+  'Work in the public domain, copied note by note for this app from an old edition: the arrangement by Paul Wetzger (1870–1937), Zimmermann, Leipzig, 1910, in the Internet Archive.':
+    'Obra en dominio público, copiada nota a nota para esta app de una edición antigua: el arreglo de Paul Wetzger (1870–1937), Zimmermann, Leipzig, 1910, en Internet Archive.',
+  'Work in the public domain, copied note by note for this app from an old edition: Wilhelm Hansen, Copenhagen, 1921, University of North Carolina, in the Internet Archive.':
+    'Obra en dominio público, copiada nota a nota para esta app de una edición antigua: Wilhelm Hansen, Copenhague, 1921, Universidad de Carolina del Norte, en Internet Archive.',
   /* Exercises */
   Exercises: 'Ejercicios',
   Exercise: 'Ejercicio',
