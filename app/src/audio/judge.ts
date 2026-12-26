@@ -14,6 +14,7 @@ export interface Heard {
   v: Verdict;
   /** what sounded instead */ midi?: number;
   /** seconds after its moment, against the player's own usual */ off?: number;
+  /** how far from the pitch that sounded (`midi`, or the written one) at A 440, in cents; only when it could be read */ cents?: number;
 }
 export interface Report {
   notes: Heard[];
@@ -24,7 +25,7 @@ export interface Report {
   /** 0 to 1 of the notes that could be judged */ accuracy: number;
   /** too little was heard to say anything */ deaf: boolean;
   /** the speaker reached the microphone */ leak: boolean;
-  /** seconds from leaving the app until being recorded */ delay: number;
+  /** seconds from leaving the app until being recorded; without a leak it is seen in the playing, so the player's habit is in it, and 0 is not known */ delay: number;
   /** seconds the player tends to come after (or before, negative) the band; null when it cannot be known */ lean:
     number | null;
   /** cents against the band */ tuning: number | null;
@@ -232,68 +233,90 @@ export function judge(
   progress(0.8);
 
   // When the speaker is not heard (headphones), the delay is the one that makes the written notes appear
-  let D = D0;
   const at = (t: number) => Math.max(0, Math.min(frames - 1, Math.round((t * sr - N / 2) / HOP)));
-  const fit = (from: number, to: number) => {
-    let best = from,
-      top = -1;
-    const some =
-      expected.length > 160
-        ? expected.filter((_, i) => i % Math.ceil(expected.length / 160) === 0)
-        : expected;
-    for (let d = from; d <= to + 1e-9; d += 0.02) {
-      let s = 0;
-      for (const e of some) {
-        const m = at(Math.min(e.t1, e.t0 + 0.5) / 2 + e.t0 / 2 + d),
-          a = strength(P[m], e.midi),
-          o = Math.max(
-            strength(P[m], e.midi - 1),
-            strength(P[m], e.midi + 1),
-            strength(P[m], e.midi - 2),
-            strength(P[m], e.midi + 2),
-          );
-        s += a > o * 1.2 ? 1 : 0;
+  const some =
+    expected.length > 160 ? expected.filter((_, i) => i % Math.ceil(expected.length / 160) === 0) : expected;
+  /** How many of the written notes are there, that much later: near where they start and near where they end, as the middle of a long
+   * note says little about its moment */
+  const found = (d: number) => {
+    let s = 0;
+    for (const e of some) {
+      const edge = Math.min(0.1, (e.t1 - e.t0) / 2);
+      for (const t of [e.t0 + edge, e.t1 - edge]) {
+        const p = P[at(t + d)],
+          o = Math.max(...[-2, -1, 1, 2].map((c) => strength(p, e.midi + c)));
+        if (strength(p, e.midi) > o * 1.2) s += 0.5;
       }
-      if (s > top + 0.5) {
-        top = s;
-        best = d;
-      } else if (s > top - 0.5) best += 0.01;
     }
-    return best;
+    return s;
   };
-  if (!leak) D = fit(0, 0.6);
-  else {
-    const d = fit(Math.max(0, D0 - 0.12), D0 + 0.2);
-    D = D0 + (d - D0) * 0.6;
-  } // most people play a little behind or ahead
+  /** The delay, and all the others that would explain the playing almost as well: a little earlier or later, or a whole note away when
+   * they all last the same. With few notes one of them more or less means nothing: a delay counts for as much as the ones around it,
+   * and going away from the speaker's has to be worth it. */
+  const fit = (from: number, to: number) => {
+    const STEP = 0.02,
+      ds = Array.from({ length: Math.round((to - from) / STEP) + 1 }, (_, i) => from + i * STEP),
+      raw = ds.map(found),
+      v = raw.map((_, i) => {
+        const l = raw.slice(Math.max(0, i - 2), i + 3);
+        return l.reduce((a, x) => a + x, 0) / l.length - (leak ? Math.abs(ds[i] - D0) * 10 : 0);
+      }),
+      most = Math.max(...v);
+    let a = v.indexOf(most),
+      b = a;
+    while (a > 0 && v[a - 1] >= most - 0.5) a--;
+    while (b < v.length - 1 && v[b + 1] >= most - 0.5) b++;
+    const best = (ds[a] + ds[b]) / 2,
+      slack = Math.max(1.5, some.length * 0.03),
+      also = ds.filter((d, i) => v[i] >= most - slack && Math.abs(d - best) > 0.03);
+    return { best, all: [best - 0.03, best, best + 0.03, ...also] };
+  };
+  const when = leak ? fit(Math.max(0, D0 - 0.12), D0 + 0.2) : fit(0, 0.6),
+    D = when.best, // most people play a little behind or ahead
+    soonest = Math.min(...when.all),
+    latest = Math.max(...when.all);
 
-  // A flute is rarely at exactly 440. Read on the first harmonic high enough to be measured with care, and straight from the microphone
-  const cents: number[] = [];
-  for (const e of expected) {
-    if (e.t1 - e.t0 < 0.2) continue;
-    const i = at((e.t0 + e.t1) / 2 + D),
-      f0 = 440 * 2 ** ((e.midi - 69) / 12),
+  /** Cents from a pitch to the peak between `lo` and `hi`, in the middle of what sounded. Read on the first harmonic high enough to be
+   * measured with care, and straight from the microphone; null where the band could be what is read. */
+  const read = (e: Expected, midi: number, lo: number, hi: number): number | null => {
+    const mid = (e.t0 + e.t1) / 2 + D,
+      reach = Math.max(0, (e.t1 - e.t0) / 2 - N / sr / 2),
+      f0 = 440 * 2 ** ((midi - 69) / 12),
       h = Math.max(1, Math.ceil(700 / f0)),
       c = (f0 * h * N) / sr,
-      a = Math.floor(c * 2 ** (-0.6 / 12)),
-      b = Math.ceil(c * 2 ** (0.6 / 12));
-    if (b + 1 >= top) continue;
-    const m = M[i];
-    let k = a;
-    for (let j = a; j <= b; j++) if (m[j] > m[k]) k = j;
-    if (k === a || k === b || m[k] < 5 * L[i][k] || m[k] < 1e-3) continue;
-    const y0 = Math.log(m[k - 1] + 1e-9),
-      y1 = Math.log(m[k]),
-      y2 = Math.log(m[k + 1] + 1e-9);
-    cents.push(1200 * Math.log2(((k + (y0 - y2) / (2 * (y0 - 2 * y1 + y2) || 1)) * sr) / N / h / f0));
-  }
-  if (cents.length >= 8) tune = Math.max(-45, Math.min(45, median(cents))) / 100;
+      a = Math.floor(c * 2 ** (lo / 1200)),
+      b = Math.ceil(c * 2 ** (hi / 1200)),
+      l: number[] = [];
+    if (b + 1 >= top) return null;
+    for (let i = at(mid - reach); i <= at(mid + reach); i++) {
+      const m = M[i];
+      let k = a;
+      for (let j = a; j <= b; j++) if (m[j] > m[k]) k = j;
+      if (k === a || k === b || m[k] < 5 * L[i][k] || m[k] < 1e-3) continue;
+      const y0 = Math.log(m[k - 1] + 1e-9),
+        y1 = Math.log(m[k]),
+        y2 = Math.log(m[k + 1] + 1e-9);
+      l.push(1200 * Math.log2(((k + (y0 - y2) / (2 * (y0 - 2 * y1 + y2) || 1)) * sr) / N / h / f0));
+    }
+    return l.length ? median(l) : null;
+  };
+  // A flute is rarely at exactly 440. The short notes say it worse, but without them a fast passage would not be tuned
+  const tones = (from: number, to: number) =>
+    expected
+      .filter((e) => e.t1 - e.t0 >= from && e.t1 - e.t0 < to)
+      .map((e) => read(e, e.midi, -60, 60))
+      .filter((c) => c !== null);
+  let cents = tones(0.2, Infinity);
+  const steady = cents.length >= 8;
+  if (cents.length < 4) cents = [...cents, ...tones(0.12, 0.2)];
+  const tuned = cents.length >= 4;
+  if (tuned) tune = Math.max(-45, Math.min(45, median(cents))) / 100;
 
   // Every note: what is there against what should be there
-  const CAND = [-12, -3, -2, -1, 0, 1, 2, 3, 12],
+  const CAND = [-12, -3, -2, -1, 0, 1, 2, 3, 12, -4, 4],
     spec = new Float32Array(top),
     pred = new Float32Array(top);
-  const seen = expected.map((e, n) => {
+  const look = (e: Expected, n: number, D: number) => {
     const len = e.t1 - e.t0,
       edge = Math.min(0.06, len * 0.2),
       a = e.t0 + D + edge,
@@ -324,8 +347,8 @@ export function judge(
       own = s[4],
       hide = CAND.map((c) => strength(pred, e.midi + c));
     const f0 = 440 * 2 ** ((e.midi - 69 + tune) / 12),
-      peak = (h: number) => {
-        const c = (f0 * h * N) / sr;
+      peak = (h: number, by = 0) => {
+        const c = (f0 * 2 ** (by / 12) * h * N) / sr;
         let x = 0;
         for (let k = Math.floor(c * 0.985); k <= Math.ceil(c * 1.015) && k < top; k++)
           x = Math.max(x, spec[k]);
@@ -338,11 +361,14 @@ export function judge(
       s,
       own,
       hide,
+      /** whether that other pitch has its own first harmonics, or only one that may belong to another note */
+      real: CAND.map((c) => Math.max(peak(1, c), peak(2, c)) > 0.3 * Math.max(peak(3, c), peak(4, c))),
       odd: peak(1) + peak(3),
       even: peak(2) + peak(4),
-      sub: peak(0.5) + peak(1.5),
+      sub: Math.min(peak(0.5), peak(1.5)), // both, as one of them alone may be a neighbour
     };
-  });
+  };
+  const seen = expected.map((e, n) => look(e, n, D));
   const near = [1, 2, 3, 5, 6, 7],
     loud = median(seen.map((x) => Math.max(x.own, ...near.map((k) => x.s[k])))),
     noise =
@@ -351,27 +377,91 @@ export function judge(
             Math.floor(quiet.length * 0.9)
           ]
         : 0,
-    floor = Math.max(0.2 * loud, noise * 1.6);
-  const out: Heard[] = seen.map((x) => {
-    let k = 1;
-    for (const c of near) if (x.s[c] > x.s[k]) k = c;
-    const rival = x.s[k],
-      prev = expected[x.n - 1]?.midi,
-      next = expected[x.n + 1]?.midi,
+    floor = Math.max(0.2 * loud, noise * 1.6, N * 1e-5); // the last one, for a microphone that gives nothing
+  const rivalOf = (x: (typeof seen)[number]) => near.reduce((k, c) => (x.s[c] > x.s[k] ? c : k));
+  /** Whether what sounded is a written note so close that the window reaches it: a late change, or the room still ringing. In a short
+   * note its octaves count too, and so does what is beside it if that sounds as well: it is the same note, sharp or flat. */
+  const nearby = (x: (typeof seen)[number], midi: number) =>
+    expected.slice(Math.max(0, x.n - 4), x.n + 5).some((e) => {
+      const far = Math.abs(e.midi - midi);
+      return (
+        e !== x.e &&
+        e.t1 > x.e.t0 - 0.1 &&
+        e.t0 < x.e.t1 + 0.1 &&
+        (!far ||
+          (x.len < 0.45 && far === 12) ||
+          (x.len < N / sr &&
+            far === 1 &&
+            x.s[CAND.indexOf(e.midi - x.e.midi)] > 0.4 * x.s[CAND.indexOf(midi - x.e.midi)]))
+      );
+    });
+  const first = (x: (typeof seen)[number], pure = 0.03): Heard => {
+    const k = rivalOf(x),
+      rival = x.s[k],
       who = x.e.midi + CAND[k];
-    if (x.own < floor && rival < floor)
-      return { v: x.hide[4] > 0.5 * loud || x.len < 0.16 || x.own > floor * 0.5 ? 'doubt' : 'missing' }; // the band may be covering it, or it was soft, as the lowest notes are
+    if (x.own < floor && rival < floor) {
+      if (x.own > 0.7 * floor && x.own > 3 * rival) return { v: 'ok' }; // soft, as the lowest notes are, and nothing else sounds
+      // The band may be covering it, or it was too soft or too short to say
+      const unsure = x.hide[4] > 0.3 * loud || x.len < 0.2 || x.own > floor * 0.25;
+      return { v: unsure ? 'doubt' : 'missing' };
+    }
     if (x.own >= rival * 0.92) {
-      if (x.len > 0.2 && x.odd < 0.06 * x.even && x.s[8] > x.own && x.hide[8] < 0.3 * x.s[8])
-        return { v: 'wrong', midi: x.e.midi + 12 };
-      if (x.len > 0.2 && x.sub > 0.9 * x.odd && x.hide[0] < 0.15 * x.s[0])
-        return { v: 'wrong', midi: x.e.midi - 12 };
+      const octave = (by: number): Heard =>
+        x.len < 0.45 && nearby(x, x.e.midi + by) ? { v: 'doubt' } : { v: 'wrong', midi: x.e.midi + by };
+      if (
+        x.len > 0.2 &&
+        x.odd < pure * x.even &&
+        x.s[8] > x.own &&
+        x.hide[8] < 0.3 * x.s[8] &&
+        x.hide[4] < x.own
+      )
+        return octave(12);
+      if (x.len > 0.2 && x.sub > 0.3 * x.odd && x.hide[0] < 0.15 * x.s[0]) return octave(-12);
       return { v: x.own >= floor ? 'ok' : 'doubt' };
     }
-    if (x.len < 0.14 || rival < x.own * 1.35 || rival < floor * 1.3 || x.hide[k] > 0.6 * rival)
+    if (
+      x.len < 0.14 ||
+      !x.real[k] ||
+      rival < x.own * 2.2 || // the written note sounds too
+      rival < floor * 1.3 ||
+      x.hide[k] > 0.6 * rival ||
+      x.hide[4] > 5 * rival
+    )
       return { v: 'doubt' };
-    if ((who === prev || who === next) && x.len < 0.45) return { v: 'doubt' }; // a late change, or the room still ringing
+    if ((x.len < 0.45 || x.own > floor * 0.8) && nearby(x, who)) return { v: 'doubt' };
     return { v: 'wrong', midi: who };
+  };
+  /** A mistake is only one if nothing else explains it, at any of the delays that are possible */
+  const excused = (x: (typeof seen)[number], h: Heard) => {
+    const { e } = x,
+      a = Math.round((e.t0 + soonest) * sr),
+      b = Math.round((e.t1 + latest) * sr);
+    if (a < 0 || b > mic.length) return true; // it was not recorded whole
+    for (let i = a, still = 0; i < b; i++) {
+      still = mic[i] ? 0 : still + 1;
+      if (still > 0.05 * sr) return true; // no microphone is that silent: it was cut off
+    }
+    const by = h.midi === undefined ? 0 : h.midi - e.midi;
+    if (Math.abs(by) === 1) {
+      // sharp or flat, or with vibrato, is not another note
+      const c = read(e, e.midi, by > 0 ? -60 : -160, by > 0 ? 160 : 60);
+      if (c === null ? !tuned : (c - tune * 100) * by < 65) return true;
+    }
+    for (const d of when.all) {
+      const y = look(e, x.n, d);
+      if (Math.abs(by) === 12) {
+        if (first(y, 0.06).midi !== h.midi) return true;
+      } else if (y.own >= floor && y.own >= y.s[rivalOf(y)] * 0.92) return true;
+    }
+    return false;
+  };
+  const out: Heard[] = seen.map((x) => {
+    const mid = ((x.e.t0 + x.e.t1) / 2 + D) * sr;
+    if (mid < 0 || mid > mic.length) return { v: 'doubt' };
+    const h = first(x);
+    if ((h.v === 'wrong' || h.v === 'missing') && excused(x, h)) return { v: 'doubt' };
+    const c = h.v === 'ok' || h.v === 'wrong' ? read(x.e, h.midi ?? x.e.midi, -80, 80) : null;
+    return c === null ? h : { ...h, cents: Math.round(c) };
   });
 
   // Moments: when the written pitch comes in, seen with a short window
@@ -430,8 +520,8 @@ export function judge(
     accuracy: sure2 ? ok / sure2 : 0,
     deaf: ok < Math.max(3, 0.2 * out.length) || sure2 < 0.4 * out.length,
     leak,
-    delay: leak ? delay : 0,
+    delay: leak ? delay : (usual ?? (latest - soonest < 0.15 ? D : 0)),
     lean: leak && usual !== null ? usual - delay : null,
-    tuning: cents.length >= 8 ? Math.round(tune * 100) : null,
+    tuning: steady ? Math.round(tune * 100) : null,
   };
 }

@@ -34,6 +34,12 @@ It is not recorded: `audio/voice.ts` plays it on the spot from nine real notes (
 
 `tap.worklet.js` records the microphone and what is sounding with the same samples, so the delay is measured by itself and any speed is fine. It is judged after stopping, in a worker (`audio/judge.ts`); when in doubt, nothing is marked. What must never get worse is a right note marked as a mistake.
 
+- A player is a little early or late against the speaker, and that is guessed from the notes. With few notes, or notes that all last the same, several delays explain the playing almost as well: a mistake has to be one at all of them.
+- The window lasts 170 ms, longer than a fast note: what sounds in it may be the note beside, one of its harmonics or the room. A note that is sharp, or with vibrato, is not a semitone higher.
+- The sound card may skip: what was recorded before is kept, with silence in the hole. What was not recorded is not judged, and a microphone that gives nothing is not a perfect performance.
+- `delay` in the report is also given with headphones, but then it is seen in the playing and has the habit of the player in it.
+- `ear_bench.mjs` judges every recording whole and as if the player had stopped after 5, 8, 13 and 20 seconds. Limits tuned with some pieces have to be checked with others (`python -m bt.earcases DIR piece ...`): that is where the last faults were. `JUDGE=file.ts` measures another version.
+
 ## Catalogue
 
 Filters with counts are in `core/filter.ts` (a new facet is one entry in `FACETS`) and orders in `core/catalog.ts`. The filter at hand (`ui/Bar.vue`) is that of the order in use (`BAR`), and what was chosen stays when the order changes. The style of each composer is in `core/eras.ts`; a test says if somebody is missing. The movements of a work (`work-1`, “Work · 1”) are shown as a single card (`core/works.ts`, `Work.vue`) and played one after another (`route.suite`). Instruments (transposition and comfortable range) are in `core/instruments.ts`: a score is offered to every instrument it fits.
