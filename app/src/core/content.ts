@@ -23,13 +23,16 @@ async function get(url: string, onBytes?: (f: number) => void): Promise<ArrayBuf
 }
 
 let index: PieceCard[] = []
+/** What each work of several movements is about */
+let abouts: Record<string, string> = {}
+export const worksAbout = () => abouts
 export async function catalogue(): Promise<PieceCard[]> {
   if (!index.length) {
     const url = ROOT + 'index.json', c = await store()
     try {
       const r = await fetch(url, { cache: 'no-cache' }); if (!r.ok) throw new Error(String(r.status))
-      const t = await r.text(); index = JSON.parse(t).pieces; await c?.put(url, new Response(t)).catch(() => {})
-    } catch (e) { const hit = await c?.match(url); if (!hit) throw e; index = (await hit.json()).pieces }
+      const t = await r.text(), x = JSON.parse(t); index = x.pieces; abouts = x.works ?? {}; await c?.put(url, new Response(t)).catch(() => {})
+    } catch (e) { const hit = await c?.match(url); if (!hit) throw e; const x = await hit.json(); index = x.pieces; abouts = x.works ?? {} }
   }
   const own = (await (await db()).getAll('pieces')).map(p => ({ ...p.info, imported: true }))
   return [...own, ...index]

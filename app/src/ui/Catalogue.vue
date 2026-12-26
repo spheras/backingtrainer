@@ -4,14 +4,14 @@ import { computed } from 'vue'
 import type { PieceCard } from '../core/types'
 import { arrange, folk, SORTS, type Sort } from '../core/catalog'
 import { mmss } from '../core/time'
-import { settings, stateOf, states } from '../core/state'
+import { settings, standing } from '../core/state'
 import Cover from './Cover.vue'
 import Icon from './Icon.vue'
 import Level from './Level.vue'
 const p = defineProps<{ pieces: PieceCard[]; opened: string | null }>()
 const emit = defineEmits<{ open: [PieceCard] }>()
 const sort = computed<Sort>(() => (settings.sort in SORTS ? settings.sort : 'level') as Sort)
-const groups = computed(() => arrange(p.pieces, sort.value, settings.reverse, id => states[id]?.last ?? 0))
+const groups = computed(() => arrange(p.pieces, sort.value, settings.reverse, id => standing.value[id]?.last ?? 0))
 /** Touching the order in use turns it round */
 function by(k: Sort) { if (k === sort.value) settings.reverse = !settings.reverse; else { settings.sort = k; settings.reverse = false } }
 const total = computed(() => { const m = Math.round(p.pieces.reduce((a, c) => a + c.duration, 0) / 60); return m < 60 ? `${m} min` : `${Math.floor(m / 60)} h ${m % 60} min` })
@@ -25,7 +25,7 @@ const under = (c: PieceCard) => [c.subtitle && (sort.value === 'author' || c.sub
     <div class="list"><button v-for="c in g.list" :key="c.id" :data-id="c.id" class="it" @click="emit('open', c)">
       <span class="art" :style="opened === c.id ? { viewTransitionName: 'cover' } : undefined"><Cover :card="c" /></span>
       <span class="tx"><b>{{ c.title }}</b><span>{{ under(c) }}</span></span>
-      <Icon v-if="stateOf(c.id).fav" name="heart" fill :size="18" class="fav" />
+      <Icon v-if="standing[c.id]?.fav" name="heart" fill :size="18" class="fav" />
       <span class="end"><Level :n="c.level" /><span class="num">{{ mmss(c.duration) }}</span></span>
     </button></div>
   </section>

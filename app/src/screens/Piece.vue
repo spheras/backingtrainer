@@ -21,7 +21,7 @@ const info = shallowRef<PieceInfo>(), asking = shallowRef(false), st = computed(
 onMounted(async () => { warmUp(); info.value = await pieceInfo(p.card).catch(() => undefined) })
 const hard = computed(() => (info.value ? hardest(st.value.heat, info.value.bars) : null))
 const mine = computed(() => sessions.value.filter(s => s.piece === p.card.id))
-const stand = (x: { loop?: [number, number] | null; rate?: number } = {}) => { hush(); void engine().unlock(); if (x.rate) void patchState(p.card.id, { rate: x.rate }); void go({ stand: true, loop: x.loop ?? null }) }
+const stand = (x: { loop?: [number, number] | null; rate?: number } = {}) => { hush(); void engine().unlock(); if (x.rate) void patchState(p.card.id, { rate: x.rate }); void go({ stand: true, loop: x.loop ?? null, suite: false, flowing: false }) }
 const taste = sample(p.card), tasting = ref(false); let sound: HTMLAudioElement | null = null
 function hush() { tasting.value = false; sound?.pause(); sound = null }
 function listen() {

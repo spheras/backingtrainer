@@ -7,6 +7,7 @@ export interface PieceCard {
   palette: [string, string, string]; ambience: Ambience; instrument: string; range: [number, number]
   contour: number[]; size: number; rev: string; imported?: boolean; /** a score for one: nobody plays along */ alone?: boolean; /** two voices and no recording: one is for the player, the other is played on the spot */ duo?: boolean
   /** in another language: what it is about, and how it is called in Spanish */ about?: string; es?: string
+  /** a work in several movements, which are pieces themselves (core/works.ts) */ moves?: PieceCard[]
 }
 
 /** Everything about a piece. Positions are quarter notes from the first bar; `map` turns them into seconds of audio. */

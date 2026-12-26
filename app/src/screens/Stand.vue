@@ -7,8 +7,9 @@ import { plural, t, tone } from '../core/i18n'
 import { computed, nextTick, onBeforeUnmount, onMounted, reactive, ref, shallowRef, watch } from 'vue'
 import type { Bar, PieceCard, PieceInfo, Rating, Session } from '../core/types'
 import { TimeMap, barAt, clamp, countIn } from '../core/time'
-import { pieceFiles, pieceInfo } from '../core/content'
-import { kids, offline, patchState, pieces, profile, rate as saveRating, record, saveState, settings, speaker, stateOf, toast } from '../core/state'
+import { download, pieceFiles, pieceInfo } from '../core/content'
+import { moveName } from '../core/works'
+import { kids, offline, patchState, pieces, profile, rate as saveRating, record, saveState, settings, speaker, stateOf, toast, works } from '../core/state'
 import { engine, type PassPlan } from '../audio/engine'
 import { layoutScore, loadScore, type Parsed } from '../score/client'
 import { Director } from '../fx/director'
@@ -20,7 +21,7 @@ import { Ear, type Expected, type Heard, type Report } from '../audio/ear'
 import { NOTES } from '../audio/pitch'
 import { LATE, arrow, brackets, circle, ratingFor } from '../core/verdict'
 import { fingers } from '../core/touch'
-import { back, guards, route } from '../core/nav'
+import { back, guards, route, swap } from '../core/nav'
 import Icon from '../ui/Icon.vue'
 import Sheet from '../ui/Sheet.vue'
 import Slider from '../ui/Slider.vue'
@@ -55,7 +56,7 @@ async function open() {
     if (route.loop) loop.value = [clamp(route.loop[0], 0, p.bars.length - 1), clamp(route.loop[1], 0, p.bars.length - 1)]
     pos.value = loop.value ? p.bars[loop.value[0]].q : 0
     volumes(); await layout(); if (!alive) return
-    phase.value = 'ready'; draw()
+    phase.value = 'ready'; draw(); if (route.flowing) void play(0); else if (after.value) void download(after.value).catch(() => {})
     if (!e.canStretch && rate.value !== 1) { rate.value = live.value = 1; toast(t('En esta página no se puede cambiar la velocidad: hace falta una dirección https')) }
   } catch (x) { if (alive) { phase.value = 'failed'; error.value = navigator.onLine === false ? t('No hay conexión y esta pieza aún no está descargada.') : x instanceof Error ? x.message : String(x) } }
 }
@@ -67,7 +68,7 @@ interface Point { q: number; end: number; rest: boolean; x: number; s: number; e
 interface Sys { t: number; b: number; r: number; l: number; y: number[]; th: number }
 let heads: { g: SVGElement; name: number; high: number }[] = [], pts: Point[] = [], sys: Sys[] = [], W = 0, H = 0, lay = 0, ox = 0
 async function layout() {
-  const n = ++lay, w = score.value!.clientWidth; if (!w || !parsed.value) return
+  const n = ++lay, w = score.value?.clientWidth; if (!w || !parsed.value) return
   const small = Math.min(w, view.value!.clientHeight) < 480, zoom = settings.zoom * (small ? 1.05 : w > 1000 ? 1.5 : 1.3) * (kids.value ? 1.15 : 1)
   const r = await layoutScore({ width: w, zoom }); if (n !== lay || !alive) return
   paper.value!.style.transform = ''; score.value!.innerHTML = r.systems.map(s => `<div class="sys">${s}</div>`).join('')
@@ -103,7 +104,7 @@ function measure() {
   tags.value = names
   heads = Object.entries(p.names).flatMap(([id, n]) => { const g = byId.get(id), s = g && sys[where(g)]; if (!s) return []; const r = R(g.querySelector('.notehead') ?? g); return [{ g, name: DO.indexOf(n), high: Math.round((s.b - (r.top + r.height / 2 - P.top)) / ((s.b - s.t) / 8 || 1)) }] }); paint()
   rects.value = p.bars.map(b => { const g = byId.get(b.id); if (!g) return { x: 0, y: 0, w: 0, h: 0, s: 0 }; const l = [...g.querySelectorAll('g.staff>path')].map(R), s = where(g), x = Math.min(...l.map(r => r.left)) - P.left; return { x, y: sys[s].t, w: Math.max(...l.map(r => r.right)) - P.left - x, h: sys[s].b - sys[s].t, s } })
-  cursor!.layout(pts, sys, p.end, beat); lastSys = -1; stage?.size(W, H); for (const g of gone) for (const x of pts.find(k => k.q === g.q)?.all ?? []) x.classList.add('ash'); drawn.value++; draw(true)
+  cursor!.layout(pts, sys, p.end, beat); frame!.layout(pts, sys); lastSys = -1; stage?.size(W, H); for (const g of gone) for (const x of pts.find(k => k.q === g.q)?.all ?? []) x.classList.add('ash'); drawn.value++; draw(true)
 }
 /** Gives every note its colour, by its name or by how high it is in this piece */
 function paint() {
@@ -254,7 +255,7 @@ function plan(n: number): PassPlan | null {
   return (plans[n] = { from: Math.max(0, A), to: Z, rate: r, count: c.beats.map(b => b.at), accents: Math.max(1, Math.round(fullBar / beat)), countLength: c.length, tail: L ? 0.3 : Math.max(0.3, (e.duration - Z) / r - 0.05), clicks })
 }
 async function play(at?: number) {
-  if (phase.value !== 'ready' || picking.value) return
+  if (phase.value !== 'ready' || picking.value || coming.value) return
   const p = parsed.value!; sheet.value = ''; done.value = null; forget()
   if (hears.value && info.value?.solo.length && !ear.on) { if (!(await open_ear())) toast(micError.value || t('No se ha podido abrir el micrófono')); if (!alive || phase.value !== 'ready') return }
   if (hush.value && ear.on && wanted.value && settings.volSolo > 0.02 && !hushed) { hushed = true; toast(t('La flauta guía se calla mientras te escucho'), t('Que suene'), () => setSolo(true)) }
@@ -276,7 +277,7 @@ function tick(t: number) {
   const w = e.where(), q = map.pos(w.media), ms = prev ? t - prev : 0, dt = Math.min(0.1, ms / 1000); prev = t
   if (w.state === 'count') { counting.value = true; count.value = w.beat < 0 ? 0 : (w.beat % Math.max(1, Math.round(fullBar / beat))) + 1 } else counting.value = false
   if (w.pass !== lastPass) { lastPass = w.pass; lap.value = w.pass; live.value = w.rate; sess.rate = w.rate; sess.loops++; heat(...loop.value!); idx = 0; lastSys = -1; seek(); ungone() }
-  if (w.state === 'play' && w.media < (plans[w.pass]?.to ?? Infinity)) { sess.seconds += dt; sess.start = Math.min(sess.start, q); sess.min = Math.min(sess.min, q); sess.max = Math.max(sess.max, q) }
+  if (w.state === 'play' && w.media < (plans[w.pass]?.to ?? Infinity)) { sess.seconds += dt; sess.start = Math.min(sess.start, from.q); sess.min = Math.min(sess.min, q); sess.max = Math.max(sess.max, q) }
   draw(false, dt); animate(w, dt, ms)
   if (w.state === 'done') finish()
 }
@@ -305,9 +306,14 @@ async function closeSession(completed: boolean): Promise<Session | null> {
 async function finish() {
   const p = parsed.value!, first = p.events.find(x => !x.rest)?.q ?? 0, whole = !loop.value && sess.start <= barAt(p.bars, first).q + 1e-6
   const hearing = assess(); halt(); pos.value = 0; lastSys = -1; manual = 0; draw()
-  const s = await closeSession(whole); if (whole && s) done.value = s
+  const s = await closeSession(whole), more = whole && after.value; if (whole && s && !more) done.value = s
+  if (more) { await hearing; if (alive) { coming.value = more; leaving = window.setTimeout(proceed, 5000) } }
   const r = await hearing; if (!r || r.deaf) return; resist(); if (s && whole) { const x = { ...s, accuracy: r.accuracy, rating: ratingFor(r.accuracy) }; await saveRating(x); if (done.value?.id === s.id) done.value = x }
 }
+/** In a whole work, the movement that follows: after a breath it starts by itself */
+const work = computed(() => works.value.find(w => w.moves?.some(m => m.id === props.card.id)) ?? null), after = computed(() => { const l = work.value?.moves; return route.suite && l ? l[l.findIndex(m => m.id === props.card.id) + 1] ?? null : null }), coming = shallowRef<PieceCard | null>(null); let leaving = 0
+function proceed() { clearTimeout(leaving); if (coming.value && alive) void swap({ piece: coming.value.id, stand: true, suite: true, flowing: true, loop: null }) }
+function stay() { clearTimeout(leaving); coming.value = null }
 function again(r?: number, passage?: [number, number]) { done.value = null; if (r) setRate(r); if (passage) setLoop(passage); else { loop.value = null; pos.value = 0 } void play() }
 
 /* ── Controls ────────────────────────────────────────── */
@@ -330,7 +336,8 @@ function tap(ev: MouseEvent) {
 }
 function step(d: number) { const p = parsed.value; if (!p) return; const was = phase.value === 'playing'; if (was) pause(); const b = barAt(p.bars, pos.value).i; pos.value = p.bars[clamp(b + d, 0, p.bars.length - 1)].q; loop.value = null; draw() }
 function key(ev: KeyboardEvent) {
-  if (sheet.value || done.value || (ev.target as HTMLElement).closest('input,select') || ev.ctrlKey || ev.metaKey || ev.altKey) return
+  if (coming.value && (ev.key === ' ' || ev.key === 'Enter')) { ev.preventDefault(); proceed(); return }
+  if (sheet.value || done.value || coming.value || (ev.target as HTMLElement).closest('input,select') || ev.ctrlKey || ev.metaKey || ev.altKey) return
   const k = ev.key, on: Record<string, () => void> = {
     ' ': toggle, Enter: toggle, PageDown: toggle, ArrowDown: toggle, MediaPlayPause: toggle,
     PageUp: () => { if (phase.value === 'playing') { const q = from.q; halt(); pos.value = loop.value ? pos.value : q } void play() }, ArrowUp: () => on.PageUp(),
@@ -341,15 +348,15 @@ function key(ev: KeyboardEvent) {
 }
 let unhand = () => {}
 const guard = () => { if (phase.value === 'playing') { pause(); return true } if (picking.value) { picking.value = 0; loop.value = null; return true } return false }
-const hidden = () => { if (document.hidden) { pause(); ear.close(); void closeSession(false) } }
+const hidden = () => { if (document.hidden) { clearTimeout(leaving); pause(); ear.close(); void closeSession(false) } }
 const devices = () => { if (performance.now() - micAt < 2500) return; if (phase.value === 'playing') pause(); toast(t('Ha cambiado la salida de sonido'), t('Ajustar'), () => (sheet.value = 'speaker')) }
 e.onInterrupt = () => { if (phase.value === 'playing') { pause(); toast(t('El sonido se ha interrumpido')) } }
 
 onMounted(() => { guards.add(guard); addEventListener('keydown', key); document.addEventListener('visibilitychange', hidden); navigator.mediaDevices?.addEventListener?.('devicechange', devices); ro.observe(view.value!); unhand = fingers(view.value!, touch); cursor = new Cursor(marks.value!); frame = new Frame(marks.value!); theatre(); void open() })
-onBeforeUnmount(() => { alive = false; halt(); ear.close(); e.stop(); void closeSession(false); e.unload(); guards.delete(guard); removeEventListener('keydown', key); document.removeEventListener('visibilitychange', hidden); navigator.mediaDevices?.removeEventListener?.('devicechange', devices); ro.disconnect(); unhand(); cancelAnimationFrame(raf); stage?.stop(); stage = null; e.onInterrupt = () => {}; delete (window as any).__stand })
+onBeforeUnmount(() => { alive = false; clearTimeout(leaving); halt(); ear.close(); e.stop(); void closeSession(false); e.unload(); guards.delete(guard); removeEventListener('keydown', key); document.removeEventListener('visibilitychange', hidden); navigator.mediaDevices?.removeEventListener?.('devicechange', devices); ro.disconnect(); unhand(); cancelAnimationFrame(raf); stage?.stop(); stage = null; e.onInterrupt = () => {}; delete (window as any).__stand })
 
 const bpm = computed(() => Math.round(((info.value?.bpm ?? 0) * live.value) / (info.value?.beat ?? 1))), figure = computed(() => ({ 1.5: '♩.', 1: '♩', 0.5: '♪', 2: '𝅗𝅥' })[info.value?.beat ?? 1] ?? '♩')
-const next = computed(() => { const l = pieces.value.filter(p => p.id !== props.card.id && (!kids.value || p.kids)); return l.filter(p => p.collection === props.card.collection && !stateOf(p.id).completed)[0] ?? l.find(p => p.level === props.card.level && !stateOf(p.id).completed) ?? null })
+const next = computed(() => { const own = work.value?.moves, k = own?.findIndex(m => m.id === props.card.id) ?? -1; if (own?.[k + 1]) return own[k + 1]; const l = pieces.value.filter(p => p.id !== props.card.id && (!kids.value || p.kids)); return l.filter(p => p.collection === props.card.collection && !stateOf(p.id).completed)[0] ?? l.find(p => p.level === props.card.level && !stateOf(p.id).completed) ?? null })
 const looped = computed(() => (loop.value ? rects.value.slice(loop.value[0], loop.value[1] + 1) : []))
 const label = computed(() => (loop.value ? (loop.value[0] === loop.value[1] ? t('Compás {0}', loop.value[0] + 1) : t('Compases {0}–{1}', loop.value[0] + 1, loop.value[1] + 1)) : t('Repetir')))
 const rated = (r: Rating) => { if (done.value) done.value = { ...done.value, rating: r } }
@@ -378,12 +385,12 @@ const rated = (r: Rating) => { if (done.value) done.value = { ...done.value, rat
 
     <header class="top" :inert="phase === 'playing'">
       <button class="btn round soft" :aria-label="t('Volver')" @click="back()"><Icon name="back" /></button>
-      <div class="grow ttl"><h1>{{ card.title }}</h1><p>{{ t(card.composer) }}</p></div>
+      <div class="grow ttl"><h1>{{ card.title }}</h1><p>{{ work ? moveName(card) : t(card.composer) }}</p></div>
       <template v-if="!kids"><button v-if="info?.solo.length" class="btn round soft" :class="{ sel: settings.ear }" :aria-label="t('Escucharme al tocar')" :aria-pressed="settings.ear" @click="sheet = 'ear'"><Icon name="mic" /></button><button class="btn round soft" :aria-label="t('Altavoz')" @click="sheet = 'speaker'"><Icon name="speaker" /></button><button class="btn round soft" :aria-label="t('Partitura y efectos')" @click="sheet = 'view'"><Icon name="text" /></button></template>
     </header>
 
     <div v-if="phase === 'playing'" class="live"><span v-if="settings.fps" class="num fps">{{ fps }}</span><Icon v-if="hears" name="mic" :size="20" /><span class="num">{{ Math.round(live * 100) }} %</span><span v-if="loop">{{ t('Vuelta {0}', lap + 1) }}</span><button :aria-label="t('Pausa')" @click.stop="pause"><Icon name="pause" :size="26" /></button></div>
-    <footer v-if="phase === 'ready' && !picking && !done" class="ctl">
+    <footer v-if="phase === 'ready' && !picking && !done && !coming" class="ctl">
       <template v-if="kids"><button class="btn soft" :aria-pressed="rate < 1" :class="{ sel: rate < 1 }" @click="setRate(0.7)">{{ t('Despacio') }}</button><button class="btn main big" @click="play()"><Icon name="play" :size="30" />{{ t('Tocar') }}</button><button class="btn soft" :class="{ sel: rate >= 1 }" @click="setRate(1)">{{ t('Normal') }}</button><button class="btn round soft" :aria-label="t('Volumen')" @click="sheet = 'mix'"><Icon name="volume" /></button></template>
       <template v-else>
         <button class="btn round soft opt" :aria-label="t('Ir al principio')" :disabled="!pos" @click="step(-9999)"><Icon name="start" /></button>
@@ -430,12 +437,14 @@ const rated = (r: Rating) => { if (done.value) done.value = { ...done.value, rat
       <p class="dim small tip">{{ t('Cuanto menos oiga el micrófono a la banda, mejor te oye a ti: lo ideal son unos auriculares, o el altavoz lejos y tú cerca. Si no está seguro de una nota, no la cuenta.') }}</p><p class="dim small tip">{{ t('El sonido no se guarda ni sale de este dispositivo.') }}</p>
     </Sheet>
     <SpeakerSheet v-if="sheet === 'speaker'" @close="sheet = ''" />
-    <Results v-if="done && info" :session="done" :info="info" :next="next" :report="report" :thinking="thinking" @look="done = null" @rated="rated" @again="again" @leave="back()" />
+    <Transition name="pop"><div v-if="coming" class="nxt" role="status"><small>{{ t('Ahora viene') }}</small><strong>{{ moveName(coming) }}</strong><i /><div class="row"><button class="btn soft" @click="stay">{{ t('Quedarme aquí') }}</button><button class="btn main" @click="proceed"><Icon name="play" />{{ t('Seguir') }}</button></div></div></Transition>
+    <Results v-if="done && info" :suite="route.suite && route.flowing" :session="done" :info="info" :next="next" :report="report" :thinking="thinking" @look="done = null" @rated="rated" @again="again" @leave="back()" />
   </div>
 </template>
 
 <style scoped>
 .stand{position:absolute;inset:0;overflow:hidden;background:var(--page);color:var(--pen);--mk:#cf3d17}
+.nxt{position:absolute;left:50%;top:50%;translate:-50% -50%;width:min(420px,calc(100% - 32px));padding:26px 26px 20px;border-radius:30px;background:var(--bg2);color:var(--ink);text-align:center;display:grid;gap:4px;z-index:6;box-shadow:0 14px 50px #0007}.nxt small{font-size:17px;color:var(--dim)}.nxt strong{font:800 34px/1.1 var(--display)}.nxt i{height:5px;border-radius:3px;margin:16px 0;background:var(--amber);transform-origin:left;animation:nxt 5s linear both}.nxt .btn{flex:1}.nxt .btn.soft{background:var(--card2);color:var(--ink)}@keyframes nxt{from{transform:scaleX(0)}}
 .stand.night{--mk:#ffc46b;--key:color-mix(in srgb,var(--edge) 78%,#fff)}
 /* The paper scrolls with the notes; the light and the ink stay on the glass, between the two */
 .roll{position:relative;min-height:100%;background:var(--tile) 0 0/768px}

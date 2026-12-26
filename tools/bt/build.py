@@ -59,9 +59,11 @@ def index():
         m = json.loads(f.read_text(encoding='utf-8')); s = m['solo']; k = max(1, len(s) // 28)
         L.append({x: m[x] for x in ('id', 'title', 'subtitle', 'composer', 'collection', 'kids', 'level', 'duration', 'bpm', 'keyName', 'palette', 'ambience', 'instrument', 'range')} | {'contour': [n[2] for n in s[::k]][:32], 'size': sum(x.stat().st_size for x in f.parent.iterdir()), 'rev': m['recipe']} | {x: True for x in ('alone', 'duo') if m.get(x)})
     L.sort(key=lambda m: (order.index(m['collection']) if m['collection'] in order else 99, m['level'], m['title']))
-    (OUT / 'index.json').write_text(json.dumps({'version': 1, 'pieces': L}, ensure_ascii=False, indent=1), encoding='utf-8'); print(len(L), 'pieces in the index')
+    W = [x.split('|') for x in (TEXTS.parent / 'works.txt').read_text(encoding='utf-8').splitlines() if x]                     # works in several movements: id|about|about, in English
+    (OUT / 'index.json').write_text(json.dumps({'version': 1, 'works': {w: es for w, es, _ in W}, 'pieces': L}, ensure_ascii=False, indent=1), encoding='utf-8'); print(len(L), 'pieces in the index')
     rows = [x.split('|') for x in TEXTS.read_text(encoding='utf-8').splitlines() if x]; T = {r[0]: dict(zip(('title', 'subtitle', 'about'), r[1:], strict=True)) for r in rows}; assert len(T) == len(rows), 'repeated in en.txt'
-    lack = [m['id'] for m in L if m['id'] not in T]; (OUT / 'en.json').write_text(json.dumps({m['id']: T[m['id']] for m in L if m['id'] in T}, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+    lack = [m['id'] for m in L if m['id'] not in T]; (OUT / 'en.json').write_text(json.dumps({w: {'about': en} for w, _, en in W} | {m['id']: T[m['id']] for m in L if m['id'] in T}, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+    for w in {m['id'].rsplit('-', 1)[0] for m in L if m['title'].endswith(' · 1')} - {w for w, *_ in W}: print('WITHOUT A TEXT (tools/texts/works.txt):', w)
     if lack: print('WITHOUT ENGLISH (tools/texts/en.txt):', *lack)
 
 

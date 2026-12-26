@@ -1,8 +1,8 @@
 import { nextTick, reactive, ref } from 'vue'
 
 export type Tab = 'library' | 'progress' | 'tuner' | 'settings'
-export interface Route { tab: Tab; piece: string | null; stand: boolean; importing: boolean; loop: [number, number] | null }
-const HOME: Route = { tab: 'library', piece: null, stand: false, importing: false, loop: null }
+export interface Route { tab: Tab; piece: string | null; stand: boolean; importing: boolean; loop: [number, number] | null; /** playing a whole work, one movement after another; `flowing`: this one starts by itself */ suite: boolean; flowing: boolean }
+const HOME: Route = { tab: 'library', piece: null, stand: false, importing: false, loop: null, suite: false, flowing: false }
 export const route = reactive<Route>({ ...HOME })
 /** A screen may refuse to be left (somebody is playing) and pause instead */
 export const guards = new Set<() => boolean>()

@@ -1,8 +1,15 @@
 """Uses the app as a person would.  python tests/app_e2e.py [scenario ...]   (app served at :4173, pip install playwright)"""
-import json, os, sys, time, traceback
+import json, os, re, sys, time, traceback
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 URL = 'http://127.0.0.1:4173/'; ROOT = Path(__file__).resolve().parent.parent; CONTENT = ROOT / 'public/content'; SHOTS = Path(sys.argv[1]) if len(sys.argv) > 1 and '/' in sys.argv[1] else None
+
+def gathered():
+    "the catalogue as it is shown: the movements of a work make up one entry"
+    out = {}
+    for p in json.loads((CONTENT / 'index.json').read_text(encoding='utf8'))['pieces']:
+        m = re.search(r' · (\d+)$', p['title']); w = p['id'].rsplit('-', 1)[0] if m and p['id'].endswith('-' + m[1]) else p['id']; out.setdefault(w, []).append(p)
+    return [l[0] if len(l) == 1 else {**l[0], 'title': l[0]['title'].rsplit(' · ', 1)[0], 'level': sorted(p['level'] for p in l)[len(l) // 2], 'range': [min(p['range'][0] for p in l), max(p['range'][1] for p in l)], 'moves': sorted(l, key=lambda p: p['title'])} for l in out.values()]
 
 class App:
     def __init__(s, p, size=(1180, 820), gpu=False, mobile=False, locale='es-ES'):
@@ -51,21 +58,26 @@ def everything(a):
     "opens every piece: what is drawn is what sounds   (PART=1/3 opens one third)"
     a.enter(); idx = json.loads((CONTENT / 'index.json').read_text(encoding='utf8'))['pieces']; bad = []; slow = 0; k, n = map(int, os.environ.get('PART', '1/1').split('/'))
     for p in idx[k - 1::n]:
-        a.g.fill('input[type=search]', p['title']); a.g.click(f'.it:has(b:text-is("{p["title"]}")):has-text("{p["subtitle"]}")'); a.g.wait_for_selector('.pc h1'); t = time.time(); a.g.click('.acts .main'); a.ready(); slow = max(slow, time.time() - t)
+        name, _, no = p['title'].rpartition(' · '); a.g.fill('input[type=search]', name if no.isdigit() else p['title'])
+        if no.isdigit(): a.g.click(f'.it:has(b:text-is("{name}"))'); a.g.click(f'.mv >> nth={int(no) - 1}'); a.g.wait_for_selector('dl')
+        else: a.g.click(f'.it:has(b:text-is("{p["title"]}")):has-text("{p["subtitle"]}")')
+        a.g.wait_for_selector('.pc h1'); t = time.time(); a.g.click('.acts .main'); a.ready(); slow = max(slow, time.time() - t)
         r = a.g.evaluate("(() => { const i = __stand.info(), p = __stand.parsed(); const k = p.notes.filter(n => n[1] > 0).map(n => n[0].toFixed(2) + '/' + n[2]), have = new Set(k); return { id: i.id, end: Math.abs(p.end - i.end), miss: i.solo.filter(n => !have.has(n[0].toFixed(2) + '/' + n[2])).length, n: i.solo.length, bars: [i.bars, p.bars.length], pts: __stand.s.points, dur: Math.abs(__stand.e.duration - i.duration), over: document.documentElement.scrollWidth > innerWidth , junk: [...document.querySelectorAll('.score text')].some(t => /dynamics|undefined|NaN/.test(t.textContent)) } })()")
         why = [k for k, x in dict(id=r['id'] != p['id'], end=r['end'] > .01, notes=r['miss'], points=r['pts'] < 10, bars=r['bars'][0] != r['bars'][1], duration=r['dur'] > .1, overflow=r['over'], text=r['junk']).items() if x]
         if why: bad.append((p['id'], why, r))
-        a.g.click('.top [aria-label=Volver]'); a.g.wait_for_selector('.pc'); a.g.click('.pc [aria-label=Volver]'); a.g.wait_for_selector('input[type=search]')
+        a.g.click('.top [aria-label=Volver]'); a.g.wait_for_selector('.pc dl'); a.g.click('.pc [aria-label=Volver]')
+        if no.isdigit(): a.g.wait_for_selector('.mv'); a.g.click('.pc [aria-label=Volver]')
+        a.g.wait_for_selector('input[type=search]')
     print('   slowest to open: %.1f s' % slow); assert not bad, bad
 
 def catalogue(a):
     "the whole catalogue: every piece under a heading, whatever the order, and the choice is remembered"
-    ids = sorted(p['title'] for p in json.loads((CONTENT / 'index.json').read_text(encoding='utf8'))['pieces']); a.enter(); g = a.g; g.click('.two button:has-text("Todas")')
+    ids = sorted(p['title'] for p in gathered()); a.enter(); g = a.g; g.click('.two button:has-text("Todas")')
     shown = "[...document.querySelectorAll('.it b')].map(e => e.textContent)"; heads = "[...document.querySelectorAll('section h2>span:not(.lv)')].map(e => e.textContent)"
     for name in ('Autor', 'Título', 'Duración', 'Tonalidad', 'Colección', 'Lo último', 'Nivel'):
         g.click(f'.chips .chip:has-text("{name}")'); assert sorted(g.evaluate(shown)) == ids, name; h = g.evaluate(heads); assert len(set(h)) == len(h), (name, h); print('  ', name, h[:5], '...'); a.shot('cat-' + name)
     g.click('.chips .chip:has-text("Nivel")'); assert g.evaluate(heads)[0] == 'Reto'; g.fill('input[type=search]', 'bach'); n = g.evaluate(shown); assert 5 < len(n) < len(ids) / 5, n; g.fill('input[type=search]', '')
-    P = json.loads((CONTENT / 'index.json').read_text(encoding='utf8'))['pieces']; ask = lambda f: sorted(p['title'] for p in P if f(p)); now = lambda: sorted(g.evaluate(shown)); num = lambda: int(g.inner_text('.sum b')); panel = lambda t: g.click(f'dialog .o:has-text("{t}")')
+    P = gathered(); ask = lambda f: sorted(p['title'] for p in P if f(p)); now = lambda: sorted(g.evaluate(shown)); num = lambda: int(g.inner_text('.sum b')); panel = lambda t: g.click(f'dialog .o:has-text("{t}")')
     assert num() == len(P); g.click('.lvs button:has-text("Fácil")'); assert g.evaluate(heads) == ['Fácil'] and now() == ask(lambda p: p['level'] == 2) and num() == len(now()); a.shot('cat-level')
     g.click('aside .o:has-text("Oboe")'); assert now() == ask(lambda p: p['level'] == 2 and p['range'][0] >= 58 and p['range'][1] <= 86); g.click('aside .o:has-text("Oboe")'); g.set_viewport_size({'width': 390, 'height': 844}); assert not g.locator('aside').is_visible()
     g.click('[aria-label^="Filtros"]'); g.wait_for_selector('dialog'); n = int(g.inner_text('dialog .o:has-text("Trompeta") .num')); panel('Trompeta'); assert n == num() and now() == ask(lambda p: p['level'] == 2 and p['range'][0] >= 54 and p['range'][1] <= 80); panel('Intermedio'); a.shot('cat-filters')
@@ -229,12 +241,20 @@ def duet(a):
     g.locator('.solo button >> nth=0').click(); a.wait('__stand.e.hasSolo'); v += [level(LEVEL)]; print('   the other voice, mine, the other after swapping, mine when asked for:', [round(x, 3) for x in v]); assert min(v[0], v[2], v[3]) > .03 and v[1] < .001
     g.evaluate('__stand.setRate(.7)'); assert level(other) > .03; g.go_back(); g.wait_for_selector('.pc'); g.click('.acts .main'); a.ready(); assert b.inner_text() == 'Voz 2' and first() == two
 
+def work(a):
+    "a work in several movements is one entry; played whole, each movement starts by itself after the one before, and the last one closes it"
+    g = a.g; a.enter(); g.fill('input[type=search]', 'spirituoso'); time.sleep(.3); assert sorted(g.locator('.it b').all_inner_texts()) == ['Fantasía n.º 6', 'Fantasía n.º 8']; g.fill('input[type=search]', ''); a.open('Fantasía n.º 6', False); g.wait_for_selector('.mv'); time.sleep(.5); a.shot('work'); assert g.locator('.mv').count() == 3
+    on = lambda i: a.wait(f'window.__stand&&__stand.info()&&__stand.info().id=="telemann-fantasia-6-{i}"&&__stand.s.phase=="playing"', 40)
+    g.click('.all'); a.ready(); assert a.st()['phase'] == 'ready' and g.inner_text('.ttl p') == 'Dolce'; g.evaluate('__stand.setRate(1.3)')
+    g.click('.go'); a.wait('__stand.s.where&&__stand.s.where.state=="play"&&__stand.s.q>1'); g.evaluate("(() => { const m = __stand.e.where; const e = __stand.e; e.where = function () { const w = m.call(this); return w.state === 'play' ? { ...w, state: 'done', media: __stand.sec(__stand.parsed().end) } : w } })()"); g.wait_for_selector('.nxt'); time.sleep(.5); a.shot('work-next'); assert 'Allegro' in g.inner_text('.nxt'); g.evaluate('delete __stand.e.where'); on(2)
+    time.sleep(3); g.evaluate('__stand.pause()'); assert a.st()['phase'] == 'ready'; g.go_back(); g.wait_for_selector('.mv'); time.sleep(.4); assert '1 de 3' in g.inner_text('h2') and g.locator('.n.ok').count() == 1; g.click('.mv >> nth=2'); g.wait_for_selector('dl'); g.click('.acts .main'); a.ready(); g.go_back(); g.wait_for_selector('dl'); g.go_back(); g.wait_for_selector('.mv'); g.click('[aria-label="Añadir a favoritas"]'); time.sleep(.3); g.go_back(); g.wait_for_selector('.it,.c'); assert [s['piece'] for s in a.db('sessions') if s['completed']] == ['telemann-fantasia-6-1']
+
 def taste(a):
     "a sample of the piece on its page, that stops when leaving"
     g = a.g; g.add_init_script("const P = HTMLMediaElement.prototype, o = P.play; P.play = function () { window.__snd = this; return o.call(this) }"); a.enter(); a.open('Greensleeves', False); b = g.locator('.acts button >> nth=1'); assert b.inner_text() == 'Oír una muestra'
     b.click(); a.wait('window.__snd&&__snd.currentTime>.5'); assert b.inner_text() == 'Parar la muestra' and 15 < g.evaluate('__snd.duration') < 24; a.shot('taste'); b.click(); assert g.evaluate('__snd.paused') and b.inner_text() == 'Oír una muestra'; b.click(); a.wait('__snd.currentTime>.3'); g.click('.acts .main'); a.ready(); assert g.evaluate('__snd.paused')
 
-SPANISH = r"[¿¡ñ«»]|\b(el|los|las|un|una|del|para|con|que|por|sin|voz|nota|notas|tocar|pieza|piezas|nivel|flauta|cuerdas?|banda|popular|tradicional|cada|todo|todas|mano|de)\b|[a-z](ción|dad)\b"; FINE = ['Español', 'Language · Idioma'] + [x for p in json.loads((CONTENT / 'en.json').read_text(encoding='utf8')).values() for x in (p['title'], p['subtitle']) if len(x) > 8]
+SPANISH = r"[¿¡ñ«»]|\b(el|los|las|un|una|del|para|con|que|por|sin|voz|nota|notas|tocar|pieza|piezas|nivel|flauta|cuerdas?|banda|popular|tradicional|cada|todo|todas|mano|de)\b|[a-z](ción|dad)\b"; FINE = ['Español', 'Language · Idioma'] + [x for p in json.loads((CONTENT / 'en.json').read_text(encoding='utf8')).values() for x in (p.get('title', ''), p.get('subtitle', '')) if len(x) > 8]
 def leftovers(a, where, left):
     time.sleep(.4); a.shot('en-' + where); T = a.g.evaluate("""re => { const r = new RegExp(re, 'iu'), out = [], w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); while (w.nextNode()) { const e = w.currentNode.parentElement; if (!e.closest('script,style,.score')) out.push(w.currentNode.textContent.trim()) }
       for (const e of document.querySelectorAll('[aria-label],[placeholder],[title]')) for (const k of ['aria-label', 'placeholder', 'title']) e.getAttribute(k) && out.push(e.getAttribute(k)); return [...new Set(out)].filter(x => r.test(x)) }""", SPANISH)
@@ -256,6 +276,7 @@ def english(a):
 def panels(a):
     "no Spanish left in the page of a piece nor in any panel of the stand"
     g = a.g; left = {}; start(a)
+    a.open('Fantasia No. 6', False); leftovers(a, 'work', left); g.goto(URL); g.wait_for_selector('.hero')
     for name in ('Greensleeves', 'Andantino lamentoso', 'Flute for Hugo'):
         k = name[:5]; a.open(name, False); leftovers(a, 'piece-' + k, left); g.click('.acts .main'); a.ready(); leftovers(a, 'stand-' + k, left)
         for bar in ('.top', '.ctl'):
@@ -269,7 +290,7 @@ def private(a):
     "without a database it still plays, and says that nothing will be remembered"
     a.c.add_init_script("for (const k of ['indexedDB', 'caches', 'localStorage']) Object.defineProperty(window, k, { get() { throw new DOMException('no', 'SecurityError') } }); navigator.serviceWorker.register = async () => { throw new DOMException('no', 'SecurityError') }"); a.enter(); a.open('Nana'); a.g.click('.go'); time.sleep(2); assert a.st()['phase'] == 'playing'; a.g.evaluate('__stand.pause()'); a.errors.clear()
 
-ALL = [english, panels, private, finish, loops, everything, catalogue, bring, offline, turn, kids, alone, ear, touch, cursor, solo, taste, duet, looks, smooth]
+ALL = [english, panels, private, finish, loops, everything, catalogue, bring, offline, turn, kids, alone, ear, touch, cursor, solo, taste, duet, work, looks, smooth]
 if __name__ == '__main__':
     names = [x for x in sys.argv[1:] if '/' not in x]; bad = 0
     with sync_playwright() as p:

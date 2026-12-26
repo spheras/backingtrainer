@@ -48,12 +48,16 @@ export class Cursor {
 }
 
 export interface Mark { q: number; s: number; rest: boolean; /** left, right, top and bottom of its heads */ box: [number, number, number, number] }
-/** A rectangle around the note that sounds. It leaves just before the next one, so that it lands with the sound and not after it. */
+/** A rectangle around the note that sounds. It leaves just before the next one, so that it lands with the sound and not after it.
+ * It is as tall as its line of music needs: if it followed each note, its edges would tremble in every fast passage. */
 export class Frame {
-  private el = document.createElement('div'); private at = ''; private size = ''
+  private el = document.createElement('div'); private at = ''; private size = ''; private tall: [number, number][] = []
   constructor(host: HTMLElement) { this.el.className = 'fr'; host.append(this.el) }
+  layout(marks: Mark[], rows: Row[]) {
+    this.tall = rows.map((r, s) => { const h = r.b - r.t, l = marks.filter(m => m.s === s); return [Math.min(r.t - h * 0.3, ...l.map(m => m.box[2] - h * 0.24)), Math.max(r.b + h * 0.3, ...l.map(m => m.box[3] + h * 0.24))] })
+  }
   private place(m: Mark, r: Row): [number, number, number, number] {
-    const h = r.b - r.t, [a, b, t, u] = m.box, w = Math.max(h * 0.62, (b - a) * 1.9), y = Math.min(r.t - h * 0.3, t - h * 0.24); return [(a + b - w) / 2, y, w, Math.max(r.b + h * 0.3, u + h * 0.24) - y]
+    const [a, b] = m.box, w = Math.max((r.b - r.t) * 0.62, (b - a) * 1.9), [y, z] = this.tall[m.s]; return [(a + b - w) / 2, y, w, z - y]
   }
   /** `next`: where it goes afterwards, if it goes anywhere. `speed`: quarters per second, 0 when nothing moves. `hue`: the colour of the note, if it has one */
   draw(now: Mark, next: Mark | null, rows: Row[], q: number, speed: number, hue = '') {

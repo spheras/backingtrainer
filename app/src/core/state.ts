@@ -2,7 +2,8 @@ import { computed, reactive, ref, shallowRef, watch } from 'vue'
 import type { PieceCard, PieceState, Profile, Session, Settings, Speaker } from './types'
 import { db, getKV, plain, setKV } from './db'
 import { applySession, newState } from './practice'
-import { catalogue, english, stored, tidy, type Texts } from './content'
+import { catalogue, english, stored, tidy, worksAbout, type Texts } from './content'
+import { gather, together } from './works'
 import { lang, speak, t } from './i18n'
 
 const DEFAULTS: Settings = {
@@ -15,7 +16,11 @@ export const profile = ref<Profile | null>(null)
 const raw = shallowRef<PieceCard[]>([]), texts = shallowRef<Texts>({})
 /** The catalogue, with its titles in the language in use. The Spanish ones are kept in `es`, to be found by them too. */
 export const pieces = computed(() => (lang.value === 'es' ? raw.value : raw.value.map(p => { const x = texts.value[p.id]; return x && !p.imported ? { ...p, ...x, es: `${p.title} ${p.subtitle}` } : p })))
+/** The same, as it is shown: the movements of a work, together */
+export const works = computed(() => gather(pieces.value, lang.value === 'es' ? worksAbout() : Object.fromEntries(Object.entries(texts.value).map(([k, x]) => [k, x.about ?? '']))))
 export const states = reactive<Record<string, PieceState>>({})
+/** With how each work is going */
+export const standing = computed<Record<string, PieceState | undefined>>(() => ({ ...states, ...Object.fromEntries(works.value.filter(w => w.moves).map(w => [w.id, together(w.id, w.moves!, states)])) }))
 export const sessions = shallowRef<Session[]>([])
 export const offline = ref<Set<string>>(new Set())
 export const kids = computed(() => !!profile.value?.kids)

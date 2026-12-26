@@ -14,7 +14,7 @@ import { christmas, suggest } from '../core/practice'
 import { chosen, kindOf, options, pick, type FacetId } from '../core/filter'
 import { fits, INSTRUMENTS } from '../core/instruments'
 import { mmss } from '../core/time'
-import { kids, loadError, pieces, profile, refreshPieces, settings, stateOf, states } from '../core/state'
+import { kids, loadError, pieces, profile, refreshPieces, settings, standing, stateOf, states, works } from '../core/state'
 import { go, tab } from '../core/nav'
 import Catalogue from '../ui/Catalogue.vue'
 import Cover from '../ui/Cover.vue'
@@ -32,9 +32,9 @@ function settle(times = 3) { const s = el.value, r = by && s?.querySelector(`[da
 onMounted(() => { el.value!.scrollTop = top; settle(); hs().forEach((r, i) => { r.scrollLeft = rows[i] ?? 0 }) })
 onBeforeUnmount(() => { top = el.value!.scrollTop; const r = [...el.value!.querySelectorAll<HTMLElement>('.it')].find(x => x.getBoundingClientRect().top > 60); by = r && top ? { id: r.dataset.id!, y: r.getBoundingClientRect().top } : null; hs().forEach((r, i) => { rows[i] = r.scrollLeft }) })
 const flat = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
-const all = computed(() => pieces.value.filter(p => !kids.value || p.kids || p.imported))
-const looked = computed(() => { const q = flat(text.value.trim()).split(/\s+/).filter(Boolean); return q.length ? all.value.filter(p => { const w = flat(`${p.title} ${p.subtitle} ${p.composer} ${t(p.composer)} ${t(p.collection)} ${p.es ?? ''}`); return q.every(x => w.includes(x)) }) : all.value })
-const found = computed(() => pick(looked.value, choice, states)), opts = computed(() => options(looked.value, choice, states)), marks = computed(() => chosen(choice)), panel = ref(false)
+const all = computed(() => works.value.filter(p => !kids.value || p.kids || p.imported))
+const looked = computed(() => { const q = flat(text.value.trim()).split(/\s+/).filter(Boolean); return q.length ? all.value.filter(p => { const w = flat(`${p.title} ${p.subtitle} ${p.composer} ${t(p.composer)} ${t(p.collection)} ${p.es ?? ''} ${p.moves?.map(m => m.subtitle).join(' ') ?? ''}`); return q.every(x => w.includes(x)) }) : all.value })
+const found = computed(() => pick(looked.value, choice, standing.value)), opts = computed(() => options(looked.value, choice, standing.value)), marks = computed(() => chosen(choice)), panel = ref(false)
 /** The whole catalogue is on view: because it was asked for, or because something is being looked for */
 const whole = computed(() => settings.whole || !!text.value.trim() || !!marks.value.length)
 function clear() { text.value = ''; Object.assign(choice, nothing()) }
@@ -42,9 +42,9 @@ function toggle(id: FacetId, v: string) { choice[id] = choice[id].includes(v) ? 
 function only(id: FacetId, v: string) { clear(); choice[id] = [v]; settings.whole = true; void nextTick(() => { if (el.value) el.value.scrollTop = 0 }) }
 const players = computed(() => { const n = new Map<string, number>(); for (const p of all.value) for (const i of fits(p)) n.set(i, (n.get(i) ?? 0) + 1); return INSTRUMENTS.map(i => ({ name: i.name as string, n: n.get(i.name) ?? 0 })).filter(i => i.n).sort((a, b) => +(b.name === profile.value?.instrument) - +(a.name === profile.value?.instrument)) })
 const last = computed(() => { const s = Object.values(states).filter(x => x.last).sort((a, b) => b.last - a.last).map(x => pieces.value.find(p => p.id === x.piece)).find(Boolean); return s ?? null })
-const hero = computed(() => last.value ?? suggest(all.value.filter(p => !p.imported), states, profile.value?.level ?? 1, 1, kids.value)[0])
+const hero = computed(() => last.value ?? suggest(all.value.filter(p => !p.imported), standing.value, profile.value?.level ?? 1, 1, kids.value)[0])
 const CAROLS = 'Navidad', season = christmas(), day = Math.floor(Date.now() / 864e5)
-const ideas = computed(() => suggest(all.value.filter(p => p.id !== hero.value?.id && (season || p.collection !== CAROLS)), states, profile.value?.level ?? 1, 8, kids.value, day))
+const ideas = computed(() => suggest(all.value.filter(p => p.id !== hero.value?.id && !p.moves?.some(m => m.id === hero.value?.id) && (season || p.collection !== CAROLS)), standing.value, profile.value?.level ?? 1, 8, kids.value, day))
 const groups = computed(() => { const m = new Map<string, PieceCard[]>(); if (season && all.value.some(p => kindOf(p) === CAROLS)) m.set(CAROLS, []); for (const p of all.value) { const k = kindOf(p); m.set(k, [...(m.get(k) ?? []), p]) } return [...m] })
 /** Covers in each row of the first page: the rest are one touch away */
 const SOME = 10

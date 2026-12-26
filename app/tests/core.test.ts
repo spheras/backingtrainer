@@ -35,6 +35,11 @@ describe('smooth clock', () => {
     for (let i = 0; i < 600; i++) { const t = i / 60, a = Math.floor(t / 0.0213) * 0.0213; const v = c.read(a, 100 + t); if (i > 60) worst = Math.max(worst, Math.abs(v - t)) }
     expect(worst).toBeLessThan(0.025); expect(c.jumps).toBe(0); expect(c.read(50, 110)).toBeCloseTo(50); expect(c.jumps).toBe(1)
   })
+  it('does not tremble when the browser keeps changing its mind about the delay', () => {
+    const c = new SmoothClock(); let last = -Infinity, least = Infinity, most = 0
+    for (let i = 0; i < 900; i++) { const t = i / 60, v = c.read(Math.floor(t / 0.01) * 0.01 - 0.05 - 0.03 * ((i * 7919) % 13) / 13, t); if (i) { least = Math.min(least, v - last); most = Math.max(most, v - last) } last = v }
+    expect(least).toBeGreaterThan(0.84 / 60); expect(most).toBeLessThan(1.16 / 60)
+  })
 })
 describe('practice', () => {
   it('stars', () => { expect(starsFor({ completed: false, rate: 1, solo: false })).toBe(0); expect(starsFor({ completed: true, rate: 0.7, solo: false })).toBe(1); expect(starsFor({ completed: true, rate: 1, solo: true })).toBe(2); expect(starsFor({ completed: true, rate: 1, solo: false })).toBe(3) })

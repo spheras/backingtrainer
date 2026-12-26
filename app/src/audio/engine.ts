@@ -160,7 +160,7 @@ export class Engine {
 
   /** What is being heard right now. Smooth enough to draw with. */
   where(): Where {
-    const t = this.clock.read(this.ctx.currentTime, performance.now() / 1000) - this.lag
+    const t = this.clock.read(this.ctx.currentTime - this.lag, performance.now() / 1000)                  // some browsers change their mind about the delay all the time
     let p = this.passes[0]
     if (!p) return { state: 'done', media: 0, pass: 0, rate: 1, beat: -1 }
     for (const x of this.passes) if (x.start <= t) p = x

@@ -19,6 +19,8 @@ def laid(bars):
     for k, i in enumerate(order):
         b = deepcopy(bars[i]); 
         for n in b.notes: n.q += q - b.q
+        if k and i < order[k - 1]:                                                 # it goes back: which bars come again
+            j = next((j for j in range(k, len(order) - 1) if order[j + 1] != order[j] + 1 or order[j + 1] not in order[:k]), len(order) - 1); b.notes[0].words = [f'^Rep. {order.index(i) + 1}–{order.index(order[j]) + 1}', *b.notes[0].words]
         b.q = q; q += sum(n.d for n in b.notes); last = k + 1 == len(order); b.end = 'end' if last else 'double' if order[k + 1] != i + 1 else '' if b.end in ('repeat', 'end') else b.end; b.start = ''; b.ending = 0
         if not last:                                                               # the last fermata is for the last time
             for n in b.notes: n.marks = [m for m in n.marks if m != 'fermata' or order[k + 1] == i + 1]
