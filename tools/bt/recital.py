@@ -173,6 +173,51 @@ LIST = [
         ambience="stars",
         about="An evening of love by a barber's son who became the first great flautist of Brazil, and died at twenty-six. It is an aria without words: join the wide steps upwards with the air, never with the lips alone. In the middle, let go as if you were on a stage; at the end, “lontano”, the tune comes back from far away, down in the lowest register, barely breathed.",
     ),
+    dict(
+        id="silva-primeiro-amor",
+        abc="silva-primeiro",
+        title="Primeiro amor",
+        subtitle="First love · Waltz op. 4",
+        composer="Pattápio Silva",
+        rights=OLD
+        + "Vieira Machado & C., Rio de Janeiro, 1913 (plate V. M. & Co. 1519), in the Petrucci Music Library (IMSLP 606274).",
+        key="D",
+        bpm=152,
+        beat=1,
+        palette=("#6b2d3e", "#d98c7a", "#fbe6c8"),
+        ambience="petals",
+        about="A Brazilian waltz of the time when the choro was being born, and still a favourite of flautists there. The notes with a line are the tune, and all the others are its accompaniment: first play only the ones with a line, slowly, as a song; then let the rest fall in between, light and even. The part in B minor flies up to the highest B: open the throat and do not squeeze.",
+    ),
+    dict(
+        id="silva-sonho",
+        abc="silva-sonho",
+        title="Sonho",
+        subtitle="Dream · Romance-fantasia op. 5",
+        composer="Pattápio Silva",
+        rights=OLD
+        + "Vieira Machado & C., Rio de Janeiro, early 20th century (plate V. M. & C. 1326), in the Petrucci Music Library (IMSLP 606278).",
+        key="F",
+        bpm=72,
+        beat=1,
+        palette=("#2a2350", "#8c7bb8", "#f4dcc4"),
+        ambience="stars",
+        about="A dream in three scenes. First you sing: the seven quick notes are only a sigh between two long ones. After the cadenza, which is yours and nobody hurries you, the waves come: the first note of each group is the tune, let it ring in the ear while the other five murmur below it. At the end the song returns and climbs to a high A that needs all your air: breathe well before the last run.",
+    ),
+    dict(
+        id="silva-amor-perdido",
+        abc="silva-perdido",
+        title="Amor perdido",
+        subtitle="Lost love · Waltz op. 9",
+        composer="Pattápio Silva",
+        rights=OLD
+        + "Vieira Machado & C., Rio de Janeiro, 1913 (plate V. M. & Co. 1517), in the Petrucci Music Library (IMSLP 606272).",
+        key="d",
+        bpm=138,
+        beat=1,
+        palette=("#2f3a4f", "#8f9fb5", "#eddcc8"),
+        ambience="petals",
+        about="The sad sister of “Primeiro amor”: a tune in D minor that sighs downwards, says it all again an octave higher, and lets out its complaint in the part of the quavers. The Trio, in F major, remembers the good days: long notes, all in one breath of four bars. In the high octave, keep the lips small and the air fast, so that the high A sings and does not shout.",
+    ),
 ]
 TOKEN = re.compile(
     r"(?P<deco>![^!]+!)|(?P<field>\[[KML]:[^\]]*\])|(?P<end>\[[12])|(?P<bar>\|\]|:\|:?|\|\||\|:|\|)|\((?P<tup>\d)(?::(?P<in>\d))?|(?P<open>\()|(?P<close>\))|(?P<grace>\{[^}]*\})|(?P<mark>[.LTHMR](?=[.LTHMR^_=A-Ga-gz!\[({]))|(?P<rest>[zxZ])(?P<rl>\d*/*\d*)|\[(?P<chord>[^\]]+)\](?P<cl>\d*/*\d*)(?P<ct>-)?|(?P<one>(?:\^\^|\^|__|_|=)?[A-Ga-g][,\']*)(?P<nl>\d*/*\d*)(?P<nt>-)?|(?P<over>&)|(?P<skip>\s+)"
@@ -643,6 +688,19 @@ def flats(trills):
 
 
 copied.trills = flats(copied.trills)
+
+
+def joined(beams):
+    """copied.musicxml knows how many beams go with the usual lengths; for the others (a septuplet, written A2/7) the figure says it"""
+
+    def run(row):
+        many = {"eighth": 1, "16th": 2, "32nd": 3}
+        beams([(y, n or (y.isNote and many.get(y.duration.type, 0)), apart) for y, n, apart in row])
+
+    return run
+
+
+copied.beams = joined(copied.beams)
 
 
 def signs(f, bars, sharps):
