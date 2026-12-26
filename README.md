@@ -46,7 +46,8 @@ The microphone and the change of speed only work on `https` or `localhost`. On W
 | `docs/make-a-library.md` | how to publish your own pieces and add them to the app, step by step and without programming |
 | `docs/design/` | research and proposals |
 | `CLAUDE.md`, `.claude/` | instructions for the coding agents that help to build this |
-| `src/`, `resources/`, `etc/`… | the first version (2017, Ionic), when it was called BackingTrainer, kept as it was: <https://tutti-academy.github.io/old/> |
+
+The first version (2018, Ionic), when it was called BackingTrainer, is in the branch [`ionic-2018`](https://github.com/tutti-academy/tutti-academy.github.io/tree/ionic-2018), and still works: <https://tutti-academy.github.io/old/>.
 
 ## Contributing
 

@@ -1,7 +1,0 @@
-{
-  "name": "backingtrainer",
-  "integrations": {
-    "cordova": {}
-  },
-  "type": "ionic-angular"
-}

@@ -2,7 +2,7 @@
 
 An app to learn an instrument with a teacher, reading the score while the accompaniment plays. One chooses the teacher, who brings the instrument; for now there is one, Aurelia, for the transverse flute. It is a public project: everything that is written for it (code, comments, documents, commits, data) is in English, with the texts of the app translated into Spanish. Talk to the owner in Spanish.
 
-`app/` is the app and `tools/` the factory of pieces. `src/`, `resources/` and the rest of the root are the old Ionic version: do not touch them.
+`app/` is the app and `tools/` the factory of pieces. The first version (2018, Ionic) is in the branch `ionic-2018`, and its music in `compositions`: do not touch them.
 
 Read before touching:
 - `docs/architecture.md`: the clock, the audio, the score, the microphone, and the traps already paid for.
@@ -36,4 +36,4 @@ Read before touching:
 
 ## Publish
 
-`npm run build` and `python tools/publish.py` leave the app in the local `gh-pages` branch, without pushing; the first version stays beside it, in `old/`. Pieces with `private` (still under copyright) are left out; at home they are there.
+`npm run build` and `python tools/publish.py` leave the app in the local `gh-pages` branch, without pushing (`git push --force-with-lease origin gh-pages`). It is always one commit, without the previous ones: the pieces are 600 MB, and each version of them would stay for ever; the first version stays beside it, in `old/`. Pieces with `private` (still under copyright) are left out; at home they are there.

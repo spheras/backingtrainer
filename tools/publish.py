@@ -1,6 +1,6 @@
 """Puts the built app in the local gh-pages branch. It never pushes.
   python tools/publish.py     (run `npm run build` in app/ first)
-The first version of the app stays beside it, in old/. Then:  git push origin gh-pages"""
+The first version of the app stays beside it, in old/. Then:  git push --force-with-lease origin gh-pages"""
 
 import json
 import shutil
@@ -66,8 +66,10 @@ try:
     library.seal(tmp / "content")  # the lists have just changed
     git("-c", "core.autocrlf=false", "add", "-A", "-f", ".", cwd=tmp)
     assert not git("diff", "--cached", "--name-only", "--", "old", cwd=tmp), "old/ has changed"
-    if git("status", "--porcelain", cwd=tmp):
-        git("commit", "-m", f"Tutti Academy ({git('rev-parse', '--short', 'HEAD')})", cwd=tmp)
+    # One commit and nothing behind it: each version of the pieces would weigh for ever, and what matters is in master
+    title = f"Tutti Academy ({git('rev-parse', '--short', 'HEAD')})"
+    alone = git("commit-tree", git("write-tree", cwd=tmp), "-m", title, cwd=tmp)
+    git("reset", "--soft", alone, cwd=tmp)
     size = sum(f.stat().st_size for f in tmp.rglob("*") if f.is_file() and f.name != ".git")
     print(
         f"{len(d['pieces'])} pieces, {size / 1e6:.0f} MB in gh-pages, commit {git('rev-parse', '--short', 'gh-pages')}. Not pushed."
