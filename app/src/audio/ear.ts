@@ -1,8 +1,9 @@
 import tapUrl from './tap.worklet.js?url&no-inline';
 import type { Expected, Report } from './judge';
 import type { Take } from './ear.worker';
+import type { Place, Written } from './follow';
 export type { Expected, Heard, Report, Verdict } from './judge';
-export type { Take };
+export type { Place, Take, Written };
 
 /** Opens the microphone for as long as somebody is at the stand, and asks for a verdict when they stop */
 export class Ear {
@@ -12,6 +13,7 @@ export class Ear {
   private w: Worker | null = null;
   private n = 0;
   private out: AudioNode | null = null;
+  private tell: ((p: Place) => void) | null = null;
   private wait = new Map<
     number,
     { ok: (r: any) => void; no: (e: Error) => void; step?: (p: number) => void }
@@ -57,6 +59,7 @@ export class Ear {
       if (this.stream !== s) return;
       this.w = new Worker(new URL('./ear.worker.ts', import.meta.url), { type: 'module' });
       this.w.onmessage = ({ data: d }) => {
+        if (d.place) return this.tell?.(d.place);
         const p = this.wait.get(d.id);
         if (d.progress !== undefined) return p?.step?.(d.progress);
         this.wait.delete(d.id);
@@ -107,6 +110,21 @@ export class Ear {
   /** What the microphone heard between two moments of the audio clock */
   take(from: number, to: number): Promise<Take> {
     return this.ask({ take: [from, to] });
+  }
+  /** Says which note is being played, as it is heard, beginning with the note `from`. The moments are those of the audio clock. */
+  follow(notes: Written[], from: number, tell: (p: Place) => void) {
+    this.tell = tell;
+    this.node?.port.postMessage({ size: 1024 });
+    this.w?.postMessage({ follow: notes, from });
+  }
+  /** The player goes to another note, and says so */
+  go(to: number) {
+    this.w?.postMessage({ go: to });
+  }
+  leave() {
+    this.tell = null;
+    this.node?.port.postMessage({ size: 4096 });
+    this.w?.postMessage({ follow: null });
   }
   private ask<T>(m: object, step?: (p: number) => void): Promise<T> {
     const w = this.w;

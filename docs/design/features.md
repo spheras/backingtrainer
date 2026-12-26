@@ -8,7 +8,7 @@ Reader in mind: intermediate flautist, alone at home, phone or tablet on the sta
 1. **Two repairs come before any feature.** The microphone verdict sometimes calls a right note missing, and an iPad that has not installed the app can lose all its progress after seven days (section 3).
 2. **Then build, by value: passages that resist, recording oneself with the band, warm-ups made on the device, fingerings from a tapped note, today's plan.**
 3. **Three of the proposed candidates already exist.** Backup and restore, pedal and keyboard, and a drone are in the app. They need finishing, not building.
-4. **Do not chase the competitors** on followed accompaniment, live red and green notes, streaks or social features. Their own users complain most about wrong verdicts and paywalls, and this app has no paywall.
+4. **Do not chase the competitors** on an accompaniment that follows, live red and green notes, streaks or social features. Their own users complain most about wrong verdicts and paywalls, and this app has no paywall. A score that follows the player, with nothing sounding, is another matter and is built (section 10).
 
 ## 2. What already exists (read in the code)
 
@@ -125,7 +125,7 @@ A link opened on an iPad will therefore not see the student's own progress. It s
 
 ## 10. What not to build
 
-- **A band that follows the player.** Metronaut's comes from years of [IRCAM research](https://apps.apple.com/us/app/metronaut-sheet-music/id1202148484). Ours would hear its own speaker and break the single clock. A count-in and good slow speeds give most of the benefit.
+- **A band that follows the player.** Not to be confused with *the score follows the player* (“Follow me”), which is built: there the app makes no sound at all, only the mark and the page move, and so nothing of what is said here applies to it (`docs/architecture.md`). What stays out is the accompaniment. Metronaut's comes from years of [IRCAM research](https://apps.apple.com/us/app/metronaut-sheet-music/id1202148484). Ours would hear its own speaker and break the single clock. A count-in and good slow speeds give most of the benefit.
 - **Live red and green notes.** They distract, invite chasing the screen, and need the certainty the ear lacks. Keep speaking after the music stops.
 - **Tone-quality scores or an "AI teacher".** A phone microphone in a living room cannot tell a good tone fairly. Report facts (steadiness, length, cents), never a mark for beauty.
 - **Streaks, leagues, points for minutes.** They reward time, which is what the evidence says does not predict improvement. Stars in children's mode are enough.

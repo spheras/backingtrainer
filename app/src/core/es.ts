@@ -364,6 +364,11 @@ export const ES: Record<string, string> = {
   'Listen to myself': 'Escucharme',
   Listen: 'Escuchar',
   'Your take': 'Tu toma',
+  'Follow me': 'Sígueme',
+  'I follow you': 'Te sigo',
+  'Play when you like': 'Toca cuando quieras',
+  'Nothing sounds but you. Press play and start when you like: the score goes where you go, and waits when you wait. To change place, play from there or touch the bar.':
+    'Aquí solo suenas tú. Dale al play y empieza cuando quieras: la partitura va por donde vas tú y, si te paras, te espera. Para cambiar de sitio, toca desde allí o toca el compás con el dedo.',
   'Back to playing': 'Volver a tocar',
   'Touch a bar to listen from there': 'Toca un compás para oírlo desde ahí',
   'Bar {0}': 'Compás {0}',

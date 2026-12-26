@@ -2,16 +2,18 @@
 class Tap extends AudioWorkletProcessor {
   constructor() {
     super();
+    this.size = 4096;
     this.fresh();
     this.on = true;
     this.port.onmessage = (e) => {
       if (e.data.to) this.to = e.data.to;
+      if (e.data.size) this.size = e.data.size; // from the next one on: whoever follows the player cannot wait
       if (e.data.end) this.on = false;
     };
   }
   fresh() {
-    this.mic = new Float32Array(4096);
-    this.ref = new Float32Array(4096);
+    this.mic = new Float32Array(this.size);
+    this.ref = new Float32Array(this.size);
     this.n = 0;
   }
   process(inputs) {
@@ -22,7 +24,7 @@ class Tap extends AudioWorkletProcessor {
     if (m) this.mic.set(m, this.n);
     for (const c of r) for (let i = 0; i < len; i++) this.ref[this.n + i] += c[i] / r.length;
     this.n += len;
-    if (this.n === 4096) {
+    if (this.n === this.mic.length) {
       this.to?.postMessage({ at: this.at, mic: this.mic, ref: this.ref }, [this.mic.buffer, this.ref.buffer]);
       this.fresh();
     }

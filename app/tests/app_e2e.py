@@ -896,6 +896,110 @@ def ear(a):
     a.shot("ear4")
 
 
+def follow(a):
+    "the score follows the player: no sound but theirs, a stop, bars played again, a bar touched, the end, listening back, and no microphone"
+    g = a.g
+    a.c.add_init_script(
+        "window.__deny = false; addEventListener('DOMContentLoaded', () => { "
+        + MIC.split("\n")[0].replace(
+            "async () => {",
+            "async () => { if (__deny) throw new DOMException('', 'NotAllowedError');",
+        )
+        + " })"
+    )
+    # A player with a time of their own: pieces of the guide flute, note by note, straight into the microphone
+    a.c.add_init_script(
+        """window.__perform = plan => { const e = __app, c = e.ctx, N = __stand.info().solo, sec = __stand.sec, out = []; let t = c.currentTime + .4
+          for (const [from, to, slow, rest] of plan) { t += rest; N.forEach(([q, d], i) => { if (q < from || q >= to) return
+            const a = sec(q), n = sec(q + d) - a, next = N[i + 1] ? sec(N[i + 1][0]) - a : n, k = slow * (1 + .25 * Math.sin(i / 3)), len = Math.min(n, n * k) - .03
+            const s = c.createBufferSource(), v = c.createGain(); s.buffer = __solo; s.connect(v).connect(__mic)
+            v.gain.setValueAtTime(0, t); v.gain.linearRampToValueAtTime(.8, t + .015); v.gain.setValueAtTime(.8, t + len - .03); v.gain.linearRampToValueAtTime(0, t + len)
+            s.start(t, a); s.stop(t + len + .01); out.push([t, i]); t += next * k }) }
+          window.__truth = out; window.__over = t; return t - c.currentTime }"""
+    )
+    a.enter()
+    a.open("Flauta para Hugo")
+    # The guide is only a way of having a flute here; it is off again before starting
+    g.click(".solo button >> nth=0")
+    a.wait("__stand.e.hasSolo")
+    g.evaluate("window.__solo = __stand.e.solo")
+    g.click(".solo button >> nth=0")
+    g.click('.solo >> text="Sígueme"')
+    a.wait("__stand.ear.on")
+    a.shot("follow1")
+    assert g.locator(".ctl button").count() == 2 and g.locator(".solo button").count() == 1
+    g.click(".go")
+    g.wait_for_selector('.live >> text="Toca cuando quieras"')
+    time.sleep(1.2)
+    N = g.evaluate("__stand.info().solo.map(n => n[0])")
+    bars = g.evaluate("__stand.parsed().bars.map(b => b.q)")
+    assert a.st()["q"] == N[0], "it waits at the first note"
+    # Eight bars, a stop of three seconds, two more; from the fifth again, up to the twelfth
+    plan = [[0, bars[8], 1.2, 0], [bars[8], bars[10], 0.9, 3], [bars[4], bars[12], 1, 0.7]]
+    g.evaluate(
+        """plan => { const e = __app, n = e.ctx.createAnalyser(), b = new Float32Array(2048); e.output.connect(n); window.__loud = 0; window.__seen = []
+        window.__watch = setInterval(() => { n.getFloatTimeDomainData(b); for (const x of b) __loud = Math.max(__loud, Math.abs(x)); __seen.push([e.ctx.currentTime, __stand.s.q]) }, 30); __perform(plan) }""",
+        plan,
+    )
+    a.wait("__app.ctx.currentTime > __truth[14][0]")
+    a.shot("follow2")
+    a.wait("__app.ctx.currentTime > __over + .3", 60)
+    truth, seen, loud = g.evaluate("(clearInterval(__watch), [__truth, __seen, __loud])")
+    at = lambda l, t: max((x for x in l if x[0] <= t), default=l[0])[1]
+    good = late = 0
+    look = [(t, q) for t, q in seen if truth[0][0] < t < truth[-1][0]]
+    back = next(t for (_, i), (t, j) in zip(truth, truth[1:]) if j < i)
+    for t, q in look:
+        i = at(truth, t)
+        note = max(k for k, x in enumerate(N) if x <= q + 1e-3)
+        good += abs(note - i) <= 1
+        late += abs(note - i) > 1 and back < t < back + 4
+    stop = next(t for (t, i), (u, j) in zip(truth, truth[1:]) if u - t > 3)
+    held = {max(k for k, x in enumerate(N) if x <= q + 1e-3) for t, q in seen if stop + 1 < t < stop + 3}
+    print(f"   {good} of {len(look)} looks at the note or beside it, {late} of the others after going back; loudest {loud}")
+    assert loud == 0, "it must not sound"
+    assert good > 0.9 * len(look) and held == {at(truth, stop)}, (good, len(look), held)
+    assert a.st()["phase"] == "playing", "a stop does not end it"
+    # A finger on another bar, and it waits there
+    x, y = g.evaluate(
+        "(() => { const r = document.getElementById(__stand.parsed().bars[2].id).querySelector('g.staff>path').getBoundingClientRect(); return [r.left + r.width / 2, Math.max(r.top + 12, 130)] })()"
+    ) if g.evaluate(
+        "document.getElementById(__stand.parsed().bars[2].id).getBoundingClientRect().top > 60"
+    ) else (None, None)
+    if x:
+        g.mouse.click(x, y)
+        a.wait(f"__stand.s.q === {next(q for q in N if q >= bars[2])}")
+    g.keyboard.press("ArrowRight")
+    time.sleep(0.2)
+    assert a.st()["phase"] == "playing"
+    g.keyboard.press("Space")
+    a.wait('__stand.s.phase == "ready"')
+    a.shot("follow3")
+    # What was played is heard again, and the score goes the way it went
+    g.click('text="Escucharme"')
+    a.wait('__stand.s.where && __stand.s.phase == "playing"')
+    t0, t1 = truth[0][0], truth[20][0]
+    a.wait(f"__stand.s.q >= {N[truth[20][1]] - 1.1}", t1 - t0 + 8)
+    q = a.st()["q"]
+    assert q < N[truth[20][1]] + 4, q
+    g.keyboard.press("Space")
+    g.click('text="Volver a tocar"')
+    # The end: the last three bars, and it stops by itself
+    g.evaluate("__stand.play(__stand.parsed().bars.at(-6).q)")
+    a.wait("__stand.steps().length")
+    g.evaluate("__perform([[__stand.parsed().bars.at(-6).q, 1e9, 1, 0]])")
+    a.wait('__stand.s.phase == "ready"', 40)
+    # Remembered; and without permission, it is said and everything is as always
+    g.reload()
+    a.open("Flauta para Hugo")
+    assert g.get_attribute(".solo .lead", "aria-pressed") == "true"
+    g.evaluate("__deny = true")
+    g.click(".go")
+    g.wait_for_selector("text=Sin permiso para usar el micrófono")
+    a.wait('__stand.s.where && __stand.s.where.state == "count"')
+    assert g.get_attribute(".solo .lead", "aria-pressed") == "false"
+
+
 def touch(a):
     "with fingers, on a phone: pinch, hold and drag, two taps; and nothing too small for a fingertip"
     g = a.g
@@ -2964,6 +3068,7 @@ ALL = [
     bench,
     tuning,
     ear,
+    follow,
     touch,
     cursor,
     solo,

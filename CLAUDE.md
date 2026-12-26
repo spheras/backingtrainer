@@ -15,7 +15,7 @@ Read before touching:
 - `open-app.cmd` builds and serves over https on this computer and the wifi. Portable Node: `export PATH=/e/BackingTrainer/.tools/node:$PATH`.
 - In `app/`: `npm run dev | build | check | lint | format | test`.
 - End to end (Python with Playwright, and Chrome; `dist/` served on port 4173): `python tests/app_e2e.py [scenario]` (`PART=1/3` splits `everything`) and `python tests/sync_e2e.py [join]`. `smooth` measures frames: only worth anything on an idle computer.
-- The ear is measured with simulated recordings: in `tools/`, `python -m bt.earcases DIR [piece ...]`; in `app/`, `node tests/ear_bench.mjs DIR`. What must never get worse is “right marked as mistake”.
+- The ear is measured with simulated recordings: in `tools/`, `python -m bt.earcases DIR [piece ...]`; in `app/`, `node tests/ear_bench.mjs DIR`. What must never get worse is “right marked as mistake”. The score that follows the player has its own: `python -m bt.followcases DIR` and `node tests/follow_bench.mjs DIR`.
 - In `tools/`, always `.venv/Scripts/python` with `PYTHONIOENCODING=utf-8`; `ruff format` and `ruff check` before committing.
 - `python -m bt.check [id ...]` reviews what the app opens; `python tests/notation_test.py` tests the checker and the tidier, and `python tests/library_test.py` the libraries of other people. A new fault becomes a rule and a case there.
 

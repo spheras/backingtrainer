@@ -1,4 +1,5 @@
 import '../core/older';
+import { Follower, type Written } from './follow';
 import { judge, type Expected, type Report } from './judge';
 
 /** Keeps the last minutes at a quarter of the rate, and judges them when asked; and the microphone at half, to be heard again. Nothing is stored or sent anywhere. */
@@ -16,7 +17,8 @@ let sr = 48000,
   few = new Float32Array(1),
   parts: { at: number; mic: Int16Array; ref: Int16Array; own: Int16Array }[] = [],
   tails: Float32Array[] = [],
-  next = -1;
+  next = -1,
+  follower: Follower | null = null;
 function setup(rate: number) {
   sr = rate;
   by = Math.max(1, Math.round(rate / 12000));
@@ -71,6 +73,12 @@ function take({ at, mic, ref }: { at: number; mic: Float32Array; ref: Float32Arr
     own: thin(mic, 2, few, fine),
   });
   while (parts.length * mic.length > KEEP * sr) parts.shift();
+  if (!follower) return;
+  const place = follower.feed(
+    Float32Array.from(parts[parts.length - 1].mic, (v) => v / 32768),
+    (at - (taps.length - 1) / 2) / sr,
+  );
+  if (place) self.postMessage({ place });
 }
 self.onmessage = (e: MessageEvent) => {
   const d = e.data;
@@ -78,6 +86,10 @@ self.onmessage = (e: MessageEvent) => {
     setup(d.rate);
     (d.port as MessagePort).onmessage = (m) => take(m.data);
   } else if (d.clear) clear();
+  else if (d.follow !== undefined) {
+    follower = d.follow && new Follower(d.follow as Written[], sr / by);
+    follower?.go(d.from);
+  } else if (d.go !== undefined) follower?.go(d.go);
   else if (d.take) {
     const [from, to] = (d.take as [number, number]).map((t) => t * sr),
       use = parts.filter((p) => p.at + p.own.length * fine > from && p.at < to),
