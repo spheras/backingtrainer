@@ -19,7 +19,7 @@ import {
 import { backup, checkBackup, restore } from '../core/db';
 import { canStore, download } from '../core/content';
 import { tab } from '../core/nav';
-import { PAINTERS } from '../core/portraits';
+import { DRAWN, PAINTERS } from '../core/portraits';
 import { standalone } from '../core/pwa';
 import Icon from '../ui/Icon.vue';
 import Install from '../ui/Install.vue';
@@ -292,6 +292,7 @@ async function full() {
               PAINTERS,
             )
           }}
+          {{ t('Those of {0} are engravings made for this app with Gemini, by Google.', DRAWN) }}
         </p>
         <p>
           <b>{{ t('Pictures of the pieces:') }}</b>

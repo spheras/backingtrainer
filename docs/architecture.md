@@ -38,7 +38,7 @@ It is not recorded: `audio/voice.ts` plays it on the spot from nine real notes (
 
 Filters with counts are in `core/filter.ts` (a new facet is one entry in `FACETS`) and orders in `core/catalog.ts`. The filter at hand (`ui/Bar.vue`) is that of the order in use (`BAR`), and what was chosen stays when the order changes. The style of each composer is in `core/eras.ts`; a test says if somebody is missing. The movements of a work (`work-1`, “Work · 1”) are shown as a single card (`core/works.ts`, `Work.vue`) and played one after another (`route.suite`). Instruments (transposition and comfortable range) are in `core/instruments.ts`: a score is offered to every instrument it fits.
 
-Pictures: portraits in `core/portraits.ts`, one file each in `assets/people` (public domain, cut out by `tools/bt/bust.py`); the cover tints them with the colours of the piece. A picture made for one piece goes before the portrait: `python -m bt.scene picture.png <id> [left top side]` leaves it in `assets/scenes`.
+Pictures: portraits in `core/portraits.ts`, one file each in `assets/people` (public domain, cut out by `tools/bt/bust.py`; or drawn as engravings on a transparent ground, `tools/bt/drawn.py`, and then listed in `DRAWN` for the credits); the cover tints them with the colours of the piece. A picture made for one piece goes before the portrait: `python -m bt.scene picture.png <id> [left top side]` leaves it in `assets/scenes`.
 
 `index.json` has two marks for each piece: `rev`, for the recording and the score, and `words`, for its page. A word put right does not download the music again.
 

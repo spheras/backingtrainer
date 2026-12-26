@@ -75,6 +75,8 @@ export const ES: Record<string, string> = {
   'Portraits:': 'Retratos:',
   'Pictures of the pieces:': 'Ilustraciones de las piezas:',
   'made for this app with Gemini, by Google.': 'hechas para esta app con Gemini, de Google.',
+  'Those of {0} are engravings made for this app with Gemini, by Google.':
+    'Los de {0} son grabados hechos para esta app con Gemini, de Google.',
   'works in the public domain, from Wikimedia Commons, cut out and tinted. They are by {0} and unknown authors.':
     'obras de dominio público, de Wikimedia Commons, recortadas y teñidas. Son de {0} y autores desconocidos.',
   Level: 'Nivel',
