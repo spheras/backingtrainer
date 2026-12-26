@@ -1,0 +1,31 @@
+X:1
+T:Sonata in E minor, op. 12 no. 5 · 4
+M:2/4
+L:1/16
+K:G
+V:1
+e2 B4g2 |  (gf)e2 z4 |  e2 B4a2 |  (gf)e2 z2g2 |  (fg)(ag) f2e2 |  T^d8 |
+ (b/2a/2g3) (g/2f/2e3) |  (e/2d/2c3) Tc4 |  (a/2g/2f3) (f/2e/2d3) |  (d/2c/2B3) B4 |  g3d a3d |  (b/2a/2g3) a3d |
+ g3d a3d |  (b/2a/2g3) a3d |  (e/2f/2g3) z2zc |  (B2A2) G3d |  (e/2f/2g3) z2zc |  (B/2A/2G3) d3g |
+ TB4 TA4 |  G8 :|:  B2 F4e2 |  (d^c)B2 z4 |  B2 F4e2 |  (d^c)B2 z2f2 |
+ (d/2^c/2)B3 b3a |  (g/2f/2g3) z2ze |  (^c/2B/2A3) a3g |  (f/2e/2f3) z2zB |  (c2B2) (f2e2) |  (d/2^c/2B3) b3B |
+ d4 T^c4 |  B6zc |  (d/2B/2G3) G3G |  Te4 d4 |  (d/2B/2G3) G3G |  Te4 d4 |
+ g3d d3d |  (fg a6) |  a3d d3d |  (ga b6) |  d3g f3e |  (d/2c/2B3) g3c |
+ B3g A3f |  G8 |  e2 B4a2 |  (gf)e2 z2zB |  c3c (c/2B/2A3) |  T^c8 |
+ d3d (d/2^c/2B3) |  T^d8 |  e3B (3(c2d2c2) |  f2B2 (3(B2c2B2) |  g3B (3(B2c2B2) |  e4 T^d4 |
+ e6zB |  c3c (3(c2f2a2) |  c8 |  B3B (3(B2d2g2) |  B8 |  A3A (3(A2^c2f2) |
+ A8 |  (G/2F/2E3) e3f |  (g/2f/2e3) z4 |  (G/2F/2E3) e3f |  (g/2f/2e3) z2zb |  (g/2f/2e3) (g/2f/2e3) |
+ (g/2f/2e3) z2zA |  G4 TF4 |  E8 :|
+V:2
+E,4 ^D,4 |  E,F,G,A, B,A,G,F, |  E,4 ^D,4 |  E,F,G,F, E,D,C,B,, |  A,,6A,,2 |  B,,3B, B,3A, |
+ G,4 G,4 |  A,6zG, |  F,4 D,4 |  G,4- (3G,2D,2B,,2 |  G,,4 F,,4 |  G,,4 F,4 |
+ G,4 F,4 |  G,6zB,, |  C,4 z2zF, |  G,4 z2zB,, |  C,4 z2zF, |  G,4 z2zB,, |
+ G,,4 D,4 |  G,,8 :|:  B,,4 ^A,,4 |  B,,^C,D,E, F,E,D,C, |  B,,4 ^A,,4 |  B,,^C,D,E, D,C,B,,^A,, |
+ B,,4 ^D,4 |  E,4 G,4 |  A,4 ^C,4 |  D,4 G,4 |  A,4 ^A,4 |  B,4 D,4 |
+ B,,4 F,4 |  B,,3C, B,,3A,, |  G,,4 B,,4 |  C,3A,, B,,3F,, |  G,,4 B,,4 |  C,3A,, B,,3B, |
+ (G,A, B,6) |  F,3D, D,3D, |  (D,E, F,6) |  E,3E, D,3C, |  B,,6zC, |  B,,6zF, |
+ G,4 D,4 |  G,3A, G,3F, |  E,4 ^D,4 |  E,3F, (3G,2F,2E,2 |  A,8 |  G,3G, (G,/2F,/2E,3) |
+ F,8 |  B,3B, (A,/2G,/2F,3) |  G,4 E,4 |  ^D,4 D,4 |  E,4 G,4 |  A,4 B,4 |
+ E,3F, (3G,2F,2E,2 |  A,8 |  A,3A, (3A,2F,2D,2 |  G,8 |  G,3G, (3G,2E,2B,,2 |  F,8 |
+ F,3F, (3F,2^D,2B,,2 |  E,6zB,, |  (3E,2F,2G,2 (3E,2F,2G,2 |  E,6zB,, |  (3E,2F,2G,2 (3E,2F,2G,2 |  E,6E,2 |
+ E,3F, G,3^D, |  E,4 B,,4 |  E,,8 :|

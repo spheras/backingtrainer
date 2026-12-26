@@ -217,6 +217,9 @@ with tempfile.TemporaryDirectory() as tmp:
         ((-4, 1), "_+", 1, "F# Bb C#"),  # a dominant has a perfect fifth, whatever the key says
         ((-4, 1), "6-", 1, "F# A D"),
         ((-7, 0), "4-", 1, "C F G"),
+        ((-1, 0), "7", 0, "B D F A"),
+        ((-2, 1), "6", 1, "Bb C# F#"),  # the third over a leading note is never diminished
+        ((-5, 0), "6 4+", 1, "E F# Bb C#"),
         ((-2, 0), "6-", 1, "A C F"),
         ((-6, 0), "4 3", 0, "D F G B"),
         ((-6, 0), "9", 0, "D F A"),
@@ -231,4 +234,15 @@ with tempfile.TemporaryDirectory() as tmp:
     voices = abc(["9/2 8/2", "7/1"], ["-3/2[6] -3/2[4|3]", "-7/1"], k="C major")[1]
     assert continuo.harmony(*voices, 0, F(1), got) == [["Em", "Em", "Gsus4", "G"], ["C"] * 4]
     assert continuo.tones("Gsus4") == [7, 0, 2]
+    # The 4 waits for its 3 over a passing note, and the keyboard rests with the bass
+    bass = ["-3/4[4] -4/4 -3/4[_+] r/4"]
+    _, vs, _ = read(piece(["7/1"], bass, k="C major"))
+    got = D.figured(vs[1].bars)
+    assert got == [(0, 2, pcs("G C D")), (2, 1, pcs("G B D"))], got
+    two = abc(["7/1"], bass, k="C major")[1][1]
+    assert D.quiet([["G"] * 4], two, F(1)) == [["G", "G", "G", "-"]]
+    flute = abc(["14/1"], bass, k="C major")[1][0]
+    assert all(
+        q < 3 for q, _, _ in continuo.realize([["Gsus4", "Gsus4", "G", "-"]], F(1), flute, two, 1)["piano"]
+    )
 print("denemo:", len(CASES), "cases and their figures")

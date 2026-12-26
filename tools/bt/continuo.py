@@ -170,7 +170,7 @@ def harmony(bars1, bars2, sharps, step, given=()):
 
 
 def write(rows, step, path):
-    """One bar after another; '.' is the chord before"""
+    """One bar after another; '.' is the chord before, and '-' silence"""
     out, last = [], None
     for i, r in enumerate(rows):
         s = []
@@ -204,7 +204,7 @@ def tones(name):
 
 
 def realize(rows, step, bars1, bars2, beat, light=False):
-    """Right hand: three notes that move as little as they can, never above the flute, struck again on the strong beats. -> {instrument: [[q, d, midi]]}"""
+    """Right hand: three notes that move as little as they can, never above the flute, struck again on the strong beats; "-" is silence. -> {instrument: [[q, d, midi]]}"""
     N1 = [n for b in bars1 for n in b.notes if n.name]
     spans = []
     for b, row in zip(bars1, rows):
@@ -219,6 +219,8 @@ def realize(rows, step, bars1, bars2, beat, light=False):
                 spans.append([q, d, c])
     hand, prev = [], (60, 64, 67)
     for q, d, c in spans:
+        if c == "-":
+            continue
         sung = [n.midi for n in N1 if n.q < q + d and n.q + n.d > q]
         low = [n.midi for b in bars2 for n in b.notes if n.name and n.q < q + d and n.q + n.d > q]
         t = tones(c)

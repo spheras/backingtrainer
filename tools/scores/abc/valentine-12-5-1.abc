@@ -1,0 +1,15 @@
+X:1
+T:Sonata in E minor, op. 12 no. 5 · 1
+M:4/4
+L:1/16
+K:G
+V:1
+B2 |  (eB)(e/2f/2g) (fB)(fb) (gf)e2 z2^d2 |  (eB)(e/2f/2g) (fB)(ba) (g/2f/2e)(a/2g/2f) b2e2 |  Te2^d2 z2b2 (g/2f/2e) e4b2 |  (c'b) c'4a2 (f/2e/2d) d4a2 |  (ba) b4e2 (=f2e2) ^d2e2 |
+ (fg) a4b2 (g/2f/2e)a2 Tf3e |  e6d2 (gd)(g/2a/2b) (ad)(ac') |  (ba) g4d2 (e/2d/2c) c'4c2 |  (d/2c/2B) b4B2 (c/2B/2A) a4A2 |  (B/2A/2G) g4A2 (_B2A2) (d2c2) |  T_B2A2 z2d2 G2 e4G2 |
+ (F/2G/2A) D4c2 (B/2c/2d)G3/2e/2 TA3G |  G6^G2 (AE) d4(cB) |  (cB) A4=f2 (e/2d/2c)(d/2c/2B) TB3A |  A6^A2 (BF) e4(d^c) |  (d^c) B4g2 (f/2e/2d)(e/2d/2c) Tc3B |  B6B2 (eB)(e/2f/2g) (fB)(ba) |
+ (Tgf)e2 z2^d2 eB a4(gf) |  (gf) g4(=fe) (fe) f4(e^d) |  (e^d)e2 z2c2 B2(eE) TF3E |  E4 z2!p!c2 Tc2B2 z2B2 |  (e/2d/2c)(c/2B/2A) T^A3B B8 |
+V:2
+z2 |  z4 z2B,,2 E,B,,E,G, F,B,,F,B, |  G,2E,2 ^D,2B,,2 E,2F,2 G,2A,2 |  B,2B,,2 z2^D,2 E,2E,F, G,F,G,E, |  A,,2A,,B,, C,B,,C,A,, D,2D,E, F,E,F,D, |  G,2E,F, G,F,G,E, A,2G,2 F,2E,2 |
+ ^D,2D,2 D,F,D,B,, E,2A,,2 B,,2B,,2 |  E,2D,2 E,2F,2 G,,4 z2D,2 |  G,D,G,B, E,G,B,B,, C,2C,B,, A,,B,,C,A,, |  B,,2B,,A,, G,,A,,B,,G,, A,,2A,,G,, F,,G,,A,,F,, |  G,,2G,,A,, _B,,2C,2 D,2C,2 B,,2A,,2 |  G,,2D,2 z2B,,2 C,2A,,B,, C,D,E,C, |
+ D,2D,E, F,E,F,D, G,2B,C D2D,2 |  G,2F,2 E,2D,2 C,2B,,A,, ^G,,2G,,2 |  A,,2A,,B,, C,2D,2 C,2B,,2 E,2E,,2 |  A,,2F,2 F,2E,2 D,2^C,B,, ^A,,2A,,2 |  B,,2B,,^C, D,2E,2 D,2C,2 F,2F,,2 |  B,2A,2 G,2^D,2 E,4 z2B,,2 |
+ E,^D,E,G, F,B,,F,B, G,2F,E, D,2D,2 |  E,2E,2 E,2E,2 A,,2A,,2 A,,2B,,2 |  C,2C,B,, C,2A,,2 G,,2C,2 A,,2B,,2 |  E,4 z2E,2 ^D,2=D,2 z2D,2 |  C,4 ^C,4 B,,8 |

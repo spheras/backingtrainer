@@ -7,7 +7,7 @@ from concurrent.futures import ProcessPoolExecutor
 
 import numpy as np
 
-from . import build, continuo, copied, duos, level, render, score, voice
+from . import build, continuo, copied, duos, level, render, score, shann, voice
 from .music import Piece, Section
 from .recipe import fingerprint
 
@@ -85,6 +85,7 @@ LIST = [
         ),
     ]
 ]
+LIST += shann.LIST
 
 
 def one(o):

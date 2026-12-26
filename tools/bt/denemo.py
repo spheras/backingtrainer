@@ -1,9 +1,10 @@
 """Reads Denemo (the XML of the program, gzipped or not), where Richard Shann keeps his editions of baroque music, and turns a movement into the ABC of scores/abc and its figured bass into chords.
   python -m bt.denemo FILE [--says]                                      what there is: movements, voices, bars, range, faults and, with --says, the notes of the editor
-  python -m bt.denemo FILE OUT 'title' MOVEMENT [voices=1,2] [bars=A-B] [step=1]   writes OUT.abc and, if the bass has figures, a first OUT.chords (STEP: quarters between changes)
+  python -m bt.denemo FILE OUT 'title' MOVEMENT [voices=1,2] [bars=A-B] [step=1] [grid=step]   writes OUT.abc and, if the bass has figures, a first OUT.chords to be corrected by hand (STEP: quarters between changes; GRID: how finely it is written, so that the keyboard rests with the bass)
 Only what is known is read: whatever else changes the music stops it. Double stops keep the outer note, and it is said. What is written is read again and compared with the source, note by note."""
 
 import gzip
+import math
 import re
 import sys
 import xml.etree.ElementTree as ET
@@ -376,7 +377,12 @@ def chord(p, figures, k):
             out.add((midi(p) + SIZE[n, s]) % 12)
         else:
             a = {"+": min(1, a + 1), "-": max(-1, a - 1), "!": 0}.get(s, a)
-            out.add(midi((p[0] + n - 1, a)) % 12)
+            up = midi((p[0] + n - 1, a)) - midi(p)
+            if not s and n == 3:  # over a note that is sharpened, so is its third
+                up = max(3, up)
+            if not s and n == 6 and "+" in have.get(4, ""):  # and the sixth, over a dominant
+                up = 9
+            out.add((midi(p) + up) % 12)
     return out
 
 
@@ -391,6 +397,24 @@ def figured(bars):
                     if (c := chord(n.pitch, x, b.key)) is not None:
                         out.append((q + n.d * i / len(bits), n.d / len(bits), c))
             q += n.d
+    for i, (a, b) in enumerate(zip(out, out[1:])):
+        root = a[2] & b[2]
+        if len(root) == 2 and delayed(a[2]) and 0 < b[0] - a[0] - a[1] <= 1:  # the 4 waits for its 3
+            out[i] = (a[0], b[0] - a[0], a[2])
+    return out
+
+
+def delayed(pcs):
+    """Whether they are a fourth and a fifth over a note"""
+    return any({p, (p + 5) % 12, (p + 7) % 12} == pcs for p in pcs)
+
+
+def quiet(rows, bass, step):
+    """The keyboard keeps silent where the bass does"""
+    out = []
+    for b, row in zip(bass, rows):
+        sounds = [any(n.name and n.q <= b.q + k * step < n.q + n.d for n in b.notes) for k in range(len(row))]
+        out.append([c if s else "-" for c, s in zip(row, sounds)])
     return out
 
 
@@ -477,4 +501,8 @@ if __name__ == "__main__":
         )
         head, back = copied.read(A[1] + ".abc")
         rows = continuo.harmony(back[0], back[-1], copied.sharps(head["K"]), step, given)
-        continuo.write(rows, step, f)
+        grid = F(O.get("grid", step))
+        rows = [
+            [r[int(k * grid / step)] for k in range(math.ceil(b.long / grid))] for r, b in zip(rows, V[0])
+        ]
+        continuo.write(quiet(rows, back[-1], grid), grid, f)
