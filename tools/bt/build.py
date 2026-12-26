@@ -53,7 +53,7 @@ def one(p):
 
 
 def index():
-    order = ['Primeros pasos', 'Fiesta', 'Calentar', 'Canciones del mundo', 'Irlanda y Escocia', 'Bailes', 'Navidad', 'Jazz y swing', 'Grandes melodías', 'Canciones de concierto', 'Dúos de flauta', 'Música antigua', 'Repertorio']
+    order = ['Primeros pasos', 'Fiesta', 'Calentar', 'Canciones del mundo', 'Irlanda y Escocia', 'Bailes', 'Navidad', 'Jazz y swing', 'Grandes melodías', 'Canciones de concierto', 'Sonatas', 'Dúos de flauta', 'Música antigua', 'Repertorio']
     L = []
     for f in OUT.glob('*/piece.json'):
         m = json.loads(f.read_text(encoding='utf-8')); s = m['solo']; k = max(1, len(s) // 28)

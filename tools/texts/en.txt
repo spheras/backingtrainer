@@ -271,3 +271,8 @@ sonata-la-2|Sonata in A · 2|BWV 1015 · Allegro assai|Busy fingers and little r
 sonata-la-3|Sonata in A · 3|BWV 1015 · Andante un poco|A canon: the pianist’s right hand repeats what you play while the left never stops.
 sonata-la-4|Sonata in A · 4|BWV 1015 · Presto|The finale, fast and fugal. With the repeat written out.
 vals-adios|Farewell Waltz|Op. 69 No. 1|A wistful waltz that Chopin gave as a parting gift. Keep the ornaments light and unhurried.
+haendel-do-1|Sonata in C · 1|HWV 365 · Larghetto|The first of five scenes. Long notes that unfold into arpeggios, and dotted rhythms that walk. It ends in suspense, asking for the Allegro.
+haendel-do-2|Sonata in C · 2|HWV 365 · Allegro|The flute and the bass hand the tune to each other. The notes tied over the bar line are the charm of the piece: do not accent them when you get there.
+haendel-do-3|Sonata in C · 3|HWV 365 · Larghetto|The heart of the sonata, in A minor. The cello repeats its steps and you sing above it with very few notes: it is all in the sound.
+haendel-do-4|Sonata in C · 4|HWV 365 · Tempo di Gavotta|A dance for two, with repeats. Even, light quavers; the second time, try giving each part another colour.
+haendel-do-5|Sonata in C · 5|HWV 365 · Allegro|The finale, in dance time and full of trills. Begin with short ones: three or four notes are enough. The bass never stops, but you may breathe.
