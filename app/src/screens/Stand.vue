@@ -907,6 +907,7 @@ async function assess(): Promise<Report | null> {
         last.x.map((x) => x.q),
         r,
         (q) => barAt(parsed.value!.bars, q).i,
+        settings.a4,
       ),
     );
     if (id !== judged || !alive) return null;

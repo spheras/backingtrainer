@@ -127,8 +127,9 @@ describe('what the microphone found out', () => {
     expect(h.bad).toBeUndefined();
   });
   it('keeps the tuning if this ear tells it', () => {
-    const notes = solo.map((_, i) => ({ v: 'ok', cents: i === 0 ? 10 : i === 6 ? 14 : null }));
+    const notes = solo.map((_, i) => ({ v: 'ok', cents: i === 0 ? 10 : i === 6 ? 14 : undefined }));
     expect(hearing(p, at, report([], { notes }), bar)!.cents).toEqual({ 60: [12, 2] });
+    expect(hearing(p, at, report([], { notes }), bar, 442)!.cents).toEqual({ 60: [4, 2] }); // against the A that was chosen
   });
   it('laps alike are counted, and a verdict goes to one of them', () => {
     const l: Take[] = [],

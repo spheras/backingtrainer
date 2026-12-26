@@ -13,10 +13,12 @@ export const lean = (r: Report) =>
     : r.lean > 0
       ? t('You are a touch behind.')
       : t('You are rushing a little.');
-/** Against the A that was chosen: the ear measures from 440 Hz */
+/** Cents from the A that the ear measures from, 440 Hz, to the one that was chosen */
+export const above = (a4: number) => 1200 * Math.log2(a4 / 440);
+/** Against the A that was chosen */
 export function tuned(r: Report, a4 = 440) {
   if (r.tuning === null) return '';
-  const c = Math.round(r.tuning - 1200 * Math.log2(a4 / 440));
+  const c = Math.round(r.tuning - above(a4));
   return Math.abs(c) < 15
     ? ''
     : t(
