@@ -7,7 +7,7 @@ Play the flute from the score while a real accompaniment plays with you.
 **Try it: <https://spheras.github.io/backingtrainer/v2/>** (phone, tablet or computer; it can be installed and works offline)
 
 - Real music notation, with a cursor that never loses the music, at any speed and without changing the pitch.
-- Almost 300 pieces so far: studies, works for flute alone, duets, sonatas, songs with their original piano, and tunes from many countries. Only music in the public domain or under a free licence.
+- Almost 300 pieces so far: studies, works for flute alone, duets, sonatas, songs with their original piano, and tunes from many countries. Only music in the public domain, in old editions or in new ones whose licence lets it be shared. A few of those may not be sold, and say so.
 - Loops that speed up by themselves, metronome, count-in, tuner, a guide flute that is played live, statistics of what you practise, and a tutor that proposes what to play next and says why.
 - It can listen to you through the microphone and mark which notes came out different. The sound never leaves your device.
 - Other instruments (violin, clarinet, saxophone…), a mode for children, and your own MusicXML files, with or without audio.
