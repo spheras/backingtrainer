@@ -42,7 +42,7 @@ A piece is in one of the two and never moves: progress hangs from its place. A b
 | `bt/ly.py` | simple LilyPond (Mutopia and others) into `scores/abc` | `part=N` takes one movement, `part=N-M` several in one; German names and *do re mi* are read too, and a plan of bars kept apart from the notes, or several staves in one `\relative` |
 | `bt/denemo.py` | the Denemo sources of Richard Shann ([what is in them](design/search/shann.md)) into `scores/abc`, with the first chords from the figures | `python -m bt.denemo FILE` lists the movements; `FILE scores/abc/NAME 'Title' MOVEMENT` writes one. They hold slips: compare with an old print |
 | `bt/french.py` | French suites for two flutes, from the LilyPond of nenuvar (Boismortier) and of Kuhnen (La Barre); and the notes of Philidor’s sonata, from Kuhnen’s too | a line in the book (dances, refrain of the rondeau, pulse, speed, comment); `python -m bt.french <folder> [id ...]` writes `scores/abc`, and `bt.duos` makes them |
-| `bt/legacy.py` | the catalogue of 2017 (branch `origin/compositions`) | `python -m bt.legacy <folder> [id ...]` |
+| `bt/legacy.py` | the first pieces, from the sources of 2017 (in the computer of the owner) | `python -m bt.legacy <folder> [id ...]` |
 
 The first four are recorded with `python -m bt.build <id>`, the others with their own module. All of them fail if what sounds is not what is written or if a held note cannot be heard, and run the checker at the end.
 

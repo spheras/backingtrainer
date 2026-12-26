@@ -47,8 +47,6 @@ The microphone and the change of speed only work on `https` or `localhost`. On W
 | `docs/design/` | research and proposals |
 | `CLAUDE.md`, `.claude/` | instructions for the coding agents that help to build this |
 
-The first version (2018, Ionic), when it was called BackingTrainer, is in the branch [`ionic-2018`](https://github.com/tutti-academy/tutti-academy.github.io/tree/ionic-2018), and still works: <https://tutti-academy.github.io/old/>.
-
 ## Contributing
 
 Corrections of scores are as welcome as code: say which piece, which bar and, if you can, what the original edition says. Before sending a piece, read `docs/catalogue.md`: it has to be whole, worth playing, and free to publish. See also the [code of conduct](CODE_OF_CONDUCT.md).

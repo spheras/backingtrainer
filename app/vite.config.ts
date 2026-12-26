@@ -69,7 +69,6 @@ export default defineConfig({
       workbox: {
         globPatterns: ['**/*.{js,mjs,css,html,woff2,svg,png,webp,wasm,mp3}'],
         globIgnores: ['content/**'],
-        navigateFallbackDenylist: [/\/old\//], // the first version, which lives beside (tools/publish.py)
         maximumFileSizeToCacheInBytes: 12_000_000,
       },
       manifest: {

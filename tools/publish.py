@@ -1,6 +1,6 @@
 """Puts the built app in the local gh-pages branch. It never pushes.
   python tools/publish.py     (run `npm run build` in app/ first)
-The first version of the app stays beside it, in old/. Then:  git push --force-with-lease origin gh-pages"""
+Then:  git push --force-with-lease origin gh-pages"""
 
 import json
 import shutil
@@ -12,7 +12,7 @@ from bt import library
 
 ROOT = Path(__file__).resolve().parent.parent
 DIST = ROOT / "app/dist"
-KEPT = {".git", ".nojekyll", "old"}  # what is not of the app
+KEPT = {".git", ".nojekyll"}  # what is not of the app
 HOLD = {
     f.parent.name
     for f in (DIST / "content").glob("*/piece.json")
@@ -33,10 +33,8 @@ if subprocess.run(
 ).returncode:
     git("branch", "gh-pages", "origin/gh-pages")
 tmp = Path(tempfile.mkdtemp(prefix="bt-pages-")) / "site"
-# As it is there: with the line ends of Windows, old/ would look changed
 git("-c", "core.autocrlf=false", "worktree", "add", str(tmp), "gh-pages")
 try:
-    assert (tmp / "old").is_dir(), "the first version is not in old/"
     assert not KEPT & {x.name for x in DIST.iterdir()}, "the app would write over what is not its own"
     for x in tmp.iterdir():
         if x.name not in KEPT:
@@ -65,7 +63,6 @@ try:
         )
     library.seal(tmp / "content")  # the lists have just changed
     git("-c", "core.autocrlf=false", "add", "-A", "-f", ".", cwd=tmp)
-    assert not git("diff", "--cached", "--name-only", "--", "old", cwd=tmp), "old/ has changed"
     # One commit and nothing behind it: each version of the pieces would weigh for ever, and what matters is in master
     title = f"Tutti Academy ({git('rev-parse', '--short', 'HEAD')})"
     alone = git("commit-tree", git("write-tree", cwd=tmp), "-m", title, cwd=tmp)
