@@ -1,0 +1,17 @@
+X:1
+T:Prélude
+M:3/4
+L:1/16
+K:C
+V:1
+"^Gravement"g4 |  Te6f2 g4 |  TB6A2 G4 |  c6d2 e4 |  f4 {e2}d4 g4 |  Te6f2 g4 |
+ a4 b4 c'4 |  Tb6a2 g4 |  a4 _b2a2 !prall!g2f2 |  g8 {f2}e4 |  g4 B4 c4 |  f6g2 {f2}e4 |
+ a2g2 f2e2 d2c2 |  TB4 {A2}G4 g4- |  g4 !prall!f2e2 f4- |  f4 !prall!e2d2 e4- |  e4 d2c2 !prall!B2A2 |  B2G2 A2B2 c4- |
+ c4 _B2A2 B2c2 |  A4 a8- |  a4 g2f2 !prall!e2d2 |  Te6f2 g4 |  g4 a2g2 f2e2 |  Td8 g4 |
+ G6A2 B2c2 |  d6e2 f4 |  !prall!e2d2 Td6c2 |  c12 |]
+V:2
+"^Gravement"z4 |  z12 |  z8 g4 |  Te6f2 g4 |  TB6A2 G4 |  c6d2 e4 |
+ f2e2 d4 c4 |  g6f2 e4 |  f4 g2f2 !prall!e2d2 |  e8 {d2}c4 |  e4 d4 c4 |  B8 c4 |
+ f12- |  f4 !prall!e2d2 e4 |  a4 d2c2 d4 |  g4 c2B2 c4 |  f12- |  f6g2 {f2}e4 |
+ Td8 g4- |  g4 f2e2 d2c2 |  TB8 G4 |  c6d2 e4 |  A6A2 B2c2 |  TB8 z4 |
+ z8 g4 |  G2A2 B2c2 d2B2 |  c2d2 TB6c2 |  c12 |]

@@ -32,3 +32,9 @@ boismortier-op17-3|C major again, with a tiny piece marked Gaiement to begin wit
 boismortier-op17-4|The most varied of the six, in G major: a grave Allemande, peasants in clogs, a rocking Loure and two gavottes, one of them in the minor.
 boismortier-op17-5|A short Prélude full of sweet clashes, a march, a country air and, at the heart of the suite, a Sarabande in C minor that is worth learning on its own.
 boismortier-op17-6|The longest suite and the one with the most counterpoint, in G major: nearly every dance begins with one flute alone and the other in pursuit. Leave it for last.
+boismortier-op11-1|The six suites of Op. 11 came out in Paris in 1727 for two musettes, vielles, flutes or oboes. The first has an overture like that of an opera, a bagpipe, a hurdy-gurdy and two country dances. Begin with the Menuet.
+boismortier-op11-2|G major and G minor, with the great Passacaille in the middle, a dance that never stops. The Brunette, ten bars long, is the door in.
+boismortier-op11-3|Eight pieces in C major, from an Allemande covered in ornaments to a Fanfare for two hunting horns. Nearly all of them are easier than they sound.
+boismortier-op11-4|Five pieces in C major that gain a lot from being played slowly first: a sung Prélude, peasants, a pair of rondeaux and a pair of gavottes, each with its half in the minor.
+boismortier-op11-5|The brightest of the six, in G major, with a mysterious march in G minor. Eight pieces, some of them less than a minute long: good for playing at sight with a friend.
+boismortier-op11-6|The last suite of Op. 11, in C major: a noble Prélude, an Allemande for patient players, village dances and two gigues to finish running. The Brunette is a good place to begin.

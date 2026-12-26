@@ -1,0 +1,31 @@
+X:1
+T:Musette
+M:3/8
+L:1/16
+K:C
+V:1
+"^Refrain""^Gracieusement"e2f2g2 |  {f2}e2{d2}c2d2 |  e3f!prall!d2 |  c4G2 |  e2f2g2 |  {f2}e2{d2}c2d2 |
+ e3f!prall!d2 |  c6 :|  "^Couplet 1"G2 A4 |  G4A2 |  B2 c4 |  G4A2 |
+ B2 c4 |  d4e2 |  f2 !prall!e4 |  d6 |  "^Refrain"e2f2g2 |  {f2}e2{d2}c2d2 |
+ e3f!prall!d2 |  c4G2 |  e2f2g2 |  {f2}e2{d2}c2d2 |  e3f!prall!d2 |  c6 |
+ "^Couplet 2"g2 c'4 |  bc'bagf |  edcdef |  g4d2 |  f4e2 |  d2g2c2 |
+ TB4c2 |  d4G2 |  gfgag2 |  g2!prall!fef2 |  fefgf2 |  f2!prall!ede2 |
+ agfedc |  g6 |  fedcBA |  TB3AG2 |  "^Refrain"e2f2g2 |  {f2}e2{d2}c2d2 |
+ e3fTd2 |  c4G2 |  e2f2g2 |  {f2}e2{d2}c2d2 |  e3f!prall!d2 |  c6 |
+ "^Couplet 3"Te4f2 |  g2c'ba2 |  Te4f2 |  g2c'ba2 |  Te4f2 |  g2fedc |
+ TB4c2 |  d6 |  def2f2 |  Tf2e2a2 |  g2 c'4 |  Tb3ag2 |
+ efg2G2 |  G2 e4 |  defedc |  g6 |  "^Refrain"e2f2g2 |  {f2}e2{d2}c2d2 |
+ e3f!prall!d2 |  c4G2 |  e2f2g2 |  !prall!edcedf |  edefde |  c6 |]
+V:2
+"^Refrain""^Gracieusement"c4B2 |  c4G2 |  g4f2 |  !prall!e4d2 |  c4B2 |  c4G2 |
+ c3d!prall!B2 |  c6 :|  "^Couplet 1"B2 c4 |  d4c2 |  f2 !prall!e4 |  Td4c2 |
+ d2 e4 |  B4c2 |  d2 c4 |  TB4{A2}G2 |  "^Refrain"c4B2 |  c4G2 |
+ g4f2 |  Te4d2 |  c4B2 |  c4G2 |  c3d!prall!B2 |  c6 |
+ "^Couplet 2"efedec |  g2G2B2 |  cBABcd |  TB4G2 |  A2B2c2 |  B2G2e2 |
+ Td4c2 |  B2G2gf |  edefe2 |  e2!prall!dcd2 |  dcded2 |  d2!prall!cBc2 |
+ fedcBA |  G2A2_B2 |  A2fedc |  Td6 |  "^Refrain"c4B2 |  c4G2 |
+ g4f2 |  !prall!e4d2 |  c4B2 |  c4G2 |  c3d!prall!B2 |  c6 |
+ "^Couplet 3"z6 |  Te4f2 |  g2c'ba2 |  Te4f2 |  g2c'ba2 |  Te4f2 |
+ g2fedc |  TB3AG2 |  BAB2G2 |  c4f2 |  ede2c2 |  g4G2 |
+ c4B2 |  d2 c4 |  BcdcBA |  G6 |  "^Refrain"c4B2 |  c4G2 |
+ g4f2 |  Te4d2 |  c4B2 |  c4G2 |  c3d!prall!B2 |  c6 |]

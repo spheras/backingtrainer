@@ -1,0 +1,17 @@
+X:1
+T:Menuet
+M:3/4
+L:1/16
+K:C
+V:1
+c4 e4 f4 |  g2f2 g2a2 g4 |  a4 !prall!g4 f4 |  g12 |  e4 f4 g4 |  c4 d4 e4 |
+ f4 !prall!e8 |  [1  d2c2 d2e2 d4 :|  [2  Td12 |:  G4 c8 |  c4 !prall!B4 A4 |  A4 d6e2 |
+ TB6A2 G4 |  c2B2 c2e2 d2f2 |  Te6f2 g4 |  g4 f4 e4 |  Td12 |  G4 c8 |
+ c4 !prall!B4 A4 |  A4 d6e2 |  TB6A2 G4 |  c2B2 c2e2 d2f2 |  Te6f2 g4 |  d4 Td6c2 |
+ c12 :|
+V:2
+c8 d4 |  e2d2 e2f2 e4 |  f4 !prall!e4 d4 |  e8 B4 |  c4 d4 e4 |  A4 B4 c4 |
+ d4 c8 |  [1  B2A2 B2c2 B4 :|  [2  TB12 |:  z12 |  e6d2 c4 |  z12 |
+ d6c2 B4 |  z12 |  g6f2 e4 |  e4 d4 c4 |  TB6A2 G4 |  z12 |
+ e6d2 c4 |  z12 |  d6c2 B4 |  z12 |  g6f2 e4 |  f4 TB6c2 |
+ c12 :|

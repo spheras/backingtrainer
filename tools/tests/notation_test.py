@@ -216,7 +216,7 @@ with tempfile.TemporaryDirectory() as tmp:
         r"re''4 | si'2\trill \appoggiatura la'8 sol'4 | fad'4\prall mib''4. re''8 | sol'2. |",
     )
     lines, _ = written(one)
-    assert lines == ['1 "^Gravement"d4 | TB8 {A2}G4 | !prall!F4 _e6d2 :|: G12 |]'], lines
+    assert lines == ['1 "^Gravement"d4 |: TB8 {A2}G4 | !prall!F4 _e6d2 :|: G12 |]'], lines
     head, voices = copied.read(f)
     small = next(n for b in voices[0] for n in b.notes if n.grace)
     assert small.lean and "prall" in voices[0][2].notes[0].marks
@@ -229,7 +229,13 @@ with tempfile.TemporaryDirectory() as tmp:
     )
     lines, t = written(one)
     assert "[1" in t and "[2" in t and "[M:3/8]" in t and not copied.faults(copied.read(f)[1]), t
-    print("ok   two endings with a change of time in the second")
+    up = r"\key do \major \time 2/4 \partial 8 s8 s2 \alternatives s2 { s4. } \bar "
+    lines, t = written(
+        french(up + '".|:" s8 s4. \\bar ":|."', "sol'8 | do''2 | mi''4. sol'8 | mi''4. re''8 | do''4.")
+    )
+    played = [n.midi for b in continuo.laid(copied.read(f)[1][0]) for n in b.notes if n.name]
+    assert played == [67, 72, 76, 67, 72, 76, 74, 72, 74, 72], (lines, played)
+    print("ok   two endings with a change of time in the second, or with the upbeat in the first")
 
     # the dashed bar where an editor proposes to repeat from is not a repeat of the print
     one = french(r'\key do \major \time 2/4 s2*2 \bar ";:" s2 \bar ":|."', "do''4 re'' mi'' fa'' sol''2")
@@ -257,10 +263,13 @@ with tempfile.TemporaryDirectory() as tmp:
         f"{tune} si'4 si' si' si' do''4 re''8 do'' mi''4 fa'' sol'' fa'' mi''8 fa'' re''4",
     )
     assert list(ly.rondeau(voices, F(8))[1].values()) == ["Refrain", "Couplet 1", "Refrain"]
-    voices = french(r'\key do \major \time 2/4 s2*4 \bar ":|." s2*2 \bar "|."', f"{tune} si'4 si' si' si'")
+    voices = french(
+        r'\key do \major \time 2/4 s2*4 \bar ":|." s2*2 \bar "|."', f"{tune}\\fermata si'4 si' si' si'"
+    )
     marks = ly.rondeau([ly.again(voices[0])], F(8))
     assert marks[1] == {F(0): "Refrain", F(8): "Couplet 1", F(12): "Refrain"}, marks[1]
-    assert written(marks[0])[1].count("c4 d4") == 2
+    lines, t = written(marks[0])
+    assert t.count("c4 d4") == 2 and t.count("H") == 1 and "Hd4 |]" in t, t
     print("ok   the refrain of a rondeau, varied or Da Capo")
 
     # how they sound: a trill from the note above, a bite of one, a mordent down, and a small note that takes half

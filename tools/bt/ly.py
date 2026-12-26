@@ -484,7 +484,18 @@ def planned(plan, ev):
             out += said
             said.clear()
     due(long)
-    return out
+    return entered(out)
+
+
+def entered(ev):
+    """Where the first time through ends on a whole bar, its last notes are already the upbeat: the repeat goes back to the bar after it"""
+    up = next((x[1] for x in ev if x[0] == "partial"), 0)
+    time = next((x[1] for x in ev if x[0] == "time"), (4, 4))
+    turn = next((q for x, q in spans(ev) if x[0] == "bar" and x[1].startswith(":")), None)
+    if not up or turn is None or (turn - up) % F(4 * time[0], time[1]):
+        return ev
+    k = next(i for i, (x, q) in enumerate(spans(ev)) if q == up and x[0] in ("note", "rest", "grace"))
+    return [*ev[:k], ("bar", "|:"), *ev[k:]]
 
 
 def once(ev):
@@ -546,10 +557,11 @@ def dacapo(one, two, names):
 
 
 def again(ev):
-    """A rondeau that ends in Da Capo: its refrain, which goes up to the first repeat, written once more at the end"""
+    """A rondeau that ends in Da Capo: its refrain, which goes up to the first repeat, written once more at the end. A fermata there is for that last time"""
     k = next(i for i, x in enumerate(ev) if x == ("bar", ":|"))
     first = [x for x in ev[:k] if x[0] not in ("key", "time", "partial", "check", "word")]
     rest = ev[:-1] if ev[-1][0] == "bar" else ev
+    rest = [x for i, x in enumerate(rest) if i > k or x != ("mark", "fermata")]
     return [*rest, ("bar", "||"), *first, ("bar", "|.")]
 
 
