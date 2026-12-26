@@ -35,7 +35,7 @@ interface Facet {
   sorted?: boolean;
 }
 
-export const kindOf = (p: PieceCard) => (p.imported ? 'My own' : p.collection);
+export const kindOf = (p: PieceCard) => (p.imported ? 'My own' : (p.from ?? p.collection));
 export const length = (seconds: number) =>
   seconds < 120 ? 'Up to 2 minutes' : seconds < 240 ? '2 to 4 minutes' : 'Over 4 minutes';
 /** Pulses a minute, as a metronome would say; a slow 3/8 that is counted in quavers goes by the bar */
@@ -72,7 +72,9 @@ export const FACETS: Record<FacetId, Facet> = {
   },
   instrument: {
     name: 'Instrument',
-    of: fits,
+    // an instrument that the app does not know is still something to look for
+    of: (p) =>
+      p.library && !INSTRUMENTS.some((i) => i.name === p.instrument) ? [...fits(p), p.instrument] : fits(p),
     labels: Object.fromEntries(INSTRUMENTS.map((i) => [i.name, i.name])),
   },
   mark: {

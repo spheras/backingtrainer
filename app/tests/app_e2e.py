@@ -8,7 +8,7 @@ import time
 import traceback
 from pathlib import Path
 
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import Error, sync_playwright
 
 URL = os.environ.get("BT_URL", "http://127.0.0.1:4173/")
 ROOT = Path(__file__).resolve().parent.parent
@@ -93,7 +93,7 @@ class App:
             s.ready()
 
     def ready(s):
-        s.g.wait_for_function('window.__stand&&__stand.s.phase=="ready"', timeout=30000)
+        s.wait('window.__stand&&__stand.s.phase=="ready"', 30)
 
     def s(s):
         pass
@@ -111,7 +111,18 @@ class App:
         )
 
     def wait(s, js, t=20):
-        s.g.wait_for_function(js, timeout=t * 1000)
+        "wait_for_function evaluates texts inside the page, which the page forbids (its Content-Security-Policy)"
+        until = time.time() + t
+        while time.time() < until:
+            try:
+                if s.g.evaluate(
+                    f"new Promise(ok => {{ const end = Date.now() + 1000, f = () => ({js}) ? ok(true) : Date.now() > end ? ok(false) : setTimeout(f, 5); f() }})"
+                ):
+                    return
+            except Error as e:
+                if "context was destroyed" not in str(e):
+                    raise
+        raise AssertionError(f"never happened: {js}")
 
 
 def finish(a):
@@ -395,7 +406,7 @@ def bring(a):
             bar = 4 * 60 / 104
             pad = a.g.locator(".pad")
             for k in range(8):
-                a.g.wait_for_function(f"__app.where().media >= {0.6 + bar * k}", polling=5)
+                a.wait(f"__app.where().media >= {0.6 + bar * k}")
                 a.g.keyboard.press("Space")
             a.shot("import2")
             a.g.click("text=Terminar")
@@ -1331,6 +1342,346 @@ def panels(a):
     assert not left, left
 
 
+class Site:
+    "lends the libraries of the test from another address, and writes down who asks for what"
+
+    def __init__(s, folder, port):
+        import http.server
+        import threading
+
+        s.asked, s.down, s.url = [], False, f"http://127.0.0.1:{port}/"
+
+        class Handler(http.server.SimpleHTTPRequestHandler):
+            def do_GET(h):
+                s.asked.append((h.path, dict(h.headers)))
+                if s.down:
+                    h.close_connection = True
+                    return h.connection.close()
+                if h.path.startswith("/moving/"):
+                    h.send_response(302)
+                    h.send_header("Location", h.path.replace("moving", "good"))
+                    return h.end_headers()
+                super().do_GET()
+
+            def end_headers(h):
+                "mute" in h.path or h.send_header("Access-Control-Allow-Origin", "*")
+                super().end_headers()
+
+            def log_message(h, *_):
+                pass
+
+        class Server(http.server.ThreadingHTTPServer):
+            allow_reuse_address = False  # Windows would let two runs share the port, and answer from either
+
+        s.server = Server(("127.0.0.1", port), lambda *x: Handler(*x, directory=str(folder)))
+        threading.Thread(target=s.server.serve_forever, daemon=True).start()
+
+    def since(s, n):
+        return [x for x, _ in s.asked[n:]]
+
+
+MEI = """<?xml version="1.0"?><mei xmlns="http://www.music-encoding.org/ns/mei"><music><body><mdiv><score><scoreDef><staffGrp><staffDef n="1" lines="5" clef.shape="G" clef.line="2"/></staffGrp></scoreDef><section><measure><staff n="1"><layer n="1"><note pname="c" oct="5" dur="1"/><symbol><svg xmlns="http://www.w3.org/2000/svg"><image href="x" onerror="window.__hit=1"/></svg></symbol></layer></staff></measure></section></score></mdiv></body></music></mei>"""
+
+
+# Six thousand notes in a single bar: the engraver would be at it for more than a minute
+ENDLESS = (
+    '<?xml version="1.0"?><score-partwise version="3.1"><part-list><score-part id="P1"><part-name>x</part-name></score-part></part-list><part id="P1"><measure number="1"><attributes><divisions>4</divisions><time><beats>4</beats><beat-type>4</beat-type></time><clef><sign>G</sign><line>2</line></clef></attributes>'
+    + "<note><pitch><step>C</step><octave>5</octave></pitch><duration>1</duration><type>16th</type></note>" * 6_000
+    + "</measure></part></score-partwise>"
+)
+
+
+def shelves(folder):
+    "a good library, made with the program that others use; and from it, a broken one and one that wishes us ill"
+    import shutil
+    import subprocess
+
+    repo = ROOT.parent
+    shutil.copytree(repo / "docs/example-library", folder / "src", ignore=shutil.ignore_patterns("site*"))
+    subprocess.run(
+        [sys.executable, repo / "tools/bt/library.py", "build", folder / "src"],
+        check=True,
+        capture_output=True,
+    )
+    (folder / "src/site").rename(folder / "good")
+    for x in ("broken", "mute", "hostile"):
+        shutil.copytree(folder / "good", folder / x)
+    f = folder / "broken/index.json"
+    f.write_bytes(f.read_bytes()[:400])
+    bad = folder / "hostile"
+    evil = "<img src=x onerror=window.__hit=1>"
+    head = json.loads((bad / "library.json").read_text("utf8"))
+    head |= {
+        "id": "h2h2h2h2h2h2",
+        "name": "Christmas",
+        "about": evil,
+        "by": evil + "\u202e",
+        "languages": ["en"],
+    }
+    index = json.loads((bad / "index.json").read_text("utf8"))
+    duet = next(p for p in index["pieces"] if p.get("duo"))
+    song = next(p for p in index["pieces"] if not p.get("duo"))
+    pieces = []
+
+    def piece(id, like, title, score=None, card=(), grow=0, sound=None):
+        d = bad / id
+        shutil.copytree(bad / like["id"], d)
+        if score:
+            (d / "score.musicxml").write_text(score, "utf8")
+        if sound:
+            (d / "backing.mp3").write_bytes(sound)
+        files = {k: (d / k).stat().st_size for k in like["files"]}
+        files["score.musicxml"] -= grow
+        pieces.append({**like, "id": id, "title": title, "files": files, **dict(card)})
+
+    text = (bad / duet["id"] / "score.musicxml").read_text("utf8")
+    sung = text.replace(
+        "<type>quarter</type>",
+        "<type>quarter</type><lyric><text>&lt;script&gt;window.__hit=1&lt;/script&gt;</text></lyric>",
+        1,
+    )
+    piece("mei", duet, "Disguised", MEI)
+    piece("words", duet, evil, sung)
+    piece("paint", duet, "Painted", text.replace("<note>", '<note color="url(https://example.org/spy)">', 1))
+    piece("fat", duet, "Fatter than it says", grow=1000)
+    piece("flac", song, "Not an mp3", sound=b"fLaC" + bytes(300_000))
+    piece("endless", duet, "Endless", ENDLESS)
+    piece("spy", duet, "A colour that calls home", card={"palette": ["url(https://example.org)"] * 3})
+    piece("ours", duet, "Another way out", card={"id": "../../greensleeves"})
+    (bad / "index.json").write_text(json.dumps({"pieces": pieces}), "utf8")
+    (bad / "library.json").write_text(json.dumps(head), "utf8")
+
+
+def lend(port):
+    import tempfile
+
+    folder = Path(tempfile.mkdtemp(prefix="bt-libraries-"))
+    shelves(folder)
+    return Site(folder, port)
+
+
+def to_settings(g):
+    g.click("nav >> text=Ajustes")
+    g.wait_for_selector("text=Añadir una biblioteca")
+
+
+def ask(g, url):
+    g.click("text=Añadir una biblioteca")
+    g.fill("dialog input", url)
+    g.click("dialog .main")
+
+
+def discreet(site):
+    "nobody is told where we come from"
+    for path, h in site.asked:
+        h = {k.lower(): v for k, v in h.items()}
+        assert "referer" not in h and "cookie" not in h, (path, h)
+
+
+def libraries(a):
+    "a library of other people: added, off, down and removed without losing anything, and in the children's mode only if somebody says so"
+    g = a.g
+    site = lend(4185)
+    NAME = "The example library"
+    row = f'.one:has-text("{NAME}")'
+    TITLE = "Andante en Do"
+    kept = "caches.open('bt-library-e5xamp7elibr').then(c => c.keys()).then(l => l.map(r => r.url))"
+
+    def home():
+        g.click("nav >> text=Biblioteca")
+        g.wait_for_selector(".hero")
+
+    def shown():
+        return g.locator(f'section:has(h2:has-text("{NAME}")) .c').count()
+
+    def play(seconds=1):
+        g.locator(f'section:has(h2:has-text("{NAME}")) .c:has-text("{TITLE}")').click()
+        g.wait_for_selector(".lib")
+        a.shot("lib-piece")
+        g.click(".acts .main")
+        a.ready()
+        g.click(".go")
+        a.wait("__stand.s.phase=='playing' && __stand.s.q > 0.5", 12)
+        time.sleep(seconds)
+        g.evaluate("__stand.pause()")
+        for x in (".pc", ".hero"):
+            g.go_back()
+            g.wait_for_selector(x)
+
+    a.enter()
+    to_settings(g)
+    a.shot("lib-empty")
+    ask(g, site.url + "good")
+    g.wait_for_selector("dialog >> text=Añadir esta biblioteca")
+    time.sleep(0.5)
+    a.shot("lib-found")
+    assert "example-library" not in g.inner_text("dialog") and "2 piezas" in g.inner_text("dialog")
+    assert g.locator(row).count() == 0, "nothing is added before saying yes"
+    g.click("dialog .main")
+    g.wait_for_selector(row)
+    time.sleep(0.5)
+    a.shot("lib-settings")
+    small = g.evaluate(
+        "[...document.querySelectorAll('.one button, .plus')].filter(e => e.getBoundingClientRect().height < 40).length"
+    )
+    assert not small
+    home()
+    assert shown() == 2 and g.locator(f'.c:has-text("{TITLE}")').count() >= 2, (
+        "ours and theirs, with the same name"
+    )
+    # A sample, through the same door
+    g.locator(f'section:has(h2:has-text("{NAME}")) .c:has-text("Estrellita")').click()
+    n = len(site.asked)
+    g.click("text=Oír una muestra")
+    g.wait_for_selector("text=Parar la muestra")
+    time.sleep(1)
+    assert any("sample.mp3" in x for x in site.since(n)) and g.locator("text=Parar la muestra").count() == 1
+    g.go_back()
+    g.wait_for_selector(".hero")
+    play(9)  # less than eight seconds is not practising
+    assert len(g.evaluate(kept)) >= 3
+    # With its site down, and without a connection
+    a.errors.clear()
+    site.down = True
+    g.reload()
+    g.wait_for_selector(".hero")
+    play()
+    to_settings(g)
+    # Off: nothing is asked, nothing is seen, nothing is lost
+    before = sorted(g.evaluate(kept))
+    g.click(row + " [role=switch]")
+    a.wait("document.querySelector('.one.off')")
+    n = len(site.asked)
+    g.reload()
+    g.wait_for_selector(".hero")
+    time.sleep(1.5)
+    assert shown() == 0 and site.since(n) == [] and sorted(g.evaluate(kept)) == before
+    g.click("nav >> text=Progreso")
+    g.wait_for_selector(f'.it:has-text("{TITLE}")')
+    assert "apagada" in g.inner_text(f'.it:has-text("{TITLE}")')
+    a.shot("lib-progress")
+    to_settings(g)
+    g.click(row + " [role=switch]")
+    home()
+    play()
+    # Children: only if somebody says so
+    to_settings(g)
+    site.down = False
+    n = len(site.asked)
+    g.click("text=Modo infantil >> nth=0")
+    g.wait_for_selector(".k")
+    ours = g.locator(".k").count()
+    g.click("nav >> text=Ajustes")
+    time.sleep(0.4)
+    assert g.locator("text=Añadir una biblioteca").count() == 0 and site.since(n) == []
+    g.click("text=Modo infantil >> nth=0")
+    g.wait_for_selector(".hero")
+    to_settings(g)
+    g.click(row + " .btn.round")
+    g.wait_for_selector("dialog >> text=También en el modo infantil")
+    time.sleep(0.4)
+    a.shot("lib-one")
+    g.click("dialog >> text=También en el modo infantil")
+    g.click("dialog >> text=Buscar piezas nuevas")
+    g.wait_for_selector("text=Está al día")
+    g.click("dialog >> text=Ver sus piezas")
+    g.wait_for_selector(".it")
+    assert g.inner_text(".sum b") == "2"
+    time.sleep(0.4)
+    a.shot("lib-all")
+    g.click("text=Quitar todos")
+    g.click('.two button:has-text("Para ti")')
+    to_settings(g)
+    g.click(row + " .btn.round")
+    g.keyboard.press("Escape")
+    g.wait_for_selector("dialog", state="detached")
+    g.click("text=Modo infantil >> nth=0")
+    g.wait_for_selector(".k")
+    assert g.locator(".k").count() == ours + 1
+    g.click("nav >> text=Ajustes")
+    g.click("text=Modo infantil >> nth=0")
+    g.wait_for_selector(".hero")
+    # Removed and added again
+    to_settings(g)
+    g.click(row + " .btn.round")
+    g.click("dialog >> text=Quitar esta biblioteca")
+    g.wait_for_selector("dialog >> text=Lo que has practicado se conserva")
+    time.sleep(0.4)
+    a.shot("lib-remove")
+    g.click("dialog .main")
+    a.wait("!document.querySelector('.one [role=switch]')")
+    assert "bt-library-e5xamp7elibr" not in g.evaluate("caches.keys()")
+    ask(g, site.url + "good")
+    g.click("dialog >> text=Añadir esta biblioteca")
+    g.wait_for_selector(row)
+    home()
+    g.locator(f'section:has(h2:has-text("{NAME}")) .c:has-text("{TITLE}")').click()
+    g.wait_for_selector("text=Has practicado")
+    g.go_back()
+    g.wait_for_selector(".hero")
+    site.server.shutdown()
+    discreet(site)
+
+
+def hostile(a):
+    "libraries that are broken, do not answer or wish us ill: it is said, and nothing of them gets in"
+    g = a.g
+    site = lend(4186)
+    a.enter()
+    to_settings(g)
+    for which, why in (
+        ("broken/", "No está bien hecha"),
+        ("mute/", "No responde"),
+        ("moving/", "No responde"),
+        ("nothing/", "no hay ninguna biblioteca"),
+    ):
+        ask(g, site.url + which)
+        g.wait_for_selector(f'dialog [role=alert]:has-text("{why}")')
+        a.shot("lib-" + which.strip("/"))
+        g.keyboard.press("Escape")
+        g.wait_for_selector("dialog", state="detached")
+    ask(g, site.url + "hostile/")
+    g.wait_for_selector("dialog >> text=Añadir esta biblioteca")
+    time.sleep(0.5)
+    a.shot("lib-hostile")
+    said = g.inner_text("dialog")
+    assert "6 piezas" in said and "(2 se han quedado fuera" in said, said
+    g.click("dialog .main")
+    g.wait_for_selector('.one:has-text("Christmas")')
+    g.click("nav >> text=Biblioteca")
+    g.wait_for_selector(".hero")
+    theirs = 'section:has(h2:has-text("Christmas (127.0.0.1")) .c'
+    assert g.locator(theirs).count() == 6, "it does not pass for our Christmas songs"
+
+    def tries(title, why=None, t=15):
+        g.locator(f'{theirs}:has-text("{title}")').click()
+        g.wait_for_selector(".pc h1")
+        g.click(".acts .main")
+        if why:
+            g.wait_for_selector(f"text={why}", timeout=t * 1000)
+        else:
+            a.ready()
+            assert g.locator(".score image, .score script").count() == 0
+        for x in (".pc", ".hero"):
+            g.go_back()
+            g.wait_for_selector(x)
+
+    tries("Disguised", "La partitura no tiene notas")
+    tries("Fatter", "No está bien hecha")
+    tries("Not an mp3", "No está bien hecha")
+    tries("onerror")
+    tries("Painted", "No se entiende la partitura")
+    tries("Endless", "tarda demasiado", 30)
+    g.locator('.c:has-text("Cumpleaños")').first.click()  # and the engraver is ready for the next one
+    g.click(".acts .main")
+    a.ready()
+    assert g.evaluate("window.__hit") is None
+    discreet(site)
+    fine = ("Failed to load resource", "CORS policy", "net::ERR")
+    a.errors[:] = [e for e in a.errors if not any(f in e for f in fine)]
+    site.server.shutdown()
+
+
 def private(a):
     "without a database it still plays, and says that nothing will be remembered"
     a.c.add_init_script(
@@ -1349,6 +1700,8 @@ ALL = [
     english,
     panels,
     private,
+    libraries,
+    hostile,
     finish,
     loops,
     everything,
@@ -1389,9 +1742,10 @@ if __name__ == "__main__":
                 print(f"ok   {f.__name__}: {f.__doc__} ({time.time() - t:.0f} s)")
             except Exception as e:
                 bad += 1
-                a.shot("FAIL-" + f.__name__)
                 print(
                     f"FAIL {f.__name__}: {type(e).__name__} {str(e)[:900]}\n     line {traceback.extract_tb(e.__traceback__)[1 if len(traceback.extract_tb(e.__traceback__)) > 1 else 0].lineno}  page errors: {a.errors[:4]}"
                 )
+                if "crashed" not in str(e):
+                    a.shot("FAIL-" + f.__name__)
             a.b.close()
     sys.exit(bad)

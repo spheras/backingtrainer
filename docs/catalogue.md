@@ -17,7 +17,7 @@ A folder in `app/public/content/<id>/`:
 | `backing.mp3` | the accompaniment; missing in pieces for one (`alone`) and in duets (`duo`), where the app plays the other voice |
 | `sample.mp3` | 22 seconds to know what it is about |
 
-`index.json` is the list, and `es.json` the texts in Spanish. A piece with a recording takes 1–3 MB and GitHub Pages admits 1 GB in all; studies and duets take almost nothing.
+`index.json` is the list, `es.json` the texts in Spanish and `library.json` the card of the whole, which `build.index()` and `publish.py` write: it is the format of any [library](make-a-library.md), and `python -m bt.library check ../app/public/content` reviews ours like the rest. A piece with a recording takes 1–3 MB and GitHub Pages admits 1 GB in all; studies and duets take almost nothing.
 
 ## The ways in
 

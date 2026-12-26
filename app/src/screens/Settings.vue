@@ -18,6 +18,7 @@ import {
 } from '../core/state';
 import { backup, checkBackup, restore } from '../core/db';
 import { canStore, download } from '../core/content';
+import { keepAll } from '../core/libraries';
 import { tab } from '../core/nav';
 import { PAINTERS } from '../core/portraits';
 import { standalone } from '../core/pwa';
@@ -28,6 +29,7 @@ import Toggle from '../ui/Toggle.vue';
 import Slider from '../ui/Slider.vue';
 import ProfileForm from '../ui/ProfileForm.vue';
 import Graphics from '../ui/Graphics.vue';
+import Libraries from '../ui/Libraries.vue';
 import SpeakerSheet from '../ui/SpeakerSheet.vue';
 const sheet = ref<'' | 'new' | 'edit' | 'speaker' | 'drop' | 'credits'>(''),
   getting = ref(''),
@@ -42,6 +44,8 @@ async function change(p: Profile) {
 async function getAll() {
   stopIt.value = false;
   const l = left.value;
+  // All of it was asked for: nothing is to be thrown away to make room for the rest
+  for (const id of new Set(l.map((p) => p.library))) if (id) await keepAll(id);
   for (let i = 0; i < l.length && !stopIt.value; i++) {
     getting.value = t('{0} of {1}', i + 1, l.length);
     try {
@@ -183,6 +187,7 @@ async function full() {
         <h2>{{ t('Looks and performance') }}</h2>
         <Graphics />
       </section>
+      <Libraries v-if="!kids" />
       <section class="panel">
         <h2>{{ t('On this device') }}</h2>
         <Install v-slot="{ go }">

@@ -2,11 +2,13 @@ import { computed, reactive, ref, shallowRef, watch } from 'vue';
 import type { PieceCard, PieceState, Profile, Session, Settings, Speaker } from './types';
 import { db, getKV, plain, setKV } from './db';
 import { applySession, newState } from './practice';
-import { catalogue, spanish, stored, tidy, worksAbout, type Texts } from './content';
+import { catalogue, spanish, stored, tidy, worksAbout } from './content';
+import type { Texts } from './guard';
+import { due, libraries, names, openLibraries, refresh, shelves } from './libraries';
 import { gather, together } from './works';
 import { lang, speak, t } from './i18n';
 import { profileNow, speakerNow } from './once';
-import { tab } from './nav';
+import { route, tab } from './nav';
 
 const DEFAULTS: Settings = {
   lang: 'auto',
@@ -49,22 +51,49 @@ export const profile = ref<Profile | null>(null);
 const raw = shallowRef<PieceCard[]>([]),
   texts = shallowRef<Texts>({});
 /** The catalogue, with its titles in the language in use. The English ones are kept in `en`, to be found by them too. */
-export const pieces = computed(() =>
-  lang.value === 'en'
-    ? raw.value
-    : raw.value.map((p) => {
-        const x = texts.value[p.id];
-        return x && !p.imported ? { ...p, ...x, en: `${p.title} ${p.subtitle}` } : p;
-      }),
+export const pieces = computed(() => [
+  ...(lang.value === 'en' ? raw.value : told(raw.value, texts.value)),
+  ...linked.value,
+]);
+export const told = (l: PieceCard[], said: Texts) =>
+  l.map((p) => {
+    const x = said[p.id];
+    return x && !p.imported ? { ...p, ...x, en: `${p.title} ${p.subtitle}` } : p;
+  });
+/** The texts of a library in the language in use; if it has none, in English; and if not even that, as they come */
+export const wording = (texts: Record<string, Texts>, own: string): Texts =>
+  own === lang.value ? {} : (texts[lang.value] ?? (own === 'en' ? {} : texts.en) ?? {});
+/** What the libraries that are on bring */
+const linked = computed(() => {
+  const on = libraries.value.filter((l) => l.on && shelves.value[l.id]),
+    called = names(on, ['My own', ...raw.value.map((p) => p.collection)]);
+  return on.flatMap((l) => {
+    const s = shelves.value[l.id];
+    return told(s.cards, wording(s.texts, l.languages[0])).map((p) => ({
+      ...p,
+      from: called[l.id],
+      kids: p.kids && l.children,
+    }));
+  });
+});
+const linkedWorks = computed(() =>
+  Object.assign(
+    {},
+    ...libraries.value.map((l) => {
+      const s = shelves.value[l.id],
+        said = s ? wording(s.texts, l.languages[0]) : {};
+      return { ...s?.works, ...abouts(said) };
+    }),
+  ),
 );
+const abouts = (x: Texts) =>
+  Object.fromEntries(Object.entries(x).flatMap(([k, v]) => (v.about ? [[k, v.about]] : [])));
 /** The same, as it is shown: the movements of a work, together */
 export const works = computed(() =>
-  gather(
-    pieces.value,
-    lang.value === 'en'
-      ? worksAbout()
-      : Object.fromEntries(Object.entries(texts.value).map(([k, x]) => [k, x.about ?? ''])),
-  ),
+  gather(pieces.value, {
+    ...(lang.value === 'en' ? worksAbout() : abouts(texts.value)),
+    ...linkedWorks.value,
+  }),
 );
 export const states = reactive<Record<string, PieceState>>({});
 /** With how each work is going */
@@ -130,19 +159,47 @@ export async function boot() {
   const last = await getKV<string>('profile'),
     p = profiles.value.find((x) => x.id === last) ?? profiles.value[0];
   if (p) await enter(p);
+  await openLibraries().catch(() => {});
   await refreshPieces();
+  void refreshLibraries();
 }
 export async function refreshPieces() {
   try {
     if (lang.value === 'es' && !Object.keys(texts.value).length) texts.value = await spanish();
     raw.value = await catalogue();
     loadError.value = '';
-    offline.value = await stored(raw.value);
+    await restock();
     void tidy(raw.value.filter((p) => !p.imported));
   } catch {
     loadError.value = 'The library could not be loaded. Check the connection and try again.';
   }
 }
+/** Which pieces are on the device */
+export const restock = async () => {
+  offline.value = await stored(pieces.value);
+};
+/** Nothing changes under whoever is looking at a piece or playing it */
+const free = () =>
+  new Promise<void>((ok) => {
+    if (!route.piece) return ok();
+    const stop = watch(
+      () => route.piece,
+      (p) => {
+        if (p) return;
+        stop();
+        ok();
+      },
+    );
+  });
+/** Asks one library for what is new */
+export async function renew(id: string) {
+  if (!(await refresh(id, free))) return;
+  const s = shelves.value[id];
+  if (s) await tidy(s.cards, id, s.withdrawn);
+  await restock();
+}
+/** The library never waits for this: what they brought last time is already there */
+export const refreshLibraries = () => Promise.all(due(kids.value).map((l) => renew(l.id)));
 
 export async function enter(p: Profile) {
   const d = await db();

@@ -26,6 +26,9 @@ export interface PieceCard {
   /** two voices and no recording: one is for the player, the other is played on the spot */ duo?: boolean;
   /** in the language in use */ about?: string;
   /** when that is not English: how it is called in English */ en?: string;
+  /** id of the library it comes from (core/libraries.ts); none, if it is ours */ library?: string;
+  /** its name, as it is shown */ from?: string;
+  /** bytes of each of its files */ files?: Record<string, number>;
   /** a work in several movements, which are pieces themselves (core/works.ts) */ moves?: PieceCard[];
 }
 
@@ -57,6 +60,8 @@ export interface PieceInfo extends PieceCard {
   about: string;
   rights: string;
   credits: string;
+  /** SPDX code, in those of a library */ licence?: string;
+  /** page where the music was found */ source?: string;
   hasSolo: boolean;
 }
 

@@ -41,6 +41,7 @@ The microphone and the change of speed only work on `https` or `localhost`. On W
 | `tools/` | the factory: from a melody or an old edition to a finished piece |
 | `docs/architecture.md` | how the app works, and the traps it avoids |
 | `docs/catalogue.md` | how to add pieces, and where their music may come from |
+| `docs/make-a-library.md` | how to publish your own pieces and add them to the app, step by step and without programming |
 | `docs/design/` | research and proposals |
 | `CLAUDE.md`, `.claude/` | instructions for the coding agents that help to build this |
 | `src/`, `resources/`, `etc/`… | the first version (2017, Ionic), kept as it was: <https://spheras.github.io/backingtrainer/> |

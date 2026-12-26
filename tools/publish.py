@@ -9,6 +9,8 @@ import sys
 import tempfile
 from pathlib import Path
 
+from bt import library
+
 ROOT = Path(__file__).resolve().parent.parent
 DIST = ROOT / "app/dist"
 WHERE = sys.argv[1] if len(sys.argv) > 1 else "v2"
@@ -52,6 +54,7 @@ try:
         ),
         encoding="utf8",
     )
+    library.seal(to / "content")  # the lists have just changed
     git("-c", "core.autocrlf=false", "add", "-A", "-f", WHERE, ".nojekyll", cwd=tmp)
     outside = [
         f

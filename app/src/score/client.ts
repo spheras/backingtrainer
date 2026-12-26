@@ -5,6 +5,13 @@ export type { Parsed };
 let w: Worker | null = null,
   n = 0;
 const wait = new Map<number, { ok: (x: any) => void; no: (e: Error) => void }>();
+/** Starts again with another engraver: this one is not coming back */
+function fire(why: string) {
+  w?.terminate();
+  w = null;
+  for (const p of wait.values()) p.no(new Error(why));
+  wait.clear();
+}
 function worker() {
   if (w) return w;
   w = new Worker(new URL('./worker.ts', import.meta.url), { type: 'module' });
@@ -14,20 +21,24 @@ function worker() {
     if (e.data.error) p?.no(new Error(e.data.error));
     else p?.ok(e.data.ok);
   };
-  w.onerror = (e) => {
-    for (const p of wait.values()) p.no(new Error(e.message || 'The score could not be opened'));
-    wait.clear();
-    w = null;
-  };
+  w.onerror = (e) => fire(e.message || 'The score could not be opened');
   return w;
 }
-const ask = <T>(m: object): Promise<T> =>
-  new Promise((ok, no) => {
+const ask = <T>(m: object, limit = 0): Promise<T> =>
+  new Promise<T>((ok, no) => {
     const id = ++n;
     const t = worker();
-    wait.set(id, { ok, no });
+    const late = limit && setTimeout(() => fire('The score takes too long to be drawn'), limit);
+    const end =
+      <X>(f: (x: X) => void) =>
+      (x: X) => {
+        clearTimeout(late);
+        f(x);
+      };
+    wait.set(id, { ok: end(ok), no: end(no) });
     t.postMessage({ id, ...m });
   });
 export const warmUp = () => void worker();
-export const loadScore = (load: LoadRequest) => ask<Parsed>({ load });
-export const layoutScore = (layout: LayoutRequest) => ask<Laid>({ layout });
+/** `limit`, in ms, for the scores of other people: one could be made so that it never ends */
+export const loadScore = (load: LoadRequest, limit?: number) => ask<Parsed>({ load }, limit);
+export const layoutScore = (layout: LayoutRequest, limit?: number) => ask<Laid>({ layout }, limit);

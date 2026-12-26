@@ -30,7 +30,7 @@ def clicks():
     return b.getvalue()
 
 
-JS = """async ([wav, rate, secs]) => { const e = __stand.e; await e.load(await (await fetch(__wav)).arrayBuffer(), null); const c = e.ctx; await e.unlock();
+JS = """async ([wav, rate, secs]) => { const e = __stand.e; await e.load(Uint8Array.from(atob(__wav), c => c.charCodeAt(0)).buffer, null); const c = e.ctx; await e.unlock();
  const code = 'registerProcessor("rec", class extends AudioWorkletProcessor { process(i) { const x = i[0][0]; if (x) this.port.postMessage([currentTime, x.slice()]); return true } })';
  if (!window.__rec) { await c.audioWorklet.addModule(URL.createObjectURL(new Blob([code], { type: 'text/javascript' }))); window.__rec = 1 }
  const r = new AudioWorkletNode(c, 'rec'), got = []; r.port.onmessage = m => got.push(m.data); e.volume('band', .9); e.bandGain.connect(r); r.connect(c.destination);
@@ -72,8 +72,9 @@ with sync_playwright() as p:
     g.click("text=Empezar")
     g.click(".hero")
     g.click(".acts .main")
-    g.wait_for_function('window.__stand&&__stand.s.phase=="ready"', timeout=30000)
-    g.evaluate("x => { window.__wav = x }", "data:audio/wav;base64," + base64.b64encode(clicks()).decode())
+    while not g.evaluate('window.__stand&&__stand.s.phase=="ready"'):
+        g.wait_for_timeout(100)
+    g.evaluate("x => { window.__wav = x }", base64.b64encode(clicks()).decode())
     bad = 0  # as numbers it took so much memory that the tab died
     for r in [] if join else rates:
         e = g.evaluate(JS, [None, r, 11])
@@ -98,8 +99,8 @@ with sync_playwright() as p:
     for r in rates if join else []:  # a solo that joins while the music sounds
         e = g.evaluate(
             JS.replace(
-                "await e.load(await (await fetch(__wav)).arrayBuffer(), null);",
-                "const raw = await (await fetch(__wav)).arrayBuffer(); await e.load(raw.slice(0), null);",
+                "await e.load(Uint8Array.from(atob(__wav), c => c.charCodeAt(0)).buffer, null);",
+                "const raw = Uint8Array.from(atob(__wav), c => c.charCodeAt(0)).buffer; await e.load(raw.slice(0), null);",
             )
             .replace("e.volume('band', .9); e.bandGain", "e.volume('solo', .9); e.soloGain")
             .replace("e.bandGain.disconnect", "e.soloGain.disconnect")
