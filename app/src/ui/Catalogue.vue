@@ -2,14 +2,16 @@
 import { t, tone } from '../core/i18n'
 import { computed } from 'vue'
 import type { PieceCard } from '../core/types'
-import { arrange, folk, SORTS, type Sort } from '../core/catalog'
+import { arrange, BAR, folk, SORTS, type Sort } from '../core/catalog'
+import type { FacetId, Option } from '../core/filter'
 import { mmss } from '../core/time'
 import { settings, standing } from '../core/state'
+import Bar from './Bar.vue'
 import Cover from './Cover.vue'
 import Icon from './Icon.vue'
 import Level from './Level.vue'
-const p = defineProps<{ pieces: PieceCard[]; opened: string | null }>()
-const emit = defineEmits<{ open: [PieceCard] }>()
+const p = defineProps<{ pieces: PieceCard[]; opened: string | null; options: Record<FacetId, Option[]> }>()
+const emit = defineEmits<{ open: [PieceCard]; toggle: [FacetId, string] }>()
 const sort = computed<Sort>(() => (settings.sort in SORTS ? settings.sort : 'level') as Sort)
 const groups = computed(() => arrange(p.pieces, sort.value, settings.reverse, id => standing.value[id]?.last ?? 0))
 /** Touching the order in use turns it round */
@@ -18,8 +20,10 @@ const total = computed(() => { const m = Math.round(p.pieces.reduce((a, c) => a 
 const under = (c: PieceCard) => [c.subtitle && (sort.value === 'author' || c.subtitle.includes(c.composer) || folk(c)) ? '' : t(c.composer), c.subtitle, c.duo ? t('a dúo') : c.alone ? t('sin banda') : ''].filter(Boolean).join(' · ')
 </script>
 <template>
-  <p class="sum"><b class="num">{{ pieces.length }}</b> {{ t(pieces.length === 1 ? 'pieza' : 'piezas') }} <span>{{ t('· {0} de música', total) }}</span></p>
   <div class="hs chips" role="group" :aria-label="t('Ordenar por')"><button v-for="(name, k) in SORTS" :key="k" class="chip" :aria-pressed="sort === k" :title="sort === k ? t('Toca para darle la vuelta') : undefined" @click="by(k)">{{ t(name) }}<Icon v-if="sort === k" :name="settings.reverse ? 'up' : 'down'" :size="16" /><span v-if="sort === k" class="sr">{{ settings.reverse ? t('al revés') : t('en orden') }}</span></button></div>
+  <Bar :id="BAR[sort]" :name="SORTS[sort]" :options="options[BAR[sort]]" @toggle="emit('toggle', BAR[sort], $event)" />
+  <slot />
+  <p v-if="pieces.length" class="sum"><b class="num">{{ pieces.length }}</b> {{ t(pieces.length === 1 ? 'pieza' : 'piezas') }} <span>{{ t('· {0} de música', total) }}</span></p>
   <section v-for="g in groups" :key="g.name">
     <h2><Level v-if="g.level" :n="g.level" /><span>{{ tone(t(g.name)) }}</span><small class="num">{{ g.list.length }}</small></h2>
     <div class="list"><button v-for="c in g.list" :key="c.id" :data-id="c.id" class="it" @click="emit('open', c)">
@@ -31,8 +35,8 @@ const under = (c: PieceCard) => [c.subtitle && (sort.value === 'author' || c.sub
   </section>
 </template>
 <style scoped>
-.sum{margin-top:20px;color:var(--dim)}.sum b{font:800 26px/1 var(--display);color:var(--ink);margin-right:3px}
-.chips{gap:8px;margin-top:6px}.chip{display:inline-flex;align-items:center;gap:6px}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.sum{margin-top:16px;color:var(--dim)}.sum b{font:800 26px/1 var(--display);color:var(--ink);margin-right:3px}
+.chips{gap:8px;margin-top:14px}.chip{display:inline-flex;align-items:center;gap:6px}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 h2{position:sticky;top:calc(-20px - var(--st));z-index:1;display:flex;align-items:center;gap:12px;font-size:21px;margin:18px calc(-20px - var(--sr)) 0 calc(-20px - var(--sl));padding:calc(12px + var(--st)) calc(20px + var(--sr)) 10px calc(20px + var(--sl));background:var(--bg)}
 h2 small{font:600 15px var(--body);color:var(--dim)}
 .list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr));column-gap:28px}

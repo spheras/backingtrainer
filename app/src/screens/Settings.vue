@@ -2,10 +2,11 @@
 import { lang, t } from '../core/i18n'
 import { computed, ref } from 'vue'
 import type { Profile } from '../core/types'
-import { enter, kids, offline, pieces, profile, profiles, removeProfile, saveProfile, settings, speaker, toast } from '../core/state'
+import { childish, enter, kids, offline, pieces, profile, profiles, removeProfile, saveProfile, settings, speaker, toast } from '../core/state'
 import { backup, checkBackup, restore } from '../core/db'
 import { canStore, download } from '../core/content'
 import { tab } from '../core/nav'
+import { PAINTERS } from '../core/portraits'
 import { installable, install, standalone } from '../core/pwa'
 import Icon from '../ui/Icon.vue'
 import Sheet from '../ui/Sheet.vue'
@@ -39,6 +40,7 @@ async function full() { try { if (document.fullscreenElement) await document.exi
   <div class="screen"><div class="mid">
     <h1>{{ t('Ajustes') }}</h1>
     <section class="panel"><h2>{{ t('Quién toca') }}</h2><div class="ps"><button v-for="p in profiles" :key="p.id" class="p press" :aria-pressed="p.id === profile?.id" @click="p.id === profile?.id ? (sheet = 'edit') : change(p)"><i :style="{ background: p.color }">{{ p.name[0]?.toUpperCase() }}</i><b>{{ p.name }}</b><small>{{ p.id === profile?.id ? t('Editar') : p.kids ? t('Infantil') : t('Cambiar') }}</small></button><button class="p press" @click="sheet = 'new'"><i class="add"><Icon name="plus" /></i><b>{{ t('Otra persona') }}</b><small>&nbsp;</small></button></div></section>
+    <section class="panel"><Toggle :model-value="kids" :label="t('Modo infantil')" :note="t('Botones grandes, estrellas y nombres de las notas')" @update:model-value="childish($event)" /></section>
     <section class="panel"><h2>{{ t('Sonido') }}</h2><button class="it" @click="sheet = 'speaker'"><Icon name="speaker" /><span class="grow"><b>{{ t('Altavoz: {0}', t(speaker.name)) }}</b><small>{{ speaker.delay === null ? t('Retardo automático. Ajústalo si usas Bluetooth.') : t('Retardo de {0} ms', Math.round(speaker.delay * 1000)) }}</small></span></button>
       <Toggle v-model="settings.ear" :label="t('Escucharme al tocar')" :note="t('Con el micrófono, para decirte qué notas han salido. Nada sale de este dispositivo.')" />
       <Toggle v-model="settings.keepAwake" :label="t('No apagar la pantalla mientras suena')" /></section>
@@ -57,7 +59,7 @@ async function full() { try { if (document.fullscreenElement) await document.exi
     <Sheet v-if="sheet === 'edit' && profile" :title="t('Tu perfil')" @close="sheet = ''"><ProfileForm :edit="profile" @done="sheet = ''" /><button v-if="profiles.length > 1" class="btn soft" style="width:100%;margin-top:10px" @click="sheet = 'drop'">{{ t('Borrar este perfil') }}</button></Sheet>
     <Sheet v-if="sheet === 'drop' && profile" :title="t('¿Borrar a {0}?', profile.name)" @close="sheet = ''"><p>{{ t('Se pierden sus minutos, sus estrellas y sus velocidades. No se puede deshacer.') }}</p><div class="row" style="margin-top:18px"><button class="btn soft grow" @click="sheet = ''">{{ t('Conservar') }}</button><button class="btn main grow" @click="removeProfile(profile.id); sheet = ''">{{ t('Borrar') }}</button></div></Sheet>
     <SpeakerSheet v-if="sheet === 'speaker'" @close="sheet = ''" />
-    <Sheet v-if="sheet === 'credits'" :title="t('Créditos y licencias')" @close="sheet = ''"><div class="cred"><p>{{ t('BackingTrainer es software libre, con licencia GPL-3.0.') }}</p><p><b>{{ t('Piano:') }}</b> {{ t('Salamander Grand Piano V3, de Alexander Holm, con licencia CC BY 3.0.') }}</p><p><b>{{ t('Orquesta:') }}</b> {{ t('VSCO 2 Community Edition, de Versilian Studios (CC0).') }}</p><p><b>{{ t('Partituras:') }}</b> {{ t('dibujadas con Verovio, de RISM Digital Center (LGPL-3.0).') }}</p><p><b>{{ t('Cambio de velocidad:') }}</b> {{ t('Signalsmith Stretch, de Geraint Luff (MIT).') }}</p><p><b>{{ t('Letras:') }}</b> {{ t('Gabarito y Figtree (SIL Open Font License).') }}</p><p>{{ t('Las obras son de dominio público. Los arreglos son propios, salvo donde la pieza indica otra cosa.') }}</p></div></Sheet>
+    <Sheet v-if="sheet === 'credits'" :title="t('Créditos y licencias')" @close="sheet = ''"><div class="cred"><p>{{ t('BackingTrainer es software libre, con licencia GPL-3.0.') }}</p><p><b>{{ t('Piano:') }}</b> {{ t('Salamander Grand Piano V3, de Alexander Holm, con licencia CC BY 3.0.') }}</p><p><b>{{ t('Orquesta:') }}</b> {{ t('VSCO 2 Community Edition, de Versilian Studios (CC0).') }}</p><p><b>{{ t('Partituras:') }}</b> {{ t('dibujadas con Verovio, de RISM Digital Center (LGPL-3.0).') }}</p><p><b>{{ t('Cambio de velocidad:') }}</b> {{ t('Signalsmith Stretch, de Geraint Luff (MIT).') }}</p><p><b>{{ t('Letras:') }}</b> {{ t('Gabarito y Figtree (SIL Open Font License).') }}</p><p><b>{{ t('Ilustraciones infantiles:') }}</b> {{ t('Fluent Emoji, de Microsoft (MIT).') }}</p><p><b>{{ t('Retratos:') }}</b> {{ t('obras de dominio público, de Wikimedia Commons, recortadas y teñidas. Son de {0} y autores desconocidos.', PAINTERS) }}</p><p>{{ t('Las obras son de dominio público. Los arreglos son propios, salvo donde la pieza indica otra cosa.') }}</p></div></Sheet>
   </div>
 </template>
 <style scoped>

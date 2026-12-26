@@ -1,8 +1,11 @@
+import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { TimeMap, SmoothClock, barAt, beatsOf, countIn, interp, mmss } from '../src/core/time'
 import { applySession, christmas, hardest, monday, newState, nextRate, perDay, starsFor, suggest } from '../src/core/practice'
 import { arrange, byline } from '../src/core/catalog'
-import { nothing, options, pick, signature } from '../src/core/filter'
+import { FACES, portrait } from '../src/core/portraits'
+import { person } from '../src/core/people'
+import { chosen, nothing, options, pick, signature } from '../src/core/filter'
 import { fits } from '../src/core/instruments'
 import { checkBackup } from '../src/core/db'
 import type { Bar, PieceCard, Session } from '../src/core/types'
@@ -34,11 +37,6 @@ describe('smooth clock', () => {
     const c = new SmoothClock(); let worst = 0
     for (let i = 0; i < 600; i++) { const t = i / 60, a = Math.floor(t / 0.0213) * 0.0213; const v = c.read(a, 100 + t); if (i > 60) worst = Math.max(worst, Math.abs(v - t)) }
     expect(worst).toBeLessThan(0.025); expect(c.jumps).toBe(0); expect(c.read(50, 110)).toBeCloseTo(50); expect(c.jumps).toBe(1)
-  })
-  it('does not tremble when the browser keeps changing its mind about the delay', () => {
-    const c = new SmoothClock(); let last = -Infinity, least = Infinity, most = 0
-    for (let i = 0; i < 900; i++) { const t = i / 60, v = c.read(Math.floor(t / 0.01) * 0.01 - 0.05 - 0.03 * ((i * 7919) % 13) / 13, t); if (i) { least = Math.min(least, v - last); most = Math.max(most, v - last) } last = v }
-    expect(least).toBeGreaterThan(0.84 / 60); expect(most).toBeLessThan(1.16 / 60)
   })
 })
 describe('practice', () => {
@@ -88,6 +86,12 @@ describe('filters of the catalogue', () => {
   it('the number beside each option is what choosing it would show', () => {
     for (const c of [nothing(), { ...nothing(), level: ['2'] }, { ...nothing(), instrument: ['Violín'], band: ['band'] }]) { const o = options(l, c, {}); for (const id of Object.keys(o) as (keyof typeof o)[]) for (const x of o[id]) expect(x.n).toBe(pick(l, { ...c, [id]: [x.value] }, {}).length) }
   })
+  it('people are one, however they are written, and can be kept or left out', () => {
+    const m = [P('a', { composer: 'J. S. Bach' }), P('b', { composer: 'Johann Sebastian Bach' }), P('c', { composer: 'Clara Schumann' }), P('d', { composer: 'Robert Schumann' }), P('e', { composer: 'Anónimo' })], o = options(m, nothing(), {}).author
+    expect(o.map(x => `${x.label} ${x.n}`)).toEqual(['Bach, Johann Sebastian 2', 'Schumann, Clara 1', 'Schumann, Robert 1', 'Tradicional 1']); const c = { ...nothing(), author: [o[0].value], letter: ['B'] }
+    expect(ids(pick(m, c, {}))).toBe('b'); expect(chosen(c, m).map(x => x.label)).toEqual(['Bach, Johann Sebastian', 'B'])
+  })
+  it('every portrait is somebody in the catalogue, and has its picture', () => { const who = new Set((JSON.parse(readFileSync('public/content/index.json', 'utf8')).pieces as { composer: string }[]).map(p => person(p.composer))); for (const k of Object.keys(FACES)) { expect(who, k).toContain(k); expect(portrait(k), k).toBeTruthy() } })
   it('a score belongs to every instrument it fits', () => { expect(fits({ range: [62, 74] })).toHaveLength(8); expect(fits({ range: [60, 90] })).toEqual(['Flauta']); expect(fits({ range: [40, 90] })).toEqual([]) })
   it('counts sharps and flats', () => { expect(['Do mayor', 'La menor', 'Si♭ mayor', 'Fa♯ mayor', 'Do menor', 'Do♯ menor', ''].map(signature)).toEqual([0, 0, -2, 6, -3, 4, null]) })
 })

@@ -1,25 +1,20 @@
 import type { PieceCard } from './types'
 import { LEVELS } from './practice'
-import { kindOf, length } from './filter'
+import { kindOf, length, letter, type FacetId } from './filter'
+import { called, person } from './people'
+export { byline } from './people'
 
 /** Ways of going through the whole catalogue: each one sorts it and splits it under headings */
 export const SORTS = { level: 'Nivel', author: 'Autor', title: 'Título', time: 'Duración', key: 'Tonalidad', kind: 'Colección', recent: 'Lo último que toqué' } as const
 export type Sort = keyof typeof SORTS
+/** What can be kept or left out, from what the order in use looks at */
+export const BAR: Record<Sort, FacetId> = { level: 'level', author: 'author', title: 'letter', time: 'time', key: 'key', kind: 'kind', recent: 'mark' }
 export interface Group { name: string; level?: number; list: PieceCard[] }
 
 const words = new Intl.Collator('es', { numeric: true, sensitivity: 'base', ignorePunctuation: true }).compare
 
 /** «Popular vasca» already says that nobody signs it */
 export const folk = (c: PieceCard) => /^tradicional/i.test(c.composer) && /popular|tradicional|traditional/i.test(c.subtitle)
-/** «Ludwig van Beethoven» -> «Beethoven, Ludwig van»: people look composers up by their surname */
-export function byline(composer: string): string {
-  const c = composer.trim().replace(/^atribuid[ao] a /i, ''); if (!c) return 'Sin autor'
-  if (/^(tradicional|popular|an[oó]nimo)/i.test(c)) return 'Tradicional'
-  const [first, ...more] = c.split(/ y (?=\S)/), one = first.includes(' ') || !more.length, name = one ? first : c, rest = one && more.length ? ' y ' + more.join(' y ') : ''
-  const i = name.lastIndexOf(' '); return i < 0 ? name + rest : `${name.slice(i + 1)}, ${name.slice(0, i)}${rest}`
-}
-/** «Bach, J. S.» and «Bach, Johann Sebastian» are the same person; «Bach, C. P. E.» is not */
-const person = (b: string) => { const [last, names = ''] = b.split(', '); return last + '/' + (names.match(/(?<![\p{L}])\p{Lu}/gu) ?? []).slice(0, 2).join('') }
 
 const NOTES = ['Do', 'Re', 'Mi', 'Fa', 'Sol', 'La', 'Si']
 const pitch = (k: string) => { const m = /^(Do|Re|Mi|Fa|Sol|La|Si)([♭♯]?) ?(menor)?/.exec(k); return m ? NOTES.indexOf(m[1]) * 10 + (m[2] === '♭' ? -2 : m[2] ? 2 : 0) + (m[3] ? 1 : 0) : 999 }
@@ -27,8 +22,7 @@ const ago = (last: number, now: number) => { const d = (now - last) / 864e5; ret
 
 export function arrange(pieces: PieceCard[], sort: Sort, reverse = false, last: (id: string) => number = () => 0, now = Date.now()): Group[] {
   const kinds = [...new Set(pieces.map(kindOf))]
-  const names = new Map<string, string>(); if (sort === 'author') for (const p of pieces) { const b = byline(p.composer), k = person(b); if (b.length > (names.get(k)?.length ?? 0)) names.set(k, b) }
-  const author = (p: PieceCard) => names.get(person(byline(p.composer)))!, letter = (t: string) => { const c = t.normalize('NFD').replace(/[^\p{L}\p{N}]/gu, '')[0]?.toUpperCase() ?? ''; return /\p{L}/u.test(c) ? c : '0–9' }
+  const names = sort === 'author' ? called(pieces) : {}, author = (p: PieceCard) => names[person(p.composer)]
   const by: Record<Sort, [(a: PieceCard, b: PieceCard) => number, (p: PieceCard) => string]> = {
     level: [(a, b) => a.level - b.level, p => LEVELS[p.level] || 'Sin nivel'],
     author: [(a, b) => words(author(a), author(b)), author],

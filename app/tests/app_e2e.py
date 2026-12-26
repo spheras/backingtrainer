@@ -9,7 +9,7 @@ def gathered():
     out = {}
     for p in json.loads((CONTENT / 'index.json').read_text(encoding='utf8'))['pieces']:
         m = re.search(r' · (\d+)$', p['title']); w = p['id'].rsplit('-', 1)[0] if m and p['id'].endswith('-' + m[1]) else p['id']; out.setdefault(w, []).append(p)
-    return [l[0] if len(l) == 1 else {**l[0], 'title': l[0]['title'].rsplit(' · ', 1)[0], 'level': sorted(p['level'] for p in l)[len(l) // 2], 'range': [min(p['range'][0] for p in l), max(p['range'][1] for p in l)], 'moves': sorted(l, key=lambda p: p['title'])} for l in out.values()]
+    return [l[0] if len(l) == 1 else {**l[0], 'title': l[0]['title'].rsplit(' · ', 1)[0], 'duration': sum(p['duration'] for p in l), 'level': sorted(p['level'] for p in l)[len(l) // 2], 'range': [min(p['range'][0] for p in l), max(p['range'][1] for p in l)], 'moves': sorted(l, key=lambda p: p['title'])} for l in out.values()]
 
 class App:
     def __init__(s, p, size=(1180, 820), gpu=False, mobile=False, locale='es-ES'):
@@ -83,6 +83,9 @@ def catalogue(a):
     g.click('[aria-label^="Filtros"]'); g.wait_for_selector('dialog'); n = int(g.inner_text('dialog .o:has-text("Trompeta") .num')); panel('Trompeta'); assert n == num() and now() == ask(lambda p: p['level'] == 2 and p['range'][0] >= 54 and p['range'][1] <= 80); panel('Intermedio'); a.shot('cat-filters')
     assert now() == ask(lambda p: p['level'] in (2, 3) and p['range'][0] >= 54 and p['range'][1] <= 80); assert g.inner_text('.foot .main') == f'Ver {num()} piezas'; g.click('.foot .main'); assert g.locator('.marks .chip').count() == 3
     g.click('.marks .chip:has-text("Trompeta")'); assert now() == ask(lambda p: p['level'] in (2, 3)); g.click('text=Quitar todos'); assert now() == ids; g.fill('input[type=search]', 'zzz'); g.click('text=Ver todo'); assert now() == ids
+    bar = lambda t: g.click(f'.bar button:has-text("{t}")'); by = lambda t: g.click(f'.chips .chip:has-text("{t}")'); short = lambda p: p['duration'] < 120; bach = lambda p: 'Bach' in p['composer']
+    by('Autor'); assert g.locator('.lvs').count() == 0 and g.locator('.who img').count() > 25; a.shot('cat-who'); bar('Bach'); assert now() == ask(bach) and g.evaluate(heads) == ['Bach, Johann Sebastian']; by('Duración'); assert now() == ask(bach) and g.locator('.marks .chip').all_inner_texts() == ['Bach, Johann Sebastian']; bar('Hasta 2'); assert now() == ask(lambda p: bach(p) and short(p)); a.shot('cat-kept')          # the filter follows the order, and what was chosen stays
+    by('Tonalidad'); bar('Sol mayor'); by('Título'); assert g.locator('.marks .chip').count() == 3 and now() == ask(lambda p: bach(p) and short(p) and p['keyName'] == 'Sol mayor'); g.click('.marks .chip:has-text("Bach")'); assert now() == ask(lambda p: short(p) and p['keyName'] == 'Sol mayor'); g.click('text=Quitar todos'); by('Nivel'); by('Nivel')
     g.click('.two button:has-text("Para ti")'); g.click('.i:has-text("Oboe")'); assert now() == ask(lambda p: p['range'][0] >= 58 and p['range'][1] <= 86); g.click('.two button:has-text("Para ti")'); g.wait_for_selector('.hero'); g.click('.hd button >> nth=0'); assert g.locator('.marks .chip').count() == 1 and now() == ask(lambda p: p['collection'] == g.inner_text('.marks .chip')); g.click('text=Quitar todos')
     g.evaluate("document.querySelector('.screen').scrollTop = 900"); time.sleep(.3); assert g.evaluate("(() => { const s = document.querySelector('.screen').getBoundingClientRect(); return [...document.querySelectorAll('section h2')].some(h => Math.abs(h.getBoundingClientRect().top - s.top) < 2) })()"), 'the heading does not stay'
     g.locator('.it').nth(20).scroll_into_view_if_needed(); time.sleep(.3); y = g.evaluate("document.querySelector('.screen').scrollTop"); g.locator('.it').nth(20).click(); g.wait_for_selector('.pc h1'); time.sleep(.6); g.click('.pc [aria-label=Volver]'); g.wait_for_selector('.it'); time.sleep(.6); assert abs(g.evaluate("document.querySelector('.screen').scrollTop") - y) < 100
@@ -134,10 +137,11 @@ def turn(a):
         a.shot(f'turn{w}')
 
 def kids(a):
-    "children's mode: stars, and the settings out of reach"
-    a.enter('Leo', True); assert 'Greensleeves' not in a.g.inner_text('main') and a.g.locator('nav >> text=Ajustes').count() == 0; a.open('Tres notas'); assert a.st()['rate'] == .7; a.g.evaluate('__stand.setRate(1.3)'); a.g.click('.ctl .main'); a.wait('document.querySelector(".res")', 60); time.sleep(1.5); a.shot('kids'); assert '¡Bravo!' in a.g.inner_text('.res')
-    a.g.click('.res >> text=Siguiente'); a.g.wait_for_selector('.pc h1'); assert 'Tres notas' not in a.g.inner_text('.pc h1'); a.g.click('[aria-label=Volver]'); a.g.wait_for_selector('.k'); a.g.click('nav .hold'); time.sleep(.4); assert a.g.locator('h1:text("Ajustes")').count() == 0
-    b = a.g.locator('nav .hold').bounding_box(); a.g.mouse.move(b['x'] + 30, b['y'] + 20); a.g.mouse.down(); time.sleep(1.8); a.g.mouse.up(); a.g.wait_for_selector('h1:text("Ajustes")')
+    "children's mode: stars, and one touch to change to the complete one and back"
+    a.enter('Leo', True); assert 'Greensleeves' not in a.g.inner_text('main'); a.open('Tres notas'); assert a.st()['rate'] == .7; a.g.evaluate('__stand.setRate(1.3)'); a.g.click('.ctl .main'); a.wait('document.querySelector(".res")', 60); time.sleep(1.5); a.shot('kids'); assert '¡Bravo!' in a.g.inner_text('.res')
+    a.g.click('.res >> text=Siguiente'); a.g.wait_for_selector('.pc h1'); assert 'Tres notas' not in a.g.inner_text('.pc h1'); a.g.click('[aria-label=Volver]'); a.g.wait_for_selector('.k'); g = a.g; assert g.evaluate("[...document.querySelectorAll('img')].every(i => i.getAttribute('src'))") and not a.errors
+    on = lambda: g.evaluate("document.documentElement.classList.contains('kids')"); g.click('nav .grown'); g.wait_for_selector('.hero'); assert not on() and a.db('profiles')[0]['kids'] is False; time.sleep(.5); a.shot('grown'); g.click('.mode'); g.wait_for_selector('.k'); assert on()
+    g.click('nav >> text=Ajustes'); g.click('[role=switch]:has-text("Modo infantil")'); g.wait_for_selector('.hero'); assert not on(); g.reload(); g.wait_for_selector('.hero'); g.click('.mode'); g.wait_for_selector('.k'); time.sleep(.5); a.shot('kids-home')
 
 def smooth(a):
     "frames with each effect and the processor slowed down 4 and 6 times"
@@ -228,7 +232,7 @@ def solo(a):
         g.set_viewport_size({'width': w, 'height': h}); time.sleep(.5); a.shot(f'solo{w}')
         r = g.evaluate("(() => { const R = s => [...document.querySelectorAll(s)].map(e => e.getBoundingClientRect()).filter(r => r.width), b = R('.solo button')[0]; return { big: b.height >= 44 && b.width >= 100, inside: b.left >= 0 && b.right <= innerWidth && b.top > 0 && b.bottom <= innerHeight, hit: R('.ctl button,.top button,.said').some(r => r.left < b.right && r.right > b.left && r.top < b.bottom && r.bottom > b.top) } })()"); assert r['big'] and r['inside'] and not r['hit'], (w, h, r)
     playing = lambda: a.wait('__stand.s.where&&__stand.s.where.state=="play"'); level = lambda: g.evaluate(LEVEL)
-    def ask(): t = time.time(); b.click(); a.wait('__stand.e.hasSolo&&!document.querySelector(".solo [aria-busy=true]")'); return time.time() - t
+    def ask(): t = time.time(); b.click(); g.wait_for_selector('.mk'); assert a.st()['phase'] == 'ready'; a.shot('solo-making'); a.wait('!document.querySelector(".mk")'); took = time.time() - t; playing(); assert g.evaluate('__stand.e.hasSolo'); time.sleep(1); return took          # the music waits, and goes on
     g.evaluate('__stand.play(9)'); playing(); off = level(); took = ask(); on = level(); assert a.st()['phase'] == 'playing' and b.inner_text() == 'Con flauta'; b.click(); time.sleep(.4); out = level(); a.shot('solo-off'); b.click(); time.sleep(.4); again = level(); print(f'   ready in {took:.1f} s; without, with, without, with:', [round(x, 3) for x in (off, on, out, again)]); assert max(off, out) < .001 and min(on, again) > .03
     g.evaluate('__stand.pause()'); g.go_back(); g.wait_for_selector('.pc'); g.click('.acts .main'); a.ready(); assert b.inner_text() == 'Sin flauta'; g.evaluate('__stand.setRate(.8)'); g.evaluate('__stand.play(9)'); playing(); off = level(); took = ask(); time.sleep(.4); on = level(); print(f'   at 80 %, ready in {took:.1f} s:', [round(x, 3) for x in (off, on)]); assert off < .001 and on > .03 and a.st()['phase'] == 'playing'
     g.evaluate('__stand.pause()'); b.click(); g.click('[aria-label="Volúmenes y metrónomo"]'); g.click('dialog >> text="Que suene"'); g.keyboard.press('Escape'); assert b.inner_text() == 'Con flauta'
@@ -243,7 +247,7 @@ def duet(a):
 
 def work(a):
     "a work in several movements is one entry; played whole, each movement starts by itself after the one before, and the last one closes it"
-    g = a.g; a.enter(); g.fill('input[type=search]', 'spirituoso'); time.sleep(.3); assert sorted(g.locator('.it b').all_inner_texts()) == ['Fantasía n.º 6', 'Fantasía n.º 8']; g.fill('input[type=search]', ''); a.open('Fantasía n.º 6', False); g.wait_for_selector('.mv'); time.sleep(.5); a.shot('work'); assert g.locator('.mv').count() == 3
+    g = a.g; a.enter(); g.fill('input[type=search]', 'spirituoso'); a.wait('document.querySelectorAll(".it b").length==2'); assert sorted(g.locator('.it b').all_text_contents()) == ['Fantasía n.º 6', 'Fantasía n.º 8']; g.fill('input[type=search]', ''); a.open('Fantasía n.º 6', False); g.wait_for_selector('.mv'); time.sleep(.5); a.shot('work'); assert g.locator('.mv').count() == 3
     on = lambda i: a.wait(f'window.__stand&&__stand.info()&&__stand.info().id=="telemann-fantasia-6-{i}"&&__stand.s.phase=="playing"', 40)
     g.click('.all'); a.ready(); assert a.st()['phase'] == 'ready' and g.inner_text('.ttl p') == 'Dolce'; g.evaluate('__stand.setRate(1.3)')
     g.click('.go'); a.wait('__stand.s.where&&__stand.s.where.state=="play"&&__stand.s.q>1'); g.evaluate("(() => { const m = __stand.e.where; const e = __stand.e; e.where = function () { const w = m.call(this); return w.state === 'play' ? { ...w, state: 'done', media: __stand.sec(__stand.parsed().end) } : w } })()"); g.wait_for_selector('.nxt'); time.sleep(.5); a.shot('work-next'); assert 'Allegro' in g.inner_text('.nxt'); g.evaluate('delete __stand.e.where'); on(2)

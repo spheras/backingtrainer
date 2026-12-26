@@ -1,7 +1,7 @@
 :root{color-scheme:dark;--bg:#0c2027;--bg2:#112b34;--card:#17363f;--card2:#1f4550;--line:#ffffff1c;--ink:#f7f0e1;--dim:#a8bfc2;--coral:#ff7a59;--amber:#ffb454;--teal:#5fd0b8;--on:#2a0f07;
  --r:20px;--gap:16px;--ease:cubic-bezier(.2,.8,.2,1);--display:"Gabarito Variable","Trebuchet MS",sans-serif;--body:"Figtree Variable","Segoe UI",Roboto,sans-serif;
  --st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px)}
-.kids{--bg:#10405a;--bg2:#15506e;--card:#1b6080;--card2:#257695;--dim:#c3dde6;--r:30px;--gap:20px}
+.kids{color-scheme:light;--bg:#cdefff;--bg2:#fff;--card:#fff;--card2:#dff3ff;--line:#17324d1f;--ink:#17324d;--dim:#4a6780;--amber:#ffb42e;--teal:#3cc48f;--r:30px;--gap:20px}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body,#app{height:100%}html{overscroll-behavior:none;touch-action:pan-x pan-y}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.45 var(--body);overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-text-size-adjust:none}
@@ -14,8 +14,8 @@ button:disabled{opacity:.45;cursor:default}
 input[type=text],input[type=search],input[type=number],select{background:var(--bg2);border:1.5px solid var(--line);border-radius:14px;min-height:50px;padding:0 16px;width:100%;user-select:text;-webkit-user-select:text}
 input::placeholder{color:var(--dim);opacity:1}
 input[type=range]{-webkit-appearance:none;appearance:none;background:none;width:100%;height:44px;margin:0;touch-action:pan-y}
-input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:linear-gradient(90deg,var(--amber) var(--p,50%),#ffffff26 var(--p,50%))}
-input[type=range]::-moz-range-track{height:8px;border-radius:4px;background:#ffffff26}input[type=range]::-moz-range-progress{height:8px;border-radius:4px;background:var(--amber)}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:linear-gradient(90deg,var(--amber) var(--p,50%),color-mix(in srgb,var(--ink) 16%,#0000) var(--p,50%))}
+input[type=range]::-moz-range-track{height:8px;border-radius:4px;background:color-mix(in srgb,var(--ink) 16%,#0000)}input[type=range]::-moz-range-progress{height:8px;border-radius:4px;background:var(--amber)}
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-10px;border-radius:50%;background:var(--ink);box-shadow:0 2px 8px #0006}
 input[type=range]::-moz-range-thumb{width:28px;height:28px;border:0;border-radius:50%;background:var(--ink)}
 
@@ -24,6 +24,9 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border:0;border-radiu
 .btn.main{background:var(--coral);color:var(--on)}.btn.soft{background:#ffffff14}.btn.round{width:50px;padding:0;flex:none}
 .btn.big{min-height:64px;border-radius:32px;padding:0 34px;font:700 22px/1 var(--display)}
 .kids .btn{min-height:58px;border-radius:29px}.kids .btn.round{width:58px}
+/* Chunky, like the keys of a toy */
+.kids .btn.main{box-shadow:0 6px 0 #cf4a2b}.kids .btn.soft{background:#fff;box-shadow:0 5px 0 #17324d24}.kids dialog .btn.soft{background:var(--card2)}.kids .btn:active{transform:translateY(4px);box-shadow:none}
+.kids h1,.kids h2{font-weight:800}
 .press{transition:transform .2s var(--ease)}
 .chip{min-height:42px;padding:0 17px;border-radius:21px;background:var(--card);color:var(--dim);font-weight:600;font-size:16px;white-space:nowrap;transition:background-color .2s,color .2s;flex:none}
 .chip[aria-pressed=true],.chip[aria-selected=true]{background:var(--ink);color:var(--bg)}

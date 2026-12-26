@@ -20,7 +20,7 @@ const starred = computed(() => Object.values(states).reduce((a, s) => a + s.star
 </script>
 <template>
   <div class="screen"><div class="wide">
-    <h1>{{ t('Tu progreso') }}</h1>
+    <h1>{{ kids ? t('Mis premios') : t('Tu progreso') }}</h1>
     <div v-if="!sessions.length" class="panel empty"><Icon name="music" :size="44" /><h2>{{ t('Aquí aparecerá lo que toques') }}</h2><p class="dim">{{ t('Minutos, velocidad y los compases que más se resisten.') }}</p><button class="btn main" @click="tab('library')">{{ t('Elegir una pieza') }}</button></div>
     <template v-else>
       <div class="tiles"><div class="panel"><strong class="num">{{ hm(week.min) }}</strong><span>{{ t('esta semana') }}</span><div v-if="profile?.goal" class="goal" role="img" :aria-label="t('{0} de {1} minutos', Math.round(week.min), profile.goal)"><i :style="{ width: Math.min(100, (week.min / profile.goal) * 100) + '%' }" /></div></div><div class="panel"><strong class="num">{{ t('{0} de 7', week.days) }}</strong><span>{{ t('días con música') }}</span></div><div class="panel"><strong class="num">{{ kids ? starred : hm(total) }}</strong><span>{{ kids ? t('estrellas') : t('en total') }}</span></div></div>

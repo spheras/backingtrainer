@@ -9,6 +9,7 @@ import { kids, rate as saveRating, stateOf } from '../core/state'
 import { swap } from '../core/nav'
 import Stars from '../ui/Stars.vue'
 import Icon from '../ui/Icon.vue'
+import { friend } from '../core/friends'
 const p = defineProps<{ session: Session; info: PieceInfo; next: PieceCard | null; report: Report | null; thinking: boolean; /** the last movement of a work played whole */ suite?: boolean }>()
 const emit = defineEmits<{ rated: [r: Rating]; again: [rate?: number, passage?: [number, number]]; leave: []; look: [] }>()
 const pct = computed(() => Math.round(p.session.rate * 100)), stars = computed(() => starsFor(p.session)), mine = ref<Rating | null>(null)
@@ -23,7 +24,7 @@ function follow() { void swap({ piece: p.next!.id, stand: false, loop: null, sui
 <template>
   <div class="res" role="dialog" aria-modal="true" :aria-label="t('Final de la pieza')">
     <div class="box">
-      <template v-if="kids"><Stars :n="stars" :size="72" pop /><h2>{{ ['', t('¡Muy bien!'), t('¡Genial!'), t('¡Bravo!')][stars] }}</h2><p v-if="heard && heard.accuracy > .5">{{ t('He oído {0} notas en su sitio.', heard.ok) }}</p><p>{{ tip }}</p>
+      <template v-if="kids"><img class="fr" :src="friend(info.id)" alt="" width="150" height="150"><Stars :n="stars" :size="72" pop /><h2>{{ ['', t('¡Muy bien!'), t('¡Genial!'), t('¡Bravo!')][stars] }}</h2><p v-if="heard && heard.accuracy > .5">{{ t('He oído {0} notas en su sitio.', heard.ok) }}</p><p>{{ tip }}</p>
         <div class="acts"><button class="btn main big" @click="emit('again')"><Icon name="play" :size="28" />{{ t('Otra vez') }}</button><button v-if="next" class="btn big soft" @click="follow">{{ t('Siguiente') }}</button><button class="btn big soft" @click="emit('leave')">{{ t('Salir') }}</button></div></template>
       <template v-else>
         <template v-if="heard"><p class="pc num">{{ pc }} %</p><h2>{{ t('de las notas, al {0} % de velocidad', pct) }}</h2><p v-if="bits" class="dim">{{ bits }}</p><p v-if="lean(heard) || tuned(heard)" class="dim">{{ lean(heard) }} {{ tuned(heard) }}</p></template>
@@ -46,5 +47,6 @@ function follow() { void swap({ piece: p.next!.id, stand: false, loop: null, sui
 .acts{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:20px 0 6px}.col{flex-direction:column;align-items:stretch}.col .btn{white-space:normal;padding-block:10px}.res .btn.soft{background:var(--card2);color:var(--ink)}.quiet{background:none;color:var(--dim);margin-top:4px}
 .pc{font:800 84px/1 var(--display);margin-bottom:4px}.pc+h2{font-size:21px}.th{padding:18px 0}.th i{display:block;height:6px;border-radius:3px;margin-bottom:14px;background:linear-gradient(90deg,var(--card2) 30%,var(--amber) 50%,var(--card2) 70%) 0/300% 100%;animation:t 1.4s linear infinite}@keyframes t{from{background-position:100% 0}to{background-position:0 0}}
 @keyframes f{from{opacity:0}}@keyframes b{from{transform:translateY(40px) scale(.96);opacity:0}}
-@media (max-height:480px){.box{padding:16px 22px 10px;border-radius:24px}h2{font-size:25px}.pc{font-size:52px}.acts{margin:10px 0 4px}.col{flex-direction:row}}
+@keyframes hop{0%,to{transform:translateY(0) scale(1.06,.94)}50%{transform:translateY(-26px) rotate(5deg)}}.fr{display:block;margin:0 auto 6px;animation:hop .8s ease-in-out 6}
+@media (max-height:480px){.fr{width:80px;height:80px}.box{padding:16px 22px 10px;border-radius:24px}h2{font-size:25px}.pc{font-size:52px}.acts{margin:10px 0 4px}.col{flex-direction:row}}
 </style>

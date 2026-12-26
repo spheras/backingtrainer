@@ -12,6 +12,7 @@ import { back, go } from '../core/nav'
 import { warmUp } from '../score/client'
 import { engine } from '../audio/engine'
 import Cover from '../ui/Cover.vue'
+import KidCover from '../ui/KidCover.vue'
 import Icon from '../ui/Icon.vue'
 import Level from '../ui/Level.vue'
 import Stars from '../ui/Stars.vue'
@@ -34,7 +35,7 @@ async function remove() { await (await db()).delete('pieces', p.card.id); asking
 </script>
 <template>
   <div class="screen pc">
-    <div class="art" style="view-transition-name:cover"><Cover :card="card" wide /></div>
+    <div class="art" style="view-transition-name:cover"><KidCover v-if="kids" :card="card" wide /><Cover v-else :card="card" wide /></div>
     <div class="top row"><button class="btn round soft" :aria-label="t('Volver')" @click="back()"><Icon name="back" /></button><span class="grow" /><button v-if="!kids" class="btn round soft" :aria-pressed="st.fav" :aria-label="st.fav ? t('Quitar de favoritas') : t('Añadir a favoritas')" @click="patchState(card.id, { fav: !st.fav })"><Icon name="heart" :fill="st.fav" /></button><button v-if="card.imported && !kids" class="btn round soft" :aria-label="t('Borrar pieza')" @click="asking = true"><Icon name="trash" /></button></div>
     <div class="body mid">
       <h1>{{ card.title }}</h1><p class="sub">{{ [folk(card) ? '' : t(card.composer), card.subtitle].filter(Boolean).join(' · ') }}</p>
@@ -55,5 +56,6 @@ async function remove() { await (await db()).delete('pieces', p.card.id); asking
 .top{position:absolute;inset:calc(12px + var(--st)) calc(14px + var(--sr)) auto calc(14px + var(--sl))}.top .btn{background:#07161c99}.body{position:relative;margin-top:-54px;padding:0 22px}
 h1{font-size:clamp(34px,7vw,56px);font-weight:800}.sub{font-size:18px;margin-top:8px;color:var(--dim)}.acts{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0 14px}.acts .big{flex:1 1 190px}.at{font:600 17px var(--body);opacity:.75}
 .hard{white-space:normal;text-align:left;padding-block:10px;width:100%;justify-content:flex-start}dl{display:flex;flex-wrap:wrap;gap:16px 30px;margin:26px 0}dt{color:var(--dim);font-size:15px}dd{margin:2px 0 0;font-weight:600;display:flex;align-items:center;gap:8px}.about{font-size:18px;margin-bottom:14px}.body>p.dim{margin-bottom:8px}.end{margin-top:24px}.st{margin-top:18px}
+.kids .art{height:clamp(200px,48vh,460px);mask:none;border-radius:0 0 44px 44px;box-shadow:0 8px 0 #17324d1f}.kids .body{margin-top:26px;text-align:center}.kids .acts{justify-content:center}.kids .top .btn{background:#fff}
 @media (max-height:480px){.art{height:46vh}.acts{margin:14px 0 10px}}
 </style>

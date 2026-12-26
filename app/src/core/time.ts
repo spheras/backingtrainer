@@ -60,16 +60,16 @@ export function countIn(map: TimeMap, bars: Bar[], from: Bar, measures: number, 
 export const clamp = (x: number, a: number, b: number) => Math.min(b, Math.max(a, x))
 export const mmss = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`
 
-/** Follows a clock that advances in steps (audio) with another that is smooth (screen), so that the cursor glides. It corrects itself by running a little faster or slower: it never goes back. */
+/** Follows a clock that advances in steps (audio) with another that is smooth (screen), so that the cursor glides. */
 export class SmoothClock {
-  private off: number | null = null; private at = 0
+  private off: number | null = null
   jumps = 0
   reset() { this.off = null }
   read(audio: number, screen: number) {
-    const o = audio - screen, dt = Math.min(0.1, Math.max(0, screen - this.at)); this.at = screen
+    const o = audio - screen
     if (this.off === null) this.off = o
     else if (Math.abs(o - this.off) > 0.12) { this.off = o; this.jumps++ }
-    else this.off += clamp((o - this.off) * 2.5, -0.15, 0.15) * dt
+    else this.off += (o - this.off) * 0.04
     return screen + this.off
   }
 }

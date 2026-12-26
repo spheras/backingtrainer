@@ -1,0 +1,13 @@
+import type { PieceCard } from './types'
+
+/** «Ludwig van Beethoven» -> «Beethoven, Ludwig van»: people look composers up by their surname */
+export function byline(composer: string): string {
+  const c = composer.trim().replace(/^atribuid[ao] a /i, ''); if (!c) return 'Sin autor'
+  if (/^(tradicional|popular|an[oó]nimo)/i.test(c)) return 'Tradicional'
+  const [first, ...more] = c.split(/ y (?=\S)/), one = first.includes(' ') || !more.length, name = one ? first : c, rest = one && more.length ? ' y ' + more.join(' y ') : ''
+  const i = name.lastIndexOf(' '); return i < 0 ? name + rest : `${name.slice(i + 1)}, ${name.slice(0, i)}${rest}`
+}
+/** «Bach, J. S.» and «Bach, Johann Sebastian» are the same person; «Bach, C. P. E.» is not */
+export const person = (composer: string) => { const [last, names = ''] = byline(composer).split(', '); return last + '/' + (names.match(/(?<![\p{L}])\p{Lu}/gu) ?? []).slice(0, 2).join('') }
+/** Everybody who signs one of these pieces, each with the longest form of the name */
+export function called(pieces: PieceCard[]): Record<string, string> { const o: Record<string, string> = {}; for (const p of pieces) { const b = byline(p.composer), k = person(p.composer); if (b.length > (o[k]?.length ?? 0)) o[k] = b } return o }

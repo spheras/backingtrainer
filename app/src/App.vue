@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { t } from './core/i18n'
 import { computed, defineAsyncComponent, ref, watch } from 'vue'
-import { dismiss, kids, pieces, profile, toasts, works } from './core/state'
+import { childish, dismiss, kids, pieces, profile, toasts, works } from './core/state'
 import { route, tab, type Tab } from './core/nav'
 import Library from './screens/Library.vue'
 import Piece from './screens/Piece.vue'
@@ -9,29 +9,31 @@ import Stand from './screens/Stand.vue'
 import Work from './screens/Work.vue'
 import Icon from './ui/Icon.vue'
 import ProfileForm from './ui/ProfileForm.vue'
+import Meadow from './ui/Meadow.vue'
+import { pic } from './core/friends'
 const Progress = defineAsyncComponent(() => import('./screens/Progress.vue')), Tuner = defineAsyncComponent(() => import('./screens/Tuner.vue')), Settings = defineAsyncComponent(() => import('./screens/Settings.vue')), Import = defineAsyncComponent(() => import('./screens/Import.vue'))
 const card = computed(() => pieces.value.find(p => p.id === route.piece) ?? works.value.find(p => p.id === route.piece) ?? null), last = ref<string | null>(null)
 watch(() => route.piece, (n, o) => { last.value = n ?? o ?? null }, { flush: 'sync' })
 watch(kids, k => document.documentElement.classList.toggle('kids', k), { immediate: true })
 const all: { id: Tab; icon: string; name: string }[] = [{ id: 'library', icon: 'library', name: 'Biblioteca' }, { id: 'progress', icon: 'progress', name: 'Progreso' }, { id: 'tuner', icon: 'tuner', name: 'Afinador' }, { id: 'settings', icon: 'settings', name: 'Ajustes' }]
-const tabs = computed(() => all.filter(x => !kids.value || x.id !== 'settings')), deep = computed(() => !!card.value || route.importing)
-let t0 = 0; const holding = ref(false)
-const press = () => { holding.value = true; t0 = window.setTimeout(() => { holding.value = false; tab('settings') }, 1500) }, release = () => { clearTimeout(t0); holding.value = false }
+const deep = computed(() => !!card.value || route.importing)
+const DRAWN: Record<string, string> = { library: 'books', progress: 'trophy', tuner: 'musical_notes', settings: 'gear' }
 </script>
 <template>
   <main v-if="!profile" class="screen hello"><div class="card"><h1>BackingTrainer</h1><p class="dim">{{ t('Lee la partitura. La banda la pones tú detrás.') }}</p><ProfileForm first @done="tab('library')" /></div></main>
   <template v-else-if="card && route.stand"><Stand :key="card.id" :card="card" /></template>
   <div v-else class="shell" :class="{ deep }">
+    <Meadow v-if="kids" />
     <main class="body"><Work v-if="card?.moves" :key="card.id" :card="card" /><Piece v-else-if="card" :key="card.id" :card="card" /><Import v-else-if="route.importing" /><Library v-else-if="route.tab === 'library'" :opened="last" /><Progress v-else-if="route.tab === 'progress'" /><Tuner v-else-if="route.tab === 'tuner'" /><Settings v-else /></main>
-    <nav v-if="!deep" :aria-label="t('Secciones')"><button v-for="x in tabs" :key="x.id" :aria-current="route.tab === x.id ? 'page' : undefined" @click="tab(x.id)"><span><Icon :name="x.icon" /></span>{{ t(x.name) }}</button><button v-if="kids" class="hold" :class="{ holding }" @pointerdown="press" @pointerup="release" @pointerleave="release" @contextmenu.prevent @keydown.enter="tab('settings')"><span><Icon name="user" /></span>{{ holding ? t('Mantén…') : t('Mayores') }}</button></nav>
+    <nav v-if="!deep" :aria-label="t('Secciones')"><button v-for="x in all" :key="x.id" :aria-current="route.tab === x.id ? 'page' : undefined" @click="tab(x.id)"><span><img v-if="kids" :src="pic(DRAWN[x.id])" alt=""><Icon v-else :name="x.icon" /></span>{{ kids && x.id === 'progress' ? t('Mis premios') : kids && x.id === 'library' ? t('Canciones') : t(x.name) }}</button><button v-if="kids" class="grown" @click="childish(false)"><span><Icon name="user" :size="30" /></span>{{ t('Mayores') }}</button></nav>
   </div>
   <div class="toasts" aria-live="polite"><TransitionGroup name="t"><div v-for="t in toasts" :key="t.id" class="toast"><span>{{ t.text }}</span><button v-if="t.action" @click="t.run?.(); dismiss(t.id)">{{ t.action }}</button></div></TransitionGroup></div>
 </template>
 <style scoped>
 .shell{height:100%;display:flex;flex-direction:column}.body{position:relative;flex:1;min-height:0}
 nav{display:flex;justify-content:space-around;background:var(--bg2);padding:7px calc(6px + var(--sr)) calc(7px + var(--sb)) calc(6px + var(--sl));flex:none;view-transition-name:nav}nav button{flex:1;max-width:150px;display:grid;justify-items:center;gap:2px;font-size:14px;font-weight:600;color:var(--dim);min-height:54px;position:relative}
-nav span{display:grid;place-items:center;width:60px;height:32px;border-radius:16px;transition:background-color .25s,transform .25s var(--ease)}nav [aria-current] span{background:var(--amber);color:#2a1c04}nav [aria-current]{color:var(--ink)}nav button:active span{transform:scale(.9)}.holding span{background:var(--coral);transition:background-color 1.5s linear}
-@media (min-width:900px),(orientation:landscape) and (max-height:520px){.shell{flex-direction:row-reverse}nav{flex-direction:column;justify-content:center;gap:10px;width:calc(104px + var(--sl));padding:0 6px 0 var(--sl)}nav button{flex:none;max-width:none}}
+nav span{display:grid;place-items:center;width:60px;height:32px;border-radius:16px;transition:background-color .25s,transform .25s var(--ease)}nav [aria-current] span{background:var(--amber);color:#2a1c04}nav [aria-current]{color:var(--ink)}nav button:active span{transform:scale(.9)}.kids nav{background:#fff;border-radius:30px 30px 0 0;box-shadow:0 -4px 0 #17324d14;z-index:1}.kids nav span{width:66px;height:46px;border-radius:23px}.kids nav img{width:40px;height:40px;transition:transform .25s var(--ease)}.kids nav [aria-current] span{background:#ffe08a}.kids nav [aria-current] img{transform:scale(1.16) rotate(-6deg)}
+@media (min-width:900px),(orientation:landscape) and (max-height:520px){.shell{flex-direction:row-reverse}nav{flex-direction:column;justify-content:center;gap:10px;width:calc(104px + var(--sl));padding:0 6px 0 var(--sl)}nav button{flex:none;max-width:none}.kids nav{border-radius:0 34px 34px 0;box-shadow:4px 0 0 #17324d14}}
 .hello{display:grid;place-items:center;background:radial-gradient(circle at 50% -10%,#2c7a7b,#0c2027 62%)}.card{width:min(560px,100%);--card:#1c414b}.card h1{font-size:clamp(38px,9vw,58px);font-weight:800}.card>p{font-size:19px;margin:8px 0 26px;color:#cfe0e2}
 .toasts{position:fixed;inset:auto 0 calc(96px + var(--sb));display:grid;justify-items:center;gap:8px;pointer-events:none;z-index:50;padding:0 16px}.toast{background:var(--ink);color:#12262d;border-radius:26px;padding:6px 22px;min-height:52px;display:flex;align-items:center;gap:16px;font-weight:600;pointer-events:auto;box-shadow:0 8px 30px #0006}.toast button{color:#b03a1b;min-height:44px;font-weight:700}
 .t-enter-active,.t-leave-active{transition:.3s var(--ease)}.t-enter-from,.t-leave-to{opacity:0;transform:translateY(20px)}

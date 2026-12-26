@@ -23,7 +23,7 @@ defineExpose({ shut })
 <style scoped>
 dialog{position:fixed;inset:auto 0 0;margin:0 auto;width:min(640px,100%);max-width:none;max-height:calc(100dvh - 24px - var(--st));padding:0;border:0;border-radius:28px 28px 0 0;background:var(--bg2);color:var(--ink);overflow:auto;overscroll-behavior:contain;animation:up .34s var(--ease);transition:translate .2s var(--ease)}
 .in{padding:0 22px calc(24px + var(--sb))}h2{font-size:26px;margin-bottom:16px}
-.grab{height:30px;display:grid;place-items:center;touch-action:none;margin:0 -22px;cursor:grab}.grab i{width:44px;height:5px;border-radius:3px;background:#ffffff40}
+.grab{height:30px;display:grid;place-items:center;touch-action:none;margin:0 -22px;cursor:grab}.grab i{width:44px;height:5px;border-radius:3px;background:color-mix(in srgb,var(--ink) 25%,#0000)}
 dialog::backdrop{background:#04101599;animation:fade .25s}dialog.bye{animation:dn .2s ease-in both}dialog.bye::backdrop{opacity:0;transition:opacity .2s}
 @keyframes up{from{transform:translateY(100%)}}@keyframes dn{to{transform:translateY(100%)}}@keyframes fade{from{opacity:0}}
 @media (min-width:700px) and (min-height:600px){dialog{inset:0;margin:auto;height:fit-content;border-radius:28px;animation-name:pop}dialog.bye{animation-name:unpop}}

@@ -10,7 +10,7 @@ const emit = defineEmits<{ done: [] }>()
 const f = reactive({ name: p.edit?.name ?? '', kids: p.edit?.kids ?? false, level: p.edit?.level ?? 2, color: p.edit?.color ?? COLORS[profiles.value.length % COLORS.length], instrument: p.edit?.instrument ?? 'Flauta', goal: p.edit?.goal ?? 0 })
 const tr = computed(() => INSTRUMENTS.find(i => i.name === f.instrument)?.transpose ?? 0)
 async function save() {
-  const x: Profile = { id: p.edit?.id ?? 'p' + Date.now().toString(36), created: p.edit?.created ?? Date.now(), ...f, name: f.name.trim() || t('Músico'), level: f.kids ? 1 : f.level, transpose: tr.value }
+  const x: Profile = { id: p.edit?.id ?? 'p' + Date.now().toString(36), created: p.edit?.created ?? Date.now(), ...f, name: f.name.trim() || t('Músico'), level: f.level, transpose: tr.value }
   try { await saveProfile(x); if (!p.edit) { await enter(x); void navigator.storage?.persist?.().catch(() => {}) } emit('done') } catch { toast(t('El navegador no deja guardar datos. ¿Estás en una ventana privada?')) }
 }
 </script>

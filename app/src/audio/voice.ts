@@ -9,11 +9,13 @@ export interface Tone { midi: number; /** seconds in the file */ at: number; /**
  * The flute that guides is never downloaded: it is played here from nine real notes, with the loudness each one had in the performance the
  * factory measured (tools/bt/voice.py, which holds the same player to test with). It becomes ordinary samples: speed, loops and the ear treat it as a recording.
  */
+/** Share of the work that goes in the notes; the rest is the hall */
+const NOTES = 0.6
 const MARK = 0.1, OUT = 0.22, LAST = 1.5, WET = 0.22
 const rest = () => new Promise<void>(ok => setTimeout(ok))
 
 /** Dry notes over silence. Gives way now and then, so that the page keeps moving. */
-export async function mix(notes: Sung[], sec: (q: number) => number, rate: number, seconds: number, x: Float32Array, L: Tone[] = tones): Promise<Float32Array<ArrayBuffer>> {
+export async function mix(notes: Sung[], sec: (q: number) => number, rate: number, seconds: number, x: Float32Array, L: Tone[] = tones, tell: (f: number) => void = () => {}): Promise<Float32Array<ArrayBuffer>> {
   const out = new Float32Array(Math.ceil(seconds * rate)), N = notes.filter(n => n[1] > 0).sort((a, b) => a[0] - b[0]), last = N.reduce((m, n) => Math.max(m, sec(n[0] + n[1])), 0)
   let mark = 0, busy = performance.now(); for (let i = 0; i < 0.4 * rate; i++) if (Math.abs(x[i]) > Math.abs(x[mark])) mark = i
   for (let k = 0; k < N.length; k++) {
@@ -28,7 +30,7 @@ export async function mix(notes: Sung[], sec: (q: number) => number, rate: numbe
       const u = i < body ? 0 : Math.min(1, (i - body) / down), env = (i < up ? i / up : 1) * (end ? Math.cos((u * Math.PI) / 2) : 1 - u) ** 2, at = zero + p, j = at | 0
       out[s + i] += v * env * (x[j] + (x[j + 1] - x[j]) * (at - j))
     }
-    if (performance.now() - busy > 12) { await rest(); busy = performance.now() }
+    if (performance.now() - busy > 12) { tell(k / N.length); await rest(); busy = performance.now() }
   }
   return out
 }
@@ -48,13 +50,14 @@ function samples(ctx: BaseAudioContext) {
   pack.catch(() => { pack = null }); return pack
 }
 
-/** Mono, at the rate of the player */
-export async function voice(notes: Sung[], sec: (q: number) => number, ctx: BaseAudioContext, seconds: number): Promise<Float32Array<ArrayBuffer>> {
+/** Mono, at the rate of the player. `tell`: how much is done, from 0 to 1 */
+export async function voice(notes: Sung[], sec: (q: number) => number, ctx: BaseAudioContext, seconds: number, tell: (f: number) => void = () => {}): Promise<Float32Array<ArrayBuffer>> {
   let dry: Float32Array<ArrayBuffer>
-  try { dry = await mix(notes, sec, ctx.sampleRate, seconds, await samples(ctx)) } catch { return plain(notes, sec, ctx.sampleRate, seconds) }
+  try { dry = await mix(notes, sec, ctx.sampleRate, seconds, await samples(ctx), tones, f => tell(f * NOTES)) } catch { return plain(notes, sec, ctx.sampleRate, seconds) }
   try {
     const c = new OfflineAudioContext(1, dry.length, ctx.sampleRate), b = c.createBuffer(1, dry.length, ctx.sampleRate), s = c.createBufferSource(), h = c.createConvolver(), g = c.createGain()
     b.copyToChannel(dry, 0); s.buffer = b; h.normalize = false; h.buffer = hall(c); g.gain.value = WET; s.connect(c.destination); s.connect(h).connect(g).connect(c.destination); s.start()
+    if ('suspend' in c) for (let k = 1; k < 20; k++) void c.suspend((k / 20) * (dry.length / ctx.sampleRate)).then(() => { tell(NOTES + (1 - NOTES) * (k / 20)); return c.resume() }).catch(() => {})
     return (await c.startRendering()).getChannelData(0)
   } catch { return dry }
 }

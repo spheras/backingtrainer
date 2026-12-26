@@ -5,6 +5,7 @@ import { applySession, newState } from './practice'
 import { catalogue, english, stored, tidy, worksAbout, type Texts } from './content'
 import { gather, together } from './works'
 import { lang, speak, t } from './i18n'
+import { tab } from './nav'
 
 const DEFAULTS: Settings = {
   lang: 'auto', whole: false, sort: 'level', reverse: false, zoom: 1, paper: 'paper', names: false, fx: 'none', quality: 'auto', detail: 1, late: 1, hue: 'none', cursor: 'frame', tail: true, tone: 'red', lit: true, look: 1, fps: false, ear: false, shown: false, volBand: 0.9, volSolo: 0.7, volClick: 0.7, click: false, countIn: 1, wait: 0, loopBreath: true, a4: 440,
@@ -64,6 +65,8 @@ export async function saveProfile(p: Profile) {
   profiles.value = i < 0 ? [...profiles.value, p] : profiles.value.map(x => (x.id === p.id ? p : x))
   if (profile.value?.id === p.id) profile.value = p
 }
+/** From the children's mode to the complete one and back, whenever one likes */
+export async function childish(on: boolean) { if (!profile.value) return; await saveProfile({ ...profile.value, kids: on }); tab('library') }
 export async function removeProfile(id: string) {
   const d = await db(), tx = d.transaction(['profiles', 'states', 'sessions'], 'readwrite')
   await tx.objectStore('profiles').delete(id)

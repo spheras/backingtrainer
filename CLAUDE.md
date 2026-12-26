@@ -25,10 +25,13 @@ La versión nueva vive en `app/` (la app) y `tools/` (la fábrica de piezas). `s
 - `tools/samples/` (sonidos y sfizz) y `app/public/content/` no están en git.
 
 ## Catálogo
-Filtros con recuento en `core/filter.ts` (una faceta nueva es una entrada en `FACETS`) y orden en `core/catalog.ts`. Los instrumentos (transporte y tesitura cómoda) están en `core/instruments.ts`: cada partitura sale en todos aquellos en los que cabe.
+Filtros con recuento en `core/filter.ts` (una faceta nueva es una entrada en `FACETS`) y orden en `core/catalog.ts`. El filtro a mano (`ui/Bar.vue`) es el del orden elegido (`BAR`), y lo marcado se conserva al cambiar de orden. Retratos de compositores: `core/portraits.ts`, un archivo en `assets/people` (de dominio público; los recorta `tools/bt/bust.py`), y la portada los tiñe con los colores de la pieza. Los movimientos de una obra (`obra-1`, «Obra · 1») salen en una sola ficha (`core/works.ts`, `Work.vue`) y se tocan seguidos (`route.suite`); su comentario, en `tools/texts/works.txt`. Los instrumentos (transporte y tesitura cómoda) están en `core/instruments.ts`: cada partitura sale en todos aquellos en los que cabe.
 
 ## Idiomas
 Español si el navegador está en español; inglés para todos los demás; se puede elegir en Ajustes. El texto se escribe en español dentro de `t('…')` (`core/i18n.ts`) y su traducción es una línea en `core/en.ts`. Listas y datos siguen en español por dentro y se traducen al pintarlos. Título, subtítulo y comentario de cada pieza en inglés: una línea `id|título|subtítulo|comentario` en `tools/texts/en.txt` (`bt.build` avisa si falta). Lo vigilan `tests/i18n.test.ts` y los escenarios `english` y `panels`.
+
+## Modo infantil
+Tema claro (`.kids` en `style.css`), portadas con un personaje por canción (`core/friends.ts`, `ui/KidCover.vue`; dibujos de Fluent Emoji, MIT, en `assets/kids`) y notas de colores. Se cambia de un modo a otro con un botón y sin trabas (`childish`, en `state.ts`).
 
 ## Añadir un efecto
 Un archivo en `app/src/fx/` que cumpla `Effect` (`types.ts`) y una línea en `index.ts`. `Director` pone el lienzo, reparte la calidad y lo quita si falla o va lento. El atril solo cuenta lo que pasa. Papeles, colores de las notas y cursores: `fx/looks.ts` (los papeles se dibujan en `tools/bt/paper.py`; la prueba `looks` exige que los colores se lean en todos).
@@ -38,11 +41,13 @@ Un archivo en `app/src/fx/` que cumpla `Effect` (`types.ts`) y una línea en `in
 
 ## Lo que no se ve en el código
 - Se maneja con el dedo: todo control mide al menos 40 px y los gestos del atril (pellizcar, dos toques, mantener y arrastrar) están en `core/touch.ts`. Escenario `touch`.
+- Las repeticiones van escritas seguidas (la partitura solo avanza) y donde empieza cada una dice «Rep. 1–19» (`continuo.laid`).
+- El marco del cursor mide lo mismo en toda la línea: si siguiera a cada nota, temblaría.
 - Un único reloj: el del audio. Cursor, metrónomo, bucles y efectos salen de `TimeMap` (`core/time.ts`). Nada lleva su propio temporizador.
 - `signalsmith-stretch`: necesita `numberOfInputs: 1` (con 0 no suena nada) y solo admite una orden futura pendiente, y el audio se le da en un único bloque (en varios se queda mudo). Por eso cada estirador de `audio/engine.ts` tiene su cola de órdenes.
 - En MIDI, soltar una nota apaga todas las de su altura, también la que acaba de empezar: `restrike` (`render.py`) suelta cada una antes de que se repita. Y sfizz se salta notas sin avisar si el disco va tarde: `play` repite la toma hasta que dos salgan idénticas.
 - Los finales se apagan solos: `farewell` (`render.py`) deja sonar la última nota y la app no da la pieza por acabada hasta que calla (`tail`).
-- La flauta guía viene apagada y no se prepara hasta que se pide; entra en mitad de la música (`Engine.join`). Banda y flauta van por dos estiradores que reciben las mismas órdenes para los mismos instantes: `sync_e2e.py join` lo mide.
+- La flauta guía viene apagada y no se prepara hasta que se pide: la música espera, se ve el porcentaje y sigue desde el mismo compás. Banda y flauta van por dos estiradores que reciben las mismas órdenes para los mismos instantes: `sync_e2e.py join` lo mide.
 - Una pieza de cinco minutos ocupa 160 MB de audio ya descomprimido, y el cambio de velocidad necesita otro tanto: solo se prepara si hace falta, y todo se suelta al salir del atril.
 - La partitura se dibuja en un worker, un SVG por sistema, cada uno en su capa. Juntarlos vuelve a dar tirones.
 - El papel se desplaza con las notas; el lienzo de los efectos queda fijo entre ambos (`.glass`).

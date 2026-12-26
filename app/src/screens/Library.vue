@@ -7,22 +7,23 @@ let top = 0, by: { id: string; y: number } | null = null
 const rows: Record<number, number> = {}
 </script>
 <script setup lang="ts">
-import { plural, t } from '../core/i18n'
+import { plural, t, tone } from '../core/i18n'
 import { computed, nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
 import type { PieceCard } from '../core/types'
 import { christmas, suggest } from '../core/practice'
 import { chosen, kindOf, options, pick, type FacetId } from '../core/filter'
 import { fits, INSTRUMENTS } from '../core/instruments'
 import { mmss } from '../core/time'
-import { kids, loadError, pieces, profile, refreshPieces, settings, standing, stateOf, states, works } from '../core/state'
+import { childish, kids, loadError, pieces, profile, refreshPieces, settings, standing, stateOf, states, works } from '../core/state'
 import { go, tab } from '../core/nav'
 import Catalogue from '../ui/Catalogue.vue'
 import Cover from '../ui/Cover.vue'
+import { pic } from '../core/friends'
+import KidCover from '../ui/KidCover.vue'
 import Filters from '../ui/Filters.vue'
 import Icon from '../ui/Icon.vue'
 import Instrument from '../ui/Instrument.vue'
 import Level from '../ui/Level.vue'
-import Levels from '../ui/Levels.vue'
 import Sheet from '../ui/Sheet.vue'
 import Stars from '../ui/Stars.vue'
 defineProps<{ opened: string | null }>()
@@ -34,7 +35,7 @@ onBeforeUnmount(() => { top = el.value!.scrollTop; const r = [...el.value!.query
 const flat = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
 const all = computed(() => works.value.filter(p => !kids.value || p.kids || p.imported))
 const looked = computed(() => { const q = flat(text.value.trim()).split(/\s+/).filter(Boolean); return q.length ? all.value.filter(p => { const w = flat(`${p.title} ${p.subtitle} ${p.composer} ${t(p.composer)} ${t(p.collection)} ${p.es ?? ''} ${p.moves?.map(m => m.subtitle).join(' ') ?? ''}`); return q.every(x => w.includes(x)) }) : all.value })
-const found = computed(() => pick(looked.value, choice, standing.value)), opts = computed(() => options(looked.value, choice, standing.value)), marks = computed(() => chosen(choice)), panel = ref(false)
+const found = computed(() => pick(looked.value, choice, standing.value)), opts = computed(() => options(looked.value, choice, standing.value)), marks = computed(() => chosen(choice, all.value)), panel = ref(false)
 /** The whole catalogue is on view: because it was asked for, or because something is being looked for */
 const whole = computed(() => settings.whole || !!text.value.trim() || !!marks.value.length)
 function clear() { text.value = ''; Object.assign(choice, nothing()) }
@@ -55,10 +56,10 @@ const cover = (p: PieceCard, o: string | null) => (o === p.id ? { viewTransition
 <template>
   <div ref="el" class="screen">
     <div class="wide">
-      <header class="row head"><h1 class="grow">{{ hi }}<template v-if="profile">, {{ profile.name }}</template></h1><component :is="kids ? 'span' : 'button'" v-if="profile" class="who" :style="{ background: profile.color }" :aria-label="t('Perfil de {0}', profile.name)" @click="!kids && tab('settings')">{{ profile.name[0]?.toUpperCase() }}</component></header>
+      <header class="row head"><h1 class="grow">{{ kids ? t('¡Hola') : hi }}<template v-if="profile">, {{ profile.name }}</template>{{ kids ? '!' : '' }}</h1><button v-if="profile && !kids" class="btn soft mode" @click="childish(true)"><img :src="pic('bear')" alt="" width="34" height="34">{{ t('Infantil') }}</button><button v-if="profile" class="who" :style="{ background: profile.color }" :aria-label="t('Perfil de {0}', profile.name)" @click="tab('settings')">{{ profile.name[0]?.toUpperCase() }}</button></header>
       <div v-if="loadError" class="panel err"><p>{{ t(loadError) }}</p><button class="btn" @click="refreshPieces()">{{ t('Reintentar') }}</button></div>
 
-      <template v-if="kids"><div class="grid big"><button v-for="(p, i) in all" :key="p.id" class="k press" :style="{ '--d': Math.min(i, 10) * 40 + 'ms' }" @click="openPiece(p)"><span class="art" :style="cover(p, opened)"><Cover :card="p" /></span><b>{{ p.title }}</b><Stars :n="stateOf(p.id).stars" :size="28" /></button></div></template>
+      <template v-if="kids"><div class="grid big"><button v-for="(p, i) in all" :key="p.id" class="k press" :style="{ '--d': Math.min(i, 10) * 40 + 'ms' }" @click="openPiece(p)"><span class="art" :style="cover(p, opened)"><KidCover :card="p" /></span><b>{{ p.title }}</b><Stars :n="stateOf(p.id).stars" :size="28" /></button></div></template>
       <template v-else>
         <div class="two" role="group" :aria-label="t('Qué se ve')"><button :aria-pressed="!whole" @click="clear(); settings.whole = false">{{ t('Para ti') }}</button><button :aria-pressed="whole" @click="settings.whole = true">{{ t('Todas') }} <span class="num">{{ all.length }}</span></button></div>
         <button v-if="hero && !whole" class="hero press" @click="openPiece(hero)"><Cover :card="hero" wide /><span class="ov"><small>{{ last ? t('Sigue donde lo dejaste') : t('Para empezar') }}</small><strong>{{ hero.title }}</strong><span class="row">{{ t(hero.composer) }}<Level :n="hero.level" /><span v-if="last" class="num">{{ Math.round(stateOf(hero.id).rate * 100) }} %</span></span></span></button>
@@ -67,10 +68,10 @@ const cover = (p: PieceCard, o: string | null) => (o === p.id ? { viewTransition
         <div v-if="whole" class="cat">
           <aside><Filters :options="opts" @toggle="toggle" /></aside>
           <div>
-            <Levels :options="opts.level" @toggle="toggle('level', $event)" />
-            <div v-if="marks.length" class="marks"><button v-for="m in marks" :key="m.id + m.value" class="chip" :aria-label="t('Quitar {0}', t(m.label))" @click="toggle(m.id, m.value)">{{ t(m.label) }}<Icon name="close" :size="15" /></button><button class="lnk" @click="clear()">{{ t('Quitar todos') }}</button></div>
-            <Catalogue v-if="found.length" :pieces="found" :opened="opened" @open="openPiece" />
-            <p v-else class="none">{{ t('Nada por aquí con esos filtros.') }} <button class="lnk" @click="clear()">{{ t('Ver todo') }}</button></p>
+            <Catalogue :pieces="found" :options="opts" :opened="opened" @open="openPiece" @toggle="toggle">
+            <div v-if="marks.length" class="marks"><button v-for="m in marks" :key="m.id + m.value" class="chip" :aria-label="t('Quitar {0}', t(m.label))" @click="toggle(m.id, m.value)">{{ tone(t(m.label)) }}<Icon name="close" :size="15" /></button><button class="lnk" @click="clear()">{{ t('Quitar todos') }}</button></div>
+            <p v-if="!found.length" class="none">{{ t('Nada por aquí con esos filtros.') }} <button class="lnk" @click="clear()">{{ t('Ver todo') }}</button></p>
+            </Catalogue>
           </div>
         </div>
         <template v-else>
@@ -84,7 +85,7 @@ const cover = (p: PieceCard, o: string | null) => (o === p.id ? { viewTransition
   </div>
 </template>
 <style scoped>
-.head{margin-bottom:20px}h1{font-size:clamp(28px,5vw,40px)}.who{display:grid;place-items:center;width:50px;height:50px;border-radius:50%;color:#1b0d08;font:800 22px var(--display);flex:none}
+.head{margin-bottom:20px}.mode{padding:0 18px 0 10px;gap:8px}h1{font-size:clamp(28px,5vw,40px)}.who{display:grid;place-items:center;width:50px;height:50px;border-radius:50%;color:#1b0d08;font:800 22px var(--display);flex:none}
 .hero{position:relative;display:block;width:100%;height:clamp(190px,34vh,300px);border-radius:28px;overflow:hidden;text-align:left;margin-bottom:20px}.ov{position:absolute;inset:auto 0 0;padding:70px 22px 18px;background:linear-gradient(#07161c00,#07161cd9);display:flex;flex-direction:column;gap:3px}.ov small{font-size:16px;color:var(--amber);font-weight:600}.ov strong{font:800 clamp(26px,5vw,40px)/1.05 var(--display)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:27px;background:var(--bg2);margin-bottom:18px;max-width:420px}.two button{min-height:46px;border-radius:23px;font:700 18px var(--display);color:var(--dim);transition:background-color .2s,color .2s}.two [aria-pressed=true]{background:var(--ink);color:var(--bg)}.two span{opacity:.65;font-weight:600;margin-left:4px}
 .find{display:flex;gap:10px;margin-bottom:12px}.s{position:relative;flex:1;min-width:0}.s svg{position:absolute;left:16px;top:15px;color:var(--dim)}.s input{padding-left:46px;border-radius:25px}
@@ -97,7 +98,7 @@ aside{display:none}
 section{margin-top:26px}h2{font-size:24px;margin-bottom:8px}.c{align-self:flex-start;width:156px;text-align:left;display:block}.art{display:block;aspect-ratio:1;border-radius:var(--r);overflow:hidden;margin-bottom:9px;contain:paint}
 .c b,.k b{display:block;font:700 17px/1.15 var(--display);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.m{display:flex;align-items:center;gap:8px;color:var(--dim);font-size:15px;margin-top:4px;white-space:nowrap;overflow:hidden}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:22px 16px;margin-top:18px}.grid .c{width:auto}.grid.big{grid-template-columns:repeat(auto-fill,minmax(min(210px,44%),1fr));gap:26px 20px}
-.k{text-align:center;animation:in .5s var(--ease) both;animation-delay:var(--d)}.k .art{box-shadow:0 10px 0 #0003}.k b{font-size:21px;margin:14px 0 6px}@keyframes in{from{transform:translateY(30px) scale(.94);opacity:0}}
+.k{text-align:center;animation:in .5s var(--ease) both;animation-delay:var(--d)}.k .art{border:7px solid #fff;border-radius:36px;box-shadow:0 8px 0 #17324d24}.kids .grid.big{padding-bottom:12vh}.kids h1{text-shadow:0 2px 0 #fff}.k b{font-size:21px;margin:14px 0 6px}@keyframes in{from{transform:translateY(30px) scale(.94);opacity:0}}
 .none{padding:40px 0;text-align:center;color:var(--dim)}.lnk{color:var(--amber);font-weight:600;min-height:44px;text-decoration:underline}.err{margin-bottom:18px;display:grid;gap:12px;justify-items:start}
 @media (min-width:900px){.c{width:186px}}
 @media (min-width:1080px){.cat{display:grid;grid-template-columns:290px minmax(0,1fr);gap:44px;align-items:start}.cat>aside{display:block;position:sticky;top:0;max-height:calc(100dvh - 24px);overflow:auto;scrollbar-width:none;overscroll-behavior:contain;padding:18px 0 24px}.fb.side{display:none}}
