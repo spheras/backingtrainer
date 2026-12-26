@@ -1,5 +1,5 @@
-"""The French duets for two equal parts: Boismortier's suites op. 17 and op. 11. What `duos.py` needs to make them, and where their notes come from. Also where the notes of Philidor's sonata come from, which is made by `sonatas.py`.
-  python -m bt.french FOLDER [abc ...]        writes scores/abc again from the LilyPond of the edition, which is read as text, never run. FOLDER is Boismortier/SuitesADeuxMusettes of nenuvar, or the first book of Philidor by Kuhnen
+"""The French duets for two equal parts: Boismortier's suites op. 17 and op. 11, and three of La Barre's. What `duos.py` needs to make them, and where their notes come from. Also where the notes of Philidor's sonata come from, which is made by `sonatas.py`.
+  python -m bt.french FOLDER [abc ...]        writes scores/abc again from the LilyPond of the edition, which is read as text, never run. FOLDER is Boismortier/SuitesADeuxMusettes of nenuvar, or that of Philidor's first book or of La Barre's suites by Kuhnen
 In the prints a cross is a trill, a wavy line a short one, and a small note without a slash leans on the next."""
 
 import sys
@@ -695,6 +695,130 @@ OP11 = [
         ],
     ),
 ]
+# La Barre: the score in Kuhnen's file (/ and the bars of the refrain, + when Da Capo is only said; = when the end that is played twice comes in the first ending) and, after |, the word over its first note
+KUHNEN = "Work in the public domain, from the pieces for two flutes without bass of {year}. Edition by Franz-Rudolf Kuhnen (noten.kuhnen-musik.de), CC BY-SA 3.0, brought into this app under the same licence."
+BARRE = [
+    (
+        4,
+        1711,
+        2,
+        dict(palette=("#3a2c4d", "#a58bb8", "#fbe9d0"), ambience="fireflies"),
+        [
+            (
+                "Prélude",
+                "1|Gravement",
+                1,
+                72,
+                3,
+                "The first flute begins alone, with a tune that climbs and thinks better of it; the second answers lower down. In the second half listen to how each of you leaves a bar free for the other to speak.",
+            ),
+            (
+                "Allemande",
+                "2",
+                1,
+                72,
+                4,
+                "It opens in thirds and soon breaks into a conversation: where one flute has semiquavers the other waits, so hand them over without a gap. Look ahead before each repeat, because the second ending goes somewhere else.",
+            ),
+            (
+                "Rondeau",
+                "3/12|Grave",
+                1,
+                76,
+                3,
+                "The sad tune of the start comes three times, and each time the second flute follows it two bars behind. Both couplets have a chain of sighs, a step lower each time: lean on every tied note and let go.",
+            ),
+            (
+                "Fugue",
+                "4",
+                2,
+                152,
+                4,
+                "A fugue for only two, walking in crotchets. Whenever the opening tune appears, whoever has it should come forward a little and the other should make room.",
+            ),
+        ],
+    ),
+    (
+        5,
+        1711,
+        -2,
+        dict(palette=("#1f3d3a", "#7fae9b", "#f8ecc8"), ambience="stars"),
+        [
+            (
+                "Prélude",
+                "1|Grave",
+                2,
+                92,
+                3,
+                "The second flute waits two bars and then says exactly what the first has said. Later it is the second that leads. Learn one part and you nearly know both: change places the next time.",
+            ),
+            (
+                "Allemande",
+                "2=",
+                1,
+                76,
+                4,
+                "The second flute chases the first one bar behind, so whoever goes first sets the pace for both. The last two bars are played twice at the very end: make them an echo.",
+            ),
+            (
+                "Sarabande",
+                "3/8+",
+                1,
+                69,
+                3,
+                "A slow dance in the form of a rondeau: its eight bars come back after each couplet. Do not hurry the second beat, which is where a sarabande sits down.",
+            ),
+            (
+                "Fugue",
+                "4",
+                2,
+                168,
+                4,
+                "Its tune falls and then leaps up a sixth, so you will always recognise it when it returns. The long tied notes are the ones that clash and resolve: keep them alive to the end.",
+            ),
+        ],
+    ),
+    (
+        7,
+        1713,
+        3,
+        dict(palette=("#6b2f2a", "#e0a458", "#fff1d6"), ambience="petals"),
+        [
+            (
+                "Prélude",
+                "1",
+                1,
+                60,
+                3,
+                "Only fourteen bars, made of long notes that rub against each other and give way. Enter without an accent and tune every clash before you leave it.",
+            ),
+            (
+                "Allemande",
+                "2",
+                1,
+                76,
+                4,
+                "The busiest piece of the suite, full of semiquavers that pass from one flute to the other. Study it slowly with a clear tongue, and it will end up sounding like laughter.",
+            ),
+            (
+                "Fugue",
+                "3",
+                1,
+                120,
+                4,
+                "Here it is the second flute that begins and the first that answers. It is in three and it dances: one accent in each bar is enough.",
+            ),
+            (
+                "Gavotte en rondeau",
+                "4/8+",
+                2,
+                120,
+                3,
+                "A tune everybody hums after hearing it once. It starts in the middle of the bar; the two crotchets before the bar line are light and the note after it is where you land.",
+            ),
+        ],
+    ),
+]
 FIX = {  # slips of the source, seen in the print: what it says, what is engraved, times
     "boismortier-17-4-2": [
         ("d4 e4 |  d2c2B2c2 d4 e4 |  d2", "d4 e4 |  d2c2d2e2 d4 e4 |  d2", 1),
@@ -706,6 +830,11 @@ FIX = {  # slips of the source, seen in the print: what it says, what is engrave
     "philidor-re-2": [(" C4 A,4 ^F,4 |", " C4 A,4 ^G,4 |", 1)],
     "philidor-re-3": [("=B2G2 B2d2 Tc2B2", "=B2G2 d2f2 Te2d2", 1)],
     "philidor-re-4": [("M:4/4\n", "M:2/2\n", 1)],
+    # No print of La Barre could be seen: only what cannot be otherwise. Where to repeat from, as the other flute has it;
+    # a cadence on G that ends beside its note; and a trill whose own small notes say on which it is
+    "barre-4-2": [("V:2\n|:  B4 d2c2 BcBc T^A2F2 | ", "V:2\nB4 d2c2 BcBc T^A2F2 |: ", 1)],
+    "barre-5-1": [("|  A4B2c2 d4 d4 |", "|  G4B2c2 d4 d4 |", 1)],
+    "barre-5-4": [("|  f8 Td8{>=d=e} |", "|  f8 T=e8{>=de} |", 1)],
     "philidor-re-5": [("|  c'2c2 a4 |", "|  c'2e2 a4 |", 1), ("|  E2D2 C4 |", "|  E2D2 ^C4 |", 1)],
 }
 ONE = {"Rondeaux": "Rondeau"}
@@ -726,6 +855,24 @@ LIST = [
     )
     for op, year, book in BOOKS
     for n, (look, moves) in enumerate(book, 1)
+    for k, (name, _, beat, bpm, level, about) in enumerate(moves, 1)
+]
+LIST += [
+    dict(
+        look,
+        composer="Michel de La Barre",
+        above=True,
+        id=f"barre-suite-{n}-{k}",
+        abc=f"barre-{n}-{k}",
+        title=f"Suite No. {n} · {k}",
+        subtitle="{key} · " + name,
+        beat=beat,
+        bpm=bpm,
+        level=level,
+        about=about,
+        rights=KUHNEN.format(year=year),
+    )
+    for n, year, _, look, moves in BARRE
     for k, (name, _, beat, bpm, level, about) in enumerate(moves, 1)
 ]
 
@@ -760,8 +907,10 @@ def corrected(f):
         assert t.count(old) == times, (f.stem, old, t.count(old))
         t = t.replace(old, new)
     f.write_text(t, encoding="utf-8", newline="\n")
-    bad = copied.faults(copied.read(f)[1])
+    voices = copied.read(f)[1]
+    bad = copied.faults(voices)
     assert not bad, (f.stem, bad)
+    assert len({tuple(copied.unfold(v)) for v in voices}) == 1, f"{f.stem}: each voice repeats in its own way"
     print(f.stem)
 
 
@@ -778,7 +927,49 @@ def philidor(folder, only):
         corrected(f)
 
 
+def swapped(ev):
+    """What the first ending has goes to the second: the last bars, played once more, belong at the very end"""
+    a = max(i for i, x in enumerate(ev) if x == ("ending", 1))
+    b, c = ev.index(("bar", ":|"), a), ev.index(("ending", 2), a)
+    end = len(ev) - (ev[-1][0] == "bar")
+    return [*ev[: a + 1], *ev[c + 1 : end], *ev[b : c + 1], *ev[a + 1 : b], ("bar", "|.")]
+
+
+def barre(folder, only):
+    for n, _, key, _, moves in BARRE:
+        for k, (name, source, *_) in enumerate(moves, 1):
+            f = HERE / f"barre-{n}-{k}.abc"
+            if only and f.stem not in only:
+                continue
+            source, _, word = source.partition("|")
+            source, _, refrain = source.partition("/")
+            voices = []
+            for x in ly.events(
+                folder / f"de-la-barre_Pieces-a-deux-flutes_{n:02}-fl.ly", True, True, int(source.strip("="))
+            ):
+                if x[0] == "staff":
+                    voices.append([])
+                elif x[0] != "check":
+                    voices[-1].append(x)
+            if "=" in source:
+                voices = [swapped(v) for v in voices]
+            if refrain:
+                m = next(x[1] for x in voices[0] if x[0] == "time")
+                size = int(refrain.strip("+")) * F(4 * m[0], m[1])
+                if refrain[-1] == "+":
+                    voices = [ly.again(v, size) for v in voices]
+                if any(x[0] == "partial" for x in voices[0]):  # the double bars fall in the middle of a bar
+                    voices = [[x for x in v if x != ("bar", "||")] for v in voices]
+                voices, _ = ly.rondeau(voices, size)
+            if word:
+                voices[0] = ly.titled(voices[0], word)
+            ly.write(f, name, voices, key=key)
+            corrected(f)
+
+
 def main(folder, only):
+    if (Path(folder) / "de-la-barre_Pieces-a-deux-flutes_04-fl.ly").exists():
+        return barre(Path(folder), only)
     if (Path(folder) / "Sonate_stimmen_01-01-solo.ly").exists():
         return philidor(Path(folder), only)
     for op, _, book in BOOKS:

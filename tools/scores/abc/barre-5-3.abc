@@ -1,0 +1,21 @@
+X:1
+T:Sarabande
+M:3/4
+L:1/16
+K:Bb
+V:1
+"^Refrain"g4 a6b2 |  Ta8 d4 |  b4 (Tg4 ^f2)g2 |  T^f12 |  g4 a6b2 |  Ta6=b2 c'4 |
+ Tb3a Ta6g2 |  g12 |  "^Couplet 1"d4 Td6e2 |  f8 f4 |  g2f2 e2d2 Tc2B2 |  TA8 A4 |
+ c4 Tc6d2 |  e6g2 f2e2 |  d2e2 Tc6B2 |  B12 |  "^Refrain"g4 a6b2 |  Ta8 d4 |
+ b4 (Tg4 ^f2)g2 |  ^f12 |  g4 a6b2 |  Ta6=b2 c'4 |  Tb3a Ta6g2 |  g12 |
+ "^Couplet 2"d4 (g6=e)f |  T=e6c2 d2e2 |  f2g2 Tg6f2 |  f12 |  a4 =e4 f4 |  T^c6A2 d4 |
+ =e4 Te6{>d}e2 |  f6a2 g2b2 |  (a2Tgf) T=e6d2 |  d12 ||  "^Refrain"g4 a6b2 |  Ta8 d4 |
+ b4 (Tg4 ^f2)g2 |  T^f12 |  g4 a6b2 |  Ta6=b2 c'4 |  Tb3a Ta6g2 |  g12 |]
+V:2
+"^Refrain"G4 d6g2 |  g8 ^f4 |  g4 e4 Tc4{>_B=c} |  d12 |  G4 d6g2 |  g4 f4 e4 |
+ Tc4{>Bc} d6d2 |  G12 |  "^Couplet 1"B4 B6c2 |  d8 B4 |  e2d2 c2B2 TA2G2 |  F8 F4 |
+ A4 TA6=B2 |  c6e2 d2c2 |  B2c2 TA6B2 |  B12 |  "^Refrain"G4 d6g2 |  g8 ^f4 |
+ g4 e4 Tc4{>_B=c} |  d12 |  G4 d6g2 |  g4 f4 e4 |  Tc4{>Bc} d6d2 |  G12 |
+ "^Couplet 2"G6A2 T=B4 |  c6A2 B2c2 |  d2=e2 Te6f2 |  f12 |  z12 |  a4 =e4 f4 |
+ T^c2=B2 A2B2 c2A2 |  d6f2 =e2g2 |  (f2T=ed) T^c6d2 |  d12 ||  "^Refrain"G4 d6g2 |  g8 ^f4 |
+ g4 e4 Tc4{>_B=c} |  d12 |  G4 d6g2 |  g4 f4 e4 |  Tc4{>Bc} d6d2 |  G12 |]

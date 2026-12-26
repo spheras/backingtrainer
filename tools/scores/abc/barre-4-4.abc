@@ -1,0 +1,31 @@
+X:1
+T:Fugue
+M:2/2
+L:1/16
+K:D
+V:1
+B4 d4 c4 B4 |  T^A4 F4 B4 B4 |  B8 T^A8 |  B8 A8 |  G8 TG8 |  F8 B8 |
+ e8 e8 |  d8 d8 |  c8 Tc8 |  B8 f8 |  ^g8 a8- |  a8 ^g8- |
+ ^g8 f8 |  T^e4 c4 c'8- |  c'8 b8- |  b8 Ta4 ^g4 |  a4 c'4 b4 a4 |  T^g8 g8 |
+ z16 |  f4 a4 ^g4 f4 |  T^e4 c4 f4 f4 |  f8 T^e8 |  f4 ^g4 a4 b4 |  c'4b2a2 T^g6f2 |
+ f8 f8 |  g8 ^d8 |  e4 f4 g4 ^d4 |  e4 f4 g4 ^d4 |  e4 ^d4 e4 f4 |  g4 b4 a4 g4 |
+ Tf8 f8 |  z16 |  e4 g4 f4 e4 |  T^d4 B4 e4 e4 |  e8 T^d8 |  e4 e4 B4 c4 |
+ d4 d4 d4e2d2 |  c8 z8 |  z16 |  z4 a4 Tg4 f4 |  Te4 d4 Tc4 d4 |  A8 z8 |
+ a4 b4 a4 g4 |  Tf4 d4 a4 a4 |  a8 g8- |  g8 f8 |  e8 Te8 |  d4 f4 Te4 d4 |
+ Tc4 B4 T^A4 B4 |  F8 z8 |  f4 g4 f4 e4 |  d4 B4 f4 f4 |  f8 e8- |  e8 d8 |
+ c8 Tc8 |  B8 c8 |  d8 ^A8 |  B4 c4 d4 ^A4 |  B4 c4 d4 ^A4 |  B4 ^A4 B4 c4 |
+ d4e2d2 Tc4 B4 |  T^A8 A8 |  z16 |  B4 d4 c4 B4 |  T^A4 F4 B4 B4 |  B8 T^A8 |
+ B4 c4 d4 e4 |  f4 ^g4 ^a4 b4 |  ^a4 f4 b4 b4 |  b8 ^a8 |  b16 |]
+V:2
+z16 |  z16 |  f4 g4 f4 e4 |  d4 B4 f4 f4 |  f8 e8- |  e8 d8- |
+ d8 c8- |  c8 B8- |  B8 T^A8 |  B8 d8- |  d8 c8 |  B8 c8 |
+ d8 B8 |  c8 c4 c4 |  d4 d4 ^d4 d4 |  ^e4 c4 ^d4 e4 |  f4 a4 ^e4 f4 |  c4 d4 c4 B4 |
+ A4 F4 c4 c4 |  c8 B8- |  B8 A8 |  ^G8 TG8 |  F4 c4 f4 ^g4 |  a4^g2f2 T^e6f2 |
+ f8 ^d8 |  e8 f8 |  g4 ^d4 e4 f4 |  g4 ^d4 e4 f4 |  g4 f4 g4 ^d4 |  e4 g4 ^d4 e4 |
+ B4 =c4 B4 A4 |  G4 E4 B4 B4 |  B8 A8- |  A8 G8 |  F8 TF8 |  E8 z8 |
+ z16 |  z4 a4 e4 f4 |  g4 g4 g4a2g2 |  Tf8 z8 |  z4 a4 Tg4 f4 |  Te4 d4 Tc4 d4 |
+ A8 z8 |  z16 |  d4 f4 e4 d4 |  Tc4 A4 d4 d4 |  d8 Tc8 |  d8 z8 |
+ z4 f4 Te4 d4 |  Tc4 B4 T^A4 B4 |  F8 z8 |  z16 |  B4 d4 c4 B4 |  T^A4 F4 B4 B4 |
+ B8 T^A8 |  B8 ^A8 |  B8 c8 |  d4 ^A4 B4 c4 |  d4 ^A4 B4 c4 |  d4 c4 d4 ^A4 |
+ B8 ^A4 B4 |  f4 g4 f4 e4 |  d4 B4 f4 f4 |  f8 e8- |  e8 d8 |  c8 Tc8 |
+ B4 F4 B4 c4 |  d4 B4 f4 g4 |  f2e2f2e2 d2f2e2d2 |  c4 c4 Tc8 |  B16 |

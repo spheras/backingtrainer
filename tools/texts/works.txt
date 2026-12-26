@@ -39,3 +39,6 @@ boismortier-op11-4|Five pieces in C major that gain a lot from being played slow
 boismortier-op11-5|The brightest of the six, in G major, with a mysterious march in G minor. Eight pieces, some of them less than a minute long: good for playing at sight with a friend.
 boismortier-op11-6|The last suite of Op. 11, in C major: a noble Prélude, an Allemande for patient players, village dances and two gigues to finish running. The Brunette is a good place to begin.
 philidor-re|A complete sonata from Philidor’s first book, printed in Paris in 1712: two songs that sigh, two fugues and a Courante. Philidor wrote it for the recorder, so it never goes below F and sits very well on the flute. The keyboard follows the figures he left over the bass.
+barre-suite-4|Michel de La Barre played the flute for Louis XIV and was one of the first to print duets for two flutes with nobody else. This suite of 1711, in B minor, is a serious one: a grave Prélude, an Allemande, a Rondeau that sighs and a Fugue.
+barre-suite-5|From the same book of 1711, in G minor. The two flutes follow each other like a person and their shadow, and the Sarabande in the middle is the piece to begin with.
+barre-suite-7|A suite of 1713 in A major, a bright key for the wooden flute of the time. It goes from the slowest piece to the lightest, and it ends with a Gavotte that everybody hums.

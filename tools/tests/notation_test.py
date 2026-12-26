@@ -246,6 +246,29 @@ with tempfile.TemporaryDirectory() as tmp:
     assert lines == ["1 d4{>A} B2z2 | ({e2}d^c=B=c dc_B2) | T^F3E D4 |]"], lines
     print("ok   German names, no signature and a small note after another")
 
+    # a score with its staves in one \\relative, each counted from the end of the one before; a note over the bar line; a small note that belongs to the next; and D.C. al Fine
+    voice.write_text(
+        r"""\score { \relative c'' {} \layout {} }
+        \score { \new ChoirStaff \relative c'' <<
+          \override Score.BarNumber #'padding = #2.3
+          \new Staff { \time 2/2 \key a \minor \partial 4*2 a4 h | c g 4 e'4. a,8 |
+            a2 \once \override Score.RehearsalMark #'padding = #1.5
+            \mark \markup {\small \italic \vcenter "Fine." } \bar "||" \afterGrace c4\tr {d8(} | e4) | g2 g4. a4. h4
+            \mark \markup {\small "D.C. al Fine"} \bar "|." }
+          \new Staff { \time 2/2 \key a \minor \partial 4*2 r2 | c,1 | a2 c | h1 | r2 }
+        >> \layout { } }""",
+        encoding="utf-8",
+    )
+    voices = []
+    for x in ly.events(voice, True, True, 2):
+        voices.append([]) if x[0] == "staff" else voices[-1].append(x)
+    lines, _ = written([ly.again(v, F(8)) for v in voices])
+    assert lines == [
+        "1 A4 B4 | c4 G4 e6A2 | A8 || Tc4{>d} e4 | g8 g6a2- | a4 b4 || A4 B4 | c4 G4 e6A2 | A8 |]",
+        "2 z8 | c16 | A8 c8 | B16 | z8 || z8 | c16 | A8 |]",
+    ], lines
+    print("ok   several staves in one relative, a note over the bar line and D.C. al Fine")
+
     # two endings of different length, and a short bar after the second
     one = french(
         r'\key do \major \time 2/2 \partial 8 s8 s1 \alternatives s1 { \time 3/8 s4. } \bar ".|:" s4.*2 \bar ":|."',

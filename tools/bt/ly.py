@@ -10,7 +10,7 @@ from fractions import Fraction as F
 from pathlib import Path
 
 TOK = re.compile(
-    r'\s+|[-^_]?(?P<cmd>\\[A-Za-z]+)|(?P<str>"[^"]*")|(?P<note>[a-h](?:isis|eses|is|es|s)?(?![a-z])|[rRs](?![a-z]))(?P<oct>[\',]*)[!?]?(?P<dur>\d+)?(?P<dots>\.*)(?:\*(?P<mul>\d+(?:/\d+)?))?|(?P<sig>\d+/\d+|\d+)|[-^_]?(?P<art>(?<=[-^_])[+|.>-])|[-^_]\s*(?P<txt>\"[^\"]*\")|(?P<other>[{}|~()\[\]=.^_-]|#\S+(?:\s\S+)?)',
+    r'\s+|[-^_]?(?P<cmd>\\[A-Za-z]+)|(?P<str>"[^"]*")|(?P<note>[a-h](?:isis|eses|is|es|s)?(?![a-z])|[rRs](?![a-z]))(?P<oct>[\',]*)[!?]?(?: (?=\d))?(?P<dur>\d+)?(?P<dots>\.*)(?:\*(?P<mul>\d+(?:/\d+)?))?|(?P<sig>\d+/\d+|\d+)|[-^_]?(?P<art>(?<=[-^_])[+|.>-])|[-^_]\s*(?P<txt>\"[^\"]*\")|(?P<other>[{}|~()\[\]=.^_-]|#\S+(?:\s\S+)?)',
     re.S,
 )
 STEP = "cdefgab"
@@ -147,8 +147,14 @@ def events(path, de=True, lean=False, n=0):
                 out.append(("mark", {"tr": "trill", "st": "staccato"}[c]))
             elif lean and c in LOOKS or c in ("fractionTime", "fineMark", "dacapoMark", "dacapoOverrides"):
                 pass
-            elif lean and c == "mark":  # "to the first one": `dacapo` writes it out
-                i = re.compile(r'[^"]*"[^"]*"').match(s, i).end()
+            elif (
+                lean and c == "mark"
+            ):  # "to the first one": `dacapo` writes it out, and `again` "D.C. al Fine"
+                i = (
+                    re.compile(r'[^"{]*(?:\{[^{}"]*(?:\{[^{}]*\}[^{}]*)*"[^"]*"[^{}]*\}|"[^"]*")')
+                    .match(s, i)
+                    .end()
+                )
             elif c in ("first", "second"):
                 out += [("bar", ":|")] * (c == "second") + [("ending", 1 + (c == "second"))]
             elif c in ("tempo", "midiTempo"):
@@ -191,9 +197,9 @@ def events(path, de=True, lean=False, n=0):
                 if b[1] != ";:":  # the dashed bar of an editor, who proposes to repeat from there
                     out.append(("bar", BARS.get(b[1], b[1])))
             elif c == "partial":
-                b = re.compile(r"\s*(\d+)(\.*)(?:\*1(?!\d))?").match(s, i)
+                b = re.compile(r"\s*(\d+)(\.*)(?:\*(\d+))?").match(s, i)
                 i = b.end()
-                out.append(("partial", F(4, int(b[1])) * (2 - F(1, 2 ** len(b[2])))))
+                out.append(("partial", F(4, int(b[1])) * (2 - F(1, 2 ** len(b[2]))) * int(b[3] or 1)))
             elif c == "time":
                 b = re.compile(r"\s*(\d+)/(\d+)").match(s, i)
                 i = b.end()
@@ -245,6 +251,8 @@ def events(path, de=True, lean=False, n=0):
                 k = max(j for j, x in enumerate(out) if x[0] == "(")
                 assert not any(x[0] in ("note", "rest") for x in out[k:]), s[i - 30 : i]
                 out.pop(k)
+            else:  # or to the next one, and then there is no slur to draw
+                owed += lean and b[1].count("(")
             out.append(("after", few))
             tail = False
         elif m["other"] == "{":
@@ -291,9 +299,36 @@ def parts(ev):
     return out
 
 
+def seamed(ev):
+    """A note that runs over the bar line, as the old engravers wrote it with a dot, becomes two tied ones"""
+    sig = next((x[1] for x in ev if x[0] == "time"), (4, 4))
+    full, at, out = F(sig[0] * 4, sig[1]), F(0), []
+    owed = []  # what ends with the note, kept for its second half
+    for x in ev:
+        if owed and x[0] not in ("mark", "word", "("):
+            out += owed
+            owed = []
+        if x[0] == "partial":
+            at = full - x[1]
+        elif x[0] == "time":
+            full, at = F(x[1][0] * 4, x[1][1]), F(0)
+        elif x[0] == "rest":
+            at = (at + x[1]) % full
+        elif x[0] == "note":
+            n, a, o, d, three = x[1]
+            if at + d > full and at and not three:
+                out.append(("note", [n, a, o, full - at, three]))
+                owed = [("~", None), ("note", [n, a, o, at + d - full, three])]
+                at = at + d - full
+                continue
+            at = (at + d) % full
+        out.append(x)
+    return out + owed
+
+
 def abc(ev, unit=F(1, 4)):
     """-> the voice in ABC, with its bar lines where they fall, and its head"""
-    ev = [x for x in ev if x[0] not in ("check", "tempo")]
+    ev = seamed([x for x in ev if x[0] not in ("check", "tempo")])
     key = next((x[1] for x in ev if x[0] == "key"), 0)
     sig = next((x[1] for x in ev if x[0] == "time"), (4, 4))
     full = F(sig[0] * 4, sig[1])
@@ -562,9 +597,9 @@ def dacapo(one, two, names):
     ]
 
 
-def again(ev):
-    """A rondeau that ends in Da Capo: its refrain, which goes up to the first repeat, written once more at the end. A fermata there is for that last time"""
-    k = next(i for i, x in enumerate(ev) if x == ("bar", ":|"))
+def again(ev, size=None):
+    """A rondeau that ends in Da Capo: its refrain, which goes up to the first repeat or lasts `size` quarters, written once more at the end. A fermata there is for that last time"""
+    k = next(i for i, (x, q) in enumerate(spans(ev)) if (x == ("bar", ":|") if size is None else q == size))
     first = [x for x in ev[:k] if x[0] not in ("key", "time", "partial", "check", "word")]
     rest = ev[:-1] if ev[-1][0] == "bar" else ev
     rest = [x for i, x in enumerate(rest) if i > k or x != ("mark", "fermata")]
