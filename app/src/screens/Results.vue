@@ -16,6 +16,7 @@ const p = defineProps<{
   next: PieceCard | null;
   report: Report | null;
   thinking: boolean;
+  /** what was played can be listened to */ kept: boolean;
   /** the last movement of a work played whole */ suite?: boolean;
 }>();
 const emit = defineEmits<{
@@ -23,6 +24,7 @@ const emit = defineEmits<{
   again: [rate?: number, passage?: [number, number]];
   leave: [];
   look: [];
+  listen: [];
 }>();
 const pct = computed(() => Math.round(p.session.rate * 100)),
   stars = computed(() => starsFor(p.session)),
@@ -135,6 +137,9 @@ function follow() {
             <button v-if="heard && heard.wrong + heard.missing" class="btn soft" @click="emit('look')">
               <Icon name="text" />{{ t('See the slips on the score') }}
             </button>
+            <button v-if="kept" class="btn soft" @click="emit('listen')">
+              <Icon name="ear" />{{ t('Listen to myself') }}
+            </button>
             <button v-if="hard && mine !== 'clean'" class="btn soft" @click="emit('again', undefined, hard)">
               <Icon name="loop" />{{ t('Repeat bars {0}–{1}', hard[0] + 1, hard[1] + 1) }}
             </button>
@@ -143,6 +148,9 @@ function follow() {
             </button>
           </div></template
         >
+        <button v-if="kept && !mine" class="btn soft" @click="emit('listen')">
+          <Icon name="ear" />{{ t('Listen to myself') }}
+        </button>
         <button class="btn quiet" @click="emit('leave')">{{ t('Leave') }}</button>
       </template>
     </div>

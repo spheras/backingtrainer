@@ -779,6 +779,7 @@ function swapVoice() {
   part.value = part.value === 1 ? 2 : 1;
   wanted.value = guide.value = false;
   forget();
+  drop();
   done.value = null;
   void patchState(props.card.id, { part: part.value });
   phase.value = 'loading';
@@ -869,6 +870,78 @@ watch(
     else void open_ear();
   },
 );
+/* ── Listening back: only what the microphone took, with the score going by. Until another take begins or the piece is left. ── */
+interface Kept {
+  sound: AudioBuffer;
+  /** moment of the audio clock where it begins */ at: number;
+  run: (typeof e.log)[number];
+  /** second of the recording where it was stopped */ end: number;
+  level: number;
+}
+const kept = shallowRef<Kept | null>(null),
+  /** Listening back instead of playing: until it is left, everything that plays, plays the take */
+  review = ref(false),
+  replaying = ref(false);
+let takes = 0,
+  late = 0,
+  rest = 0;
+function drop() {
+  takes++;
+  kept.value = null;
+  review.value = false;
+  late = 0;
+}
+/** Called when stopping, before the engine forgets when each pass sounded */
+async function saveTake() {
+  const now = e.ctx.currentTime,
+    id = ++takes,
+    runs = e.log.map((run) => ({
+      run,
+      end: Math.min(run.to, run.from + (now - e.lag - run.play) * run.rate),
+    })),
+    most = Math.max(0, ...runs.map((r) => r.end - r.run.from)),
+    last = runs.reverse().find((r) => r.end - r.run.from >= most * 0.6);
+  if (!ear.on || !last || most < 2) return;
+  try {
+    await new Promise((ok) => setTimeout(ok, 450)); // the last of it is still on its way
+    const { x, at, rate } = await ear.take(last.run.play - 0.5, now + 0.4);
+    if (id !== takes || !alive || !x.length) return;
+    const sound = e.ctx.createBuffer(1, x.length, rate),
+      y = sound.getChannelData(0),
+      loud = [];
+    for (let i = 0; i < x.length; i++) y[i] = x[i] / 32768;
+    // Microphones hear from very little to a lot: all takes are heard at the same strength, whatever a knock may do
+    for (let i = 0; i < x.length; i += 23) loud.push(Math.abs(y[i]));
+    const peak = loud.sort((a, b) => a - b)[Math.floor(loud.length * 0.995)];
+    kept.value = { ...last, sound, at, level: Math.min(16, 0.4 / Math.max(peak, 1e-4)) };
+  } catch {
+    /* the microphone was closed meanwhile: there is nothing to listen to */
+  }
+}
+function listen(at?: number) {
+  const k = kept.value;
+  if (!k || phase.value !== 'ready' || making.value) return;
+  jot.leave();
+  sheet.value = '';
+  done.value = null;
+  // From the beginning, unless a bar was touched
+  const chosen = at ?? (review.value || pos.value !== rest ? pos.value : null),
+    s = chosen === null ? k.run.from : map.sec(chosen),
+    a = s >= k.run.from - 0.01 && s < k.end - 0.5 ? s : k.run.from;
+  review.value = true;
+  from = barAt(parsed.value!.bars, map.pos(a + 0.001));
+  plans = [{ from: a, to: k.end } as PassPlan];
+  phase.value = 'playing';
+  replaying.value = true;
+  e.delay = speaker.value.delay;
+  e.replay(
+    k.sound,
+    k.run.play + (a - k.run.from) / k.run.rate + (late || e.lag) - k.at,
+    { from: a, to: k.end, rate: k.run.rate, speed: k.run.speed },
+    k.level,
+  );
+  roll(k.run.speed);
+}
 const forget = () => {
   judged++;
   report.value = null;
@@ -915,6 +988,7 @@ async function assess(): Promise<Report | null> {
     );
     if (id !== judged || !alive) return null;
     report.value = r;
+    late = r.deaf ? 0 : r.delay;
     told.value = r.deaf ? [] : last.x.map((x, i) => ({ q: x.q, h: r.notes[i] }));
     return r;
   } catch {
@@ -1041,12 +1115,14 @@ function plan(n: number): PassPlan | null {
   });
 }
 async function play(at?: number) {
+  if (review.value) return listen(at);
   if (phase.value !== 'ready' || picking.value || coming.value || making.value) return;
   const p = parsed.value!;
   jot.leave();
   sheet.value = '';
   done.value = null;
   forget();
+  drop();
   if (hears.value && info.value?.solo.length && !ear.on) {
     if (!(await open_ear())) toast(micError.value || t('The microphone could not be opened'));
     if (!alive || phase.value !== 'ready') return;
@@ -1075,10 +1151,15 @@ async function play(at?: number) {
     return;
   }
   ear.clear();
+  roll(rateOf(0));
+  sess.rate = live.value;
+}
+/** From here on the page moves with the sound */
+function roll(speed: number) {
   prev = 0;
   lastPass = 0;
   lap.value = 0;
-  live.value = rateOf(0);
+  live.value = speed;
   idx = 0;
   lastSys = -1;
   manual = 0;
@@ -1087,7 +1168,6 @@ async function play(at?: number) {
   glass.value?.classList.remove('off');
   stage?.clear();
   ungone();
-  sess.rate = live.value;
   cancelAnimationFrame(raf);
   raf = requestAnimationFrame(tick);
 }
@@ -1123,7 +1203,7 @@ function tick(t: number) {
     seek();
     ungone();
   }
-  if (w.state === 'play' && w.media < (plans[w.pass]?.to ?? Infinity)) {
+  if (!replaying.value && w.state === 'play' && w.media < (plans[w.pass]?.to ?? Infinity)) {
     sess.seconds += dt;
     sess.start = Math.min(sess.start, from.q);
     sess.min = Math.min(sess.min, q);
@@ -1131,7 +1211,12 @@ function tick(t: number) {
   }
   draw(false, dt);
   animate(w, dt, ms);
-  if (w.state === 'done') finish();
+  if (w.state !== 'done') return;
+  if (replaying.value) {
+    halt();
+    pos.value = barAt(parsed.value!.bars, map.pos(kept.value!.run.from + 0.001)).q;
+    draw();
+  } else void finish();
 }
 function halt() {
   if (phase.value !== 'playing') return;
@@ -1146,15 +1231,24 @@ function halt() {
   lit = null;
   ungone();
   still();
-  pos.value = loop.value
-    ? parsed.value!.bars[loop.value[0]].q
-    : w.state === 'count'
-      ? from.q
-      : barAt(parsed.value!.bars, q).q;
+  const back = replaying.value;
+  replaying.value = false;
+  if (back) live.value = rate.value;
+  pos.value =
+    loop.value && !back
+      ? parsed.value!.bars[loop.value[0]].q
+      : w.state === 'count'
+        ? from.q
+        : barAt(parsed.value!.bars, q).q;
   draw();
+  rest = pos.value;
 }
 function pause() {
   if (phase.value !== 'playing') return;
+  if (replaying.value) {
+    halt();
+    return;
+  }
   const w = e.where(),
     q = map.pos(w.media),
     b = barAt(parsed.value!.bars, q);
@@ -1169,6 +1263,7 @@ function pause() {
         toast(t('I could not hear you well this time. Try headphones, or get closer to the microphone'));
       else if (r) resist();
     });
+  void saveTake();
   halt();
   if (sess.seconds > 3 && !loop.value) heat(b.i, b.i);
 }
@@ -1207,8 +1302,9 @@ async function finish() {
     whole = !loop.value && sess.start <= barAt(p.bars, first).q + 1e-6;
   noteLap(lastPass, loop.value?.[1] ?? p.bars.length - 1, whole);
   const verdict = assess();
+  void saveTake();
   halt();
-  pos.value = 0;
+  rest = pos.value = 0;
   lastSys = -1;
   manual = 0;
   draw();
@@ -1339,6 +1435,10 @@ function tap(ev: MouseEvent) {
     void play();
     return;
   }
+  if (review.value) {
+    listen(p.bars[hit[0]].q);
+    return;
+  }
   const b = hit.find((i) => i >= (picking.value === 2 ? first : barAt(p.bars, pos.value).i)) ?? hit[0];
   if (picking.value === 1) {
     first = b;
@@ -1403,13 +1503,13 @@ function key(ev: KeyboardEvent) {
       ArrowLeft: () => step(-1),
       ArrowRight: () => step(1),
       Home: () => step(-9999),
-      '+': () => phase.value === 'ready' && setRate(rate.value + 0.05),
-      '-': () => phase.value === 'ready' && setRate(rate.value - 0.05),
+      '+': () => phase.value === 'ready' && !review.value && setRate(rate.value + 0.05),
+      '-': () => phase.value === 'ready' && !review.value && setRate(rate.value - 0.05),
       m: () => (settings.click = !settings.click),
       f: () => {
-        if (sings.value) setSolo();
+        if (sings.value && !review.value) setSolo();
       },
-      l: () => phase.value === 'ready' && (loop.value ? setLoop(null) : pick()),
+      l: () => phase.value === 'ready' && !review.value && (loop.value ? setLoop(null) : pick()),
       Escape: () => back(),
     };
   const f = on[k] ?? on[k.toLowerCase()];
@@ -1431,6 +1531,10 @@ const guard = () => {
   }
   if (jot.on) {
     jot.leave();
+    return true;
+  }
+  if (review.value) {
+    review.value = false;
     return true;
   }
   return false;
@@ -1573,7 +1677,7 @@ const rated = (r: Rating) => {
             aria-hidden="true"
           />
           <div ref="score" class="score" :class="{ hued: hue !== 'none', lit: settings.lit }" />
-          <svg v-if="pencil.length && phase === 'ready'" class="pen" aria-hidden="true">
+          <svg v-if="pencil.length && (phase === 'ready' || replaying)" class="pen" aria-hidden="true">
             <g v-for="m in pencil" :key="m.q">
               <path :d="m.d" />
               <text v-if="m.t" :x="m.x" :y="m.y">{{ tone(m.t) }}</text>
@@ -1599,7 +1703,7 @@ const rated = (r: Rating) => {
       /></span>
     </div>
     <div
-      v-if="sings && !picking && !jot.on && !done && (phase === 'ready' || phase === 'playing')"
+      v-if="sings && !review && !picking && !jot.on && !done && (phase === 'ready' || phase === 'playing')"
       class="solo"
       :class="{ made: card.made }"
     >
@@ -1680,14 +1784,21 @@ const rated = (r: Rating) => {
 
     <div v-if="phase === 'playing'" class="live">
       <span v-if="settings.fps" class="num fps">{{ fps }}</span><Icon
-        v-if="hears"
-        name="mic"
+        v-if="hears || replaying"
+        :name="replaying ? 'ear' : 'mic'"
         :size="20"
-      /><span class="num">{{ Math.round(live * 100) }} %</span
-      ><span v-if="loop">{{ t('Lap {0}', lap + 1) }}</span
+      /><span v-if="replaying">{{ t('Your take') }}</span
+      ><span class="num">{{ Math.round(live * 100) }} %</span
+      ><span v-if="loop && !replaying">{{ t('Lap {0}', lap + 1) }}</span
       ><button :aria-label="t('Pause')" @click.stop="pause"><Icon name="pause" :size="26" /></button>
     </div>
     <Tray v-if="jot.on && phase === 'ready' && !done && !coming" :jot="jot" @done="jot.leave()" />
+    <footer v-else-if="phase === 'ready' && review" class="ctl back">
+      <button class="btn round soft" :aria-label="t('Go to the beginning')" @click="step(-9999)">
+        <Icon name="start" /></button
+      ><button class="btn main big" @click="listen()"><Icon name="ear" :size="28" />{{ t('Listen') }}</button
+      ><button class="btn soft" @click="review = false">{{ t('Back to playing') }}</button>
+    </footer>
     <footer v-else-if="phase === 'ready' && !picking && !done && !coming" class="ctl">
       <template v-if="kids"
         ><button class="btn soft" :aria-pressed="rate < 1" :class="{ sel: rate < 1 }" @click="setRate(0.7)">
@@ -1725,12 +1836,18 @@ const rated = (r: Rating) => {
     </footer>
     <div
       v-if="
-        phase === 'ready' && !jot.on && !done && !picking && !kids && (thinking || (report && !report.deaf))
+        phase === 'ready' &&
+        !jot.on &&
+        !done &&
+        !picking &&
+        !kids &&
+        (thinking || kept || (report && !report.deaf))
       "
       class="said"
       role="status"
     >
-      <span v-if="thinking">{{ t('Going over what you played…') }}</span><template v-else-if="report"
+      <span v-if="thinking">{{ t('Going over what you played…') }}</span><template
+        v-else-if="report && !report.deaf"
         ><b class="num">{{ Math.floor(report.accuracy * 100) }} %</b
         ><span v-if="!report.wrong && !report.missing">{{ t('All in place') }}</span>
         <span v-if="report.wrong"
@@ -1745,8 +1862,12 @@ const rated = (r: Rating) => {
         ><span v-if="early"
           ><svg viewBox="0 0 26 22"><path :d="arrow(13, 11, -1, 3)" /></svg
           >{{ plural(early, 'early', 'early') }}</span
-        ><button :aria-label="t('Clear the marks')" @click="forget"><Icon name="close" :size="20" /></button
-      ></template>
+        ><button v-if="!review" class="x" :aria-label="t('Clear the marks')" @click="forget">
+          <Icon name="close" :size="20" /></button></template
+      ><small v-if="review">{{ t('Touch a bar to listen from there') }}</small
+      ><button v-else-if="kept" class="btn soft hear" @click="listen()">
+        <Icon name="ear" />{{ t('Listen to myself') }}
+      </button>
     </div>
     <div
       v-if="
@@ -1761,6 +1882,7 @@ const rated = (r: Rating) => {
         !picking &&
         !loop &&
         !thinking &&
+        !kept &&
         !report
       "
       class="said tips"
@@ -1991,7 +2113,13 @@ const rated = (r: Rating) => {
           )
         }}
       </p>
-      <p class="dim small tip">{{ t('The sound is not kept and never leaves this device.') }}</p>
+      <p class="dim small tip">
+        {{
+          t(
+            'What you play is kept only until you play again or leave the piece, and it never leaves this device.',
+          )
+        }}
+      </p>
     </Sheet>
     <SpeakerSheet v-if="sheet === 'speaker'" @close="sheet = ''" />
     <Transition name="pop"
@@ -2028,7 +2156,9 @@ const rated = (r: Rating) => {
       :next="next"
       :report="report"
       :thinking="thinking"
+      :kept="!!kept"
       @look="done = null"
+      @listen="listen(0)"
       @rated="rated"
       @again="again"
       @leave="back()"
@@ -2435,7 +2565,7 @@ const rated = (r: Rating) => {
 .said svg {
   height: 22px;
 }
-.said button {
+.said .x {
   width: 44px;
   height: 44px;
   display: grid;

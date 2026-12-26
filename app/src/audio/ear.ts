@@ -1,6 +1,8 @@
 import tapUrl from './tap.worklet.js?url&no-inline';
 import type { Expected, Report } from './judge';
+import type { Take } from './ear.worker';
 export type { Expected, Heard, Report, Verdict } from './judge';
+export type { Take };
 
 /** Opens the microphone for as long as somebody is at the stand, and asks for a verdict when they stop */
 export class Ear {
@@ -12,7 +14,7 @@ export class Ear {
   private out: AudioNode | null = null;
   private wait = new Map<
     number,
-    { ok: (r: Report) => void; no: (e: Error) => void; step?: (p: number) => void }
+    { ok: (r: any) => void; no: (e: Error) => void; step?: (p: number) => void }
   >();
   name = '';
   get on() {
@@ -58,7 +60,7 @@ export class Ear {
         const p = this.wait.get(d.id);
         if (d.progress !== undefined) return p?.step?.(d.progress);
         this.wait.delete(d.id);
-        if (d.report) p?.ok(d.report);
+        if (d.report ?? d.take) p?.ok(d.report ?? d.take);
         else p?.no(new Error(d.error));
       };
       this.w.onerror = (e) => {
@@ -100,12 +102,19 @@ export class Ear {
   }
   /** Notes in seconds of the audio clock. `from`: what was heard before does not count. */
   judge(notes: Expected[], from: number, step?: (p: number) => void): Promise<Report> {
+    return this.ask({ notes, from }, step);
+  }
+  /** What the microphone heard between two moments of the audio clock */
+  take(from: number, to: number): Promise<Take> {
+    return this.ask({ take: [from, to] });
+  }
+  private ask<T>(m: object, step?: (p: number) => void): Promise<T> {
     const w = this.w;
     if (!w) return Promise.reject(new Error('The microphone is closed'));
     return new Promise((ok, no) => {
       const id = ++this.n;
       this.wait.set(id, { ok, no, step });
-      w.postMessage({ id, notes, from });
+      w.postMessage({ id, ...m });
     });
   }
   close() {

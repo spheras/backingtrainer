@@ -2,7 +2,7 @@
 
 `app/` is a Progressive Web App: TypeScript, Vue, no server. Everything a person does stays in their browser (IndexedDB), and pieces are static files.
 
-The floor is Chrome 95, Firefox 114 and Safari 15.4, because the engraver (Verovio) throws exceptions inside WebAssembly. Any tablet with Android 5 can update Chrome that far. `core/older.ts` brings what those browsers lack, and `index.html` tells the ones below what to do: before, they got a blank page. The end to end tests run in an old Chromium with `BT_CHROME=path` and a Playwright of its time (1.17 for Chrome 95): the snapshots are in `commondatastorage.googleapis.com/chromium-browser-snapshots`.
+The floor is Chrome 95, Firefox 114 and Safari 15.4, because the engraver (Verovio) throws exceptions inside WebAssembly. Any tablet with Android 5 can update Chrome that far. An old tablet is slow too: covers are drawn when they are about to be seen (`ui/near.ts`), and the list of works puts its first rows at once and the rest right after. `core/older.ts` brings what those browsers lack, and `index.html` tells the ones below what to do: before, they got a blank page. The end to end tests run in an old Chromium with `BT_CHROME=path` and a Playwright of its time (1.17 for Chrome 95): the snapshots are in `commondatastorage.googleapis.com/chromium-browser-snapshots`.
 
 | Folder | What lives there |
 |---|---|
@@ -55,6 +55,7 @@ It is not recorded: `audio/voice.ts` plays it on the spot from six real notes (`
 - The sound card may skip: what was recorded before is kept, with silence in the hole. What was not recorded is not judged, and a microphone that gives nothing is not a perfect performance.
 - `delay` in the report is also given with headphones, but then it is seen in the playing and has the habit of the player in it.
 - `ear_bench.mjs` judges every recording whole and as if the player had stopped after 5, 8, 13 and 20 seconds. Limits tuned with some pieces have to be checked with others (`python -m bt.earcases DIR piece ...`): that is where the last faults were. `JUDGE=file.ts` measures another version.
+- **Listening back.** The worker also keeps the microphone at 24 kHz. On stopping, the last pass goes to the stand (`saveTake`), which lets it go when another take begins or the piece is left: nothing is written anywhere. `Engine.replay` plays it alone and gives `where()` the same pass, so the cursor and the page follow with the code of always; the moment comes from `Report.delay`. With a loudspeaker the band is in the take too. While `review` is on, whatever plays plays the take.
 
 ## Catalogue
 
