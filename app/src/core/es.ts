@@ -771,6 +771,14 @@ export const ES: Record<string, string> = {
     'Obra en dominio público. Edición de Björn Sothmann en Mutopia a partir del manuscrito de Copenhague, con licencia CC BY-SA 4.0, pasada a esta app.',
   'Work in the public domain. LilyPond edition by Llorenç Lledó, CC BY-SA 4.0, brought into this app.':
     'Obra en dominio público. Edición de Llorenç Lledó en LilyPond, con licencia CC BY-SA 4.0, pasada a esta app.',
+  'Work in the public domain. LilyPond edition by Nicolas Sceaux (nenuvar), CC BY-SA 4.0, brought into this app and compared note by note with the engraving of 1727; the accidentals, repeats and marks are those of the edition, and this score is under the same licence.':
+    'Obra en dominio público. Edición de Nicolas Sceaux en LilyPond (nenuvar), con licencia CC BY-SA 4.0, pasada a esta app y comparada nota a nota con el grabado de 1727; las alteraciones, las repeticiones y los signos son los de la edición, y esta partitura lleva la misma licencia.',
+  'Work in the public domain, from the first book of pieces of 1712. Flute and bass from the edition by Franz-Rudolf Kuhnen (noten.kuhnen-musik.de), CC BY-SA 3.0, compared note by note with the engraving of 1712 and corrected in four places. Our own keyboard part, after the composer’s figures, CC BY-SA 4.0.':
+    'Obra en dominio público, del primer libro de piezas de 1712. Flauta y bajo de la edición de Franz-Rudolf Kuhnen (noten.kuhnen-musik.de), con licencia CC BY-SA 3.0, comparada nota a nota con el grabado de 1712 y corregida en cuatro sitios. Teclado propio, según las cifras del compositor, CC BY-SA 4.0.',
+  'Work in the public domain, from the pieces for two flutes without bass of 1711. Edition by Franz-Rudolf Kuhnen (noten.kuhnen-musik.de), CC BY-SA 3.0, brought into this app under the same licence.':
+    'Obra en dominio público, de las piezas para dos flautas sin bajo de 1711. Edición de Franz-Rudolf Kuhnen (noten.kuhnen-musik.de), con licencia CC BY-SA 3.0, pasada a esta app con la misma licencia.',
+  'Work in the public domain, from the pieces for two flutes without bass of 1713. Edition by Franz-Rudolf Kuhnen (noten.kuhnen-musik.de), CC BY-SA 3.0, brought into this app under the same licence.':
+    'Obra en dominio público, de las piezas para dos flautas sin bajo de 1713. Edición de Franz-Rudolf Kuhnen (noten.kuhnen-musik.de), con licencia CC BY-SA 3.0, pasada a esta app con la misma licencia.',
   'Old edition in the public domain: 40 Progressive Duets op. 55 by Ernesto Köhler (Zimmermann, Leipzig), copied note by note for this app from the one in the Sibley Library (University of Rochester).':
     'Edición antigua en dominio público: 40 dúos progresivos op. 55 de Ernesto Köhler (Zimmermann, Leipzig), copiada nota a nota para esta app del ejemplar de la biblioteca Sibley (Universidad de Rochester).',
   'Sounds: Piano in 162 (Ivy Audio), Cams Flute (Campbell Barton) and VSCO 2 Community Edition (Versilian Studios, CC0).':
