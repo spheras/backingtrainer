@@ -63,7 +63,8 @@ IMSLP lets nobody but people download. In order of worth: Köhler op. 33 II-III,
 Pattápio Silva op. 2, 4, 5 and 9, Kelly's Serenade op. 7, Harty's In Ireland, the recordings of piano alone for Seitz op. 22, and Kolodin's for
 Schubert D. 889.
 
+Also worth it: writing to Richard Shann. 469 of his editions state no licence that we could find, Blavet’s sonatas among them (`search/shann.md`).
+
 ## What flautists ask of an app
 From the same search: an accompaniment that follows them; one tuning kept for ever (done: the music follows the A of the tuner); rests that are
 not skipped; loops that are easy to set; a metronome together with the band; being free, and saying so.
-- Write to Richard Shann: 469 of his editions state no licence that we could find, Blavet’s sonatas among them (`search/shann.md`).
