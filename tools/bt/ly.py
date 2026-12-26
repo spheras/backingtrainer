@@ -422,7 +422,9 @@ def abc(ev, unit=F(1, 4)):
                 out.append(f"[K:{NAME[v + 4]}]")
                 seen.clear()
         elif k == "time":
-            if at and "|" not in out[-1]:  # a short bar before the change
+            if (
+                at and "|" not in out[-2 if out[-1].startswith("[K:") else -1]
+            ):  # a short bar before the change
                 out.append(" | ")
             at, sig = F(0), v
             full = F(sig[0] * 4, sig[1])
@@ -507,11 +509,31 @@ def titled(ev, name):
     return [*ev[: k + 1], ("word", f'"^{name}"'), *ev[k + 1 :]]
 
 
+def room(ev, entry, time):
+    """The last note a little shorter where a dance ends on a whole bar and the next begins before the bar line: that upbeat belongs in its last bar"""
+    m, size = next(x[1] for x in ev if x[0] == "time"), F(4 * time[0], time[1])
+    up = next((x[1] for x in entry if x[0] == "partial"), F(0))
+    begun = next((x[1] for x in ev if x[0] == "partial"), F(0))
+    k = max(i for i, x in enumerate(ev) if x[0] in ("note", "rest"))
+    long = spans([*ev, ("end", None)])[-1][1]
+    if not up or m != time or (long - begun) % size or ev[k][0] == "rest" or ev[k][1][3] <= up:
+        return ev
+    return [*ev[:k], ("note", (*ev[k][1][:3], ev[k][1][3] - up, *ev[k][1][4:])), *ev[k + 1 :]]
+
+
 def dacapo(one, two, names):
     """A dance, its double, and the dance again without repeats: what "to the first one" asks for"""
     one, two = ([x for x in v if x[0] != "check"] for v in (one, two))
     key, time = (next(x for x in one if x[0] == k) for k in ("key", "time"))
-    closed = [v if v[-1][0] == "bar" else [*v, ("bar", "||")] for v in (one, two)]
+    after = next(x[1] for x in two if x[0] == "time")
+    seams = room(one, two, after), room(two, one, time[1])
+    closed = [v if v[-1][0] == "bar" else [*v, ("bar", "||")] for v in seams]
+    turns = [x[1] for x in two if x[0] == "bar" and ":" in x[1]]
+    if (
+        turns and turns[0] != "|:" and ":" not in closed[0][-1][1]
+    ):  # its first repeat goes back to its own beginning
+        k = next(i for i, x in enumerate(closed[1]) if x[0] in ("partial", "note", "rest", "grace"))
+        closed[1] = [*closed[1][:k], ("bar", "|:"), *closed[1][k:]]
     back = [x for x in once(one) if x not in (key, time)]
     return [
         *titled(closed[0], names[0]),

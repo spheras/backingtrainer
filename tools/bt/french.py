@@ -1,0 +1,406 @@
+"""The French duets for two equal parts: Boismortier's suites op. 17 and op. 11. What `duos.py` needs to make them, and where their notes come from.
+  python -m bt.french FOLDER [id ...]        writes scores/abc again from the LilyPond of nenuvar (FOLDER is its Boismortier/SuitesADeuxMusettes); it is read as text, never run
+In the prints a cross is a trill, a wavy line a short one, and a small note without a slash leans on the next."""
+
+import sys
+from fractions import Fraction as F
+from pathlib import Path
+
+from . import copied, ly
+
+HERE = Path(__file__).parent.parent / "scores/abc"
+BOISMORTIER = dict(
+    composer="Joseph Bodin de Boismortier",
+    above=True,
+)
+NENUVAR = "Work in the public domain. LilyPond edition by Nicolas Sceaux (nenuvar), CC BY-SA 4.0, brought into this app and compared note by note with the engraving of {year}; the accidentals, repeats and marks are those of the edition, and this score is under the same licence."
+# a dance: name, folders of the source (/ and the bars of the refrain, + when it is not written again at the end), pulse, speed of the quarter, level, about
+OP17 = [
+    (
+        dict(palette=("#2f5a3c", "#9dbd6f", "#fff3c9"), ambience="petals"),
+        [
+            (
+                "Allemande",
+                "AAallemande",
+                1,
+                76,
+                3,
+                "One flute opens and the other answers a bar later with the same words. The semiquavers walk, they do not run: keep the long note at the start alive until they begin.",
+            ),
+            (
+                "Rigaudon",
+                "ABrigaudon",
+                2,
+                144,
+                2,
+                "A sailors’ dance from Provence, two big steps in a bar. It climbs like a bugle call; keep the crotchets short and the repeated notes cheerful.",
+            ),
+            (
+                "Gavotte en rondeau",
+                "ACgavotte/8",
+                2,
+                126,
+                3,
+                "The tune of the first eight bars keeps coming home between two episodes. A gavotte starts in the middle of the bar, so feel the weight arrive on the next bar line, not on your first note.",
+            ),
+            (
+                "Gigue",
+                "ADgigue",
+                1.5,
+                116,
+                3,
+                "A chase in 6/8: the second flute enters two bars later with the same tune. Near the end one holds a long C while the other laughs; swap parts and find out which is harder.",
+            ),
+            (
+                "Sarabande",
+                "AEsarabande",
+                1,
+                66,
+                2,
+                "The slowest dance of the suite, with its weight on the first beat of each bar and a sigh in the quavers. The two flutes move together nearly all the time, a third apart: tune those thirds.",
+            ),
+            (
+                "Menuets",
+                "AFmenuet AGmenuet",
+                1,
+                126,
+                2,
+                "Two minuets: a bright one in C major, another in C minor, and then the first again without repeats, as the print asks. The three flats of the second change the light, not the step.",
+            ),
+        ],
+    ),
+    (
+        dict(palette=("#4b2140", "#c9668a", "#ffe6c9"), ambience="fireflies"),
+        [
+            (
+                "Prélude",
+                "BAprelude",
+                1,
+                60,
+                2,
+                "Grave, says Boismortier, but it must still walk. The second flute repeats the opening two bars behind; at the end the last phrase is written twice, so play it softer the second time.",
+            ),
+            (
+                "Gigue",
+                "BBgigue",
+                1.5,
+                120,
+                3,
+                "It bounces from low G to high D and sits there for almost a whole bar while the other flute takes the tune. Count the long notes in twos and you will never come off them late.",
+            ),
+            (
+                "Rondeaux",
+                "BCrondeau BDrondeau/16",
+                1.5,
+                87,
+                3,
+                "Two rondeaux, G major and G minor, and then the first once more. The print has few notes and many crosses: take the trills from the note above, and let the long D of the second flute hum like a hurdy-gurdy.",
+            ),
+            (
+                "Branle",
+                "BEbranle",
+                2,
+                152,
+                2,
+                "A village round dance. In the middle one flute spins on the same few notes while the other rocks between two underneath: that is the drone of the instruments this book was also written for.",
+            ),
+            (
+                "Rigaudons",
+                "BFrigaudon BGrigaudon",
+                2,
+                152,
+                3,
+                "The first in G major, the second in G minor with its E natural and F sharp, and back to the first. Detach the crotchets and slur nothing that is not marked.",
+            ),
+        ],
+    ),
+    (
+        dict(palette=("#2b4a6b", "#8fb7c9", "#ffedc4"), ambience="petals"),
+        [
+            (
+                "Rondeau",
+                "CArondeau/19",
+                1,
+                84,
+                2,
+                "Tenderly: a tune in short breaths of two bars that comes back whole after its only episode. Each upbeat G leans over the bar line; do not breathe between it and the next note.",
+            ),
+            (
+                "Gaiement",
+                "CB",
+                1.5,
+                84,
+                2,
+                "The shortest piece in the book, thirteen cheerful bars. Everything starts on the last quaver, so give that note to the bar that follows.",
+            ),
+            (
+                "Chaconne",
+                "CCchaconne",
+                1,
+                116,
+                3,
+                "The largest dance of the book, with a dark middle in C minor. Nearly every phrase is said twice: make the second an echo, and save air for the high G that lasts more than two bars.",
+            ),
+            (
+                "Bourrée",
+                "CDbourree",
+                2,
+                152,
+                2,
+                "Two quavers as a push, and off it goes on repeated notes. In the second half the flutes stop playing together and answer each other across the bar: listen for the G of the lower part.",
+            ),
+            (
+                "Sarabande",
+                "CEsarabande",
+                1,
+                66,
+                2,
+                "The second flute waits two bars and then imitates the first, note for note. Small notes lean on the beat and take half of the long one: play them with weight and let the main note fade.",
+            ),
+            (
+                "Gavottes",
+                "CFgavotte CGgavotte",
+                1,
+                88,
+                2,
+                "A tiny canon to begin with, two bars apart, then a second gavotte in C minor, and the first again. The dotted figure is the whole joke: long note long, short note late.",
+            ),
+        ],
+    ),
+    (
+        dict(palette=("#5a1f28", "#c2714f", "#ffe9b8"), ambience="fireflies"),
+        [
+            (
+                "Allemande",
+                "DAallemande",
+                1,
+                58,
+                3,
+                "Grave, with a dotted figure that falls and gets up again; the second flute says it one bar later. Think in quavers at first, so that the semiquavers are sung and not squeezed.",
+            ),
+            (
+                "Paysanne",
+                "DBpaysanne",
+                2,
+                144,
+                2,
+                "Peasants in heavy shoes: two minims stamp, and the rest turns round and round. The second half says one bar three times, with the middle one a little different. Watch out for it, it is easy to miss.",
+            ),
+            (
+                "Rondeau",
+                "DCrondeau/16",
+                1.5,
+                88,
+                3,
+                "A gay refrain and two episodes; when it comes back for the last time it is decorated with semiquavers. Learn the plain one well first: the notes that matter are the same.",
+            ),
+            (
+                "Loure",
+                "DDloure",
+                1,
+                104,
+                3,
+                "The slow, noble cousin of the gigue: six crotchets, felt as two sways of three. Make the dotted note long and the quaver after it light, like a boat rocking.",
+            ),
+            (
+                "Menuet",
+                "DEmenuet",
+                1,
+                126,
+                2,
+                "It opens with a leap up to G and then steps down gracefully. In the second half there are two bars of a single repeated note: give them a direction, do not let them stand still.",
+            ),
+            (
+                "Gavottes",
+                "DFgavotte DGgavotte",
+                1,
+                88,
+                3,
+                "One gavotte in G major and one in G minor, where the F keeps changing colour, now natural, now sharp. Then the first again, without repeats.",
+            ),
+        ],
+    ),
+    (
+        dict(palette=("#26203f", "#8a6fa8", "#ffe2c4"), ambience="stars"),
+        [
+            (
+                "Prélude",
+                "EAprelude",
+                2,
+                84,
+                3,
+                "Long notes tied over the beat, first in one flute and then in the other, make sweet collisions that melt a moment later. Swell a little on the tie and lean on the clash.",
+            ),
+            (
+                "Marche",
+                "EBmarche",
+                2,
+                126,
+                2,
+                "A march for a small procession. The quavers go up and down by step, nearly always in thirds, so the two flutes should sound like one instrument with two throats.",
+            ),
+            (
+                "Gaiement",
+                "EC",
+                1.5,
+                116,
+                2,
+                "A country song in 6/8, long and short, long and short. Let the long one sing and hardly touch the short one; near the end the lower flute does the running.",
+            ),
+            (
+                "Rondeaux",
+                "EDrondeau EErondeau/16",
+                1.5,
+                87,
+                4,
+                "The long piece of the suite: a graceful rondeau in C major, another in C minor and the first to finish. The refrain is varied when it returns, and the flats of the middle one come and go, so mark them.",
+            ),
+            (
+                "Sarabande",
+                "EFsarabande",
+                1,
+                60,
+                3,
+                "The only dance of the suite written entirely in C minor, and one of the best in the book. It is almost all crotchets: colour each one, and prepare the B natural, which turns the phrases round.",
+            ),
+            (
+                "Passepieds",
+                "EGpassepied EHpassepied",
+                1.5,
+                96,
+                3,
+                "A fast little minuet from Brittany, one beat to the bar. Just before the end of each one, two bars of three turn into one of three crotchets: count six and enjoy the stumble.",
+            ),
+        ],
+    ),
+    (
+        dict(palette=("#27503a", "#86ad6a", "#fff0c2"), ambience="petals"),
+        [
+            (
+                "Prélude",
+                "FAprelude",
+                2,
+                84,
+                3,
+                "A ceremonious entry in dotted steps, the second flute one bar behind. The tied minims pull against the other part from the middle on: hold them to the end and let the next note release them.",
+            ),
+            (
+                "Allemande",
+                "FBallemande",
+                1,
+                92,
+                3,
+                "A merry Allemande, with a figure of quavers and semiquavers that one flute throws and the other catches two beats later. Repeated notes need a light tongue, not a fast one.",
+            ),
+            (
+                "Rondeau",
+                "FCrondeau/8",
+                2,
+                126,
+                3,
+                "The small notes between the crotchets fill the falling thirds, as French singers did: lean on them gently. When the refrain comes back at the end, it comes dressed in quavers.",
+            ),
+            (
+                "Canaries",
+                "FDcanaries",
+                1.5,
+                132,
+                3,
+                "A fast gigue with a hop on every beat: dotted quaver, semiquaver, quaver. Say it with the tongue before you play it, and leave a crumb of air after the dot.",
+            ),
+            (
+                "Courante",
+                "FEcourante",
+                1,
+                108,
+                3,
+                "The word means running, and the quavers do, up to a high C. The trills with two small notes at the end are written out in the print: finish them before the next note, without hurry.",
+            ),
+            (
+                "Sarabande",
+                "FFsarabande",
+                1,
+                60,
+                3,
+                "In G minor, and sung in canon: the second flute repeats the first line a bar later. F sharp, E natural and E flat take turns: read it slowly once before you play together.",
+            ),
+            (
+                "Menuets",
+                "FGmenuet FHmenuet",
+                1,
+                126,
+                2,
+                "The last word of the book, both minuets in G major. The first strides in crotchets on one note; the second is all scales in twos. Then the first again, without repeats.",
+            ),
+        ],
+    ),
+]
+FIX = {  # slips of the source, seen in the print: what it says, what is engraved, times
+    "boismortier-17-4-2": [
+        ("d4 e4 |  d2c2B2c2 d4 e4 |  d2", "d4 e4 |  d2c2d2e2 d4 e4 |  d2", 1),
+        ("|  a2g2f2g2 a4 b4 |\n", "|  a2g2a2b2 a4 b4 |\n", 1),
+        ("|  f2e2d2e2 f4 g4 |\n", "|  f2e2f2g2 f4 g4 |\n", 1),
+    ],
+    "boismortier-17-5-4": [(" Tc4B2 |", " Te4d2 |", 2)],
+}
+ONE = {"Rondeaux": "Rondeau"}
+BOOKS = [(17, 1727, OP17)]
+LIST = [
+    dict(
+        BOISMORTIER,
+        **look,
+        id=f"boismortier-op{op}-{n}-{k}",
+        abc=f"boismortier-{op}-{n}-{k}",
+        title=f"Suite, Op. {op} No. {n} · {k}",
+        subtitle="{key} · " + name,
+        beat=beat,
+        bpm=bpm,
+        level=level,
+        about=about,
+        rights=NENUVAR.format(year=year),
+    )
+    for op, year, book in BOOKS
+    for n, (look, moves) in enumerate(book, 1)
+    for k, (name, _, beat, bpm, level, about) in enumerate(moves, 1)
+]
+
+
+def dance(folder, name, source):
+    """The two voices of a dance, or of two with the first played again, as they sound"""
+    source, _, refrain = source.partition("/")
+    both = []
+    for d in source.split():
+        plan = ly.events(folder / d / "global.ily", None)
+        V = [ly.planned(plan, ly.events(folder / d / f"voix{v}.ily", None)) for v in (1, 2)]
+        if refrain:
+            m = next(e[1] for e in V[0] if e[0] == "time")
+            if refrain[-1] == "+":
+                V = [ly.again(v) for v in V]
+            V, _ = ly.rondeau(V, int(refrain.strip("+")) * F(4 * m[0], m[1]))
+        both.append(V)
+    if len(both) == 1:
+        return both[0]
+    one = ONE.get(name, name[:-1])
+    return [ly.dacapo(a, b, (one + " I", one + " II")) for a, b in zip(*both)]
+
+
+def main(folder, only):
+    for op, _, book in BOOKS:
+        for n, (_, moves) in enumerate(book, 1):
+            for k, (name, source, *_) in enumerate(moves, 1):
+                f = HERE / f"boismortier-{op}-{n}-{k}.abc"
+                if only and f.stem not in only:
+                    continue
+                ly.write(f, name, dance(Path(folder), name, source))
+                t = f.read_text(encoding="utf-8")
+                for old, new, times in FIX.get(f.stem, ()):
+                    assert t.count(old) == times, (f.stem, old, t.count(old))
+                    t = t.replace(old, new)
+                f.write_text(t, encoding="utf-8", newline="\n")
+                bad = copied.faults(copied.read(f)[1])
+                assert not bad, (f.stem, bad)
+                print(f.stem, name)
+
+
+if __name__ == "__main__":
+    main(sys.argv[1], sys.argv[2:])

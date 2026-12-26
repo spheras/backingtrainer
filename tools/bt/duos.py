@@ -8,7 +8,7 @@ from pathlib import Path
 
 import numpy as np
 
-from . import build, check, continuo, copied, duets, level, render, score, solos, voice
+from . import build, check, continuo, copied, duets, french, level, render, score, solos, voice
 from .recipe import fingerprint
 
 HERE = Path(__file__).resolve().parent.parent / "scores/abc"
@@ -309,7 +309,7 @@ LIST += [
         about="By Frederick the Great’s flute teacher. Scales and arpeggios in D major, the most comfortable key on the instrument: a luxury warm-up.",
     )
 ]
-LIST += duets.LIST
+LIST += duets.LIST + french.LIST
 LIST += [
     dict(
         TELEMANN,

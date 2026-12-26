@@ -6,7 +6,7 @@ from fractions import Fraction as F
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from bt import check, copied, score, tidy
+from bt import check, continuo, copied, duos, ly, score, tidy
 
 
 def faults(path):
@@ -181,3 +181,97 @@ with tempfile.TemporaryDirectory() as tmp:
         "on_time is no longer needed"
     )
     print("ok   small notes at the ends of a bar")
+
+
+# LilyPond as the engravers of French baroque music write it
+with tempfile.TemporaryDirectory() as tmp:
+    f, plan, voice = (Path(tmp) / x for x in ("x.abc", "global.ily", "voix1.ily"))
+
+    def french(p, *voices):
+        """The events of each voice, with the bars, keys and repeats that the plan keeps apart"""
+        plan.write_text(p, encoding="utf-8")
+        out = []
+        for v in voices:
+            voice.write_text(v, encoding="utf-8")
+            out.append(ly.planned(ly.events(plan, None), ly.events(voice, None)))
+        return out
+
+    def written(voices, **more):
+        ly.write(f, "x", voices, **more)
+        t = f.read_text(encoding="utf-8")
+        return [" ".join(v.split()) for v in t.split("V:")[1:]], t
+
+    def heard(line, above=True, quarter=1.0):
+        """What sounds in a voice, with nothing written about the length of each quarter but its seconds"""
+        f.write_text(line, encoding="utf-8")
+        head, voices = copied.read(f)
+        assert not copied.faults(voices), copied.faults(voices)
+        copied.musicxml(head, voices[0], f.with_suffix(".musicxml"))
+        assert not faults(f.with_suffix(".musicxml")), faults(f.with_suffix(".musicxml"))
+        return duos.performed(voices[0], lambda q: q * quarter, 1, copied.sharps(head["K"]), above)[1]
+
+    # do re mi, a cross and a wave, a small note that leans, and the bars in another file
+    one = french(
+        r'\key sol \major \time 3/4 \tempo "Gravement" \midiTempo #60 \partial 4 s4 s2.*2 \bar ":..:" s2. \bar "|."',
+        r"re''4 | si'2\trill \appoggiatura la'8 sol'4 | fad'4\prall mib''4. re''8 | sol'2. |",
+    )
+    lines, _ = written(one)
+    assert lines == ['1 "^Gravement"d4 | TB8 {A2}G4 | !prall!F4 _e6d2 :|: G12 |]'], lines
+    head, voices = copied.read(f)
+    small = next(n for b in voices[0] for n in b.notes if n.grace)
+    assert small.lean and "prall" in voices[0][2].notes[0].marks
+    print("ok   do re mi, the French marks and a plan apart")
+
+    # two endings of different length, and a short bar after the second
+    one = french(
+        r'\key do \major \time 2/2 \partial 8 s8 s1 \alternatives s1 { \time 3/8 s4. } \bar ".|:" s4.*2 \bar ":|."',
+        r"sol''8 | do''1 | re''2.. sol''8 | re''4 sol''8 | mi'' fa'' sol'' | do''4. |",
+    )
+    lines, t = written(one)
+    assert "[1" in t and "[2" in t and "[M:3/8]" in t and not copied.faults(copied.read(f)[1]), t
+    print("ok   two endings with a change of time in the second")
+
+    # the dashed bar where an editor proposes to repeat from is not a repeat of the print
+    one = french(r'\key do \major \time 2/4 s2*2 \bar ";:" s2 \bar ":|."', "do''4 re'' mi'' fa'' sol''2")
+    assert written(one)[0] == ["1 c4 d4 | e4 f4 | g8 :|"], written(one)[0]
+    print("ok   what only the editor repeats is left out")
+
+    # a dance, its double and the dance again: repeats once, keys back, and room for an upbeat after a whole bar
+    major, minor = (
+        r'\key do \major \time 3/8 \partial 8 s8 s4.*2 \bar "|."',
+        r'\key do \minor \time 3/8 \partial 8 s8 s4. s4 \bar ":|."',
+    )
+    A, B = french(major, "sol''8 | do''4 re''8 | do''4."), french(minor, "sol''8 | mib''4 re''8 | do''4")
+    lines, t = written([ly.dacapo(A[0], B[0], ("Rondeau I", "Rondeau II"))])
+    want = '1 "^Rondeau I"g2 | c4d2 | c4 |] [K:Eb][M:3/8] |: "^Rondeau II"g2 | e4d2 | c4 :| [M:3/8][K:C]"^Rondeau I"g2 | c4d2 | c6 |]'
+    assert lines == [want], lines
+    assert not copied.faults(copied.read(f)[1])
+    played = [n.midi for b in continuo.laid(copied.read(f)[1][0]) for n in b.notes if n.name]
+    assert played == [79, 72, 74, 72] + [79, 75, 74, 72] * 2 + [79, 72, 74, 72], played
+    print("ok   a dance, its double and the dance again")
+
+    # a refrain is known when it comes back, also a little changed, and a Da Capo writes it out
+    tune = "do''4 re'' mi'' fa'' sol'' fa'' mi'' re''"
+    voices = french(
+        r'\key do \major \time 2/4 s2*4 \bar ":|." s2*2 s2*4 \bar "|."',
+        f"{tune} si'4 si' si' si' do''4 re''8 do'' mi''4 fa'' sol'' fa'' mi''8 fa'' re''4",
+    )
+    assert list(ly.rondeau(voices, F(8))[1].values()) == ["Refrain", "Couplet 1", "Refrain"]
+    voices = french(r'\key do \major \time 2/4 s2*4 \bar ":|." s2*2 \bar "|."', f"{tune} si'4 si' si' si'")
+    marks = ly.rondeau([ly.again(voices[0])], F(8))
+    assert marks[1] == {F(0): "Refrain", F(8): "Couplet 1", F(12): "Refrain"}, marks[1]
+    assert written(marks[0])[1].count("c4 d4") == 2
+    print("ok   the refrain of a rondeau, varied or Da Capo")
+
+    # how they sound: a trill from the note above, a bite of one, a mordent down, and a small note that takes half
+    H = "X:1\nM:3/4\nL:1/8\nK:G\n"
+    trill = heard(H + "TB4 A2 |]\n")
+    assert [m for *_, m, _ in trill[:4]] == [72, 71, 72, 71] and trill[-2][2] == 71
+    assert [m for *_, m, _ in heard(H + "TB4 A2 |]\n", above=False)[:3]] == [71, 72, 71]
+    assert [m for *_, m, _ in heard(H + "!prall!B2 A4 |]\n")] == [72, 71, 72, 71, 69]
+    assert [m for *_, m, _ in heard(H + "!mordent!B2 A4 |]\n")] == [71, 69, 71, 69]
+    lean = heard(H + "{c2}B4 A2 |]\n")
+    assert [m for *_, m, _ in lean] == [72, 71, 69] and abs(lean[1][0] - 1) < 0.02, lean
+    after = heard(H + "TB4 {>AB} c2 |]\n")
+    assert [m for *_, m, _ in after[-3:]] == [69, 71, 72], after
+    print("ok   how the French marks sound")

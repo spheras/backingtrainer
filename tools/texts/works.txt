@@ -26,3 +26,9 @@ telemann-fantasia-9|Four sharps and a warm, noble sound. A slow song, a fugue fu
 telemann-fantasia-10|In F sharp minor, dark and elegant. It goes from more notes to fewer: a flow of broken chords, a fast dance of springy crotchets and a brief Moderato to say goodbye. You can study it from the end backwards.
 telemann-fantasia-11|G major and a great wish to move. A toccata in semiquavers, a fugue behind a curtain of slow notes and a gigue that swings in two. Ideal for making the fingers even.
 telemann-fantasia-12|The last of the twelve and one of the most dramatic: grave bars that break into a run, twice over, a sweet pause and, to finish, a country dance with a bright middle part.
+boismortier-op17-1|Six dances in C major, with an Allemande and a Gigue in which one flute chases the other. Boismortier printed these suites in Paris in 1727 for any two equal instruments, so nothing goes below the F sharp at the foot of the staff: comfortable from the first day.
+boismortier-op17-2|A suite in G major that smells of the countryside: a round dance, two rigaudons and a pair of rondeaux where the second flute hums like a hurdy-gurdy. The grave Prélude is the easiest way in.
+boismortier-op17-3|C major again, with a tiny piece marked Gaiement to begin with if you are in doubt and a Chaconne that is the largest dance of the book. In between, a Sarabande in canon.
+boismortier-op17-4|The most varied of the six, in G major: a grave Allemande, peasants in clogs, a rocking Loure and two gavottes, one of them in the minor.
+boismortier-op17-5|A short Prélude full of sweet clashes, a march, a country air and, at the heart of the suite, a Sarabande in C minor that is worth learning on its own.
+boismortier-op17-6|The longest suite and the one with the most counterpoint, in G major: nearly every dance begins with one flute alone and the other in pursuit. Leave it for last.

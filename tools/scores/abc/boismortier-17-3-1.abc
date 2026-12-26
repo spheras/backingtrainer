@@ -1,0 +1,27 @@
+X:1
+T:Rondeau
+M:3/4
+L:1/16
+K:C
+V:1
+"^Refrain""^Tendrement"G4 |  c8 d4 |  e6f2 Td4 |  c8 d4 |  e6f2 Td4 |  c8 d4 |
+ e4 f4 g4 |  g4 d4 f4 |  e4 !prall!d4 c4 |  g8 g4 |  a4 b4 c'4 |  Tb6a2 g4 |
+ a2g2 f2e2 d2c2 |  Td8 G4 |  g8 f4 |  Te8 d4 |  g8 f4 |  e4 f4 g4 |
+ d4 Td6c2 |  c8 :|:  "^Couplet 1"g4 |  g4 c4 g4 |  g8 g4 |  a4 !prall!g4 f4 |  g4 e4 g4 |
+ a4 !prall!g4 f4 |  g4 a2b2 c'4 |  g4 Tf8 |  Te8 c2d2 |  e8 d4 |  g8 f4 |
+ e4 d4 c4 |  TB6A2 G4 |  g4 e4 f4 |  g8 e4 |  g4 c'4 g4 |  a4 _b2a2 g4 |
+ Tf8 e4 |  g4 a2g2 f4 |  Te8 d4 |  e4 d2c2 B2c2 |  d8 "^Refrain"G4 |  c6e2 d2f2 |
+ e6f2 d2e2 |  c6e2 d2f2 |  e6f2 d2e2 |  c6e2 d2f2 |  e4 f4 g4 |  g4 d4 f4 |
+ e4 !prall!d4 c4 |  g8 g4 |  a4 b4 c'4 |  Tb6a2 g4 |  a2g2 f2e2 d2c2 |  Td8 G4 |
+ g8 f4 |  Te8 d4 |  g8 f4 |  e4 f4 g4 |  d4 Td6c2 |  c12 |]
+V:2
+"^Refrain""^Tendrement"z4 |  z8 G4 |  c8 G4 |  e8 G4 |  c8 G4 |  e8 G4 |
+ c4 d4 e4 |  TB6A2 B4 |  c4 B4 A4 |  G8 e4 |  f2e2 d4 c4 |  g6f2 e4 |
+ f2e2 d2c2 B2A2 |  G12 |  e8 d4 |  c8 G4 |  e8 d4 |  c4 d4 e4 |
+ f4 TB6c2 |  c8 :|:  "^Couplet 1"c4 |  e2f2 g4 c4 |  e4 d4 c4 |  f4 !prall!e4 d4 |  e4 c4 e4 |
+ f4 !prall!e4 d4 |  e6d2 e2f2 |  e4 Td8 |  c8 G4 |  c8 G4 |  e8 d4 |
+ g4 f4 e4 |  Td6c2 d4 |  e4 c4 d4 |  e8 c4 |  e4 c4 e4 |  f4 g2f2 e4 |
+ Td8 c4 |  e4 f2e2 d4 |  Tc8 B4 |  c4 f2e2 d2c2 |  TB8 "^Refrain"z4 |  z8 G4 |
+ c8 G4 |  e8 G4 |  c8 G4 |  e8 G4 |  c4 d4 e4 |  TB6A2 B4 |
+ c4 B4 A4 |  G8 e4 |  f2e2 d4 c4 |  g6f2 e4 |  f2e2 d2c2 B2A2 |  G12 |
+ e8 d4 |  c8 G4 |  e8 d4 |  c4 d4 e4 |  f4 TB6c2 |  c12 |]
