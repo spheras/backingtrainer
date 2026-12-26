@@ -45,6 +45,7 @@ const DRAWN: Record<string, string> = {
 <template>
   <main v-if="!profile" class="screen hello">
     <div class="card">
+      <img :src="'./icons/stand.webp'" alt="" width="132" height="132" />
       <h1>BackingTrainer</h1>
       <p class="dim">{{ t('You read the score. The band plays behind you.') }}</p>
       <ProfileForm first @done="tab('library')" />

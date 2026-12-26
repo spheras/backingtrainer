@@ -1,3 +1,5 @@
+<img src="docs/icon.png" alt="" width="120" align="right">
+
 # BackingTrainer
 
 Play the flute from the score while a real accompaniment plays with you.

@@ -30,7 +30,7 @@ async function go() {
 <template>
   <template v-if="$slots.default"><slot v-if="way" :go="go" /></template>
   <aside v-else-if="inviting" class="inv" :aria-label="t('Install the app')">
-    <img :src="'./icons/icon.svg'" alt="" width="58" height="58" />
+    <img :src="'./icons/icon-192.png'" alt="" width="58" height="58" />
     <div class="say">
       <b>{{ t('Better as an app') }}</b>
       <p>
