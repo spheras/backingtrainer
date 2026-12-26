@@ -35,8 +35,10 @@ What teachers and syllabuses name most (57 sources, 14 countries) and the catalo
 | Carillon book of De Gruijtters, a choice | treble and bass | 1-3 | PDMX |
 
 ### For backingtrainer-music: books to copy by hand
-In the order of the ladder in `search/studies.md`: Köhler op. 33 I (level 3), Gariboldi's flower pieces with piano (2-3), Berbiguier's 36
-duets op. 72 (2-3), Andersen op. 33 (4), Köhler op. 66 (4-5), Terschak's duos op. 131a (2-4), Gebauer's 60 lessons op. 31 (1-3).
+In this order (`search/studies.md` has the source of each): Köhler op. 33 I (level 3), Gariboldi's ten flower pieces with piano (2-3), Keller's
+50 progressive duets op. 62 (1-4), Berbiguier's 42 easy duets op. 72 and 59 (2-3), Andersen op. 33 (4), Köhler op. 66 (4-5), Krakamp's 118
+progressive duets (1-4), Terschak's duos op. 131a (2-4), Lindpaintner's 50 studies op. 126, twenty of them with Altès's second flute (3-5), and
+Boehm's 24 studies op. 37 with his own piano (5).
 
 ## Afterwards
 - **With an orchestra or a guitar**, which nobody offers: Mozart K. 315 and K. 299, Brandenburg 5, Rameau's Pièces en concerts, Giuliani and

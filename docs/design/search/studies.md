@@ -19,7 +19,7 @@ Life dates: seen on the IMSLP category pages, except Lindpaintner, Henkel, G. H.
 
 ### 1. Keller (1784-1855), "Encouragement aux jeunes flûtistes": 50 duos progressifs et récréatifs op. 62
 Schott, six books in one volume. **From level 1 (half notes, C major) to level 4.**
-- Notes: Munich `bsb00146220`, 66 pp., BOTH FLUTES IN SCORE. BY-NC-SA on the images. SEEN 17 pages from no. 1 to the last (p. 55): clean, large, complete as far as I looked.
+- Notes: Munich `bsb00146220`, 66 pp., BOTH FLUTES IN SCORE. BY-NC-SA on the images. SEEN 17 images from no. 1 to p. 55 of the music: clean, large, complete as far as I looked. Second printing, one file per book: `bsb00146221` to `…226` (LISTED).
 - Why: a real ladder in one book, and pleasant from the first line: rondolettos, Tyrolienne with trio, a presto, a fughetta (no. 44). Two duets a page at the start, two pages each at the end. The best duet book of the whole search.
 
 ### 2. Gariboldi (1833-1905), "Petite école de la musique d'ensemble et d'accompagnement: bouquets mélodiques et progressifs"
@@ -116,6 +116,9 @@ Schott c. 1834. **Level 3-4.** Little sonatas in three movements. The series goe
 | Farrenc (1794-1865) op. 10; Walckiers (1793-1866) 3 duos | 5 | Munich `bsb00116633`; `bsb00117929`; parts |
 | Reinards op. 6, Mezger op. 3, duos | 4-5 | mirror, colour, very clear; composers' dates not checked |
 | Krakamp, Études-Caprices with piano, op. 125 | 5 | Munich `bsb00154641`, PDM; op. 123 and 125-128 in manuscript `bsb00159472`, `…74` to `…77` (LISTED) |
+| Küffner op. 333, 100 favourite melodies for flute alone, four books | 3 | Munich `bsb00144101` to `…104`, 14 pp. a book, BY-NC-SA; two pages of book 1 seen: little tunes with dynamics, their titles not printed beside them |
+| Küffner, "Repos de l'étude", easy opera pieces for flute alone | 3-4 | Munich `bsb00152213` to `…218` and others; one page seen |
+| G. A. Schneider (b. 1770) op. 45, 24 divertissements for flute alone, 1808 | 4 | Munich `bsb11155146` + `bsb11155147`, one page seen: allegrettos, polonaises, clear |
 | "III Duets", 1813, anonymous | 2 | `loc-early-american-she-2015560500-iii-duets-for-two-flutes-or-violins` |
 
 ---
@@ -143,6 +146,7 @@ Schott c. 1834. **Level 3-4.** Little sonatas in three movements. The series goe
 | Kuhlau (1786-1832) | op. 39, 80 mirror; op. 87 `bsb11383890`; op. 10, 81, 102, 110 | program; person |
 | Gabrielski | op. 35 duets | person |
 | Boehm | op. 26, 37 above; 12 Übungsstücke 1872 `bsb11133780` (finger patterns, no music); op. 15 | program; person |
+| Keller, Küffner, Henkel, Lindpaintner | above | program |
 | Ciardi, Galli (op. 100, with 30 duettini), Rabboni (Esercizi, studi e sonate) | - | person |
 | Krakamp | above; 30 Esercizi caratteristici | program; person |
 | Altès (1826-1895) | method: part 1 C. Fischer 1918, parts 2-3 1906; the backbone of Spanish teaching, E1 to P3 | person |
@@ -220,6 +224,8 @@ What the syllabuses of Zamora, Villena, Ciudad Real and Tenllado ask for: E1-E2 
 - No free LilyPond, MusicXML or GitHub set of flute studies found, except PDMX's loose Andersen.
 
 ## 7. Leads left
+- Gebauer, "60 Leçons méthodiques en duos faciles" op. 31: Schott's old lists name it, Munich has only the six duos that follow it.
+- Walckiers op. 55, book 2, and op. 56.
 - An old edition of Lindpaintner with Altès's second flute.
 - Whoever typed Andersen for PDMX may have the other 24 on musescore.com: a person must look.
 - Russian State Library: Köhler's own school 01004470253, Popp op. 205 01004474223 (PDM, LISTED).
