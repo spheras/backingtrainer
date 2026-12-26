@@ -1,0 +1,26 @@
+% "Madrigal for flute and piano", 7 pages with the flute part (2 pages): notes from both, slurs and hairpins from the flute part
+X:1
+T:Madrigal
+C:Philippe Gaubert
+M:4/4
+L:1/8
+K:G
+V:1
+"^Allegretto moderato"z | z8 | z8 | z8 | z4 z2 z!p!A |
+(c3 B A3 B) | (cd e2) (B3 d | gfed cBAG) | (FE) MD2 MD2 z(D |
+!<(!GAB^c B3) B | (B^cde !<)!c3) f | (^gagf) (fe/^c/ AE) || [M:2/4](F^G F/E/F || [M:4/4]A4) z2 z!p!A |
+(=c3 B A3 B) | (cd e2) (B3 d | gfed cBAG) | (FE) MD2 MD2 zD |
+(!<(!GAB!<)!^c B3) B | (B!<(!^cde) c3 f | (!<)!^gagf) (fe/^c/ AE) || [M:2/4](F^G !<(!F/E/F || [M:4/4]!<)!A4) "^Più mosso"z2 z!p!(A/B/) |
+(!<(!^c^d/e/ fe/!<)!d/ cB/A/ ^G/F/E/F/) | (!>(!^G/A/B) MGMF !>)!MG2 z(^d/e/ | f/e/!<(!^d ^cB/A/ ^G/F/E/F/ G!<)!A/B/ || [M:2/4]^c/^d/e) (e!>(!c || [M:4/4]"^a Tempo"!>)!e4) z2 z!p!^G |
+(B3 ^G) G3 (G | B^cB^A ^G3) _A | (=c3 _A) A3 (A/_B/ | cd/_e/ dc/_B/) (_A2- A/B/c/d/) |
+"^Un poco animato"(!<(!_e=f/g/ a_b/!<)!c'/ b/a/g/f/ !>(!e/d/c/_B/) | (A/_B/c) MA!>)!MG A4 | (G/A/_B) MGM=F "^Rit."(G3 A) |
+"^Tempo I"(_Bc d2) (A3 c) | (=fedc _BAG=F) | (ED C2) C2 z2 | z4 z!p!(!<(!c =f/a/c'/!<)!=f'/) |
+(e'd'/c'/) (d'c'/_b/) (!>(!c'b/_a/) (_ga/g/ | !>)!_b) z z2 z (=f _g/_a/g/a/) | "_rit."(=a^f/^g/ af/g/ af/g/) a"_a tempo"(a/b/ |
+^c'^d'/e'/ f'e'/d'/ c'b/a/ ^g/f/e/f/) | (^g/a/b) MgMf Mg2 z(^d'/e'/ | !<(!f'/e'/^d' ^c'b/a/ ^g/f/!<)!e/f/ ga/b/ | !>(!^c'/^d'/e') (e'c') !>)!e'2 z2 |
+z4 z2 z(!<(!^g/^a/ | b/^c'/^d'/^e'/ d'/c'/b/!<)!^a/ ^g3) !p!_a | (!<(!=c'3 _a) a3 (!<)!a/_b/ | c'/d'/_e'/=f'/ e'/d'/c'/_b/ _a3) (a/_b/ |
+c'!<(!_a/_b/ c'a/b/ c'a/b/ c'a/!<)!b/ | !f!"_più mosso"c'/=f'/_e'/d'/ c'/_b/_a/g/ =f/g/a/b/ a/g/a/f/) | (c/=f/_e/d/ c/_B/_A/G/ "^Rit."=F/!>(!G/A/B/ !prall!A/G/A/!>)!B/) |
+!p!"^a Tempo"(c3 =B A3 B) | (cd e2) (B3 d) | (gfed cBAG) | (FE) MD2 MD2 zD |
+(!<(!GAB!<)!^c) B3 B | (!<(!B^cde) !<)!c3 f | (^gagf) (fe/^c/ AE) || [M:2/4](F^G F/E/F) || [M:4/4]A4 z2 z!p!A |
+(c3 B A3 B) | (cd e2) (=B3 d) | (g=fed cBAG) | (^FE) MD2 MD2 z2 |
+z4 z(d !<(!g/b/d'/!<)!g'/ | =f' !>(!_e'2 d' !>)!d'2) z2 | z8 | z4 (3z(^C!<(!D (3GBd) |
+(ded=c !<)!=B) (c2 d | !>(!e2 ^f2 g2 a2 | b8- | !>)!!pp!b4) z4 |]

@@ -1,0 +1,29 @@
+% The two hands of the piano. The pedal is that of the print where it has one (bars 13, 17 to 21, 26, 49) and follows the bass where it says nothing. Two signs that the print forgets: the flat of the first B of the left hand in bar 17 (the next chord takes it away), and the sharp of the low octave G in the second half of bar 38 (the chord above has it, and bar 40 is the same a tone lower)
+M:4/4
+L:1/8
+K:G
+V:rh piano
+z2 | !p!!t:72!z2 R[DGB]2 R[GBd]4 | z2 R[DGB]2 R[GBd]4 | z2 R[FB^d]2 R[Bdf]4 | z2 R[FAB^d]2 R[GBe]2 z2 | !,!z2 R[Acea]2 R[EAce]2 R[CEAc]2 | R[B,DGB]2 R[DGBd]2 R[GBdg]2 [Bdgb]2 |
+!to:.82![Gc]4 !<(!B2 !<)!A2 & x4 [EG]4 | !>(!([GB]4 !>)![FA]2) z !at!z | z2 R[DGB]2 R[GBd]4 | z2 R[DGB]2 R[GBd]4 | z2 R[FB^d]2 R[Bdf]4 |
+!to:.84!z2 R[B,EGBeg]2 !<(!R[EGBe]2 !<)!R[EGB]2 | !f!z2 R[A,G^cgb]2 !>(!R[A,Fcfa]2 !>)!R[A,^CGAea]2 | !t:66!!pp!z2 ([DG]2 [DF]2 [B,E]2 | !to:.8!F)A^G=G FE_ED & =C8 | !t:72![B,D]2 GA Bd !<(!(3[Gg][Bb]!<)![dd'] |
+!ff!{g_b_e'}[gg'][=f=f'] [_e_e'][dd'] [cc'][dd'] (3[ee'][dd'][cc'] | [=B=b][Aa] [Gg][^F^f] [=E=e][Ff] (3[Gg][Ff][Ee] | [Dd]c BA GA (3BAG | {CE}AG [CE]4 !to:.88!E[DF] | Hz8 |
+!at!z2 R[G,B,DG]2 R[DGB]4 | !<(!z2 R[DGBd]2 !<)!R[GBdg]4 | !>(!z2 R[EG^ce]2 !>)!R[G=ceg]4 | !>(!z2 R[FAc^d]2 !>)!R[EBe]4 | z2 R[EAc]2 !<(!R[EAc]2 !<)!R[EAce]2 |
+!,!!ff!!>(!R[Bd^g]2 R[Bdb]2 R[Bda]2 R[Bd^g]2 | R[cea]2 R[ceb]2 !>)!R[ceac']4 | !>(!R[Acf]2 R[Aca]2 R[Gdg]2 R[Adf]2 | R[Gdg]2 R[Ada]2 R[Bgb]2 !>)!R[Bfb]2 |
+!,!!p!z2 [CGB]2 [CFA]4 | z2 [GBd]6 | z2 =B2 A2 !>(![Ad]2 & x2 _E4 x2 | !to:.9!z2 !>)!R[GBd]2 R[GBdg]4 & x4 x2 !fff!x2 |
+!t:76!z2 R[GBdg]2 R[Bdgd']4 & x6 L[B,B]2 | z2 R[gbd']2 R[gbd'g']4 & L[Dd]4- [Dd]LBLALG | z2 R[dfb]2 R[dfbd']4 & B4- BLALGLF |
+!t:72!z2 R[d=fa]2 R[ceac']2 R[B=f^gb]2 & A4 ^G4 | z2 R[=F^GB=f^gb]2 R[EAeac'e']4 | z2 R[_B,_EG_eg_b_e']2 z2 R[CDAda]2 | !to:.86!z2 R[_E^FAa]2 R[DGBg]2 R[GBdgd']2 |
+!at!!p!z2 R[G_Bd]2 [Aa]2 [Gg]2 & x4 d4 | !pp!z2 !to:.7!(_B2 A2 G2 & x2 ^C6 | [DF]2 [E^G]2 [FA]2) Hz2 |
+!t:60!!ppp!z2 R[DGBdgb]2 R[GBdgbd']4 | z2 R[DGBdgb]2 R[GBdgbd']4 | z2 R[B,^DABf]2 R[^DABfb]4 | z2 R[^Dc^df]2 R[EBeg]4 |
+!,!!ff!z2 R[A,G^cgb]2 !>(!R[A,Fcfa]2 !>)!R[A,^CGAea]2 | !pp!z2 ([DG]2 [DF]2 [B,E]2 | !,!!to:.75!F)(A^G=G FE_ED) & C2 x6 | !to:.6!!<(!R[B,DGB]2 R[EGBe]2 !<)!!>(!R[DGBd]2 R[egbe']2 & x6 EG | !>)!R[Bdgd']2 z2 z4 |
+V:lh piano clef=bass
+z2 | !P!G,,2 R[D,G,B,]2 R[G,B,D]4 | !P!G,,2 R[D,G,B,]2 R[G,B,D]4 | !P!z2 R[^D,F,B,]2 R[B,^DF]4 & F,,6 B,,2 | !P!z2 R[A,C^D]2 !P!R[G,B,E]2 !P![=D,,=D,]2 & E,,6 x2 | !P![C,,C,]4 !P![E,,E,]2 !P![A,,A,]2 | !P![D,,D,]2 [D,G,B,]2 R[G,B,D]2 [B,DG]2 |
+!P!C4 !P!^C4 | !P!D3 ^C !P!D=CA,D, | !P!G,,2 R[D,G,B,]2 R[G,B,D]4 | !P!G,,2 R[D,G,B,]2 R[G,B,D]4 | !P!F,,2 R[F,B,^D]2 R[B,DF]4 |
+!P!E,,2 x2 R[G,B,]2 R[E,G,B,]2 | !P![A,,,A,,]8 | !P!z2 (!P!B,2 !P!A,2 !P!G,2 & x2 D,6- | !P!A,2- !*!A,6) & D,8 | !P![G,,G,]2 R[G,B,D]2 !P!R[G,B,DG]4 |
+!P!_E,,[_E,G,_B,]2[E,G,=B,] !P!E,,[E,_A,C]2[E,A,_E] | !P!D,,L[D,G,=B,]2!*![D,A,C] !P!=E,,L[E,G,B,]2!*![E,G,C] | !P!^F,,L[D,F,C]2!*![D,F,C] !P!E,,L[E,G,B,]2!*![E,G,B,] | !P!C,,L[C,E,A,]2!*![C,E,A,] !P!D,,L[D,F,A,]2!*![D,F,A,] | Hz4 z2 !p!!P!(B,,2 |
+!P!D,6) (B,2 | !P!D4-) D!P!B,A,G, | !P!B,4- !P!B,A,G,F, | !P!(A,4 !P!G,2) !P!F,2 | !P!E,2 R[E,A,C]2 R[E,A,C]2 R[E,A,C]2 & C,,8 |
+!P!(D,D) !P!(D,D) !P!(D,D) !P!(D,D) | !P!(C,C) !P!(B,,B,) !P!(A,,A,) !P!(G,,G,) | !P!(F,,F,) !P!(C,C) !P!(B,,B,) !P!(A,,A,) | !P!(G,,G,) !P!(F,,F,) !P!(E,,E,) !P!(^D,,^D,) |
+!P!(E,,E,) !P!_E,4 !P!_E,2 | !P!z2 [G,B,D]6 & D,6 D,2 | !P!z2 G,4 !P![F,C]2 & C,4 !P!D,4 | !P!z2 R[D,G,B,]2 R[D,G,B,]4 & G,,6 !P!L[B,,B,]2 |
+!P!L[D,D]6 x2 | !P!x4 xB,A,G, | !P!LB,4- !P!B,A,G,F, | !P!A,4 !P!^G,2- !P!G,2 | !P![C,C]6 !P![A,,A,]2 | !P![G,,G,]4 !P![F,,F,]4 | !P![G,,G,]4- !P![G,,G,]4 |
+!P![G,,G,]2 R[G,_B,D]2 !P![_B,D]4 | !P!z2 !P!(G,2 !P!A,2 !P!_B,2 & E,8 | !P!A,2 !P!=B,2 !P!C2) !*!Hz2 & D,4- D,2 x2 |
+!P!G,,8 | !P!G,,8 | !P!F,,8 | !P!E,,6 E,,2 |
+!P!L[A,,,A,,]8 | !P!z2 (!P!B,2 !P!A,2 !P!G,2 & x2 D,6- | !P!A,2) !*!z2 z4 & D,2 x6 | !P!(G,,D,E,G, B,D) x2 | !ppp!z2 [G,,,G,,G,]4- [G,,,G,,G,]2 |

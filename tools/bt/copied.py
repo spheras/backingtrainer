@@ -483,19 +483,7 @@ def musicxml(head, bars, path, name="Flute", times=None):
             row.append(
                 (
                     y,
-                    {
-                        F(1, 2): 1,
-                        F(3, 4): 1,
-                        F(1, 4): 2,
-                        F(3, 8): 2,
-                        F(1, 8): 3,
-                        F(1, 16): 4,
-                        F(1, 3): 1,
-                        F(1, 6): 2,
-                        F(1, 12): 3,
-                    }.get(x.d, 0)
-                    if x.name
-                    else 0,
+                    {"eighth": 1, "16th": 2, "32nd": 3, "64th": 4}.get(y.duration.type, 0) if x.name else 0,
                     x.apart or six and t % F(3, 2) == 0,
                 )
             )

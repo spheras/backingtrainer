@@ -812,6 +812,16 @@ export const ES: Record<string, string> = {
     'Obra en dominio público. Flauta y bajo de la edición de Richard Shann (denemo.org), corregidos con la impresión de 1733, con licencia Creative Commons Atribución-NoComercial-CompartirIgual 4.0 (CC BY-NC-SA 4.0: no se puede vender). Teclado propio, realizado a partir de las cifras del compositor, y grabación propia, con la misma licencia.',
   'Work in the public domain. Flute and bass from the edition by Richard Shann (denemo.org), licensed under Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0). Our own keyboard part, worked out from the composer’s figures, and our own recording, under the same licence.':
     'Obra en dominio público. Flauta y bajo de la edición de Richard Shann (denemo.org), con licencia Creative Commons Atribución-CompartirIgual 4.0 (CC BY-SA 4.0). Teclado propio, realizado a partir de las cifras del compositor, y grabación propia, con la misma licencia.',
+  'Work in the public domain, copied note by note for this app from an old edition: Madrigal for flute and piano, a later printing of the edition of 1908, in the Petrucci Music Library (IMSLP 468067).':
+    'Obra en dominio público, copiada nota a nota para esta app de una edición antigua: Madrigal para flauta y piano, una impresión posterior de la edición de 1908, en la Biblioteca Musical Petrucci (IMSLP 468067).',
+  'Work in the public domain, copied note by note for this app from an old edition: Vieira Machado & C., Rio de Janeiro, early 20th century (plate V. M. & C. 1325), in the Petrucci Music Library (IMSLP 606276).':
+    'Obra en dominio público, copiada nota a nota para esta app de una edición antigua: Vieira Machado & C., Río de Janeiro, principios del siglo XX (plancha V. M. & C. 1325), en la Biblioteca Musical Petrucci (IMSLP 606276).',
+  'Work in the public domain, copied note by note for this app from an old edition: Vieira Machado & C., Rio de Janeiro, 1913 (plate V. M. & Co. 1519), in the Petrucci Music Library (IMSLP 606274).':
+    'Obra en dominio público, copiada nota a nota para esta app de una edición antigua: Vieira Machado & C., Río de Janeiro, 1913 (plancha V. M. & Co. 1519), en la Biblioteca Musical Petrucci (IMSLP 606274).',
+  'Work in the public domain, copied note by note for this app from an old edition: Vieira Machado & C., Rio de Janeiro, early 20th century (plate V. M. & C. 1326), in the Petrucci Music Library (IMSLP 606278).':
+    'Obra en dominio público, copiada nota a nota para esta app de una edición antigua: Vieira Machado & C., Río de Janeiro, principios del siglo XX (plancha V. M. & C. 1326), en la Biblioteca Musical Petrucci (IMSLP 606278).',
+  'Work in the public domain, copied note by note for this app from an old edition: Vieira Machado & C., Rio de Janeiro, 1913 (plate V. M. & Co. 1517), in the Petrucci Music Library (IMSLP 606272).':
+    'Obra en dominio público, copiada nota a nota para esta app de una edición antigua: Vieira Machado & C., Río de Janeiro, 1913 (plancha V. M. & Co. 1517), en la Biblioteca Musical Petrucci (IMSLP 606272).',
   /* Exercises */
   Exercises: 'Ejercicios',
   Exercise: 'Ejercicio',

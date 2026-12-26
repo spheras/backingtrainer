@@ -1,0 +1,30 @@
+% "Sonho. Romance-Fantasia", op. 5, Vieira Machado & C., Rio de Janeiro, July of 1906 or 1908 (the last figure is hard to read), plate V. M. & C. 1326: 6 pages, the score with the flute.
+% From bar 23 the first note of each group has two stems in the print, a crotchet that sings and the first of the semiquavers. The cadenza of bar 20 has five crotchets, which the print, "ad libitum", does not say.
+% A sign that the print forgets: the natural of the B before the triplet in bar 56 (bars 10 and 48 are the same, and have it)
+X:1
+T:Sonho
+C:Pattápio Silva
+M:4/4
+L:1/8
+K:F
+V:1
+"^Andante"z8 | z8 | z8 | z4 z2 "^espressivo"!p!(f2 |
+A2 e2 A2 d2 | A2- A2/7^G2/7A2/7B2/7A2/7c2/7B2/7 A2) (d2 | G2- G2/7^F2/7G2/7A2/7G2/7B2/7A2/7 c2) .G2 | (F2- !<(!F/^G/=B/d/ "^ritard."f/=g/^g/a/ c'/d'/e'/!<)!"^ten."f'/) |
+!f!"_accelerando e cresc."a2 e'2 a2 d'2 | ^c'4- c'(=b (3ae^c | =B^F ^c/B/^E/F/ A/^G/=G//F//E//=E// (3^DEc | !>(!=B4 !>)!A2) "^a tempo"!p!(=f2 |
+A2 e2 A2 d2 | A2- A2/7^G2/7A2/7B2/7A2/7c2/7B2/7 (3A)&(dc =g/f/b/a/ | =B2 ag _B2 ag | A2) !f!(gf cAGF |
+f2 c2 B2 A2 | D2) (AG _D2) (AG | !<(!C=D (3FAc d2 !<)!g2) |
+[M:5/4]!f!Hg2- "_ad libitum"g//(a//b//c'//_d'//b//g//f// e//f//g//a//b//g//e//c// B//c//=d//e//d//c//B//G// E//G//B//c//e//g//b//=d'// |
+[M:4/4]"_rallent."c') (Tc'3- !<(!c'4 | !<)!!>(!c'2 =b2 !>)!H_b4) ||
+[M:3/4]"^Moderato"!p!"_rubato"(3La/(F/G/(3A/G/F/) (3Lg/(F/G/(3A/G/F/) (3Lf/(F/G/(3A/G/F/) | "_acceler."(3Ld'/(G/A/(3B/A/G/ (3d/B/G/(3g/d/B/ "^rit."(3b/g/d/(3B/G/D/) |
+"^a tempo"(3Lb/(G/A/(3B/A/G/) (3Lf'/(G/A/(3B/A/G/) (3Le'/(G/A/(3B/A/G/) | (3Ld'/!cresc!(F/G/(3A/G/F/ (3c/B/A/(3f/e/d/ (3a/g/f/(3c/A/F/) | (3a/(A/B/(3c/B/A/) (3g/(F/G/(3A/G/F/) (3f/(D/E/(3F/E/D/) || [K:A]
+!ff!(3a/(A/B/(3c/B/A/ (3e/d/c/(3a/g/f/ !>(!(3e/c/A/(3F/E/!>)!C/) | !p!(3e/(G/A/(3B/A/G/) (3d'/(G/A/(3B/A/G/) (3f'/(G/A/(3B/A/G/) | (3a'/(A/B/(3c/B/A/ (3e/d/c/(3a/g/f/ !cresc!(3c'/a/e/(3c/A/E/) |
+(3c'/(A/B/(3c/B/A/) (3g'/(A/B/(3c/B/A/) (3f'/(A/B/(3c/B/A/) | (3f'/(G/A/(3B/A/G/) (3e'/(G/A/(3B/A/G/) (3b/(G/A/(3B/A/G/) | (3=f'/(G/A/(3B/A/G/) (3e'/(G/A/(3B/A/G/) (3b/(G/A/(3B/A/G/) |
+!ff!(3^f'/(A/B/(3c/B/A/) e'//(c'//a//f//e//c//A//F// !>(!E//C//E//A//c//e//a//!>)!c'//) | !p!(3e'/(A/B/(3c/B/A/) (3d'/(A/B/(3c/B/A/) (3c'/(A/B/(3c/B/A/) | (3L=f/(D/E/(3=F/E/D/ (3G/F/D/(3d/B/G/ (3g/f/d/(3B/G/F/) |
+(3d'/(G/A/(3B/A/G/) (3c'/(G/A/(3B/A/G/) (3b/(G/A/(3B/A/G/) | (3Le/(A/B/(3c/B/A/ (3e/d/c/(3a/g/f/ (3c'/a/e/(3c/A/E/) | (3c'/(A/B/(3c/B/A/) (3b/(A/B/(3c/B/A/) (3a/(A/B/(3c/B/A/) |
+L^d//(A//B//=c//B//A//F//^D//) Lb//(A//B//c//B//A//F//D//) La//(A//B//c//B//A//F//D//) | "^rallent."(3Lg/(G/B/)(3Lf/(G/B/) (3L=f/(G/B/)(3Le/(G/B/) (3Ld/(E/G/)(3LB/(E/G/) || [M:2/4]A2 z2 ||
+[M:4/4]z8 | z8 | z4 z2 !mf!(Be) | "_cresc. molto"(e'6 =f'2 |
+"_accelerando"!ff!a2 e'2 a2 d'2 | c'4- c')&(b (3aec | BF) (c/B/^E/F/ A/^G/=G//F//E//=E// (3^DEc | "^ritard."!>(!B4 !>)!A2) !mf!(=f2 || [K:F]
+A2 e2 A2 d2 | A2- A2/7^G2/7A2/7B2/7A2/7c2/7B2/7 A2) (d2 | G2- G2/7^F2/7G2/7A2/7G2/7B2/7A2/7 c2 G2) | (F2- F/^G/=B/d/ !<(!f/=g/"^ritard."^g/a/ c'/d'/e'/!<)!"^ten."f'/) |
+"_acceler. e cresc."a2 e'2 a2 d'2 | !ff!^c'4- c'(=b (3ae^c | =B^F ^c/B/^E/F/ A/^G/=G//F//E//=E// (3^DEc | !>(!=B4 !>)!A2) !>(!(=f2 |
+!>)!A)z !>(!(e2 !>)!A)z !>(!(d2 | !>)!A2- A2/7^G2/7A2/7B2/7A2/7c2/7B2/7 (3A)&(dc =g/f/b/a/ | M=B2 ag M_B2 ag | A2) !cresc!(gf cAGF |
+f2 c2 B2 A2 | D2) (AG _D2 AG) | (LF/A/c/f/) (LB/_d/f/b/) (Lc/f/a/c'/) (Lb/_d'/f'/g'/) | !<(!a'8- | !<)!a'z z2 z4 |]
