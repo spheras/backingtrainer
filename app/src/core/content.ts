@@ -36,28 +36,34 @@ export async function catalogue(): Promise<PieceCard[]> {
 }
 
 const file = (c: PieceCard, f: string) => `${ROOT}${c.id}/${f}?v=${c.rev}`
+/** What makes up a piece, apart from its page. In a duet, a score for each voice. */
+const parts = (c: PieceCard) => ['score.musicxml', ...(c.duo ? ['score2.musicxml'] : c.alone ? [] : ['backing.mp3'])]
 export async function pieceInfo(card: PieceCard): Promise<PieceInfo> {
   if (card.imported) return (await (await db()).get('pieces', card.id))!.info
   const x = JSON.parse(new TextDecoder().decode(await get(file(card, 'piece.json'))))
   return { ...card, ...x, hasSolo: true }
 }
 
-export interface PieceFiles { score: ArrayBuffer; /** null: a piece for one */ backing: ArrayBuffer | null; solo: ArrayBuffer | null }
-export async function pieceFiles(card: PieceCard, progress: (f: number) => void = () => {}): Promise<PieceFiles> {
+/** Twenty seconds of it, to know what it is about */
+export const sample = (c: PieceCard) => (c.imported ? null : file(c, 'sample.mp3'))
+
+export interface PieceFiles { score: ArrayBuffer; /** null: a piece for one */ backing: ArrayBuffer | null; /** only in one's own pieces: the rest is played on the spot */ solo: ArrayBuffer | null }
+export async function pieceFiles(card: PieceCard, progress: (f: number) => void = () => {}, part = 1): Promise<PieceFiles> {
   if (card.imported) {
     const p = (await (await db()).get('pieces', card.id))!
     return { score: await p.score.arrayBuffer(), backing: p.backing ? await p.backing.arrayBuffer() : null, solo: p.solo ? await p.solo.arrayBuffer() : null }
   }
-  const done = [0, 0, 0], tell = (i: number, w: number) => (f: number) => { done[i] = f * w; progress(done[0] + done[1] + done[2]) }
-  const [score, backing, solo] = await Promise.all([get(file(card, 'score.musicxml'), tell(0, 0.05)), card.alone ? null : get(file(card, 'backing.mp3'), tell(1, 0.6)), get(file(card, 'solo.mp3'), tell(2, card.alone ? 0.95 : 0.35))])
-  return { score, backing, solo }
+  if (card.duo) { const both = await Promise.all(parts(card).map(f => get(file(card, f)))); progress(1); return { score: both[part - 1], backing: null, solo: null } }
+  const done = [0, 0], tell = (i: number, w: number) => (f: number) => { done[i] = f * w; progress(done[0] + done[1]) }
+  const [score, backing] = await Promise.all([get(file(card, 'score.musicxml'), tell(0, card.alone ? 1 : 0.05)), card.alone ? null : get(file(card, 'backing.mp3'), tell(1, 0.95))])
+  return { score, backing, solo: null }
 }
 
 export async function stored(cards: PieceCard[]): Promise<Set<string>> {
   const c = await store(), out = new Set(cards.filter(x => x.imported).map(x => x.id))
   if (!c) return out
   const keys = new Set((await c.keys()).map(r => r.url))
-  for (const x of cards) if (!x.imported && ['piece.json', 'score.musicxml', 'solo.mp3', ...(x.alone ? [] : ['backing.mp3'])].every(f => keys.has(file(x, f)))) out.add(x.id)
+  for (const x of cards) if (!x.imported && ['piece.json', ...parts(x)].every(f => keys.has(file(x, f)))) out.add(x.id)
   return out
 }
 export const canStore = () => 'caches' in self

@@ -6,7 +6,7 @@ La versión nueva vive en `app/` (la app) y `tools/` (la fábrica de piezas). `s
 ## Abrir y probar
 - `abrir-app.cmd`: compila y sirve por https en el ordenador y en la wifi. El cambio de velocidad y el micrófono solo funcionan con https o localhost.
 - Node portátil: `export PATH=/e/BackingTrainer/.tools/node:$PATH`. En `app/`: `npm run dev | build | check | test`.
-- Pruebas de extremo a extremo (Python con playwright y Chrome instalado; sirven `dist/` en el puerto 4173): `python tests/app_e2e.py [escenario]` (`PART=1/3` reparte `everything`) y `python tests/sync_e2e.py`. `smooth` mide fotogramas: solo vale con el ordenador desocupado.
+- Pruebas de extremo a extremo (Python con playwright y Chrome instalado; sirven `dist/` en el puerto 4173): `python tests/app_e2e.py [escenario]` (`PART=1/3` reparte `everything`) y `python tests/sync_e2e.py [join]`. `smooth` mide fotogramas: solo vale con el ordenador desocupado.
 - El oído se mide con grabaciones simuladas: en `tools/`, `python -m bt.earcases DIR [pieza ...]`; en `app/`, `node tests/ear_bench.mjs DIR`. Lo que no puede empeorar es «right marked as mistake».
 
 ## Añadir una pieza
@@ -14,11 +14,12 @@ La versión nueva vive en `app/` (la app) y `tools/` (la fábrica de piezas). `s
 2. En `tools/`: `.venv/Scripts/python -m bt.build <id>` (con `PYTHONIOENCODING=utf-8`). Genera `app/public/content/<id>/` y `index.json`. Falla si lo que suena no coincide con la partitura o si una nota mantenida no se oye.
 3. En `app/`: `npm run build`.
 - `bt/folk.py`: melodías populares de la Nottingham Music Database (`scores/nottingham.abc`), una línea en `LIST` cada una; tonalidad, secciones y banda se deducen. `bt/lied.py`: canciones de OpenScore (CC0) con su piano original; `python -m bt.lied <carpeta de MusicXML> <id>` guarda lo necesario en `scores/songs`. `bt/world.py`: canciones de muchos países; melodía (de Wikipedia, CC BY-SA) y acordes en `scores/world.txt`, y una línea en `LIST`. Las tres se graban con `bt.build <id>`.
-- Una pieza pesa 2-3 MB y GitHub Pages admite 1 GB en total: van unos 720 MB. Grabar todo otra vez también engorda el repositorio.
+- Una pieza pesa 1-3 MB (su acompañamiento y una muestra de 22 segundos) y GitHub Pages admite 1 GB en total: van unos 530 MB. Los estudios y los dúos, que no llevan grabación, casi nada. Grabar todo otra vez también engorda el repositorio.
 - Fuentes nuevas: licencia compatible y autores con los derechos vencidos en España (fallecidos antes de 1987, 80 años). Colección Essen, no: su licencia no deja.
 - Tocar `arrange.py` o `render.py` da por caducadas todas las piezas de `bt.build`: sin ids, las graba todas otra vez.
 - `bt/legacy.py` trae el catálogo de 2017 (rama `origin/compositions`): `python -m bt.legacy <carpeta> [id ...]`. Despliega las repeticiones en el orden en que suena el MIDI, corta por movimientos y acepta acompañamiento en mp3. El usuario también puede añadir sus MusicXML, con o sin audio, desde la propia app.
-- `alone`: pieza para uno, sin acompañamiento (`backing.mp3` no existe). Suena la flauta guía y, si se quiere, el metrónomo. Si tampoco hay grabación del solo, `audio/voice.ts` lo toca en el momento.
+- `alone`: pieza para uno, sin acompañamiento (`backing.mp3` no existe). `duo`: dos flautas sin grabación (`score.musicxml` y `score2.musicxml`, `solo` y `second`): se elige voz y la app toca la otra.
+- La flauta no se graba: `audio/voice.ts` la toca en el momento con nueve notas reales (`assets/flute.mp3`, de `python -m bt.voice`) y la fuerza de cada nota, que `bt/voice.py` mide en la interpretación de la fábrica (cuarto número de cada nota de `solo`). Los dos archivos son el mismo instrumento: lo que cambie en uno, cambia en el otro.
 - `tools/samples/` (sonidos y sfizz) y `app/public/content/` no están en git.
 
 ## Catálogo
@@ -33,9 +34,10 @@ Un archivo en `app/src/fx/` que cumpla `Effect` (`types.ts`) y una línea en `in
 ## Lo que no se ve en el código
 - Se maneja con el dedo: todo control mide al menos 40 px y los gestos del atril (pellizcar, dos toques, mantener y arrastrar) están en `core/touch.ts`. Escenario `touch`.
 - Un único reloj: el del audio. Cursor, metrónomo, bucles y efectos salen de `TimeMap` (`core/time.ts`). Nada lleva su propio temporizador.
-- `signalsmith-stretch`: necesita `numberOfInputs: 1` (con 0 no suena nada) y solo admite una orden futura pendiente, y el audio se le da en un único bloque (en varios se queda mudo). Por eso `audio/engine.ts` tiene su cola de órdenes.
+- `signalsmith-stretch`: necesita `numberOfInputs: 1` (con 0 no suena nada) y solo admite una orden futura pendiente, y el audio se le da en un único bloque (en varios se queda mudo). Por eso cada estirador de `audio/engine.ts` tiene su cola de órdenes.
 - En MIDI, soltar una nota apaga todas las de su altura, también la que acaba de empezar: `restrike` (`render.py`) suelta cada una antes de que se repita. Y sfizz se salta notas sin avisar si el disco va tarde: `play` repite la toma hasta que dos salgan idénticas.
 - Los finales se apagan solos: `farewell` (`render.py`) deja sonar la última nota y la app no da la pieza por acabada hasta que calla (`tail`).
+- La flauta guía viene apagada y no se prepara hasta que se pide; entra en mitad de la música (`Engine.join`). Banda y flauta van por dos estiradores que reciben las mismas órdenes para los mismos instantes: `sync_e2e.py join` lo mide.
 - Una pieza de cinco minutos ocupa 160 MB de audio ya descomprimido, y el cambio de velocidad necesita otro tanto: solo se prepara si hace falta, y todo se suelta al salir del atril.
 - La partitura se dibuja en un worker, un SVG por sistema, cada uno en su capa. Juntarlos vuelve a dar tirones.
 - El papel se desplaza con las notas; el lienzo de los efectos queda fijo entre ambos (`.glass`).

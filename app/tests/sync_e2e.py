@@ -19,11 +19,11 @@ JS = """async ([wav, rate, secs]) => { const e = __stand.e; await e.load(await (
  return out }"""
 LOOP = JS.replace("[wav, rate, secs]", "[wav, rates, gap]").replace("await e.start(n => n ? null : { from, to: 29, rate, count: [0, .4], accents: 2, countLength: .8, tail: .1, clicks: [] }, rate !== 1);", "const all = []; const add = e.add.bind(e); e.add = at => { add(at); const x = e.passes.at(-1); if (!all.includes(x)) all.push(x) }; await e.start(n => n >= rates.length ? null : { from, to: 5.4, rate: rates[n], count: gap ? [0, gap / 2] : [], accents: 2, countLength: gap, tail: .3, clicks: [] }, true);").replace("const p = e.passes[0].play; await new Promise(z => setTimeout(z, secs * 1000)); e.stop();", "await new Promise(z => setTimeout(z, 1000 * (1 + rates.reduce((a, r) => a + gap + 2.15 / r, 0)))); e.stop(); delete e.add;")
 LOOP = LOOP[:LOOP.index("const out = []")] + "return all.map(x => [7, 8, 9, 10].map(k => { const want = x.play + (k * .5 - from) / x.rate, w = env.filter(v => v[0] > want - .12 && v[0] < want + .12), top = Math.max(...w.map(v => v[1])); return top < .02 ? null : (w.find(v => v[1] > top * .5)[0] - want) * 1000 })) }"
-rates = [float(x) for x in sys.argv[1:]] or [1, .7, .5, 1.2]
+join = 'join' in sys.argv; rates = [float(x) for x in sys.argv[1:] if x != 'join'] or [1, .7, .5, 1.2]                  # join: only the solo that joins later
 with sync_playwright() as p:
     b = p.chromium.launch(channel='chrome', args=['--autoplay-policy=no-user-gesture-required', '--mute-audio']); g = b.new_page(); g.goto('http://127.0.0.1:4173/'); g.wait_for_selector('form'); g.fill('input[type=text]', 'T'); g.click('text=Empezar')
     g.click('.hero'); g.click('.acts .main'); g.wait_for_function('window.__stand&&__stand.s.phase=="ready"', timeout=30000); g.evaluate('x => { window.__wav = x }', 'data:audio/wav;base64,' + base64.b64encode(clicks()).decode()); bad = 0      # as numbers it took so much memory that the tab died
-    for r in rates:
+    for r in [] if join else rates:
         e = g.evaluate(JS, [None, r, 11]); miss = e.count(None); v = sorted(x for x in e if x is not None); h = len(v) // 2
         ok = miss == 0 and len(v) > 5 and abs(v[h]) < 15 and max(map(abs, v)) < 30; bad += not ok
         print(f"{'ok ' if ok else 'BAD'} speed {r}: {len(v)} clicks, median {v[h] if v else 0:+.1f} ms, worst {max(map(abs, v), default=0):.1f} ms, lost {miss}, first {e[0]}, last {e[-1]}")
@@ -31,4 +31,8 @@ with sync_playwright() as p:
         if len(sys.argv) > 1: break
         r = g.evaluate(LOOP, [None, rs, gap]); v = [x for q in r for x in q]; ok = len(r) == len(rs) and None not in v and max(map(abs, v)) < 30; bad += not ok
         print(f"{'ok ' if ok else 'BAD'} loop {rs} pause {gap}: worst {max((abs(x) for x in v if x is not None), default=0):.1f} ms, lost {v.count(None)}, passes {len(r)}")
+    for r in rates if join else []:                                                              # a solo that joins while the music sounds
+        e = g.evaluate(JS.replace("await e.load(await (await fetch(__wav)).arrayBuffer(), null);", "const raw = await (await fetch(__wav)).arrayBuffer(); await e.load(raw.slice(0), null);").replace("e.volume('band', .9); e.bandGain", "e.volume('solo', .9); e.soloGain").replace("e.bandGain.disconnect", "e.soloGain.disconnect")
+                       .replace("const p = e.passes[0].play;", "const p = e.passes[0].play; setTimeout(async () => { const s = (await c.decodeAudioData(raw)).getChannelData(0).slice(); await e.join(s) }, 2500);"), [None, r, 11]); v = [x for x in e if x is not None]; ok = len(v) > 5 and max(map(abs, v)) < 30 and None not in e[e.index(v[0]):]; bad += not ok
+        print(f"{'ok ' if ok else 'BAD'} joining at speed {r}: {len(v)} clicks, worst {max(map(abs, v), default=0):.1f} ms, silent before: {e.count(None)}")
     b.close(); sys.exit(bad)

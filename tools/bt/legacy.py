@@ -160,14 +160,14 @@ def one(folder, o):
         x, sr = sf.read(f['.mp3'], always_2d=True, dtype='float32'); assert sr == render.SR
         x = np.repeat(x, 2, 1) if x.shape[1] == 1 else x; N = max(len(x), len(fl)); x = np.pad(x, ((0, N - len(x)), (0, 0))); fl = np.pad(fl, (0, N - len(fl)))
         fl, acc = render.master(fl * 10 ** ((render.level(x) + 1 - render.level(fl[:, None])) / 20), x)
-    render.save(d / 'solo.mp3', fl); alone = bool(o.get('alone'))
+    alone = bool(o.get('alone')); build.sample(d, fl, None if alone else acc, solo, sec)
     if alone: (d / 'backing.mp3').unlink(missing_ok=True)
     else: render.save(d / 'backing.mp3', acc)
     rights = MINE if o.get('private') else o.get('rights') or 'Obra en dominio público. ' + o.get('by', 'Partitura del catálogo de 2017.')
     meta = dict(id=p.id, title=p.title, subtitle=p.subtitle, composer=p.composer, collection=p.collection, kids=False, bpm=round(bpm, 1), meter=list(sig), beat=p.beat, swing=False, key=p.key, bars=len(bars), duration=round(len(fl) / render.SR, 2),
                 instrument='Flauta', palette=list(o['palette']), ambience=o['ambience'], fire=[], about=o['about'], rights=rights, credits=build.CREDITS, private=bool(o.get('private')), alone=alone,
-                parts=['Grabación'] if o.get('mp3') else list({render.INST[k][6]: 0 for k in parts}), band=[[k, round(q, 3), round(x, 3), n] for k, v in parts.items() for q, x, n in v], recipe='legacy6')
-    m = build.package(d, meta, solo, sec, end)
+                parts=['Grabación'] if o.get('mp3') else list({render.INST[k][6]: 0 for k in parts}), band=[[k, round(q, 3), round(x, 3), n] for k, v in parts.items() for q, x, n in v], recipe='legacy7')
+    m = build.package(d, meta, solo, fl, sec, end)
     return f"{p.id:20} nivel {m['level']} ({m['points']}) {m['duration']:.0f}s {len(bars)} compases a {bpm:.0f}, coincide {same:.0%} flauta {med:+.0f} ms ({len(err)}/{len(solo)})"
 
 

@@ -2,8 +2,9 @@
 import hashlib, json, sys, time, traceback
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
-import numpy as np
-from . import render, score, level
+import numpy as np, soundfile as sf
+from scipy.signal import resample_poly
+from . import render, score, level, voice
 from .arrange import arrange
 from .music import line
 
@@ -15,17 +16,24 @@ def quarters(sec, end, step):
     q = np.arange(0, end + 1e-6, step); return [round(float(x), 3) for x in q], [round(sec(x), 4) for x in q]
 
 
-def package(d, meta, solo, sec, end, step=.25):
+def package(d, meta, solo, fl, sec, end, step=.25):
+    """`fl`: the flute as it was performed. It is not kept: the app plays it again with the same strength in every note."""
     q, t = quarters(sec, end, step); lvl, why, pts, rng = level.grade(solo, sec, meta['key'])
     meta = {**meta, 'level': meta.get('level') or lvl, 'reasons': why, 'points': pts, 'range': rng, 'keyName': score.keyname(meta['key']), 'end': end, 'map': {'q': q, 't': t},
-            'solo': [[round(a, 4), round(b, 4), c] for a, b, c in solo], 'files': {'score': 'score.musicxml', 'solo': 'solo.mp3', **({} if meta.get('alone') else {'backing': 'backing.mp3'})}}
+            'solo': voice.measured(fl, solo, sec)}
     (d / 'piece.json').write_text(json.dumps(meta, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
     return meta
 
 
+def sample(d, fl, acc, solo, sec, seconds=22):
+    """A taste of the piece for its page: everybody together, from the moment the tune begins"""
+    a = max(0, int((sec(min(q for q, x, *_ in solo if x > 0)) - .25) * render.SR)); x = (fl if acc is None else fl + acc.mean(1))[a:a + seconds * render.SR].copy(); n, m = int(.04 * render.SR), min(len(x) // 3, int(2.5 * render.SR))
+    x[:n] *= np.linspace(0, 1, n); x[-m:] *= np.cos(np.linspace(0, np.pi / 2, m)) ** 2; x = resample_poly(x, 320, 441) * min(3, .8 / np.abs(x).max()); sf.write(str(d / 'sample.mp3'), x.astype('f4'), 32000, format='MP3', subtype='MPEG_LAYER_III', compression_level=.65)
+
+
 def recipe(p): 
     src = ''.join((Path(__file__).parent / f).read_text(encoding='utf-8') for f in ('arrange.py', 'render.py'))
-    return hashlib.sha1((repr(p) + src).encode()).hexdigest()[:12]
+    return hashlib.sha1((repr(p) + src).encode()).hexdigest()[:11] + 'v'                       # v: the flute is played by the app
 
 
 def one(p):
@@ -35,12 +43,12 @@ def one(p):
     sec = render.clock(p); fl, acc, dry = render.perform(p, parts, sec, solo, p.id)
     err = render.onsets(dry, solo, sec); med = float(np.median(err)); p90 = np.percentile(np.abs(err - med), 90)
     assert len(err) >= min(6, len(solo) // 6) and abs(med) < 30, f'{p.id}: flute sounds {med:.0f} ms away from the score ({len(err)} notes measured)'
-    render.save(d / 'solo.mp3', fl); render.save(d / 'backing.mp3', acc)
+    render.save(d / 'backing.mp3', acc); sample(d, fl, acc, solo, sec)
     band = {render.INST[k][6]: 0 for k in parts}
     meta = dict(id=p.id, title=p.title, subtitle=p.subtitle, composer=p.composer, collection=p.collection, kids=p.kids, level=p.level, bpm=p.bpm, meter=list(p.meter), beat=p.beat, swing=p.swing, key=p.key,
                 bars=p.bars, duration=round(len(fl) / render.SR, 2), instrument='Flauta', palette=list(p.palette), ambience=p.ambience, fire=[b * p.bar for b in p.fire], about=p.about, rights=p.rights, credits=CREDITS,
                 parts=list(band), band=[[k, round(q, 3), round(x, 3), n] for k, v in parts.items() for q, x, n in v], recipe=recipe(p))
-    m = package(d, meta, solo, sec, p.end)
+    m = package(d, meta, solo, fl, sec, p.end)
     return f"{p.id:20} nivel {m['level']} ({m['points']}) {m['duration']:.0f}s  flauta {med:+.0f}±{p90:.0f} ms ({len(err)}/{len(solo)})  {sum(f.stat().st_size for f in d.iterdir()) / 1e6:.1f} MB  {time.time() - t0:.0f}s  {'; '.join(m['reasons'])}"
 
 

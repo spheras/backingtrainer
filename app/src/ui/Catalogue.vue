@@ -14,7 +14,7 @@ const groups = computed(() => arrange(p.pieces, sort.value, settings.reverse, id
 /** Touching the order in use turns it round */
 function by(k: Sort) { if (k === sort.value) settings.reverse = !settings.reverse; else { settings.sort = k; settings.reverse = false } }
 const total = computed(() => { const m = Math.round(p.pieces.reduce((a, c) => a + c.duration, 0) / 60); return m < 60 ? `${m} min` : `${Math.floor(m / 60)} h ${m % 60} min` })
-const under = (c: PieceCard) => [c.subtitle && (sort.value === 'author' || c.subtitle.includes(c.composer)) ? '' : c.composer, c.subtitle, c.alone ? 'sin banda' : ''].filter(Boolean).join(' · ')
+const under = (c: PieceCard) => [c.subtitle && (sort.value === 'author' || c.subtitle.includes(c.composer)) ? '' : c.composer, c.subtitle, c.duo ? 'a dúo' : c.alone ? 'sin banda' : ''].filter(Boolean).join(' · ')
 </script>
 <template>
   <p class="sum"><b class="num">{{ pieces.length }}</b> {{ pieces.length === 1 ? 'pieza' : 'piezas' }} <span>· {{ total }} de música</span></p>

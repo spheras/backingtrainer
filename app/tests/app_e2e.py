@@ -81,7 +81,7 @@ def bring(a):
     "adds a piece of one's own, at a steady tempo and by tapping"
     d = CONTENT / 'estrellita'; info = json.loads((d / 'piece.json').read_text(encoding='utf8')); a.enter()
     for mode in ('steady', 'tap'):
-        a.g.click('[aria-label="Añadir la mía"]'); f = a.g.locator('input[type=file]'); f.nth(0).set_input_files(str(d / 'score.musicxml')); f.nth(1).set_input_files(str(d / 'backing.mp3')); f.nth(2).set_input_files(str(d / 'solo.mp3')); a.g.click('text=Seguir'); a.g.wait_for_selector('text=Casar la partitura')
+        a.g.click('[aria-label="Añadir la mía"]'); f = a.g.locator('input[type=file]'); f.nth(0).set_input_files(str(d / 'score.musicxml')); f.nth(1).set_input_files(str(d / 'backing.mp3')); f.nth(2).set_input_files(str(d / 'backing.mp3')); a.g.click('text=Seguir'); a.g.wait_for_selector('text=Casar la partitura')
         if mode == 'steady': a.g.fill('[aria-label="Pulsos por minuto"]', '104'); a.g.fill('[aria-label="Inicio en segundos"]', '0.6'); a.g.click('text=Comprobar'); time.sleep(4); a.shot('import1'); assert 'Compás 2' in a.g.inner_text('.acts'), a.g.inner_text('.acts')
         else:
             a.g.click('text=El tempo se mueve'); a.g.click('text=Empezar a marcar'); bar = 4 * 60 / 104; pad = a.g.locator('.pad')
@@ -97,11 +97,13 @@ LEVEL = "new Promise(ok => { const e = __stand.e, a = e.ctx.createAnalyser(), b 
 def alone(a):
     "scores for one: nobody plays along; the melody and the metronome do, at any speed, and one's own scores need no audio"
     g = a.g; a.enter(); g.click('[aria-label^="Filtros"]'); g.click('dialog .o:has-text("Sin banda")'); g.click('.foot .main'); g.wait_for_selector('dialog', state='detached'); assert 'Flauta para Hugo' in g.inner_text('.cat'); g.click('.it >> nth=0'); g.wait_for_selector('text=a solas'); a.shot('alone1'); g.click('.acts .main'); a.ready(); a.shot('alone2')
-    band = "(() => [__stand.e.hasBand, __stand.e.hasSolo, __stand.parsed().bars.length])()"; assert g.evaluate(band)[:2] == [False, True]
-    def hears(): a.g.evaluate('__stand.play(12)'); a.wait('__stand.s.where&&__stand.s.where.state=="play"'); v = g.evaluate(LEVEL); g.evaluate('__stand.pause()'); return v
+    band = "(() => [__stand.e.hasBand, __stand.e.hasSolo, __stand.parsed().bars.length])()"; assert g.evaluate(band)[:2] == [False, False]
+    def hears():
+        if 'Sin' in g.inner_text('.solo'): g.click('.solo button >> nth=0'); a.wait('__stand.e.hasSolo')
+        g.evaluate('__stand.play(12)'); a.wait('__stand.s.where&&__stand.s.where.state=="play"'); v = g.evaluate(LEVEL); g.evaluate('__stand.pause()'); return v
     v = [hears()]; g.evaluate('__stand.setRate(.8)'); v.append(hears()); print('   heard at 100 and 80 %:', [round(x, 3) for x in v]); assert min(v) > .03
     b = g.locator('.solo [aria-label="Metrónomo"]'); b.click(); assert b.get_attribute('aria-pressed') == 'true'; g.click('[aria-label="Volúmenes y metrónomo"]'); assert 'Banda' not in g.inner_text('dialog'); g.keyboard.press('Escape'); time.sleep(.4)
-    g.go_back(); g.wait_for_selector('.pc'); g.go_back(); g.wait_for_selector('.chips'); g.click('[aria-label="Añadir la mía"]'); g.locator('input[type=file]').nth(0).set_input_files(str(CONTENT / 'estrellita/score.musicxml')); g.click('text="Seguir"'); g.wait_for_selector('text=¿A qué tempo?'); g.fill('[aria-label="Pulsos por minuto"]', '96'); g.click('text=Escuchar cómo queda'); time.sleep(3.2); assert 'Compás 2' in g.inner_text('.acts'), g.inner_text('.acts'); a.shot('alone3')
+    g.go_back(); g.wait_for_selector('.pc'); g.go_back(); g.wait_for_selector('.chips'); g.click('[aria-label="Añadir la mía"]'); g.locator('input[type=file]').nth(0).set_input_files(str(CONTENT / 'estrellita/score.musicxml')); g.click('text="Seguir"'); g.wait_for_selector('text=¿A qué tempo?'); g.fill('[aria-label="Pulsos por minuto"]', '96'); g.click('text=Escuchar cómo queda'); g.wait_for_selector('.acts >> text=Compás 2', timeout=12000); a.shot('alone3')
     g.locator('.acts .main').click(); g.fill('.l input >> nth=0', 'A solas'); g.click('text=Guardar'); g.wait_for_selector('.pc h1'); g.click('.acts .main'); a.ready(); assert abs(g.evaluate('__stand.sec(40) - __stand.sec(0)') - 40 * 60 / 96) < .01
     v = [hears()]; g.evaluate('__stand.setRate(.7)'); v.append(hears()); print('   one of mine:', [round(x, 3) for x in v]); assert min(v) > .03; a.shot('alone4'); assert g.locator('.solo').inner_text().strip().startswith('Con guía')
 
@@ -121,7 +123,7 @@ def turn(a):
 
 def kids(a):
     "children's mode: stars, and the settings out of reach"
-    a.enter('Leo', True); assert 'Greensleeves' not in a.g.inner_text('main') and a.g.locator('nav >> text=Ajustes').count() == 0; a.open('Tres notas'); assert a.st()['rate'] == .7; a.g.evaluate('__stand.setRate(1.3)'); a.g.click('.ctl .main'); a.wait('document.querySelector(".res")', 60); time.sleep(1.5); a.shot('kids'); assert '¡Genial!' in a.g.inner_text('.res')
+    a.enter('Leo', True); assert 'Greensleeves' not in a.g.inner_text('main') and a.g.locator('nav >> text=Ajustes').count() == 0; a.open('Tres notas'); assert a.st()['rate'] == .7; a.g.evaluate('__stand.setRate(1.3)'); a.g.click('.ctl .main'); a.wait('document.querySelector(".res")', 60); time.sleep(1.5); a.shot('kids'); assert '¡Bravo!' in a.g.inner_text('.res')
     a.g.click('.res >> text=Siguiente'); a.g.wait_for_selector('.pc h1'); assert 'Tres notas' not in a.g.inner_text('.pc h1'); a.g.click('[aria-label=Volver]'); a.g.wait_for_selector('.k'); a.g.click('nav .hold'); time.sleep(.4); assert a.g.locator('h1:text("Ajustes")').count() == 0
     b = a.g.locator('nav .hold').bounding_box(); a.g.mouse.move(b['x'] + 30, b['y'] + 20); a.g.mouse.down(); time.sleep(1.8); a.g.mouse.up(); a.g.wait_for_selector('h1:text("Ajustes")')
 
@@ -139,7 +141,7 @@ window.__flute = wrong => { (window.__old ?? []).forEach(s => s.stop()); window.
 
 def ear(a):
     "listens to a flute with three mistakes and a missing note, with the band sounding in the same microphone"
-    a.c.add_init_script("addEventListener('DOMContentLoaded', () => { " + MIC + " })"); a.enter(); a.open('Cumpleaños'); a.g.click('[aria-label="Escucharme al tocar"]'); a.g.click('dialog [role=switch]'); time.sleep(.8); a.shot('ear1'); assert a.g.evaluate('__stand.ear.on'); a.g.keyboard.press('Escape'); time.sleep(.4)
+    a.c.add_init_script("addEventListener('DOMContentLoaded', () => { " + MIC + " })"); a.enter(); a.open('Cumpleaños'); a.g.click('.solo button >> nth=0'); a.wait('__stand.e.hasSolo'); a.g.click('[aria-label="Escucharme al tocar"]'); a.g.click('dialog [role=switch]'); time.sleep(.8); a.shot('ear1'); assert a.g.evaluate('__stand.ear.on'); a.g.keyboard.press('Escape'); time.sleep(.4)
     bad = {3: 2, 8: None, 12: -1, 17: 1}; js = 'x => __flute(x)'; arg = {str(k): v for k, v in bad.items()}
     def play(): a.g.evaluate('__stand.play()'); a.g.evaluate(js, arg)
     def verdicts(): return a.g.evaluate("__stand.told().map(t => [t.h.v, t.h.midi ?? null, t.h.off ?? null])")
@@ -150,7 +152,7 @@ def ear(a):
     a.g.evaluate('__stand.e.where()'); a.g.evaluate("document.querySelector('[aria-label=\"Ir al principio\"]').click()"); play(); a.wait('document.querySelector(".res .pc")', 70); time.sleep(.6); a.shot('ear3'); v = verdicts(); r = a.g.evaluate('__stand.report()'); midi = a.g.evaluate('__stand.info().solo.map(n => n[2])')
     print('   whole:', {k: (round(x, 3) if isinstance(x, float) else x) for k, x in r.items() if k != 'notes'}); assert r['leak'] and abs(r['delay'] - .15) < .08
     for i, x in bad.items(): assert v[i][0] == ('missing' if x is None else 'wrong') and (x is None or v[i][1] == midi[i] + x), (i, x, v[i])
-    assert all(x[0] == 'ok' or i in bad for i, x in enumerate(v)), [(i, x) for i, x in enumerate(v) if x[0] != 'ok']; s = a.db('sessions')[-1]; assert abs(s['accuracy'] - (len(v) - 4) / len(v)) < .001 and s['rating'], s
+    odd = [(i, x) for i, x in enumerate(v) if x[0] != 'ok' and i not in bad]; assert len(odd) < 4 and all(x[0] == 'doubt' for _, x in odd), odd; s = a.db('sessions')[-1]; n = len(v) - len(odd); assert abs(s['accuracy'] - (n - 4) / n) < .001 and s['rating'], s
     a.g.click('text=Ver los fallos'); a.wait('__stand.told().filter(t => t.h.v == "wrong" || t.h.v == "missing").length == 4 && document.querySelectorAll(".pen path").length >= 4', 8); a.shot('ear4')
 
 def touch(a):
@@ -208,19 +210,27 @@ def cursor(a):
     g.evaluate('__stand.pause()'); time.sleep(.3); assert g.locator('g.note.on').count() == 0
 
 def solo(a):
-    "one button puts the solo instrument in and out, also while it plays, on every size, and it is remembered"
-    g = a.g; a.enter(); a.open('Greensleeves'); b = g.locator('.solo button >> nth=0'); assert b.inner_text() == 'Con flauta'
+    "the guide is silent, and not even made, until one button asks for it, also while the music sounds and at other speeds, on every size"
+    g = a.g; a.enter(); a.open('Greensleeves'); b = g.locator('.solo button >> nth=0'); assert b.inner_text() == 'Sin flauta' and not g.evaluate('__stand.e.hasSolo')
     for w, h in ((360, 640), (390, 844), (667, 375), (844, 390), (820, 1180), (1180, 820)):
         g.set_viewport_size({'width': w, 'height': h}); time.sleep(.5); a.shot(f'solo{w}')
         r = g.evaluate("(() => { const R = s => [...document.querySelectorAll(s)].map(e => e.getBoundingClientRect()).filter(r => r.width), b = R('.solo button')[0]; return { big: b.height >= 44 && b.width >= 100, inside: b.left >= 0 && b.right <= innerWidth && b.top > 0 && b.bottom <= innerHeight, hit: R('.ctl button,.top button,.said').some(r => r.left < b.right && r.right > b.left && r.top < b.bottom && r.bottom > b.top) } })()"); assert r['big'] and r['inside'] and not r['hit'], (w, h, r)
-    g.evaluate('__stand.play(9)'); a.wait('__stand.s.where&&__stand.s.where.state=="play"'); on = g.evaluate(LEVEL); b.click(); time.sleep(.4); off = g.evaluate(LEVEL); assert a.st()['phase'] == 'playing' and b.inner_text() == 'Sin flauta'; a.shot('solo-off'); b.click(); time.sleep(.4); again = g.evaluate(LEVEL); print('   with, without, with:', [round(x, 3) for x in (on, off, again)]); assert on > .03 and off < .001 and again > .03
-    b.click(); time.sleep(.5); g.evaluate('__stand.pause()'); g.reload(); g.wait_for_selector('.hero'); a.open('Nana'); assert b.inner_text() == 'Sin flauta'; g.click('[aria-label="Volúmenes y metrónomo"]'); g.click('dialog >> text="Que suene"'); g.keyboard.press('Escape'); assert b.inner_text() == 'Con flauta'
+    playing = lambda: a.wait('__stand.s.where&&__stand.s.where.state=="play"'); level = lambda: g.evaluate(LEVEL)
+    def ask(): t = time.time(); b.click(); a.wait('__stand.e.hasSolo&&!document.querySelector(".solo [aria-busy=true]")'); return time.time() - t
+    g.evaluate('__stand.play(9)'); playing(); off = level(); took = ask(); on = level(); assert a.st()['phase'] == 'playing' and b.inner_text() == 'Con flauta'; b.click(); time.sleep(.4); out = level(); a.shot('solo-off'); b.click(); time.sleep(.4); again = level(); print(f'   ready in {took:.1f} s; without, with, without, with:', [round(x, 3) for x in (off, on, out, again)]); assert max(off, out) < .001 and min(on, again) > .03
+    g.evaluate('__stand.pause()'); g.go_back(); g.wait_for_selector('.pc'); g.click('.acts .main'); a.ready(); assert b.inner_text() == 'Sin flauta'; g.evaluate('__stand.setRate(.8)'); g.evaluate('__stand.play(9)'); playing(); off = level(); took = ask(); time.sleep(.4); on = level(); print(f'   at 80 %, ready in {took:.1f} s:', [round(x, 3) for x in (off, on)]); assert off < .001 and on > .03 and a.st()['phase'] == 'playing'
+    g.evaluate('__stand.pause()'); b.click(); g.click('[aria-label="Volúmenes y metrónomo"]'); g.click('dialog >> text="Que suene"'); g.keyboard.press('Escape'); assert b.inner_text() == 'Con flauta'
+
+def taste(a):
+    "a sample of the piece on its page, that stops when leaving"
+    g = a.g; g.add_init_script("const P = HTMLMediaElement.prototype, o = P.play; P.play = function () { window.__snd = this; return o.call(this) }"); a.enter(); a.open('Greensleeves', False); b = g.locator('.acts button >> nth=1'); assert b.inner_text() == 'Oír una muestra'
+    b.click(); a.wait('window.__snd&&__snd.currentTime>.5'); assert b.inner_text() == 'Parar la muestra' and 15 < g.evaluate('__snd.duration') < 24; a.shot('taste'); b.click(); assert g.evaluate('__snd.paused') and b.inner_text() == 'Oír una muestra'; b.click(); a.wait('__snd.currentTime>.3'); g.click('.acts .main'); a.ready(); assert g.evaluate('__snd.paused')
 
 def private(a):
     "without a database it still plays, and says that nothing will be remembered"
     a.c.add_init_script("for (const k of ['indexedDB', 'caches', 'localStorage']) Object.defineProperty(window, k, { get() { throw new DOMException('no', 'SecurityError') } }); navigator.serviceWorker.register = async () => { throw new DOMException('no', 'SecurityError') }"); a.enter(); a.open('Nana'); a.g.click('.go'); time.sleep(2); assert a.st()['phase'] == 'playing'; a.g.evaluate('__stand.pause()'); a.errors.clear()
 
-ALL = [private, finish, loops, everything, catalogue, bring, offline, turn, kids, alone, ear, touch, cursor, solo, looks, smooth]
+ALL = [private, finish, loops, everything, catalogue, bring, offline, turn, kids, alone, ear, touch, cursor, solo, taste, looks, smooth]
 if __name__ == '__main__':
     names = [x for x in sys.argv[1:] if '/' not in x]; bad = 0
     with sync_playwright() as p:

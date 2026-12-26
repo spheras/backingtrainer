@@ -98,7 +98,7 @@ export function judge(mic: ArrayLike<number>, ref: ArrayLike<number>, sr: number
   const out: Heard[] = seen.map(x => {
     let k = 1; for (const c of near) if (x.s[c] > x.s[k]) k = c
     const rival = x.s[k], prev = expected[x.n - 1]?.midi, next = expected[x.n + 1]?.midi, who = x.e.midi + CAND[k]
-    if (x.own < floor && rival < floor) return { v: x.hide[4] > 0.5 * loud || x.len < 0.12 ? 'doubt' : 'missing' }                       // the band may be covering it
+    if (x.own < floor && rival < floor) return { v: x.hide[4] > 0.5 * loud || x.len < 0.16 || x.own > floor * 0.5 ? 'doubt' : 'missing' }                       // the band may be covering it, or it was soft, as the lowest notes are
     if (x.own >= rival * 0.92) {
       if (x.len > 0.2 && x.odd < 0.06 * x.even && x.s[8] > x.own && x.hide[8] < 0.3 * x.s[8]) return { v: 'wrong', midi: x.e.midi + 12 }
       if (x.len > 0.2 && x.sub > 0.9 * x.odd && x.hide[0] < 0.15 * x.s[0]) return { v: 'wrong', midi: x.e.midi - 12 }

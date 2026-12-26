@@ -13,7 +13,7 @@ export default defineConfig({
       registerType: 'prompt',       // never reloads by itself: somebody may be playing
       injectRegister: false,
       includeAssets: ['icons/*'],
-      workbox: { globPatterns: ['**/*.{js,mjs,css,html,woff2,svg,png,webp,wasm}'], globIgnores: ['content/**'], maximumFileSizeToCacheInBytes: 12_000_000 },
+      workbox: { globPatterns: ['**/*.{js,mjs,css,html,woff2,svg,png,webp,wasm,mp3}'], globIgnores: ['content/**'], maximumFileSizeToCacheInBytes: 12_000_000 },
       manifest: {
         name: 'BackingTrainer', short_name: 'BackingTrainer', description: 'Practica leyendo partituras con una banda de verdad detrás',
         lang: 'es', display: 'fullscreen', display_override: ['fullscreen', 'standalone'], orientation: 'any', start_url: './', background_color: '#0c2027', theme_color: '#0c2027',

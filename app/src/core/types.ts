@@ -5,14 +5,14 @@ export interface PieceCard {
   id: string; title: string; subtitle: string; composer: string; collection: string
   kids: boolean; level: number; duration: number; bpm: number; keyName: string
   palette: [string, string, string]; ambience: Ambience; instrument: string; range: [number, number]
-  contour: number[]; size: number; rev: string; imported?: boolean; /** a score for one: nobody plays along */ alone?: boolean
+  contour: number[]; size: number; rev: string; imported?: boolean; /** a score for one: nobody plays along */ alone?: boolean; /** two voices and no recording: one is for the player, the other is played on the spot */ duo?: boolean
 }
 
 /** Everything about a piece. Positions are quarter notes from the first bar; `map` turns them into seconds of audio. */
 export interface PieceInfo extends PieceCard {
   meter: [number, number]; beat: number; swing: boolean; bars: number; end: number
   map: { q: number[]; t: number[] }
-  solo: [number, number, number][]
+  /** quarter, length, midi and how strongly the guide plays it */ solo: [q: number, d: number, midi: number, v?: number][]; /** the other voice of a duet */ second?: [q: number, d: number, midi: number, v?: number][]
   band: [string, number, number, number][]
   parts: string[]; fire: number[]; reasons: string[]; about: string; rights: string; credits: string
   hasSolo: boolean
@@ -32,7 +32,7 @@ export interface PieceState {
   key: string; profile: string; piece: string
   rate: number; plays: number; completed: number; seconds: number; last: number
   /** fastest speed finished from start to end, and the fastest one rated clean */ best: number; clean: number
-  stars: number; fav: boolean
+  stars: number; fav: boolean; /** the voice of a duet that was chosen */ part?: 1 | 2
   /** bar index -> how often it was repeated or stopped at */ heat: Record<number, number>
   loop?: [number, number]
   /** accuracy of the last time it was listened to from start to end */ acc?: number
@@ -50,9 +50,8 @@ export interface Settings {
   /** bars a note waits before the effect takes it */ late: number
   cursor: 'frame' | 'block' | 'glow' | 'line' | 'none'; /** the ones that glide leave a tail */ tail: boolean; /** its colour, in fx/looks.ts */ tone: string; /** the note that sounds takes that colour */ lit: boolean; fps: boolean
   /** which defaults these settings have known, to bring the looks up to date once */ look: number
-  /** judge the playing with the microphone */ ear: boolean; /** and let the guide sound meanwhile */ guide: boolean
+  /** judge the playing with the microphone */ ear: boolean
   /** the gestures of the stand have been explained */ shown: boolean
-  /** the solo instrument of the recording sounds */ solo: boolean
   volBand: number; volSolo: number; volClick: number; click: boolean
   countIn: 0 | 1 | 2; wait: 0 | 3 | 6; loopBreath: boolean; a4: number
   speakers: Speaker[]; speaker: string; keepAwake: boolean

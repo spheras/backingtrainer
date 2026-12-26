@@ -18,7 +18,7 @@ export const FACETS: Record<FacetId, Facet> = {
   level: { name: 'Nivel', of: p => [String(p.level)], labels: Object.fromEntries(LEVELS.map((l, i) => [i, l]).filter(([, l]) => l)) },
   instrument: { name: 'Instrumento', of: fits, labels: Object.fromEntries(INSTRUMENTS.map(i => [i.name, i.name])) },
   mark: { name: 'Lo tuyo', of: (_, s) => [...(s?.fav ? ['fav'] : []), !s?.plays ? 'new' : s.completed ? 'done' : 'half'], labels: { fav: 'Favoritas', new: 'Sin tocar', half: 'A medias', done: 'Terminadas' } },
-  band: { name: 'Acompañamiento', of: p => [p.alone ? 'alone' : 'band'], labels: { band: 'Con banda', alone: 'Sin banda' } },
+  band: { name: 'Acompañamiento', of: p => [p.duo ? 'duo' : p.alone ? 'alone' : 'band'], labels: { band: 'Con banda', duo: 'A dúo', alone: 'Sin banda' } },
   time: { name: 'Duración', of: p => [length(p.duration)], labels: Object.fromEntries([60, 180, 300].map(n => [length(n), length(n)])) },
   signs: { name: 'Sostenidos o bemoles', of: p => { const n = signature(p.keyName); return n === null ? [] : [String(Math.min(4, Math.abs(n)))] }, labels: { 0: 'Ninguno', 1: 'Uno', 2: 'Dos', 3: 'Tres', 4: 'Cuatro o más' } },
   kind: { name: 'Colección', of: p => [kindOf(p)] },

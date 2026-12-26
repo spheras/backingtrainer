@@ -17,7 +17,7 @@ const heard = computed(() => (p.report && !p.report.deaf ? p.report : null)), pc
 const bits = computed(() => { const r = heard.value; return r ? [r.wrong && plural(r.wrong, 'cambiada', 'cambiadas'), r.missing && plural(r.missing, 'sin sonar', 'sin sonar'), r.doubt && plural(r.doubt, 'que no he oído bien', 'que no he oído bien')].filter(Boolean).join(' · ') : '' })
 watch(heard, r => { if (r) mine.value = ratingFor(r.accuracy) }, { immediate: true })
 function choose(r: Rating) { mine.value = r; emit('rated', r); void saveRating({ ...p.session, rating: r }) }
-function follow() { void swap({ piece: p.next!.id, stand: false, listen: false, loop: null }, 1) }
+function follow() { void swap({ piece: p.next!.id, stand: false, loop: null }, 1) }
 </script>
 <template>
   <div class="res" role="dialog" aria-modal="true" aria-label="Final de la pieza">

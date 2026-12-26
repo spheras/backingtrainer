@@ -3,6 +3,7 @@
 import json, sys, numpy as np, soundfile as sf
 from pathlib import Path
 from scipy.signal import fftconvolve, resample_poly, butter, sosfilt
+from . import voice
 C = Path(__file__).resolve().parents[2] / 'app/public/content'; SR = 24000
 def load(f):
     x, s = sf.read(f); x = x.mean(1) if x.ndim > 1 else x; g = np.gcd(SR, s); return resample_poly(x, SR // g, s // g)
@@ -11,8 +12,8 @@ def room(r, t60=.45):
 def clicks(ref, at, amp=.5):
     for k, t in enumerate(at): i = int(t * SR); n = int(.08 * SR); f = 1760 if k % 4 == 0 else 1175; ref[i:i + n] += amp * np.sin(2 * np.pi * f * np.arange(n) / SR) * np.exp(-np.arange(n) / (.012 * SR))
 def case(pid, seed, limit=70):
-    r = np.random.default_rng(seed); d = json.loads((C / pid / 'piece.json').read_text(encoding='utf8')); at = lambda x: float(np.interp(x, d['map']['q'], d['map']['t'])); band, solo = load(C / pid / 'backing.mp3'), load(C / pid / 'solo.mp3')
-    lead = 2.4; notes = [(at(a), at(a + b), m) for a, b, m in d['solo']][:limit]; L = int((notes[-1][1] + 1.2) * SR); band, solo = np.resize(band, max(L, len(band)))[:L], solo[:L]; pre = int(lead * SR)
+    r = np.random.default_rng(seed); d = json.loads((C / pid / 'piece.json').read_text(encoding='utf8')); at = lambda x: float(np.interp(x, d['map']['q'], d['map']['t'])); band = load(C / pid / 'backing.mp3'); solo = resample_poly(voice.live(d['solo'], at, len(band) / SR), 80, 147)
+    lead = 2.4; notes = [(at(a), at(a + b), m) for a, b, m, *_ in d['solo']][:limit]; L = int((notes[-1][1] + 1.2) * SR); band, solo = np.resize(band, max(L, len(band)))[:L], solo[:L]; pre = int(lead * SR)
     ref = np.concatenate([np.zeros(pre), band * .9]); clicks(ref, [.2 + .55 * k for k in range(4)]); mine = np.zeros(len(ref) + 2 * SR); truth = []; lag = .21; habit = .035
     for a, b, m in notes:
         i, j = int(a * SR), min(L, int(b * SR)); k = r.random(); e = 0

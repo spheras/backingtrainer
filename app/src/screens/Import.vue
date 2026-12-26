@@ -32,7 +32,7 @@ let raf = 0
 /** Without a band the melody is made here, at the tempo that has been chosen */
 const long = () => map.value!.sec(parsed.value!.end) + 1.2
 async function run(kind: 'tap' | 'check') {
-  halt(); if (alone.value && map.value) await e.load(null, voice(parsed.value!.notes, q => map.value!.sec(q), e.ctx.sampleRate, long())); e.delay = speaker.value.delay; e.volume('band', 0.9); e.volume('solo', 0.7); e.volume('click', kind === 'check' ? 0.8 : 0); const p = parsed.value!, m = map.value
+  halt(); if (alone.value && map.value) { await e.load(null, null, long()); await e.join(await voice(parsed.value!.notes, q => map.value!.sec(q), e.ctx, long())) } e.delay = speaker.value.delay; e.volume('band', 0.9); e.volume('solo', 0.7); e.volume('click', kind === 'check' ? 0.8 : 0); const p = parsed.value!, m = map.value
   if (kind === 'tap') taps.value = []
   const clicks = kind === 'check' && m ? p.bars.flatMap(b => b.beats.map((q, i) => ({ at: m.sec(q), strong: i === 0 }))).filter(c => c.at > 0) : []
   running.value = kind; await e.start(n => (n ? null : { from: 0, to: e.duration - 0.1, rate: 1, count: [], accents: 1, countLength: 0, tail: 0.05, clicks }), false)

@@ -5,7 +5,7 @@ import { applySession, newState } from './practice'
 import { catalogue, stored, tidy } from './content'
 
 const DEFAULTS: Settings = {
-  whole: false, sort: 'level', reverse: false, zoom: 1, paper: 'paper', names: false, fx: 'none', quality: 'auto', detail: 1, late: 1, hue: 'none', cursor: 'frame', tail: true, tone: 'red', lit: true, look: 1, fps: false, ear: false, guide: false, shown: false, solo: true, volBand: 0.9, volSolo: 0.7, volClick: 0.7, click: false, countIn: 1, wait: 0, loopBreath: true, a4: 440,
+  whole: false, sort: 'level', reverse: false, zoom: 1, paper: 'paper', names: false, fx: 'none', quality: 'auto', detail: 1, late: 1, hue: 'none', cursor: 'frame', tail: true, tone: 'red', lit: true, look: 1, fps: false, ear: false, shown: false, volBand: 0.9, volSolo: 0.7, volClick: 0.7, click: false, countIn: 1, wait: 0, loopBreath: true, a4: 440,
   speakers: [{ id: 'device', name: 'Este dispositivo', delay: null }], speaker: 'device', keepAwake: true,
 }
 export const settings = reactive<Settings>({ ...DEFAULTS })
