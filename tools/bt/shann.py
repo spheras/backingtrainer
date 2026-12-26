@@ -12,6 +12,14 @@ VALENTINE = dict(
     composer="Robert Valentine",
     rights=SHANN.format(what="Flute and bass", licence=SA),
 )
+BOISMORTIER = dict(
+    composer="Joseph Bodin de Boismortier",
+    rights=SHANN.format(what="Flute and bass, corrected with the print of 1733,", licence=NC),
+)
+MARCELLO = dict(
+    composer="Benedetto Marcello",
+    rights=SHANN.format(what="Flute and bass, compared with two old prints,", licence=SA),
+)
 WORKS = [
     (
         "valentine-12-5",
@@ -96,6 +104,128 @@ WORKS = [
                     level=3, key="G", bpm=117, beat=1.5, light=1, levels=[(16, 3), (16, 2), (37, 3), (37, 2)]
                 ),
                 "A country gigue to finish, with its repeats. Two swings in a bar: the first of each three notes long, the others short, as if you were skipping.",
+            ),
+        ],
+    ),
+    (
+        "boismortier-44-2",
+        "Sonata in B minor",
+        "Op. 44 No. 2",
+        dict(BOISMORTIER, palette=("#3b2340", "#a86f8f", "#f6dcc4"), ambience="petals"),
+        [
+            (
+                "Vivace",
+                dict(level=4, key="b", bpm=92, beat=1, levels=[(15, 3), (15, 2), (21, 3), (21, 2)]),
+                "Proud and lively, with its two repeats. Many notes are held over the beat: feel the beat inside the long note, and let the bass be heard under it. Three quavers and two take turns, always inside the same beat.",
+            ),
+            (
+                "Presto",
+                dict(
+                    level=4,
+                    key="b",
+                    bpm=100,
+                    beat=1,
+                    light=1,
+                    levels=[(24, 3), (23, 2), (13, 3), (11, 2), (14, 3)],
+                ),
+                "A chase: you begin alone and the bass comes in with the same tune three bars later. Listen for it each time it returns, now in your part and now below. Begin well under the speed.",
+            ),
+            (
+                "Aria",
+                dict(
+                    level=3,
+                    key="b",
+                    bpm=48,
+                    beat=0.5,
+                    levels=[(16, 1), (16, 1), (16, 2), (16, 1), (16, 2), (16, 0)],
+                ),
+                "Affettuoso: with feeling. The same tender tune comes back after each new idea, here written out as it is played. Low notes jump to high ones: do not press, let the air carry them. The last time, almost a whisper.",
+            ),
+            (
+                "Giga",
+                dict(
+                    level=4,
+                    key="b",
+                    bpm=105,
+                    beat=1.5,
+                    light=1,
+                    levels=[(17, 3), (17, 2), (20, 2), (12, 3), (20, 2), (12, 3)],
+                ),
+                "Two swings in every bar. In the second half you go up the stairs and wait, and the bass goes up them after you: count the silence, it is part of the game.",
+            ),
+        ],
+    ),
+    (
+        "marcello-2-10",
+        "Sonata in A minor",
+        "Op. 2 No. 10",
+        dict(MARCELLO, palette=("#1d3a3a", "#6d9a8b", "#f4e1b8"), ambience="stars"),
+        [
+            (
+                "Largo",
+                dict(
+                    level=4,
+                    key="a",
+                    bpm=66,
+                    beat=1,
+                    levels=[(9, 2), (12, 2), (7, 3), (9, 1), (8, 2), (11, 3), (4, 1)],
+                ),
+                "It walks with its head high: the short notes are sharp and close to the next one. In the quick groups, tongue the first note and slur the three that follow.",
+            ),
+            (
+                "Allegro",
+                dict(
+                    level=4,
+                    key="a",
+                    bpm=92,
+                    beat=1,
+                    light=1,
+                    levels=[
+                        (19, 3),
+                        (19, 2),
+                        (8, 2),
+                        (10, 3),
+                        (8, 1),
+                        (10, 2),
+                        (8, 2),
+                        (20, 3),
+                        (9, 2),
+                        (8, 1),
+                        (8, 2),
+                        (20, 3),
+                        (9, 2),
+                        (8, 1),
+                    ],
+                ),
+                "Four quick notes climb and the top answers. After each run the bass falls silent and you are alone for a moment: keep the pulse there. The end is said again softly, like an echo.",
+            ),
+            (
+                "Largo",
+                dict(level=2, key="a", bpm=96, beat=2, levels=[(9, 1), (5, 2), (7, 1)]),
+                "Count in slow halves. Few notes, and every one of them matters: begin each softly, let it grow and lay it down on the next. It ends unfinished, waiting for the Allegro.",
+            ),
+            (
+                "Allegro",
+                dict(
+                    level=3,
+                    key="a",
+                    bpm=117,
+                    beat=1.5,
+                    light=1,
+                    levels=[(13, 3), (13, 2), (10, 2), (10, 3), (10, 1), (10, 3)],
+                ),
+                "Four swings in every bar, with the same little skipping step from start to finish. Where a long note leans on a shorter one, slur them. In the third bar the old print holds the silence: when you play alone, enjoy it.",
+            ),
+            (
+                "Minuet",
+                dict(
+                    level=2,
+                    key="a",
+                    bpm=78,
+                    beat=1.5,
+                    levels=[(8, 2), (8, 1), (8, 3), (8, 2), (8, 2), (8, 2)],
+                ),
+                "A tiny quick dance to say goodbye. One step to a bar: the small turn at the beginning is light, and the weight falls on the note after it.",
             ),
         ],
     ),

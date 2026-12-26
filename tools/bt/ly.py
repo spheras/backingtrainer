@@ -14,7 +14,7 @@ TOK = re.compile(
 )
 STEP = "cdefgab"
 PC = (0, 2, 4, 5, 7, 9, 11)
-NAME = "Ab Eb Bb F C G D A E".split()
+NAME = "Ab Eb Bb F C G D A E B".split()
 
 
 def body(text, name=""):

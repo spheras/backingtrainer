@@ -462,6 +462,7 @@ def musicxml(head, bars, path, name="Flute", times=None):
                         F(1, 4): 2,
                         F(3, 8): 2,
                         F(1, 8): 3,
+                        F(1, 16): 4,
                         F(1, 3): 1,
                         F(1, 6): 2,
                         F(1, 12): 3,

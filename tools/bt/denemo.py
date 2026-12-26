@@ -216,7 +216,23 @@ def voice(v, high=True, lost=None):
     for b in bars:
         if not b.notes:  # the program draws nothing: a bar of silence
             b.notes = [Note(b.short or b.full, None)]
+    paired([n for b in bars for n in b.notes])
     return bars
+
+
+def paired(notes):
+    """Only the slurs with both ends: one begun on a small note is drawn with it anyway, and the forgotten ones say nothing"""
+    begun = []
+    for n in notes:
+        if n.closes:
+            if begun:
+                begun.pop()
+            else:
+                n.closes = False
+        if n.opens:
+            begun.append(n)
+    for n in begun:
+        n.opens = False
 
 
 def directive(name, text, shown, b, wait):
@@ -462,6 +478,9 @@ def span(bars):
 def tell(path, says=False):
     for i, (name, voices, lost) in enumerate(movements(load(path)), 1):
         b = voices[0].bars
+        if not b:  # begun by the editor and left empty
+            print(f"{i}. {name or '?'}  empty")
+            continue
         print(
             f"{i}. {name or '?'}  {b[0].meter[0]}/{b[0].meter[1]}, {ly.NAME[b[0].key + 4]}, {len(b)} bars",
             end="",
@@ -505,6 +524,7 @@ if __name__ == "__main__":
         rows = continuo.harmony(back[0], back[-1], copied.sharps(head["K"]), step, given)
         grid = F(O.get("grid", step))
         rows = [
-            [r[int(k * grid / step)] for k in range(math.ceil(b.long / grid))] for r, b in zip(rows, V[0])
+            [r[int(k * grid / step)] for k in range(math.ceil(sum(n.d for n in b.notes) / grid))]
+            for r, b in zip(rows, back[0])
         ]
         continuo.write(quiet(rows, back[-1], grid), grid, f)

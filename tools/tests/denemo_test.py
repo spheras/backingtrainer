@@ -141,9 +141,10 @@ with tempfile.TemporaryDirectory() as tmp:
         # Ties go with their note, and slurs may share it
         "ties": (["9/2 9/2~", "9/4 8/4 7/2"], {"k": "C major"}, "e8 e8- | e4 d4 c8 |"),
         "slurs": (["9/8( 8/8) 7/8( 8/8)( 9/4) r/4"], {"k": "C major"}, "(e2d2) (c2(d2) e4) z4 |"),
+        "slurs with one end": (["9/4g( 8/4) 7/4( 8/4 9/4"], {"k": "C major"}, "{e4}d4 c4 d4 e4 |"),
         "trills": (["8/2\\trill 9/4\\fermata 8/4\\staccato"], {}, "Td8 He4 .d4 |"),
         # Small notes lean on the beat with the length that they have; before a bar line they finish what was there
-        "small notes": (["8/8g 7/2 9/16g( 8/16g 7/2)"], {"k": "C major"}, "{d2}c8 {e1d1}c8) |"),
+        "small notes": (["8/8g 7/2 9/16g( 8/16g 7/2)"], {"k": "C major"}, "{d2}c8 {e1d1}c8 |"),
         "triplets": (["3[ 7/8( 8/8 9/8) ] 7/4 r/2"], {"k": "C major"}, "(3(c2d2e2) c4 z8 |"),
         "unequal triplets": (["3[ 7/4 8/8 ] 9/4 r/2"], {"k": "C major"}, "(3:2:2c4d2 e4 z8 |"),
         "a dotted triplet": (["3[ 7/8. 8/16 9/8 ] 7/4 r/2"], {"k": "C major"}, "(3c3de2 c4 z8 |"),
