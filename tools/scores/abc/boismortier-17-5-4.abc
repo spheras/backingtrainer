@@ -5,12 +5,12 @@ L:1/16
 K:C
 V:1
 "^Rondeau I""^Refrain""^Gracieusement"e2 |  e2d2g2 |  c4d2 |  e3fg2 |  Te4d2 |  e2f2g2 |
- a3bc'2 |  g2 Tf4 |  e6 |  g4f2 |  !prall!e2d2e2 |  f4e2 |
+ a3bc'2 |  g2 Tf4 |  Te6 |  g4f2 |  !prall!e2d2e2 |  f4e2 |
  dcded2 |  g4c2 |  !prall!B2G2e2 |  Te3de2 |  c4 :| "^Couplet 1"g2 |  c'4b2 |
  a2g2f2 |  Te4f2 |  g6 |  d3ed2 |  d3ed2 |  g4f2 |
  Te3dc2 |  d3ed2 |  d3ed2 |  g4f2 |  Te6 |  g4g2 |
  g2f2e2 |  !prall!d3ec2 |  g4"^Refrain"e2 |  e2d2g2 |  c4d2 |  e3fg2 |
- Te4d2 |  e2f2g2 |  a3bc'2 |  g2 Tf4 |  e6 |  g4f2 |
+ Te4d2 |  e2f2g2 |  a3bc'2 |  g2 Tf4 |  Te6 |  g4f2 |
  !prall!e2d2e2 |  f4e2 |  dcded2 |  g4c2 |  !prall!B2G2e2 |  Te3de2 |
  c4"^Couplet 2"ef |  g2c2c2 |  Tc4ef |  g2cBcd |  Te4ef |  g2 a4 |
  g2fedc |  TB4c2 |  d4G2 |  d2d2d2 |  d3ef2 |  e2g2f2 |
@@ -32,12 +32,12 @@ V:1
  g2c2=B2 |  f2!prall!e2d2 |  e2dec2 |  d2e2f2 |  g6 |  fedc=B=A |
  G6 |  c=Bc2G2 |  d6 |  e2dcde |  c4 |] [M:3/8][K:C]"^Rondeau I"e2 |  e2d2g2 |
  c4d2 |  e3fg2 |  Te4d2 |  e2f2g2 |  a3bc'2 |  g2 Tf4 |
- e6 |  g4f2 |  !prall!e2d2e2 |  f4e2 |  dcded2 |  g4c2 |
+ Te6 |  g4f2 |  !prall!e2d2e2 |  f4e2 |  dcded2 |  g4c2 |
  !prall!B2G2e2 |  Te3de2 |  c4 || g2 |  c'4b2 |  a2g2f2 |  Te4f2 |
  g6 |  d3ed2 |  d3ed2 |  g4f2 |  Te3dc2 |  d3ed2 |
  d3ed2 |  g4f2 |  Te6 |  g4g2 |  g2f2e2 |  !prall!d3ec2 |
  g4e2 |  e2d2g2 |  c4d2 |  e3fg2 |  Te4d2 |  e2f2g2 |
- a3bc'2 |  g2 Tf4 |  e6 |  g4f2 |  !prall!e2d2e2 |  f4e2 |
+ a3bc'2 |  g2 Tf4 |  Te6 |  g4f2 |  !prall!e2d2e2 |  f4e2 |
  dcded2 |  g4c2 |  !prall!B2G2e2 |  Te3de2 |  c4ef |  g2c2c2 |
  Tc4ef |  g2cBcd |  Te4ef |  g2 a4 |  g2fedc |  TB4c2 |
  d4G2 |  d2d2d2 |  d3ef2 |  e2g2f2 |  Te4d2 |  g2g2g2 |
@@ -65,7 +65,7 @@ V:2
  c4 :| "^Couplet 1"e2 |  e3dc2 |  c4G2 |  cd Td4 |  e4e2 |  e3dc2 |
  c4G2 |  cd Td4 |  e6 |  =B4c2 |  =B2G2=A2 |  =B4c2 |
  d2!prall!c2=B2 |  c4e2 |  dc=Bcd2 |  =B2 c4 |  G4"^Refrain"c2 |  c2 =B4 |
- c2G2e2 |  f2Te2d2 |  e4c2 |  e2c2G2 |  e4d2 |  !prall!=B2=A2B2 |
+ c2G2e2 |  f2!prall!e2d2 |  e4c2 |  e2c2G2 |  e4d2 |  !prall!=B2=A2B2 |
  c4G2 |  =B2c2d2 |  e2d2c2 |  defedc |  =B2G2d2 |  e6 |
  =B=AB2G2 |  c2Tc3=B |  c6 |  "^Couplet 2"z6 |  z4g2 |  g2f2g2 |
  c2G2c2 |  cd Td4 |  e2c2g2 |  e2 =B4 |  c4e2 |  f4e2 |

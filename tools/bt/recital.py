@@ -595,42 +595,6 @@ def play(o, staves, played, marks, sec, end, flute):
     return acc, {k.strip("!"): sorted(v) for k, v in band.items()}
 
 
-def flats(trills):
-    """copied.trills knows the key and the bar; a flat (or a sharp) printed over the trill itself is written !_tr! (or !^tr!) before its T"""
-
-    def also(bars, k):
-        out = trills(bars, k)
-        for b in bars:
-            for n in b.notes:
-                a = -1 if "_tr" in n.marks else 1 if "^tr" in n.marks else None
-                if a is not None:
-                    i = "CDEFGAB".index(n.name)
-                    up = (copied.PC["CDEFGAB"[(i + 1) % 7]] + a - copied.PC[n.name] - n.alter) % 12
-                    out[id(n)] = up, a
-        return out
-
-    return also
-
-
-copied.trills = flats(copied.trills)
-
-
-def signs(f, bars, sharps):
-    """music21 leaves out some of the signs over the trills: all of those that are needed are written again"""
-    over = copied.trills(bars, sharps)
-    todo = iter([over[id(n)][1] for b in bars for n in b.notes if "trill" in n.marks])
-
-    def one(m):
-        a = next(todo)
-        name = {-1: "flat", 0: "natural", 1: "sharp"}.get(a)
-        return m[1] + (f'<accidental-mark placement="above">{name}</accidental-mark>' if name else "")
-
-    text = f.read_text(encoding="utf-8")
-    text = re.sub(r"(<trill-mark[^>]*/>)(\s*<accidental-mark[^>]*>\w+</accidental-mark>)?", one, text)
-    assert next(todo, "none") == "none", "trills that are not in the score"
-    f.write_text(text, encoding="utf-8")
-
-
 def whole(bars):
     """A trill over tied notes is one, and it ends with the small notes that come after it"""
     notes = [(b, n) for b in bars for n in b.notes]
@@ -690,7 +654,6 @@ def one(o):
     sec = Clock(o["bpm"], marks, held, end, num * 4 / den)
     f = d / "score.musicxml"
     copied.musicxml(head, bars, f)
-    signs(f, bars, sh)
     solo, sung = sing(bars, sec, beat, sh, end)
     seen, last, drawn = score.verify(f)
     duos.same(

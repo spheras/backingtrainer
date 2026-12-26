@@ -50,9 +50,11 @@ def laid(bars):
                 ),
                 len(order) - 1,
             )
+            told = [w for m in bars[i : order[j] + 1] for n in m.notes for w in n.words if w[0] == "^"]
+            still = told == [w for w in b.notes[0].words if w[0] == "^"]  # nothing else was said since
             b.notes[0].words = [
                 f"^Rep. {max(1, order.index(i) + 1 - up)}–{order.index(order[j]) + 1 - up}",
-                *b.notes[0].words,
+                *(w for w in b.notes[0].words if w[0] != "^" or not still),
             ]
         b.q = q
         q += sum(n.d for n in b.notes)
@@ -60,10 +62,8 @@ def laid(bars):
         b.end = (
             "end"
             if last
-            else "double"
-            if order[k + 1] != i + 1
-            else ""
-            if b.end in ("repeat", "end")
+            else "double"  # where a strain ends; not where a first ending is passed over
+            if order[k + 1] <= i or b.end in ("repeat", "end") or bars[i + 1].start == "repeat"
             else b.end
         )
         b.start = ""

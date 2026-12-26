@@ -294,7 +294,7 @@ def unfold(bars):
 
 
 def trills(bars, k):
-    """For each trill or prall, by id of its note: how many semitones above is the other note (for a mordent, below), and its alteration if the bar has changed it. `k`: sharps in the key"""
+    """For each trill or prall, by id of its note: how many semitones above is the other note (for a mordent, below), and its alteration if the bar has changed it. `k`: sharps in the key. Where the music has gone to another key and the bar does not say it, !_tr! !=tr! or !^tr! before the T (or the !prall!) says which note is above"""
     out = {}
     for b in bars:
         k = k if b.key is None else b.key
@@ -303,10 +303,30 @@ def trills(bars, k):
             if low := "mordent" in n.marks or {"trill", "prall"} & set(n.marks):
                 name = ("BCDEFGA" if low is True else "DEFGABC")["CDEFGAB".index(n.name)]
                 own = base.get(name, 0)
+                said = next((v for w, v in (("_tr", -1), ("=tr", 0), ("^tr", 1)) if w in n.marks), None)
                 a = next((x.alter for x in reversed(b.notes[:i]) if x.name == name), own)
+                a = a if said is None else said
                 up = (PC[name] + a - PC[n.name] - n.alter) * (-1 if low is True else 1) % 12
-                out[id(n)] = min(2, max(1, up)), a if a != own and up in (1, 2) else None
+                out[id(n)] = min(2, max(1, up)), a if said is not None or a != own and up in (1, 2) else None
     return out
+
+
+def signs(path, bars, over):
+    """The alterations of the ornaments, instead of those of music21, which leaves some out and makes some up. `over`: what `trills` gives"""
+    marks = ("trill", "prall", "mordent")
+    todo = iter([over[id(n)][1] for b in bars for n in b.notes for w in n.marks if w in marks])
+
+    def one(m):
+        name = {-1: "flat", 0: "natural", 1: "sharp"}.get(next(todo))
+        return m[1] + (f'<accidental-mark placement="above">{name}</accidental-mark>' if name else "")
+
+    text = re.sub(
+        r"(<(?:trill-mark|inverted-mordent|mordent)\b[^>]*/>)(?:\s*<accidental-mark[^>]*>[\w-]+</accidental-mark>)*",
+        one,
+        path.read_text(encoding="utf-8"),
+    )
+    assert next(todo, "none") == "none", "ornaments that are not in the score"
+    path.write_text(text, encoding="utf-8")
 
 
 def beams(row):
@@ -360,7 +380,6 @@ def musicxml(head, bars, path, name="Flute", times=None):
         metadata,
         meter,
         note,
-        pitch,
         spanner,
         stream,
         tie,
@@ -426,10 +445,9 @@ def musicxml(head, bars, path, name="Flute", times=None):
                 if w == "fermata":
                     y.expressions.append(E.Fermata())
                 elif w in ("trill", "prall", "mordent"):
-                    z = {"trill": E.Trill, "prall": E.InvertedMordent, "mordent": E.Mordent}[w]()
-                    if over[id(x)][1] is not None:
-                        z.accidental = pitch.Accidental(over[id(x)][1])
-                    y.expressions.append(z)
+                    y.expressions.append(
+                        {"trill": E.Trill, "prall": E.InvertedMordent, "mordent": E.Mordent}[w]()
+                    )
                 elif w in ("staccato", "accent", "tenuto"):
                     y.articulations.append(
                         {"staccato": A.Staccato, "accent": A.Accent, "tenuto": A.Tenuto}[w]()
@@ -500,6 +518,7 @@ def musicxml(head, bars, path, name="Flute", times=None):
     s.insert(0, part)
     s.write("musicxml", str(path), makeNotation=False)
     tidy.tidy(path, False)
+    signs(Path(path), bars, over)
 
 
 def omr(paths):
