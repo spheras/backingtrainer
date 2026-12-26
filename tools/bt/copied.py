@@ -1,6 +1,6 @@
 """Scores copied by hand from old editions, in ABC notation (a file each in scores/abc), turned into MusicXML and into notes.
 What is understood, which is what these editions use: X T C Q M L K V lines, notes with ^ = _ and octaves, lengths, rests z and Z, ties -, slurs ( ), triplets (3, grace {..},
-.staccato, and before a note: L accent, T trill, H fermata, M tenuto, !p! !f! !cresc! !<(! !<)! !>(! !>)!, "^words", bars | || |] |: :| [1 [2, and [K:..] [M:..] [L:..] in between.
+.staccato, and before a note: L accent, T trill, H fermata, M tenuto, !p! !f! !cresc! !<(! !<)! !>(! !>)!, "^words", bars | || |] |: :| [1 [2, and [K:..] [M:..] [L:..] in between; & where a slur ends and the next begins under the same beam.
   python -m bt.copied FILE [OMR.mxl ...]      checks the bars and, against what a machine read in the same page, the notes"""
 import re, sys
 from dataclasses import dataclass, field
@@ -10,7 +10,7 @@ from pathlib import Path
 SHARPS = {'C': 0, 'G': 1, 'D': 2, 'A': 3, 'E': 4, 'B': 5, 'F#': 6, 'F': -1, 'Bb': -2, 'Eb': -3, 'Ab': -4, 'Db': -5, 'Gb': -6}
 MINOR = {'A': 0, 'E': 1, 'B': 2, 'F#': 3, 'C#': 4, 'G#': 5, 'D': -1, 'G': -2, 'C': -3, 'F': -4, 'Bb': -5}
 PC = dict(zip('CDEFGAB', (0, 2, 4, 5, 7, 9, 11))); WORDS = {'^': 1, '^^': 2, '=': 0, '_': -1, '__': -2}
-TOKEN = re.compile(r'(?P<deco>![^!]+!)|(?P<text>"[^"]*")|(?P<field>\[[KMLQ]:[^\]]*\])|(?P<end>\[[12])|(?P<bar>\|\]|:\|:?|\|\||\|:|\|)|(?P<tup>\(3)|(?P<open>\()|(?P<close>\))|(?P<grace>\{[^}]*\})|(?P<mark>[.LTHM](?=[.LTHM^_=A-Ga-gz!"({]))|(?P<rest>[zZ])(?P<rl>\d*/*\d*)|(?P<acc>\^\^|\^|__|_|=)?(?P<name>[A-Ga-g])(?P<oct>[,\']*)(?P<nl>\d*/*\d*)(?P<tie>-)?|(?P<skip>\s+|\\|`)')
+TOKEN = re.compile(r'(?P<deco>![^!]+!)|(?P<text>"[^"]*")|(?P<field>\[[KMLQ]:[^\]]*\])|(?P<end>\[[12])|(?P<bar>\|\]|:\|:?|\|\||\|:|\|)|(?P<tup>\(3)|(?P<open>\()|(?P<close>\))|(?P<grace>\{[^}]*\})|(?P<mark>[.LTHM](?=[.LTHM^_=A-Ga-gz!"({]))|(?P<rest>[zZ])(?P<rl>\d*/*\d*)|(?P<acc>\^\^|\^|__|_|=)?(?P<name>[A-Ga-g])(?P<oct>[,\']*)(?P<nl>\d*/*\d*)(?P<tie>-)?|(?P<join>&)|(?P<skip>\s+|\\|`)')
 
 
 @dataclass
@@ -46,7 +46,7 @@ def voice(text, meter, unit, key):
     while i < len(text):
         m = TOKEN.match(text, i); assert m, f'what is this? ...{text[max(0, i - 30):i]} >>> {text[i:i + 20]}'; i = m.end(); g = m.lastgroup; v = m.group
         if v('skip') or v('open') and text[m.start() - 1] == ')': gap = True
-        if v('skip'): continue
+        if v('skip') or v('join'): continue
         if v('deco'): (words if re.match(r'!([mpfsrz]+|cresc|dim|[<>][()])!', v('deco')) else marks).append(v('deco')[1:-1])
         elif v('text'): words.append(v('text')[1:-1])
         elif v('field'):

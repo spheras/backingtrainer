@@ -1,0 +1,19 @@
+X:1
+T:Allegro animato
+C:Joachim Andersen
+M:4/4
+L:1/8
+K:Em
+V:1
+"^Allegro animato"!p!eeee (GA^AB | !<(!A)&(c^d!<)!g !>(!fba!>)!f) | eeee (GA^AB | !<(!A)&(c^d!<)!g !>(!fba!>)!f) |
+!<(!ee(fg ^gab!<)!c') | !p!!<(!dd(ef ga^a!<)!b) | !mf!c(b^g)&(a B)&(af)&(=g | A)&!>(!(c^dg f)&(ba!>)!f) |
+!p!eeee (GA^AB | !<(!A)&(c^d!<)!g !>(!fba!>)!f) | eeee (GA^AB | !<(!A)&(c^d!<)!g !>(!fba!>)!f) |
+!<(!ee(B_B AG!<)!FE) | !p!f!<(!f(c=B ^A=A!<)!GF) | !mf!bb(^AB !cresc!c^cd^d | ecBG !<(!EGB!<)!e) || |:
+!f!gggg (GA^AB | c)&(Ac_e dfba) | gggg (GA^AB | c)&(Ac_e dcAD) |
+BB(A^A Bd=ag) | cc(Bc dfba) | ^cc(f^d eABc) | dd(e'^c' d'=c'af) |
+gggg (GA^AB | c)&(Ac_e dfba) | gggg (GA^AB | c)&(Ace ^dfc'b) |
+ee(=f'e' _e'd'c'b) | AA(b^g aecA) | [1 D(ed^c =cAFD | G)&(FG^A B^cdf) :|
+[2 ^AA!>(!(f^d e^ce!>)!g) | !mf!bb!>(!(_ba ^g=gf!>)!=f) || !p!eeee (GA^AB | !<(!A)&(c^d!<)!g !>(!fba!>)!f) |
+eeee (GA^AB | !<(!A)&(c^d!<)!g !>(!fba!>)!f) | !<(!ee(fg ^gab!<)!c') | !p!!<(!dd(ef ga^a!<)!b) |
+!mf!c(b^g)&(a B)&(af)&(=g | A)&!>(!(c^dg f)&(ba!>)!f) | !p!eeee (GA^AB | !<(!A)&(c^d!<)!g !>(!fba!>)!f) | eeee (GA^AB |
+!<(!A)&(c^d!<)!g !>(!fba!>)!f) | !p!ee!mf!!>(!(b_b agf!>)!e) | !p!=ff!mf!!>(!(cB _BAG!>)!=F) | !<(!^ff(cB) bb(^^c!<)!^d) | !>(!ee(B_B "_rall."AGF!>)!!p!HE) |]

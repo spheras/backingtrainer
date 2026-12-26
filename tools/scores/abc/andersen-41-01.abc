@@ -1,0 +1,16 @@
+X:1
+T:Moderato
+C:Joachim Andersen
+M:4/4
+L:1/16
+K:C
+V:1
+"^Moderato"!f!(cdcB c)&(def efga gabc') | (cdcB c)&(efg fgab abc'd') | (e'd'f'e' d'c'ba) (geag fedc) |
+(B^ABd) (cBce) (^c^Bce) (dgfd) | (cdcB c)&(def efga gabc') | (cdcB c)&(efg fgab abc'd') |
+(e'd'f'e' d'c'ba gfed cBAG) | .g(eag fdBG) (cdcB cegc') |: !f!(ded^c d)&(G^FG) !p!.e(GFG) .=f(G^FG) |
+!f!(efe^d e)&(cBc) !p!.f(cBc) .g(cBc) | !f!(^ded^^c d)&(B^AB) !p!.e(BAB) .^f(BAB) | !f!(gag^f g)&(e^de) !p!.a(ede) .b(ede) |
+(bc'b^a !cresc!bc'd'e') (d'c'b=a g^f=fe) | (ded^c defg) (agfe d=cBA) | !f!.f(^cde f^gab =c'afd =cAFD) |
+[1 (GAG^F G^GAB cegc') .c2z2 :| [2 (GAG^F G^GAB c)&(=g=fg egdg) | !f!(cdcB c)&(def efga gabc') |
+(cdcB c)&(efg fgab abc'd') | (e'd'f'e' d'c'ba) (geag fedc) | (B^ABd) (cBce) (^c^Bce) (dgfd) |
+(cdcB c)&(def efga gabc') | (cdcB c)&(efg fgab abc'd') | (e'd'f'e' d'c'ba gfed cBAG) |
+.g(eag f)&(dgf e)&(cfe d)&(Bed) | (cBA^G ABcd) (edcB cdef) | (^fgag =fdBG cegc') !f!.c2z2 |]

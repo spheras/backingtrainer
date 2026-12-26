@@ -1,5 +1,6 @@
 """Turns simple LilyPond (a voice in a file) into the ABC of scores/abc, so that copied.py can check it, draw it and play it.
   python -m bt.ly OUT.abc 'title' de|nl VOICE1.ly [VOICE2.ly] [part=N]        part: a new one begins at every \\time
+  A voice may be FILE.ly:name, for a `name = { ... }` with absolute pitches
 It is read as text: nothing in it is run. What it does not know stops it."""
 import re, sys
 from fractions import Fraction as F
@@ -9,22 +10,23 @@ TOK = re.compile(r'\s+|[-^_]?(?P<cmd>\\[A-Za-z]+)|(?P<str>"[^"]*")|(?P<note>[a-h
 STEP = 'cdefgab'; PC = (0, 2, 4, 5, 7, 9, 11)
 
 
-def body(text):
-    """The inside of \\relative x { ... } and x"""
-    text = re.sub(r'%\{.*?%\}|%[^\n]*|\\set[^\n]*', '', text, flags=re.S); m = re.search(r"\\relative\s+([a-h](?:is|es|s)?[',]*)\s*\{", text); n, i = 1, m.end()
+def body(text, name=''):
+    """The inside of \\relative x { ... } and x (or of name = { ... }, and nothing)"""
+    text = re.sub(r'%\{.*?%\}|%[^\n]*|\\set[^\n]*', '', text, flags=re.S); m = re.search(rf"^{name}\s*=()\s*\{{" if name else r"\\relative\s+([a-h](?:is|es|s)?[',]*)\s*\{", text, re.M); n, i = 1, m.end()
     while n: n += {'{': 1, '}': -1}.get(text[i], 0); i += 1
-    return m[1], text[m.end():i - 1], text[:m.start()]
+    return m[1], text[m.end():i - 1], '' if name else text[:m.start()]
 
 
 def events(path, de=True):
     """[(kind, value)]: ('note', (step 0-6, alter, octave, quarters, marks...)), ('rest', quarters), ('bar', '||'), ('key', sharps), ('time', (n, d)), ('partial', quarters)"""
-    first, s, before = body(Path(path).read_text(encoding='utf-8')); out = []; i = 0; dur = F(1); scale = [F(1)]; stack = []; sung = False
+    path, _, var = str(path).partition('.ly:'); path += '.ly' * bool(var); first, s, before = body(Path(path).read_text(encoding='utf-8'), var); out = []; i = 0; dur = F(1); scale = [F(1)]; stack = []; sung = False
 
     def name(t):
         if de and t[0] == 'h': return 6, len(re.findall('is', t[1:])) - len(re.findall('es', t[1:]))
         if de and t == 'b': return 6, -1
         return STEP.index(t[0]), len(re.findall('is', t[1:])) - len(re.findall('es|s$', re.sub('is', '', t[1:])))
-    p, _ = name(re.match('[a-z]+', first)[0]); last = 7 * (3 + first.count("'") - first.count(',')) + p
+    near = lambda last, n: 21 + n if not first else (k := last - last % 7 + n) + 7 * (k - last < -3) - 7 * (k - last > 3)
+    last = 7 * (3 + first.count("'") - first.count(',')) + name(re.match('[a-z]+', first)[0])[0] if first else 0
     if m := re.search(r'\\time\s+(\d+)/(\d+)', before): out.append(('time', (int(m[1]), int(m[2]))))
     major = {'c': 0, 'g': 1, 'd': 2, 'a': 3, 'e': 4, 'f': -1, 'b' if de else 'bes': -2, 'es': -3, 'as': -4}
     keyed = lambda t, mode: major[t] if mode == 'major' else major[t] - 3 if t in major else {'fis': 3, 'cis': 4, 'h' if de else 'b': 2}[t]
@@ -37,10 +39,10 @@ def events(path, de=True):
             elif c in ('p', 'f', 'pp', 'ff', 'mf', 'mp'): out.append(('word', f'!{c}!'))
             elif c == 'repeat': i = re.compile(r'\s*volta\s+2\s*\{').match(s, i).end(); out.append(('bar', '|:')); stack.append('repeat')
             elif c == 'alternative': i = re.compile(r'\s*\{').match(s, i).end(); stack.append('alternative'); turn = 0
-            elif c == 'grace':
+            elif c in ('grace', 'appoggiatura'):
                 b = re.compile(r"\s*(?:\{([^}]*)\}|([a-h]\w*[',]*\d*))").match(s, i); i = b.end(); few = []
                 for g in re.finditer(r"([a-h](?:is|es|s)?)([',]*)\d*", b[1] or b[2]):
-                    n, a = name(g[1]); k = last - last % 7 + n; k += 7 * (k - last < -3) - 7 * (k - last > 3); k += 7 * (g[2].count("'") - g[2].count(',')); last = k; few.append((n, a, k // 7))
+                    n, a = name(g[1]); k = near(last, n); k += 7 * (g[2].count("'") - g[2].count(',')); last = k; few.append((n, a, k // 7))
                 out.append(('grace', few))
             elif c == 'clef': i = re.compile(r'\s*("[^"]*"|\w+)').match(s, i).end()
             elif c == 'bar': b = re.compile(r'\s*"([^"]*)"').match(s, i); i = b.end(); out.append(('bar', b[1]))
@@ -56,7 +58,7 @@ def events(path, de=True):
             if m['dur']: dur = F(4, int(m['dur'])) * (2 - F(1, 2 ** len(m['dots']))) * F(m['mul'] or 1)
             d = dur * scale[-1]
             if m['note'] in 'rRs': out.append(('rest', d, 3) if len(scale) > 1 else ('rest', d)); continue
-            n, a = name(m['note']); k = last - last % 7 + n; k += 7 * (k - last < -3) - 7 * (k - last > 3); k += 7 * (m['oct'].count("'") - m['oct'].count(',')); last = k; out.append(('note', [n, a, k // 7, d, len(scale) > 1]))
+            n, a = name(m['note']); k = near(last, n); k += 7 * (m['oct'].count("'") - m['oct'].count(',')); last = k; out.append(('note', [n, a, k // 7, d, len(scale) > 1]))
         elif m['other'] in ('~', '(', ')'): out.append((m['other'], None))
         elif m['other'] == '{': assert stack and stack[-1] == 'alternative', s[i - 20:i + 20]; turn += 1; stack.append('ending'); out.append(('ending', turn))
         elif m['other'] == '}':

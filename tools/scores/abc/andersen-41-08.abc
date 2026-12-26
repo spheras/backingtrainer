@@ -1,0 +1,18 @@
+X:1
+T:Allegretto
+C:Joachim Andersen
+M:3/4
+L:1/8
+K:F#m
+V:1
+"^Allegretto"!mf!(F^EFAcG) | (AGAcf^B) | !<(!(c^Bcfa!<)!d' | !>(!^bc'ga^e!>)!f) |
+!p!(cb) (db) (cb) | (ac) (gB) (fA) | (^eG) (=e^A) (^d^B) | !<(!(c=d) (GAB!<)!c) |
+!mf!(F^EFAcG) | (AGAcf^B) | !<(!(c^Bcfa!<)!d') | !>(!(^bc'ga^e!>)!f) |
+!p!(^Bg) (eg) (^df) | (ec) (eA) (eG) | !<(!(^^F^d) (bd) (^a!<)!c) | !>(!(=a^B) (^^fB) (g!>)!B) |
+"_dolce"(G^^FG=Be^A) | (B^ABeg^B) | (c!<(!^Bcfa^d' | ^bc'g!<)!a^ef) |
+!mf!(b^abc) (b^^c) | (b^d) (bg) (bf) | (b^^fgc'b!>(!g) | (b^^c^dgf!>)!A) |
+!p!"_dolce"(G^^FG=Be^A) | (B^A!<(!Beg^B) | (c^Bcfa!<)!c' | !>(!b^abg^e!>)!B) |
+!>(!(bg!>)!=afcA) | !dim!(g^ef=c=A=D) | (f^^d^egec) | !<(!(Bc) (Ac) (G!<)!c) | !mf!(F^EFAcG) | (AGAcf^B) |
+!<(!(c^Bcfa!<)!d' | !>(!^bc'ga^e!>)!f) | !p!(cb) (db) (cb) | (ac) (gB) (fA) | (^eG) (=e^A) (^d^B) | !<(!(c=d) (GAB!<)!c) |
+!mf!(F^EFAcG) | (AGAcf^B) | !<(!(c^Bcfa!<)!d' | !>(!^bc'ga^e!>)!f) |
+!mf!!<(!(^ac') (^ec') (f!<)!c') | (d'f) (c'=e) (b=d) | !>(!(ac) (a^B) (g!>)!=B) | (f^BcA) !p!F2 |]

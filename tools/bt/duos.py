@@ -38,6 +38,20 @@ for n, key, look, moves in [
         ('Spirituoso', 5, dict(bpm=120, beat=1.5), 'Una giga, siempre de tres en tres. Las dos primeras notas, cortas y firmes, anuncian el tema cada vez que vuelve. Decide de antemano dónde respiras.'),
         ('Allegro', 4, dict(bpm=104), 'Una danza a contrapié: el acento cae donde no se espera, en la segunda corchea. Cuenta bien los tres tiempos y deja que la nota larga empuje.')])]:
     LIST += [dict(TELEMANN, **look, **how, id=f'telemann-fantasia-{n}-{k}', abc=f'telemann-fantasia-{n}-{k}', title=f'Fantasía n.º {n} · {k}', subtitle=f'{key} · {name}', key='C' if (n, k) == (2, 2) else {2: 'a', 6: 'd', 8: 'e'}[n], level=lvl, about=about) for k, (name, lvl, how, about) in enumerate(moves, 1)]
+ANDERSEN = dict(composer='Joachim Andersen', collection='Estudios', palette=('#1d3b34', '#6fa58c', '#fbeecb'), ambience='petals', rights='Edición antigua en dominio público: 18 pequeños estudios op. 41 de Joachim Andersen (Leichssenring, Hamburgo), copiada nota a nota para esta app del ejemplar de la Biblioteca Real de Dinamarca.')
+LIST += [dict(ANDERSEN, id=f'andersen-41-{n}', abc=f'andersen-41-{n:02}', title=f'Estudio n.º {n}', subtitle=f'{key} · {name}', bpm=bpm, level=lvl, about=about) for n, key, name, bpm, lvl, about in [
+    (1, 'Do mayor', 'Moderato', 76, 4, 'Escalas que suben como un suspiro y bajan de un tirón. Busca que las dieciséis semicorcheas suenen iguales; si alguna se atropella, baja la velocidad y sube después de cinco en cinco.'),
+    (3, 'Sol mayor', 'Andantino', 80, 4, 'Todo en tresillos, con un arco grande en cada uno. La nota de abajo es el bajo: apóyala y deja que la de arriba salga sola, sin apretar los labios.'),
+    (4, 'Mi menor', 'Allegro animato', 126, 4, 'Cuatro notas picadas y una respuesta ligada, una y otra vez. Es para la lengua: corta, ligera y siempre en el mismo sitio.'),
+    (8, 'Fa sostenido menor', 'Allegretto', 100, 3, 'Casi una canción sin palabras. Tres sostenidos y muchos accidentales que tiran de una nota a la otra: escucha adónde quieren ir.')]]
+BACH = dict(composer='Johann Sebastian Bach', collection='Flauta sola', palette=('#3b2a1a', '#a98550', '#fff0d0'), ambience='fireflies', rights='Obra en dominio público. Edición de Jacob Shapiro en Mutopia a partir del manuscrito, CC0.')
+LIST += [dict(BACH, id=f'bach-partita-{k}', abc=f'bach-1013-{k}', title=f'Partita en La menor · {k}', subtitle=f'BWV 1013 · {name}', key='a', bpm=bpm, level=lvl, about=about) for k, name, bpm, lvl, about in [
+    (1, 'Allemande', 72, 5, 'La gran obra para flauta sola del Barroco. No hay un solo sitio previsto para respirar: marca los tuyos con lápiz antes de empezar, siempre después de una nota de llegada.'),
+    (2, 'Corrente', 84, 5, 'Corre, como dice su nombre, pero en tres. Los saltos esconden dos o tres voces: toca primero solo la primera nota de cada grupo y oirás la melodía.'),
+    (3, 'Sarabande', 56, 4, 'La puerta de entrada a la partita: lenta, noble y muy cantable. El segundo tiempo pesa más que el primero. Con las repeticiones, para adornar un poco la segunda vez.'),
+    (4, 'Bourrée anglaise', 80, 5, 'Un baile con carácter para terminar. Las corcheas, sueltas; las semicorcheas, ligeras. Cada frase empieza antes del compás: que se note el impulso.')]]
+LIST += [dict(id='quantz-capricho', abc='quantz-capricho', title='Capricho en Re', subtitle='Para flauta sola', composer='Johann Joachim Quantz', collection='Flauta sola', bpm=84, level=5, palette=('#20304f', '#7f93c7', '#ffe9c0'), ambience='petals', rights='Obra en dominio público. Edición de Björn Sothmann en Mutopia a partir del manuscrito de Copenhague, con licencia CC BY-SA 4.0, pasada a esta app.',
+              about='Del maestro de flauta de Federico el Grande. Escalas y arpegios en Re mayor, la tonalidad más cómoda del instrumento: un calentamiento de lujo.')]
 FORCE = {'pp': .3, 'p': .42, 'mp': .52, 'mf': .62, 'f': .8, 'ff': .95, 'sf': .9, 'fz': .9, 'sfz': .95}
 
 

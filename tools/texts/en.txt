@@ -285,3 +285,12 @@ telemann-fantasia-6-3|Fantasia No. 6 · 3|D minor · Spirituoso|A rondo: the ref
 telemann-fantasia-8-1|Fantasia No. 8 · 1|E minor · Largo|Two voices answering each other in leaps. Practise only the low notes, then only the high ones, and put them together at the end. The bars marked piano are an echo.
 telemann-fantasia-8-2|Fantasia No. 8 · 2|E minor · Spirituoso|A gigue, always in threes. The first two notes, short and firm, announce the theme each time it returns. Decide beforehand where you will breathe.
 telemann-fantasia-8-3|Fantasia No. 8 · 3|E minor · Allegro|A dance on the wrong foot: the accent falls where you do not expect it, on the second quaver. Count the three beats well and let the long note push.
+andersen-41-1|Study No. 1|C major · Moderato|Scales that rise like a sigh and come down in one go. Make all sixteen semiquavers sound alike; if some of them trip, lower the speed and then bring it back up five by five.
+andersen-41-3|Study No. 3|G major · Andantino|All in triplets, each under one wide arc. The bottom note is the bass: lean on it and let the top one come out by itself, without squeezing the lips.
+andersen-41-4|Study No. 4|E minor · Allegro animato|Four tongued notes and a slurred answer, over and over. It is for the tongue: short, light and always in the same place.
+andersen-41-8|Study No. 8|F sharp minor · Allegretto|Almost a song without words. Three sharps and many accidentals that pull from one note to the next: listen to where they want to go.
+bach-partita-1|Partita in A minor · 1|BWV 1013 · Allemande|The great Baroque work for flute alone. There is not one place meant for breathing: pencil in your own before you start, always after a note of arrival.
+bach-partita-2|Partita in A minor · 2|BWV 1013 · Corrente|It runs, as its name says, but in three. The leaps hide two or three voices: play only the first note of each group first, and you will hear the tune.
+bach-partita-3|Partita in A minor · 3|BWV 1013 · Sarabande|The way into the partita: slow, noble and very singable. The second beat weighs more than the first. With the repeats, so you can decorate a little the second time.
+bach-partita-4|Partita in A minor · 4|BWV 1013 · Bourrée anglaise|A dance with character to finish. Quavers detached, semiquavers light. Each phrase starts before the bar line: let that push be heard.
+quantz-capricho|Capriccio in D|For flute alone|By Frederick the Great’s flute teacher. Scales and arpeggios in D major, the most comfortable key on the instrument: a luxury warm-up.
