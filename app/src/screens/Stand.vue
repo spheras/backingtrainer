@@ -5,7 +5,7 @@ let hushed = false;
 <script setup lang="ts">
 import { plural, t, tone } from '../core/i18n';
 import { computed, nextTick, onBeforeUnmount, onMounted, reactive, ref, shallowRef, watch } from 'vue';
-import type { Bar, PieceCard, PieceInfo, Rating, Session } from '../core/types';
+import type { Bar, PieceCard, PieceInfo, Rating, Session, Take } from '../core/types';
 import { TimeMap, barAt, clamp, countIn } from '../core/time';
 import { download, pieceFiles, pieceInfo } from '../core/content';
 import { moveName } from '../core/works';
@@ -35,6 +35,8 @@ import { Ear, type Expected, type Heard, type Report } from '../audio/ear';
 import { friend } from '../core/friends';
 import { NOTES } from '../audio/pitch';
 import { LATE, arrow, brackets, circle, ratingFor } from '../core/verdict';
+import { attach, hearing, note } from '../core/heard';
+import { following } from '../core/coach';
 import { fingers } from '../core/touch';
 import { back, guards, route, swap } from '../core/nav';
 import Icon from '../ui/Icon.vue';
@@ -815,6 +817,7 @@ const forget = () => {
 async function assess(): Promise<Report | null> {
   const solo = info.value?.solo ?? [],
     now = e.ctx.currentTime - e.lag - 0.15,
+    takes = sess.takes,
     id = ++judged;
   if (!ear.on || !solo.length) return null;
   const of = (l: (typeof e.log)[number]) =>
@@ -836,6 +839,16 @@ async function assess(): Promise<Report | null> {
     const r = await ear.judge(
       last.x.map((x) => x.n),
       last.l.start - 0.3,
+    );
+    attach(
+      takes,
+      { rate: last.l.rate, from: barAt(parsed.value!.bars, map.pos(last.l.from + 0.01)).i },
+      hearing(
+        info.value!,
+        last.x.map((x) => x.q),
+        r,
+        (q) => barAt(parsed.value!.bars, q).i,
+      ),
     );
     if (id !== judged || !alive) return null;
     report.value = r;
@@ -907,7 +920,13 @@ let from: Bar,
   lock: WakeLockSentinel | null = null,
   plans: (PassPlan | null)[] = [];
 function fresh() {
-  return { seconds: 0, min: Infinity, max: 0, start: Infinity, loops: 0, rate: 1 };
+  return { seconds: 0, min: Infinity, max: 0, start: Infinity, loops: 0, rate: 1, takes: [] as Take[] };
+}
+/** Every time through is written down, up to the bar where it ended: a passage taken from 60 to 90 % is more than its last lap */
+function jot(n: number, to: number, whole = false) {
+  const L = loop.value,
+    a = L ? L[0] : from.i;
+  if (to >= a) note(sess.takes, { rate: rateOf(n), from: a, to, whole, at: Date.now() });
 }
 const TARGET = 1;
 function rateOf(n: number) {
@@ -1035,6 +1054,7 @@ function tick(t: number) {
     count.value = w.beat < 0 ? 0 : (w.beat % Math.max(1, Math.round(fullBar / beat))) + 1;
   } else counting.value = false;
   if (w.pass !== lastPass) {
+    if (loop.value) jot(lastPass, loop.value[1]);
     lastPass = w.pass;
     lap.value = w.pass;
     live.value = w.rate;
@@ -1087,6 +1107,7 @@ function pause() {
     void finish();
     return;
   } // only the last note was still ringing
+  if (w.state === 'play') jot(w.pass, b.i);
   if (ear.on && alive && !document.hidden)
     void assess().then((r) => {
       if (r?.deaf)
@@ -1122,13 +1143,15 @@ async function closeSession(completed: boolean): Promise<Session | null> {
     completed,
     solo: solo.value,
     loops: s.loops,
+    takes: s.takes,
   });
 }
 async function finish() {
   const p = parsed.value!,
     first = p.events.find((x) => !x.rest)?.q ?? 0,
     whole = !loop.value && sess.start <= barAt(p.bars, first).q + 1e-6;
-  const hearing = assess();
+  jot(lastPass, loop.value?.[1] ?? p.bars.length - 1, whole);
+  const verdict = assess();
   halt();
   pos.value = 0;
   lastSys = -1;
@@ -1138,20 +1161,20 @@ async function finish() {
     more = whole && after.value;
   if (whole && s && !more) done.value = s;
   if (more) {
-    await hearing;
+    await verdict;
     if (alive) {
       coming.value = more;
       leaving = window.setTimeout(proceed, 5000);
     }
   }
-  const r = await hearing;
+  const r = await verdict;
   if (!r || r.deaf) return;
   resist();
   if (s && whole) {
     const x = { ...s, accuracy: r.accuracy, rating: ratingFor(r.accuracy) };
     await saveRating(x);
     if (done.value?.id === s.id) done.value = x;
-  }
+  } else if (s) await saveRating(s);
 }
 /** In a whole work, the movement that follows: after a breath it starts by itself */
 const work = computed(() => works.value.find((w) => w.moves?.some((m) => m.id === props.card.id)) ?? null),
@@ -1383,12 +1406,8 @@ const next = computed(() => {
   const own = work.value?.moves,
     k = own?.findIndex((m) => m.id === props.card.id) ?? -1;
   if (own?.[k + 1]) return own[k + 1];
-  const l = pieces.value.filter((p) => p.id !== props.card.id && (!kids.value || p.kids));
-  return (
-    l.filter((p) => p.collection === props.card.collection && !stateOf(p.id).completed)[0] ??
-    l.find((p) => p.level === props.card.level && !stateOf(p.id).completed) ??
-    null
-  );
+  const id = following(props.card.id);
+  return pieces.value.find((p) => p.id === id) ?? null;
 });
 const looped = computed(() => (loop.value ? rects.value.slice(loop.value[0], loop.value[1] + 1) : []));
 const label = computed(() =>

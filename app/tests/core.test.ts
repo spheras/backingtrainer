@@ -10,7 +10,6 @@ import {
   nextRate,
   perDay,
   starsFor,
-  suggest,
 } from '../src/core/practice';
 import { arrange, byline } from '../src/core/catalog';
 import { FACES, portrait, SCENES } from '../src/core/portraits';
@@ -171,22 +170,6 @@ describe('practice', () => {
     expect(hardest({ 9: 5, 10: 4, 8: 1 }, 20)).toEqual([8, 11]);
     expect(hardest({ 0: 5 }, 3)).toEqual([0, 2]);
     expect(hardest({ 19: 7 }, 20)).toEqual([16, 19]);
-  });
-  it('suggests what was left half way', () => {
-    const c = (id: string, level: number) => ({ id, level, kids: false });
-    const r = suggest(
-      [c('hard', 5), c('mine', 2), c('new', 2), c('done', 2)],
-      { mine: { ...newState('a', 'mine'), plays: 1 }, done: { ...newState('a', 'done'), completed: 2 } },
-      2,
-    );
-    expect(r.map((x) => x.id)).toEqual(['mine', 'new', 'done', 'hard']);
-  });
-  it('suggestions of equal merit take turns, day by day', () => {
-    const c = Array.from({ length: 40 }, (_, i) => ({ id: 'p' + i, level: i < 30 ? 2 : 4, kids: false })),
-      on = (d: number) => suggest(c, {}, 2, 8, false, d).map((x) => x.id);
-    expect(on(1)).toEqual(on(1));
-    expect(new Set([1, 2, 3, 4, 5].flatMap(on)).size).toBeGreaterThan(15);
-    expect(on(3).every((x) => +x.slice(1) < 30)).toBe(true);
   });
   it('knows when it is Christmas', () => {
     const at = (m: number, d: number) => christmas(new Date(2026, m - 1, d));

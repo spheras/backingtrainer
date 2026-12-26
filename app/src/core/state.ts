@@ -1,8 +1,22 @@
 import { computed, reactive, ref, shallowRef, watch } from 'vue';
-import type { PieceCard, PieceState, Profile, Session, Settings, Speaker } from './types';
-import { db, getKV, plain, setKV } from './db';
+import type {
+  PieceCard,
+  PieceInfo,
+  PieceState,
+  Profile,
+  Session,
+  Settings,
+  Slot,
+  Speaker,
+  TutorPrefs,
+} from './types';
+import { db, getKV, goneKey, plain, setKV, tutorKey } from './db';
 import { applySession, newState } from './practice';
-import { catalogue, spanish, stored, tidy, worksAbout, type Texts } from './content';
+import { catalogue, measures, spanish, stored, tidy, worksAbout, type Texts } from './content';
+import { rebuild, uidOf } from './history';
+import { rough, traits, type Traits } from './skills';
+import { points } from './grade';
+import { TimeMap } from './time';
 import { gather, together } from './works';
 import { lang, speak, t } from './i18n';
 import { profileNow, speakerNow } from './once';
@@ -66,6 +80,14 @@ export const works = computed(() =>
       : Object.fromEntries(Object.entries(texts.value).map(([k, x]) => [k, x.about ?? ''])),
   ),
 );
+/** What each score asks for */
+export const asked = shallowRef<Record<string, Traits>>({});
+/** What is remembered of the works that were played, for when one leaves the catalogue: the past goes on counting it */
+export type Known = Pick<
+  PieceCard,
+  'id' | 'title' | 'composer' | 'collection' | 'keyName' | 'level' | 'kids' | 'subtitle' | 'duration'
+> & { traits: Traits };
+export const known = shallowRef<Record<string, Known>>({});
 export const states = reactive<Record<string, PieceState>>({});
 /** With how each work is going */
 export const standing = computed<Record<string, PieceState | undefined>>(() => ({
@@ -75,6 +97,8 @@ export const standing = computed<Record<string, PieceState | undefined>>(() => (
   ),
 }));
 export const sessions = shallowRef<Session[]>([]);
+export const NO_PREFS: TutorPrefs = { off: false, no: [], later: {}, nudges: [], quiet: 0, seen: '' };
+export const tutorPrefs = ref<TutorPrefs>({ ...NO_PREFS });
 export const offline = ref<Set<string>>(new Set());
 export const kids = computed(() => !!profile.value?.kids);
 export const speaker = computed<Speaker>(
@@ -102,6 +126,7 @@ export async function boot() {
     delete kept.fx;
     if (kept.tone === 'white') delete kept.tone;
   } // until then the notes went up in smoke and the cursor glided: now both are a choice
+  known.value = (await getKV<Record<string, Known>>('known')) ?? {};
   if (kept.speakers) kept.speakers = kept.speakers.map(speakerNow);
   Object.assign(settings, kept);
   speak(settings.lang);
@@ -135,7 +160,9 @@ export async function boot() {
 export async function refreshPieces() {
   try {
     if (lang.value === 'es' && !Object.keys(texts.value).length) texts.value = await spanish();
-    raw.value = await catalogue();
+    const [cards, measured] = await Promise.all([catalogue(), measures()]);
+    asked.value = Object.fromEntries(cards.map((c) => [c.id, measured[c.id] ?? own(c)]));
+    raw.value = cards;
     loadError.value = '';
     offline.value = await stored(raw.value);
     void tidy(raw.value.filter((p) => !p.imported));
@@ -144,8 +171,46 @@ export async function refreshPieces() {
   }
 }
 
+/** The scores that the family brings are measured here, with what came with them */
+function own(c: PieceCard): Traits {
+  const i = c as PieceInfo;
+  if (!c.imported || !i.solo?.length) return rough(c);
+  try {
+    return traits(i, points(i.solo, new TimeMap(i.map.q, i.map.t)));
+  } catch {
+    return rough(c);
+  }
+}
+/** Keeps a line of each work that was played */
+function remember() {
+  const n = { ...known.value };
+  let more = false;
+  for (const id of new Set(sessions.value.map((s) => s.piece))) {
+    const c = raw.value.find((p) => p.id === id);
+    if (!c || n[id]) continue;
+    n[id] = {
+      id,
+      title: c.title,
+      subtitle: c.subtitle,
+      composer: c.composer,
+      collection: c.collection,
+      keyName: c.keyName,
+      level: c.level,
+      kids: c.kids,
+      duration: c.duration,
+      traits: asked.value[id],
+    };
+    more = true;
+  }
+  if (!more) return;
+  known.value = n;
+  void setKV('known', n).catch(() => {});
+}
+watch([sessions, raw], remember);
+
 export async function enter(p: Profile) {
   const d = await db();
+  tutorPrefs.value = { ...NO_PREFS, ...(await getKV<TutorPrefs>(tutorKey(p.id))) };
   for (const k of Object.keys(states)) delete states[k];
   for (const s of await d.getAllFromIndex('states', 'profile', p.id)) states[s.piece] = s;
   sessions.value = await d.getAllFromIndex('sessions', 'profile', p.id);
@@ -166,8 +231,9 @@ export async function childish(on: boolean) {
 }
 export async function removeProfile(id: string) {
   const d = await db(),
-    tx = d.transaction(['profiles', 'states', 'sessions'], 'readwrite');
+    tx = d.transaction(['profiles', 'states', 'sessions', 'kv'], 'readwrite');
   await tx.objectStore('profiles').delete(id);
+  for (const k of [tutorKey(id), goneKey(id)]) await tx.objectStore('kv').delete(k);
   for (const s of ['states', 'sessions'] as const)
     for (const k of await tx.objectStore(s).index('profile').getAllKeys(id))
       await tx.objectStore(s).delete(k as never);
@@ -186,8 +252,20 @@ export async function saveState(s: PieceState) {
 }
 export const patchState = (piece: string, x: Partial<PieceState>) => saveState({ ...stateOf(piece), ...x });
 
+/** What the tutor had proposed, if it was accepted: the session will say so */
+let proposed: { piece: string; slot: Slot } | null = null;
+export const accept = (piece: string, slot: Slot) => {
+  proposed = { piece, slot };
+};
+export async function saveTutor(x: Partial<TutorPrefs>) {
+  tutorPrefs.value = { ...tutorPrefs.value, ...x };
+  if (profile.value) await setKV(tutorKey(profile.value.id), tutorPrefs.value);
+}
+
 /** Heat is written as it happens; the rest of the state when the session ends */
-export async function record(s: Session): Promise<Session> {
+export async function record(x: Session): Promise<Session> {
+  if (proposed?.piece !== x.piece) proposed = null;
+  const s = { ...x, uid: uidOf(x), ...(proposed ? { slot: proposed.slot } : {}) };
   const id = await (await db()).add('sessions', plain(s));
   const done = { ...s, id: id as number };
   sessions.value = [...sessions.value, done];
@@ -202,4 +280,41 @@ export async function rate(s: Session) {
   if (s.rating === 'clean') st.clean = Math.max(st.clean, s.rate);
   if (s.accuracy !== undefined) st.acc = s.accuracy;
   await saveState(st);
+}
+
+/* ── Changing the past ─ everything that hangs from it is made again, and what the player chose stays ── */
+async function rewrite(touched: string[], after: Session[]) {
+  const before = sessions.value;
+  sessions.value = after;
+  for (const piece of new Set(touched)) if (piece) await saveState(rebuild(stateOf(piece), before, after));
+}
+async function gone(change: (l: string[]) => string[]) {
+  const k = goneKey(profile.value!.id);
+  await setKV(k, change((await getKV<string[]>(k)) ?? []));
+}
+export async function editSession(s: Session) {
+  const old = sessions.value.find((x) => x.id === s.id);
+  if (!old) return;
+  const n: Session = { ...s, uid: uidOf(old), edited: Date.now() };
+  await (await db()).put('sessions', plain(n));
+  await rewrite(
+    [old.piece, n.piece],
+    sessions.value.map((x) => (x.id === n.id ? n : x)),
+  );
+}
+export async function dropSession(s: Session) {
+  await gone((l) => [...l, uidOf(s)]);
+  await (await db()).delete('sessions', s.id!);
+  await rewrite(
+    [s.piece],
+    sessions.value.filter((x) => x.id !== s.id),
+  );
+}
+/** Puts back one that was deleted, or writes one down by hand */
+export async function addSession(s: Session) {
+  const n: Session = { ...s, uid: uidOf(s) };
+  delete n.id;
+  await gone((l) => l.filter((u) => u !== n.uid));
+  const id = (await (await db()).add('sessions', plain(n))) as number;
+  await rewrite([n.piece], [...sessions.value, { ...n, id }]);
 }

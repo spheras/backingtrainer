@@ -1,3 +1,5 @@
+import type { Skill } from './skills';
+
 export type Ambience = 'fireflies' | 'stars' | 'snow' | 'petals' | 'bubbles' | 'confetti' | 'sparks' | 'none';
 
 /** What the library needs to know about a piece */
@@ -75,6 +77,36 @@ export interface ScoreEvent {
 }
 
 export type Rating = 'lost' | 'some' | 'clean';
+/** What the microphone made of one time through, in a couple of hundred bytes. It is never certain: whoever uses it has to allow for its mistakes. */
+export interface Hearing {
+  ok: number;
+  wrong: number;
+  missing: number;
+  doubt: number;
+  /** of the notes that put each side to the test: right ones, and judged ones */ by?: Partial<
+    Record<Skill, [ok: number, judged: number]>
+  >;
+  /** bar index -> mistakes heard */ bad?: Record<number, number>;
+  /** seconds: against the band, and how much the notes vary around the player's own usual */ lean?:
+    number | null;
+  spread?: number | null;
+  /** midi -> how far from in tune, and how many notes say so */ cents?: Record<
+    number,
+    [median: number, n: number]
+  >;
+}
+/** One time through the whole or through a passage */
+export interface Take {
+  rate: number;
+  /** bar indexes */ from: number;
+  to: number;
+  whole: boolean;
+  at: number;
+  /** laps alike in a row, if more than one */ n?: number;
+  heard?: Hearing;
+}
+/** The parts of a day of practice; the tutor proposes `work` and `friend` (something learnt) */
+export type Slot = 'warm' | 'work' | 'passage' | 'friend';
 export interface Session {
   id?: number;
   profile: string;
@@ -90,6 +122,25 @@ export interface Session {
   loops: number;
   rating?: Rating;
   /** 0 to 1: written notes that were heard, if the app was listening */ accuracy?: number;
+  /* Everything from here on came later: old sessions, and old copies, do not have it */
+  /** its name for ever, whatever is changed in it (core/history.ts) */ uid?: string;
+  takes?: Take[];
+  /** the tutor had proposed it */ slot?: Slot;
+  note?: string;
+  /** written by hand: music without the app */ manual?: boolean;
+  /** somebody else was playing: not for the tutor */ skip?: boolean;
+  /** when it was last changed by hand */ edited?: number;
+}
+/** “Too easy” is +0.5 and “too hard”, −0.5; `to` is a level said in the profile */
+export type Nudge = { at: number; by: number } | { at: number; to: number };
+export interface TutorPrefs {
+  off: boolean;
+  /** pieces that are not wanted */ no: string[];
+  /** put off, and until when */ later: Record<string, number>;
+  nudges: Nudge[];
+  /** the level said the first time, if another one was said later */ began?: number;
+  /** days running in which the proposals were seen and left alone, and the last of them */ quiet: number;
+  seen: string;
 }
 export interface PieceState {
   key: string;

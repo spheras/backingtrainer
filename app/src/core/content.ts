@@ -1,6 +1,7 @@
 import type { PieceCard, PieceInfo } from './types';
 import { db } from './db';
 import { pieceNow } from './once';
+import type { Traits } from './skills';
 
 const ROOT = new URL('./content/', document.baseURI).href;
 const STORE = 'bt-content-v1';
@@ -85,22 +86,27 @@ export async function catalogue(): Promise<PieceCard[]> {
   return [...own, ...index];
 }
 
-export type Texts = Record<string, { title?: string; subtitle?: string; about?: string }>;
-/** Titles and comments in Spanish. Without them the English ones stay. */
-export async function spanish(): Promise<Texts> {
-  const url = ROOT + 'es.json',
+/** One of the small files of the catalogue: the newest, or the last one seen. Without it the app works all the same. */
+async function extra<T extends object>(name: string): Promise<T> {
+  const url = ROOT + name,
     c = await store();
   try {
     const r = await fetch(url, { cache: 'no-cache' });
     if (!r.ok) throw new Error(String(r.status));
-    const s = await r.text();
+    const s = await r.text(),
+      x = JSON.parse(s);
     await c?.put(url, new Response(s)).catch(() => {});
-    return JSON.parse(s);
+    return x;
   } catch {
     const hit = await c?.match(url);
-    return hit ? hit.json() : {};
+    return hit ? hit.json() : ({} as T);
   }
 }
+export type Texts = Record<string, { title?: string; subtitle?: string; about?: string }>;
+/** Titles and comments in Spanish. Without them the English ones stay. */
+export const spanish = () => extra<Texts>('es.json');
+/** What each score asks for (scripts/traits.ts). Without it, what the card says has to do. */
+export const measures = () => extra<Record<string, Traits>>('traits.json');
 
 /** The page of a piece has a mark of its own: a word put right there does not download the music again */
 const file = (c: PieceCard, f: string) =>

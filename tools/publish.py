@@ -43,15 +43,17 @@ try:
     d["pieces"] = [p for p in d["pieces"] if p["id"] not in HOLD]
     i.write_text(json.dumps(d, ensure_ascii=False, separators=(",", ":")), encoding="utf8")
     (tmp / ".nojekyll").touch()
-    e = to / "content/es.json"
-    e.write_text(
-        json.dumps(
-            {k: v for k, v in json.loads(e.read_text(encoding="utf8")).items() if k not in HOLD},
-            ensure_ascii=False,
-            separators=(",", ":"),
-        ),
-        encoding="utf8",
-    )
+    # The titles in Spanish, and what each score asks for (app/scripts/traits.ts)
+    for name in ("es", "traits"):
+        e = to / f"content/{name}.json"
+        e.write_text(
+            json.dumps(
+                {k: v for k, v in json.loads(e.read_text(encoding="utf8")).items() if k not in HOLD},
+                ensure_ascii=False,
+                separators=(",", ":"),
+            ),
+            encoding="utf8",
+        )
     git("-c", "core.autocrlf=false", "add", "-A", "-f", WHERE, ".nojekyll", cwd=tmp)
     outside = [
         f

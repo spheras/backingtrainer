@@ -624,7 +624,9 @@ def name(a):
         "(() => { const p = __stand.parsed(); return Object.fromEntries(Object.keys(p.names).map(k => [k, p.names[k] + (p.signs[k] ?? '')])) })()"
     )
     do = dict(zip("CDEFGAB", ("Do", "Re", "Mi", "Fa", "Sol", "La", "Si"), strict=True))
-    assert all(x["name"] == do[want[k][0]] + want[k][1:] for k, x in seen.items()) and any("♯" in v for v in want.values())
+    assert all(x["name"] == do[want[k][0]] + want[k][1:] for k, x in seen.items()) and any(
+        "♯" in v for v in want.values()
+    )
     a.shot("name")
 
 
@@ -755,6 +757,10 @@ def ear(a):
     s = a.db("sessions")[-1]
     n = len(v) - len(odd)
     assert abs(s["accuracy"] - (n - 4) / n) < 0.001 and s["rating"], s
+    # And what was found out is kept, for the tutor and the statistics
+    t = s["takes"][-1]
+    assert t["whole"] and t["heard"]["wrong"] + t["heard"]["missing"] == 4, s
+    assert sum(t["heard"]["bad"].values()) == 4 and t["heard"]["by"]["high"][1] > 0, t
     a.g.click("text=Ver los fallos")
     a.wait(
         '__stand.told().filter(t => t.h.v == "wrong" || t.h.v == "missing").length == 4 && document.querySelectorAll(".pen path").length >= 4',
@@ -797,12 +803,12 @@ def touch(a):
         ),
     )
     side("Para ti")
-    g.evaluate("document.querySelectorAll('section')[1].scrollIntoView({ block: 'center' })")
+    g.evaluate("document.querySelectorAll('section:has(.hs)')[1].scrollIntoView({ block: 'center' })")
     time.sleep(0.4)
-    y = g.locator("section h2").nth(1).bounding_box()["y"] + 12
+    y = g.locator("section:has(.hs) h2").nth(1).bounding_box()["y"] + 12
     g.evaluate("window.__row = [...document.querySelectorAll('section .hs')][1]")
     at = lambda: g.evaluate(
-        "[document.querySelector('.screen').scrollLeft, __row.scrollLeft, document.querySelector('section h2').getBoundingClientRect().left]"
+        "[document.querySelector('.screen').scrollLeft, __row.scrollLeft, document.querySelector('section:has(.hs) h2').getBoundingClientRect().left]"
     )
     was = at()
     fingers("touchStart", (300, y))
@@ -1278,6 +1284,9 @@ def english(a):
     for n in ("Progress", "Tuner", "Settings"):
         g.click(f"nav >> text={n}")
         see(n)
+        for i in range(1, 3) if n == "Progress" else ():
+            g.click(f".seg.top button >> nth={i}")
+            see(f"{n}{i}")
     g.click("nav >> text=Library")
     g.click('[aria-label="Add my own"]')
     see("own")
@@ -1331,6 +1340,243 @@ def panels(a):
     assert not left, left
 
 
+def fits(a, where):
+    "nothing wider than the screen, and nothing smaller than a finger"
+    time.sleep(0.35)
+    a.shot("fits-" + where)
+    r = a.g.evaluate(
+        """() => { const top = document.querySelector('dialog[open]') ?? document.querySelector('main'), box = top.querySelector('.screen') ?? top;
+      const small = [...top.querySelectorAll('button,input,select,textarea,[role=slider],[role=switch]')].filter(e => e.type !== 'file' && e.checkVisibility()).map(e => [e, e.getBoundingClientRect()])
+        .filter(([, b]) => b.width && Math.min(b.width, b.height) < 39.5).map(([e, b]) => `${e.className} ${e.textContent.trim().slice(0, 20)} ${Math.round(b.width)}x${Math.round(b.height)}`);
+      const out = [...top.querySelectorAll('*')].filter(e => !e.closest('.hs,svg') && e.checkVisibility() && e.getBoundingClientRect().right > innerWidth + 1).map(e => e.className || e.tagName);
+      return { small, out: out.slice(0, 5), wide: box.scrollWidth > box.clientWidth + 1 } }"""
+    )
+    assert not r["small"] and not r["out"] and not r["wide"], (where, r)
+
+
+PUT = """([sessions, states]) => new Promise((ok, no) => { const r = indexedDB.open('backingtrainer'); r.onerror = no;
+  r.onsuccess = () => { const d = r.result, t = d.transaction(['profiles', 'sessions', 'states'], 'readwrite'); t.objectStore('profiles').getAll().onsuccess = e => { const profile = e.target.result[0].id;
+    for (const s of sessions) t.objectStore('sessions').add({ ...s, profile }); for (const s of states) t.objectStore('states').put({ ...s, profile, key: `${profile}/${s.piece}` }) }; t.oncomplete = () => { d.close(); ok() } } })"""
+
+
+def past(a, days, pieces):
+    "practice of other days, stored as the versions before the tutor did: without names, laps or anything new"
+    now = time.time() * 1000
+    ss = []
+    for d in range(days, 0, -1):
+        p = pieces[d % len(pieces)]
+        ss.append(
+            {
+                "piece": p["id"],
+                "title": p["title"],
+                "at": now - d * 864e5,
+                "seconds": 60 * (5 + d % 40),
+                "rate": 0.8 + 0.2 * (d % 2),
+                "from": 0,
+                "to": 7,
+                "completed": d % 5 != 0,
+                "solo": False,
+                "loops": 0,
+                **({"rating": ["some", "clean"][d % 2]} if d % 5 else {}),
+            }
+        )
+    st = []
+    for p in pieces:
+        l = [s for s in ss if s["piece"] == p["id"]]
+        w = [s for s in l if s["completed"]]
+        st.append(
+            {
+                "piece": p["id"],
+                "rate": 0.8,
+                "plays": len(l),
+                "completed": len(w),
+                "seconds": sum(s["seconds"] for s in l),
+                "best": max(s["rate"] for s in w),
+                "clean": max((s["rate"] for s in w if s["rating"] == "clean"), default=0),
+                "stars": 2,
+                "last": l[-1]["at"],
+                "fav": False,
+                "heat": {"3": 4, "4": 5},
+            }
+        )
+    a.g.evaluate(PUT, [ss, st])
+    a.g.reload()
+    a.g.wait_for_selector(".hero,.k")
+    return ss
+
+
+def tutor(a):
+    "three proposals with their reasons, another one, not for me, too easy; what is played comes back; children call their friends"
+    g = a.g
+    a.enter()
+    names = lambda: g.locator(".pr strong").all_inner_texts()
+    assert len(set(names())) == 3, names()
+    for x in g.locator(".pr .why").all_inner_texts():
+        assert "Me has dicho" in x and "¿Por qué?" in x, x
+    first = names()
+    g.click(".pr .btn:text('Otra') >> nth=0")
+    assert names()[0] not in first and len(set(names())) == 3, names()
+    g.click(".pr .why >> nth=0")
+    g.wait_for_selector("dialog[open]")
+    assert "Lo que pide" in g.inner_text("dialog")
+    a.shot("tutor-why")
+    g.keyboard.press("Escape")
+    # What is refused goes away, and can be brought back
+    gone = names()[1]
+    g.click(".pr .round >> nth=1")
+    g.click("dialog >> text=No es para mí")
+    assert gone not in names()
+    g.click("text=Deshacer")
+    time.sleep(0.3)
+    assert gone in names()
+    # “Too easy” aims higher
+    level = lambda: g.locator(".tu .hd button").inner_text().strip()
+    was = level()
+    for _ in range(3):
+        g.click(".pr .round >> nth=0")
+        g.click("dialog >> text=Demasiado fácil")
+        time.sleep(0.4)
+    assert level() != was, was
+    # Accepted: straight to the stand, and the session remembers whose idea it was
+    name = names()[0]
+    g.click(".pr .go >> nth=0")
+    a.ready()
+    g.click(".ctl .go")
+    a.wait("__stand.s.q > 2")
+    time.sleep(9)
+    g.evaluate("__stand.pause()")
+    g.click(".top [aria-label=Volver]")
+    g.wait_for_selector(".pc h1")
+    assert name in g.inner_text(".pc h1")
+    g.click(".pc [aria-label=Volver]")
+    g.wait_for_selector(".pr")
+    s = a.db("sessions")
+    assert len(s) == 1 and s[0]["slot"] == "work" and s[0]["uid"] and s[0]["takes"], s
+    assert (
+        names()[0] == name
+        and "Aún no la has tocado hasta el final" in g.locator(".pr .why").first.inner_text()
+    )
+    # It can be turned off, and then the page is as it was
+    g.click("nav >> text=Ajustes")
+    g.click('[role=switch]:has-text("Proponerme qué tocar")')
+    g.click("nav >> text=Biblioteca")
+    g.wait_for_selector("button.hero")
+    assert not g.locator(".pr").count()
+    g.click("nav >> text=Ajustes")
+    g.click('[role=switch]:has-text("Proponerme qué tocar")')
+    g.click("nav >> text=Biblioteca")
+    g.wait_for_selector(".pr")
+    g.click(".mode")
+    g.wait_for_selector(".ks .f")
+    who = lambda: g.locator(".ks .f > b").all_inner_texts()
+    l = who()
+    assert len(set(l)) == 3, l
+    a.shot("tutor-kids")
+    g.click("text=Llamar a otros")
+    assert who() != l and len(set(who())) == 3, who()
+    g.set_viewport_size({"width": 360, "height": 740})
+    fits(a, "kids")
+
+
+def stats(a):
+    "statistics on a small phone: every view fits; a session is changed, deleted, brought back and added; the table; a copy doubles nothing"
+    g = a.g
+    a.enter()
+    ids = ("greensleeves", "cumpleanos", "arirang")
+    pieces = [p for p in spanish() if p["id"] in ids]
+    assert len(pieces) == len(ids)
+    old = past(a, 70, pieces)
+    g.set_viewport_size({"width": 360, "height": 740})
+    fits(a, "home")
+    g.click("nav >> text=Progreso")
+    g.wait_for_selector(".ms")
+    fits(a, "summary")
+    total = lambda: g.locator(".tiles strong").nth(3).inner_text()
+    before = total()
+    # The month before has all its days with music
+    g.click("[aria-label='Mes anterior']")
+    assert not g.locator(".ms .idle").count()
+    g.locator(".ms .day:not(.out)").first.tap()
+    assert g.locator(".day .sr").count() == 1
+    for x in ("7 días", "12 meses", "5 semanas"):
+        g.click(f".seg >> text={x}")
+        fits(a, x)
+    b = g.locator(".bars").bounding_box()
+    line = g.inner_text(".line")
+    g.touchscreen.tap(b["x"] + 12, b["y"] + 90)
+    assert g.inner_text(".line") != line
+    # Works
+    g.click(".seg.top >> text=Obras")
+    fits(a, "works")
+    assert g.locator(".two > section .it").count() == 3
+    g.locator(".sh").first.click()
+    n = g.locator(".two > section .it").count()
+    assert 0 < n < 3
+    g.locator(".two > section .it").first.click()
+    g.wait_for_selector("dialog .tr")
+    fits(a, "work")
+    g.click("dialog .sr >> nth=0")
+    g.wait_for_selector("dialog form")
+    g.keyboard.press("Escape")
+    # History
+    g.click(".seg.top >> text=Historial")
+    fits(a, "history")
+    g.click(".sr >> nth=0")
+    fits(a, "session")
+    piece = old[-1]["piece"]
+    state = lambda: next(s for s in a.db("states") if s["piece"] == piece)
+    was = state()
+    g.fill("dialog input[type=number]", "50")
+    g.fill("dialog textarea", "por fin")
+    g.click("dialog >> text=Guardar")
+    time.sleep(0.4)
+    assert "por fin" in g.locator(".sr").first.inner_text()
+    now = state()
+    assert now["seconds"] == was["seconds"] - old[-1]["seconds"] + 3000 and now["heat"] == was["heat"], (
+        was,
+        now,
+    )
+    g.click(".sr >> nth=0")
+    g.click("dialog >> text=Borrar")
+    time.sleep(0.4)
+    assert len(a.db("sessions")) == 69 and state()["plays"] == was["plays"] - 1
+    g.click("text=Deshacer")
+    time.sleep(0.4)
+    assert len(a.db("sessions")) == 70 and state() == now, (state(), now)
+    g.click("text=Apuntar a mano")
+    fits(a, "add")
+    g.click("dialog [aria-label='5 minutos más']")
+    g.click("dialog .main")
+    time.sleep(0.4)
+    l = a.db("sessions")
+    assert len(l) == 71 and l[-1]["manual"] and l[-1]["seconds"] == 35 * 60, l[-1]
+    with g.expect_download() as d:
+        g.evaluate("navigator.canShare = undefined")
+        g.click("[aria-label='Guardar como hoja de cálculo']")
+    t = Path(d.value.path()).read_bytes().decode("utf-8-sig")
+    assert t.startswith("Día;Hora;Minutos;Obra") and t.count("\r\n") == 72 and "por fin" in t, t[:200]
+    # A copy, over what is already here
+    g.click("nav >> text=Ajustes")
+    with g.expect_download() as d:
+        g.click("text=Guardar una copia de tu progreso")
+    copy = d.value.path()
+    g.set_input_files("input[type=file]", copy)
+    g.wait_for_selector("dialog >> text=Ninguna sesión nueva")
+    fits(a, "copy")
+    g.click("dialog .main")
+    g.wait_for_selector("text=Copia recuperada")
+    assert len(a.db("sessions")) == 71 and state() == now, state()
+    g.click("nav >> text=Progreso")
+    g.wait_for_selector(".tiles")
+    assert total() != before
+    g.click("nav >> text=Ajustes")
+    g.click('[role=switch]:has-text("Modo infantil")')
+    g.click("nav >> text=Mis premios")
+    g.wait_for_selector(".mw .f")
+    assert g.locator(".mw .f").count() == 3
+    fits(a, "prizes")
+
+
 def private(a):
     "without a database it still plays, and says that nothing will be remembered"
     a.c.add_init_script(
@@ -1349,6 +1595,8 @@ ALL = [
     english,
     panels,
     private,
+    tutor,
+    stats,
     finish,
     loops,
     everything,

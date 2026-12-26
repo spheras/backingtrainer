@@ -245,6 +245,26 @@ input[type='range']::-moz-range-thumb {
   background: var(--ink);
   color: var(--bg);
 }
+.seg {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 25px;
+  background: color-mix(in srgb, var(--ink) 9%, #0000);
+}
+.seg button {
+  flex: 1;
+  min-width: 0;
+  min-height: 42px;
+  padding: 0 6px;
+  border-radius: 21px;
+  color: var(--dim);
+  font-weight: 600;
+}
+.seg [aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--bg);
+}
 .row {
   display: flex;
   align-items: center;

@@ -42,6 +42,18 @@ Pictures: portraits in `core/portraits.ts`, one file each in `assets/people` (pu
 
 `index.json` has two marks for each piece: `rev`, for the recording and the score, and `words`, for its page. A word put right does not download the music again.
 
+## The tutor and the statistics
+
+The sessions are the only truth. `core/tutor.ts` is pure: `replay()` goes over them and gives the level of the player, the life of each work (tried, working, learnt, resting) and when it changed; `offer()` turns that into three proposals with a reason each. `core/coach.ts` puts the state of the app around it and the words. Nothing of this is stored, so a session can be edited, deleted or brought from a copy and everything follows. All the numbers are in `C`; `tests/tutor.sim.test.ts` puts four imaginary students through three months and is the net for whoever changes one. The why of each: `docs/design/tutor.md`.
+
+- What a score asks for (`core/skills.ts`) is measured by the build, not by the factory: `scripts/traits.ts` is a Vite plugin that writes `content/traits.json` in `dist/` and answers the same in development. Without content it is empty, and a piece without traits goes by its card. It is made from whatever is in `public/content`, private works too: `tools/publish.py` takes those out.
+- The microphone is not trusted. `Session.takes` keeps what it found of each time through (`core/heard.ts`), but only the share of right notes moves the level, capped at 95 %. Which side of the playing lags behind (`SIDES` in `coach.ts`) is worked out and tested, and switched off until the ear is checked against a real flute. The rating of the player, if changed by hand, rules over the microphone.
+- The three stars of a child do not prove a level: they come by finishing. They only say that it was not too hard.
+- `core/history.ts`: the name of a session (`uid`, or `profile/at/piece` in the old ones) never changes, also if it is moved to another day. Deleted names stay in `kv` (`gone/<profile>`) and travel in the copies, or an old copy would bring the sessions back. `rebuild()` makes the sums of a piece again and keeps the choices of the player, and whatever the state knew that no session tells.
+- The version of the database did not change, on purpose: with a newer one, an old tab falls silently back to memory and looks empty. Everything new is an optional field or a key of `kv`.
+- `known` in `kv` keeps a line of each work played, for when it leaves the catalogue.
+- Charts (`ui/charts/`) are HTML and small SVG: one hue each, no tooltips but a fixed line below that explains what is chosen, a finger along them chooses, and up and down still scrolls.
+
 ## Languages
 
 Spanish if the browser asks for it, English for everybody else; it can be chosen in the settings. The code and the data are in English: the text goes inside `t('…')` (`core/i18n.ts`), and its translation is a line in `core/es.ts`. Lists and data stay in English inside and are translated when they are painted. Titles and comments of the pieces in Spanish are in `tools/texts/es.txt`. `tests/i18n.test.ts` and the scenarios `english` and `panels` watch over it. What people had stored from when the data was in Spanish is read by `core/once.ts`.

@@ -2,11 +2,13 @@ import { defineConfig } from 'vitest/config';
 import vue from '@vitejs/plugin-vue';
 import ssl from '@vitejs/plugin-basic-ssl';
 import { VitePWA } from 'vite-plugin-pwa';
+import { traitsOfScores } from './scripts/traits';
 
 export default defineConfig({
   base: './', // works from any folder: GitHub Pages, a USB stick, a sub-path
   plugins: [
     vue(),
+    traitsOfScores(),
     // Sound at other speeds and the microphone need https, also inside the home network
     ...(process.env.BT_HTTPS ? [ssl({ name: 'backingtrainer' })] : []),
     VitePWA({

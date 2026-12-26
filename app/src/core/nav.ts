@@ -63,6 +63,17 @@ export function go(x: Partial<Route>) {
   push();
   return change('open', () => Object.assign(route, x));
 }
+/** Straight to the stand. On coming back, the page of the piece is on the way, as if it had been opened from there. */
+export function perform(piece: string) {
+  const here = snap();
+  stack.push(here, { ...here, piece, stand: false });
+  depth.value = stack.length;
+  push();
+  push();
+  return change('open', () =>
+    Object.assign(route, { piece, stand: true, loop: null, suite: false, flowing: false }),
+  );
+}
 /** Changes screen without leaving a step to come back to */
 export function swap(x: Partial<Route>, drop = 0) {
   stack.splice(stack.length - drop, drop);
