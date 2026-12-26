@@ -1,0 +1,18 @@
+X:1
+T:Andantino
+C:Joachim Andersen
+M:6/8
+L:1/16
+K:Bm
+V:1
+"^Andantino"!p!"_dolce"(B2^AcBd cedfeg) | (fb^abfd)(ebabec) | (df^efdB)(c=e^dec^A) |
+(!<(!BFDFB!<)!F dB)&!mf!(L^ec)&(Lfd) | (gc'^bc'ge Fe)&(ae)&(ge) | (fb^abfd Fd)&(gd)&(fd) | (ceagec)(BdgfdB) |
+(FBedBF)(!>(!dc^AFg!>)!f) | !p!(B2^AcBd cedfeg) | (fb^abfd)(ebabec) | (df^efdB)(c=e^dec^A) |
+(BFDFB!cresc!F dB)&(L^ec)&(Lfd) | !mf!(^d=c'bc'af d)&(B^B^c^^cd) | (eb^abge B)&(^A=AGFE) | (!>(!^Ae)&(ge)&(fd)(ec)&(dB)&(c!>)!A) |
+!p!(B^EFBdc B2)&(L^efgf |: ^A2)&(c=eBd Ac)&(L^EFGF | B2)&(dfc=e Bd)&(L^efgf | c')&(=e^defe b)&(=dcded |
+^e)&(B^ABcB f2)&(L^efgf | ^A2)&(c=eBd Ac)&(L^EFGF | B2)&(dfc=e Bd)&(L^efgf | =E)&(e^defe ^E)&(=dcded |
+[1 Fc^B=B^A^G F2)&(L^ef=gf :| [2 (F)c^B=B^A^G F)&(=gfedc || B2)&(^AcBd cedfeg) |
+(fb^abfd)(ebabec) | (df^efdB)(c=e^dec^A) | (!<(!BFDFB!<)!F dB)&!mf!(L^ec)&(Lfd) |
+(gc'^bc'ge Fe)&(ae)&(ge) | (fb^abfd Fd)&(gd)&(fd) | (ceagec)(BdgfdB) | (FBedBF)(!>(!dc^AFg!>)!f) |
+!p!(B2^AcBd cedfeg) | (fb^abfd)(ebabec) | (df^efdB)(c=e^dec^A) | (BFDFBF !cresc!dB)&(L^ec)&(Lfd) |
+!mf!(^d=c'bc'af d)&(B^B^c^^c^d) | (eb^abge B)&(^A=AGFE) | (!>(!^Ae)&(ge)&(fd)(e!>)!c)&("_dim."dB)&(cA) | (B^EFBdc !p!B2) z2 z2 |]

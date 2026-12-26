@@ -1,0 +1,15 @@
+X:1
+T:Fantasia No. 1, 1
+M:4/4
+L:1/16
+K:A
+V:1
+"^Vivace"A4- ABAE AcAE ABAE | AcAE AeAE Aefd ecdB | cefd ecdB cABc defg | aecA aecA a2A2 z4 | Tdc d6 fd3 ad3 | TcB c6 ec3 ac3 |
+DcBA fcBA DcBA fcBA | ^DcBA acBA DcBA acBA | EGBG eBge EAcA ecae | EGBG eBge b2E2 z4 | .A4 .d4 .c4 .f4 | d2B2 e2E2 A2c2 B2A2 |
+e2G2 a2F2 g2E2 c'2A2 | a2f2 b2B2 e2G2 c2B2 | ^A2ef/2=g/2 f2e2 d2F2 B2=A2 | G2de/2f/2 e2d2 c2=GA/2B/2 A2G2 | d2F2 =g2E2 f2D2 b2=G2 |
+=g2e2 a2A2 Ddcd fdcd | Ddcd adcd AcBc ecBc | AcBc acBc Gdcd edcd | Edcd bdcd A2c'2 d2b2 | c2a2 f2a2 dfBd egEd | AdcB c2F2 D2b2 E2g2 |
+A2=g2 d2f2 ca^ga faga | d2B2 e2E2 A2cB c2F2 | D2b2 e2g2 A4 z4 | "^Ad."a4- (3"^All."aec(3ecA (3!p!aec(3ecA z4 |
+"^Ad."!f!=g4- (3"^All."gec(3ecA (3!p!gec(3ecA z4 | !f!"^Adagio"f/2c/2d3 e/2c/2d3 a/2c/2d3 e/2c/2d3 |
+"^Ad."b4- (3"^All."bf^d(3fdB (3!p!bfd(3fdB z4 | !f!"^Ad."a4- (3"^All."af^d(3fdB (3!p!afd(3fdB z4 |
+"^Adagio"!f!g/2^d/2e3 f/2d/2e3 b/2d/2e3 f/2d/2e3 | Fd/2c/2df zfed Gd/2c/2df zfed | Ac/2B/2ca Gcea Fc/2B/2ca Ecea |
+^D2zc Tc3B/2c/2 .E(B^de) .A(cde) | .G(B^de) .F(Ade) E4 z4 |]

@@ -32,7 +32,17 @@ PC = {"C": 0, "D": 2, "E": 4, "F": 5, "G": 7, "A": 9, "B": 11}
 SHARP, FLAT = "FCGDAEB", "BEADGCF"
 ACC = {"sharp": 1, "flat": -1, "natural": 0, "double-sharp": 2, "sharp-sharp": 2, "flat-flat": -2}
 LOW, HIGH = 59, 98  # B3 (with the B foot) and D7
+LONG_SLUR = 6  # bars
 EXCUSED = {  # (id, rule): why
+    ("telemann-fantasia-4-1", "beat"): "slow, with demisemiquavers: quavers are counted",
+    ("telemann-fantasia-7-1", "beat"): "slow and solemn: quavers are counted, and they fit its 3/8 as well",
+    ("telemann-fantasia-9-3", "beat"): "after four bars in 3/2 it is all in 2/4",
+    ("telemann-fantasia-11-3", "beat"): "a gigue in 6/4: two dotted minims in a bar",
+    ("telemann-fantasia-12-1", "beat"): "3/2, 3/4 and 4/4 take turns: the crotchet is what they share",
+    (
+        "flauta-para-hugo",
+        "slur-open",
+    ): "two slurs of its old file lack their end: they are not drawn, and nothing hangs",
     ("telemann-canon-3-2", "key"): "A major with two sharps in the key signature, as in the edition of 1738",
 }
 
@@ -285,6 +295,20 @@ def notation(path, say, mine=True):
             and not any(x.bar == b.bar and x.midi == a.midi and "stop" in x.tie for x in notes)
         ):
             say("ERROR", "tie", a.bar, "a tie does not reach the same note")
+    # A slur that nobody closed hangs over everything that follows
+    open_, places = {}, list(dict.fromkeys(n.measure for n in notes))
+    for n in notes:
+        for x in sorted(n.el.findall(".//slur"), key=lambda x: x.get("type") == "start"):
+            if x.get("type") == "start":
+                if a := open_.get((n.voice, x.get("number"))):  # its number is taken again before it ends
+                    say("ERROR", "slur-open", a.bar, "a slur that never ends")
+                open_[n.voice, x.get("number")] = n
+            elif x.get("type") == "stop" and (a := open_.pop((n.voice, x.get("number")), None)):
+                bars_ = places.index(n.measure) - places.index(a.measure)
+                if bars_ > LONG_SLUR:
+                    say("WARNING", "slur-open", a.bar, f"a slur over {bars_} bars: was it left open?")
+    for a in open_.values():
+        say("ERROR", "slur-open", a.bar, "a slur that never ends")
     # Beams open and close, and do not run over the middle of the bar
     for (bar, _), L in by.items():
         L = [n for n in L if not n.grace and not n.chord]

@@ -1,6 +1,7 @@
 """Uses the app as a person would.  python tests/app_e2e.py [scenario ...]   (the built app served at :4173, or at BT_URL; pip install playwright)"""
 
 import json
+import math
 import os
 import re
 import sys
@@ -2513,6 +2514,53 @@ def bench(a):
     a.errors.clear()
 
 
+def tuning(a):
+    "the A that is chosen is kept, and the music follows it at any speed without leaving the score"
+    g = a.g
+    a.enter()
+    shelf(a)
+    g.locator(".do").nth(0).click()
+    g.wait_for_selector(".sheet svg")
+    g.click(".bench footer .main")
+    a.ready()
+
+    def peak():
+        "the loudest pitch of the drone, in Hz, and how much music goes by in each second"
+        g.evaluate("__stand.play(0)")
+        a.wait('__stand.s.where && __stand.s.where.state == "play" && __stand.s.where.media > 1.2')
+        hz, pace = (
+            g.evaluate("""new Promise(ok => { const e = __stand.e, n = e.ctx.createAnalyser(); n.fftSize = 32768; n.smoothingTimeConstant = 0; e.bandGain.connect(n)
+          const w = e.where().media, t = e.ctx.currentTime
+          setTimeout(() => { const d = new Float32Array(n.frequencyBinCount); n.getFloatFrequencyData(d); let k = 1; d.forEach((x, i) => { if (x > d[k]) k = i })
+            const [p, q, r] = [d[k - 1], d[k], d[k + 1]]; ok([(k + (p - r) / (2 * (p - 2 * q + r))) * e.ctx.sampleRate / n.fftSize, (e.where().media - w) / (e.ctx.currentTime - t)]); e.bandGain.disconnect(n) }, 1800) })""")
+        )
+        g.evaluate("__stand.pause()")
+        a.wait('__stand.s.phase == "ready"')
+        return hz, pace
+
+    seen = {}
+    for a4 in (440, 446):
+        g.click('[aria-label="Volúmenes y metrónomo"]')
+        while g.inner_text("dialog .row b.num") != f"{a4} Hz":
+            g.click('dialog [aria-label="Subir"]')
+        a.shot(f"tuning-{a4}")
+        g.keyboard.press("Escape")
+        for r in (1, 0.8):
+            g.evaluate(f"__stand.setRate({r})")
+            seen[a4, r] = peak()
+    print("  ", {k: (round(h, 2), round(p, 4)) for k, (h, p) in seen.items()})
+    for r in (1, 0.8):
+        cents = 1200 * math.log2(seen[446, r][0] / seen[440, r][0])
+        assert abs(cents - 1200 * math.log2(446 / 440)) < 3, (r, cents)
+        assert abs(seen[446, r][1] - (446 / 440 if r == 1 else r)) < 0.02, seen
+    # It is the same A in the tuner, and it is kept
+    time.sleep(0.4)
+    g.reload()
+    a.g.wait_for_selector("nav")
+    g.click("nav >> text=Afinador")
+    g.wait_for_selector("text=446 Hz")
+
+
 ALL = [
     english,
     panels,
@@ -2536,6 +2584,7 @@ ALL = [
     alone,
     drills,
     bench,
+    tuning,
     ear,
     touch,
     cursor,

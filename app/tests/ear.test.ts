@@ -1,6 +1,8 @@
-import { describe, expect, it } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { gunzipSync } from 'node:zlib';
+import { describe, expect, it, vi } from 'vitest';
 import { FFT, hann } from '../src/audio/fft';
-import { echo, judge, type Expected } from '../src/audio/judge';
+import { echo, judge, type Expected, type Report } from '../src/audio/judge';
 import { Glide } from '../src/core/glide';
 import { ratingFor } from '../src/core/verdict';
 
@@ -133,6 +135,92 @@ describe('the ear', () => {
     expect(r.wrong + r.missing).toBe(0);
     expect(Math.abs(r.tuning! - 20)).toBeLessThan(6);
     expect(Math.abs(r.lean! - 0.08)).toBeLessThan(0.03);
+  });
+  it('hears a low octave and a high one', () => {
+    const { mic, ref, notes } = take({ wrong: { 10: 12, 15: -12 } }),
+      r = judge(mic, ref, SR, notes);
+    expect(r.notes[10]).toMatchObject({ v: 'wrong', midi: 86 });
+    expect(r.notes[15]).toMatchObject({ v: 'wrong', midi: 60 });
+    expect(r.wrong + r.missing).toBe(2);
+  });
+  it('says how far from its pitch every note was, and the delay also with headphones', () => {
+    const { mic, ref, notes } = take({ cents: 25, lag: 0.3, behind: 0.05, wrong: { 13: -1 } }),
+      r = judge(mic, ref, SR, notes);
+    for (const h of r.notes) if (h.v === 'ok') expect(Math.abs(h.cents! - 25)).toBeLessThan(8);
+    expect(Math.abs(r.notes[13].cents! - 25)).toBeLessThan(8); // from the note that sounded
+    expect(r.leak).toBe(false);
+    expect(Math.abs(r.delay - 0.35)).toBeLessThan(0.03);
+  });
+  it('accuses nobody when they stop early, whatever the delay and the tuning', () => {
+    for (const [lag, cents, leak, n] of [
+      [0.02, -25, 0, 5],
+      [0.4, 30, 0, 7],
+      [0.02, 30, 0.5, 7],
+      [0.4, -25, 0.5, 5],
+      [0.2, 30, 0.5, 12],
+    ]) {
+      const { mic, ref, notes } = take({ lag, cents, leak, behind: 0.03 }),
+        end = Math.round((notes[n - 1].t1 + 0.6) * SR),
+        r = judge(mic.subarray(0, end), ref.subarray(0, end), SR, notes.slice(0, n));
+      expect(r.wrong + r.missing, `${lag} ${cents} ${leak} ${n}`).toBe(0);
+    }
+  });
+  it('does not miss what was not recorded', () => {
+    const { mic, ref, notes } = take(),
+      a = Math.round(4 * SR),
+      b = Math.round(9 * SR),
+      late = notes.map((n) => ({ ...n, t0: n.t0 - 4, t1: n.t1 - 4 }));
+    const r = judge(mic.subarray(a, b), ref.subarray(a, b), SR, late);
+    expect(r.wrong + r.missing).toBe(0);
+    mic.fill(0, a, b); // another app took the microphone
+    const cut = judge(mic, ref, SR, notes);
+    expect(cut.wrong + cut.missing).toBe(0);
+    expect(cut.ok).toBeGreaterThan(8);
+  });
+  it('does not praise a microphone that gives nothing', () => {
+    const { ref, notes } = take(),
+      r = judge(new Float32Array(ref.length), ref, SR, notes);
+    expect(r.ok).toBe(0);
+    expect(r.deaf).toBe(true);
+  });
+  it('keeps what it heard when the sound card skips', async () => {
+    const said: { report?: Report }[] = [],
+      me = { postMessage: (m: { report?: Report }) => said.push(m), onmessage: (_: unknown) => {} };
+    vi.stubGlobal('self', me);
+    await import('../src/audio/ear.worker');
+    const { mic, ref, notes } = take({ wrong: { 3: 1 } }),
+      port = { onmessage: (_: unknown) => {} },
+      SIZE = 1024;
+    me.onmessage({ data: { port, rate: SR } });
+    for (let at = 0; at + SIZE <= mic.length; at += SIZE)
+      if (at !== 120 * SIZE)
+        port.onmessage({
+          data: { at, mic: mic.slice(at, at + SIZE), ref: ref.slice(at, at + SIZE) },
+        });
+    me.onmessage({ data: { id: 1, notes, from: 0 } });
+    vi.unstubAllGlobals();
+    const r = said.at(-1)!.report!;
+    expect(r.notes[3]).toMatchObject({ v: 'wrong', midi: 73 });
+    expect(r.wrong + r.missing).toBe(1);
+    expect(r.ok).toBeGreaterThan(LINE.length - 4);
+  });
+  it('judges a real early pause: one note more in a far away delay is not a reason to believe it', () => {
+    // What the app recorded in a run that called the notes 0, 1, 6, 7 and 12 doubtful or missing. Really played: 3 up a tone, 8 not, 12 down a semitone
+    const d = JSON.parse(
+        gunzipSync(readFileSync(new URL('early-pause.json.gz', import.meta.url))).toString(),
+      ),
+      sound = (x: string) =>
+        Float32Array.from(
+          new Int8Array(Uint8Array.from(Buffer.from(x, 'base64')).buffer),
+          (v) => (Math.sign(v) * (256 ** (Math.abs(v) / 127) - 1)) / 255,
+        ),
+      r = judge(sound(d.mic), sound(d.ref), d.sr, d.notes);
+    expect(r.notes.flatMap((h, i) => (h.v === 'wrong' || h.v === 'missing' ? [[i, h.v]] : []))).toEqual([
+      [3, 'wrong'],
+      [8, 'missing'],
+      [12, 'wrong'],
+    ]);
+    expect(r.ok).toBeGreaterThanOrEqual(12);
   });
   it('says nothing about an empty recording', () => {
     expect(judge(new Float32Array(100), new Float32Array(100), SR, [{ t0: 0, t1: 1, midi: 70 }]).deaf).toBe(

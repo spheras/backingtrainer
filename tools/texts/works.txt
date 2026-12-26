@@ -17,3 +17,12 @@ telemann-canon-3|The most brilliant of the six canonic sonatas, in D major. The 
 telemann-canon-4|D minor, with a very ornate slow movement and a Presto that brightens up in the middle. The slurs and small notes are those of the 1738 edition: they are half of the music.
 telemann-canon-5|The longest of the six canonic sonatas, in A major: a Vivace that trips across the beat, a song in B minor and a joke in 6/8 to finish.
 telemann-canon-6|The last of the six canonic sonatas, in A minor, full of silences that the other flute fills. In the middle, a Soave that rocks the two together.
+telemann-fantasia-1|The first of the twelve fantasias for flute alone, clear and sunny. An opening like a peal of bells, a few free bars in which slow and fast take turns, and a short dance. A good one to begin with.
+telemann-fantasia-3|One flute that asks and answers itself in B minor. Slow and fast alternate in the first movement; the second is a gigue in even quavers. It asks for quick fingers and a clear head.
+telemann-fantasia-4|A warm fantasia in B flat major, in three movements: a slow one full of sighs, a lively one of leaps and scales and, as the easy way in, a light dance that ends as it began.
+telemann-fantasia-5|The most playful of the twelve, in C major. A Presto and a Largo that interrupt each other, an Allegro built over the same nine notes in the bass, and a hopping gigue to finish. Begin with the gigue.
+telemann-fantasia-7|A French overture, the music that opened operas and royal feasts, for a single flute. After its long and solemn first movement comes a rondo that is easy to remember; begin with it.
+telemann-fantasia-9|Four sharps and a warm, noble sound. A slow song, a fugue full of snapped rhythms and, after four broad bars, a merry dance, which is the easiest part.
+telemann-fantasia-10|In F sharp minor, dark and elegant. It goes from more notes to fewer: a flow of broken chords, a fast dance of springy crotchets and a brief Moderato to say goodbye. You can study it from the end backwards.
+telemann-fantasia-11|G major and a great wish to move. A toccata in semiquavers, a fugue behind a curtain of slow notes and a gigue that swings in two. Ideal for making the fingers even.
+telemann-fantasia-12|The last of the twelve and one of the most dramatic: grave bars that break into a run, twice over, a sweet pause and, to finish, a country dance with a bright middle part.

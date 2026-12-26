@@ -5,7 +5,7 @@ import type { PieceCard, PieceInfo, Rating, Session } from '../core/types';
 import type { Report } from '../audio/judge';
 import { lean, ratingFor, tuned } from '../core/verdict';
 import { RATINGS, hardest, nextRate, starsFor } from '../core/practice';
-import { kids, rate as saveRating, stateOf } from '../core/state';
+import { kids, rate as saveRating, settings, stateOf } from '../core/state';
 import { swap } from '../core/nav';
 import Stars from '../ui/Stars.vue';
 import Icon from '../ui/Icon.vue';
@@ -90,7 +90,9 @@ function follow() {
           ><p class="pc num">{{ pc }} %</p>
           <h2>{{ t('of the notes, at {0}% speed', pct) }}</h2>
           <p v-if="bits" class="dim">{{ bits }}</p>
-          <p v-if="lean(heard) || tuned(heard)" class="dim">{{ lean(heard) }} {{ tuned(heard) }}</p></template
+          <p v-if="lean(heard) || tuned(heard, settings.a4)" class="dim">
+            {{ lean(heard) }} {{ tuned(heard, settings.a4) }}
+          </p></template
         >
         <h2 v-else>
           {{ suite ? t('The whole work, from beginning to end') : t('From beginning to end, at {0}%', pct) }}

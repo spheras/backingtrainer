@@ -1,7 +1,7 @@
 import type { Heard, Report } from '../audio/judge';
 import type { Hearing, Take } from './types';
 import { SKILLS, tests, type Tune } from './skills';
-import { LATE } from './verdict';
+import { above, LATE } from './verdict';
 
 const middle = (l: number[]) => {
   const s = [...l].sort((a, b) => a - b),
@@ -10,9 +10,16 @@ const middle = (l: number[]) => {
 };
 /**
  * What is kept of a verdict once it has been shown: which notes put each side to the test and how many came out, the bars with mistakes,
- * the moment and the tuning. `at`: the place in the score (quarters) of each note judged. The sound itself is never kept.
+ * the moment and the tuning. `at`: the place in the score (quarters) of each note judged. `a4`: the A
+ * that was chosen. The sound itself is never kept.
  */
-export function hearing(p: Tune, at: number[], r: Report, barOf: (q: number) => number): Hearing | undefined {
+export function hearing(
+  p: Tune,
+  at: number[],
+  r: Report,
+  barOf: (q: number) => number,
+  a4 = 440,
+): Hearing | undefined {
   if (r.deaf) return undefined;
   const test = tests(p),
     index = new Map(p.solo.map((n, i) => [n[0], i])),
@@ -20,12 +27,11 @@ export function hearing(p: Tune, at: number[], r: Report, barOf: (q: number) => 
     bad: Record<number, number> = {},
     cents: Record<number, number[]> = {},
     off: number[] = [];
-  r.notes.forEach((h: Heard & { cents?: number | null }, k) => {
+  r.notes.forEach((h: Heard, k) => {
     const i = index.get(at[k]);
     if (i === undefined) return;
     if (h.off !== undefined) off.push(h.off);
-    // Some versions of the ear also tell how far from in tune each note was
-    if (h.v === 'ok' && typeof h.cents === 'number') (cents[p.solo[i][2]] ??= []).push(h.cents);
+    if (h.v === 'ok' && h.cents !== undefined) (cents[p.solo[i][2]] ??= []).push(h.cents - above(a4));
     if (h.v === 'doubt') return;
     if (h.v !== 'ok') bad[barOf(at[k])] = (bad[barOf(at[k])] ?? 0) + 1;
     for (const s of SKILLS) {

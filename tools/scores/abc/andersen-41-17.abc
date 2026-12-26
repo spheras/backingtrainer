@@ -1,0 +1,19 @@
+X:1
+T:Allegretto
+C:Joachim Andersen
+M:3/8
+L:1/16
+K:Ab
+V:1
+"^Allegretto"!f!(ae')&(be')&(ae') | (ge')&(c'e')&(be') | (ae')&(be')&(c'e') | (d'e')&(=ae')&(be') |
+(ee')&(fe')&(ge') | (ae')&(be')&(c'e') | (Bb)&(cb)&(=db) | (eb)&(fb)&(gb) |
+(ae')&(be')&(ae') | (ge')&(c'e')&(be') | (ae')&(be')&(c'e') | (d'e')&(=ae')&(be') |
+(fe')&(ge')&(ee') | (ge')&(ae')&(ee') | (c'e')&(=be')&(_be') | (ae')&(ee').A2 ||
+|: (Ge)&(=ae)&(be) | (F=d)&(c'd)&(bd) | (Ge)&(=ae)&(be) | (F=d)&(_c'd)&(bd) |
+(EB)&(^fB)&(gB) | (=FB)&(gB)&(aB) | (Ge)&(=ae)&(be) | (=b=d)&(c'd)&(_bd) |
+(Ge)&(=ae)&(be) | (F=d)&(c'd)&(bd) | (Ge)&(=ae)&(be) | (F=d)&(_c'd)&(bd) |
+(GB)&(=dB)&(eB) | (^G=B)&(^dB)&(=eB) | (_B=d)&(=ad)&(bd) | [1 (eb)&(Bb)&(Gb) :| [2 (ee')&(fe')&(ge') ||
+(ae')&(be')&(ae') | (ge')&(c'e')&(be') | (ae')&(be')&(c'e') | (d'e')&(=ae')&(be') |
+(ee')&(fe')&(ge') | (ae')&(be')&(c'e') | (Bb)&(cb)&(=db) | (eb)&(fb)&(gb) |
+(ae')&(be')&(ae') | (ge')&(c'e')&(be') | (ae')&(be')&(c'e') | (d'e')&(=ae')&(be') |
+(fe')&(ge')&(ee') | (ge')&(ae')&(ee') | (c'e')&(=be')&(_be') | (ae')&(ee').A2 |]

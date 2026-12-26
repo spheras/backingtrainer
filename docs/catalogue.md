@@ -26,7 +26,7 @@ There are two official libraries, and there will not be more:
 - **The one in the app** (`app/public/content`, published with it) is a **selection**: what whoever opens it for the first time should find. Chosen pieces with an accompaniment, and a taste of everything else.
 - **[backingtrainer-music](https://github.com/spheras/backingtrainer-music)** is for **whole books**: methods, studies, sets of duets, complete collections. The app offers it in Settings, Libraries (`OURS` in `core/libraries.ts`), and it is made like the library of anybody else, so it is also the example that the guide points to.
 
-A piece is in one of the two and never moves: progress hangs from its place. To take new pieces to the second, build them with `BT_CONTENT` pointing to another folder (`bt.build`, `bt.duos` and `bt.check` obey it), and then `python -m bt.shelf <clone of backingtrainer-music> --from <folder> <id …>`, which also leaves there today's `library.py` and guide. Push it, and GitHub publishes it.
+A piece is in one of the two and never moves: progress hangs from its place. A set stays together where its first piece went: that is why the twelve fantasias of Telemann and the eighteen studies op. 41 of Andersen are in the app. To take new pieces to the second, build them with `BT_CONTENT` pointing to another folder (`bt.build`, `bt.duos` and `bt.check` obey it), and then `python -m bt.shelf <clone of backingtrainer-music> --from <folder> <id …>`, which also leaves there today's `library.py` and guide. Push it, and GitHub publishes it.
 
 ## The ways in
 
@@ -36,9 +36,9 @@ A piece is in one of the two and never moves: progress hangs from its place. To 
 | `bt/folk.py` | tunes of the Nottingham Music Database (`scores/nottingham.abc`) | a line in `LIST`; key, sections and band are worked out |
 | `bt/world.py` | songs of many countries, from Wikipedia | melody and chords in `scores/world.txt`, and a line in `LIST` |
 | `bt/lied.py` | songs of OpenScore (CC0) with their original piano | `python -m bt.lied <folder of MusicXML> <id>` keeps what is needed in `scores/songs`; a line in `LIST` |
-| `bt/duos.py` | studies, works for flute alone and duets, copied by hand from old editions | `scores/abc/*.abc` (notation in `copied.py`) and a line in `LIST` (`duets.py` holds those of Devienne and Telemann) |
+| `bt/duos.py` | studies, works for flute alone and duets, copied by hand from old editions | `scores/abc/*.abc` (notation in `copied.py`) and a line in `LIST` (those of Devienne and the canonic sonatas are in `bt/duets.py`; the Telemann fantasias and most of the Andersen studies, in `bt/solos.py`) |
 | `bt/sonatas.py` | baroque sonatas: flute and bass from the source, our own keyboard | chords in `scores/abc/*.chords`, suggested by `python -m bt.continuo` and corrected by hand |
-| `bt/ly.py` | simple LilyPond (Mutopia and others) into `scores/abc` | `part=N` takes one movement |
+| `bt/ly.py` | simple LilyPond (Mutopia and others) into `scores/abc` | `part=N` takes one movement, `part=N-M` several in one |
 | `bt/legacy.py` | the catalogue of 2017 (branch `origin/compositions`) | `python -m bt.legacy <folder> [id ...]` |
 
 The first four are recorded with `python -m bt.build <id>`, the others with their own module. All of them fail if what sounds is not what is written or if a held note cannot be heard, and run the checker at the end.

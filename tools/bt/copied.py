@@ -286,6 +286,22 @@ def unfold(bars):
     return out
 
 
+def trills(bars, k):
+    """For each trill, by id of its note: how many semitones above is the other note, and its alteration if the bar has changed it. `k`: sharps in the key"""
+    out = {}
+    for b in bars:
+        k = k if b.key is None else b.key
+        base = dict.fromkeys(("FCGDAEB" if k > 0 else "BEADGCF")[: abs(k)], 1 if k > 0 else -1)
+        for i, n in enumerate(b.notes):
+            if "trill" in n.marks:
+                name = "DEFGABC"["CDEFGAB".index(n.name)]
+                own = base.get(name, 0)
+                a = next((x.alter for x in reversed(b.notes[:i]) if x.name == name), own)
+                up = (PC[name] + a - PC[n.name] - n.alter) % 12
+                out[id(n)] = min(2, max(1, up)), a if a != own and up in (1, 2) else None
+    return out
+
+
 def beams(row):
     """Joins short notes as they are joined in the text: a space, or a new slur right after another, parts them. `row`: note, how many beams, whether it is apart from the one before"""
     from music21 import beam
@@ -337,6 +353,7 @@ def musicxml(head, bars, path, name="Flute", times=None):
         metadata,
         meter,
         note,
+        pitch,
         spanner,
         stream,
         tie,
@@ -348,10 +365,11 @@ def musicxml(head, bars, path, name="Flute", times=None):
 
     six = head["M"] in ("6/8", "9/8", "12/8")
     order = times or range(len(bars))
+    over = trills(bars, sharps(head["K"]))
     part = stream.Part(id=name)
     part.partName = name
     slur, hair = [], None
-    left, now = 0, sharps(head["K"])
+    left, now, time = 0, sharps(head["K"]), tuple(map(int, head["M"].split("/")))
     for n_, i in enumerate(order):
         b = bars[i]
         m = stream.Measure(number=n_ + (0 if sum(x.d for x in bars[0].notes) < bars[0].size else 1))
@@ -365,8 +383,9 @@ def musicxml(head, bars, path, name="Flute", times=None):
         elif k is not None and k != now:
             m.insert(0, key.KeySignature(k))
         now = now if k is None else k
-        if s and n_:
+        if s and n_ and tuple(s) != time:  # going back to a repeat says nothing that is not new
             m.insert(0, meter.TimeSignature(f"{s[0]}/{s[1]}"))
+        time = tuple(s or time)
         t = F(0)
         row = []
         for x in b.notes:
@@ -400,7 +419,10 @@ def musicxml(head, bars, path, name="Flute", times=None):
                 if w == "fermata":
                     y.expressions.append(E.Fermata())
                 elif w == "trill":
-                    y.expressions.append(E.Trill())
+                    z = E.Trill()
+                    if over[id(x)][1] is not None:
+                        z.accidental = pitch.Accidental(over[id(x)][1])
+                    y.expressions.append(z)
                 elif w in ("staccato", "accent", "tenuto"):
                     y.articulations.append(
                         {"staccato": A.Staccato, "accent": A.Accent, "tenuto": A.Tenuto}[w]()
@@ -434,9 +456,16 @@ def musicxml(head, bars, path, name="Flute", times=None):
             row.append(
                 (
                     y,
-                    {F(1, 2): 1, F(3, 4): 1, F(1, 4): 2, F(3, 8): 2, F(1, 8): 3, F(1, 3): 1, F(1, 6): 2}.get(
-                        x.d, 0
-                    )
+                    {
+                        F(1, 2): 1,
+                        F(3, 4): 1,
+                        F(1, 4): 2,
+                        F(3, 8): 2,
+                        F(1, 8): 3,
+                        F(1, 3): 1,
+                        F(1, 6): 2,
+                        F(1, 12): 3,
+                    }.get(x.d, 0)
                     if x.name
                     else 0,
                     x.apart or six and t % F(3, 2) == 0,

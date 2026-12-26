@@ -46,7 +46,8 @@ function thin(x: Float32Array, k: number) {
   return out;
 }
 function take({ at, mic, ref }: { at: number; mic: Float32Array; ref: Float32Array }) {
-  if (next >= 0 && at !== next) clear(); // the sound card stopped in between
+  if (at < next) clear();
+  else if (at > next) tails = tails.map((t) => new Float32Array(t.length)); // the sound card skipped: what was heard before is still good
   next = at + mic.length;
   parts.push({ at, mic: thin(mic, 0), ref: thin(ref, 1) });
   while (parts.length * mic.length > KEEP * sr) parts.shift();
@@ -64,10 +65,13 @@ self.onmessage = (e: MessageEvent) => {
       use = parts.filter((p) => p.at + p.mic.length * by > from),
       t = (use[0]?.at ?? 0) / sr - (taps.length - 1) / 2 / sr;
     const join = (k: 'mic' | 'ref') => {
-      const n = use.reduce((a, p) => a + p[k].length, 0),
-        x = new Float32Array(n);
-      let i = 0;
-      for (const p of use) for (const v of p[k]) x[i++] = v / 32768;
+      // Everything at its moment, and silence where the sound card skipped
+      const last = use.at(-1),
+        x = new Float32Array(last ? Math.round((last.at - use[0].at) / by) + last[k].length : 0);
+      for (const p of use) {
+        const i = Math.round((p.at - use[0].at) / by);
+        for (let j = 0; j < p[k].length; j++) x[i + j] = p[k][j] / 32768;
+      }
       return x;
     };
     try {

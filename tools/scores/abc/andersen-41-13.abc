@@ -1,0 +1,19 @@
+X:1
+T:Allegretto
+C:Joachim Andersen
+M:2/4
+L:1/16
+K:Bb
+V:1
+"^Allegretto"!mf!.B2(bc' d'e'f'2) | .A(bab c'd'=e'f') | .G2(ga bc'd'2) | .F(gfg abc'd') |
+(efef gabc') | (bagf edcB) | (!<(!AFGA)(Bdf!<)!b) | (!>(!agf=e)(f_ed!>)!c) |
+.B2(bc' d'e'f'2) | .f2(f'e' d'c'ba) | (baga bc'd'2) | .d2(d'c' bagf) |
+(!<(!gfef gabc') | (bagf edcB) | (ABcd efg!<)!a) | !f!.b2(fe dcB2) ||
+!f!.F2(fg abc'2) | .B(c'ba bc'd'c') | (bagf =ecde) | (fabc' d'=e'f'2) |
+._e'2(EF GAB2) | .d'(cB=A BAGF) | (CD=EF GABc) | (FGAB cd=ef) |
+.F2(fg abc'2) | .B(c'ba bc'd'c') | (bagf =ecde) | (fgab c'd'=e'f') |
+.g'2(ba gf_e2) | (df'e'd' c'bab) | (ac'ba gf=ed) | (!>(!cBAG F^FG!>)!A) ||
+!mf!.B2(bc' d'e'f'2) | .A(bab c'd'=e'f') | .G2(ga bc'd'2) | .F(gfg abc'd') |
+(efef gabc') | (bagf edcB) | (!<(!AFGA)(Bdf!<)!b) | (!>(!agf=e)(f_ed!>)!c) |
+.B2(bc' d'e'f'2) | .f2(f'e' d'c'ba) | (gaga bc'd'2) | .d2(d'c' bagf) |
+(!<(!efef gaga) | (bc'd'!<)!e') f'2(!f!c2 | e'2)&(F2 a2)&(e2 | d)&(bfe dcB2) |]

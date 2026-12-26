@@ -14,6 +14,8 @@
 
 - **There is only one clock, that of the audio.** The cursor, the metronome, the loops and the effects are read from it through `TimeMap` (`core/time.ts`), which turns seconds into quarters and back. Nothing keeps a timer of its own.
 - `audio/engine.ts` plays the band and the flute through two time stretchers that receive the same orders for the same instants (`sync_e2e.py join` measures it).
+- The music follows the A chosen in the tuner (`Engine.tuning`): at normal speed the recording runs a hair faster and the clock counts it (`Pass.pace`); at any other, the stretcher moves the pitch. The ear measures from 440 Hz, and `verdict.ts` puts it against the chosen A.
+- Verovio puts crushed notes that come after a rest on the beat, and the great note late. `worker.ts` brings it back, or the cursor would jump and the note would not be where the music has it.
 - `signalsmith-stretch` needs `numberOfInputs: 1` (with 0 nothing sounds), accepts only one pending order for the future, and wants the audio in a single block (in several it goes silent). That is why each stretcher has its own queue of orders.
 - Five minutes of music take 160 MB once decoded, and changing the speed needs as much again: it is only prepared when needed, and everything is let go on leaving the stand.
 - The app does not call a piece finished until its last note has died away (`tail`).
@@ -45,6 +47,12 @@ It is not recorded: `audio/voice.ts` plays it on the spot from six real notes (`
 ## The microphone
 
 `tap.worklet.js` records the microphone and what is sounding with the same samples, so the delay is measured by itself and any speed is fine. It is judged after stopping, in a worker (`audio/judge.ts`); when in doubt, nothing is marked. What must never get worse is a right note marked as a mistake.
+
+- A player is a little early or late against the speaker, and that is guessed from the notes. With few notes, or notes that all last the same, several delays explain the playing almost as well: a mistake has to be one at all of them.
+- The window lasts 170 ms, longer than a fast note: what sounds in it may be the note beside, one of its harmonics or the room. A note that is sharp, or with vibrato, is not a semitone higher.
+- The sound card may skip: what was recorded before is kept, with silence in the hole. What was not recorded is not judged, and a microphone that gives nothing is not a perfect performance.
+- `delay` in the report is also given with headphones, but then it is seen in the playing and has the habit of the player in it.
+- `ear_bench.mjs` judges every recording whole and as if the player had stopped after 5, 8, 13 and 20 seconds. Limits tuned with some pieces have to be checked with others (`python -m bt.earcases DIR piece ...`): that is where the last faults were. `JUDGE=file.ts` measures another version.
 
 ## Catalogue
 

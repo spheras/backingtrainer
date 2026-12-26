@@ -1,0 +1,10 @@
+X:1
+T:Fantasia No. 5, 1
+M:4/4
+L:1/16
+K:C
+V:1
+"^Presto"c2 | e2c2 f2c2 g2c2 e2c2 | f2c2 g2c2 a2c2 g2c2 | a2c2 b2c2 c'2c2 e2g2 | c'2c2 e2g2 c'4 z4 | [M:3/2] "^Largo"{ce}g12 (a4 f8) |
+{Gc}e12 (f4 d8) | {EG}c12 (e4 d8) | (Te6de) d8 z4 "^Presto"z2G2 | [M:4/4] B2G2 c2G2 d2G2 B2G2 | c2G2 d2G2 e2G2 d2G2 | e2G2 ^f2G2 g2G2 B2d2 |
+g2G2 B2d2 g4 z4 | [M:3/2] "^Dolce"{GB}d12 (e4 c8) | {DG}B12 (c4 A8) | {G^F}G12 (B4 A8) | (TB6AB) A8 d8 | E6d2 g6B2 c8 | ^F6c2 a6B2 c8 |
+G6c2 B6g2 D6^f2 | G6Bd g6G2 !p!d8 | E6d2 g6B2 c8 | ^F6c2 a6B2 c8 | G6c2 B6g2 D6^f2 | G24 ||

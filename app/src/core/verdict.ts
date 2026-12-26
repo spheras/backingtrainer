@@ -13,15 +13,21 @@ export const lean = (r: Report) =>
     : r.lean > 0
       ? t('You are a touch behind.')
       : t('You are rushing a little.');
-export const tuned = (r: Report) =>
-  r.tuning === null || Math.abs(r.tuning) < 15
+/** Cents from the A that the ear measures from, 440 Hz, to the one that was chosen */
+export const above = (a4: number) => 1200 * Math.log2(a4 / 440);
+/** Against the A that was chosen */
+export function tuned(r: Report, a4 = 440) {
+  if (r.tuning === null) return '';
+  const c = Math.round(r.tuning - above(a4));
+  return Math.abs(c) < 15
     ? ''
     : t(
-        r.tuning > 0
+        c > 0
           ? 'Your instrument is sharp, by about {0} cents.'
           : 'Your instrument is flat, by about {0} cents.',
-        Math.abs(r.tuning),
+        Math.abs(c),
       );
+}
 
 /** What the ear draws over a note: a circle, a pair of brackets, an arrow */
 export { circle };
