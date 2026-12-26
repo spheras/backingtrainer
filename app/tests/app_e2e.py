@@ -51,7 +51,7 @@ def everything(a):
     "opens every piece: what is drawn is what sounds   (PART=1/3 opens one third)"
     a.enter(); idx = json.loads((CONTENT / 'index.json').read_text(encoding='utf8'))['pieces']; bad = []; slow = 0; k, n = map(int, os.environ.get('PART', '1/1').split('/'))
     for p in idx[k - 1::n]:
-        a.g.fill('input[type=search]', p['title']); a.g.click(f'.it:has(b:text-is("{p["title"]}"))'); a.g.wait_for_selector('.pc h1'); t = time.time(); a.g.click('.acts .main'); a.ready(); slow = max(slow, time.time() - t)
+        a.g.fill('input[type=search]', p['title']); a.g.click(f'.it:has(b:text-is("{p["title"]}")):has-text("{p["subtitle"]}")'); a.g.wait_for_selector('.pc h1'); t = time.time(); a.g.click('.acts .main'); a.ready(); slow = max(slow, time.time() - t)
         r = a.g.evaluate("(() => { const i = __stand.info(), p = __stand.parsed(); const k = p.notes.filter(n => n[1] > 0).map(n => n[0].toFixed(2) + '/' + n[2]), have = new Set(k); return { id: i.id, end: Math.abs(p.end - i.end), miss: i.solo.filter(n => !have.has(n[0].toFixed(2) + '/' + n[2])).length, n: i.solo.length, bars: [i.bars, p.bars.length], pts: __stand.s.points, dur: Math.abs(__stand.e.duration - i.duration), over: document.documentElement.scrollWidth > innerWidth , junk: [...document.querySelectorAll('.score text')].some(t => /dynamics|undefined|NaN/.test(t.textContent)) } })()")
         why = [k for k, x in dict(id=r['id'] != p['id'], end=r['end'] > .01, notes=r['miss'], points=r['pts'] < 10, bars=r['bars'][0] != r['bars'][1], duration=r['dur'] > .1, overflow=r['over'], text=r['junk']).items() if x]
         if why: bad.append((p['id'], why, r))
