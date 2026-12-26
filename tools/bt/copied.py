@@ -1,5 +1,5 @@
 """Scores copied by hand from old editions, in ABC notation (a file each in scores/abc), turned into MusicXML and into notes.
-What is understood, which is what these editions use: X T C Q M L K V lines, notes with ^ = _ and octaves, lengths, rests z and Z, ties -, slurs ( ), triplets (3 (or (3:2:n for n unequal notes), grace {..} (crushed before the beat, and with a length, {f2}, leaning on it; {(fg} with a slur of their own to it, where another slur begins; at the end of a bar, they finish its last note; {>ef} finishes the note before it anywhere, under a slur),
+What is understood, which is what these editions use: X T C Q M L K V lines, notes with ^ = _ and octaves, lengths, rests z and Z, ties -, slurs ( ), triplets (3 (or (3:2:n for n unequal notes), grace {..} (crushed before the beat, and with a length, {f2}, leaning on it; {(fg} with a slur of their own to it, where another slur begins; {&fg} with none, where the slur that ends covers them; at the end of a bar, they finish its last note; {>ef} finishes the note before it anywhere, under a slur),
 .staccato, and before a note: L accent, T trill, H fermata, M tenuto, !p! !f! !cresc! !<(! !<)! !>(! !>)! !prall! !mordent! !marcato! !wedge! (very short), !^! !=! !_! the accidental over a trill or a prall, "^words", and after a note !,! to breathe, bars | || |] |: :| [1 [2, and [K:..] [M:..] [L:..] in between; & where a slur ends and the next begins under the same beam, and after a rest that the beam passes over.
   python -m bt.copied FILE [OMR.mxl ...]      checks the bars and, against what a machine read in the same page, the notes"""
 
@@ -48,7 +48,7 @@ class Note:
     words: list = field(default_factory=list)
     grace: list = field(default_factory=list)
     lean: F = F(0)  # the written length of small notes that lean on the beat; 0 if they are crushed before it
-    joined: bool = False  # whether they have a slur of their own, besides the one that begins on their note
+    joined: bool | None = False  # whether they have a slur of their own, besides the one that begins on their note; None: not even where the slur ends
     after: list = field(
         default_factory=list
     )  # the small notes that finish a trill, written before the bar line
@@ -146,7 +146,8 @@ def voice(text, meter, unit, key):
                 k = newkey = sharps(x)
                 base = fresh()
             elif f == "M":
-                sig = newsig = tuple(map(int, x.split("/")))
+                x, *free = x.split()  # [M:13/8 free]: a bar of cadenza; what it lasts is not printed
+                sig = newsig = (*map(int, x.split("/")), *map(bool, free))
             elif f == "L":
                 unit = F(x) * 4
         elif v("end"):
@@ -168,7 +169,7 @@ def voice(text, meter, unit, key):
             ]
         elif v("grace"):
             long = re.search(r"\d", v("grace"))
-            joined = v("grace")[1] == "("
+            joined = {"(": True, "&": None}.get(v("grace")[1], False)
             lean = length(re.search(r"[\d/]+", v("grace"))[0]) * unit if long else F(0)
             grace = [
                 pitch(a, n, o)
@@ -331,6 +332,26 @@ def trills(bars, k):
     return out
 
 
+def turns(bars, k):
+    """For each turn, by id of its note: how many semitones above and below are its other two notes. A sign written before it is that of the note below, as it is printed under it"""
+    out = {}
+    for b in bars:
+        k = k if b.key is None else b.key
+        base = dict.fromkeys(("FCGDAEB" if k > 0 else "BEADGCF")[: abs(k)], 1 if k > 0 else -1)
+        for i, n in enumerate(b.notes):
+            if "turn" not in n.marks:
+                continue
+            said = next((WORDS[m] for m in n.marks if m in WORDS), None)
+            gap = []
+            for names, way in ("DEFGABC", 1), ("BCDEFGA", -1):
+                name = names["CDEFGAB".index(n.name)]
+                a = next((x.alter for x in reversed(b.notes[:i]) if x.name == name), base.get(name, 0))
+                a = said if way < 0 and said is not None else a
+                gap.append(min(2, max(1, (PC[name] + a - PC[n.name] - n.alter) * way % 12)))
+            out[id(n)] = tuple(gap)
+    return out
+
+
 def beams(row):
     """Joins short notes as they are joined in the text: a space, or a new slur right after another, parts them. `row`: note, how many beams, whether it is apart from the one before"""
     from music21 import beam
@@ -412,9 +433,11 @@ def musicxml(head, bars, path, name="Flute", times=None):
             m.insert(0, key.KeySignature(k))
         now = now if k is None else k
         if s and n_ and tuple(s) != time:  # going back to a repeat says nothing that is not new
-            m.insert(0, meter.TimeSignature(f"{s[0]}/{s[1]}"))
+            z = meter.TimeSignature(f"{s[0]}/{s[1]}")
+            z.style.hideObjectOnPrint = len(s) > 2
+            m.insert(0, z)
         time = tuple(s or time)
-        six = time in ((6, 8), (9, 8), (12, 8))
+        six = time[:2] in ((6, 8), (9, 8), (12, 8))
         t = F(0)
         row = []
         for x in b.notes:
@@ -424,6 +447,9 @@ def musicxml(head, bars, path, name="Flute", times=None):
                 else note.Rest()
             )
             y.duration = duration.Duration(x.d)
+            if x.tup and x.d * 3 in (F(3, 2), F(3, 4), F(3, 8)):  # dotted inside a triplet
+                y.duration = duration.Duration(x.d * F(3, 2))
+                y.duration.appendTuplet(duration.Tuplet(3, 2))
             if x.bracket:
                 odd.append((y, x.bracket))
             tiny, last = small(x.grace, x.lean), small(x.after)
@@ -451,6 +477,14 @@ def musicxml(head, bars, path, name="Flute", times=None):
                     z = E.Fermata()
                     z.type = "upright"  # over the stave, as it is printed, also over a rest
                     y.expressions.append(z)
+                elif w == "turn":  # after the note, on the way to the next
+                    said = next((m for m in x.marks if m in WORDS), None)
+                    y.expressions.append(
+                        E.Turn(
+                            delay=E.OrnamentDelay.DEFAULT_DELAY,
+                            lowerAccidental=None if said is None else pitch.Accidental(WORDS[said]),
+                        )
+                    )
                 elif w in ("trill", "prall", "mordent"):
                     z = {"trill": E.Trill, "prall": E.InvertedMordent, "mordent": E.Mordent}[w]()
                     if over[id(x)][1] is not None:
@@ -492,7 +526,7 @@ def musicxml(head, bars, path, name="Flute", times=None):
                     old = max(0, old - 1)
                 if x.bound and not slur:
                     part.insert(0, spanner.Slur([y, *last]))
-                if tiny and (x.joined or not slur):
+                if tiny and x.joined is not None and (x.joined or not slur):
                     z = spanner.Slur(tiny + [y])
                     part.insert(0, z)
                 if hair is not None:
@@ -510,8 +544,11 @@ def musicxml(head, bars, path, name="Flute", times=None):
                             F(3, 4): 1,
                             F(1, 4): 2,
                             F(3, 8): 2,
+                            F(7, 8): 1,
                             F(1, 8): 3,
+                            F(3, 16): 3,
                             F(1, 16): 4,
+                            F(1, 24): 4,
                             F(1, 3): 1,
                             F(1, 6): 2,
                             F(1, 12): 3,

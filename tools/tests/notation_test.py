@@ -343,6 +343,8 @@ with tempfile.TemporaryDirectory() as tmp:
     assert [m for *_, m, _ in heard(H + "TB4 A2 |]\n", above=False)[:3]] == [71, 72, 71]
     assert [m for *_, m, _ in heard(H + "!prall!B2 A4 |]\n")] == [72, 71, 72, 71, 69]
     assert [m for *_, m, _ in heard(H + "!^!!prall!B2 A4 |]\n")] == [73, 71, 73, 71, 69]
+    assert [m for *_, m, _ in heard(H + "!^!!turn!d2 A4 |]\n")] == [74, 76, 74, 73, 74, 69]
+    assert [m for *_, m, _ in heard(H + "!^!!turn!d2 d4 |]\n")] == [74, 76, 74, 73, 74]
     assert [m for *_, m, _ in heard(H + "!mordent!B2 A4 |]\n")] == [71, 69, 71, 69]
     lean = heard(H + "{c2}B4 A2 |]\n")
     assert [m for *_, m, _ in lean] == [72, 71, 69] and abs(lean[1][0] - 1) < 0.02, lean

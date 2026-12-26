@@ -371,7 +371,7 @@ class Clock:
                             marks.append((q, "slow"))
                         elif re.search(r"string|accel", w):
                             marks.append((q, "fast"))
-                        elif re.search(r"a tempo|Tempo I\b", w):
+                        elif re.search(r"a tempo|Tempo I\b|\bI tempo", w):
                             marks.append((q, "back"))
         marks = sorted(set(marks))
         stop = [q for q, k in marks if k == "back"]
@@ -420,6 +420,7 @@ def performed(bars, sec, beat, sh, above=False):
     """-> the notes of the score [q, d, midi, strength], ties joined, and the same as they are played, with their ornaments, staccatos and breaths. `sh`: sharps in the key; `above`: the trills begin on the note above, as in the French and the Italian baroque"""
     N = [n for b in bars for n in b.notes]
     over = copied.trills(bars, sh)
+    round_ = copied.turns(bars, sh)
     start = {id(n): float(b.q) for b in bars for n in b.notes}
     out, sung = [], []
     force, hair, slurs, tied = FORCE["mf"], None, 0, False
@@ -510,6 +511,15 @@ def performed(bars, sec, beat, sh, above=False):
                     sung += [[*x, g] for x in shaken(q, long, n.midi, other, fast, times)]
                 else:
                     sung.append([q, long, n.midi, g])
+                if "turn" in n.marks:  # at the end of the note, leaning on the next one
+                    up, low = round_[id(n)]
+                    w = min(d / 6, 0.12 / (sec(q + d) - sec(q)) * d)
+                    m = n.midi
+                    tail = [m + up, m, m - low, m]
+                    if not n.tie and i + 1 < len(N) and N[i + 1].name and N[i + 1].midi == m:
+                        tail.pop()  # the next note is the last of the turn
+                    sung[-1][1] = d - w * len(tail)
+                    sung += [[q + d - w * (len(tail) - j), w, y, g * 0.9] for j, y in enumerate(tail)]
                 if n.after:
                     w = 0.085 / (sec(q + d) - sec(q + d - 0.25)) * 0.25
                     a = q + d - w * len(n.after)
