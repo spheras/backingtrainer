@@ -1,6 +1,15 @@
 # BackingTrainer: a tutor and statistics with life
 
-Design of 2026-12-26. Nothing in the repository was changed. Code is cited by file and function because the sources are being reformatted.
+Design of 2026-12-26. **Steps 1 and 2 of section 11 are built** (how, in `docs/architecture.md`); the rest is not. Sections 2 and 9 describe the app as it was before.
+
+What came out different from what is written below:
+- The figures of section 6 were kind: the sketch forgot the weak side when it worked out how many notes a student gets right. Counting it, the level ends 0.4 (in the harsh world 0.7) from the truth for Ana, 0.15 for Bruno and 0.25 for Dani. **Carla, who says Intermediate and plays Challenge, is 0.6 away, and 1.6 in the harsh world:** with a microphone that calls right notes wrong, only "too easy" gets her out of there.
+- Three stars count as "not too hard" and not as "clean": otherwise the level of a child went up a whole step by finishing songs.
+- The sides are learnt by the code but not used until step 4 (`SIDES` in `core/coach.ts`). What a *work* asks for is said; what the *player* lacks is not.
+- Each place has its own works for "Another", so that asking in one does not move the others.
+- `traits.json` is 39 KB (8 compressed), with names instead of arrays.
+- Statistics are Summary, Works and History; Skills waits for step 4 and the Diary for step 5. A session can already have a note.
+- Not done: "see as a list" in each chart (each one speaks its value to a screen reader, and History is the list), the text of a month for the teacher, and the best moment of the day.
 The simulation behind the figures (`skills.mjs`, `tutor.mjs`, `tutor-sim.mjs`) was a sketch and is not kept here; section numbers and formulas below are what matters.
 
 ## 1. The recommendation

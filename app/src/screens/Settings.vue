@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { lang, t } from '../core/i18n';
-import { computed, ref } from 'vue';
+import { lang, plural, t } from '../core/i18n';
+import { computed, ref, shallowRef } from 'vue';
 import type { Profile } from '../core/types';
 import {
   childish,
@@ -12,11 +12,15 @@ import {
   profiles,
   removeProfile,
   saveProfile,
+  saveTutor,
   settings,
   speaker,
   toast,
+  tutorPrefs,
 } from '../core/state';
-import { backup, checkBackup, restore } from '../core/db';
+import { backup, checkBackup, compare, restore, type Backup } from '../core/db';
+import type { Merge } from '../core/history';
+import { saveFile } from '../core/save';
 import { canStore, download } from '../core/content';
 import { keepAll } from '../core/libraries';
 import { tab } from '../core/nav';
@@ -59,38 +63,36 @@ async function getAll() {
   getting.value = '';
 }
 async function save() {
-  const b = new Blob([JSON.stringify(await backup())], { type: 'application/json' }),
-    name = `backingtrainer-${new Date().toISOString().slice(0, 10)}.json`,
-    f = new File([b], name, { type: b.type });
-  if (matchMedia('(pointer:coarse)').matches && navigator.canShare?.({ files: [f] })) {
-    try {
-      await navigator.share({ files: [f] });
-      return;
-    } catch (x) {
-      if ((x as Error).name === 'AbortError') return;
-    }
-  }
-  if (window.top !== window)
-    return toast(t('Files cannot be saved from this test page. In the installed app they can.'));
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(b);
-  a.download = name;
-  a.click();
-  setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+  await saveFile(
+    `backingtrainer-${new Date().toISOString().slice(0, 10)}.json`,
+    JSON.stringify(await backup()),
+    'application/json',
+  );
 }
+/** What was read from a file, and what it would change, until it is confirmed */
+const copy = shallowRef<{ b: Backup; m: Merge }>();
 async function load(e: Event) {
   const f = (e.target as HTMLInputElement).files?.[0];
   if (!f) return;
   try {
     const b = checkBackup(JSON.parse(await f.text()));
-    await restore(b);
-    for (const p of b.profiles) await saveProfile(p);
-    await enter(profiles.value.find((p) => p.id === profile.value?.id) ?? profiles.value[0]);
-    toast(t('Copy restored'));
+    copy.value = { b, m: await compare(b) };
   } catch (x) {
     toast(x instanceof SyntaxError ? t('That file is not a BackingTrainer copy') : (x as Error).message);
   }
   (e.target as HTMLInputElement).value = '';
+}
+async function join() {
+  const { b } = copy.value!;
+  copy.value = undefined;
+  try {
+    await restore(b);
+    for (const p of b.profiles) await saveProfile(p);
+    await enter(profiles.value.find((p) => p.id === profile.value?.id) ?? profiles.value[0]);
+    toast('Copy restored');
+  } catch (x) {
+    toast((x as Error).message);
+  }
 }
 async function full() {
   try {
@@ -131,6 +133,13 @@ async function full() {
           :label="t('Children’s mode')"
           :note="t('Big buttons, stars and note names')"
           @update:model-value="childish($event)"
+        /><Toggle
+          :model-value="!tutorPrefs.off"
+          :label="t('Suggest what to play')"
+          :note="
+            t('Three ideas on the first page, from what you have played. It is worked out on this device.')
+          "
+          @update:model-value="saveTutor({ off: !$event, quiet: 0 })"
         />
       </section>
       <section class="panel">
@@ -266,6 +275,43 @@ async function full() {
         </button>
       </div></Sheet
     >
+    <Sheet v-if="copy" :title="t('Restore a copy')" @close="copy = undefined"
+      ><p>
+        {{
+          t(
+            'Made on {0}, with {1}.',
+            new Date(copy.b.made).toLocaleDateString(lang, {
+              day: 'numeric',
+              month: 'long',
+              year: 'numeric',
+            }),
+            plural(copy.b.sessions.length, 'session', 'sessions'),
+          )
+        }}
+      </p>
+      <p class="sum">
+        <b>{{
+          copy.m.add.length + copy.m.change.length + copy.m.drop.length
+            ? [
+                copy.m.add.length && t('{0} new', copy.m.add.length),
+                copy.m.change.length && t('{0} changed', copy.m.change.length),
+                copy.m.drop.length && t('{0} deleted there', copy.m.drop.length),
+              ]
+                .filter(Boolean)
+                .join(', ')
+            : t('No new sessions')
+        }}</b>
+      </p>
+      <p class="dim">{{ t('It is added to what is already here: nothing of yours is lost.') }}</p>
+      <div class="row" style="margin-top: 18px">
+        <button class="btn soft grow" @click="copy = undefined">{{ t('Cancel') }}</button><button
+          class="btn main grow"
+          @click="join"
+        >
+          {{ t('Restore') }}
+        </button>
+      </div></Sheet
+    >
     <SpeakerSheet v-if="sheet === 'speaker'" @close="sheet = ''" />
     <Sheet v-if="sheet === 'credits'" :title="t('Credits and licences')" @close="sheet = ''"
       ><div class="cred">
@@ -396,6 +442,10 @@ section {
 .gfx :deep(.chip[aria-pressed='true']) {
   background: var(--ink);
   color: var(--bg);
+}
+.sum {
+  margin: 8px 0;
+  font-size: 20px;
 }
 .cr {
   width: 100%;

@@ -1,7 +1,9 @@
 import { openDB, type DBSchema, type IDBPDatabase } from 'idb';
-import type { MarkSheet, PieceInfo, PieceState, Profile, Session } from './types';
+import type { MarkSheet, PieceInfo, PieceState, Profile, Session, TutorPrefs } from './types';
+import { merge, rebuild, type Merge } from './history';
+import { newState } from './practice';
 import { profileNow } from './once';
-import { merge } from './marks';
+import { merge as together } from './marks';
 
 export interface ImportedPiece {
   id: string;
@@ -84,7 +86,7 @@ function memory() {
       objectStore: (s: string) => ({
         get: (k: unknown) => api.get(s, k),
         getAll: () => api.getAll(s),
-        put: (v: any) => api.put(s, v),
+        put: (v: any, k?: unknown) => api.put(s, v, k),
         add: (v: any) => api.add(s, v),
         delete: (k: unknown) => api.delete(s, k),
         index: (i: string) => ({
@@ -112,18 +114,36 @@ export interface Backup {
   sessions: Session[];
   /** not in the copies made before they existed */ marks?: MarkSheet[];
   settings: unknown;
+  /* Later than the first copies, which do not have them */
+  /** by profile: what the player told the tutor, and the sessions that were deleted, so that an old copy does not bring them back */ tutor?: Record<
+    string,
+    TutorPrefs
+  >;
+  gone?: Record<string, string[]>;
 }
+/** What is kept in `kv` for each profile */
+export const tutorKey = (profile: string) => `tutor/${profile}`,
+  goneKey = (profile: string) => `gone/${profile}`;
+const ofEach = async <T>(profiles: Profile[], key: (id: string) => string) =>
+  Object.fromEntries(
+    (await Promise.all(profiles.map(async (p) => [p.id, await getKV<T>(key(p.id))] as const))).filter(
+      ([, x]) => x,
+    ),
+  ) as Record<string, T>;
 export async function backup(): Promise<Backup> {
-  const d = await db();
+  const d = await db(),
+    profiles = await d.getAll('profiles');
   return {
     app: 'backingtrainer',
     version: 1,
     made: Date.now(),
-    profiles: await d.getAll('profiles'),
+    profiles,
     states: await d.getAll('states'),
     sessions: await d.getAll('sessions'),
     marks: await d.getAll('marks'),
     settings: await d.get('kv', 'settings'),
+    tutor: await ofEach<TutorPrefs>(profiles, tutorKey),
+    gone: await ofEach<string[]>(profiles, goneKey),
   };
 }
 
@@ -146,26 +166,55 @@ export function checkBackup(x: unknown): Backup {
   return b;
 }
 
-/** Adds a backup to what is already here. The same practice session is never counted twice. */
+/** What a copy would change here. The same practice session is never counted twice. */
+export async function compare(b: Backup): Promise<Merge> {
+  const ids = b.profiles.map((p) => p.id),
+    here = (await Promise.all(ids.map((id) => getKV<string[]>(goneKey(id))))).flatMap((x) => x ?? []);
+  return merge(await (await db()).getAll('sessions'), b.sessions, here, Object.values(b.gone ?? {}).flat());
+}
+/** Adds a copy to what is already here, and makes again the sums of the pieces whose sessions change */
 export async function restore(b: Backup) {
-  const d = await db(),
-    tx = d.transaction(['profiles', 'states', 'sessions', 'marks'], 'readwrite');
-  const have = new Set(
-    (await tx.objectStore('sessions').getAll()).map((s) => `${s.profile}/${s.at}/${s.piece}`),
-  );
-  for (const p of b.profiles) await tx.objectStore('profiles').put(profileNow(p));
-  for (const s of b.states) {
-    const old = await tx.objectStore('states').get(s.key);
-    if (!old || old.last <= s.last) await tx.objectStore('states').put(s);
+  const m = await compare(b),
+    d = await db(),
+    tx = d.transaction(['profiles', 'states', 'sessions', 'marks', 'kv'], 'readwrite'),
+    sessions = tx.objectStore('sessions'),
+    states = tx.objectStore('states'),
+    kv = tx.objectStore('kv'),
+    before = await sessions.getAll();
+  for (const p of b.profiles) {
+    await tx.objectStore('profiles').put(profileNow(p));
+    if (b.tutor?.[p.id] && !(await kv.get(tutorKey(p.id)))) await kv.put(b.tutor[p.id], tutorKey(p.id));
+    if (b.gone?.[p.id]) {
+      const gone = ((await kv.get(goneKey(p.id))) as string[] | undefined) ?? [];
+      await kv.put([...new Set([...gone, ...b.gone[p.id]])], goneKey(p.id));
+    }
   }
-  for (const s of b.sessions)
-    if (!have.has(`${s.profile}/${s.at}/${s.piece}`)) {
-      const { id: _, ...rest } = s;
-      await tx.objectStore('sessions').add(rest as Session);
+  for (const s of b.states) {
+    const old = await states.get(s.key);
+    if (!old || old.last <= s.last) await states.put(s);
+  }
+  for (const s of m.drop) await sessions.delete(s.id!);
+  for (const s of m.change) await sessions.put(s);
+  for (const s of m.add) await sessions.add(s);
+  const after = await sessions.getAll(),
+    touched = new Map([...m.add, ...m.change, ...m.drop].map((s) => [`${s.profile}/${s.piece}`, s]));
+  for (const c of m.change) {
+    const o = before.find((s) => s.id === c.id)!;
+    touched.set(`${o.profile}/${o.piece}`, o);
+  }
+  for (const [key, s] of touched)
+    if (s.piece) {
+      const st = (await states.get(key)) ?? newState(s.profile, s.piece),
+        /** The state of the copy already counts its own sessions, and ours those of here */ counted =
+          b.states.some((x) => x.key === key && x.last === st.last && x.plays === st.plays)
+            ? b.sessions
+            : before;
+      await states.put(rebuild(st, counted, after));
     }
   for (const m of b.marks ?? []) {
     const old = await tx.objectStore('marks').get(m.key);
-    await tx.objectStore('marks').put(old ? merge(old, m) : m);
+    await tx.objectStore('marks').put(old ? together(old, m) : m);
   }
   await tx.done;
+  return m;
 }

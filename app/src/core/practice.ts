@@ -34,13 +34,14 @@ export function applySession(st: PieceState, s: Session): PieceState {
   const n = { ...st, heat: { ...st.heat } };
   n.plays++;
   n.seconds += s.seconds;
-  n.last = s.at;
+  n.last = Math.max(n.last, s.at);
   n.rate = s.rate;
   if (s.completed) {
     n.completed++;
     n.best = Math.max(n.best, s.rate);
     n.stars = Math.max(n.stars, starsFor(s));
     if (s.rating === 'clean') n.clean = Math.max(n.clean, s.rate);
+    if (s.accuracy !== undefined) n.acc = s.accuracy;
   }
   return n;
 }
@@ -100,33 +101,4 @@ export function christmas(now = new Date()) {
   const m = now.getMonth() + 1,
     d = now.getDate();
   return m === 12 || (m === 11 && d >= 15) || (m === 1 && d <= 6);
-}
-
-/** Suggestions for the home screen: unfinished first, then new ones at the level of the player. With a day, those of equal merit take turns */
-export function suggest<T extends { id: string; level: number; kids: boolean }>(
-  cards: T[],
-  states: Record<string, PieceState | undefined>,
-  level: number,
-  n = 6,
-  kids = false,
-  day = 0,
-): T[] {
-  const score = (c: T) => {
-    const s = states[c.id];
-    const far = Math.abs(c.level - level);
-    return (
-      (s ? (s.completed ? 6 : 1) : 2) + far * 2 + (c.level > level + 1 ? 5 : 0) + (c.kids && !kids ? 3 : 0)
-    );
-  };
-  const turn = (id: string) => {
-    let h = (day * 2654435761) >>> 0;
-    for (const x of id) h = Math.imul(h ^ x.charCodeAt(0), 16777619) >>> 0;
-    h ^= h >>> 15;
-    return (Math.imul(h, 2246822519) >>> 0) / 2 ** 32;
-  };
-  return [...cards]
-    .map((c, i) => ({ c, k: score(c) + (day ? turn(c.id) : i / 1000) }))
-    .sort((a, b) => a.k - b.k)
-    .slice(0, n)
-    .map((x) => x.c);
 }

@@ -2,15 +2,19 @@
 import { t } from '../core/i18n';
 import { computed, reactive } from 'vue';
 import type { Profile } from '../core/types';
-import { COLORS, profiles, saveProfile, enter, toast } from '../core/state';
+import { COLORS, profile, profiles, saveProfile, enter, toast } from '../core/state';
 import { LEVELS } from '../core/practice';
+import { declare, level, tutoring } from '../core/coach';
 import { INSTRUMENTS } from '../core/instruments';
 const p = defineProps<{ edit?: Profile; first?: boolean }>();
 const emit = defineEmits<{ done: [] }>();
+/** The level of somebody who plays is the one the tutor has seen, and not what was said on the first day */
+const shown =
+  p.edit && p.edit.id === profile.value?.id && tutoring.value ? level.value : (p.edit?.level ?? 2);
 const f = reactive({
   name: p.edit?.name ?? '',
   kids: p.edit?.kids ?? false,
-  level: p.edit?.level ?? 2,
+  level: shown,
   color: p.edit?.color ?? COLORS[profiles.value.length % COLORS.length],
   instrument: p.edit?.instrument ?? 'Flute',
   goal: p.edit?.goal ?? 0,
@@ -22,10 +26,11 @@ async function save() {
     created: p.edit?.created ?? Date.now(),
     ...f,
     name: f.name.trim() || t('Musician'),
-    level: f.level,
+    level: p.edit && f.level === shown ? p.edit.level : f.level,
     transpose: tr.value,
   };
   try {
+    if (p.edit && f.level !== shown) await declare(f.level);
     await saveProfile(x);
     if (!p.edit) {
       await enter(x);

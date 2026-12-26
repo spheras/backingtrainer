@@ -3,6 +3,7 @@ import { defineConfig } from 'vitest/config';
 import vue from '@vitejs/plugin-vue';
 import ssl from '@vitejs/plugin-basic-ssl';
 import { VitePWA } from 'vite-plugin-pwa';
+import { traitsOfScores } from './scripts/traits';
 
 /** What the page may do, as a net under everything else: whatever got in from a score or a library could run nothing nor call anybody.
  *  Libraries can be anywhere, but always on https; http only for whoever tries their own on this computer.
@@ -41,6 +42,7 @@ export default defineConfig({
   plugins: [
     vue(),
     policy,
+    traitsOfScores(),
     // Sound at other speeds and the microphone need https, also inside the home network
     ...(process.env.BT_HTTPS ? [ssl({ name: 'backingtrainer' })] : []),
     VitePWA({
@@ -74,5 +76,6 @@ export default defineConfig({
   ],
   worker: { format: 'es' },
   build: { target: 'es2022', chunkSizeWarningLimit: 9000 },
-  test: { include: ['tests/*.test.ts'] },
+  // The ear listens to whole recordings, and a computer with other things to do takes its time
+  test: { include: ['tests/*.test.ts'], testTimeout: 30000 },
 });

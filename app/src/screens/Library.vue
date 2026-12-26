@@ -20,7 +20,9 @@ export function open(kind: string) {
 import { plural, t } from '../core/i18n';
 import { computed, nextTick, onBeforeUnmount, onMounted, ref } from 'vue';
 import type { PieceCard } from '../core/types';
-import { christmas, suggest } from '../core/practice';
+import { christmas } from '../core/practice';
+import { CAROLS } from '../core/tutor';
+import { folded, reach, tutoring } from '../core/coach';
 import { chosen, kindOf, options, pick, type FacetId } from '../core/filter';
 import { fits, INSTRUMENTS } from '../core/instruments';
 import { mmss } from '../core/time';
@@ -51,6 +53,7 @@ import Sheet from '../ui/Sheet.vue';
 import Shelves from '../ui/Shelves.vue';
 import Stars from '../ui/Stars.vue';
 import Exercises from './Exercises.vue';
+import Tutor from '../ui/Tutor.vue';
 defineProps<{ opened: string | null }>();
 const el = ref<HTMLElement>(),
   hs = () => [...el.value!.querySelectorAll('.hs')];
@@ -135,34 +138,18 @@ const last = computed(() => {
     .find(Boolean);
   return s ?? null;
 });
-const hero = computed(
-  () =>
-    last.value ??
-    suggest(
-      all.value.filter((p) => !p.imported),
-      standing.value,
-      profile.value?.level ?? 1,
-      1,
-      kids.value,
-    )[0],
+/** Without the tutor, or when its proposals are folded, the first page opens with what was played last */
+const hero = computed(() =>
+  tutoring.value && !folded.value
+    ? null
+    : (last.value ?? pieces.value.find((p) => p.id === reach.value[0]?.piece) ?? null),
 );
-const CAROLS = 'Christmas',
-  season = christmas(),
-  day = Math.floor(Date.now() / 864e5);
+const season = christmas();
 const ideas = computed(() =>
-  suggest(
-    all.value.filter(
-      (p) =>
-        p.id !== hero.value?.id &&
-        !p.moves?.some((m) => m.id === hero.value?.id) &&
-        (season || p.collection !== CAROLS),
-    ),
-    standing.value,
-    profile.value?.level ?? 1,
-    8,
-    kids.value,
-    day,
-  ),
+  reach.value
+    .filter((x) => x.piece !== hero.value?.id)
+    .slice(0, 8)
+    .map((x) => pieces.value.find((p) => p.id === x.piece)!),
 );
 const groups = computed(() => {
   const m = new Map<string, PieceCard[]>();
@@ -214,7 +201,8 @@ const cover = (p: PieceCard, o: string | null) => (o === p.id ? { viewTransition
       </div>
 
       <template v-if="kids"
-        ><div class="grid big">
+        ><Tutor v-if="tutoring" @open="openPiece" />
+        <div class="grid big">
           <button
             v-for="(p, i) in all"
             :key="p.id"
@@ -245,6 +233,7 @@ const cover = (p: PieceCard, o: string | null) => (o === p.id ? { viewTransition
           "
         />
         <Install v-if="!whole" />
+        <Tutor v-if="tutoring && !whole" @open="openPiece" />
         <button v-if="hero && !whole" class="hero press" @click="openPiece(hero)">
           <Cover :card="hero" wide /><span class="ov"
             ><small>{{ last ? t('Pick up where you left off') : t('To begin with') }}</small

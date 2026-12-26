@@ -2,3 +2,4 @@ dist
 public/content
 node_modules
 package-lock.json
+src/assets/flute.json

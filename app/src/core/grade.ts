@@ -1,7 +1,7 @@
 import type { TimeMap } from './time';
 /** Same yardstick as tools/bt/level.py, for the pieces the user brings */
-export function grade(notes: [number, number, number][], map: TimeMap): number {
-  if (!notes.length) return 1;
+export function points(notes: [number, number, number, number?][], map: TimeMap): number {
+  if (!notes.length) return 0;
   const ms = notes.map((n) => n[2]).sort((a, b) => a - b),
     hi = ms[ms.length - 1 - Math.floor(ms.length / 100)],
     lo = ms[Math.floor(ms.length / 100)],
@@ -21,5 +21,9 @@ export function grade(notes: [number, number, number][], map: TimeMap): number {
       1.5,
       (notes.slice(1).filter((n, i) => Math.abs(n[2] - notes[i][2]) > 7).length / notes.length) * 7,
     ) + Math.min(2.5, Math.max(0, new Set(notes.map((n) => n[2] % 12)).size - 7) * 0.5);
+  return p;
+}
+export function grade(notes: [number, number, number][], map: TimeMap): number {
+  const p = points(notes, map);
   return p < 2 ? 1 : p < 4 ? 2 : p < 6 ? 3 : p < 9 ? 4 : 5;
 }

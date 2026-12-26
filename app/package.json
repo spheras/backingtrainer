@@ -10,8 +10,8 @@
     "preview": "vite preview --host",
     "tablet": "vite preview --host --port 4443",
     "check": "vue-tsc --noEmit",
-    "lint": "eslint . && prettier --check src tests *.ts *.js *.html",
-    "format": "prettier --write src tests *.ts *.js *.html",
+    "lint": "eslint . && prettier --check src scripts tests *.ts *.js *.html",
+    "format": "prettier --write src scripts tests *.ts *.js *.html",
     "test": "vitest run"
   },
   "dependencies": {
