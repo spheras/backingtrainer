@@ -164,7 +164,11 @@ async function full() {
           :label="t('Listen to me play')"
           :note="t('With the microphone, to tell you which notes came out. Nothing leaves this device.')"
         />
-        <Toggle v-model="settings.keepAwake" :label="t('Keep the screen on while playing')" />
+        <Toggle
+          v-model="settings.keepAwake"
+          :label="t('Keep the screen on')"
+          :note="t('While the app is open. After half an hour of silence, untouched, it rests.')"
+        />
       </section>
       <section class="panel">
         <h2>{{ t('Score') }}</h2>

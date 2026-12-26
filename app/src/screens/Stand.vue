@@ -26,6 +26,7 @@ import {
   toast,
   works,
 } from '../core/state';
+import { useBusy } from '../core/awake';
 import { engine, type PassPlan } from '../audio/engine';
 import { layoutScore, loadScore, type Parsed } from '../score/client';
 import { Director } from '../fx/director';
@@ -42,6 +43,7 @@ import { attach, hearing, note } from '../core/heard';
 import { following } from '../core/coach';
 import { fingers } from '../core/touch';
 import { back, guards, route, swap } from '../core/nav';
+import Beat from '../ui/Beat.vue';
 import Icon from '../ui/Icon.vue';
 import Sheet from '../ui/Sheet.vue';
 import ConcertA from '../ui/ConcertA.vue';
@@ -974,11 +976,11 @@ const early = computed(() => told.value.filter((t) => off(t.h) && t.h.off! < 0).
   tardy = computed(() => told.value.filter((t) => off(t.h) && t.h.off! > 0).length);
 
 /* ── Playing ─────────────────────────────────────────── */
+useBusy(() => phase.value === 'playing');
 let from: Bar,
   sess = fresh(),
   prev = 0,
   lastPass = 0,
-  lock: WakeLockSentinel | null = null,
   plans: (PassPlan | null)[] = [];
 function fresh() {
   return { seconds: 0, min: Infinity, max: 0, start: Infinity, loops: 0, rate: 1, takes: [] as Take[] };
@@ -1088,14 +1090,6 @@ async function play(at?: number) {
   sess.rate = live.value;
   cancelAnimationFrame(raf);
   raf = requestAnimationFrame(tick);
-  if (settings.keepAwake)
-    navigator.wakeLock?.request('screen').then(
-      (l) => {
-        if (phase.value === 'playing') lock = l;
-        else void l.release();
-      },
-      () => {},
-    );
 }
 function seek() {
   bi = 0;
@@ -1147,8 +1141,6 @@ function halt() {
   cancelAnimationFrame(raf);
   phase.value = 'ready';
   counting.value = false;
-  void lock?.release();
-  lock = null;
   lit?.els.forEach((g) => g.classList.remove('on'));
   say(null);
   lit = null;
@@ -1496,8 +1488,6 @@ onBeforeUnmount(() => {
   delete (window as any).__stand;
 });
 
-const bpm = computed(() => Math.round(((info.value?.bpm ?? 0) * live.value) / (info.value?.beat ?? 1))),
-  figure = computed(() => ({ 1.5: '♩.', 1: '♩', 0.5: '♪', 2: '𝅗𝅥' })[info.value?.beat ?? 1] ?? '♩');
 const next = computed(() => {
   if (props.card.made) return nextDrill(props.card.id, states);
   const own = work.value?.moves,
@@ -1809,7 +1799,7 @@ const rated = (r: Rating) => {
         </button>
         <div>
           <b class="num">{{ Math.round(rate * 100) }} %</b
-          ><span class="dim num">{{ figure }} = {{ bpm }}</span>
+          ><Beat v-if="info" class="dim" :of="info" :rate="live" />
         </div>
         <button class="btn round soft" :aria-label="t('Faster')" @click="setRate(rate + 0.05)">
           <Icon name="plus" />

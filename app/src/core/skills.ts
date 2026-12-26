@@ -140,6 +140,15 @@ export function anatomy({ solo, map, beat, keyName }: Tune) {
   });
   return { midi, long, sig, foreign, altered: midi.map((m) => altered.has(m % 12)), leap, held, since };
 }
+/** Notes a second in the fastest tenth of them: simple notes are hard when they fly */
+export const fastest = (long: number[]) =>
+  near(
+    cut(
+      long.map((s) => 1 / s),
+      0.9,
+    ),
+    2,
+  );
 export function traits(p: Tune, points: number): Traits {
   const a = anatomy(p),
     n = p.solo.length,
@@ -154,13 +163,7 @@ export function traits(p: Tune, points: number): Traits {
     lo: cut(a.midi, 0.01),
     sig: Math.abs(a.sig),
     foreign: near(share(a.foreign), 3),
-    nps: near(
-      cut(
-        a.long.map((s) => 1 / s),
-        0.9,
-      ),
-      2,
-    ),
+    nps: fastest(a.long),
     kinds: [...figures.values()].filter((v) => v / n >= 0.02).length,
     sync: near(share(a.held), 3),
     leap: near(share(a.leap), 3),

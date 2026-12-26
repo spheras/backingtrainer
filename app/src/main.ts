@@ -6,6 +6,7 @@ import './style.css';
 import App from './App.vue';
 import { boot, toast } from './core/state';
 import { lasting } from './core/db';
+import { startAwake } from './core/awake';
 import { startNav } from './core/nav';
 import { startPwa } from './core/pwa';
 
@@ -27,6 +28,7 @@ if (able()) {
     })
     .finally(() => {
       createApp(App).mount('#app');
+      startAwake();
       document.getElementById('late')?.remove();
     });
 }

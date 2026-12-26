@@ -306,7 +306,14 @@ def catalogue(a):
     g.fill("input[type=search]", "")
     P = gathered()
     ask = lambda f: sorted(p["title"] for p in P if f(p))
-    now = lambda: sorted(g.evaluate(shown))
+
+    def now():
+        "the first rows come at once and the rest right after"
+        a.wait(
+            "document.querySelectorAll('.it').length == +document.querySelector('.sum b')?.textContent"
+        )
+        return sorted(g.evaluate(shown))
+
     num = lambda: int(g.inner_text(".sum b"))
     panel = lambda t: g.click(f'dialog .o:has-text("{t}")')
     assert num() == len(P)
@@ -630,7 +637,10 @@ def kids(a):
     a.shot("grown")
     g.reload()
     g.wait_for_selector(".hero")
-    g.click(".mode")
+    assert not g.locator('.head :text("Infantil")').count()
+    g.click("nav >> text=Ajustes")
+    g.click('[role=switch]:has-text("Modo infantil")')
+    g.click("nav button >> nth=0")
     g.wait_for_selector(".k")
     time.sleep(0.5)
     a.shot("kids-home")
@@ -1312,7 +1322,7 @@ def taste(a):
 
 
 SPANISH = r"[¿¡ñ«»]|\b(el|los|las|un|una|del|para|con|que|por|sin|voz|nota|notas|tocar|pieza|piezas|nivel|flauta|cuerdas?|banda|popular|tradicional|cada|todo|todas|mano|de)\b|[a-z](ción|dad)\b"
-FINE = ["Español", "Language · Idioma"] + [
+FINE = ["Español", "Language · Idioma", "Bodin de"] + [
     x
     for p in content()["pieces"]
     for x in (p.get("title", ""), p.get("subtitle", ""))
@@ -2352,7 +2362,9 @@ def tutor(a):
     g.click('[role=switch]:has-text("Proponerme qué tocar")')
     g.click("nav >> text=Biblioteca")
     g.wait_for_selector(".pr")
-    g.click(".mode")
+    g.click("nav >> text=Ajustes")
+    g.click('[role=switch]:has-text("Modo infantil")')
+    g.click("nav button >> nth=0")
     g.wait_for_selector(".ks .f")
     who = lambda: g.locator(".ks .f > b").all_inner_texts()
     l = who()
@@ -2738,7 +2750,45 @@ def tuning(a):
     g.wait_for_selector("text=446 Hz")
 
 
+def awake(a):
+    "the screen stays on, sounding or not, unless it is turned off in the settings; and covers are only drawn when they are about to be seen"
+    g = a.g
+    a.c.add_init_script(
+        """window.__held = 0; Object.defineProperty(navigator, 'wakeLock', { value: { request: async () => {
+          __held++; const l = { released: false, release: async () => { if (!l.released) { l.released = true; __held-- } } }; window.__lock = l; return l } } })"""
+    )
+    a.enter()
+    a.wait("__held == 1")
+    g.click('.two button:has-text("Todas")')
+    g.wait_for_selector(".it")
+    time.sleep(0.5)
+    n = g.locator(".it").count()
+    drawn = g.locator(".it .art svg").count()
+    print("  ", drawn, "covers drawn of", n)
+    assert n > 150 and 5 < drawn < n / 3, (drawn, n)
+    g.locator(".it").nth(n - 3).scroll_into_view_if_needed()
+    a.wait("[...document.querySelectorAll('.it')].at(-3).querySelector('.art svg')")
+    assert g.locator(".it .art svg").count() < n / 2
+    a.open("Greensleeves")
+    a.wait("__held == 1")
+    g.keyboard.press("Space")
+    a.wait('__stand.s.phase == "playing"')
+    g.keyboard.press("Space")
+    a.wait('__stand.s.phase == "ready"')
+    time.sleep(0.5)
+    assert g.evaluate("__held") == 1, "it goes off when paused"
+    g.evaluate("__lock.release()")  # the browser takes it away
+    g.mouse.click(600, 700)
+    a.wait("__held == 1")
+    g.goto(URL)
+    a.wait("__held == 1")
+    g.click("nav >> text=Ajustes")
+    g.click('[role=switch]:has-text("No apagar la pantalla")')
+    a.wait("__held == 0")
+
+
 ALL = [
+    awake,
     english,
     panels,
     upgrade,

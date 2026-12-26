@@ -478,7 +478,11 @@ export const ES: Record<string, string> = {
   'Delay of {0} ms': 'Retardo de {0} ms',
   'With the microphone, to tell you which notes came out. Nothing leaves this device.':
     'Con el micrófono, para decirte qué notas han salido. Nada sale de este dispositivo.',
-  'Keep the screen on while playing': 'No apagar la pantalla mientras suena',
+  'Keep the screen on': 'No apagar la pantalla',
+  'While the app is open. After half an hour of silence, untouched, it rests.':
+    'Mientras la app esté abierta. Tras media hora sin tocarla ni sonar, descansa.',
+  'This device does not let the screen stay on: perhaps it is saving battery':
+    'Este dispositivo no deja la pantalla encendida: quizá está ahorrando batería',
   'Same as the browser': 'El del navegador',
   'Looks and performance': 'Aspecto y rendimiento',
   'On this device': 'En este dispositivo',

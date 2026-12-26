@@ -8,6 +8,7 @@ import { patchState, stateOf } from '../core/state';
 import { back, go } from '../core/nav';
 import { warmUp } from '../score/client';
 import { engine } from '../audio/engine';
+import Beat from '../ui/Beat.vue';
 import Cover from '../ui/Cover.vue';
 import Icon from '../ui/Icon.vue';
 import Level from '../ui/Level.vue';
@@ -51,9 +52,8 @@ function whole() {
       <ol>
         <li v-for="(m, i) in moves" :key="m.id">
           <button class="mv" @click="go({ piece: m.id })">
-            <span class="n num" :class="{ ok: stateOf(m.id).completed }">{{ i + 1 }}</span><b>{{
-              moveName(m)
-            }}</b
+            <span class="n num" :class="{ ok: stateOf(m.id).completed }">{{ i + 1 }}</span><b
+              >{{ moveName(m) }}<Beat :of="m" /></b
             ><Level :n="m.level" /><span class="num d">{{ mmss(m.duration) }}</span
             ><Icon name="next" :size="20" />
           </button>
@@ -136,6 +136,12 @@ ol {
   flex: 1;
   min-width: 0;
   font: 700 19px/1.2 var(--display);
+}
+.mv .beat {
+  display: flex;
+  margin-top: 3px;
+  font: 500 15px/1.2 var(--body);
+  color: var(--dim);
 }
 .n {
   display: grid;

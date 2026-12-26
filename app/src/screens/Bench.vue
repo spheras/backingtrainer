@@ -35,6 +35,7 @@ import {
 } from '../core/exercises';
 import { engine } from '../audio/engine';
 import { layoutScore, loadScore } from '../score/client';
+import Beat from '../ui/Beat.vue';
 import Icon from '../ui/Icon.vue';
 import Level from '../ui/Level.vue';
 import Wheel from '../ui/Wheel.vue';
@@ -54,9 +55,7 @@ const time = computed(() => keyTime(states, pieces.value)),
   rare = computed(() => sleepy(time.value, r.value.mode, profile.value?.level ?? 1, r.value.key));
 
 /** The speed stays when the rest changes: whoever is slow today is slow in every key */
-const rate = ref(stateOf(id.value).rate),
-  bpm = computed(() => Math.round((tempo(r.value) * rate.value) / info.value.beat)),
-  figure = computed(() => (info.value.beat === 1.5 ? '♩.' : '♩'));
+const rate = ref(stateOf(id.value).rate);
 const faster = (d: number) =>
   (rate.value = Math.round(Math.min(1.3, Math.max(0.4, rate.value + d)) * 100) / 100);
 async function play() {
@@ -201,7 +200,7 @@ onBeforeUnmount(() => {
             @click="faster(-0.05)"
           >
             <Icon name="minus" /></button
-          ><b class="num">{{ figure }} = {{ bpm }}</b
+          ><b><Beat :of="{ bpm: tempo(r), beat: info.beat }" :rate="rate" /></b
           ><button
             class="btn round soft"
             :aria-label="t('Faster')"

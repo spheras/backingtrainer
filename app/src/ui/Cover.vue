@@ -1,9 +1,16 @@
 <script setup lang="ts">
-import { computed } from 'vue';
+import { computed, ref } from 'vue';
 import type { PieceCard } from '../core/types';
 import { figure } from '../core/portraits';
+import { useNear } from './near';
 /** Every cover is drawn from its own piece: the hills are the melody, and its first notes hang in the sky. The picture made for it, or whoever wrote it if there is a portrait, stands before the sun, in the colours of the piece. */
-const p = defineProps<{ card: PieceCard; wide?: boolean }>();
+const p = defineProps<{
+  card: PieceCard;
+  wide?: boolean;
+  /** to be drawn at once: it is in sight from the beginning */ now?: boolean;
+}>();
+const blank = ref<HTMLElement>(),
+  near = useNear(blank, p.now || p.wide);
 const id = computed(() => 'c' + p.card.id.replace(/\W/g, '') + (p.wide ? 'w' : ''));
 const W = computed(() => (p.wide ? 640 : 300));
 const who = computed(() => figure(p.card));
@@ -92,7 +99,15 @@ const art = computed(() => {
 });
 </script>
 <template>
-  <svg
+  <i
+    v-if="!near"
+    ref="blank"
+    class="blank"
+    :style="{
+      background: `linear-gradient(${card.palette[0]}, ${card.palette[1]} 78%, ${card.palette[2]})`,
+    }"
+  /><svg
+    v-else
     :viewBox="`0 0 ${W} 300`"
     :preserveAspectRatio="wide && who ? 'xMaxYMid slice' : 'xMidYMid slice'"
     aria-hidden="true"
