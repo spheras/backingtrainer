@@ -117,7 +117,7 @@ function read(req: LoadRequest): Parsed {
   const mei = kit.getMEI() as string,
     goesOn = new Set([...mei.matchAll(/<tie [^>]*?endid="#([^"]+)"/g)].map((m) => m[1])),
     tails = new Map<number, [number, number, number]>();
-  // Small notes take their time from the note before. After a rest there is none, and Verovio puts them on the beat and
+  // Small notes take their time from the note before. After a rest, or the same note, there is none to take, and Verovio puts them on the beat and
   // the great note late: it goes back to its place, which is where the music has it
   const small = new Set(
       [...mei.matchAll(/<note (?=[^>]*grace="unacc")[^>]*?xml:id="([^"]+)"/g)].map((m) => m[1]!),
