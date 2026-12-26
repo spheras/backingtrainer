@@ -1,0 +1,14 @@
+% Wilhelm Hansen 17565 (1921), pp. 2-3: the lower stave, which goes up to the treble clef in some bars, and the low voice of the upper one in the last bar
+M:6/8
+L:1/16
+K:C
+V:harp harp clef=bass
+!p!(C,G,CECG, C,G,CECG,) | (C,G,C_ECG, C,G,C=ECG,) | !<(!(C,G,CECG, C,G,C_EC!<)!G,) | !>(!(C,G,C=ECG, C,G,!>)!B,FB,G,) |
+(C,G,CECG, !<(!E,_B,CGC!<)!B,) | (F,CFAFC !>(!C,G,CEC!>)!G,) | (F,CFAFC C,G,CECG,) | (F,CF_AFC C,G,C_ECG,) |
+!,!(_D,_B,_DGDB, C,B,CGCB,) | (F,CF_AFC !<(!_B,_DF_GFD) | (F,CF_AFC ^F,_E^F=AF!<)!E) | (G,DGDB,G, C,G,C_ECG,) |
+!dim!!to:.82!(D,F,CDCF, G,,D,G,B,G,) z | !at!!p!z4 z2 z(G_Bc_ec | !<(!C^FAcAF C=F_AcA!<)!F) | z4 z2 z2 z!p!(_E_eG |
+!<(!_D,_B,_DFD!<)!B,) z4 z2 | z2 z(!<(!_A,_AC _G,_B,_E_G_B!<)!G) | !,!!p!(F,CF=AFC _B,_DF_BFD) | !<(!(C,_A,C_ECA, _D,_A,_DFD!<)!A,) |
+!mf!R[_A,_C_E_A]2 z4 z4 z2 | z4 z2 z(!mp!_A,_E_A_cA) | !<(!(_E,_B,_EGEB, G,B,DGD!<)!B,) | (C,G,C_E_eG) (G,_B,D!<(!Gd!<)!_B) |
+!>(!(_B,,F,_B,_DB,F, C,G,B,=EB,!>)!G,) | !to:.72!!dim!(F,_A,CFc_A) (G,,D,G,D=BG) | !at!!,!!p!(C,G,CECG, !<(!C,G,C_EC!<)!G,) | !>(!(C,G,C=ECG, C,G,!>)!B,FB,G,) |
+(C,G,CECG, !<(!E,_B,CGC!<)!B,) | (F,CFAFC C,G,CECG,) | (F,CFAFC C,G,CECG,) | (F,CF!dim!AFC F,CFAFC) |
+!to:.85!(F,CFAFC C,G,CECG,) | !to:.6!!p!(C,G,CECG,-H[C,G,]4) z2 & G6 HE4 z2 |]
