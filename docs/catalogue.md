@@ -38,6 +38,7 @@ A piece is in one of the two and never moves: progress hangs from its place. A s
 | `bt/lied.py` | songs of OpenScore (CC0) with their original piano | `python -m bt.lied <folder of MusicXML> <id>` keeps what is needed in `scores/songs`; a line in `LIST` |
 | `bt/duos.py` | studies, works for flute alone and duets, copied by hand from old editions | `scores/abc/*.abc` (notation in `copied.py`) and a line in `LIST` (those of Devienne and the canonic sonatas are in `bt/duets.py`; the Telemann fantasias and most of the Andersen studies, in `bt/solos.py`) |
 | `bt/sonatas.py` | baroque sonatas: flute and bass from the source, our own keyboard | chords in `scores/abc/*.chords`, suggested by `python -m bt.continuo` and corrected by hand |
+| `bt/recital.py` | works for flute with the piano, the harp or the strings that the composer wrote, both copied by hand | `scores/abc/NAME.abc` with the flute, `NAME.band` with every stave of the others (notation at the top of the module) and an entry in `LIST`; `python -m bt.recital --draw NAME FOLDER` draws the whole score, to be compared with the print |
 | `bt/ly.py` | simple LilyPond (Mutopia and others) into `scores/abc` | `part=N` takes one movement, `part=N-M` several in one |
 | `bt/legacy.py` | the catalogue of 2017 (branch `origin/compositions`) | `python -m bt.legacy <folder> [id ...]` |
 
