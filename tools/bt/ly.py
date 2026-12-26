@@ -223,7 +223,7 @@ def abc(ev, unit=F(1, 4)):
         return "" if was == a else {0: "=", 1: "^", 2: "^^", -1: "_", -2: "__"}[a]
 
     base, beat = fresh(), pulse()
-    trip = F(0)
+    trip = 0  # notes left in the triplet
     bars = 0
     head = (key, sig)
     tiny = ""
@@ -232,15 +232,18 @@ def abc(ev, unit=F(1, 4)):
             continue
         if k == "partial":
             at = full - v
-        elif k == "grace":
-            tiny = (
-                "{"
-                + "".join(
-                    sign(n, a, o) + (STEP[n].upper() + "," * (4 - o) if o <= 4 else STEP[n] + "'" * (o - 5))
-                    for n, a, o in v
-                )
-                + "}"
+        elif k in ("grace", "after"):
+            lean = ev[j][2] if len(ev[j]) > 2 else 0  # their written length, if they lean on the beat
+            few = "".join(
+                sign(n, a, o)
+                + (STEP[n].upper() + "," * (4 - o) if o <= 4 else STEP[n] + "'" * (o - 5))
+                + ((size(lean, unit) or "1") if lean else "")
+                for n, a, o in v
             )
+            if k == "grace":
+                tiny = "{" + few + "}"
+            else:  # those that finish a trill go before the bar line, if it is already there
+                out.insert(len(out) - (out[-1].strip() == "|"), "{" + few + "}")
         elif k == "ending":
             out.append(f" [{v} ")
         elif k in ("note", "rest"):
@@ -249,7 +252,8 @@ def abc(ev, unit=F(1, 4)):
                     (
                         i
                         for i in range(j + 1, len(ev))
-                        if ev[i][0] in ("note", "rest", "bar", "partial", "grace", "ending")
+                        if ev[i][0]
+                        in ("note", "rest", "bar", "partial", "grace", "after", "ending", "key", "time")
                     ),
                     len(ev),
                 )
@@ -260,15 +264,15 @@ def abc(ev, unit=F(1, 4)):
             if out and out[-1] != " " and (at % beat == 0 or d >= 1):
                 out.append(" ")
             if k == "rest" and len(ev[j]) > 2 and trip == 0:
-                out.append("(3")
-                trip = d * 3
+                mark, trip = triplet(ev, j)
+                out.append(mark)
             if k == "rest":
                 while d > 0:
                     x = min(d, full - at)
-                    three = trip > 0
+                    three = len(ev[j]) > 2
                     out.append(words + f"z{size(x * F(3, 2) if three else x, unit)}")
                     words = ""
-                    trip -= x if three else 0
+                    trip -= three
                     at += x
                     d -= x
                     at, bars = line(out, at, full, bars, seen)
@@ -276,10 +280,10 @@ def abc(ev, unit=F(1, 4)):
             n, a, o, d, three = v
             tail = ""
             if three and trip == 0:
-                out.append("(3")
-                trip = d * 3
+                mark, trip = triplet(ev, j)
+                out.append(mark)
             real = d * F(3, 2) if three else d
-            trip -= d if three else 0
+            trip -= three
             for x in sorted(marks, key=lambda x: x == ")"):  # the tie goes with its note
                 tail += {"~": "-", ")": ")"}.get(x, "")
             pre = "".join(
@@ -323,6 +327,18 @@ def abc(ev, unit=F(1, 4)):
             seen.clear()
     text = re.sub(r"\|\s*(:\|:?|\|:|\|\||\|\])", r"\1", "".join(out))
     return re.sub(r":\|:?\s*\|:", ":|:", re.sub(r":\|:\s*$", ":|", text.strip())), head
+
+
+def triplet(ev, j):
+    """How to write the triplet that begins in the event `j`, and how many notes it has: three, unless they are unequal"""
+    d, n = F(0), 0
+    for x in ev[j:]:
+        if x[0] in ("note", "rest"):
+            d += x[1][3] if x[0] == "note" else x[1]
+            n += 1
+            if n > 1 and d.denominator % 3:  # a dotted note alone is not a whole one
+                break
+    return "(3" if n == 3 else f"(3:2:{n}", n
 
 
 def line(out, at, full, bars, seen):

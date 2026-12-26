@@ -1,5 +1,5 @@
 """Scores copied by hand from old editions, in ABC notation (a file each in scores/abc), turned into MusicXML and into notes.
-What is understood, which is what these editions use: X T C Q M L K V lines, notes with ^ = _ and octaves, lengths, rests z and Z, ties -, slurs ( ), triplets (3, grace {..} (crushed before the beat, and with a length, {f2}, leaning on it; at the end of a bar, they finish its last note),
+What is understood, which is what these editions use: X T C Q M L K V lines, notes with ^ = _ and octaves, lengths, rests z and Z, ties -, slurs ( ), triplets (3 (or (3:2:n for n unequal notes), grace {..} (crushed before the beat, and with a length, {f2}, leaning on it; at the end of a bar, they finish its last note),
 .staccato, and before a note: L accent, T trill, H fermata, M tenuto, !p! !f! !cresc! !<(! !<)! !>(! !>)!, "^words", bars | || |] |: :| [1 [2, and [K:..] [M:..] [L:..] in between; & where a slur ends and the next begins under the same beam.
   python -m bt.copied FILE [OMR.mxl ...]      checks the bars and, against what a machine read in the same page, the notes"""
 
@@ -28,7 +28,7 @@ MINOR = {"A": 0, "E": 1, "B": 2, "F#": 3, "C#": 4, "G#": 5, "D": -1, "G": -2, "C
 PC = dict(zip("CDEFGAB", (0, 2, 4, 5, 7, 9, 11)))
 WORDS = {"^": 1, "^^": 2, "=": 0, "_": -1, "__": -2}
 TOKEN = re.compile(
-    r'(?P<deco>![^!]+!)|(?P<text>"[^"]*")|(?P<field>\[[KMLQ]:[^\]]*\])|(?P<end>\[[12])|(?P<bar>\|\]|:\|:?|\|\||\|:|\|)|(?P<tup>\(3)|(?P<open>\()|(?P<close>\))|(?P<grace>\{[^}]*\})|(?P<mark>[.LTHM](?=[.LTHM^_=A-Ga-gz!"({]))|(?P<rest>[zZ])(?P<rl>\d*/*\d*)|(?P<acc>\^\^|\^|__|_|=)?(?P<name>[A-Ga-g])(?P<oct>[,\']*)(?P<nl>\d*/*\d*)(?P<tie>-)?|(?P<join>&)|(?P<skip>\s+|\\|`)'
+    r'(?P<deco>![^!]+!)|(?P<text>"[^"]*")|(?P<field>\[[KMLQ]:[^\]]*\])|(?P<end>\[[12])|(?P<bar>\|\]|:\|:?|\|\||\|:|\|)|(?P<tup>\(3(?::2:(?P<few>\d))?)|(?P<open>\()|(?P<close>\))|(?P<grace>\{[^}]*\})|(?P<mark>[.LTHM](?=[.LTHM^_=A-Ga-gz!"({]))|(?P<rest>[zZ])(?P<rl>\d*/*\d*)|(?P<acc>\^\^|\^|__|_|=)?(?P<name>[A-Ga-g])(?P<oct>[,\']*)(?P<nl>\d*/*\d*)(?P<tie>-)?|(?P<join>&)|(?P<skip>\s+|\\|`)'
 )
 
 
@@ -143,7 +143,7 @@ def voice(text, meter, unit, key):
         elif v("end"):
             ending = int(v("end")[1])
         elif v("tup"):
-            triple = 3
+            triple = int(v("few") or 3)
         elif v("open"):
             begins += 1
         elif v("close"):
