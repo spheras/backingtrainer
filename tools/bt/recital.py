@@ -143,6 +143,21 @@ LIST = [
         ambience="petals",
         about="Flute and harp, two minutes of light. The harp hardly ever stops, and never hurries: lie on it as if you were floating. The repeated notes, with a dot under a line, are soft touches of the tongue on a single breath. In the middle the colours change with the flats; the trills all go up to the flat note, except the first.",
     ),
+    dict(
+        id="gaubert-madrigal",
+        abc="gaubert-madrigal",
+        title="Madrigal",
+        subtitle="For flute and piano · 1908",
+        composer="Philippe Gaubert",
+        rights=OLD
+        + "Madrigal for flute and piano, a later printing of the edition of 1908, in the Petrucci Music Library (IMSLP 468067).",
+        key="G",
+        bpm=72,
+        beat=1,
+        palette=("#3d2f5c", "#b58fb8", "#f9e3cf"),
+        ambience="petals",
+        about="A love song without words by a flautist who knew what the flute does best: sing. The piano ripples and you float above it, so think of long arches and not of beats. The middle runs in semiquavers, but it is still a song: let them flow without counting them. Take your time in the little cadenza, and let the last high B vanish.",
+    ),
 ]
 TOKEN = re.compile(
     r"(?P<deco>![^!]+!)|(?P<field>\[[KML]:[^\]]*\])|(?P<end>\[[12])|(?P<bar>\|\]|:\|:?|\|\||\|:|\|)|\((?P<tup>\d)(?::(?P<in>\d))?|(?P<open>\()|(?P<close>\))|(?P<grace>\{[^}]*\})|(?P<mark>[.LTHMR](?=[.LTHMR^_=A-Ga-gz!\[({]))|(?P<rest>[zxZ])(?P<rl>\d*/*\d*)|\[(?P<chord>[^\]]+)\](?P<cl>\d*/*\d*)(?P<ct>-)?|(?P<one>(?:\^\^|\^|__|_|=)?[A-Ga-g][,\']*)(?P<nl>\d*/*\d*)(?P<nt>-)?|(?P<over>&)|(?P<skip>\s+)"
