@@ -1,0 +1,16 @@
+X:8
+T:Andantino più tosto mosso
+C:Giuseppe Gariboldi
+M:6/8
+L:1/8
+K:D
+V:1
+"^Andantino più tosto mosso"!<(!(f3!<)!a3) | !>(!(def!>)!g3)!,! | (A!<(!Bc) d2!<)!e | !>(!(f3!>)!d2)z | !<(!(f3!<)!a3) |
+!<(!(def!<)!g3)!,! | !<(!(AB!<)!c) !>(!(f2!>)!e) | d3-dz.d | !<(!(cBA) (g2!<)!a) | !>(!(g2!>)!f)!,! (fed) |
+(c!<(!BA) (g2!<)!a) | !>(!(g2!>)!f)!,! !<(!(fe!<)!d) | !>(!(b3!>)!a2)z | !>(!(g3!>)!f2)z | !<(!(Bc!<)!d) !>(!(f2!>)!e) |
+!dim!.d!,!.A.F LD2z | !p!(e3a3)!,! | (^gfe dcB | !<(!A2)!,!Bc2!<)!e | !>(!(e3!>)!B2)z | !p!(e3a3) |
+(^gfe dcB | A2)!,!E (c2B) | "^rall."!<(!(Ac!<)!e) !>(!!>)!H=g2Hz | "^a tempo"!<(!(f3!<)!a3) | !<(!(def!<)!g3)!,! |
+!<(!(ABc) d2!<)!e | !>(!(f2b)!>)!a2z | !<(!(f^ef) (ab!<)!a) | !>(!(def!>)!g3)!,! | !<(!(AB!<)!c) !>(!(f2!>)!e) |
+d3-dz.d | !<(!(cBA) (g2!<)!a) | !>(!(gfe)!,! (d!>)!ed) | !<(!(cBA) (g2!<)!a) | !>(!(g2!>)!f)!,! !<(!(fe!<)!d) |
+!>(!(b3!>)!a2)z | !>(!(g3!>)!f2)z | (Bcd efe | d2)!,!!p!ba2b | a!,!(gf) (f2e) |
+dz!p!ba2b | .a!,!(gf) (f2e) | "_stacc."!<(!d!,!fa d'af | d!,!AF DF!<)!A | !f!Ld2zz2Hz |]

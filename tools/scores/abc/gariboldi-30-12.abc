@@ -1,0 +1,16 @@
+X:12
+T:Allegro risoluto
+C:Giuseppe Gariboldi
+M:2/4
+L:1/8
+K:D
+V:1
+"^Allegro risoluto"!mf!d2A2 | F2!<(!D2 | F2A2 | !<)!d2!,!f2 | !f!a3/2b/ a3/2g/ | f3/2e/ d3/2c/ | Bzez | LA2z2 |
+!f!(ABAB | A)zz2 | !p!(abab | a)z!>(!(B2 | !>)!A)z!>(!(b2 | !>)!a)z!>(!(B2 | !>)!A)z!>(!(b2 | !>)!a2)z2 |
+!mf!d2A2 | F2!<(!D2 | F2A2 | !<)!d2!,!f2 | !>(!(b!>)!e).e.e | !>(!(a!>)!d)!,!.d.d | !<(!.g(Bc)!<)!.A | !sf!Ld2z2 |
+!p!(d!<(!ef!<)!g | !>(!ag!>)!f)!,!.e | !>(!(fed)!>)!.=c | !>(!(BA!>)!G)z | !p!(d!<(!ef!<)!g | !>(!agf)!,!!>)!.e | !>(!(d=cB)!>)!.A |
+!sf!!>(!(G2!>)!g)z | !f!.f!<(!.e.^d!<)!.a | !>(!.g.f!>)!.e z | !pp!.e!<(!.=d.^c!<)!.g | !>(!.f.e!>)!.d z | !p!"_e cresc."(def).e | (d=cB)!,!.A |
+(GFEF) | G2z2 | !mf!.d.dA2 | .F.F.D2!,! | .F.F!<(!.A2 | .d.d!<)!.f2!,! | !f!a3/2b/ a3/2g/ |
+f3/2e/ d3/2c/ | Bzez | LA2z2 | !f!(ABAB | A)zz2 | !p!(abab | a)z!>(!(B2 |
+!>)!A)z!>(!(b2 | !>)!a)z!>(!(B2 | !>)!A)z!>(!(b2 | !>)!a2)z2 | !p!.d.d.A2 | .F.F.D2!,! | !<(!.F.F.A2 |
+.d.d!<)!.f2!,! | !sf!!>(!(b!>)!e).e.e | !sf!!>(!(a!>)!d)!,!.d.d | !sf!.g(Bc).A | !sf!Ld2!,!!ff!Lf2 | Ld2La2 | Ld2Hz2 |]

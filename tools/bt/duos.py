@@ -467,7 +467,7 @@ def performed(bars, sec, beat, sh, above=False):
                 else:
                     out.append([q, d, n.midi, g])
                 long = d
-                if "staccato" in n.marks:
+                if {"staccato", "wedge"} & set(n.marks):
                     long = min(d * 0.5, 0.5)
                 elif not inside and not n.tie:
                     long = d * 0.9

@@ -1,0 +1,17 @@
+X:11
+T:Allegretto mosso
+C:Giuseppe Gariboldi
+M:3/4
+L:1/8
+K:G
+V:1
+"^Allegretto mosso"!p!(B!<(!G D)&(GB)!<)!.d | .g!,!(dB)&(dg).b | !>(!(d'2c'2!>)!b2)!,! | !>(!!>)!a4z2 | !p!(A!<(!FD)&(FA)!<)!.c |
+.f!,!(Ac)&(df).a | !>(!(c'2b2!>)!a2)!,! | !>(!!>)!g4z2 | (fed).c.B.A | (GA) LB2-Bz |
+(FG) LA2-Az | (EF) LG2-Gz | !>(!LF(A d).f.a!>)!.d' | LG!,!!>(!(Bd).g.b!>)!.d' | !>(!^D(AB) .^d.f!>)!.b |
+LE!,!!>(!(G B).e.g!>)!.b | !p!.a.g.f.e.d.c | .B!,!(AG).A.B.c | (dd') .d'z.dz | .GzLG2z2 |
+!p!"_grazioso"(ced).c.B.A | !>(!.G.A.B.c !>)!.dz | !p!(=f!<(!ag).f.e!<)!.d | !>(!.c.d.e.=f !>)!.gz | (a=fc).a.g.c |
+(=fcA).f.e!,!.G | (A=f e)zLd2 | Lc4z2 | !p!(B!<(!G D)&(GB)!<)!.d | .g(dB)&(dg).b |
+!>(!(d'2c'2!>)!b2)!,! | !>(!!>)!a4z2 | !p!(A!<(!FD)&(FA)!<)!.c | .f!,!(Ac)&(df).a | !>(!(c'2b2!>)!a2)!,! |
+Lg4z2 | (fed).c.B.A | (GA) LB2-Bz | (FG) LA2-Az | (EF) LG2-Gz |
+LF!>(!(A d).f.a!>)!.d' | LG!,!!>(!(Bd).g.b!>)!.d' | L^D!>(!(AB) .^d.f!>)!.b | LE!,!!>(!(G B).e.g!>)!.b |
+!p!.a.g.f.e.d.c | "_cresc. molto".B!,!(AG).A.B.c | (dd') .d'z!f!.d'z | .gz!f!G4 |]

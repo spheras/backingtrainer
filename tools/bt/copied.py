@@ -1,6 +1,6 @@
 """Scores copied by hand from old editions, in ABC notation (a file each in scores/abc), turned into MusicXML and into notes.
 What is understood, which is what these editions use: X T C Q M L K V lines, notes with ^ = _ and octaves, lengths, rests z and Z, ties -, slurs ( ), triplets (3 (or (3:2:n for n unequal notes), grace {..} (crushed before the beat, and with a length, {f2}, leaning on it; {(fg} with a slur of their own to it, where another slur begins; at the end of a bar, they finish its last note; {>ef} finishes the note before it anywhere, under a slur),
-.staccato, and before a note: L accent, T trill, H fermata, M tenuto, !p! !f! !cresc! !<(! !<)! !>(! !>)! !prall! !mordent! !marcato!, "^words", and after a note !,! to breathe, bars | || |] |: :| [1 [2, and [K:..] [M:..] [L:..] in between; & where a slur ends and the next begins under the same beam, and after a rest that the beam passes over.
+.staccato, and before a note: L accent, T trill, H fermata, M tenuto, !p! !f! !cresc! !<(! !<)! !>(! !>)! !prall! !mordent! !marcato! !wedge! (very short), "^words", and after a note !,! to breathe, bars | || |] |: :| [1 [2, and [K:..] [M:..] [L:..] in between; & where a slur ends and the next begins under the same beam, and after a rest that the beam passes over.
   python -m bt.copied FILE [OMR.mxl ...]      checks the bars and, against what a machine read in the same page, the notes"""
 
 import re
@@ -451,10 +451,11 @@ def musicxml(head, bars, path, name="Flute", times=None):
                     if over[id(x)][1] is not None:
                         z.accidental = pitch.Accidental(over[id(x)][1])
                     y.expressions.append(z)
-                elif w in ("staccato", "accent", "marcato", "tenuto", "breath"):
+                elif w in ("staccato", "wedge", "accent", "marcato", "tenuto", "breath"):
                     y.articulations.append(
                         {
                             "staccato": A.Staccato,
+                            "wedge": A.Staccatissimo,
                             "accent": A.Accent,
                             "marcato": A.StrongAccent,
                             "tenuto": A.Tenuto,

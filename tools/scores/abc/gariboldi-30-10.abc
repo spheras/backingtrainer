@@ -1,0 +1,17 @@
+X:10
+T:Andantino quasi allegretto
+C:Giuseppe Gariboldi
+M:9/8
+L:1/8
+K:C
+V:1
+"^Andantino quasi allegretto""_dolcissimo"(c2d) (e2f) (g2a) | !>(!(b6!>)!c'2)z | !<(!(b2a) (g2!<)!a) (g2f) | !>(!(e2d) !>)!c3z2z | !<(!(E2G) (c2e) (g2!<)!c') |
+!>(!(a6!>)!f2)z | (e2d) c2(G F2)!,!D | !>(!C3-!>)!Czzz2z | !<(!(G2AG2A) !<)!G2z | !>(!(e6!>)!c2)z |
+!<(!(G2AG2!<)!A) G2z | !>(!(g6!>)!e2)z | !<(!(d2c) (B2d) (c2!<)!B) | !>(!(A3!,!c3!>)!e2)z | !<(!(d2c) (B2d) (c2!<)!B) |
+!>(!(A3!,!c3!>)!E2)z | !mf!(g2ag2).f Le2z | !pp!(e2fe2).d Lc2z | !<(!A2DE2FG2!<)!G | !mf!Lc2zz2z"^rall."!p!(.g.G.g) |
+Lc2zz2z!p!(.g.G.g) | "^a tempo"!dim!c2zc2zc2z | c6z2z | !p!d3(e2d) (c2B) | (A2BA2Bc2)z |
+c3(d2c) (B2A) | (G2AG2AB2)z | !<(!^d2B^c2d!<)!e2z | !<(!^f2=de2f!<)!g2z | !>(!a2ba2g!>)!^f2e |
+!>(!d3-!>)!d2zz2z | !p!d3(e2d) (c2B) | (A2BA2Bc2)z | c3(d2c) (B2A) | (G2AG2AB2)z |
+(A2!<(!B) (c2d) (e2!<)!^f) | (g6B2)z | (e6^F2)z | !dim!G2zG2zG2z | G6z2z |
+"_dolcissimo"(c2d) (e2=f) (g2a) | !>(!(b6!>)!c'2)z | !<(!(b2c') (b2a) (g2!<)!f) | !>(!(e2d) !>)!c3z2z |
+(E2!<(!G) (c2e) (g2!<)!c') | !>(!(a6!>)!f2)z | (e2d) c2(G F2)!,!D | !>(!C3-!>)!Czz!p!c2z | Hc6z2Hz |]
