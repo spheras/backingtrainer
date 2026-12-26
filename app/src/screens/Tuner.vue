@@ -4,6 +4,7 @@ import { onBeforeUnmount, ref } from 'vue';
 import { engine } from '../audio/engine';
 import { NOTES, pitch, toHz, toNote } from '../audio/pitch';
 import { profile, settings } from '../core/state';
+import ConcertA from '../ui/ConcertA.vue';
 import Icon from '../ui/Icon.vue';
 const on = ref(false),
   error = ref(''),
@@ -227,22 +228,7 @@ const ok = () => !!note.value && Math.abs(shown.value) < 6;
             {{ tone(NOTES[(m + 66) % 12]) }}
           </button>
         </div>
-        <div class="row a4">
-          <span class="grow">{{ t('Concert A') }}</span><button
-            class="btn round soft"
-            :aria-label="t('Lower')"
-            @click="settings.a4 = Math.max(430, settings.a4 - 1)"
-          >
-            <Icon name="minus" /></button
-          ><b class="num">{{ t('{0} Hz', settings.a4) }}</b
-          ><button
-            class="btn round soft"
-            :aria-label="t('Raise')"
-            @click="settings.a4 = Math.min(450, settings.a4 + 1)"
-          >
-            <Icon name="plus" />
-          </button>
-        </div>
+        <ConcertA />
         <p v-if="profile?.transpose" class="dim small">
           {{
             t(
@@ -250,9 +236,6 @@ const ok = () => !!note.value && Math.abs(shown.value) < 6;
               t(profile.instrument).toLowerCase(),
             )
           }}
-        </p>
-        <p v-if="settings.a4 !== 440" class="dim small">
-          {{ t('The bands in the library are tuned to 440 Hz.') }}
         </p>
       </div>
     </div>
@@ -342,9 +325,5 @@ canvas {
 .keys .chip[aria-pressed='true'] {
   background: var(--ink);
   color: var(--bg);
-}
-.a4 b {
-  min-width: 78px;
-  text-align: center;
 }
 </style>

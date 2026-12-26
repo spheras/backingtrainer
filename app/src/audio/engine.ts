@@ -8,7 +8,7 @@ createStretch.moduleUrl = new URL(stretchUrl, document.baseURI).href;
 export interface PassPlan {
   from: number;
   to: number;
-  rate: number;
+  /** the speed asked for; at 1 the recording is played as it is */ rate: number;
   count: number[];
   accents: number;
   countLength: number;
@@ -17,6 +17,7 @@ export interface PassPlan {
 }
 interface Pass extends PassPlan {
   n: number;
+  /** seconds of the recording in each second: the speed, but for a hair if the music is tuned to another A */ pace: number;
   start: number;
   play: number;
   end: number;
@@ -28,12 +29,14 @@ interface Order {
   active: boolean;
   input?: number;
   rate?: number;
+  semitones?: number;
 }
 export interface Where {
   state: 'count' | 'play' | 'done';
   media: number;
   pass: number;
-  rate: number;
+  /** seconds of the recording in each second */ rate: number;
+  /** the speed asked for */ speed: number;
   beat: number;
 }
 
@@ -100,13 +103,13 @@ class Slow {
   get able() {
     return !!this.ready;
   }
-  play(from: number, to: number, input: number, rate: number) {
+  play(from: number, to: number, input: number, rate: number, semitones: number) {
     const stop = this.orders.at(-1) ?? this.pending;
     if (stop && !stop.active && stop.output > from - 0.2) {
       this.orders = this.orders.filter((o) => o !== stop);
       this.pending = null;
     } // no gap: go straight on
-    this.orders.push({ output: from, active: true, input, rate }, { output: to, active: false });
+    this.orders.push({ output: from, active: true, input, rate, semitones }, { output: to, active: false });
     this.obey();
   }
   /** The stretcher only remembers one future order: a new one replaces whatever was still to come. So they are handed over one by one,
@@ -164,7 +167,13 @@ export class Engine {
     from: number;
     to: number;
     rate: number;
+    speed: number;
   }[] = [];
+  /**
+   * The concert A that is wanted, against the 440 Hz of the recordings. At normal speed the recording runs a hair faster (0.5 % at 442),
+   * which nobody hears and leaves its sound alone; the clock knows it. At other speeds the stretcher moves the pitch. From the next start.
+   */
+  tuning = 1;
   playing = false;
   delay: number | null = null;
   onInterrupt: () => void = () => {};
@@ -286,30 +295,32 @@ export class Engine {
     if (p.rate !== 1 && ((this.backing && !this.bandSlow.able) || (this.solo && !this.soloSlow.able)))
       throw new Error('The change of speed is not ready');
     const play = at + p.countLength,
-      len = (p.to - p.from) / p.rate;
-    const x: Pass = { ...p, n: this.n++, start: at, play, end: play + len, nodes: [], next: 0 };
+      pace = p.rate === 1 ? this.tuning : p.rate,
+      len = (p.to - p.from) / pace;
+    const x: Pass = { ...p, pace, n: this.n++, start: at, play, end: play + len, nodes: [], next: 0 };
     if (this.backing) this.sound(x, this.backing, this.bandGain, this.bandSlow);
     if (this.solo) this.sound(x, this.solo, this.soloGain, this.soloSlow);
     p.count.forEach((c, k) => this.tick(at + c, k % p.accents === 0, 1.4));
     this.passes.push(x);
-    this.log.push({ n: x.n, start: at, play, from: p.from, to: p.to, rate: p.rate });
+    this.log.push({ n: x.n, start: at, play, from: p.from, to: p.to, rate: pace, speed: p.rate });
   }
 
   /** One track along one pass, from its beginning or, if that is gone, from a moment from now */
   private sound(p: Pass, buf: AudioBuffer, g: GainNode, slow: Slow) {
     const pre = Math.min(EDGE, p.from),
-      t0 = p.play - pre / p.rate,
+      t0 = p.play - pre / p.pace,
       t1 = p.end + p.tail,
       t = Math.max(t0, this.ctx.currentTime + (p.rate === 1 ? 0.03 : 0.3)),
-      at = p.from - pre + (t - t0) * p.rate;
+      at = p.from - pre + (t - t0) * p.pace;
     if (t > t1 - 0.1) return;
     if (p.rate !== 1) {
-      slow.play(t, t1, at, p.rate);
+      slow.play(t, t1, at, p.rate, 12 * Math.log2(this.tuning));
       return;
     }
     const s = this.ctx.createBufferSource(),
       e = this.ctx.createGain();
     s.buffer = buf;
+    s.playbackRate.value = p.pace;
     s.connect(e).connect(g);
     e.gain.setValueAtTime(at > 0.7 ? 0 : 1, t);
     e.gain.linearRampToValueAtTime(1, t + 0.03);
@@ -328,7 +339,7 @@ export class Engine {
     for (const p of this.passes) {
       while (p.next < p.clicks.length) {
         const c = p.clicks[p.next],
-          t = p.play + (c.at - p.from) / p.rate;
+          t = p.play + (c.at - p.from) / p.pace;
         if (t > now + 0.5) break;
         if (t > now) this.tick(t, c.strong, 1, this.clickGain);
         p.next++;
@@ -365,20 +376,20 @@ export class Engine {
   where(): Where {
     const t = this.clock.read(this.ctx.currentTime, performance.now() / 1000) - this.lag;
     let p = this.passes[0];
-    if (!p) return { state: 'done', media: 0, pass: 0, rate: 1, beat: -1 };
+    if (!p) return { state: 'done', media: 0, pass: 0, rate: 1, speed: 1, beat: -1 };
     for (const x of this.passes) if (x.start <= t) p = x;
     if (t < p.play) {
       let b = -1;
       p.count.forEach((c, i) => {
         if (p.start + c <= t) b = i;
       });
-      return { state: 'count', media: p.from, pass: p.n, rate: p.rate, beat: b };
+      return { state: 'count', media: p.from, pass: p.n, rate: p.pace, speed: p.rate, beat: b };
     }
-    const media = p.from + (t - p.play) * p.rate;
+    const media = p.from + (t - p.play) * p.pace;
     // The last bar is not the end of the sound: what still rings is part of the piece
     if (t >= p.end + p.tail && this.exhausted && p === this.passes[this.passes.length - 1])
-      return { state: 'done', media: p.to, pass: p.n, rate: p.rate, beat: -1 };
-    return { state: 'play', media: Math.min(media, p.to), pass: p.n, rate: p.rate, beat: -1 };
+      return { state: 'done', media: p.to, pass: p.n, rate: p.pace, speed: p.rate, beat: -1 };
+    return { state: 'play', media: Math.min(media, p.to), pass: p.n, rate: p.pace, speed: p.rate, beat: -1 };
   }
   /** Seconds from now until a moment of the recording is heard (negative if it already was) */
   until(media: number) {

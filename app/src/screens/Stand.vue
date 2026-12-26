@@ -44,6 +44,7 @@ import { fingers } from '../core/touch';
 import { back, guards, route, swap } from '../core/nav';
 import Icon from '../ui/Icon.vue';
 import Sheet from '../ui/Sheet.vue';
+import ConcertA from '../ui/ConcertA.vue';
 import Slider from '../ui/Slider.vue';
 import Toggle from '../ui/Toggle.vue';
 import SpeakerSheet from '../ui/SpeakerSheet.vue';
@@ -900,7 +901,7 @@ async function assess(): Promise<Report | null> {
     );
     attach(
       takes,
-      { rate: last.l.rate, from: barAt(parsed.value!.bars, map.pos(last.l.from + 0.01)).i },
+      { rate: last.l.speed, from: barAt(parsed.value!.bars, map.pos(last.l.from + 0.01)).i },
       hearing(
         info.value!,
         last.x.map((x) => x.q),
@@ -1057,6 +1058,7 @@ async function play(at?: number) {
   try {
     phase.value = 'playing';
     e.delay = speaker.value.delay;
+    e.tuning = settings.a4 / 440;
     volumes();
     await e.start(plan, slow, settings.wait);
   } catch (x) {
@@ -1116,8 +1118,8 @@ function tick(t: number) {
     if (loop.value) noteLap(lastPass, loop.value[1]);
     lastPass = w.pass;
     lap.value = w.pass;
-    live.value = w.rate;
-    sess.rate = w.rate;
+    live.value = w.speed;
+    sess.rate = w.speed;
     sess.loops++;
     heat(...loop.value!);
     idx = 0;
@@ -1883,7 +1885,8 @@ const rated = (r: Rating) => {
           @update:model-value="settings.volClick = $event / 100"
       /></label>
       <template v-if="!kids"
-        ><h3>{{ t('Before starting') }}</h3>
+        ><ConcertA />
+        <h3>{{ t('Before starting') }}</h3>
         <div class="row wrap">
           <button
             v-for="n in [0, 1, 2] as const"

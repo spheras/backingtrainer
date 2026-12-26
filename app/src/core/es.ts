@@ -445,13 +445,13 @@ export const ES: Record<string, string> = {
     'Toca una nota y mira si está alta o baja, y si se mantiene quieta.',
   'Reference note': 'Nota de referencia',
   Silence: 'Silencio',
-  'Concert A': 'La central',
+  'Concert A': 'La de referencia',
+  'The tuner and the music follow it': 'Lo siguen el afinador y la música',
   Lower: 'Bajar',
   Raise: 'Subir',
   '{0} Hz': '{0} Hz',
   'The names are of concert pitch, not the notes written for {0}.':
     'Los nombres son de sonido real, no las notas escritas para {0}.',
-  'The bands in the library are tuned to 440 Hz.': 'Las bandas de la biblioteca están afinadas a 440 Hz.',
   'The microphone only works on https addresses.': 'El micrófono solo funciona en direcciones https.',
   'This test page cannot use the microphone. In the installed app it works.':
     'Esta página de prueba no puede usar el micrófono. En la app instalada sí funciona.',
