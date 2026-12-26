@@ -1,59 +1,148 @@
-/** How well the ear judges recordings whose mistakes are known.  node tests/ear_bench.mjs DIR   (made by python -m bt.earcases DIR) */
+/** How well the ear judges recordings whose mistakes are known.  node tests/ear_bench.mjs DIR [recording]   (made by python -m bt.earcases DIR)
+ * Each one is judged whole and also as if the player had stopped after a few seconds of music. JUDGE=file.ts measures another version. */
 import { readFileSync, readdirSync } from 'node:fs';
 import { registerHooks } from 'node:module';
-registerHooks({ resolve: (s, c, next) => next(s.startsWith('.') && !/\.\w+$/.test(s) ? s + '.ts' : s, c) });
-const { judge } = await import('../src/audio/judge.ts');
-const dir = process.argv[2],
-  show = process.argv[3],
-  raw = (f) => {
-    const b = readFileSync(`${dir}/${f}`);
-    return new Float32Array(b.buffer, b.byteOffset, b.length / 4);
-  };
-const sum = {};
-for (const f of readdirSync(dir).filter((f) => f.endsWith('.json'))) {
-  const m = JSON.parse(readFileSync(`${dir}/${f}`, 'utf8')),
-    id = f.slice(0, -5),
-    ref = raw(`${id}-ref.f32`);
-  m.mics.forEach((name, k) => {
-    const t = performance.now(),
-      r = judge(raw(`${id}-${k}.f32`), ref, m.sr, m.notes),
-      ms = performance.now() - t,
-      c = (sum[name] ??= Array(9).fill(0));
-    c[8] = Math.max(c[8], ms);
-    r.notes.forEach((h, i) => {
-      const e = m.truth[i],
-        good = e === 0;
-      if (name === 'nadie toca') {
-        c[0]++;
-        c[1] += +(h.v === 'ok');
-        return;
-      }
-      if (good) {
-        c[0]++;
-        c[1] += +(h.v === 'ok');
-        c[2] += +(h.v === 'wrong' || h.v === 'missing');
-      } else if (e === '-') {
-        c[3]++;
-        c[4] += +(h.v !== 'ok' && h.v !== 'doubt');
-      } else {
-        c[5]++;
-        c[6] += +(h.v === 'wrong');
-        c[7] += +(h.v === 'wrong' && h.midi === m.notes[i].midi + e);
-      }
-      if (show === id && ((good && h.v !== 'ok') || (!good && h.v === 'ok')))
-        console.log(name, i, JSON.stringify(m.notes[i]), 'truth', e, JSON.stringify(h));
-    });
-    console.log(
-      `${id.padEnd(14)} ${name.padEnd(14)} delay ${r.delay.toFixed(3)} leak ${r.leak} lean ${r.lean?.toFixed(3)} tuning ${r.tuning} accuracy ${(r.accuracy * 100).toFixed(0)}% doubt ${r.doubt}/${r.notes.length} deaf ${r.deaf} (${ms.toFixed(0)} ms)`,
-    );
+import { pathToFileURL } from 'node:url';
+import { Worker, isMainThread, parentPort, workerData } from 'node:worker_threads';
+
+const PAUSES = [5, 8, 13, 20, 0],
+  THREADS = 6,
+  dir = process.argv[2],
+  show = process.argv[3];
+const KEYS = [
+  'right',
+  'ok',
+  'accused',
+  'gone',
+  'caught',
+  'off',
+  'found',
+  'named',
+  'idle',
+  'taken',
+  'deaf',
+  'passed',
+];
+const fresh = () => Object.fromEntries(KEYS.map((k) => [k, 0]));
+
+/** What the app would receive if the player stopped at `end`: the notes that are over, and a little more sound */
+const stopped = (m, pause, x) => {
+  const end = pause ? m.lead + pause : Infinity,
+    n = m.notes.filter((e) => e.t1 < end - 0.15).length;
+  return { n, x: x.subarray(0, pause ? Math.round((end + 0.45) * m.sr) : x.length) };
+};
+function measure(id, judge) {
+  const raw = (f) => {
+      const b = readFileSync(`${dir}/${f}`);
+      return new Float32Array(b.buffer, b.byteOffset, b.length / 4);
+    },
+    m = JSON.parse(readFileSync(`${dir}/${id}.json`, 'utf8')),
+    ref = raw(`${id}-ref.f32`),
+    rows = [],
+    lines = [];
+  m.mics.forEach((mic, k) => {
+    const x = raw(`${id}-${k}.f32`);
+    for (const pause of PAUSES) {
+      const cut = stopped(m, pause, x);
+      if (cut.n < 5 || (pause && cut.n === m.notes.length)) continue; // the app does not ask with fewer
+      if (!pause && id.includes('@') && !show) continue; // what changes with the length is seen in the usual way of playing
+      const t = performance.now(),
+        r = judge(cut.x, stopped(m, pause, ref).x, m.sr, m.notes.slice(0, cut.n)),
+        ms = performance.now() - t,
+        c = fresh(),
+        odd = [];
+      r.notes.forEach((h, i) => {
+        const e = m.truth[i],
+          v = r.deaf ? 'doubt' : h.v, // then the app shows nothing
+          bad = v === 'wrong' || v === 'missing';
+        if (mic === 'nobody plays') {
+          c.idle++;
+          c.taken += +(v === 'ok');
+        } else if (e === 0) {
+          c.right++;
+          c.ok += +(v === 'ok');
+          c.accused += +bad;
+        } else if (e === '-') {
+          c.passed += +(v === 'ok');
+          c.gone++;
+          c.caught += +bad;
+        } else {
+          c.off++;
+          c.passed += +(v === 'ok');
+          c.found += +(v === 'wrong');
+          c.named += +(v === 'wrong' && h.midi === m.notes[i].midi + e);
+        }
+        if (e === 0 ? bad : v === 'ok')
+          odd.push(`      ${i} ${JSON.stringify(m.notes[i])} truth ${e} ${JSON.stringify(h)}`);
+      });
+      c.deaf = +r.deaf;
+      rows.push({
+        late: r.leak || !r.delay ? null : Math.abs(r.delay - m.late),
+        mic,
+        pause,
+        way: id.split('@')[1] ?? 'usual',
+        piece: id.split('@')[0],
+        ms,
+        c,
+      });
+      lines.push(
+        `${id} · ${mic} · ${pause || 'whole'}: ${c.accused} accused, delay ${r.delay.toFixed(3)} (${(m.late ?? 0).toFixed(3)} with the habit) leak ${r.leak} lean ${r.lean?.toFixed(3)} tuning ${r.tuning} accuracy ${(r.accuracy * 100).toFixed(0)}% doubt ${r.doubt}/${r.notes.length} deaf ${r.deaf} (${ms.toFixed(0)} ms)`,
+        ...(mic === 'nobody plays' ? [] : odd),
+      );
+    }
   });
+  return { rows, lines };
 }
-const p = (a, b) => `${a}/${b} (${b ? Math.round((100 * a) / b) : 0}%)`;
-for (const [n, c] of Object.entries(sum))
-  console.log(
-    n.padEnd(14),
-    n === 'nadie toca'
-      ? `taken as right ${p(c[1], c[0])}`
-      : `right accepted ${p(c[1], c[0])}  right marked as mistake ${p(c[2], c[0])}  missing caught ${p(c[4], c[3])}  wrong caught ${p(c[6], c[5])}, named ${p(c[7], c[5])}`,
-    ` slowest ${c[8].toFixed(0)} ms`,
+
+if (!isMainThread) {
+  registerHooks({ resolve: (s, c, next) => next(s.startsWith('.') && !/\.\w+$/.test(s) ? s + '.ts' : s, c) });
+  const { judge } = await import(workerData.judge);
+  for (const id of workerData.ids) parentPort.postMessage(measure(id, judge));
+} else {
+  const judge = (
+      process.env.JUDGE ? pathToFileURL(process.env.JUDGE) : new URL('../src/audio/judge.ts', import.meta.url)
+    ).href,
+    all = readdirSync(dir)
+      .filter((f) => f.endsWith('.json'))
+      .map((f) => f.slice(0, -5))
+      .filter((id) => !show || id === show),
+    rows = [];
+  await Promise.all(
+    Array.from({ length: THREADS }, (_, k) => {
+      const ids = all.filter((_, i) => i % THREADS === k),
+        w = new Worker(new URL(import.meta.url), { argv: process.argv.slice(2), workerData: { judge, ids } });
+      w.on('message', (r) => {
+        rows.push(...r.rows);
+        if (show) console.log(r.lines.join('\n'));
+      });
+      return new Promise((ok, no) => w.on('exit', ok).on('error', no));
+    }),
   );
+  const p = (a, b) => `${a}/${b} (${b ? ((100 * a) / b).toFixed(1) : 0}%)`.padEnd(18),
+    playing = rows.filter((r) => r.mic !== 'nobody plays'),
+    table = (key, l) => {
+      console.log(
+        `\n${key.padEnd(18)} ${['right accepted', 'RIGHT ACCUSED', 'missing caught', 'wrong caught', 'and named', 'mistake accepted', 'unheard'].map((x) => x.padEnd(18)).join('')}`,
+      );
+      for (const n of [...new Set(l.map((r) => r[key]))].sort()) {
+        const c = fresh();
+        for (const r of l) if (r[key] === n) for (const k of KEYS) c[k] += r.c[k];
+        console.log(
+          String(key === 'pause' && !n ? 'whole' : n).padEnd(18),
+          p(c.ok, c.right) + p(c.accused, c.right) + p(c.caught, c.gone) + p(c.found, c.off) + p(c.named, c.off) + p(c.passed, c.off + c.gone) + p(c.deaf, l.filter((r) => r[key] === n).length), // prettier-ignore
+        );
+      }
+    };
+  for (const r of playing) r.all = 'everything';
+  for (const k of ['pause', 'mic', 'way', 'piece', 'all']) table(k, playing);
+  const late = playing.flatMap((r) => (r.late === null ? [] : [r.late])).sort((a, b) => a - b);
+  console.log(
+    `\ndelay seen without a leak, with the habit of the player: half of them within ${(late[late.length >> 1] * 1000).toFixed(0)} ms, nine in ten within ${(late[Math.floor(late.length * 0.9)] * 1000).toFixed(0)} ms`,
+  );
+  const idle = rows.filter((r) => r.mic === 'nobody plays'),
+    sum = (k) => idle.reduce((a, r) => a + r.c[k], 0);
+  console.log(
+    `\nnobody plays: unheard ${p(sum('deaf'), idle.length)} taken as right ${p(sum('taken'), sum('idle'))}`,
+  );
+  console.log(`slowest ${Math.max(...rows.map((r) => r.ms)).toFixed(0)} ms`);
+}
