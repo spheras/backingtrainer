@@ -24,7 +24,7 @@ WHO = {
     "name": "Tutti Academy",
     "about": "The pieces that come with Tutti Academy, for the transverse flute.",
     "by": "Tutti Academy",
-    "contact": "https://github.com/spheras/tutti-academy/issues",
+    "contact": "https://github.com/tutti-academy/tutti-academy.github.io/issues",
     "languages": ["en", "es"],
     "licence": "GPL-3.0-only",
 }

@@ -6,7 +6,7 @@
     python library.py check ADDRESS      looks at it once published, as the app will (or at a folder)
 
 Without anything after the name (or with a double click) it starts a library, or builds the one it is in.
-The guide, step by step: docs/make-a-library.md in https://github.com/spheras/tutti-academy"""
+The guide, step by step: docs/make-a-library.md in https://github.com/tutti-academy/tutti-academy.github.io"""
 
 import copy
 import datetime
@@ -29,9 +29,9 @@ import zipfile
 from fractions import Fraction as F
 from pathlib import Path
 
-APP = "https://spheras.github.io/tutti-academy/"
+APP = "https://tutti-academy.github.io/"
 OURS = {
-    "btmusicbooks": "spheras/tutti-flute"
+    "btmusicbooks": "tutti-academy/tutti-flute"
 }  # an id that may get copied with our example, and where it is right
 SCHEMA = 1  # goes up only when the apps already out there could not read what is new
 

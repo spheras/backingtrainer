@@ -5,7 +5,7 @@ id: e5xamp7elibr
 name: The example library
 about: Two pieces to see how a library is made: a song with its band, and a duet that the app plays with you.
 by: Tutti Academy
-contact: https://github.com/spheras/tutti-academy/issues
+contact: https://github.com/tutti-academy/tutti-academy.github.io/issues
 language: en
 licence: GPL-3.0-only
 instrument: Flute

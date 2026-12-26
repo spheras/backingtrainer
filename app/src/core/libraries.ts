@@ -30,7 +30,7 @@ export const libraries = ref<Library[]>([]);
 export const shelves = shallowRef<Record<string, Shelf>>({});
 const byId = computed(() => new Map(libraries.value.map((l) => [l.id, l])));
 /** Our second library, where whole books go. It comes with the app: added by itself, its pieces are among ours, and it can be turned off or removed like any other */
-export const OURS = { id: 'btmusicbooks', url: 'https://spheras.github.io/tutti-flute/' };
+export const OURS = { id: 'btmusicbooks', url: 'https://tutti-academy.github.io/tutti-flute/' };
 export const ours = (l: { id: string; url: string }) => l.id === OURS.id && l.url === OURS.url;
 export const libraryOf = (id: string | undefined) => (id ? byId.value.get(id) : undefined);
 /** Where its files are kept: each library has its own drawer, and nobody tidies that of another */

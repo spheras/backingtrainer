@@ -65,7 +65,7 @@ class App:
             args=[
                 "--autoplay-policy=no-user-gesture-required",
                 "--mute-audio",
-                "--host-resolver-rules=MAP spheras.github.io 127.0.0.1:9",  # our second library comes only in `second`
+                "--host-resolver-rules=MAP tutti-academy.github.io 127.0.0.1:9",  # our second library comes only in `second`
             ]
             + (["--enable-gpu"] if gpu else []),
         )
@@ -2216,7 +2216,7 @@ def second(a):
     "our second library: it comes by itself and its pieces are among ours; it can be turned off, and once removed it is only offered"
     g = a.g
     site = lend(4187)
-    home = "https://spheras.github.io/tutti-flute/"
+    home = "https://tutti-academy.github.io/tutti-flute/"
 
     def answer(r):
         f = site.folder / "good" / (r.request.url[len(home) :].split("?")[0])
@@ -2272,7 +2272,7 @@ def second(a):
     g.wait_for_selector(row + " " + has)
     time.sleep(0.4)
     a.shot("second-added")
-    assert g.locator(row).count() == 1 and "spheras.github.io" not in g.inner_text(row)
+    assert g.locator(row).count() == 1 and "tutti-academy.github.io" not in g.inner_text(row)
     g.click(row + " .round")
     g.click("dialog >> text=Quitar esta biblioteca")
     g.click("dialog .main")

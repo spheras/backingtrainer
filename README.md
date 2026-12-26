@@ -4,7 +4,7 @@
 
 A music academy in your pocket: choose a teacher, read the score, and a real accompaniment plays with you. The first teacher, Aurelia, teaches the **transverse flute**; others will bring their own instruments.
 
-**Try it: <https://spheras.github.io/tutti-academy/>** (phone, tablet or computer; it can be installed and works offline)
+**Try it: <https://tutti-academy.github.io/>** (phone, tablet or computer; it can be installed and works offline)
 
 - Real music notation, with a cursor that never loses the music, at any speed and without changing the pitch.
 - Almost 300 pieces so far: studies, works for flute alone, duets, sonatas, songs with their original piano, and tunes from many countries. Only music in the public domain, in old editions or in new ones whose licence lets it be shared. A few of those may not be sold, and say so.
@@ -46,7 +46,7 @@ The microphone and the change of speed only work on `https` or `localhost`. On W
 | `docs/make-a-library.md` | how to publish your own pieces and add them to the app, step by step and without programming |
 | `docs/design/` | research and proposals |
 | `CLAUDE.md`, `.claude/` | instructions for the coding agents that help to build this |
-| `src/`, `resources/`, `etc/`… | the first version (2017, Ionic), when it was called BackingTrainer, kept as it was: <https://spheras.github.io/tutti-academy/old/> |
+| `src/`, `resources/`, `etc/`… | the first version (2017, Ionic), when it was called BackingTrainer, kept as it was: <https://tutti-academy.github.io/old/> |
 
 ## Contributing
 
