@@ -8,7 +8,7 @@ from pathlib import Path
 
 import numpy as np
 
-from . import build, check, continuo, copied, duets, french, level, render, score, solos, voice
+from . import build, check, continuo, copied, duets, etudes, french, level, render, score, solos, voice
 from .recipe import fingerprint
 
 HERE = Path(__file__).resolve().parent.parent / "scores/abc"
@@ -309,7 +309,7 @@ LIST += [
         about="By Frederick the Great’s flute teacher. Scales and arpeggios in D major, the most comfortable key on the instrument: a luxury warm-up.",
     )
 ]
-LIST += duets.LIST + french.LIST
+LIST += duets.LIST + french.LIST + etudes.LIST
 LIST += [
     dict(
         TELEMANN,
@@ -471,6 +471,8 @@ def performed(bars, sec, beat, sh, above=False):
                     long = min(d * 0.5, 0.5)
                 elif not inside and not n.tie:
                     long = d * 0.9
+                if "breath" in n.marks and not n.tie:  # the air comes out of this note, never out of the next
+                    long = min(long, max(d * 0.5, d - 0.22 * d / (sec(q + d) - sec(q))))
                 for j, y in enumerate(
                     [] if n.lean else n.grace
                 ):  # just before the beat, taken from the note before

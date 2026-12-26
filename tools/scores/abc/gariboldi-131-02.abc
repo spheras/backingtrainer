@@ -1,0 +1,17 @@
+X:2
+T:Allegretto
+C:Giuseppe Gariboldi
+M:3/4
+L:1/8
+K:Am
+V:1
+"^Allegretto""_dolce"(e2A2c2) | (B^ABcBE) | (c2^G2B2) | A2z2L(e2- | e2A2c2) | (B^ABcBE) | !<(!(c2e2!<)!^g2) |
+a2z2a2 | !>(!(b4!>)!e2) | (Lc'4a2)!,! | !<(!(b2c'2!<)!b2 | e'2)z2!p!"_e cresc."La2 | Lb(e^defe) | Lc'(e^defe) | !>(!(efe=dc!>)!B |
+A2)z2L_a2 | L(g2e'2).e'2 | L(f2d'2).d'2 | z!<(!(g^fga!<)!b | !>(!d'c'ba!>)!g2)!,! | L(g2e'2).e'2 | L(f2d'2).d'2 | !<(!(c'd'c'!<)!b!>(!a!>)!^g |
+a2)z2z2 | !sf!(a3/2_b/ c')z Lc'2 | !sf!(g3/2a/ _b)z Lb2 | !<(!(_b!<)!c' !>(!e'2)!>)!d'2 | L(d'4c'2) | (a3/2_b/ c')z Lc'2 | (c'3/2d'/ e')z Le'2 |
+!<(!(d'e'd'e'd'!<)!e' | !>(!d'2) (_d'2!>)!c')z | !sf!(a3/2_b/ c')z Lc'2 | !sf!(g3/2a/ _b)z Lb2 | !<(!(_b!<)!c' !>(!e'2)!>)!d'2 | !>(!(d'4!>)!c'2) | !<(!(d'2e'2!<)!f'2) |
+(a3/2_b/) (c'3/2d'/) c'2 | z!>(!(c=Bca3/2g/) | !>)!f2z2!p!"_dolcissimo"((e2 | e'2)a2c'2) | (=b^abc'be) | (c'2^g2b2) | a2z2L(e'2- | e'2a2c'2) |
+(b^abc'd'b) | (a3/2e/) c'2 (b3/2e'/) | a4!,!!p!"_e cresc. poco a poco"c'2 | (c'3/2b/) (a2c'2) | (b3/2c'/) d'2!,!e2 | (d'3/2c'/) b2d'2 | (^c'3/2d'/) e'2!,!c'2 |
+(=f'3/2e'/) d'2b2 | (e'3/2d'/) c'2!,!a2 | (d'3/2c'/) (c'3/2b/) (a3/2^g/) | a4!,!!pp!"_e cresc. poco a poco"E2 | (c3/2B/) (A2c2) | (B3/2c/) d2!,!E2 | (d3/2c/) B2d2 |
+(^c3/2d/) e2!,!A2 | (=f3/2e/) d2B2 | (e3/2d/) c2!,!A2 | (d3/2c/) (c3/2B/) (A3/2^G/) | !<(!A!,!(Bcde!<)!f | !>(!efedc!>)!B | A)!,!!<(!(bc'd'e'!<)!f' |
+e'f'e'd'c'b | a2)z2!<(!!<)!(e2 | !>(!f2!>)!e2)Lb2 | La2z2(e2 | !>(!f2!>)!e2)L^g2 | La2!,!(abc'b | a2)(abc'b | a2)La2La2 | LHa6 |]
