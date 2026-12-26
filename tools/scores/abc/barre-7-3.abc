@@ -1,0 +1,27 @@
+X:1
+T:Fugue
+M:3/4
+L:1/16
+K:A
+V:1
+z12 |  z12 |  z4 e4 g4 |  f4 b6a2 |  Tg4 e4 a4- |  a4 Tg8{>^f^g} |
+ a2g2 f2e2 d2c2 |  TB4{>AB} c2d2 e4- |  e2f2 e2c2 d4- |  d2e2 d2B2 c4- |  c2d2 TB6A2 |  A4 z4 z4 |
+ z12 |  z4 c4 e4 |  ^d4 g6f2 |  T^e4 c4 f4- |  f4 T^e8 |  f2e2 d2c2 d2c2 |
+ B2A2 TG6F2 |  F4 f4 a4 |  g4 c'6b2 |  T^a4 f4 b4- |  b4 T^a8 |  b8 f4 |
+ =g2a2 g2f2 e2g2 |  f2=g2 f2e2 d2f2 |  e2d2 Tc6B2 |  B2c2 d2e2 f2=g2 |  Tf2e2 d2e2 f2g2 |  a8 a4 |
+ a4 g2a2 b4 |  e8 c2c2 |  f2g2 a2g2 f2e2 |  ^d2e2 f2e2 Td2c2 |  B2c2 B2A2 TG2F2 |  E12 |
+ z4 e4 g4 |  f4 b6a2 |  g2a2 g2f2 g2e2 |  f4 ^d2f2 b4- |  b2e2 a8- |  a2g2 a2f2 g2b2 |
+ a2g2 Tf6e2 |  e12 |  z12 |  z4 e2f2 e2d2 |  c2d2 c2B2 A2B2 |  TG12 |
+ z4 A4 c4 |  B4 e6d2 |  Tc4 A2c2 B2G2 |  A2B2 TG6A2 |  A2G2 A2B2 c2d2 |  e2d2 c2d2 e2f2 |
+ g2f2 g2a2 b2g2 |  a4 a4 a4 |  a4 Tg8 |  a6e2 d2e2 |  c2d2 TB6A2 |  A12 |]
+V:2
+z4 A4 c4 |  B4 e6B2 |  Tc4 A4 e4- |  e4 T^d8{>^c^d} |  e8 c4 |  d4 Te8{>=d=e} |
+ f2e2 d2c2 B2A2 |  TG4 A2B2 c4 |  F4 G2A2 B4 |  E4 F2G2 A4 |  D4 E8 |  A4 F4 A4 |
+ G4 c6B2 |  TA4 F4 c4- |  c4 B8- |  B4 c2B2 A4 |  B4 c8 |  d2c2 B2A2 B2A2 |
+ G2F2 T^E6F2 |  F12 |  z12 |  z4 B4 d4 |  c4 f6e2 |  Td4 B4 ^d4 |
+ e2f2 e2d2 c2e2 |  d2e2 d2c2 B2d2 |  c2B2 T^A6B2 |  B8 z4 |  z12 |  z4 A4 c4 |
+ B4 e6d2 |  Tc4 A4 e4- |  e4 ^d2e2 d2e2 |  f2g2 a2g2 f2e2 |  ^d2e2 d2c2 B2A2 |  G2A2 B2A2 TG2F2 |
+ E12 |  z12 |  z12 |  z4 B4 ^d4 |  c4 f6e2 |  T^d4 B4 e4 |
+ A4 B8 |  E4 e2f2 e2d2 |  c2d2 c2B2 A2B2 |  TG12 |  z4 A4 c4 |  B4 e6d2 |
+ c2B2 c2d2 e2c2 |  f4 g4 e4 |  a6e2 d2e2 |  c2d2 TB6A2 |  A2E2 F2G2 A2B2 |  c2B2 A2B2 c2d2 |
+ e12 |  z4 A4 c4 |  B4 e6d2 |  Tc4 A2c2 B2G2 |  A2B2 TG6A2 |  A12 |]

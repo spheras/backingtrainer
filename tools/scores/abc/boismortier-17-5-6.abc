@@ -1,0 +1,29 @@
+X:1
+T:Passepieds
+M:3/8
+L:1/16
+K:C
+V:1
+"^Passepied I"G2 |  cd Td4 |  e2efg2 |  e2fede |  cBcdef |  g2f2e2 |
+ d2def2 |  e2d2c2 |  g4 :|: d2 |  B2GABG |  c2B2c2 |  d2e2f2 |
+ edefe2 |  g2agfe |  f2gfed |  e2d2c2 |  Td6 |  g4e2- |
+ ea d4 |  e2Td3c |  c4 :| [M:3/8]"^Passepied II"g2 |  a2fga2 |  g2efg2 |  f2gfed |
+ edefg2 |  a2fga2 |  g2efg2 |  f2gfed |  Te4 :|: g2 |  g2f2e2 |
+ d2g2d2 |  e2d2c2 |  d2G2G2 |  A2B2c2 |  B2G2c2 |  def2e2 |
+ dcded2 |  e4c2- |  c2 f4 |  efTd3c |  c4 :| [M:3/8]"^Passepied I"G2 |  cd Td4 |
+ e2efg2 |  e2fede |  cBcdef |  g2f2e2 |  d2def2 |  e2d2c2 |
+ g4 || d2 |  B2GABG |  c2B2c2 |  d2e2f2 |  edefe2 |  g2agfe |
+ f2gfed |  e2d2c2 |  Td6 |  g4e2- |  ea d4 |  e2Td3c |
+ c4 |]
+V:2
+"^Passepied I"z2 |  z4G2 |  c4B2 |  c2d2B2 |  c3Bcd |  e2d2c2 |
+ B3AG2 |  c2B2A2 |  G4 :|: z2 |  z4g2 |  e2d2c2 |  B2A2G2 |
+ cBcdc2 |  e2fedc |  d2edcB |  c2B2A2 |  G6 |  G4c2- |
+ c2 B4 |  c2TB3c |  c4 :| [M:3/8]"^Passepied II"e2 |  f2def2 |  e2cde2 |  d2edcB |
+ cBcde2 |  f2def2 |  e2cde2 |  d2edcB |  c4 :|: e2 |  e2d2c2 |
+ B2G2B2 |  c2B2A2 |  G4g2 |  g2f2e2 |  d4e2 |  Bcd2c2 |
+ BABcB2 |  c4A2- |  A2 B4 |  cdTB3c |  c4 :| [M:3/8]"^Passepied I"z2 |  z4G2 |
+ c4B2 |  c2d2B2 |  c3Bcd |  e2d2c2 |  B3AG2 |  c2B2A2 |
+ G4 || z2 |  z4g2 |  e2d2c2 |  B2A2G2 |  cBcdc2 |  e2fedc |
+ d2edcB |  c2B2A2 |  G6 |  G4c2- |  c2 B4 |  c2TB3c |
+ c4 |]

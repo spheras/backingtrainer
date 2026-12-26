@@ -1,0 +1,25 @@
+X:1
+T:Contredanses
+M:2/2
+L:1/16
+K:C
+V:1
+"^Contredanse I"c2d2 e4 |  c2d2 e4 c2d2e2f2 |  g4 G4 c2d2 e4 |  c2d2 e4 c2d2e2f2 |  g8 :|:  c4c2c2 |  c4 B4 TA8 |
+ G8 c4c2c2 |  c4 B4 TA8 |  G8 c4 c4 |  d2c2d2e2 f4 e4 |  d4 G4 f4 e4 |  d4 G4 f4 e4 |
+ Td8 g4 G4 |  c2B2c2d2 e4 d4 |  c2d2e2f2 g4 G4 |  c2B2c2d2 e4 d4 |  c8 :| [M:2/2] "^Contredanse II"c4 g4 |  g4 c4 c4 d4 |
+ Te4 d4 c4 g4 |  g4 c4 c4 d4 |  Te8 :|:  c4 c4 |  d4 c4 B4 A4 |  G8 A2B2 c4 |  G8 A2B2 c4 |
+ G8 c4 c4 |  d4e2f2 Te8 |  d8 g4 g4 |  g4e2f2 g4e2f2 |  g8 c2d2e2f2 |  g4f2e2 d4 c4 |
+ d4 G4 c2d2e2f2 |  g4f2e2 Td6c2 |  c8 :| [M:2/2] "^Contredanse I"c2d2 e4 |  c2d2 e4 c2d2e2f2 |  g4 G4 c2d2 e4 |  c2d2 e4 c2d2e2f2 |
+ g8 ||  c4c2c2 |  c4 B4 TA8 |  G8 c4c2c2 |  c4 B4 TA8 |  G8 c4 c4 |  d2c2d2e2 f4 e4 |
+ d4 G4 f4 e4 |  d4 G4 f4 e4 |  Td8 g4 G4 |  c2B2c2d2 e4 d4 |  c2d2e2f2 g4 G4 |  c2B2c2d2 e4 d4 |
+ c8 |]
+V:2
+"^Contredanse I"e2f2 g4 |  e2f2 g4 e4 c4 |  B4 G4 e2f2 g4 |  e2d2c2B2 TA8 |  G8 :|:  e4 e4 |  e4 g4 c4B2c2 |
+ d4 G4 e4 e4 |  e4 g4 c4B2c2 |  d8 e4 e4 |  B2A2B2c2 d4 c4 |  B2A2B2c2 d4 c4 |  B2A2B2c2 d4 c4 |
+ B4 G4 B4c2d2 |  e2f2e2d2 c4 B4 |  c8 B4c2d2 |  e2f2e2d2 c4 B4 |  c8 :| [M:2/2] "^Contredanse II"e4 e4 |  e4g2f2 e4 d4 |
+ c4 G4 e4 e4 |  e4g2f2 e4 d4 |  c8 :|:  e4 e4 |  f4 e4 d4 c4 |  B4 g4 f4 e4 |  d4 g4 f4 e4 |
+ Td8 e4 e4 |  B4 G4 c8 |  TB8 e4 e4 |  e4c2d2 e4c2d2 |  e8 e4c2d2 |  e4d2c2 B4 c4 |
+ G8 e4c2d2 |  e4d2c2 TB6c2 |  c8 :| [M:2/2] "^Contredanse I"e2f2 g4 |  e2f2 g4 e4 c4 |  B4 G4 e2f2 g4 |  e2d2c2B2 TA8 |
+ G8 ||  e4 e4 |  e4 g4 c4B2c2 |  d4 G4 e4 e4 |  e4 g4 c4B2c2 |  d8 e4 e4 |  B2A2B2c2 d4 c4 |
+ B2A2B2c2 d4 c4 |  B2A2B2c2 d4 c4 |  B4 G4 B4c2d2 |  e2f2e2d2 c4 B4 |  c8 B4c2d2 |  e2f2e2d2 c4 B4 |
+ c8 |]

@@ -1,0 +1,35 @@
+X:1
+T:Chaconne
+M:3/4
+L:1/16
+K:C
+V:1
+c4 c4 |  g4 g2a2 g2f2 |  e4 e2g2 f2e2 |  d2c2 d2e2 f2d2 |  e4 c4 c4 |  g4 g2a2 g2f2 |
+ e4 e2f2 g2e2 |  a4 d6c2 |  c4 g2a2 b2g2 |  c'4 c'4 g4 |  a2_b2 a2g2 f2e2 |  d4 g2f2 e2d2 |
+ e4 g2a2 b2g2 |  c'4 c'4 g4 |  a2_b2 a2g2 f2e2 |  d4 g2f2 e2d2 |  e4 G4 G4 |  d4 d2e2 f4 |
+ e4 a2g2 f2e2 |  d2c2 TB6c2 |  c4 G4 G4 |  d4 d2e2 f4 |  e4 a2g2 f2e2 |  d2c2 TB6c2 |
+ c4 g2a2 g2f2 |  e4 c4 e2f2 |  g4 g4 c'4 |  Tb6a2 g4 |  z4 g2a2 g2f2 |  e4 c4 e2f2 |
+ g4 g4 c'4 |  Tb6a2 g4 |  z4 e4 a4- |  a2d2 e2f2 g4- |  g2c2 d2e2 f2g2 |  !prall!e2d2 Td6c2 |
+ c4 e4 a4- |  a2d2 e2f2 g4- |  g2c2 d2e2 f2g2 |  !prall!e2d2 Td6c2 |  c4 || [K:Eb] e6e2 |  d4 g2f2 e2d2 |
+ e4 a2g2 f2e2 |  d2e2 d2e2 f2d2 |  e2c2 e6e2 |  d4 g2f2 e2d2 |  e4 c'2b2 a2g2 |  f2e2 Td6c2 |
+ c4 g4 g4 |  g4 a2g2 a2f2 |  g4 f4 f4 |  f4 g2f2 g2d2 |  e4 g4 g4 |  g4 a2g2 a2f2 |
+ g4 d2e2 f2d2 |  e2f2 d6c2 |  c4 || [K:C] e4 f2g2 |  d4 e4 f2g2 |  c4 f2g2 e2f2 |  Td8 d4 |
+ z4 e4 f2g2 |  d4 e4 f2g2 |  c4 f2g2 e2f2 |  Td8 d4 |  z4 g4 G4 |  c2B2 c2e2 d2f2 |
+ e2d2 c2d2 e2f2 |  g12- |  g12- |  g6e2 f2g2 |  a2g2 a2b2 c'2g2 |  f2e2 Td6c2 |
+ c4 g4 G4 |  c2B2 c2e2 d2f2 |  e2d2 c2d2 e2f2 |  g12- |  g12- |  g6e2 f2g2 |
+ a2g2 a2b2 c'2g2 |  f2e2 Td6c2 |  c12 |]
+V:2
+z8 |  z4 G4 G4 |  c4 c2e2 d2c2 |  B2A2 B2c2 d2B2 |  c8 z4 |  z4 G4 G4 |
+ c4 c2d2 e2c2 |  f4 B6c2 |  c8 z4 |  z4 c2d2 e2c2 |  f2g2 f2e2 d2c2 |  B2A2 G2A2 B2G2 |
+ c8 z4 |  z4 c2d2 e2c2 |  f2g2 f2e2 d2c2 |  B2A2 G2A2 B2G2 |  c8 z4 |  z4 G4 G4 |
+ c4 f2g2 a2g2 |  f2e2 Td6c2 |  c8 z4 |  z4 G4 G4 |  c4 f2g2 a2g2 |  f2e2 Td6c2 |
+ c8 z4 |  z4 g2a2 g2f2 |  e4 c4 e2f2 |  g2a2 g2f2 e2d2 |  c8 z4 |  z4 g2a2 g2f2 |
+ e4 c4 e2f2 |  g2a2 g2f2 e2d2 |  c8 c4 |  B8 _B4 |  A6A2 B4 |  c4 TB6c2 |
+ c8 c4 |  B8 _B4 |  A6A2 B4 |  c4 TB6c2 |  c4 || [K:Eb] c4 c4 |  c4 =B4 B4 |
+ c4 f2e2 d2c2 |  =B2c2 B2c2 d2B2 |  c2G2 c4 c4 |  c4 =B4 B4 |  c4 a2g2 f2e2 |  d2c2 T=B6c2 |
+ c4 e4 e4 |  e4 f2e2 f2d2 |  e4 d4 d4 |  =B4 G2=A2 B2G2 |  c4 e4 e4 |  e4 f2e2 f2d2 |
+ e4 =B2c2 d2B2 |  c2d2 T=B6c2 |  c4 || [K:C] c4 d2e2 |  B4 c4 d2e2 |  A4 d2e2 c2d2 |  B2A2 G2A2 B2G2 |
+ c4 c4 d2e2 |  B4 c4 d2e2 |  A4 d2e2 c2d2 |  B2A2 G2A2 B2G2 |  c8 z4 |  z4 g4 G4 |
+ c6B2 c2d2 |  e2d2 c2e2 d2f2 |  e2d2 c2e2 d2f2 |  e2d2 e2g2 f2e2 |  f4 c2d2 e4 |  d2c2 TB6c2 |
+ c8 z4 |  z4 g4 G4 |  c6B2 c2d2 |  e2d2 c2e2 d2f2 |  e2d2 c2e2 d2f2 |  e2d2 e2g2 f2e2 |
+ f4 c2d2 e4 |  d2c2 TB6c2 |  c12 |]

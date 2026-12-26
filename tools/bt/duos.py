@@ -8,7 +8,7 @@ from pathlib import Path
 
 import numpy as np
 
-from . import build, check, continuo, copied, duets, level, render, score, solos, voice
+from . import build, check, continuo, copied, duets, french, level, render, score, solos, voice
 from .recipe import fingerprint
 
 HERE = Path(__file__).resolve().parent.parent / "scores/abc"
@@ -309,7 +309,7 @@ LIST += [
         about="By Frederick the Great’s flute teacher. Scales and arpeggios in D major, the most comfortable key on the instrument: a luxury warm-up.",
     )
 ]
-LIST += duets.LIST
+LIST += duets.LIST + french.LIST
 LIST += [
     dict(
         TELEMANN,
@@ -400,8 +400,17 @@ class Clock:
         return float(np.interp(q, self.g, self.t))
 
 
-def performed(bars, sec, beat, sh):
-    """-> the notes of the score [q, d, midi, strength], ties joined, and the same as they are played, with their ornaments, staccatos and breaths. `sh`: sharps in the key"""
+def shaken(q, d, note, other, wide, times):
+    """A short ornament: `times` quick notes, `wide` quarters each, that end on the note itself. -> [[quarter, length, midi]]"""
+    wide = min(wide, d / (times + 1))
+    run = [other if (times - 1 - j) % 2 else note for j in range(times)]
+    return [[q + j * wide, wide, m] for j, m in enumerate(run[:-1])] + [
+        [q + (times - 1) * wide, d - (times - 1) * wide, note]
+    ]
+
+
+def performed(bars, sec, beat, sh, above=False):
+    """-> the notes of the score [q, d, midi, strength], ties joined, and the same as they are played, with their ornaments, staccatos and breaths. `sh`: sharps in the key; `above`: the trills begin on the note above, as in the French and the Italian baroque"""
     N = [n for b in bars for n in b.notes]
     over = copied.trills(bars, sh)
     start = {id(n): float(b.q) for b in bars for n in b.notes}
@@ -475,11 +484,21 @@ def performed(bars, sec, beat, sh):
                     sung.append([a, w, m, g * 0.8])
                 if "trill" in n.marks:  # from the note itself, about twelve a second, resting on the note
                     up = n.midi + over[id(n)][0]
-                    w = d / max(4, round((sec(q + d) - sec(q)) * 11 / 2) * 2)
+                    least = 2 if above and sec(q + d) - sec(q) < 0.28 else 4
+                    w = d / max(least, round((sec(q + d) - sec(q)) * 11 / 2) * 2)
                     c = round(d / w)
                     for j in range(c - 1):
-                        sung.append([q + j * w, w, up if j % 2 else n.midi, g * (0.95 if j % 2 else 1)])
+                        sung.append(
+                            [q + j * w, w, up if j % 2 != above else n.midi, g * (0.95 if j % 2 else 1)]
+                        )
                     sung.append([q + (c - 1) * w, d - (c - 1) * w, n.midi, g])
+                elif {"prall", "mordent"} & set(n.marks):  # a bite of a trill, on the beat
+                    low = "mordent" in n.marks
+                    fast = 0.075 * d / (sec(q + d) - sec(q))
+                    room = sec(q + d) - sec(q)
+                    times = 3 if low or not above else 4 if room > 0.4 else 2
+                    other = n.midi + over[id(n)][0] * (-1 if low else 1)
+                    sung += [[*x, g] for x in shaken(q, long, n.midi, other, fast, times)]
                 else:
                     sung.append([q, long, n.midi, g])
                 if n.after:
@@ -521,7 +540,7 @@ def one(o):
     for k, bars in enumerate(voices):
         f = d / ("score2.musicxml" if k else "score.musicxml")
         copied.musicxml(head, bars, f, "Flute" + (f" {k + 1}" if len(voices) > 1 else ""))
-        solo, sung = performed(bars, sec, beat, sh)
+        solo, sung = performed(bars, sec, beat, sh, o.get("above", False))
         seen, last, drawn = score.verify(f)
         same(
             o["id"],

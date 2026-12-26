@@ -1,0 +1,15 @@
+X:1
+T:Gavotte
+M:2/4
+L:1/16
+K:G
+V:1
+g3f g3a |  d4 e4 |  e4 Td3c |  d8 |  e3=f d3f |  e3=f d3e |
+ Tc6B2 |  TA8 :|:  A3G A3B |  c3B c3d |  e4 f3g |  Tf4 {e2}d4 |
+ b4 Ta3g |  a3d e3f |  g3a f3g |  a8 |  d3c d3e |  Td6c2 |
+ B3c A3c |  TB4 {A2}G4 |  d3e f3g |  e4 a3b |  Tf6g2 |  g8 :|
+V:2
+B3A B3c |  B4 c4 |  c4 TB3A |  B4 {A2}G4 |  c3d B3d |  c3d B3c |
+ TA6G2 |  d8 :|:  z8 |  A3G A3B |  c3B A3G |  d3e f3d |
+ g4 Tf3e |  d4 c4 |  B3c !prall!A3G |  d3e d3c |  B3A B3c |  TB6A2 |
+ G3A F3A |  G3F G3A |  B4 A3G |  c3B c3d |  TA6G2 |  G8 :|

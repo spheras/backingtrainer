@@ -27,6 +27,7 @@ Done on 2026-12-26, with `bt/recital.py`: Gluck, the two Bizets, Köhler op. 30 
 | Book | For | Level | Source |
 |---|---|---|---|
 | Valentine, six sonatas op. 12 | flute and bass | 2-3 | Denemo, Shann, CC BY-SA 4.0 |
+| Boismortier, sonatas op. 9 and op. 44; Naudot op. 16; Loeillet op. 5; more in `search/shann.md` | flute, figured bass | 2-4 | Denemo, Shann, CC BY-NC-SA 4.0 |
 | Boismortier, 12 suites op. 11 and 17 (92 movements) | two flutes | 2-3 | LilyPond, nenuvar, CC BY-SA 4.0 |
 | Boismortier, six sonatas op. 34 | three flutes and bass | 3-4 | LilyPond, Kuhnen, CC BY-SA 3.0 |
 | La Barre, 11 suites | two flutes | 3-4 | LilyPond, Kuhnen |
@@ -51,12 +52,14 @@ Boehm's 24 studies op. 37 with his own piano (5).
 - TheSession forbids its data to language models: it is not opened.
 
 - Non-commercial editions (CC BY-NC, CC BY-NC-SA) are used, because the app is free. This opens Richard Shann's 1,354 baroque sources in Denemo
-  (`search/machine-readable.md`), Tobis Notenarchiv and Couperin's concerts by DCMLab, which the searches had put aside. ND stays out.
+  (what is in them and which to choose: `search/shann.md`), Tobis Notenarchiv and Couperin's concerts by DCMLab, which the searches had put aside. ND stays out.
 
 ## For a person
 IMSLP lets nobody but people download. In order of worth: Köhler op. 33 II-III, Gariboldi op. 131 and 132, Gaubert's Madrigal,
 Pattápio Silva op. 2, 4, 5 and 9, Kelly's Serenade op. 7, Harty's In Ireland, the recordings of piano alone for Seitz op. 22, and Kolodin's for
 Schubert D. 889.
+
+Also worth it: writing to Richard Shann. 469 of his editions state no licence that we could find, Blavet’s sonatas among them (`search/shann.md`).
 
 ## What flautists ask of an app
 From the same search: an accompaniment that follows them; one tuning kept for ever (done: the music follows the A of the tuner); rests that are

@@ -1,0 +1,27 @@
+X:1
+T:Gavottes
+M:2/4
+L:1/16
+K:C
+V:1
+"^Gavotte I"e3d e3f |  g4 G4 |  c3B c3d |  Te4 d4 |  e3d e3f |  g4 G4 |
+ c3B c3d |  Te8 :|:  g4 c'4 |  g4 g4 |  g4 f3e |  !prall!d4 G4 |
+ d4 G4 |  d3e f3g |  Te8 |  Td8 |  g4 c'4 |  g4 g4 |
+ g4 f3e |  !prall!d4 G4 |  g3c' b3a |  g4 f3e |  !prall!d3c d3e |  c8 :| [K:Eb][M:2/4] "^Gavotte II"c4 d4 |  e4 f4 |  g4 g4 |  !prall!e4 {d2}c4 |  c'4 c'4 |  g4 a3g |
+ Tf6g2 |  g8 :|:  d4 e4 |  f3e d3e |  f3g f3g |  f8 |
+ g3f e3d |  e4 d3c |  T=B6c2 |  d4 G4 |  d4 e4 |  f3e d3e |
+ f3g f3g |  f8 |  g3f e3d |  e4 f3g |  Td6c2 |  c8 :| [M:2/4][K:C] "^Gavotte I"e3d e3f |  g4 G4 |  c3B c3d |  Te4 d4 |  e3d e3f |  g4 G4 |
+ c3B c3d |  Te8 ||  g4 c'4 |  g4 g4 |  g4 f3e |  !prall!d4 G4 |
+ d4 G4 |  d3e f3g |  Te8 |  Td8 |  g4 c'4 |  g4 g4 |
+ g4 f3e |  !prall!d4 G4 |  g3c' b3a |  g4 f3e |  !prall!d3c d3e |  c8 |]
+V:2
+"^Gavotte I"z8 | z8 |  e3d e3f |  g4 G4 |  c3B c3d |  Te4 d4 |
+ e3f e3d |  c8 :|:  e3d e3f |  e4 e4 |  e4 d3c |  TB8 |
+ B3A B3c |  B4 G4 |  c4 c4 |  G8 |  e3d e3f |  e4 e4 |
+ e4 d3c |  TB4 g3f |  Te4 d4 |  e4 d3c |  TB6c2 |  c8 :| [K:Eb][M:2/4] "^Gavotte II"c4 G4 |  c4 d4 |  =B4 G4 |  c4 G4 |  e4 e4 |  e4 f3e |
+ Td6c2 |  T=B8 :|:  =B4 c4 |  d3c =B3c |  d3e d3e |  d8 |
+ =B4 G4 |  c4 f3e |  Td6c2 |  G8 |  =B4 c4 |  d3c =B3c |
+ d3e d3e |  d8 |  =B4 G4 |  c4 d3e |  T=B6c2 |  c8 :| [M:2/4][K:C] "^Gavotte I"z8 | z8 |  e3d e3f |  g4 G4 |  c3B c3d |  Te4 d4 |
+ e3f e3d |  c8 ||  e3d e3f |  e4 e4 |  e4 d3c |  TB8 |
+ B3A B3c |  B4 G4 |  c4 c4 |  G8 |  e3d e3f |  e4 e4 |
+ e4 d3c |  TB4 g3f |  Te4 d4 |  e4 d3c |  TB6c2 |  c8 |]

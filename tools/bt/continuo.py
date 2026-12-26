@@ -18,6 +18,7 @@ KIND = {
     "dim7": (0, 3, 6, 9),
     "m7b5": (0, 3, 6, 10),
 }
+DELAY = {"sus4": (0, 5, 7)}  # only where the composer asks for it, with a 4 over the bass
 COST = {"": 0, "m": 0, "7": 0.6, "m7": 1.5, "maj7": 2, "dim": 0.5, "dim7": 0.8, "m7b5": 1.3}
 SHARP, FLAT = "C C# D D# E F F# G G# A A# B".split(), "C Db D Eb E F Gb G Ab A Bb B".split()
 
@@ -69,8 +70,9 @@ def laid(bars):
     return out
 
 
-def harmony(bars1, bars2, sharps, step):
-    """-> [[chord] for every step of every bar]: the cheapest way through all of them"""
+def harmony(bars1, bars2, sharps, step, given=()):
+    """-> [[chord] for every step of every bar]: the cheapest way through all of them. `given`: what the figures of the composer ask for, [(quarter, how long, pitch classes)]"""
+    kinds, cost = KIND | (DELAY if given else {}), COST | {"sus4": 4}
     N1 = [n for b in bars1 for n in b.notes if n.name]
     N2 = [n for b in bars2 for n in b.notes if n.name]
     scale = {(7 * sharps + x) % 12 for x in (0, 2, 4, 5, 7, 9, 11)}
@@ -79,8 +81,8 @@ def harmony(bars1, bars2, sharps, step):
         for b in bars1
         for k in range(math.ceil(sum(n.d for n in b.notes) / step))
     ]
-    states = [(r, k) for r in range(12) for k in KIND]
-    tones = {s: {(s[0] + x) % 12 for x in KIND[s[1]]} for s in states}
+    states = [(r, k) for r in range(12) for k in kinds]
+    tones = {s: {(s[0] + x) % 12 for x in kinds[s[1]]} for s in states}
 
     def weight(q, d, voice):
         out = {}
@@ -102,11 +104,16 @@ def harmony(bars1, bars2, sharps, step):
     for s in states:  # how far the chord lies from the key
         t = tones[s]
         out = len(t - scale)
-        local.append(COST[s[1]] + 0.45 * out + (0.15 if s[0] not in scale else 0))
+        local.append(cost[s[1]] + 0.45 * out + (0.15 if s[0] not in scale else 0))
     best = [(0, None)] * len(states)
     trail = []
     for q, d, k in cells:
         w1, w2, b = weight(q, d, N1), weight(q, d, N2), bass(q)
+        asked = [
+            (float(min(q + d, a + z) - max(q, a)) / float(d), c)
+            for a, z, c in given
+            if a < q + d and a + z > q
+        ]
         now = []
         order = min(range(len(states)), key=lambda i: best[i][0])
         low = best[order][0]
@@ -130,6 +137,7 @@ def harmony(bars1, bars2, sharps, step):
                     else 0.8
                 )
             e -= 0.25 * sum(pc in t for pc in set(w1) | set(w2))
+            e += sum(w * (5 * len(c - t) + 2 * len(t - c)) for w, c in asked)
             move = 0.55 if k == 0 else 0.8 if k % 2 == 0 else 1.1
             stay = best[i][0]
             j = order
@@ -162,7 +170,7 @@ def harmony(bars1, bars2, sharps, step):
 
 
 def write(rows, step, path):
-    """One bar after another; '.' is the chord before"""
+    """One bar after another; '.' is the chord before, and '-' silence"""
     out, last = [], None
     for i, r in enumerate(rows):
         s = []
@@ -176,7 +184,7 @@ def write(rows, step, path):
 
 
 def read(path):
-    """-> [[chord] of every bar], quarters between changes. Lines that begin with % are remarks"""
+    """-> [[chord] of every bar], quarters between changes. '-' is silence; lines that begin with % are remarks"""
     l = [x for x in Path(path).read_text(encoding="utf-8").splitlines() if x and x[0] != "%"]
     step = F(l[0])
     last, rows = None, []
@@ -192,17 +200,19 @@ def read(path):
 def tones(name):
     i = 2 if len(name) > 1 and name[1] in "#b" else 1
     r = (dict(zip("CDEFGAB", (0, 2, 4, 5, 7, 9, 11)))[name[0]] + {"#": 1, "b": -1}.get(name[1:2], 0)) % 12
-    return [(r + x) % 12 for x in KIND[name[i:]]]
+    return [(r + x) % 12 for x in (KIND | DELAY)[name[i:]]]
 
 
 def realize(rows, step, bars1, bars2, beat, light=False):
-    """Right hand: three notes that move as little as they can, never above the flute, struck again on the strong beats. -> {instrument: [[q, d, midi]]}"""
+    """Right hand: three notes that move as little as they can, never above the flute, struck again on the strong beats; "-" is silence. -> {instrument: [[q, d, midi]]}"""
     N1 = [n for b in bars1 for n in b.notes if n.name]
     spans = []
     for b, row in zip(bars1, rows):
         long = sum(n.d for n in b.notes)
         assert len(row) == math.ceil(long / step), f"bar at {b.q}: {row}"
         for k, c in enumerate(row):
+            if c == "-":  # the bass rests and the hand with it
+                continue
             q = b.q + k * step
             d = min(step, long - k * step)
             if spans and spans[-1][2] == c and k * step % beat and spans[-1][0] + spans[-1][1] == q:
@@ -211,6 +221,8 @@ def realize(rows, step, bars1, bars2, beat, light=False):
                 spans.append([q, d, c])
     hand, prev = [], (60, 64, 67)
     for q, d, c in spans:
+        if c == "-":
+            continue
         sung = [n.midi for n in N1 if n.q < q + d and n.q + n.d > q]
         low = [n.midi for b in bars2 for n in b.notes if n.name and n.q < q + d and n.q + n.d > q]
         t = tones(c)

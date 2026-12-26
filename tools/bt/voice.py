@@ -138,7 +138,7 @@ def live(notes, sec, seconds, wet=R.INST["flute"][3]):
         y = y[: len(out) - s]
         out[s : s + len(y)] += y
     return (out + wet * oaconvolve(out, R.hall(1.7).mean(1) * 2**0.5)[: len(out)])[
-        : int(seconds * SR)
+        : round(seconds * SR)
     ].astype("f4")
 
 

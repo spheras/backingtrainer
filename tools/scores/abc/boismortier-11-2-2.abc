@@ -1,0 +1,21 @@
+X:1
+T:Rondeau
+M:2/2
+L:1/16
+K:G
+V:1
+"^Refrain""^Gaiement"g4 a4 |  d4c2B2 c4 d4 |  TB4 {A2}G4 B4c2d2 |  e4d2e2 f4 g4 |  Tf4 {e2}d4 g4 a4 |  d4c2B2 c4 d4 |
+ TB4 {A2}G4 B2c2d2A2 |  B2c2d2e2 TA6G2 |  G8 :|  "^Couplet 1"b4!prall!a2g2 |  a4 d4 e4!prall!d2c2 |  d4 G4 d4e2=f2 |  e4 f4 g4 a4 |
+ d8 e2d2e2f2 |  d8 e2d2e2f2 |  d8 B4c2d2 |  A4 B4 c4 B4 |  TA8 "^Refrain"g4 a4 |  d4c2B2 c4 d4 |
+ TB4 {A2}G4 B4c2d2 |  e4d2e2 f4 g4 |  Tf4 {e2}d4 g4 a4 |  d4c2B2 c4 d4 |  TB4 {A2}G4 B2c2d2A2 |  B2c2d2e2 TA6G2 |
+ G8 "^Couplet 2"B4 c4 |  d4c2B2 e4 e4 |  d8 g4 g4 |  !prall!f4e2d2 g4 g4 |  !prall!f4e2d2 B4 c4 |  d4e2d2 c4 B4 |
+ A8 d4 d4 |  d4c2B2 A4 G4 |  d8 ||  "^Refrain"g4 a4 |  d4c2B2 c4 d4 |  TB4 {A2}G4 B4c2d2 |  e4d2e2 f4 g4 |
+ Tf4 {e2}d4 g4 a4 |  d4c2B2 c4 d4 |  TB4 {A2}G4 B2c2d2A2 |  B2c2d2e2 TA6G2 |  HG8 |]
+V:2
+"^Refrain""^Gaiement"B4 c4 |  B4 g4 A4 f4 |  g4 d4 G4A2B2 |  c4 B4 A4 G4 |  d8 B4 c4 |  B4 g4 A4 f4 |
+ g4 d4 G2A2B2c2 |  d2e2f2g2 Tf6g2 |  g8 :|  "^Couplet 1"g4!prall!f2e2 |  d4 B4 c4!prall!B2A2 |  B2A2B2c2 B4 G4 |  c4 d4 e4d2c2 |
+ B4 G4 c8 |  B2A2B2G2 c8 |  B2c2B2A2 G4A2B2 |  c4 B4 A4 G4 |  d8 "^Refrain"B4 c4 |  B4 g4 A4 f4 |
+ g4 d4 G4A2B2 |  c4 B4 A4 G4 |  d8 B4 c4 |  B4 g4 A4 f4 |  g4 d4 G2A2B2c2 |  d2e2f2g2 Tf6g2 |
+ g8 "^Couplet 2"z8 |  z16 |  z8 B4 c4 |  d4c2B2 e4 e4 |  d8 g4 g4 |  B4c2B2 A4 G4 |
+ d8 B4 B4 |  B4c2d2 Tc6B2 |  TA8 ||  "^Refrain"B4 c4 |  B4 g4 A4 f4 |  g4 d4 G4A2B2 |  c4 B4 A4 G4 |
+ d8 B4 c4 |  B4 g4 A4 f4 |  g4 d4 G2A2B2c2 |  d2e2f2g2 Tf6g2 |  Hg8 |]
