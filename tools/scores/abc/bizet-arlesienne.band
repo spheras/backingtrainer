@@ -1,4 +1,4 @@
-% Zimmermann Z. 4890, pp. 2-5: "Harfe oder Piano" and the small notes "Cello oder Viola", which also takes the held voice of the harp in bars 27-30 and 35-42
+% Zimmermann Z. 4890, pp. 2-5: "Harfe oder Piano" and the small notes "Cello oder Viola", which also takes the held voice of the harp in bars 27-30 and 35-42. The print forgets the bass clef of the lower stave after the middle of bar 48: bar 49 and the first chord of 50 are read in it, as the upper stave asks
 M:3/4
 L:1/8
 K:Eb
@@ -24,7 +24,7 @@ E, z z2 z2 | E, z z2 z2 | B,, z z2 z2 | B,, z z2 z2 | C, z z2 z2 | A,, z z2 z2 |
 [B,,,B,,]2 z2 [B,,,B,,]2 | [B,,,B,,]2 z2 [B,,,B,,]2 | [B,,,B,,]2 z2 [B,,,B,,]2 | [B,,G,][EG][CE][A,C][G,B,][E,G,] | [B,,D,F,]2 z2 B,,2 | [E,,E,]2 z2 [E,,E,]2 | [D,,D,]2 z2 [D,,D,]2 | [G,,G,] z z2 z2 |
 E,2 z2 E,2 | [A,,A,]2 z2 A,,2 | B,,2 z2 B,,2 | G,E,B,,G,,E,, z & E,2 z2 z2 ||
 |: LR[A,,C,E,A,]2 LR[C,E,A,C]2 LR[E,G,B,E]2 | [A,,C,E,A,]2 c/B/A/G/ F/E/_D/C/ | .[E,B,_D]2 .[E,B,D]2 .[E,CE].[E,B,D] | [A,C]2 [A,,C,E,A,]2 z2 :|
-|: LR[C,F,A,C]2 L[CF]2 LR[C,=E,G,C]2 | [F,,A,,C,F,]2 (c/_d/)c/B/ A/c/B/A/ | Lg2 L[gc']2 LR[G=Bdg]2 | [CEGc]_d/c/ B/A/G/F/ E/_D/C/B,/ |
+|: LR[C,F,A,C]2 L[CF]2 LR[C,=E,G,C]2 | [F,,A,,C,F,]2 (c/_d/)c/B/ A/c/B/A/ | LB,2 L[B,E]2 LR[B,,=D,F,B,]2 | [E,,G,,B,,E,]_d/c/ B/A/G/F/ E/_D/C/B,/ |
 A,2 LR[C,E,A,C]2 LR[E,G,B,E]2 | [A,,C,E,A,]2 c/B/A/G/ F/E/_D/C/ | L[E,B,_D]2 L[E,B,D]2 L[E,CE]L[E,B,D] |[1 L[A,C]2 L[A,,C,E,A,]2 z2 :|[2 [A,C]2 z2 z2 |
 E, z z2 z2 | E, z z2 z2 | B,, z z2 z2 | B,, z z2 z2 | C, z z2 z2 | A,, z z2 z2 | B,, z z2 z2 | E,2 z2 z2 |
 [B,,,B,,]2 z2 B,,2 | [B,,,B,,]2 z2 B,,2 | [B,,,B,,]2 z2 B,,2 | [B,,,B,,]2 z2 z2 | [B,,,B,,]2 z2 B,,2 | [E,,E,]2 z2 [E,,E,]2 | [D,,D,]2 z2 [D,,D,]2 | [G,,D,]2 z2 z2 | [E,,E,]2 z2 [E,,E,]2 |

@@ -10,16 +10,16 @@ V:1
 Bd !>(!fd !>)!b) z | (.e2 .e2) (f/e/d/e/ | !<(!fg ab !<)!c') z | !pp!"_dim."(.f2 .f2) ({g}f/=e/f/g/ | _e2-e) z z2 |
 !p!g2 (g3/2f/ e/f/g/a/ | b/g/b/g/ !>(!e'/b/e'/b/ !>)!g') z | f2 (f3/2g/ f/e/d/c/ | B/F/B/d/ !>(!f/d/f/d/ !>)!b) z |
 (.e2 .e2) (f/e/d/e/ | !<(!f/g/a/b/ !<)!c'2- !>(!c'/b/a/!>)!g/ | f).f.f.f ({g}f/=e/f/g/) | _e2-e z z2 |
-!pp!(fg a3 f | ga b3 g | !<(!ab c'3 !<)!d' | !>(!b)(e'c'bg!>)!e | f)!pp!(f/g/ a3 f | g)(g/a/ !cresc!b3 g |
-=a)(a/b/ c'3 a | !sf!d'c'_c'!dim!b=a_a) | !pp!(.g.g.g.g) (a/g/f/g/) | !<(!(a/b/a/b/ !<)!c'2- !>(!c'/)(b/a/!>)!g/ | f)(.f.f.f) ({g}f/=e/f/g/) |
-_e2-e z z2 | !pp!(f/g/)(f/g/) (a3 f) | (g/a/)(g/a/) !<(!(b3 g) | (a/b/)(a/b/) (c'3 !<)!d') | !sf!(b/!>(!g'/)(g'/e'/) (e'/c'/)(c'/b/) (b/g/)(g/!>)!e/) |
-!p!(f/g/)(f/g/) (a/g/).a/.g/ .b/.a/.g/.f/ | (g/a/)(g/a/) (b/=a/).b/.a/ .c'/.b/.a/.g/ | (=a/b/)!cresc!(a/b/) (c'/b/).c'/.b/ d'/c'/b/a/ | (d'/^c'/)(c'/=c'/) (c'/_c'/)(c'/b/) (b/=a/)(a/_a/) |
-(a/g/).g/.g/ .g/.g/!cresc!.g/.g/ .a/.g/.f/.g/ | (a/b/)(c'/=b/) (d'/c'/)(e'/d'/) .c'/._b/.a/.g/ | .f/.f/.f/.f/ .f/.f/.f/.f/ {g}.f/.=e/.f/.g/ | !f!_e2-e z z2 ||
-|: !f!La2 La2 Lb2 | L(c'3/2b/) a/g/f/e/ _d/c/B/A/ | "_sempre f"e2 (e/=d/)e/g/ (f/a/)(g/b/) | L(a/g/).a/.c'/ L(a/g/).a/.c'/ a z :|
+!pp!(fg a3 f | ga b3 g | !<(!ab c'3 !<)!d' | !>(!b)&(e'c'bg!>)!e | f)&!pp!(f/g/ a3 f | g)&(g/a/ !cresc!b3 g |
+=a)&(a/b/ c'3 a | !sf!d'c'_c'!dim!b=a_a) | !pp!(.g.g.g.g) (a/g/f/g/) | !<(!(a/b/a/b/ !<)!c'2- !>(!c'/)&(b/a/!>)!g/ | f)&(.f.f.f) ({g}f/=e/f/g/) |
+_e2-e z z2 | !pp!(f/g/)&(f/g/) (a3 f) | (g/a/)&(g/a/) !<(!(b3 g) | (a/b/)&(a/b/) (c'3 !<)!d') | !sf!(b/!>(!g'/)&(g'/e'/) (e'/c'/)&(c'/b/) (b/g/)&(g/!>)!e/) |
+!p!(f/g/)&(f/g/) (a/g/).a/.g/ .b/.a/.g/.f/ | (g/a/)&(g/a/) (b/=a/).b/.a/ .c'/.b/.a/.g/ | (=a/b/)&!cresc!(a/b/) (c'/b/).c'/.b/ d'/c'/b/a/ | (d'/^c'/)&(c'/=c'/) (c'/_c'/)&(c'/b/) (b/=a/)&(a/_a/) |
+(a/g/).g/.g/ .g/.g/!cresc!.g/.g/ .a/.g/.f/.g/ | (a/b/)&(c'/=b/) (d'/c'/)&(e'/d'/) .c'/._b/.a/.g/ | .f/.f/.f/.f/ .f/.f/.f/.f/ {g}.f/.=e/.f/.g/ | !f!_e2-e z z2 ||
+|: !f!La2 La2 Lb2 | L(c'3/2b/) a/g/f/e/ _d/c/B/A/ | "_sempre f"e2 (e/=d/)e/g/ (f/a/)&(g/b/) | L(a/g/).a/.c'/ L(a/g/).a/.c'/ a z :|
 |: Lf2 Lf2 Lg2 | (a/b/).c'/.b/ (a/b/).a/.g/ .f/.a/.g/.f/ | Le2 LeLg LfL_a | L(g/a/)b/a/ g/f/e/=d/ e/=e/f/g/ |
-"_sempre f"La2 La2 Lb2 | L(c'3/2b/) a/g/f/e/ _d/c/B/A/ | e2 (e/=d/)e/g/ (f/a/)(g/b/) |[1 (a/g/)a/c'/ L(a/g/)a/c'/ a z :|[2 (a/g/)a/c'/ a z z2 |
+"_sempre f"La2 La2 Lb2 | L(c'3/2b/) a/g/f/e/ _d/c/B/A/ | e2 (e/=d/)e/g/ (f/a/)&(g/b/) |[1 (a/g/)a/c'/ L(a/g/)a/c'/ a z :|[2 (a/g/)a/c'/ a z z2 |
 !p!g2 (g3/2f/ e/f/g/a/ | b/!>(!g/b/g/ e'/b/e'/b/ !>)!g') z | f2 (f3/2g/ f/e/d/c/ | B/F/B/d/ f/d/f/d/ b) z | (.e2 .e2) (f/e/d/e/ | !<(!f/g/a/b/ !<)!c'2-) !>(!(c'/b/a/!>)!g/ |
-!p!f)(.f.f.f) ({g}f/=e/f/g/) | _e2-e z z2 | !pp!(fg a3 f | ga b3 !<(!g | ab c'3 !<)!d' | b)!>(!(e'c'bg!>)!e |
-!pp!f)(f/g/ a3 f | g)(g/a/ b3 !cresc!g | =a)(a/b/ c'3 a | !sf!d'c'!dim!_c'b=a_a) | !pp!(.g.g.g.g) (a/g/f/g/) |
+!p!f)&(.f.f.f) ({g}f/=e/f/g/) | _e2-e z z2 | !pp!(fg a3 f | ga b3 !<(!g | ab c'3 !<)!d' | b)&!>(!(e'c'bg!>)!e |
+!pp!f)&(f/g/ a3 f | g)&(g/a/ b3 !cresc!g | =a)&(a/b/ c'3 a | !sf!d'c'!dim!_c'b=a_a) | !pp!(.g.g.g.g) (a/g/f/g/) |
 !<(!(a/b/a/b/) !<)!(c'2- !>(!c'/b/a/!>)!g/) | (.f.f.f.f) ({g}f/=e/f/g/ | _e2-e) z z2 | !pp!g2 (g3/2f/ e/f/g/a/ | b/g/b/g/ !>(!e'/b/e'/b/ !>)!g') z |
-f2 (f3/2g/ f/e/d/c/ | B/F/B/d/ !>(!f/d/f/d/ !>)!b) z | (.e2 .e2) "_calando"(f/e/d/e/ | f/g/a/b/ c'2- c'/b/a/g/ | f)(.f"_smorzando".f.f) ({g}f/=e/f/g/ | _e4 g2 | b4 g2) | "^lunga"He'4 z2 |]
+f2 (f3/2g/ f/e/d/c/ | B/F/B/d/ !>(!f/d/f/d/ !>)!b) z | (.e2 .e2) "_calando"(f/e/d/e/ | f/g/a/b/ c'2- c'/b/a/g/ | f)&(.f"_smorzando".f.f) ({g}f/=e/f/g/ | _e4 g2 | b4 g2) | "^lunga"He'4 z2 |]

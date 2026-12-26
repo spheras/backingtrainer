@@ -96,7 +96,7 @@ LIST = [
         beat=1,
         palette=("#6b4a2b", "#d8b072", "#fbf0d8"),
         ambience="petals",
-        about="Flute and harp, as in the theatre, and a cello that sings under you when the tune comes back. The slurs are very long: take the air in the rests, before you need it, and let the tops of the phrases open by themselves. In the middle, loud and proud, every accent is a step of the dance.",
+        about="Flute and harp, as in the orchestra, and a cello that sings under you when the tune comes back. The slurs are very long: take the air in the rests, before you need it, and where the tune goes on without one, quick sips between two slurs. Let the tops of the phrases open by themselves. In the middle, loud and proud, every accent is a step of the dance.",
     ),
     dict(
         KOEHLER,
@@ -141,7 +141,7 @@ LIST = [
         beat=1.5,
         palette=("#4a5d68", "#a9bcc2", "#f3e7cf"),
         ambience="petals",
-        about="Flute and harp, two minutes of light. The harp never stops and never hurries: lie on it as if you were floating. The repeated notes, with a dot under a line, are soft touches of the tongue on a single breath. In the middle the colours change with the flats; the trills all go up to the flat note, except the first.",
+        about="Flute and harp, two minutes of light. The harp hardly ever stops, and never hurries: lie on it as if you were floating. The repeated notes, with a dot under a line, are soft touches of the tongue on a single breath. In the middle the colours change with the flats; the trills all go up to the flat note, except the first.",
     ),
 ]
 TOKEN = re.compile(
