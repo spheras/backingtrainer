@@ -1,0 +1,17 @@
+% Peters 5518, no. 29, p. 77. Without the two flutes of the orchestra, which hold the harmony, and with the leaning notes of bars 4, 12 and 24 written as they are played
+M:3/4
+L:1/8
+K:F
+V:vl2 vln
+!mp!A2 (FGAc) | (dFcFBF) | A2 (BAGA) | (G2F2) E2 | !,!.A z .F z .F z | !fp!(F2 B,2 C2) | (DG) F2 (EF) | F6 :|
+|: !,!!mp!c2 (ABcd) | (cfBeAc) | (GcAGFE) | (ED2 C =B,2) | !,!!p!(c=Bcdcd) | (GcF=BEG) | (D=Bdede) | (dGcG=BG) | !cresc!(Ec=BcFc) | (Gc=BcAc) |
+!f!(cFEGF=B) | !>(!(EGc_BAG) | !,!!>)!!p!A2 (FGAc) | (dFcFBF) | A2 (BAGA) | (G2F2) E2 | !,!.A z .F z .F z | !fp!(F2 B,2 C2) | (DG) !end:.68!F2 (EF) | F4 z2 :|
+V:vla vla clef=alto
+F6- | F6- | F4 C2 | C4 C2 | (DFCFB,F) | (A,CG,B,A,C) | B,2 C2 B,2 | A,6 :|
+|: c6- | c6- | c2 (AGFE) | D6 | (EFG4-) | G6- | G6- | G6 | (Ec=BcFc) | (Gc=BcAc) |
+EF G4- | G2 (EGFE) | F6- | F6- | F4 C2 | C4 C2 | (DFCFB,F) | (A,CG,B,A,C) | B,2 C2 B,2 | A,4 z2 :|
+V:vc vc clef=bass
+F,,4 z2 | F,4 z2 | F,4 z2 | F,2 F,,2 C,2 | !solo!(DFCFB,F) | (A,CG,B,A,C) | !tutti!B,2 C2 C,2 | F,2 C,2 F,,2 :|
+|: F,,4 z2 | F,,4 z2 | C,2 (F,3 ^F,) | G,2 G,,2 G,,2 | G,,4 z2 | G,,4 z2 | G,,4 z2 | G,,4 z2 | C,4 z2 | z6 |
+E,F, G,2 G,,2 | C,2 C,,2 z2 | F,4 z2 | F,4 z2 | F,4 z2 | F,2 F,,2 C,2 | !solo!(DFCFB,F) | (A,CG,B,A,C) | !tutti!B,2 C2 C,2 | F,2 C,2 F,,2 :|
+V:cb cb =vc

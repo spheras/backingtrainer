@@ -6,7 +6,7 @@ from fractions import Fraction as F
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from bt import check, copied, score, tidy
+from bt import check, copied, recital, score, tidy
 
 
 def faults(path):
@@ -181,3 +181,20 @@ with tempfile.TemporaryDirectory() as tmp:
         "on_time is no longer needed"
     )
     print("ok   small notes at the ends of a bar")
+
+
+# A trill over tied notes with a flat of its own: the flat is drawn, the trill goes up to it, it lasts for all of them and the small notes end it
+with tempfile.TemporaryDirectory() as tmp:
+    f = Path(tmp) / "x.abc"
+    f.write_text("X:1\nM:3/4\nL:1/8\nK:C\n=B2 !_tr!TA4- | A4 {^GA}f2 |]\n", encoding="utf-8")
+    head, voices = copied.read(f)
+    x = f.with_suffix(".musicxml")
+    copied.musicxml(head, voices[0], x)
+    recital.signs(x, voices[0], 0)
+    assert x.read_text(encoding="utf-8").count(">flat</accidental-mark>") == 1
+    solo, sung = recital.sing(voices[0], lambda q: q, 1, 0, 6.0)
+    assert [n[:3] for n in solo] == [[0, 1, 71], [1, 4, 69], [5, 1, 77]], solo
+    trill = [n[2] for n in sung if 1 <= n[0] < 4.7]
+    assert set(trill) == {69, 70} and len(trill) > 30, trill
+    assert [n[2] for n in sung][-3:] == [68, 69, 77], sung
+    print("ok   a trill over tied notes")

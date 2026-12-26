@@ -13,14 +13,10 @@ The app keeps the **selection**: works that people know or fall in love with, al
 
 ### For the app: the short pieces that everybody wants to play once
 What teachers and syllabuses name most (57 sources, 14 countries) and the catalogue lacks.
+Done on 2026-12-26, with `bt/recital.py`: Gluck, the two Bizets, Köhler op. 30 nos. 2 and 3, and Nielsen.
 
 | Work | For | Level | Source |
 |---|---|---|---|
-| Gluck, Dance of the Blessed Spirits: minuet, and solo | flute, piano or strings | 2-3, 4-5 | `orpheus00gluc` n60-n62; full score `orpheusoperindre00gluc` |
-| Köhler, Barcarole op. 30 no. 3, and Berceuse no. 2 | flute, piano | 3, 4 | `b10274029`, `b10274005` |
-| Bizet, Entr'acte from Carmen | flute, his own piano reduction | 4-5 | `carmenopraen4act00bize` n239-n240 |
-| Bizet, Minuet from L'Arlésienne | flute, piano or harp | 4-5 | `minuettauslarles00bize` |
-| Nielsen, The Fog is Lifting | flute, harp | 4 | `musiktilhelgerod00niel`, pp. 9-10 of the PDF |
 | Cui, Five little duos op. 56 | flute, violin, piano | 3-4 | `imslp-petits-duos-op56-cui-csar` |
 | Mendelssohn, duets op. 63; Kinkel op. 11 | two flutes, the composer's piano | 3-4 | OpenScore, CC0 |
 | Grandval, Villanelle | voice, flute, piano | 4-5 | MuseScore, CC0 |

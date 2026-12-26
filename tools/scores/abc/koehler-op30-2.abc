@@ -1,0 +1,28 @@
+% Zimmermann Z. 1134, pp. 3-7
+X:1
+T:Berceuse
+C:Ernesto Köhler
+M:6/8
+L:1/8
+K:F
+V:1
+"^Moderato"z | z6 | z6 | z6 | z6 | z6 | z6 | z6 | z6 |
+!p!"_dolce"(a2 f c2) a | c'3- c'LgLa | (b{c'b}ag de3/2g/) | (c2 A c2) z | (a2 f c2) a | c'3- c'L=bLa | (gG)Lf "_diminuendo"(e2 d) | c3 z/(!<(!c/d/e/f/!<)!g/) |
+(a2 f c2) a | c'3- c'LgLa | (b{c'b}ag de3/2g/) | (c2 A c2) z | (a2 f c2) a |
+f'3- f'Le'Ld' | (c'{d'c'}=ba) (e'2 ^g | a3- a) z z | (b2 d e2 g) | c3- cLdLe |
+(f{gf}ef a)&(d'3/2c'/) | (c'2 b/a/ g2) z | (b2 d e2 g) | c3- cLdLe | (f{gf}ef _ag3/2f/) |
+Lc'3 z "_stringendo"(d'=b/g/ | c'3) z (d'=b/g/) | !<(!(c'd'=b/g/) (c'!<)!d'b/g/ | Hc'6) | "_rall."(=b3 _b3) | "_a tempo"(a2 f c2) a |
+c'3- c'LgLa | (b{c'b}ag de3/2g/) | (c2 A c2) z | (a2 f c2) a | f'3- f'LfLg | (a{ba}^ga "_rall."{c'}b2 e |
+"_a tempo"f2) z z2 z | "_agitato"(a3 f2 d') | (d'3 ^c'3) | z !<(!(g!<)!a !>(!ba!>)!g) |
+(f2 a d2) z | (a3 ff'3/2d'/) | (d'3 ^c'3) |
+z !<(!(g!<)!a !>(!ba!>)!g | f3) z2 z | "_accelerando"(^f3 d2 f) |
+g6 | (^g3 e2 g) | a3- a"_ritenuto"LaL=b | !<(!(c'2 .c') (c'=b!<)!a) |
+!ff!e'3- e'"_diminuendo e rall. sempre"Lc'Lg | (e{fe}^de {g}=f2 =B) | c2 z z (c3/2c'/) | =b2 z z (d3/2b/) | H_b6 ||
+"^a tempo"z6 | "_comodamente"(F/A/d/c/A/c/ g/f/c/f/b/a/) | (e/d'/c'/b/e/c/ B/E/G/B/Lc) | (e/d'/c'/b/e/c/ B/E/G/B/Lc) |
+(f/a/e/g/f/c/ A2) A | (F/A/d/c/A/c/ g/f/c/f/b/a/) | (_e/_e'/c'/a/e/c/ A/_E/D/E/e) | (=e/=e'/c'/g/e/c/) (=B/g/f/d/B/G/) |
+.c/!<(!(E/G/c/e/g/ !<)!c'2) z | !p!"_(eco)"(F/A/d/c/A/c/ g/f/c/f/b/a/) | (e/d'/c'/b/e/c/ B/E/G/B/Lc) | (e/d'/c'/b/e/c/ B/E/G/B/Lc) |
+(f/a/e/g/f/c/ A2) A | (F/A/d/c/A/c/ g/f/c/f/b/a/) | (F/B/d/f/b/d'/) f'2 =b | "_rall."(d'/c'/a/f/c/A/) (c'/=b/_b/g/Hd3/4e/4) |
+"^Un poco più mosso"f2 z z2 z | z6 | z6 | z6 | z6 | !p!(c'2 b f2) z |
+z6 | z6 | z2 (c' f'3- | f'2) z z2 z | z6 | z6 |
+z6 | (c2 B F2) z | z6 | z6 | z2 z z!p!(Ac | "_tranquillo"dcA gfc | baf) z(cf | gfc baf |
+d'c'a) z2 z | (d'c'a) z2 z | "_a piacere"(d'c'a gfd | cAG FDC | DFA !p!cHLd)HLf | "_dim. morendo"a6- | a6- | a2 z z2 z |]

@@ -27,6 +27,7 @@ Read [sources.md](sources.md) before downloading anything. Without a clear sourc
 | Folk tune | `bt/folk.py` (Nottingham) or `scores/world.txt` + `bt/world.py` | `bt.build <id>` |
 | Song with its original piano | `bt/lied.py` (OpenScore) | `bt.lied <folder> <id>` and `bt.build <id>` |
 | Study, work for flute alone, duet | `scores/abc/*.abc` + `bt/duos.py` | `bt.copied`, `bt.duos <id>` |
+| Flute with its original piano, harp or strings, in an old print | `scores/abc/*.abc` and `*.band` + `bt/recital.py` | `bt.recital --draw NAME FOLDER` to compare it with the print, `bt.recital <id>` |
 | Sonata with a bass | `scores/abc/*.abc` and `*.chords` + `bt/sonatas.py` | `bt.continuo`, `bt.sonatas <id>` |
 | LilyPond | `bt/ly.py` to ABC, then one of the two above | |
 | Our own arrangement | `bt/pieces.py`: `add(...)` | `bt.build <id>` |
