@@ -1,0 +1,69 @@
+% The two hands of the piano, from the same print. The pedal, about which the print says nothing, goes down with the bass and comes up on the third beat.
+% The fourth bar of the Trio has a D in the right hand, where all the others of its kind have a C: it is what the print says
+M:3/4
+L:1/8
+K:F
+V:rh piano
+!t:138!!ff!{[DFAd]}H[DFAd]6 |:
+!at!!p!z2 [A,DF]2 [A,DF]2 | z2 [A,DF]2 [A,DF]2 | z2 [A,DF]2 [A,DF]2 | !to:.94!z2 [A,DF]2 [A,DF]2 | !at!z2 [A,DF]2 [A,DF]2 | z2 [A,DF]2 [A,DF]2 |
+!to:.92!z2 [A,^CG]2 [A,^CG]2 | z2 [A,^CG]2 [A,^CG]2 | !at!!,!z2 [A,^CG]2 [A,^CG]2 | z2 [A,^CG]2 [A,^CG]2 | z2 [A,^CG]2 [A,^CG]2 | z2 [A,^CG]2 [A,^CG]2 |
+!to:.96!z2 [A,^CG]2 [A,^CG]2 | z2 [A,^CG]2 [A,^CG]2 | !to:.86!z2 [A,D]2 [A,D]2 | z2 [A,DF]2 [A,DF]2 | !at!!mf!z2 [A,DF]2 [A,DF]2 | z2 [A,DF]2 [A,DF]2 |
+z2 [A,DF]2 [A,DF]2 | z2 [A,DF]2 [A,DF]2 | z2 [A,DF]2 [A,DF]2 | z2 [A,DF]2 [A,DF]2 | !to:.93!z2 [A,^CG]2 [A,^CG]2 | z2 [A,^CG]2 [A,^CG]2 |
+!at!!,!z2 [A,^CG]2 [A,^CG]2 | z2 [A,^CG]2 [A,^CG]2 |
+[1 z2 [A,^CG]2 [A,^CG]2 | z2 [A,^CG]2 [A,^CG]2 | !to:1.05!z2 [A,^CG]2 [A,^CG]2 | z2 [A,^CG]2 [A,^CG]2 | !to:0.85!z2 [A,DF]2 [A,DF]2 | [A,DF]2 z4 :|
+[2 z2 [A,^CG]2 [A,^CG]2 | z2 [A,^CG]2 [A,^CG]2 | z2 [A,^CG]2 [A,^CG]2 | !to:.88!z2 [A,^CG]2 [A,^CG]2 | z2 [A,DF]2 [A,DF]2 | [A,DF]z !to:.75!z4 |:
+!at!!p!z2 [A,^CG]2 [A,^CG]2 | z2 [A,^CG]2 [A,^CG]2 | z2 [A,DF]2 [A,DF]2 | z2 [A,DF]2 [A,DF]2 | z2 [A,^CG]2 [A,^CG]2 | z2 [A,^CG]2 [A,^CG]2 |
+z2 [A,DF]2 [A,DF]2 | !to:.93!z2 [A,DF]2 [A,DF]2 | !at!z2 [A,^CEG]2 [A,^CEG]2 | z2 [A,^CEG]2 [A,^CEG]2 | z2 [A,DF]2 [A,DF]2 | z2 [A,DF]2 [A,DF]2 |
+z2 [A,^CEG]2 [A,^CEG]2 | !to:.92!z2 [A,^CEG]2 [A,^CEG]2 |
+[1 [A,DF]2 [A,DF]2 [A,DF]2 | [A,DF]2 z4 :| [2 !to:.8![A,DF]2 [A,DF]2 [A,DF]2 | [A,DF]2 z4 ||
+!at!!p!z2 [A,DF]2 [A,DF]2 | z2 [A,DF]2 [A,DF]2 | z2 [A,DF]2 [A,DF]2 | !to:.94!z2 [A,DF]2 [A,DF]2 | !at!z2 [A,DF]2 [A,DF]2 | z2 [A,DF]2 [A,DF]2 |
+!to:.92!z2 [A,^CG]2 [A,^CG]2 | z2 [A,^CG]2 [A,^CG]2 | !at!!,!z2 [A,^CG]2 [A,^CG]2 | z2 [A,^CG]2 [A,^CG]2 | z2 [A,^CG]2 [A,^CG]2 | z2 [A,^CG]2 [A,^CG]2 |
+!to:.96!z2 [A,^CG]2 [A,^CG]2 | z2 [A,^CG]2 [A,^CG]2 | !to:.86!z2 [A,D]2 [A,D]2 | z2 [A,DF]2 [A,DF]2 | !at!!mf!z2 [A,DF]2 [A,DF]2 | z2 [A,DF]2 [A,DF]2 |
+z2 [A,DF]2 [A,DF]2 | z2 [A,DF]2 [A,DF]2 | z2 [A,DF]2 [A,DF]2 | z2 [A,DF]2 [A,DF]2 | !to:.93!z2 [A,^CG]2 [A,^CG]2 | z2 [A,^CG]2 [A,^CG]2 |
+!at!!,!z2 [A,^CG]2 [A,^CG]2 | z2 [A,^CG]2 [A,^CG]2 |
+z2 [A,^CG]2 [A,^CG]2 | z2 [A,^CG]2 [A,^CG]2 | !to:1.05!z2 [A,^CG]2 [A,^CG]2 | z2 [A,^CG]2 [A,^CG]2 | !to:0.8!z2 [A,DF]2 [A,DF]2 | [A,DF]2 z4 |:
+!t:126!!pp!z2 [A,CF]2 [A,CF]2 | z2 [A,CF]2 [A,CF]2 | z2 [A,CF]2 [A,CF]2 | z2 [A,DF]2 [A,DF]2 | z2 [A,CF]2 [A,CF]2 | z2 [A,CF]2 [A,CF]2 |
+!to:.92!z2 [B,CE]2 [B,CE]2 | z2 [B,CE]2 [B,CE]2 | !at!z2 [B,CE]2 [B,CE]2 | z2 [B,CE]2 [B,CE]2 | z2 [B,CE]2 [B,CE]2 | z2 [B,CE]2 [B,CE]2 |
+z2 [B,CE]2 [B,CE]2 | z2 [B,CE]2 [B,CE]2 | !to:.9!z2 [A,CF]2 [A,CF]2 | z2 [A,CF]2 [A,CF]2 | !at!!p!!cresc!z2 [A,CF]2 [A,CF]2 | z2 [A,CF]2 [A,CF]2 |
+z2 [A,CF]2 [A,CF]2 | z2 [A,CF]2 [A,CF]2 | z2 [A,CF]2 [A,CF]2 | z2 [A,CF]2 [A,CF]2 | !to:.93!z2 [B,DG]2 [B,DG]2 | z2 [B,DG]2 [B,DG]2 |
+!at!!f!z2 [B,DG]2 [B,DG]2 | z2 [B,_DG]2 [B,_DG]2 | z2 [A,CF]2 [A,CF]2 | !to:.88!z2 [A,CF]2 [A,CF]2 | z2 [B,CE]2 [B,CE]2 | !to:.78!z2 [B,CE]2 [B,CE]2 |
+!at!z2 [A,CF]2 [A,CF]2 | !to:.8![A,CF]2 z4 :|
+!t:138!!ff!{[DFAd]}H[DFAd]6 ||
+!at!!p!z2 [A,DF]2 [A,DF]2 | z2 [A,DF]2 [A,DF]2 | z2 [A,DF]2 [A,DF]2 | !to:.94!z2 [A,DF]2 [A,DF]2 | !at!z2 [A,DF]2 [A,DF]2 | z2 [A,DF]2 [A,DF]2 |
+!to:.92!z2 [A,^CG]2 [A,^CG]2 | z2 [A,^CG]2 [A,^CG]2 | !at!!,!z2 [A,^CG]2 [A,^CG]2 | z2 [A,^CG]2 [A,^CG]2 | z2 [A,^CG]2 [A,^CG]2 | z2 [A,^CG]2 [A,^CG]2 |
+!to:.96!z2 [A,^CG]2 [A,^CG]2 | z2 [A,^CG]2 [A,^CG]2 | !to:.86!z2 [A,D]2 [A,D]2 | z2 [A,DF]2 [A,DF]2 | !at!!mf!z2 [A,DF]2 [A,DF]2 | z2 [A,DF]2 [A,DF]2 |
+z2 [A,DF]2 [A,DF]2 | z2 [A,DF]2 [A,DF]2 | z2 [A,DF]2 [A,DF]2 | z2 [A,DF]2 [A,DF]2 | !to:.93!z2 [A,^CG]2 [A,^CG]2 | z2 [A,^CG]2 [A,^CG]2 |
+!at!!,!z2 [A,^CG]2 [A,^CG]2 | z2 [A,^CG]2 [A,^CG]2 |
+z2 [A,^CG]2 [A,^CG]2 | z2 [A,^CG]2 [A,^CG]2 | !to:1.05!z2 [A,^CG]2 [A,^CG]2 | z2 [A,^CG]2 [A,^CG]2 | !to:0.66!z2 [A,DF]2 [A,DF]2 | [A,DF]2 z4 |]
+V:lh piano clef=bass w=0.95
+!P!{[D,,D,]}H[D,,D,]6 |:
+!P![D,,D,]2 z2 !*!z2 | !P![A,,,A,,]2 z2 !*!z2 | !P![D,,D,]2 z2 !*!z2 | !P![A,,,A,,]2 z2 !*!z2 | !P![D,,D,]2 z2 !*!z2 | !P![A,,,A,,]2 z2 !*!z2 |
+!P![E,,E,]2 z2 !*!z2 | !P![A,,,A,,]2 z2 !*!z2 | !P!E,2 z2 !*!z2 | !P!A,,2 z2 !*!z2 | !P!E,2 z2 !*!z2 | !P!A,,2 z2 !*!z2 |
+!P!E,2 z2 !*!z2 | !P!A,,2 z2 !*!z2 | !P!D,2 z2 !*!z2 | !P!A,,2 z2 !*!z2 | !P![D,,D,]2 z2 !*!z2 | !P![A,,,A,,]2 z2 !*!z2 |
+!P![D,,D,]2 z2 !*!z2 | !P![A,,,A,,]2 z2 !*!z2 | !P![D,,D,]2 z2 !*!z2 | !P![A,,,A,,]2 z2 !*!z2 | !P![E,,E,]2 z2 !*!z2 | !P!A,,2 z2 !*!z2 |
+!P!E,2 z2 !*!z2 | !P!A,,2 z2 !*!z2 |
+[1 !P!E,2 z2 !*!z2 | !P!A,,2 z2 !*!z2 | !P!E,2 z2 !*!z2 | !P!A,,2 z2 !*!z2 | !P!D,2 z2 !*!z2 | !P![D,,D,]2 !*!z4 :|
+[2 !P!E,2 z2 !*!z2 | !P!A,,2 z2 !*!z2 | !P!E,2 z2 !*!z2 | !P!A,,2 z2 !*!z2 | !P!D,2 z2 !*!z2 | !P![D,,D,]!*!z z4 |:
+!P!E,2 z2 !*!z2 | !P!A,,2 z2 !*!z2 | !P!D,2 z2 !*!z2 | !P!A,,2 z2 !*!z2 | !P!E,2 z2 !*!z2 | !P!A,,2 z2 !*!z2 |
+!P!D,2 z2 !*!z2 | !P!A,,2 z2 !*!z2 | !P!E,2 z2 !*!z2 | !P!A,,2 z2 !*!z2 | !P!D,2 z2 !*!z2 | !P!A,,2 z2 !*!z2 |
+!P!^C,2 z2 !*!z2 | !P!A,,2 z2 !*!z2 |
+[1 !P![D,,D,]2 F,,2 A,,2 | !P!D,2 !*!z4 :| [2 !P![D,,D,]2 F,,2 A,,2 | !P![D,,D,]2 !*!z4 ||
+!P![D,,D,]2 z2 !*!z2 | !P![A,,,A,,]2 z2 !*!z2 | !P![D,,D,]2 z2 !*!z2 | !P![A,,,A,,]2 z2 !*!z2 | !P![D,,D,]2 z2 !*!z2 | !P![A,,,A,,]2 z2 !*!z2 |
+!P![E,,E,]2 z2 !*!z2 | !P![A,,,A,,]2 z2 !*!z2 | !P!E,2 z2 !*!z2 | !P!A,,2 z2 !*!z2 | !P!E,2 z2 !*!z2 | !P!A,,2 z2 !*!z2 |
+!P!E,2 z2 !*!z2 | !P!A,,2 z2 !*!z2 | !P!D,2 z2 !*!z2 | !P!A,,2 z2 !*!z2 | !P![D,,D,]2 z2 !*!z2 | !P![A,,,A,,]2 z2 !*!z2 |
+!P![D,,D,]2 z2 !*!z2 | !P![A,,,A,,]2 z2 !*!z2 | !P![D,,D,]2 z2 !*!z2 | !P![A,,,A,,]2 z2 !*!z2 | !P![E,,E,]2 z2 !*!z2 | !P!A,,2 z2 !*!z2 |
+!P!E,2 z2 !*!z2 | !P!A,,2 z2 !*!z2 |
+!P!E,2 z2 !*!z2 | !P!A,,2 z2 !*!z2 | !P!E,2 z2 !*!z2 | !P!A,,2 z2 !*!z2 | !P!D,2 z2 !*!z2 | !P![D,,D,]2 !*!z4 |:
+!P!F,4 !*!z2 | !P!C,4 !*!z2 | !P!F,4 !*!z2 | !P!C,4 !*!z2 | !P!F,4 !*!z2 | !P!C,4 !*!z2 |
+!P!E,4 !*!z2 | !P!C,4 !*!z2 | !P!E,4 !*!z2 | !P!C,4 !*!z2 | !P!E,4 !*!z2 | !P!C,4 !*!z2 |
+!P!E,4 !*!z2 | !P!C,4 !*!z2 | !P![F,,F,]4 !*!z2 | !P![C,,C,]4 !*!z2 | !P![F,,F,]4 !*!z2 | !P![C,,C,]4 !*!z2 |
+!P![F,,F,]4 !*!z2 | !P![C,,C,]4 !*!z2 | !P![F,,F,]4 !*!z2 | !P![F,,F,]4 !*!z2 | !P!B,,4 !*!z2 | !P!B,,4 !*!z2 |
+!P!B,,4 !*!z2 | !P!B,,4 !*!z2 | !P!C,4 !*!z2 | !P!C,4 !*!z2 | !P![C,,C,]4 !*!z2 | !P![E,,E,]4 !*!z2 |
+!P![F,,F,]2 A,,2 C,2 | !P![F,,F,]2 !*!z4 :|
+!P!{[D,,D,]}H[D,,D,]6 ||
+!P![D,,D,]2 z2 !*!z2 | !P![A,,,A,,]2 z2 !*!z2 | !P![D,,D,]2 z2 !*!z2 | !P![A,,,A,,]2 z2 !*!z2 | !P![D,,D,]2 z2 !*!z2 | !P![A,,,A,,]2 z2 !*!z2 |
+!P![E,,E,]2 z2 !*!z2 | !P![A,,,A,,]2 z2 !*!z2 | !P!E,2 z2 !*!z2 | !P!A,,2 z2 !*!z2 | !P!E,2 z2 !*!z2 | !P!A,,2 z2 !*!z2 |
+!P!E,2 z2 !*!z2 | !P!A,,2 z2 !*!z2 | !P!D,2 z2 !*!z2 | !P!A,,2 z2 !*!z2 | !P![D,,D,]2 z2 !*!z2 | !P![A,,,A,,]2 z2 !*!z2 |
+!P![D,,D,]2 z2 !*!z2 | !P![A,,,A,,]2 z2 !*!z2 | !P![D,,D,]2 z2 !*!z2 | !P![A,,,A,,]2 z2 !*!z2 | !P![E,,E,]2 z2 !*!z2 | !P!A,,2 z2 !*!z2 |
+!P!E,2 z2 !*!z2 | !P!A,,2 z2 !*!z2 |
+!P!E,2 z2 !*!z2 | !P!A,,2 z2 !*!z2 | !P!E,2 z2 !*!z2 | !P!A,,2 z2 !*!z2 | !P!D,2 z2 !*!z2 | !P![D,,D,]2 z4 |]

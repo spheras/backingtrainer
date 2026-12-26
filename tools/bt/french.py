@@ -1,6 +1,6 @@
 """The French duets for two equal parts: Boismortier's suites op. 17 and op. 11, and three of La Barre's. What `duos.py` needs to make them, and where their notes come from. Also where the notes of Philidor's sonata come from, which is made by `sonatas.py`.
   python -m bt.french FOLDER [abc ...]        writes scores/abc again from the LilyPond of the edition, which is read as text, never run. FOLDER is Boismortier/SuitesADeuxMusettes of nenuvar, or that of Philidor's first book or of La Barre's suites by Kuhnen
-In the prints a cross is a trill, a wavy line a short one, and a small note without a slash leans on the next."""
+In the prints a cross is a trill, a wavy line a short one, no sign says which note is above (!=tr! and !^tr! do here, after the music around it), and a small note without a slash leans on the next."""
 
 import sys
 from fractions import Fraction as F
@@ -49,7 +49,7 @@ OP17 = [
                 1.5,
                 116,
                 3,
-                "A chase in 6/8: the second flute enters two bars later with the same tune. Near the end one holds a long C while the other laughs; swap parts and find out which is harder.",
+                "A chase in 6/8: the second flute enters two bars later with the same tune. Near the end one holds its notes while the other laughs; swap parts and find out which is harder.",
             ),
             (
                 "Sarabande",
@@ -86,7 +86,7 @@ OP17 = [
                 1.5,
                 120,
                 3,
-                "It bounces from low G to high D and sits there for almost a whole bar while the other flute takes the tune. Count the long notes in twos and you will never come off them late.",
+                "It bounces from low G up to the D of the fourth line and sits there for almost a whole bar while the other flute takes the tune. Count the long notes in twos and you will never come off them late.",
             ),
             (
                 "Rondeaux",
@@ -129,7 +129,7 @@ OP17 = [
                 "Gaiement",
                 "CB",
                 1.5,
-                84,
+                116,
                 2,
                 "The shortest piece in the book, thirteen cheerful bars. Everything starts on the last quaver, so give that note to the bar that follows.",
             ),
@@ -573,7 +573,7 @@ OP11 = [
                 2,
                 160,
                 3,
-                "A strange, solemn march in G minor. Below, the second flute repeats the opening an octave lower while the first goes on; later the first leaps from the same D higher and higher. Keep a steady step: nothing else moves it.",
+                "A strange, solemn march in G minor. Four bars later the second flute repeats the opening, on the same notes, while the first goes on; later the first leaps from the same D higher and higher. Keep a steady step: nothing else moves it.",
             ),
             (
                 "Musette",
@@ -825,11 +825,60 @@ FIX = {  # slips of the source, seen in the print: what it says, what is engrave
         ("|  a2g2f2g2 a4 b4 |\n", "|  a2g2a2b2 a4 b4 |\n", 1),
         ("|  f2e2d2e2 f4 g4 |\n", "|  f2e2f2g2 f4 g4 |\n", 1),
     ],
-    "boismortier-17-5-4": [(" Tc4B2 |", " Te4d2 |", 2)],
-    "boismortier-11-2-3": [("!prall!^f2e2 d2c2", "!prall!^f2=e2 d2c2", 1)],
-    "philidor-re-2": [(" C4 A,4 ^F,4 |", " C4 A,4 ^G,4 |", 1)],
-    "philidor-re-3": [("=B2G2 B2d2 Tc2B2", "=B2G2 d2f2 Te2d2", 1)],
+    "boismortier-17-5-4": [
+        (" Tc4B2 |", " Te4d2 |", 2),
+        (" e6 |  g4f2 |", " Te6 |  g4f2 |", 4),
+        ("|  f2Te2d2 |", "|  f2!prall!e2d2 |", 1),
+    ],
+    "boismortier-11-2-3": [
+        ("!prall!^f2e2 d2c2", "!prall!^f2=e2 d2c2", 1),
+        ("c2B2 !prall!A6G2 ||", "c2B2 TA6G2 ||", 1),
+    ],
+    "philidor-re-2": [
+        (" C4 A,4 ^F,4 |", " C4 A,4 ^G,4 |", 1),
+        (" A4 f4 Te4 |", " TA4 f4 Te4 |", 1),
+    ],
+    "philidor-re-3": [
+        ("=B2G2 B2d2 Tc2B2", "=B2G2 d2f2 Te2d2", 1),
+        (" d4 |  e8 :|", " d4 |  Te8 :|", 1),
+    ],
     "philidor-re-4": [("M:4/4\n", "M:2/2\n", 1)],
+    "barre-4-1": [
+        ("|  Tf8 ^g4 |", "|  !^tr!Tf8 ^g4 |", 1),
+        ("|  Tf4 f4 ^g2f2 |", "|  !^tr!Tf4 f4 ^g2f2 |", 1),
+    ],
+    "barre-7-4": [
+        ("|  Tf4 e4 a2b2a2=g2 |  Tf2e2", "|  !=tr!Tf4 e4 a2b2a2=g2 |  !=tr!Tf2e2", 1),
+    ],
+    "boismortier-17-6-1": [
+        ("|  Te8 a6a2 |", "|  !=tr!Te8 a6a2 |", 1),
+    ],
+    "boismortier-17-6-3": [
+        ("|  !prall!e4 d4 d4e2=f2 |", "|  !=tr!!prall!e4 d4 d4e2=f2 |", 1),
+        (" Te8 c'2b2a2g2 |", " !=tr!Te8 c'2b2a2g2 |", 1),
+    ],
+    "philidor-re-1": [
+        ("(^c12T=B2A2)", "(^c12!^tr!T=B2A2)", 2),
+    ],
+    "boismortier-11-1-1": [
+        ("|  d4g2 |  g2f2e2 |", "|  Td4g2 |  g2f2e2 |", 1),
+    ],
+    "boismortier-11-1-2": [
+        ("!prall!e4 |  d6 |", "!prall!e4 |  Td6 |", 1),
+        (" g4f2 |  Te4d2 |", " g4f2 |  !prall!e4d2 |", 2),
+    ],
+    "boismortier-11-4-3": [
+        (" c4 |  =B6 |", " c4 |  T=B6 |", 1),
+    ],
+    "boismortier-17-2-1": [
+        (" d8 g2=f2 |", " d8 g2f2 |", 1),
+    ],
+    "boismortier-17-2-2": [
+        ("|  d4c2 TB4A2 |", "|  d4c2 !prall!B4A2 |", 1),
+    ],
+    "boismortier-17-2-3": [
+        (" Bc Tc4 |  {B1c1}d6 |", " Bc Tc4{>Bc} |  d6 |", 3),
+    ],
     # No print of La Barre could be seen: only what cannot be otherwise. Where to repeat from, as the other flute has it;
     # a cadence on G that ends beside its note; and a trill whose own small notes say on which it is
     "barre-4-2": [("V:2\n|:  B4 d2c2 BcBc T^A2F2 | ", "V:2\nB4 d2c2 BcBc T^A2F2 |: ", 1)],

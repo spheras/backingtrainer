@@ -81,29 +81,6 @@ export async function mix(
   return out;
 }
 
-/** The air of a small hall */
-function hall(c: BaseAudioContext): AudioBuffer {
-  const r = c.sampleRate,
-    n = Math.round(2 * r),
-    b = c.createBuffer(1, n, r),
-    y = b.getChannelData(0);
-  let seed = 7,
-    lo = 0,
-    hi = 0,
-    sum = 0;
-  const kl = 1 - Math.exp((-2 * Math.PI * 4500) / r),
-    kh = 1 - Math.exp((-2 * Math.PI * 200) / r);
-  for (let i = Math.round(0.022 * r); i < n; i++) {
-    seed = (Math.imul(seed, 1664525) + 1013904223) | 0;
-    lo += kl * ((seed / 2 ** 31) * Math.exp((-6.9 * i) / r / 1.7) - lo);
-    hi += kh * (lo - hi);
-    y[i] = lo - hi;
-    sum += y[i] ** 2;
-  }
-  for (let i = 0; i < n; i++) y[i] /= Math.sqrt(sum);
-  return b;
-}
-
 let pack: Promise<Float32Array> | null = null;
 /** The nine notes, at the rate of the player. Half a megabyte, once. */
 function samples(ctx: BaseAudioContext) {
@@ -133,32 +110,27 @@ export async function voice(
     return plain(notes, sec, ctx.sampleRate, seconds);
   }
   try {
-    const c = new OfflineAudioContext(1, dry.length, ctx.sampleRate),
-      b = c.createBuffer(1, dry.length, ctx.sampleRate),
-      s = c.createBufferSource(),
-      h = c.createConvolver(),
-      g = c.createGain();
-    b.copyToChannel(dry, 0);
-    s.buffer = b;
-    h.normalize = false;
-    h.buffer = hall(c);
-    g.gain.value = WET;
-    s.connect(c.destination);
-    s.connect(h).connect(g).connect(c.destination);
-    s.start();
-    if ('suspend' in c)
-      for (let k = 1; k < 20; k++)
-        void c
-          .suspend((k / 20) * (dry.length / ctx.sampleRate))
-          .then(() => {
-            tell(NOTES + (1 - NOTES) * (k / 20));
-            return c.resume();
-          })
-          .catch(() => {});
-    return (await c.startRendering()).getChannelData(0);
+    return await roomy(dry, ctx.sampleRate, (f) => tell(NOTES + (1 - NOTES) * f));
   } catch {
     return dry;
   }
+}
+
+/** Puts the notes in the hall, in a thread of its own. The browser can do it too, but it took five seconds for a long duet. */
+function roomy(x: Float32Array<ArrayBuffer>, rate: number, tell: (f: number) => void) {
+  return new Promise<Float32Array<ArrayBuffer>>((ok, no) => {
+    const w = new Worker(new URL('./hall.worker.ts', import.meta.url), { type: 'module' });
+    w.onmessage = ({ data: d }) => {
+      if (d.progress !== undefined) return tell(d.progress);
+      w.terminate();
+      ok(d.x);
+    };
+    w.onerror = (e) => {
+      w.terminate();
+      no(new Error(e.message));
+    };
+    w.postMessage({ x, rate, wet: WET }); // a copy: if it goes wrong, the dry notes are still here
+  });
 }
 
 /** Should the real notes not be at hand: a plain, soft flute */

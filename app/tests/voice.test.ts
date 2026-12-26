@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { echo, hall } from '../src/audio/hall';
 import { mix, plain, type Sung } from '../src/audio/voice';
 
 /** a made-up pack: the click and one steady tone, a wave that closes on itself at both ends of the loop */
@@ -66,5 +67,27 @@ describe('the flute played on the spot', () => {
     );
     expect(rms(x, 1.46, 1.49)).toBeLessThan(rms(x, 1.25, 1.35) * 0.95);
     expect(Math.max(...plain([[0, 1, 69]], (q) => q, R, 2))).toBeCloseTo(0.5, 2);
+  });
+});
+
+describe('the hall', () => {
+  it('is the plain sum of every echo, also from one block to the next', () => {
+    for (const [r, secs] of [
+      [8000, 9.3],
+      [11025, 1],
+    ]) {
+      const w = hall(r),
+        x = new Float32Array(Math.round(secs * r));
+      for (let i = 0; i < 60; i++) x[(i * 7919 * 13) % x.length] = Math.sin(i + 1);
+      const want = Float64Array.from(x),
+        got = x.slice();
+      for (let i = 0; i < x.length; i++)
+        if (x[i]) for (let j = 0; j < w.length && i + j < x.length; j++) want[i + j] += 0.22 * x[i] * w[j];
+      let done = 0;
+      echo(got, w, 0.22, (f) => (done = f));
+      expect(done).toBe(1);
+      expect(got.reduce((m, y, i) => Math.max(m, Math.abs(y - want[i])), 0)).toBeLessThan(1e-6);
+      expect(got.some((y, i) => Math.abs(y - x[i]) > 0.001)).toBe(true);
+    }
   });
 });

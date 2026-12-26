@@ -190,7 +190,6 @@ with tempfile.TemporaryDirectory() as tmp:
     head, voices = copied.read(f)
     x = f.with_suffix(".musicxml")
     copied.musicxml(head, voices[0], x)
-    recital.signs(x, voices[0], 0)
     assert x.read_text(encoding="utf-8").count(">flat</accidental-mark>") == 1
     solo, sung = recital.sing(voices[0], lambda q: q, 1, 0, 6.0)
     assert [n[:3] for n in solo] == [[0, 1, 71], [1, 4, 69], [5, 1, 77]], solo
@@ -405,6 +404,37 @@ with tempfile.TemporaryDirectory() as tmp:
     after = heard(H + "TB4 {>AB} c2 |]\n")
     assert [m for *_, m, _ in after[-3:]] == [69, 71, 72], after
     print("ok   how the French marks sound")
+
+# the sign over an ornament: what the bar has changed, what the music around asks for, and nothing that music21 thinks of
+lines = "=c2d2 TB2 | A4 T^A2 | !=tr!TE4 !prall!E2 | c4- !prall!c2 |]"
+with tempfile.TemporaryDirectory() as tmp:
+    f = Path(tmp) / "x.abc"
+    f.write_text(f"X:1\nM:3/4\nL:1/8\nK:D\n{lines}\n", encoding="utf-8")
+    head, voices = copied.read(f)
+    x = f.with_suffix(".musicxml")
+    copied.musicxml(head, voices[0], x)
+    seen = [
+        [a.text for a in o.iter("accidental-mark")] for o in check.ET.parse(x).getroot().iter("ornaments")
+    ]
+assert seen == [["natural"], [], ["natural"], [], []], seen
+print("ok   the signs over the ornaments")
+
+# a swell that ends on the note where a fading begins: both are drawn. A sextuplet is one six, and a breath is a comma
+with tempfile.TemporaryDirectory() as tmp:
+    f = Path(tmp) / "x.abc"
+    f.write_text(
+        "X:1\nM:3/4\nL:1/8\nK:C\n!<(!c2 !<)!!>(!d2 !>)!e2 | (6c/d/e/f/g/a/ !breath!c4 |]\n", encoding="utf-8"
+    )
+    head, voices = copied.read(f)
+    assert not copied.faults(voices)
+    x = f.with_suffix(".musicxml")
+    copied.musicxml(head, voices[0], x)
+    assert not faults(x), faults(x)
+    seen = x.read_text(encoding="utf-8")
+assert [seen.count(f'type="{k}"') for k in ("crescendo", "diminuendo")] == [1, 1], seen
+assert seen.count("<actual-notes>6<") == 6 and seen.count("<breath-mark") == 1, seen
+assert seen.count("<tuplet ") == 2, seen
+print("ok   two hairpins in a row, a sextuplet and a breath")
 
 # a card with an ambience that the app does not know would be left out of any library
 said = []

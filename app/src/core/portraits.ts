@@ -3,6 +3,7 @@ import { person } from './people';
 const WHO: Record<string, string> = {
   'Andersen/J': 'andersen',
   'Bach/JS': 'bach',
+  'Barre/ML': 'barre',
   'Beethoven/L': 'beethoven',
   'Bizet/G': 'bizet',
   'Boismortier/JB': 'boismortier',
@@ -13,6 +14,7 @@ const WHO: Record<string, string> = {
   'Dvořák/A': 'dvorak',
   'Elgar/E': 'elgar',
   'Fauré/G': 'faure',
+  'Gaubert/P': 'gaubert',
   'Gluck/CW': 'gluck',
   'Gonzaga/C': 'gonzaga',
   'Gounod/C': 'gounod',
@@ -36,6 +38,7 @@ const WHO: Record<string, string> = {
   'Schumann/C': 'clara',
   'Schumann/R': 'schumann',
   'Silcher/F': 'silcher',
+  'Silva/P': 'silva',
   'Sullivan/A': 'sullivan',
   'Tegnér/A': 'tegner',
   'Telemann/GP': 'telemann',
@@ -66,6 +69,6 @@ export const PAINTERS =
   'E. G. Haussmann (Bach), J. K. Stieler (Beethoven), É. Carjat (Bizet), J.-S. Duplessis (Gluck), G. Lindstrøm (Nielsen), C. Brasch (Brahms), É. Reutlinger (Tchaikovsky), L.-A. Bisson (Chopin), J.-L. David (attr., Devienne), F. Hanfstaengl (Clara Schumann, Wagner), Bayard & Bertall (Gounod), S. Stief (Gruber), B. Denner (Handel), M. D. Oppenheim (Hensel), V. Roscioni (Marcello), E. Pirou (Massenet), J. N. della Croce (Mozart), J. F. Gerhard (Quantz), H. Manuel (Satie), W. A. Rieder (Schubert), J. Kriehuber (Schumann), C. F. Doerr (Silcher), Ellis & Walery (Sullivan), V. D. Preisler (Telemann), C. Bardua (Weber)';
 /** Engravings made for the app with an image generator (`tools/bt/drawn.py`) */
 export const DRAWN =
-  'Boismortier, Fauré, Gonzaga, Haydn, Köhler, Liliʻuokalani, Purcell, Tegnér, Valentine, Work';
+  'Boismortier, La Barre, Fauré, Gaubert, Gonzaga, Haydn, Köhler, Liliʻuokalani, Purcell, Silva, Tegnér, Valentine, Work';
 /** Those of them with an imagined face, which the credits say */
-export const IMAGINED = 'Boismortier, Valentine';
+export const IMAGINED = 'Boismortier, La Barre, Gaubert, Silva, Valentine';

@@ -1,6 +1,6 @@
 """Scores copied by hand from old editions, in ABC notation (a file each in scores/abc), turned into MusicXML and into notes.
-What is understood, which is what these editions use: X T C Q M L K V lines, notes with ^ = _ and octaves, lengths, rests z and Z, ties -, slurs ( ), triplets (3 (or (3:2:n for n unequal notes), grace {..} (crushed before the beat, and with a length, {f2}, leaning on it; at the end of a bar, they finish its last note; {>ef} finishes the note before it anywhere, under a slur),
-.staccato, and before a note: L accent, T trill, H fermata, M tenuto, !p! !f! !cresc! !<(! !<)! !>(! !>)! !prall! !mordent!, "^words", bars | || |] |: :| [1 [2, and [K:..] [M:..] [L:..] in between; & where a slur ends and the next begins under the same beam.
+What is understood, which is what these editions use: X T C Q M L K V lines, notes with ^ = _ and octaves, lengths, rests z and Z, ties -, slurs ( ), triplets (3 (or (3:2:n for n unequal notes), sextuplets (6, grace {..} (crushed before the beat, and with a length, {f2}, leaning on it; at the end of a bar, they finish its last note; {>ef} finishes the note before it anywhere, under a slur),
+.staccato, and before a note: L accent, T trill, H fermata, M tenuto, !p! !f! !cresc! !<(! !<)! !>(! !>)! !prall! !mordent! !breath! (after the note), "^words", bars | || |] |: :| [1 [2, and [K:..] [M:..] [L:..] in between; & where a slur ends and the next begins under the same beam.
   python -m bt.copied FILE [OMR.mxl ...]      checks the bars and, against what a machine read in the same page, the notes"""
 
 import re
@@ -28,7 +28,7 @@ MINOR = {"A": 0, "E": 1, "B": 2, "F#": 3, "C#": 4, "G#": 5, "D": -1, "G": -2, "C
 PC = dict(zip("CDEFGAB", (0, 2, 4, 5, 7, 9, 11)))
 WORDS = {"^": 1, "^^": 2, "=": 0, "_": -1, "__": -2}
 TOKEN = re.compile(
-    r'(?P<deco>![^!]+!)|(?P<text>"[^"]*")|(?P<field>\[[KMLQ]:[^\]]*\])|(?P<end>\[[12])|(?P<bar>\|\]|:\|:?|\|\||\|:|\|)|(?P<tup>\(3(?::2:(?P<few>\d))?)|(?P<open>\()|(?P<close>\))|(?P<grace>\{[^}]*\})|(?P<mark>[.LTHM](?=[.LTHM^_=A-Ga-gz!"({]))|(?P<rest>[zZ])(?P<rl>\d*/*\d*)|(?P<acc>\^\^|\^|__|_|=)?(?P<name>[A-Ga-g])(?P<oct>[,\']*)(?P<nl>\d*/*\d*)(?P<tie>-)?|(?P<join>&)|(?P<skip>\s+|\\|`)'
+    r'(?P<deco>![^!]+!)|(?P<text>"[^"]*")|(?P<field>\[[KMLQ]:[^\]]*\])|(?P<end>\[[12])|(?P<bar>\|\]|:\|:?|\|\||\|:|\|)|(?P<tup>\((?:3(?::2:(?P<few>\d))?|6))|(?P<open>\()|(?P<close>\))|(?P<grace>\{[^}]*\})|(?P<mark>[.LTHM](?=[.LTHM^_=A-Ga-gz!"({]))|(?P<rest>[zZ])(?P<rl>\d*/*\d*)|(?P<acc>\^\^|\^|__|_|=)?(?P<name>[A-Ga-g])(?P<oct>[,\']*)(?P<nl>\d*/*\d*)(?P<tie>-)?|(?P<join>&)|(?P<skip>\s+|\\|`)'
 )
 
 
@@ -40,7 +40,7 @@ class Note:
     alter: int = 0
     octave: int = 0
     tie: bool = False
-    tup: bool = False
+    tup: int = 0  # 3 or 6: of what it is a part
     opens: int = 0
     closes: int = 0
     marks: list = field(default_factory=list)
@@ -144,7 +144,8 @@ def voice(text, meter, unit, key):
         elif v("end"):
             ending = int(v("end")[1])
         elif v("tup"):
-            triple = int(v("few") or 3)
+            six = v("tup") == "(6"
+            triple = 6 if six else int(v("few") or 3)
         elif v("open"):
             begins += 1
         elif v("close"):
@@ -179,7 +180,7 @@ def voice(text, meter, unit, key):
                 q,
                 d,
                 None,
-                tup=bool(triple),
+                tup=triple and (6 if six else 3),
                 apart=gap,
                 opens=begins,
                 marks=marks,
@@ -294,7 +295,7 @@ def unfold(bars):
 
 
 def trills(bars, k):
-    """For each trill or prall, by id of its note: how many semitones above is the other note (for a mordent, below), and its alteration if the bar has changed it. `k`: sharps in the key"""
+    """For each trill or prall, by id of its note: how many semitones above is the other note (for a mordent, below), and its alteration if the bar has changed it. `k`: sharps in the key. Where the music has gone to another key and the bar does not say it, !_tr! !=tr! or !^tr! before the T (or the !prall!) says which note is above"""
     out = {}
     for b in bars:
         k = k if b.key is None else b.key
@@ -303,10 +304,30 @@ def trills(bars, k):
             if low := "mordent" in n.marks or {"trill", "prall"} & set(n.marks):
                 name = ("BCDEFGA" if low is True else "DEFGABC")["CDEFGAB".index(n.name)]
                 own = base.get(name, 0)
+                said = next((v for w, v in (("_tr", -1), ("=tr", 0), ("^tr", 1)) if w in n.marks), None)
                 a = next((x.alter for x in reversed(b.notes[:i]) if x.name == name), own)
+                a = a if said is None else said
                 up = (PC[name] + a - PC[n.name] - n.alter) * (-1 if low is True else 1) % 12
-                out[id(n)] = min(2, max(1, up)), a if a != own and up in (1, 2) else None
+                out[id(n)] = min(2, max(1, up)), a if said is not None or a != own and up in (1, 2) else None
     return out
+
+
+def signs(path, bars, over):
+    """The alterations of the ornaments, instead of those of music21, which leaves some out and makes some up. `over`: what `trills` gives"""
+    marks = ("trill", "prall", "mordent")
+    todo = iter([over[id(n)][1] for b in bars for n in b.notes for w in n.marks if w in marks])
+
+    def one(m):
+        name = {-1: "flat", 0: "natural", 1: "sharp"}.get(next(todo))
+        return m[1] + (f'<accidental-mark placement="above">{name}</accidental-mark>' if name else "")
+
+    text = re.sub(
+        r"(<(?:trill-mark|inverted-mordent|mordent)\b[^>]*/>)(?:\s*<accidental-mark[^>]*>[\w-]+</accidental-mark>)*",
+        one,
+        path.read_text(encoding="utf-8"),
+    )
+    assert next(todo, "none") == "none", "ornaments that are not in the score"
+    path.write_text(text, encoding="utf-8", newline="\n")
 
 
 def beams(row):
@@ -360,7 +381,6 @@ def musicxml(head, bars, path, name="Flute", times=None):
         metadata,
         meter,
         note,
-        pitch,
         spanner,
         stream,
         tie,
@@ -402,6 +422,8 @@ def musicxml(head, bars, path, name="Flute", times=None):
                 else note.Rest()
             )
             y.duration = duration.Duration(x.d)
+            if x.tup == 6:
+                y.duration.tuplets = (duration.Tuplet(6, 4, y.duration.type),)
             tiny, last = small(x.grace, x.lean), small(x.after)
             for z in tiny:
                 m.insert(t, z)
@@ -414,7 +436,11 @@ def musicxml(head, bars, path, name="Flute", times=None):
                     z.placement = "below"
                     m.insert(t, z)
                 elif w in ("<(", ">("):
+                    if hair is not None:  # it ends where the next one begins
+                        hair.addSpannedElements(y)
+                        part.insert(0, hair)
                     hair = (dynamics.Crescendo if w[0] == "<" else dynamics.Diminuendo)()
+                    opened = x
                 elif w[0] in "<>":
                     pass
                 else:
@@ -426,13 +452,17 @@ def musicxml(head, bars, path, name="Flute", times=None):
                 if w == "fermata":
                     y.expressions.append(E.Fermata())
                 elif w in ("trill", "prall", "mordent"):
-                    z = {"trill": E.Trill, "prall": E.InvertedMordent, "mordent": E.Mordent}[w]()
-                    if over[id(x)][1] is not None:
-                        z.accidental = pitch.Accidental(over[id(x)][1])
-                    y.expressions.append(z)
-                elif w in ("staccato", "accent", "tenuto"):
+                    y.expressions.append(
+                        {"trill": E.Trill, "prall": E.InvertedMordent, "mordent": E.Mordent}[w]()
+                    )
+                elif w in ("staccato", "accent", "tenuto", "breath"):
                     y.articulations.append(
-                        {"staccato": A.Staccato, "accent": A.Accent, "tenuto": A.Tenuto}[w]()
+                        {
+                            "staccato": A.Staccato,
+                            "accent": A.Accent,
+                            "tenuto": A.Tenuto,
+                            "breath": A.BreathMark,
+                        }[w]()
                     )
             if x.name:
                 y.tie = (
@@ -458,26 +488,15 @@ def musicxml(head, bars, path, name="Flute", times=None):
                     part.insert(0, z)
                 if hair is not None:
                     hair.addSpannedElements(y)
-            if hair is not None and any(w in ("<)", ">)") for w in x.words):
+            ends = [w for w in x.words if w in ("<)", ">)")]
+            if hair is not None and (len(ends) > 1 or ends and (opened is not x or x.words[-1] in ends)):
                 part.insert(0, hair)
                 hair = None
             m.insert(t, y)
             row.append(
                 (
                     y,
-                    {
-                        F(1, 2): 1,
-                        F(3, 4): 1,
-                        F(1, 4): 2,
-                        F(3, 8): 2,
-                        F(1, 8): 3,
-                        F(1, 16): 4,
-                        F(1, 3): 1,
-                        F(1, 6): 2,
-                        F(1, 12): 3,
-                    }.get(x.d, 0)
-                    if x.name
-                    else 0,
+                    {"eighth": 1, "16th": 2, "32nd": 3, "64th": 4}.get(y.duration.type, 0) if x.name else 0,
                     x.apart or six and t % F(3, 2) == 0,
                 )
             )
@@ -500,6 +519,7 @@ def musicxml(head, bars, path, name="Flute", times=None):
     s.insert(0, part)
     s.write("musicxml", str(path), makeNotation=False)
     tidy.tidy(path, False)
+    signs(Path(path), bars, over)
 
 
 def omr(paths):

@@ -143,6 +143,81 @@ LIST = [
         ambience="petals",
         about="Flute and harp, two minutes of light. The harp hardly ever stops, and never hurries: lie on it as if you were floating. The repeated notes, with a dot under a line, are soft touches of the tongue on a single breath. In the middle the colours change with the flats; the trills all go up to the flat note, except the first.",
     ),
+    dict(
+        id="gaubert-madrigal",
+        abc="gaubert-madrigal",
+        title="Madrigal",
+        subtitle="For flute and piano · 1908",
+        composer="Philippe Gaubert",
+        rights=OLD
+        + "Madrigal for flute and piano, a later printing of the edition of 1908, in the Petrucci Music Library (IMSLP 468067).",
+        key="G",
+        bpm=72,
+        beat=1,
+        palette=("#3d2f5c", "#b58fb8", "#f9e3cf"),
+        ambience="petals",
+        about="A love song without words by a flautist who knew what the flute does best: sing. The piano ripples and you float above it, so think of long arches and not of beats. The middle runs in semiquavers, but it is still a song: let them flow without counting them. Take your time in the little cadenza, and let the last high B vanish.",
+    ),
+    dict(
+        id="silva-serata",
+        abc="silva-serata",
+        title="Serata d'amore",
+        subtitle="Romanza op. 2",
+        composer="Pattápio Silva",
+        rights=OLD
+        + "Vieira Machado & C., Rio de Janeiro, early 20th century (plate V. M. & C. 1325), in the Petrucci Music Library (IMSLP 606276).",
+        key="G",
+        bpm=72,
+        beat=1,
+        palette=("#23304f", "#c08a5a", "#f8e2c4"),
+        ambience="stars",
+        about="An evening of love by a barber's son who became one of the first great flautists of Brazil, and died very young. It is an aria without words: join the wide steps upwards with the air, never with the lips alone. In the middle, let go as if you were on a stage; at the end, “lontano”, the tune comes back from far away, down in the lowest register, barely breathed. It begins on a low B, as in the print, which a flute with a C foot does not have: play that one an octave higher.",
+    ),
+    dict(
+        id="silva-primeiro-amor",
+        abc="silva-primeiro",
+        title="Primeiro amor",
+        subtitle="First love · Waltz op. 4",
+        composer="Pattápio Silva",
+        rights=OLD
+        + "Vieira Machado & C., Rio de Janeiro, 1913 (plate V. M. & Co. 1519), in the Petrucci Music Library (IMSLP 606274).",
+        key="D",
+        bpm=152,
+        beat=1,
+        palette=("#6b2d3e", "#d98c7a", "#fbe6c8"),
+        ambience="petals",
+        about="A Brazilian waltz of the time when the choro was young, and still a favourite of flautists there. The notes with a line are the tune, and all the others are its accompaniment: first play only the ones with a line, slowly, as a song; then let the rest fall in between, light and even. The part in B minor flies up to the highest B: open the throat and do not squeeze.",
+    ),
+    dict(
+        id="silva-sonho",
+        abc="silva-sonho",
+        title="Sonho",
+        subtitle="Dream · Romance-fantasia op. 5",
+        composer="Pattápio Silva",
+        rights=OLD
+        + "Vieira Machado & C., Rio de Janeiro, early 20th century (plate V. M. & C. 1326), in the Petrucci Music Library (IMSLP 606278).",
+        key="F",
+        bpm=72,
+        beat=1,
+        palette=("#2a2350", "#8c7bb8", "#f4dcc4"),
+        ambience="stars",
+        about="A dream in three scenes. First you sing: the seven quick notes are only a sigh between two long ones. After the cadenza, which is yours and nobody hurries you, the waves come: the first note of each group is the tune, let it ring in the ear while the other five murmur below it. The composer writes no rest there for fifty seconds: breathe quickly after a first note, where the slurs are cut. At the end the song returns and climbs to a high A that needs all your air: breathe well before the last run.",
+    ),
+    dict(
+        id="silva-amor-perdido",
+        abc="silva-perdido",
+        title="Amor perdido",
+        subtitle="Lost love · Waltz op. 9",
+        composer="Pattápio Silva",
+        rights=OLD
+        + "Vieira Machado & C., Rio de Janeiro, 1913 (plate V. M. & Co. 1517), in the Petrucci Music Library (IMSLP 606272).",
+        key="d",
+        bpm=138,
+        beat=1,
+        palette=("#2f3a4f", "#8f9fb5", "#eddcc8"),
+        ambience="petals",
+        about="The sad sister of “Primeiro amor”: a tune in D minor that sighs downwards, says it all again an octave higher, and lets out its complaint in the part of the quavers. The Trio, in F major, remembers the good days: long notes, all in one breath of four bars. In the high octave, keep the lips small and the air fast, so that the high A sings and does not shout.",
+    ),
 ]
 TOKEN = re.compile(
     r"(?P<deco>![^!]+!)|(?P<field>\[[KML]:[^\]]*\])|(?P<end>\[[12])|(?P<bar>\|\]|:\|:?|\|\||\|:|\|)|\((?P<tup>\d)(?::(?P<in>\d))?|(?P<open>\()|(?P<close>\))|(?P<grace>\{[^}]*\})|(?P<mark>[.LTHMR](?=[.LTHMR^_=A-Ga-gz!\[({]))|(?P<rest>[zxZ])(?P<rl>\d*/*\d*)|\[(?P<chord>[^\]]+)\](?P<cl>\d*/*\d*)(?P<ct>-)?|(?P<one>(?:\^\^|\^|__|_|=)?[A-Ga-g][,\']*)(?P<nl>\d*/*\d*)(?P<nt>-)?|(?P<over>&)|(?P<skip>\s+)"
@@ -595,42 +670,6 @@ def play(o, staves, played, marks, sec, end, flute):
     return acc, {k.strip("!"): sorted(v) for k, v in band.items()}
 
 
-def flats(trills):
-    """copied.trills knows the key and the bar; a flat (or a sharp) printed over the trill itself is written !_tr! (or !^tr!) before its T"""
-
-    def also(bars, k):
-        out = trills(bars, k)
-        for b in bars:
-            for n in b.notes:
-                a = -1 if "_tr" in n.marks else 1 if "^tr" in n.marks else None
-                if a is not None:
-                    i = "CDEFGAB".index(n.name)
-                    up = (copied.PC["CDEFGAB"[(i + 1) % 7]] + a - copied.PC[n.name] - n.alter) % 12
-                    out[id(n)] = up, a
-        return out
-
-    return also
-
-
-copied.trills = flats(copied.trills)
-
-
-def signs(f, bars, sharps):
-    """music21 leaves out some of the signs over the trills: all of those that are needed are written again"""
-    over = copied.trills(bars, sharps)
-    todo = iter([over[id(n)][1] for b in bars for n in b.notes if "trill" in n.marks])
-
-    def one(m):
-        a = next(todo)
-        name = {-1: "flat", 0: "natural", 1: "sharp"}.get(a)
-        return m[1] + (f'<accidental-mark placement="above">{name}</accidental-mark>' if name else "")
-
-    text = f.read_text(encoding="utf-8")
-    text = re.sub(r"(<trill-mark[^>]*/>)(\s*<accidental-mark[^>]*>\w+</accidental-mark>)?", one, text)
-    assert next(todo, "none") == "none", "trills that are not in the score"
-    f.write_text(text, encoding="utf-8")
-
-
 def whole(bars):
     """A trill over tied notes is one, and it ends with the small notes that come after it"""
     notes = [(b, n) for b in bars for n in b.notes]
@@ -690,7 +729,6 @@ def one(o):
     sec = Clock(o["bpm"], marks, held, end, num * 4 / den)
     f = d / "score.musicxml"
     copied.musicxml(head, bars, f)
-    signs(f, bars, sh)
     solo, sung = sing(bars, sec, beat, sh, end)
     seen, last, drawn = score.verify(f)
     duos.same(

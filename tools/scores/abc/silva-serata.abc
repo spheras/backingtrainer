@@ -1,0 +1,18 @@
+% "Serata d'amore. Romanza", op. 2, Vieira Machado & C., Rio de Janeiro, plate V. M. & C. 1325: 3 pages, the score with the flute
+X:1
+T:Serata d'amore
+C:Pattápio Silva
+M:4/4
+L:1/8
+K:G
+V:1
+"^Moderato"!p!(B2 | d6) (b2 | d'4-) d'bag | b4- bagf | a4 g4- | g2 ab c'd'e'f' | (a'2 g'2 d')bag |
+"_ritard."(fe^de !<(!b2 !<)!a2 | !>(!g4 !>)!f2) z "^a tempo"(B | d6) (b2 | d'4-) d'bag | b4- bagf |
+"_ritard."(fe^de !<(!fga!<)!b) | !f!^c2 Mg2 !>(!Mf2 !>)!Me2 | !p!d8- | "_rallentando"d2 e2 (dcGA) | "^a tempo"B4- B2 z2 |
+!ff!L_B2 Lg2 (3_eBG ((3_E/G/B/(3_e/g/_b/) | (Ld'3 d' =b4) | (Lb3 a g4) | (La2- a/e/a/e/ g)fed | !>(!(HE4 !>)!D2) z2 |
+!p!"_a tempo"(d8- | !<(!d8 | !<)!!>(!L^c4 !>)!=c4 | c4 B4- | B2) !<(!AB cde!<)!f |
+!ff!!>(!(=f4 e2 B2 | d4 !>)!c4) | !>(!(_e4 d2 A2 | c4 !>)!B4) | !p!(b4 a2 _e2 | a2 g2 d)&(Bcd | _e2 =b2 a2 !>(!d'2 | d'4- !>)!d'2) z2 |
+z !fff!(bag dBAG | BAGB dgbd' | f'3 e' d'4) | (=f'4 e'2 b2 | d'4 c'4) | (_e'4 d'2 a2 | c'4 b4) |
+!p!(_b2- bc'/b/ a2 g2) | !pp!(_B2- "_rallent."Bc/B/ A2 G2 | d2 e2 A) Hz "^Meno"!ppp!"_lontano"(B,2 |
+D6 B2 | d4- d)&(BAG | B4- B)&(AGF | A4 G2- G) z |
+!ff!(M^c2 Mg2 Mf2 !>(!Me2 | !>)!!pp!d8) | (=c2 "_rallent."e2 dcGA) | !<(!B4- !<)!!>(!B4- | !>)!B2 z2 z4 |]
