@@ -12,7 +12,9 @@ from pathlib import Path
 from playwright.sync_api import Error, sync_playwright
 
 URL = os.environ.get("BT_URL", "http://127.0.0.1:4173/")
-OLD = os.environ.get("BT_CHROME")  # the path of another Chromium: old tablets have old ones
+OLD = os.environ.get(
+    "BT_CHROME"
+)  # the path of another Chromium: old tablets have old ones
 ROOT = Path(__file__).resolve().parent.parent
 CONTENT = ROOT / "public/content"
 SHOTS = Path(sys.argv[1]) if len(sys.argv) > 1 and "/" in sys.argv[1] else None
@@ -60,7 +62,11 @@ class App:
     def __init__(s, p, size=(1180, 820), gpu=False, mobile=False, locale="es-ES"):
         s.b = p.chromium.launch(
             **({"executable_path": OLD} if OLD else {"channel": "chrome"}),
-            args=["--autoplay-policy=no-user-gesture-required", "--mute-audio"]
+            args=[
+                "--autoplay-policy=no-user-gesture-required",
+                "--mute-audio",
+                "--host-resolver-rules=MAP spheras.github.io 127.0.0.1:9",  # our second library comes only in `second`
+            ]
             + (["--enable-gpu"] if gpu else []),
         )
         s.c = s.b.new_context(
@@ -78,6 +84,7 @@ class App:
                 m.type == "error"
                 and "favicon.ico"
                 not in m.location.get("url", "")  # what a bare picture asks for
+                and "backingtrainer-music" not in m.location.get("url", "")
                 and s.errors.append(m.text[:300])
             ),
         )
@@ -815,13 +822,22 @@ def ear(a):
     )
     # its first harmonic is often the strongest: an octave away is the same note
     near = [abs((x + 6) % 12 - 6) < 0.7 for i, x in heard[0] if i not in bad]
-    print("   heard again:", len(near), "looks,", sum(near), "in their place; band", heard[1])
+    print(
+        "   heard again:",
+        len(near),
+        "looks,",
+        sum(near),
+        "in their place; band",
+        heard[1],
+    )
     assert len(near) > 15 and sum(near) > 0.75 * len(near) and heard[1] < 1e-4
     assert a.g.locator(".pen path").count() >= 1
     a.shot("ear-again")
     seconds = a.g.evaluate("__stand.pause(), __stand.s.phase")
     assert seconds == "ready"
-    b = a.g.evaluate("(() => { const r = document.getElementById(__stand.parsed().bars[5].id).querySelector('g.staff>path').getBoundingClientRect(); return [r.left + r.width / 2, r.top + 8, __stand.parsed().bars[5].q] })()")
+    b = a.g.evaluate(
+        "(() => { const r = document.getElementById(__stand.parsed().bars[5].id).querySelector('g.staff>path').getBoundingClientRect(); return [r.left + r.width / 2, r.top + 8, __stand.parsed().bars[5].q] })()"
+    )
     a.g.mouse.click(*b[:2])
     a.wait(f"__stand.s.where && __stand.s.q >= {b[2]} && __stand.s.q < {b[2] + 3}")
     a.g.keyboard.press("Space")
@@ -1988,7 +2004,7 @@ def ask(g, url):
 
 
 def second(a):
-    "our second library: offered with a button, added with two touches under its own name, and offered again if it is removed"
+    "our second library: it comes by itself and its pieces are among ours; it can be turned off, and once removed it is only offered"
     g = a.g
     site = lend(4187)
     home = "https://spheras.github.io/backingtrainer-music/"
@@ -2006,11 +2022,38 @@ def second(a):
             headers={"Access-Control-Allow-Origin": "*"},
         )
 
-    a.c.route(home + "**", answer)
-    a.enter()
-    to_settings(g)
     row = '.one:has-text("BackingTrainer Music")'
-    assert g.locator(row).count() == 1
+    has = "[role=switch], " + row + " input"
+    a.enter()  # the first time there is no connection to it: nothing is said
+    to_settings(g)
+    assert g.locator(row + " >> text=Añadir").count() == 1
+    a.c.route(home + "**", answer)
+    g.reload()
+    g.wait_for_selector(".hero")
+    to_settings(g)
+    g.wait_for_selector(row + " " + has)
+    a.shot("second-comes")
+    g.click("nav >> text=Biblioteca")
+    time.sleep(0.5)
+    assert not g.locator('h2:has-text("BackingTrainer Music")').count(), (
+        "they are among ours"
+    )
+    many = lambda: g.evaluate("document.querySelector('.screen').innerText")  # noqa: E731
+    on = many()
+    to_settings(g)
+    g.locator(row + " " + has).first.click()
+    g.click("nav >> text=Biblioteca")
+    time.sleep(0.5)
+    assert many() != on, "it is off"
+    to_settings(g)
+    g.click(row + " .round")
+    g.click("dialog >> text=Quitar esta biblioteca")
+    g.click("dialog .main")
+    g.wait_for_selector(row + " >> text=Añadir")
+    g.reload()
+    g.wait_for_selector(".hero")
+    time.sleep(1.5)
+    to_settings(g)
     a.shot("second-offered")
     r = g.locator(row + " button").bounding_box()
     assert r["height"] >= 40 and r["x"] + r["width"] <= g.viewport_size["width"], r
@@ -2019,13 +2062,10 @@ def second(a):
     assert "no BackingTrainer" not in g.inner_text("dialog"), "it is ours"
     a.shot("second-found")
     g.click("dialog .main")
-    g.wait_for_selector(row + " [role=switch], " + row + " input")
+    g.wait_for_selector(row + " " + has)
     time.sleep(0.4)
     a.shot("second-added")
     assert g.locator(row).count() == 1 and "spheras.github.io" not in g.inner_text(row)
-    g.click("nav >> text=Biblioteca")
-    g.wait_for_selector('h2:has-text("BackingTrainer Music")')
-    to_settings(g)
     g.click(row + " .round")
     g.click("dialog >> text=Quitar esta biblioteca")
     g.click("dialog .main")
@@ -2125,10 +2165,12 @@ def libraries(a):
     g.click(row + " [role=switch]")
     a.wait("document.querySelector('.one.off')")
     n = len(site.asked)
+    time.sleep(0.5)  # it is written down
     g.reload()
     g.wait_for_selector(".hero")
     time.sleep(1.5)
-    assert shown() == 0 and site.since(n) == [] and sorted(g.evaluate(kept)) == before
+    now = shown(), site.since(n), sorted(g.evaluate(kept))
+    assert now == (0, [], before), (now, before)
     g.click("nav >> text=Progreso")
     g.click(".seg.top >> text=Obras")
     g.wait_for_selector(f'.it:has-text("{TITLE}")')

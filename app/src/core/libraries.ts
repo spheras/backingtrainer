@@ -29,7 +29,7 @@ export const libraries = ref<Library[]>([]);
 /** What each of them brings. Kept in the database, so that they are there without a connection. */
 export const shelves = shallowRef<Record<string, Shelf>>({});
 const byId = computed(() => new Map(libraries.value.map((l) => [l.id, l])));
-/** Our second library, where whole books go: offered to everybody, and added like any other */
+/** Our second library, where whole books go. It comes with the app: added by itself, its pieces are among ours, and it can be turned off or removed like any other */
 export const OURS = { id: 'btmusicbooks', url: 'https://spheras.github.io/backingtrainer-music/' };
 export const ours = (l: { id: string; url: string }) => l.id === OURS.id && l.url === OURS.url;
 export const libraryOf = (id: string | undefined) => (id ? byId.value.get(id) : undefined);
@@ -129,6 +129,19 @@ export async function add(f: Found) {
   await put(l.id, f.shelf);
   libraries.value = f.already ? libraries.value.map((x) => (x.id === l.id ? l : x)) : [...libraries.value, l];
   await save();
+}
+/** Brings our second library the first time that there is a connection. Once is enough: whoever removes it does not find it again. `ready` is waited for before anything changes on the screen. -> whether it has come */
+export async function settle(ready: () => Promise<void> = async () => {}): Promise<boolean> {
+  if (await getKV('settled')) return false;
+  const here = () => libraries.value.some((l) => l.id === OURS.id);
+  let came = false;
+  if (!here()) {
+    const f = await look(OURS.url);
+    await ready();
+    if ((came = !here())) await add(f);
+  }
+  await setKV('settled', true);
+  return came;
 }
 /** Its files go; the progress stays, in case it comes back */
 export async function drop(id: string) {

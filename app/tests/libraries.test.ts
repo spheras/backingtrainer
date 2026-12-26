@@ -187,6 +187,16 @@ describe('libraries of other people', () => {
     await L.turn(ID, false);
     expect(L.due(false, later).length).toBe(0);
   });
+  it('our second one comes by itself, once, when it can', async () => {
+    const mine = () => L.libraries.value.some((l) => l.id === L.OURS.id);
+    await expect(L.settle()).rejects.toThrow(); // there is no connection: it will be another day
+    publish(L.OURS.url, L.OURS.id);
+    expect(await L.settle()).toBe(true);
+    expect(mine()).toBe(true);
+    await L.drop(L.OURS.id);
+    expect(await L.settle()).toBe(false);
+    expect(mine()).toBe(false);
+  });
   it('none passes for ours', () => {
     const l = (id: string, name: string) =>
       ({ ...FORMAT.library, id, name, url: `https://${id}.example/` }) as never;
