@@ -81,7 +81,9 @@ def tag(e):
 
 def load(path):
     b = Path(path).read_bytes()
-    return ET.fromstring(gzip.decompress(b) if b[:2] == b"\x1f\x8b" else b)
+    while b[:2] == b"\x1f\x8b":  # some are packed twice
+        b = gzip.decompress(b)
+    return ET.fromstring(b)
 
 
 def fifths(e):

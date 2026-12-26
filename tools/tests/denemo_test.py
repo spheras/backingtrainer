@@ -112,7 +112,7 @@ with tempfile.TemporaryDirectory() as tmp:
 
     def read(text, packed=False):
         f = Path(tmp) / "x.denemo"
-        f.write_bytes(gzip.compress(text.encode()) if packed else text.encode())
+        f.write_bytes(gzip.compress(gzip.compress(text.encode())) if packed else text.encode())
         return D.movements(D.load(f))[0]
 
     def abc(*voices, **how):
@@ -126,7 +126,7 @@ with tempfile.TemporaryDirectory() as tmp:
         """The first voice, with its spaces made one"""
         return " ".join(abc(bars, **how)[0].partition("V:1\n")[2].split())
 
-    # What there is: gzipped or not, the title without its number's dash
+    # What there is: gzipped (even twice) or not, the title without its number's dash
     name, vs, lost = read(piece(["9/4 9/4 9/2"], ["-3/1"]), packed=True)
     assert name == "I Largo" and [v.clef for v in vs] == ["treble", "bass"] and not lost, (name, lost)
 
