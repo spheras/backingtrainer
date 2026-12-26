@@ -98,6 +98,8 @@ let map: TimeMap,
   fullBar = 4,
   beat = 1;
 
+/** The scores of other people have this long to be drawn */
+const patience = props.card.library ? 20_000 : 0;
 /* ── Loading ─────────────────────────────────────────── */
 async function open() {
   try {
@@ -111,7 +113,7 @@ async function open() {
     if (!alive) return;
     map = new TimeMap(i.map.q, i.map.t);
     const [p] = await Promise.all([
-      loadScore({ data: f.score, transpose: name, beat: i.beat }),
+      loadScore({ data: f.score, transpose: name, beat: i.beat }, patience),
       e.load(f.backing, f.solo, i.duration),
     ]);
     if (!alive) return;
@@ -202,7 +204,7 @@ async function layout() {
   if (!w || !parsed.value) return;
   const small = Math.min(w, view.value!.clientHeight) < 480,
     zoom = settings.zoom * (small ? 1.05 : w > 1000 ? 1.5 : 1.3) * (kids.value ? 1.15 : 1);
-  const r = await layoutScore({ width: w, zoom });
+  const r = await layoutScore({ width: w, zoom }, patience);
   if (n !== lay || !alive) return;
   paper.value!.style.transform = '';
   score.value!.innerHTML = r.systems.map((s) => `<div class="sys">${s}</div>`).join('');

@@ -7,11 +7,11 @@ M:3/4
 L:1/8
 K:Bm
 V:1
-F2 | B3 d c2 | {e}d2 {c}B2 T^A2 | B3 f e2 | Td4 c2 | z2 d2 g2 | {g}f3 g e2 | a2 A2 g2 | {g}f3 g e2 | a2 A2 G2 | {G}F3 G TE2 | D4 z2 | z2 z2 e2 |
-{e}^d3 B g2 | Tf2 b4 | a2 (gf)&(ge) | T^d2 e2 z2 | f2 g2 G2 | T=c2 B2 z2 | (e3 ^c) d2 | (c2 TB)^A B2 | (gf g2) .g2 | T^A3 B c2 | z2 z2 F2 | B3 d c2 |
-{e}d2 {c}B2 T^A2 | B3 f e2 | Td4 c2 | z2 f2 (e3/2f//g//) | f2 B2 c2 | {c}d3 e c2 | f2 B2 c2 | {c}d3 e c2 | b2 B2 ec | {c}d3 e c2 | B2 E2 F2 | B4 z2 |]
+F2 | B3 d c2 | {e1}d2 {c1}B2 T^A2 | B3 f e2 | Td4 c2 | z2 d2 g2 | {g1}f3 g e2 | a2 A2 g2 | {g1}f3 g e2 | a2 A2 G2 | {G1}F3 G TE2 | D4 z2 | z2 z2 e2 |
+{e1}^d3 B g2 | Tf2 b4 | a2 (gf)&(ge) | T^d2 e2 z2 | f2 g2 G2 | T=c2 B2 z2 | (e3 ^c) d2 | (c2 TB)^A B2 | (gf g2) .g2 | T^A3 B c2 | z2 z2 F2 | B3 d c2 |
+{e1}d2 {c1}B2 T^A2 | B3 f e2 | Td4 c2 | z2 f2 (e3/2f//g//) | f2 B2 c2 | {c1}d3 e c2 | f2 B2 c2 | {c1}d3 e c2 | b2 B2 ec | {c1}d3 e c2 | B2 E2 F2 | B4 z2 |]
 V:2
-z2 | z4 F2 | B3 d c2 | {e}d2 {c}B2 T^A2 | B3 f e2 | Td4 c2 | z2 d2 g2 | {g}f3 g e2 | a2 A2 g2 | {g}f3 g e2 | a2 A2 G2 | {G}F3 G TE2 | D4 z2 |
-z2 z2 e2 | {e}^d3 B g2 | Tf2 b4 | a2 (gf)&(ge) | T^d2 e2 z2 | f2 g2 G2 | T=c2 B2 z2 | (e3 ^c) d2 | (c2 TB)^A B2 | (gf g2) .g2 | T^A3 B c2 |
-z2 z2 F2 | B3 d c2 | {e}d2 {c}B2 T^A2 | B3 f e2 | Td4 c2 | z2 f2 (e3/2f//g//) | f2 B2 c2 | {c}d3 e c2 | f2 B2 c2 | {c}d3 e c2 | b2 B2 ec |
-{c}d3 e c2 | B4 z2 |]
+z2 | z4 F2 | B3 d c2 | {e1}d2 {c1}B2 T^A2 | B3 f e2 | Td4 c2 | z2 d2 g2 | {g1}f3 g e2 | a2 A2 g2 | {g1}f3 g e2 | a2 A2 G2 | {G1}F3 G TE2 | D4 z2 |
+z2 z2 e2 | {e1}^d3 B g2 | Tf2 b4 | a2 (gf)&(ge) | T^d2 e2 z2 | f2 g2 G2 | T=c2 B2 z2 | (e3 ^c) d2 | (c2 TB)^A B2 | (gf g2) .g2 | T^A3 B c2 |
+z2 z2 F2 | B3 d c2 | {e1}d2 {c1}B2 T^A2 | B3 f e2 | Td4 c2 | z2 f2 (e3/2f//g//) | f2 B2 c2 | {c1}d3 e c2 | f2 B2 c2 | {c1}d3 e c2 | b2 B2 ec |
+{c1}d3 e c2 | B4 z2 |]

@@ -17,7 +17,16 @@ A folder in `app/public/content/<id>/`:
 | `backing.mp3` | the accompaniment; missing in pieces for one (`alone`) and in duets (`duo`), where the app plays the other voice |
 | `sample.mp3` | 22 seconds to know what it is about |
 
-`index.json` is the list, and `es.json` the texts in Spanish. A piece with a recording takes 1–3 MB and GitHub Pages admits 1 GB in all; studies and duets take almost nothing.
+`index.json` is the list, `es.json` the texts in Spanish and `library.json` the card of the whole, which `build.index()` and `publish.py` write: it is the format of any [library](make-a-library.md), and `python -m bt.library check ../app/public/content` reviews ours like the rest. A piece with a recording takes 1–3 MB and GitHub Pages admits 1 GB in all; studies and duets take almost nothing.
+
+## Two places
+
+There are two official libraries, and there will not be more:
+
+- **The one in the app** (`app/public/content`, published with it) is a **selection**: what whoever opens it for the first time should find. Chosen pieces with an accompaniment, and a taste of everything else.
+- **[backingtrainer-music](https://github.com/spheras/backingtrainer-music)** is for **whole books**: methods, studies, sets of duets, complete collections. The app offers it in Settings, Libraries (`OURS` in `core/libraries.ts`), and it is made like the library of anybody else, so it is also the example that the guide points to.
+
+A piece is in one of the two and never moves: progress hangs from its place. To take new pieces to the second, build them with `BT_CONTENT` pointing to another folder (`bt.build`, `bt.duos` and `bt.check` obey it), and then `python -m bt.shelf <clone of backingtrainer-music> --from <folder> <id …>`, which also leaves there today's `library.py` and guide. Push it, and GitHub publishes it.
 
 ## The ways in
 
@@ -34,7 +43,7 @@ A folder in `app/public/content/<id>/`:
 
 The first four are recorded with `python -m bt.build <id>`, the others with their own module. All of them fail if what sounds is not what is written or if a held note cannot be heard, and run the checker at the end.
 
-In hand copies, the spaces of the text split the beams, and small notes `{..}` just before a bar line finish the trill of the last note. `played` is what sounds (ornaments, staccatos, breaths) and `solo` what is written. `python -m bt.copied file.abc [reading.mxl]` checks the bars and compares them with what a machine read (Audiveris).
+In hand copies, the spaces of the text split the beams, and small notes `{..}` are crushed before the beat; with a length, `{f2}`, they lean on it and take half of the note (look at the print: with a slash or without); and just before a bar line they finish the trill of the last note. `played` is what sounds (ornaments, staccatos, breaths) and `solo` what is written. `python -m bt.copied file.abc [reading.mxl]` checks the bars and compares them with what a machine read (Audiveris).
 
 ## Checker and tidier
 

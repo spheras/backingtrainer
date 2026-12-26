@@ -1,0 +1,1453 @@
+"""Makes a library of pieces for BackingTrainer. This single file is all you need, with Python 3.10 or later: nothing else to install.
+
+    python library.py new my-library     starts a folder with everything explained inside
+    python library.py build              turns your scores into the folder `site`, ready to publish
+    python library.py try                lends it to the app on this computer, to test it before publishing
+    python library.py check ADDRESS      looks at it once published, as the app will (or at a folder)
+
+Without anything after the name (or with a double click) it starts a library, or builds the one it is in.
+The guide, step by step: docs/make-a-library.md in https://github.com/spheras/backingtrainer"""
+
+import copy
+import datetime
+import difflib
+import hashlib
+import html
+import http.server
+import io
+import json
+import os
+import re
+import secrets
+import shutil
+import sys
+import unicodedata
+import urllib.error
+import urllib.request
+import xml.etree.ElementTree as ET
+import zipfile
+from fractions import Fraction as F
+from pathlib import Path
+
+APP = "https://spheras.github.io/backingtrainer/v2/"
+OURS = {
+    "btmusicbooks": "spheras/backingtrainer-music"
+}  # an id that may get copied with our example, and where it is right
+SCHEMA = 1  # goes up only when the apps already out there could not read what is new
+
+# ── The format ──────────────────────────────────────────────────────────────────────────────────
+# What the app takes, as JSON Schema (draft 7). The app reads these same rules from app/src/core/schemas,
+# written by `python -m bt.library schemas`; a test sees that they are the same.
+
+MB = 1_000_000
+SIZES = {
+    "piece.json": MB,
+    "score.musicxml": 3 * MB,
+    "score2.musicxml": 3 * MB,
+    "backing.mp3": 20 * MB,
+    "guide.mp3": 20 * MB,
+    "sample.mp3": MB,
+}
+HEAD, LIST, WORDS = 64_000, 4 * MB, 2 * MB  # library.json, index.json and each list of texts
+LONGEST = 1200  # seconds: half an hour of music, once decoded, does not fit in a phone
+MOODS = ["fireflies", "stars", "snow", "petals", "bubbles", "confetti", "sparks", "none"]
+NAME, LICENCE = "^[a-z0-9][a-z0-9-]{0,63}$", "^[A-Za-z0-9][A-Za-z0-9.+-]{1,39}$"
+
+
+def text(most, least=0):
+    return {"type": "string", "maxLength": most} | ({"minLength": least} if least else {})
+
+
+def like(pattern):
+    return {"type": "string", "pattern": pattern}
+
+
+def number(a, b, kind="number"):
+    return {"type": kind, "minimum": a, "maximum": b}
+
+
+def many(item, most, least=0):
+    return {"type": "array", "items": item, "maxItems": most} | ({"minItems": least} if least else {})
+
+
+def record(must, **fields):
+    return {"type": "object", "required": must.split(), "properties": fields}
+
+
+def table(value):
+    return {"type": "object", "propertyNames": like(NAME), "additionalProperties": value}
+
+
+YES = {"type": "boolean"}
+PITCH, QUARTER = number(0, 127, "integer"), number(0, 20000)
+NOTE = {"type": "array", "items": [QUARTER, number(0, 2000), PITCH, number(0, 4)], "minItems": 3}
+NOTE["additionalItems"] = False
+NOTES = many(NOTE, 30000)
+SAID = {"title": text(120, 1), "subtitle": text(160), "about": text(1500)}
+SCHEMAS = {
+    "library": record(
+        "format schema id name by contact languages licence revision pieces",
+        format={"enum": ["backingtrainer-library"]},
+        schema=number(1, 1000, "integer"),
+        id=like("^([a-z2-7]{12}|backingtrainer)$"),
+        name=text(60, 1),
+        about=text(400),
+        by=text(80, 1),
+        contact=like(r"^(https://[^\s]{4,200}|[^\s@:/?&]{1,64}@[^\s@:/?&]{3,120})$"),
+        languages=many(like("^[a-z]{2,3}$"), 20, 1),
+        instruments=many(text(40, 1), 40),
+        licence=like(LICENCE),
+        updated=like("^[0-9]{4}-[0-9]{2}-[0-9]{2}$"),
+        revision=like("^[A-Za-z0-9]{1,64}$"),
+        pieces=number(0, 3000, "integer"),
+        moved=like(r"^https://[^\s]{4,280}$"),
+    ),
+    "card": record(
+        "id title subtitle composer level duration bpm palette instrument range contour size rev",
+        id=like(NAME),
+        title=SAID["title"],
+        subtitle=SAID["subtitle"],
+        composer=text(100),
+        collection=text(60),
+        kids=YES,
+        level=number(1, 5, "integer"),
+        duration=number(1, LONGEST),
+        bpm=number(10, 600),
+        beat=number(0.25, 8),
+        keyName=like("^([A-G][♭♯]? (major|minor))?$"),
+        palette=many(like("^#[0-9a-fA-F]{6}$"), 3, 3),
+        ambience={"enum": MOODS},
+        instrument=like("^[A-Z][A-Za-z ♭♯'-]{1,39}$"),
+        range=many(PITCH, 2, 2),
+        contour=many(PITCH, 64),
+        size=number(0, 60 * MB, "integer"),
+        rev=like("^[A-Za-z0-9]{1,40}$"),
+        words=like("^[A-Za-z0-9]{1,40}$"),
+        alone=YES,
+        duo=YES,
+        files={"type": "object", "properties": {k: number(1, v, "integer") for k, v in SIZES.items()}},
+    ),
+    "piece": record(
+        "meter beat bars end map solo rights",
+        meter=many(number(1, 64, "integer"), 2, 2),
+        beat=number(0.25, 8),
+        swing=YES,
+        bars=number(1, 3000, "integer"),
+        end=number(0.25, 20000),
+        map=record(
+            "q t", q=many(QUARTER, 80000, 2), t=many(number(0, LONGEST), 80000, 2)
+        ),  # quarters, and the second at which each one sounds
+        solo=NOTES,
+        second=NOTES,
+        played=many(NOTES, 2),
+        band=many(
+            {
+                "type": "array",
+                "items": [text(20), QUARTER, number(0, 2000), PITCH],
+                "minItems": 4,
+                "additionalItems": False,
+            },
+            30000,
+        ),
+        parts=many(text(40, 1), 40),
+        fire=many(QUARTER, 200),
+        reasons=many(text(120, 1), 6),
+        about=text(1500),
+        rights=text(1000, 1),
+        credits=text(1000),
+        licence=like(LICENCE),
+        source=like(r"^https://[^\s]{4,280}$"),
+    ),
+    "texts": table({"type": "object", "properties": SAID}),
+}
+SCHEMAS["index"] = record(
+    "pieces",
+    pieces=many(SCHEMAS["card"], 3000),
+    works=table(SAID["about"]),
+    withdrawn=many(like(NAME), 3000),
+)
+KINDS = {"object": dict, "array": list, "string": str, "boolean": bool}
+
+
+def wrong(x, s, at=""):
+    """What there is in `x` that the schema `s` does not let through; None if it is all right"""
+    if "enum" in s:
+        return None if x in s["enum"] else f"{at}: {show(x)} is not one of {', '.join(map(str, s['enum']))}"
+    kind = s["type"]
+    if kind in ("number", "integer"):
+        if isinstance(x, bool) or not isinstance(x, (int, float)) or kind == "integer" and x != int(x):
+            return f"{at}: a {'whole ' * (kind == 'integer')}number is expected, not {show(x)}"
+        a, b = s["minimum"], s["maximum"]
+        return None if a <= x <= b else f"{at}: {x:g} is not between {a:g} and {b:g}"
+    if not isinstance(x, KINDS[kind]):
+        return f"{at}: {show(x)} should be a {kind}"
+    if kind == "string":
+        if len(x) > s.get("maxLength", 9e9):
+            return f"{at}: {len(x)} letters, and there is room for {s['maxLength']}"
+        if len(x) < s.get("minLength", 0):
+            return f"{at}: it is empty"
+        if "pattern" in s and not re.fullmatch(s["pattern"][1:-1], x):
+            return f"{at}: {show(x)} is not written as it should be"
+    if kind == "array":
+        if not s.get("minItems", 0) <= len(x) <= s.get("maxItems", 9e9):
+            return f"{at}: it has {len(x)} things"
+        row = s["items"]
+        if isinstance(row, list) and len(x) > len(row):
+            return f"{at}: it has {len(x)} things"
+        for i, v in enumerate(x):
+            if e := wrong(v, row[i] if isinstance(row, list) else row, f"{at}[{i}]"):
+                return e
+    if kind == "object":
+        for k in s.get("required", ()):
+            if k not in x:
+                return f"{at}.{k}: it is missing"
+        for k, v in x.items():
+            if "propertyNames" in s and (e := wrong(k, s["propertyNames"], f"{at}.{k}")):
+                return e
+            r = s.get("properties", {}).get(k) or s.get("additionalProperties")
+            if r and (e := wrong(v, r, f"{at}.{k}")):
+                return e
+    return None
+
+
+def show(x):
+    s = json.dumps(x, ensure_ascii=False)
+    return s if len(s) < 60 else s[:57] + "…"
+
+
+def sense(card, piece=None):
+    """What no schema can say: that the numbers agree with each other"""
+    if card["range"][0] > card["range"][1]:
+        return "range: the lowest note is above the highest"
+    if card.get("alone") and card.get("duo"):
+        return "alone, duo: it cannot be both"
+    f = card.get("files")
+    if f is not None:
+        for k in ["piece.json", "score.musicxml"] + ["score2.musicxml"] * bool(card.get("duo")):
+            if k not in f:
+                return f"files: {k} is missing"
+        if "backing.mp3" not in f and not card.get("alone") and not card.get("duo"):
+            return "files: backing.mp3 is missing"
+    if piece is None:
+        return None
+    q, t = piece["map"]["q"], piece["map"]["t"]
+    if len(q) != len(t):
+        return "map: q and t are not equally long"
+    for a in (q, t):
+        if any(y <= x for x, y in zip(a, a[1:])):
+            return "map: it does not move forwards"
+    for k in ("solo", "second"):
+        n = piece.get(k, [])
+        if any(y[0] < x[0] for x, y in zip(n, n[1:])):
+            return f"{k}: the notes are not in order"
+    if card.get("duo") and not piece.get("second"):
+        return "second: the other voice of the duet is missing"
+    return None
+
+
+# ── Sound ───────────────────────────────────────────────────────────────────────────────────────
+
+RATES = {3: (44100, 48000, 32000), 2: (22050, 24000, 16000), 0: (11025, 12000, 8000)}
+BITS = [0, 32, 40, 48, 56, 64, 80, 96, 112, 128, 160, 192, 224, 256, 320]
+BITS2 = [0, 8, 16, 24, 32, 40, 48, 56, 64, 80, 96, 112, 128, 144, 160]
+
+
+def frame(b, i):
+    """(length in bytes, seconds) of the piece of mp3 that begins at `i`, or None if there is none"""
+    if i + 4 > len(b) or b[i] != 0xFF or b[i + 1] & 0xE6 != 0xE2:
+        return None  # only layer III
+    v, rate, bits = b[i + 1] >> 3 & 3, b[i + 2] >> 2 & 3, b[i + 2] >> 4
+    if v == 1 or rate == 3 or bits in (0, 15):
+        return None
+    hz = RATES[v][rate]
+    size = (144 if v == 3 else 72) * (BITS if v == 3 else BITS2)[bits] * 1000 // hz + (b[i + 2] >> 1 & 1)
+    return size, (1152 if v == 3 else 576) / hz
+
+
+def mp3(b):
+    """[(where it begins, seconds up to there)] and the seconds in all. Its frames are counted: what a file says of itself may be a lie"""
+    i = n = 0
+    while b[i : i + 3] == b"ID3" and len(b) > i + 10:
+        i += 10 + sum((x & 127) << 7 * (3 - k) for k, x in enumerate(b[i + 6 : i + 10]))
+    first, at, t = i, [], 0.0
+    while i < len(b):
+        f = frame(b, i)
+        if f and (at or frame(b, i + f[0])):
+            at.append((i, t))
+            t += f[1]
+            n += f[0]
+            i += f[0]
+        else:
+            i += 1
+            if not at and i - first > 5000:
+                break
+    if not at or n < 0.9 * (len(b) - first):
+        raise Fault(
+            "it is not an mp3 (changing the name of a file does not turn it into one: export it as mp3)"
+        )
+    return at, t
+
+
+# ── The score ───────────────────────────────────────────────────────────────────────────────────
+
+
+class Fault(Exception):
+    """Something that whoever makes the library has to put right, in words they can use"""
+
+
+TRANSPOSED = "it is written for a transposing instrument (B♭, E♭…), and the app needs the notes as they sound: it transposes by itself. In MuseScore, turn “Concert pitch” on and export again"
+JUMP = re.compile(r"^\s*(D\.? ?[CS]\.?( |$)|da capo|dal segno|to coda|fine\b)", re.I)
+
+
+def opened(data):
+    """The MusicXML of a file, also of a compressed one"""
+    if data[:2] == b"PK":
+        z = zipfile.ZipFile(io.BytesIO(data))
+        names = [n for n in z.namelist() if not n.startswith("META-INF") and n.endswith(("xml", ".XML"))]
+        if not names or z.getinfo(names[0]).file_size > 60 * MB:
+            raise Fault("there is no score inside")
+        data = z.read(names[0])
+    try:
+        root = ET.fromstring(data)
+    except ET.ParseError as e:
+        raise Fault(f"it is not MusicXML ({e}). In your music program: Export, MusicXML") from None
+    if root.tag != "score-partwise" or root.find("part/measure") is None:
+        raise Fault("it is not a MusicXML score. In your music program: Export, MusicXML")
+    return root
+
+
+class Marks:
+    """What a bar says about where to go next"""
+
+    def __init__(self, m):
+        def sound(k):
+            return any(s.get(k) not in (None, "no") for s in m.iter("sound"))
+
+        r = {x.get("direction"): x for x in m.iter("repeat")}
+        self.begin = "forward" in r
+        self.end = min(8, int(r["backward"].get("times") or 2)) if "backward" in r else 0
+        self.dacapo, self.dalsegno = sound("dacapo"), sound("dalsegno")
+        self.fine, self.tocoda = sound("fine"), sound("tocoda")
+        self.segno = sound("segno") or m.find(".//segno") is not None
+        self.coda = sound("coda") or m.find(".//coda") is not None and not self.tocoda
+        self.opens = {x for e in m.iter("ending") if e.get("type") == "start" for x in number_list(e)}
+        self.shuts = any(e.get("type") in ("stop", "discontinue") for e in m.iter("ending"))
+        self.volta, self.last = set(), 0
+
+
+def number_list(e):
+    return [int(x) for x in re.findall(r"\d+", e.get("number") or "")] or [1]
+
+
+def order(measures):
+    """The bars as they are played: with the repeats, their endings, and the D.C. and D.S."""
+    k = [Marks(m) for m in measures]
+    now, group = set(), []
+    for x in k:
+        now = x.opens or now
+        x.volta = now
+        if now:
+            group.append(x)
+        elif group:
+            group = []
+        for g in group:
+            g.last = max(g.last, *x.volta)
+        if x.shuts:
+            now = set()
+    out, i, start, lap, jumped = [], 0, 0, 1, False
+    while i < len(k):
+        if len(out) > 3000:
+            raise Fault("its repeats never end")
+        x = k[i]
+        if x.begin and i != start:
+            start, lap = i, 1
+        if x.volta and not (x.last in x.volta if jumped else lap in x.volta):
+            i += 1
+            continue
+        out.append(i)
+        if x.end and not jumped and lap < (x.last or x.end):
+            lap += 1
+            i = start
+            continue
+        if x.end or x.volta and (i + 1 == len(k) or not k[i + 1].volta):
+            start, lap = i + 1, 1
+        if jumped and x.fine:
+            break
+        if jumped and x.tocoda:
+            i = next((j for j, y in enumerate(k) if y.coda and j > i), i + 1)
+        elif (x.dacapo or x.dalsegno) and not jumped:
+            jumped = True
+            i = 0 if x.dacapo else next((j for j, y in enumerate(k) if y.segno), 0)
+        else:
+            i += 1
+    return out
+
+
+FORCE = ("divisions", "key", "time", "staves", "clef")  # in the order that MusicXML wants
+
+
+def in_force(measures):
+    """The key, the metre, the clefs… that each bar finds when it begins, and at the end what the last one leaves"""
+    now, out = {}, []
+    for m in measures:
+        out.append(dict(now))
+        for a in m.iter("attributes"):
+            for e in a:
+                if e.tag in FORCE:
+                    now[e.tag, e.get("number")] = e
+    return [*out, now]
+
+
+def unroll(root):
+    """Writes the repeats out: on the stand the score only moves forwards. -> whether there was anything to write"""
+    parts = root.findall("part")
+    path = order(parts[0].findall("measure"))
+    if not any(root.iter("repeat")) and path == list(range(len(path))):
+        return False
+    for part in parts:
+        ms = part.findall("measure")
+        state = in_force(ms)
+        for m in ms:
+            part.remove(m)
+        for n, i in enumerate(path):
+            if i >= len(ms):
+                raise Fault("its parts do not have the same number of bars")
+            m = copy.deepcopy(ms[i])
+            for e in m.iter():
+                e.attrib.pop("id", None)
+            if n and path[n - 1] != i - 1:
+                own = {
+                    (e.tag, e.get("number")) for a in m.findall("attributes")[:1] for e in a if a is head(m)
+                }
+                left = state[path[n - 1] + 1]
+                back = [
+                    e for k, e in state[i].items() if left.get(k) is not e and k not in own
+                ]  # what was different here the first time
+                if back:
+                    a = ET.Element("attributes")
+                    a.extend(sorted(map(copy.deepcopy, back), key=lambda e: FORCE.index(e.tag)))
+                    m.insert(0, a)
+            plain(m)
+            part.append(m)
+    return True
+
+
+def head(m):
+    return next((e for e in m if e.tag not in ("print", "barline")), None)
+
+
+def plain(m):
+    """Takes away the signs of the repeats that are already written out"""
+    for b in m.findall("barline"):
+        had = [e for e in b if e.tag in ("repeat", "ending")]
+        for e in had:
+            b.remove(e)
+        if had:
+            m.remove(b)
+    for d in m.findall("direction"):
+        said = "".join(w.text or "" for w in d.iter("words"))
+        if d.find(".//segno") is not None or d.find(".//coda") is not None or JUMP.search(said):
+            m.remove(d)
+
+
+PC = {"C": 0, "D": 2, "E": 4, "F": 5, "G": 7, "A": 9, "B": 11}
+UNIT = {"whole": 4, "half": 2, "quarter": 1, "eighth": F(1, 2), "16th": F(1, 4)}
+
+
+def pitch(p):
+    """The number of a note, 60 for the C in the middle"""
+    alter = round(float(p.findtext("alter") or 0))
+    return PC[p.findtext("step")] + alter + 12 * int(p.findtext("octave")) + 12
+
+
+class Score:
+    """A score, already unrolled. `notes`: (quarter, length, midi) of the tune; `bars`: the quarter at which each begins"""
+
+    def __init__(self, data):
+        root = opened(data)
+        for t in root.iter("transpose"):
+            if int(t.findtext("chromatic") or 0):
+                raise Fault(TRANSPOSED)
+        said = " ".join(w.text or "" for w in root.iter("words"))
+        self.lost = bool(re.search(r"\bD\.? ?[CS]\.", said)) and not any(
+            s.get("dacapo") or s.get("dalsegno") for s in root.iter("sound")
+        )
+        self.changed = unroll(root) or data[:2] == b"PK"
+        self.data = (
+            b'<?xml version="1.0" encoding="UTF-8"?>\n' + ET.tostring(root, "utf-8") if self.changed else data
+        )
+        parts = [p.findall("measure") for p in root.findall("part")]
+        self.parts = len(parts)
+        self.title = (root.findtext("work/work-title") or root.findtext("movement-title") or "").strip()
+        self.composer = next(
+            ((c.text or "").strip() for c in root.iter("creator") if c.get("type") == "composer"), ""
+        )
+        self.meter, self.fifths, self.mode = None, 0, ""
+        self.bars, self.notes, self.tempos = [], [], []
+        q = F(0)
+        div = [1] * len(parts)
+        for i in range(len(parts[0])):
+            size = F(0)
+            for n, ms in enumerate(parts):
+                if i < len(ms):
+                    top, div[n] = self.bar(ms[i], q, div[n], not n)
+                    size = max(size, top)
+            if size:  # some editions leave empty bars behind
+                self.bars.append(q)
+            q += size
+        self.end = q
+        self.tie()
+        if not self.notes:
+            raise Fault(
+                "the first part has no notes: the instrument that is going to be played has to be the first one"
+            )
+
+    def bar(self, m, q, div, tune):
+        pos = top = last = F(0)
+        lean = []  # small notes without a slash: they lean on the beat, and take half of the note after them
+        for e in m:
+            if e.tag == "attributes":
+                div = int(float(e.findtext("divisions") or div))
+                if tune:
+                    self.signs(e)
+            elif e.tag == "backup":
+                pos -= F(e.findtext("duration") or 0) / div
+            elif e.tag == "forward":
+                pos += F(e.findtext("duration") or 0) / div
+            elif e.tag in ("direction", "sound"):
+                self.tempo(e, q + pos)
+            elif e.tag == "note" and e.find("grace") is not None:
+                if tune and e.find("grace").get("slash") != "yes" and e.find("pitch") is not None:
+                    lean += [] if e.find("chord") is not None else [pitch(e.find("pitch"))]
+            elif e.tag == "note":
+                d = F(e.findtext("duration") or 0) / div
+                at = last if e.find("chord") is not None else pos
+                if e.find("chord") is None:
+                    last = pos
+                    pos += d
+                p = e.find("pitch")
+                if tune and p is not None and e.find("cue") is None and (e.findtext("staff") or "1") == "1":
+                    ties = {t.get("type") for t in e.findall("tie")}
+                    if lean and "stop" not in ties and e.find("chord") is None:
+                        d /= 2
+                        w = d / len(lean)
+                        self.notes += [[q + at + w * i, w, m, set()] for i, m in enumerate(lean)]
+                        at += d
+                    lean = []
+                    self.notes.append([q + at, d, pitch(p), ties])
+            top = max(top, pos)
+        return top, div
+
+    def signs(self, e):
+        t, k = e.find("time"), e.find("key")
+        if t is not None and self.meter is None and (t.findtext("beats") or "").isdigit():
+            self.meter = [int(t.findtext("beats")), int(t.findtext("beat-type"))]
+        if k is not None and not self.notes:
+            self.fifths, self.mode = int(k.findtext("fifths") or 0), k.findtext("mode") or ""
+
+    def tempo(self, e, q):
+        s = e if e.tag == "sound" else e.find("sound")
+        bpm = s is not None and s.get("tempo")
+        m = e.find(".//metronome")
+        if not bpm and m is not None and re.fullmatch(r"[\d.]+", (m.findtext("per-minute") or "").strip()):
+            unit = UNIT.get(m.findtext("beat-unit"), 1) * (
+                F(3, 2) if m.find("beat-unit-dot") is not None else 1
+            )
+            bpm = float(m.findtext("per-minute")) * float(unit)
+        if bpm and 10 <= float(bpm) <= 600:
+            self.tempos.append((q, float(bpm)))
+
+    def tie(self):
+        """Joins what is tied, and of what sounds at once keeps the highest"""
+        out, open_ = [], {}
+        for q, d, midi, tie in sorted(self.notes, key=lambda n: (n[0], -n[2])):
+            o = open_.get(midi)
+            if "stop" in tie and o and o[0] + o[1] == q:
+                o[1] += d
+            elif not d or out and out[-1][0] == q:
+                continue
+            else:
+                o = [q, d, midi]
+                out.append(o)
+            if "start" in tie:
+                open_[midi] = o
+            else:
+                open_.pop(midi, None)
+        self.notes = out
+
+    @property
+    def beat(self):
+        n, unit = self.meter or [4, 4]
+        return 1.5 if unit == 8 and n % 3 == 0 else 2 if (n, unit) == (2, 2) else 4 / unit
+
+
+SHARPS, TONICS = [6, 1, 8, 3, 10, 5, 0], "F♭ C♭ G♭ D♭ A♭ E♭ B♭ F C G D A E B F♯ C♯ G♯ D♯ A♯".split()
+
+
+def key_of(score, said):
+    """The name of the key (“E minor”), and the notes of its scale"""
+    n = score.fifths
+    root = 7 * n % 12  # of the major one
+    if said:
+        if not re.fullmatch("[A-G][♭♯]? (major|minor)", said):
+            raise Fault(f"key: “{said}” should be like “G major” or “B♭ minor”")
+        name = said
+    else:
+        minor = score.mode == "minor" or not score.mode and (score.notes[-1][2] - root) % 12 == 9
+        name = f"{TONICS[n + 8 + 3 * minor]} {'minor' if minor else 'major'}" if -7 <= n <= 7 else ""
+    return name, {(root + x) % 12 for x in (0, 2, 4, 5, 7, 9, 11)}
+
+
+SPELT = ["C", "C♯", "D", "E♭", "E", "F", "F♯", "G", "G♯", "A", "B♭", "B"]
+
+
+def grade(notes, sec, fifths, scale):
+    """How hard it is, from 1 to 5, and why. The yardstick is that of tools/bt/level.py (the pieces of the app)"""
+    ms = sorted(n[2] for n in notes)
+    lo, hi = ms[len(ms) // 100], ms[-1 - len(ms) // 100]
+    durs = [sec(q + d) - sec(q) for q, d, _ in notes]
+    span = max(1, sec(notes[-1][0] + notes[-1][1]) - sec(notes[0][0]))
+    why = []
+
+    def part(x):
+        return sum(d < x for d in durs) / len(durs)
+
+    def named(m):
+        return f"{SPELT[m % 12]}{m // 12 - 1}"
+
+    pts = 0 if hi <= 76 else 1 if hi <= 79 else 2 if hi <= 83 else 3 if hi <= 88 else 4
+    pts += 0 if lo >= 65 else 0.5 if lo >= 62 else 1
+    if hi > 79:
+        why.append(f"goes up to {named(ms[-1])}")
+    if lo < 65:
+        why.append(f"goes down to {named(ms[0])}")
+    f = 1.5 * part(0.45) + 2.5 * part(0.27) + 3 * part(0.18)
+    if f >= 2.4:
+        why.append("has fast passages")
+    elif f < 0.15:
+        why.append("calm notes")
+    dens = len(notes) / span
+    pts += f + (0 if dens < 1.6 else 0.5 if dens < 2.4 else 1 if dens < 3.6 else 2)
+    pts += [0, 0, 0.5, 1, 1.5, 2, 2.5, 3][min(7, abs(fifths))]
+    if abs(fifths) >= 3:
+        why.append(f"{abs(fifths)} {'sharps' if fifths > 0 else 'flats'} in the key signature")
+    chrom = sum(m % 12 not in scale for m in ms) / len(ms)
+    if chrom > 0.06:
+        why.append("many accidentals")
+    leaps = sum(abs(a[2] - b[2]) > 7 for a, b in zip(notes, notes[1:])) / len(notes)
+    if leaps > 0.1:
+        why.append("wide leaps")
+    pts += min(1.5, chrom * 10) + min(1.5, leaps * 7)
+    return sum(pts >= x for x in (0, 2, 4, 6, 9)), why[:3] or ["few notes, close together"]
+
+
+# ── What the maker writes ───────────────────────────────────────────────────────────────────────
+
+ABOUT_LIBRARY = "id name about by contact language licence rights credits instrument moved withdrawn".split()
+ABOUT_PIECE = "title subtitle composer collection about licence rights credits source level children bpm beat starts key colours mood with instrument".split()
+MORE = (
+    "map",
+    "played",
+    "band",
+    "swing",
+)  # what another program may know better than the score: minuet.more.json
+MANY = ("title", "subtitle", "about")  # what can be said in several languages: about.es
+FILL = "WRITE HERE"
+
+
+def notes_of(path, known):
+    """Reads a page of `name: what it is`. A line that begins with a space goes on with the one before; # is a comment"""
+    out, last = {}, None
+    raw = path.read_bytes()
+    try:
+        page = raw.decode("utf-8-sig")
+    except UnicodeDecodeError:
+        page = raw.decode("cp1252")  # the old Notepad
+    for n, l in enumerate(page.splitlines(), 1):
+        if not l.strip() or l.lstrip()[0] == "#":
+            continue
+        if l[0] in " \t" and last:
+            out[last] = f"{out[last]} {l.strip()}".strip()
+            continue
+        k, colon, v = l.partition(":")
+        k = k.strip().lower()
+        base = k.split(".")[0]
+        ok = base in known and (
+            k == base or base in MANY and "title" in known and re.fullmatch(r"[a-z]{2,3}", k[len(base) + 1 :])
+        )
+        if not colon or not (ok or base == "work" and "id" in known):
+            near = difflib.get_close_matches(base, known, 1)
+            raise Fault(
+                f"line {n}, “{l.strip()[:50]}”: "
+                + (
+                    f"there is no “{k}” here" + (f"; did you mean “{near[0]}”?" if near else "")
+                    if colon
+                    else "it should be a name, a colon and what it is (begin with a space to go on with the line above)"
+                )
+            )
+        if k in out:
+            raise Fault(f"line {n}: “{k}” is said twice")
+        out[k] = v.strip()
+        last = k
+    for k, v in out.items():
+        if FILL in v:
+            raise Fault(f"“{k}” is still to be written")
+    return {k: tidy(v) for k, v in out.items() if v}
+
+
+def tidy(s):
+    """Without the invisible characters that the app takes away"""
+    return "".join(c for c in s if unicodedata.category(c) not in ("Cc", "Cf", "Co", "Cs")).strip()
+
+
+def slug(name):
+    s = unicodedata.normalize("NFD", name).encode("ascii", "ignore").decode().lower()
+    return re.sub(r"[^a-z0-9]+", "-", s).strip("-")[:64].strip("-")
+
+
+def figure(said, k, a, b, otherwise=None):
+    if k not in said:
+        return otherwise
+    try:
+        x = float(said[k].replace(",", "."))
+    except ValueError:
+        raise Fault(f"{k}: “{said[k]}” is not a number") from None
+    if not a <= x <= b:
+        raise Fault(f"{k}: {x:g} is not between {a} and {b}")
+    return x
+
+
+PALETTES = [
+    "#12343b #2c7a7b #ffb454",
+    "#2b2050 #7a5cc4 #ffc2d4",
+    "#5b2a4a #e06c5a #ffd28a",
+    "#0b3350 #1f8a9e #ffe08a",
+    "#174a3a #5fa84f #ffe36e",
+    "#3a1a1a #b0603f #ffe7bf",
+    "#101f3d #5b78b5 #f8dcc0",
+    "#4b2140 #c9668a #ffe6c9",
+]
+LICENCES = "CC0-1.0 CC-BY-4.0 CC-BY-3.0 CC-BY-SA-4.0 CC-BY-SA-3.0 CC-BY-NC-4.0 CC-BY-NC-SA-4.0 CC-BY-ND-4.0 CC-BY-NC-ND-4.0 GPL-3.0-only GPL-3.0-or-later LicenseRef-Public-Domain LicenseRef-With-Permission".split()
+SCORES = (".musicxml", ".xml", ".mxl")
+LEAD, TAIL = 0.6, 1.2  # seconds before and after a piece without a recording
+
+
+class Piece:
+    """One piece of the folder `pieces`: name.musicxml, and beside it, if there are any, name.txt, name.mp3, name.2.musicxml…"""
+
+    def __init__(self, path, library):
+        self.path, self.library, self.warnings = path, library, []
+        self.stem = path.name[: -len(path.suffix)]
+        self.id = slug(self.stem)
+        self.files = {}
+
+    def beside(self, *ends):
+        for e in ends:
+            p = self.path.with_name(self.stem + e)
+            if p.exists():
+                return p
+        return None
+
+    def sound(self, end, name):
+        p = self.beside(end)
+        if not p:
+            return 0
+        b = p.read_bytes()
+        if len(b) > SIZES[name]:
+            raise Fault(
+                f"{p.name}: {len(b) / MB:.0f} MB, and there is room for {SIZES[name] / MB:.0f}. Export it at 160 kbps"
+            )
+        try:
+            at, long = mp3(b)
+        except Fault as e:
+            raise Fault(f"{p.name}: {e}") from None
+        self.files[name] = b
+        if name == "backing.mp3" and not self.beside(".sample.mp3"):
+            cut = next((i for i, t in at if t >= 22), len(b))
+            self.files["sample.mp3"] = b[at[0][0] : min(cut, MB)]
+        return long
+
+    def score(self, p, name):
+        try:
+            s = Score(p.read_bytes())
+        except Fault as e:
+            raise Fault(f"{p.name}: {e}") from None
+        except (ValueError, KeyError, TypeError, ZeroDivisionError, zipfile.BadZipFile) as e:
+            raise Fault(f"{p.name}: it cannot be understood ({type(e).__name__}: {e})") from None
+        if len(s.data) > SIZES[name]:
+            raise Fault(f"{p.name}: the score is too big: {len(s.data) / MB:.1f} MB")
+        if s.lost:
+            self.warnings.append(
+                f"{p.name}: it says D.C. or D.S. only in words, so it will not be obeyed. Use the sign of your music program"
+            )
+        self.files[name] = s.data
+        return s
+
+    def times(self, s, said, long):
+        """The second at which every beat sounds: (quarters, seconds), and how long the piece is"""
+        beat = figure(said, "beat", 0.25, 8, s.beat)
+        bpm = figure(said, "bpm", 10, 400)
+        marks = self.beside(".bars.txt")
+        if marks:
+            if not long:
+                raise Fault(
+                    f"{marks.name}: it marks the bars of a recording, and there is no {self.stem}.mp3"
+                )
+            t = [
+                float(m[1].replace(",", "."))
+                for m in re.finditer(r"^\s*(\d+(?:[.,]\d+)?)", marks.read_text("utf-8-sig"), re.M)
+            ]
+            if not 2 <= len(t) <= len(s.bars) + 1 or any(b <= a for a, b in zip(t, t[1:])):
+                raise Fault(
+                    f"{marks.name}: {len(t)} marks for {len(s.bars)} bars (with the repeats). One is needed at the beginning of each bar, at least the first two, and in order"
+                )
+            q = [float(x) for x in [*s.bars, s.end][: len(t)]]
+            if q[-1] < s.end:
+                t.append(t[-1] + (float(s.end) - q[-1]) * (t[-1] - t[-2]) / (q[-1] - q[-2]))
+                q.append(float(s.end))
+            return q, t, beat, long
+        first = figure(said, "starts", 0, 600, 0.0 if long else LEAD)
+        points = [(F(0), bpm * beat)] if bpm else s.tempos or [(F(0), 100 * beat)]
+        if long and not bpm:
+            self.warnings.append(
+                f"no bpm in {self.stem}.txt: taking {points[0][1] / beat:g}, "
+                + ("from the score" if s.tempos else "for want of anything better")
+            )
+        if long and "starts" not in said:
+            self.warnings.append(
+                f"no starts in {self.stem}.txt: taking for granted that the first bar begins with the recording"
+            )
+        points = [(F(0), points[0][1]), *[p for p in points if 0 < p[0] < s.end]]
+        q, t = [0.0], [first]
+        for (a, v), (b, _) in zip(points, [*points[1:], (s.end, 0)]):
+            if b > a:
+                q.append(float(b))
+                t.append(t[-1] + float(b - a) * 60 / v)
+        return q, t, beat, long or t[-1] + TAIL
+
+    def more(self):
+        """What a program that made the piece says of how it is played, instead of what comes out of the score"""
+        p = self.beside(".more.json")
+        if not p:
+            return {}
+        try:
+            x = json.loads(p.read_text("utf-8-sig"))
+        except ValueError as e:
+            raise Fault(f"{p.name}: {e}") from None
+        if not isinstance(x, dict) or set(x) - set(MORE):
+            raise Fault(f"{p.name}: only {', '.join(MORE)} can be there")
+        for k, v in x.items():
+            if e := wrong(v, SCHEMAS["piece"]["properties"][k], k):
+                raise Fault(f"{p.name}: {e}")
+        return x
+
+    def make(self):
+        """-> its card for the index and its page (piece.json), and self.files"""
+        txt, lib = self.beside(".txt"), self.library
+        try:
+            said = notes_of(txt, ABOUT_PIECE) if txt else {}
+        except Fault as e:
+            raise Fault(f"{txt.name}, {e}") from None
+        s = self.score(self.path, "score.musicxml")
+        other = self.beside(*(".2" + x for x in SCORES))
+        long = self.sound(".mp3", "backing.mp3")
+        self.sound(".sample.mp3", "sample.mp3")
+        guide = self.sound(".guide.mp3", "guide.mp3")
+        two = other and self.score(other, "score2.musicxml")
+        if two and long:
+            raise Fault(
+                "a duet needs no recording: the app plays the other voice. Take away the mp3 or the second score"
+            )
+        if two and (two.end != s.end or len(two.bars) != len(s.bars)):
+            raise Fault(f"the two voices are not equally long: {len(s.bars)} and {len(two.bars)} bars")
+        if guide and not long:
+            raise Fault(f"{self.stem}.guide.mp3 goes with an accompaniment, {self.stem}.mp3")
+        q, t, beat, long = self.times(s, said, long)
+        more = self.more()
+        if "map" in more:
+            q, t = more["map"]["q"], more["map"]["t"]
+            if len(q) != len(t) or abs(q[-1] - float(s.end)) > 0.01:
+                raise Fault(f"{self.stem}.more.json: the map does not end where the score does")
+            long = long if "backing.mp3" in self.files else t[-1] + TAIL
+        if t[-1] > long + 0.5:
+            raise Fault(
+                f"with those times the score ends at {t[-1]:.1f} s, and the recording at {long:.1f}. Look at bpm and starts, and that every repeat of the score is played"
+            )
+        if long > LONGEST:
+            raise Fault(
+                f"it lasts {long / 60:.0f} minutes, and the most is {LONGEST // 60}: split it in movements"
+            )
+
+        def sec(x):
+            i = next((i for i in range(1, len(q) - 1) if q[i] >= x), len(q) - 1)
+            return t[i - 1] + (float(x) - q[i - 1]) * (t[i] - t[i - 1]) / (q[i] - q[i - 1])
+
+        name, scale = key_of(s, said.get("key"))
+        hard, why = grade(s.notes, sec, s.fifths, scale)
+        licence = said.get("licence") or lib["licence"]
+        if licence not in LICENCES:
+            self.warnings.append(f"licence “{licence}” is not one of the usual ones: is it well written?")
+        rights = said.get("rights") or lib.get("rights")
+        if not rights:
+            raise Fault(
+                f"where does the music come from, and why may it be published? Write it in {self.stem}.txt: “rights: …”"
+            )
+        tune = [n[2] for v in (s, two) if v for n in v.notes]
+        pics = said.get("colours", PALETTES[int(hashlib.sha1(self.id.encode()).hexdigest(), 16) % 8]).split()
+        k = max(1, len(s.notes) // 28)
+        title = said.get("title") or tidy(s.title) or self.stem
+        card = {
+            "id": self.id,
+            "title": title,
+            "subtitle": said.get("subtitle", ""),
+            "composer": said.get("composer") or tidy(s.composer),
+            "collection": said.get("collection", ""),
+            "kids": said.get("children", "no").lower() in ("yes", "true", "1", "si", "sí"),
+            "level": int(figure(said, "level", 1, 5, hard)),
+            "duration": round(long, 2),
+            "bpm": round(
+                float(said["bpm"].replace(",", ".")) * beat
+                if "map" in more and "bpm" in said
+                else float(s.end) * 60 / (t[-1] - t[0]),
+                1,
+            ),
+            "beat": beat,
+            "keyName": name,
+            "palette": pics,
+            "ambience": said.get("mood", "none"),
+            "instrument": said.get("instrument") or lib.get("instrument", "Flute"),
+            "range": [min(tune), max(tune)],
+            "contour": [n[2] for n in s.notes[::k]][:32],
+        }
+        if two:
+            card["duo"] = True
+        elif "backing.mp3" not in self.files:
+            card["alone"] = True
+        if not card["composer"]:
+            self.warnings.append("nobody signs it: composer (“Traditional, Irish” if it is so)")
+        page = {
+            "meter": s.meter or [4, 4],
+            "beat": beat,
+            "bars": len(s.bars),
+            "end": float(s.end),
+            "map": {"q": [round(x, 4) for x in q], "t": [round(x, 4) for x in t]},
+            "solo": rows(s),
+            **({"second": rows(two)} if two else {}),
+            "parts": [x.strip() for x in said.get("with", "").split(",") if x.strip()],
+            "reasons": [] if "level" in said and card["level"] != hard else why,
+            "about": said.get("about", ""),
+            "rights": rights,
+            "credits": said.get("credits") or lib.get("credits", ""),
+            "licence": licence,
+            **{k: v for k, v in more.items() if k != "map"},
+        } | ({"source": said["source"]} if "source" in said else {})
+        self.texts = {}
+        for x, v in said.items():
+            if "." in x:
+                what, tongue = x.split(".")
+                self.texts.setdefault(tongue, {})[what] = v
+        full = {**card, "size": 0, "rev": "0"}  # the rest is known once everything is written
+        if e := wrong(full, SCHEMAS["card"]) or wrong(page, SCHEMAS["piece"]) or sense(card, page):
+            raise Fault(e.lstrip("."))
+        return card, page
+
+
+def rows(s):
+    return [[round(float(q), 4), round(float(d), 4), m] for q, d, m in s.notes]
+
+
+# ── Building ────────────────────────────────────────────────────────────────────────────────────
+
+
+def digest(*parts):
+    h = hashlib.sha1()
+    for p in parts:
+        h.update(p)
+    return h.hexdigest()[:12]
+
+
+def dumps(x):
+    return json.dumps(x, ensure_ascii=False, separators=(",", ":"), allow_nan=False).encode()
+
+
+def seal(folder, head=None):
+    """Writes library.json: who it is, and a mark that changes when anything in the lists does"""
+    folder = Path(folder)
+    f = folder / "library.json"
+    if head is None and not f.exists():
+        return None
+    head = head or json.loads(f.read_text("utf-8"))
+    index = (folder / "index.json").read_bytes()
+    lists = [(folder / f"{x}.json").read_bytes() for x in head["languages"][1:]]
+    head = {
+        "format": "backingtrainer-library",
+        "schema": SCHEMA,
+        **head,
+        "updated": datetime.date.today().isoformat(),
+        "revision": digest(index, *lists),
+        "pieces": len(json.loads(index)["pieces"]),
+    }
+    f.write_text(json.dumps(head, ensure_ascii=False, indent=2) + "\n", "utf-8")
+    return head
+
+
+def build(folder):
+    folder = Path(folder)
+    if not (folder / "library.txt").exists():
+        raise Fault(
+            f"there is no library.txt in {folder.resolve()}. To start one:  python library.py new my-library"
+        )
+    try:
+        lib = notes_of(folder / "library.txt", ABOUT_LIBRARY)
+        for k in ("id", "name", "by", "contact", "licence"):
+            if k not in lib:
+                raise Fault(f"“{k}” is missing")
+        if (
+            lib["id"] == "backingtrainer"
+            or os.environ.get("GITHUB_REPOSITORY", home := OURS.get(lib["id"])) != home
+            and home
+        ):
+            raise Fault(
+                f"id: that one is ours. Write another, for example this, which is new:  id: {fresh()}"
+            )
+    except Fault as e:
+        raise Fault(f"library.txt, {e}") from None
+    base = lib.get("language", "en")
+    found = sorted(
+        p
+        for p in (folder / "pieces").glob("*")
+        if p.suffix.lower() in SCORES and not p.name[: -len(p.suffix)].endswith(".2")
+    )
+    if not found:
+        raise Fault(f"there are no scores (.musicxml) in {(folder / 'pieces').resolve()}")
+    made, bad, ids = [], 0, {}
+    for p in found:
+        x = Piece(p, lib)
+        try:
+            if not x.id:
+                raise Fault("its name needs some plain letter or number")
+            if x.id in ids:
+                raise Fault(f"its name is too much like that of {ids[x.id]}")
+            ids[x.id] = p.name
+            made.append((x, *x.make()))
+            print(
+                f"ok     {x.stem}: {made[-1][1]['duration']:.0f} s, level {made[-1][1]['level']}, {made[-1][2]['bars']} bars"
+            )
+        except Fault as e:
+            bad += 1
+            print(f"WRONG  {x.stem}: {e}")
+        for w in x.warnings:
+            print(f"       look at this: {w}")
+    if bad:
+        raise Fault(f"{bad} of {len(found)} pieces have to be put right. Nothing has been changed in `site`")
+    movements(made)
+    texts = {}
+    for x, *_ in made:
+        for k, v in x.texts.items():
+            texts.setdefault(k, {})[x.id] = v
+    works = {}
+    for k, v in lib.items():
+        if k.startswith("work."):
+            _, w, *tongue = k.split(".")
+            if tongue:
+                texts.setdefault(tongue[0], {}).setdefault(w, {})["about"] = v
+            else:
+                works[w] = v
+    texts.pop(base, None)
+    tmp, to = folder / "site.new", folder / "site"
+    if to.exists() and not (to / "library.json").exists():
+        raise Fault(f"{to.resolve()} is not a library made by this program: move it somewhere else")
+    shutil.rmtree(tmp, ignore_errors=True)
+    tmp.mkdir()
+    cards = []
+    for x, card, page in made:
+        d = tmp / x.id
+        d.mkdir()
+        x.files["piece.json"] = dumps({**card, **page})
+        for n, b in x.files.items():
+            (d / n).write_bytes(b)
+        cards.append(
+            card
+            | {
+                "size": sum(map(len, x.files.values())),
+                "rev": digest(*(b for n, b in sorted(x.files.items()) if n != "piece.json")),
+                "words": digest(x.files["piece.json"]),
+                "files": {n: len(b) for n, b in x.files.items()},
+            }
+        )
+    cards.sort(key=lambda c: (c["collection"], c["level"], c["title"]))
+    index = {"version": 1, "works": works, "pieces": cards}
+    if "withdrawn" in lib:
+        index["withdrawn"] = re.findall(r"[a-z0-9-]+", lib["withdrawn"])
+    (tmp / "index.json").write_bytes(dumps(index))
+    for k, v in texts.items():
+        (tmp / f"{k}.json").write_bytes(dumps(v))
+    head = {k: lib[k] for k in ("id", "name", "about", "by", "contact", "licence", "moved") if k in lib}
+    head |= {"languages": [base, *sorted(texts)], "instruments": sorted({c["instrument"] for c in cards})}
+    head = seal(tmp, head)
+    (tmp / "index.html").write_text(page_of(head, cards), "utf-8")
+    (tmp / ".nojekyll").touch()  # GitHub leaves the files as they are
+    faults = check(lambda n, most: (tmp / n).read_bytes())
+    if faults:
+        shutil.rmtree(tmp)
+        raise Fault("\n".join(faults))
+    shutil.rmtree(to, ignore_errors=True)
+    tmp.rename(to)
+    size = sum(f.stat().st_size for f in to.rglob("*") if f.is_file()) / MB
+    print(f"\n{len(cards)} pieces, {size:.1f} MB, in {to.resolve()}")
+    if size > 900:
+        print("Look at this: GitHub Pages takes up to 1 GB. Make a second library with part of them")
+    return to
+
+
+def movements(made):
+    """sonata-1, sonata-2… with the same title are the movements of a work: the app joins them by their titles"""
+    of = {}
+    for m in made:
+        w = re.fullmatch(r"(.+)-(\d+)", m[1]["id"])
+        if w:
+            of.setdefault((w[1], m[1]["title"]), []).append((m, int(w[2])))
+    for l in of.values():
+        if len(l) > 1:
+            for (x, card, _), n in l:
+                card["title"] += f" · {n}"
+                for v in x.texts.values():
+                    if "title" in v:
+                        v["title"] += f" · {n}"
+
+
+def page_of(head, cards):
+    """The page that people see when they open the address of the library in a browser"""
+    e = html.escape
+    c = cards[0]["palette"]
+    by = "".join(
+        f"<li><b>{e(p['title'])}</b> <span>{e(' · '.join(x for x in (p['composer'], p['subtitle']) if x))}</span></li>"
+        for p in cards
+    )
+    return f"""<!doctype html>
+<html lang="{head["languages"][0]}">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{e(head["name"])} · BackingTrainer</title>
+<style>
+body {{ margin: 0; background: #0c2027; color: #f7f0e1; font: 18px/1.5 system-ui, sans-serif; }}
+header {{ padding: 12vh 24px 40px; background: linear-gradient({c[0]}, {c[1]}); }}
+header > *, main {{ max-width: 680px; margin-inline: auto; }}
+h1 {{ font-size: clamp(34px, 8vw, 60px); line-height: 1.05; margin-block: 0 12px; }}
+main {{ padding: 32px 24px 80px; }}
+code {{ display: block; padding: 14px 18px; border-radius: 14px; background: #1c414b; font-size: 18px; overflow-wrap: anywhere; user-select: all; }}
+ul {{ list-style: none; padding: 0; }}
+li {{ padding: 12px 0; border-bottom: 1px solid #ffffff1c; }}
+span, small {{ color: #a8bfc2; }}
+a {{ color: #ffb454; }}
+</style>
+<header><h1>{e(head["name"])}</h1><p>{e(head.get("about", ""))}</p></header>
+<main>
+<p>This is a library of pieces for <a href="{APP}">BackingTrainer</a>. To play them, open the app, go to Settings, Libraries, Add a library, and write this address:</p>
+<code id="a">the address of this page</code>
+<ul>{by}</ul>
+<p><small>{len(cards)} pieces. {e(head["by"])} answers for them: {e(head["contact"])}. Licence: {e(head["licence"])}, unless the piece says otherwise.</small></p>
+</main>
+<script>document.getElementById("a").textContent = location.href.replace(/[^/]*$/, "")</script>
+</html>
+"""
+
+
+# ── Checking ────────────────────────────────────────────────────────────────────────────────────
+
+
+def loads(b):
+    def no(x):
+        raise ValueError(f"{x} is not a number")
+
+    return json.loads(b.decode("utf-8"), parse_constant=no)
+
+
+def check(read, sounds=True):
+    """Everything the app would refuse. `read(name, most)` gives back a file of the library"""
+    out = []
+
+    def get(name, most, schema):
+        try:
+            b = read(name, most)
+            if len(b) > most:
+                raise ValueError(f"{len(b)} bytes, and there is room for {most}")
+            x = loads(b)
+        except (OSError, ValueError) as e:
+            out.append(f"{name}: {e}")
+            return None
+        if e := wrong(x, SCHEMAS[schema]):
+            out.append(f"{name}{e if e[0] in '.[' else ' ' + e}")
+            return None
+        return x
+
+    head = get("library.json", HEAD, "library")
+    index = head and get("index.json", LIST, "index")
+    if not index:
+        return out
+    if head["schema"] > SCHEMA:
+        return ["library.json: it was made with a newer version of this program"]
+    if head["pieces"] != len(index["pieces"]):
+        out.append(f"library.json says {head['pieces']} pieces, and index.json has {len(index['pieces'])}")
+    for x in head["languages"][1:]:
+        get(f"{x}.json", WORDS, "texts")
+    seen = set()
+    for c in index["pieces"]:
+        id = c["id"]
+        if id in seen:
+            out.append(f"{id}: it is twice in index.json")
+        seen.add(id)
+        p = get(f"{id}/piece.json", SIZES["piece.json"], "piece")
+        if e := p and sense(c, p):
+            out.append(f"{id}: {e}")
+        for n, size in c.get("files", {}).items():
+            if n == "piece.json" or not sounds and n.endswith("mp3"):
+                continue
+            try:
+                b = read(f"{id}/{n}", SIZES[n])
+                if len(b) != size:
+                    raise ValueError(
+                        f"it has {len(b)} bytes, and index.json says {size}: is it half uploaded?"
+                    )
+                if n.endswith(".mp3") and mp3(b)[1] > LONGEST:
+                    raise ValueError("it is too long")
+                if n.endswith("xml") and b[:2] == b"PK":
+                    raise ValueError("it is compressed")
+            except (OSError, ValueError, Fault) as e:
+                out.append(f"{id}/{n}: {e}")
+    return out
+
+
+def address(x):
+    """name/library, github.com/name/library or the address itself -> https://name.github.io/library/"""
+    x = x.strip()
+    m = re.fullmatch(r"(?:https://)?(?:www\.)?(?:github\.com/)?([\w-]+)/([\w.-]+?)/?", x)
+    if m:
+        return f"https://{m[1].lower()}.github.io/{m[2]}/"
+    if "://" not in x:
+        x = ("http://" if re.match(r"localhost|127\.", x) else "https://") + x
+    return re.sub(r"(library\.json|index\.html)?$", "", re.sub(r"[?#].*", "", x)).rstrip("/") + "/"
+
+
+class Still(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, to):
+        raise OSError(
+            f"it sends elsewhere, to {to}. The app does not follow: give people that address instead"
+        )
+
+
+def online(url):
+    """Reads a published library, and complains about what stops the app from reading it"""
+    door = urllib.request.build_opener(Still)
+    said = []
+
+    def read(name, most):
+        r = urllib.request.Request(
+            url + name, headers={"Origin": "https://example.org", "User-Agent": "library-check"}
+        )
+        try:
+            with door.open(r, timeout=30) as f:
+                if f.headers.get("Access-Control-Allow-Origin") not in ("*", "https://example.org"):
+                    if not said:
+                        said.append(1)
+                        raise OSError(
+                            "this site does not let other pages read its files (the header Access-Control-Allow-Origin: * is missing), so the app cannot open them. GitHub Pages does"
+                        )
+                return f.read(most + 1)
+        except urllib.error.HTTPError as e:
+            raise OSError(
+                f"the site says {e.code}"
+                + (": it is not there. A new site takes a few minutes to appear" if e.code == 404 else "")
+            ) from None
+        except urllib.error.URLError as e:
+            raise OSError(f"no answer ({e.reason})") from None
+
+    return read
+
+
+# ── The rest of the commands ────────────────────────────────────────────────────────────────────
+
+ALPHABET = "abcdefghijklmnopqrstuvwxyz234567"
+LIBRARY_TXT = """# This page says who your library is. After each colon, write what it asks for.
+# The lines that begin with # are explanations: the program does not read them.
+
+# Never change this once people use your library: their progress hangs from it.
+id: {id}
+
+name: {name}
+about: {about}
+
+# Who answers for it, and where to write if something is wrong: an https address or an e-mail. Everybody will see them.
+by: {by}
+contact: {contact}
+
+# The language you write in: en, es, fr, de…
+language: en
+
+# The licence of what you publish, for the pieces that do not say another. The usual ones:
+#   CC0-1.0        do as you like with it
+#   CC-BY-4.0      do as you like, saying that it is mine
+#   CC-BY-SA-4.0   the same, and what you make with it has to be as free
+licence: {licence}
+
+# The instrument of the pieces that do not say another
+instrument: Flute
+"""
+README = """Put here, for each piece, files with the same name and these endings:
+
+  minuet.musicxml      the score: the only one that is needed (.mxl is fine too)
+  minuet.txt           title, composer, where it comes from… (see example.txt)
+  minuet.mp3           the accompaniment, without the solo instrument
+  minuet.bars.txt      if the tempo moves: the second at which each bar begins
+  minuet.guide.mp3     the solo instrument on its own, as long as the accompaniment
+  minuet.sample.mp3    some twenty seconds, to know what it is about
+  minuet.2.musicxml    the second voice of a duet (without an mp3: the app plays it)
+
+The name of the score is for ever: people's progress hangs from it.
+This file and example.txt are not read. You can delete them.
+"""
+EXAMPLE = """# Copy this page with the name of your score: minuet.txt for minuet.musicxml.
+# Only `rights` is compulsory; delete the lines you do not need.
+
+title: Minuet in G
+subtitle: From the notebook for Anna Magdalena Bach
+composer: Christian Petzold
+about: Two or three sentences for whoever is going to play it: what it is, and what to watch.
+
+# Where the music comes from, and why it may be published
+rights: Work in the public domain (1725). Typed by me from the manuscript.
+licence: CC0-1.0
+
+# With an mp3: beats a minute, and the second at which the first bar begins
+bpm: 104
+starts: 0.6
+
+# From 1 (first notes) to 5. Without it, the program works it out
+level: 2
+# yes: it can also be seen in the children's mode, if the grown-ups allow it
+children: no
+"""
+
+
+def fresh():
+    return "".join(secrets.choice(ALPHABET) for _ in range(12))
+
+
+def new(folder):
+    folder = Path(folder)
+    if (folder / "library.txt").exists():
+        raise Fault(f"there is already a library in {folder.resolve()}")
+    ask = sys.stdin.isatty()
+
+    def of(question):
+        try:
+            return ask and input(f"{question} ").strip() or FILL
+        except EOFError:  # nobody is there
+            return FILL
+
+    said = {
+        "name": of("What will your library be called?"),
+        "about": of("What is in it? (a sentence)"),
+        "by": of("Who makes it? (a name that everybody will see)"),
+        "contact": of("Where can people write if something is wrong? (an e-mail or an https address)"),
+        "licence": "CC-BY-SA-4.0",
+    }
+    (folder / "pieces").mkdir(parents=True, exist_ok=True)
+    (folder / "library.txt").write_text(LIBRARY_TXT.format(id=fresh(), **said), "utf-8")
+    (folder / "pieces/README.txt").write_text(README, "utf-8")
+    (folder / "pieces/example.txt").write_text(EXAMPLE, "utf-8")
+    mine = Path(__file__).resolve()
+    if not (folder / "library.py").exists():
+        shutil.copy(mine, folder / "library.py")
+    print(
+        f"\nDone: {folder.resolve()}\n"
+        "  1. Open library.txt and finish it.\n"
+        "  2. Put your scores in the folder pieces (its README.txt says how).\n"
+        "  3. python library.py build"
+    )
+
+
+class Lend(http.server.SimpleHTTPRequestHandler):
+    def end_headers(self):
+        self.send_header("Access-Control-Allow-Origin", "*")
+        self.send_header("Access-Control-Allow-Private-Network", "true")
+        self.send_header("Cache-Control", "no-store")
+        super().end_headers()
+
+    def log_message(self, *a):
+        pass
+
+
+def lend(folder, port=8000):
+    to = Path(folder)
+    to = to if (to / "library.json").exists() else to / "site"
+    if not (to / "library.json").exists():
+        raise Fault("there is nothing to try yet:  python library.py build")
+
+    def handler(*a):
+        return Lend(*a, directory=str(to))
+
+    with http.server.ThreadingHTTPServer(("127.0.0.1", port), handler) as s:
+        print(
+            f"In Chrome or Edge, on this computer, open  {APP}\n"
+            f"Settings, Libraries, Add a library, and write:  localhost:{port}\n\n"
+            "If the browser asks whether that page may reach this computer, say yes.\n"
+            "Leave this window open while you try it. To finish: Ctrl+C",
+            flush=True,
+        )
+        try:
+            s.serve_forever()
+        except KeyboardInterrupt:
+            pass
+
+
+def schemas(folder):
+    for k, v in SCHEMAS.items():
+        v = {"$schema": "http://json-schema.org/draft-07/schema#", "title": k, **v}
+        (Path(folder) / f"{k}.json").write_text(json.dumps(v, ensure_ascii=False, indent=2) + "\n", "utf-8")
+
+
+def main(args):
+    what, rest = (args[0], args[1:]) if args else ("build" if Path("library.txt").exists() else "new", [])
+    if what == "new":
+        new(rest[0] if rest else "my-library")
+    elif what == "build":
+        build(rest[0] if rest else ".")
+        print("To try it before publishing:  python library.py try")
+    elif what == "try":
+        lend(rest[0] if rest else ".", int(rest[1]) if len(rest) > 1 else 8000)
+    elif what == "check" and rest:
+        d = Path(rest[0])
+        here = d if (d / "library.json").exists() else d / "site"
+        if d.is_dir():
+            if not (here / "library.json").exists():
+                raise Fault("there is nothing to look at yet:  python library.py build")
+            faults = check(lambda n, most: (here / n).read_bytes())
+        else:
+            url = address(rest[0])
+            print(f"Looking at {url} …")
+            faults = check(online(url))
+        if faults:
+            raise Fault(
+                "\n".join(faults[:40]) + (f"\n… and {len(faults) - 40} more" if len(faults) > 40 else "")
+            )
+        print("Everything is right: the app can open it.")
+    elif what == "schemas" and rest:
+        schemas(rest[0])
+    else:
+        print(__doc__)
+
+
+if __name__ == "__main__":
+    for s in (sys.stdout, sys.stderr):
+        s.reconfigure(encoding="utf-8")
+    os.chdir(Path(__file__).resolve().parent if len(sys.argv) == 1 else ".")
+    code = 0
+    try:
+        main(sys.argv[1:])
+    except Fault as e:
+        print(f"\n{e}")
+        code = 1
+    if len(sys.argv) == 1 and sys.stdin.isatty():
+        input("\nPress Enter to close.")
+    sys.exit(code)

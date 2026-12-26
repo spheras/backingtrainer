@@ -54,6 +54,20 @@ Pictures: portraits in `core/portraits.ts`, one file each in `assets/people` (pu
 
 `index.json` has two marks for each piece: `rev`, for the recording and the score, and `words`, for its page. A word put right does not download the music again.
 
+## Libraries of other people
+
+`core/libraries.ts` keeps the list of those added by address; our own is not in it: it is always on, and it is published in the same format. A piece from outside is called `<library>:<piece>` everywhere (state, sessions, recordings), so it cannot pass for one of ours, and the identity of a library is its `id`, not its address. How they are made is in [make-a-library.md](make-a-library.md).
+
+**Everything from outside is hostile until proved otherwise**, and it has one way in:
+
+- `core/door.ts` is the only thing that asks other sites for anything: no credentials, no referrer, no redirects, and it counts the bytes as they come. A new `fetch` to a library anywhere else is a mistake.
+- `core/guard.ts` only lets through what the schemas in `core/schemas` name, with its type and its limits, and without invisible characters. The schemas are written by `tools/bt/library.py`, which the maker of the library also uses, so both sides are told the same: change them there, run `python -m bt.library schemas ../app/src/core/schemas` and Prettier. The cases that both must judge alike are in `tests/format.json`.
+- The score goes through `score/harmless.ts` like any other, and has twenty seconds to be drawn: a score of 600 KB can keep the engraver busy for a minute and more, so its worker is dismissed and another one started.
+- Texts are shown as text (never `v-html`), links go through `link()`, and mp3 files are counted frame by frame before they are decoded, because a small file can fill the memory.
+- `index.html` carries a Content-Security-Policy, only in the build (`vite.config.ts`). It forbids `eval`, and with it Playwright’s `wait_for_function`: use `a.wait` in the tests.
+
+What each library brings is kept in its own drawer of the cache, `bt-library-<id>`, under a name that does not depend on the address. A library that is off, or down, keeps everything: `tidy()` only throws away what has a newer version or what the library says is withdrawn. Its lists are read again once a day, in the background and never with a piece open; if they are wrong, the last good ones stay. One that is off is not asked anything. Removing a library deletes its drawer, never the progress.
+
 ## Languages
 
 Spanish if the browser asks for it, English for everybody else; it can be chosen in the settings. The code and the data are in English: the text goes inside `t('…')` (`core/i18n.ts`), and its translation is a line in `core/es.ts`. Lists and data stay in English inside and are translated when they are painted. Titles and comments of the pieces in Spanish are in `tools/texts/es.txt`. `tests/i18n.test.ts` and the scenarios `english` and `panels` watch over it. What people had stored from when the data was in Spanish is read by `core/once.ts`.

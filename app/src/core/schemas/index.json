@@ -1,0 +1,188 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "index",
+  "type": "object",
+  "required": ["pieces"],
+  "properties": {
+    "pieces": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "subtitle",
+          "composer",
+          "level",
+          "duration",
+          "bpm",
+          "palette",
+          "instrument",
+          "range",
+          "contour",
+          "size",
+          "rev"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 120,
+            "minLength": 1
+          },
+          "subtitle": {
+            "type": "string",
+            "maxLength": 160
+          },
+          "composer": {
+            "type": "string",
+            "maxLength": 100
+          },
+          "collection": {
+            "type": "string",
+            "maxLength": 60
+          },
+          "kids": {
+            "type": "boolean"
+          },
+          "level": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "duration": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 1200
+          },
+          "bpm": {
+            "type": "number",
+            "minimum": 10,
+            "maximum": 600
+          },
+          "beat": {
+            "type": "number",
+            "minimum": 0.25,
+            "maximum": 8
+          },
+          "keyName": {
+            "type": "string",
+            "pattern": "^([A-G][♭♯]? (major|minor))?$"
+          },
+          "palette": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$"
+            },
+            "maxItems": 3,
+            "minItems": 3
+          },
+          "ambience": {
+            "enum": ["fireflies", "stars", "snow", "petals", "bubbles", "confetti", "sparks", "none"]
+          },
+          "instrument": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Za-z ♭♯'-]{1,39}$"
+          },
+          "range": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 127
+            },
+            "maxItems": 2,
+            "minItems": 2
+          },
+          "contour": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 127
+            },
+            "maxItems": 64
+          },
+          "size": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 60000000
+          },
+          "rev": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9]{1,40}$"
+          },
+          "words": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9]{1,40}$"
+          },
+          "alone": {
+            "type": "boolean"
+          },
+          "duo": {
+            "type": "boolean"
+          },
+          "files": {
+            "type": "object",
+            "properties": {
+              "piece.json": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 1000000
+              },
+              "score.musicxml": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 3000000
+              },
+              "score2.musicxml": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 3000000
+              },
+              "backing.mp3": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 20000000
+              },
+              "guide.mp3": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 20000000
+              },
+              "sample.mp3": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 1000000
+              }
+            }
+          }
+        }
+      },
+      "maxItems": 3000
+    },
+    "works": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+      },
+      "additionalProperties": {
+        "type": "string",
+        "maxLength": 1500
+      }
+    },
+    "withdrawn": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+      },
+      "maxItems": 3000
+    }
+  }
+}

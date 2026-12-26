@@ -6,6 +6,6 @@ M:2/4
 L:1/8
 K:Dm
 V:1
-|: d d2 (e/f/) | (e^c d)&(d/f/) | a a2 (g/f/) | {f}e4 | g g2 (a/b/) | a a2 (g/f/) | e(g/f/) (e/d/)&(^c/d/) | {f}e4 :|: (Ag) z/(g/f/e/) | (fd) z/(f/e/d/) | (Ag) z/(g/f/e/) | (fd) z/(d/f/a/) | b b2 (a/g/) | f a2 (g/f/) | e(g/f/) (e/d/)&(^c/e/) | {e}d4 :|
+|: d d2 (e/f/) | (e^c d)&(d/f/) | a a2 (g/f/) | {f2}e4 | g g2 (a/b/) | a a2 (g/f/) | e(g/f/) (e/d/)&(^c/d/) | {f2}e4 :|: (Ag) z/(g/f/e/) | (fd) z/(f/e/d/) | (Ag) z/(g/f/e/) | (fd) z/(d/f/a/) | b b2 (a/g/) | f a2 (g/f/) | e(g/f/) (e/d/)&(^c/e/) | {e2}d4 :|
 V:2
-|: F F2 (G/A/) | (GE F)z | f f2 (e/d/) | {d}^c4 | e2d2 | ^c2d2 | G(B/A/) (G/F/)&(E/D/) | AAA2 :|: ^ceAc | dfAd | ^ceAc | dfaz | ^c2c2 | d f2 (e/d/) | G(B/A/) (G/F/)&(E/G/) | {G}F4 :|
+|: F F2 (G/A/) | (GE F)z | f f2 (e/d/) | {d2}^c4 | e2d2 | ^c2d2 | G(B/A/) (G/F/)&(E/D/) | AAA2 :|: ^ceAc | dfAd | ^ceAc | dfaz | ^c2c2 | d f2 (e/d/) | G(B/A/) (G/F/)&(E/G/) | {G2}F4 :|

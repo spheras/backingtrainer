@@ -1,0 +1,27 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "texts",
+  "type": "object",
+  "propertyNames": {
+    "type": "string",
+    "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+  },
+  "additionalProperties": {
+    "type": "object",
+    "properties": {
+      "title": {
+        "type": "string",
+        "maxLength": 120,
+        "minLength": 1
+      },
+      "subtitle": {
+        "type": "string",
+        "maxLength": 160
+      },
+      "about": {
+        "type": "string",
+        "maxLength": 1500
+      }
+    }
+  }
+}

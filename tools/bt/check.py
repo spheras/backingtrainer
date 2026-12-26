@@ -4,6 +4,7 @@ ERROR: it is wrong and must not be published. WARNING: look at it, and correct i
 A rule that a piece breaks on purpose goes in EXCUSED, with the reason."""
 
 import json
+import os
 import re
 import sys
 import xml.etree.ElementTree as ET
@@ -13,7 +14,9 @@ from fractions import Fraction as F
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT.parent / "app/public/content"
+OUT = Path(
+    os.environ.get("BT_CONTENT", ROOT.parent / "app/public/content")
+)  # another folder, for the pieces that go to another library
 TYPE = {
     "breve": 8,
     "whole": 4,

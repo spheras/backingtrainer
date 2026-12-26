@@ -418,13 +418,24 @@ def performed(bars, sec, beat):
                     * (1 + 0.03 * rnd.standard_normal())
                     * (1 if n.d > 0.3 else 0.94)
                 )
-                out.append([q, d, n.midi, g])
+                if n.lean and n.grace:  # they take half of the note, which is what Verovio shows
+                    w = d / 2 / len(n.grace)
+                    s = min(float(n.lean), w)
+                    for j, y in enumerate(n.grace):
+                        out.append([q + j * w, w, PCS(y), g])
+                        sung.append([q + j * s, s, PCS(y), g * 1.04])
+                    out.append([q + d / 2, d / 2, n.midi, g])
+                    q, d, g = q + s * len(n.grace), d - s * len(n.grace), g * 0.92
+                else:
+                    out.append([q, d, n.midi, g])
                 long = d
                 if "staccato" in n.marks:
                     long = min(d * 0.5, 0.5)
                 elif not inside and not n.tie:
                     long = d * 0.9
-                for j, y in enumerate(n.grace):  # just before the beat, taken from the note before
+                for j, y in enumerate(
+                    [] if n.lean else n.grace
+                ):  # just before the beat, taken from the note before
                     w = 0.085 / (sec(q) - sec(q - 0.25) if q >= 0.25 else 0.15) * 0.25
                     m = PCS(y)
                     a = q - w * (len(n.grace) - j)
@@ -492,7 +503,12 @@ def one(o):
         tune(sh)
         solo, sung = performed(bars, sec, beat)
         seen, last, drawn = score.verify(f)
-        same(o["id"], seen, solo, sum(len(n.grace + n.after) for b in bars for n in b.notes))
+        same(
+            o["id"],
+            seen,
+            solo,
+            sum(len(n.after) + (0 if n.lean else len(n.grace)) for b in bars for n in b.notes),
+        )
         assert abs(last - end) < 1e-3 and len(drawn) == len(bars), (
             f"{o['id']}: drawn {last} quarters in {len(drawn)} bars, written {end} in {len(bars)}"
         )
@@ -510,7 +526,7 @@ def one(o):
     meta = dict(
         id=o["id"],
         title=o["title"],
-        subtitle=o["subtitle"],
+        subtitle=o["subtitle"].replace("{key}", score.keyname(key)),
         composer=o["composer"],
         collection=o.get("collection", "Flute duets" if len(voices) > 1 else "Studies"),
         kids=False,

@@ -35,6 +35,7 @@ const under = (c: PieceCard) =>
       : t(c.composer),
     c.subtitle,
     c.duo ? t('duet') : c.alone ? t('no band') : '',
+    sort.value === 'kind' ? '' : c.from,
   ]
     .filter(Boolean)
     .join(' · ');

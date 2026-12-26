@@ -23,8 +23,9 @@ export function speak(l: 'auto' | Lang) {
 export function t(en: string, ...args: unknown[]): string {
   let s = en;
   if (lang.value === 'es' && en) {
-    s = ES[en] ?? en;
-    if (!(en in ES))
+    const known = Object.hasOwn(ES, en); // “constructor” is no text of ours
+    if (known) s = ES[en];
+    else
       for (const [r, to] of PATTERNS)
         if (r.test(en)) {
           s = en.replace(r, to as string);

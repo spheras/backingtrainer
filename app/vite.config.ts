@@ -1,12 +1,46 @@
+import type { Plugin } from 'vite';
 import { defineConfig } from 'vitest/config';
 import vue from '@vitejs/plugin-vue';
 import ssl from '@vitejs/plugin-basic-ssl';
 import { VitePWA } from 'vite-plugin-pwa';
 
+/** What the page may do, as a net under everything else: whatever got in from a score or a library could run nothing nor call anybody.
+ *  Libraries can be anywhere, but always on https; http only for whoever tries their own on this computer.
+ *  Only in the build: the development server needs to put code of its own in the page. */
+const POLICY = {
+  'default-src': "'self'",
+  'script-src': "'self' 'wasm-unsafe-eval' blob:", // the stretcher brings its worklet in a blob
+  'style-src': "'self' 'unsafe-inline'",
+  'font-src': "'self' data:", // the music font travels inside the drawings of Verovio
+  'img-src': "'self' data: blob:",
+  'media-src': "'self' blob:",
+  'connect-src': "'self' https: http://localhost:* http://127.0.0.1:*",
+  'object-src': "'none'",
+  'base-uri': "'none'",
+  'form-action': "'none'",
+};
+const policy: Plugin = {
+  name: 'policy',
+  apply: 'build',
+  transformIndexHtml: () => [
+    {
+      tag: 'meta',
+      attrs: {
+        'http-equiv': 'Content-Security-Policy',
+        content: Object.entries(POLICY)
+          .map((x) => x.join(' '))
+          .join('; '),
+      },
+      injectTo: 'head-prepend',
+    },
+  ],
+};
+
 export default defineConfig({
   base: './', // works from any folder: GitHub Pages, a USB stick, a sub-path
   plugins: [
     vue(),
+    policy,
     // Sound at other speeds and the microphone need https, also inside the home network
     ...(process.env.BT_HTTPS ? [ssl({ name: 'backingtrainer' })] : []),
     VitePWA({

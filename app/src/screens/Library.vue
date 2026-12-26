@@ -7,6 +7,14 @@ const text = keep(''),
 let top = 0,
   by: { id: string; y: number } | null = null;
 const rows: Record<number, number> = {};
+/** Leaves the library ready to show only one collection the next time it is seen */
+export function open(kind: string) {
+  text.value = '';
+  Object.assign(choice, nothing(), { kind: [kind] });
+  settings.whole = true;
+  top = 0;
+  by = null;
+}
 </script>
 <script setup lang="ts">
 import { plural, t } from '../core/i18n';
@@ -80,7 +88,7 @@ const looked = computed(() => {
   return q.length
     ? all.value.filter((p) => {
         const w = flat(
-          `${p.title} ${p.subtitle} ${p.composer} ${t(p.composer)} ${t(p.collection)} ${p.en ?? ''} ${p.moves?.map((m) => m.subtitle).join(' ') ?? ''}`,
+          `${p.title} ${p.subtitle} ${p.composer} ${t(p.composer)} ${t(p.collection)} ${p.from ?? ''} ${p.en ?? ''} ${p.moves?.map((m) => m.subtitle).join(' ') ?? ''}`,
         );
         return q.every((x) => w.includes(x));
       })

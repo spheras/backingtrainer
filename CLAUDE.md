@@ -7,6 +7,7 @@ An app to practise the transverse flute, and other solo instruments, reading the
 Read before touching:
 - `docs/architecture.md`: the clock, the audio, the score, the microphone, and the traps already paid for.
 - `docs/catalogue.md`: how pieces are made, the modules in `tools/bt`, texts and rights.
+- `docs/make-a-library.md`: the published format, for other people who make pieces. `tools/bt/library.py` is all they have: one file, only the standard library.
 - `docs/design/`: what is agreed about features not built yet.
 
 ## Run and test
@@ -16,7 +17,7 @@ Read before touching:
 - End to end (Python with Playwright, and Chrome; `dist/` served on port 4173): `python tests/app_e2e.py [scenario]` (`PART=1/3` splits `everything`) and `python tests/sync_e2e.py [join]`. `smooth` measures frames: only worth anything on an idle computer.
 - The ear is measured with simulated recordings: in `tools/`, `python -m bt.earcases DIR [piece ...]`; in `app/`, `node tests/ear_bench.mjs DIR`. What must never get worse is “right marked as mistake”.
 - In `tools/`, always `.venv/Scripts/python` with `PYTHONIOENCODING=utf-8`; `ruff format` and `ruff check` before committing.
-- `python -m bt.check [id ...]` reviews what the app opens; `python tests/notation_test.py` tests the checker and the tidier. A new fault becomes a rule and a case there.
+- `python -m bt.check [id ...]` reviews what the app opens; `python tests/notation_test.py` tests the checker and the tidier, and `python tests/library_test.py` the libraries of other people. A new fault becomes a rule and a case there.
 
 ## Rules
 

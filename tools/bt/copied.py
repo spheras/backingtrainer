@@ -1,5 +1,5 @@
 """Scores copied by hand from old editions, in ABC notation (a file each in scores/abc), turned into MusicXML and into notes.
-What is understood, which is what these editions use: X T C Q M L K V lines, notes with ^ = _ and octaves, lengths, rests z and Z, ties -, slurs ( ), triplets (3, grace {..} (at the end of a bar, they finish its last note),
+What is understood, which is what these editions use: X T C Q M L K V lines, notes with ^ = _ and octaves, lengths, rests z and Z, ties -, slurs ( ), triplets (3, grace {..} (crushed before the beat, and with a length, {f2}, leaning on it; at the end of a bar, they finish its last note),
 .staccato, and before a note: L accent, T trill, H fermata, M tenuto, !p! !f! !cresc! !<(! !<)! !>(! !>)!, "^words", bars | || |] |: :| [1 [2, and [K:..] [M:..] [L:..] in between; & where a slur ends and the next begins under the same beam.
   python -m bt.copied FILE [OMR.mxl ...]      checks the bars and, against what a machine read in the same page, the notes"""
 
@@ -46,6 +46,7 @@ class Note:
     marks: list = field(default_factory=list)
     words: list = field(default_factory=list)
     grace: list = field(default_factory=list)
+    lean: F = F(0)  # the written length of small notes that lean on the beat; 0 if they are crushed before it
     after: list = field(
         default_factory=list
     )  # the small notes that finish a trill, written before the bar line
@@ -83,6 +84,7 @@ def sharps(k):
 
 
 def voice(text, meter, unit, key):
+    lean = F(0)
     bars, cur, at, alters, begins, marks, words, grace, triple, start, ending = (
         [],
         [],
@@ -150,6 +152,8 @@ def voice(text, meter, unit, key):
             else:
                 bars[-1].notes[-1].closes += 1
         elif v("grace"):
+            long = re.search(r"\d", v("grace"))
+            lean = length(re.search(r"[\d/]+", v("grace"))[0]) * unit if long else F(0)
             grace = [
                 pitch(a, n, o)
                 for a, n, o, _ in re.findall(r"(\^\^|\^|__|_|=)?([A-Ga-g])([,']*)([\d/]*)", v("grace"))
@@ -165,7 +169,16 @@ def voice(text, meter, unit, key):
                 else length(v("rl") if v("rest") else v("nl")) * unit * (F(2, 3) if triple else 1)
             )
             n = Note(
-                q, d, None, tup=bool(triple), apart=gap, opens=begins, marks=marks, words=words, grace=grace
+                q,
+                d,
+                None,
+                tup=bool(triple),
+                apart=gap,
+                opens=begins,
+                marks=marks,
+                words=words,
+                grace=grace,
+                lean=lean,
             )
             if v("name"):
                 n.name, n.alter, n.octave = pitch(v("acc"), v("name"), v("oct"))
@@ -174,7 +187,7 @@ def voice(text, meter, unit, key):
             gap = False
             q += d
             triple = max(0, triple - 1)
-            begins, marks, words, grace = 0, [], [], []
+            begins, marks, words, grace, lean = 0, [], [], [], F(0)
         elif v("bar"):
             b = v("bar")
             if cur and grace:
@@ -291,17 +304,23 @@ def beams(row):
         y.beams = B
 
 
-def small(names):
-    """The small notes of an ornament"""
-    from music21 import note
+def small(names, lean=0):
+    """The small notes of an ornament: crushed before the beat (with a slash) or leaning on it, with the length `lean`"""
+    from music21 import duration, note
 
     out = [
         note.Note(
             f"{g[0]}{'#' * g[1] if g[1] > 0 else '-' * -g[1]}{g[2]}",
-            type="16th" if len(names) > 1 else "eighth",
+            type=duration.quarterLengthToClosestType(lean)[0]
+            if lean
+            else "16th"
+            if len(names) > 1
+            else "eighth",
         ).getGrace()
         for g in names
     ]
+    for z in out:
+        z.duration.slash = not lean
     if len(out) > 1:
         beams([(z, 2, False) for z in out])  # slashed even so: the others Verovio puts on the beat
     return out
@@ -332,7 +351,7 @@ def musicxml(head, bars, path, name="Flute", times=None):
     part = stream.Part(id=name)
     part.partName = name
     slur, hair = [], None
-    left = 0
+    left, now = 0, sharps(head["K"])
     for n_, i in enumerate(order):
         b = bars[i]
         m = stream.Measure(number=n_ + (0 if sum(x.d for x in bars[0].notes) < bars[0].size else 1))
@@ -343,8 +362,9 @@ def musicxml(head, bars, path, name="Flute", times=None):
             m.insert(0, clef.TrebleClef())
             m.insert(0, key.KeySignature(sharps(head["K"])))
             m.insert(0, meter.TimeSignature(head["M"]))
-        elif k is not None:
+        elif k is not None and k != now:
             m.insert(0, key.KeySignature(k))
+        now = now if k is None else k
         if s and n_:
             m.insert(0, meter.TimeSignature(f"{s[0]}/{s[1]}"))
         t = F(0)
@@ -356,7 +376,7 @@ def musicxml(head, bars, path, name="Flute", times=None):
                 else note.Rest()
             )
             y.duration = duration.Duration(x.d)
-            tiny, last = small(x.grace), small(x.after)
+            tiny, last = small(x.grace, x.lean), small(x.after)
             for z in tiny:
                 m.insert(t, z)
             for w in x.words:

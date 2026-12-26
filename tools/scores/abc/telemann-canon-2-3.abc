@@ -7,16 +7,16 @@ M:3/8
 L:1/16
 K:Gm
 V:1
-b2 {g}T^f4 | g4 d2 | GBd2c2 | TB2(AB)G2 | z2 (Bc)A2 | z2 (cd)B2 | .e2(d2c2) | .B2(A2G2) | ^F2FGA2 | D4 z2 | d2(cB)&(Ac) | Bd=e^fga | b2 {g}T^f4 |
-g4 d2 | GBd2c2 | TB2(AB)G2 | z2 (Bc)A2 | z2 (cd)B2 | .e2(d2c2) | .B2(A2G2) | .^F(cBAGF) | G2(c3d/e/) | d2(dcBA) | G2 z2 z2 | ^f2(gf)ga | {a}b4 Tg2 |
+b2 {g2}T^f4 | g4 d2 | GBd2c2 | TB2(AB)G2 | z2 (Bc)A2 | z2 (cd)B2 | .e2(d2c2) | .B2(A2G2) | ^F2FGA2 | D4 z2 | d2(cB)&(Ac) | Bd=e^fga | b2 {g2}T^f4 |
+g4 d2 | GBd2c2 | TB2(AB)G2 | z2 (Bc)A2 | z2 (cd)B2 | .e2(d2c2) | .B2(A2G2) | .^F(cBAGF) | G2(c3d/e/) | d2(dcBA) | G2 z2 z2 | ^f2(gf)ga | {a2}b4 Tg2 |
 a2d2d2 | g2c2c2 | f4 z2 | e4 z2 | .d(fedcB) | .c(edcBA) | .B(dcBAG) | F2f2F2 | (dB)&(AB)e2- | e2(dc)&(BA) | B2F2TA2 | B3cde | (dB)&(AB)e2- |
-e2(dc)&(BA) | B2F2TA2 | B4 z2 | f2(ed)e2 | d2d2b2 | a2(g^f)g2 | {g}T^f4 g2 | d2(ed)&(ec) | d4 z2 | d4 c2 | BAG2a2 | b2 {g}T^f4 | g4 d2 | GBd2c2 |
-TB2(AB)G2 | z2 (Bc)A2 | z2 (cd)B2 | .e2(d2c2) | .B2(A2G2) | ^F2FGA2 | D4 z2 | d2(cB)&(Ac) | Bd=e^fga | b2 {g}T^f4 | g4 d2 | GBd2c2 | TB2(AB)G2 |
+e2(dc)&(BA) | B2F2TA2 | B4 z2 | f2(ed)e2 | d2d2b2 | a2(g^f)g2 | {g2}T^f4 g2 | d2(ed)&(ec) | d4 z2 | d4 c2 | BAG2a2 | b2 {g2}T^f4 | g4 d2 | GBd2c2 |
+TB2(AB)G2 | z2 (Bc)A2 | z2 (cd)B2 | .e2(d2c2) | .B2(A2G2) | ^F2FGA2 | D4 z2 | d2(cB)&(Ac) | Bd=e^fga | b2 {g2}T^f4 | g4 d2 | GBd2c2 | TB2(AB)G2 |
 z2 (Bc)A2 | z2 (cd)B2 | .e2(d2c2) | .B2(A2G2) | ^F(cBAGF) | G2(c3d/e/) | .d2(dcBA) | G4 z2 |]
 V:2
-Z | Z | b2 {g}T^f4 | g4 d2 | GBd2c2 | TB2(AB)G2 | z2 (Bc)A2 | z2 (cd)B2 | .e2(d2c2) | .B2(A2G2) | ^F2FGA2 | D4 z2 | d2(cB)&(Ac) | Bd=e^fga |
-b2 {g}T^f4 | g4 d2 | GBd2c2 | TB2(AB)G2 | z2 (Bc)A2 | z2 (cd)B2 | .e2(d2c2) | .B2(A2G2) | .^F(cBAGF) | G2(c3d/e/) | d2(dcBA) | G2 z2 z2 | ^f2(gf)ga |
-{a}b4 Tg2 | a2d2d2 | g2c2c2 | f4 z2 | e4 z2 | .d(fedcB) | .c(edcBA) | .B(dcBAG) | F2f2F2 | (dB)&(AB)e2- | e2(dc)&(BA) | B2F2TA2 | B3cde |
-(dB)&(AB)e2- | e2(dc)&(BA) | B2F2TA2 | B4 z2 | f2(ed)e2 | d2d2b2 | a2(g^f)g2 | {g}T^f4 g2 | d2(ed)&(ec) | d4 z2 | d4 c2 | BAG2a2 | b2 {g}T^f4 |
-g4 d2 | GBd2c2 | TB2(AB)G2 | z2 (Bc)A2 | z2 (cd)B2 | .e2(d2c2) | .B2(A2G2) | ^F2FGA2 | D4 z2 | d2(cB)&(Ac) | Bd=e^fga | b2 {g}T^f4 | g4 d2 | GBd2c2 |
+Z | Z | b2 {g2}T^f4 | g4 d2 | GBd2c2 | TB2(AB)G2 | z2 (Bc)A2 | z2 (cd)B2 | .e2(d2c2) | .B2(A2G2) | ^F2FGA2 | D4 z2 | d2(cB)&(Ac) | Bd=e^fga |
+b2 {g2}T^f4 | g4 d2 | GBd2c2 | TB2(AB)G2 | z2 (Bc)A2 | z2 (cd)B2 | .e2(d2c2) | .B2(A2G2) | .^F(cBAGF) | G2(c3d/e/) | d2(dcBA) | G2 z2 z2 | ^f2(gf)ga |
+{a2}b4 Tg2 | a2d2d2 | g2c2c2 | f4 z2 | e4 z2 | .d(fedcB) | .c(edcBA) | .B(dcBAG) | F2f2F2 | (dB)&(AB)e2- | e2(dc)&(BA) | B2F2TA2 | B3cde |
+(dB)&(AB)e2- | e2(dc)&(BA) | B2F2TA2 | B4 z2 | f2(ed)e2 | d2d2b2 | a2(g^f)g2 | {g2}T^f4 g2 | d2(ed)&(ec) | d4 z2 | d4 c2 | BAG2a2 | b2 {g2}T^f4 |
+g4 d2 | GBd2c2 | TB2(AB)G2 | z2 (Bc)A2 | z2 (cd)B2 | .e2(d2c2) | .B2(A2G2) | ^F2FGA2 | D4 z2 | d2(cB)&(Ac) | Bd=e^fga | b2 {g2}T^f4 | g4 d2 | GBd2c2 |
 TB2(AB)G2 | z2 (Bc)A2 | z2 (cd)B2 | .e2(d2c2) | .B2(A2G2) | ^F(cBAGF) | G4 z2 |]
