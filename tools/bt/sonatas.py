@@ -186,6 +186,8 @@ def one(o):
     duos.same(o["id"], seen, solo, sum(len(n.grace) for b in flute for n in b.notes))
     assert abs(last - end) < 1e-3 and len(drawn) == len(flute), (last, end, len(drawn), len(flute))
     parts = continuo.realize(rows, step, flute, bass, continuo.F(beat).limit_denominator(4), o["light"])
+    lost = continuo.astray(parts["piano"], rows, step, flute, bass, continuo.F(beat).limit_denominator(4))
+    assert not lost, lost
     low = parts.pop("vc")
     parts[o["low"]] = [n for n in low if o["low"] != "fag" or n[2] < 68 or n[1] >= 0.45]
     bar = num * 4 / den

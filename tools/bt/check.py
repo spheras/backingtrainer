@@ -561,6 +561,25 @@ def card(m, d, texts, say):
             say("ERROR", "files", "", f"{f} is missing")
 
 
+def keyboard(m, say):
+    """The chords that the hand plays in a sonata are those of its .chords file: a hand that finds no room must not play another one"""
+    from . import continuo, copied, sonatas
+
+    o = next((o for o in sonatas.LIST if o["id"] == m["id"]), None)
+    if not o:
+        return
+    _, raw = copied.read(continuo.HERE / f"{o['abc']}.abc")
+    rows, step = continuo.read(continuo.HERE / f"{o['abc']}.chords")
+    rows = [rows[i] for i in copied.unfold(raw[0])]
+    flute, bass = map(continuo.laid, raw)
+    piano = [n[1:] for n in m["band"] if n[0] == "piano"]
+    up = sum(n.d for n in flute[0].notes) < flute[0].size
+    for q, c, v in continuo.astray(piano, rows, step, flute, bass, F(m["beat"]).limit_denominator(4)):
+        k = sum(b.q <= q + 0.01 for b in flute) - up
+        what = " ".join(copied.names(x) for x in v) or "nothing"
+        say("ERROR", "chord", str(k), f"{what} sounds where the chord is {c}")
+
+
 def audio(m, d, say):
     import numpy as np
     import soundfile as sf
@@ -604,6 +623,8 @@ def one(job):
             if not k:
                 music(m, notes, bars, (d / f).read_text(encoding="utf-8"), say)
             app_reads(d / f, m, k, say)
+        if m["collection"] == "Sonatas":
+            keyboard(m, say)
         if not quick:
             audio(m, d, say)
     except Exception as e:

@@ -4,7 +4,9 @@
 
 import math
 import sys
+from collections import Counter
 from fractions import Fraction as F
+from itertools import combinations
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent.parent / "scores/abc"
@@ -19,6 +21,9 @@ KIND = {
     "m7b5": (0, 3, 6, 10),
 }
 DELAY = {"sus4": (0, 5, 7)}  # only where the composer asks for it, with a 4 over the bass
+BARE = {
+    "5": (0, 7)
+}  # and a fourth that is not perfect: the flute has it, and the hand keeps to the bass and its fifth
 COST = {"": 0, "m": 0, "7": 0.6, "m7": 1.5, "maj7": 2, "dim": 0.5, "dim7": 0.8, "m7b5": 1.3}
 SHARP, FLAT = "C C# D D# E F F# G G# A A# B".split(), "C Db D Eb E F Gb G Ab A Bb B".split()
 
@@ -200,14 +205,13 @@ def read(path):
 def tones(name):
     i = 2 if len(name) > 1 and name[1] in "#b" else 1
     r = (dict(zip("CDEFGAB", (0, 2, 4, 5, 7, 9, 11)))[name[0]] + {"#": 1, "b": -1}.get(name[1:2], 0)) % 12
-    return [(r + x) % 12 for x in (KIND | DELAY)[name[i:]]]
+    return [(r + x) % 12 for x in (KIND | DELAY | BARE)[name[i:]]]
 
 
-def realize(rows, step, bars1, bars2, beat, light=False):
-    """Right hand: three notes that move as little as they can, never above the flute, struck again on the strong beats; "-" is silence. -> {instrument: [[q, d, midi]]}"""
-    N1 = [n for b in bars1 for n in b.notes if n.name]
-    spans = []
-    for b, row in zip(bars1, rows):
+def spans(rows, step, bars, beat):
+    """When the hand is struck: [[quarter, how long, chord]]. A chord that lasts is struck again on every beat; "-" is silence"""
+    out = []
+    for b, row in zip(bars, rows):
         long = sum(n.d for n in b.notes)
         assert len(row) == math.ceil(long / step), f"bar at {b.q}: {row}"
         for k, c in enumerate(row):
@@ -215,75 +219,178 @@ def realize(rows, step, bars1, bars2, beat, light=False):
                 continue
             q = b.q + k * step
             d = min(step, long - k * step)
-            if spans and spans[-1][2] == c and k * step % beat and spans[-1][0] + spans[-1][1] == q:
-                spans[-1][1] += d
+            if out and out[-1][2] == c and k * step % beat and out[-1][0] + out[-1][1] == q:
+                out[-1][1] += d
             else:
-                spans.append([q, d, c])
-    hand, prev = [], (60, 64, 67)
-    for q, d, c in spans:
-        if c == "-":
-            continue
-        sung = [n.midi for n in N1 if n.q < q + d and n.q + n.d > q]
-        low = [n.midi for b in bars2 for n in b.notes if n.name and n.q < q + d and n.q + n.d > q]
-        t = tones(c)
-        under = (low[0] % 12) if low else None
-        top = min(76, (min(sung) if sung else 79) + 2)
-        lead = {(tones(c)[0] + 4) % 12} if "7" in c and "m" not in c else set()
-        want = [x for x in t if x != under or len(t) < 4 and x != (tones(c)[1])]
-        pool = [
-            m
-            for m in range(
-                max(52, (max(low) if low else 48) + 2 if (max(low) if low else 48) < 60 else 55),
-                max(66, top) + 1,
-            )
-            if m % 12 in t
-        ]
-        best = None
-        for i, a in enumerate(pool):
-            for j in range(i + 1, len(pool)):
-                for z in pool[j + 1 :]:
-                    v = (a, pool[j], z)
-                    if z - a > 13 or len({x % 12 for x in v}) < 3:
-                        continue
-                    have = {x % 12 for x in v}
-                    s = (
-                        sum(abs(x - y) for x, y in zip(v, prev)) * 0.5
-                        + abs(sum(v) / 3 - 64) * 0.35
-                        + 2.5 * len([x for x in want if x not in have])
-                        + (2 if under in lead and under in have else 0)
-                        + (1 if any(abs(x - m) in (1, 2) for x in v for m in sung) else 0)
-                    )
-                    if under is not None:
-                        s += 6 * sum(
-                            1
-                            for x, y in zip(v, prev)
-                            if x != y
-                            and realize.low is not None
-                            and (x - low[0]) % 12 in (0, 7)
-                            and (y - realize.low) % 12 == (x - low[0]) % 12
-                            and (x > y) == (low[0] > realize.low)
-                        )  # no parallel fifths or octaves with the bass
-                    if best is None or s < best[0]:
-                        best = (s, v)
-        v = best[1] if best else prev
-        hand.append((q, d, v))
-        prev = v
-        realize.low = low[0] if low else None
-    realize.low = None
-    piano = [[float(q), float(d) * (0.8 if light else 0.97), m] for q, d, v in hand for m in v]
-    bass = [[float(n.q), float(n.d), n.midi, n.tie] for b in bars2 for n in b.notes if n.name]
-    joined = []
-    for q, d, m, tie in bass:
-        if joined and joined[-1][3] and joined[-1][2] == m and abs(joined[-1][0] + joined[-1][1] - q) < 1e-6:
-            joined[-1][1] += d
-            joined[-1][3] = tie
+                out.append([q, d, c])
+    return out
+
+
+def leading(name, after=None):
+    """The pitch class of a chord that must not sound twice because it pulls to another note: the third of a dominant, the root of a diminished chord. `after`: the chord that follows"""
+    t = tones(name)
+    kind = name[2 if name[1:2] in ("#", "b") else 1 :]
+    if kind in ("dim", "dim7"):
+        return t[0]
+    if kind == "7" or kind == "" and after and (tones(after)[0] - t[0]) % 12 == 5:
+        return t[1]
+    return None
+
+
+def shape(v, c, lead, under, low, sung, d):
+    """What a position of the hand costs by itself. `under`: the pitch class of the bass; `low`: the bass notes under the chord, the first one first; `sung`: [(note of the flute, the part of the chord that it lasts, whether it sounds when the chord is struck)]"""
+    t = tones(c)
+    kind = c[2 if c[1:2] in ("#", "b") else 1 :]
+    have = [x % 12 for x in v]
+    all_ = {*have, under}
+    s = 0.35 * abs(sum(v) / len(v) - 64) + 0.7 * max(0, v[-1] - 72) + (3 if len(v) == 2 else 0)
+    if (
+        kind != "5"
+    ):  # what gives the chord its name is its third (or its fourth) and its seventh; the fifth may be left out
+        s += 7 * (t[1] not in all_) + 2.5 * (t[0] not in all_)
+        s += (2.5 if (t[2] - t[0]) % 12 != 7 else 0.7) * (t[2] not in all_)
+        s += 4 * (len(t) > 3 and t[3] not in all_)
+    twice = [x for x in {*have, under} if [*have, under].count(x) > 1]
+    s += 9 * (lead in twice)
+    s += 4 * (len(t) > 3 and t[3] in twice) + 4 * (kind == "sus4" and t[1] in twice)
+    s += 1.5 * (kind == "" and under == t[1] and t[1] in twice)
+    s += 0.6 * (len(have) - len(set(have)))
+    s += 0.5 * sum(b - a < 3 for a, b in zip(v, v[1:]))
+    if low:
+        s += (6 if v[0] <= low[0] else 1.2 if v[0] - low[0] < 3 else 0) + 1.5 * (v[0] <= max(low))
+        s += 0.8 * (v[0] < 55 and v[1] - v[0] < 5)  # muddy
+    if sung:
+        s += 0.9 * max(0, v[-1] - min(n for n, _, _ in sung))
+    for n, part, first in sung:
+        for x in v:
+            if (n - x) % 12 in (1, 11):
+                s += (3.5 if first else 1.8) * min(1, 2 * part) * min(1, 0.4 + float(d) * part)
+            elif abs(n - x) == 2:
+                s += 0.5 * part
+    return s
+
+
+def pairs(a, b):
+    """Which note of one position goes to which of the next"""
+    if len(a) == len(b):
+        return list(zip(a, b))
+    if len(a) > len(b):
+        return [(min(a, key=lambda y: abs(x - y)), x) for x in b]
+    return [(y, min(b, key=lambda x: abs(x - y))) for y in a]
+
+
+def parallel(a, b, c, d):
+    """Whether two voices that go from (a, c) to (b, d) keep a fifth or an octave: 2 if they move the same way, 1 if they part"""
+    if a == b or c == d or (c - a) % 12 not in (0, 7) or (d - b) % 12 != (c - a) % 12:
+        return 0
+    return 2 if (b > a) == (d > c) else 1
+
+
+def step_to(a, b, bass, tune, seventh):
+    """What it costs to go from one position to the next. `bass` and `tune`: the notes of the bass and of the flute at each one, or None; `seventh`: the pitch class that has to come down"""
+    two = pairs(a, b)
+    s = 0.45 * sum(abs(x - y) for x, y in two) + 0.25 * abs(a[-1] - b[-1])
+    for y, x in two:
+        if bass:
+            s += (0, 5, 16)[parallel(*bass, y, x)]
+        if tune:
+            s += (0, 0.5, 2.5)[parallel(*tune, y, x)]
+        if seventh is not None and y % 12 == seventh and not 0 <= y - x <= 2:
+            s += 1.2
+    for i, (y, x) in enumerate(two):
+        for z, w in two[i + 1 :]:
+            s += (0, 2, 6)[parallel(y, x, z, w)]
+    return s
+
+
+def positions(c, low, sung):
+    """Every way of taking the chord with two or three notes, near the middle of the keyboard. Always at least one: the hand never plays another chord"""
+    t = set(tones(c))
+    pool = [m for m in range(50, 80) if m % 12 in t]
+    out = [v for k in (2, 3) for v in combinations(pool, k) if v[-1] - v[0] <= 12]
+    room = [v for v in out if (not low or v[0] > low[0]) and (not sung or v[-1] <= max(66, sung))]
+    return room or out
+
+
+def held(bars):
+    """The notes of the bass, those that are tied as one: [[quarter, how long, midi]]"""
+    out, tie = [], False
+    for n in (n for b in bars for n in b.notes if n.name):
+        if tie and out[-1][2] == n.midi and abs(out[-1][0] + out[-1][1] - float(n.q)) < 1e-6:
+            out[-1][1] += float(n.d)
         else:
-            joined.append([q, d, m, tie])
-    left = [[q, d * (0.75 if light and d <= 1 else 0.92), m] for q, d, m, _ in joined]
+            out.append([float(n.q), float(n.d), n.midi])
+        tie = n.tie
+    return out
+
+
+def astray(piano, rows, step, bars1, bars2, beat):
+    """Where the right hand of a finished piece is not on the chord that is written for that moment: [(quarter, the chord or "-", the notes that sound)]. `piano`: [[q, d, midi]], both hands"""
+    left = Counter((round(q, 2), m) for q, _, m in held(bars2))
+    hand = {}
+    for q, _, m in piano:
+        k = round(float(q), 2), m
+        if left[k]:
+            left[k] -= 1
+        else:
+            hand.setdefault(k[0], []).append(m)
+    out = []
+    for q, _, c in spans(rows, step, bars1, beat):
+        v = hand.pop(round(float(q), 2), [])
+        if len(v) < 2 or {m % 12 for m in v} - set(tones(c)):
+            out.append((float(q), c, sorted(v)))
+    return sorted(out + [(q, "-", sorted(v)) for q, v in hand.items()])
+
+
+def realize(rows, step, bars1, bars2, beat, light=False):
+    """Right hand: two or three notes of each chord, chosen for the whole line at once so that they move little, stay under the flute, keep apart from the bass (no fifths nor octaves in a row) and never double a leading note; "-" is silence. -> {instrument: [[q, d, midi]]}"""
+    N1 = [n for b in bars1 for n in b.notes if n.name]
+    N2 = [n for b in bars2 for n in b.notes if n.name]
+    line = spans(rows, step, bars1, beat)
+    best, trail, was = None, [], None
+    for i, (q, d, c) in enumerate(line):
+        over = [n for n in N1 if n.q < q + d and n.q + n.d > q]
+        sung = [(n.midi, float((min(q + d, n.q + n.d) - max(q, n.q)) / d), n.q <= q) for n in over]
+        low = [n.midi for n in N2 if n.q < q + d and n.q + n.d > q]
+        first = low[0] if low else None
+        tune = over[0].midi if over and over[0].q <= q else None
+        after = next((x[2] for x in line[i + 1 :] if x[2] != c), None)
+        lead, under = leading(c, after), None if first is None else first % 12
+        cost = {
+            v: shape(v, c, lead, under, low, sung, d)
+            for v in positions(c, low, min((n for n, _, _ in sung), default=None))
+        }
+        some = sorted(cost, key=cost.get)[:36]
+        if was is None:
+            best = {v: cost[v] + 0.3 * sum(abs(x - y) for x, y in pairs((60, 64, 67), v)) for v in some}
+            trail.append(dict.fromkeys(some))
+        else:
+            end, first_, tune_, c_ = was
+            near = 1 if q - end < 1 else 0.3  # after a silence the ear has let go
+            bass = None if None in (first, first_) else (first_, first)
+            top = None if None in (tune, tune_) else (tune_, tune)
+            t = tones(c_)
+            seventh = t[3] if len(t) > 3 and c != c_ else None
+            now, back = {}, {}
+            for v in some:
+                back[v], now[v] = min(
+                    ((u, s + near * step_to(u, v, bass, top, seventh)) for u, s in best.items()),
+                    key=lambda x: x[1],
+                )
+                now[v] += cost[v]
+            best = now
+            trail.append(back)
+        was = q + d, first, tune, c
+    hand = []
+    if line:
+        v = min(best, key=best.get)
+        for (q, d, _), back in zip(reversed(line), reversed(trail)):
+            hand.append((q, d, v))
+            v = back[v]
+        hand.reverse()
+    piano = [[float(q), float(d) * (0.8 if light else 0.97), m] for q, d, v in hand for m in v]
+    left = [[q, d * (0.75 if light and d <= 1 else 0.92), m] for q, d, m in held(bars2)]
     return {"piano": sorted(piano + [n[:] for n in left]), "vc": [n[:] for n in left]}
-
-
-realize.low = None
 
 
 if __name__ == "__main__":

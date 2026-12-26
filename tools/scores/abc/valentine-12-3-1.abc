@@ -3,9 +3,10 @@ T:Sonata in G, op. 12 no. 3 · 1
 M:4/4
 L:1/16
 K:G
+% Bar 9, corrected without a print: F natural in the second group, as the flat sixth over the bass asks.
 V:1
 (G2B/2A/2G) d3/2G/2e3/2G/2 TF2G2 z2(FG) |  A3/2D/2B3/2D/2 A3/2D/2B3/2D/2 TB2A2 z2(dc) |  (B/2A/2G)(c/2B/2A) (d/2c/2B)(e/2d/2c) (f/2e/2d)g2 z2(dc) |  (B/2c/2d)G3/2e/2 TA3G G4 z2(dc) |  (B/2c/2d)G3/2d/2 (g/2f/2e)a3/2d/2 T^c2d2 z2(ed) |  (^c/2d/2e)(A/2c/2e/2g/2) Te3d d4 z3/2B/2^d3/2B/2 |
- e3/2B/2f3/2B/2 (g/2f/2e)(e/2f/2g) T^d4 z2b2 |  b3/2B/2b3/2B/2 (c/2B/2A)a2- a3/2A/2a3/2A/2 (B/2A/2G)g2- |  (g/2f/2e)(f/2e/2^d) e3/2B/2f3/2B/2 g3/2B/2f3/2B/2 g3/2B/2f3/2B/2 |  (e^d)e2 z2b2 (a/2g/2f)(g/2f/2e) Tf3e |  e6d2 (e/2f/2g)d3/2g/2 (c/2f/2a)a3/2c/2 |  Tc2B2 z2(Bc) d3/2G/2e3/2G/2 d3/2g/2c3/2B/2 |
+ e3/2B/2f3/2B/2 (g/2f/2e)(e/2f/2g) T^d4 z2b2 |  b3/2B/2b3/2B/2 (c/2B/2A)a2- a3/2A/2a3/2A/2 (B/2A/2G)g2- |  (g/2f/2e)(=f/2e/2^d) e3/2B/2^f3/2B/2 g3/2B/2f3/2B/2 g3/2B/2f3/2B/2 |  (e^d)e2 z2b2 (a/2g/2f)(g/2f/2e) Tf3e |  e6d2 (e/2f/2g)d3/2g/2 (c/2f/2a)a3/2c/2 |  Tc2B2 z2(Bc) d3/2G/2e3/2G/2 d3/2g/2c3/2B/2 |
  TB2A2 z2d2 d/2(g/2f/2g/2)d2- d/2(g/2f/2g/2)dg |  Tc2B2 z2e2 (dg)(Ge) TA3G |  G6d2 T^c2d2 z2!p!b2 |  (a/2g/2f)(g/4f/4e/2d/2g/2) Te3d d8 |
 V:2
 G,,2G,2 B,,2C,2 D,2G,,2 z2D,2 |  F,2G,2 F,2G,2 G,,2D,2 z2F,2 |  G,2A,2 B,2C2 D2B,A, B,2F,2 |  G,2B,,3/2C,/2 D,2D,,2 zG,,B,,D, G,2F,2 |  G,2G,3/2F,/2 E,2F,3/2G,/2 A,2D,2 z2G,2 |  A,2A,2 A,2A,,2 zDB,F, G,2F,2 |

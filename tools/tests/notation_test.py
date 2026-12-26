@@ -209,9 +209,66 @@ with tempfile.TemporaryDirectory() as tmp:
     f.with_suffix(".chords").write_text("1\n- . . Dm | A . - .\n", encoding="utf-8")
     rows, step = continuo.read(f.with_suffix(".chords"))
     hand = continuo.realize(rows, step, *copied.read(f.with_suffix(".abc"))[1], F(2))["piano"]
-    assert sorted({q for q, _, _ in hand}) == [3, 4] and len(hand) == 8, hand
+    assert sorted({q for q, _, _ in hand}) == [3, 4], hand
+    assert {m % 12 for q, _, m in hand if q == 3} == {2, 5, 9}, hand
     assert {m % 12 for q, _, m in hand if q == 4} == {9, 1, 4}, hand
     print("ok   a keyboard that rests with its bass")
+
+
+# The hand of a sonata never leaves its chord, and it moves as it should
+with tempfile.TemporaryDirectory() as tmp:
+    f = Path(tmp) / "x.abc"
+
+    def hand(tune, bass, key="C"):
+        """The two voices, bar by bar, and what the hand has to play"""
+        f.write_text(f"X:1\nM:4/4\nL:1/4\nK:{key}\nV:1\n{tune} |]\nV:2\n{bass} |]\n", encoding="utf-8")
+        return copied.read(f)[1]
+
+    def played(rows, two, light=False):
+        """The right hand alone: {quarter: [midi]}"""
+        parts = continuo.realize(rows, F(1), *two, F(1), light)
+        assert not continuo.astray(parts["piano"], rows, F(1), *two, F(1)), parts
+        out, left = {}, [(q, m) for q, _, m in parts["vc"]]
+        for q, _, m in parts["piano"]:
+            if (q, m) in left:
+                left.remove((q, m))
+            else:
+                out.setdefault(q, []).append(m)
+        return parts, out
+
+    # Under a low flute, and over a high bass, there is little room: two notes, or notes over the flute, but of its chord
+    two = hand("D C B, C | D E D C", "G, A, G, F, | B, C B, C")
+    rows = [["G", "Am", "G", "F"], ["G7", "Am", "G", "C"]]
+    parts, _ = played(rows, two)
+    # The hand on the chord before, with a note too many, or silent; and one that sounds in a silence
+    for c in ("F", "Dm", "D7"):
+        lost = continuo.astray(parts["piano"], [["G", c, "G", "F"], rows[1]], F(1), *two, F(1))
+        assert [(q, x) for q, x, _ in lost] == [(1, c)], lost
+    assert continuo.astray([n for n in parts["piano"] if n[0] != 2], rows, F(1), *two, F(1)) == [(2, "G", [])]
+    rest = [["G", "Am", "-", "F"], rows[1]]
+    assert [x[:2] for x in continuo.astray(parts["piano"], rest, F(1), *two, F(1))] == [(2, "-")]
+
+    # A bass that climbs by step invites fifths and octaves in a row; and a third in the bass is not doubled if it leads
+    for tune, bass, rows, leads in (
+        ("g a b c' | b a g g", "C D E F | G F E C", [["C", "Dm", "Em", "F"], ["G", "F", "C", "C"]], {}),
+        ("g a g a | g f e2", "G, F, G, F, | B, B, C2", [["G", "D7", "G", "D7"], ["G7", "G7", "C", "C"]], {}),
+        (
+            "d d d d | d d d2",
+            "F, G, F, G, | F, F, G,2",
+            [["D7", "G", "D7", "G"], ["D7", "D7", "G", "G"]],
+            {0: 6, 2: 6},
+        ),
+    ):
+        two = hand(tune, bass, "G" if leads else "C")
+        _, v = played(rows, two)
+        low = {float(n.q): n.midi for b in two[1] for n in b.notes}
+        for a, b in zip(sorted(v), sorted(v)[1:]):
+            if low.get(a) and low.get(b):
+                for y, x in continuo.pairs(v[a], v[b]):
+                    assert continuo.parallel(low[a], low[b], y, x) != 2, (a, low[a], v[a], low[b], v[b])
+        for q, m in leads.items():
+            assert low[q] % 12 == m and m not in {x % 12 for x in v[q]}, (q, low[q], v[q])
+    print("ok   a hand that keeps to its chords, without fifths in a row or a leading note twice")
 
 
 # LilyPond as the engravers of French baroque music write it
