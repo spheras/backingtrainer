@@ -4,7 +4,7 @@ import { computed, defineAsyncComponent, ref, watch } from 'vue';
 import { dismiss, kids, pieces, profile, toasts, works } from './core/state';
 import { home, route, tab, type Tab } from './core/nav';
 import { drillCard } from './core/exercises';
-import { hired, teaching } from './core/teacher';
+import { hired, stranger, teaching } from './core/teacher';
 import { hush } from './core/speech';
 import Class from './screens/Class.vue';
 import Library from './screens/Library.vue';
@@ -37,7 +37,7 @@ watch(
 watch(kids, (k) => document.documentElement.classList.toggle('kids', k), { immediate: true });
 /** Whoever has a teacher begins in class. Without her, that page is not there. */
 watch(
-  teaching,
+  () => teaching.value || stranger.value,
   (on) => {
     home.value = on ? 'class' : 'library';
     if (on ? route.tab === 'library' && !route.piece : route.tab === 'class' && !hired.value)

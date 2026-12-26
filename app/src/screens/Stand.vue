@@ -3308,6 +3308,20 @@ h3 {
   .solo:not(.many) .lead {
     padding: 0 14px 0 12px;
   }
+  /* Four of them, on the narrowest phone */
+  .stand:not(.kids) .solo.made {
+    left: calc(10px + var(--sl));
+    gap: 5px;
+  }
+  .stand:not(.kids) .solo.made .btn:not(.round, .lead) {
+    padding: 0 10px 0 9px;
+    gap: 6px;
+    font-size: 15px;
+  }
+  .stand:not(.kids) .solo.made .round,
+  .solo.made.many .lead {
+    width: 50px;
+  }
   .ctl {
     gap: 5px;
   }

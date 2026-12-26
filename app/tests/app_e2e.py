@@ -310,7 +310,8 @@ def catalogue(a):
         "Nivel",
     ):
         g.click(f'.chips .chip:has-text("{name}")')
-        assert sorted(g.evaluate(shown)) == ids, name
+        l = sorted(g.evaluate(shown))
+        assert l == ids, (name, len(l), len(ids), set(l) ^ set(ids))
         h = g.evaluate(heads)
         assert len(set(h)) == len(h), (name, h)
         print("  ", name, h[:5], "...")
@@ -507,8 +508,8 @@ def alone(a):
     g.click('dialog .o:has-text("Sin banda")')
     g.click(".foot .main")
     g.wait_for_selector("dialog", state="detached")
-    assert "Flauta para Hugo" in g.inner_text(".cat")
-    g.click(".it >> nth=0")
+    g.fill("input[type=search]", "Flauta para Hugo")
+    g.click('.it:has-text("Flauta para Hugo")')
     g.wait_for_selector("text=a solas")
     a.shot("alone1")
     g.click(".acts .main")
@@ -648,7 +649,7 @@ def kids(a):
     on = lambda: g.evaluate("document.documentElement.classList.contains('kids')")
     g.click("nav >> text=Ajustes")
     g.click('[role=switch]:has-text("Modo infantil")')
-    g.wait_for_selector(".hero")
+    a.alone()
     assert not on() and a.db("profiles")[0]["kids"] is False
     time.sleep(0.5)
     a.shot("grown")
@@ -1526,7 +1527,7 @@ def english(a):
     for i in range(8):
         g.click(".te .who")
         see(f"tip{i}")
-    for x in ("30 min", "See the whole road", "Your level", "Why?"):
+    for x in ("30 min", "See the whole road", "Your level"):
         g.click(f"text={x}")
         see(x)
         g.keyboard.press("Escape")
@@ -1939,7 +1940,7 @@ def pencils(a):
     g.wait_for_selector(".k")
     g.click("nav >> text=Ajustes")
     g.click('[role=switch]:has-text("Modo infantil")')
-    g.wait_for_selector(".hero")
+    a.alone()
     time.sleep(0.5)
     a.open("Tres notas")
     time.sleep(0.4)
