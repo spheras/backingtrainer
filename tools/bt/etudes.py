@@ -2,6 +2,7 @@
 In these books the comma of the print is copied as `!,!`: it is where the author asks for air."""
 
 GARIBOLDI = dict(composer="Giuseppe Gariboldi", collection="Studies")
+KOHLER = dict(composer="Ernesto Köhler", collection="Studies")
 
 # (number, key, name, what goes to the recipe, level, what is said of it)
 MIGNONNES = [
@@ -410,9 +411,133 @@ EASY = [
     ),
 ]
 
+EXERCISES_1 = [
+    (
+        1,
+        "C major",
+        "Allegro moderato",
+        dict(bpm=108),
+        3,
+        "Three slurred notes and one short one: the oldest pattern of all, and the hand must not notice where the tongue falls. The last note of the slur is the one that gets lost; give it its whole length. Near the end the tongue leaps between octaves: leave the lips still and change the air.",
+    ),
+    (
+        2,
+        "G major",
+        "Allegretto energico",
+        dict(bpm=80),
+        4,
+        "Arpeggios that run up and down under one slur, and low notes with an accent that shut the door behind them. Energy is in the air, not in the fingers. In the middle, sighs in thirds; at the end, climbs by semitones that gather strength up to the highest G. Work on those in groups of four.",
+    ),
+    (
+        3,
+        "F major",
+        "Allegro",
+        dict(bpm=126, tempo={52: 144}),
+        3,
+        "One slur to a bar and a tune that slides by semitones: play it as a waltz, one single gesture for the three beats. Then a pair of slurred notes and four repeated short ones, like someone knocking at a door. The last page goes livelier and yet it ends going out: save fingers and air for it.",
+    ),
+    (
+        4,
+        "A minor",
+        "Allegretto vivo",
+        dict(bpm=102, beat=1.5, tempo={46: 87}),
+        4,
+        "A turn of three notes leans on its accent and flings itself up to the high E. Loud and soft answer each other from far away: make them two different people. After the fermata comes A major with a wavering of semiquavers; there the bow is long, though the slurs are tiny.",
+    ),
+    (
+        5,
+        "G major",
+        "Allegretto marziale",
+        dict(bpm=112),
+        3,
+        "A march with its flag held high: two slurred, two short, and the long D like a trumpet. In the centre it changes into E minor and a bass that walks around B; lean on the notes with an accent and hide the others. After the return, low quavers ask for a round sound without any hurry.",
+    ),
+    (
+        6,
+        "E minor",
+        "Allegro deciso",
+        dict(bpm=126, tempo={52: 138}),
+        4,
+        "Slurred octaves and, right after them, chords broken with the tongue. An octave is not a blow with the lips: it is the same note with quicker air. The second idea is a line that twists by semitones and wants to be sung. The end, faster and all slurred, comes down like water.",
+    ),
+    (
+        7,
+        "D minor",
+        "Allegretto",
+        dict(bpm=84),
+        4,
+        "The scale of D minor goes and returns in a single breath, with a small push on each beat: think of the push and the fingers will arrive together. The part in D major begins with an accent on a short note and falls to the low register at once. At the end the slurs cross the beat: do not follow them with your foot.",
+    ),
+    (
+        8,
+        "B flat major",
+        "Allegro moderato grazioso",
+        dict(bpm=76),
+        4,
+        "Almost every bar begins with a silence or with a note that comes tied from before, and the semiquavers start late: feel the beat inside you, without marking it. In the middle, two slurred and two short jump from one floor of the flute to another. Finish like someone who leaves on tiptoe.",
+    ),
+    (
+        9,
+        "G minor",
+        "Allegretto martellate",
+        dict(bpm=78, beat=1.5),
+        4,
+        "Hammered, says the title: nearly every note has its own stroke of the tongue. Small strokes, near the teeth, and the air always running behind. Begin slowly and keep it soft; the tongue tires before the fingers do. The little trills take no time of their own: they bite the note and go on.",
+    ),
+    (
+        10,
+        "D major",
+        "Moderato risoluto",
+        dict(bpm=72),
+        4,
+        "Thirds in pairs come down from the third octave like a chain: each pair leans on its first note and lets go of the second. Between them, a turn by semitones that opens into an arpeggio. The scales at the end cover the whole flute; practise first the crossing from C sharp to D.",
+    ),
+    (
+        11,
+        "A minor",
+        "Allegro ben legato",
+        dict(bpm=104),
+        4,
+        "Triplets from the first bar to the last. When all are slurred, the danger is running; when the third one is short, limping. In the middle the voice leaps from C to the C above and back: play the line without the leaps first, and then put them in without disturbing it.",
+    ),
+    (
+        12,
+        "E flat major",
+        "Moderato",
+        dict(bpm=72),
+        4,
+        "Two slurred and two repeated with the tongue: the second and the third note are the same and must sound like two, not like a long one. Later a B flat stays still while another voice walks above it: only that voice is the music. Towards the end it goes down to rest in the lowest register.",
+    ),
+    (
+        13,
+        "B minor",
+        "Andantino a guisa di Barcarola",
+        dict(bpm=63, beat=0.5, tempo={9: 72, 17: 63, 25: 80}),
+        4,
+        "First a boat: two wide swings to a bar, each wave brushing the note next to it. Then the metre changes and the wind rises; each long slur is answered by five notes with accents, and the air is the same for both. The long slur near the end needs a very deep breath: look for it beforehand.",
+    ),
+    (
+        14,
+        "A major",
+        "Allegro",
+        dict(bpm=80),
+        4,
+        "One flute playing two parts: the notes with an accent make a slow bass, and the C sharp that keeps ticking is the accompaniment. Play the bass alone until you can hear it, and then fill in. The middle section, in C major, answers with harp strokes twice as fast; count them in quavers.",
+    ),
+    (
+        15,
+        "E major",
+        "Moderato risoluto",
+        dict(bpm=66),
+        4,
+        "Each note is said twice, and the slur ties the second to the next one: the tongue always falls between beats. Do it first on two notes, with your foot on the floor. The second half joins and separates in every possible way, and the book closes with a chord of E major that climbs two octaves.",
+    ),
+]
+
 PRINTS = {
     "gariboldi-131": "Old edition in the public domain: Études mignonnes op. 131 by Giuseppe Gariboldi (Alphonse Leduc, Paris, 1877), copied note by note for this app from the one in the Bibliothèque nationale de France.",
     "gariboldi-30": "Old edition in the public domain: Thirty easy and progressive studies by Giuseppe Gariboldi (Augener & Co., London, 1892), copied note by note for this app.",
+    "kohler-33-1": "Old edition in the public domain: Fifteen easy exercises, book I of The Progress in Flute Playing op. 33, by Ernesto Köhler (Jul. Heinr. Zimmermann, Leipzig), copied note by note for this app.",
 }
 
 
@@ -450,4 +575,12 @@ LIST += book(
     EASY,
     dict(palette=("#17394a", "#6fb3a8", "#fff1c9"), ambience="stars"),
     **GARIBOLDI,
+)
+LIST += book(
+    "kohler-33-1",
+    "Easy exercise",
+    "Op. 33, book I",
+    EXERCISES_1,
+    dict(palette=("#4a2a1c", "#d08a4e", "#fff0cf"), ambience="fireflies"),
+    **KOHLER,
 )

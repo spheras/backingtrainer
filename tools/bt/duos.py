@@ -369,7 +369,9 @@ class Clock:
                     for w in n.words:
                         if re.search(r"rit|rall|allarg", w):
                             marks.append((q, "slow"))
-                        elif "a tempo" in w:
+                        elif re.search(r"string|accel", w):
+                            marks.append((q, "fast"))
+                        elif re.search(r"a tempo|Tempo I\b", w):
                             marks.append((q, "back"))
         marks = sorted(set(marks))
         stop = [q for q, k in marks if k == "back"]
@@ -378,6 +380,10 @@ class Clock:
                 to = min([x for x in stop if x > q] or [q + bar])
                 i = (g >= q) & (g < to)
                 f[i] = np.minimum(f[i], 1 - 0.32 * ((g[i] - q) / (to - q)) ** 0.8)
+            elif k == "fast":  # until something else is said, or to the end
+                to = min([x for x, y in marks if x > q and y != "fast"] or [end])
+                i = (g >= q) & (g < to)
+                f[i] = 1 + 0.15 * (g[i] - q) / (to - q)
         held = {
             (float(n.q), float(n.q + n.d)) for v in voices for b in v for n in b.notes if "fermata" in n.marks
         }
@@ -393,7 +399,7 @@ class Clock:
             bpm[g >= new - 1e-6] = x
             wide = min(bar, (new - was) / 2)
             near = (g >= new - wide) & (g < new - 1e-6)
-            f[near] = 1 - 0.25 * (g[near] - new + wide) / wide
+            f[near] = np.minimum(f[near], 1 - 0.25 * (g[near] - new + wide) / wide)
             was = new
         self.g, self.t = g, LEAD + np.r_[0, np.cumsum(st * 60 / (bpm * f)[:-1])]
 

@@ -39,6 +39,8 @@ EXCUSED = {  # (id, rule): why
     ("telemann-fantasia-9-3", "beat"): "after four bars in 3/2 it is all in 2/4",
     ("telemann-fantasia-11-3", "beat"): "a gigue in 6/4: two dotted minims in a bar",
     ("telemann-fantasia-12-1", "beat"): "3/2, 3/4 and 4/4 take turns: the crotchet is what they share",
+    ("kohler-33-1-13", "beat"): "6/8 and then 2/4: the quaver is what they share",
+    ("kohler-33-1-13", "slur-open"): "one slur over eight bars, as printed",
     ("philidor-re-5", "beat"): "a lively 4/8: two crotchets in a bar",
     (
         "flauta-para-hugo",
