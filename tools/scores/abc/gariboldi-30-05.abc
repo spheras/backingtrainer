@@ -1,0 +1,16 @@
+X:5
+T:Allegretto non troppo
+C:Giuseppe Gariboldi
+M:2/4
+L:1/8
+K:F
+V:1
+"^Allegretto non troppo"!mf!(f4 | c4)!,! | !p!(.f2.a2 | .f2)z2 | !p!(F4 | C4)!,! | (.F2.A2 | .F2)z2 | "_dolce"G2!<(!(c!<)!B) |
+!>(!(A2!>)!f)z | G2!<(!(c!<)!B) | !>(!(A2!>)!f)z | .f2.e2 | (e2d2 | c2)!,!.G2 | Lc2z2 | !marcato!d2.g.g | !marcato!c2!,!.f.f |
+!marcato!B2.e.e | !marcato!A2!,!.d.d | .c.B.A.G | .F!,!.G.A.B | .cz.cz | !marcato!f2z2 | (cde).d | (c2a)z | (B2g)z |
+(A2f)z | (cde).d | (c2a)z | "_rall."(c=BAB) | !>(!!>)!Hc4!,! | "^a tempo"!mf!(f4 | c4)!,! | !p!(.f2.a2 | .f2)z2 |
+!p!(F4 | C4)!,! | (.F2.A2 | .F2)z2 | !<(!(G2a2) | Lg2!,!fe | d2!<)!e2 | !>(!(d2!>)!c)z | (=B2=b2) |
+g2!,!^fe | ^d2=b2 | e2z2 | !<(!(G2a2) | Lg2!,!fe | d2!<)!e2 | !>(!(d2!>)!c)z | (a2c'2) |
+!marcato!g!,!(cde | f)&(GA=B | c2)z2 | !mf!(f4 | c4)!,! | !p!(.f2.a2 | .f2)z2 | !p!(F4 | C4)!,! |
+(.F2.A2 | .F2)z2 | "_dolce"G2(cB) | !>(!(A2!>)!f)z | !<(!G2(c!<)!B) | !>(!(A2!>)!f)z | (ed!cresc!ag |
+!<(!f)!,!(ab!<)!c') | !f!Ld'2Le'2 | Lf'2z2 | (Bce)Lc' | Lf2z2 | (Bce)Lc' | Lf2z2 | LF2z2 | HLF4 |]

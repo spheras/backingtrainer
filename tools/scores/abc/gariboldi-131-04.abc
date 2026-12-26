@@ -1,0 +1,17 @@
+X:4
+T:Allegretto
+C:Giuseppe Gariboldi
+M:6/8
+L:1/8
+K:Em
+V:1
+"^Allegretto"!<(!!<)!(b3!>(!c'2!>)!b) | (bagfga) | (g3f3 | e2)z!<(!(fef | gf!<)!g) (a3/2b/c') | (b3d'2)c' |
+(bagfgf) | e2z!p!c'2c' | (bag)e'2e' | (d'c'b)!,!c'2c' | (bag)e'2e' | (d'3-d'2e') |
+(d'2c')(b2a) | (b2g)!,!e'2e' | (d'2c')(b2a) | b3-bz!p!b | a3/2g/f f3/2g/a | g3/2f/e e3/2f/g |
+f2ga2^a | b3-bzb | a3/2g/f f3/2g/a | g3/2f/g a3/2g/a | b(Lc'Lb LaLgLf) | Le3-ezz |
+!<(!!<)!(b3!>(!c'2!>)!b) | (bagfga) | (g3f3 | e2)z(fef | gfg) (a3/2b/c') | (b3d'2)c' |
+(bagfgf) | e2!,!!p!BB2B | (c2B)(gag) | f2!,!BB2B | (c2B)(AGF) | E2!,!!p!bb2b |
+(c'2b)(bag) | f2!,!(Bb2)a | (gfe^def) | (gfg)a2c' | (bc'b)(agf) | e!,!.B.B(g2e) |
+(fB).B(a2f) | (gB).B(b2a) | (gfe)(g2f) | e!,!.B.B(g2e) | (fB).B(a2f) | (gB).B(b2a) |
+(gfe)(c'2b) | !p!.e!,!.b.c' .b.e.g | .f.b.c' .b.f.a | .g!,!.b.c' .b.a.g | .b.a.g(f2b) | .e!,!.b.c' .b.e.g |
+.f.b.c' .b.f.a | .g!,!.b.c' .b.a.g | .b.a.g(f2b) | !cresc!.e!,!.f.g .e.f.g | .e.f.g .e.f.g | e2z!f!Le'2z | Le'2zHz2z |]

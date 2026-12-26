@@ -8,7 +8,7 @@ from pathlib import Path
 
 import numpy as np
 
-from . import build, check, continuo, copied, duets, french, level, render, score, solos, voice
+from . import build, check, continuo, copied, duets, etudes, french, level, render, score, solos, voice
 from .recipe import fingerprint
 
 HERE = Path(__file__).resolve().parent.parent / "scores/abc"
@@ -309,7 +309,7 @@ LIST += [
         about="By Frederick the Great’s flute teacher. Scales and arpeggios in D major, the most comfortable key on the instrument: a luxury warm-up.",
     )
 ]
-LIST += duets.LIST + french.LIST
+LIST += duets.LIST + french.LIST + etudes.LIST
 LIST += [
     dict(
         TELEMANN,
@@ -340,6 +340,7 @@ LIST += [
     for n, key, name, how, lvl, about in solos.STUDIES
 ]
 FORCE = {
+    "ppp": 0.22,
     "pp": 0.3,
     "p": 0.42,
     "mp": 0.52,
@@ -368,8 +369,14 @@ class Clock:
                     for w in n.words:
                         if re.search(r"rit|rall|allarg", w):
                             marks.append((q, "slow"))
-                        elif "a tempo" in w:
+                        elif re.search(r"string|accel|incalz", w):
+                            marks.append((q, "fast"))
+                        elif re.search(r"a tempo|Tempo I\b|\bI tempo|istesso tempo", w):
                             marks.append((q, "back"))
+        marks = sorted(set(marks))
+        for n in o.get("tempo", {}):  # another speed also ends what was slowing down or hurrying
+            n, into = n if isinstance(n, tuple) else (n, 0)
+            marks.append((float(voices[0][n - 1].q) + into, "back"))
         marks = sorted(set(marks))
         stop = [q for q, k in marks if k == "back"]
         for q, k in marks:
@@ -377,6 +384,10 @@ class Clock:
                 to = min([x for x in stop if x > q] or [q + bar])
                 i = (g >= q) & (g < to)
                 f[i] = np.minimum(f[i], 1 - 0.32 * ((g[i] - q) / (to - q)) ** 0.8)
+            elif k == "fast":  # until something else is said, or to the end
+                to = min([x for x, y in marks if x > q and y != "fast"] or [end])
+                i = (g >= q) & (g < to)
+                f[i] = 1 + 0.15 * (g[i] - q) / (to - q)
         held = {
             (float(n.q), float(n.q + n.d)) for v in voices for b in v for n in b.notes if "fermata" in n.marks
         }
@@ -392,7 +403,7 @@ class Clock:
             bpm[g >= new - 1e-6] = x
             wide = min(bar, (new - was) / 2)
             near = (g >= new - wide) & (g < new - 1e-6)
-            f[near] = 1 - 0.25 * (g[near] - new + wide) / wide
+            f[near] = np.minimum(f[near], 1 - 0.25 * (g[near] - new + wide) / wide)
             was = new
         self.g, self.t = g, LEAD + np.r_[0, np.cumsum(st * 60 / (bpm * f)[:-1])]
 
@@ -413,6 +424,7 @@ def performed(bars, sec, beat, sh, above=False):
     """-> the notes of the score [q, d, midi, strength], ties joined, and the same as they are played, with their ornaments, staccatos and breaths. `sh`: sharps in the key; `above`: the trills begin on the note above, as in the French and the Italian baroque"""
     N = [n for b in bars for n in b.notes]
     over = copied.trills(bars, sh)
+    round_ = copied.turns(bars, sh)
     start = {id(n): float(b.q) for b in bars for n in b.notes}
     out, sung = [], []
     force, hair, slurs, tied = FORCE["mf"], None, 0, False
@@ -451,7 +463,7 @@ def performed(bars, sec, beat, sh, above=False):
                 g = (
                     force
                     * (1.07 if x < 0.01 else 1.02 if x % beat < 0.01 else 0.97)
-                    * (1.22 if "accent" in n.marks else 1)
+                    * (1.22 if {"accent", "marcato"} & set(n.marks) else 1)
                     * (1 + 0.004 * (n.midi - 76))
                     * (1 + 0.03 * rnd.standard_normal())
                     * (1 if n.d > 0.3 else 0.94)
@@ -467,10 +479,12 @@ def performed(bars, sec, beat, sh, above=False):
                 else:
                     out.append([q, d, n.midi, g])
                 long = d
-                if "staccato" in n.marks:
+                if {"staccato", "wedge"} & set(n.marks):
                     long = min(d * 0.5, 0.5)
                 elif not inside and not n.tie:
                     long = d * 0.9
+                if "breath" in n.marks and not n.tie:  # the air comes out of this note, never out of the next
+                    long = min(long, max(d * 0.5, d - 0.22 * d / (sec(q + d) - sec(q))))
                 for j, y in enumerate(
                     [] if n.lean else n.grace
                 ):  # just before the beat, taken from the note before
@@ -501,6 +515,15 @@ def performed(bars, sec, beat, sh, above=False):
                     sung += [[*x, g] for x in shaken(q, long, n.midi, other, fast, times)]
                 else:
                     sung.append([q, long, n.midi, g])
+                if "turn" in n.marks:  # at the end of the note, leaning on the next one
+                    up, low = round_[id(n)]
+                    w = min(d / 6, 0.12 / (sec(q + d) - sec(q)) * d)
+                    m = n.midi
+                    tail = [m + up, m, m - low, m]
+                    if not n.tie and i + 1 < len(N) and N[i + 1].name and N[i + 1].midi == m:
+                        tail.pop()  # the next note is the last of the turn
+                    sung[-1][1] = d - w * len(tail)
+                    sung += [[q + d - w * (len(tail) - j), w, y, g * 0.9] for j, y in enumerate(tail)]
                 if n.after:
                     w = 0.085 / (sec(q + d) - sec(q + d - 0.25)) * 0.25
                     a = q + d - w * len(n.after)

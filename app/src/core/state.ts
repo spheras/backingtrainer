@@ -15,7 +15,7 @@ import { db, getKV, goneKey, plain, setKV, tutorKey } from './db';
 import { applySession, newState } from './practice';
 import { catalogue, measures, spanish, stored, tidy, worksAbout } from './content';
 import type { Texts } from './guard';
-import { due, libraries, names, openLibraries, refresh, shelves } from './libraries';
+import { due, libraries, names, openLibraries, ours, refresh, settle, shelves } from './libraries';
 import { keyOf, merge } from './marks';
 import { rebuild, uidOf } from './history';
 import { rough, traits, type Traits } from './skills';
@@ -90,9 +90,13 @@ const linked = computed(() => {
     called = names(on, ['My own', ...raw.value.map((p) => p.collection)]);
   return on.flatMap((l) => {
     const s = shelves.value[l.id];
-    return told(s.cards, wording(s.texts, l.languages[0])).map((p) => ({
+    // The example that ours carries for whoever makes a library is already in the app
+    const cards = ours(l)
+      ? s.cards.filter((p) => !raw.value.some((r) => p.id === `${l.id}:${r.id}`))
+      : s.cards;
+    return told(cards, wording(s.texts, l.languages[0])).map((p) => ({
       ...p,
-      from: called[l.id],
+      from: ours(l) ? undefined : called[l.id], // ours are among the rest
       kids: p.kids && l.children,
     }));
   });
@@ -237,7 +241,10 @@ export async function renew(id: string) {
   await restock();
 }
 /** The library never waits for this: what they brought last time is already there */
-export const refreshLibraries = () => Promise.all(due(kids.value).map((l) => renew(l.id)));
+export const refreshLibraries = async () => {
+  if (await settle(free).catch(() => false)) await restock();
+  await Promise.all(due(kids.value).map((l) => renew(l.id)));
+};
 
 /** The scores that the family brings are measured here, with what came with them */
 function own(c: PieceCard): Traits {

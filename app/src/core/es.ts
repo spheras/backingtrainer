@@ -776,6 +776,14 @@ export const ES: Record<string, string> = {
     'Obra en dominio público. Flauta y bajo de la edición de Björn Sothmann en Mutopia, a partir de la de Chrysander (1879), con licencia CC BY-SA 4.0. Teclado propio, CC BY-SA 4.0.',
   'Old edition in the public domain: 18 Small Studies op. 41 by Joachim Andersen (Leichssenring, Hamburg), copied note by note for this app from the one in the Royal Danish Library.':
     'Edición antigua en dominio público: 18 pequeños estudios op. 41 de Joachim Andersen (Leichssenring, Hamburgo), copiada nota a nota para esta app del ejemplar de la Biblioteca Real de Dinamarca.',
+  'Old edition in the public domain: Études mignonnes op. 131 by Giuseppe Gariboldi (Alphonse Leduc, Paris, 1877), copied note by note for this app from the one in the Bibliothèque nationale de France.':
+    'Edición antigua en dominio público: Études mignonnes op. 131 de Giuseppe Gariboldi (Alphonse Leduc, París, 1877), copiada nota a nota para esta app del ejemplar de la Biblioteca Nacional de Francia.',
+  'Old edition in the public domain: Thirty easy and progressive studies by Giuseppe Gariboldi (Augener & Co., London, 1892), copied note by note for this app.':
+    'Edición antigua en dominio público: Treinta estudios fáciles y progresivos de Giuseppe Gariboldi (Augener & Co., Londres, 1892), copiada nota a nota para esta app.',
+  'Old edition in the public domain: Fifteen easy exercises, book I of The Progress in Flute Playing op. 33, by Ernesto Köhler (Jul. Heinr. Zimmermann, Leipzig), copied note by note for this app.':
+    'Edición antigua en dominio público: Quince ejercicios fáciles, cuaderno I de El progreso en la flauta op. 33, de Ernesto Köhler (Jul. Heinr. Zimmermann, Leipzig), copiada nota a nota para esta app.',
+  'Old edition in the public domain: Twelve exercises of medium difficulty, book II of The Progress in Flute Playing op. 33, by Ernesto Köhler (Carl Fischer, New York, 1905), copied note by note for this app.':
+    'Edición antigua en dominio público: Doce ejercicios de dificultad media, cuaderno II de El progreso en la flauta op. 33, de Ernesto Köhler (Carl Fischer, Nueva York, 1905), copiada nota a nota para esta app.',
   'Work in the public domain. Edition by Jacob Shapiro at Mutopia from the manuscript, CC0.':
     'Obra en dominio público. Edición de Jacob Shapiro en Mutopia a partir del manuscrito, CC0.',
   'Work in the public domain. Edition by Björn Sothmann at Mutopia from the Copenhagen manuscript, CC BY-SA 4.0, brought into this app.':

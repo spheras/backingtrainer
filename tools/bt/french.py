@@ -1,6 +1,6 @@
 """The French duets for two equal parts: Boismortier's suites op. 17 and op. 11, and three of La Barre's. What `duos.py` needs to make them, and where their notes come from. Also where the notes of Philidor's sonata come from, which is made by `sonatas.py`.
   python -m bt.french FOLDER [abc ...]        writes scores/abc again from the LilyPond of the edition, which is read as text, never run. FOLDER is Boismortier/SuitesADeuxMusettes of nenuvar, or that of Philidor's first book or of La Barre's suites by Kuhnen
-In the prints a cross is a trill, a wavy line a short one, no sign says which note is above (!=tr! and !^tr! do here, after the music around it), and a small note without a slash leans on the next."""
+In the prints a cross is a trill, a wavy line a short one, no sign says which note is above (!=! and !^! do here, after the music around it), and a small note without a slash leans on the next."""
 
 import sys
 from fractions import Fraction as F
@@ -844,21 +844,21 @@ FIX = {  # slips of the source, seen in the print: what it says, what is engrave
     ],
     "philidor-re-4": [("M:4/4\n", "M:2/2\n", 1)],
     "barre-4-1": [
-        ("|  Tf8 ^g4 |", "|  !^tr!Tf8 ^g4 |", 1),
-        ("|  Tf4 f4 ^g2f2 |", "|  !^tr!Tf4 f4 ^g2f2 |", 1),
+        ("|  Tf8 ^g4 |", "|  !^!Tf8 ^g4 |", 1),
+        ("|  Tf4 f4 ^g2f2 |", "|  !^!Tf4 f4 ^g2f2 |", 1),
     ],
     "barre-7-4": [
-        ("|  Tf4 e4 a2b2a2=g2 |  Tf2e2", "|  !=tr!Tf4 e4 a2b2a2=g2 |  !=tr!Tf2e2", 1),
+        ("|  Tf4 e4 a2b2a2=g2 |  Tf2e2", "|  !=!Tf4 e4 a2b2a2=g2 |  !=!Tf2e2", 1),
     ],
     "boismortier-17-6-1": [
-        ("|  Te8 a6a2 |", "|  !=tr!Te8 a6a2 |", 1),
+        ("|  Te8 a6a2 |", "|  !=!Te8 a6a2 |", 1),
     ],
     "boismortier-17-6-3": [
-        ("|  !prall!e4 d4 d4e2=f2 |", "|  !=tr!!prall!e4 d4 d4e2=f2 |", 1),
-        (" Te8 c'2b2a2g2 |", " !=tr!Te8 c'2b2a2g2 |", 1),
+        ("|  !prall!e4 d4 d4e2=f2 |", "|  !=!!prall!e4 d4 d4e2=f2 |", 1),
+        (" Te8 c'2b2a2g2 |", " !=!Te8 c'2b2a2g2 |", 1),
     ],
     "philidor-re-1": [
-        ("(^c12T=B2A2)", "(^c12!^tr!T=B2A2)", 2),
+        ("(^c12T=B2A2)", "(^c12!^!T=B2A2)", 2),
     ],
     "boismortier-11-1-1": [
         ("|  d4g2 |  g2f2e2 |", "|  Td4g2 |  g2f2e2 |", 1),

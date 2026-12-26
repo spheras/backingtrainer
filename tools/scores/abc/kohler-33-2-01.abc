@@ -1,0 +1,19 @@
+X:1
+T:Allegro
+C:Ernesto Köhler
+M:4/4
+L:1/8
+K:C
+V:1
+"^Allegro"!f!"_risoluto"(e2-e/f/^f/a/ g/e/c/G/ E/G/c/e/ | g2)(a/b/c'/d'/ e'2)zb | (Ld'/c'/g/e/) (La/g/e/c/) (Lf/e/c/G/) (d/c/G/E/) | (G2-G/^F/=F/E/ D2)z2 |
+(a2-a/^g/a/_b/ a/f/d/A/ F/A/d/f/ | a2)(=b/^c'/d'/e'/ f'2)z^f' | (a'/g'/e'/c'/ a/g/e/c/ A/G/E/^D/ E/G/c/e/) | (g/f/B/G/) (^g/f/B/=G/) (a/=g/f/d/ "_rall."B/G/F/e/) |
+"_a tempo"c(E/G/ d/c/)&(G/c/ f/e/)&(c/e/ a/g/)&(e/g/ | d'/c'/)&(e'/g'/) (d'/g'/)&(c'/g'/) (b/g'/)&(c'/g/ e/c/G/E/) | A(C/E/ B/A/)&(E/A/ d/c/)&(A/c/ f/e/)&(c/e/ |
+b/a/)&(c'/e'/) (b/e'/)&(a/e'/) (^g/e'/)&(a/e/ c/A/E/C/) | ^C(_B/A/) (f/e/)&(_b/a/) (f'/e'/)&(b/a/) (f/e/)&(B/A/) | ^C(_B/A/) (f/e/)&(_b/a/) (f'/e'/)&(b/a/) (f/e/)&(B/A/) |
+D(_B/A/) (e/d/)&(_b/a/) (g'/f'/)&(b/a/) (e/d/)&(B/A/) | D(_B/A/) (e/d/)&(_b/a/) (g'/f'/)&(b/a/) (e/d/)&(B/A/) | (^G/=B/)&(F/E/ G/B/d/f/ e/d'/c'/b/ f'/e'/)&(^g/b/) |
+(^G/B/)&(F/E/ G/B/d/f/ e/d'/c'/b/ f'/e'/)&(^g/b/) | (A/c/)&(F/E/ A/B/c/f/ e/c'/b/a/ f'/e'/)&(a/c'/) | (A/c/)&(F/E/ A/B/c/f/ e/c'/b/a/ f'/e'/)&(a/c'/) |
+(^F/A/)&(E/D/ F/A/c/e/ d/c'/b/a/ e'/d'/)&(a/c'/) | (^F/A/)&(E/D/ F/A/c/e/ d/c'/b/a/ e'/d'/)&(a/c'/) | b(G/g/ A/g/B/g/ c/g/^c/g/ d/g/c/g/ |
+d)&(g/g'/ a/g'/b/g'/ c'/g'/^c'/g'/ d'/g'/c'/g'/ | d')&(G/g/ d/g/G/g/ d/g/G/g/ d/g/G/g/) | (^d/g/G/g/ d/g/G/g/ "_rall."d/g/G/g/ d/g/G/g/ |
+"^a tempo"e)&(G/g/ e/g/^d/g/ e/g/G/g/ e/g/d/g/ | e/!<(!g/)&(G/A/ B/c/!<)!d/^d/ !>(!e/=d/c/B/ A/G/F/!>)!E/ | D)&(G/g/ f/g/e/g/ f/g/G/g/ f/g/e/g/ |
+f/!<(!g/)&(G/A/ ^A/B/!<)!c/^c/ !>(!d/=c/B/=A/ G/F/E/!>)!D/ | !p!C)&(e/d/ ^c/A/B/c/ d/A/d/=c/ B/G/A/B/ | c/G/c/B/) (A/d/f/a/) (G/c/e/g/) (G/B/d/g/) |
+.c(e/d/ ^c/A/B/c/ d/a/d/=c/ B/G/A/B/ | c/g/)&(c/B/ A/d/f/a/) (G/c/e/g/) (G/B/d/g/) | .c/!<(!(E/G/c/ e/g/c'/!<)!e'/ !>(!f'/d'/b/g/ f/!>)!d/B/G/ |
+c/)&!<(!(E/G/c/ e/g/!<)!c'/e'/ f'/!>(!d'/b/g/ f/d/!>)!B/G/) | .c/!,!!<(!(g/e/c/ B/g/f/d/ c/g/e/!<)!c/ B/g/f/d/ | c/)&(c'/g/e/ c/g/e/c/ G/e/c/G/ E/c/G/E/ | C2)z2z4 |]

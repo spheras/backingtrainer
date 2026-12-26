@@ -1,0 +1,33 @@
+X:12
+T:Allegro vivace
+C:Ernesto Köhler
+M:2/2
+L:1/8
+K:Am
+V:1
+"^Allegro vivace"!f!(3(AEA (3cAc (3ece (3aea) | (3(c'ae (3aec (3ecA (3cAE) | (3(B^GE (3BGF (3BGE (3BGF) |
+(3(B^GE (3^DEG (3B=dc (3Bfe | A2) (3(cBA (3GFE (3DFA) | (3(d^cd (3fed (3=cBA (3^GBd) |
+(3(fef (3d'c'b (3a^gb (3feb | (3e^db (3d^^cb) (3(cdB (3A^F^D | E2) (3(E^GB (3e^gb (3e'^d'^f' |
+e'2) (3(EAc (3eac' (3e'^d'^f' | e'2) (3(E^GB (3e^gb (3e'^d'^f') | (3(e'^d'^f' (3e'd'f' (3e'd'f' (3e'd'f' |
+e'2) (3(L^d'^b^^g) (3(L=d'=b^g) (3(L^c'^a^^f) | (3(L=c'=a^f) (3(Lb^g^e) (3(L_b=g=e) (3(Laf^d) | (3(L^g^e^^c) (3(L=g=e^c) (3(L^f^d^B) (3(L=f=d=B) |
+(3(Le^c^A) (3(L_e=c=A) (3!>(!(dB^G (3B!>)!GE) | (3!>(!(dB^G (3B!>)!GE) (3!>(!(dBG (3B!>)!GE) | d2 (3(E^DE (3"^rall."=FEF (3^FG^G) |
+"^a tempo"(3(AEA (3cAc (3ece (3aea) | (3(c'ae (3aec (3ecA (3cAE) | (3(B^GE (3BG=F (3BGE (3BGF) |
+(3(B^GE (3^DEG (3B=dc (3B=fe | A2) (3(cBA (3^GB)&(F (3E_ED | (3CEA (3cBA (3^GB)&(F (3E_ED |
+C2) (3(edc (3Bd)&(^G (3=G^F=F | (3EGc (3edc (3Bd)&(^G (3=G^F=F | E2) (3(DEF (3Adf (3ad'f') |
+(3(e'c'a (3ecA (3"^rall."^GBe (3^gbe') || [K:A] [M:2/4] "^Allegretto scherzando""_a tempo"(c'(3a/c'/a/ f).e | (c2- c(3A/c/A/ | F).E.A.c |
+(d2b) z | (b(3g/b/g/ e).d | (B2- B(3G/B/G/ | F).E.G.B | (c2- c/d/^d/e/) | (c'(3a/c'/a/ f).e | (c2- c(3A/c/A/ |
+F).E.A.c | (d2b) z | (b(3g/b/g/ e).d | (B2- B(3G/B/G/ | F).E.G.B | (=c2a) z | (a(3=f/a/f/ =c).A | _B3=c |
+.d.e(a3/2=g/) | (=c3/2A/) c z | (a(3=f/a/f/ =c).A | _B3=c | de(a3/2=g/) | "_incalzando"^f3 d | ef_b3/2a/ | g3 g | "_rall."a_b (He'3/2d'/) |
+=c'ad_b | (Ha3=g) | =f3 e | "_a tempo"(^c'(3a/c'/a/ f).e | (c2- c(3A/c/A/ | F).E.A.c | (d2b) z | (b(3g/b/g/ e).d | (B2- B(3G/B/G/ |
+F).E.G.B | (c2- c/d/^d/e/) | (c'(3a/c'/a/ f).e | (c2- c(3A/c/A/ | F).E.A.c | (d2b) z | (b(3g/b/g/ e).d |
+(B2- B(3G/B/G/ | F).E.G.B | A2- A(3(A/c/A/ | F(3A/c/A/ E(3A/c/A/ | F2- F)&(3(A/c/A/ | F(3A/c/A/ E(3A/c/A/ |
+F2- F)&(3(A/c/A/ | F(3A/c/A/ E(3A/c/A/ | F(3A/c/A/ E(3A/c/A/ | f)!,!&(3(A/c/A/ e(3A/c/A/ | "_stentate"c)!,!LeLa!p!Lc' | "_e rall."Le'4 | {DEGB}He3 G || [K:C] [M:2/2]
+"^Tempo I"(3(AEA (3cAc (3ece (3aea) | (3(c'ae (3aec (3ecA (3cAE) | (3(B^GE (3BGF (3BGE (3BGF) | (3(B^GE (3^DEG (3B=dc (3Bfe |
+A2) (3(cBA (3=GFE (3DFA) | (3(d^cd (3fed (3=cBA (3^GBd) | (3(fef (3d'c'b (3a^gb (3feb) |
+(3(e^db (3d^^cb) (3(cdB (3A^F^D | E2) (3(E^GB (3e^gb (3e'^d'^f' | e'2) (3(EAc (3eac' (3e'^d'^f' |
+e'2) (3(E^GB (3e^gb (3e'^d'^f') | (3(e'^d'^f' (3e'd'f' (3e'd'f' (3e'd'f' | e'2) (3(L^d'^b^^g) (3(L=d'=b^g) (3(L^c'^a^^f) |
+(3(L=c'=a^f) (3(Lb^g^e) (3(L_b=g=e) (3(La^f^d) | (3(L^g^e^^c) (3(L=g=e^c) (3(L^f^d^B) (3(L=f=d=B) | (3(Le^c^A) (3(L_e=c=A) (3(Ld!>(!B^G (3BG!>)!E) |
+(3(d!>(!B^G (3B!>)!GE) (3(d!>(!BG (3B!>)!GE | d2) (3"^rall."(E^DE (3FEF (3^FG^G) | "^a tempo"(3(AEA (3cAc (3ece (3aea) | (3(c'ae (3aec (3ecA (3cAE) |
+(3(B^GE (3BGF (3BGE (3BGF) | (3(B^GE (3^DEG (3B=dc (3B=fe | A2) (3(cBA (3^GB)&(F (3E_ED | (3CEA (3cBA (3^GB)&(F (3E_ED |
+C2) (3(edc (3Bd)&(^G (3=G^F=F | (3EGc (3edc (3Bd)&(^G (3=G^F=F | E2) (3(DEF (3Adf (3ad'f') |
+(3(e'c'a (3ecA (3^GBF (3EGB) | (3(AcF (3AcE (3AcF (3AcE | (3AcF (3AcE (3AcF (3AcE) | A2 z2 A2 z2 | HA8 |]

@@ -1,0 +1,17 @@
+X:7
+T:Allegro
+C:Giuseppe Gariboldi
+M:3/4
+L:1/8
+K:D
+V:1
+"^Allegro"!<(!(f4!<)!a2) | (c'4b2) | (a2g2f2 | e2)!,!(f2e2 | d2c2d2) | (g4f2) | (e2-e^def | e)z!<(!(f2g2 |
+a2b2c'2) | (d'4^d'2) | (e'4f'2 | !<)!g'2)!,!!>(!(f'2e'2 | d'2a2b2 | c'2d'2!>)!e'2 | d')z!f!(cdfa | d')zz2!p!d'2 | (=c'4b2) |
+(=c'4d'2) | !cresc!(b4^a2) | (b4=c'2) | (b2a2g2 | f2e2d2) | (d2g2b2 | d'2)z2!p!d'2 | (=c'4b2) | (=c'4d'2) | !cresc!(b4^a2) |
+b4!,!^c'2 | (d'2c'2b2) | (d'2c'2b2 | f)z!<(!(=A2!<)!B2 | !>(!c2d2!>)!e2) | (f4a2) | (c'4b2) | (a2g2f2 | e2)!,!(f2e2 | d2c2d2) |
+(g4f2) | (e2-e^def | e)z!<(!(f2g2 | a2b2c'2) | (d'4^d'2) | (e'4f'2 | !<)!g'2)!,!!>(!(f'2e'2 | d'2a2b2 | c'2!>)!d'2e'2 |
+d')z!p!(d'c'ba) | az(d'c'ba | a)z(fgab | a)z(abc'd' | e')z(c'd'e'd' | c')z(c'd'c'b | a)z!cresc!(abc'b |
+abagfe | d)z!p!(d'c'ba) | az(d'c'ba) | az(fgab | a)z(abc'd' | e')z(c'd'e'd' | c')z(c'd'c'b |
+a)z(abc'b | abagfe | d)z!p!"_e cresc."(fgab | g)z(fgab | g)z(^gabc' | a)z(^gabc' | a)z(^abc'd' |
+e'd'c'ba^g | ba=gfed | cBAGFE | D)z!cresc!(FGAB | A2)(^GABc | d)z(F=GAB | A2)(^GABc |
+d)z(f=gab | a2)(^gabc' | d')z(f=gab | a2)(^gabc' | d')zLf2La2 | Ld'2Lf2La2 | Ld'2z2Hz2 |]

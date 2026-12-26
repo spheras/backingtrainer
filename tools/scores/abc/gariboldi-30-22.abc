@@ -1,0 +1,16 @@
+X:22
+T:Allegro
+C:Giuseppe Gariboldi
+M:2/4
+L:1/8
+K:D
+V:1
+"^Allegro"!mf!(d/A/).F/.A/ (D/F/).A/.d/ | (f/d/).A/.d/ (F/A/)!,!.d/.f/ | (a/f/).d/.f/ (A/d/).f/.a/ | Ld'z !p!.b.d' |
+.a.c' .g.b | .f!,!.a !cresc!.B.g | .f!>(!(A!>)!a)!,!.A | !mf!(d/A/).F/.A/ (D/F/).A/.d/ | (f/d/).A/.d/ (F/A/)!,!.d/.f/ |
+(a/f/).d/.f/ (A/d/).f/.a/ | Ld'z !p!.=c'/.b/.a/.c'/ | .b/.a/.g/.b/ !<(!.a/.g/.f/!<)!.a/ | !>(!.g/!,!.a/.b/!>)!.d'/ !p!.=c'/.b/.a/.c'/ |
+.b/.a/.g/.b/ !<(!.a/.g/.f/!<)!.a/ | L.gz !pp!.=c/.B/.A/.c/ | .B/.A/.G/.B/ !<(!.A/.G/.F/!<)!.A/ | !>(!.G/!,!.A/.B/!>)!.d/ !p!.=c/.B/.A/.c/ |
+.B/.A/.G/.B/ .A/.G/.F/.A/ | LGz !mf!.F/.A/!>(!(e/!>)!d/) | .G/.B/!>(!(e/!>)!d/) .F/.A/!>(!(e/!>)!d/) | (=c/B/)!,!.A/.G/ .F/.A/(e/d/) |
+.G/.B/"_molto rall."(e/d/) .^c/(A/a/)&(A/ | LHa2)Hz2 | "^a tempo"!mf!(d/A/).F/.A/ (D/F/).A/.d/ | (f/d/).A/.d/ (F/A/)!,!.d/.f/ |
+(a/f/).d/.f/ (A/d/).f/.a/ | Ld'z !p!.b.d'/.d'/ | .a.c'/.c'/ .g.b/.b/ | .f!,!.a/.a/ LB.g/.g/ |
+.f(Aa)!,!.A | !mf!(d/A/).F/.A/ (D/F/).A/.d/ | (f/d/).A/.d/ (F/A/)!,!.d/.f/ | (a/f/).d/.f/ (A/d/).f/.a/ |
+Ld'z !f!(D/F/).A/.d/ | (f/d/).A/.F/ (D/F/).A/.d/ | (f/d/).A/.F/ (D/F/).A/.d/ | .f/(A/d/).f/ .a/(d/f/).a/ | Ld'zLf'z | Ld2Hz2 |]

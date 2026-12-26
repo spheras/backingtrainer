@@ -1,0 +1,16 @@
+X:4
+T:Andantino
+C:Giuseppe Gariboldi
+M:3/4
+L:1/8
+K:G
+V:1
+"^Andantino"!p!(G4!<(!D2) | G4!,!B2 | (d2g2).b2 | !<)!Ld'4z2 | !p!(c'2b2).a2 | .g2!,!(f2e2) | !>(!!>)!(d6 | !p!B4)z2 |
+!p!(G4!<(!D2) | G4!,!B2 | (d2g2)!<)!.b2 | Ld'4z2 | !p!(c'2!<(!b2).a2 | .g2!,!(f2e2 | d2).e2.f2 | !<)!Lg4z2 |
+(a2b2a2 | g)zf2e2 | d2!,!(f2c'2) | b2!>(!(a2!>)!g)z | (c'2d'2c'2 | b)zg2f2 | e2!,!(G2A2) | HB4Hz2 |
+"^a tempo"!p!(G4!<(!D2) | G4!,!B2 | (d2g2)!<)!.b2 | Ld'4z2 | !p!(c'2!<(!b2).a2 | g2!,!(f2e2 | d2).e2.f2 |
+!<)!Lg4z2 | (c2e)z.a2 | (B2d)z.g2 | (G2B)zL=f2 | !>(!(e4!>)!c)z | (c2e)z.a2 | (B2d)z.g2 |
+(a2b)z.a2 | Lg4z2 | (c2e)z.a2 | (B2d)z.g2 | (G2B)zL=f2 | !>(!(e4!>)!c)z | (c2e)z.a2 |
+(B2d)z.g2 | (G2A)zLB2 | Lc4z2 | !p!(G4!<(!D2) | G4!,!B2 | (d2g2).b2 | !<)!d'4z2 |
+!p!(c'2b2).a2 | .g2!,!(f2e2) | !>(!!>)!(d6 | !p!B4)z2 | !p!(G4!<(!D2) | G4!,!B2 | (d2g2)!<)!.b2 | d'4z2 |
+!cresc!(c'2b2).a2 | .g2!,!(f2e2 | d2).e2.f2 | Lg4z2 | !p!"_e cresc.".Dz.Fz.dz | .Gz.Bz.dz | .fz.az!f!.d'z | !marcato!g2z2Hz2 |]

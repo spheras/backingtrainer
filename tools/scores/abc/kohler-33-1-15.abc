@@ -1,0 +1,19 @@
+X:15
+T:Moderato
+C:Ernesto Köhler
+M:2/4
+L:1/8
+K:E
+V:1
+"^Moderato""_risoluto"(b | g'/)&(g'/e'/)&(e'/ b/)&(b/g/)&(g/ | b/)&(b/a/)&(a/ f/)&(f/d/)&(d/ | B/)&(B/^B/)&(B/ c/)&(c/d/)&(d/ |
+e/d/e/B/ g)&(b | g'/)&(g'/e'/)&(e'/ b/)&(b/g/)&(g/ | b/)&(b/a/)&(a/ f/)&(f/d/)&(d/ | B/)&(B/^B/)&(B/ c/)&(c/d/)&(d/ |
+e2)z(g | f/)&(f/g/)&(g/ ^b/)&(b/e'/)&(e'/ | d'/)&(d'/g/)&(g/ f/)&(f/d/)&(d/ | G/)&(G/^B/)&(B/ d/)&(d/e/)&(e/ | c/^B/c/g/ c')&(f |
+e/)&(e/f/)&(f/ ^a/)&(a/d'/)&(d'/ | c'/)&(c'/f/)&(f/ e/)&(e/c/)&(c/ | F/)&(F/^A/)&(A/ c/)&(c/d/)&(d/ | B/^A/B/f/ b)&(F |
+B/)&(B/c/)&(c/ B/)&(B/F/)&(F/ | B/^A/B/A/ B)&(f | b/)&(b/c'/)&(c'/ b/)&(b/f/)&(f/ | b/^a/b/a/ b)&(b |
+f'/^e'/f'/e'/ f')&(b | f'/^e'/f'/e'/ f')b | (f'/^e'/f'/e'/ "_allargando"f'/e'/f'/e'/ | f'/^e'/f'/e'/ f'/e'/f'/^^f'/ |
+"^a tempo"g'/)&(g'/e'/)&(e'/ b/)&(b/g/)&(g/ | b/)&(b/a/)&(a/ f/)&(f/d/)&(d/ | B/)&(B/^B/)&(B/ c/)&(c/d/)&(d/ | e/d/e/B/ g)&(b |
+g'/)&(g'/e'/)&(e'/ b/)&(b/g/)&(g/ | b/)&(b/a/)&(a/ f/)&(f/d/)&(d/ | B/)&(B/A/)&(A/ F/)&(F/B/)&(B/ | E)&(g/d/ f/e/d/c/) |
+(c/B/^B/a/ c/a/d/a/ | g/e/)&(B/g/ d/f/e/c/) | (c/B/^A/B/ =A/B/F/B/ | G)&.g/.d/ (f/e/).d/.c/ |
+(c/B/).d/.c'/ .f/.a/.d/.b/ | (g/e/).B/.g/ (d/f/).e/.c/ | (c/B/).^A/.B/ .=A/.B/.F/.B/ | (E/G/B/e/ g/e/B/G/ |
+B/e/g/b/ Lg2) | (G/B/e/g/ b/g/e/B/ | e/g/b/e'/ b2) | g'/(g'/e'/)&(e'/ b/)&(b/g/)&(g/ |
+b/)&(b/g/)&(g/ e/)&(e/B/)&(B/ | G/)&(G/B/)&(B/ e/)&(e/g/)&(g/ | E2)z2 | !<(!(E/D/E/G/ B/e/g/!<)!b/ | e'2)z2 |]

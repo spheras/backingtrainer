@@ -1,0 +1,20 @@
+X:7
+T:Allegretto
+C:Ernesto Köhler
+M:2/4
+L:1/8
+K:Dm
+V:1
+"^Allegretto"!p!(LD/E/F/G/ LA/G/F/E/) | (LD/E/F/G/ LA/G/F/E/) | (LD/E/F/G/ A/=B/^c/d/) | (e2a)z | (Ld/e/f/g/ La/g/f/e/) | (Ld/e/f/g/ La/g/f/e/) | !<(!(Ld/e/f/g/ La/=b/^c'/!<)!d'/) |
+(e'2a)z | (LD/E/F/G/ LA/G/F/E/) | (LD/E/F/G/ LA/G/F/E/) | !<(!(LD/E/F/G/ A/=B/^c/!<)!d/) | (e2a)z | (Ld/e/f/g/ La/g/f/e/) | (Ld/e/f/g/ La/g/f/e/) |
+!<(!(d/e/f/g/ ^g/a/=b/!<)!^c'/) | (e'2d')z | !p!(b/g/e/b/) (a/f/d/a/) | (g/e/^c/g/) (f/d/A/f/) | (e/B/G/e/) (d/=B/^G/d/) | !<(!(^c/A/E/A/ c/e/^g/!<)!a/) |
+!p!(b/g/e/b/) (a/f/d/a/) | (g/e/^c/g/) (f/d/A/f/) | (e/B/G/e/) (d/B/E/d/) | "_rall."(^c/A/^G/A/ =G/A/E/A/) | !p!"_a tempo"(LD/E/F/G/ LA/G/F/E/) | (LD/E/F/G/ LA/G/F/E/) |
+(LD/!<(!E/F/G/ A/=B/^c/!<)!d/) | (e2a)z | (Ld/e/f/g/ La/g/f/e/) | (Ld/e/f/g/ La/g/f/e/) | !<(!(Ld/e/f/g/ La/=b/^c'/!<)!d'/) | (e'2a)z | (LD/E/F/G/ LA/G/F/E/) |
+(LD/E/F/G/ LA/G/F/E/) | (LD/E/F/G/ A/=B/^c/d/) | (e2a)z | (Ld/e/f/g/ La/g/f/e/) | (Ld/e/f/g/ La/g/f/e/) | !<(!(Ld/e/f/g/ ^g/a/=b/!<)!^c'/) | (e'2d')z || [K:D]
+!p!"_dolce"Lf/(F/G/^G/ B/A/f/d/) | (b2a)z | Lf/(F/G/^G/ B/A/f/d/) | (b2a)z | (^ge'2)g | (=g/f/g/a/ g).a | (fd'2)=f | (e/^d/e/f/ e)A |
+Lf/(F/G/^G/ B/A/f/d/) | (b2a)z | Lf/(F/G/^G/ B/A/f/d/) | (b2a)z | !<(!(^D/F/A/=c/ ^d/f/a/!<)!=c'/) | !f!(^c'/e'/)&(a/c'/) (e/a/)&(c/e/) | (d/f/)&(B/d/) (^G/B/)&(E/e/) |
+A(A/c/ e/a/^g/b/ | a)z (e'3/2c'/) | a(A/d/ =f/a/^g/b/ | a)z (=f'3/2d'/) | a(A/c/ e/a/^g/b/ | a)&(A/c/ e/a/^g/b/ | a)&(A/c/ e/=g/f/a/ |
+g)e"_allargando"cA | G2E2 | C4 | A4 || [K:Dm] "^Tempo I"!p!(LD/E/F/G/ LA/G/F/E/) | (LD/E/F/G/ LA/G/F/E/) | (LD/E/F/G/ A/=B/^c/d/) | (e2a)z | (Ld/e/f/g/ La/g/f/e/) |
+(Ld/e/f/g/ La/g/f/e/) | (Ld/!<(!e/f/g/ a/=b/^c'/!<)!d'/) | (e'2a)z | !p!(LD/E/F/G/ LA/G/F/E/) | (LD/E/F/G/ LA/G/F/E/) | (LD/E/F/G/ A/=B/^c/d/) | (e2a)z |
+(Ld/e/f/g/ La/g/f/e/) | (Ld/e/f/g/ La/g/f/e/) | "_dim."(Ld/^c/B/A/ "_rit."G/F/E/A/ | "_a tempo"D)&(D/F/ A/)&(D/F/A/ | d/)&(F/A/d/ f/)&(A/d/f/ | a)&(F/A/ d/)&(F/A/d/ |
+f/)&(A/d/f/ a/)&(d/f/a/ | d')&(d'/a/ f/d/A/F/ | D)&(d'/b/ f/d/B/F/ | D)&(d'/a/ f/d/A/F/ | D)&(d'/b/ f/d/B/F/ | D2)z2 | !f!a/(^g/a/d'/) (f'/d'/a/f/) | d2z2 |]

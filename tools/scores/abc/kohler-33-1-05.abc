@@ -1,0 +1,19 @@
+X:5
+T:Allegretto
+C:Ernesto Köhler
+M:4/4
+L:1/8
+K:G
+V:1
+"^Allegretto""_marziale"d2 | b4 (ag).f.e | e4 (dB).G.e | (d^c).d.g f2Le'2 | (Ld'4b2)d2 | b4 (ag).f.e | e4 (dB).G.e | (d^c).B.A a2c2 |
+d3d (efga) | b4 (ag).f.e | e4 (dB).G.e | (d^c).d.g f2Le'2 | (Ld'4b2)d2 | b4 (ag).f.e | e4 (dB).G.e | (d^c).d.g f2d'2 |
+g3g "_dolce"f(ga^a) | Lb(ge)&(g L^a)&(gLb)&(g | Lb)&(ge)&(g L^a)&(gLb).g | !>(!(c'bag fe!>)!^dc) | !<(!(B^AB!<)!f) (g2e2) |
+Lb(ge)&(g L^a)&(gLb)&(g | Lb)&(ge)&(g L^a)&(gLb).g | !>(!(d'c'af ^de!>)!^ef) | B2b2e4 | Lb(GEG) (L^aG)&(LbG) |
+Lb(GEG) (L^aG)&(LbG) | !>(!(c'bag fe^d!>)!c) | !<(!(B^AB!<)!f) (g2e2) | Lb(GEG) (L^aG) (LbG) | Lb(^G^EG) (LbG) (L^c'G) |
+!f!(d'!>(!afd AF!>)!D)b | (age^c d2)z2 | (d!<(!^c).d!<)!.f .a2z2 | (A3F)D2z2 | (d!<(!^c).d!<)!.g _b2z2 | (_B3G)D2z2 | (d^c)"_rit.".d.f .a2z2 |
+"_dim."(d^c).d.f (Ha3^a) | "^Tempo I"b4 (ag).f.e | e4 (dB).G.e | (d^c).d.g f2Le'2 | (Ld'4b2)d2 | b4 (ag).f.e | e4 (dB).G.e | (d^c).d.g f2d'2 |
+.g2!p!(Bc ^cded) | b(BdB) .G(BdB) | D2(Bc ^cded) | .f(=cdc) A(cdc) | F2!<(!(D^C DEF!<)!G) |
+A2!<(!(F^E FGA!<)!B) | c2(A^G ABcd) | !<(!(ed^cd ^de^e!<)!f | g2)(Bc ^cded) | b(BdB) .G(BdB) |
+D2(Bc ^cded) | .f(=cdc) A(cdc) | F2!<(!(D^C DEF!<)!G) | A2!<(!(F^E FGA!<)!B) | c2(A^G AB!<(!cd) |
+(ed^cd ^de^e!<)!f) | g2(Bc ^cded) | (cAFD) (^DE^EF) | G2(bc' ^c'd'e'd') | (=c'afd) (^de^ef |
+g2)(DG) (GB) (Bd) | (gG)&(GB) (Bd)&(dg) | b2(Bd) (dg)&(gb) | (d'd)&(dg) (gb)&(bd') | g'2z2Ld2Lb2 | HG4z4 |]

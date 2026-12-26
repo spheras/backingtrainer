@@ -1,0 +1,19 @@
+X:3
+T:Allegro
+C:Ernesto Köhler
+M:3/4
+L:1/8
+K:F
+V:1
+"^Allegro"!mf!(AB=Bd c2) | (c=Bcagf) | (e^degb=d') | (c'bgecB) | (G^GAc B2) |
+(BABage) | f!<(!(efac'!<)!f') | (e'!>(!_e'd'^c'=c'!>)!b) | !p!(af).d.d.d.d | (af)&(ge)&(^cA) |
+d(EFAdf) | (a4d')z | (gf).=B.B.B.B | (ge)&(fd)&(=BG) | c2(=Bcdc | =BcdcBc) |
+(_Bc)&(gc)&(c'c) | (Bc)&(gc)&(c'c) | (Ac)&(fc)&(ac) | (c'c)&(d'c)&(c'c) | (ac)&(fA)&(cF) | (Bc)&(gc)&(c'c) |
+(Bc)&(gc)&(c'c) | f2(FAc)&(F | !<(!Acfac'!<)!f') | f2(FAc)&(F | !<(!Acfac'!<)!f') | f2(DAd)&(D |
+!<(!Adfad'!<)!f') | f2(DAd)&(D | !<(!Adfad'!<)!f') | g2!p!(_BdeB) | g2(_BdeB) | g2(A^ceA) |
+g2(A^ceA) | g2(BdeB) | g2(BdeB) | "_allargando"g2(EBcE) | g2(EBcE) | g2z!p!(^fgf |
+g^fgfgf) | (g^f!dim!gf=fe | _ed^c=c=B_B) | "^a tempo"(AB=Bd c2) | (c=Bcagf) |
+(e^degb=d') | (c'bgecB) | (G^GAc B2) | (BABage) | (cegbd'c') | (bgecBG) |
+"^Più vivo"(FA).c.c.c.c | (Ac).f.f.f.f | (ec)&(gc)&(ec) | (fa).c'.c'.c'.c' | (ac').f'.f'.f'.f' |
+(e'c')&(g'c')&(e'c') | (f'c')&(ab=bd') | (c'a)&(fg^gb) | (af)&(cdeg) | (fc)&(AB=Bd) |
+(cA)&(FG^GB) | (Ac)&(FG^GB) | "_diminuendo"(Ac)&(FG^GB) | (Ac)&(FGAc | f2)a2c'2 | f'2z2z2 |]

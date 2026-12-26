@@ -1,0 +1,18 @@
+X:3
+T:Moderato
+C:Giuseppe Gariboldi
+M:2/4
+L:1/8
+K:G
+V:1
+"^Moderato"b | b2a2 | g2f2 | e2!,!(fg) | (a2c'2) | (bagb | agfa | g2)Lb2 | Lg2z2 |
+!<(!(a2d')!<)!d' | !>(!(b2!>)!g)z | !<(!(a2d')!<)!d' | (b2g)z | (f2a2) | (e2fg | !<(!f).a.b!<)!.^c' | !>(!.d'!,!(d'=c')&(!>)!c' | b2)a2 | g2f2 |
+e2!,!(fg) | (a2c'2) | (bagb | agfa | g)z!<(!!<)!(d2 | !>(!d'2!>)!c')z | b2b2 | (c'2d'2) | a2!,!a2 | (b2c'2) |
+g4 | (f3a) | !<(!(gbd'!<)!d) | !>(!(g2!>)!g)z | !p!!<(!(fab!<)!a) | !>(!(d'4- | d'2^c'2 | b2!>)!a)z | !<(!(gab!<)!a) |
+!>(!(^c'4- | ^c'2b2 | a2!>)!g)z | !<(!(^efg!<)!f) | (b4- | b2a2 | g2f)z | e2!>(!(^d!>)!f | e2)!>(!(^d!>)!f |
+e)!,!!<(!(.a.a!<)!.a) | !>(!(b!>)!a)&(.a.a) | !p!!<(!(fab!<)!a) | !>(!(d'4- | d'2^c'2 | e'2!>)!d')z | !<(!(eg^c'!<)!b) | (b4- | b2^a2 |
+^c'2b)z | !<(!a(fg!<)!^g) | a4- | a(def | g)&(AB^c | d)!,! !>(!(d'=c') (!>)!c' | b2)a2 | g2f2 | e2!,!(fg) |
+(a2c'2) | (bagb | agfa | g)z(d2 | !>(!d'2!>)!c')z | b2b2 | (c'2d'2) | a2!,!a2 | (b2c'2) |
+g4 | (f3a | g)!,!d(db) | gd(db) | g(db)&(d | d')&(gfg | a)!,!d(dc') | ad(dc') |
+a(dc')&(d | b)&(da)&(d | g)!,!d(db) | gd(db) | g(db)&(d | d')&(gfg | a)!,!d(dc') | ad(dc' |
+a)&(dc')&(d | b)&(da)&(d | !cresc!g)!,!(bd').d' | f(ad').d' | g(bd').d' | f(ad').d' | gz!f!Lg2 | Lb2Ld'2 | Lg'2Hz2 |]
