@@ -5,6 +5,7 @@ const WHO: Record<string, string> = {
   'Bach/JS': 'bach',
   'Beethoven/L': 'beethoven',
   'Bizet/G': 'bizet',
+  'Boismortier/JB': 'boismortier',
   'Brahms/J': 'brahms',
   'Tchaikovsky/PI': 'tchaikovsky',
   'Chopin/F': 'chopin',
@@ -24,6 +25,7 @@ const WHO: Record<string, string> = {
   'Köhler/E': 'kohler',
   'Liguori/A': 'ligorio',
   'Liliʻuokalani/Q': 'liliuokalani',
+  'Marcello/B': 'marcello',
   'Massenet/J': 'massenet',
   'Mozart/WA': 'mozart',
   'Nielsen/C': 'nielsen',
@@ -37,6 +39,7 @@ const WHO: Record<string, string> = {
   'Sullivan/A': 'sullivan',
   'Tegnér/A': 'tegner',
   'Telemann/GP': 'telemann',
+  'Valentine/R': 'valentine',
   'Viardot/P': 'viardot',
   'Wagner/R': 'wagner',
   'Weber/CM': 'weber',
@@ -60,6 +63,9 @@ export const SCENES = Object.keys(MADE).map((k) => k.split('/').pop()!.replace('
 export const figure = (c: { id: string; composer: string }): string | undefined =>
   MADE[`../assets/scenes/${c.id}.webp`] ?? face(c.composer);
 export const PAINTERS =
-  'E. G. Haussmann (Bach), J. K. Stieler (Beethoven), É. Carjat (Bizet), J.-S. Duplessis (Gluck), G. Lindstrøm (Nielsen), C. Brasch (Brahms), É. Reutlinger (Tchaikovsky), L.-A. Bisson (Chopin), J.-L. David (attr., Devienne), F. Hanfstaengl (Clara Schumann, Wagner), Bayard & Bertall (Gounod), S. Stief (Gruber), B. Denner (Handel), M. D. Oppenheim (Hensel), E. Pirou (Massenet), J. N. della Croce (Mozart), J. F. Gerhard (Quantz), H. Manuel (Satie), W. A. Rieder (Schubert), J. Kriehuber (Schumann), C. F. Doerr (Silcher), Ellis & Walery (Sullivan), V. D. Preisler (Telemann), C. Bardua (Weber)';
+  'E. G. Haussmann (Bach), J. K. Stieler (Beethoven), É. Carjat (Bizet), J.-S. Duplessis (Gluck), G. Lindstrøm (Nielsen), C. Brasch (Brahms), É. Reutlinger (Tchaikovsky), L.-A. Bisson (Chopin), J.-L. David (attr., Devienne), F. Hanfstaengl (Clara Schumann, Wagner), Bayard & Bertall (Gounod), S. Stief (Gruber), B. Denner (Handel), M. D. Oppenheim (Hensel), V. Roscioni (Marcello), E. Pirou (Massenet), J. N. della Croce (Mozart), J. F. Gerhard (Quantz), H. Manuel (Satie), W. A. Rieder (Schubert), J. Kriehuber (Schumann), C. F. Doerr (Silcher), Ellis & Walery (Sullivan), V. D. Preisler (Telemann), C. Bardua (Weber)';
 /** Engravings made for the app with an image generator (`tools/bt/drawn.py`) */
-export const DRAWN = 'Fauré, Gonzaga, Haydn, Liliʻuokalani, Purcell, Tegnér, Work';
+export const DRAWN =
+  'Boismortier, Fauré, Gonzaga, Haydn, Köhler, Liliʻuokalani, Purcell, Tegnér, Valentine, Work';
+/** Those of them with an imagined face, which the credits say */
+export const IMAGINED = 'Boismortier, Valentine';

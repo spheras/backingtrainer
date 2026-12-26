@@ -42,7 +42,7 @@ WORKS = [
                     light=1,
                     levels=[(16, 2), (20, 3), (17, 2), (24, 3), (17, 2)],
                 ),
-                "Three quavers in a bar, but only one step: count in ones. The tune jumps back again and again to the low B; keep that note light and sing the others.",
+                "Three quavers in a bar, but only one step: count in ones. The tune jumps back again and again to the middle B; keep that note light and sing the others.",
             ),
             (
                 "Largo",
@@ -66,7 +66,7 @@ WORKS = [
                     light=1,
                     levels=[(20, 3), (20, 2), (24, 2), (25, 3), (24, 1), (25, 3)],
                 ),
-                "A bold finale with both its repeats. The snap of a short note and a long one is all over the piece: begin it right on the beat, and do not make triplets of it.",
+                "A bold finale with both its repeats. The snap of two very short notes and a long one is all over the piece: begin it right on the beat and go straight to the long note.",
             ),
         ],
     ),
@@ -78,7 +78,7 @@ WORKS = [
         [
             (
                 "Adagio",
-                dict(level=3, key="G", bpm=48, beat=1, levels=[(5, 2), (5, 3), (6, 2)]),
+                dict(level=4, key="G", bpm=48, beat=1, levels=[(5, 2), (5, 3), (6, 2)]),
                 "Garlands of small notes over a bass that keeps walking. They are ornaments that the composer wrote down for you, so play them freely, but let the main notes be heard.",
             ),
             (
@@ -96,14 +96,14 @@ WORKS = [
             (
                 "Andante",
                 dict(level=3, key="g", bpm=72, beat=1, levels=[(13, 1), (14, 2), (9, 2), (11, 1)]),
-                "In G minor, with few notes and long bows of breath. Near the end, flute and bass speak by turns, never together: listen to the bass and answer it.",
+                "In G minor, with few notes and long bows of breath. Near the end, flute and bass speak by turns: listen to the bass and answer it.",
             ),
             (
                 "Allegro",
                 dict(
-                    level=3, key="G", bpm=117, beat=1.5, light=1, levels=[(16, 3), (16, 2), (37, 3), (37, 2)]
+                    level=4, key="G", bpm=117, beat=1.5, light=1, levels=[(16, 3), (16, 2), (37, 3), (37, 2)]
                 ),
-                "A country gigue to finish, with its repeats. Two swings in a bar: the first of each three notes long, the others short, as if you were skipping.",
+                "A country gigue to finish, with its repeats. Two swings in a bar, each of a crotchet and a quaver or of three equal quavers: lean a little on the first note and let the rest skip.",
             ),
         ],
     ),
@@ -214,14 +214,14 @@ WORKS = [
                     light=1,
                     levels=[(12, 3), (12, 2), (10, 2), (10, 3), (10, 1), (10, 3)],
                 ),
-                "Four swings in every bar, with the same little skipping step from start to finish. Where a long note leans on a shorter one, slur them. In the third bar the old print holds the silence: when you play alone, enjoy it.",
+                "Four swings in every bar, with the same little skipping step from start to finish. The old prints have no slurs: where a long note leans on a shorter one, try joining them. In the third bar the old print holds the silence: when you play alone, enjoy it.",
             ),
             (
                 "Minuet",
                 dict(
-                    level=3,
+                    level=4,
                     key="a",
-                    bpm=78,
+                    bpm=95,
                     beat=1.5,
                     levels=[(8, 2), (8, 1), (8, 3), (8, 2), (8, 2), (8, 2)],
                 ),

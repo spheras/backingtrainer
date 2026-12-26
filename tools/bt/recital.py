@@ -124,7 +124,7 @@ LIST = [
         key="G",
         bpm=72,
         palette=("#17475a", "#74b3bd", "#f7ecd3"),
-        ambience="waves",
+        ambience="bubbles",
         about="A song in a boat: the piano rows, always the same, and you sing long lines above it. Few notes, so everything is in the sound: join the wide steps as if they were neighbours and keep the air moving to the last note of each slur. In the middle the wind gets up; let it calm down little by little.",
     ),
     dict(
