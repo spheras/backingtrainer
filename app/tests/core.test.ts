@@ -16,7 +16,7 @@ import { arrange, byline } from '../src/core/catalog';
 import { FACES, portrait, SCENES } from '../src/core/portraits';
 import { style } from '../src/core/eras';
 import { person } from '../src/core/people';
-import { chosen, nothing, options, pulses, pick, signature } from '../src/core/filter';
+import { altered, chosen, nothing, options, pulses, pick, signature, written } from '../src/core/filter';
 import { fits } from '../src/core/instruments';
 import { checkBackup } from '../src/core/db';
 import type { Bar, PieceCard, Session } from '../src/core/types';
@@ -436,5 +436,23 @@ describe('filters of the catalogue', () => {
       4,
       null,
     ]);
+  });
+});
+
+describe('the signature of a key', () => {
+  it('names what it alters, in order', () => {
+    expect(altered(signature('B major')!)).toEqual(['F♯', 'C♯', 'G♯', 'D♯', 'A♯']);
+    expect(altered(signature('F minor')!)).toEqual(['B♭', 'E♭', 'A♭', 'D♭']);
+    expect(altered(0)).toEqual([]);
+  });
+  it('is the one that each instrument reads', () => {
+    expect(written('B♭ major', 0)).toBe('B♭ major');
+    expect(written('B♭ major', 2)).toBe('C major'); // clarinet
+    expect(written('B♭ major', 14)).toBe('C major'); // tenor sax
+    expect(written('E♭ major', 9)).toBe('C major'); // alto sax
+    expect(written('E minor', 2)).toBe('F♯ minor');
+    expect(written('F minor', 9)).toBe('D minor');
+    expect(written('A♭ major', 2)).toBe('B♭ major');
+    expect(written('', 2)).toBe('');
   });
 });

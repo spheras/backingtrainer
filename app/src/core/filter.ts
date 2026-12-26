@@ -63,6 +63,22 @@ export function signature(key: string): number | null {
   const m = /^([A-G])([♭♯]?) (major|minor)$/.exec(key);
   return m ? FIFTHS[m[1]] + (m[2] === '♯' ? 7 : m[2] ? -7 : 0) - (m[3] === 'minor' ? 3 : 0) : null;
 }
+/** The notes that a signature alters, in their order */
+export const altered = (fifths: number): string[] =>
+  fifths > 0
+    ? [...'FCGDAEB'].slice(0, fifths).map((x) => x + '♯')
+    : [...'BEADGCF'].slice(0, -fifths).map((x) => x + '♭');
+/** The key that an instrument reads when it is written `semitones` higher than it sounds */
+export function written(key: string, semitones: number): string {
+  const n = signature(key);
+  if (n === null || semitones % 12 === 0) return key;
+  const minor = key.endsWith('minor');
+  let k = n + ((semitones * 7) % 12); // a tone up is two fifths; a major sixth, three
+  if (k > 7) k -= 12;
+  const i = k + (minor ? 3 : 0) + 1; // from F upwards by fifths
+  const letter = 'FCGDAEB'[((i % 7) + 7) % 7];
+  return `${letter}${i < 0 ? '♭' : i > 6 ? '♯' : ''} ${minor ? 'minor' : 'major'}`;
+}
 
 export const FACETS: Record<FacetId, Facet> = {
   level: {

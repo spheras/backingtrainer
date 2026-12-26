@@ -4,16 +4,18 @@ import { computed, onBeforeUnmount, onMounted, ref, shallowRef } from 'vue';
 import type { PieceCard, PieceInfo } from '../core/types';
 import { hardest, LEVELS } from '../core/practice';
 import { folk } from '../core/catalog';
+import { signature, written } from '../core/filter';
 import { mmss } from '../core/time';
 import { pieceInfo, sample } from '../core/content';
 import { db } from '../core/db';
-import { kids, offline, patchState, refreshPieces, sessions, stateOf, toast } from '../core/state';
+import { kids, offline, patchState, profile, refreshPieces, sessions, stateOf, toast } from '../core/state';
 import { back, go } from '../core/nav';
 import { warmUp } from '../score/client';
 import { engine } from '../audio/engine';
 import Cover from '../ui/Cover.vue';
 import KidCover from '../ui/KidCover.vue';
 import Icon from '../ui/Icon.vue';
+import KeySignature from '../ui/KeySignature.vue';
 import Level from '../ui/Level.vue';
 import Stars from '../ui/Stars.vue';
 import Sheet from '../ui/Sheet.vue';
@@ -27,6 +29,9 @@ onMounted(async () => {
 });
 const hard = computed(() => (info.value ? hardest(st.value.heat, info.value.bars) : null));
 const mine = computed(() => sessions.value.filter((s) => s.piece === p.card.id));
+/** The one of the score that will be read, which some instruments have transposed */
+const keyName = computed(() => written(p.card.keyName, profile.value?.transpose ?? 0));
+const fifths = computed(() => signature(keyName.value));
 const stand = (x: { loop?: [number, number] | null; rate?: number } = {}) => {
   hush();
   void engine().unlock();
@@ -136,7 +141,8 @@ async function remove() {
           </div>
           <div v-if="card.keyName">
             <dt>{{ t('Key') }}</dt>
-            <dd>{{ t(card.keyName) }}</dd>
+            <dd>{{ t(keyName) }}</dd>
+            <KeySignature v-if="fifths !== null" :fifths="fifths" />
           </div>
           <div v-if="st.best">
             <dt>{{ t('Your best speed') }}</dt>
