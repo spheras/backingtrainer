@@ -41,6 +41,7 @@ import { NOTES } from '../audio/pitch';
 import { LATE, arrow, brackets, circle, ratingFor } from '../core/verdict';
 import { attach, hearing, note } from '../core/heard';
 import { following } from '../core/coach';
+import { after as nextInClass, briefing, card as cardById, measured, teaching } from '../core/teacher';
 import { fingers } from '../core/touch';
 import { back, guards, route, swap } from '../core/nav';
 import Beat from '../ui/Beat.vue';
@@ -54,6 +55,8 @@ import Graphics from '../ui/Graphics.vue';
 import Tray from '../ui/Tray.vue';
 import { jotter } from '../ui/jotter';
 import Results from './Results.vue';
+import Face from '../ui/Face.vue';
+import Advice from '../ui/Advice.vue';
 
 const props = defineProps<{ card: PieceCard }>();
 const e = engine();
@@ -1267,6 +1270,24 @@ function pause() {
   halt();
   if (sess.seconds > 3 && !loop.value) heat(b.i, b.i);
 }
+/** What the teacher asks for before the first note. Then she is quiet. */
+const hint = ref('');
+let briefed = false;
+watch(phase, (x) => {
+  if (x === 'playing') hint.value = '';
+  const p = parsed.value,
+    i = info.value;
+  if (x !== 'ready' || briefed || !p || !i) return;
+  briefed = true;
+  measured(i.id, i.bars);
+  if (teaching.value && !loop.value)
+    hint.value = briefing(
+      i,
+      (q) => barAt(p.bars, q).i + 1,
+      (q) => map.sec(q),
+      route.lesson,
+    );
+});
 const toggle = () => (phase.value === 'playing' ? pause() : void play());
 function heat(a: number, b: number) {
   const s = stateOf(props.card.id),
@@ -1335,6 +1356,8 @@ const work = computed(() => works.value.find((w) => w.moves?.some((m) => m.id ==
   }),
   coming = shallowRef<PieceCard | null>(null);
 let leaving = 0;
+/** In class, a passage is for going back to the whole */
+const drilled = computed(() => teaching.value && route.lesson && !!loop.value && lap.value > 0);
 function proceed() {
   clearTimeout(leaving);
   if (coming.value && alive)
@@ -1748,6 +1771,9 @@ const rated = (r: Rating) => {
         {{ count }}
       </div></Transition
     >
+    <Transition name="pop"
+      ><Face v-if="counting && teaching && route.lesson" class="beats" :size="150" pose="count" :beat="count"
+    /></Transition>
 
     <header class="top" :inert="phase === 'playing'">
       <button class="btn round soft" :aria-label="t('Back')" @click="back()"><Icon name="back" /></button>
@@ -1841,7 +1867,7 @@ const rated = (r: Rating) => {
         !done &&
         !picking &&
         !kids &&
-        (thinking || kept || (report && !report.deaf))
+        (thinking || kept || (report && !report.deaf) || drilled)
       "
       class="said"
       role="status"
@@ -1866,7 +1892,9 @@ const rated = (r: Rating) => {
           <Icon name="close" :size="20" /></button></template
       ><small v-if="review">{{ t('Touch a bar to listen from there') }}</small
       ><button v-else-if="kept" class="btn soft hear" @click="listen()">
-        <Icon name="ear" />{{ t('Listen to myself') }}
+        <Icon name="ear" />{{ t('Listen to myself') }}</button
+      ><button v-if="drilled" class="btn soft hear" @click="again()">
+        <Icon name="play" />{{ t('Now, the whole thing') }}
       </button>
     </div>
     <div
@@ -1900,6 +1928,22 @@ const rated = (r: Rating) => {
       </ul>
       <button class="btn soft" @click="learnt">{{ t('Got it') }}</button>
     </div>
+    <Advice
+      v-else-if="
+        phase === 'ready' &&
+        hint &&
+        !jot.on &&
+        !done &&
+        !coming &&
+        !making &&
+        !picking &&
+        !thinking &&
+        !report
+      "
+      class="said"
+      :text="hint"
+      @close="hint = ''"
+    />
     <footer v-if="picking" class="ctl pick">
       <span>{{
         picking === 1 ? t('Tap the first bar of the passage') : t('Now tap the last one')
@@ -2157,6 +2201,7 @@ const rated = (r: Rating) => {
       :report="report"
       :thinking="thinking"
       :kept="!!kept"
+      :lesson="route.lesson ? cardById(nextInClass(card.id)?.piece ?? '') : undefined"
       @look="done = null"
       @listen="listen(0)"
       @rated="rated"
@@ -2879,6 +2924,19 @@ const rated = (r: Rating) => {
   color: var(--mk);
   pointer-events: none;
   opacity: 0.5;
+}
+/* Only where there is room beside the number */
+.beats {
+  position: absolute;
+  z-index: 2;
+  right: 5%;
+  bottom: 12%;
+  pointer-events: none;
+}
+@media (max-width: 760px), (max-height: 560px) {
+  .beats {
+    display: none;
+  }
 }
 .pop-enter-active {
   transition:

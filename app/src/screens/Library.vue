@@ -22,7 +22,7 @@ import { computed, nextTick, onBeforeUnmount, onMounted, ref } from 'vue';
 import type { PieceCard } from '../core/types';
 import { christmas } from '../core/practice';
 import { CAROLS } from '../core/tutor';
-import { folded, reach, tutoring } from '../core/coach';
+import { reach, tutoring } from '../core/coach';
 import { chosen, kindOf, options, pick, type FacetId } from '../core/filter';
 import { fits, INSTRUMENTS } from '../core/instruments';
 import { mmss } from '../core/time';
@@ -51,7 +51,7 @@ import Sheet from '../ui/Sheet.vue';
 import Shelves from '../ui/Shelves.vue';
 import Stars from '../ui/Stars.vue';
 import Exercises from './Exercises.vue';
-import Tutor from '../ui/Tutor.vue';
+import Friends from '../ui/Friends.vue';
 defineProps<{ opened: string | null }>();
 const el = ref<HTMLElement>(),
   hs = () => [...el.value!.querySelectorAll('.hs')];
@@ -139,12 +139,8 @@ const last = computed(() => {
     .find(Boolean);
   return s ?? null;
 });
-/** Without the tutor, or when its proposals are folded, the first page opens with what was played last */
-const hero = computed(() =>
-  tutoring.value && !folded.value
-    ? null
-    : (last.value ?? pieces.value.find((p) => p.id === reach.value[0]?.piece) ?? null),
-);
+/** The first page opens with what was played last */
+const hero = computed(() => last.value ?? pieces.value.find((p) => p.id === reach.value[0]?.piece) ?? null);
 const season = christmas();
 const ideas = computed(() =>
   reach.value
@@ -200,7 +196,7 @@ const cover = (p: PieceCard, o: string | null) => (o === p.id ? { viewTransition
       </div>
 
       <template v-if="kids"
-        ><Tutor v-if="tutoring" @open="openPiece" />
+        ><Friends v-if="tutoring" @open="openPiece" />
         <div class="grid big">
           <button
             v-for="(p, i) in all"
@@ -232,7 +228,6 @@ const cover = (p: PieceCard, o: string | null) => (o === p.id ? { viewTransition
           "
         />
         <Install v-if="!whole" />
-        <Tutor v-if="tutoring && !whole" @open="openPiece" />
         <button v-if="hero && !whole" class="hero press" @click="openPiece(hero)">
           <Cover :card="hero" wide /><span class="ov"
             ><small>{{ last ? t('Pick up where you left off') : t('To begin with') }}</small

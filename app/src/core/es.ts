@@ -1,8 +1,12 @@
+import { CLASS } from './es-class';
+import { ES_COURSE } from './es-course';
 import { ES_PATH } from './es-path';
 
 /** What the app says, in Spanish. The key is the text as it is written in the code, in English. */
 export const ES: Record<string, string> = {
   ...ES_PATH,
+  ...ES_COURSE,
+  ...CLASS,
   /* Places */
   Library: 'Biblioteca',
   Progress: 'Progreso',
@@ -967,23 +971,11 @@ export const ES: Record<string, string> = {
   'The tonic and its fifth, held: something to be in tune with':
     'La tónica y su quinta, mantenidas: una referencia para afinar',
   /* The tutor */
-  'For today': 'Para hoy',
-  'Go on': 'Sigue con esto',
-  'Something new': 'Algo nuevo',
   'An old friend': 'Una vieja amiga',
-  'Another idea': 'Otra idea',
-  'Another one': 'Otra',
   'Why?': '¿Por qué?',
-  'Play {0}': 'Tocar {0}',
-  'More options': 'Más opciones',
-  'I have three ideas for you': 'Tengo tres ideas para ti',
-  'Not for me': 'No es para mí',
   'Too easy': 'Demasiado fácil',
   'Too hard': 'Demasiado difícil',
-  'I will bring it back in two weeks': 'Te la traigo otra vez en dos semanas',
   'I will not propose it again': 'No te la vuelvo a proponer',
-  'I raise your level by half a step': 'Te subo el nivel medio escalón',
-  'I lower your level by half a step': 'Te bajo el nivel medio escalón',
   'I will aim a little higher': 'Apuntaré un poco más alto',
   'I will aim a little lower': 'Apuntaré un poco más bajo',
   'Set aside': 'Apartadas',
@@ -1041,9 +1033,6 @@ export const ES: Record<string, string> = {
   '{0}, on a scale of 5': '{0}, en una escala de 5',
   'this work': 'esta obra',
   'usual at your level': 'lo normal a tu nivel',
-  'Suggest what to play': 'Proponerme qué tocar',
-  'Three ideas on the first page, from what you have played. It is worked out on this device.':
-    'Tres ideas en la portada, según lo que has tocado. Se calcula en este dispositivo.',
   /* The tutor, for children */
   'Who will you play with today?': '¿Con quién tocas hoy?',
   'Remember me?': '¿Te acuerdas de mí?',

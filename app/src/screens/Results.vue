@@ -5,9 +5,12 @@ import type { PieceCard, PieceInfo, Rating, Session } from '../core/types';
 import type { Report } from '../audio/judge';
 import { lean, ratingFor, tuned } from '../core/verdict';
 import { RATINGS, hardest, nextRate, starsFor } from '../core/practice';
-import { kids, rate as saveRating, settings, stateOf } from '../core/state';
+import { kids, patchState, rate as saveRating, settings, stateOf } from '../core/state';
 import { swap } from '../core/nav';
+import { order, pace, remark, teaching, verdict } from '../core/teacher';
+import { say } from '../core/speech';
 import Stars from '../ui/Stars.vue';
+import Face from '../ui/Face.vue';
 import Icon from '../ui/Icon.vue';
 import { friend } from '../core/friends';
 const p = defineProps<{
@@ -18,6 +21,7 @@ const p = defineProps<{
   thinking: boolean;
   /** what was played can be listened to */ kept: boolean;
   /** the last movement of a work played whole */ suite?: boolean;
+  /** what comes next in the class, if this was part of it; null if it was the last thing */ lesson?: PieceCard | null;
 }>();
 const emit = defineEmits<{
   rated: [r: Rating];
@@ -64,8 +68,56 @@ function choose(r: Rating) {
   emit('rated', r);
   void saveRating({ ...p.session, rating: r });
 }
+/** In class she decides what comes now, and that is the large button. The rest can still be done. */
+const said = computed(() =>
+  teaching.value && p.lesson !== undefined && mine.value
+    ? verdict({ ...p.session, rating: mine.value }, p.info.bars)
+    : null,
+);
+function obey() {
+  const o = said.value!;
+  if (o.do === 'on') {
+    if (p.lesson) onward();
+    else emit('leave');
+  } else if (o.do === 'bars') emit('again', o.rate, o.bars);
+  else emit('again', o.rate);
+}
+const command = computed(() => {
+  const o = said.value;
+  return !o
+    ? ''
+    : o.do === 'on'
+      ? p.lesson
+        ? t('Go on with the class: {0}', p.lesson.title)
+        : t('Back to class')
+      : o.do === 'bars'
+        ? t('Repeat bars {0}–{1}', o.bars[0] + 1, o.bars[1] + 1)
+        : t('Again at {0}%', Math.round(o.rate * 100));
+});
+/** What the teacher makes of it, or what the app says without her */
+const advice = computed(() =>
+  !mine.value
+    ? ''
+    : said.value
+      ? order(said.value, mine.value)
+      : teaching.value
+        ? remark({ ...p.session, rating: mine.value }, !!heard.value)
+        : mine.value === 'clean'
+          ? after.value > p.session.rate
+            ? t('You have it at this speed. Try a little faster.')
+            : t('You have mastered it.')
+          : mine.value === 'lost'
+            ? t('Slow down a little and let the notes come by themselves.')
+            : t('Once more at the same speed is usually enough.'),
+);
+watch(advice, (x) => teaching.value && !kids.value && say(x, settings.speak), { immediate: true });
 function follow() {
   void swap({ piece: p.next!.id, stand: false, loop: null, suite: false, flowing: false }, 1);
+}
+/** In class one goes from stand to stand, and coming back is always to the class */
+function onward() {
+  void patchState(p.lesson!.id, { rate: pace(p.lesson!.id) });
+  void swap({ piece: p.lesson!.id, stand: true, loop: null, suite: false, flowing: false });
 }
 </script>
 <template>
@@ -100,6 +152,7 @@ function follow() {
           {{ suite ? t('The whole work, from beginning to end') : t('From beginning to end, at {0}%', pct) }}
         </h2>
         <div v-if="thinking" class="th" role="status">
+          <Face v-if="teaching" class="fc" :size="112" mood="think" />
           <i />
           <p>{{ t('Going over what you played…') }}</p>
         </div>
@@ -111,7 +164,11 @@ function follow() {
               )
             }}
           </p>
-          <p class="dim">{{ t('How did it go?') }}</p>
+          <div v-if="teaching" class="tch">
+            <Face :size="112" mood="listen" />
+            <p>{{ t('And how did it go? Be honest: it is for you.') }}</p>
+          </div>
+          <p v-else class="dim">{{ t('How did it go?') }}</p>
           <div class="acts">
             <button v-for="(name, r) in RATINGS" :key="r" class="btn soft" @click="choose(r as Rating)">
               {{ t(name) }}
@@ -119,19 +176,25 @@ function follow() {
           </div></template
         >
         <template v-else
-          ><p class="dim">
-            {{
-              mine === 'clean'
-                ? after > session.rate
-                  ? t('You have it at this speed. Try a little faster.')
-                  : t('You have mastered it.')
-                : mine === 'lost'
-                  ? t('Slow down a little and let the notes come by themselves.')
-                  : t('Once more at the same speed is usually enough.')
-            }}
-          </p>
+          ><div v-if="teaching" class="tch">
+            <Face
+              :size="112"
+              :pose="mine === 'clean' && said?.do !== 'again' ? 'clap' : undefined"
+              :mood="mine === 'clean' ? 'happy' : mine === 'lost' ? 'serious' : 'proud'"
+            />
+            <p>{{ advice }}</p>
+          </div>
+          <p v-else class="dim">{{ advice }}</p>
           <div class="acts col">
-            <button class="btn main" @click="emit('again', after)">
+            <button v-if="said" class="btn main" @click="obey">
+              <Icon :name="said.do === 'on' ? 'class' : said.do === 'bars' ? 'loop' : 'play'" />{{ command }}
+            </button>
+            <button
+              v-if="said?.do !== 'again'"
+              class="btn"
+              :class="said ? 'soft' : 'main'"
+              @click="emit('again', after)"
+            >
               <Icon name="play" />{{ t('Again at {0}%', Math.round(after * 100)) }}
             </button>
             <button v-if="heard && heard.wrong + heard.missing" class="btn soft" @click="emit('look')">
@@ -140,10 +203,21 @@ function follow() {
             <button v-if="kept" class="btn soft" @click="emit('listen')">
               <Icon name="ear" />{{ t('Listen to myself') }}
             </button>
-            <button v-if="hard && mine !== 'clean'" class="btn soft" @click="emit('again', undefined, hard)">
+            <button
+              v-if="hard && mine !== 'clean' && said?.do !== 'bars'"
+              class="btn soft"
+              @click="emit('again', undefined, hard)"
+            >
               <Icon name="loop" />{{ t('Repeat bars {0}–{1}', hard[0] + 1, hard[1] + 1) }}
             </button>
-            <button v-if="next && mine === 'clean'" class="btn soft" @click="follow">
+            <button v-if="lesson && said?.do !== 'on'" class="btn soft" @click="onward">
+              <Icon name="class" />{{ t('Go on with the class: {0}', lesson.title) }}
+            </button>
+            <button
+              v-else-if="next && mine === 'clean' && lesson === undefined"
+              class="btn soft"
+              @click="follow"
+            >
               {{ t('Next: {0}', next.title) }}
             </button>
           </div></template
@@ -151,7 +225,9 @@ function follow() {
         <button v-if="kept && !mine" class="btn soft" @click="emit('listen')">
           <Icon name="ear" />{{ t('Listen to myself') }}
         </button>
-        <button class="btn quiet" @click="emit('leave')">{{ t('Leave') }}</button>
+        <button class="btn quiet" @click="emit('leave')">
+          {{ lesson === undefined ? t('Leave') : t('Back to class') }}
+        </button>
       </template>
     </div>
   </div>
@@ -199,6 +275,15 @@ h2 {
   background: var(--card2);
   color: var(--ink);
 }
+.tch {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  text-align: left;
+  font-size: 18px;
+  line-height: 1.35;
+  margin-top: 14px;
+}
 .quiet {
   background: none;
   color: var(--dim);
@@ -213,6 +298,9 @@ h2 {
 }
 .th {
   padding: 18px 0;
+}
+.fc {
+  margin: 0 auto 18px;
 }
 .th i {
   display: block;

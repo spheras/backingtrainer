@@ -22,7 +22,8 @@ import {
   stateOf,
   toast,
 } from '../core/state';
-import { back, go } from '../core/nav';
+import { back, go, tab } from '../core/nav';
+import { takeUp, teaching, today } from '../core/teacher';
 import { warmUp } from '../score/client';
 import { engine } from '../audio/engine';
 import Beat from '../ui/Beat.vue';
@@ -113,6 +114,12 @@ async function hear() {
 const library = computed(() => libraryOf(p.card.library)),
   source = computed(() => link(info.value?.source));
 onBeforeUnmount(hush);
+/** From exploring to studying: the class is prepared again around this piece */
+const chosen = computed(() => today.value.steps.some((s) => s.kind === 'work' && s.piece === p.card.id));
+async function study() {
+  await takeUp(p.card.id);
+  toast('It will be the work of your class', 'To class', () => tab('class'));
+}
 async function remove() {
   await (await db()).delete('pieces', p.card.id);
   await dropMarks(p.card.id);
@@ -175,6 +182,11 @@ async function remove() {
             }}
           </button>
         </div>
+        <button v-if="teaching && !card.made" class="btn soft hard" :disabled="chosen" @click="study">
+          <Icon :name="chosen ? 'check' : 'class'" />{{
+            chosen ? t('It is the work of your class') : t('Study it in class')
+          }}
+        </button>
         <button v-if="hard" class="btn soft hard" @click="stand({ loop: hard })">
           <Icon name="loop" />{{
             t('Practise bars {0}–{1}, the ones you repeat most', hard[0] + 1, hard[1] + 1)

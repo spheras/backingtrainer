@@ -19,7 +19,9 @@ def clicks():
     x = [0.0] * n
     for k in range(1, 58):
         for i in range(700):
-            x[k * SR // 2 + i] = math.sin(i * 2 * math.pi * 1800 / SR) * math.exp(-i / 90) * 0.8
+            x[k * SR // 2 + i] = (
+                math.sin(i * 2 * math.pi * 1800 / SR) * math.exp(-i / 90) * 0.8
+            )
     b = io.BytesIO()
     w = wave.open(b, "wb")
     w.setnchannels(1)
@@ -63,13 +65,15 @@ rates = [float(x) for x in sys.argv[1:] if x != "join"] or [
 ]  # join: only the solo that joins later
 with sync_playwright() as p:
     b = p.chromium.launch(
-        channel="chrome", args=["--autoplay-policy=no-user-gesture-required", "--mute-audio"]
+        channel="chrome",
+        args=["--autoplay-policy=no-user-gesture-required", "--mute-audio"],
     )
     g = b.new_page(locale="es-ES")
     g.goto(os.environ.get("BT_URL", "http://127.0.0.1:4173/"))
-    g.wait_for_selector("form")
+    g.click("text=Prefiero rellenar un formulario")
     g.fill("input[type=text]", "T")
     g.click("text=Empezar")
+    g.click("nav >> text=Biblioteca")
     g.click(".hero")
     g.click(".acts .main")
     while not g.evaluate('window.__stand&&__stand.s.phase=="ready"'):
@@ -102,7 +106,9 @@ with sync_playwright() as p:
                 "await e.load(Uint8Array.from(atob(__wav), c => c.charCodeAt(0)).buffer, null);",
                 "const raw = Uint8Array.from(atob(__wav), c => c.charCodeAt(0)).buffer; await e.load(raw.slice(0), null);",
             )
-            .replace("e.volume('band', .9); e.bandGain", "e.volume('solo', .9); e.soloGain")
+            .replace(
+                "e.volume('band', .9); e.bandGain", "e.volume('solo', .9); e.soloGain"
+            )
             .replace("e.bandGain.disconnect", "e.soloGain.disconnect")
             .replace(
                 "const p = e.passes[0].play;",

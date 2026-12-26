@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { lang, plural, t } from '../core/i18n';
-import { computed, ref, shallowRef } from 'vue';
+import { computed, nextTick, ref, shallowRef } from 'vue';
 import type { Profile } from '../core/types';
 import {
   childish,
@@ -23,7 +23,8 @@ import type { Merge } from '../core/history';
 import { saveFile } from '../core/save';
 import { canStore, download } from '../core/content';
 import { keepAll } from '../core/libraries';
-import { tab } from '../core/nav';
+import { home, tab } from '../core/nav';
+import { NAME } from '../core/teacher';
 import { DRAWN, IMAGINED, PAINTERS } from '../core/portraits';
 import { standalone } from '../core/pwa';
 import Icon from '../ui/Icon.vue';
@@ -43,7 +44,8 @@ const left = computed(() => pieces.value.filter((p) => !offline.value.has(p.id))
   mb = computed(() => Math.round(left.value.reduce((a, p) => a + p.size, 0) / 1e6));
 async function change(p: Profile) {
   await enter(p);
-  tab('library');
+  await nextTick(); // the first page is another one for children, and for whoever goes without a teacher
+  tab(home.value);
 }
 async function getAll() {
   stopIt.value = false;
@@ -140,11 +142,11 @@ async function full() {
           @update:model-value="childish($event)"
         /><Toggle
           :model-value="!tutorPrefs.off"
-          :label="t('Suggest what to play')"
+          :label="t('With a teacher: {0}', NAME)"
           :note="
-            t('Three ideas on the first page, from what you have played. It is worked out on this device.')
+            t('She prepares your class every day and guides your study. It is all worked out on this device.')
           "
-          @update:model-value="saveTutor({ off: !$event, quiet: 0 })"
+          @update:model-value="saveTutor({ off: !$event, free: undefined })"
         />
       </section>
       <section class="panel">
@@ -257,7 +259,7 @@ async function full() {
       ><ProfileForm
         @done="
           sheet = '';
-          tab('library');
+          tab(home);
         "
     /></Sheet>
     <Sheet v-if="sheet === 'edit' && profile" :title="t('Your profile')" @close="sheet = ''"

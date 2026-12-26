@@ -1,11 +1,9 @@
 import { computed, reactive } from 'vue';
 import { lang, t } from './i18n';
-import { christmas, day, LEVELS } from './practice';
+import { christmas, LEVELS } from './practice';
 import {
-  accept,
   asked,
   known,
-  patchState,
   pieces,
   profile,
   saveTutor,
@@ -16,18 +14,21 @@ import {
   tutorPrefs,
   type Known,
 } from './state';
-import { perform } from './nav';
 import type { Skill } from './skills';
 import { isDrill } from './drills';
 import { drillCard } from './exercises';
 import { fits } from './instruments';
 import {
   C,
+  chance,
   dayNo,
+  friends,
+  gapOf,
   offer,
+  ongoing,
   rank,
   replay,
-  slotOf,
+  startRate,
   type Candidate,
   type Now,
   type Offer,
@@ -116,31 +117,15 @@ export const following = (piece: string) =>
   rank(candidates.value, now.value).find((p) => p.piece !== piece)?.piece ?? null;
 
 /* ── What the player answers ─────────────────────────── */
-/** The proposals were taken notice of */
-const heeded = () => void (tutorPrefs.value.quiet && saveTutor({ quiet: 0 }));
 export function another(o: Offer) {
-  heeded();
   turns[o.key] = (turns[o.key] ?? 0) + 1;
-}
-export function play(o: Proposal) {
-  heeded();
-  accept(o.piece, slotOf(o));
-  void patchState(o.piece, { rate: speedOf(o) });
-  void perform(o.piece);
 }
 /** Children begin slowly and without a word about it, as on the page of the piece */
 export const speedOf = (o: Proposal) => (profile.value?.kids ? (stateOf(o.piece).stars ? 1 : 0.7) : o.rate);
 
-/** Days that “later” lasts */
-const LATER = 14;
-export function later(o: Proposal) {
-  const was = tutorPrefs.value.later;
-  void saveTutor({ later: { ...was, [o.piece]: now.value.day + LATER }, quiet: 0 });
-  toast('I will bring it back in two weeks', 'Undo', () => void saveTutor({ later: was }));
-}
 export function refuse(o: Proposal) {
   const was = tutorPrefs.value.no;
-  void saveTutor({ no: [...was, o.piece], quiet: 0 });
+  void saveTutor({ no: [...was, o.piece] });
   toast('I will not propose it again', 'Undo', () => void saveTutor({ no: was }));
 }
 export const readmit = (piece: string) => {
@@ -156,7 +141,7 @@ export const aside = computed(() => [
 /** Half a step up or down, from now on */
 export function nudge(by: number) {
   const was = tutorPrefs.value.nudges;
-  void saveTutor({ nudges: [...was, { at: Date.now(), by }], quiet: 0 });
+  void saveTutor({ nudges: [...was, { at: Date.now(), by }] });
   toast(
     by > 0 ? 'I will aim a little higher' : 'I will aim a little lower',
     'Undo',
@@ -169,15 +154,18 @@ export const declare = (to: number) =>
     began: tutorPrefs.value.began ?? profile.value?.level ?? to,
     nudges: [...tutorPrefs.value.nudges, { at: Date.now(), to }],
   });
-/** Three days seen and left alone: from then on, one line, until it is opened */
-export const folded = computed(() => tutorPrefs.value.quiet >= 3);
-export function seen() {
-  const today = day(Date.now()),
-    p = tutorPrefs.value;
-  if (!profile.value || p.off || p.seen === today) return;
-  void saveTutor({ seen: today, quiet: p.seen && !profile.value.kids ? p.quiet + 1 : 0 });
+/** What there is to say of any piece: the work at hand, an old friend, or how a new one would go */
+export function proposal(piece: string): Proposal | null {
+  const all = candidates.value,
+    one = all.filter((c) => c.card.id === piece);
+  if (!one.length) return null;
+  const free: Now = { ...now.value, no: undefined, later: undefined, kids: !!one[0].card.kids, season: true };
+  const found = ongoing(one, free)[0] ?? friends(one, free, true)[0];
+  if (found) return found.why === 'welcome' ? { ...found, why: 'since' } : found;
+  const rate = startRate(free.student, one[0].traits),
+    gap = gapOf(free.student, one[0].traits, rate);
+  return { slot: 'new', piece, rate, why: 'reach', gap, chance: chance(gap.all) };
 }
-export const unfold = () => void saveTutor({ quiet: 0 });
 
 /* ── What it says: facts, in two short sentences at most ── */
 const NAMES: Partial<Record<Skill, string>> = {

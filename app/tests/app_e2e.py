@@ -89,14 +89,23 @@ class App:
             ),
         )
 
-    def enter(s, name="Ana", kids=False):
+    def enter(s, name="Ana", kids=False, teacher=False):
+        "without the teacher the first page is the library, which is where nearly all of this happens"
         s.g.goto(URL)
-        s.g.wait_for_selector("form")
+        s.g.click(".hello footer >> text=Prefiero rellenar un formulario")
         s.g.fill("input[type=text]", name)
         if kids:
             s.g.click("text=Infantil")
         s.g.click("text=Empezar")
-        s.g.wait_for_selector(".hero,.k")
+        s.g.wait_for_selector(".k,.day")
+        if not kids and not teacher:
+            s.alone("Ajustes", "Con profesora", "Biblioteca")
+
+    def alone(s, settings, teacher, library):
+        s.g.click(f"nav >> text={settings}")
+        s.g.click(f'[role=switch]:has-text("{teacher}")')
+        s.g.click(f"nav >> text={library}")
+        s.g.wait_for_selector(".hero")
 
     def open(s, title, stand=True):
         c = f'.c:has-text("{title}"), .k:has-text("{title}")'  # each row of the first page shows a few: the rest, by their name
@@ -1387,10 +1396,10 @@ def leftovers(a, where, left):
 
 def start(a):
     a.g.goto(URL)
-    a.g.wait_for_selector("form")
+    a.g.click(".hello footer >> text=I prefer to fill in a form")
     a.g.fill("input[type=text]", "Ana")
     a.g.click("text=Start")
-    a.g.wait_for_selector(".hero")
+    a.g.wait_for_selector(".day")
 
 
 def english(a):
@@ -1403,6 +1412,18 @@ def english(a):
     see("start")
     assert g.evaluate("document.documentElement.lang") == "en"
     start(a)
+    for i in range(g.locator(".strip button").count()):
+        g.locator(".strip button").nth(i).click()
+        see(f"class{i}")
+    for i in range(8):
+        g.click(".te .who")
+        see(f"tip{i}")
+    for x in ("30 min", "See the whole road", "Your level", "Why?"):
+        g.click(f"text={x}")
+        see(x)
+        g.keyboard.press("Escape")
+        time.sleep(0.3)
+    a.alone("Settings", "With a teacher", "Library")
     see("home")
     g.click(".two button >> nth=1")
     see("all")
@@ -2368,79 +2389,120 @@ def past(a, days, pieces):
     return ss
 
 
-def tutor(a):
-    "three proposals with their reasons, another one, not for me, too easy; what is played comes back; children call their friends"
+def teacher(a):
+    "she asks who one is, prepares a class for the minutes there are, goes from one step to the next, and the course moves on; without her, the library"
     g = a.g
-    a.enter()
-    names = lambda: g.locator(".pr strong").all_inner_texts()
-    assert len(set(names())) == 3, names()
-    for x in g.locator(".pr .why").all_inner_texts():
-        assert "Me has dicho" in x and "¿Por qué?" in x, x
-    first = names()
-    g.click(".pr .btn:text('Otra') >> nth=0")
-    assert names()[0] not in first and len(set(names())) == 3, names()
-    g.click(".pr .why >> nth=0")
-    g.wait_for_selector("dialog[open]")
-    assert "Lo que pide" in g.inner_text("dialog")
-    a.shot("tutor-why")
-    g.keyboard.press("Escape")
-    # What is refused goes away, and can be brought back
-    gone = names()[1]
-    g.click(".pr .round >> nth=1")
-    g.click("dialog >> text=No es para mí")
-    assert gone not in names()
-    g.click("text=Deshacer")
-    time.sleep(0.3)
-    assert gone in names()
-    # “Too easy” aims higher
-    level = lambda: g.locator(".tu .hd button").inner_text().strip()
-    was = level()
-    for _ in range(3):
-        g.click(".pr .round >> nth=0")
-        g.click("dialog >> text=Demasiado fácil")
-        time.sleep(0.4)
-    assert level() != was, was
-    # Accepted: straight to the stand, and the session remembers whose idea it was
-    name = names()[0]
-    g.click(".pr .go >> nth=0")
+    g.set_viewport_size({"width": 360, "height": 740})
+    g.goto(URL)
+    fits(a, "hello")
+    g.fill("input[type=text]", "Ana")
+    g.click("text=Siguiente")
+    g.click(".ch .btn:text('Flauta')")
+    fits(a, "how-far")
+    g.click("text=Piezas enteras")
+    g.click("text=20 min")
+    g.click("text=De momento no")
+    fits(a, "ready")
+    g.click("text=¡Contratada!")
+    g.wait_for_selector(".day")
+    assert "20 min" in g.inner_text(".day .hd")
+    steps = lambda: g.locator(".strip b").all_inner_texts()
+    assert steps()[:2] == ["Sonido", "Técnica"] and "Obra" in steps(), steps()
+    fits(a, "class")
+    # More time, more things; and no clock
+    g.click(".day .hd button")
+    g.click("dialog >> text=45 min")
+    a.wait("!document.querySelector('dialog[open]')")
+    mins = [int(x.split()[0]) for x in g.locator(".strip small").all_inner_texts()]
+    assert sum(mins) == 45, mins
+    # She has something else to say each time
+    said = g.inner_text(".te p")
+    g.click(".te .who")
+    assert g.inner_text(".te p") != said
+    # Another work, chosen among those of the unit
+    g.locator(".strip button", has_text="Obra").click()
+    title = lambda: g.inner_text(".st strong")
+    was = title()
+    g.click(".st >> text=Elegir otra")
+    g.wait_for_selector("dialog .pick")
+    fits(a, "works")
+    other = next(x for x in g.locator("dialog .pick b").all_inner_texts() if x != was)
+    g.click(f'dialog .pick .row:has(b:text-is("{other}")) >> nth=0')
+    a.wait("!document.querySelector('dialog[open]')")
+    assert title() == other, (title(), other)
+    # One step after another without going back to the class
+    g.locator(".strip button").first.click()
+    first = title()
+    g.click(".st .go")
     a.ready()
+    if g.locator(".tips").count():
+        g.click(".tips .btn")
+    assert g.locator(".ad p").inner_text()
+    a.shot("advice")
+    for _ in range(6):
+        g.keyboard.press("+")
     g.click(".ctl .go")
-    a.wait("__stand.s.q > 2")
-    time.sleep(9)
-    g.evaluate("__stand.pause()")
+    a.wait("__stand.s.phase == 'playing'")
+    assert not g.locator(".ad").count()
+    g.wait_for_selector(".res", timeout=150000)
+    g.click(".res >> text=Limpio")
+    a.shot("remark")
+    assert "Igualado" in g.inner_text(".tch")
+    g.click(".res >> text=Seguir con la clase")
+    a.wait("!document.querySelector('.res')")
+    a.ready()
     g.click(".top [aria-label=Volver]")
-    g.wait_for_selector(".pc h1")
-    assert name in g.inner_text(".pc h1")
-    g.click(".pc [aria-label=Volver]")
-    g.wait_for_selector(".pr")
+    g.wait_for_selector(".strip")
+    assert g.locator(".strip .ok").count() == 1, first
     s = a.db("sessions")
-    assert len(s) == 1 and s[0]["slot"] == "work" and s[0]["uid"] and s[0]["takes"], s
-    assert (
-        names()[0] == name
-        and "Aún no la has tocado hasta el final"
-        in g.locator(".pr .why").first.inner_text()
-    )
-    # It can be turned off, and then the page is as it was
-    g.click("nav >> text=Ajustes")
-    g.click('[role=switch]:has-text("Proponerme qué tocar")')
+    assert s[0]["slot"] == "warm" and s[0]["completed"], s
+    # It is all there on coming back, and one can pass over things
+    g.reload()
+    g.wait_for_selector(".strip")
+    assert g.locator(".strip .ok").count() == 1
+    n = g.locator(".strip button").count()
+    for _ in range(n - 1):
+        g.click(".st >> text=Saltar")
+        time.sleep(0.25)
+    assert g.locator(".strip .ok").count() == n
+    assert "Por hoy ya está" in g.inner_text(".te p")
+    # The road: the unit is known, or one goes to another
+    unit = lambda: g.inner_text(".un h2")
+    was = unit()
+    g.click(".un >> text=Esto ya lo sé")
+    time.sleep(0.3)
+    assert unit() != was
+    g.click(".un >> text=Ver todo el camino")
+    fits(a, "road")
+    g.click(f'.road button:has-text("{was}")')
+    g.click("dialog >> text=/Ir a esta unidad|Volver a repasarla/")
+    a.wait("!document.querySelector('dialog[open]')")
+    assert unit() == was, (unit(), was)
+    # From the library to the class
     g.click("nav >> text=Biblioteca")
-    g.wait_for_selector("button.hero")
-    assert not g.locator(".pr").count()
+    a.open("Cumpleaños", stand=False)
+    name = g.inner_text(".pc h1")
+    g.click("text=Estudiarla en clase")
+    g.click(".toast >> text=A clase")
+    g.wait_for_selector(".strip")
+    g.locator(".strip button", has_text="Obra").click()
+    assert title() == name
+    # Without her
+    a.alone("Ajustes", "Con profesora", "Biblioteca")
+    assert not g.locator("nav >> text=Clase").count()
+    g.reload()
+    g.wait_for_selector(".hero")
+    # Children have their friends, and never this page
     g.click("nav >> text=Ajustes")
-    g.click('[role=switch]:has-text("Proponerme qué tocar")')
-    g.click("nav >> text=Biblioteca")
-    g.wait_for_selector(".pr")
-    g.click("nav >> text=Ajustes")
+    g.click('[role=switch]:has-text("Con profesora")')
     g.click('[role=switch]:has-text("Modo infantil")')
-    g.click("nav button >> nth=0")
     g.wait_for_selector(".ks .f")
     who = lambda: g.locator(".ks .f > b").all_inner_texts()
     l = who()
     assert len(set(l)) == 3, l
-    a.shot("tutor-kids")
+    a.shot("friends")
     g.click("text=Llamar a otros")
     assert who() != l and len(set(who())) == 3, who()
-    g.set_viewport_size({"width": 360, "height": 740})
     fits(a, "kids")
 
 
@@ -2866,7 +2928,7 @@ ALL = [
     libraries,
     second,
     hostile,
-    tutor,
+    teacher,
     stats,
     finish,
     loops,

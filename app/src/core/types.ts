@@ -145,8 +145,24 @@ export interface TutorPrefs {
   /** put off, and until when */ later: Record<string, number>;
   nudges: Nudge[];
   /** the level said the first time, if another one was said later */ began?: number;
-  /** days running in which the proposals were seen and left alone, and the last of them */ quiet: number;
-  seen: string;
+  /** the minutes of a class */ minutes?: number;
+  /** the class of a day: it does not change under whoever is doing it */ today?: Today;
+  /** where the course began, the units passed by hand, and the work chosen for the class */ course?: {
+    from: string;
+    known: string[];
+    work?: string;
+  };
+  /** the advice on the app already given */ told?: number;
+  /** the day she was given off (see dayNo) */ free?: number;
+  /** homework */ tasks?: import('./lesson').Task[];
+}
+/** What was prepared for a day (see core/lesson.ts) */
+export interface Today {
+  day: number;
+  unit: string | null;
+  steps: import('./lesson').Step[];
+  /** the ones passed over */ skip: string[];
+  /** the homework for the next day has been given */ given?: boolean;
 }
 export interface PieceState {
   key: string;
@@ -254,6 +270,7 @@ export interface Settings {
   speakers: Speaker[];
   speaker: string;
   keepAwake: boolean;
+  /** the teacher speaks aloud, with the voice of the device */ speak: boolean;
   /** the advice to install the app: how many times it was put off, and until when */ invite: {
     no: number;
     until: number;

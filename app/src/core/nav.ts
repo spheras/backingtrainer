@@ -1,6 +1,6 @@
 import { nextTick, reactive, ref } from 'vue';
 
-export type Tab = 'library' | 'progress' | 'tuner' | 'settings';
+export type Tab = 'class' | 'library' | 'progress' | 'tuner' | 'settings';
 export interface Route {
   tab: Tab;
   piece: string | null;
@@ -10,6 +10,7 @@ export interface Route {
   loop: [number, number] | null;
   /** playing a whole work, one movement after another; `flowing`: this one starts by itself */ suite: boolean;
   flowing: boolean;
+  /** part of the class of today: on finishing, what comes next in it */ lesson: boolean;
 }
 const HOME: Route = {
   tab: 'library',
@@ -20,7 +21,10 @@ const HOME: Route = {
   loop: null,
   suite: false,
   flowing: false,
+  lesson: false,
 };
+/** The first page: the class, for whoever has a teacher */
+export const home = ref<Tab>('library');
 export const route = reactive<Route>({ ...HOME });
 /** A screen may refuse to be left (somebody is playing) and pause instead */
 export const guards = new Set<() => boolean>();
@@ -73,7 +77,7 @@ export function perform(piece: string) {
   push();
   push();
   return change('open', () =>
-    Object.assign(route, { piece, stand: true, loop: null, suite: false, flowing: false }),
+    Object.assign(route, { piece, stand: true, loop: null, suite: false, flowing: false, lesson: false }),
   );
 }
 /** Changes screen without leaving a step to come back to */
@@ -92,9 +96,9 @@ function leave() {
   const to = stack.pop();
   depth.value = stack.length;
   if (to) void change('close', () => Object.assign(route, to));
-  else if (route.tab !== 'library') {
+  else if (route.tab !== home.value) {
     push();
-    void change('tab', () => Object.assign(route, HOME));
+    void change('tab', () => Object.assign(route, HOME, { tab: home.value }));
   }
 }
 export function back() {

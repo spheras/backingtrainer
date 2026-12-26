@@ -24,7 +24,7 @@ import { TimeMap } from './time';
 import { gather, together } from './works';
 import { lang, speak, t } from './i18n';
 import { profileNow, speakerNow } from './once';
-import { route, tab } from './nav';
+import { home, route, tab } from './nav';
 
 const DEFAULTS: Settings = {
   lang: 'auto',
@@ -64,6 +64,7 @@ const DEFAULTS: Settings = {
   speakers: [{ id: 'device', name: 'This device', delay: null }],
   speaker: 'device',
   keepAwake: true,
+  speak: false,
   invite: { no: 0, until: 0 },
 };
 export const settings = reactive<Settings>({ ...DEFAULTS });
@@ -141,7 +142,7 @@ export const standing = computed<Record<string, PieceState | undefined>>(() => (
   ),
 }));
 export const sessions = shallowRef<Session[]>([]);
-export const NO_PREFS: TutorPrefs = { off: false, no: [], later: {}, nudges: [], quiet: 0, seen: '' };
+export const NO_PREFS: TutorPrefs = { off: false, no: [], later: {}, nudges: [] };
 export const tutorPrefs = ref<TutorPrefs>({ ...NO_PREFS });
 export const offline = ref<Set<string>>(new Set());
 export const kids = computed(() => !!profile.value?.kids);
@@ -303,7 +304,7 @@ export async function saveProfile(p: Profile) {
 export async function childish(on: boolean) {
   if (!profile.value) return;
   await saveProfile({ ...profile.value, kids: on });
-  tab('library');
+  tab(home.value);
 }
 export async function removeProfile(id: string) {
   const d = await db(),
