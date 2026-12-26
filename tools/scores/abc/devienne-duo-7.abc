@@ -1,0 +1,14 @@
+X:1
+T:Duet No. 7
+C:François Devienne
+%From his method for the flute, 1794. The wedges of the old edition are written as dots, its crosses as trills.
+%The edition has D where the second voice has C sharp in the last bar; an old hand corrected it in the copy.
+M:2/2
+L:1/8
+K:D
+V:1
+|: .f.g | (ba)&(d'c') (ba)&(gf) | (ag).g.g .g2.e.f | (ag)&(e'd') (c'b)&(ag) | (gf).f.f .f2.f.g | (af).e.d (dc).e.g | (fa).f.d (dc).e.g | (fa)&(d'c') (ba)&(gf) | (f4e2) :|: .e.f | (ag).g.g g(a/g/) .e.f |
+(ag).g.g .g2.f.g | (ba).a.a a(b/a/) .f.g | (ba).a.a .a2.f.g | (af).e.d (dc).e.g | (fa).f.d (dc).e.g | (fa)&(d'b) (af)&(eg) | (g4f2).f.g | (af).e.d (dc).e.g | (fa).f.d (dc).e.g | (gf)&(d'b) (af)&(ge) | (e4d2) :|
+V:2
+|: .d.e | (gf)&(fa) (gf)&(ed) | (fe).e.e .e2.c.d | (fe)&(c'b) (ag)&(fe) | (ed).d.d .d2.d.e | f2F2E2c2 | d2.A.F E2.c.e | d2(fe) (gf)&(ed) | (d4c2) :|: .c.d | (fe).e.e e(f/e/) .c.d |
+(fe).e.e .e2.d.e | (gf).f.f f(g/f/) .d.e | (gf).f.f .f2.d.e | f2F2E2c2 | d2.A.F E2.c.e | d2(fg) (fd)&(ce) | (e4d2).d.e | f2F2E2c2 | d2.A.F E2.c.e | (ed)&(bg) (fd)&(ec) | (c4d2) :|

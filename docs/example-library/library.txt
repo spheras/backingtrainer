@@ -1,0 +1,11 @@
+# An example of a library: two pieces, one with a recording and one without.
+# To make your own, do not copy this page (its id is taken): python library.py new my-library
+
+id: e5xamp7elibr
+name: The example library
+about: Two pieces to see how a library is made: a song with its band, and a duet that the app plays with you.
+by: BackingTrainer
+contact: https://github.com/spheras/backingtrainer/issues
+language: en
+licence: GPL-3.0-only
+instrument: Flute

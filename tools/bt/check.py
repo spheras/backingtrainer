@@ -4,6 +4,7 @@ ERROR: it is wrong and must not be published. WARNING: look at it, and correct i
 A rule that a piece breaks on purpose goes in EXCUSED, with the reason."""
 
 import json
+import os
 import re
 import sys
 import xml.etree.ElementTree as ET
@@ -13,7 +14,9 @@ from fractions import Fraction as F
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT.parent / "app/public/content"
+OUT = Path(
+    os.environ.get("BT_CONTENT", ROOT.parent / "app/public/content")
+)  # another folder, for the pieces that go to another library
 TYPE = {
     "breve": 8,
     "whole": 4,
@@ -29,7 +32,9 @@ PC = {"C": 0, "D": 2, "E": 4, "F": 5, "G": 7, "A": 9, "B": 11}
 SHARP, FLAT = "FCGDAEB", "BEADGCF"
 ACC = {"sharp": 1, "flat": -1, "natural": 0, "double-sharp": 2, "sharp-sharp": 2, "flat-flat": -2}
 LOW, HIGH = 59, 98  # B3 (with the B foot) and D7
-EXCUSED = {}  # (id, rule): why
+EXCUSED = {  # (id, rule): why
+    ("telemann-canon-3-2", "key"): "A major with two sharps in the key signature, as in the edition of 1738",
+}
 
 
 class Note:
@@ -327,6 +332,25 @@ def notation(path, say, mine=True):
     return notes, bars
 
 
+def on_time(seen, notes):
+    """Verovio cannot take small notes from the bar before: when they open a bar, they fall on the beat and the note after them comes that much later. Here it is put back in its place"""
+    want = {(round(n[0], 2), n[2]) for n in notes}
+    small = {round(q, 2) for q, d, _ in seen if d < 0.1}
+    out = []
+    for q, d, p in seen:
+        if (round(q, 2), p) not in want:
+            q = next(
+                (
+                    q - k * 0.0586
+                    for k in range(1, 5)
+                    if round(q - k * 0.0586, 2) in small and (round(q - k * 0.0586, 2), p) in want
+                ),
+                q,
+            )
+        out.append([q, d, p])
+    return out
+
+
 def app_reads(path, m, k, say):
     """What the app will draw, against what will sound"""
     import verovio
@@ -336,6 +360,7 @@ def app_reads(path, m, k, say):
     seen, end, bars = score.verify(path)
     solo = [n[:3] for n in (m["second"] if k else m["solo"])]
     want = {(round(q, 2), p) for q, _, p in solo}
+    seen = on_time(seen, solo)
     got = {(round(q, 2), p) for q, _, p in seen}
     if want - got:
         say("ERROR", "sound", "", f"notes that sound and are not written: {sorted(want - got)[:4]}")

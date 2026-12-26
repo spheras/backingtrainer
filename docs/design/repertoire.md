@@ -52,7 +52,8 @@ Research of 2026-12-26. Nothing in the repository was changed.
 - **LISTED** here; the scan is already known to the project from the first four.
 - **Work:** medium, the usual hand copy plus Audiveris.
 
-**3. Devienne (d. 1803), duets from the *Nouvelle méthode*** · level 2-4 · 2 flutes
+**3. Devienne (d. 1803), duets from the *Nouvelle méthode*** · level 2-4 · 2 flutes · **DONE**, all eighteen (`devienne-duos-1` … `-6`)
+- **What was found while making them:** the method has eighteen; the four that are not labelled are `bN5Hoq` (no. 5), `SDNWgL` (6), `ZhSTSM` (11) and `RWN7ie` (15). The files have some wrong notes and broken bars and miss many slurs: slurs, trills and small notes come from the German edition in the Bavarian State Library (`bsb12040696`), against which every bar was compared.
 - **Why:** short classical duets written for teaching, in ten keys. Exactly the missing middle step.
 - **Notes:** PDMX, labelled as from the method: `SDVriX` `YA8RGX` `UGxoTw` `cC6tKK` `b1BseT` `Sa967v` `ahyKs1` `eTBRES` `QNkHiL` `NaT9yV` `c5zLQY` `e2MeMW` `dEZuYw` `a8Q4Gt`. Also `S8wqWh` (Allegro) and `XL75tV` (Duet in G, several movements).
 - **Licence:** declared free by the uploader.
@@ -110,7 +111,7 @@ Research of 2026-12-26. Nothing in the repository was changed.
 - **SEEN:** a page of octave and slur exercises, extremely clean.
 - **Work:** low per item, but someone must choose the musical ones.
 
-**12. Telemann (d. 1767), Canonic sonatas nos 1 and 2** · level 4 · 2 flutes
+**12. Telemann (d. 1767), Canonic sonatas nos 1 and 2** · level 4 · 2 flutes · **DONE**, all six (`telemann-canon-1` … `-6`), copied from the edition of 1738 on archive.org (`imslp-canons-mlodieux-twv-40118-123-telemann-georg-philipp`) and not from Mutopia
 - **Why:** both players read the same line a bar or so apart. It is great fun and an ideal use of "the app plays the other voice".
 - **Notes:** Mutopia `TelemannGP/TelemannGP-canons-sonate1/` and `…sonate2/` · LilyPond · Public Domain. Second copy of no. 1: PDMX `TciNWY` (153 bars).
 - **SEEN:** no. 1 (6/4, 2/4, 2/4), three movements; no. 2 (4/4, 3/4, 3/8).
@@ -230,13 +231,13 @@ Chosen for level, little work per piece, and variety. The first eight need no re
 
 | # | Add | Level | Why now |
 |---|---|---|---|
-| 1 | Devienne, 14 duets | 2-4 | Digital, short, separate parts |
+| 1 | Devienne, 14 duets (done: the 18) | 2-4 | Digital, short, separate parts |
 | 2 | Telemann, fantasias 1, 3, 5, 10, 12 | 4-6 | Digital; extends a set we already have |
 | 3 | Andersen op. 41, next 5 studies | 4-5 | Proven scan and method |
 | 4 | Reichert, exercises 1-3 | 4-6 | First daily routine; suits speed and loops |
 | 5 | Kummer op. 20, duet 1 | 2-3 | Complete three-movement work for early players |
 | 6 | Soussmann part 2, 4 duets | 2-4 | Graded, with metronome marks |
-| 7 | Telemann, canonic sonata no. 1 | 4 | A new kind of play-along |
+| 7 | Telemann, canonic sonata no. 1 (done: the six) | 4 | A new kind of play-along |
 | 8 | C. P. E. Bach, Wq 132 | 5 | A major solo work, already digital |
 | 9 | Handel HWV 360 | 3-4 | Same route as HWV 365 |
 | 10 | Andersen op. 47 | 3-4 | Variations for students, easy piano |

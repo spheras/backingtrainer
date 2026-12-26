@@ -1,0 +1,246 @@
+import type { PieceCard, PieceInfo, PieceState } from './types';
+import {
+  artsOf,
+  drill,
+  fifths,
+  isDrill,
+  keyName,
+  keysOf,
+  KINDS,
+  MODES,
+  noteName,
+  read,
+  spansOf,
+  type Art,
+  type Drill,
+  type Family,
+  type Kind,
+  type Mode,
+  type Recipe,
+  type Span,
+} from './drills';
+import { t, tone } from './i18n';
+import { PATH, STAGES } from './path';
+
+/* What the exercises are called, and how they come into the app as one more piece. The music is in core/drills.ts. */
+
+export const FAMILY_NAMES: Record<Family, string> = {
+  sound: 'Sound',
+  scales: 'Scales',
+  arpeggios: 'Arpeggios',
+  patterns: 'Patterns',
+  tongue: 'Articulation',
+};
+export const KIND_NAMES: Record<Kind, string> = {
+  long: 'Long notes',
+  swell: 'Swelling notes',
+  semitones: 'By semitones',
+  octaves: 'Slurred octaves',
+  scale: 'Scale',
+  arpeggio: 'Straight',
+  broken: 'Broken',
+  thirds: 'Thirds',
+  fourths: 'Fourths',
+  sixths: 'Sixths',
+  threes: 'In threes',
+  fours: 'In fours',
+  fives: 'In fives',
+  turns: 'One figure, all the ways',
+};
+export const MODE_NAMES: Record<Mode, string> = {
+  major: 'Major',
+  minor: 'Natural minor',
+  harmonic: 'Harmonic minor',
+  melodic: 'Melodic minor',
+  chromatic: 'Chromatic',
+  pentatonic: 'Major pentatonic',
+  minorpent: 'Minor pentatonic',
+  blues: 'Blues',
+  whole: 'Whole-tone',
+  dom7: 'Dominant seventh',
+  dim7: 'Diminished seventh',
+};
+export const SPAN_NAMES: Record<Span, string> = {
+  5: 'Five notes',
+  1: 'One octave',
+  2: 'Two octaves',
+  3: 'The whole flute',
+};
+export const ART_NAMES: Record<Art, string> = {
+  tongued: 'Tongued',
+  legato: 'Slurred',
+  slur2: 'Slurred in twos',
+  three1: 'Three slurred, one tongued',
+  one3: 'One tongued, three slurred',
+  two2: 'Two slurred, two tongued',
+  off: 'Slurred off the beat',
+  staccato: 'Staccato',
+  double: 'Double tongue',
+  slur3: 'Slurred in threes',
+  two1: 'Two slurred, one tongued',
+  one2: 'One tongued, two slurred',
+  all: 'Each way in turn',
+};
+export const TITLES: Record<Exclude<Kind, 'scale' | 'arpeggio' | 'broken'>, string> = {
+    long: 'Long notes in {0}',
+    swell: 'Swelling notes in {0}',
+    semitones: 'By semitones down to {0}',
+    octaves: 'Slurred octaves in {0}',
+    thirds: 'Thirds in {0}',
+    fourths: 'Fourths in {0}',
+    sixths: 'Sixths in {0}',
+    threes: 'Groups of three in {0}',
+    fours: 'Groups of four in {0}',
+    fives: 'Runs of five in {0}',
+    turns: 'Articulation in {0}',
+  },
+  /** {0} is the note */ SCALES: Record<Exclude<Mode, 'dom7' | 'dim7'>, string> = {
+    major: '{0} major scale',
+    minor: '{0} natural minor scale',
+    harmonic: '{0} harmonic minor scale',
+    melodic: '{0} melodic minor scale',
+    chromatic: 'Chromatic scale from {0}',
+    pentatonic: '{0} major pentatonic',
+    minorpent: '{0} minor pentatonic',
+    blues: '{0} blues scale',
+    whole: 'Whole-tone scale from {0}',
+  },
+  ABOUT: Record<Kind, string> = {
+    long: 'Listen to how each note begins, how it stays and how it ends.',
+    swell: 'Very soft, full, and very soft again, with the pitch still from beginning to end.',
+    semitones: 'Leave each note, come back to it, and let nobody notice where the finger changed.',
+    octaves: 'Lips and air make the octave: the fingers should hardly notice.',
+    scale: 'All the notes of the same length and the same colour, also where the fingers are awkward.',
+    arpeggio: 'Think of the next note before you leave this one: the leaps are made with the air.',
+    broken: 'Each group begins one step further on, and all of them weigh the same.',
+    thirds: 'The scale is still there, inside: hear it climb while the thirds go round it.',
+    fourths: 'Leave the fingers near the keys: a fourth is only a small movement.',
+    sixths: 'Two voices in a single line: a low one and a high one.',
+    threes: 'Lean lightly on the first of every three, and let the other two follow.',
+    fours: 'Even fingers: the last note of each group must not hurry to the next.',
+    fives: 'Run to the long note, and rest on it.',
+    turns: 'The fingers already know the way: give all your attention to the tongue.',
+  };
+
+/** “A harmonic minor”, or the note it begins with if it has no key */
+export const tonality = (r: Pick<Recipe, 'key' | 'mode'>) =>
+  r.mode === 'harmonic' || r.mode === 'melodic'
+    ? t(r.mode === 'harmonic' ? '{0} harmonic minor' : '{0} melodic minor', tone(noteName(r.key)))
+    : t(keyName(r)) || tone(noteName(r.key));
+
+function title(r: Recipe): string {
+  if (r.kind === 'scale') return t(SCALES[r.mode as 'major'], tone(noteName(r.key)));
+  if (r.kind === 'arpeggio' || r.kind === 'broken')
+    return t(
+      r.mode === 'dom7'
+        ? 'Dominant seventh of {0}'
+        : r.mode === 'dim7'
+          ? 'Diminished seventh of {0}'
+          : r.kind === 'broken'
+            ? 'Broken arpeggio of {0}'
+            : 'Arpeggio of {0}',
+      tonality(r),
+    );
+  return t(TITLES[r.kind], tonality(r));
+}
+/** Sound exercises have a single way of being played: there is no need to say it */
+export const words = (r: Recipe) => ({
+  title: title(r),
+  subtitle: [SPAN_NAMES[r.span], ...(artsOf(r.kind, r.mode).length > 1 ? [ART_NAMES[r.art]] : [])]
+    .map((x) => t(x))
+    .join(' · '),
+  about: t(ABOUT[r.kind]),
+});
+
+const made = new Map<string, Drill>(),
+  steps = new Map(PATH.map((s) => [s.id, s]));
+const music = (id: string): Drill | null => {
+  const r = read(id);
+  if (!r) return null;
+  if (!made.has(id)) made.set(id, drill(r));
+  return made.get(id)!;
+};
+/** An exercise as one more piece, in the language in use. The ones in the path have a name and a purpose of their own. */
+export function drillInfo(id: string): PieceInfo | null {
+  const m = music(id),
+    r = m && read(id);
+  if (!r) return null;
+  const w = words(r),
+    s = steps.get(id);
+  return {
+    ...m.info,
+    ...w,
+    ...(s && { title: t(s.title), subtitle: `${w.title} · ${w.subtitle}`, about: t(s.purpose) }),
+  };
+}
+export const drillCard = (id: string | null): PieceCard | null => (id && isDrill(id) ? drillInfo(id) : null);
+export const drillScore = (id: string) => new TextEncoder().encode(music(id)!.xml).buffer as ArrayBuffer;
+
+/** Level of the step number `i` */
+export const levelOf = (i: number) => {
+  let n = 0;
+  while (i >= 0) i -= STAGES[n++];
+  return n;
+};
+/** Where one is in the path: what is easier than one's level is taken as known */
+export const nextStep = (states: Record<string, PieceState | undefined>, level: number): string => {
+  const left = PATH.map((s, i) => ({ id: s.id, i })).filter((s) => !states[s.id]?.completed);
+  return (left.find((s) => levelOf(s.i) >= level) ?? left[0] ?? PATH[0]).id;
+};
+/** The one that comes after this in the path and has not been finished */
+export const following = (id: string, states: Record<string, PieceState | undefined>) => {
+  const i = PATH.findIndex((s) => s.id === id);
+  return i < 0 ? null : drillCard(PATH.slice(i + 1).find((s) => !states[s.id]?.completed)?.id ?? null);
+};
+
+/* ── The bench ───────────────────────────────────────── */
+const PC: Record<string, number> = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 },
+  sounds = (key: string) => (PC[key[0]] + (key[1] === 's' ? 1 : key[1] === 'b' ? 11 : 0)) % 12;
+/** The nearest recipe that exists: after changing one thing, the rest stays as far as it can */
+export function fit(r: Recipe): Recipe {
+  const modes = KINDS[r.kind].modes as Mode[],
+    minor = (m: Mode) => !!(MODES[m] as { minor?: boolean }).minor,
+    mode = modes.includes(r.mode) ? r.mode : (modes.find((m) => minor(m) === minor(r.mode)) ?? modes[0]),
+    keys = keysOf(mode),
+    spans = spansOf(r.kind, mode),
+    arts = artsOf(r.kind, mode);
+  return {
+    kind: r.kind,
+    mode,
+    key: keys.includes(r.key) ? r.key : keys.find((k) => sounds(k) === sounds(r.key))!,
+    span: spans.includes(r.span) ? r.span : spans.includes('1') ? '1' : spans[0],
+    art: arts.includes(r.art) ? r.art : arts[0],
+  };
+}
+
+/** Seconds spent in each key (“A minor”), with pieces and with exercises */
+export function keyTime(
+  states: Record<string, PieceState | undefined>,
+  cards: PieceCard[],
+): Record<string, number> {
+  const of = new Map(cards.map((c) => [c.id, c.keyName])),
+    sum: Record<string, number> = {};
+  for (const s of Object.values(states)) {
+    if (!s?.seconds) continue;
+    const r = read(s.piece),
+      k = r ? keyName(r) : of.get(s.piece);
+    if (k) sum[k] = (sum[k] ?? 0) + s.seconds;
+  }
+  return sum;
+}
+/** A key that has hardly been played, among those that go with the level: from the easiest to the hardest, and never the one at hand */
+export function sleepy(time: Record<string, number>, mode: Mode, level: number, now = ''): string {
+  const minor = (MODES[mode] as { minor?: boolean }).minor,
+    signs = (k: string) => Math.abs(fifths(k, minor)),
+    most = [1, 1, 2, 4, 5, 6][level] ?? 6,
+    spent = (k: string) => Math.floor((time[keyName({ key: k, mode })] ?? 0) / 60);
+  return keysOf(mode)
+    .filter((k) => k !== now && signs(k) <= most)
+    .sort((a, b) => spent(a) - spent(b) || signs(a) - signs(b))[0];
+}
+
+/** What the drone holds: the tonic, and its fifth when the scale has one */
+export const ground = (id: string): { tonic: number; fifth: boolean } => {
+  const r = read(id)!;
+  return { tonic: 48 + sounds(r.key), fifth: r.mode !== 'whole' };
+};

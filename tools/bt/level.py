@@ -5,8 +5,11 @@ from music21 import key as mkey
 NAMES = ["C", "C♯", "D", "E♭", "E", "F", "F♯", "G", "G♯", "A", "B♭", "B"]
 
 
-def name(m):
-    return f"{NAMES[m % 12]}{m // 12 - 1}"
+def name(m, key="C"):
+    said = NAMES[m % 12]
+    if mkey.Key(key).sharps > 0:
+        said = {"E♭": "D♯", "B♭": "A♯"}.get(said, said)
+    return f"{said}{m // 12 - 1}"
 
 
 def grade(notes, sec, key):
@@ -22,9 +25,9 @@ def grade(notes, sec, key):
     )
     pts += r
     if hi > 79:
-        why.append(f"goes up to {name(ms[-1])}")
+        why.append(f"goes up to {name(ms[-1], key)}")
     if lo < 65:
-        why.append(f"goes down to {name(ms[0])}")
+        why.append(f"goes down to {name(ms[0], key)}")
 
     def part(x):
         return sum(1 for d in durs if d < x) / len(durs)  # share of notes shorter than x seconds

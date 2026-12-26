@@ -1,0 +1,305 @@
+"""python tests/library_test.py     the program for people who make libraries: it says the same as the app, it plays the repeats as Verovio does, and it explains each fault"""
+
+import json
+import sys
+import tempfile
+import threading
+from http.server import ThreadingHTTPServer
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from bt import library as L
+
+HERE = Path(L.__file__).resolve().parent.parent
+APP = HERE.parent / "app"
+DATA = json.loads((APP / "tests/format.json").read_text("utf-8"))
+
+# The rules of the app and those of this program are the same, and give the same answer to each case
+for k, v in L.SCHEMAS.items():
+    kept = json.loads((APP / f"src/core/schemas/{k}.json").read_text("utf-8"))
+    assert {x: y for x, y in kept.items() if x not in ("$schema", "title")} == v, (
+        f"{k}.json is old: python -m bt.library schemas ../app/src/core/schemas"
+    )
+for what, why, by, good in DATA["cases"]:
+    x = {k: v for k, v in {**DATA[what], **by}.items() if v is not None}
+    e = L.wrong(x, L.SCHEMAS[what])
+    if not e and what in ("card", "piece"):
+        e = L.sense(x if what == "card" else DATA["card"], x if what == "piece" else None)
+    assert (e is None) == good, (what, why, e)
+print(len(DATA["cases"]), "cases of the format")
+
+# ── Repeats ──
+TOP = '<?xml version="1.0"?><score-partwise version="4.0"><part-list><score-part id="P1"><part-name>F</part-name></score-part></part-list>'
+SIGNS = "<attributes><divisions>1</divisions><key><fifths>0</fifths></key><time><beats>4</beats><beat-type>4</beat-type></time><clef><sign>G</sign><line>2</line></clef></attributes>"
+
+
+def bar(step, before="", after="", head=""):
+    return f"{before}{head}<note><pitch><step>{step}</step><octave>5</octave></pitch><duration>4</duration><type>whole</type></note>{after}"
+
+
+def score(*bars, top=SIGNS):
+    ms = "".join(f'<measure number="{i + 1}">{"" if i else top}{b}</measure>' for i, b in enumerate(bars))
+    return f'{TOP}<part id="P1">{ms}</part></score-partwise>'.encode()
+
+
+GO = '<barline location="left"><repeat direction="forward"/></barline>'
+BACK = '<barline location="right"><repeat direction="backward"/></barline>'
+
+
+def volta(n, back=True):
+    a = f'<barline location="left"><ending number="{n}" type="start"/></barline>'
+    r = '<repeat direction="backward"/>' if back else ""
+    b = f'<barline location="right"><ending number="{n}" type="stop"/>{r}</barline>'
+    return a, b
+
+
+def said(word, sound=""):
+    return f"<direction><direction-type>{word}</direction-type>{sound}</direction>"
+
+
+def words(s, sound):
+    return said(f"<words>{s}</words>", f'<sound {sound}="yes"/>')
+
+
+def played(data):
+    s = L.Score(data)
+    return "".join("CDEFGAB"[[0, 2, 4, 5, 7, 9, 11].index(n[2] % 12)] for n in s.notes)
+
+
+CASES = [
+    ("CDEF", score(*map(bar, "CDEF"))),
+    ("CDEDEF", score(bar("C"), bar("D", GO), bar("E", "", BACK), bar("F"))),
+    ("CDCDE", score(bar("C"), bar("D", "", BACK), bar("E"))),
+    ("CDCDEFEF", score(bar("C"), bar("D", "", BACK), bar("E", GO), bar("F", "", BACK))),
+    ("CDCEF", score(bar("C", GO), bar("D", *volta(1)), bar("E", *volta(2, False)), bar("F"))),
+    (
+        "CDCEFGFAB",
+        score(
+            bar("C", GO),
+            bar("D", *volta(1)),
+            bar("E", *volta(2, False)),
+            bar("F", GO),
+            bar("G", *volta(1)),
+            bar("A", *volta(2, False)),
+            bar("B"),
+        ),
+    ),
+    ("CDC", score(bar("C", "", words("Fine", "fine")), bar("D", "", words("D.C. al Fine", "dacapo")))),
+]
+try:
+    import verovio
+except ImportError:
+    verovio = None
+    print("without Verovio: the repeats are not compared with it")
+
+
+def drawn(data):
+    v = verovio.toolkit()
+    v.setOptions({"inputFrom": "musicxml"})
+    assert v.loadData(data.decode())
+    v.renderToMIDI()
+    tm = v.renderToTimemap({"includeMeasures": True})
+    notes = [(e["qstamp"], v.getMIDIValuesForElement(i)["pitch"]) for e in tm for i in e.get("on", [])]
+    return notes, tm[-1]["qstamp"], len({e["qstamp"] for e in tm if "measureOn" in e})
+
+
+for want, data in CASES:
+    s = L.Score(data)
+    assert played(data) == want, (want, played(data))
+    assert b"<repeat" not in s.data and b"<ending" not in s.data
+    if verovio:
+        mine = [(float(q), m) for q, _, m in s.notes]
+        assert drawn(data)[0] == mine, (want, "Verovio reads something else")
+        assert drawn(s.data) == (mine, float(s.end), len(s.bars)), (want, "once written out")
+# Small notes: crushed before the beat they do not count, and leaning on it they take half of the note, as Verovio does
+
+
+def tiny(how):
+    return f"<note><grace{how}/><pitch><step>A</step><octave>5</octave></pitch><type>quarter</type></note>"
+
+
+for how, want in ((' slash="yes"', [(0, 72)]), (' slash="no"', [(0, 81), (2, 72)]), ("", [(0, 81), (2, 72)])):
+    data = score(bar("C", tiny(how)), bar("D"))
+    assert [(float(q), m) for q, _, m in L.Score(data).notes] == [*want, (4, 74)], how
+    if verovio and "yes" not in how:
+        assert drawn(data)[0] == [*want, (4, 74)], how
+# What Verovio does not follow: a repeat that begins where the one before ends, three times, and the coda
+assert played(score(bar("C"), bar("D", "", BACK), bar("E"), bar("F", "", BACK))) == "CDCDEFEF"
+assert (
+    played(score(bar("C", GO), bar("D", *volta("1, 2")), bar("E", *volta(3, False)), bar("F"))) == "CDCDCEF"
+)
+assert (
+    played(
+        score(
+            bar("C"),
+            bar("D", said("<segno/>", '<sound segno="s"/>')),
+            bar("E", "", words("To Coda", "tocoda")),
+            bar("F", "", words("D.S. al Coda", "dalsegno")),
+            bar("G", said("<coda/>", '<sound coda="c"/>')),
+        )
+    )
+    == "CDEFDEG"
+)
+# Coming back from another key, the first one has to be written again
+sharp = "<attributes><key><fifths>1</fifths></key></attributes>"
+s = L.Score(score(bar("C", GO), bar("F", head=sharp, after=BACK), bar("G")))
+ks = [m.findtext("attributes/key/fifths") for m in L.ET.fromstring(s.data).iter("measure")]
+assert ks == ["0", "1", "0", "1", None], ks
+print(len(CASES) + 4, "ways of repeating")
+
+
+# ── The faults ──
+def fails(f, *words):
+    try:
+        f()
+    except L.Fault as e:
+        assert all(w in str(e) for w in words), (words, str(e))
+        return
+    raise AssertionError(f"it said nothing: {words}")
+
+
+def quiet(f, *a):
+    out, sys.stdout = (
+        sys.stdout,
+        open(Path(tempfile.gettempdir()) / "library-test.txt", "w", encoding="utf-8"),
+    )
+    try:
+        return f(*a)
+    finally:
+        sys.stdout.close()
+        sys.stdout = out
+
+
+def heard(f, *a):
+    try:
+        quiet(f, *a)
+    except L.Fault as e:
+        return str(e) + (Path(tempfile.gettempdir()) / "library-test.txt").read_text("utf-8")
+    raise AssertionError("it should not be all right")
+
+
+b_flat = SIGNS.replace("</clef>", "</clef><transpose><chromatic>-2</chromatic></transpose>")
+fails(lambda: L.Score(score(bar("C"), top=b_flat)), "Concert pitch")
+fails(lambda: L.Score(b"<html/>"), "MusicXML")
+fails(lambda: L.Score(b"MThd"), "MusicXML")
+fails(lambda: L.Score(score("<note><rest/><duration>4</duration></note>")), "no notes")
+fails(lambda: L.mp3(b"RIFF" + bytes(9000)), "not an mp3")
+
+example = HERE.parent / "docs/example-library"
+with tempfile.TemporaryDirectory() as tmp:
+    t = Path(tmp)
+    quiet(L.new, t / "a")
+    assert "still to be written" in heard(L.build, t / "a")
+    page = (t / "a/library.txt").read_text("utf-8")
+    for x in ("name", "about", "by"):
+        page = page.replace(f"{x}: {L.FILL}", f"{x}: Ana")
+    (t / "a/library.txt").write_text(page.replace(f"contact: {L.FILL}", "contact: ana@example.org"), "utf-8")
+    assert "no scores" in heard(L.build, t / "a")
+    P = t / "a/pieces"
+    (P / "My Waltz.musicxml").write_bytes(score(*map(bar, "CDEFGC")))
+    assert "where does the music come from" in heard(L.build, t / "a")
+    about = P / "My Waltz.txt"
+    for text, why in (
+        ("right: mine", "did you mean “rights”?"),
+        ("rights", "a name, a colon"),
+        ("rights: mine\nlevel: hard", "not a number"),
+        ("rights: mine\nlevel: 9", "between 1 and 5"),
+        ("rights: mine\nkey: Sol mayor", "like “G major”"),
+        ("rights: mine\ncolours: red blue green", "palette[0]"),
+        ("rights: mine\nrights: yours", "twice"),
+        ("rights: mine\nsource: www.example.org", "source"),
+    ):
+        about.write_text(text, "utf-8")
+        assert why in heard(L.build, t / "a"), (text, why, heard(L.build, t / "a"))
+    about.write_text("rights: mine\n  and nobody else’s\ncomposer: Ana\ntitle.es: Mi vals", "cp1252")
+    site = quiet(L.build, t / "a")
+    x = json.loads((site / "my-waltz/piece.json").read_text("utf-8"))
+    assert (x["title"], x["rights"], x["bars"], x["keyName"]) == (
+        "My Waltz",
+        "mine and nobody else’s",
+        6,
+        "C major",
+    ), x
+    assert json.loads((site / "es.json").read_text("utf-8")) == {"my-waltz": {"title": "Mi vals"}}
+    # What another program knows of the piece
+    more = P / "My Waltz.more.json"
+    for text, why in (
+        ('{"solo": []}', "only map, played"),
+        ('{"map": {"q": [0, 12], "t": [1, 9]}}', "does not end where the score does"),
+        ('{"played": 3}', "played"),
+    ):
+        more.write_text(text, "utf-8")
+        assert why in heard(L.build, t / "a"), (text, heard(L.build, t / "a"))
+    more.write_text('{"map": {"q": [0, 24], "t": [1, 9]}, "swing": true}', "utf-8")
+    x = json.loads((quiet(L.build, t / "a") / "my-waltz/piece.json").read_text("utf-8"))
+    assert x["swing"] and x["map"]["t"] == [1, 9] and 9 < x["duration"] < 13, x
+    more.unlink()
+    # The movements of a work are joined by their titles
+    for i in (1, 2):
+        (P / f"sonata-{i}.musicxml").write_bytes(score(*map(bar, "CDE")))
+        (P / f"sonata-{i}.txt").write_text(
+            f"title: Sonata\nsubtitle: Op. 1 · Part {i}\nrights: mine", "utf-8"
+        )
+    quiet(L.build, t / "a")
+    index = json.loads((site / "index.json").read_text("utf-8"))
+    assert [p["title"] for p in index["pieces"]] == ["My Waltz", "Sonata · 1", "Sonata · 2"], index
+    before = (site / "index.json").read_bytes()
+    (P / "bad.musicxml").write_text("nothing", "utf-8")
+    assert "Nothing has been changed" in heard(L.build, t / "a")
+    assert (site / "index.json").read_bytes() == before
+    (P / "bad.musicxml").unlink()
+
+    # Once published: what a half-uploaded or a badly kept library looks like
+    def look():
+        return "\n".join(L.check(lambda n, most: (site / n).read_bytes()))
+
+    assert look() == ""
+    f = site / "my-waltz/score.musicxml"
+    whole = f.read_bytes()
+    f.write_bytes(whole[:-9])
+    assert "half uploaded" in look()
+    f.unlink()
+    assert "score.musicxml" in look()
+    f.write_bytes(whole)
+
+    class Mute(L.Lend):
+        def end_headers(self):
+            super(L.Lend, self).end_headers()
+
+    class Mover(L.Lend):
+        def do_GET(self):
+            self.send_response(301)
+            self.send_header("Location", "https://example.org/")
+            self.end_headers()
+
+    for kind, why in ((L.Lend, ""), (Mute, "Access-Control-Allow-Origin"), (Mover, "sends elsewhere")):
+        with ThreadingHTTPServer(("127.0.0.1", 0), lambda *a, k=kind: k(*a, directory=str(site))) as s:
+            threading.Thread(target=s.serve_forever, daemon=True).start()
+            r = "\n".join(L.check(L.online(f"http://127.0.0.1:{s.server_port}/")))
+            s.shutdown()
+            assert why in r and bool(why) == bool(r), (kind.__name__, r)
+print("the faults are explained")
+
+# ── The example ──
+with tempfile.TemporaryDirectory() as tmp:
+    import shutil
+
+    shutil.copytree(example, Path(tmp) / "e", ignore=shutil.ignore_patterns("site*"))
+    site = quiet(L.build, Path(tmp) / "e")
+    cards = {c["id"]: c for c in json.loads((site / "index.json").read_text("utf-8"))["pieces"]}
+    assert cards["twinkle"]["kids"] and cards["koehler-andante"]["duo"] and len(cards) == 2
+    if verovio:
+        for c in cards:
+            p = json.loads((site / c / "piece.json").read_text("utf-8"))
+            _, end, bars = drawn((site / c / "score.musicxml").read_bytes())
+            assert (end, bars) == (p["end"], p["bars"]), c
+assert [
+    L.address(x)
+    for x in ("Ana/duets", "https://github.com/ana/duets", "https://a.org/x/library.json", "localhost:8000")
+] == [
+    "https://ana.github.io/duets/",
+    "https://ana.github.io/duets/",
+    "https://a.org/x/",
+    "http://localhost:8000/",
+]
+print("the example is right")

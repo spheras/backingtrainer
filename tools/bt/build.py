@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+import os
 import sys
 import time
 from concurrent.futures import ProcessPoolExecutor
@@ -11,12 +12,22 @@ import numpy as np
 import soundfile as sf
 from scipy.signal import resample_poly
 
-from . import level, render, score, tidy, voice
+from . import level, library, render, score, tidy, voice
 from .arrange import arrange
 from .recipe import fingerprint
 
-OUT = render.ROOT.parent / "app" / "public" / "content"
+OUT = Path(os.environ.get("BT_CONTENT", render.ROOT.parent / "app/public/content"))
 TEXTS = Path(__file__).resolve().parent.parent / "texts"
+# Our pieces are published as anybody else's: with the card of a library beside the list
+WHO = {
+    "id": "backingtrainer",
+    "name": "BackingTrainer",
+    "about": "The pieces that come with BackingTrainer, for the transverse flute.",
+    "by": "BackingTrainer",
+    "contact": "https://github.com/spheras/backingtrainer/issues",
+    "languages": ["en", "es"],
+    "licence": "GPL-3.0-only",
+}
 CREDITS = "Sounds: Piano in 162 (Ivy Audio), Cams Flute (Campbell Barton) and VSCO 2 Community Edition (Versilian Studios, CC0)."
 
 
@@ -207,6 +218,7 @@ def index():
         json.dumps({k: v for k, v in T.items() if k in known}, ensure_ascii=False, separators=(",", ":")),
         encoding="utf-8",
     )
+    library.seal(OUT, WHO | {"instruments": sorted({m["instrument"] for m in L})})
     for w in {m["id"].rsplit("-", 1)[0] for m in L if m["title"].endswith(" · 1")} - works.keys():
         print("WITHOUT A TEXT (tools/texts/works.txt):", w)
     lack = sorted(known - T.keys())

@@ -411,6 +411,7 @@ describe('filters of the catalogue', () => {
         (p) => person(p.composer),
       ),
     );
+    who.add('Devienne/F'); // he is in our second library
     for (const k of Object.keys(FACES)) {
       expect(who, k).toContain(k);
       expect(portrait(k), k).toBeTruthy();

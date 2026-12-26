@@ -23,9 +23,13 @@ export interface PieceCard {
   /** mark of its page (piece.json) */ words?: string;
   imported?: boolean;
   /** a score for one: nobody plays along */ alone?: boolean;
+  /** an exercise that the app writes itself (core/drills.ts) */ made?: boolean;
   /** two voices and no recording: one is for the player, the other is played on the spot */ duo?: boolean;
   /** in the language in use */ about?: string;
   /** when that is not English: how it is called in English */ en?: string;
+  /** id of the library it comes from (core/libraries.ts); none, if it is ours */ library?: string;
+  /** its name, as it is shown */ from?: string;
+  /** bytes of each of its files */ files?: Record<string, number>;
   /** a work in several movements, which are pieces themselves (core/works.ts) */ moves?: PieceCard[];
 }
 
@@ -57,6 +61,8 @@ export interface PieceInfo extends PieceCard {
   about: string;
   rights: string;
   credits: string;
+  /** SPDX code, in those of a library */ licence?: string;
+  /** page where the music was found */ source?: string;
   hasSolo: boolean;
 }
 
@@ -162,6 +168,10 @@ export interface Profile {
 export interface Settings {
   /** 'auto': the one of the browser */ lang: 'auto' | 'es' | 'en';
   /** the library shows the whole catalogue, in this order (core/catalog.ts) */ whole: boolean;
+  /** the library shows the exercises; the one that was last on the bench */ drills: boolean;
+  bench: string;
+  /** tonic and fifth under the exercises */ drone: boolean;
+  volDrone: number;
   sort: string;
   reverse: boolean;
   zoom: number;

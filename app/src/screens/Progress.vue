@@ -29,9 +29,13 @@ const list = computed(() =>
     .filter((s) => s.plays)
     .sort((a, b) => b.last - a.last)
     .map((s) => ({ s, p: pieces.value.find((p) => p.id === s.piece) }))
-    .filter((x) => x.p)
+    .map((x) => ({ ...x, title: x.p?.title ?? lost(x.s.piece) }))
+    .filter((x) => x.title)
     .slice(0, 12),
 );
+/** What a piece was called, if its library is off or gone: what was practised is still there */
+const lost = (id: string) =>
+  id.includes(':') ? sessions.value.findLast((s) => s.piece === id)?.title : undefined;
 const levels = computed(() =>
   [1, 2, 3, 4, 5]
     .map((n) => {
@@ -43,7 +47,7 @@ const levels = computed(() =>
 const hard = computed(() =>
   list.value
     .map((x) => ({ ...x, h: hardest(x.s.heat, 9999) }))
-    .filter((x) => x.h)
+    .filter((x) => x.h && x.p)
     .slice(0, 4),
 );
 const name = (d: Date) => {
@@ -115,13 +119,14 @@ const starred = computed(() => Object.values(states).reduce((a, s) => a + s.star
           </div>
         </section>
         <div class="two">
-          <section class="panel">
+          <section v-if="list.length" class="panel">
             <h2>{{ t('Speed in each piece') }}</h2>
             <ul>
               <li v-for="x in list" :key="x.s.piece">
-                <button class="it" @click="go({ piece: x.s.piece })">
+                <button class="it" :disabled="!x.p" @click="go({ piece: x.s.piece })">
                   <span class="grow"
-                    ><b>{{ x.p!.title }}</b
+                    ><b>{{ x.title }}</b
+                    ><span v-if="!x.p" class="dim small">{{ t('Its library is off or gone') }}</span
                     ><span v-if="kids"><Stars :n="x.s.stars" :size="18" /></span
                     ><span v-else class="tr"
                       ><i :style="{ width: Math.min(100, (x.s.best / 1.3) * 100) + '%' }" /><em /></span

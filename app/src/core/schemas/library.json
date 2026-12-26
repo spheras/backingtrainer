@@ -1,0 +1,88 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "library",
+  "type": "object",
+  "required": [
+    "format",
+    "schema",
+    "id",
+    "name",
+    "by",
+    "contact",
+    "languages",
+    "licence",
+    "revision",
+    "pieces"
+  ],
+  "properties": {
+    "format": {
+      "enum": ["backingtrainer-library"]
+    },
+    "schema": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^([a-z2-7]{12}|backingtrainer)$"
+    },
+    "name": {
+      "type": "string",
+      "maxLength": 60,
+      "minLength": 1
+    },
+    "about": {
+      "type": "string",
+      "maxLength": 400
+    },
+    "by": {
+      "type": "string",
+      "maxLength": 80,
+      "minLength": 1
+    },
+    "contact": {
+      "type": "string",
+      "pattern": "^(https://[^\\s]{4,200}|[^\\s@:/?&]{1,64}@[^\\s@:/?&]{3,120})$"
+    },
+    "languages": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z]{2,3}$"
+      },
+      "maxItems": 20,
+      "minItems": 1
+    },
+    "instruments": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 40,
+        "minLength": 1
+      },
+      "maxItems": 40
+    },
+    "licence": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9.+-]{1,39}$"
+    },
+    "updated": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    },
+    "revision": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9]{1,64}$"
+    },
+    "pieces": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 3000
+    },
+    "moved": {
+      "type": "string",
+      "pattern": "^https://[^\\s]{4,280}$"
+    }
+  }
+}

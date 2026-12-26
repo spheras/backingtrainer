@@ -8,7 +8,7 @@ import time
 import traceback
 from pathlib import Path
 
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import Error, sync_playwright
 
 URL = os.environ.get("BT_URL", "http://127.0.0.1:4173/")
 ROOT = Path(__file__).resolve().parent.parent
@@ -100,7 +100,7 @@ class App:
             s.ready()
 
     def ready(s):
-        s.g.wait_for_function('window.__stand&&__stand.s.phase=="ready"', timeout=30000)
+        s.wait('window.__stand&&__stand.s.phase=="ready"', 30)
 
     def s(s):
         pass
@@ -118,7 +118,18 @@ class App:
         )
 
     def wait(s, js, t=20):
-        s.g.wait_for_function(js, timeout=t * 1000)
+        "wait_for_function evaluates texts inside the page, which the page forbids (its Content-Security-Policy)"
+        until = time.time() + t
+        while time.time() < until:
+            try:
+                if s.g.evaluate(
+                    f"new Promise(ok => {{ const end = Date.now() + 1000, f = () => ({js}) ? ok(true) : Date.now() > end ? ok(false) : setTimeout(f, 5); f() }})"
+                ):
+                    return
+            except Error as e:
+                if "context was destroyed" not in str(e):
+                    raise
+        raise AssertionError(f"never happened: {js}")
 
 
 def finish(a):
@@ -402,7 +413,7 @@ def bring(a):
             bar = 4 * 60 / 104
             pad = a.g.locator(".pad")
             for k in range(8):
-                a.g.wait_for_function(f"__app.where().media >= {0.6 + bar * k}", polling=5)
+                a.wait(f"__app.where().media >= {0.6 + bar * k}")
                 a.g.keyboard.press("Space")
             a.shot("import2")
             a.g.click("text=Terminar")
@@ -1274,6 +1285,17 @@ def english(a):
     for i in range(g.locator(".chips .chip").count()):
         g.locator(".chips .chip").nth(i).click()
         see(f"sort{i}")
+    g.click(".two button >> nth=2")
+    for i in range(5):
+        g.locator(".stages button").nth(i).click()
+        see(f"exercises{i}")
+    g.locator(".do").nth(0).click()
+    g.wait_for_selector(".sheet svg")
+    for i in range(5):
+        g.locator(".fam button").nth(i).click()
+        see(f"bench{i}")
+    g.click(".bench [aria-label=Back]")
+    g.click(".two button >> nth=1")
     g.fill("input[type=search]", "für elise")
     assert g.locator(".it").count() == 1
     g.fill("input[type=search]", "")
@@ -1650,6 +1672,396 @@ def upgrade(a):
     assert len(a.db("marks")[0]["marks"]) == 1
 
 
+class Site:
+    "lends the libraries of the test from another address, and writes down who asks for what"
+
+    def __init__(s, folder, port):
+        import http.server
+        import threading
+
+        s.folder, s.asked, s.down, s.url = folder, [], False, f"http://127.0.0.1:{port}/"
+
+        class Handler(http.server.SimpleHTTPRequestHandler):
+            def do_GET(h):
+                s.asked.append((h.path, dict(h.headers)))
+                if s.down:
+                    h.close_connection = True
+                    return h.connection.close()
+                if h.path.startswith("/moving/"):
+                    h.send_response(302)
+                    h.send_header("Location", h.path.replace("moving", "good"))
+                    return h.end_headers()
+                super().do_GET()
+
+            def end_headers(h):
+                "mute" in h.path or h.send_header("Access-Control-Allow-Origin", "*")
+                super().end_headers()
+
+            def log_message(h, *_):
+                pass
+
+        class Server(http.server.ThreadingHTTPServer):
+            allow_reuse_address = False  # Windows would let two runs share the port, and answer from either
+
+        s.server = Server(("127.0.0.1", port), lambda *x: Handler(*x, directory=str(folder)))
+        threading.Thread(target=s.server.serve_forever, daemon=True).start()
+
+    def since(s, n):
+        return [x for x, _ in s.asked[n:]]
+
+
+MEI = """<?xml version="1.0"?><mei xmlns="http://www.music-encoding.org/ns/mei"><music><body><mdiv><score><scoreDef><staffGrp><staffDef n="1" lines="5" clef.shape="G" clef.line="2"/></staffGrp></scoreDef><section><measure><staff n="1"><layer n="1"><note pname="c" oct="5" dur="1"/><symbol><svg xmlns="http://www.w3.org/2000/svg"><image href="x" onerror="window.__hit=1"/></svg></symbol></layer></staff></measure></section></score></mdiv></body></music></mei>"""
+
+
+# Six thousand notes in a single bar: the engraver would be at it for more than a minute
+ENDLESS = (
+    '<?xml version="1.0"?><score-partwise version="3.1"><part-list><score-part id="P1"><part-name>x</part-name></score-part></part-list><part id="P1"><measure number="1"><attributes><divisions>4</divisions><time><beats>4</beats><beat-type>4</beat-type></time><clef><sign>G</sign><line>2</line></clef></attributes>'
+    + "<note><pitch><step>C</step><octave>5</octave></pitch><duration>1</duration><type>16th</type></note>"
+    * 6_000
+    + "</measure></part></score-partwise>"
+)
+
+
+def shelves(folder):
+    "a good library, made with the program that others use; and from it, a broken one and one that wishes us ill"
+    import shutil
+    import subprocess
+
+    repo = ROOT.parent
+    shutil.copytree(repo / "docs/example-library", folder / "src", ignore=shutil.ignore_patterns("site*"))
+    subprocess.run(
+        [sys.executable, repo / "tools/bt/library.py", "build", folder / "src"],
+        check=True,
+        capture_output=True,
+    )
+    (folder / "src/site").rename(folder / "good")
+    for x in ("broken", "mute", "hostile"):
+        shutil.copytree(folder / "good", folder / x)
+    f = folder / "broken/index.json"
+    f.write_bytes(f.read_bytes()[:400])
+    bad = folder / "hostile"
+    evil = "<img src=x onerror=window.__hit=1>"
+    head = json.loads((bad / "library.json").read_text("utf8"))
+    head |= {
+        "id": "h2h2h2h2h2h2",
+        "name": "Christmas",
+        "about": evil,
+        "by": evil + "\u202e",
+        "languages": ["en"],
+    }
+    index = json.loads((bad / "index.json").read_text("utf8"))
+    duet = next(p for p in index["pieces"] if p.get("duo"))
+    song = next(p for p in index["pieces"] if not p.get("duo"))
+    pieces = []
+
+    def piece(id, like, title, score=None, card=(), grow=0, sound=None):
+        d = bad / id
+        shutil.copytree(bad / like["id"], d)
+        if score:
+            (d / "score.musicxml").write_text(score, "utf8")
+        if sound:
+            (d / "backing.mp3").write_bytes(sound)
+        files = {k: (d / k).stat().st_size for k in like["files"]}
+        files["score.musicxml"] -= grow
+        pieces.append({**like, "id": id, "title": title, "files": files, **dict(card)})
+
+    text = (bad / duet["id"] / "score.musicxml").read_text("utf8")
+    sung = text.replace(
+        "<type>quarter</type>",
+        "<type>quarter</type><lyric><text>&lt;script&gt;window.__hit=1&lt;/script&gt;</text></lyric>",
+        1,
+    )
+    piece("mei", duet, "Disguised", MEI)
+    piece("words", duet, evil, sung)
+    piece("paint", duet, "Painted", text.replace("<note>", '<note color="url(https://example.org/spy)">', 1))
+    piece("fat", duet, "Fatter than it says", grow=1000)
+    piece("flac", song, "Not an mp3", sound=b"fLaC" + bytes(300_000))
+    piece("endless", duet, "Endless", ENDLESS)
+    piece("spy", duet, "A colour that calls home", card={"palette": ["url(https://example.org)"] * 3})
+    piece("ours", duet, "Another way out", card={"id": "../../greensleeves"})
+    (bad / "index.json").write_text(json.dumps({"pieces": pieces}), "utf8")
+    (bad / "library.json").write_text(json.dumps(head), "utf8")
+
+
+def lend(port):
+    import tempfile
+
+    folder = Path(tempfile.mkdtemp(prefix="bt-libraries-"))
+    shelves(folder)
+    return Site(folder, port)
+
+
+def to_settings(g):
+    g.click("nav >> text=Ajustes")
+    g.wait_for_selector("text=Añadir una biblioteca")
+
+
+def ask(g, url):
+    g.click("text=Añadir una biblioteca")
+    g.fill("dialog input", url)
+    g.click("dialog .main")
+
+
+def second(a):
+    "our second library: offered with a button, added with two touches under its own name, and offered again if it is removed"
+    g = a.g
+    site = lend(4187)
+    home = "https://spheras.github.io/backingtrainer-music/"
+
+    def answer(r):
+        f = site.folder / "good" / (r.request.url[len(home) :].split("?")[0])
+        body = f.read_bytes() if f.is_file() else b""
+        if f.name == "library.json":
+            body = body.replace(b"e5xamp7elibr", b"btmusicbooks").replace(
+                b"The example library", b"BackingTrainer Music"
+            )
+        r.fulfill(status=200 if body else 404, body=body, headers={"Access-Control-Allow-Origin": "*"})
+
+    a.c.route(home + "**", answer)
+    a.enter()
+    to_settings(g)
+    row = '.one:has-text("BackingTrainer Music")'
+    assert g.locator(row).count() == 1
+    a.shot("second-offered")
+    r = g.locator(row + " button").bounding_box()
+    assert r["height"] >= 40 and r["x"] + r["width"] <= g.viewport_size["width"], r
+    g.click(row + " >> text=Añadir")
+    g.wait_for_selector("dialog >> text=Añadir esta biblioteca")
+    assert "no BackingTrainer" not in g.inner_text("dialog"), "it is ours"
+    a.shot("second-found")
+    g.click("dialog .main")
+    g.wait_for_selector(row + " [role=switch], " + row + " input")
+    time.sleep(0.4)
+    a.shot("second-added")
+    assert g.locator(row).count() == 1 and "spheras.github.io" not in g.inner_text(row)
+    g.click("nav >> text=Biblioteca")
+    g.wait_for_selector('h2:has-text("BackingTrainer Music")')
+    to_settings(g)
+    g.click(row + " .round")
+    g.click("dialog >> text=Quitar esta biblioteca")
+    g.click("dialog .main")
+    g.wait_for_selector(row + " >> text=Añadir")
+    # without a connection it says so, and nothing is broken
+    a.c.unroute(home + "**")
+    a.c.route(home + "**", lambda r: r.abort())
+    g.click(row + " >> text=Añadir")
+    g.wait_for_selector(row + " [role=alert]")
+    a.shot("second-no")
+    a.errors[:] = [e for e in a.errors if "ERR_FAILED" not in e]
+
+
+def discreet(site):
+    "nobody is told where we come from"
+    for path, h in site.asked:
+        h = {k.lower(): v for k, v in h.items()}
+        assert "referer" not in h and "cookie" not in h, (path, h)
+
+
+def libraries(a):
+    "a library of other people: added, off, down and removed without losing anything, and in the children's mode only if somebody says so"
+    g = a.g
+    site = lend(4185)
+    NAME = "The example library"
+    row = f'.one:has-text("{NAME}")'
+    TITLE = "Andante en Do"
+    kept = "caches.open('bt-library-e5xamp7elibr').then(c => c.keys()).then(l => l.map(r => r.url))"
+
+    def home():
+        g.click("nav >> text=Biblioteca")
+        g.wait_for_selector(".hero")
+
+    def shown():
+        return g.locator(f'section:has(h2:has-text("{NAME}")) .c').count()
+
+    def play(seconds=1):
+        g.locator(f'section:has(h2:has-text("{NAME}")) .c:has-text("{TITLE}")').click()
+        g.wait_for_selector(".lib")
+        a.shot("lib-piece")
+        g.click(".acts .main")
+        a.ready()
+        g.click(".go")
+        a.wait("__stand.s.phase=='playing' && __stand.s.q > 0.5", 12)
+        time.sleep(seconds)
+        g.evaluate("__stand.pause()")
+        for x in (".pc", ".hero"):
+            g.go_back()
+            g.wait_for_selector(x)
+
+    a.enter()
+    to_settings(g)
+    a.shot("lib-empty")
+    ask(g, site.url + "good")
+    g.wait_for_selector("dialog >> text=Añadir esta biblioteca")
+    time.sleep(0.5)
+    a.shot("lib-found")
+    assert "example-library" not in g.inner_text("dialog") and "2 piezas" in g.inner_text("dialog")
+    assert g.locator(row).count() == 0, "nothing is added before saying yes"
+    g.click("dialog .main")
+    g.wait_for_selector(row)
+    time.sleep(0.5)
+    a.shot("lib-settings")
+    small = g.evaluate(
+        "[...document.querySelectorAll('.one button, .plus')].filter(e => e.getBoundingClientRect().height < 40).length"
+    )
+    assert not small
+    home()
+    assert shown() == 2 and g.locator(f'.c:has-text("{TITLE}")').count() >= 2, (
+        "ours and theirs, with the same name"
+    )
+    # A sample, through the same door
+    g.locator(f'section:has(h2:has-text("{NAME}")) .c:has-text("Estrellita")').click()
+    n = len(site.asked)
+    g.click("text=Oír una muestra")
+    g.wait_for_selector("text=Parar la muestra")
+    time.sleep(1)
+    assert any("sample.mp3" in x for x in site.since(n)) and g.locator("text=Parar la muestra").count() == 1
+    g.go_back()
+    g.wait_for_selector(".hero")
+    play(9)  # less than eight seconds is not practising
+    assert len(g.evaluate(kept)) >= 3
+    # With its site down, and without a connection
+    a.errors.clear()
+    site.down = True
+    g.reload()
+    g.wait_for_selector(".hero")
+    play()
+    to_settings(g)
+    # Off: nothing is asked, nothing is seen, nothing is lost
+    before = sorted(g.evaluate(kept))
+    g.click(row + " [role=switch]")
+    a.wait("document.querySelector('.one.off')")
+    n = len(site.asked)
+    g.reload()
+    g.wait_for_selector(".hero")
+    time.sleep(1.5)
+    assert shown() == 0 and site.since(n) == [] and sorted(g.evaluate(kept)) == before
+    g.click("nav >> text=Progreso")
+    g.wait_for_selector(f'.it:has-text("{TITLE}")')
+    assert "apagada" in g.inner_text(f'.it:has-text("{TITLE}")')
+    a.shot("lib-progress")
+    to_settings(g)
+    g.click(row + " [role=switch]")
+    home()
+    play()
+    # Children: only if somebody says so
+    to_settings(g)
+    site.down = False
+    n = len(site.asked)
+    g.click("text=Modo infantil >> nth=0")
+    g.wait_for_selector(".k")
+    ours = g.locator(".k").count()
+    g.click("nav >> text=Ajustes")
+    time.sleep(0.4)
+    assert g.locator("text=Añadir una biblioteca").count() == 0 and site.since(n) == []
+    g.click("text=Modo infantil >> nth=0")
+    g.wait_for_selector(".hero")
+    to_settings(g)
+    g.click(row + " .btn.round")
+    g.wait_for_selector("dialog >> text=También en el modo infantil")
+    time.sleep(0.4)
+    a.shot("lib-one")
+    g.click("dialog >> text=También en el modo infantil")
+    g.click("dialog >> text=Buscar piezas nuevas")
+    g.wait_for_selector("text=Está al día")
+    g.click("dialog >> text=Ver sus piezas")
+    g.wait_for_selector(".it")
+    assert g.inner_text(".sum b") == "2"
+    time.sleep(0.4)
+    a.shot("lib-all")
+    g.click("text=Quitar todos")
+    g.click('.two button:has-text("Para ti")')
+    to_settings(g)
+    g.click(row + " .btn.round")
+    g.keyboard.press("Escape")
+    g.wait_for_selector("dialog", state="detached")
+    g.click("text=Modo infantil >> nth=0")
+    g.wait_for_selector(".k")
+    assert g.locator(".k").count() == ours + 1
+    g.click("nav >> text=Ajustes")
+    g.click("text=Modo infantil >> nth=0")
+    g.wait_for_selector(".hero")
+    # Removed and added again
+    to_settings(g)
+    g.click(row + " .btn.round")
+    g.click("dialog >> text=Quitar esta biblioteca")
+    g.wait_for_selector("dialog >> text=Lo que has practicado se conserva")
+    time.sleep(0.4)
+    a.shot("lib-remove")
+    g.click("dialog .main")
+    a.wait("!document.querySelector('.one [role=switch]')")
+    time.sleep(0.6)  # its files go after it
+    assert "bt-library-e5xamp7elibr" not in g.evaluate("caches.keys()")
+    ask(g, site.url + "good")
+    g.click("dialog >> text=Añadir esta biblioteca")
+    g.wait_for_selector(row)
+    home()
+    g.locator(f'section:has(h2:has-text("{NAME}")) .c:has-text("{TITLE}")').click()
+    g.wait_for_selector("text=Has practicado")
+    g.go_back()
+    g.wait_for_selector(".hero")
+    site.server.shutdown()
+    discreet(site)
+
+
+def hostile(a):
+    "libraries that are broken, do not answer or wish us ill: it is said, and nothing of them gets in"
+    g = a.g
+    site = lend(4186)
+    a.enter()
+    to_settings(g)
+    for which, why in (
+        ("broken/", "No está bien hecha"),
+        ("mute/", "No responde"),
+        ("moving/", "No responde"),
+        ("nothing/", "no hay ninguna biblioteca"),
+    ):
+        ask(g, site.url + which)
+        g.wait_for_selector(f'dialog [role=alert]:has-text("{why}")')
+        a.shot("lib-" + which.strip("/"))
+        g.keyboard.press("Escape")
+        g.wait_for_selector("dialog", state="detached")
+    ask(g, site.url + "hostile/")
+    g.wait_for_selector("dialog >> text=Añadir esta biblioteca")
+    time.sleep(0.5)
+    a.shot("lib-hostile")
+    said = g.inner_text("dialog")
+    assert "6 piezas" in said and "(2 se han quedado fuera" in said, said
+    g.click("dialog .main")
+    g.wait_for_selector('.one:has-text("Christmas")')
+    g.click("nav >> text=Biblioteca")
+    g.wait_for_selector(".hero")
+    theirs = 'section:has(h2:has-text("Christmas (127.0.0.1")) .c'
+    assert g.locator(theirs).count() == 6, "it does not pass for our Christmas songs"
+
+    def tries(title, why=None, t=15):
+        g.locator(f'{theirs}:has-text("{title}")').click()
+        g.wait_for_selector(".pc h1")
+        g.click(".acts .main")
+        if why:
+            g.wait_for_selector(f"text={why}", timeout=t * 1000)
+        else:
+            a.ready()
+            assert g.locator(".score image, .score script").count() == 0
+        for x in (".pc", ".hero"):
+            g.go_back()
+            g.wait_for_selector(x)
+
+    tries("Disguised", "La partitura no tiene notas")
+    tries("Fatter", "No está bien hecha")
+    tries("Not an mp3", "No está bien hecha")
+    tries("onerror")
+    tries("Painted", "No se entiende la partitura")
+    tries("Endless", "tarda demasiado", 30)
+    g.locator('.c:has-text("Cumpleaños")').first.click()  # and the engraver is ready for the next one
+    g.click(".acts .main")
+    a.ready()
+    assert g.evaluate("window.__hit") is None
+    discreet(site)
+    fine = ("Failed to load resource", "CORS policy", "net::ERR")
+    a.errors[:] = [e for e in a.errors if not any(f in e for f in fine)]
+    site.server.shutdown()
+
+
 def private(a):
     "without a database it still plays, and says that nothing will be remembered"
     a.c.add_init_script(
@@ -1671,6 +2083,179 @@ def private(a):
     a.ready()
     time.sleep(0.4)
     assert len(a.g.evaluate(MARKS)) == 1, "until it is closed, what is written stays"
+    a.g.go_back()
+    a.g.wait_for_selector(".pc")
+    a.g.go_back()
+    a.g.click('.two button:has-text("Ejercicios")')
+    a.g.click(".ex .hero")
+    a.g.click(".acts .main")
+    a.ready()
+    a.g.click(".go")
+    a.wait('__stand.s.where&&__stand.s.where.state=="play"')
+    a.g.evaluate("__stand.pause()")
+    a.errors.clear()
+
+
+def shelf(a, k=2):
+    "one of the three shelves of the library"
+    a.g.wait_for_selector(".two")
+    a.g.locator(".two button").nth(k).click()
+    k == 2 and a.g.wait_for_selector(".ex .st")
+
+
+def sounding(a):
+    "how much comes out of the app, from the beginning of the piece"
+    a.g.evaluate("__stand.play(0)")
+    a.wait('__stand.s.where&&__stand.s.where.state=="play"')
+    time.sleep(0.6)
+    v = a.g.evaluate(LEVEL.replace("e.soloGain", "e.output"))
+    a.g.evaluate("__stand.pause()")
+    return v
+
+
+def drills(a):
+    "the exercises: the path, and the stand with all that it does for a piece; they never mix with the works"
+    g = a.g
+    a.enter()
+    n = len(gathered())
+    shelf(a)
+    done, every = zip(*(map(int, x.split(" de ")) for x in g.locator(".fa small").all_inner_texts()))
+    print("   in the path:", dict(zip(g.locator(".fa b").all_inner_texts(), every)))
+    assert sum(done) == 0 and sum(every) >= 80 and len(every) == 5
+    for w, h in ((360, 740), (820, 1180), (1180, 820)):
+        g.set_viewport_size({"width": w, "height": h})
+        time.sleep(0.4)
+        a.shot(f"drills{w}")
+        r = g.evaluate(
+            "(() => { const b = [...document.querySelectorAll('.screen button')].map(e => [e, e.getBoundingClientRect()]); return { small: b.filter(([, r]) => r.height < 40 || r.width < 40).length, out: b.filter(([e, r]) => !e.closest('.fams') && (r.left < 0 || r.right > innerWidth + 1)).length, wide: document.querySelector('.screen').scrollWidth > innerWidth } })()"
+        )
+        assert not r["small"] and not r["out"] and not r["wide"], (w, r)
+    for k in range(5):
+        g.locator(".stages button").nth(k).click()
+        assert g.locator(".st").count() >= 10
+    g.locator(".fa").nth(3).click()
+    assert g.locator(".st").count() == every[3] and not g.locator(".stages").count()
+    g.locator(".fa").nth(3).click()
+    # The next step of the path, on the stand
+    first = g.inner_text(".ex .hero strong")
+    g.click(".ex .hero")
+    g.wait_for_selector(".pc h1")
+    a.shot("drills-page")
+    assert g.inner_text(".pc h1") == first and "undefined" not in g.inner_text(".pc")
+    g.click(".acts .main")
+    a.ready()
+    g.set_viewport_size({"width": 360, "height": 740})
+    time.sleep(0.5)
+    a.shot("drills-stand")
+    r = g.evaluate(
+        "[...document.querySelectorAll('.solo button')].map(e => e.getBoundingClientRect()).every(r => r.left >= 0 && r.right <= innerWidth && r.height >= 40)"
+    )
+    assert r, "the switches do not fit"
+    g.set_viewport_size({"width": 1180, "height": 820})
+    time.sleep(0.5)
+    drone = g.locator('.solo button:has-text("Bordón")')
+    assert drone.get_attribute("aria-pressed") == "true"
+    v = [sounding(a)]
+    drone.click()
+    v.append(sounding(a))
+    g.click(".solo button >> nth=0")
+    a.wait("__stand.e.hasSolo", 30)
+    v.append(sounding(a))
+    g.evaluate("__stand.setRate(.7)")
+    v.append(sounding(a))
+    g.click(".solo button >> nth=0")
+    drone.click()
+    v.append(sounding(a))
+    print("   drone, nothing, guide, guide at 70 %, drone at 70 %:", [round(x, 3) for x in v])
+    assert v[1] < 0.003 and min(v[0], v[2], v[3], v[4]) > 0.02
+    g.click('.solo [aria-label="Metrónomo"]')
+    g.click('[aria-label="Volúmenes y metrónomo"]')
+    assert "Bordón" in g.inner_text("dialog") and "Banda" not in g.inner_text("dialog")
+    a.shot("drills-mix")
+    g.keyboard.press("Escape")
+    g.wait_for_selector("dialog", state="detached")
+    g.evaluate("__stand.setRate(1.3); __stand.setLoop([0, 0]); __stand.play()")
+    a.wait("__stand.s.where&&__stand.s.where.pass>=2", 30)
+    g.evaluate("__stand.pause(); __stand.setLoop(null)")
+    g.click(".go")
+    a.wait('document.querySelector(".res")', 60)
+    g.click("text=Limpia")
+    time.sleep(0.5)
+    a.shot("drills-result")
+    assert g.locator('.res button:has-text("Siguiente")').count(), "there is a next step"
+    st = a.db("states")[0]
+    assert st["piece"].startswith("x.") and st["completed"] == 1 and st["clean"] == 1.3, st
+    assert sum(x["seconds"] for x in a.db("sessions")) > 25
+    g.locator('.res button:has-text("Siguiente")').click()
+    g.wait_for_selector(".pc h1")
+    second = g.inner_text(".pc h1")
+    assert second != first
+    g.click('[aria-label="Volver"]')
+    g.wait_for_selector(".ex .st.press")
+    assert g.inner_text(".ex .hero strong") == second and g.locator("li.done").count() == 1
+    # Neither the works nor their counts know about it, and the time counts
+    shelf(a, 1)
+    assert g.inner_text(".two button >> nth=1").split()[-1] == str(n)
+    g.fill("input[type=search]", first)
+    time.sleep(0.4)
+    assert first not in g.locator(".it b").all_inner_texts()
+    g.fill("input[type=search]", "")
+    shelf(a, 0)
+    assert first not in g.inner_text(".hero")
+    g.click('nav button:has-text("Progreso")')
+    g.wait_for_selector("h1")
+    time.sleep(0.5)
+    a.shot("drills-progress")
+    assert re.search(r"\b1\s*min", g.inner_text(".screen")), g.inner_text(".screen")[:300]
+    g.click('nav button:has-text("Biblioteca")')
+
+
+def bench(a):
+    "an exercise of one's own: kind, key, range, articulation and speed; the key left aside, and all of it without a connection"
+    g = a.g
+    a.enter()
+    shelf(a)
+    g.locator(".do").nth(0).click()
+    g.wait_for_selector(".sheet svg")
+    title = lambda: g.inner_text(".bench h1")
+    g.click('.wh g[aria-label="Fa♯ menor"]')
+    g.click('.fam button:has-text("Patrones")')
+    g.click('.chip:has-text("Sextas")')
+    g.click('.chip:has-text("Menor armónica")')
+    g.click('.chip:has-text("Dos octavas")')
+    g.click('.chip:has-text("Ligado de dos en dos")')
+    assert title() == "Sextas en Fa♯ menor armónica", title()
+    for _ in range(4):
+        g.click('.bench [aria-label="Más lento"]')
+    time.sleep(0.6)
+    a.shot("drills-bench")
+    g.click(".bench footer .main")
+    a.ready()
+    s = a.st()
+    assert (
+        abs(s["rate"] - 0.8) < 1e-6 and g.evaluate("__stand.info().id") == "x.sixths.Fs.harmonic.2.slur2"
+    ), s
+    assert g.evaluate("Object.values(__stand.parsed().signs).includes('♯')")
+    g.go_back()
+    g.wait_for_selector(".bench")
+    assert title() == "Sextas en Fa♯ menor armónica"
+    g.click('.wh g[aria-label="Fa♯ mayor"], .wh g[aria-label="Sol♭ mayor"]')
+    before = title()
+    g.click(".wh .mid button")
+    assert title() != before and {before, title()} == {"Sextas en Sol♭ mayor", "Sextas en Fa♯ mayor"}
+    g.click(".rare")
+    assert "♯ mayor" not in title() and "♭ mayor" not in title(), title()
+    # Without a connection, from the beginning
+    g.evaluate("navigator.serviceWorker.ready.then(() => 1)")
+    time.sleep(4)
+    a.c.set_offline(True)
+    g.reload()
+    g.wait_for_selector(".ex .st", timeout=15000)
+    g.locator(".do").nth(1).click()
+    g.wait_for_selector(".sheet svg")
+    g.click(".bench footer .main")
+    a.ready()
+    assert sounding(a) > 0.02
     a.errors.clear()
 
 
@@ -1681,6 +2266,9 @@ ALL = [
     marks,
     pencils,
     private,
+    libraries,
+    second,
+    hostile,
     finish,
     loops,
     everything,
@@ -1690,6 +2278,8 @@ ALL = [
     turn,
     kids,
     alone,
+    drills,
+    bench,
     ear,
     touch,
     cursor,
@@ -1721,9 +2311,10 @@ if __name__ == "__main__":
                 print(f"ok   {f.__name__}: {f.__doc__} ({time.time() - t:.0f} s)")
             except Exception as e:
                 bad += 1
-                a.shot("FAIL-" + f.__name__)
                 print(
                     f"FAIL {f.__name__}: {type(e).__name__} {str(e)[:900]}\n     line {traceback.extract_tb(e.__traceback__)[1 if len(traceback.extract_tb(e.__traceback__)) > 1 else 0].lineno}  page errors: {a.errors[:4]}"
                 )
+                if "crashed" not in str(e):
+                    a.shot("FAIL-" + f.__name__)
             a.b.close()
     sys.exit(bad)

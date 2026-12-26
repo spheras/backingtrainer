@@ -1,5 +1,8 @@
+import { ES_PATH } from './es-path';
+
 /** What the app says, in Spanish. The key is the text as it is written in the code, in English. */
 export const ES: Record<string, string> = {
+  ...ES_PATH,
   /* Places */
   Library: 'Biblioteca',
   Progress: 'Progreso',
@@ -669,6 +672,70 @@ export const ES: Record<string, string> = {
   'The time map is incomplete': 'El mapa de tiempos está incompleto',
   'The time map does not move forwards': 'El mapa de tiempos no avanza',
   'At least two taps are needed': 'Hacen falta al menos dos marcas',
+  /* Libraries of other people */
+  Libraries: 'Bibliotecas',
+  'Where your pieces come from. You can add those that other people make.':
+    'De dónde salen tus piezas. Puedes añadir las que hacen otras personas.',
+  'Whole books of studies and duets. It is ours too.':
+    'Libros enteros de estudios y dúos. También es nuestra.',
+  'always here': 'siempre está',
+  'More about {0}': 'Más sobre {0}',
+  'Add a library': 'Añadir una biblioteca',
+  'Write the address that whoever makes it has given you. Any of these will do:':
+    'Escribe la dirección que te haya dado quien la hace. Vale cualquiera de estas dos formas:',
+  'name/library': 'nombre/biblioteca',
+  'Address of the library': 'Dirección de la biblioteca',
+  'Looking…': 'Mirando…',
+  'Look at it': 'Verla',
+  'Made by': 'La hace',
+  For: 'Para',
+  Licence: 'Licencia',
+  Address: 'Dirección',
+  '({0} left out because they are not well made)': '({0} se han quedado fuera porque no están bien hechas)',
+  'This library is already here, with another address: {0}. Use the new one only if whoever makes it has told you so. Your progress is kept.':
+    'Esta biblioteca ya está aquí, con otra dirección: {0}. Usa la nueva solo si te lo ha dicho quien la hace. Tu progreso se conserva.',
+  'Whoever makes it answers for it, not BackingTrainer. Its site will see your internet address when you use it, as any page you visit does.':
+    'Responde de ella quien la hace, no BackingTrainer. Su sitio verá tu dirección de internet cuando la uses, como cualquier página que visitas.',
+  'Use the new address': 'Usar la dirección nueva',
+  'Add this library': 'Añadir esta biblioteca',
+  '{0} is in your library': '{0} ya está en tu biblioteca',
+  'It is up to date': 'Está al día',
+  'What it had brought is still here.': 'Lo que ya había traído sigue aquí.',
+  'Look at the new address': 'Ver la dirección nueva',
+  'Also in the children’s mode': 'También en el modo infantil',
+  'Only its songs for children. Look at them first: nobody else has.':
+    'Solo sus canciones para niños. Míralas antes: nadie más lo ha hecho.',
+  'See its pieces': 'Ver sus piezas',
+  'Look for new pieces': 'Buscar piezas nuevas',
+  'Write to whoever makes it': 'Escribir a quien la hace',
+  'Remove this library': 'Quitar esta biblioteca',
+  'Remove {0}?': '¿Quitar {0}?',
+  'Its pieces and what was downloaded of them go from this device. What you have practised is kept, and it will be there if you add it again.':
+    'Se borran de este dispositivo sus piezas y lo que se había descargado de ellas. Lo que has practicado se conserva, y seguirá ahí si la vuelves a añadir.',
+  'There is no connection.': 'No hay conexión.',
+  'It does not answer. It may be down, or its site does not let other pages read it.':
+    'No responde. Puede que esté caída, o que su sitio no deje que la lean otras páginas.',
+  'There is no library at that address.': 'En esa dirección no hay ninguna biblioteca.',
+  'It is not well made, and cannot be opened.': 'No está bien hecha y no se puede abrir.',
+  'It needs a newer version of this app.': 'Necesita una versión más nueva de esta app.',
+  'At its address there is now a different library.': 'En su dirección hay ahora otra biblioteca distinta.',
+  'It has moved to another address.': 'Se ha mudado a otra dirección.',
+  'That is not an address. It looks like name/library, or https://…':
+    'Eso no es una dirección. Son de la forma nombre/biblioteca, o https://…',
+  'That is the library of the app: it is already here.': 'Esa es la biblioteca de la app: ya está aquí.',
+  'That library is already here.': 'Esa biblioteca ya está aquí.',
+  'Its library is not here any more': 'Su biblioteca ya no está aquí',
+  'This piece is not there any more': 'Esta pieza ya no está en su sitio',
+  'The score takes too long to be drawn': 'La partitura tarda demasiado en dibujarse',
+  'From the library': 'De la biblioteca',
+  '{0} answers for it. Licence: {1}.': 'Responde de ella {0}. Licencia: {1}.',
+  'Where the music comes from': 'De dónde sale la música',
+  'Say that something is wrong': 'Avisar de que algo está mal',
+  'Public domain': 'Dominio público',
+  'With the permission of its author': 'Con permiso de su autor',
+  'For two: choose which part you play, and the other one plays along.':
+    'Para dos: elige qué voz tocas, y la otra suena contigo.',
+  'Its library is off or gone': 'Su biblioteca está apagada o ya no está',
   /* Notices */
   'There is a new version': 'Hay una versión nueva',
   Update: 'Actualizar',
@@ -709,10 +776,141 @@ export const ES: Record<string, string> = {
   'Sounds: Piano in 162 (Ivy Audio), Cams Flute (Campbell Barton) and VSCO 2 Community Edition (Versilian Studios, CC0).':
     'Sonidos: Piano in 162 (Ivy Audio), Cams Flute (Campbell Barton) y VSCO 2 Community Edition (Versilian Studios, CC0).',
   'Sounds: Cams Flute (Campbell Barton).': 'Sonidos: Cams Flute (Campbell Barton).',
+  'Work in the public domain. Public domain transcription in the PDMX collection, compared bar by bar for this app with an old German edition of Devienne’s method (Bavarian State Library), which gives the slurs and the ornaments.':
+    'Obra en dominio público. Transcripción en dominio público de la colección PDMX, comparada compás a compás para esta app con una edición alemana antigua del método de Devienne (Biblioteca Estatal de Baviera), de donde salen las ligaduras y los adornos.',
+  'Old edition in the public domain: XIIX Canons mélodieux, ou VI Sonates en duo, by Telemann (Paris, 1738), copied note by note for this app and compared bar by bar with the edition by Johan Tufvesson.':
+    'Edición antigua en dominio público: XIIX Canons mélodieux, ou VI Sonates en duo, de Telemann (París, 1738), copiada nota a nota para esta app y comparada compás a compás con la edición de Johan Tufvesson.',
   'Sounds: Salamander Grand Piano (Alexander Holm, CC BY 3.0) and VSCO 2 Community Edition (Versilian Studios, CC0).':
     'Sonidos: Salamander Grand Piano (Alexander Holm, CC BY 3.0) y VSCO 2 Community Edition (Versilian Studios, CC0).',
   'Sounds: VSCO 2 Community Edition (Versilian Studios, CC0).':
     'Sonidos: VSCO 2 Community Edition (Versilian Studios, CC0).',
+  /* Exercises */
+  Exercises: 'Ejercicios',
+  Exercise: 'Ejercicio',
+  Family: 'Familia',
+  Scales: 'Escalas',
+  Arpeggios: 'Arpegios',
+  Patterns: 'Patrones',
+  Articulation: 'Articulación',
+  'Long notes': 'Notas largas',
+  'Swelling notes': 'Reguladores',
+  'By semitones': 'Por semitonos',
+  'Slurred octaves': 'Octavas ligadas',
+  Scale: 'Escala',
+  Straight: 'Seguido',
+  Broken: 'Quebrado',
+  Thirds: 'Terceras',
+  Fourths: 'Cuartas',
+  Sixths: 'Sextas',
+  'In threes': 'De tres en tres',
+  'In fours': 'De cuatro en cuatro',
+  'In fives': 'De cinco en cinco',
+  'One figure, all the ways': 'Una figura, de todas las maneras',
+  Major: 'Mayor',
+  Minor: 'Menor',
+  'Natural minor': 'Menor natural',
+  'Harmonic minor': 'Menor armónica',
+  'Melodic minor': 'Menor melódica',
+  Chromatic: 'Cromática',
+  'Major pentatonic': 'Pentatónica mayor',
+  'Minor pentatonic': 'Pentatónica menor',
+  Blues: 'Blues',
+  'Whole-tone': 'De tonos enteros',
+  'Dominant seventh': 'Séptima de dominante',
+  'Diminished seventh': 'Séptima disminuida',
+  'Five notes': 'Cinco notas',
+  'One octave': 'Una octava',
+  'Two octaves': 'Dos octavas',
+  'The whole flute': 'Toda la flauta',
+  Tongued: 'Picado',
+  Slurred: 'Ligado',
+  'Slurred in twos': 'Ligado de dos en dos',
+  'Three slurred, one tongued': 'Tres ligadas y una picada',
+  'One tongued, three slurred': 'Una picada y tres ligadas',
+  'Two slurred, two tongued': 'Dos ligadas y dos picadas',
+  'Slurred off the beat': 'Ligado a contratiempo',
+  Staccato: 'Staccato',
+  'Double tongue': 'Doble picado',
+  'Slurred in threes': 'Ligado de tres en tres',
+  'Two slurred, one tongued': 'Dos ligadas y una picada',
+  'One tongued, two slurred': 'Una picada y dos ligadas',
+  'Each way in turn': 'Cada manera, por turno',
+  'Long notes in {0}': 'Notas largas en {0}',
+  'Swelling notes in {0}': 'Reguladores en {0}',
+  'By semitones down to {0}': 'Por semitonos hasta {0}',
+  'Slurred octaves in {0}': 'Octavas ligadas en {0}',
+  'Thirds in {0}': 'Terceras en {0}',
+  'Fourths in {0}': 'Cuartas en {0}',
+  'Sixths in {0}': 'Sextas en {0}',
+  'Groups of three in {0}': 'Grupos de tres en {0}',
+  'Groups of four in {0}': 'Grupos de cuatro en {0}',
+  'Runs of five in {0}': 'Grupos de cinco en {0}',
+  'Articulation in {0}': 'Articulación en {0}',
+  '{0} major scale': 'Escala de {0} mayor',
+  '{0} natural minor scale': 'Escala de {0} menor natural',
+  '{0} harmonic minor scale': 'Escala de {0} menor armónica',
+  '{0} melodic minor scale': 'Escala de {0} menor melódica',
+  'Chromatic scale from {0}': 'Escala cromática desde {0}',
+  '{0} major pentatonic': 'Pentatónica de {0} mayor',
+  '{0} minor pentatonic': 'Pentatónica de {0} menor',
+  '{0} blues scale': 'Escala de blues de {0}',
+  'Whole-tone scale from {0}': 'Escala de tonos enteros desde {0}',
+  '{0} harmonic minor': '{0} menor armónica',
+  '{0} melodic minor': '{0} menor melódica',
+  'Dominant seventh of {0}': 'Séptima de dominante de {0}',
+  'Diminished seventh of {0}': 'Séptima disminuida de {0}',
+  'Arpeggio of {0}': 'Arpegio de {0}',
+  'Broken arpeggio of {0}': 'Arpegio quebrado de {0}',
+  'Listen to how each note begins, how it stays and how it ends.':
+    'Escucha cómo empieza cada nota, cómo se mantiene y cómo termina.',
+  'Very soft, full, and very soft again, with the pitch still from beginning to end.':
+    'Muy suave, llena y otra vez muy suave, con la afinación quieta de principio a fin.',
+  'Leave each note, come back to it, and let nobody notice where the finger changed.':
+    'Sal de cada nota, vuelve a ella y que nadie note dónde ha cambiado el dedo.',
+  'Lips and air make the octave: the fingers should hardly notice.':
+    'La octava la hacen los labios y el aire: los dedos casi ni se enteran.',
+  'All the notes of the same length and the same colour, also where the fingers are awkward.':
+    'Todas las notas igual de largas y del mismo color, también donde los dedos se lían.',
+  'Think of the next note before you leave this one: the leaps are made with the air.':
+    'Piensa en la nota siguiente antes de dejar esta: los saltos se hacen con el aire.',
+  'Each group begins one step further on, and all of them weigh the same.':
+    'Cada grupo empieza un paso más allá, y todos pesan lo mismo.',
+  'The scale is still there, inside: hear it climb while the thirds go round it.':
+    'La escala sigue ahí dentro: escucha cómo sube mientras las terceras la rodean.',
+  'Leave the fingers near the keys: a fourth is only a small movement.':
+    'Deja los dedos cerca de las llaves: una cuarta es solo un movimiento pequeño.',
+  'Two voices in a single line: a low one and a high one.':
+    'Dos voces en una sola línea: una grave y otra aguda.',
+  'Lean lightly on the first of every three, and let the other two follow.':
+    'Apóyate un poco en la primera de cada tres y deja que las otras dos la sigan.',
+  'Even fingers: the last note of each group must not hurry to the next.':
+    'Dedos iguales: que la última nota de cada grupo no corra hacia el siguiente.',
+  'Run to the long note, and rest on it.': 'Corre hasta la nota larga y descansa en ella.',
+  'The fingers already know the way: give all your attention to the tongue.':
+    'Los dedos ya se saben el camino: pon toda la atención en la lengua.',
+  'Next on your path: {0} of {1}': 'Lo siguiente en tu camino: {0} de {1}',
+  'Your path begins here': 'Tu camino empieza aquí',
+  'Make your own': 'Móntate el tuyo',
+  'Choose the key, the range and the articulation': 'Elige la tonalidad, el registro y la articulación',
+  'A key you hardly play': 'Una tonalidad que casi no tocas',
+  'Take it to the bench': 'Llévala al banco',
+  'By family': 'Por familias',
+  'The path': 'El camino',
+  'See the whole path': 'Ver todo el camino',
+  'You are here': 'Estás aquí',
+  'One you hardly play: {0}': 'Una que casi no tocas: {0}',
+  'The warmer its colour, the more you have practised it.':
+    'Cuanto más cálido el color, más la has practicado.',
+  'What to practise': 'Qué practicar',
+  Chord: 'Acorde',
+  Mode: 'Modo',
+  'How far': 'Hasta dónde',
+  'no signs': 'sin alteraciones',
+  'Write it as {0}': 'Escribirla como {0}',
+  Drone: 'Bordón',
+  'Drone volume': 'Volumen del bordón',
+  'The tonic and its fifth, held: something to be in tune with':
+    'La tónica y su quinta, mantenidas: una referencia para afinar',
 };
 
 const TONGUES: Record<string, string> = {

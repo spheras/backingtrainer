@@ -6,7 +6,9 @@ import { hardest, LEVELS } from '../core/practice';
 import { folk } from '../core/catalog';
 import { signature, written } from '../core/filter';
 import { mmss } from '../core/time';
-import { pieceInfo, sample } from '../core/content';
+import { pieceInfo, sample, theirSample } from '../core/content';
+import { link } from '../core/guard';
+import { libraryOf, licenceName, writeTo } from '../core/libraries';
 import { db } from '../core/db';
 import {
   dropMarks,
@@ -23,6 +25,7 @@ import { back, go } from '../core/nav';
 import { warmUp } from '../score/client';
 import { engine } from '../audio/engine';
 import Cover from '../ui/Cover.vue';
+import DrillCover from '../ui/DrillCover.vue';
 import KidCover from '../ui/KidCover.vue';
 import Icon from '../ui/Icon.vue';
 import KeySignature from '../ui/KeySignature.vue';
@@ -50,7 +53,7 @@ const stand = (x: { loop?: [number, number] | null; rate?: number } = {}) => {
 };
 const taste = sample(p.card),
   tasting = ref(false);
-let sound: HTMLAudioElement | null = null;
+let sound: { pause: () => void } | null = null;
 function hush() {
   tasting.value = false;
   sound?.pause();
@@ -61,7 +64,9 @@ function listen() {
     hush();
     return;
   }
-  const a = (sound = new Audio(taste!));
+  if (p.card.library) return void hear();
+  const a = new Audio(taste!);
+  sound = a;
   tasting.value = true;
   a.onended = () => {
     if (sound === a) hush();
@@ -77,6 +82,32 @@ function listen() {
     }
   });
 }
+/** The one of a library is brought by us, and not by an element of the page, which would say who is asking */
+async function hear() {
+  const e = engine(),
+    mine = (sound = { pause: () => {} });
+  tasting.value = true;
+  try {
+    void e.unlock(); // it has to be now, while the finger is still there
+    const b = await e.ctx.decodeAudioData(await theirSample(p.card));
+    if (sound !== mine) return;
+    const n = e.ctx.createBufferSource();
+    n.buffer = b;
+    n.connect(e.ctx.destination);
+    n.onended = () => {
+      if (sound === mine) hush();
+    };
+    mine.pause = () => n.stop();
+    n.start();
+  } catch {
+    if (sound !== mine) return;
+    hush();
+    toast(t('The sample could not be played'));
+  }
+}
+/** Who made it, if it is not ours */
+const library = computed(() => libraryOf(p.card.library)),
+  source = computed(() => link(info.value?.source));
 onBeforeUnmount(hush);
 async function remove() {
   await (await db()).delete('pieces', p.card.id);
@@ -89,7 +120,11 @@ async function remove() {
 <template>
   <div class="screen pc">
     <div class="art" style="view-transition-name: cover">
-      <KidCover v-if="kids" :card="card" wide /><Cover v-else :card="card" wide />
+      <DrillCover v-if="card.made" :card="card" wide /><KidCover v-else-if="kids" :card="card" wide /><Cover
+        v-else
+        :card="card"
+        wide
+      />
     </div>
     <div class="top row">
       <button class="btn round soft" :aria-label="t('Back')" @click="back()"><Icon name="back" /></button
@@ -171,11 +206,15 @@ async function remove() {
           <p v-if="info.reasons?.length" class="dim">
             {{ t('Why this level: {0}.', info.reasons.map((x) => t(x)).join(', ')) }}
           </p>
-          <p v-if="card.alone" class="dim">
+          <p v-if="card.alone && !card.made" class="dim">
             {{ t('A score to play on your own: no accompaniment, and a metronome if you want it.') }}
           </p>
           <p v-if="card.duo" class="dim">
-            {{ t('For two flutes: choose which part you play, and the other one plays along.') }}
+            {{
+              card.library
+                ? t('For two: choose which part you play, and the other one plays along.')
+                : t('For two flutes: choose which part you play, and the other one plays along.')
+            }}
           </p>
           <p v-else-if="info.parts?.length" class="dim">
             {{ t('Playing with you: {0}.', info.parts.map((x) => t(x).toLowerCase()).join(', ')) }}
@@ -185,6 +224,28 @@ async function remove() {
             {{ t(info.credits) }}
           </p></template
         >
+        <aside v-if="library" class="panel lib" :aria-label="t('Library')">
+          <p>
+            {{ t('From the library') }} <b>{{ library.name }}</b>
+          </p>
+          <p class="dim small">
+            {{
+              t(
+                '{0} answers for it. Licence: {1}.',
+                library.by,
+                licenceName(info?.licence ?? library.licence),
+              )
+            }}
+          </p>
+          <p class="links">
+            <a v-if="source" :href="source.href" target="_blank" rel="noopener noreferrer"
+              >{{ t('Where the music comes from') }} <small>{{ source.host }}</small></a
+            ><a v-if="writeTo(library)" :href="writeTo(library)!" target="_blank" rel="noopener noreferrer"
+              >{{ t('Say that something is wrong') }}
+              <small>{{ link(library.contact)?.host ?? library.contact }}</small></a
+            >
+          </p>
+        </aside>
       </template>
     </div>
     <Sheet v-if="asking" :title="t('Delete this piece?')" @close="asking = false"
@@ -278,6 +339,34 @@ dd {
 }
 .end {
   margin-top: 24px;
+}
+.lib {
+  margin-top: 22px;
+}
+.lib b {
+  font: 700 19px/1.2 var(--display);
+}
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 26px;
+  margin-top: 6px;
+}
+.links a {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  align-content: center;
+  gap: 0 8px;
+  min-height: 44px;
+  max-width: 100%;
+  color: var(--amber);
+  font-weight: 600;
+}
+.links small {
+  color: var(--dim);
+  font-weight: 400;
+  overflow-wrap: anywhere;
 }
 .st {
   margin-top: 18px;

@@ -1,0 +1,12 @@
+X:1
+T:Duet No. 8
+C:François Devienne
+%From his method for the flute, 1794. The wedges of the old edition are written as dots, its crosses as trills.
+%Ours: the sharp of A in the last bar of the second voice, which the edition forgets.
+M:3/4
+L:1/8
+K:Bm
+V:1
+|: f2e2d2 | (c2^A2)B2 | b4=a2 | (agfg)g2 | g2g2g2 | f2(^a2b2) | (f2e2d2) | {d1}c4z2 :|: (c'b).^a.g.f.e | (df).e.d.c.B | (c'b).^a.g.f.e | (df).e.d.c.B | g2g2g2 | f2(^a2b2) | (fe)d2c2 | (c4B2) :|
+V:2
+|: B2c2d2 | (e4d2) | B2c2^d2 | e2E2(ec) | ^A2c2e2 | d2(c2B2) | (^A4B2) | F2f2F2 :|: ^A6 | B6 | ^A6 | B6 | (EDEFG^A) | (Bd)&(ce)&(df) | (EG)&(FB)&(F^A) | (^A4B2) :|

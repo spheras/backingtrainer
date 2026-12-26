@@ -1,0 +1,14 @@
+X:1
+T:Duet No. 16
+C:François Devienne
+%From his method for the flute, 1794. The wedges of the old edition are written as dots, its crosses as trills.
+%Ours: the rest at the start of the second voice and, in its bar 10, the natural of E, as in the bars around it.
+M:2/2
+L:1/8
+K:Bb
+V:1
+|: f2f3.b.f.d | (fe)&(de)e2z2 | e2e3.g.f.e | (ed)&(^cd)d2z2 | g2(fb) (ae')&(c'a) | (bf)&(fb) (ae')&(c'a) | b2f2e2d2 | (d4c2)z2 | c'4(d'c')&(ba) | g2Ta2b2z2 | b4(c'b)&(ag) | (c'3b)a2z2 | (3(f=e).f (3(ga).b (3(ag).a (3(bc').d' | (3(c'd').c' (3(ba).g (3(f=e).d (3(cB).A | (db).a.g f2Tg2 | f2f2f2z2 :|:
+c'2c'3.a.b.c' | (c'b)bb b2z2 | b2b3.g.a.b | (ba)aa a2z2 | c'4^f4 | g2d'2c'2b2 | (ae').d'.c' (ba).g.^f | g2b2g2z2 | a4(ba)&(gf) | b2f2(gf)&(ed) | c2c'4b2 | (b4a2)z2 | f4(gf)&(ed) | c2Td2e2z2 | e4(fe)&(dc) | (f3e)d2z2 | (3(bd').c' (3(ba).g f2f2 | (3(fd).e (3(fg).a (3(ba).g (3(fe).d | (ce').d'.c' b2Ta2 {ga} | b2b2b2z2 :|
+V:2
+|: z2B2d2B2 | z2c2c2c2 | z2A2c2A2 | z2B2d2f2 | B4c4 | d4e4 | d2d2c2B2 | (B4A2)z2 | (f=e)&(dc) (BA)&(GF) | (=Ec)&(Fc) (Gc)&(=Bc) | (=ef)&(gf) (ed)&(cB) | (Af)&(c=e) f2(FG) | A2 (3(=ef).g (3(fe).f (3(ga).b | a4A4 | (Bd).c.B c2c2 | A2A2A2z2 :|:
+z2f2a2f2 | z2c2=e2g2 | z2c2=e2c2 | z2f2F2f2 | _e4d2c2 | B4A2G2 | c4d4 | B2d2B2z2 | c8 | (dB)&(cd) (ed)&(cB) | e2e4d2 | (d4c2)z2 | d4(ed)&(cB) | (AF)&(BF) (cA)&(FA) | (cd)&(cB) (AG)&(FE) | (DF)&(AF) (BA)&(Bc) | d4 (3(ed).c (3(cd).e | (3(dB).c (3(de).f (3(gf).e (3(dc).B | (eg).f.e d2Tc2 {Bc} | d2d2d2z2 :|

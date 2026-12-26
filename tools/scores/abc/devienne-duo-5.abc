@@ -1,0 +1,12 @@
+X:1
+T:Duet No. 5
+C:François Devienne
+%From his method for the flute, 1794. The wedges of the old edition are written as dots, its crosses as trills.
+%Ours: the sharp of D in the last bar of the second voice, which the edition forgets.
+M:3/4
+L:1/8
+K:Em
+V:1
+|: (B4e2) | (g2f2).e2 | (f2e2).^d2 | (f2e2)z2 | (=d4g2) | (e2c'2).b2 | (a2g2).f2 | (a2g2)z2 :|: d'4=f2 | e2(^g2a2) | c'4_e2 | d2(f2g2) | b2(ag)&(fe) | (c'4b2) | (ba) g2f2 | (f2e2)z2 :|
+V:2
+|: (G2E2G2) | (B2A2).G2 | (A2G2).F2 | (A2G2)c2 | (B2G2B2) | (c2e2).d2 | (c2B2).A2 | (c2B2)z2 :|: B2(B2A2) | (^GB)&(ed)c2 | A2(A2G2) | (FA)&(dc)B2 | G2G2G2 | (ABc^d)e.g | (gf)e2^d2 | (^d2e2)z2 :|
