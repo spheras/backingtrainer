@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { t } from '../core/i18n';
-import { computed } from 'vue';
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
 import type { PieceCard } from '../core/types';
 import { arrange, BAR, folk, SORTS, type Sort } from '../core/catalog';
 import { pulses, type FacetId, type Option } from '../core/filter';
@@ -10,12 +10,37 @@ import Bar from './Bar.vue';
 import Cover from './Cover.vue';
 import Icon from './Icon.vue';
 import Level from './Level.vue';
-const p = defineProps<{ pieces: PieceCard[]; opened: string | null; options: Record<FacetId, Option[]> }>();
+const p = defineProps<{
+  pieces: PieceCard[];
+  opened: string | null;
+  options: Record<FacetId, Option[]>;
+  /** all the rows from the beginning, to go back to one of them */ ready?: boolean;
+}>();
 const emit = defineEmits<{ open: [PieceCard]; toggle: [FacetId, string] }>();
 const sort = computed<Sort>(() => (settings.sort in SORTS ? settings.sort : 'level') as Sort);
 const groups = computed(() =>
   arrange(p.pieces, sort.value, settings.reverse, (id) => standing.value[id]?.last ?? 0),
 );
+/** The first screen at once, and the rest right after, so that the tab answers to the finger */
+const FIRST = 24,
+  room = ref(p.ready ? Infinity : FIRST);
+const laid = computed(() => {
+  let left = room.value;
+  return groups.value.flatMap((g) => {
+    const rows = g.list.slice(0, Math.max(0, left));
+    left -= g.list.length;
+    return rows.length ? [{ ...g, rows }] : [];
+  });
+});
+let later = 0;
+onMounted(() => {
+  const more = () => {
+    room.value = room.value < p.pieces.length ? room.value * 2 : Infinity;
+    if (room.value < Infinity) later = window.setTimeout(more, 60);
+  };
+  if (room.value < Infinity) later = window.setTimeout(more, 120);
+});
+onBeforeUnmount(() => clearTimeout(later));
 /** Touching the order in use turns it round */
 function by(k: Sort) {
   if (k === sort.value) settings.reverse = !settings.reverse;
@@ -68,15 +93,15 @@ const under = (c: PieceCard) =>
     <b class="num">{{ pieces.length }}</b> {{ t(pieces.length === 1 ? 'piece' : 'pieces') }}
     <span>{{ t('· {0} of music', total) }}</span>
   </p>
-  <section v-for="g in groups" :key="g.name">
+  <section v-for="(g, n) in laid" :key="g.name">
     <h2>
       <Level v-if="g.level" :n="g.level" /><span>{{ t(g.name) }}</span
       ><small class="num">{{ g.list.length }}</small>
     </h2>
     <div class="list">
-      <button v-for="c in g.list" :key="c.id" :data-id="c.id" class="it" @click="emit('open', c)">
+      <button v-for="(c, i) in g.rows" :key="c.id" :data-id="c.id" class="it" @click="emit('open', c)">
         <span class="art" :style="opened === c.id ? { viewTransitionName: 'cover' } : undefined"
-          ><Cover :card="c"
+          ><Cover :card="c" :now="opened === c.id || (!n && i < 10)"
         /></span>
         <span class="tx"
           ><b>{{ c.title }}</b

@@ -2,6 +2,7 @@
 import { t, tone } from '../core/i18n';
 import { onBeforeUnmount, ref } from 'vue';
 import { engine } from '../audio/engine';
+import { useBusy } from '../core/awake';
 import { NOTES, pitch, toHz, toNote } from '../audio/pitch';
 import { profile, settings } from '../core/state';
 import ConcertA from '../ui/ConcertA.vue';
@@ -13,6 +14,7 @@ const on = ref(false),
   cv = ref<HTMLCanvasElement>(),
   drone = ref<number | null>(null),
   steady = ref<number | null>(null);
+useBusy(() => on.value);
 let stream: MediaStream | null = null,
   src: MediaStreamAudioSourceNode | null = null,
   an: AnalyserNode,

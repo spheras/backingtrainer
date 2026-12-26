@@ -27,7 +27,6 @@ import { chosen, kindOf, options, pick, type FacetId } from '../core/filter';
 import { fits, INSTRUMENTS } from '../core/instruments';
 import { mmss } from '../core/time';
 import {
-  childish,
   kids,
   loadError,
   pieces,
@@ -42,7 +41,6 @@ import {
 import { go, tab } from '../core/nav';
 import Catalogue from '../ui/Catalogue.vue';
 import Cover from '../ui/Cover.vue';
-import { pic } from '../core/friends';
 import KidCover from '../ui/KidCover.vue';
 import Filters from '../ui/Filters.vue';
 import Icon from '../ui/Icon.vue';
@@ -65,7 +63,10 @@ function settle(times = 3) {
   s.scrollTop += r.getBoundingClientRect().top - by!.y;
   if (times) requestAnimationFrame(() => settle(times - 1));
 }
+/** On coming back to a place down the list, all of it has to be there */
+const returning = ref(!!top);
 onMounted(() => {
+  void nextTick(() => (returning.value = false));
   el.value!.scrollTop = top;
   settle();
   hs().forEach((r, i) => {
@@ -183,9 +184,7 @@ const cover = (p: PieceCard, o: string | null) => (o === p.id ? { viewTransition
           {{ kids ? t('Hello') : hi }}<template v-if="profile">, {{ profile.name }}</template
           >{{ kids ? '!' : '' }}
         </h1>
-        <button v-if="profile && !kids" class="btn soft mode" @click="childish(true)">
-          <img :src="pic('bear')" alt="" width="34" height="34" />{{ t('For children') }}</button
-        ><button
+        <button
           v-if="profile"
           class="who"
           :style="{ background: profile.color }"
@@ -267,7 +266,14 @@ const cover = (p: PieceCard, o: string | null) => (o === p.id ? { viewTransition
         <div v-if="whole" class="cat">
           <aside><Filters :options="opts" @toggle="toggle" /></aside>
           <div>
-            <Catalogue :pieces="found" :options="opts" :opened="opened" @open="openPiece" @toggle="toggle">
+            <Catalogue
+              :ready="returning"
+              :pieces="found"
+              :options="opts"
+              :opened="opened"
+              @open="openPiece"
+              @toggle="toggle"
+            >
               <div v-if="marks.length" class="marks">
                 <button
                   v-for="m in marks"
@@ -290,8 +296,8 @@ const cover = (p: PieceCard, o: string | null) => (o === p.id ? { viewTransition
           <section v-if="ideas.length">
             <h2>{{ t('Picked for you') }}</h2>
             <div class="hs">
-              <button v-for="p in ideas" :key="p.id" class="c press" @click="openPiece(p)">
-                <span class="art"><Cover :card="p" /></span><b>{{ p.title }}</b
+              <button v-for="(p, i) in ideas" :key="p.id" class="c press" @click="openPiece(p)">
+                <span class="art"><Cover :card="p" :now="i < 6" /></span><b>{{ p.title }}</b
                 ><span class="m"><Level :n="p.level" />{{ mmss(p.duration) }}</span>
               </button>
             </div>
@@ -313,7 +319,8 @@ const cover = (p: PieceCard, o: string | null) => (o === p.id ? { viewTransition
             </h2>
             <div class="hs">
               <button v-for="p in list.slice(0, SOME)" :key="p.id" class="c press" @click="openPiece(p)">
-                <span class="art" :style="cover(p, opened)"><Cover :card="p" /></span><b>{{ p.title }}</b
+                <span class="art" :style="cover(p, opened)"><Cover :card="p" :now="p.id === opened" /></span
+                ><b>{{ p.title }}</b
                 ><span class="m"><Level :n="p.level" />{{ t(p.composer) }}</span>
               </button>
             </div>
@@ -335,10 +342,6 @@ const cover = (p: PieceCard, o: string | null) => (o === p.id ? { viewTransition
 <style scoped>
 .head {
   margin-bottom: 20px;
-}
-.mode {
-  padding: 0 18px 0 10px;
-  gap: 8px;
 }
 h1 {
   font-size: clamp(28px, 5vw, 40px);

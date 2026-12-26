@@ -4,7 +4,8 @@ import { computed, onBeforeUnmount, onMounted, ref, shallowRef } from 'vue';
 import type { PieceCard, PieceInfo } from '../core/types';
 import { hardest, LEVELS } from '../core/practice';
 import { folk } from '../core/catalog';
-import { signature, written } from '../core/filter';
+import { pace, pulses, signature, written } from '../core/filter';
+import { anatomy, fastest } from '../core/skills';
 import { mmss } from '../core/time';
 import { pieceInfo, sample, theirSample } from '../core/content';
 import { link } from '../core/guard';
@@ -24,6 +25,7 @@ import {
 import { back, go } from '../core/nav';
 import { warmUp } from '../score/client';
 import { engine } from '../audio/engine';
+import Beat from '../ui/Beat.vue';
 import Cover from '../ui/Cover.vue';
 import DrillCover from '../ui/DrillCover.vue';
 import KidCover from '../ui/KidCover.vue';
@@ -41,6 +43,8 @@ onMounted(async () => {
   info.value = await pieceInfo(p.card).catch(() => undefined);
 });
 const hard = computed(() => (info.value ? hardest(st.value.heat, info.value.bars) : null));
+/** What makes it easy or hard besides the notes: how fast they come */
+const rush = computed(() => (info.value?.solo?.length ? Math.round(fastest(anatomy(info.value).long)) : 0));
 const mine = computed(() => sessions.value.filter((s) => s.piece === p.card.id));
 /** The one of the score that will be read, which some instruments have transposed */
 const keyName = computed(() => written(p.card.keyName, profile.value?.transpose ?? 0));
@@ -184,6 +188,14 @@ async function remove() {
           <div>
             <dt>{{ t('Length') }}</dt>
             <dd class="num">{{ mmss(card.duration) }}</dd>
+          </div>
+          <div v-if="card.bpm">
+            <dt>{{ t('Speed') }}</dt>
+            <dd><Beat :of="card" /> {{ t(pace(pulses(card))).split(',')[0] }}</dd>
+          </div>
+          <div v-if="rush">
+            <dt>{{ t('Fast notes') }}</dt>
+            <dd>{{ t('up to {0} a second', rush) }}</dd>
           </div>
           <div v-if="card.keyName">
             <dt>{{ t('Key') }}</dt>
