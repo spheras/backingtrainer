@@ -35,7 +35,7 @@ WORKS = [
             (
                 "Allegro",
                 dict(
-                    level=3,
+                    level=4,
                     key="e",
                     bpm=84,
                     beat=1.5,
@@ -84,7 +84,7 @@ WORKS = [
             (
                 "Allegro",
                 dict(
-                    level=3,
+                    level=4,
                     key="G",
                     bpm=100,
                     beat=1,
@@ -207,19 +207,19 @@ WORKS = [
             (
                 "Allegro",
                 dict(
-                    level=3,
+                    level=4,
                     key="a",
                     bpm=117,
                     beat=1.5,
                     light=1,
-                    levels=[(13, 3), (13, 2), (10, 2), (10, 3), (10, 1), (10, 3)],
+                    levels=[(12, 3), (12, 2), (10, 2), (10, 3), (10, 1), (10, 3)],
                 ),
                 "Four swings in every bar, with the same little skipping step from start to finish. Where a long note leans on a shorter one, slur them. In the third bar the old print holds the silence: when you play alone, enjoy it.",
             ),
             (
                 "Minuet",
                 dict(
-                    level=2,
+                    level=3,
                     key="a",
                     bpm=78,
                     beat=1.5,

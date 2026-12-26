@@ -6,7 +6,7 @@ Surveyed on 2026-12-26. Every work, one line each: [shann-list.md](shann-list.md
 
 ## What to know before using one
 
-- **They hold slips.** I compared two sonatas with old prints, note by note. In Boismortier op. 44 no. 2, five bars of the flute, one note of the bass and a figure were wrong, though every bar added up. Marcello’s had every note right, but an invented repeat and a few slurs. So: always look for the print, and say so when there is none.
+- **They hold slips.** I compared two sonatas with old prints, note by note. In Boismortier op. 44 no. 2, five bars of the flute, one note of the bass and a figure were wrong, though every bar added up. Marcello’s had every note right, but a repeat and a few slurs that are in neither print. So: always look for the print, and say so when there is none.
 - **The licence is not in the source.** Almost no file states one; IMSLP does, on the page of each edition. 469 works have none that we could find, and among them are some of the finest: Blavet’s sonatas op. 2 and op. 3, Hotteterre’s suites, Boismortier’s op. 19 and op. 35, Philidor, Quantz’s op. 1, Telemann’s solos. **Writing to Richard Shann to ask for them all is the best next step**, and one for the owner to take.
 - **Many are recorder works**, from F4 up. They fit the flute as they are, but in a bright register, often up to E6 or F6.
 - Only the notes and the figures are taken. The keyboard is always our own.
