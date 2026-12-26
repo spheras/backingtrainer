@@ -600,7 +600,7 @@ h2 {
     display: block;
     position: sticky;
     top: 0;
-    max-height: calc(100dvh - 24px);
+    max-height: calc(var(--tall) - 24px);
     overflow: auto;
     scrollbar-width: none;
     overscroll-behavior: contain;

@@ -56,7 +56,7 @@ const lo = computed(() => Math.min(0.5, ...p.dots.map((d) => d.rate)) - 0.08),
 .full {
   position: absolute;
   inset-inline: 0;
-  border-top: 1.5px dashed color-mix(in srgb, var(--ink) 34%, #0000);
+  border-top: 1.5px dashed rgb(var(--ink-rgb) / 34%);
 }
 .full span {
   position: absolute;

@@ -56,7 +56,7 @@ const top = computed(() => Math.max(5, p.goal ?? 0, ...p.items.map((x) => x.valu
   position: relative;
   display: flex;
   height: 150px;
-  border-bottom: 1px solid color-mix(in srgb, var(--ink) 25%, #0000);
+  border-bottom: 1px solid rgb(var(--ink-rgb) / 25%);
 }
 .col {
   flex: 1;
@@ -66,7 +66,7 @@ const top = computed(() => Math.max(5, p.goal ?? 0, ...p.items.map((x) => x.valu
   border-radius: 8px 8px 0 0;
 }
 .col.on {
-  background: color-mix(in srgb, var(--ink) 6%, #0000);
+  background: rgb(var(--ink-rgb) / 6%);
 }
 .col i {
   width: min(24px, calc(100% - 4px));
@@ -83,7 +83,7 @@ const top = computed(() => Math.max(5, p.goal ?? 0, ...p.items.map((x) => x.valu
 .ref {
   position: absolute;
   inset-inline: 0;
-  border-top: 1px solid color-mix(in srgb, var(--ink) 30%, #0000);
+  border-top: 1px solid rgb(var(--ink-rgb) / 30%);
   pointer-events: none;
 }
 .ref.goal {

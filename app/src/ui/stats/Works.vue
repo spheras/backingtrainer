@@ -273,7 +273,7 @@ ul {
   display: block;
   height: 8px;
   border-radius: 4px;
-  background: color-mix(in srgb, var(--ink) 11%, #0000);
+  background: rgb(var(--ink-rgb) / 11%);
   overflow: hidden;
 }
 .tk i {

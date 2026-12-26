@@ -200,7 +200,7 @@ const bar = computed(() => list.value[at.value]),
 .goal {
   height: 8px;
   border-radius: 4px;
-  background: color-mix(in srgb, var(--ink) 14%, #0000);
+  background: rgb(var(--ink-rgb) / 14%);
   margin-top: 8px;
   overflow: hidden;
 }

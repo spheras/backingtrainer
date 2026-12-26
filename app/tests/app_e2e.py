@@ -12,6 +12,7 @@ from pathlib import Path
 from playwright.sync_api import Error, sync_playwright
 
 URL = os.environ.get("BT_URL", "http://127.0.0.1:4173/")
+OLD = os.environ.get("BT_CHROME")  # the path of another Chromium: old tablets have old ones
 ROOT = Path(__file__).resolve().parent.parent
 CONTENT = ROOT / "public/content"
 SHOTS = Path(sys.argv[1]) if len(sys.argv) > 1 and "/" in sys.argv[1] else None
@@ -58,7 +59,7 @@ def gathered():
 class App:
     def __init__(s, p, size=(1180, 820), gpu=False, mobile=False, locale="es-ES"):
         s.b = p.chromium.launch(
-            channel="chrome",
+            **({"executable_path": OLD} if OLD else {"channel": "chrome"}),
             args=["--autoplay-policy=no-user-gesture-required", "--mute-audio"]
             + (["--enable-gpu"] if gpu else []),
         )

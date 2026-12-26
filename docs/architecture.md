@@ -2,6 +2,8 @@
 
 `app/` is a Progressive Web App: TypeScript, Vue, no server. Everything a person does stays in their browser (IndexedDB), and pieces are static files.
 
+The floor is Chrome 95, Firefox 114 and Safari 15.4, because the engraver (Verovio) throws exceptions inside WebAssembly. Any tablet with Android 5 can update Chrome that far. `core/older.ts` brings what those browsers lack, and `index.html` tells the ones below what to do: before, they got a blank page. The end to end tests run in an old Chromium with `BT_CHROME=path` and a Playwright of its time (1.17 for Chrome 95): the snapshots are in `commondatastorage.googleapis.com/chromium-browser-snapshots`.
+
 | Folder | What lives there |
 |---|---|
 | `core/` | data and rules without a screen: catalogue, filters, levels, languages, database, time |

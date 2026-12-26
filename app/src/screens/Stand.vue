@@ -30,7 +30,7 @@ import { engine, type PassPlan } from '../audio/engine';
 import { layoutScore, loadScore, type Parsed } from '../score/client';
 import { Director } from '../fx/director';
 import { rgb, type Staff } from '../fx';
-import { SCALE, colours, leadStyle, pageStyle, paperOf, inkOf, toneOf } from '../fx/looks';
+import { SCALE, channels, colours, leadStyle, pageStyle, paperOf, inkOf, toneOf } from '../fx/looks';
 import { Cursor, Frame } from '../fx/cursor';
 import { voice } from '../audio/voice';
 import { drone } from '../audio/drone';
@@ -90,6 +90,7 @@ const dress = computed(() => ({
   ...pageStyle(page.value),
   ...leadStyle(page.value),
   '--tone': toneOf(settings.tone),
+  '--tone-rgb': channels(toneOf(settings.tone)),
   '--lit': inkOf(settings.tone, page.value),
   ...Object.fromEntries(cols.value.map((c, i) => ['--c' + i, c])),
 }));
@@ -2056,9 +2057,9 @@ const rated = (r: Rating) => {
 }
 .nxt {
   position: absolute;
-  left: 50%;
-  top: 50%;
-  translate: -50% -50%;
+  inset: 0;
+  margin: auto;
+  height: fit-content; /* in the middle without moving it: the animation does */
   width: min(420px, calc(100% - 32px));
   padding: 26px 26px 20px;
   border-radius: 30px;
@@ -2103,7 +2104,7 @@ const rated = (r: Rating) => {
 }
 .stand.night {
   --mk: #ffc46b;
-  --key: color-mix(in srgb, var(--edge) 78%, #fff);
+  --key: linear-gradient(#ffffff38 0 0), var(--edge);
 }
 /* While writing there is no cursor: its frame would look like something chosen */
 .jotting .curs {
@@ -2143,8 +2144,7 @@ const rated = (r: Rating) => {
   top: 0;
   display: block;
   width: 100%;
-  height: 100vh;
-  height: 100dvh;
+  height: var(--tall);
 }
 .view {
   position: absolute;
@@ -2218,8 +2218,10 @@ const rated = (r: Rating) => {
   left: 0;
   top: 0;
   border-radius: 9px;
-  background: color-mix(in srgb, var(--tone) 24%, #0000);
-  box-shadow: inset 0 0 0 2.5px color-mix(in srgb, var(--tone) 88%, var(--pen));
+  background: rgb(var(--tone-rgb) / 24%);
+  box-shadow:
+    inset 0 0 0 2.5px rgb(var(--tone-rgb) / 88%),
+    inset 0 0 0 2.5px var(--pen);
   will-change: transform;
 }
 .curs :deep(.cur) {
@@ -2235,10 +2237,10 @@ const rated = (r: Rating) => {
   inset: 0 auto 0 calc(var(--w) / -2);
   width: var(--w);
   border-radius: 0 8px 8px 0;
-  background: color-mix(in srgb, var(--tone) 62%, #0000);
+  background: rgb(var(--tone-rgb) / 62%);
   box-shadow:
-    0 0 0 1px color-mix(in srgb, var(--pen) 13%, #0000),
-    0 3px 14px color-mix(in srgb, var(--pen) 15%, #0000);
+    0 0 0 1px rgb(var(--pen-rgb) / 13%),
+    0 3px 14px rgb(var(--pen-rgb) / 15%);
 }
 .curs :deep(i) {
   position: absolute;
@@ -2249,10 +2251,10 @@ const rated = (r: Rating) => {
   will-change: transform;
   background: linear-gradient(
     270deg,
-    color-mix(in srgb, var(--tone) 62%, #0000),
-    color-mix(in srgb, var(--tone) 46%, #0000) 24%,
-    color-mix(in srgb, var(--tone) 20%, #0000) 58%,
-    color-mix(in srgb, var(--tone) 5%, #0000) 86%,
+    rgb(var(--tone-rgb) / 62%),
+    rgb(var(--tone-rgb) / 46%) 24%,
+    rgb(var(--tone-rgb) / 20%) 58%,
+    rgb(var(--tone-rgb) / 5%) 86%,
     #0000
   );
 }
@@ -2282,17 +2284,17 @@ const rated = (r: Rating) => {
   box-shadow: none;
   background: radial-gradient(
     closest-side,
-    color-mix(in srgb, var(--tone) 78%, #0000),
-    color-mix(in srgb, var(--tone) 34%, #0000) 45%,
-    color-mix(in srgb, var(--tone) 9%, #0000) 74%,
+    rgb(var(--tone-rgb) / 78%),
+    rgb(var(--tone-rgb) / 34%) 45%,
+    rgb(var(--tone-rgb) / 9%) 74%,
     #0000
   );
 }
 .curs.glow :deep(i) {
   background: radial-gradient(
     100% 50% at 100% 50%,
-    color-mix(in srgb, var(--tone) 42%, #0000),
-    color-mix(in srgb, var(--tone) 16%, #0000) 55%,
+    rgb(var(--tone-rgb) / 42%),
+    rgb(var(--tone-rgb) / 16%) 55%,
     #0000
   );
 }
@@ -2704,7 +2706,7 @@ const rated = (r: Rating) => {
   background: #17212b26;
 }
 .night .live {
-  background: color-mix(in srgb, var(--edge) 66%, #0000);
+  background: rgb(var(--edge-rgb) / 66%);
 }
 .fps {
   opacity: 0.6;

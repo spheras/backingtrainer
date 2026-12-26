@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { byHand, later } from '../src/core/install';
+import { byHand, later, quiet } from '../src/core/install';
 
 const SAFARI = 'AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.2 Safari/605.1.15';
 describe('the advice to install', () => {
@@ -9,6 +9,12 @@ describe('the advice to install', () => {
     expect(byHand(`Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) ${SAFARI}`, 0)).toBe('mac');
     expect(byHand('Mozilla/5.0 (Android 15; Mobile; rv:140.0) Gecko/140.0 Firefox/140.0', 5)).toBe('menu');
     expect(byHand('Mozilla/5.0 (Windows NT 10.0) Chrome/143.0.0.0 Safari/537.36', 0)).toBeNull();
+  });
+  it('leaves a way in the settings where Android does not offer it by itself', () => {
+    const CHROME = 'AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/106.0.0.0 Safari/537.36';
+    expect(quiet(`Mozilla/5.0 (Linux; Android 6.0; Nexus 9) ${CHROME}`)).toBe('menu');
+    expect(quiet(`Mozilla/5.0 (Linux; Android 6.0; Nexus 9; wv) ${CHROME}`)).toBeNull(); // inside another app
+    expect(quiet(`Mozilla/5.0 (Windows NT 10.0) ${CHROME}`)).toBeNull();
   });
   it('insists less every time, and then no more', () => {
     const DAY = 864e5,

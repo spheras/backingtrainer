@@ -58,7 +58,7 @@ const full = (d: Date) =>
   position: absolute;
   inset: 13px 0 auto;
   height: 25px;
-  background: repeating-linear-gradient(color-mix(in srgb, var(--ink) 26%, #0000) 0 1px, #0000 1px 6px);
+  background: repeating-linear-gradient(rgb(var(--ink-rgb) / 26%) 0 1px, #0000 1px 6px);
 }
 .day {
   position: relative;
@@ -74,7 +74,7 @@ const full = (d: Date) =>
   right: 0;
   top: 13px;
   height: 25px;
-  border-right: 1px solid color-mix(in srgb, var(--ink) 26%, #0000);
+  border-right: 1px solid rgb(var(--ink-rgb) / 26%);
 }
 .day .num {
   font-size: 13.5px;
@@ -82,7 +82,7 @@ const full = (d: Date) =>
   color: var(--dim);
 }
 .day.on {
-  background: color-mix(in srgb, var(--amber) 20%, #0000);
+  background: rgb(var(--amber-rgb) / 20%);
 }
 .day.on .num {
   color: var(--ink);

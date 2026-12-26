@@ -1,5 +1,5 @@
 import { computed, ref } from 'vue';
-import { byHand, later, type Way } from './install';
+import { byHand, later, quiet, type Way } from './install';
 import { settings, toast } from './state';
 
 interface Prompt extends Event {
@@ -19,15 +19,18 @@ apart.addEventListener('change', (e) => {
 
 const ask = ref<Prompt | null>(null),
   done = ref(false);
-export const way = computed<Way>(() =>
+const offered = computed<Way>(() =>
   standalone.value || done.value
     ? null
     : ask.value
       ? 'ask'
       : byHand(navigator.userAgent, navigator.maxTouchPoints),
 );
+export const way = computed<Way>(
+  () => offered.value ?? (standalone.value || done.value ? null : quiet(navigator.userAgent)),
+);
 
-export const inviting = computed(() => !!way.value && Date.now() >= settings.invite.until);
+export const inviting = computed(() => !!offered.value && Date.now() >= settings.invite.until);
 export const putOff = () => {
   settings.invite = later(settings.invite.no, Date.now());
 };

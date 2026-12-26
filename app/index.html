@@ -21,10 +21,41 @@
         margin: 0;
         background: #0c2027;
       }
+      /* Only seen when the app does not manage to start: at once if main.ts knows that it cannot, or after a long wait. Never a blank page */
+      #late {
+        position: fixed;
+        top: 30%;
+        left: 8%;
+        right: 8%;
+        color: #f7f0e1;
+        font: 18px/1.5 sans-serif;
+        text-align: center;
+        visibility: hidden;
+        animation: late 0s 20s forwards;
+      }
+      #app:not(:empty) + #late {
+        display: none;
+      }
+      @keyframes late {
+        to {
+          visibility: visible;
+        }
+      }
     </style>
   </head>
   <body>
     <div id="app"></div>
+    <div id="late">
+      <p lang="en">
+        BackingTrainer cannot open here. This browser is probably too old: it needs Chrome 95, Firefox 114 or
+        Safari 15.4, or a newer one. Updating the browser is usually enough, also on old tablets.
+      </p>
+      <p lang="es">
+        BackingTrainer no se puede abrir aquí. Es probable que este navegador sea demasiado antiguo: hace
+        falta Chrome 95, Firefox 114 o Safari 15.4, o uno más nuevo. Suele bastar con actualizar el navegador,
+        también en tablets viejas.
+      </p>
+    </div>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

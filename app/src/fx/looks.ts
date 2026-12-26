@@ -75,11 +75,18 @@ export const PAPERS: Paper[] = [
   { id: 'black', name: 'Black', night: true, page: '#000', edge: '#000', ink: '#e9e4d8' },
 ];
 export const paperOf = (id: string) => PAPERS.find((p) => p.id === id) ?? PAPERS[0];
+/** A colour for `rgb(var(--…-rgb) / 40%)`: `color-mix` does the same, but tablets from before 2023 do not know it */
+export const channels = (hex: string) =>
+  (hex.length < 7 ? [...hex.slice(1)].map((c) => c + c) : hex.match(/[^#]{2}/g)!)
+    .map((c) => parseInt(c, 16))
+    .join(' ');
 export const pageStyle = (p: Paper) => ({
   '--page': p.page,
   '--tile': p.tile ? `url(${p.tile})` : 'none',
   '--edge': p.edge,
+  '--edge-rgb': channels(p.edge),
   '--pen': p.ink,
+  '--pen-rgb': channels(p.ink),
 });
 
 /** Colours of the notes. `day` is read on light papers and `dark` on dark ones: the same hue, never the same colour. */

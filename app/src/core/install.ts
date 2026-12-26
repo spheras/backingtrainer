@@ -9,6 +9,9 @@ export function byHand(agent: string, points: number): Way {
   if (/Macintosh/.test(agent) && /Version\/(1[7-9]|[2-9]\d)[\d.]* Safari/.test(agent)) return 'mac';
   return null;
 }
+/** Chrome on Android offers it by itself, but not always, nor again if it was turned down: then the menu is still there. Only the settings say so, because it may be installed already. */
+export const quiet = (agent: string): Way =>
+  /Android/.test(agent) && /Chrome\//.test(agent) && !/; wv\)/.test(agent) ? 'menu' : null;
 const DAY = 864e5;
 /** Put off once, it comes back in a week; twice, in a month; the third time it is for good: it stays in the settings */
 export const later = (no: number, now: number) => ({

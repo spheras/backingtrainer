@@ -191,7 +191,7 @@ function quit() {
   z-index: 3;
 }
 .night .tray {
-  background: color-mix(in srgb, var(--edge) 82%, #fff);
+  background: linear-gradient(#ffffff2e 0 0), var(--edge);
 }
 .cap {
   font-size: 15px;

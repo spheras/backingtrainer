@@ -15,7 +15,14 @@ export function byline(composer: string): string {
 /** “Bach, J. S.” and “Bach, Johann Sebastian” are the same person; “Bach, C. P. E.” is not */
 export const person = (composer: string) => {
   const [last, names = ''] = byline(composer).split(', ');
-  return last + '/' + (names.match(/(?<![\p{L}])\p{Lu}/gu) ?? []).slice(0, 2).join('');
+  return (
+    last +
+    '/' +
+    (names.match(/(^|[^\p{L}])\p{Lu}/gu) ?? [])
+      .slice(0, 2)
+      .map((x) => x.slice(-1))
+      .join('')
+  );
 };
 /** Everybody who signs one of these pieces, each with the longest form of the name */
 export function called(pieces: PieceCard[]): Record<string, string> {

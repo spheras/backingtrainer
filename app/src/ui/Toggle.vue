@@ -33,7 +33,7 @@ i {
   width: 54px;
   height: 32px;
   border-radius: 16px;
-  background: color-mix(in srgb, var(--ink) 18%, #0000);
+  background: rgb(var(--ink-rgb) / 18%);
   position: relative;
   flex: none;
   transition: background-color 0.2s;

@@ -179,7 +179,7 @@ const ok = () => !!note.value && Math.abs(shown.value) < 6;
           <div class="sc">
             <i v-for="k in 21" :key="k" :class="{ c: k === 11 }" /><span
               v-show="note"
-              :style="{ transform: `translateX(${Math.max(-50, Math.min(50, shown))}cqw)` }"
+              :style="{ left: `${50 + Math.max(-50, Math.min(50, shown))}%` }"
             />
           </div>
           <p class="num big">
@@ -292,7 +292,8 @@ h2 {
 }
 .sc span {
   position: absolute;
-  left: calc(50% - 8px);
+  left: 50%;
+  margin-left: -8px;
   top: 7px;
   width: 16px;
   height: 32px;

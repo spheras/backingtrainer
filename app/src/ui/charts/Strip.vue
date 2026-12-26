@@ -59,7 +59,9 @@ i {
   flex: 1;
   border-radius: 2px;
   max-width: 15px;
-  background: color-mix(in srgb, var(--coral) var(--k), color-mix(in srgb, var(--ink) 12%, var(--card)));
+  background:
+    linear-gradient(rgb(var(--coral-rgb) / var(--k)) 0 0), linear-gradient(rgb(var(--ink-rgb) / 12%) 0 0),
+    var(--card);
 }
 small {
   font-size: 13px;
@@ -67,7 +69,7 @@ small {
   color: var(--dim);
 }
 [aria-pressed='true'] {
-  background: color-mix(in srgb, var(--ink) 12%, #0000);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ink) 12%, #0000);
+  background: rgb(var(--ink-rgb) / 12%);
+  box-shadow: 0 0 0 3px rgb(var(--ink-rgb) / 12%);
 }
 </style>

@@ -1,3 +1,4 @@
+import '../core/older';
 import createVerovioModule from 'verovio/wasm';
 import { VerovioToolkit } from 'verovio/esm';
 import type { Bar, ScoreEvent } from '../core/types';

@@ -49,7 +49,7 @@
   fill: #ffcf33;
 }
 .jot .lit {
-  fill: color-mix(in srgb, var(--amber) 42%, #0000);
+  fill: rgb(var(--amber-rgb) / 42%);
   stroke: var(--amber);
   stroke-width: 1.5;
 }

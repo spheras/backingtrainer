@@ -190,7 +190,11 @@ const step = (d: number) => {
   font-weight: 600;
   margin-top: 16px;
 }
-.l > :is(input, select, textarea, .row, .ch) {
+.l > input,
+.l > select,
+.l > textarea,
+.l > .row,
+.l > .ch {
   margin-top: 6px;
 }
 textarea,
