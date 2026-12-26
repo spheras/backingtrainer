@@ -3,6 +3,7 @@ import { db } from './db';
 import { pull, Trouble } from './door';
 import { infoOf, LIMITS, LONGEST, mp3Seconds, Refused, type Texts } from './guard';
 import { drawer, libraryOf } from './libraries';
+import { drillInfo, drillScore } from './exercises';
 import { pieceNow } from './once';
 
 const ROOT = new URL('./content/', document.baseURI).href;
@@ -169,6 +170,7 @@ const parts = (c: PieceCard) => [
   ...(c.library && c.files?.['guide.mp3'] && !c.duo && !c.alone ? ['guide.mp3'] : []),
 ];
 export async function pieceInfo(card: PieceCard): Promise<PieceInfo> {
+  if (card.made) return drillInfo(card.id)!;
   if (card.imported) return (await (await db()).get('pieces', card.id))!.info;
   const b = await get(card, 'piece.json');
   if (card.library)
@@ -183,7 +185,7 @@ export async function pieceInfo(card: PieceCard): Promise<PieceInfo> {
 
 /** Twenty seconds of it, to know what it is about */
 export const sample = (c: PieceCard) =>
-  c.imported || (c.library && c.files && !c.files['sample.mp3']) ? null : file(c, 'sample.mp3');
+  c.imported || c.made || (c.library && c.files && !c.files['sample.mp3']) ? null : file(c, 'sample.mp3');
 /** The same, of a library: no element of the page goes by itself to the sites of others */
 export const theirSample = (c: PieceCard) => get(c, 'sample.mp3');
 
@@ -197,6 +199,7 @@ export async function pieceFiles(
   progress: (f: number) => void = () => {},
   part = 1,
 ): Promise<PieceFiles> {
+  if (card.made) return { score: drillScore(card.id), backing: null, solo: null };
   if (card.imported) {
     const p = (await (await db()).get('pieces', card.id))!;
     return {

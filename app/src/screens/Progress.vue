@@ -119,7 +119,7 @@ const starred = computed(() => Object.values(states).reduce((a, s) => a + s.star
           </div>
         </section>
         <div class="two">
-          <section class="panel">
+          <section v-if="list.length" class="panel">
             <h2>{{ t('Speed in each piece') }}</h2>
             <ul>
               <li v-for="x in list" :key="x.s.piece">

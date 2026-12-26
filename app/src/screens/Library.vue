@@ -48,7 +48,9 @@ import Instrument from '../ui/Instrument.vue';
 import Install from '../ui/Install.vue';
 import Level from '../ui/Level.vue';
 import Sheet from '../ui/Sheet.vue';
+import Shelves from '../ui/Shelves.vue';
 import Stars from '../ui/Stars.vue';
+import Exercises from './Exercises.vue';
 defineProps<{ opened: string | null }>();
 const el = ref<HTMLElement>(),
   hs = () => [...el.value!.querySelectorAll('.hs')];
@@ -224,19 +226,24 @@ const cover = (p: PieceCard, o: string | null) => (o === p.id ? { viewTransition
             ><Stars :n="stateOf(p.id).stars" :size="28" />
           </button></div
       ></template>
+      <template v-else-if="settings.drills"
+        ><Shelves
+          :whole="whole"
+          :n="all.length"
+          @show="
+            $event || clear();
+            settings.whole = $event;
+          " /><Exercises :opened="opened"
+      /></template>
       <template v-else>
-        <div class="two" role="group" :aria-label="t('What is shown')">
-          <button
-            :aria-pressed="!whole"
-            @click="
-              clear();
-              settings.whole = false;
-            "
-          >
-            {{ t('For you') }}</button><button :aria-pressed="whole" @click="settings.whole = true">
-            {{ t('All') }} <span class="num">{{ all.length }}</span>
-          </button>
-        </div>
+        <Shelves
+          :whole="whole"
+          :n="all.length"
+          @show="
+            $event || clear();
+            settings.whole = $event;
+          "
+        />
         <Install v-if="!whole" />
         <button v-if="hero && !whole" class="hero press" @click="openPiece(hero)">
           <Cover :card="hero" wide /><span class="ov"
@@ -383,34 +390,6 @@ h1 {
 }
 .ov strong {
   font: 800 clamp(26px, 5vw, 40px)/1.05 var(--display);
-}
-.two {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 4px;
-  padding: 4px;
-  border-radius: 27px;
-  background: var(--bg2);
-  margin-bottom: 18px;
-  max-width: 420px;
-}
-.two button {
-  min-height: 46px;
-  border-radius: 23px;
-  font: 700 18px var(--display);
-  color: var(--dim);
-  transition:
-    background-color 0.2s,
-    color 0.2s;
-}
-.two [aria-pressed='true'] {
-  background: var(--ink);
-  color: var(--bg);
-}
-.two span {
-  opacity: 0.65;
-  font-weight: 600;
-  margin-left: 4px;
 }
 .find {
   display: flex;

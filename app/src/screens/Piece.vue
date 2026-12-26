@@ -25,6 +25,7 @@ import { back, go } from '../core/nav';
 import { warmUp } from '../score/client';
 import { engine } from '../audio/engine';
 import Cover from '../ui/Cover.vue';
+import DrillCover from '../ui/DrillCover.vue';
 import KidCover from '../ui/KidCover.vue';
 import Icon from '../ui/Icon.vue';
 import KeySignature from '../ui/KeySignature.vue';
@@ -119,7 +120,11 @@ async function remove() {
 <template>
   <div class="screen pc">
     <div class="art" style="view-transition-name: cover">
-      <KidCover v-if="kids" :card="card" wide /><Cover v-else :card="card" wide />
+      <DrillCover v-if="card.made" :card="card" wide /><KidCover v-else-if="kids" :card="card" wide /><Cover
+        v-else
+        :card="card"
+        wide
+      />
     </div>
     <div class="top row">
       <button class="btn round soft" :aria-label="t('Back')" @click="back()"><Icon name="back" /></button
@@ -201,7 +206,7 @@ async function remove() {
           <p v-if="info.reasons?.length" class="dim">
             {{ t('Why this level: {0}.', info.reasons.map((x) => t(x)).join(', ')) }}
           </p>
-          <p v-if="card.alone" class="dim">
+          <p v-if="card.alone && !card.made" class="dim">
             {{ t('A score to play on your own: no accompaniment, and a metronome if you want it.') }}
           </p>
           <p v-if="card.duo" class="dim">

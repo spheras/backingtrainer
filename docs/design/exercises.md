@@ -52,7 +52,7 @@ A third tab in the library, "For you | All | Exercises", with the families as la
 
 ## 6. Steps
 
-1. The generator, scales, arpeggios, patterns, articulation and long notes; the tab, the bench and the first part of the path; drone.
+1. The generator, scales, arpeggios, patterns, articulation and long notes; the tab, the bench and the first part of the path; drone. **Built**: see “Exercises” in `docs/architecture.md`. The path has 100 steps.
 2. Fingers and rhythm; chords made on the device; the wheel of keys; next speed and next key.
 3. From your piece, together with the tutor.
 4. Reading at sight.

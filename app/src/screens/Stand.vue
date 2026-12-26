@@ -9,6 +9,7 @@ import type { Bar, PieceCard, PieceInfo, Rating, Session } from '../core/types';
 import { TimeMap, barAt, clamp, countIn } from '../core/time';
 import { download, pieceFiles, pieceInfo } from '../core/content';
 import { moveName } from '../core/works';
+import { following, ground } from '../core/exercises';
 import {
   kids,
   offline,
@@ -21,6 +22,7 @@ import {
   settings,
   speaker,
   stateOf,
+  states,
   toast,
   works,
 } from '../core/state';
@@ -31,6 +33,7 @@ import { rgb, type Staff } from '../fx';
 import { SCALE, colours, leadStyle, pageStyle, paperOf, inkOf, toneOf } from '../fx/looks';
 import { Cursor, Frame } from '../fx/cursor';
 import { voice } from '../audio/voice';
+import { drone } from '../audio/drone';
 import { Ear, type Expected, type Heard, type Report } from '../audio/ear';
 import { friend } from '../core/friends';
 import { NOTES } from '../audio/pitch';
@@ -122,12 +125,13 @@ async function open() {
       if (!alive) return;
       await e.join(other, 'backing');
     }
+    if (props.card.made && settings.drone) await hum();
     progress.value = 0.95;
     parsed.value = p;
     await jot.load(props.card.id, part.value, p, tr);
     fullBar = (p.meter[0] * 4) / p.meter[1];
     beat = i.beat;
-    offline.value = new Set([...offline.value, props.card.id]);
+    if (!props.card.made) offline.value = new Set([...offline.value, props.card.id]);
     if (route.loop)
       loop.value = [clamp(route.loop[0], 0, p.bars.length - 1), clamp(route.loop[1], 0, p.bars.length - 1)];
     pos.value = loop.value ? p.bars[loop.value[0]].q : 0;
@@ -1237,12 +1241,33 @@ function again(r?: number, passage?: [number, number]) {
 }
 
 /* ── Controls ────────────────────────────────────────── */
+/** Under an exercise there may be a drone, which takes the place of the band */
+async function hum() {
+  const i = info.value!,
+    { tonic, fifth } = ground(i.id);
+  if (!e.hasBand) await e.join(drone(tonic, fifth, e.ctx.sampleRate, i.duration, map.sec(i.end)), 'backing');
+}
+async function setDrone(on: boolean) {
+  settings.drone = on;
+  if (on) await hum();
+}
 function volumes() {
-  e.volume('band', settings.volBand);
+  e.volume('band', !props.card.made ? settings.volBand : settings.drone ? settings.volDrone : 0);
   e.volume('solo', solo.value ? settings.volSolo : 0);
   e.volume('click', settings.click ? settings.volClick : 0);
 }
-watch(() => [solo.value, settings.volBand, settings.volSolo, settings.volClick, settings.click], volumes);
+watch(
+  () => [
+    solo.value,
+    settings.volBand,
+    settings.volDrone,
+    settings.drone,
+    settings.volSolo,
+    settings.volClick,
+    settings.click,
+  ],
+  volumes,
+);
 function setRate(r: number) {
   rate.value = live.value = Math.round(clamp(r, 0.4, 1.3) * 100) / 100;
   void patchState(props.card.id, { rate: rate.value });
@@ -1447,6 +1472,7 @@ onBeforeUnmount(() => {
 const bpm = computed(() => Math.round(((info.value?.bpm ?? 0) * live.value) / (info.value?.beat ?? 1))),
   figure = computed(() => ({ 1.5: '♩.', 1: '♩', 0.5: '♪', 2: '𝅗𝅥' })[info.value?.beat ?? 1] ?? '♩');
 const next = computed(() => {
+  if (props.card.made) return following(props.card.id, states);
   const own = work.value?.moves,
     k = own?.findIndex((m) => m.id === props.card.id) ?? -1;
   if (own?.[k + 1]) return own[k + 1];
@@ -1562,6 +1588,7 @@ const rated = (r: Rating) => {
     <div
       v-if="sings && !picking && !jot.on && !done && (phase === 'ready' || phase === 'playing')"
       class="solo"
+      :class="{ made: card.made }"
     >
       <button class="btn" :aria-pressed="solo" :aria-busy="making" @click="setSolo()">
         <Icon :name="solo ? 'music' : 'nomusic'" :class="{ wait1: making }" />{{ solo ? t('With') : t('No') }}
@@ -1580,7 +1607,9 @@ const rated = (r: Rating) => {
         :aria-pressed="settings.click"
         @click="settings.click = !settings.click"
       >
-        <Icon name="metronome" />
+        <Icon name="metronome" /></button
+      ><button v-if="card.made" class="btn" :aria-pressed="settings.drone" @click="setDrone(!settings.drone)">
+        <Icon name="fork" />{{ t('Drone') }}
       </button>
     </div>
 
@@ -1607,7 +1636,7 @@ const rated = (r: Rating) => {
       <button class="btn round soft" :aria-label="t('Back')" @click="back()"><Icon name="back" /></button>
       <div class="grow ttl">
         <h1>{{ card.title }}</h1>
-        <p>{{ work ? moveName(card) : t(card.composer) }}</p>
+        <p>{{ work ? moveName(card) : t(card.composer) || card.subtitle }}</p>
       </div>
       <button
         v-if="phase === 'ready' && !done"
@@ -1785,7 +1814,21 @@ const rated = (r: Rating) => {
       <p class="dim small">{{ t('The tempo changes, the pitch does not.') }}</p>
     </Sheet>
     <Sheet v-if="sheet === 'mix'" :title="t('Volumes')" @close="sheet = ''">
-      <label v-if="e.hasBand" class="vol"
+      <template v-if="card.made"
+        ><Toggle
+          :model-value="settings.drone"
+          :label="t('Drone')"
+          :note="t('The tonic and its fifth, held: something to be in tune with')"
+          @update:model-value="setDrone($event)" /><label v-if="settings.drone" class="vol"
+          >{{ t('Drone')
+          }}<Slider
+            :label="t('Drone volume')"
+            :min="0"
+            :max="100"
+            :model-value="Math.round(settings.volDrone * 100)"
+            @update:model-value="settings.volDrone = $event / 100" /></label
+      ></template>
+      <label v-else-if="e.hasBand" class="vol"
         >{{ card.duo ? t('The other flute') : t('Band')
         }}<Slider
           :label="t('Band')"
@@ -2482,6 +2525,13 @@ const rated = (r: Rating) => {
 .stand.kids .solo {
   bottom: calc(88px + var(--sb));
 }
+/* Three buttons on the left leave little room for the ones in the middle */
+@media (min-width: 881px) {
+  .solo.made {
+    flex-wrap: wrap-reverse;
+    max-width: calc(50% - 270px);
+  }
+}
 @media (max-width: 880px) {
   .stand.kids .solo {
     bottom: calc(164px + var(--sb));
@@ -2780,6 +2830,21 @@ h3 {
   }
   .kids .ctl .btn.round {
     padding: 0;
+  }
+}
+@media (max-width: 400px) {
+  .stand .solo.made {
+    gap: 7px;
+  }
+  .stand .solo.made .btn:not(.round) {
+    padding: 0 14px 0 12px;
+  }
+  .ctl {
+    gap: 5px;
+  }
+  .ctl .btn:not(.go, .big, .round) {
+    gap: 7px;
+    padding: 0 10px;
   }
 }
 @media (max-height: 480px) {

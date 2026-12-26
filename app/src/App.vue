@@ -3,6 +3,7 @@ import { t } from './core/i18n';
 import { computed, defineAsyncComponent, ref, watch } from 'vue';
 import { dismiss, kids, pieces, profile, toasts, works } from './core/state';
 import { route, tab, type Tab } from './core/nav';
+import { drillCard } from './core/exercises';
 import Library from './screens/Library.vue';
 import Piece from './screens/Piece.vue';
 import Stand from './screens/Stand.vue';
@@ -14,10 +15,13 @@ import { pic } from './core/friends';
 const Progress = defineAsyncComponent(() => import('./screens/Progress.vue')),
   Tuner = defineAsyncComponent(() => import('./screens/Tuner.vue')),
   Settings = defineAsyncComponent(() => import('./screens/Settings.vue')),
-  Import = defineAsyncComponent(() => import('./screens/Import.vue'));
+  Import = defineAsyncComponent(() => import('./screens/Import.vue')),
+  Bench = defineAsyncComponent(() => import('./screens/Bench.vue'));
 const card = computed(
     () =>
-      pieces.value.find((p) => p.id === route.piece) ?? works.value.find((p) => p.id === route.piece) ?? null,
+      pieces.value.find((p) => p.id === route.piece) ??
+      works.value.find((p) => p.id === route.piece) ??
+      drillCard(route.piece),
   ),
   last = ref<string | null>(null);
 watch(
@@ -34,7 +38,7 @@ const all: { id: Tab; icon: string; name: string }[] = [
   { id: 'tuner', icon: 'tuner', name: 'Tuner' },
   { id: 'settings', icon: 'settings', name: 'Settings' },
 ];
-const deep = computed(() => !!card.value || route.importing);
+const deep = computed(() => !!card.value || route.importing || route.bench);
 const DRAWN: Record<string, string> = {
   library: 'books',
   progress: 'trophy',
@@ -63,7 +67,7 @@ const DRAWN: Record<string, string> = {
         v-else-if="card"
         :key="card.id"
         :card="card"
-      /><Import v-else-if="route.importing" /><Library
+      /><Import v-else-if="route.importing" /><Bench v-else-if="route.bench" /><Library
         v-else-if="route.tab === 'library'"
         :opened="last"
       /><Progress v-else-if="route.tab === 'progress'" /><Tuner v-else-if="route.tab === 'tuner'" /><Settings
