@@ -1,0 +1,46 @@
+% Zimmermann Z. 1134, pp. 3-7. In bar 41 the print puts a dot too many to the first note of the right hand
+M:6/8
+L:1/8
+K:F
+V:rh piano w=1.05
+!p!C, | A,3 (G,F,A,) | C3- C(A,C) | (FCA,) (F,{G,F,}E,F,) | (G,3- G,2 ^G,) | !,!A,3 (G,F,A,) | C3- C(A,C) | !dim!!to:.85!(AFC) (A,{B,A,}G,C,) | !at!!p!(A,CF)(A,CF) |
+!,!(A,CF)(A,CF) | (B,C=E)(B,CE) | (G,CE)(B,CE) | (A,CF)(A,CF) | !,!(A,CF)(A,CF) | (A,C_E)(A,CE) | (C=EC) (=B,G,F) | (EGEC) z z |
+!,!(CFA)(CFA) | (B,CG)(B,CE) | (CEC)(B,CE) | (A,CF)(CFA) | !,!(CFA)(CFA) |
+!<(!(A,DF)(DFA) | (EA!<)!C) (=B,^G,D) | (CECA,) z z | !p!!,!(CEG)(CGB,) | (A,CF)(CFA) |
+(CFA)(CFA) | (EGEC) z z | !,!(CEG)(CGB,) | (A,CF)(CFA) | (A,DA)(=B,F_A,) |
+!p!!to:1.15!G,[G,CE][G,CE] L(F2 G & x3 [G,=B,]3 | [G,CE])[G,CE][G,CE] L(F2 G & x3 [G,=B,]3 | !<(![G,CE])[G,=B,F][G,B,F] [G,CE]!<)![G,B,F][G,B,F] | !at!!mf![G,CE]2 z Hz2 z | !p!!to:.75!(D3 =E3) | !at!!,!(CFA) (a2 f) & x3 [Ac]3 |
+c2 z (b2 e) & x3 B3 | c2 z (b2 e) & x3 B3 | c2 z (a2 f) & x3 [Ac]3 | !,!c2 z (a2 f) & x3 [Ac]3 | B3 [=Bf=b]2 B | [F=Ac] z !to:.7!z (d2 c) |
+!at!A3- A2 z | !t:90!!mp!!,![DFA]6 | [EG]6 | z ([^CE][DF] [EG][DF][CE]) |
+[DF]3- [DF]2 z | !,![DFA]6 | [EG]6 |
+z ([^CE][DF] [EG][DF][CE]) | [DF]3- [DF]2 z | !cresc!!to:1.15![D^FA]6 |
+(d3 D2 d) | =B6 | (e3 !to:.85!E) z z | !mf!!<(!z2 z L[C_E!<)!A]3 |
+!f!!to:.62!z2 z [C=EG]3 | !dim!z2 z (G2 F) & x3 [G,=B,]3 | [G,CE][G,CE][G,CE] [G,CE] z z | z [^G,=B,F][G,B,F] [G,B,F] z z | z [=G,_B,E][G,B,E] [G,B,E] z Hz ||
+!t:78!!p!z6 | !mp!!,!([A,CA]2 F C2) A | [EBc]3- [EBc]LGLA | (B{cB}AG) (DE3/2G/) |
+(C2 A, C2) z | !,!([A,CA]2 F C2) A | [C_Ec]3- [CEc]L=BLA | (GG,F) ([F,=B,=E]2 D) |
+C3- C2 z | !p!!,!([A,CA]2 F C2) A | [EBc]3- [EBc]LGLA | (B{cB}AG) (DE3/2G/) |
+(C2 A, C2) z | !,!([A,CA]2 F) C2 A | !mp!L[Ff]3- [Ff]LFLG | !to:.7!(A{BA}^GA) H[CB]3 |
+!t:86!!p![CA]2 z z2 z | z6 | !sf!L[_G_e]6- | [_G_e]!p!!<(![C_EF][CE^F] [CE=G][CE^G]!<)![CEA] | L(c2 B F2) z & L_D3- D2 z | !p!z6 |
+!sf!L[=E_d]6- | [=E_d]!p!!<(![GBc][GB^c] [GB=d][GB^d]!<)![GBe] | [Acf]6- | !p![Acf]2 z z2 z | !sf!L[_G,_E]6- | [_G,_E]!<(![C,_E,F,][C,E,^F,] [C,E,=G,][C,E,^G,]!<)![C,E,A,] |
+L(C2 B, F,2) z & L_D,3- D,2 z | !p!z6 | !sf!L[=E,_D]6- | !dim![=E,_D][G,B,C][G,B,^C] [G,B,=D][G,B,^D][G,B,E] | !p![F,A,F]2 z z2 z | !t:74!z6 | z6 | z6 |
+z6 | z6 | !to:.85!z6 | z6 | z6 | !at!!to:.85!z6 | !pp!z6 | z6 |]
+V:lh piano clef=bass
+z | z6 | z6 | z6 | z6 | z6 | z6 | z6 | [F,,F,]3 C, z z |
+[F,,F,]3 C, z z | [G,,G,]3 C, z z | E,3 C, z z | [F,,F,]3 C, z z | [F,,F,]3 C, z z | [^F,,^F,]3 C, z z | (G,3 G,,3) | C,3- C, z z |
+[F,,F,]3 (A,2 F, | E,3- E,2) (C, | G,,3) (E,2 C, | F,3) (A,2 F, | C,3) (A,2 F, |
+D,3) (A,2 F, | E,3) E,,3 | A,,3- A,, z z | G,,3 (B,2 G, | F,3) (A,2 F, |
+C,3) (A,2 F,) | C,3- C,LB,,LA,, | G,,3 (B,2 G, | F,3) (A,2 F, | D,3) [_D,F,]3 |
+[C,E,]C,C, (C,,3 | C,,)C,C, (C,,3 | C,,)C,C, C,,C,C, | C,,2 z Hz2 z | z6 | F,3 (F,,C,F,) |
+([G,,E,]C,G,)([G,,E,]C,G,) | ([G,,E,]C,E,)(E,,C,B,,) | (A,,F,,F,)(F,,C,F,) | (F,,C,A,)(F,,C,F,) | (D,F,B,)(_D,F,_D) | [C,C] z z [C,E,C-]3 |
+([F,C]A,,C,) F,,2 z | (D,/A,/^G,/A,/G,/A,/) (D,/A,/G,/A,/G,/A,/) | (E,/A,/^G,/A,/G,/A,/) (E,/A,/G,/A,/G,/A,/) | A,,/A,/A,,/A,/A,,/A,/ A,,/A,/A,,/A,/A,,/A,/ |
+(D,/A,/^G,/A,/G,/A,/) (D,/A,/G,/A,/G,/A,/) | (D,/A,/^G,/A,/G,/A,/) (D,/A,/G,/A,/G,/A,/) | (E,/A,/^G,/A,/G,/A,/) (E,/A,/G,/A,/G,/A,/) |
+A,,/A,/A,,/A,/A,,/A,/ A,,/A,/A,,/A,/A,,/A,/ | (D,/A,/^G,/A,/G,/A,/) (D,/A,/G,/A,/G,/A,/) | (C,/A,/^G,/A,/G,/A,/) (C,/A,/G,/A,/G,/A,/) |
+(B,,/G,/^F,/G,/F,/G,/) (B,,/G,/F,/G,/F,/G,/) | (D,/=B,/^A,/B,/A,/B,/) (D,/B,/A,/B,/A,/B,/) | (C,/A,/^G,/A,/G,/A,/) C, z z | (^F,,C,^F,) z2 z |
+(G,,C,E,) z2 z | (G,,=B,,F,) G,,3 | C,C,,C, C,, z z | z C,,C, C,, z z | z C,,C, C,, z Hz ||
+(F,,C,A,)(F,,C,A,) | (F,,C,F,)(F,,C,F,) | (G,,C,G,)(G,,C,B,) | (G,,C,B,)(G,,C,B,) |
+(F,,C,F,)(F,,C,F,) | (F,,C,F,)(F,,C,F,) | (^F,,C,^F,)(F,,C,F,) | [G,,C,E,]2 z G,,2 z |
+E,3- E,2 z & C,,G,,E,, C,,2 z | (F,,C,F,)(F,,C,F,) | (G,,C,G,)(G,,C,B,) | (G,,C,B,)(G,,C,B,) |
+(F,,C,F,)(F,,C,F,) | (F,,C,F,)(F,,C,F,) | (D,F,B,)(_D,F,=B,) | [C,F,A,]2 z H[C,G,]3 |
+[F,,C,F,]2 F, F,,2 F, | F,,2 F, F,,2 F, | F,,2 F, F,,2 F, | F,,2 F, F,,2 F, | F,,2 F, F,,2 F, | F,,2 F, F,,2 F, |
+F,,2 F, F,,2 F, | F,,2 F, F,,2 F, | F,,2 F, F,,2 F, | F,,2 F, F,,2 F,, | F,,,2 F,, F,,,2 F,, | F,,,2 F,, F,,,2 F,, |
+F,,,2 F,, F,,,2 F,, | F,,,2 F,, F,,,2 F,, | F,,,2 F,, F,,,2 F,, | F,,,2 F,, F,,,2 F,, | [F,,C,]6- | [F,,C,]6- | [F,,C,]2 z [F,,C,]3- | [F,,C,]6- |
+[F,,C,]2 z [F,,C,]3- | [F,,C,]2 z [F,,C,]3- | [F,,C,]6- | [F,,C,]6- | [F,,C,]6- | [F,,C,]2 z z2 z | [F,,C,]2 z z2 z | [F,,C,]2 z z2 z |]

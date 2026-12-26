@@ -1,0 +1,30 @@
+% Zimmermann Z. 108, pp. 3-5
+M:2/4
+L:1/8
+K:G
+V:rh piano w=1.05
+!p!BGDB | dGDd | cFDc | BGDB | BGDB | cGCc |
+cGCc | BGDB | BGDB | BFDB | AF!to:.8!Dc || !at!!,!BGDB | BGDB |
+!,!GDB,B | dGDd | cFDc | BGDB | !,!BGDB | cGCc | ^cG^Cc | !to:.76!dFDF |
+!at!!,!GDB,B | dGDd | cFDc | BGDB | !,!BGDB | cGC^C | DGFc | BG!to:.94!DB, ||
+!t:84!!mf!A,^CAC | A,^CGC | z (L_B ^GA) & z [D=F]3 | !to:1.2!z (L=F ^CD) & z A,3 | B,^DBD | B,^DAD | z (L=c ^AB) & z [EG]3 |
+z (G ^DE) & z B,3 | !mf!!to:.8!EB,G,G | EB,G,G | E_B,G,G | ^FDA,F | ^FDA,F | G^CA,G |
+!dim!GEA,G | FDA,F | !at!!mf!!,!A,^CAC | A,^CGC | z (_B ^GA) & z [D=F]3 | !to:1.2!z (=F ^CD) & z A,3 | B,^DBD |
+B,^DAD | z (=c ^AB) & z [EG]3 | z (G ^DE) & z B,3 | !mf!!to:.8!EB,G,G | EB,G,G | E_B,G,G | ^FDA,F | ^FDA,F |
+G^CA,G | !dim!!to:.6!GEA,G | F2 z2 | !t:72!!p!!,!DB,^DB, | EB,GG, | A,EDC | ^A,B,DG | !,!BGDB |
+cGCc | ^cG^Cc | !to:.76!dA^EF | !at!!,!DB,^DB, | EB,GG, | A,EDC | ^A,B,DG | !,!BGDB |
+cGC^C | DGFc | BGDB | !,!cFDd | cF D2 | !,!BGDd | BG D2 | !,!cFDd |
+cF D2 | !dim!!,!cFDc | BGD^A | BGD^A | BGD^A | !to:.7!BGD^A | [DGB]2 z2 | !at!!to:.8!!pp!B,4 | HB,4 |]
+V:lh piano clef=bass
+G,4 | B,4 | A,4 | G,4 | =F,4 | E,4 |
+_E,4 | D,4- | D,4 | D,4- & C4- | D,4 & C3 A, || (G,,2 G,) z | (G,,2 G,) z |
+(G,,2 G,) z | (B,,2 B,) z | (A,,2 F,) z | (G,2 G,,) z | (=F,,2 =F,) z | (E,,2 E,) z | (_E,,2 _E,) z | (D,,2 D,) z |
+(G,,2 G,) z | (B,,2 B,) z | (A,,2 F,) z | (G,2 G,,) z | (=F,,2 =F,) z | (E,2 _E,2 | D,2) D,,2 | G,,4 ||
+G,2 =F,2 | E,2 A,,2 | (D,4 | D,,4) | A,2 G,2 | F,2 B,,2 | (E,4 |
+E,,4) | (G,,2 E,) z | (G,,2 E,) z | (G,,2 E,) z | (A,,2 ^F,) z | (A,,2 ^F,) z | (A,,2 E,) z |
+(^C,2 A,,2 | D,,2 D,2) | G,2 =F,2 | E,2 A,,2 | (D,4 | D,,4) | A,2 G,2 |
+F,2 B,,2 | (E,4 | E,,4) | (G,,2 E,) z | (G,,2 E,) z | (G,,2 E,) z | (A,,2 ^F,) z | (A,,2 ^F,) z |
+(A,,2 E,) z | (^C,2 A,,2) | D,A,, D,, z | (G,2 F,2 | E,2 B,,2 | C,3 ^F,,) | G,,4 | (=F,,2 =F,) z |
+(E,,2 E,) z | (_E,,2 _E,) z | (D,,2 D,) z | (G,2 F,2 | E,2 B,,2 | C,3 F,,) | G,,4 | (=F,,2 =F,) z |
+(E,2 _E,2 | D,2 D,,2 | G,,2) z2 | D,4- | D,2 (B,3/2A,/) | D,4- | D,2 (A,3/2G,/) | D,4- |
+D,2 (B,3/2A,/) | D,4 | G,,4 | L(_E,2 D,2) | G,,4 | L(_E,2 D,2) | G,,2 z2 | [G,,,G,,D,G,]4 | H[G,,,G,,D,G,]4 |]
