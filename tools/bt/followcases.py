@@ -47,7 +47,9 @@ WAYS = {
     "skips": dict(ahead=0.05, back=0.02),
     "rough": dict(tuning=-28, vibrato=35, levels=5, noise=-36, t60=0.7, wet=0.16, flute="vsco", wander=0.25),
     "everything": SLIPS
-    | dict(stop=0.03, back=0.04, ahead=0.01, talk=0.3, tuning=18, vibrato=25, levels=3, flute="vsco", noise=-42),
+    | dict(
+        stop=0.03, back=0.04, ahead=0.01, talk=0.3, tuning=18, vibrato=25, levels=3, flute="vsco", noise=-42
+    ),
 }
 
 
@@ -116,7 +118,8 @@ def talk(r, seconds):
     """Something like a voice: a buzz that slides, shaped by syllables and two resonances"""
     n = int(seconds * SR)
     k = np.linspace(0, 1, max(2, int(seconds * 5)))
-    f = np.interp(np.linspace(0, 1, n), k, r.uniform(120, 290, len(k)))
+    low = r.uniform(95, 200)  # men and women
+    f = np.interp(np.linspace(0, 1, n), k, low * r.uniform(1, 1.7, len(k)))
     ph = np.cumsum(f) / SR
     x = sum(np.sin(2 * np.pi * h * ph) / h for h in range(1, 14))
     syl = np.interp(np.linspace(0, 1, n), k, r.choice([0.05, 0.5, 1], len(k)))
@@ -128,7 +131,7 @@ def talk(r, seconds):
 
 
 def perform(notes, bars, how, r, limit):
-    """-> sounds [start, length, midi, strength, slurred], truth [moment, note, what], and the breaks [start, length] """
+    """-> sounds [start, length, midi, strength, slurred], truth [moment, note, what], and the breaks [start, length]"""
     N = len(notes)
     first = [next((i for i, n in enumerate(notes) if n[0] >= b - 1e-6), N - 1) for b in bars]
     of = np.searchsorted(np.array(bars), [n[0] + 1e-6 for n in notes], "right") - 1
@@ -158,13 +161,12 @@ def perform(notes, bars, how, r, limit):
             gap = -0.015
         slur = bool(sounds) and not tongued and abs(sounds[-1][0] + sounds[-1][1] - t) < 0.05
         x = r.random()
-        cut = lambda p: x < p  # noqa: B023
         p1 = how["missed"]
         p2 = p1 + how["wrong"]
         p3 = p2 + how["extra"]
         p4 = p3 + how["split"]
         p5 = p4 + how["grace"]
-        if cut(p1) and k:
+        if x < p1 and k:
             what = "missed"
             k += 1
             t += step * r.choice([0, 0, 1])  # they go straight on, or leave the hole
@@ -292,8 +294,30 @@ def bars_from(bars, q):
     return [b for b in bars if b >= q - 1e-6] or [q]
 
 
+def nobody(folder, seed, seconds=60):
+    "Somebody who talks, knocks and breathes, and does not play"
+    meta, _ = case(folder, seed, "free", 10)
+    r = np.random.default_rng(seed)
+    n = int(seconds * SR)
+    x = r.standard_normal(n) * 0.0008
+    t = 1.0
+    while t < seconds - 4:
+        i, k = int(t * SR), r.random()
+        if k < 0.6:
+            y = talk(r, r.uniform(0.8, 3))
+        elif k < 0.8:
+            y = 0.2 * np.sin(np.arange(9000) * r.uniform(0.01, 0.05)) * np.exp(-np.arange(9000) / 900)
+        else:
+            y = r.standard_normal(SR) * np.hanning(SR) * 0.03
+        x[i : i + len(y)] += y
+        t += len(y) / SR + r.uniform(0.2, 2)
+    return meta | dict(truth=[(seconds, meta["start"], "start")], end=seconds), resample_poly(
+        x, 40, 147
+    ).astype("<f4")
+
+
 def write(out, folder, seed, way):
-    meta, x = case(folder, seed, way)
+    meta, x = nobody(folder, seed) if way == "nobody" else case(folder, seed, way)
     name = f"{folder.name}@{way.replace(' ', '-')}@{seed}"
     (out / f"{name}.json").write_text(json.dumps(meta), encoding="utf8")
     x.tofile(out / f"{name}.f32")
@@ -308,7 +332,7 @@ if __name__ == "__main__":
     home = Path(opt.get("content", C))
     ids = args[1:] or PIECES
     ids = [y for x in ids for y in (ASIDE if x == "aside" else [x])]
-    ways = [w for w in WAYS if not opt.get("way") or w == opt["way"]]
+    ways = [w for w in [*WAYS, "nobody"] if not opt.get("way") or w == opt["way"]]
     with ProcessPoolExecutor(3) as pool:
         jobs = [
             pool.submit(write, out, home / pid, int(opt.get("seed", 1)) + n, way)

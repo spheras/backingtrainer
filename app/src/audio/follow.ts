@@ -14,6 +14,7 @@ export interface Place {
   /** 0 to 1 */ sure: number;
   /** when it was found, in seconds of the clock of `feed` */ at: number;
   /** seconds of playing for each second of the recording, lately */ pace: number;
+  /** nothing sounds: a rest, a breath, or they have stopped */ quiet: boolean;
 }
 const DT = 0.015,
   clamp = (x: number, a: number, b: number) => Math.min(b, Math.max(a, x)),
@@ -36,7 +37,9 @@ export class Hearing {
   private env: number[] = [];
   private now = -90;
   private floor = -60;
-  private loud = -30;
+  private loud = -80; // some microphones hear very little: it is learnt from the first notes
+  /** 0 to 1: how much what has sounded lately is like somebody talking */ chat = 0;
+  private last = 0;
   private said = 0;
   private clear = 0;
   private tx = 0;
@@ -49,7 +52,7 @@ export class Hearing {
     this.lo = lo;
     this.hi = hi;
     this.hop = Math.round(sr * DT);
-    this.top = Math.ceil(sr / hz(lo - 2)) + 2;
+    this.top = Math.ceil(sr / Math.min(110, hz(lo - 2))) + 2; // down to a voice, to know it for what it is
     this.low = Math.max(2, Math.floor(sr / hz(hi + 4)) - 1);
     this.W = Math.round(sr * 0.03) + 8;
     this.size = this.W + this.top;
@@ -58,7 +61,7 @@ export class Hearing {
   /** `x` holds the last `size` samples, ending at `end` */
   read(x: Float32Array, end: number) {
     this.level(x, end);
-    this.period(x, end - this.size);
+    this.period(x, end);
   }
   private level(x: Float32Array, end: number) {
     const n = Math.round(this.sr * 0.005);
@@ -69,7 +72,8 @@ export class Hearing {
     }
     if (this.env.length > 24) this.env.splice(0, this.env.length - 24);
     const e = this.env,
-      at = (k: number) => 10 * Math.log10((e[e.length - 1 - k] + e[e.length - 2 - k] + e[e.length - 3 - k]) / 3);
+      at = (k: number) =>
+        10 * Math.log10((e[e.length - 1 - k] + e[e.length - 2 - k] + e[e.length - 3 - k]) / 3);
     if (e.length < 24) return;
     const now = at(0);
     let least = now;
@@ -84,15 +88,16 @@ export class Hearing {
     if (this.voiced > 0.7) this.loud += (now - this.loud) * (now > this.loud ? 0.1 : 0.01);
     this.now = now;
   }
-  private period(x: Float32Array, a: number) {
+  private period(x: Float32Array, e: number) {
     const { W, top, d, low } = this;
+    // Always with the last samples there are, whatever the period: a high note is not to wait for the low ones
     let m = 0;
-    for (let i = a; i < a + W; i++) m += x[i] * x[i];
+    for (let i = e - W; i < e; i++) m += x[i] * x[i];
     let tail = m;
     for (let k = 0; k <= top; k++) {
-      if (k) tail += x[a + W + k - 1] ** 2 - x[a + k - 1] ** 2;
+      if (k) tail += x[e - W - k] ** 2 - x[e - k] ** 2;
       let r = 0;
-      for (let i = a; i < a + W; i++) r += x[i] * x[i + k];
+      for (let i = e - W; i < e; i++) r += x[i] * x[i - k];
       d[k] = (2 * r) / (m + tail + 1e-9);
     }
     const peaks = (this.peaks = [] as { m: number; h: number }[]);
@@ -127,6 +132,12 @@ export class Hearing {
       if (Math.hypot(this.tx, this.ty) > 0.12) this.tuning = Math.atan2(this.ty, this.tx) / (2 * Math.PI);
     }
     this.pitch = first ? first.m - this.tuning : 0;
+    // A voice slides all the time, and most of it is below the notes; a note moves only when it comes and when it goes
+    if (this.voiced > 0.5) {
+      const slides = Math.abs(this.pitch - this.last) > 0.25;
+      this.chat += ((this.inside ? (slides ? F.slides : 0) : 1) - this.chat) * F.quick;
+      this.last = this.pitch;
+    }
   }
   /** 0 to 1: how well this semitone explains the frame */
   match(midi: number) {
@@ -148,10 +159,10 @@ export class Hearing {
 export const F = {
   gap: 0.03, // from a note to silence
   slip: 0.03, // the note that comes is another
-  extra: 0.003, // something after the note that is not written
+  extra: 0.001, // something after the note that is not written
   skip: 0.02,
   jumpSound: 2e-5, // to anywhere else
-  jumpGap: 3e-4,
+  jumpGap: 1e-3,
   jumpOdd: 2e-4,
   odd: 0.04, // that a wrong sound changes into another
   deaf: 0.2, // the same note again, and its attack was not heard
@@ -159,6 +170,11 @@ export const F = {
   close: 0.2, // the share of the notes around, for the mark to move among them
   sure: 0.9, // and that of a place far away
   long: 0.5, // seconds knowing that it is not here, to go to the likeliest place
+  chat: 0.35, // from here on, what sounds is taken for a voice
+  slides: 0.3,
+  quick: 0.02,
+  start: 0.08, // from silence to the next note
+  rest: 0.6, // seconds of silence after which nothing changes until something sounds
   power: 0.6, // frames are not independent witnesses
 };
 
@@ -191,7 +207,7 @@ export class Follower {
   private hc: number[];
   private time = 0;
   private pace = 1.1;
-  place: Place = { i: -1, sure: 1, at: 0, pace: 1.1 };
+  place: Place = { i: -1, sure: 1, at: 0, pace: 1.1, quiet: true };
 
   private notes: Written[];
   private sr: number;
@@ -233,9 +249,10 @@ export class Follower {
     this.X.fill(0);
     i = clamp(i, 0, this.n - 1);
     this.G[i] = 1;
-    this.place = { i: i - 1, sure: 1, at: this.time, pace: this.pace };
+    this.lost = 0;
+    this.place = { i: i - 1, sure: 1, at: this.time, pace: this.pace, quiet: true };
   }
-  /** More sound, as it comes; `at`: the moment of its first sample. Returns where the player is, if it has changed. */
+  /** More sound, as it comes; `at`: the moment of its first sample. Returns where the player is, if it has changed or they have gone quiet. */
   feed(x: ArrayLike<number>, at: number): Place | null {
     const was = this.place,
       { buf, ear, hc, hp } = this,
@@ -261,7 +278,7 @@ export class Follower {
   }
   private step() {
     const { ear, n, S, G, X, s2, g2, x2, age, stays, long, kind, like, bars, turn } = this,
-      v = ear.voiced * (ear.inside ? 1 : 0.15),
+      v = ear.voiced * (ear.inside ? 1 : 0.15) * (1 - 0.95 * soft((ear.chat - F.chat) / 0.04)),
       A = ear.attack,
       now = this.place.i + 1;
     // Something that is not written explains any note, but has to be surprised again at each new one
@@ -275,6 +292,8 @@ export class Follower {
       }
     }
     this.calm = v < 0.3 ? this.calm + DT : 0;
+    // Silence says nothing new, however long it is: without this the odds would go on by themselves, a note every few seconds
+    if (this.calm > F.rest && v < 0.1) return this.hush();
     const P = F.power;
     for (let k = 0; k < like.length; k++)
       like[k] = (v * ear.match(this.pitches[k]) + (1 - v) * 0.12 + 0.004) ** P;
@@ -329,7 +348,7 @@ export class Follower {
       // At the last note what would go on is lost, and does not stay: if it did, every silence would end there
       if (g > 1e-12) {
         const j = g * jumpGap,
-          next = g * 0.08,
+          next = g * F.start,
           back = g * (same ? 0.002 : 0.006),
           bad = g * 0.003,
           skip = g * 0.002;
@@ -383,6 +402,9 @@ export class Follower {
     }
     this.decide(now);
   }
+  private hush() {
+    if (!this.place.quiet) this.place = { ...this.place, quiet: true };
+  }
   private decide(now: number) {
     const { n, S, G, X } = this,
       odds = (i: number) => S[i] + G[i] + X[i];
@@ -409,7 +431,11 @@ export class Follower {
     if ((f < a || f > z) && odds(f) + (f ? odds(f - 1) : 0) + (f + 1 < n ? odds(f + 1) : 0) > sure) b = f;
     most = odds(b);
     this.place.sure = most;
-    if (b === now) return;
+    if (b === now) {
+      const quiet = this.calm > 0.12;
+      if (quiet !== this.place.quiet) this.place = { ...this.place, quiet };
+      return;
+    }
     const by = b - now;
     const was = this.place,
       N = this.notes;
@@ -417,6 +443,6 @@ export class Follower {
       const r = (this.time - was.at) / Math.max(0.05, N[b - 1].t0 - N[now - 1].t0) / this.pace;
       if (r > 0.4 && r < 2.5) this.pace = clamp(this.pace * r ** 0.25, 0.4, 4);
     }
-    this.place = { i: b - 1, sure: most, at: this.time, pace: this.pace };
+    this.place = { i: b - 1, sure: most, at: this.time, pace: this.pace, quiet: false };
   }
 }

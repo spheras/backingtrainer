@@ -1,6 +1,6 @@
 /** How well the score follows somebody who practises alone.  node tests/follow_bench.mjs DIR [recording]   (made by python -m bt.followcases DIR)
  * FOLLOW=file.ts measures another version; BLOCK=samples at 12 kHz that arrive at once, so the wait for them is in the figures;
- * ALL=1 shows every note; SET='{"skip":0.01}' tries other numbers in the model. */
+ * GAIN=0.05 is a deaf microphone; ALL=1 shows every note; SET='{"skip":0.01}' tries other numbers in the model. */
 import { readFileSync, readdirSync } from 'node:fs';
 import { registerHooks } from 'node:module';
 import { pathToFileURL } from 'node:url';
@@ -10,6 +10,9 @@ const dir = process.argv[2],
   show = process.argv[3],
   THREADS = 3,
   BLOCK = +(process.env.BLOCK ?? 256);
+
+const GAIN = +(process.env.GAIN ?? 1),
+  clip = (v) => Math.round(Math.max(-1, Math.min(1, v)) * 32767) / 32768; // as the worker keeps it
 
 /** The last entry of a list of [moment, …] that is not after `t` */
 const at = (l, t) => {
@@ -25,7 +28,7 @@ const at = (l, t) => {
 function measure(id, Follower) {
   const m = JSON.parse(readFileSync(`${dir}/${id}.json`, 'utf8')),
     b = readFileSync(`${dir}/${id}.f32`),
-    x = new Float32Array(b.buffer, b.byteOffset, b.length / 4),
+    x = new Float32Array(b.buffer, b.byteOffset, b.length / 4).map((v) => clip(v * GAIN)),
     [piece, way] = id.split('@'),
     log = [],
     t0 = performance.now(),
@@ -34,7 +37,7 @@ function measure(id, Follower) {
   fo.go(m.start);
   for (let k = 0; k < x.length; k += BLOCK) {
     const p = fo.feed(x.subarray(k, k + BLOCK), k / m.sr);
-    if (p) seen.push([Math.min(x.length, k + BLOCK) / m.sr, p.i]);
+    if (p && p.i !== seen.at(-1)[1]) seen.push([Math.min(x.length, k + BLOCK) / m.sr, p.i]);
   }
   const c = {
       piece,
@@ -57,7 +60,10 @@ function measure(id, Follower) {
   // A verse written twice: whoever comes to it from elsewhere is at both, and nobody could tell which. It counts as right, and apart.
   const run = [];
   T.forEach(([, i, w], k) => {
-    run[k] = k && w !== 'back' && w !== 'ahead' && w !== 'stop, and back' && Math.abs(i - T[k - 1][1]) < 3 ? run[k - 1] + 1 : 1;
+    run[k] =
+      k && w !== 'back' && w !== 'ahead' && w !== 'stop, and back' && Math.abs(i - T[k - 1][1]) < 3
+        ? run[k - 1] + 1
+        : 1;
   });
   const twin = (t, j) => {
     if (t < T[0][0]) return false;
