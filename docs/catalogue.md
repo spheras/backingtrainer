@@ -37,8 +37,9 @@ A piece is in one of the two and never moves: progress hangs from its place. A s
 | `bt/world.py` | songs of many countries, from Wikipedia | melody and chords in `scores/world.txt`, and a line in `LIST` |
 | `bt/lied.py` | songs of OpenScore (CC0) with their original piano | `python -m bt.lied <folder of MusicXML> <id>` keeps what is needed in `scores/songs`; a line in `LIST` |
 | `bt/duos.py` | studies, works for flute alone and duets, copied by hand from old editions | `scores/abc/*.abc` (notation in `copied.py`) and a line in `LIST` (those of Devienne and the canonic sonatas are in `bt/duets.py`; the Telemann fantasias and most of the Andersen studies, in `bt/solos.py`) |
-| `bt/sonatas.py` | baroque sonatas: flute and bass from the source, our own keyboard | chords in `scores/abc/*.chords`, suggested by `python -m bt.continuo` and corrected by hand |
+| `bt/sonatas.py` | baroque sonatas: flute and bass from the source, our own keyboard | chords in `scores/abc/*.chords`, suggested by `python -m bt.continuo` and corrected by hand (`-`: the keyboard is silent; `sus4`: a fourth that the figures ask for, over the bass). What is played and said of the sonatas from Shann’s editions is in `bt/shann.py` |
 | `bt/ly.py` | simple LilyPond (Mutopia and others) into `scores/abc` | `part=N` takes one movement, `part=N-M` several in one |
+| `bt/denemo.py` | the Denemo sources of Richard Shann ([what is in them](design/search/shann.md)) into `scores/abc`, with the first chords from the figures | `python -m bt.denemo FILE` lists the movements; `FILE scores/abc/NAME 'Title' MOVEMENT` writes one. They hold slips: compare with an old print |
 | `bt/legacy.py` | the catalogue of 2017 (branch `origin/compositions`) | `python -m bt.legacy <folder> [id ...]` |
 
 The first four are recorded with `python -m bt.build <id>`, the others with their own module. All of them fail if what sounds is not what is written or if a held note cannot be heard, and run the checker at the end.
