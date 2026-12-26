@@ -1,8 +1,10 @@
+import { ES_COURSE } from './es-course';
 import { ES_PATH } from './es-path';
 
 /** What the app says, in Spanish. The key is the text as it is written in the code, in English. */
 export const ES: Record<string, string> = {
   ...ES_PATH,
+  ...ES_COURSE,
   /* Places */
   Library: 'Biblioteca',
   Progress: 'Progreso',
