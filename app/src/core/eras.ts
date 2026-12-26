@@ -15,7 +15,7 @@ const WHO: Record<string, string> = Object.fromEntries(
   (
     [
       [BAR, 'Bach/JS Handel/GF Telemann/GP Pachelbel/J Purcell/H Petzold/C O’Carolan/T Liguori/A Quantz/JJ'],
-      [CLA, 'Haydn/J Mozart/WA Beethoven/L Shield/W Zelter/CF Schulz/JA'],
+      [CLA, 'Haydn/J Mozart/WA Beethoven/L Shield/W Zelter/CF Schulz/JA Devienne/F'],
       [
         ROM,
         'Schubert/F Schumann/R Schumann/C Hensel/F Reichardt/L Cornelius/P Brahms/J Weber/CM Silcher/F Gruber/FX Werner/H Chopin/F Grieg/E Dvořák/A Tchaikovsky/PI Wagner/R Gounod/C Viardot/P Massenet/J Holmès/A Andersen/J Köhler/E Fauré/G Elgar/E Sullivan/A Tegnér/A Ebel/E Gauntlett/HJ',

@@ -1,0 +1,23 @@
+X:1
+T:Canonic Sonata No. 4, 2
+C:Georg Philipp Telemann
+%From "XIIX Canons melodieux", Paris 1738, where only one part is printed: the second flute reads the same line 1 bar later,
+%and stops at the sign near the end, on a note that is held here until both finish. Its wedges are written as dots.
+%The edition has no sharp on the F that comes down in bar 27, although it repeats it when it wants it: it is left natural.
+M:4/4
+L:1/16
+K:Gm
+V:1
+(G2G2) (BA)&(BG) (d2d2) (ed)&(ed) | g2(b/a/g) d'2g2 Tg2^f2 z2a2 | (b/a/g)d2 (B/A/G)b2 .a2d2 D2d2 | g2(ba) g2c2 f2F2 z2B2 | e2(gf) e2e2 e2(dc) dBcd |
+G2(ed) c2B2 AFGA B2B2- | B2AB c2c2- c2Bc defd | EgfG TA4 B4 z4 | z4 z2e2 .d(fed) .d(fed) | (G=B)&(ce) .d2.c2 .=B(dcB) .B(dcB) |
+(fd)&(ec) (G=B)&(ce) d2g2 z2g2 | z2G2 z2G2 z2ec d2T=B2 | (cG)&(EG) (ce)&(ge) (cG)&(ce) F2G2 | c4 z4 z2(eg) (fe)&(df) |
+e2(e/d/c) d2(d/c/B) TB2A2 z2BA | G2g2 G2g2 g=ef2 {g}^f2(ga) | (B2B2) (BA)&(BG) (d2d2) (ed)&(ed) | g2(b/a/g) d'2g2 Tg2^f2 z2a2 |
+(b/a/g)d2 (B/A/G)b2 .a2.d2 D2d2 | g2(ba) g2c2 f2F2 z2B2 | e2(gf) e2A2 d2D2 d2G2 | c2(ed) c2c2 c2(BA) BGAB | E2(cB) A2G2 ^FD=E^F G2G2- |
+G2^FG A2A2- A2GA BcdB | ecab T^F3^f G2b2 z2G2 | c2^c2 d2a2 (ba)&(gf) (ed)&(cB) | A^fga T^f3g (g=f)&(ed) (cB)&(AG) | Ddec d2D2 G4 z4 |]
+V:2
+Z | (G2G2) (BA)&(BG) (d2d2) (ed)&(ed) | g2(b/a/g) d'2g2 Tg2^f2 z2a2 | (b/a/g)d2 (B/A/G)b2 .a2d2 D2d2 | g2(ba) g2c2 f2F2 z2B2 |
+e2(gf) e2e2 e2(dc) dBcd | G2(ed) c2B2 AFGA B2B2- | B2AB c2c2- c2Bc defd | EgfG TA4 B4 z4 | z4 z2e2 .d(fed) .d(fed) |
+(G=B)&(ce) .d2.c2 .=B(dcB) .B(dcB) | (fd)&(ec) (G=B)&(ce) d2g2 z2g2 | z2G2 z2G2 z2ec d2T=B2 | (cG)&(EG) (ce)&(ge) (cG)&(ce) F2G2 |
+c4 z4 z2(eg) (fe)&(df) | e2(e/d/c) d2(d/c/B) TB2A2 z2BA | G2g2 G2g2 g=ef2 {g}^f2(ga) | (B2B2) (BA)&(BG) (d2d2) (ed)&(ed) |
+g2(b/a/g) d'2g2 Tg2^f2 z2a2 | (b/a/g)d2 (B/A/G)b2 .a2.d2 D2d2 | g2(ba) g2c2 f2F2 z2B2 | e2(gf) e2A2 d2D2 d2G2 | c2(ed) c2c2 c2(BA) BGAB |
+E2(cB) A2G2 ^FD=E^F G2G2- | G2^FG A2A2- A2GA BcdB | ecab T^F3^f G2b2 z2G2 | c2^c2 d2a2 (ba)&(gf) (ed)&(cB) | A^fga T^f3g g4 z4 |]

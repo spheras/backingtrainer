@@ -1,0 +1,25 @@
+X:1
+T:Canonic Sonata No. 2, 1
+C:Georg Philipp Telemann
+%From "XIIX Canons melodieux", Paris 1738, where only one part is printed: the second flute reads the same line 3 bars later,
+%and stops at the sign near the end, on a note that is held here until both finish. Its wedges are written as dots.
+M:4/4
+L:1/8
+K:Gm
+V:1
+z2 d2 G2 g2 | (g4 ^f2) {ga}b2 | Ta2 g2 {b}a2 (g^f) | g4 z2 B2 | (B4 A2) {Bc}d2 | Tc2 B2 {d}c2 (BA) | BdcB e2 d2 | c2 F2 f4 | z4 f4 | z4 f4 |
+z2 f2 (ga)&(bg) | (ba)&(gf) (ga)&(bg) | (ba)&(gf) (ga)&(bg) | (ag) f4 T=e2 | f2 A2 B2 c2 | F2 f4 =e2 | f2 A2 B2 c2 | F2 (_e2 d2 c2) |
+{B}TA2 (GF) (B4 | A2) (e2 d2 c2) | {B}TA2 (GF) f4 | z2 f2 (ed)&(cB) | c2 A2 B2 E2 | F4 TA4 | B4 z4 | (e4 d2) g2 | f2 e4 dc | dfed gfed |
+c2 G2 =B2 G2 | d2 G2 c4- | c4 T=B4 | c2 de Td4 | f2 (df) e2 (ce) | d2 _a2 g2 f2 | e2 dc T=B2 cd | G8- | G4 z4 | z4 f4- | f2 (gf) =e2 d2 |
+^c2 A2 =e2 A2 | a2 A2 d2 D2 | G4 z4 | A4 z4 | F4 z4 | BAGF =E2 D2 | ^c2 (d=e) A2 ^c2 | d=efg a2 d2 | g2 (ba) b4- | b2 (ag) f2 T=e2 | d4 z4 | _e6 d2 |
+c2 b2 a2 g2 | ^f2 D2 d4- | d2 c2 g2 f2 | e2 d2 c2 B2 | AcBA B2 D2 | E2 e4 d2 | c2 B2 A2 G2 | D4 z4 | g4 G4 | z2 (g2 a2 b2) | B2 g2 A2 T^f2 |
+g2 (ba)(gf)&(ed) | e4 z4 | d2 (Bd) c2 (Ac) | B4 z4 | c2 (ed)(cB)&(AG) | T^F2 G2 A2 D2 | z4 d4 | z4 e4 | z4 c2 BA | B2 dc B2 A2 | G2 (ed)(cB)&(AG) |
+T^F2 G2 A2 D2 | G2 b2 D2 T^f2 | g4 z4 |]
+V:2
+Z | Z | Z | z2 d2 G2 g2 | (g4 ^f2) {ga}b2 | Ta2 g2 {b}a2 (g^f) | g4 z2 B2 | (B4 A2) {Bc}d2 | Tc2 B2 {d}c2 (BA) | BdcB e2 d2 | c2 F2 f4 | z4 f4 |
+z4 f4 | z2 f2 (ga)&(bg) | (ba)&(gf) (ga)&(bg) | (ba)&(gf) (ga)&(bg) | (ag) f4 T=e2 | f2 A2 B2 c2 | F2 f4 =e2 | f2 A2 B2 c2 | F2 (_e2 d2 c2) |
+{B}TA2 (GF) (B4 | A2) (e2 d2 c2) | {B}TA2 (GF) f4 | z2 f2 (ed)&(cB) | c2 A2 B2 E2 | F4 TA4 | B4 z4 | (e4 d2) g2 | f2 e4 dc | dfed gfed |
+c2 G2 =B2 G2 | d2 G2 c4- | c4 T=B4 | c2 de Td4 | f2 (df) e2 (ce) | d2 _a2 g2 f2 | e2 dc T=B2 cd | G8- | G4 z4 | z4 f4- | f2 (gf) =e2 d2 |
+^c2 A2 =e2 A2 | a2 A2 d2 D2 | G4 z4 | A4 z4 | F4 z4 | BAGF =E2 D2 | ^c2 (d=e) A2 ^c2 | d=efg a2 d2 | g2 (ba) b4- | b2 (ag) f2 T=e2 | d4 z4 | _e6 d2 |
+c2 b2 a2 g2 | ^f2 D2 d4- | d2 c2 g2 f2 | e2 d2 c2 B2 | AcBA B2 D2 | E2 e4 d2 | c2 B2 A2 G2 | D4 z4 | g4 G4 | z2 (g2 a2 b2) | B2 g2 A2 T^f2 |
+g2 (ba)(gf)&(ed) | e4 z4 | d2 (Bd) c2 (Ac) | B4 z4 | c2 (ed)(cB)&(AG) | T^F2 G2 A2 D2 | z4 d4 | z4 e4 | z4 c2 BA | B2 dc B2 A2 | G4 z4 |]

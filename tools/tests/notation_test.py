@@ -6,7 +6,7 @@ from fractions import Fraction as F
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from bt import check, tidy
+from bt import check, copied, score, tidy
 
 
 def faults(path):
@@ -141,3 +141,21 @@ with tempfile.TemporaryDirectory() as tmp:
             assert tidy.tidy(f) and not faults(f), (name, faults(f))
             assert not tidy.tidy(f), f"{name}: tidying twice is not the same as once"
         print("ok  ", name)
+
+# The small notes at the ends of a bar: those that finish a trill belong to its last note, and those that open a bar do not move the note after them
+with tempfile.TemporaryDirectory() as tmp:
+    f = Path(tmp) / "x.abc"
+    f.write_text("X:1\nM:3/4\nL:1/8\nK:G\nG2 B2 Tc2 {Bc} | {ef}d4 z2 |]\n", encoding="utf-8")
+    head, voices = copied.read(f)
+    one, two = voices[0]
+    assert len(one.notes[-1].after) == 2 and not two.notes[0].after and len(two.notes[0].grace) == 2
+    copied.musicxml(head, voices[0], f.with_suffix(".musicxml"))
+    assert not faults(f.with_suffix(".musicxml"))
+    seen = score.verify(f.with_suffix(".musicxml"))[0]
+    want = [[float(n.q), float(n.d), n.midi] for b in voices[0] for n in b.notes if n.name]
+    drawn = {(round(q, 2), p) for q, _, p in check.on_time(seen, want)}
+    assert {(q, p) for q, _, p in want} <= drawn, (want, seen)
+    assert {(q, p) for q, _, p in want} - {(round(q, 2), p) for q, _, p in seen}, (
+        "on_time is no longer needed"
+    )
+    print("ok   small notes at the ends of a bar")

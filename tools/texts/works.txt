@@ -5,3 +5,15 @@ telemann-fantasia-8|One flute that sounds like two: the low notes are the bass a
 bach-partita|The great Baroque work for flute alone: four dances and not a single bar of accompaniment. It asks for breath and patience. The Sarabande is the way in.
 concierto-sol|A concerto that Bach arranged to play on his own at the keyboard, with the leading part for the flute. Two lively movements and a short Adagio in between.
 sonata-la|A sonata by Bach for violin and keyboard that suits the flute as well. Slow, fast, slow, fast: in the third, the two parts chase each other and never meet.
+devienne-duos-1|The first three of the eighteen duets in the method of Devienne, one of the first flute teachers of the Paris Conservatoire. Fast, minor and playful: the easiest place to start playing with somebody else.
+devienne-duos-2|Three duets from Devienne’s method, in G major and E minor. An Allegro slurred two by two, a small minuet and a clockwork toy where each flute fills the rests of the other.
+devienne-duos-3|Three duets from Devienne’s method, in D major and B minor, the friendliest keys on the flute. In the last one, the two parts answer each other in semiquavers.
+devienne-duos-4|Three duets from Devienne’s method, in A major and F sharp minor. The sharps arrive here, with dotted rhythms, triplets and an Adagio worth taking time over.
+devienne-duos-5|Three duets from Devienne’s method, in F major and D minor: a Moderato with its little surprises, an Andante and a Presto that is over in half a minute.
+devienne-duos-6|The last three duets of Devienne’s method, in B flat major and G minor. The longest ones, with a song in the middle and a pair of minuets to finish.
+telemann-canon-1|One part for two flutes: the second plays the same as the first, one bar later. Telemann had six sonatas like this printed in Paris in 1738, and this is the clearest of them to begin with.
+telemann-canon-2|A canon at a distance: in the Presto the second flute waits three bars, and in the other two movements, two. G minor, with a Largo in B flat in the middle.
+telemann-canon-3|The most brilliant of the six canonic sonatas, in D major. The two flutes go only one bar apart, so there is always something happening and nowhere to hide.
+telemann-canon-4|D minor, with a very ornate slow movement and a Presto that brightens up in the middle. The slurs and small notes are those of the 1738 edition: they are half of the music.
+telemann-canon-5|The longest of the six canonic sonatas, in A major: a Vivace that trips across the beat, a song in B minor and a joke in 6/8 to finish.
+telemann-canon-6|The last of the six canonic sonatas, in A minor, full of silences that the other flute fills. In the middle, a Soave that rocks the two together.

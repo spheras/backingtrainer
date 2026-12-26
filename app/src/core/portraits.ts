@@ -7,6 +7,7 @@ const WHO: Record<string, string> = {
   'Brahms/J': 'brahms',
   'Tchaikovsky/PI': 'tchaikovsky',
   'Chopin/F': 'chopin',
+  'Devienne/F': 'devienne',
   'Dvořák/A': 'dvorak',
   'Elgar/E': 'elgar',
   'Fauré/G': 'faure',
@@ -56,4 +57,4 @@ export const SCENES = Object.keys(MADE).map((k) => k.split('/').pop()!.replace('
 export const figure = (c: { id: string; composer: string }): string | undefined =>
   MADE[`../assets/scenes/${c.id}.webp`] ?? face(c.composer);
 export const PAINTERS =
-  'E. G. Haussmann (Bach), J. K. Stieler (Beethoven), C. Brasch (Brahms), É. Reutlinger (Tchaikovsky), L.-A. Bisson (Chopin), F. Hanfstaengl (Clara Schumann, Wagner), J. S. Sargent (Fauré), Bayard & Bertall (Gounod), S. Stief (Gruber), B. Denner (Handel), T. Hardy (Haydn), M. D. Oppenheim (Hensel), J. J. Williams (Liliʻuokalani), E. Pirou (Massenet), J. N. della Croce (Mozart), J. Closterman (Purcell), J. F. Gerhard (Quantz), H. Manuel (Satie), W. A. Rieder (Schubert), J. Kriehuber (Schumann), C. F. Doerr (Silcher), Ellis & Walery (Sullivan), V. D. Preisler (Telemann), C. Bardua (Weber)';
+  'E. G. Haussmann (Bach), J. K. Stieler (Beethoven), C. Brasch (Brahms), É. Reutlinger (Tchaikovsky), L.-A. Bisson (Chopin), J.-L. David (attr., Devienne), F. Hanfstaengl (Clara Schumann, Wagner), J. S. Sargent (Fauré), Bayard & Bertall (Gounod), S. Stief (Gruber), B. Denner (Handel), T. Hardy (Haydn), M. D. Oppenheim (Hensel), J. J. Williams (Liliʻuokalani), E. Pirou (Massenet), J. N. della Croce (Mozart), J. Closterman (Purcell), J. F. Gerhard (Quantz), H. Manuel (Satie), W. A. Rieder (Schubert), J. Kriehuber (Schumann), C. F. Doerr (Silcher), Ellis & Walery (Sullivan), V. D. Preisler (Telemann), C. Bardua (Weber)';

@@ -1,0 +1,11 @@
+X:1
+T:Duet No. 9
+C:François Devienne
+%From his method for the flute, 1794. The wedges of the old edition are written as dots, its crosses as trills.
+M:2/4
+L:1/8
+K:D
+V:1
+|: (a/f/).d'/.c'/ .b/.a/.g/.f/ | g2z2 | (g/e/).e'/.d'/ .c'/.b/.a/.g/ | f2z2 | (a/^g/).b/.a/ (=g/f/).e/.d/ | (c2d2) | (e/d/).e/.f/ (g/a/)&(f/g/) | eee2 :|: (e/d/).c/.d/ (e/f/).g/.e/ | ddd2 | (e/d/).c/.d/ (e/f/).g/.a/ | fff2 | (b/a/).g/.a/ (b/c'/).d'/.b/ | a2d'2 | (a/b/)&(g/a/) (f/g/)&(e/f/) | ddd2 :|
+V:2
+|: d2zd | (e/f/).g/.f/ (e/d/).c/.B/ | A2zc | (d/e/).f/.g/ (a/f/).e/.d/ | (c2d2) | (a/^g/).b/.a/ (=g/f/).e/.d/ | (c/B/).c/.d/ (e/f/).d/.e/ | ccc2 :|: G4 | (F/E/).F/.G/ (A/B/).c/.d/ | c4 | (d/c/).B/.A/ (G/F/).E/.D/ | G2g2- | g.f/.e/ (f/e/).d/.e/ | (f/g/)&(e/f/) (A/B/)&(G/A/) | FFF2 :|

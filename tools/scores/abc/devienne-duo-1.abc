@@ -1,0 +1,15 @@
+X:1
+T:Duet No. 1
+C:François Devienne
+%From his method for the flute, 1794. The wedges of the old edition are written as dots, its crosses as trills.
+M:2/2
+L:1/8
+K:C
+V:1
+|: (cB).c.d (ed).e.f | g2g2g2z2 | z2f2d2f2 | (ef).g.e c2z2 | (cB).c.d (ed).e.^f | g2g2g2z2 | z2a2^f2d2 | (ga).b.a g2z2 :|:
+(=fg).f.e (de).f.g | e2e2e2z2 | z2g2e2c2 | (dc).B.c d2z2 | (fg).f.e (de).f.g | e2e2e2z2 | z2c'2a2^f2 | (g^f).g.a (g=f).e.d |
+(cB).c.d (ed).e.f | g2g2g2z2 | z2f2d2g2 | (c'b).a.g (fe).d.c | (ag).f.e d2g2 | c2c2c2z2 :|
+V:2
+|: c2c2c2c2 | (BA).G.A (BA).B.c | d4B2d2 | c2c2 (cG).E.G | c2c2c2c2 | (BA).G.A (BA).B.^c | d2d2c2c2 | (Bc).d.c B2z2 :|:
+(de).d.c (Bc).d.e | (cG).E.G (ce).c.G | E4G2c2 | (BA).G.A (BA).B.c | (de).d.c (Bc).d.e | (cd).e.d (cB).A.G | ^F4A2c2 | B2z2z4 |
+c2c2c2c2 | (BA).G.A (BA).B.c | d2D2G2F2 | E2E2E2E2 | F2.A.G F2F2 | E2E2E2z2 :|
