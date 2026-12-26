@@ -57,6 +57,19 @@ It is not recorded: `audio/voice.ts` plays it on the spot from six real notes (`
 - `ear_bench.mjs` judges every recording whole and as if the player had stopped after 5, 8, 13 and 20 seconds. Limits tuned with some pieces have to be checked with others (`python -m bt.earcases DIR piece ...`): that is where the last faults were. `JUDGE=file.ts` measures another version.
 - **Listening back.** The worker also keeps the microphone at 24 kHz. On stopping, the last pass goes to the stand (`saveTake`), which lets it go when another take begins or the piece is left: nothing is written anywhere. `Engine.replay` plays it alone and gives `where()` the same pass, so the cursor and the page follow with the code of always; the moment comes from `Report.delay`. With a loudspeaker the band is in the take too. While `review` is on, whatever plays plays the take.
 
+## The score follows the player
+
+“Follow me”, beside the guide (`led` in `Stand.vue`): the app makes no sound at all, not even a count-in, and the mark and the page go with whoever plays. It is a choice of each piece (`PieceState.follow`), for the solo voice, and it is not offered to children. Without a microphone it says so and goes back to normal playing.
+
+- **The ear.** In this mode `tap.worklet.js` sends blocks of 1024 samples and `ear.worker.ts` gives them to `audio/follow.ts` as they come; it answers with a `Place`: which note, since when, at what pace, and whether nothing sounds. The recording is kept as always, for listening back.
+- **`Hearing`** looks every 15 ms at the last 30 ms: how well each semitone explains them, whether a sound has just begun, how far from 440 the player is tuned, and whether it is somebody talking.
+- **`Follower`** is a hidden Markov model over the written notes: sounding, silent after it, or playing something that is not written. Going on costs nothing, jumping costs a lot, and less to the start of a bar. The mark moves among the notes around as soon as one is likelier, and goes far away only when that place is almost sure. When in doubt it stays. In a silence nothing changes, however long it is.
+- **The mark.** `core/trail.ts` turns the places into the moment of the score: within a note it advances at the pace of the player, slower and slower, and never reaches the next one. `where()` in the stand gives that instead of `engine.where()`, and everything that draws goes on as always. Listening back uses the same steps (`Kept.steps`).
+- A bar that is touched, the arrows and the pedal say where the player is (`send`); they do not stop anything. It ends by itself only after the last note, and a silence never ends it.
+- Its limits: between two verses that are the same nobody can know which one it is, and it stays with the nearest; a row of the same note, badly tongued, is counted by its time; after a jump it needs three or four notes.
+
+`python -m bt.followcases DIR [piece ...|aside]`, in `tools/`, makes simulated practice (wrong notes, stops, going back, skipping, another flute with noise, talk) with the truth beside it, and `node tests/follow_bench.mjs DIR`, in `app/`, measures. The numbers of the model (`F`) are tuned with the pieces of `PIECES`; those of `ASIDE` are only for the final figures.
+
 ## Catalogue
 
 Filters with counts are in `core/filter.ts` (a new facet is one entry in `FACETS`) and orders in `core/catalog.ts`. The filter at hand (`ui/Bar.vue`) is that of the order in use (`BAR`), and what was chosen stays when the order changes. The style of each composer is in `core/eras.ts`; a test says if somebody is missing. The movements of a work (`work-1`, “Work · 1”) are shown as a single card (`core/works.ts`, `Work.vue`) and played one after another (`route.suite`). Instruments (transposition and comfortable range) are in `core/instruments.ts`: a score is offered to every instrument it fits.

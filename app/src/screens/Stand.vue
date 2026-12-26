@@ -27,7 +27,7 @@ import {
   works,
 } from '../core/state';
 import { useBusy } from '../core/awake';
-import { engine, type PassPlan } from '../audio/engine';
+import { engine, type PassPlan, type Where } from '../audio/engine';
 import { layoutScore, loadScore, type Parsed } from '../score/client';
 import { Director } from '../fx/director';
 import { rgb, type Staff } from '../fx';
@@ -35,7 +35,8 @@ import { SCALE, channels, colours, leadStyle, pageStyle, paperOf, inkOf, toneOf 
 import { Cursor, Frame } from '../fx/cursor';
 import { voice } from '../audio/voice';
 import { drone } from '../audio/drone';
-import { Ear, type Expected, type Heard, type Report } from '../audio/ear';
+import { Ear, type Expected, type Heard, type Place, type Report } from '../audio/ear';
+import { along, lead, type Step } from '../core/trail';
 import { friend } from '../core/friends';
 import { NOTES } from '../audio/pitch';
 import { LATE, arrow, brackets, circle, ratingFor } from '../core/verdict';
@@ -116,6 +117,7 @@ async function open() {
     if (part.value === 2 && i.second)
       i = { ...i, solo: i.second, second: i.solo, played: i.played?.slice().reverse() };
     info.value = i;
+    notes = null;
     const tr = profile.value?.transpose ?? 0,
       name = tr ? transposition(tr) : '';
     const f = await pieceFiles(props.card, (p) => (progress.value = p * 0.8), part.value);
@@ -495,7 +497,7 @@ const touch = {
     } else settings.zoom = z;
   },
   hold(x: number, y: number) {
-    if (phase.value !== 'ready' || kids.value || done.value || jot.on) return false;
+    if (phase.value !== 'ready' || kids.value || done.value || jot.on || led.value) return false;
     const b = barUnder(x, y);
     if (b < 0) return false;
     held = b;
@@ -543,28 +545,39 @@ let lit: Point | null = null,
   lastSys = -1,
   manual = 0,
   anim = 0,
+  smooth = 0,
   idx = 0;
 function draw(jump = false, dt = 0) {
   if (!pts.length || !map) return;
-  const w = phase.value === 'playing' ? e.where() : null,
-    q = w ? map.pos(w.media) : pos.value;
+  const w = phase.value === 'playing' ? where() : null,
+    q = w ? map.pos(w.media) : pos.value,
+    free = !!w && trail() !== null; // whoever leads is the player: nothing is ahead of them
   if (idx >= pts.length || pts[idx].q > q) idx = 0;
   while (idx + 1 < pts.length && pts[idx + 1].q <= q + 1e-6) idx++;
   const a = pts[idx],
     moving = w?.state === 'play',
     speed = moving ? (map.pos(w!.media + 0.1) - q) * 10 * w!.rate : 0,
     b = pts[idx + 1];
-  if (settings.cursor === 'frame')
+  if (settings.cursor === 'frame') {
+    marks.value!.classList.toggle(
+      'near',
+      free && !!lit && lit.s === a.s && Math.abs(pts.indexOf(lit) - idx) < 4,
+    );
     frame!.draw(
       a,
       b && !(loop.value && b.q >= parsed.value!.bars[loop.value[1]].end - 1e-6) ? b : null,
       sys,
       q,
-      speed,
+      free ? 0 : speed,
       hue.value !== 'none' && a.hue >= 0 ? cols.value[a.hue] : '',
     );
-  else cursor!.draw(q, speed, dt);
-  const on = moving && !a.rest ? a : null;
+  } else if (free) {
+    // It is told where it is at each note, and gets there without a jerk
+    const by = q - smooth;
+    smooth = by < 0 || by > 1.5 ? q : smooth + by * (1 - Math.exp(-dt / 0.045));
+    cursor!.draw(smooth, by > 0.02 || steps.at(-1)?.quiet === false ? speed : 0, dt);
+  } else cursor!.draw(q, speed, dt);
+  const on = moving && !a.rest && !(trailing.value && waiting.value) ? a : null;
   if (on !== lit) {
     lit?.els.forEach((g) => g.classList.remove('on'));
     on?.els.forEach((g) => g.classList.add('on'));
@@ -574,7 +587,10 @@ function draw(jump = false, dt = 0) {
   const frac = clamp(q / parsed.value!.end, 0, 1);
   if (line.value) line.value.style.transform = `scaleX(${frac})`;
   if (rider.value) rider.value.style.transform = `translateX(${(frac * (W - 64)).toFixed(1)}px)`;
-  const c = pts[Math.min(idx + 2, pts.length - 1)];
+  let far = Math.min(idx + 2, pts.length - 1);
+  // At the pace of the player there has to be time to read what comes
+  if (free) while (far < pts.length - 1 && map.sec(pts[far].q) < w!.media + 0.7 * w!.rate) far++;
+  const c = pts[far];
   const next = loop.value && w && c.q >= parsed.value!.bars[loop.value[1]].end ? a : c;
   if ((jump || next.s !== lastSys) && performance.now() > manual) {
     lastSys = next.s;
@@ -812,7 +828,7 @@ function setSolo(on = !solo.value) {
   if (on) void conjure();
 }
 async function conjure() {
-  if (e.hasSolo || making.value) return;
+  if (e.hasSolo || making.value || led.value) return;
   // The music waits for it, and goes on from the same bar
   resume = phase.value === 'playing';
   if (resume) halt();
@@ -851,7 +867,7 @@ async function open_ear(): Promise<boolean> {
     await e.unlock();
     await ear.open(e.ctx, e.output);
     micAt = performance.now();
-    if (!alive || !settings.ear) {
+    if (!alive || !(settings.ear || led.value)) {
       ear.close();
       return false;
     }
@@ -866,8 +882,8 @@ watch(
   () => settings.ear,
   (v) => {
     volumes();
-    if (!v) ear.close();
-    else void open_ear();
+    if (v) void open_ear();
+    else if (!led.value) ear.close();
   },
 );
 /* ── Listening back: only what the microphone took, with the score going by. Until another take begins or the piece is left. ── */
@@ -877,6 +893,7 @@ interface Kept {
   run: (typeof e.log)[number];
   /** second of the recording where it was stopped */ end: number;
   level: number;
+  /** when the score followed the player: where they were at each second of the take */ steps?: Step[];
 }
 const kept = shallowRef<Kept | null>(null),
   /** Listening back instead of playing: until it is left, everything that plays, plays the take */
@@ -904,19 +921,22 @@ async function saveTake() {
   if (!ear.on || !last || most < 2) return;
   try {
     await new Promise((ok) => setTimeout(ok, 450)); // the last of it is still on its way
-    const { x, at, rate } = await ear.take(last.run.play - 0.5, now + 0.4);
-    if (id !== takes || !alive || !x.length) return;
-    const sound = e.ctx.createBuffer(1, x.length, rate),
-      y = sound.getChannelData(0),
-      loud = [];
-    for (let i = 0; i < x.length; i++) y[i] = x[i] / 32768;
-    // Microphones hear from very little to a lot: all takes are heard at the same strength, whatever a knock may do
-    for (let i = 0; i < x.length; i += 23) loud.push(Math.abs(y[i]));
-    const peak = loud.sort((a, b) => a - b)[Math.floor(loud.length * 0.995)];
-    kept.value = { ...last, sound, at, level: Math.min(16, 0.4 / Math.max(peak, 1e-4)) };
+    const t = await ear.take(last.run.play - 0.5, now + 0.4);
+    if (id !== takes || !alive || !t.x.length) return;
+    kept.value = { ...last, ...sounding(t) };
   } catch {
     /* the microphone was closed meanwhile: there is nothing to listen to */
   }
+}
+function sounding({ x, at, rate }: Awaited<ReturnType<Ear['take']>>) {
+  const sound = e.ctx.createBuffer(1, x.length, rate),
+    y = sound.getChannelData(0),
+    loud = [];
+  for (let i = 0; i < x.length; i++) y[i] = x[i] / 32768;
+  // Microphones hear from very little to a lot: all takes are heard at the same strength, whatever a knock may do
+  for (let i = 0; i < x.length; i += 23) loud.push(Math.abs(y[i]));
+  const peak = loud.sort((a, b) => a - b)[Math.floor(loud.length * 0.995)];
+  return { sound, at, level: Math.min(16, 0.4 / Math.max(peak, 1e-4)) };
 }
 function listen(at?: number) {
   const k = kept.value;
@@ -926,17 +946,23 @@ function listen(at?: number) {
   done.value = null;
   // From the beginning, unless a bar was touched
   const chosen = at ?? (review.value || pos.value !== rest ? pos.value : null),
-    s = chosen === null ? k.run.from : map.sec(chosen),
-    a = s >= k.run.from - 0.01 && s < k.end - 0.5 ? s : k.run.from;
+    s =
+      chosen === null
+        ? k.run.from
+        : k.steps
+          ? (k.steps.find((x) => x.i >= 0 && tune()[x.i].q >= chosen - 1e-3)?.t ?? k.run.from)
+          : map.sec(chosen),
+    a = s >= k.run.from - 0.01 && s < k.end - 0.5 ? s : k.run.from,
+    media = k.steps ? along(k.steps, a, tune()) : a;
   review.value = true;
-  from = barAt(parsed.value!.bars, map.pos(a + 0.001));
-  plans = [{ from: a, to: k.end } as PassPlan];
+  from = barAt(parsed.value!.bars, map.pos(media + 0.001));
+  plans = [{ from: media, to: k.steps ? Infinity : k.end } as PassPlan];
   phase.value = 'playing';
   replaying.value = true;
   e.delay = speaker.value.delay;
   e.replay(
     k.sound,
-    k.run.play + (a - k.run.from) / k.run.rate + (late || e.lag) - k.at,
+    k.run.play + (a - k.run.from) / k.run.rate + (k.steps ? 0 : late || e.lag) - k.at,
     { from: a, to: k.end, rate: k.run.rate, speed: k.run.speed },
     k.level,
   );
@@ -1123,10 +1149,14 @@ async function play(at?: number) {
   done.value = null;
   forget();
   drop();
-  if (hears.value && info.value?.solo.length && !ear.on) {
-    if (!(await open_ear())) toast(micError.value || t('The microphone could not be opened'));
+  if ((led.value || hears.value) && sings.value && !ear.on) {
+    if (!(await open_ear())) {
+      toast(t(micError.value || 'The microphone could not be opened'));
+      if (led.value) setLed(false);
+    }
     if (!alive || phase.value !== 'ready') return;
   }
+  if (led.value) return pursue(at ?? pos.value);
   if (hush.value && ear.on && wanted.value && settings.volSolo > 0.02 && !hushed) {
     hushed = true;
     toast(t('The guide flute is silent while I listen to you'), t('Let it play'), () => setSolo(true));
@@ -1171,9 +1201,8 @@ function roll(speed: number) {
   cancelAnimationFrame(raf);
   raf = requestAnimationFrame(tick);
 }
-function seek() {
+function seek(q = map.pos(plans[lastPass]?.from ?? 0)) {
   bi = 0;
-  const q = map.pos(plans[lastPass]?.from ?? 0);
   si = 0;
   while (si < pts.length && pts[si].q < q - 1e-3) si++;
   top = view.value!.scrollTop;
@@ -1181,7 +1210,7 @@ function seek() {
 function tick(t: number) {
   if (phase.value !== 'playing') return;
   raf = requestAnimationFrame(tick);
-  const w = e.where(),
+  const w = where(),
     q = map.pos(w.media),
     ms = prev ? t - prev : 0,
     dt = Math.min(0.1, ms / 1000);
@@ -1203,7 +1232,8 @@ function tick(t: number) {
     seek();
     ungone();
   }
-  if (!replaying.value && w.state === 'play' && w.media < (plans[w.pass]?.to ?? Infinity)) {
+  const busy = !trailing.value || (!waiting.value && !idle());
+  if (busy && !replaying.value && w.state === 'play' && w.media < (plans[w.pass]?.to ?? Infinity)) {
     sess.seconds += dt;
     sess.start = Math.min(sess.start, from.q);
     sess.min = Math.min(sess.min, q);
@@ -1211,17 +1241,26 @@ function tick(t: number) {
   }
   draw(false, dt);
   animate(w, dt, ms);
+  if (trailing.value) return watchful();
   if (w.state !== 'done') return;
   if (replaying.value) {
     halt();
-    pos.value = barAt(parsed.value!.bars, map.pos(kept.value!.run.from + 0.001)).q;
+    const k = kept.value!;
+    pos.value = barAt(
+      parsed.value!.bars,
+      map.pos((k.steps ? along(k.steps, 0.1, tune()) : k.run.from) + 0.001),
+    ).q;
     draw();
   } else void finish();
 }
 function halt() {
   if (phase.value !== 'playing') return;
-  const w = e.where(),
+  const w = where(),
     q = map.pos(w.media);
+  if (trailing.value) {
+    trailing.value = false;
+    ear.leave();
+  }
   e.stop();
   cancelAnimationFrame(raf);
   phase.value = 'ready';
@@ -1245,7 +1284,8 @@ function halt() {
 }
 function pause() {
   if (phase.value !== 'playing') return;
-  if (replaying.value) {
+  if (replaying.value || trailing.value) {
+    if (trailing.value) void saveTrail();
     halt();
     return;
   }
@@ -1299,10 +1339,15 @@ async function closeSession(completed: boolean): Promise<Session | null> {
 async function finish() {
   const p = parsed.value!,
     first = p.events.find((x) => !x.rest)?.q ?? 0,
-    whole = !loop.value && sess.start <= barAt(p.bars, first).q + 1e-6;
-  noteLap(lastPass, loop.value?.[1] ?? p.bars.length - 1, whole);
-  const verdict = assess();
-  void saveTake();
+    own = trailing.value,
+    whole =
+      !loop.value && sess.start <= barAt(p.bars, first).q + 1e-6 && (!own || steps.length > pts.length * 0.4);
+  if (own) void saveTrail();
+  else {
+    noteLap(lastPass, loop.value?.[1] ?? p.bars.length - 1, whole);
+    void saveTake();
+  }
+  const verdict = own ? Promise.resolve(null) : assess();
   halt();
   rest = pos.value = 0;
   lastSys = -1;
@@ -1337,6 +1382,7 @@ const work = computed(() => works.value.find((w) => w.moves?.some((m) => m.id ==
 let leaving = 0;
 function proceed() {
   clearTimeout(leaving);
+  if (coming.value && alive && led.value) void patchState(coming.value.id, { follow: true });
   if (coming.value && alive)
     void swap({ piece: coming.value.id, stand: true, suite: true, flowing: true, loop: null });
 }
@@ -1353,6 +1399,150 @@ function again(r?: number, passage?: [number, number]) {
     pos.value = 0;
   }
   void play();
+}
+
+/* ── The score follows the player (audio/follow.ts): nothing sounds, and the time is theirs ── */
+/** Chosen for this piece. Children do not have it: they are not asked for the microphone */
+const chosen = ref(!!st.follow),
+  led = computed(() => chosen.value && sings.value && !kids.value),
+  trailing = ref(false),
+  /** listening, and nothing has been played yet */ waiting = ref(false);
+let steps: Step[] = [],
+  since = 0,
+  notes: ReturnType<typeof lead> | null = null;
+/** The notes of the player, with their seconds in the recording: the measure of what is long and what is short */
+const tune = () => (notes ??= lead(info.value!.solo, map, parsed.value!.bars));
+/** The way of the player through the score, now or in the take that is being heard again */
+const trail = () => (trailing.value ? steps : replaying.value ? (kept.value?.steps ?? null) : null);
+function where(): Where {
+  const l = trail();
+  if (!l) return e.where();
+  const w = trailing.value ? null : e.where(),
+    t = w ? w.media : e.ctx.currentTime,
+    media = along(l, t, tune());
+  return {
+    state: w?.state === 'done' ? 'done' : 'play',
+    media,
+    pass: 0,
+    rate: 1 / (l.findLast((s) => s.t <= t) ?? l[0]).pace,
+    speed: 1,
+    beat: -1,
+  };
+}
+function setLed(on: boolean) {
+  if (phase.value === 'playing') pause();
+  chosen.value = on;
+  void patchState(props.card.id, { follow: on || undefined });
+  micError.value = '';
+  if (on) {
+    loop.value = null;
+    // Better to know now than with the instrument at the lips
+    void open_ear().then((ok) => {
+      if (ok || !alive || !chosen.value) return;
+      toast(t(micError.value || 'The microphone could not be opened'));
+      setLed(false);
+    });
+  } else if (!settings.ear) ear.close();
+  lastSys = -1;
+  draw();
+}
+/** The note of the player where a bar begins, or the first one after it */
+function firstOf(q: number) {
+  const i = tune().findIndex((n) => n.q >= q - 1e-3);
+  return i < 0 ? tune().length - 1 : i;
+}
+function pursue(at: number) {
+  const p = parsed.value!;
+  from = barAt(p.bars, at);
+  if (from.i === p.bars.length - 1) from = p.bars[0];
+  const i = firstOf(from.q),
+    now = e.ctx.currentTime;
+  settings.led = true;
+  phase.value = 'playing';
+  trailing.value = waiting.value = true;
+  since = now;
+  steps = [{ t: now, on: now, i: i - 1, wait: i, pace: 1.1, quiet: true }];
+  smooth = tune()[i].q;
+  ear.clear();
+  ear.follow(tune(), i, placed);
+  plans = [{ from: tune()[i].t0, to: Infinity } as PassPlan];
+  roll(1);
+}
+function placed(x: Place) {
+  if (!trailing.value || x.at <= since) return; // it was on its way when they said where they are going
+  const was = steps.at(-1)!,
+    same = x.i === was.i;
+  if (!same) waiting.value = false;
+  steps.push({
+    t: x.at,
+    on: same ? was.on : x.at,
+    i: x.i,
+    ...(same && was.wait !== undefined ? { wait: was.wait } : {}),
+    pace: x.pace,
+    quiet: x.quiet,
+  });
+  if (x.i < was.i) {
+    // What an effect took away is needed again
+    seek(tune()[x.i].q);
+    ungone();
+  }
+}
+/** The player touches a bar while playing: they go on from there */
+function send(bar: number) {
+  const b = parsed.value!.bars[clamp(bar, 0, parsed.value!.bars.length - 1)],
+    i = firstOf(b.q),
+    now = e.ctx.currentTime;
+  from = b;
+  ear.go(i);
+  waiting.value = true;
+  since = now;
+  steps.push({ t: now, on: now, i: i - 1, wait: i, pace: steps.at(-1)!.pace, quiet: true });
+  seek(b.q);
+  ungone();
+}
+/** Nobody has played for a while: that time is not practice */
+const idle = () => {
+  const s = steps.at(-1)!;
+  return s.quiet && e.ctx.currentTime - s.t > 4;
+};
+/** What only happens here: the end, and the ways of losing the microphone */
+function watchful() {
+  const s = steps.at(-1)!;
+  if (!ear.on || e.ctx.state !== 'running') {
+    pause();
+    toast(t('The sound was interrupted'));
+  } else if (s.i === tune().length - 1 && s.quiet && e.ctx.currentTime - s.t > 1.2) {
+    const l = steps.filter((x) => !x.quiet).map((x) => 1 / x.pace);
+    sess.rate = Math.round(clamp(l.sort((a, b) => a - b)[l.length >> 1] ?? 1, 0.4, 1.3) * 100) / 100;
+    void finish();
+  }
+}
+/** The take, with the way of the player through the score, to listen back to it */
+async function saveTrail() {
+  const id = ++takes,
+    now = e.ctx.currentTime,
+    way = steps,
+    first = way.find((s, k) => k && !s.quiet),
+    s = way.at(-1)!,
+    until = Math.min(now, s.quiet ? s.t + 1.5 : now);
+  if (!ear.on || !first || until - first.t < 2) return;
+  try {
+    await new Promise((ok) => setTimeout(ok, 250));
+    const x = await ear.take(first.t - 0.8, until + 0.2);
+    if (id !== takes || !alive || !x.x.length) return;
+    // The mark comes a moment after the note: listening back there is no need to wait for it
+    const start = Math.max(x.at, first.t - 0.8),
+      end = until - start,
+      y = way.map((s) => ({ ...s, t: s.t - start - 0.08, on: s.on - start - 0.08 }));
+    kept.value = {
+      ...sounding(x),
+      run: { n: 0, start, play: start, from: 0, to: end, rate: 1, speed: 1 },
+      end,
+      steps: y,
+    };
+  } catch {
+    /* the microphone was closed meanwhile */
+  }
 }
 
 /* ── Controls ────────────────────────────────────────── */
@@ -1402,6 +1592,12 @@ function pick() {
 let first = 0,
   last = { x: 0, y: 0, t: -1e4 };
 function tap(ev: MouseEvent) {
+  if (trailing.value) {
+    const b = barUnder(ev.clientX, ev.clientY);
+    manual = performance.now() + 1500;
+    if (b >= 0) send(b);
+    return;
+  }
   if (phase.value === 'playing') {
     pause();
     return;
@@ -1456,6 +1652,7 @@ function tap(ev: MouseEvent) {
 function step(d: number) {
   const p = parsed.value;
   if (!p) return;
+  if (trailing.value) return send(barAt(p.bars, map.pos(where().media)).i + d);
   const was = phase.value === 'playing';
   if (was) pause();
   const b = barAt(p.bars, pos.value).i;
@@ -1492,6 +1689,7 @@ function key(ev: KeyboardEvent) {
       ArrowDown: toggle,
       MediaPlayPause: toggle,
       PageUp: () => {
+        if (trailing.value) return send(from.i);
         if (phase.value === 'playing') {
           const q = from.q;
           halt();
@@ -1503,13 +1701,14 @@ function key(ev: KeyboardEvent) {
       ArrowLeft: () => step(-1),
       ArrowRight: () => step(1),
       Home: () => step(-9999),
-      '+': () => phase.value === 'ready' && !review.value && setRate(rate.value + 0.05),
-      '-': () => phase.value === 'ready' && !review.value && setRate(rate.value - 0.05),
+      '+': () => phase.value === 'ready' && !review.value && !led.value && setRate(rate.value + 0.05),
+      '-': () => phase.value === 'ready' && !review.value && !led.value && setRate(rate.value - 0.05),
       m: () => (settings.click = !settings.click),
       f: () => {
-        if (sings.value && !review.value) setSolo();
+        if (sings.value && !review.value && !led.value) setSolo();
       },
-      l: () => phase.value === 'ready' && !review.value && (loop.value ? setLoop(null) : pick()),
+      l: () =>
+        phase.value === 'ready' && !review.value && !led.value && (loop.value ? setLoop(null) : pick()),
       Escape: () => back(),
     };
   const f = on[k] ?? on[k.toLowerCase()];
@@ -1616,8 +1815,8 @@ const rated = (r: Rating) => {
   get s() {
     return {
       phase: phase.value,
-      q: phase.value === 'playing' ? map.pos(e.where().media) : pos.value,
-      where: phase.value === 'playing' ? e.where() : null,
+      q: phase.value === 'playing' ? map.pos(where().media) : pos.value,
+      where: phase.value === 'playing' ? where() : null,
       rate: live.value,
       loop: loop.value,
       systems: sys.length,
@@ -1645,6 +1844,8 @@ const rated = (r: Rating) => {
   jot,
   parsed: () => parsed.value,
   info: () => info.value,
+  steps: () => steps,
+  setLed,
 };
 </script>
 
@@ -1703,11 +1904,19 @@ const rated = (r: Rating) => {
       /></span>
     </div>
     <div
-      v-if="sings && !review && !picking && !jot.on && !done && (phase === 'ready' || phase === 'playing')"
+      v-if="
+        sings &&
+        !review &&
+        !picking &&
+        !jot.on &&
+        !done &&
+        !trailing &&
+        (phase === 'ready' || phase === 'playing')
+      "
       class="solo"
-      :class="{ made: card.made }"
+      :class="{ made: card.made, many: (card.made || card.duo) && !led }"
     >
-      <button class="btn" :aria-pressed="solo" :aria-busy="making" @click="setSolo()">
+      <button v-if="!led" class="btn" :aria-pressed="solo" :aria-busy="making" @click="setSolo()">
         <Icon :name="solo ? 'music' : 'nomusic'" :class="{ wait1: making }" />{{ solo ? t('With') : t('No') }}
         {{ card.instrument === 'Solo' ? t('guide') : t(card.instrument).toLowerCase() }}</button
       ><button
@@ -1718,15 +1927,28 @@ const rated = (r: Rating) => {
       >
         <Icon name="swap" />{{ t('Part {0}', part) }}</button
       ><button
-        v-if="card.alone"
+        v-if="card.alone && !led"
         class="btn round"
         :aria-label="t('Metronome')"
         :aria-pressed="settings.click"
         @click="settings.click = !settings.click"
       >
         <Icon name="metronome" /></button
-      ><button v-if="card.made" class="btn" :aria-pressed="settings.drone" @click="setDrone(!settings.drone)">
-        <Icon name="fork" />{{ t('Drone') }}
+      ><button
+        v-if="card.made && !led"
+        class="btn"
+        :aria-pressed="settings.drone"
+        @click="setDrone(!settings.drone)"
+      >
+        <Icon name="fork" />{{ t('Drone') }}</button
+      ><button
+        v-if="!kids"
+        class="btn lead"
+        :aria-label="t('Follow me')"
+        :aria-pressed="led"
+        @click="setLed(!led)"
+      >
+        <Icon name="follow" /><span>{{ t('Follow me') }}</span>
       </button>
     </div>
 
@@ -1784,11 +2006,12 @@ const rated = (r: Rating) => {
 
     <div v-if="phase === 'playing'" class="live">
       <span v-if="settings.fps" class="num fps">{{ fps }}</span><Icon
-        v-if="hears || replaying"
+        v-if="hears || replaying || trailing"
         :name="replaying ? 'ear' : 'mic'"
         :size="20"
       /><span v-if="replaying">{{ t('Your take') }}</span
-      ><span class="num">{{ Math.round(live * 100) }} %</span
+      ><span v-if="trailing">{{ waiting ? t('Play when you like') : t('I follow you') }}</span
+      ><span v-else-if="!kept?.steps" class="num">{{ Math.round(live * 100) }} %</span
       ><span v-if="loop && !replaying">{{ t('Lap {0}', lap + 1) }}</span
       ><button :aria-label="t('Pause')" @click.stop="pause"><Icon name="pause" :size="26" /></button>
     </div>
@@ -1817,19 +2040,24 @@ const rated = (r: Rating) => {
         >
           <Icon name="start" />
         </button>
-        <button class="btn soft" :disabled="!e.canStretch" @click="sheet = 'speed'">
+        <button v-if="!led" class="btn soft" :disabled="!e.canStretch" @click="sheet = 'speed'">
           <Icon name="speed" /><span class="num">{{ Math.round(rate * 100) }} %</span>
         </button>
         <button class="btn main go" :aria-label="t('Play')" @click="play()">
           <Icon name="play" :size="30" />
         </button>
-        <button class="btn soft" :class="{ sel: loop }" @click="loop ? (sheet = 'loop') : pick()">
+        <button v-if="!led" class="btn soft" :class="{ sel: loop }" @click="loop ? (sheet = 'loop') : pick()">
           <Icon name="loop" /><span class="lbl">{{ label }}</span
           ><span class="lbl sh num">{{
             loop ? (loop[0] === loop[1] ? loop[0] + 1 : `${loop[0] + 1}–${loop[1] + 1}`) : t('Repeat')
           }}</span>
         </button>
-        <button class="btn round soft" :aria-label="t('Volumes and metronome')" @click="sheet = 'mix'">
+        <button
+          v-if="!led"
+          class="btn round soft"
+          :aria-label="t('Volumes and metronome')"
+          @click="sheet = 'mix'"
+        >
           <Icon name="volume" />
         </button>
       </template>
@@ -1870,9 +2098,23 @@ const rated = (r: Rating) => {
       </button>
     </div>
     <div
-      v-if="
+      v-if="phase === 'ready' && led && !settings.led && !jot.on && !done && !coming && !kept"
+      class="said tips"
+    >
+      <p>
+        {{
+          t(
+            'Nothing sounds but you. Press play and start when you like: the score goes where you go, and waits when you wait. To change place, play from there or touch the bar.',
+          )
+        }}
+      </p>
+      <button class="btn soft" @click="settings.led = true">{{ t('Got it') }}</button>
+    </div>
+    <div
+      v-else-if="
         phase === 'ready' &&
         !jot.on &&
+        !led &&
         coarse &&
         !settings.shown &&
         !kids &&
@@ -2344,6 +2586,10 @@ const rated = (r: Rating) => {
     inset 0 0 0 2.5px var(--pen);
   will-change: transform;
 }
+/* It lands on each note when it is heard: a short step reads better than a leap */
+.curs.near :deep(.fr) {
+  transition: transform 0.07s ease-out;
+}
 .curs :deep(.cur) {
   position: absolute;
   left: 0;
@@ -2576,6 +2822,13 @@ const rated = (r: Rating) => {
   padding: 14px 14px 14px 22px;
   gap: 12px 22px;
 }
+.tips p {
+  margin: 0;
+  flex: 1 1 260px;
+  max-width: 440px;
+  font-weight: 400;
+  line-height: 1.45;
+}
 .tips ul {
   margin: 0;
   padding: 0;
@@ -2670,9 +2923,9 @@ const rated = (r: Rating) => {
 .stand.kids .solo {
   bottom: calc(88px + var(--sb));
 }
-/* Three buttons on the left leave little room for the ones in the middle */
+/* Several buttons on the left leave little room for the ones in the middle */
 @media (min-width: 881px) {
-  .solo.made {
+  .stand:not(.kids) .solo {
     flex-wrap: wrap-reverse;
     max-width: calc(50% - 270px);
   }
@@ -2977,11 +3230,24 @@ h3 {
     padding: 0;
   }
 }
+/* Where there is no room for the words, the drawing */
+@media (max-width: 560px) {
+  .solo.many .lead {
+    width: 56px;
+    padding: 0;
+  }
+  .solo.many .lead span {
+    display: none;
+  }
+}
 @media (max-width: 400px) {
-  .stand .solo.made {
+  .stand:not(.kids) .solo {
     gap: 7px;
   }
-  .stand .solo.made .btn:not(.round) {
+  .stand:not(.kids) .solo .btn:not(.round, .lead) {
+    padding: 0 14px 0 12px;
+  }
+  .solo:not(.many) .lead {
     padding: 0 14px 0 12px;
   }
   .ctl {

@@ -53,6 +53,7 @@ const DEFAULTS: Settings = {
   fps: false,
   ear: false,
   shown: false,
+  led: false,
   volBand: 0.9,
   volSolo: 0.7,
   volClick: 0.7,
