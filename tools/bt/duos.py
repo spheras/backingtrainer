@@ -369,10 +369,14 @@ class Clock:
                     for w in n.words:
                         if re.search(r"rit|rall|allarg", w):
                             marks.append((q, "slow"))
-                        elif re.search(r"string|accel", w):
+                        elif re.search(r"string|accel|incalz", w):
                             marks.append((q, "fast"))
-                        elif re.search(r"a tempo|Tempo I\b|\bI tempo", w):
+                        elif re.search(r"a tempo|Tempo I\b|\bI tempo|istesso tempo", w):
                             marks.append((q, "back"))
+        marks = sorted(set(marks))
+        for n in o.get("tempo", {}):  # another speed also ends what was slowing down or hurrying
+            n, into = n if isinstance(n, tuple) else (n, 0)
+            marks.append((float(voices[0][n - 1].q) + into, "back"))
         marks = sorted(set(marks))
         stop = [q for q, k in marks if k == "back"]
         for q, k in marks:

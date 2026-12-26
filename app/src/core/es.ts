@@ -771,6 +771,8 @@ export const ES: Record<string, string> = {
     'Edición antigua en dominio público: Treinta estudios fáciles y progresivos de Giuseppe Gariboldi (Augener & Co., Londres, 1892), copiada nota a nota para esta app.',
   'Old edition in the public domain: Fifteen easy exercises, book I of The Progress in Flute Playing op. 33, by Ernesto Köhler (Jul. Heinr. Zimmermann, Leipzig), copied note by note for this app.':
     'Edición antigua en dominio público: Quince ejercicios fáciles, cuaderno I de El progreso en la flauta op. 33, de Ernesto Köhler (Jul. Heinr. Zimmermann, Leipzig), copiada nota a nota para esta app.',
+  'Old edition in the public domain: Twelve exercises of medium difficulty, book II of The Progress in Flute Playing op. 33, by Ernesto Köhler (Carl Fischer, New York, 1905), copied note by note for this app.':
+    'Edición antigua en dominio público: Doce ejercicios de dificultad media, cuaderno II de El progreso en la flauta op. 33, de Ernesto Köhler (Carl Fischer, Nueva York, 1905), copiada nota a nota para esta app.',
   'Work in the public domain. Edition by Jacob Shapiro at Mutopia from the manuscript, CC0.':
     'Obra en dominio público. Edición de Jacob Shapiro en Mutopia a partir del manuscrito, CC0.',
   'Work in the public domain. Edition by Björn Sothmann at Mutopia from the Copenhagen manuscript, CC BY-SA 4.0, brought into this app.':

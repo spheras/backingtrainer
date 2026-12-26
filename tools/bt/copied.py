@@ -48,7 +48,9 @@ class Note:
     words: list = field(default_factory=list)
     grace: list = field(default_factory=list)
     lean: F = F(0)  # the written length of small notes that lean on the beat; 0 if they are crushed before it
-    joined: bool | None = False  # whether they have a slur of their own, besides the one that begins on their note; None: not even where the slur ends
+    joined: bool | None = (
+        False  # whether they have a slur of their own, besides the one that begins on their note; None: not even where the slur ends
+    )
     after: list = field(
         default_factory=list
     )  # the small notes that finish a trill, written before the bar line

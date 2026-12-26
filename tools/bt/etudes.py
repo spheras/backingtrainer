@@ -534,10 +534,110 @@ EXERCISES_1 = [
     ),
 ]
 
+EXERCISES_2 = [
+    (
+        1,
+        "C major",
+        "Allegro",
+        dict(bpm=88),
+        4,
+        "A wide sentence that starts on tied notes and pours itself out in arpeggios. Look at the slurs before playing: many begin on the second semiquaver and cross the beat, and that is where the whole difficulty lives. Later a voice climbs while the G keeps ticking beside it; listen to the one that moves.",
+    ),
+    (
+        2,
+        "A major",
+        "Allegro moderato",
+        dict(bpm=80),
+        4,
+        "It begins after a silence, high up, and comes down as if nothing had happened: tranquillo is the most serious word on the page. The fingers go in semitones and the slurs change place all the time, but none of that should be heard. The last page is an echo of an echo; keep the pitch while the sound goes away.",
+    ),
+    (
+        3,
+        "E minor",
+        "Andante a piacere",
+        dict(bpm=54, tempo={9: 96, 25: 54}),
+        5,
+        "Like a cadenza, says the title: here you are the clock. Learn it first exactly in time, and only then stretch the long notes and let the quick ones run. Between the two free pages comes an Allegro in E major that is strict and full of energy; the contrast is the whole piece.",
+    ),
+    (
+        4,
+        "A minor",
+        "Allegro",
+        dict(bpm=92),
+        4,
+        "Two slurred semitones and two repeated notes with the tongue, always the same gesture: the slur bites and the tongue barely touches. In the middle the short trills fall exactly on the beat; without them first, and then with them, and the rhythm must not change. It goes up to a high B flat and leaves by the back door, with a quiet scale and one low A.",
+    ),
+    (
+        5,
+        "D major",
+        "Moderato",
+        dict(bpm=76, beat=0.5, tempo={17: 100, 57: 76, 65: 92}),
+        4,
+        "Long notes that open like a fan: hold each tie to the end, because the next leap is born from it. Suddenly the metre is three quavers and everything spins, by semitones, round C sharp and F sharp. When the first song returns it has to sound as calm as before, though your fingers still remember the race.",
+    ),
+    (
+        6,
+        "D minor",
+        "Presto",
+        dict(bpm=150, beat=1.5),
+        4,
+        "A gallop: the arpeggio jumps up and the accent falls on a note foreign to the chord, which gives way to its neighbour. Let the accent weigh and what follows be light. In the middle, in B flat, the hoofs grow quiet and one long line rocks; the pauses there are for asking a question, not for resting.",
+    ),
+    (
+        7,
+        "D major",
+        "Allegretto",
+        dict(bpm=76, beat=1.5),
+        4,
+        "Soft and very short: a tongue like a pin, and one slur to every bar that carries the last note over the bar line. That tiny slur is the grace of the tune. In G major the same flute has to sing with a dot that never hurries. The coda goes up in slurs until it vanishes.",
+    ),
+    (
+        8,
+        "D minor",
+        "Tempo di Valse moderato",
+        dict(bpm=126, tempo={93: 92, 97: 144}),
+        4,
+        "A drawing-room waltz: the whole of the first run is only the way to the high A, so grow towards it and let the rest fall in pairs. In C major each triplet is a tune on top and two notes that accompany below; give the accent to the tune and hide the others. At the end the lights are turned down, and then everybody runs.",
+    ),
+    (
+        9,
+        "C major",
+        "Allegro moderato",
+        dict(bpm=84),
+        5,
+        "The first page is all leaps, two slurred and two short, up to the B and down to the low D again and again: let the air do the travelling and keep the chin still. Then come pages of long slurs that turn into other keys without warning; name each chord aloud before playing it. It closes by flying over two octaves from the lowest C.",
+    ),
+    (
+        10,
+        "A minor",
+        "Adagio patetico",
+        dict(bpm=36, beat=0.5, tempo={24: 42, 30: 50, 46: 40}),
+        5,
+        "A scene from an opera without words. Count in quavers, because the turns, the sextuplets and the small notes only fit if the pulse is very slow and very sure. Practise each turn as four even notes and then hide them on the way to the next. In A major the voice breathes out; before the end there is a cadenza that belongs to you.",
+    ),
+    (
+        11,
+        "D major",
+        "Moderato",
+        dict(bpm=80, beat=1.5),
+        4,
+        "Twenty-four notes under a single slur: the study is in the breath, not in the speed. Breathe before the bar line, deeply and without noise, and share the air out so that the last note is as round as the first. The passing semitones are only decoration around D, F sharp and A; look for those three and the hand will calm down.",
+    ),
+    (
+        12,
+        "A minor",
+        "Allegro vivace",
+        dict(bpm=132, tempo={29: 92, 85: 132}),
+        5,
+        "The last one gathers everything: triplets in one breath, chords that come down by semitones with an accent on each, and climbs to the high F sharp. Learn the falling chords slowly, three notes to a hand position. Halfway, a little scherzo in A major, light and with a sense of humour, before the whirlwind returns.",
+    ),
+]
+
 PRINTS = {
     "gariboldi-131": "Old edition in the public domain: Études mignonnes op. 131 by Giuseppe Gariboldi (Alphonse Leduc, Paris, 1877), copied note by note for this app from the one in the Bibliothèque nationale de France.",
     "gariboldi-30": "Old edition in the public domain: Thirty easy and progressive studies by Giuseppe Gariboldi (Augener & Co., London, 1892), copied note by note for this app.",
     "kohler-33-1": "Old edition in the public domain: Fifteen easy exercises, book I of The Progress in Flute Playing op. 33, by Ernesto Köhler (Jul. Heinr. Zimmermann, Leipzig), copied note by note for this app.",
+    "kohler-33-2": "Old edition in the public domain: Twelve exercises of medium difficulty, book II of The Progress in Flute Playing op. 33, by Ernesto Köhler (Carl Fischer, New York, 1905), copied note by note for this app.",
 }
 
 
@@ -582,5 +682,13 @@ LIST += book(
     "Op. 33, book I",
     EXERCISES_1,
     dict(palette=("#4a2a1c", "#d08a4e", "#fff0cf"), ambience="fireflies"),
+    **KOHLER,
+)
+LIST += book(
+    "kohler-33-2",
+    "Exercise",
+    "Op. 33, book II",
+    EXERCISES_2,
+    dict(palette=("#1d3b34", "#a4a85c", "#fff2c6"), ambience="fireflies"),
     **KOHLER,
 )
