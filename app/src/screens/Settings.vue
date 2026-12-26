@@ -24,7 +24,7 @@ import { saveFile } from '../core/save';
 import { canStore, download } from '../core/content';
 import { keepAll } from '../core/libraries';
 import { tab } from '../core/nav';
-import { DRAWN, PAINTERS } from '../core/portraits';
+import { DRAWN, IMAGINED, PAINTERS } from '../core/portraits';
 import { standalone } from '../core/pwa';
 import Icon from '../ui/Icon.vue';
 import Install from '../ui/Install.vue';
@@ -355,6 +355,7 @@ async function full() {
             )
           }}
           {{ t('Those of {0} are engravings made for this app with Gemini, by Google.', DRAWN) }}
+          {{ t('The faces of {0} are imagined: free drawings, not likenesses.', IMAGINED) }}
         </p>
         <p>
           <b>{{ t('Pictures of the pieces:') }}</b>

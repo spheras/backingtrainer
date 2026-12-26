@@ -80,6 +80,8 @@ export const ES: Record<string, string> = {
   'made for this app with Gemini, by Google.': 'hechas para esta app con Gemini, de Google.',
   'Those of {0} are engravings made for this app with Gemini, by Google.':
     'Los de {0} son grabados hechos para esta app con Gemini, de Google.',
+  'The faces of {0} are imagined: free drawings, not likenesses.':
+    'Las caras de {0} son imaginadas: dibujos libres, no retratos.',
   'works in the public domain, from Wikimedia Commons, cut out and tinted. They are by {0} and unknown authors.':
     'obras de dominio público, de Wikimedia Commons, recortadas y teñidas. Son de {0} y autores desconocidos.',
   Level: 'Nivel',
@@ -804,6 +806,12 @@ export const ES: Record<string, string> = {
     'Obra en dominio público, copiada nota a nota para esta app de una edición antigua: el arreglo de Paul Wetzger (1870–1937), Zimmermann, Leipzig, 1910, en Internet Archive.',
   'Work in the public domain, copied note by note for this app from an old edition: Wilhelm Hansen, Copenhagen, 1921, University of North Carolina, in the Internet Archive.':
     'Obra en dominio público, copiada nota a nota para esta app de una edición antigua: Wilhelm Hansen, Copenhague, 1921, Universidad de Carolina del Norte, en Internet Archive.',
+  'Work in the public domain. Flute and bass, compared with two old prints, from the edition by Richard Shann (denemo.org), licensed under Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0). Our own keyboard part, worked out from the composer’s figures, and our own recording, under the same licence.':
+    'Obra en dominio público. Flauta y bajo de la edición de Richard Shann (denemo.org), comparados con dos ediciones antiguas, con licencia Creative Commons Atribución-CompartirIgual 4.0 (CC BY-SA 4.0). Teclado propio, realizado a partir de las cifras del compositor, y grabación propia, con la misma licencia.',
+  'Work in the public domain. Flute and bass, corrected with the print of 1733, from the edition by Richard Shann (denemo.org), licensed under Creative Commons Attribution-NonCommercial-ShareAlike 4.0 (CC BY-NC-SA 4.0: not to be sold). Our own keyboard part, worked out from the composer’s figures, and our own recording, under the same licence.':
+    'Obra en dominio público. Flauta y bajo de la edición de Richard Shann (denemo.org), corregidos con la impresión de 1733, con licencia Creative Commons Atribución-NoComercial-CompartirIgual 4.0 (CC BY-NC-SA 4.0: no se puede vender). Teclado propio, realizado a partir de las cifras del compositor, y grabación propia, con la misma licencia.',
+  'Work in the public domain. Flute and bass from the edition by Richard Shann (denemo.org), licensed under Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0). Our own keyboard part, worked out from the composer’s figures, and our own recording, under the same licence.':
+    'Obra en dominio público. Flauta y bajo de la edición de Richard Shann (denemo.org), con licencia Creative Commons Atribución-CompartirIgual 4.0 (CC BY-SA 4.0). Teclado propio, realizado a partir de las cifras del compositor, y grabación propia, con la misma licencia.',
   /* Exercises */
   Exercises: 'Ejercicios',
   Exercise: 'Ejercicio',

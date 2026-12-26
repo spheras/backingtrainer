@@ -23,7 +23,7 @@ What is reviewed is what the app opens (`app/public/content/<id>/`), not the rec
 | `sound`, `size` | Score and card are not the same version: build the piece again |
 | `key`, `meter`, `beat` | Put the key, the metre or the pulse right in the recipe |
 | `audio`, `ending-cut` | Record again with `bt.build <id>` |
-| `card`, `spanish`, `files` | A text (`tools/texts/es.txt`) or a file is missing |
+| `card`, `spanish`, `files` | A text (`tools/texts/es.txt`) or a file is missing, or the ambience is not one of `library.MOODS` |
 | `range`, `too-fast` | Change the key, the octave or the speed. In an original work not a note is touched: it is left out, or people are told |
 | `bare` | No slurs nor dynamics. The checker does not know whether the source has them: look. If it does, bring them; if not, say so |
 | `breath` | More than 14 seconds with nowhere to breathe: look for the end of the phrase and suggest where |

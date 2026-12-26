@@ -405,3 +405,12 @@ with tempfile.TemporaryDirectory() as tmp:
     after = heard(H + "TB4 {>AB} c2 |]\n")
     assert [m for *_, m, _ in after[-3:]] == [69, 71, 72], after
     print("ok   how the French marks sound")
+
+# a card with an ambience that the app does not know would be left out of any library
+said = []
+for mood in ("petals", "waves"):
+    m = dict.fromkeys(("title", "composer", "collection", "about", "rights"), "x")
+    m |= dict(id=mood, palette=("#000000", "#111111", "#222222"), ambience=mood)
+    check.card(m, Path("none"), {"petals", "waves"}, lambda *x, mood=mood: said.append((mood, x[1])))
+assert [x for x in said if x[1] == "card"] == [("waves", "card")], said
+print("ok   an ambience that does not exist")

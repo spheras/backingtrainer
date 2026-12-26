@@ -13,6 +13,8 @@ from concurrent.futures import ProcessPoolExecutor
 from fractions import Fraction as F
 from pathlib import Path
 
+from . import library
+
 ROOT = Path(__file__).resolve().parent.parent
 OUT = Path(
     os.environ.get("BT_CONTENT", ROOT.parent / "app/public/content")
@@ -549,6 +551,8 @@ def card(m, d, texts, say):
         say("ERROR", "spanish", "", "no texts in Spanish (tools/texts/es.txt)")
     if len(set(m["palette"])) < 3:
         say("WARNING", "palette", "", "colours are missing")
+    if m.get("ambience", "none") not in library.MOODS:
+        say("ERROR", "card", "", f"“{m['ambience']}” is not an ambience of the app")
     if m.get("alone") or m.get("duo"):
         if not (d / "sample.mp3").exists():
             say("ERROR", "audio", "", "no sample")
