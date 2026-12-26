@@ -1,6 +1,6 @@
 """Scores copied by hand from old editions, in ABC notation (a file each in scores/abc), turned into MusicXML and into notes.
 What is understood, which is what these editions use: X T C Q M L K V lines, notes with ^ = _ and octaves, lengths, rests z and Z, ties -, slurs ( ), triplets (3 (or (3:2:n for n unequal notes), grace {..} (crushed before the beat, and with a length, {f2}, leaning on it; {(fg} with a slur of their own to it, where another slur begins; at the end of a bar, they finish its last note; {>ef} finishes the note before it anywhere, under a slur),
-.staccato, and before a note: L accent, T trill, H fermata, M tenuto, !p! !f! !cresc! !<(! !<)! !>(! !>)! !prall! !mordent! !marcato! !wedge! (very short), "^words", and after a note !,! to breathe, bars | || |] |: :| [1 [2, and [K:..] [M:..] [L:..] in between; & where a slur ends and the next begins under the same beam, and after a rest that the beam passes over.
+.staccato, and before a note: L accent, T trill, H fermata, M tenuto, !p! !f! !cresc! !<(! !<)! !>(! !>)! !prall! !mordent! !marcato! !wedge! (very short), !^! !=! !_! the accidental over a trill or a prall, "^words", and after a note !,! to breathe, bars | || |] |: :| [1 [2, and [K:..] [M:..] [L:..] in between; & where a slur ends and the next begins under the same beam, and after a rest that the beam passes over.
   python -m bt.copied FILE [OMR.mxl ...]      checks the bars and, against what a machine read in the same page, the notes"""
 
 import re
@@ -320,9 +320,14 @@ def trills(bars, k):
             if low := "mordent" in n.marks or {"trill", "prall"} & set(n.marks):
                 name = ("BCDEFGA" if low is True else "DEFGABC")["CDEFGAB".index(n.name)]
                 own = base.get(name, 0)
+                said = next((WORDS[m] for m in n.marks if m in WORDS), None)
                 a = next((x.alter for x in reversed(b.notes[:i]) if x.name == name), own)
+                a = a if said is None else said
                 up = (PC[name] + a - PC[n.name] - n.alter) * (-1 if low is True else 1) % 12
-                out[id(n)] = min(2, max(1, up)), a if a != own and up in (1, 2) else None
+                out[id(n)] = (
+                    min(2, max(1, up)),
+                    a if (a != own or said is not None) and up in (1, 2) else None,
+                )
     return out
 
 
@@ -451,6 +456,12 @@ def musicxml(head, bars, path, name="Flute", times=None):
                     if over[id(x)][1] is not None:
                         z.accidental = pitch.Accidental(over[id(x)][1])
                     y.expressions.append(z)
+                    if w != "trill" and (said := {"^": "♯", "=": "♮", "_": "♭"}.keys() & set(x.marks)):
+                        sign = E.TextExpression(
+                            {"^": "♯", "=": "♮", "_": "♭"}[said.pop()]
+                        )  # Verovio leaves out the accidental of a prall
+                        sign.placement = "above"
+                        m.insert(t, sign)
                 elif w in ("staccato", "wedge", "accent", "marcato", "tenuto", "breath"):
                     y.articulations.append(
                         {
