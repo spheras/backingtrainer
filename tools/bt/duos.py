@@ -442,7 +442,7 @@ def performed(bars, sec, beat, sh, above=False):
             force += (base - force) * 0.15  # after a swell, back to where it was
         slurs += n.opens
         if n.name:
-            inside = slurs - n.closes > 0
+            inside = slurs - n.closes > 0 and "breath" not in n.marks
             if tied:
                 out[-1][1] += d
                 sung[-1][1] += d

@@ -419,6 +419,23 @@ with tempfile.TemporaryDirectory() as tmp:
 assert seen == [["natural"], [], ["natural"], [], []], seen
 print("ok   the signs over the ornaments")
 
+# a swell that ends on the note where a fading begins: both are drawn. A sextuplet is one six, and a breath is a comma
+with tempfile.TemporaryDirectory() as tmp:
+    f = Path(tmp) / "x.abc"
+    f.write_text(
+        "X:1\nM:3/4\nL:1/8\nK:C\n!<(!c2 !<)!!>(!d2 !>)!e2 | (6c/d/e/f/g/a/ !breath!c4 |]\n", encoding="utf-8"
+    )
+    head, voices = copied.read(f)
+    assert not copied.faults(voices)
+    x = f.with_suffix(".musicxml")
+    copied.musicxml(head, voices[0], x)
+    assert not faults(x), faults(x)
+    seen = x.read_text(encoding="utf-8")
+assert [seen.count(f'type="{k}"') for k in ("crescendo", "diminuendo")] == [1, 1], seen
+assert seen.count("<actual-notes>6<") == 6 and seen.count("<breath-mark") == 1, seen
+assert seen.count("<tuplet ") == 2, seen
+print("ok   two hairpins in a row, a sextuplet and a breath")
+
 # a card with an ambience that the app does not know would be left out of any library
 said = []
 for mood in ("petals", "waves"):

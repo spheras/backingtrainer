@@ -171,7 +171,7 @@ LIST = [
         beat=1,
         palette=("#23304f", "#c08a5a", "#f8e2c4"),
         ambience="stars",
-        about="An evening of love by a barber's son who became the first great flautist of Brazil, and died at twenty-six. It is an aria without words: join the wide steps upwards with the air, never with the lips alone. In the middle, let go as if you were on a stage; at the end, “lontano”, the tune comes back from far away, down in the lowest register, barely breathed.",
+        about="An evening of love by a barber's son who became one of the first great flautists of Brazil, and died very young. It is an aria without words: join the wide steps upwards with the air, never with the lips alone. In the middle, let go as if you were on a stage; at the end, “lontano”, the tune comes back from far away, down in the lowest register, barely breathed. It begins on a low B, as in the print, which a flute with a C foot does not have: play that one an octave higher.",
     ),
     dict(
         id="silva-primeiro-amor",
@@ -186,7 +186,7 @@ LIST = [
         beat=1,
         palette=("#6b2d3e", "#d98c7a", "#fbe6c8"),
         ambience="petals",
-        about="A Brazilian waltz of the time when the choro was being born, and still a favourite of flautists there. The notes with a line are the tune, and all the others are its accompaniment: first play only the ones with a line, slowly, as a song; then let the rest fall in between, light and even. The part in B minor flies up to the highest B: open the throat and do not squeeze.",
+        about="A Brazilian waltz of the time when the choro was young, and still a favourite of flautists there. The notes with a line are the tune, and all the others are its accompaniment: first play only the ones with a line, slowly, as a song; then let the rest fall in between, light and even. The part in B minor flies up to the highest B: open the throat and do not squeeze.",
     ),
     dict(
         id="silva-sonho",
@@ -201,7 +201,7 @@ LIST = [
         beat=1,
         palette=("#2a2350", "#8c7bb8", "#f4dcc4"),
         ambience="stars",
-        about="A dream in three scenes. First you sing: the seven quick notes are only a sigh between two long ones. After the cadenza, which is yours and nobody hurries you, the waves come: the first note of each group is the tune, let it ring in the ear while the other five murmur below it. At the end the song returns and climbs to a high A that needs all your air: breathe well before the last run.",
+        about="A dream in three scenes. First you sing: the seven quick notes are only a sigh between two long ones. After the cadenza, which is yours and nobody hurries you, the waves come: the first note of each group is the tune, let it ring in the ear while the other five murmur below it. The composer writes no rest there for fifty seconds: breathe quickly after a first note, where the slurs are cut. At the end the song returns and climbs to a high A that needs all your air: breathe well before the last run.",
     ),
     dict(
         id="silva-amor-perdido",
