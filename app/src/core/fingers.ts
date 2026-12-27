@@ -43,14 +43,19 @@ export function touch(h: Held, id: string, l: Position[]): Held {
   return now === 1 && halves(l).has(id) ? { press, half: [...half, id] } : { press, half };
 }
 /** The rows in which a wide board is cut for a narrow place: only where nothing is broken in two, and all of them about as wide */
-export function cuts(parts: { at: number[]; look: string }[], wide: number, rows: number): number[] {
+export function cuts(
+  parts: { at: number[]; look: string }[],
+  wide: number,
+  rows: number,
+  from = 0,
+): number[] {
   const l = parts.filter((p) => p.look !== 'body'),
     free = [...new Set(l.flatMap((p) => [p.at[0], p.at[0] + p.at[2]]))].filter(
       (x) => !l.some((p) => p.at[0] < x - 0.5 && p.at[0] + p.at[2] > x + 0.5),
     ),
-    edges = [0, ...free.filter((x) => x > 20 && x < wide - 20).sort((a, b) => a - b), wide];
+    edges = [from, ...free.filter((x) => x > from + 20 && x < wide - 20).sort((a, b) => a - b), wide];
   // The widest row, as narrow as it can be: best[i] is how to get to the edge i
-  let best = edges.map((x) => ({ widest: x, at: [0] }));
+  let best = edges.map((x) => ({ widest: x - from, at: [from] }));
   for (let k = 1; k < rows; k++)
     best = edges.map((x, i) =>
       edges.slice(1, i).reduce((r, y, j) => {

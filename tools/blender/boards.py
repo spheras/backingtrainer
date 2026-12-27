@@ -2,7 +2,7 @@
 
 blender -b --factory-startup -P tools/blender/boards.py -- INSTRUMENT teacher.json OUT.png [SAMPLES]
 
-INSTRUMENT is flute, recorder or melodica. The places of the keys and the holes are read from `instrument.board` of the teacher, so what is drawn and
+INSTRUMENT is recorder or melodica (the flute has a picture of its own). The places of the keys and the holes are read from `instrument.board` of the teacher, so what is drawn and
 what is touched can never disagree. One unit of the board is one unit here; the camera looks straight down, without perspective. The y of the board
 goes down, and the one of Blender goes up.
 """
@@ -46,12 +46,6 @@ def stuff(name, colour, metal=0.0, rough=0.3, coat=0.0, bump=0.0):
         m.node_tree.links.new(n.outputs["Fac"], u.inputs["Height"])
         m.node_tree.links.new(u.outputs["Normal"], b.inputs["Normal"])
     return m
-
-
-SILVER = stuff("silver", (0.86, 0.88, 0.9), 1, 0.2)
-POLISHED = stuff("polished", (0.93, 0.94, 0.95), 1, 0.11)
-STEEL = stuff("steel", (0.72, 0.75, 0.79), 1, 0.26)
-PAD = stuff("pad", (0.02, 0.025, 0.03), 0, 0.6)
 
 
 # ── Shapes ──
@@ -119,75 +113,6 @@ def ball(at, r, m, flat=1.0):
     return done(o, m)
 
 
-def curve(points, r, m):
-    """A bent bar through these points"""
-    c = bpy.data.curves.new("c", "CURVE")
-    c.dimensions, c.bevel_depth, c.bevel_resolution, c.use_fill_caps = "3D", r, 6, True
-    s = c.splines.new("BEZIER")
-    s.bezier_points.add(len(points) - 1)
-    for p, at in zip(s.bezier_points, points):
-        p.co = at
-        p.handle_left_type = p.handle_right_type = "AUTO"
-    o = bpy.data.objects.new("c", c)
-    c.materials.append(m)
-    S.collection.objects.link(o)
-    return o
-
-
-def plate(at, w, h, z, thick, m, turn=0.0, point=0.0):
-    """Where a finger rests: an oval, a little hollow. `point`: one end narrower than the other"""
-    n, v, f = 72, [], []
-    rings = [(0.0, 0.0), (0.3, -0.06), (0.55, -0.2), (0.75, -0.42), (0.9, -0.72), (1.0, -1.15), (0.99, -1.8)]
-    for r, dz in rings:
-        for k in range(n):
-            a = 2 * math.pi * k / n
-            c, s = math.cos(a), math.sin(a)
-            # a rounded box more than an ellipse, as they are
-            q = (abs(c) ** 2.6 + abs(s) ** 2.6) ** (-1 / 2.6)
-            x, y = c * q * w / 2 * r, s * q * h / 2 * r * (1 - point * (c * q) * 0.5)
-            v.append((x, y, dz * thick))
-    for i in range(len(rings) - 1):
-        for k in range(n):
-            f.append((i * n + k, i * n + (k + 1) % n, (i + 1) * n + (k + 1) % n, (i + 1) * n + k))
-    f.append(tuple(range((len(rings) - 1) * n, len(rings) * n)))
-    d = bpy.data.meshes.new("plate")
-    d.from_pydata(v, [], f)
-    o = bpy.data.objects.new("plate", d)
-    S.collection.objects.link(o)
-    o.location, o.rotation_euler.z = (*at, z), turn
-    done(o, m)
-    o.modifiers.new("s", "SUBSURF").render_levels = 1
-    return o
-
-
-def cup(x, y, r, z, hole=False, m=POLISHED):
-    """The cover of a hole: a low dish with its rim; with a hole of its own, for the finger"""
-    rim = [(0, r * 0.97), (r * 0.16, r), (r * 0.2, r * 0.97), (r * 0.21, r * 0.9)]
-    inside = (
-        [
-            (r * 0.13, r * 0.82),
-            (r * 0.08, r * 0.62),
-            (r * 0.09, r * 0.46),
-            (r * 0.17, r * 0.36),
-            (r * 0.15, r * 0.31),
-            (0, r * 0.3),
-        ]
-        if hole
-        else [
-            (r * 0.17, r * 0.86),
-            (r * 0.25, r * 0.78),
-            (r * 0.33, r * 0.6),
-            (r * 0.38, r * 0.4),
-            (r * 0.405, r * 0.2),
-        ]
-        + [(r * 0.41, 0.01)]
-    )
-    lathe(rim + inside, m, "z", (x, y, z), 128)
-    if hole:
-        bpy.ops.mesh.primitive_cylinder_add(radius=r * 0.33, depth=1, location=(x, y, z + 1.2), vertices=64)
-        done(bpy.context.object, PAD)
-
-
 # ── The light: a big soft window and some edges, which is what metal shows ──
 def light(at, size, power, colour=(1, 1, 1), to=(0, 0, 0)):
     d = bpy.data.lights.new("l", "AREA")
@@ -211,8 +136,8 @@ def studio():
     # What is above is clear and what is at the sides is dark, with a bright band: a tube reads as a tube
     m.inputs["Rotation"].default_value = (
         0,
-        math.radians(90 if KIND != "flute" else 62),
-        math.radians(-20 if KIND == "flute" else 0),
+        math.radians(90),
+        math.radians(0),
     )
     e = r.color_ramp.elements
     e[0].position, e[0].color = 0.0, (0.05, 0.07, 0.085, 1)
@@ -260,87 +185,6 @@ def shoot():
             continue
     r.filepath = OUT
     bpy.ops.render.render(write_still=True)
-
-
-# ── The transverse flute, from the barrel to the foot ──
-def flute():
-    y = -120
-    joint = AT["b3"][0]
-    R = 27
-    lathe([(-40, R), (joint - 2, R)], SILVER, at=(0, y, 0))
-    lathe(
-        [(joint + 2, R), (WIDE - 9, R), (WIDE - 7, R + 3), (WIDE - 2, R + 3), (WIDE, R + 1)],
-        SILVER,
-        at=(0, y, 0),
-    )
-
-    def ring(a, b, r):
-        return lathe(
-            [(a, R), (a + 1, r), (a + 3, r + 1.5), (b - 3, r + 1.5), (b - 1, r), (b, R)],
-            POLISHED,
-            at=(0, y, 0),
-        )
-
-    ring(4, 13, R + 3)
-    ring(15, 24, R + 3)
-    ring(joint, joint + 9, R + 4)
-    ring(joint + 12, joint + 21, R + 3)
-    top = R + 4
-    # The two axes: their bars, their posts, and the balls of the posts
-    axis, zr = y - 38, 16
-    for a, b in ((34, joint - 4), (joint + 24, WIDE - 12)):
-        rod((a, axis, zr), (b, axis, zr), 4.4, STEEL)
-        rod((a + 6, axis - 1, zr - 7), (b - 6, axis - 1, zr - 7), 3.2, STEEL)
-    for x in (34, 180, 258, 390, 460, 608, joint - 6, joint + 26, 768, WIDE - 14):
-        lathe(
-            [(-26, 3), (-6, 3.4), (0, 6.8), (3, 7), (6, 5), (9, 2), (10, 0.1)],
-            POLISHED,
-            "z",
-            (x, axis, zr + 2),
-        )
-    covers = {
-        "l1": 0,
-        "b4": 0,
-        "l2": 1,
-        "l3": 1,
-        "b5": 0,
-        "b6": 0,
-        "r1": 1,
-        "r2": 1,
-        "r3": 1,
-        "b7": 0,
-        "b8": 0,
-        "b9": 0,
-    }
-    for i, hole in covers.items():
-        cx, cy = middle(i)
-        r = AT[i][2] / 2 * (0.94 if hole else 0.92)
-        cup(cx, cy, r, top, hole)
-        # its arm, from the axis to the middle of what does not take a finger, or to the rim
-        reach = cy - (r * 0.9 if hole else 0)
-        curve(
-            [
-                (cx, axis, zr + 3),
-                (cx, (axis + reach) / 2 - 2, top + 5),
-                (cx, reach, top + r * (0.17 if hole else 0.42)),
-            ],
-            3.2,
-            POLISHED,
-        )
-        lathe([(-9, 5.6), (-8, 6.4), (8, 6.4), (9, 5.6)], POLISHED, "x", (cx, axis, zr))
-    # What the thumb and the little fingers press: plates out of the tube, with their arms
-    for i, turn, point in (("tb", 0.12, 0.35), ("t", 0, 0), ("gs", -0.06, -0.5), ("lv", 0.05, 0.5)):
-        cx, cy = middle(i)
-        curve([(cx, axis, zr - 4), (cx, (axis + cy) / 2, zr + 2), (cx, cy + 4, zr + 4)], 3.4, POLISHED)
-        plate((cx, cy), AT[i][2] * 0.96, AT[i][3] * 0.94, zr + 12, 7, POLISHED, turn, point)
-    for i, point in (("eb", -0.4), ("cs", 0.0), ("c", 0.0)):
-        cx, cy = middle(i)
-        curve([(cx, axis, zr - 4), (cx, (axis + cy) / 2, zr + 2), (cx, cy + 4, zr + 4)], 3.4, POLISHED)
-        plate((cx, cy), AT[i][2] * 0.97, AT[i][3] * 0.95, zr + 12, 7, POLISHED, 0, point)
-    for i in ("t1", "t2"):  # the trills: a small plate beyond the tube, whose arm goes over it
-        cx, cy = middle(i)
-        curve([(cx, axis, zr), (cx, y + 4, top + 12), (cx, cy - 6, top + 6)], 2.8, STEEL)
-        plate((cx, cy), AT[i][2] * 0.92, AT[i][3] * 0.92, top + 12, 6, POLISHED)
 
 
 # ── The recorder of school ──
@@ -503,6 +347,6 @@ def melodica():
         done(bevel(k, 3.4 if up else 2.6, 5), black if up else white)
 
 
-{"flute": flute, "recorder": recorder, "melodica": melodica}[KIND]()
+{"recorder": recorder, "melodica": melodica}[KIND]()
 studio()
 shoot()

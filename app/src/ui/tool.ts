@@ -7,12 +7,17 @@ import { KEYBOARD } from '../core/keyboard';
 export interface Tool {
   instrument: Instrument;
   /** the picture under its parts */ picture?: string;
+  /** the one with the hands that hold it */ grip?: string;
   positions: Position[];
 }
 const OF: InjectionKey<ComputedRef<Tool>> = Symbol('tool');
 const theirs = computed<Tool>(() => ({
   instrument: instrument.value,
   picture: teacher.value ? look(teacher.value.id, 'board') : undefined,
+  grip:
+    teacher.value && instrument.value.grip
+      ? look(teacher.value.id, instrument.value.grip.picture)
+      : undefined,
   positions: (instrument.value.positions ?? []).filter((p) => !p.kind || p.kind === kind.value),
 }));
 export const keyboard = computed<Tool>(() => ({

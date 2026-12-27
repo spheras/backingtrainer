@@ -119,6 +119,14 @@ export interface Stage {
   purpose: string;
   /** 1 to 5 */ level: number;
 }
+/** A picture of real hands on the instrument, and where the tip of each finger is in it */
+export interface Grip {
+  picture: string;
+  size: [width: number, height: number];
+  /** what is seen of it */ view?: [left: number, top: number, width: number, height: number];
+  tips: Partial<Record<'left' | 'right', Partial<Record<NonNullable<Part['finger']>, [number, number]>>>>;
+  /** hands whose thumb is behind the instrument */ behind?: ('left' | 'right')[];
+}
 export interface Instrument {
   id: string;
   /** as the pieces call it: “Flute” */ name: string;
@@ -128,6 +136,7 @@ export interface Instrument {
   high: number;
   fingerings?: { notes: number[]; names: string[] }[];
   board?: { size: [width: number, height: number]; parts: Part[] };
+  /** hands that hold it, as they are */ grip?: Grip;
   /** what is written on each finger, from the thumb, if it is not 1 to 5 */ numbers?: Hands;
   /** kinds of the instrument with other positions, the usual one first, and how to tell which one it is */ kinds?: {
     name: string;

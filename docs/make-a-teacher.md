@@ -314,7 +314,24 @@ First come the `steps`, one page for each, up to 24. Every page has `says`, one 
 
 Music is written as it is **read**, and `notes` are the ones that **sound**, as everywhere else.
 
-**The hands** are drawn over the instrument. If each finger has its own hole or key, the app knows it by the `hand` and the `finger` of each part. On a keyboard say where they rest, from the thumb to the little finger, in the lesson or in one page: `"hands": {"right": ["g4", "a4", "b4", "c5", "d5"]}`. If the fingers of your instrument are not numbered from 1 to 5, `instrument.numbers` says how: `{"left": ["0", "1", "2", "3", ""], "right": ["", "4", "5", "6", "7"]}`.
+**The hands.** The best is a picture of two real ones that hold your instrument, among those of the lessons, and to say where the tip of each finger is in it. Those that press are lit on it:
+
+```json
+"grip": {
+  "picture": "lesson-hands",
+  "size": [1200, 575],
+  "view": [190, 30, 740, 340],
+  "behind": ["left"],
+  "tips": {
+    "left": { "thumb": [705, 199], "index": [745, 66], "middle": [670, 90], "ring": [629, 119], "little": [624, 184] },
+    "right": { "index": [465, 139], "middle": [402, 161], "ring": [341, 180], "little": [271, 185] }
+  }
+}
+```
+
+`size` is that of the picture; `view`, the part of it that is seen (left, top, width and height), if it is not all; `behind`, the hands whose thumb is on the other side of the instrument. All the tips have to be inside of what is seen.
+
+Without `grip`, and on a keyboard, the app draws them over the instrument. If each finger has its own hole or key, the app knows it by the `hand` and the `finger` of each part. On a keyboard say where they rest, from the thumb to the little finger, in the lesson or in one page: `"hands": {"right": ["g4", "a4", "b4", "c5", "d5"]}`. If the fingers of your instrument are not numbered from 1 to 5, `instrument.numbers` says how: `{"left": ["0", "1", "2", "3", ""], "right": ["", "4", "5", "6", "7"]}`.
 
 How to write a lesson that teaches something, page by page, is in [design/lessons.md](design/lessons.md): one idea in each page, and something to do in most of them.
 

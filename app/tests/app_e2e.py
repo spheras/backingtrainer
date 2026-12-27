@@ -3971,6 +3971,9 @@ def school(a):
             break
     a.wait("document.querySelector('.nc h2')?.innerText == 'Si'")
     fits(a, "school-note")
+    a.wait("document.querySelector('.nc .gp')")
+    on = g.locator(".gp .left.on text").all_text_contents()
+    assert on == ["0", "1"], f"the fingers of B on the real hands: {on}"
     g.click("header .btn")
     g.wait_for_selector(".strip")
     g.click("text=/Sus notas, una/")
@@ -4599,6 +4602,7 @@ def exam(a):
                 if g.locator(".qu .op").count():
                     g.click(".qu .op >> nth=0")
                 elif g.locator(".qu .bd.touch").count():
+                    time.sleep(0.4)  # it goes in rows once it knows its width
                     g.click(".qu .bd.touch [data-part] >> nth=1", force=True)
                     g.click("footer .main")
                 else:  # a rhythm that is tapped: another day

@@ -177,6 +177,158 @@
             }
           }
         },
+        "grip": {
+          "type": "object",
+          "required": ["picture", "size", "tips"],
+          "properties": {
+            "picture": {
+              "type": "string",
+              "pattern": "^lesson-[a-z0-9-]{1,23}$"
+            },
+            "size": {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "minimum": 10,
+                "maximum": 2000
+              },
+              "maxItems": 2,
+              "minItems": 2
+            },
+            "view": {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 2000
+              },
+              "maxItems": 4,
+              "minItems": 4
+            },
+            "tips": {
+              "type": "object",
+              "properties": {
+                "left": {
+                  "type": "object",
+                  "properties": {
+                    "thumb": {
+                      "type": "array",
+                      "items": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 2000
+                      },
+                      "maxItems": 2,
+                      "minItems": 2
+                    },
+                    "index": {
+                      "type": "array",
+                      "items": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 2000
+                      },
+                      "maxItems": 2,
+                      "minItems": 2
+                    },
+                    "middle": {
+                      "type": "array",
+                      "items": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 2000
+                      },
+                      "maxItems": 2,
+                      "minItems": 2
+                    },
+                    "ring": {
+                      "type": "array",
+                      "items": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 2000
+                      },
+                      "maxItems": 2,
+                      "minItems": 2
+                    },
+                    "little": {
+                      "type": "array",
+                      "items": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 2000
+                      },
+                      "maxItems": 2,
+                      "minItems": 2
+                    }
+                  }
+                },
+                "right": {
+                  "type": "object",
+                  "properties": {
+                    "thumb": {
+                      "type": "array",
+                      "items": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 2000
+                      },
+                      "maxItems": 2,
+                      "minItems": 2
+                    },
+                    "index": {
+                      "type": "array",
+                      "items": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 2000
+                      },
+                      "maxItems": 2,
+                      "minItems": 2
+                    },
+                    "middle": {
+                      "type": "array",
+                      "items": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 2000
+                      },
+                      "maxItems": 2,
+                      "minItems": 2
+                    },
+                    "ring": {
+                      "type": "array",
+                      "items": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 2000
+                      },
+                      "maxItems": 2,
+                      "minItems": 2
+                    },
+                    "little": {
+                      "type": "array",
+                      "items": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 2000
+                      },
+                      "maxItems": 2,
+                      "minItems": 2
+                    }
+                  }
+                }
+              }
+            },
+            "behind": {
+              "type": "array",
+              "items": {
+                "enum": ["left", "right"]
+              },
+              "maxItems": 2
+            }
+          }
+        },
         "kinds": {
           "type": "array",
           "items": {

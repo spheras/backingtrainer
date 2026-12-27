@@ -36,6 +36,7 @@ function tap(id: string) {
       :near="nearHands(hands, press)"
       :call="finger"
       touch
+      still
       @tap="tap"
     />
     <button v-if="notes.length" class="btn soft mid1" @click="play.touch(...notes)">

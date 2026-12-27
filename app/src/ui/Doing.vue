@@ -84,17 +84,31 @@ const kind = computed(() => doingOf(p.page)),
   min-height: 48px;
   font-weight: 600;
 }
-.doing .bd svg {
+.doing .bd > svg {
   max-height: 54vh;
 }
-.doing .tu .bd:not(.tall) svg {
+.doing .tu .bd:not(.tall) > svg {
   max-height: 37vh;
 }
-.doing .bd.tall svg {
+.doing .bd.tall > svg {
   width: auto;
   height: min(56vh, 560px);
   max-width: 100%;
   margin-inline: auto;
+}
+.doing .bd.tall.real > svg {
+  height: var(--h);
+}
+.doing .dg:has(.top1) .bd.real:not(.tall) {
+  --h: 31vh;
+}
+.doing .tu .bd.real:not(.tall) {
+  --h: 24vh;
+}
+@media (max-height: 899px) {
+  .doing .tu .bd.real:not(.tall) .gr {
+    display: none;
+  }
 }
 /* On a phone, all of it in one look: how many go, beside what is asked for */
 @media (max-width: 520px) {
@@ -108,13 +122,26 @@ const kind = computed(() => doingOf(p.page)),
   .doing .asked svg {
     height: 96px;
   }
-  .doing .bd.tall svg {
+  .doing .bd.tall > svg {
     width: 100%;
     height: auto;
     max-height: 46vh;
   }
-  .doing .tu .bd.tall svg {
+  .doing .tu .bd.tall > svg {
     max-height: 40vh;
+  }
+  .doing .bd.tall.real > svg {
+    width: auto;
+    max-width: 40vw;
+    max-height: none;
+  }
+  .doing .tu .bd.tall.real {
+    --h: 34vh;
+  }
+  /* Where there is something to do on a wide instrument, there is no room for the hands: they were seen in the page before */
+  .doing .tu .bd.real:not(.tall) .gr,
+  .doing .dg:has(.top1) .bd.real:not(.tall) .gr {
+    display: none;
   }
   .doing .pp svg {
     max-height: 32vh;

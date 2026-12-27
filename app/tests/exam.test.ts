@@ -341,6 +341,7 @@ describe('the fingers', () => {
     expect(c).toHaveLength(3);
     expect(parts.some((p) => p.at[0] < c[1] - 1 && p.at[0] + 28 > c[1] + 1)).toBe(false);
     expect(cuts(parts, 240, 1)).toEqual([0, 240]);
+    expect(cuts(parts, 230, 1, 5)).toEqual([5, 230]);
   });
 });
 

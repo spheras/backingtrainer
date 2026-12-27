@@ -28,7 +28,10 @@ After the steps come, as before, the new `notes` one by one, the same ones witho
 
 ## The hands
 
-A child learns from seeing the hand on the instrument. The app draws it: five fingers, each with its number, the ones that press down and the ones that wait above. It has to know where they rest:
+A child learns from seeing the hand on the instrument, and has to see a hand that could be theirs.
+
+- **On a flute, real ones.** The teacher brings a picture of two hands that hold it, `instrument.grip`, with the place of each fingertip. The keys are lit on the drawing of the instrument, and the same fingers on the picture: full, the ones that go down; a ring, the ones that wait. Hands were first drawn flat over the tube, as on a piano, and that is not how anybody holds a flute: the owner laughed at them. A wrong posture is worse than none.
+- **On a keyboard**, where they do lie flat, or without that picture, the app draws them: five fingers, each with its number. It has to know where they rest:
 
 - On an instrument where each finger has its own hole or key (flute, recorder), from `hand` and `finger` of each part of the `board`.
 - On a keyboard the hand moves: `hands` in the lesson, or in one step, from the thumb to the little finger: `{"right": ["g4", "a4", "b4", "c5", "d5"]}`. An empty text is a finger that touches nothing.

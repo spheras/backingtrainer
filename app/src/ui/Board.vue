@@ -4,6 +4,7 @@ import { cuts } from '../core/fingers';
 import { hands as handsOn, isKeyboard, type Hand } from '../core/hands';
 import { dress, teacher, type Hands, type Part } from '../core/teachers';
 import HandShape from './HandShape.vue';
+import Grip from './Grip.vue';
 import { useTool } from './tool';
 /** The instrument, with the fingers on it. With `touch`, its keys and holes can be pressed. The picture (board.webp) and the places of everything
  *  come from the library of the teacher; without a picture, it is drawn with simple shapes. */
@@ -14,6 +15,7 @@ const p = defineProps<{
   /** what is written on each key */ names?: Record<string, string>;
   /** how each part is called, for whoever does not see it */ call?: (id: string) => string;
   /** with the hands drawn over it; on a keyboard, where they rest */ hands?: Hands | true;
+  /** it sounds when touched, and nothing is asked for: it may be small */ still?: boolean;
   /** the ones to be touched now */ lit?: string[];
   /** what was touched and was not it */ no?: string[];
   /** on a keyboard, only what is round these ones, and larger */ near?: string[];
@@ -56,6 +58,14 @@ const shown = computed(() => {
   const b = board.value!,
     l = p.near?.flatMap((id) => b.parts.find((x) => x.id === id) ?? []) ?? [],
     white = b.parts.filter((x) => x.look === 'white').sort((x, y) => x.at[0] - y.at[0]);
+  // To be played on, only as far as the fingers go: the ends of a tube are nothing but tube
+  if (!keys.value && p.touch && !p.still) {
+    const at = parts.value.map((x) => x.at);
+    return [
+      Math.max(0, Math.min(...at.map((x) => x[0])) - 24),
+      Math.min(b.size[0], Math.max(...at.map((x) => x[0] + x[2])) + 24),
+    ];
+  }
   if (!keys.value || !l.length) return [0, b.size[0]];
   const under = (x: number) => white.findIndex((k) => k.at[0] + k.at[2] > x + 1);
   let a = under(Math.min(...l.map((x) => x.at[0]))) - 1,
@@ -68,8 +78,10 @@ const shown = computed(() => {
     last = white[Math.min(white.length - 1, z)];
   return [first.at[0], last.at[0] + last.at[2]];
 });
+/** Hands as they are, if the teacher has brought them. The drawn ones are for a keyboard, on which they lie flat. */
+const real = computed(() => !!p.hands && !keys.value && !!tool.value.instrument.grip);
 const drawn = computed<Hand[]>(() =>
-  board.value && p.hands
+  board.value && p.hands && !real.value
     ? handsOn(
         board.value.size,
         board.value.parts,
@@ -113,8 +125,17 @@ const rows = computed(() => {
     small = !!p.touch && (side * width.value) / (to - from) < 34;
   if (width.value && (!p.near || small)) {
     const step = keys.value ? side : side + 14,
-      n = p.touch ? Math.max(1, Math.min(3, Math.ceil((FINGER * w) / step / width.value - 0.6))) : 1;
-    edges = cuts(b.parts, w, n);
+      n =
+        p.touch && !p.still
+          ? Math.max(
+              1,
+              Math.min(
+                keys.value ? 3 : 2,
+                Math.ceil((FINGER * (keys.value ? w : to - from)) / step / width.value - 0.6),
+              ),
+            )
+          : 1;
+    edges = keys.value ? cuts(b.parts, w, n) : cuts(b.parts, to, n, from);
   }
   return edges.slice(1).map((x, i) => {
     const l = b.parts.filter((q) => q.at[0] + q.at[2] > edges[i] && q.at[0] < x),
@@ -156,7 +177,7 @@ function white({ at: [l, t, w, h] }: Part) {
 const label = (x: Part) => p.call?.(x.id) ?? x.says ?? x.id;
 </script>
 <template>
-  <div v-if="board" ref="box" class="bd" :class="{ tall, touch }">
+  <div v-if="board" ref="box" class="bd" :class="{ tall, touch, real }">
     <svg
       v-for="([x, y, w, h], i) in rows"
       :key="i"
@@ -241,8 +262,8 @@ const label = (x: Part) => p.call?.(x.id) ?? x.says ?? x.id;
       </g>
       <g class="hs" :class="{ keys }">
         <HandShape v-for="q in over(x, w)" :key="q.side" :of="q" layer="over" />
-      </g>
-    </svg>
+      </g></svg
+    ><Grip v-if="real" :press="press" :half="half" :lit="lit" />
   </div>
 </template>
 <style scoped>
@@ -255,6 +276,23 @@ svg {
   display: block;
   width: 100%;
   overflow: hidden;
+}
+/* The hands go under what is wide, and beside what is tall, which is cut at the sides if there is no room: what matters is the fingertips */
+.real {
+  --h: min(36vh, 330px);
+}
+.tall.real {
+  --h: min(48vh, 480px);
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+}
+.tall.real :deep(.gp) {
+  height: var(--h);
+  aspect-ratio: auto;
+}
+.tall.real :deep(.gr p) {
+  flex-wrap: wrap;
+  gap: 0 12px;
 }
 .touch svg {
   touch-action: manipulation;

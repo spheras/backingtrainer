@@ -279,10 +279,23 @@ with tempfile.TemporaryDirectory() as tmp:
     assert "1 pieces are not in this library" in heard(lambda x: (L.build(x), fail()), t / "a")
     # What a lesson about the instrument speaks of has to be there
     page = lambda x, **what: x["lessons"][0]["steps"][0].update(what)  # noqa: E731
+
+    def grip(x, tip, **what):
+        x["instrument"]["grip"] = {
+            "picture": "lesson-g",
+            "size": [90, 60],
+            "tips": {"left": {"index": tip}},
+            **what,
+        }
+
     for change, says in (
         (lambda x: x["instrument"]["positions"][0].update(press=["t", "9"]), "there is no 9 in the board"),
         (lambda x: x["instrument"]["positions"][1].update(kind="Swiss"), "is not one of its kinds"),
         (lambda x: x["instrument"]["board"]["parts"][0].update(id="t"), "t is there twice"),
+        (lambda x: grip(x, [95, 10]), "the left index is out of what is seen"),
+        (lambda x: grip(x, [20, 10], view=[30, 0, 60, 60]), "the left index is out of what is seen"),
+        (lambda x: grip(x, [40, 10], view=[40, 0, 60, 60]), "it goes out of the picture"),
+        (lambda x: grip(x, [20, 10]), "lesson-g.webp"),
         (lambda x: x["course"][0].update(lessons=["c"]), "there is no lesson c"),
         (lambda x: x["lessons"][0].pop("steps"), "how-to-hold-it is empty"),
         (lambda x: x["lessons"][1].update(notes=[60]), "teaches the note 60"),

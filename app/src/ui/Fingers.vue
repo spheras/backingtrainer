@@ -17,7 +17,7 @@ const board = computed(() => instrument.value.board),
   );
 </script>
 <template>
-  <div v-if="board" class="fg" :class="{ tall: board.size[1] > board.size[0], drawn: hands }">
+  <div v-if="board" class="fg" :class="{ tall: board.size[1] > board.size[0], held: hands }">
     <Board :press="of.press" :half="of.half" :hands="hands" :near="near" />
     <div v-if="words.length" class="hs1">
       <p v-for="h in words" :key="h.hand" :class="h.hand">
@@ -39,30 +39,34 @@ const board = computed(() => instrument.value.board),
   gap: 6px;
 }
 /* What is tall goes beside the words, and not on top of them */
-.tall:not(.drawn) {
+.tall:not(.held) {
   grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
   gap: 18px;
   max-width: 420px;
   margin-inline: auto;
 }
-.tall:not(.drawn) .bd {
+.tall:not(.held) .bd {
   margin: 0;
 }
-.tall :deep(svg) {
+.tall :deep(.bd > svg) {
   margin-inline: auto;
   width: auto;
   height: min(38vh, 380px);
   max-width: 100%;
 }
-.tall:not(.drawn) .hs1 {
+.tall:not(.held) .hs1 {
   gap: 18px;
 }
-.tall:not(.drawn) p {
+.tall:not(.held) p {
   grid-template-columns: 1.1em 1fr;
 }
-.tall:not(.drawn) p span {
+.tall:not(.held) p span {
   grid-column: 2;
+}
+/* Said beside it already */
+.fg :deep(.gr p) {
+  display: none;
 }
 p {
   display: grid;

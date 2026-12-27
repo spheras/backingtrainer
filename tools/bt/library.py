@@ -60,6 +60,7 @@ TUTOR, PICTURE, SOUND = (
 WIDEST = 1600  # pixels of a drawing: once decoded, it takes four bytes for each one
 LONGEST = 1200  # seconds: half an hour of music, once decoded, does not fit in a phone
 MOODS = ["fireflies", "stars", "snow", "petals", "bubbles", "confetti", "sparks", "none"]
+FINGERS = ("thumb", "index", "middle", "ring", "little")
 PART, PIC = "^[a-z0-9][a-z0-9-]{0,15}$", "^lesson-[a-z0-9-]{1,23}$"
 # “G4 A4:0.5 r:0.5 | F#4:3”: notes and rests with their quarters, and the bars
 SIGNS = r"(?:r|[A-G](?:##?|bb?)?[1-7])(?::(?:0\.25|0\.375|0\.5|0\.75|1|1\.5|2|3|4|6))?"
@@ -112,6 +113,7 @@ FILE = r"^[a-z][a-z0-9-]{0,30}\.(json|webp|mp3)$"
 HAND = many(
     like("^([a-z0-9][a-z0-9-]{0,15})?$"), 5, 5
 )  # where each finger rests, from the thumb; "" is nowhere
+GRIP = of(**{f: many(number(0, 2000), 2, 2) for f in FINGERS})
 HANDS = of(left=HAND, right=HAND)
 QUESTION = dict(
     ask=text(240, 1),
@@ -290,7 +292,7 @@ SCHEMAS = {
                         look={"enum": ["body", "hole", "key", "white", "black"]},
                         round=number(0, 1),  # 0, square corners; 1, a circle
                         hand={"enum": ["left", "right"]},
-                        finger={"enum": ["thumb", "index", "middle", "ring", "little"]},
+                        finger={"enum": list(FINGERS)},
                         says=text(40, 1),  # how it is called, if it is worth saying: the G sharp key
                     ),
                     120,
@@ -299,6 +301,14 @@ SCHEMAS = {
             ),
             numbers=of(  # what is written on each finger, from the thumb, if it is not 1 to 5
                 left=many(text(3), 5, 5), right=many(text(3), 5, 5)
+            ),
+            grip=record(  # real hands holding it, and where the tip of each finger is
+                "picture size tips",
+                picture=like(PIC),
+                size=many(number(10, 2000), 2, 2),  # that of the picture, in which the rest is said
+                view=many(number(0, 2000), 4, 4),  # what is seen of it: left, top, width and height
+                tips=of(left=GRIP, right=GRIP),
+                behind=many({"enum": ["left", "right"]}, 2),  # hands whose thumb is not seen
             ),
             kinds=many(record("name tell", name=text(30, 1), tell=text(300, 1)), 4, 2),
             positions=many(
@@ -1437,6 +1447,14 @@ def amiss(t):
     if any(a["level"] > b["level"] for a, b in zip(units, units[1:])):
         return "course: the levels go down on the way"
     parts = [p["id"] for p in i.get("board", {}).get("parts", ())]
+    if g := i.get("grip"):
+        (w, h), (x, y, a, b) = g["size"], g.get("view", [0, 0, *g["size"]])
+        if x + a > w or y + b > h:
+            return "instrument.grip.view: it goes out of the picture"
+        for hand, tips in g["tips"].items():
+            for finger, (l, m) in tips.items():
+                if not (x <= l <= x + a and y <= m <= y + b):
+                    return f"instrument.grip.tips: the {hand} {finger} is out of what is seen"
     kinds, places = {k["name"] for k in i.get("kinds", ())}, i.get("positions", [])
     if twice := next((p for p in parts if parts.count(p) > 1), None):
         return f"instrument.board: {twice} is there twice"
@@ -1529,6 +1547,8 @@ def tutor(files, languages):
         for s in l
         for p in shown(s)
     }
+    if grip := t["instrument"].get("grip"):
+        seen.add(f"{grip['picture']}.webp")
     if lost := sorted(seen - files.keys()):
         return f"{lost[0]}: it is shown, and it is not there"
     if left := sorted(n for n in files if n.startswith("lesson-") and n not in seen):
@@ -1540,6 +1560,10 @@ def tutor(files, languages):
         (w, h), (a, b) = webp(files["board.webp"]), i["board"]["size"]
         if abs(w * b / (h * a) - 1) > 0.02:
             return f"board.webp: {w}×{h} pixels do not have the shape of instrument.board.size, {a:g}×{b:g}"
+    if "grip" in i:
+        (w, h), (a, b) = webp(files[f"{i['grip']['picture']}.webp"]), i["grip"]["size"]
+        if abs(w * b / (h * a) - 1) > 0.02:
+            return f"instrument.grip.size: the picture is {w}×{h}, and not {a:g}×{b:g}"
     if ("tones" in i) != ("voice.mp3" in files):
         return "instrument.tones and voice.mp3 go together: the notes of the guide, and where each one is"
     if i.get("tones"):
