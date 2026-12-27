@@ -7,6 +7,7 @@ import { drillCard } from './core/exercises';
 import { hired, stranger, teaching } from './core/teacher';
 import { hush } from './core/speech';
 import { advised } from './core/pwa';
+import { award } from './core/honours';
 import Class from './screens/Class.vue';
 import Library from './screens/Library.vue';
 import Piece from './screens/Piece.vue';
@@ -21,6 +22,10 @@ const Progress = defineAsyncComponent(() => import('./screens/Progress.vue')),
   Import = defineAsyncComponent(() => import('./screens/Import.vue')),
   Bench = defineAsyncComponent(() => import('./screens/Bench.vue')),
   Learn = defineAsyncComponent(() => import('./screens/Learn.vue')),
+  Exam = defineAsyncComponent(() => import('./screens/Exam.vue')),
+  Prizes = defineAsyncComponent(() => import('./screens/Prizes.vue')),
+  Beats = defineAsyncComponent(() => import('./screens/Beats.vue')),
+  Hero = defineAsyncComponent(() => import('./screens/Hero.vue')),
   ByEar = defineAsyncComponent(() => import('./screens/ByEar.vue')),
   AsApp = defineAsyncComponent(() => import('./screens/AsApp.vue')),
   Welcome = defineAsyncComponent(() => import('./screens/Welcome.vue'));
@@ -53,6 +58,7 @@ watch(
   () => [route.tab, route.stand],
   () => hush(),
 );
+award();
 const every: { id: Tab; icon: string; name: string }[] = [
   { id: 'class', icon: 'class', name: 'Class' },
   { id: 'library', icon: 'library', name: 'Library' },
@@ -62,7 +68,15 @@ const every: { id: Tab; icon: string; name: string }[] = [
 ];
 const all = computed(() => every.filter((x) => x.id !== 'class' || hired.value));
 const deep = computed(
-  () => !!card.value || route.importing || route.bench || route.learn !== null || !!route.game,
+  () =>
+    !!card.value ||
+    route.importing ||
+    route.bench ||
+    route.learn !== null ||
+    !!route.game ||
+    route.hero !== null ||
+    route.exam !== null ||
+    route.prizes,
 );
 const DRAWN: Record<string, string> = {
   library: 'books',
@@ -78,18 +92,23 @@ const DRAWN: Record<string, string> = {
   <div v-else class="shell" :class="{ deep }">
     <Meadow v-if="kids" />
     <main class="body">
-      <Work v-if="card?.moves" :key="card.id" :card="card" /><Piece
-        v-else-if="card"
+      <Hero v-if="route.hero !== null" :key="route.hero" /><Work
+        v-else-if="card?.moves"
         :key="card.id"
         :card="card"
-      /><Import v-else-if="route.importing" /><Bench v-else-if="route.bench" /><ByEar
-        v-else-if="route.game"
-        :key="route.game"
-      /><Learn v-else-if="route.learn !== null" :key="route.learn" /><Class
-        v-else-if="route.tab === 'class'"
-      /><Library v-else-if="route.tab === 'library'" :opened="last" /><Progress
-        v-else-if="route.tab === 'progress'"
-      /><Tuner v-else-if="route.tab === 'tuner'" /><Settings v-else />
+      /><Piece v-else-if="card" :key="card.id" :card="card" /><Import v-else-if="route.importing" /><Bench
+        v-else-if="route.bench"
+      /><Beats v-else-if="route.game === 'beat'" /><ByEar v-else-if="route.game" :key="route.game" /><Prizes
+        v-else-if="route.prizes"
+      /><Exam v-else-if="route.exam !== null" :key="route.exam" /><Learn
+        v-else-if="route.learn !== null"
+        :key="route.learn"
+      /><Class v-else-if="route.tab === 'class'" /><Library
+        v-else-if="route.tab === 'library'"
+        :opened="last"
+      /><Progress v-else-if="route.tab === 'progress'" /><Tuner v-else-if="route.tab === 'tuner'" /><Settings
+        v-else
+      />
     </main>
     <nav v-if="!deep" :aria-label="t('Sections')">
       <button

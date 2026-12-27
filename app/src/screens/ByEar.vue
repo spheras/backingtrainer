@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { Game } from '../core/echo';
 import { t } from '../core/i18n';
 import { back, route } from '../core/nav';
 import { dress, teacher } from '../core/teachers';
@@ -7,7 +8,7 @@ import ByEar from '../ui/ByEar.vue';
 import { hearing } from '../ui/hearing';
 /** A game by ear, for as long as one likes, with the notes one knows */
 const ear = hearing(),
-  game = route.game!;
+  game = route.game as Game;
 if (teacher.value) void dress(teacher.value.id);
 </script>
 <template>

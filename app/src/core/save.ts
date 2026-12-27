@@ -2,8 +2,8 @@ import { t } from './i18n';
 import { toast } from './state';
 
 /** Hands a file over: with the share panel on phones and tablets, and as a download on computers */
-export async function saveFile(name: string, text: string, type: string) {
-  const f = new File([text], name, { type });
+export async function saveFile(name: string, data: string | Blob, type: string) {
+  const f = new File([data], name, { type });
   if (matchMedia('(pointer:coarse)').matches && navigator.canShare?.({ files: [f] })) {
     try {
       await navigator.share({ files: [f] });

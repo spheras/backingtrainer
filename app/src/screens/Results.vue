@@ -14,6 +14,9 @@ import Stars from '../ui/Stars.vue';
 import Face from '../ui/Face.vue';
 import Icon from '../ui/Icon.vue';
 import { friend } from '../core/friends';
+import { figure, markIn, said as word, SLOWEST, TOP, PASSED } from '../core/audition';
+import { isDrill } from '../core/drills';
+import MarkBars from '../ui/MarkBars.vue';
 const p = defineProps<{
   session: Session;
   info: PieceInfo;
@@ -64,6 +67,18 @@ watch(
   },
   { immediate: true },
 );
+/** The mark, as in an exam; or what was in the way of having one */
+const work = computed(() => !isDrill(p.info.id)),
+  mark = computed(() => (heard.value && work.value ? markIn(p.session) : null)),
+  almost = computed(() =>
+    !heard.value || !work.value || mark.value
+      ? ''
+      : p.session.solo
+        ? t('With the guide off, this would get a mark.')
+        : p.session.rate < SLOWEST - 1e-6
+          ? t('From {0}% of its speed on, it gets a mark.', Math.round(SLOWEST * 100))
+          : '',
+  );
 function choose(r: Rating) {
   mine.value = r;
   emit('rated', r);
@@ -146,6 +161,14 @@ function onward() {
         <template v-if="heard"
           ><p class="pc num">{{ pc }} %</p>
           <h2>{{ t('of the notes, at {0}% speed', pct) }}</h2>
+          <div v-if="mark" class="mk" :class="{ ok: mark.mark >= PASSED, top: mark.mark >= TOP }">
+            <p>
+              <span>{{ t('Your mark') }}</span><b class="num">{{ figure(mark.mark) }}</b
+              ><span>{{ t(word(mark.mark)) }}</span>
+            </p>
+            <MarkBars :of="mark" />
+          </div>
+          <p v-else-if="almost" class="dim">{{ almost }}</p>
           <p v-if="bits" class="dim">{{ bits }}</p>
           <p v-if="lean(heard) || tuned(heard, settings.a4)" class="dim">
             {{ lean(heard) }} {{ tuned(heard, settings.a4) }}

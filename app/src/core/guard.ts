@@ -210,6 +210,8 @@ export function teacherOf(b: ArrayBuffer): Script {
     ids = x.course.map((u) => u.id);
   if (x.instrument.low >= x.instrument.high) throw new Refused('instrument: upside down');
   if (new Set(ids).size < ids.length) throw new Refused('course: a unit is twice');
+  const exams = (x.exams ?? []).map((e) => e.id);
+  if (new Set(exams).size < exams.length) throw new Refused('exams: one is twice');
   if ((x.path?.stages ?? []).reduce((a, n) => a + n, 0) !== (x.path?.steps ?? []).length)
     throw new Refused('path: its stages do not add up');
   for (const k of Object.keys(x.words ?? {})) if (!Object.hasOwn(WORDS, k)) delete x.words![k as 'one'];

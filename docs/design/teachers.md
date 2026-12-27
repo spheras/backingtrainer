@@ -14,7 +14,7 @@ Agreed with the owner on 2026-12-26. The app was turning into one for flautists 
 
 The work goes into the flute. Of the others only these are expected, and only these are announced:
 
-- **Recorder and melodica**, for the children who learn them at school: very easy scores, in the first notes. They need little music, so either could be the second teacher; what they ask of the app is a class for children, who today have their own way without a teacher.
+- **Recorder and melodica**, for the children who learn them at school: very easy scores, in the first notes. They need little music, so either could be the second teacher; what they ask of the app is a class for children, who today have their own way without a teacher (nor lessons, nor exams).
 - **Saxophone**, perhaps, with the help of somebody who is studying it.
 
 They are drawn in `docs/icon-instruments.webp`. A clarinet, a violin and a trumpet are drawn too, in `docs/instruments.webp`, in case somebody wants to be their teacher.

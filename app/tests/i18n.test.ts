@@ -20,8 +20,8 @@ const code = files('src').map((f) => [f, readFileSync(f, 'utf8')] as const),
 /** Every text given to t(), also in its branches: t(a ? 'x' : 'y') */
 const used = code.flatMap(([f, s]) =>
   [
-    ...s.matchAll(new RegExp(String.raw`\bt\((?:[^'()]*\? )?${STR}(?: : ${STR})?`, 'g')),
-    ...s.matchAll(new RegExp(String.raw`\bplural\([^']*${STR}, ${STR}`, 'g')),
+    ...s.matchAll(new RegExp(String.raw`\bt\(\s*(?:[^'()]*\? )?${STR}(?: : ${STR})?`, 'g')),
+    ...s.matchAll(new RegExp(String.raw`\bplural\([^']*${STR},\s*${STR}`, 'g')),
     ...s.matchAll(new RegExp(String.raw`\btoast\(${STR}(?:, ${STR})?`, 'g')),
   ]
     .flatMap((m) => [m[1], m[2]])

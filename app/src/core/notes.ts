@@ -1,5 +1,6 @@
 import { computed } from 'vue';
-import { t } from './i18n';
+import { NOTES } from '../audio/pitch';
+import { t, tone } from './i18n';
 import { level } from './coach';
 import { placed } from './lesson';
 import { saveTutor, tutorPrefs } from './state';
@@ -81,4 +82,21 @@ export function told(p: Position): { hand: 'left' | 'right'; says: string }[] {
     };
   });
 }
+/** One key or hole, said by the finger it belongs to: “right index finger”; on a keyboard, by its note */
+export function finger(id: string): string {
+  const x = instrument.value.board?.parts.find((z) => z.id === id);
+  if (!x) return id;
+  if (!x.finger) {
+    const n = instrument.value.positions?.find((p) => p.press.length === 1 && p.press[0] === id)?.notes[0];
+    return x.says ?? (n === undefined ? id : pitch(n));
+  }
+  const f = t(FINGERS[x.finger]);
+  return (
+    (x.hand === 'left' ? t('left {0}', f) : x.hand ? t('right {0}', f) : f) + (x.says ? ` (${x.says})` : '')
+  );
+}
+const pitch = (midi: number) => {
+  const m = midi + (instrument.value.transpose ?? 0);
+  return `${tone(NOTES[m % 12])}${Math.floor(m / 12) - 1}`;
+};
 export const nameOf = (p: Position) => (p.name ? called(p.name) : '');

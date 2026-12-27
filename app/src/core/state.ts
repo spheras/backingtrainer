@@ -55,6 +55,8 @@ const DEFAULTS: Settings = {
   look: 1,
   fps: false,
   ear: false,
+  fingersSound: true,
+  fingersNames: true,
   shown: false,
   led: false,
   volBand: 0.9,

@@ -20,6 +20,8 @@ import {
   tutorPrefs,
 } from '../core/state';
 import { backup, checkBackup, compare, restore, type Backup } from '../core/db';
+import { joined } from '../core/exam';
+import { together } from '../core/hero';
 import type { Merge } from '../core/history';
 import { saveFile } from '../core/save';
 import { canStore, download } from '../core/content';
@@ -103,9 +105,22 @@ async function join() {
   copy.value = undefined;
   try {
     await restore(b);
-    for (const p of b.profiles) await saveProfile(p);
+    for (const p of b.profiles) {
+      const here = profiles.value.find((x) => x.id === p.id);
+      // What was won on either side stays won
+      await saveProfile(
+        here
+          ? {
+              ...p,
+              exams: joined(here.exams, p.exams),
+              games: here.games || p.games ? together(here.games, p.games) : undefined,
+              prizes: here.prizes || p.prizes ? { ...p.prizes, ...here.prizes } : undefined,
+            }
+          : p,
+      );
+    }
     await enter(profiles.value.find((p) => p.id === profile.value?.id) ?? profiles.value[0]);
-    toast('Copy restored');
+    toast(t('Copy restored'));
   } catch (x) {
     toast((x as Error).message);
   }

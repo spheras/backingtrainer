@@ -286,6 +286,13 @@ with tempfile.TemporaryDirectory() as tmp:
         (lambda x: x["lessons"][0].pop("steps"), "how-to-hold-it is empty"),
         (lambda x: x["lessons"][1].update(notes=[60]), "teaches the note 60"),
         (lambda x: x["lessons"][0]["steps"][0].update(picture="lesson-hands"), "lesson-hands.webp"),
+        (lambda x: x["exams"].append(x["exams"][0]), "is there twice"),
+        (lambda x: x["exams"][0]["questions"][0].update(say=["Three", "three"]), "answers are the same"),
+        (lambda x: x["exams"][0]["questions"][0].update(hear=True), "it has no music"),
+        (lambda x: x["exams"][0]["questions"][1].update(music="H4"), "question"),
+        (lambda x: x["exams"][0]["questions"][1].update(music="G4:7"), "question"),
+        (lambda x: x["exams"][0]["questions"][0].update(picture="lesson-parts"), "lesson-parts.webp"),
+        (lambda x: x["exams"][0]["questions"].append(x["exams"][0]["questions"][0]), "asks twice"),
     ):
         x = json.loads(json.dumps(ana))
         change(x)
@@ -293,7 +300,7 @@ with tempfile.TemporaryDirectory() as tmp:
         assert says in heard(L.build, t / "a"), says
     teach(ana)
     (T / "lesson-hands.webp").write_bytes(drawn_as(600))
-    assert "no lesson shows it" in heard(L.build, t / "a")
+    assert "nothing shows it" in heard(L.build, t / "a")
     (T / "lesson-hands.webp").unlink()
     head = json.loads((site / "library.json").read_text("utf-8"))["teacher"]
     assert (head["name"], sorted(head["files"])) == ("Ana", ["face.webp", "teacher.json"]), head

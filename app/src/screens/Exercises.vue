@@ -15,6 +15,7 @@ import { instrument } from '../core/teachers';
 import { LEVELS } from '../core/practice';
 import { FAMILIES, familyOf, noteName, paint, read, write } from '../core/drills';
 import { drillCard, FAMILY_NAMES, fit, keyTime, nextStep, sleepy, way } from '../core/exercises';
+import Games from '../ui/Games.vue';
 import DrillCover from '../ui/DrillCover.vue';
 import Icon from '../ui/Icon.vue';
 import Level from '../ui/Level.vue';
@@ -96,6 +97,13 @@ function toBench(key?: string) {
       <button v-if="lessons.length" class="do press its" @click="go({ learn: '' })">
         <b>{{ instrument.title }}</b><small>{{ t('Its notes, one by one, and the lessons') }}</small>
       </button>
+      <button class="do press its" @click="go({ exam: '' })">
+        <b>{{ t('Exams') }}</b><small>{{
+          t('Reading, rhythm, theory, positions and works, by grades')
+        }}</small>
+      </button>
+      <h2>{{ t('Games') }}</h2>
+      <div class="panel ga"><Games answer /></div>
       <h2 v-if="next">{{ t('By family') }}</h2>
       <div v-if="next" class="fams">
         <button
@@ -405,5 +413,13 @@ em {
   .fa b {
     font-size: 15px;
   }
+}
+.ga {
+  margin: 0;
+}
+.ga :deep(.row) {
+  width: 100%;
+  min-height: 56px;
+  text-align: left;
 }
 </style>

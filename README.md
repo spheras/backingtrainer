@@ -10,6 +10,8 @@ A music academy in your pocket: choose a teacher, read the score, and a real acc
 - More than 500 pieces so far: studies, works for flute alone, duets, sonatas, songs with their original piano, and tunes from many countries. Only music in the public domain, in old editions or in new ones whose licence lets it be shared. A few of those may not be sold, and say so.
 - Loops that speed up by themselves, metronome, count-in, tuner, a guide that is played live, statistics of what you practise, and a teacher, if you want one, or several: they prepare a class for the minutes you have, follow a course, listen, decide what to repeat and set homework.
 - It can listen to you through the microphone and mark which notes came out different. The sound never leaves your device.
+- Exams of reading, rhythm, theory and fingers, a mark for the works you play, medals and certificates.
+- Games with the real works: tap the melody as it comes down the screen, and the band plays with you.
 - A mode for children, and your own MusicXML files, with or without audio.
 - In English and Spanish. No account, no server, no adverts.
 

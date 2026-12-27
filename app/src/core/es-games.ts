@@ -1,0 +1,42 @@
+/** The games */
+export const GAMES: Record<string, string> = {
+  Games: 'Juegos',
+  'Rain of notes': 'Lluvia de notas',
+  'Tap the melody of a real work, with its band':
+    'Pulsa la melodía de una obra de verdad, con su acompañamiento',
+  'The machine of rhythms': 'La máquina de ritmos',
+  'Read them and tap them, with three lives': 'Léelos y púlsalos, con tres vidas',
+  'Only the rhythm': 'Solo el ritmo',
+  'The whole screen is one button: tap every note, as it is written':
+    'Toda la pantalla es un botón: pulsa cada nota, tal como está escrita',
+  'Three lanes, and only the main notes': 'Tres carriles, y solo las notas principales',
+  'Four lanes, and nearly all the notes': 'Cuatro carriles, y casi todas las notas',
+  Hard: 'Difícil',
+  'Five lanes, and every note': 'Cinco carriles, y todas las notas',
+  'It is a matter of practice': 'Es cuestión de práctica',
+  'The melody comes down the road, with the band playing. Tap each note when it arrives.':
+    'La melodía baja por el camino, con el acompañamiento sonando. Pulsa cada nota cuando llegue.',
+  'There is nothing with that name': 'No hay nada con ese nombre',
+  How: 'Cómo',
+  'At its speed': 'A su velocidad',
+  'Your record: {0} points, {1}% of the notes': 'Tu récord: {0} puntos, {1} % de las notas',
+  '{0} in a row': '{0} seguidas',
+  'This piece could not be opened': 'No se ha podido abrir esta obra',
+  Paused: 'En pausa',
+  'Go on': 'Seguir',
+  'From the beginning': 'Desde el principio',
+  'A new record!': '¡Nuevo récord!',
+  points: 'puntos',
+  '{0}% of the notes, and {1} in a row': '{0} % de las notas, y {1} seguidas',
+  'Harder: {0}': 'Más difícil: {0}',
+  'And now with your instrument': 'Y ahora con tu instrumento',
+  '{0} lives': '{0} vidas',
+  '{0} rhythms! It is your best time.': '¡{0} ritmos! Es tu mejor marca.',
+  '{0} rhythms. Your best time was {1}.': '{0} ritmos. Tu mejor marca es {1}.',
+  'Read the rhythm. Touch, wait for the count, and tap every note.':
+    'Lee el ritmo. Toca, espera la cuenta y pulsa cada nota.',
+  'Tap it as a game': 'Jugar con ella',
+  'Good fingers': 'Buenos dedos',
+  'star in the games': 'estrella en los juegos',
+  'stars in the games': 'estrellas en los juegos',
+};

@@ -112,6 +112,27 @@
       },
       { "id": "b", "title": "The first note", "notes": [83] }
     ],
+    "exams": [
+      {
+        "id": "my-flute",
+        "title": "Your flute",
+        "says": "Its parts, and a tune",
+        "level": 1,
+        "questions": [
+          { "ask": "How many parts has it?", "say": ["Three", "Two"], "why": "Head, body and foot." },
+          {
+            "ask": "What tune is this?",
+            "say": ["Ode to Joy", "Greensleeves"],
+            "music": "B4 B4 C5 D5 | r:0.5 F#4:1.5",
+            "key": 1,
+            "meter": [4, 4]
+          },
+          { "ask": "Where is the lip plate?", "say": ["In the head", "In the foot"] },
+          { "ask": "What sounds?", "say": ["The air", "The keys"] },
+          { "ask": "And when it is over?", "say": ["Dry it", "Leave it"] }
+        ]
+      }
+    ],
     "path": {
       "stages": [1, 0, 0, 0, 0],
       "steps": [
@@ -202,6 +223,35 @@
       "teacher",
       "a lesson about a note that nobody can hear",
       { "lessons": [{ "id": "b", "title": "B", "notes": [900] }] },
+      false
+    ],
+    [
+      "teacher",
+      "an exam with nothing to ask",
+      { "exams": [{ "id": "a", "title": "A", "says": "B", "questions": [] }] },
+      false
+    ],
+    [
+      "teacher",
+      "an exam with music that nobody could read",
+      {
+        "exams": [
+          {
+            "id": "a",
+            "title": "A",
+            "says": "B",
+            "questions": [{ "ask": "What?", "say": ["Yes", "No"], "music": "H4" }]
+          }
+        ]
+      },
+      false
+    ],
+    [
+      "teacher",
+      "an exam with a single answer",
+      {
+        "exams": [{ "id": "a", "title": "A", "says": "B", "questions": [{ "ask": "What?", "say": ["Yes"] }] }]
+      },
       false
     ],
     [

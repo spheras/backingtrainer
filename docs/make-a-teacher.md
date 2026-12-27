@@ -26,6 +26,7 @@ teacher/
    teacher.json      everything that is said below
    es.json           the same sentences in Spanish, or in any other language (optional)
    face.webp         a drawing of the face
+   board.webp        the instrument, as large as it can be, to show the fingers on it (optional)
    ….webp            more drawings (optional)
    voice.mp3         a few notes of the instrument (optional)
 ```
@@ -239,6 +240,8 @@ To learn an instrument is not only to read music: one has to know how to hold it
 
 They are drawn in order, one over another: the body goes first.
 
+If there is a `board.webp` it takes the place of the body, and the holes and the keys are laid over it, so its shape must be the one of `size` and each `at` must fall where the key is in the picture. Students can press them, so make them no smaller than they are.
+
 **The positions.** `instrument.positions` says which parts are pressed in each note. Notes are the ones that **sound**, in MIDI numbers. When a note has several positions the usual one goes first, and the others have a `name`:
 
 ```json
@@ -270,6 +273,38 @@ First come the `steps`, one page for each, with a drawing if there is one: `less
 A lesson may also end in a game to play by ear. In `{"is": "echo", "notes": [79, 81, 83]}` they play a few notes and the student gives them back; in `"answer"` the student invents the end of the tune. The first of `notes` is home, where a tune rests; without `notes`, the app takes the ones that are known. It goes in `game`, and a lesson may have nothing else.
 
 Nobody is locked out: a lesson can be skipped, and whoever starts the course further on is taken to know the ones of before. So teach each note in the unit where it is played for the first time.
+
+### Exams
+
+The academy already examines on reading, rhythm, theory and the positions of your instrument. In `exams`, beside `lessons`, go the ones that only you can write: its history, how it is taken care of, who wrote for it, the tunes of your course.
+
+```json
+"exams": [
+  {
+    "id": "my-recorder",
+    "title": "My recorder",
+    "says": "Its parts, how it is held and how it is looked after",
+    "level": 1,
+    "questions": [
+      { "ask": "What is the head joint for?", "say": ["To make the sound", "To choose the note", "To hold it"], "why": "The air is cut there; the holes only change its length." },
+      { "ask": "Which tune begins like this?", "say": ["Ode to Joy", "Greensleeves"], "music": "B4 B4 C5 D5 | D5 C5 B4 A4", "key": 1, "hear": true }
+    ]
+  }
+]
+```
+
+| Field | |
+|---|---|
+| `id` | **For ever**: the results hang from it |
+| `level` | 1 to 5. When the student is half way through that level, you propose it to them. Without it, it is only in the list |
+| `long` | How many are asked each time: ten, if it does not say. Write two or three times as many, so that no two exams are alike. Eight out of ten pass it |
+| `ask`, `say` | The question and two to five answers, **the right one first**: the app mixes them |
+| `why` | One sentence for whoever got it wrong. It is where one learns: put it always |
+| `picture` | One of your drawings, as in the lessons |
+| `music` | One line of single notes, with their quarters: `G4 A4:0.5 B4:0.5 \| r:1 F#4:3`. Without a number, one quarter; `r` is a rest; `\|`, a bar line. `key` is the sharps, or the flats if negative, and `meter`, `[3, 4]` |
+| `hear`, `bpm` | With `"hear": true` it is not seen, but heard, at `bpm` quarters a minute |
+
+Ask what is worth knowing and has one answer. All of it is translated with the rest, in `es.json`.
 
 ## 8. How they behave
 

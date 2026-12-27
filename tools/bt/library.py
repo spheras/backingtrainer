@@ -61,6 +61,9 @@ WIDEST = 1600  # pixels of a drawing: once decoded, it takes four bytes for each
 LONGEST = 1200  # seconds: half an hour of music, once decoded, does not fit in a phone
 MOODS = ["fireflies", "stars", "snow", "petals", "bubbles", "confetti", "sparks", "none"]
 PART, PIC = "^[a-z0-9][a-z0-9-]{0,15}$", "^lesson-[a-z0-9-]{1,23}$"
+# “G4 A4:0.5 r:0.5 | F#4:3”: notes and rests with their quarters, and the bars
+SIGNS = r"(?:r|[A-G](?:##?|bb?)?[1-7])(?::(?:0\.25|0\.375|0\.5|0\.75|1|1\.5|2|3|4|6))?"
+MUSIC = f"^{SIGNS}(?: (?:\\| )?{SIGNS}){{0,63}}$"
 NAME, LICENCE = "^[a-z0-9][a-z0-9-]{0,63}$", "^[A-Za-z0-9][A-Za-z0-9.+-]{1,39}$"
 
 
@@ -304,6 +307,33 @@ SCHEMAS = {
                 ),
             ),
             200,
+        ),
+        exams=many(  # a bank of questions about anything: some are drawn each time
+            record(
+                "id title says questions",
+                id=like(NAME),  # for ever: the results of people hang from it
+                title=text(80, 1),
+                says=text(240, 1),
+                level=number(1, 5, "integer"),
+                long=number(5, 30, "integer"),  # how many are asked: ten, if it does not say
+                questions=many(
+                    record(
+                        "ask say",
+                        ask=text(240, 1),
+                        say=many(text(120, 1), 5, 2),  # the answers, the right one first
+                        why=text(300, 1),  # for whoever got it wrong
+                        picture=like(PIC),
+                        music=like(MUSIC),
+                        key=number(-7, 7, "integer"),  # sharps, or flats if negative
+                        meter=many(number(1, 16, "integer"), 2, 2),
+                        hear=YES,  # the music is heard, and not seen
+                        bpm=number(30, 240),
+                    ),
+                    300,
+                    5,
+                ),
+            ),
+            40,
         ),
         path=of(  # the way through the exercises, for whoever goes on their own
             stages=many(number(0, 500, "integer"), 5, 5),  # how many there are of each level
@@ -1193,6 +1223,7 @@ OVER = {  # what may be drawn over the face, or on its own, and what it is; `2` 
     "down listen serious think surprise proud wait": "a mood",
     "hold play clap mind count cross": "a gesture: with the instrument in the hand, playing, applauding, a finger up, counting, arms crossed",
     "instrument": "the instrument, to choose it by",
+    "board": "the instrument on which the fingers are shown, with the shape of instrument.board",
 }
 DRAWINGS = {FACE} | {
     x + two for k in OVER for x in k.split() for two in (("", "2") if k.startswith("hold") else ("",))
@@ -1235,6 +1266,10 @@ def spoken(x):
         yield from (s["says"] for s in l.get("steps", ()))
     for u in x["course"]:
         yield from (u["title"], u["aim"], *([u["listen"]] if u.get("listen") else []))
+    for e in x.get("exams", ()):
+        yield from (e["title"], e["says"])
+        for q in e["questions"]:
+            yield from (q["ask"], *q["say"], *([q["why"]] if "why" in q else []))
     for s in p.get("steps", ()):
         yield from (s["title"], s["purpose"])
     yield from x.get("notes", {}).values()
@@ -1291,6 +1326,19 @@ def amiss(t):
             return f"lessons: {l['id']} is empty"
         if lost := next((n for n in l.get("notes", ()) if n not in known), None):
             return f"lessons: {l['id']} teaches the note {lost}, and its position is not there"
+    exams = [e["id"] for e in t.get("exams", ())]
+    if twice := next((x for x in exams if exams.count(x) > 1), None):
+        return f"exams: {twice} is there twice"
+    for e in t.get("exams", ()):
+        for n, q in enumerate(e["questions"]):
+            here = f"exams: {e['id']}, question {n + 1}"
+            if len({s.casefold() for s in q["say"]}) < len(q["say"]):
+                return f"{here}: two of its answers are the same"
+            if not q.keys() & {"music"} and q.keys() & {"key", "meter", "hear", "bpm"}:
+                return f"{here}: it has no music"
+        asked = [(q["ask"], q.get("music"), q.get("picture")) for q in e["questions"]]
+        if twice := next((q for q in asked if asked.count(q) > 1), None):
+            return f"exams: {e['id']} asks twice {show(twice[0])}"
     for k in uses(t):
         if k.startswith("x.") and not DRILL.fullmatch(k):
             return f"{k}: no exercise is written so"
@@ -1339,13 +1387,25 @@ def tutor(files, languages):
     if e := amiss(t):
         return e
     seen = {
-        f"{s['picture']}.webp" for l in t.get("lessons", ()) for s in l.get("steps", ()) if "picture" in s
+        f"{s['picture']}.webp"
+        for l in (
+            *(x.get("steps", ()) for x in t.get("lessons", ())),
+            *(x["questions"] for x in t.get("exams", ())),
+        )
+        for s in l
+        if "picture" in s
     }
     if lost := sorted(seen - files.keys()):
-        return f"{lost[0]}: a lesson shows it, and it is not there"
+        return f"{lost[0]}: it is shown, and it is not there"
     if left := sorted(n for n in files if n.startswith("lesson-") and n not in seen):
-        return f"{left[0]}: no lesson shows it"
+        return f"{left[0]}: nothing shows it"
     i = t["instrument"]
+    if "board.webp" in files:
+        if "board" not in i:
+            return "board.webp: there is no instrument.board to say where its keys are"
+        (w, h), (a, b) = webp(files["board.webp"]), i["board"]["size"]
+        if abs(w * b / (h * a) - 1) > 0.02:
+            return f"board.webp: {w}×{h} pixels do not have the shape of instrument.board.size, {a:g}×{b:g}"
     if ("tones" in i) != ("voice.mp3" in files):
         return "instrument.tones and voice.mp3 go together: the notes of the guide, and where each one is"
     if i.get("tones"):

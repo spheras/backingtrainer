@@ -3,6 +3,7 @@ import type { Tone } from '../audio/voice';
 import { OURS } from './homes';
 import { drawer, libraries, shelves, type Library } from './libraries';
 import type { Game } from './echo';
+import type { Brought } from './exam/brought';
 import { db, getKV, setKV } from './db';
 import { pull, Trouble } from './door';
 import { mp3Seconds, Refused, speechOf, teacherOf, TUTOR, webpSize } from './guard';
@@ -93,6 +94,7 @@ export interface Script {
   places?: Record<string, [left: number, top: number, width: number]>;
   course: Unit[];
   lessons?: Lesson[];
+  /** those that they have written, besides the ones of the app */ exams?: Brought[];
   path?: { stages?: number[]; steps?: Omit<Stage, 'level'>[] };
   notes?: Record<string, string>;
   words?: Partial<Record<Occasion, string[]>>;
@@ -148,6 +150,17 @@ function told(l: Library, k: Kept): Teacher {
       ...l,
       title: x(l.title),
       steps: l.steps?.map((p) => ({ ...p, says: x(p.says) })),
+    })),
+    exams: s.exams?.map((e) => ({
+      ...e,
+      title: x(e.title),
+      says: x(e.says),
+      questions: e.questions.map((q) => ({
+        ...q,
+        ask: x(q.ask),
+        say: q.say.map(x),
+        ...(q.why && { why: x(q.why) }),
+      })),
     })),
     course: s.course.map((u) => ({
       ...u,

@@ -3,15 +3,16 @@ import { ref } from 'vue';
 import { t } from '../core/i18n';
 import type { Session } from '../core/types';
 import { kids, sessions } from '../core/state';
-import { tab } from '../core/nav';
+import { go, tab } from '../core/nav';
 import Icon from '../ui/Icon.vue';
 import SessionSheet from '../ui/SessionSheet.vue';
 import WorkSheet from '../ui/WorkSheet.vue';
+import Awards from '../ui/stats/Awards.vue';
 import History from '../ui/stats/History.vue';
 import Prizes from '../ui/stats/Prizes.vue';
 import Summary from '../ui/stats/Summary.vue';
 import Works from '../ui/stats/Works.vue';
-const VIEWS = { Summary, Works, History },
+const VIEWS = { Summary, Works, History, Prizes: Awards },
   view = ref<keyof typeof VIEWS>('Summary'),
   /** The session on view: null to write down a new one */ session = ref<Session | null>(),
   work = ref('');
@@ -29,10 +30,14 @@ const VIEWS = { Summary, Works, History },
           class="btn soft"
           @click="session = null"
         >
-          {{ t('I have played without the app') }}
-        </button>
+          {{ t('I have played without the app') }}</button
+        ><button class="btn soft" @click="go({ prizes: true })">{{ t('Medals and certificates') }}</button>
       </div>
-      <Prizes v-else-if="kids" />
+      <template v-else-if="kids"
+        ><Prizes /><button class="btn soft wd" @click="go({ prizes: true })">
+          <Icon name="progress" />{{ t('Medals and certificates') }}
+        </button></template
+      >
       <template v-else>
         <div class="seg top" role="group" :aria-label="t('Your progress')">
           <button v-for="(_, name) in VIEWS" :key="name" :aria-pressed="view === name" @click="view = name">
@@ -64,8 +69,12 @@ h1 {
   font-size: clamp(28px, 5vw, 40px);
   margin-bottom: 16px;
 }
+.wd {
+  width: 100%;
+  margin-top: 16px;
+}
 .top {
-  max-width: 460px;
+  max-width: 560px;
   margin-bottom: 14px;
 }
 .empty {

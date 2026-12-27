@@ -1,3 +1,5 @@
+import type { Scores } from './hero';
+import type { Results } from './exam';
 import type { Skill, Traits } from './skills';
 
 export type Ambience = 'fireflies' | 'stars' | 'snow' | 'petals' | 'bubbles' | 'confetti' | 'sparks' | 'none';
@@ -155,6 +157,7 @@ export interface TutorPrefs {
     known: string[];
     work?: string;
   };
+  /** exams put off, and until which day */ exams?: Record<string, number>;
   /** lessons about the instrument that are done, and which kind of it one has */ lessons?: string[];
   kind?: string;
   /** how many notes the echo has got to */ echo?: number;
@@ -240,6 +243,14 @@ export interface Profile {
   instrument: string;
   transpose: number;
   goal: number;
+  /* What came later */
+  /** exams passed, or only tried: “rhythm.2” (core/exam.ts) */ exams?: Results;
+  /** the steps of the medals that are won, and when: “works.5” (core/medals.ts) */ prizes?: Record<
+    string,
+    number
+  >;
+  /** the best of each game (core/games.ts) */ games?: Scores;
+  /** the name for the certificates, if it is not the same */ fullName?: string;
 }
 export interface Settings {
   /** 'auto': the one of the browser */ lang: 'auto' | 'es' | 'en';
@@ -267,6 +278,8 @@ export interface Settings {
   fps: boolean;
   /** which defaults these settings have known, to bring the looks up to date once */ look: number;
   /** judge the playing with the microphone */ ear: boolean;
+  /** the instrument that can be touched: it sounds, and its keys have their names */ fingersSound: boolean;
+  fingersNames: boolean;
   /** the gestures of the stand have been explained */ shown: boolean;
   /** and how the score follows the player */ led: boolean;
   volBand: number;

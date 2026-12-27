@@ -188,6 +188,9 @@ const cover = (p: PieceCard, o: string | null) => (o === p.id ? { viewTransition
 
       <template v-if="kids"
         ><Friends v-if="tutoring" @open="openPiece" />
+        <button class="btn soft big rain" @click="go({ hero: '' })">
+          <Icon name="spark" />{{ t('Rain of notes') }}
+        </button>
         <div class="grid big">
           <button
             v-for="(p, i) in all"
@@ -566,5 +569,9 @@ h2 {
   .fb.side {
     display: none;
   }
+}
+.rain {
+  width: 100%;
+  margin-bottom: 18px;
 }
 </style>

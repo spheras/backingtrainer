@@ -54,11 +54,13 @@ import {
   why,
   worksOf,
 } from '../core/teacher';
+import { proposed, putOff } from '../core/honours';
 import { finish, lessons } from '../core/notes';
 import { phrase, teacher, type Unit } from '../core/teachers';
 import { say } from '../core/speech';
 import Cover from '../ui/Cover.vue';
 import DrillCover from '../ui/DrillCover.vue';
+import Games from '../ui/Games.vue';
 import Icon from '../ui/Icon.vue';
 import Level from '../ui/Level.vue';
 import LevelPanel from '../ui/LevelPanel.vue';
@@ -315,6 +317,19 @@ const dots = computed(() =>
             </button>
           </div>
         </section>
+        <section v-if="proposed" class="panel un exm">
+          <p class="kick"><Icon name="pencil" :size="20" />{{ t('An exam?') }}</p>
+          <h2>{{ proposed.title }}</h2>
+          <p>
+            {{ t('I think you are ready for it. If you would rather practise first, that is there too.') }}
+          </p>
+          <div class="acts">
+            <button class="btn main" @click="go({ exam: proposed.id })">
+              {{ t('Let us see') }}</button><button class="btn soft" @click="putOff(proposed)">
+              {{ t('Another day') }}
+            </button>
+          </div>
+        </section>
         <section v-if="lessons.length" class="panel lv">
           <button class="row" @click="go({ learn: '' })">
             <Icon name="music" /><span class="grow"
@@ -322,10 +337,22 @@ const dots = computed(() =>
               ><small>{{ t('Its notes, one by one, and the lessons') }}</small></span
             ><Icon name="next" :size="20" />
           </button>
-          <button class="row" @click="go({ game: 'echo' })">
-            <Icon name="ear" /><span class="grow"
-              ><b>{{ t('The echo') }}</b
-              ><small>{{ t('I play a little tune, and you give it back') }}</small></span
+        </section>
+        <section class="panel lv">
+          <h2>{{ t('Games') }}</h2>
+          <Games />
+        </section>
+        <section class="panel lv">
+          <button class="row" @click="go({ exam: '' })">
+            <Icon name="pencil" /><span class="grow"
+              ><b>{{ t('Exams') }}</b
+              ><small>{{ t('Reading, rhythm, theory, positions and works, by grades') }}</small></span
+            ><Icon name="next" :size="20" />
+          </button>
+          <button class="row" @click="go({ prizes: true })">
+            <Icon name="progress" /><span class="grow"
+              ><b>{{ t('Prizes') }}</b
+              ><small>{{ t('Your medals and your certificates') }}</small></span
             ><Icon name="next" :size="20" />
           </button>
         </section>
@@ -587,6 +614,9 @@ li.ok {
 }
 .nx {
   margin-bottom: 14px;
+}
+.exm .acts {
+  margin-top: 14px;
 }
 .lv .row {
   width: 100%;

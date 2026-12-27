@@ -425,6 +425,102 @@
       },
       "maxItems": 200
     },
+    "exams": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "title", "says", "questions"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 80,
+            "minLength": 1
+          },
+          "says": {
+            "type": "string",
+            "maxLength": 240,
+            "minLength": 1
+          },
+          "level": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "long": {
+            "type": "integer",
+            "minimum": 5,
+            "maximum": 30
+          },
+          "questions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["ask", "say"],
+              "properties": {
+                "ask": {
+                  "type": "string",
+                  "maxLength": 240,
+                  "minLength": 1
+                },
+                "say": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "maxLength": 120,
+                    "minLength": 1
+                  },
+                  "maxItems": 5,
+                  "minItems": 2
+                },
+                "why": {
+                  "type": "string",
+                  "maxLength": 300,
+                  "minLength": 1
+                },
+                "picture": {
+                  "type": "string",
+                  "pattern": "^lesson-[a-z0-9-]{1,23}$"
+                },
+                "music": {
+                  "type": "string",
+                  "pattern": "^(?:r|[A-G](?:##?|bb?)?[1-7])(?::(?:0\\.25|0\\.375|0\\.5|0\\.75|1|1\\.5|2|3|4|6))?(?: (?:\\| )?(?:r|[A-G](?:##?|bb?)?[1-7])(?::(?:0\\.25|0\\.375|0\\.5|0\\.75|1|1\\.5|2|3|4|6))?){0,63}$"
+                },
+                "key": {
+                  "type": "integer",
+                  "minimum": -7,
+                  "maximum": 7
+                },
+                "meter": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 16
+                  },
+                  "maxItems": 2,
+                  "minItems": 2
+                },
+                "hear": {
+                  "type": "boolean"
+                },
+                "bpm": {
+                  "type": "number",
+                  "minimum": 30,
+                  "maximum": 240
+                }
+              }
+            },
+            "maxItems": 300,
+            "minItems": 5
+          }
+        }
+      },
+      "maxItems": 40
+    },
     "path": {
       "type": "object",
       "properties": {

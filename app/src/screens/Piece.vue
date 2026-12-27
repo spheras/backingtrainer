@@ -19,11 +19,17 @@ import {
   profile,
   refreshPieces,
   sessions,
+  settings,
   stateOf,
   toast,
 } from '../core/state';
 import { back, go, tab } from '../core/nav';
 import { takeUp, teaching, today } from '../core/teacher';
+import { playable } from '../core/games';
+import { figure, said } from '../core/audition';
+import { markOfWork } from '../core/honours';
+import { Ear } from '../audio/ear';
+import WorkMark from '../ui/WorkMark.vue';
 import { warmUp } from '../score/client';
 import { engine } from '../audio/engine';
 import Beat from '../ui/Beat.vue';
@@ -56,6 +62,14 @@ const stand = (x: { loop?: [number, number] | null; rate?: number } = {}) => {
   if (x.rate) void patchState(p.card.id, { rate: x.rate });
   void go({ stand: true, loop: x.loop ?? null, suite: false, flowing: false });
 };
+/** As in an exam: the ear on, the guide off, and at its speed */
+const examinable = computed(() => Ear.possible && !p.card.made && !!info.value?.solo?.length),
+  mark = computed(() => markOfWork(p.card.id)),
+  open = ref(false);
+function perform() {
+  settings.ear = true;
+  stand({ rate: 1 });
+}
 const taste = sample(p.card),
   tasting = ref(false);
 let sound: { pause: () => void } | null = null;
@@ -167,7 +181,10 @@ async function remove() {
           ><button v-if="taste" class="btn big soft" :aria-pressed="tasting" @click="listen">
             <Icon :name="tasting ? 'pause' : 'ear'" />{{ tasting ? t('Stop') : t('Hear a bit') }}
           </button>
-        </div></template
+        </div>
+        <button v-if="playable(card)" class="btn soft hard" @click="go({ hero: card.id })">
+          <Icon name="spark" />{{ t('Tap it as a game') }}
+        </button></template
       >
       <template v-else>
         <div class="acts">
@@ -186,6 +203,12 @@ async function remove() {
           <Icon :name="chosen ? 'check' : 'class'" />{{
             chosen ? t('It is the work of your class') : t('Study it in class')
           }}
+        </button>
+        <button v-if="playable(card)" class="btn soft hard" @click="go({ hero: card.id })">
+          <Icon name="spark" />{{ t('Tap it as a game') }}
+        </button>
+        <button v-if="examinable" class="btn soft hard" @click="perform">
+          <Icon name="pencil" />{{ mark ? t('Play it again for a better mark') : t('Play it for a mark') }}
         </button>
         <button v-if="hard" class="btn soft hard" @click="stand({ loop: hard })">
           <Icon name="loop" />{{
@@ -213,6 +236,14 @@ async function remove() {
             <dt>{{ t('Key') }}</dt>
             <dd>{{ t(keyName) }}</dd>
             <KeySignature v-if="fifths !== null" :fifths="fifths" />
+          </div>
+          <div v-if="mark">
+            <dt>{{ t('Your best mark') }}</dt>
+            <dd>
+              <button class="btn soft mk num" @click="open = true">
+                {{ figure(mark.mark) }} · {{ t(said(mark.mark)) }}
+              </button>
+            </dd>
           </div>
           <div v-if="st.best">
             <dt>{{ t('Your best speed') }}</dt>
@@ -268,6 +299,7 @@ async function remove() {
         </aside>
       </template>
     </div>
+    <WorkMark v-if="open && mark" :of="mark" @close="open = false" />
     <Sheet v-if="asking" :title="t('Delete this piece?')" @close="asking = false"
       ><p>
         {{ t('Everything you added for it is deleted from this device. Your practice time is kept.') }}
@@ -325,6 +357,9 @@ h1 {
 .at {
   font: 600 17px var(--body);
   opacity: 0.75;
+}
+.hard + .hard {
+  margin-top: 10px;
 }
 .hard {
   white-space: normal;

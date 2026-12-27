@@ -1,18 +1,21 @@
 <script setup lang="ts">
+import { POSITIONS } from '../core/exam/positions';
+import { idOf } from '../core/honours';
 import { computed, onBeforeUnmount, ref, watch } from 'vue';
 import { NOTES } from '../audio/pitch';
 import { t, tone } from '../core/i18n';
 import type { Game } from '../core/echo';
 import { back, go, route, swap } from '../core/nav';
-import { finish, kinds, known, learnt, lessons, ordered, positionsOf, range, taughtIn } from '../core/notes';
+import { finish, kinds, known, learnt, lessons, ordered, positionsOf, range } from '../core/notes';
 import { pitch } from '../core/teacher';
 import { tutorPrefs } from '../core/state';
 import { dress, instrument, look, teacher } from '../core/teachers';
 import ByEar from '../ui/ByEar.vue';
+import Explorer from '../ui/Explorer.vue';
+import Games from '../ui/Games.vue';
 import Icon from '../ui/Icon.vue';
 import Kinds from '../ui/Kinds.vue';
 import NoteCard from '../ui/NoteCard.vue';
-import Sheet from '../ui/Sheet.vue';
 import Teacher from '../ui/Teacher.vue';
 import { hearing } from '../ui/hearing';
 /** The instrument itself: a lesson, one page after another, or, with no lesson asked for, the map of all its notes (docs/design/notes.md) */
@@ -93,7 +96,18 @@ const following = computed(() => {
 });
 
 /* ── The map ── */
-const seen = ref<number | null>(null);
+/** The note that the instrument shows: one that is known, to begin with */
+const seen = ref<number | null>(
+  [...known.value].sort((a, b) => a - b)[0] ??
+    ordered.value.find((l) => l.notes)?.notes![0] ??
+    range.value[0] ??
+    null,
+);
+const hands = ref<HTMLElement>();
+function see(n: number) {
+  seen.value = n;
+  hands.value?.scrollIntoView({ block: 'start', behavior: 'smooth' });
+}
 const name = (midi: number) => tone(NOTES[(midi + (instrument.value.transpose ?? 0)) % 12]);
 const octave = (midi: number) => Math.floor((midi + (instrument.value.transpose ?? 0)) / 12) - 1;
 /** By octaves, as they are written: from C to B */
@@ -106,7 +120,6 @@ const rows = computed(() => {
   return [...m.values()];
 });
 function openLesson(id: string) {
-  seen.value = null;
   void swap({ learn: id });
 }
 </script>
@@ -181,6 +194,9 @@ function openLesson(id: string) {
         </footer>
       </template>
       <template v-else>
+        <div v-if="range.length" ref="hands" class="hands">
+          <Explorer v-model="seen" :ear="ear" @lesson="openLesson" />
+        </div>
         <Kinds v-if="kinds.length" />
         <section v-if="rows.length" class="panel">
           <h2>{{ t('The notes') }}</h2>
@@ -193,26 +209,24 @@ function openLesson(id: string) {
               :key="n"
               :class="{ ok: known.has(n) }"
               :aria-label="`${pitch(n)}${known.has(n) ? ', ' + t('you know it') : ''}`"
-              @click="seen = n"
+              :aria-current="n === seen || undefined"
+              @click="see(n)"
             >
               {{ name(n) }}<sub>{{ octave(n) }}</sub>
             </button>
           </div>
         </section>
-        <section v-if="lessons.length" class="panel ls">
-          <h2>{{ t('By ear') }}</h2>
-          <button class="row" @click="go({ game: 'echo' })">
-            <Icon name="ear" :size="22" /><span class="grow"
-              ><b>{{ t('The echo') }}</b
-              ><small>{{ t('I play a little tune, and you give it back') }}</small></span
+        <section v-if="range.length > 1" class="panel ls">
+          <button class="row" @click="go({ exam: idOf(POSITIONS, 1) })">
+            <Icon name="pencil" :size="22" /><span class="grow"
+              ><b>{{ t('Do you know the positions?') }}</b
+              ><small>{{ t('Practise them without looking, or take the exam') }}</small></span
             ><Icon name="next" :size="20" />
           </button>
-          <button class="row" @click="go({ game: 'answer' })">
-            <Icon name="ear" :size="22" /><span class="grow"
-              ><b>{{ t('Question and answer') }}</b
-              ><small>{{ t('I begin a tune, and you invent how it ends') }}</small></span
-            ><Icon name="next" :size="20" />
-          </button>
+        </section>
+        <section class="panel ls">
+          <h2>{{ t('Games') }}</h2>
+          <Games answer />
         </section>
         <section v-if="lessons.length" class="panel ls">
           <h2>{{ t('Lessons') }}</h2>
@@ -226,16 +240,6 @@ function openLesson(id: string) {
         </section>
       </template>
     </div>
-    <Sheet v-if="seen !== null" :title="pitch(seen)" @close="seen = null">
-      <NoteCard :midi="seen" :ear="ear" />
-      <button
-        v-if="taughtIn(seen) && !known.has(seen)"
-        class="btn main wd"
-        @click="openLesson(taughtIn(seen)!.id)"
-      >
-        {{ t('Lesson: {0}', taughtIn(seen)!.title) }}
-      </button>
-    </Sheet>
   </div>
 </template>
 <style scoped>
@@ -354,6 +358,13 @@ sub {
   border-radius: 14px;
   box-shadow: inset 0 0 0 1.5px var(--line);
   font-weight: 700;
+}
+.oct [aria-current] {
+  outline: 3px solid var(--teal);
+  outline-offset: 2px;
+}
+.hands {
+  scroll-margin-top: 12px;
 }
 .oct .ok {
   background: var(--amber);

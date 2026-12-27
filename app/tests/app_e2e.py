@@ -1005,6 +1005,9 @@ def ear(a):
     t = s["takes"][-1]
     assert t["whole"] and t["heard"]["wrong"] + t["heard"]["missing"] == 4, s
     assert sum(t["heard"]["bad"].values()) == 4 and t["heard"]["by"]["high"][1] > 0, t
+    # A work that is played whole, without the guide, gets a mark
+    mark = a.g.inner_text(".res .mk b")
+    assert 5 <= float(mark.replace(",", ".")) < 10, mark
     a.g.click("text=Ver los fallos")
     a.wait(
         '__stand.told().filter(t => t.h.v == "wrong" || t.h.v == "missing").length == 4 && document.querySelectorAll(".pen path").length >= 4',
@@ -3014,14 +3017,25 @@ def lesson(a):
     )
     fits(a, "lesson-map")
     g.click(".oct button[aria-label^='Fa♯5']")
-    fits(a, "lesson-sheet")
-    chips = g.locator("dialog .chip")
+    a.wait("document.querySelector('.ex h2')?.innerText == 'Fa♯5'")
+    fits(a, "lesson-explorer")
+    down = "[...document.querySelectorAll('.ex [data-part].on')].map(x => x.dataset.part).sort().join()"
+    chips = g.locator(".ex .chips >> nth=0 >> .chip")
     assert chips.count() == 2, "two fingerings"
-    said = g.inner_text("dialog .nc")
+    was = g.evaluate(down)
     chips.nth(1).click()
-    assert g.inner_text("dialog .nc") != said
-    g.click("dialog >> text=/^Lección: /")
-    a.wait("!document.querySelector('dialog[open]') && document.querySelector('.bar')")
+    a.wait(f"{down} != {json.dumps(was)}")
+    # And the other way round: the keys say which note it is
+    chips.nth(0).click()
+    a.wait(f"{down} == {json.dumps(was)}")
+    key = was.split(",")[-1]
+    for shown in ("?", "Fa♯5"):
+        g.click(f".ex [data-part='{key}']", force=True)
+        a.wait(
+            f"document.querySelector('.ex .nt').innerText.trim().replace(/\\s/g, '') {'!=' if shown == '?' else '=='} 'Fa♯5'"
+        )
+    g.click(".ex >> text=/^Lección: /")
+    a.wait("!document.querySelector('.ex') && document.querySelector('.bar')")
     g.click("header .btn")
     g.wait_for_selector(".strip")
     g.reload()
@@ -3192,12 +3206,9 @@ def school(a):
     for kind in ("Alemana", "Barroca"):
         g.click(f".chip:has-text('{kind}')")
         g.click(low_f)
-        fingers[kind] = g.inner_text("dialog .fg")
-        g.keyboard.press("Escape")
-        a.wait("!document.querySelector('dialog[open]')")
-    assert "meñique" in fingers["Barroca"] and "meñique" not in fingers["Alemana"], (
-        fingers
-    )
+        a.wait("document.querySelector('.ex h2')?.innerText == 'Fa4'")
+        fingers[kind] = g.locator(".ex [data-part].on").count()
+    assert fingers["Barroca"] > fingers["Alemana"], fingers
     g.click("header .btn")
     g.wait_for_selector(".strip")
 
@@ -3222,10 +3233,9 @@ def school(a):
     g.wait_for_selector(".strip")
     g.click("text=/Sus notas, una/")
     g.click(".oct button[aria-label^='Si♭4']")
-    g.wait_for_selector("dialog .fg svg")
-    assert g.locator("dialog .fg rect.on.black").count() == 1
+    g.wait_for_selector(".ex [data-part].on")
+    assert g.locator(".ex [data-part].on.black").count() == 1
     fits(a, "school-keys")
-    g.keyboard.press("Escape")
     g.click("header .btn")
     g.click("nav >> text=Biblioteca")
     a.open("María tenía un corderito")
@@ -3722,8 +3732,211 @@ def awake(a):
     a.wait("__held == 0")
 
 
+def exam(a):
+    "the exams: one is failed, read and passed, its certificate, the medal, and the diploma that is still far; one of the teacher; and the work that was played for a mark"
+    g = a.g
+    a.flute()
+    a.c.add_init_script(
+        """const r = Math.random; let a = 0
+        navigator.canShare = undefined
+        window.__dice = (x) => { a = x; Math.random = x ? () => (a = (a * 16807) % 2147483647) / 2147483647 : r }"""
+    )
+    g.set_viewport_size({"width": 360, "height": 740})
+    a.enter(teacher=True)
+    g.wait_for_selector(".strip")
+    g.click(".lv .row:has-text('Exámenes')")
+    fits(a, "exam-hall")
+    assert g.locator(".gr button").count() == 20
+    teacher = json.loads((FLUTE / "teacher/teacher.json").read_text("utf-8"))
+    es = json.loads((FLUTE / "teacher/es.json").read_text("utf-8"))
+
+    def take(answers=None):
+        g.evaluate("__dice(7)")
+        g.click(f".acts .btn:has-text('{'Repetirlo' if answers else 'Empezar'}')")
+        g.evaluate("__dice(0)")
+        for i in range(10):
+            a.wait(f"document.querySelector('.cnt')?.innerText == '{i + 1}/10'")
+            if not i and not answers:
+                fits(a, "exam-question")
+            if answers:
+                want = answers[g.inner_text(".qu h2")]
+                g.locator(".op").filter(
+                    has_text=re.compile(f"^\\s*{re.escape(want)}\\s*$")
+                ).first.click()
+            g.click("footer .btn:visible >> nth=-1")
+        g.wait_for_selector(".mark")
+
+    g.click(".sb >> nth=2 >> .gr button >> nth=0")
+    fits(a, "exam-door")
+    take()
+    assert g.inner_text(".mark strong").replace("\n", "") == "0/10"
+    fits(a, "exam-failed")
+    right = {
+        q.query_selector("h2").inner_text(): q.query_selector(".op.ok")
+        .inner_text()
+        .strip()
+        for q in g.query_selector_all(".qu")
+    }
+    take(right)
+    n = int(g.inner_text(".mark strong").split("/")[0])
+    assert n >= 8, n
+    kept = a.db("profiles")[0]["exams"]["theory.1"]
+    assert (kept["best"], kept["tries"]) == (n, 2) and kept["at"], kept
+    g.wait_for_selector(".toast:has-text('Medalla nueva')")
+    g.click(".acts .btn >> nth=0")
+    g.wait_for_selector(".ce:not(.busy) img")
+    g.fill(".nm input", "Ana García")
+    time.sleep(1)
+    g.wait_for_selector(".ce:not(.busy) img")
+    fits(a, "exam-certificate")
+    with g.expect_download() as w:
+        g.click(".acts .btn:has-text('Guardar')")
+    assert w.value.suggested_filename.endswith("Ana García.png")
+    assert Path(w.value.path()).read_bytes()[:4] == b"\x89PNG"
+    g.keyboard.press("Escape")
+    a.wait("!document.querySelector('dialog[open]')")
+    assert a.db("profiles")[0]["fullName"] == "Ana García"
+    g.click("header .btn")
+    g.click("header .btn")
+    a.wait("document.querySelectorAll('.gr .passed, .gr .honours').length == 1")
+
+    # Practising has no end, and says at once whether it is right
+    x = teacher["exams"][1]
+    g.click(f".row:has-text({json.dumps(es[x['title']])})")
+    g.click(".acts .btn:has-text('Practicar')")
+    for i in range(4):
+        g.wait_for_selector(".op:not(:disabled)")
+        g.click(".op >> nth=0")
+        g.wait_for_selector(".op.ok")
+        if not i:
+            fits(a, "exam-practice")
+        assert g.inner_text(".cnt").endswith(f"de {i + 1}")
+        g.click("footer .main")
+    g.click("header .btn")
+    g.click("header .btn")
+
+    # Every subject, in every grade that is nearest and farthest, has something to ask, and is answered in its way
+    for s in range(4):
+        for grade in (0, 4):
+            g.click(f".sb >> nth={s} >> .gr button >> nth={grade}")
+            g.click(".acts .btn:has-text('Practicar')")
+            for _ in range(3):
+                g.wait_for_selector(".qu h2")
+                q = g.inner_text(".qu h2")
+                if g.locator(".qu .op").count():
+                    g.click(".qu .op >> nth=0")
+                elif g.locator(".qu .bd.touch").count():
+                    g.click(".qu .bd.touch [data-part] >> nth=1", force=True)
+                    g.click("footer .main")
+                else:  # a rhythm that is tapped: another day
+                    break
+                g.wait_for_selector("footer .lead")
+                g.click("footer .main")
+                a.wait(f"document.querySelector('.qu h2').innerText != '' || {json.dumps(q)}")
+            g.click("header .btn")
+            g.click("header .btn")
+
+    # The work that was played for a mark, and its certificate
+    g.evaluate(
+        """new Promise((ok) => { const r = indexedDB.open('backingtrainer'); r.onsuccess = () => { const d = r.result, t = d.transaction(['sessions', 'profiles'], 'readwrite')
+        t.objectStore('profiles').getAll().onsuccess = (e) => t.objectStore('sessions').add({ profile: e.target.result[0].id, piece: 'greensleeves-facil', title: 'Greensleeves', at: Date.now(), seconds: 90, rate: 1, from: 0, to: 20, completed: true, solo: false, loops: 0, accuracy: 0.9, rating: 'some',
+          takes: [{ rate: 1, from: 0, to: 20, whole: true, at: Date.now(), heard: { ok: 95, wrong: 5, missing: 0, doubt: 3, bad: {}, by: { rhythm: [90, 100] } } }] }); t.oncomplete = () => { d.close(); ok() } } })"""
+    )
+    g.reload()
+    g.wait_for_selector(".strip")
+    g.click(".lv .row:has-text('Exámenes')")
+    g.click(".row:has-text('Greensleeves')")
+    fits(a, "exam-work")
+    assert "8,8" in g.inner_text("dialog .big"), g.inner_text("dialog .big")
+    g.click("dialog .btn:has-text('certificado')")
+    g.wait_for_selector(".ce:not(.busy) img")
+    a.shot("exam-work-certificate")
+    g.keyboard.press("Escape")
+    a.wait("!document.querySelector('dialog[open]')")
+    g.click("text=Medallas y certificados")
+    g.wait_for_selector(".aw")
+    assert "En el escenario" in g.inner_text(".aw li:not(.none) >> nth=0 >> xpath=..")
+    fits(a, "exam-prizes")
+    assert not a.errors, a.errors
+
+
+def games(a):
+    "the rain of notes, tapped to the end by a robot, with a pause on the way and its record; with fingers in its lanes; and the machine of rhythms, until the three lives are over"
+    g = a.g
+    g.set_viewport_size({"width": 360, "height": 740})
+    a.enter(kids=False)
+    a.alone()
+    g.click("nav >> text=Biblioteca")
+    g.click("text=Ejercicios")
+    g.click(".row:has-text('Lluvia de notas')")
+    g.wait_for_selector(".he .row")
+    fits(a, "hero-choose")
+    g.fill(".sr input", "suenan las campanas")
+    a.wait("document.querySelectorAll('.ls .row').length == 1")
+    g.click(".ls .row")
+    g.wait_for_selector(".ways")
+    fits(a, "hero-door")
+    robot = """(miss) => { let n = 0; const keys = { 1: [' '], 3: ['f', ' ', 'j'] }, many = () => Math.max(...__run.gems.map((x) => x.lane)) + 1
+      clearInterval(window.__robot); window.__robot = setInterval(() => { const r = window.__run, w = window.__app?.where(); if (!r || !w || w.state !== 'play' || document.querySelector('.road.dim')) return
+        for (const x of r.gems) if (x.is === 'coming' && !x.seen && w.media >= x.at - 0.01) { x.seen = 1; if (++n % miss === 0) continue
+          const key = window.__keys[x.lane]; dispatchEvent(new KeyboardEvent('keydown', { key, code: key })); setTimeout(() => dispatchEvent(new KeyboardEvent('keyup', { key, code: key })), 60) } }, 8) }"""
+    g.evaluate("window.__keys = [' ']")
+    g.click(".go")
+    g.wait_for_selector(".road:not(.dim)", timeout=40000)
+    g.evaluate(robot, 8)
+    a.wait("__run.hits > 5", 30)
+    a.shot("hero-beat")
+    # The pause: it goes on from there, and what was hit stays hit
+    g.click(".hud .btn")
+    g.wait_for_selector(".box")
+    fits(a, "hero-pause")
+    hits = g.evaluate("__run.hits")
+    time.sleep(1)
+    assert g.evaluate("__run.hits") == hits
+    g.click(".box .main")
+    a.wait(f"__run.hits > {hits + 3}", 20)
+    g.wait_for_selector(".box .pt", timeout=70000)
+    fits(a, "hero-end")
+    n, gone, all_ = g.evaluate("[__run.hits, __run.gone, __run.gems.length]")
+    print("  ", n, "hit,", gone, "gone, of", all_)
+    assert n + gone == all_ and 0.8 < n / all_ < 0.9 and gone <= all_ / 8 + 2
+    kept = a.db("profiles")[0]["games"]
+    (key, best), *_ = kept.items()
+    assert key.endswith(":beat") and best["stars"] == 2 and best["score"] > 0, kept
+    # With lanes: a finger in the one of the note, and another one that is not
+    g.click("text=/^Más difícil/")
+    g.wait_for_selector(".road:not(.dim)", timeout=40000)
+    a.wait("__run.gems.some((x) => x.lane > 0) && __app.playing", 40)
+    seen = g.evaluate(
+        """new Promise((ok) => { const c = document.querySelector('canvas'), r = c.getBoundingClientRect(), wide = Math.min(r.width * 0.94, 660), tap = (lane) => {
+          const o = { clientX: r.left + r.width / 2 + (lane - 1) * wide / 3, clientY: r.top + r.height * 0.8, pointerId: 5, bubbles: true }; c.dispatchEvent(new PointerEvent('pointerdown', o)); c.dispatchEvent(new PointerEvent('pointerup', o)) }
+        let k = 0; const f = () => { const w = __app.where(), x = __run.gems[k]; if (w.state === 'play' && w.media >= x.at) { tap(k % 2 ? (x.lane + 1) % 3 : x.lane); if (++k === 4) return ok(__run.gems.slice(0, 4).map((x) => x.is === 'hit')) } setTimeout(f, 5) }; f() })"""
+    )
+    assert seen == [True, False, True, False], seen
+    g.go_back()  # first it stops
+    g.wait_for_selector(".box")
+    g.click(".box .quiet")  # and then it leaves, to where it was chosen
+    g.wait_for_selector(".sr")
+    assert not g.evaluate("__app.playing")
+    g.click("header .btn")
+
+    g.click(".row:has-text('La máquina de ritmos')")
+    g.wait_for_selector(".pad")
+    fits(a, "beats")
+    for k in range(3):
+        g.click(".pad")
+        g.wait_for_selector(".pad", state="detached", timeout=30000)
+        if k < 2:
+            g.click(".be .main")
+            g.wait_for_selector(".pad")
+    assert "0 ritmos" in g.inner_text(".be")
+    assert not a.errors, a.errors
+
+
 ALL = [
     awake,
+    exam,
+    games,
     english,
     panels,
     upgrade,

@@ -22,11 +22,16 @@ The ear asks for the note held for about half a second. It says which one it hea
 
 All the notes of the instrument, by octaves: those that are known, painted. Touching one shows its position, and the lesson where it is taught. It is reached from the class and from the exercises.
 
+## The drawing answers
+
+Asked for by the owner afterwards: to see the instrument as it is, and move its keys. A teacher may bring a drawing of the whole instrument, `board.webp`, made in three dimensions (`tools/blender/boards.py` makes the ones of the three teachers), and the shapes of `board` go over it, where the keys are. On a narrow screen a long instrument goes in two rows.
+
+Any key can be pressed with a finger, and it says what sounds with that position, or that it is none (`core/fingers.ts`). `ui/Explorer.vue` goes both ways: from the note to the fingers and from the fingers to the note. The last part of a lesson asks for the position on the drawing itself, and so does the exam of positions. On a keyboard each key has its name on it.
+
 ## More than one kind
 
 A German and a Baroque recorder look the same and differ in F and F sharp. `kinds` has them with how to know which one it is; the first one is what most people have, and each student says which one they have before the first lesson with notes, and may change it in the map.
 
 ## Left for later
 
-- Pictures of the lips, the hands and the posture for the lessons of the flute.
 - Practising the change between two notes that are hard together, which is where fingers really fail.

@@ -34,7 +34,7 @@ const WHO: Record<string, string> = Object.fromEntries(
 );
 WHO['Tutti Academy/'] = NEW; // the exercises of the house
 /** '' for the scores that the family brings, when their author is not known here */
-export const style = (p: PieceCard): string =>
+export const style = (p: Pick<PieceCard, 'composer' | 'subtitle' | 'en'>): string =>
   byline(p.composer) === 'Traditional'
     ? /\b1[2-6]th[ -]|\b1[2-5]\d\d\b/.test(p.en ?? p.subtitle)
       ? OLD
