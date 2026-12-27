@@ -27,8 +27,8 @@ export interface Facts {
   /** the songs that can fall as rain */ rains: (piece: string) => boolean;
   /** classes there have been */ classes: number;
 }
-/** Lessons in a class, at most, before the first notes are known; afterwards, one */
-const FIRST = 3,
+/** Lessons in a class, at most, before the first notes are known; afterwards, one. Each one lasts some five minutes, and ends with music. */
+const FIRST = 2,
   ENOUGH = 3;
 /** What there is to do: something new, a song with it, something known, and a game. A song waits until its notes have been taught. */
 export function plot(f: Facts): Thing[] {

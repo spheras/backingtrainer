@@ -636,6 +636,12 @@ export const ES: Record<string, string> = {
   'The browser does not allow data to be saved. Are you in a private window?':
     'El navegador no deja guardar datos. ¿Estás en una ventana privada?',
   'Living room speaker': 'Altavoz del salón',
+  'Bluetooth speaker': 'Altavoz Bluetooth',
+  'Your speaker is {0} ms late, and I was counting on {1}':
+    'Tu altavoz suena {0} ms tarde, y yo contaba con {1}',
+  'Adjust it': 'Ajustarlo',
+  'The beginning is not in it: it starts where the microphone began to be heard.':
+    'Le falta el principio: empieza donde el micrófono comenzó a oír.',
   'Name of the speaker': 'Nombre del altavoz',
   'The ball should cross the line just as you hear the tick. If the tick comes late, raise the delay.':
     'La bola debe cruzar la línea justo cuando oyes el golpe. Si el golpe llega tarde, sube el retardo.',

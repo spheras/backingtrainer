@@ -15,7 +15,7 @@ A page is a step of the lesson. It always has `says`: one or two short sentences
 | `finger` | A drawn hand. The teacher says a finger and the child touches it on the drawing; it waves. `{"hand": "right", "ask": [1, 3, 5, 2]}`: the thumb is always 1, whatever number the instrument writes on it (`numbers`) |
 | `find` | Touch it on the drawing of the instrument, and it sounds. `{"notes": [67, 69, 71]}` one after another, with the next one lit up; with `"hidden": true` it is not lit until it goes wrong; with `"any": true` all of them in any order ("find every C"). `parts` instead of `notes` for what is not a note: the two black keys, the mouthpiece |
 | `tune` | A little tune in three times: **listen** (the notes light up on the stave and the fingers move on the instrument), **touch it** on the drawing, **play it** on the real one, by microphone or saying so. `{"music": "G4 A4 B4:2", "bpm": 60}`. `words` are syllables or numbers of fingers, one for each note. `"ways": ["listen", "play"]` leaves some of the three out |
-| `blow` | A boat that sails while the sound holds: by microphone, or by holding a finger on the screen while one blows. `{"seconds": 4, "times": 3}`; with `note`, that one |
+| `blow` | A boat that sails while the sound holds: by microphone, or by holding a finger on the screen while one blows. `{"seconds": 4, "times": 3}`; with `note`, that one, and with `exact`, in its octave. `air`: only air, without the instrument, and then the microphone is not offered |
 | `clap` | A rhythm with the finger, after hearing it: `{"music": "C5 C5:0.5 C5:0.5", "bpm": 72}` |
 | `ask` | A question with drawings, music or words for answers, as in the exams: `{"ask": "...", "say": ["right", "wrong"], "why": "..."}`. A wrong answer is explained and asked again |
 | `order` | Cards out of order, to be put right: how the flute is put together, what is done first. A list of `{"says": "...", "picture": "..."}` as it should be |
@@ -46,6 +46,18 @@ A child learns from seeing the hand on the instrument. The app draws it: five fi
 7. **Five minutes.** Eight to fourteen pages. What does not fit is another lesson.
 8. **Nothing is lost by going wrong**, nobody is told off, and nothing is compared.
 9. Without a microphone, without an instrument in the hands, and without reading, one can get to the end.
+
+## Not there yet
+
+What was missed while two hundred and sixty lessons were being written:
+
+- In `music`: ties, slurs, triplets, staccato dots and accents, dynamics, repeats, ornaments, and an upbeat in a line with `meter`. The engraver knows most of them (`core/snippet.ts`); the text has no way to write them.
+- Loudness on being heard, and two or three notes at once.
+- Beams and claps for five and seven quavers.
+- Other fingerings of a note in `find` and `tune`: the B flat of the lever, the harmonics.
+- The hand that moves in the middle of a tune, and the thumb that passes under.
+- Accidentals in `place`, the name of a flat in `find`, drawings as the answers of `ask`.
+- A dictation: to hear a bar and write it.
 
 ## The academy itself
 

@@ -70,6 +70,9 @@ export function parse(n: string): Name {
 }
 export const spell = ({ step, alter, octave }: Name) =>
   LETTERS[step] + (alter < 0 ? 'b'.repeat(-alter) : '#'.repeat(alter)) + octave;
+/** To be read: B♭ */
+export const nameOf = ({ step, alter }: Name) =>
+  LETTERS[step] + (alter < 0 ? '♭'.repeat(-alter) : '♯'.repeat(alter));
 export const midiOf = (x: Name) => WHITE[x.step] + x.alter + 12 * (x.octave + 1);
 /** What the signature does to each letter */
 export const signature = (fifths: number, step: number) =>

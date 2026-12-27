@@ -21,6 +21,9 @@ export const LESSONS: Record<string, string> = {
   'Not this time. Look why, and another one comes.': 'Esta vez no. Mira por qué, y viene otra.',
   'That finger does not go there. Look at the ones that are lit.':
     'Ese dedo no va ahí. Mira los que están iluminados.',
+  'That is the same note, but the low one.': 'Es la misma nota, pero la grave.',
+  'That is the same note, but the high one.': 'Es la misma nota, pero la aguda.',
+  'That one is only half covered. Touch it once more.': 'Ese se tapa solo a medias. Tócalo otra vez.',
   'That is {0}. Look for {1}.': 'Eso es {0}. Busca {1}.',
   'That one is {0}. Look for {1}.': 'Ese es el {0}. Busca el {1}.',
   'All of it! That is how it is done.': '¡Todo! Así se hace.',

@@ -25,7 +25,9 @@ const tool = useTool(),
   midi = (s: number) => WHITE[s % 7] + 12 * (Math.floor(s / 7) + 1),
   name = (m: number) => tone(NOTES[m % 12]);
 const at = ref(0),
-  here = ref(34), // the line in the middle
+  /** the line in the middle, unless it is what is asked for: it would be done already */
+  start = () => (want[at.value] !== undefined && step(want[at.value]) % 7 === 34 % 7 ? 32 : 34),
+  here = ref(start()),
   won = ref(false),
   told = ref(false),
   y = (s: number) => 40 + (TOP - s) * STEP,
@@ -62,7 +64,7 @@ function put() {
   wait = window.setTimeout(() => {
     at.value++;
     won.value = told.value = false;
-    here.value = 34;
+    here.value = start();
     if (at.value >= want.length) emit('done');
     else emit('say', '');
   }, 1100);
@@ -79,10 +81,12 @@ onBeforeUnmount(() => clearTimeout(wait));
     @say="(x, w) => emit('say', x, w)"
   />
   <div v-else class="dg">
-    <Count :at="at" :of="want.length" />
-    <p v-if="at < want.length" class="asked">
-      <b>{{ name(want[at]) }}</b>
-    </p>
+    <div class="top1">
+      <Count :at="at" :of="want.length" />
+      <p v-if="at < want.length" class="asked">
+        <b>{{ name(want[at]) }}</b>
+      </p>
+    </div>
     <div class="pp">
       <svg
         ref="svg"

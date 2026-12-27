@@ -1,12 +1,12 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
 import { Ear } from '../../audio/ear';
-import { NOTES } from '../../audio/pitch';
-import { drawnLine, soundLine } from '../../core/doing';
+import { drawnLine, lineNames, soundLine } from '../../core/doing';
 import { Echo, Notes } from '../../core/echo';
 import { single } from '../../core/fingers';
 import { t, tone } from '../../core/i18n';
 import { finger } from '../../core/notes';
+import type { Snippet } from '../../core/snippet';
 import type { Hands, Page } from '../../core/teachers';
 import Board from '../Board.vue';
 import Icon from '../Icon.vue';
@@ -29,9 +29,22 @@ const tool = useTool(),
     computed<Way[]>(() => p.of.ways ?? (keys.value ? ['listen', 'touch', 'play'] : ['listen', 'play'])),
   heard = computed(() => soundLine(p.of, up.value)),
   notes = computed(() => heard.value.notes.map((n) => n[2])),
-  line = computed(() => drawnLine(p.of)),
-  name = (m: number) => tone(NOTES[(m + up.value) % 12]),
-  words = computed(() => p.of.words ?? notes.value.map(name)),
+  /** on a phone, two bars at a time, that can be read */ sheets = computed(() => {
+    const all = drawnLine(p.of),
+      l = all.bars,
+      two = narrow && l.length > 2,
+      out: { of: Snippet; from: number; to: number }[] = [];
+    for (let i = 0, from = 0; i < l.length;) {
+      const next = !two || l.length - i <= 3 ? l.length : i + 2,
+        b = l.slice(i, next),
+        to = from + b.flat().filter((x) => typeof x.n === 'string').length;
+      out.push({ of: { ...all, bars: b, ...(i && { meter: undefined }) }, from, to });
+      i = next;
+      from = to;
+    }
+    return out;
+  }),
+  words = computed(() => p.of.words ?? lineNames(p.of).map(tone)),
   places = computed(() => notes.value.map((n) => placesOf(tool.value, n)[0])),
   near = computed(() =>
     nearHands(
@@ -39,6 +52,8 @@ const tool = useTool(),
       places.value.flatMap((x) => x?.press ?? []),
     ),
   );
+const narrow = matchMedia('(max-width: 520px)').matches;
+const root = ref<HTMLElement>();
 const way = ref<Way>(ways.value[0]),
   /** the one that sounds, or that is waited for */ at = ref(-1),
   got = ref(0),
@@ -47,6 +62,8 @@ const way = ref<Way>(ways.value[0]),
   no = ref<string[]>([]);
 let timers: number[] = [],
   echo: Echo | null = null;
+const range = (x: { from: number; to: number }) =>
+  Array.from({ length: x.to - x.from }, (_, i) => x.from + i);
 const still = () => {
   timers.forEach(clearTimeout);
   timers = [];
@@ -80,12 +97,14 @@ function go(w: Way) {
   got.value = 0;
   no.value = [];
   at.value = w === 'listen' ? -1 : 0;
-  echo = w === 'play' ? new Echo(notes.value) : null;
+  echo = w === 'play' ? new Echo(notes.value, p.of.exact) : null;
   emit(
     'say',
     w === 'touch' ? t('Now touch it here, slowly.') : w === 'play' ? t('And now for real: play it.') : '',
   );
   if (w === 'listen') void listen();
+  // Whoever has chosen what to do has read already: the instrument, whole
+  if (narrow) root.value?.scrollIntoView({ block: 'start', behavior: 'smooth' });
 }
 function end() {
   got.value = notes.value.length;
@@ -119,7 +138,8 @@ onBeforeUnmount(() => {
   still();
   p.ear.follow(null);
 });
-const place = computed(() => places.value[at.value]),
+const sheet = computed(() => sheets.value.find((x) => at.value < x.to) ?? sheets.value[0]),
+  place = computed(() => places.value[at.value]),
   done = computed(() => got.value >= notes.value.length),
   SAID: Record<Way, [icon: string, text: string]> = {
     listen: ['volume', 'Listen'],
@@ -128,7 +148,7 @@ const place = computed(() => places.value[at.value]),
   };
 </script>
 <template>
-  <div class="dg">
+  <div ref="root" class="dg tu">
     <div v-if="ways.length > 1" class="seg" role="group">
       <button
         v-for="(w, i) in ways"
@@ -140,10 +160,15 @@ const place = computed(() => places.value[at.value]),
         <Icon :name="i < open ? 'check' : SAID[w][0]" :size="20" />{{ t(SAID[w][1]) }}
       </button>
     </div>
-    <Music :of="line" :at="at" :got="way === 'listen' ? 0 : got" :size="48" />
+    <Music
+      :of="sheet.of"
+      :at="at < 0 ? -1 : at - sheet.from"
+      :got="way === 'listen' ? 0 : got - sheet.from"
+      :size="48"
+    />
     <div class="ws" aria-hidden="true">
-      <span v-for="(x, i) in words" :key="i" :class="{ now: i === at, ok: way !== 'listen' && i < got }">{{
-        x
+      <span v-for="i in range(sheet)" :key="i" :class="{ now: i === at, ok: way !== 'listen' && i < got }">{{
+        words[i]
       }}</span>
     </div>
     <Board
@@ -217,5 +242,15 @@ const place = computed(() => places.value[at.value]),
 }
 .seg button.ok svg {
   color: var(--teal);
+}
+/* Three ways do not fit with their drawings on a phone */
+@media (max-width: 520px) {
+  .seg button {
+    padding-inline: 4px;
+    font-size: 15px;
+  }
+  .seg:has(:nth-child(3)) button:not(.ok) svg {
+    display: none;
+  }
 }
 </style>

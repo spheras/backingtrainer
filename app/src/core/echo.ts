@@ -159,7 +159,10 @@ export class Echo {
   at = 0;
   /** notes that were not there */ strays = 0;
   /** how far it is from what was heard, in semitones: under 0, it is lower */ off = 0;
-  constructor(readonly want: number[]) {}
+  constructor(
+    readonly want: number[],
+    /** in its octave: where jumping to it is what is learnt */ readonly exact = false,
+  ) {}
   get done() {
     return this.at >= this.want.length;
   }
@@ -167,7 +170,7 @@ export class Echo {
     const w = this.want[this.at],
       before = this.want[this.at - 1];
     if (this.done) return;
-    if (tone(midi) === tone(w) && (!held || w === before || !this.at)) {
+    if (tone(midi) === tone(w) && (!this.exact || midi === w) && (!held || w === before || !this.at)) {
       this.at++;
       this.off = 0;
     } else if (!held && (before === undefined || tone(midi) !== tone(before))) {

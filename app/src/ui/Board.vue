@@ -97,15 +97,22 @@ const rows = computed(() => {
   if (tall.value) {
     const l = drawn.value.map((x) => x.box),
       left = Math.min(0, ...l.map((x) => x[0])),
-      right = Math.max(w, ...l.map((x) => x[2]));
-    return [[left, 0, right - left, h]];
+      right = Math.max(w, ...l.map((x) => x[2])),
+      // On a phone, what the fingers do has to be large, and the head of a recorder can wait outside
+      top =
+        (p.touch || p.hands) && width.value && width.value < 480
+          ? Math.max(0, Math.min(...parts.value.map((x) => x.at[1]), ...l.map((x) => x[1])) - 24)
+          : 0;
+    return [[left, top, right - left, h - top]];
   }
   const [from, to] = shown.value;
   let edges = [from, to];
-  if (width.value && !p.near) {
-    // What a key takes: from the middle of one to the middle of its neighbour
-    const side = Math.min(...parts.value.filter((x) => x.look !== 'black').map((x) => x.at[2])),
-      step = keys.value ? side : side + 14,
+  // What a key takes: from the middle of one to the middle of its neighbour
+  const side = Math.min(...parts.value.filter((x) => x.look !== 'black').map((x) => x.at[2])),
+    /** what is near is so much that no finger would find its key in one row */
+    small = !!p.touch && (side * width.value) / (to - from) < 34;
+  if (width.value && (!p.near || small)) {
+    const step = keys.value ? side : side + 14,
       n = p.touch ? Math.max(1, Math.min(3, Math.ceil((FINGER * w) / step / width.value - 0.6))) : 1;
     edges = cuts(b.parts, w, n);
   }
@@ -189,7 +196,7 @@ const label = (x: Part) => p.call?.(x.id) ?? x.says ?? x.id;
           z.look,
           side(z),
           how(z),
-          { drawn: !picture, lit: lit?.includes(z.id) && !how(z), no: no?.includes(z.id) },
+          { drawn: !picture, lit: lit?.includes(z.id), no: no?.includes(z.id) },
         ]"
         :role="touch ? 'button' : undefined"
         :tabindex="touch ? 0 : undefined"

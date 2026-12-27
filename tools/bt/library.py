@@ -139,8 +139,16 @@ DOING = dict(  # what is done in a page of a lesson: one of these, or nothing (d
         **WRITTEN,
         words=many(text(12), 64, 1),  # a syllable or the number of a finger for each note
         ways=many({"enum": ["listen", "touch", "play"]}, 3, 1),
+        exact=YES,  # in its octave
     ),
-    blow=record("seconds", seconds=number(1, 20), times=number(1, 6, "integer"), note=PITCH),
+    blow=record(
+        "seconds",
+        seconds=number(1, 20),
+        times=number(1, 6, "integer"),
+        note=PITCH,
+        exact=YES,  # in its octave
+        air=YES,  # without the instrument: the microphone has nothing to hear
+    ),
     clap=record("music", **WRITTEN),
     ask=record("ask say", **QUESTION),
     order=many(record("says", says=text(80, 1), picture=like(PIC)), 6, 2),  # as it should be

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { Breath, doingOf, DOING, rhythmLine, Search, soundLine } from '../src/core/doing';
+import { Breath, doingOf, DOING, lineNames, rhythmLine, Search, soundLine } from '../src/core/doing';
 import { hands, open } from '../src/core/hands';
 import { KEYBOARD } from '../src/core/keyboard';
 import SCHEMA from '../src/core/schemas/teacher.json';
@@ -51,13 +51,20 @@ describe('what is done in a lesson', () => {
     expect(s.tap('1').ok).toBeNull();
     expect(s.lit).toEqual(['2']);
     expect(s.tap('3').ok).toBe(false);
-    expect(s.tap('3').ok).toBeNull(); // taken away
+    expect(s.held.press).toEqual(['t', '1']); // the wrong one is not put
+    // One that could be half covered stays as it is, and is not lost on touching it again
+    expect(s.tap('t').ok).toBeNull();
+    expect([s.held.press.includes('t'), s.lit]).toEqual([true, ['2']]);
     expect(s.tap('2')).toEqual({ ok: true, sound: 81 });
     s.held = { press: [], half: [] };
     s.tap('1');
     s.tap('2');
-    s.tap('t');
+    expect(s.tap('t')).toEqual({ ok: null, more: true });
+    expect(s.lit).toEqual(['t']);
     expect(s.tap('t').ok).toBe(true); // half covered, the second time it is touched
+  });
+  it('calls the notes as they are written', () => {
+    expect(lineNames({ music: 'Ab4 r G#4 | D#5 Eb5' })).toEqual(['A♭', 'G♯', 'D♯', 'E♭']);
   });
   it('counts the air that holds, and forgives an instant', () => {
     const b = new Breath(1000, 2);

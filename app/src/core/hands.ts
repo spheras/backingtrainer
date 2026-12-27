@@ -180,7 +180,13 @@ export function hands(
       along: [number, number] = span < 0 ? [-way[0], -way[1]] : way,
       steps = line.length > 1 ? line[line.length - 1][0] - line[0][0] : 1,
       wide = Math.min(...parts.filter((p) => p.look !== 'body').map((p) => Math.max(p.at[2], p.at[3]))),
-      unit = line.length > 1 ? Math.min(Math.abs(span) / steps, 78) : wide;
+      // One finger alone does not say how wide the hand is: a key does
+      unit =
+        line.length > 1
+          ? Math.min(Math.abs(span) / steps, 78)
+          : keys
+            ? Math.min(...parts.filter((p) => p.look === 'white').map((p) => p.at[2]))
+            : wide;
     return shape(
       side,
       { up, along },

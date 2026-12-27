@@ -128,13 +128,15 @@ const wordsOf: Make = (g, r) => {
 /** Several in a row, as they are read when playing. From the third grade on, with a key signature */
 const inOrder: Make = (g, r) => {
   const f = g < 3 ? 0 : r.int(1, KEYS[g]) * (r.dice() < 0.5 ? 1 : -1),
+    /** as the signature leaves them: without it the engraver would write a natural before each one */ keyed =
+      (x: Name[]) => x.map((y) => ({ ...y, alter: signature(f, y.step) })),
     l = tune(g, r, g < 3 ? 4 : 5),
-    names = (x: Name[]) => x.map((y) => say({ ...y, alter: signature(f, y.step) })).join(' · ');
+    names = (x: Name[]) => keyed(x).map(say).join(' · ');
   return {
     kind: 'pick',
     topic: 'order',
     ask: t('How do you read these notes, in order?'),
-    music: { ...line(l), ...(f ? { fifths: f } : {}) },
+    music: { ...line(keyed(l)), ...(f ? { fifths: f } : {}) },
     ...r.among({ text: names(l) }, texts(Array.from({ length: 16 }, () => names(moved(l, r))))),
     why: f
       ? t('The signature changes these, at any height: {0}.', altered(f).join(', '))

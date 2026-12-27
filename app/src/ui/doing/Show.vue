@@ -2,7 +2,7 @@
 import { computed } from 'vue';
 import { t } from '../../core/i18n';
 import type { Hands, Page } from '../../core/teachers';
-import { sounds } from '../../core/fingers';
+import { single, sounds } from '../../core/fingers';
 import { finger } from '../../core/notes';
 import Board from '../Board.vue';
 import Icon from '../Icon.vue';
@@ -15,7 +15,13 @@ const tool = useTool(),
   play = tones(),
   press = computed(() => (p.of.off ? [] : (p.of.press ?? []))),
   half = computed(() => (p.of.off ? [] : (p.of.half ?? []))),
-  note = computed(() => sounds(tool.value.positions, { press: press.value, half: half.value })[0]?.midi);
+  notes = computed(() =>
+    single(tool.value.positions)
+      ? press.value.flatMap((x) => noteOf(tool.value, x) ?? [])
+      : sounds(tool.value.positions, { press: press.value, half: half.value })
+          .slice(0, 1)
+          .map((x) => x.midi),
+  );
 function tap(id: string) {
   const n = noteOf(tool.value, id);
   if (n !== undefined) void play.touch(n);
@@ -32,7 +38,7 @@ function tap(id: string) {
       touch
       @tap="tap"
     />
-    <button v-if="note !== undefined" class="btn soft mid1" @click="play.touch(note)">
+    <button v-if="notes.length" class="btn soft mid1" @click="play.touch(...notes)">
       <Icon name="volume" />{{ t('Hear it') }}
     </button>
   </div>

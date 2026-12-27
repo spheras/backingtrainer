@@ -551,6 +551,9 @@
                       },
                       "maxItems": 3,
                       "minItems": 1
+                    },
+                    "exact": {
+                      "type": "boolean"
                     }
                   }
                 },
@@ -572,6 +575,12 @@
                       "type": "integer",
                       "minimum": 0,
                       "maximum": 127
+                    },
+                    "exact": {
+                      "type": "boolean"
+                    },
+                    "air": {
+                      "type": "boolean"
                     }
                   }
                 },

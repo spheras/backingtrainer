@@ -302,8 +302,8 @@ First come the `steps`, one page for each, up to 24. Every page has `says`, one 
 | `show` | The instrument with the hands on it: `{"press": ["t", "1"]}`; `{"off": true}`, resting |
 | `finger` | Which finger is that one, on a drawn hand: `{"hand": "right", "ask": [1, 3, 5, 2]}`. The thumb is always 1 here |
 | `find` | To be touched on the drawing, and it sounds: `{"notes": [83, 81]}` one after another, or `parts` for what is not a note. With `"any": true`, all of them in any order; with `"hidden": true`, the next one is not lit until it goes wrong |
-| `tune` | A tune to be heard, touched on the drawing and played: `{"music": "B5 A5 G5:2", "bpm": 60}`. `words`: a syllable or a number for each note. `ways`: which of `listen`, `touch` and `play` |
-| `blow` | Air that holds, in seconds: `{"seconds": 4, "times": 3}`, and with `note`, that note |
+| `tune` | A tune to be heard, touched on the drawing and played: `{"music": "B5 A5 G5:2", "bpm": 60}`. `words`: a syllable or a number for each note. `ways`: which of `listen`, `touch` and `play`. `exact`: on being played, each note counts only in its octave, for lessons about jumping to another one |
+| `blow` | Air that holds, in seconds: `{"seconds": 4, "times": 3}`, and with `note`, that note, in any octave; with `exact`, only in its own. `air`: without the instrument, so the microphone is not offered |
 | `clap` | A rhythm to be tapped: `{"music": "C5 C5:0.5 C5:0.5 C5:2", "bpm": 72}` |
 | `ask` | A question, written as those of the exams below |
 | `order` | Cards to be put in their order, written in the right one: `[{"says": "Put the head on", "picture": "lesson-head"}, …]` |

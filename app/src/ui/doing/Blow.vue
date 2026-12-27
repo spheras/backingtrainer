@@ -15,6 +15,7 @@ const b = reactive(new Breath(p.of.seconds * 1000, p.of.times ?? 3)),
   /** it has just got there, and rests before the next one */ rest = ref(false);
 let frame = 0,
   last = 0,
+  /** ms in another octave */ away = 0,
   wait = 0;
 function blown(on: boolean, dt: number) {
   if (rest.value || !b.hear(on, dt)) return;
@@ -25,15 +26,27 @@ function blown(on: boolean, dt: number) {
   wait = window.setTimeout(() => (rest.value = false), 1600);
 }
 function tick(now: number) {
-  if (!p.ear.on.value) blown(held.value, Math.min(60, now - last));
+  if (!p.ear.on.value || p.of.air) blown(held.value, Math.min(60, now - last));
   last = now;
   frame = requestAnimationFrame(tick);
 }
 onMounted(() => {
   frame = requestAnimationFrame(tick);
+  if (p.of.air) return;
   p.ear.follow((m, _, dt) => {
-    // Any octave: what is trained is the air
-    blown(m !== null && (p.of.note === undefined || m % 12 === p.of.note % 12), dt);
+    // Any octave: what is trained is the air, unless it is the jump itself
+    const { note: n, exact } = p.of,
+      same = m !== null && (n === undefined || m % 12 === n % 12),
+      well = same && (!exact || m === n);
+    blown(well, dt);
+    away = same && !well ? away + dt : 0;
+    if (away > 700 && n !== undefined && !rest.value) {
+      away = -4000; // once is enough for a while
+      emit(
+        'say',
+        m! < n ? t('That is the same note, but the low one.') : t('That is the same note, but the high one.'),
+      );
+    }
   });
 });
 onBeforeUnmount(() => {
@@ -90,7 +103,9 @@ onBeforeUnmount(() => {
       </svg>
     </div>
     <p v-if="ear.error.value" role="alert" class="er">{{ ear.error.value }}</p>
-    <p v-if="ear.on.value" class="ls1" role="status"><Icon name="mic" />{{ t('Blow: I am listening') }}</p>
+    <p v-if="ear.on.value && !of.air" class="ls1" role="status">
+      <Icon name="mic" />{{ t('Blow: I am listening') }}
+    </p>
     <template v-else>
       <button
         class="pad"
@@ -106,7 +121,7 @@ onBeforeUnmount(() => {
       >
         {{ t('Hold your finger here while you blow') }}
       </button>
-      <button v-if="Ear.possible && !b.done" class="btn soft mid1" @click="ear.start()">
+      <button v-if="Ear.possible && !b.done && !of.air" class="btn soft mid1" @click="ear.start()">
         <Icon name="mic" />{{ t('Listen to me') }}
       </button>
     </template>

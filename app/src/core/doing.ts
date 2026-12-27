@@ -1,7 +1,7 @@
 import { bars, type Heard } from './exam';
-import { sounds, touch, type Held } from './fingers';
+import { sounds, type Held } from './fingers';
 import type { Beat, Rhythm } from './rhythm';
-import { midiOf, parse, type Snippet } from './snippet';
+import { midiOf, nameOf, parse, type Snippet } from './snippet';
 import type { Line, Page, Position } from './teachers';
 
 /** What is done in the pages of a lesson, without its drawing (ui/doing). Pure. See docs/design/lessons.md. */
@@ -29,6 +29,11 @@ export const drawnLine = (l: Line): Snippet => ({
   meter: l.meter,
   end: 'plain',
 });
+/** The names of its notes, as they are written: an A♭ is not a G♯ */
+export const lineNames = (l: Line): string[] =>
+  bars(l.music)
+    .flat()
+    .flatMap((x) => (typeof x.n === 'string' ? [nameOf(parse(x.n))] : []));
 /** And to be heard: `up`, semitones from what sounds to what is written */
 export function soundLine(l: Line, up = 0): Heard {
   let q = 0;
@@ -85,10 +90,14 @@ export class Search {
     if (this.done) return [];
     if (this.any) return this.left.flatMap((i) => this.goals[i].parts);
     const g = this.now!;
-    return [...g.parts, ...g.half].filter((x) => !this.held.press.includes(x) && !this.held.half.includes(x));
+    return [
+      ...g.parts.filter((x) => !this.held.press.includes(x)),
+      ...g.half.filter((x) => !this.held.half.includes(x)),
+    ];
   }
-  /** -> whether it was one of them; null, if there is something left to press. `sound`: what that touch sounds */
-  tap(part: string): { ok: boolean | null; sound?: number } {
+  /** -> whether it was one of them; null, if there is something left to press. `sound`: what that touch sounds; `more`: that one is only
+   *  half covered, which takes another touch */
+  tap(part: string): { ok: boolean | null; sound?: number; more?: boolean } {
     if (this.done) return { ok: null };
     const g = this.now!;
     if (this.keys || g.midi === undefined) {
@@ -104,18 +113,24 @@ export class Search {
       this.slips = 0;
       return { ok: true, sound };
     }
-    this.held = touch(this.held, part, this.positions);
+    // A finger that is not of this note is not put, and one in its place stays there: nobody can get lost on the way
+    if (!g.parts.includes(part) && !g.half.includes(part)) {
+      this.slips++;
+      return { ok: false };
+    }
+    const { press, half } = this.held,
+      away = (l: string[]) => l.filter((x) => x !== part);
+    this.held =
+      g.half.includes(part) && (press.includes(part) || half.includes(part))
+        ? { press: away(press), half: [...away(half), part] }
+        : { press: [...away(press), part], half: away(half) };
     const out = sounds(this.positions, this.held).map((x) => x.midi);
     if (out.includes(g.midi)) {
       this.got.push(this.left[0]);
       this.slips = 0;
       return { ok: true, sound: g.midi };
     }
-    const lost = [...this.held.press, ...this.held.half].some(
-      (x) => !g.parts.includes(x) && !g.half.includes(x),
-    );
-    if (lost) this.slips++;
-    return { ok: lost ? false : null };
+    return { ok: null, more: g.half.includes(part) && this.held.press.includes(part) };
   }
 }
 /** Air that holds, in ms. What is lost by a moment of silence is little; by a long one, all. */

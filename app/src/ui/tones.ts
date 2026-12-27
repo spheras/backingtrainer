@@ -3,9 +3,9 @@ import { engine } from '../audio/engine';
 import { single } from '../audio/voice';
 /** Notes that sound at once under a finger: each one is made the first time, and kept while the page is open */
 export function tones() {
-  const made = new Map<number, Promise<AudioBuffer>>();
-  let now: { src: AudioBufferSourceNode; g: GainNode } | null = null,
-    gone = false,
+  const made = new Map<number, Promise<AudioBuffer>>(),
+    now: { src: AudioBufferSourceNode; g: GainNode }[] = [];
+  let gone = false,
     turn = 0;
   const make = (midi: number) => {
     let p = made.get(midi);
@@ -22,27 +22,29 @@ export function tones() {
   };
   function hush() {
     turn++;
-    if (!now) return;
-    const c = engine().ctx,
-      { src, g } = now;
-    now = null;
-    g.gain.setTargetAtTime(0, c.currentTime, 0.03);
-    src.stop(c.currentTime + 0.2);
+    const c = engine().ctx;
+    for (const { src, g } of now.splice(0)) {
+      g.gain.setTargetAtTime(0, c.currentTime, 0.03);
+      src.stop(c.currentTime + 0.2);
+    }
   }
-  /** One takes the place of the one before, as in an instrument that is blown */
-  async function touch(midi: number) {
+  /** One takes the place of the one before, as in an instrument that is blown; several, on a keyboard, sound together */
+  async function touch(...l: number[]) {
     hush();
     const mine = turn,
       c = engine().ctx;
     void engine().unlock();
-    const b = await make(midi).catch(() => null);
-    if (!b || gone || mine !== turn) return;
-    const src = c.createBufferSource(),
-      g = c.createGain();
-    src.buffer = b;
-    src.connect(g).connect(c.destination);
-    src.start();
-    now = { src, g };
+    const all = await Promise.all(l.map(make)).catch(() => null);
+    if (!all || gone || mine !== turn) return;
+    for (const b of all) {
+      const src = c.createBufferSource(),
+        g = c.createGain();
+      src.buffer = b;
+      g.gain.value = 1 / Math.sqrt(l.length);
+      src.connect(g).connect(c.destination);
+      src.start();
+      now.push({ src, g });
+    }
   }
   onBeforeUnmount(() => {
     gone = true;

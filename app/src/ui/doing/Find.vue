@@ -57,9 +57,13 @@ onBeforeUnmount(() => clearTimeout(wait));
 function tap(id: string) {
   if (won.value) return;
   const goal = s.now,
-    { ok, sound } = s.tap(id);
+    { ok, sound, more } = s.tap(id);
   if (sound !== undefined) void play.touch(sound);
-  if (ok === null) return;
+  if (ok === null) {
+    no.value = [];
+    if (more) emit('say', t('That one is only half covered. Touch it once more.'));
+    return;
+  }
   if (!ok) {
     no.value = [id];
     told.value = true;
@@ -90,9 +94,11 @@ function tap(id: string) {
 </script>
 <template>
   <div class="dg">
-    <Count :at="s.got.length" :of="goals.length" />
-    <div v-if="s.now?.midi !== undefined && !s.any" class="asked">
-      <StaffNote v-if="read" :midi="s.now.midi + up" /><b v-else>{{ name(s.now.midi) }}</b>
+    <div class="top1">
+      <Count :at="s.got.length" :of="goals.length" />
+      <div v-if="s.now?.midi !== undefined && !s.any" class="asked">
+        <StaffNote v-if="read" :midi="s.now.midi + up" /><b v-else>{{ name(s.now.midi) }}</b>
+      </div>
     </div>
     <Board
       :press="press"

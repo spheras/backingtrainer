@@ -791,7 +791,7 @@ def kids(a):
     assert not g.locator('.head :text("Infantil")').count()
     g.click("nav >> text=Ajustes")
     g.click('[role=switch]:has-text("Modo infantil")')
-    g.click("nav button >> nth=0")
+    g.click("nav >> text=Canciones")
     g.wait_for_selector(".k")
     time.sleep(0.5)
     a.shot("kids-home")
@@ -3219,13 +3219,13 @@ def nursery(a):
         g.click("footer .btn >> nth=-1")
         g.wait_for_selector(".kc")
 
-    # Three things to be shown, and a game: there is no song until its notes have been taught
+    # Two things to be shown, and a game: there is no song until its notes have been taught
     n = g.locator(".way li").count()
-    assert n == 4, n
-    for k in range(3):
+    assert n == 3, n
+    for k in range(2):
         assert g.locator(".way .ok").count() == k
         lesson()
-    assert g.locator(".way .ok").count() == 3
+    assert g.locator(".way .ok").count() == 2
     g.wait_for_selector(".do:has-text('Jugar')")
     a.shot("nursery-game")
     g.click("text=Otra cosa")
@@ -3233,13 +3233,19 @@ def nursery(a):
     time.sleep(1)
     fits(a, "nursery-sticker")
     first = g.get_attribute(".stk", "src")
-    # Another class, at once: the notes, and a song with them
-    g.click("text=¡Otra clase!")
-    g.wait_for_selector(".do")
-    notes = next(i for i in todo if own[i].get("notes"))
-    assert todo.index(notes) == 3, todo
-    assert "Hoy aprendemos" in says(), says()
-    lesson()
+    # Another class, at once, and as many as there are until the notes, and a song with them
+    notes = todo.index(next(i for i in todo if own[i].get("notes")))
+    classes = 1
+    for k in range(2, notes + 1):
+        if k % 2 == 0:
+            if k > 2:
+                g.wait_for_selector(".do:has-text('Jugar')")
+                g.click("text=Otra cosa")
+            g.click("text=¡Otra clase!")
+            g.wait_for_selector(".do")
+            classes += 1
+        assert ("Hoy aprendemos" in says()) == (k == notes), (k, says())
+        lesson()
     g.wait_for_selector(".do:has-text('A tocar')")
     fits(a, "nursery-song")
     g.click(".do")
@@ -3293,7 +3299,7 @@ def nursery(a):
     assert g.get_attribute(".stk", "src") != first
     g.click("text=Mis pegatinas")
     g.wait_for_selector(".al img")
-    assert g.locator(".al img").count() == 2
+    assert g.locator(".al img").count() == classes
     fits(a, "nursery-album")
     # She can be left out, as with grown-ups, and then there are the songs
     g.click("nav >> text=Ajustes")
@@ -3958,8 +3964,11 @@ def school(a):
     g.wait_for_selector("text=¿Cuál es la tuya?")
     fits(a, "school-kind")
     assert g.inner_text(".chip[aria-pressed=true]") == "Alemana"
-    g.click("footer .btn >> nth=-1")
-    g.click("footer .btn >> nth=-1")
+    # What is done comes first, and then its notes, one by one
+    for _ in range(20):
+        g.click("footer .btn >> nth=-1")
+        if g.locator(".nc").count():
+            break
     a.wait("document.querySelector('.nc h2')?.innerText == 'Si'")
     fits(a, "school-note")
     g.click("header .btn")

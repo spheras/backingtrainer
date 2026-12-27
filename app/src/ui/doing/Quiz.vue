@@ -7,17 +7,25 @@ import { look, teacherId } from '../../core/teachers';
 import Icon from '../Icon.vue';
 import Music from '../Music.vue';
 import { player } from '../player';
+import { useTool } from '../tool';
 /** One question. What is not right goes pale, with its reason, and it is asked again: nothing is lost. */
 const p = defineProps<{ of: NonNullable<Page['ask']> }>();
 const emit = defineEmits<{ done: []; say: [text: string, well?: boolean] }>();
 const q = question(p.of, new Luck(Math.random)),
   play = player(),
+  /** they fit two in a row, and all of them are seen on a phone */ short = q.options.every(
+    (o) => (o.text ?? '').length < 15,
+  ),
   no = ref<number[]>([]),
   yes = ref(false),
+  tool = useTool(),
   picture = p.of.picture && look(teacherId.value, p.of.picture);
 const hear = () => {
   const h = q.heard ?? q.after;
-  if (h) void play.play(h);
+  if (!h) return;
+  // It is written for the instrument, and it sounds where the instrument does
+  const up = tool.value.instrument.transpose ?? 0;
+  void play.play({ ...h, notes: h.notes.map(([a, d, m]) => [a, d, m - up]) });
 };
 let first = 0;
 onMounted(() => {
@@ -44,7 +52,7 @@ function pick(i: number) {
     <button v-if="q.heard || q.after" class="btn soft mid1" @click="hear">
       <Icon name="volume" />{{ t('Hear it') }}
     </button>
-    <div class="ops">
+    <div class="ops" :class="{ two: short }">
       <button
         v-for="(o, i) in q.options"
         :key="i"
@@ -86,6 +94,18 @@ img {
   font-size: 19px;
   font-weight: 600;
   line-height: 1.3;
+}
+@media (max-width: 520px), (max-height: 520px) {
+  .two {
+    grid-template-columns: 1fr 1fr;
+  }
+  .two button {
+    min-height: 58px;
+    padding-inline: 10px;
+  }
+  .two button:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
 }
 .ops .no {
   opacity: 0.4;

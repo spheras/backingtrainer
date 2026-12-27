@@ -24,7 +24,8 @@ describe('the class of a child', () => {
       { id: 'b-a-g', notes: 2 },
       { id: 'care', notes: 0 },
     ];
-    expect(is({ lessons })).toEqual(['hold', 'blow', 'leaks', 'game a']);
+    expect(is({ lessons })).toEqual(['hold', 'blow', 'game a']);
+    expect(is({ lessons: lessons.slice(2) })).toEqual(['leaks', 'b-a-g', 'song a', 'game a']);
     expect(is({ lessons: lessons.slice(3) })).toEqual(['b-a-g', 'song a', 'game a']);
     // The notes of today are already to be played with
     expect(is({ lessons: lessons.slice(3), notes: 1 })).toEqual(['b-a-g', 'song a', 'quiz', 'game a']);

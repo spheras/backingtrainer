@@ -53,6 +53,7 @@ const board = computed(() => instrument.value.board),
   margin-inline: auto;
   width: auto;
   height: min(38vh, 380px);
+  max-width: 100%;
 }
 .tall:not(.drawn) .hs1 {
   gap: 18px;

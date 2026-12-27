@@ -537,7 +537,8 @@ export function greeting(): string {
     u = unit.value,
     last = sessions.value.filter((s) => s.completed && !isDrill(s.piece)).at(-1),
     title = (id: string) => cardOf(id)?.title ?? card(id)?.title ?? '';
-  if (lesson.value) return phrase('lesson', lesson.value.title);
+  // Once in the class, what matters is how the class goes
+  if (lesson.value && left.value === today.value.steps.length) return phrase('lesson', lesson.value.title);
   if (!sessions.value.length) return phrase('first');
   if (!today.value.steps.length) return phrase('empty');
   const old = tasks.value.filter((x) => dayNo(x.at) < day());

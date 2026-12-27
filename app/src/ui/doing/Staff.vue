@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
-import { NOTES } from '../../audio/pitch';
-import { drawnLine, soundLine } from '../../core/doing';
+import { drawnLine, lineNames, soundLine } from '../../core/doing';
 import { t, tone } from '../../core/i18n';
 import type { Page } from '../../core/teachers';
 import Icon from '../Icon.vue';
@@ -16,6 +15,7 @@ const tool = useTool(),
   up = computed(() => tool.value.instrument.transpose ?? 0),
   heard = computed(() => soundLine(p.of, up.value)),
   notes = computed(() => heard.value.notes.map((n) => n[2])),
+  names = computed(() => lineNames(p.of)),
   line = computed(() => drawnLine(p.of)),
   key = tones(),
   play = player(),
@@ -54,13 +54,13 @@ onBeforeUnmount(still);
     <Music :of="line" :at="at" :size="60" touch @tap="tap" />
     <div class="ns">
       <button
-        v-for="(n, i) in notes"
+        v-for="(_, i) in notes"
         :key="i"
         :class="{ now: i === at }"
         :aria-label="t('Note {0}', i + 1)"
         @click="tap(i)"
       >
-        {{ of.names || seen.has(i) ? tone(NOTES[(n + up) % 12]) : '?' }}
+        {{ of.names || seen.has(i) ? tone(names[i]) : '?' }}
       </button>
     </div>
     <button class="btn soft mid1" @click="hear"><Icon name="volume" />{{ t('Hear all of it') }}</button>

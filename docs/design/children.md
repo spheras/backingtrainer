@@ -12,7 +12,7 @@ A child does not read a plan of six steps, nor wants to know the minutes. So the
 
 `plot()` puts it together from the unit of the course they are on:
 
-1. **A lesson**, if there is one left. Before the first notes are known there may be more than one, so that the first day ends with a song and not with words.
+1. **A lesson**, if there is one left. Before the first notes are known there are two: each of them is five minutes, and ends with something that sounds.
 2. **Songs of the unit**, three at most, those not finished first. They begin slowly, at normal speed once they have a star.
 3. **The game of the notes** (`KidQuiz`), when there are at least three known: which one is this, or where do the fingers go. Five stars. A wrong answer takes nothing away: the good one is shown, and that note comes back.
 4. **An old friend**, a song of before, the one left alone the longest.

@@ -73,8 +73,18 @@ export interface Page {
     /** in any order */ any?: boolean;
     /** the next one is not lit until it goes wrong */ hidden?: boolean;
   };
-  /** heard, touched and played */ tune?: Line & { words?: string[]; ways?: ('listen' | 'touch' | 'play')[] };
-  /** air, as long as it holds */ blow?: { seconds: number; times?: number; note?: number };
+  /** heard, touched and played */ tune?: Line & {
+    words?: string[];
+    ways?: ('listen' | 'touch' | 'play')[];
+    exact?: boolean;
+  };
+  /** air, as long as it holds */ blow?: {
+    seconds: number;
+    times?: number;
+    note?: number;
+    /** in its octave */ exact?: boolean;
+    /** without the instrument: the microphone has nothing to hear */ air?: boolean;
+  };
   /** a rhythm to be tapped */ clap?: Line;
   ask?: Written;
   /** cards to be put in their order */ order?: { says: string; picture?: string }[];

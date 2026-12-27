@@ -58,6 +58,10 @@ const kind = computed(() => doingOf(p.page)),
   font: 800 clamp(48px, 12vmin, 76px)/1 var(--display);
   color: var(--amber);
 }
+.doing .top1 {
+  display: grid;
+  gap: 12px;
+}
 .doing .asked svg {
   height: 124px;
   color: var(--ink);
@@ -83,11 +87,49 @@ const kind = computed(() => doingOf(p.page)),
 .doing .bd svg {
   max-height: 54vh;
 }
+.doing .tu .bd:not(.tall) svg {
+  max-height: 37vh;
+}
 .doing .bd.tall svg {
   width: auto;
   height: min(56vh, 560px);
   max-width: 100%;
   margin-inline: auto;
+}
+/* On a phone, all of it in one look: how many go, beside what is asked for */
+@media (max-width: 520px) {
+  .doing .dg {
+    gap: 12px;
+  }
+  .doing .top1:has(.asked) {
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+  }
+  .doing .asked svg {
+    height: 96px;
+  }
+  .doing .bd.tall svg {
+    width: 100%;
+    height: auto;
+    max-height: 46vh;
+  }
+  .doing .tu .bd.tall svg {
+    max-height: 40vh;
+  }
+  .doing .pp svg {
+    max-height: 32vh;
+  }
+}
+/* A tall instrument beside its music, and not under it */
+@media (min-width: 900px) {
+  .doing .tu:has(> .bd.tall) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-content: center;
+  }
+  .doing .tu > .bd.tall {
+    grid-area: 1 / 2 / span 5;
+    align-self: center;
+  }
 }
 .kids .doing .er {
   color: #b3371a;

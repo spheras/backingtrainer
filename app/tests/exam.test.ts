@@ -27,7 +27,7 @@ import { cuts, nearest, sounds, touch } from '../src/core/fingers';
 import { speak } from '../src/core/i18n';
 import { fresh, height, medals, type Medal } from '../src/core/medals';
 import { decoys, judge, length, onsets, rhythm, tappedWell } from '../src/core/rhythm';
-import { engrave, midiOf, parse, spell } from '../src/core/snippet';
+import { engrave, midiOf, nameOf, parse, spell } from '../src/core/snippet';
 import { FACTS, MARKS, NEARLY, TERMS } from '../src/core/terms';
 import type { Position } from '../src/core/teachers';
 import type { Hearing, PieceState, Session } from '../src/core/types';
@@ -58,6 +58,20 @@ const each = (f: (l: Question[], at: string) => void, seeds = 25) => {
 const heads = (xml: string) => [...xml.matchAll(/<duration>(\d+)<\/duration>/g)].length;
 
 describe('the questions', () => {
+  it('are read in order as the signature says, and nothing is written before the notes', () => {
+    speak('en');
+    const reading = SUBJECTS.find((s) => s.id === 'reading')!;
+    let keyed = 0;
+    for (const g of GRADES)
+      for (let k = 0; k < 40; k++)
+        for (const q of questions(reading, g, ABOUT, dice(k * 31 + g)).filter((q) => q.topic === 'order')) {
+          const notes = q.music!.bars.flat().map((x) => nameOf(parse(x.n as string)));
+          expect(q.options[q.right].text).toBe(notes.join(' · '));
+          expect(engrave(q.music!)).not.toContain('<accidental>');
+          if (q.music!.fifths) keyed++;
+        }
+    expect(keyed).toBeGreaterThan(50);
+  });
   it('are ten, none twice, with answers that are all different', () =>
     each((l, at) => {
       expect(l, at).toHaveLength(LONG);
