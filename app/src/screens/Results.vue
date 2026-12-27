@@ -8,6 +8,7 @@ import { RATINGS, hardest, nextRate, starsFor } from '../core/practice';
 import { kids, patchState, rate as saveRating, settings, stateOf } from '../core/state';
 import { swap } from '../core/nav';
 import { order, pace, remark, teaching, verdict } from '../core/teacher';
+import { teacher } from '../core/teachers';
 import { say } from '../core/speech';
 import Stars from '../ui/Stars.vue';
 import Face from '../ui/Face.vue';
@@ -68,7 +69,7 @@ function choose(r: Rating) {
   emit('rated', r);
   void saveRating({ ...p.session, rating: r });
 }
-/** In class she decides what comes now, and that is the large button. The rest can still be done. */
+/** In class the teacher decides what comes now, and that is the large button. The rest can still be done. */
 const said = computed(() =>
   teaching.value && p.lesson !== undefined && mine.value
     ? verdict({ ...p.session, rating: mine.value }, p.info.bars)
@@ -94,7 +95,7 @@ const command = computed(() => {
         ? t('Repeat bars {0}–{1}', o.bars[0] + 1, o.bars[1] + 1)
         : t('Again at {0}%', Math.round(o.rate * 100));
 });
-/** What the teacher makes of it, or what the app says without her */
+/** What the teacher makes of it, or what the app says without one */
 const advice = computed(() =>
   !mine.value
     ? ''
@@ -110,7 +111,9 @@ const advice = computed(() =>
             ? t('Slow down a little and let the notes come by themselves.')
             : t('Once more at the same speed is usually enough.'),
 );
-watch(advice, (x) => teaching.value && !kids.value && say(x, settings.speak), { immediate: true });
+watch(advice, (x) => teaching.value && !kids.value && say(x, settings.speak, teacher.value?.voice), {
+  immediate: true,
+});
 function follow() {
   void swap({ piece: p.next!.id, stand: false, loop: null, suite: false, flowing: false }, 1);
 }

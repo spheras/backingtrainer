@@ -15,7 +15,10 @@ import { db, getKV, goneKey, plain, setKV, tutorKey } from './db';
 import { applySession, newState } from './practice';
 import { catalogue, measures, spanish, stored, tidy, worksAbout } from './content';
 import type { Texts } from './guard';
-import { due, libraries, names, openLibraries, ours, refresh, settle, shelves } from './libraries';
+import { ours } from './homes';
+import { due, libraries, libraryOf, names, openLibraries, refresh, settle, shelves } from './libraries';
+import { lacking, meet, mine, openTeachers, OURS_ID, type Teacher } from './teachers';
+import { plays } from './instruments';
 import { keyOf, merge } from './marks';
 import { rebuild, uidOf } from './history';
 import { rough, traits, type Traits } from './skills';
@@ -71,6 +74,7 @@ const DEFAULTS: Settings = {
 export const settings = reactive<Settings>({ ...DEFAULTS });
 export const profiles = ref<Profile[]>([]);
 export const profile = ref<Profile | null>(null);
+watch(profile, (p) => (mine.value = p), { immediate: true, flush: 'sync' });
 const raw = shallowRef<PieceCard[]>([]),
   texts = shallowRef<Texts>({});
 /** The catalogue, with its titles in the language in use. The English ones are kept in `en`, to be found by them too. */
@@ -123,9 +127,9 @@ export const works = computed(() =>
   }),
 );
 const measured = shallowRef<Record<string, Traits>>({});
-/** What each score asks for. Libraries of other people bring no measures, so theirs are worked out from what the card says. */
+/** What each score asks for. If its library brings no measures, they are worked out from what the card says. */
 export const asked = computed<Record<string, Traits>>(() => ({
-  ...Object.fromEntries(linked.value.map((c) => [c.id, rough(c)])),
+  ...Object.fromEntries(linked.value.map((c) => [c.id, c.traits ?? rough(c)])),
   ...measured.value,
 }));
 /** What is remembered of the works that were played, for when one leaves the catalogue: the past goes on counting it */
@@ -202,8 +206,9 @@ export async function boot() {
     p = profiles.value.find((x) => x.id === last) ?? profiles.value[0];
   if (p) await enter(p);
   await openLibraries().catch(() => {});
+  await openTeachers().catch(() => {});
   await refreshPieces();
-  void refreshLibraries();
+  void seek();
 }
 export async function refreshPieces() {
   try {
@@ -237,7 +242,10 @@ const free = () =>
   });
 /** Asks one library for what is new */
 export async function renew(id: string) {
-  if (!(await refresh(id, free))) return;
+  const fresh = await refresh(id, free),
+    l = libraryOf(id);
+  if (l && lacking(l)) await meet(l).catch((e) => console.warn(`The teacher of ${l.name}:`, e));
+  if (!fresh) return;
   const s = shelves.value[id];
   if (s) await tidy(s.cards, id, s.withdrawn);
   await restock();
@@ -245,8 +253,20 @@ export async function renew(id: string) {
 /** The library never waits for this: what they brought last time is already there */
 export const refreshLibraries = async () => {
   if (await settle(free).catch(() => false)) await restock();
-  await Promise.all(due(kids.value).map((l) => renew(l.id)));
+  await Promise.all(due(kids.value, Date.now(), lacking).map((l) => renew(l.id)));
 };
+/** Whoever is enrolling needs a teacher now: whether they are on their way, and how to ask again */
+export const seeking = ref(false);
+export async function seek(again = false) {
+  if (seeking.value) return;
+  seeking.value = true;
+  try {
+    if (again && (await settle(free, true).catch(() => false))) await restock();
+    await refreshLibraries();
+  } finally {
+    seeking.value = false;
+  }
+}
 
 /** The scores that the family brings are measured here, with what came with them */
 function own(c: PieceCard): Traits {
@@ -300,6 +320,26 @@ export async function saveProfile(p: Profile) {
   const i = profiles.value.findIndex((x) => x.id === p.id);
   profiles.value = i < 0 ? [...profiles.value, p] : profiles.value.map((x) => (x.id === p.id ? p : x));
   if (profile.value?.id === p.id) profile.value = p;
+}
+/** To the class of another teacher, with the instrument that they teach. What each one knows of the student (the level, the course, the homework)
+ *  waits for them, and somebody new knows nothing yet: they have to be told how much time there is, and the level. */
+export async function follow(x: Pick<Teacher, 'id' | 'instrument'>) {
+  const p = profile.value,
+    from = p?.teacher ?? OURS_ID;
+  if (!p) return;
+  if (x.id !== from) {
+    const { others = {}, ...now } = tutorPrefs.value,
+      { [x.id]: then, ...rest } = others;
+    tutorPrefs.value = {
+      ...NO_PREFS,
+      told: now.told,
+      ...then,
+      off: false,
+      others: { ...rest, [from]: now },
+    };
+    await setKV(tutorKey(p.id), tutorPrefs.value);
+  }
+  await saveProfile({ ...p, teacher: x.id, ...plays(x.instrument) });
 }
 /** From the children's mode to the complete one and back, whenever one likes */
 export async function childish(on: boolean) {
@@ -358,7 +398,13 @@ export async function saveTutor(x: Partial<TutorPrefs>) {
 /** Heat is written as it happens; the rest of the state when the session ends */
 export async function record(x: Session): Promise<Session> {
   if (proposed?.piece !== x.piece) proposed = null;
-  const s = { ...x, uid: uidOf(x), ...(proposed ? { slot: proposed.slot } : {}) };
+  const other = profile.value?.teacher,
+    s: Session = {
+      ...x,
+      uid: uidOf(x),
+      ...(proposed ? { slot: proposed.slot } : {}),
+      ...(other && other !== OURS_ID ? { teacher: other } : {}),
+    };
   const id = await (await db()).add('sessions', plain(s));
   const done = { ...s, id: id as number };
   sessions.value = [...sessions.value, done];

@@ -8,6 +8,7 @@
 Without anything after the name (or with a double click) it starts a library, or builds the one it is in.
 The guide, step by step: docs/make-a-library.md in https://github.com/tutti-academy/tutti-academy.github.io"""
 
+import concurrent.futures
 import copy
 import datetime
 import difflib
@@ -49,6 +50,12 @@ SIZES = {
     "sample.mp3": MB,
 }
 HEAD, LIST, WORDS = 64_000, 4 * MB, 2 * MB  # library.json, index.json and each list of texts
+TUTOR, PICTURE, SOUND = (
+    MB,
+    MB // 4,
+    MB,
+)  # each file of a teacher: the JSON ones, each drawing and the notes of the voice
+WIDEST = 1600  # pixels of a drawing: once decoded, it takes four bytes for each one
 LONGEST = 1200  # seconds: half an hour of music, once decoded, does not fit in a phone
 MOODS = ["fireflies", "stars", "snow", "petals", "bubbles", "confetti", "sparks", "none"]
 NAME, LICENCE = "^[a-z0-9][a-z0-9-]{0,63}$", "^[A-Za-z0-9][A-Za-z0-9.+-]{1,39}$"
@@ -78,12 +85,25 @@ def table(value):
     return {"type": "object", "propertyNames": like(NAME), "additionalProperties": value}
 
 
+def of(**fields):
+    """What may be there, and nothing of it has to"""
+    return {"type": "object", "properties": fields}
+
+
+def when(what, most=400):
+    """The sentences for an occasion: one is chosen each day"""
+    return many(text(most, 1), 12, 1) | {"description": what}
+
+
 YES = {"type": "boolean"}
 PITCH, QUARTER = number(0, 127, "integer"), number(0, 20000)
 NOTE = {"type": "array", "items": [QUARTER, number(0, 2000), PITCH, number(0, 4)], "minItems": 3}
 NOTE["additionalItems"] = False
 NOTES = many(NOTE, 30000)
+PARTS = ("sound", "technique", "study", "work", "friend")  # of a class
 SAID = {"title": text(120, 1), "subtitle": text(160), "about": text(1500)}
+FILE = r"^[a-z][a-z0-9-]{0,30}\.(json|webp|mp3)$"
+ID = r"^([a-z2-7]{12}:)?[A-Za-z0-9][A-Za-z0-9.-]{0,79}$"  # greensleeves, a7m2q3xw4t3a:minuet, x.scale.G.major.1.legato
 SCHEMAS = {
     "library": record(
         "format schema id name by contact languages licence revision pieces",
@@ -101,6 +121,16 @@ SCHEMAS = {
         revision=like("^[A-Za-z0-9]{1,64}$"),
         pieces=number(0, 3000, "integer"),
         moved=like(r"^https://[^\s]{4,280}$"),
+        teacher=record(  # who teaches with it, if somebody does: the folder `teacher`
+            "name revision files",
+            name=text(40, 1),
+            revision=like("^[A-Za-z0-9]{1,64}$"),
+            files={
+                "type": "object",
+                "propertyNames": like(FILE),
+                "additionalProperties": number(1, MB, "integer"),
+            },
+        ),
     ),
     "card": record(
         "id title subtitle composer level duration bpm palette instrument range contour size rev",
@@ -126,6 +156,20 @@ SCHEMAS = {
         alone=YES,
         duo=YES,
         files={"type": "object", "properties": {k: number(1, v, "integer") for k, v in SIZES.items()}},
+        traits=record(  # what the score asks for, if a program has measured it (app/src/core/skills.ts)
+            "hi lo sig foreign nps kinds sync leap span notes points",
+            hi=PITCH,
+            lo=PITCH,
+            sig=number(0, 7),
+            foreign=number(0, 1),
+            nps=number(0, 60),
+            kinds=number(0, 1000),
+            sync=number(0, 1),
+            leap=number(0, 1),
+            span=number(0, LONGEST),
+            notes=number(0, 30000),
+            points=number(0, 100),
+        ),
     ),
     "piece": record(
         "meter beat bars end map solo rights",
@@ -159,6 +203,137 @@ SCHEMAS = {
         source=like(r"^https://[^\s]{4,280}$"),
     ),
     "texts": table({"type": "object", "properties": SAID}),
+    # ── A teacher (docs/make-a-teacher.md). All of it is data: the app knows how to do things, and the teacher says which, when and how much.
+    "teacher": record(
+        "name says instrument course",
+        name=text(40, 1),
+        says=text(160, 1),
+        voice=of(who={"enum": ["woman", "man"]}, pitch=number(0.5, 2), rate=number(0.6, 1.5)),
+        instrument=record(
+            "id name title low high",
+            id=like(NAME),
+            name=like("^[A-Z][A-Za-z ♭♯'-]{1,39}$"),  # as in the pieces: Flute
+            title=text(40, 1),  # as it is chosen: Transverse flute
+            transpose=number(-36, 36, "integer"),  # semitones from what sounds to what is written
+            low=PITCH,  # what a student reaches without trouble, as it sounds
+            high=PITCH,
+            fingerings=many(
+                record("notes names", notes=many(PITCH, 20, 1), names=many(text(30, 1), 6, 2)), 60
+            ),
+            tones=many(  # the notes in voice.mp3, with which the guide plays
+                record(
+                    "midi at loop atk",
+                    midi=number(0, 127),
+                    at=number(0, 60),
+                    loop=many(number(0, 30), 2, 2),
+                    atk=number(0, 2),
+                ),
+                40,
+                1,
+            ),
+        ),
+        places={  # left, top and width of each drawing over the one it goes on, in hundredths
+            "type": "object",
+            "propertyNames": like(r"^[a-z][a-z0-9-]{0,30}(\.head)?$"),
+            "additionalProperties": many(number(-100, 200), 3, 3),
+        },
+        course=many(
+            record(
+                "id level title aim sound technique studies works",
+                id=like(NAME),
+                level=number(1, 5, "integer"),
+                title=text(80, 1),
+                aim=text(240, 1),
+                listen=text(240),
+                sound=many(like(ID), 6),
+                technique=many(like(ID), 8),
+                studies=many(like(ID), 10),
+                works=many(like(ID), 12),
+                duet=like(ID),
+            ),
+            200,
+        ),
+        path=of(  # the way through the exercises, for whoever goes on their own
+            stages=many(number(0, 500, "integer"), 5, 5),  # how many there are of each level
+            steps=many(record("id title purpose", id=like(ID), title=text(80, 1), purpose=text(240, 1)), 500),
+        ),
+        notes={"type": "object", "propertyNames": like(ID), "additionalProperties": text(400, 1)},
+        words=of(
+            introduce=when(
+                "Offering to teach somebody who already uses the app. {0}: the student, {1}: the teacher"
+            ),
+            level=when(
+                "The first day, asking how far the student has got. {0}: the student, {1}: the teacher"
+            ),
+            ear=when("Asking whether the microphone may be used"),
+            begin=when("The end of the first day, before the first class. {0}: minutes of each class"),
+            first=when("On opening the class, before anything has been played"),
+            empty=when("There is no music to make a class with"),
+            over=when("The class of today is finished"),
+            rest=when("After it: until tomorrow, with nothing left to do"),
+            tasks=when("After it: until tomorrow, with homework"),
+            one=when("Only one thing is left of the class"),
+            left=when("Several things are left. {0}: how many"),
+            now=when("What comes now. {0}: the title"),
+            handed=when("The homework of the other day is done"),
+            owed=when("The homework of the other day is not done"),
+            then=when("After that one: the class comes next"),
+            unit=when("A unit begins; its aim is said after it. {0}: the title"),
+            last=when("What was played last. {0}: the title"),
+            back=when("Greeting somebody who has not played for two weeks"),
+            calm=when("After that one: how to begin"),
+            end=when("The course is over, and the works are chosen from the whole library"),
+            sound=when("Before the first exercise of sound of the class"),
+            technique=when("Before the first exercise of technique"),
+            study=when("Before the study"),
+            work=when("Before the work"),
+            friend=when("Before the piece that is already known"),
+            bar=when("One bar went wrong last time. {0}: the bar"),
+            bars=when("Some bars went wrong last time. {0} and {1}: the first and the last"),
+            signs=when("What to look at in the score: the key signature. {0}: its sharps or flats"),
+            top=when("What to look at: the highest note. {0}: the note, {1}: the bar"),
+            low=when("What to look at: the lowest note. {0}: the note, {1}: the bar"),
+            breath=when(
+                "What to look at: a long stretch without rests. {0}: seconds, {1}: the bar where it begins"
+            ),
+            fast=when("What to look at: the fastest passage. {0}: the bar"),
+            good=when("It came out clean, and the class goes on"),
+            on=when("After that one: to the next thing"),
+            enough=when("It has not come out, and it is time to go on"),
+            given=when("After that one: it will be homework"),
+            only=when("Repeat a single bar. {0}: the bar, {1}: the speed in hundredths"),
+            some=when("Repeat some bars. {0} and {1}: the first and the last, {2}: the speed"),
+            faster=when("Clean: once more, faster. {0}: the speed"),
+            same=when("Nearly: once more at the same speed"),
+            slower=when("Lost: once more, slower. {0}: the speed"),
+            neat=when("An exercise came out clean"),
+            again=when("An exercise did not come out"),
+            learnt=when("The work is learnt"),
+            clean=when("Clean, but not yet at full speed"),
+            quick=when("Clean and at full speed"),
+            slips=when("Nearly, with the slips shown on the page"),
+            nearly=when("Nearly, and nobody was listening"),
+            lost=when("The student got lost"),
+        ),
+        rules=of(
+            share=of(**{k: number(0, 10) for k in PARTS}),  # how the time is shared out
+            room=of(
+                **{k: number(0, 120) for k in PARTS}
+            ),  # from how many minutes on there is room for each thing
+            clean=number(0.5, 1),  # the speed at which a clean work is learnt, and a clean study
+            cleanStudy=number(0.5, 1),
+            enough=number(0.2, 1),  # share of its minutes after which a step is done
+            times=number(1, 10, "integer"),  # nobody plays the same thing more often than this in a class
+            slowest=number(0.3, 1),
+            tasks=number(0, 5, "integer"),  # homework at the most
+            handed=number(10, 1800),  # seconds on it that make it done
+        ),
+    ),
+    "speech": {  # the same in another language: what teacher.json says -> how it is said
+        "type": "object",
+        "propertyNames": text(500, 1),
+        "additionalProperties": text(700, 1),
+    },
 }
 SCHEMAS["index"] = record(
     "pieces",
@@ -650,6 +825,8 @@ MORE = (
     "played",
     "band",
     "swing",
+    "fire",
+    "traits",
 )  # what another program may know better than the score: minuet.more.json
 MANY = ("title", "subtitle", "about")  # what can be said in several languages: about.es
 FILL = "WRITE HERE"
@@ -837,7 +1014,7 @@ class Piece:
         if not isinstance(x, dict) or set(x) - set(MORE):
             raise Fault(f"{p.name}: only {', '.join(MORE)} can be there")
         for k, v in x.items():
-            if e := wrong(v, SCHEMAS["piece"]["properties"][k], k):
+            if e := wrong(v, SCHEMAS["card" if k == "traits" else "piece"]["properties"][k], k):
                 raise Fault(f"{p.name}: {e}")
         return x
 
@@ -923,6 +1100,8 @@ class Piece:
             card["duo"] = True
         elif "backing.mp3" not in self.files:
             card["alone"] = True
+        if "traits" in more:
+            card["traits"] = more.pop("traits")
         if not card["composer"]:
             self.warnings.append("nobody signs it: composer (“Traditional, Irish” if it is so)")
         page = {
@@ -950,6 +1129,203 @@ class Piece:
         if e := wrong(full, SCHEMAS["card"]) or wrong(page, SCHEMAS["piece"]) or sense(card, page):
             raise Fault(e.lstrip("."))
         return card, page
+
+
+# ── The teacher ─────────────────────────────────────────────────────────────────────────────────
+
+DRILL = re.compile(r"x\.[a-z]+\d?\.[A-G][bs]?\.[a-z]+\d?\.[1235]\.[a-z]+\d?")
+FACE = "face"  # the only drawing that cannot be missing
+OVER = {  # what may be drawn over the face, or on its own, and what it is; `2` is the second moment of a gesture
+    "a e o happy lids eyes": "a mouth, the smile, the eyelids and the smiling eyes",
+    "down listen serious think surprise proud wait": "a mood",
+    "hold play clap mind count cross": "a gesture: with the instrument in the hand, playing, applauding, a finger up, counting, arms crossed",
+    "instrument": "the instrument, to choose it by",
+}
+DRAWINGS = {FACE} | {
+    x + two for k in OVER for x in k.split() for two in (("", "2") if k.startswith("hold") else ("",))
+}
+
+
+def webp(b):
+    """(width, height) of a WebP"""
+    if b[:4] != b"RIFF" or b[8:12] != b"WEBP":
+        raise Fault("it is not a WebP picture (changing the name of a file does not turn it into one)")
+    kind = b[12:16]
+    if kind == b"VP8X":
+        return 1 + int.from_bytes(b[24:27], "little"), 1 + int.from_bytes(b[27:30], "little")
+    if kind == b"VP8L":
+        n = int.from_bytes(b[21:25], "little")
+        return 1 + (n & 0x3FFF), 1 + (n >> 14 & 0x3FFF)
+    if kind == b"VP8 ":
+        return int.from_bytes(b[26:28], "little") & 0x3FFF, int.from_bytes(b[28:30], "little") & 0x3FFF
+    raise Fault("it is a WebP of a kind that is not known")
+
+
+def room(name):
+    """How big a file of the teacher may be"""
+    return TUTOR if name.endswith(".json") else SOUND if name.endswith(".mp3") else PICTURE
+
+
+def spoken(x):
+    """Every sentence of a teacher that can be said in another language"""
+    i, p = x["instrument"], x.get("path", {})
+    yield from (x["says"], i["name"], i["title"])
+    for f in i.get("fingerings", ()):
+        yield from f["names"]
+    for u in x["course"]:
+        yield from (u["title"], u["aim"], *([u["listen"]] if u.get("listen") else []))
+    for s in p.get("steps", ()):
+        yield from (s["title"], s["purpose"])
+    yield from x.get("notes", {}).values()
+    for l in x.get("words", {}).values():
+        yield from l
+
+
+def uses(x):
+    """Every piece and exercise that the teacher names"""
+    for u in x["course"]:
+        yield from (
+            *u["sound"],
+            *u["technique"],
+            *u["studies"],
+            *u["works"],
+            *([u["duet"]] if "duet" in u else []),
+        )
+    yield from (s["id"] for s in x.get("path", {}).get("steps", ()))
+    yield from x.get("notes", {})
+
+
+def gaps(s):
+    return set(re.findall(r"\{(\d)\}", s))
+
+
+def amiss(t):
+    """What does not agree inside teacher.json, or None"""
+    i, units = t["instrument"], t["course"]
+    if i["low"] >= i["high"]:
+        return "instrument: low is not under high"
+    ids = [u["id"] for u in units]
+    if len(set(ids)) < len(ids):
+        return f"course: {next(k for k in ids if ids.count(k) > 1)} is there twice"
+    if any(a["level"] > b["level"] for a, b in zip(units, units[1:])):
+        return "course: the levels go down on the way"
+    for k in uses(t):
+        if k.startswith("x.") and not DRILL.fullmatch(k):
+            return f"{k}: no exercise is written so"
+    steps, stages = t.get("path", {}).get("steps", []), t.get("path", {}).get("stages", [])
+    if sum(stages) != len(steps):
+        return f"path: its stages add up to {sum(stages)}, and there are {len(steps)} steps"
+    for k, l in t.get("words", {}).items():
+        want = gaps(SCHEMAS["teacher"]["properties"]["words"]["properties"].get(k, {}).get("description", ""))
+        for s in l:
+            if gaps(s) - want:
+                return f"words.{k}: nothing is known to go in {{{min(gaps(s) - want)}}}: {show(s)}"
+    return None
+
+
+def tutor(files, languages):
+    """What is wrong with the files of a teacher ({name: bytes}), beyond what the schemas say, or None"""
+    x = {}
+    for n, b in files.items():
+        if len(b) > room(n):
+            return f"{n}: {len(b) / MB:.2f} MB, and there is room for {room(n) / MB:g}"
+        if n.endswith(".json"):
+            try:
+                x[n] = loads(b)
+            except ValueError as e:
+                return f"{n}: {e}"
+            if e := wrong(x[n], SCHEMAS["teacher" if n == "teacher.json" else "speech"]):
+                return f"{n}{e if e[0] in '.[' else ' ' + e}"
+        elif n.endswith(".webp"):
+            if n[:-5] not in DRAWINGS:
+                near = difflib.get_close_matches(n[:-5], DRAWINGS, 1)
+                return f"{n}: no drawing is called so" + (f"; is it “{near[0]}”?" if near else "")
+            try:
+                if max(webp(b)) > WIDEST:
+                    return f"{n}: {'×'.join(map(str, webp(b)))} pixels, and the most is {WIDEST}"
+            except Fault as e:
+                return f"{n}: {e}"
+        elif n != "voice.mp3":
+            return f"{n}: it has no use here"
+    t = x.get("teacher.json")
+    if not t:
+        return "teacher.json: it is missing"
+    if f"{FACE}.webp" not in files:
+        return f"{FACE}.webp: a teacher needs a face at least"
+    if e := next((e for e in map(untidy, x.items()) if e), None):
+        return e
+    if e := amiss(t):
+        return e
+    i = t["instrument"]
+    if ("tones" in i) != ("voice.mp3" in files):
+        return "instrument.tones and voice.mp3 go together: the notes of the guide, and where each one is"
+    if i.get("tones"):
+        try:
+            long = mp3(files["voice.mp3"])[1]
+        except Fault as e:
+            return f"voice.mp3: {e}"
+        if long > 60 or any(
+            n["at"] + n["loop"][1] > long or n["loop"][0] >= n["loop"][1] for n in i["tones"]
+        ):
+            return "instrument.tones: some of them are not inside voice.mp3 (a minute at the most)"
+    all_ = set(spoken(t))
+    for lang in languages:
+        said = x.get(f"{lang}.json", {})
+        if lost := sorted(all_ - said.keys() - {i["name"]}):
+            return f"{lang}.json: {len(lost)} sentences are not there, for example {show(lost[0])}"
+        if left := sorted(said.keys() - all_):
+            return f"{lang}.json: {len(left)} are not said by the teacher, for example {show(left[0])}"
+        if odd := next((k for k, v in said.items() if gaps(k) != gaps(v)), None):
+            return f"{lang}.json: the gaps are not the same in {show(odd)}"
+    return None
+
+
+def untidy(named):
+    """The app takes away what cannot be seen, and then the sentences of one language would not be found in the other"""
+    name, x = named
+    for s in strings(x):
+        if s != tidy(re.sub(r"\s+", " ", s)):
+            return f"{name}: there are spaces or signs to spare in {show(s)}"
+
+
+def strings(x):
+    if isinstance(x, str):
+        yield x
+    for v in x.values() if isinstance(x, dict) else x if isinstance(x, list) else ():
+        yield from strings(v)
+    if isinstance(x, dict):
+        yield from x
+
+
+def teacher_of(folder, base, own):
+    """The folder `teacher` -> its files, for `site`; None if there is none"""
+    d = Path(folder) / "teacher"
+    if not d.is_dir():
+        return None
+    files = {
+        p.name: p.read_bytes() for p in sorted(d.iterdir()) if p.suffix.lower() in (".json", ".webp", ".mp3")
+    }
+    langs = [n[:-5] for n in files if re.fullmatch(r"[a-z]{2,3}\.json", n)]
+    if base in langs:
+        raise Fault(f"teacher/{base}.json: that is the language of teacher.json itself")
+    for n in files:
+        if not re.fullmatch(FILE, n):
+            raise Fault(f"teacher/{n}: use small letters, numbers and hyphens in its name")
+        if n.endswith(".json"):  # as short as it can be
+            try:
+                files[n] = dumps(loads(files[n].removeprefix(b"\xef\xbb\xbf")))
+            except ValueError as e:
+                raise Fault(f"teacher/{n}: {e}") from None
+    if e := tutor(files, langs):
+        raise Fault(f"teacher/{e}")
+    t = json.loads(files["teacher.json"])
+    out = sorted({k for k in uses(t) if not k.startswith("x.")} - own)
+    print(f"ok     the teacher, {t['name']}: {len(t['course'])} units, {len(langs) + 1} languages")
+    if out:
+        print(
+            f"       look at this: {len(out)} pieces are not in this library. They have to be among those of the app, or be written with the id of their library: {', '.join(out[:8])}{'…' if len(out) > 8 else ''}"
+        )
+    return files
 
 
 def rows(s):
@@ -991,6 +1367,22 @@ def seal(folder, head=None):
     return head
 
 
+def work(x):
+    """A piece with its card and its page, or with what is wrong in it"""
+    try:
+        return x, x.make()
+    except Fault as e:
+        return x, e
+
+
+def worked(pieces):
+    """A big library, with every processor there is: counting the frames of an hour of mp3 takes a while"""
+    if len(pieces) < 12 or os.environ.get("ONE_BY_ONE"):
+        return map(work, pieces)
+    with concurrent.futures.ProcessPoolExecutor(min(8, os.cpu_count() or 1)) as all_:
+        return list(all_.map(work, pieces, chunksize=4))
+
+
 def build(folder):
     folder = Path(folder)
     if not (folder / "library.txt").exists():
@@ -1021,15 +1413,16 @@ def build(folder):
     if not found:
         raise Fault(f"there are no scores (.musicxml) in {(folder / 'pieces').resolve()}")
     made, bad, ids = [], 0, {}
-    for p in found:
-        x = Piece(p, lib)
+    for x, page in worked([Piece(p, lib) for p in found]):
         try:
             if not x.id:
                 raise Fault("its name needs some plain letter or number")
             if x.id in ids:
                 raise Fault(f"its name is too much like that of {ids[x.id]}")
-            ids[x.id] = p.name
-            made.append((x, *x.make()))
+            ids[x.id] = x.path.name
+            if isinstance(page, Fault):
+                raise page
+            made.append((x, *page))
             print(
                 f"ok     {x.stem}: {made[-1][1]['duration']:.0f} s, level {made[-1][1]['level']}, {made[-1][2]['bars']} bars"
             )
@@ -1040,6 +1433,7 @@ def build(folder):
             print(f"       look at this: {w}")
     if bad:
         raise Fault(f"{bad} of {len(found)} pieces have to be put right. Nothing has been changed in `site`")
+    who = teacher_of(folder, base, set(ids))
     movements(made)
     texts = {}
     for x, *_ in made:
@@ -1084,10 +1478,19 @@ def build(folder):
         (tmp / f"{k}.json").write_bytes(dumps(v))
     head = {k: lib[k] for k in ("id", "name", "about", "by", "contact", "licence", "moved") if k in lib}
     head |= {"languages": [base, *sorted(texts)], "instruments": sorted({c["instrument"] for c in cards})}
+    if who:
+        (tmp / "teacher").mkdir()
+        for n, b in who.items():
+            (tmp / "teacher" / n).write_bytes(b)
+        head["teacher"] = {
+            "name": json.loads(who["teacher.json"])["name"],
+            "revision": digest(*(x for n, b in sorted(who.items()) for x in (n.encode(), b))),
+            "files": {n: len(b) for n, b in sorted(who.items())},
+        }
     head = seal(tmp, head)
     (tmp / "index.html").write_text(page_of(head, cards), "utf-8")
     (tmp / ".nojekyll").touch()  # GitHub leaves the files as they are
-    faults = check(lambda n, most: (tmp / n).read_bytes())
+    faults = check(lambda n, most: (tmp / n).read_bytes(), sounds=False)  # they have just been counted
     if faults:
         shutil.rmtree(tmp)
         raise Fault("\n".join(faults))
@@ -1191,6 +1594,19 @@ def check(read, sounds=True):
         out.append(f"library.json says {head['pieces']} pieces, and index.json has {len(index['pieces'])}")
     for x in head["languages"][1:]:
         get(f"{x}.json", WORDS, "texts")
+    if who := head.get("teacher"):
+        files = {}
+        for n, size in who["files"].items():
+            try:
+                files[n] = read(f"teacher/{n}", room(n))
+                if len(files[n]) != size:
+                    raise ValueError(f"it has {len(files[n])} bytes, and library.json says {size}")
+            except (OSError, ValueError) as e:
+                out.append(f"teacher/{n}: {e}")
+        if len(files) == len(who["files"]) and (
+            e := tutor(files, [n[:-5] for n in files if re.fullmatch(r"[a-z]{2,3}\.json", n)])
+        ):
+            out.append(f"teacher/{e}")
     seen = set()
     for c in index["pieces"]:
         id = c["id"]

@@ -37,7 +37,7 @@ watch(
   { flush: 'sync' },
 );
 watch(kids, (k) => document.documentElement.classList.toggle('kids', k), { immediate: true });
-/** Whoever has a teacher begins in class. Without her, that page is not there. */
+/** Whoever has a teacher begins in class. Without one, that page is not there. */
 watch(
   () => teaching.value || stranger.value,
   (on) => {

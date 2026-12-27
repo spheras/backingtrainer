@@ -3,12 +3,13 @@ import { onBeforeUnmount, onMounted } from 'vue';
 import { t } from '../core/i18n';
 import { hush, say } from '../core/speech';
 import { settings } from '../core/state';
+import { teacher } from '../core/teachers';
 import Face from './Face.vue';
 import Icon from './Icon.vue';
 /** One thing to have in mind, before beginning to play. It goes away by itself with the first note. */
 const p = defineProps<{ text: string }>();
 defineEmits<{ close: [] }>();
-onMounted(() => say(p.text, settings.speak));
+onMounted(() => say(p.text, settings.speak, teacher.value?.voice));
 onBeforeUnmount(hush);
 </script>
 <template>

@@ -1,4 +1,4 @@
-/** What the teacher says, and the rest of the class, in Spanish */
+/** The class and the first day, in Spanish */
 export const CLASS: Record<string, string> = {
   Class: 'Clase',
   Technique: 'Técnica',
@@ -66,7 +66,8 @@ export const CLASS: Record<string, string> = {
   'To class': 'A clase',
   'Go on with the class: {0}': 'Seguir con la clase: {0}',
   'Back to class': 'Volver a clase',
-  'With a teacher: {0}': 'Con profesora: {0}',
+  'With a teacher': 'Con profe',
+  'With a teacher: {0}': 'Con profe: {0}',
   'She prepares your class every day and guides your study. It is all worked out on this device.':
     'Te prepara la clase cada día y guía tu estudio. Todo se calcula en este aparato.',
   'How long do you usually have to play?': '¿Cuánto rato sueles tener para tocar?',
@@ -189,6 +190,61 @@ export const CLASS: Record<string, string> = {
     'Los deberes siguen ahí: cinco minutos y nos los quitamos de encima.',
   'Then, the class.': 'Luego, la clase.',
   /* Hired or not */
+  'Call {0} now': 'Llamar a {0} ya',
+  'Tomorrow your class will be ready. Today, play whatever you like.':
+    'Mañana tendrás la clase preparada. Hoy toca lo que te apetezca.',
+  'You can have a day off, enrol with other teachers or go on your own whenever you like.':
+    'Puedes tomarte el día libre, matricularte con otros profes o ir por tu cuenta cuando quieras.',
+  /* The hall */
+  'Who do you have class with?': '¿Con quién tienes clase?',
+  'Your classes': 'Tus clases',
+  'Enrol in another class': 'Matricularte en otra clase',
+  'Each teacher comes with their library. You can add more in Settings.':
+    'Cada profe viene con su biblioteca. Puedes añadir más en Ajustes.',
+  'Day off today': 'Hoy, día libre',
+  'Today’s class is done': 'La clase de hoy está hecha',
+  'There is homework': 'Hay deberes',
+  'Last class: {0}': 'Última clase: {0}',
+  'The first class awaits you': 'Te espera la primera clase',
+  'Leave the class': 'Salir de clase',
+  'Leave a class': 'Darme de baja',
+  'Come to my desk to enrol in another class, or to leave one.':
+    'Ven a mi mesa para matricularte en otra clase o para dejar alguna.',
+  /* At the desk of the head of the academy */
+  'How good to see you here, {0}! What else would you like to play?':
+    '¡Qué alegría verte por aquí, {0}! ¿Qué más te gustaría tocar?',
+  'How long will you have for this class?': '¿Cuánto rato tendrás para esta clase?',
+  'Done, {0}: your name is in the book. I leave you with {1}.':
+    'Hecho, {0}: ya estás en el libro. Te dejo con {1}.',
+  'Which class do you want to leave?': '¿Qué clase quieres dejar?',
+  'So you are leaving {0}. I will keep your course and your homework, in case you come back. Shall I take you off the list?':
+    'Así que dejas a {0}. Guardaré tu curso y tus deberes, por si vuelves. ¿Te borro de la lista?',
+  'No, I stay': 'No, me quedo',
+  'Yes, take me off the list': 'Sí, darme de baja',
+  'You have left the class of {0}': 'Has dejado la clase de {0}',
+  'Leave {0} for good': 'Darme de baja con {0}',
+  'A class prepared for you every day. It is all worked out on this device.':
+    'Una clase preparada para ti cada día. Todo se calcula en este aparato.',
+  'Your instrument': 'Tu instrumento',
+  'Each teacher comes with their library. You can add one below, in Libraries.':
+    'Cada profe viene con su biblioteca. Puedes añadir una más abajo, en Bibliotecas.',
+  'One moment: I am calling the teachers.': 'Un momento: estoy llamando a los profes.',
+  'I cannot reach the teachers. Is there a connection?': 'No consigo hablar con los profes. ¿Hay conexión?',
+  'Try again': 'Volver a intentarlo',
+  'Go on without a teacher for now': 'Seguir sin profe por ahora',
+  'Then the library is yours. How far have you got?':
+    'Entonces la biblioteca es toda tuya. ¿Hasta dónde has llegado?',
+  Teacher: 'Profe',
+  'With {0} as your teacher': 'Con {0} de profe',
+  '{0} teaches with it, and goes too. Your course will wait for both of them.':
+    '{0} da clase con ella y se va también. Tu curso esperará a que vuelvan.',
+  'You can ask for a guide that plays your part, and take it away when you no longer need it.':
+    'Puedes pedir una guía que toque tu parte, y quitarla cuando ya no te haga falta.',
+  'A teacher, a whole course and the music for it. It is ours too.':
+    'Un profe, un curso entero y su música. También es nuestra.',
+  'Maestro Tutti, the teachers and the pictures of the pieces:':
+    'El maestro Tutti, los profes y las ilustraciones de las piezas:',
+  'From end to end': 'De punta a punta',
   '{0} has the day off': '{0} tiene el día libre',
   'She comes back tomorrow with your class ready. Today, play whatever you like.':
     'Vuelve mañana con la clase preparada. Hoy toca lo que te apetezca.',
@@ -214,5 +270,4 @@ export const CLASS: Record<string, string> = {
     'En Afinador tienes una nota que se queda quieta: hacer notas largas sobre ella es la mejor escuela para el oído.',
   'If a piece in the library appeals to you, open it and touch “Study it in class”: we will work on it together.':
     'Si te gusta una pieza de la biblioteca, ábrela y toca «Estudiarla en clase»: la estudiaremos en clase.',
-  /* Units */
 };

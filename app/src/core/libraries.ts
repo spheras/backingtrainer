@@ -1,3 +1,4 @@
+import { HOMES, OURS, ours } from './homes';
 import { computed, ref, shallowRef } from 'vue';
 import { db, getKV, setKV } from './db';
 import { pull, Trouble, type Why } from './door';
@@ -29,9 +30,6 @@ export const libraries = ref<Library[]>([]);
 /** What each of them brings. Kept in the database, so that they are there without a connection. */
 export const shelves = shallowRef<Record<string, Shelf>>({});
 const byId = computed(() => new Map(libraries.value.map((l) => [l.id, l])));
-/** Our second library, where whole books go. It comes with the app: added by itself, its pieces are among ours, and it can be turned off or removed like any other */
-export const OURS = { id: 'btmusicbooks', url: 'https://tutti-academy.github.io/tutti-flute/' };
-export const ours = (l: { id: string; url: string }) => l.id === OURS.id && l.url === OURS.url;
 export const libraryOf = (id: string | undefined) => (id ? byId.value.get(id) : undefined);
 /** Where its files are kept: each library has its own drawer, and nobody tidies that of another */
 export const drawer = (id: string) => `bt-library-${id}`;
@@ -70,7 +68,9 @@ export function names(list: Library[], taken: Iterable<string>): Record<string, 
   for (const l of list) {
     const k = l.name.toLowerCase();
     out[l.id] =
-      used.has(k) || (/backing\s*trainer/i.test(l.name) && !ours(l)) ? `${l.name} (${host(l)})` : l.name;
+      used.has(k) || (/backing\s*trainer|tutti\s*academy/i.test(l.name) && !ours(l))
+        ? `${l.name} (${host(l)})`
+        : l.name;
     used.add(out[l.id].toLowerCase());
   }
   return out;
@@ -116,7 +116,7 @@ export const look = (typed: string): Promise<Found> =>
 export async function add(f: Found) {
   const now = Date.now(),
     l: Library = {
-      children: false,
+      children: ours({ id: f.manifest.id, url: f.url }),
       added: now,
       ...f.already,
       ...f.manifest,
@@ -129,17 +129,34 @@ export async function add(f: Found) {
   libraries.value = f.already ? libraries.value.map((x) => (x.id === l.id ? l : x)) : [...libraries.value, l];
   await save();
 }
-/** Brings our second library the first time that there is a connection. Once is enough: whoever removes it does not find it again. `ready` is waited for before anything changes on the screen. -> whether it has come */
-export async function settle(ready: () => Promise<void> = async () => {}): Promise<boolean> {
-  if (await getKV('settled')) return false;
-  const here = () => libraries.value.some((l) => l.id === OURS.id);
-  let came = false;
-  if (!here()) {
-    const f = await look(OURS.url);
-    await ready();
-    if ((came = !here())) await add(f);
+/** Brings the libraries of our teachers the first time that there is a connection. Once is enough: whoever removes one does not find it again.
+ *  `ready` is waited for before anything changes on the screen. -> whether any has come. It fails if some could not. */
+export async function settle(
+  ready: () => Promise<void> = async () => {},
+  /** it is asked for */ again = false,
+): Promise<boolean> {
+  const kept = await getKV<string[] | true>('settled'),
+    had = new Set(kept === true ? [OURS.id] : kept),
+    here = (id: string) => libraries.value.some((l) => l.id === id);
+  let came = false,
+    trouble: unknown;
+  for (const h of HOMES) {
+    if (had.has(h.id) && !again) continue;
+    try {
+      if (!here(h.id)) {
+        const f = await look(h.url);
+        await ready();
+        if (!here(h.id)) {
+          await add(f);
+          came = true;
+        }
+      }
+      await setKV('settled', [...had.add(h.id)]);
+    } catch (e) {
+      trouble = e;
+    }
   }
-  await setKV('settled', true);
+  if (trouble && !came) throw trouble;
   return came;
 }
 /** Its files go; the progress stays, in case it comes back */
@@ -188,9 +205,9 @@ export async function refresh(id: string, ready: () => Promise<void> = async () 
   }
 }
 /** Once a day, those that are on. In the children’s mode, only those that are allowed there: the others are not even asked. */
-export const due = (kids: boolean, now = Date.now()) =>
+export const due = (kids: boolean, now = Date.now(), lacks: (l: Library) => boolean = () => false) =>
   libraries.value.filter(
-    (l) => l.on && (!kids || l.children) && (now - l.checked > DAY || !shelves.value[l.id]),
+    (l) => l.on && (!kids || l.children) && (now - l.checked > DAY || !shelves.value[l.id] || lacks(l)),
   );
 
 /** “CC-BY-SA-4.0” -> “CC BY-SA 4.0” */

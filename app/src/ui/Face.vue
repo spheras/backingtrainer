@@ -1,57 +1,61 @@
 <script lang="ts">
-import places from '../assets/teacher/places.json';
-const urls = import.meta.glob<string>('../assets/teacher/*.webp', { eager: true, import: 'default' });
 export type Mood = 'happy' | 'down' | 'listen' | 'serious' | 'think' | 'surprise' | 'proud' | 'wait';
-export type Pose = 'play' | 'flute' | 'clap' | 'mind' | 'count' | 'cross';
-const src = (id: string) => urls[`../assets/teacher/${id}.webp`],
-  place = (id: string) => {
-    const [left, top, width] = (places as unknown as Record<string, [number, number, number]>)[id];
-    return { left: `${left}%`, top: `${top}%`, width: `${width}%` };
-  };
+export type Pose = 'play' | 'hold' | 'clap' | 'mind' | 'count' | 'cross';
 /** How long each of the two moments of a gesture lasts, in ms. The count goes with the beat, from outside. */
 const RHYTHM: Record<Pose, [number, number]> = {
-  play: [420, 340],
-  flute: [3400, 700],
-  clap: [230, 170],
-  mind: [900, 520],
-  count: [0, 0],
-  cross: [2600, 2200],
-};
-/** These change by more than a patch: while the second is seen, the first is not */
-const WHOLE = ['play', 'mind', 'count'];
+    play: [420, 340],
+    hold: [3400, 700],
+    clap: [230, 170],
+    mind: [900, 520],
+    count: [0, 0],
+    cross: [2600, 2200],
+  },
+  MOUTHS = ['e', 'a', 'o'],
+  MOODS: Mood[] = ['down', 'listen', 'serious', 'think', 'surprise', 'proud', 'wait'];
 </script>
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { mouth, talking } from '../core/speech';
+import { dress, look, teacherId, teachers } from '../core/teachers';
 /**
- * The teacher, rising out of her disc. The mouth follows what is said (core/speech.ts), now and then she blinks, and she has a mood
- * or makes a gesture. The pieces and their places come from tools/bt/teacher.py. The mouths are always there, unseen: one that had to be
- * fetched would come late.
+ * A teacher, rising out of their disc. The mouth follows what is said (core/speech.ts), now and then they blink, and they have a mood or make a
+ * gesture. The drawings and their places come from the library of each one: only the face is compulsory, and what there is no drawing of is
+ * simply not seen. The mouths are always there, unseen: one that had to be fetched would come late.
  */
 const q = defineProps<{
+  /** whose face: that of the teacher at hand, if nothing is said */ who?: string;
   size?: number;
   mood?: Mood;
-  /** a clap lasts a moment, and then she is only happy */ pose?: Pose;
+  /** a clap lasts a moment, and then they are only happy */ pose?: Pose;
   /** large and cut out, with nothing behind: always in a gesture, which are all of the same size */ stage?: boolean;
   /** in the count of a bar: the beat, to move with it */ beat?: number;
 }>();
-const clapped = ref(false),
-  p = {
-    get mood(): Mood | undefined {
-      return clapped.value ? 'happy' : q.mood;
-    },
-    get pose() {
-      return !clapped.value ? q.pose : q.stage ? 'flute' : undefined;
-    },
+const id = computed(() => q.who ?? teacherId.value),
+  places = computed(() => teachers.value.find((x) => x.id === id.value)?.places ?? {}),
+  src = (picture: string) => look(id.value, picture),
+  place = (picture: string) => {
+    const [left, top, width] = places.value[picture] ?? [0, 0, 100];
+    return { left: `${left}%`, top: `${top}%`, width: `${width}%` };
   };
+watch(id, (x) => void dress(x), { immediate: true });
+const clapped = ref(false),
+  mood = computed(() => (clapped.value ? 'happy' : q.mood)),
+  /** Large, there is always a gesture: with the instrument in their hands */
+  posed = computed<Pose | undefined>(() =>
+    [clapped.value ? undefined : q.pose, q.stage ? ('hold' as const) : undefined].find((x) => x && src(x)),
+  );
 const shut = ref(false),
   second = ref(false),
   still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const posed = computed(() => p.pose);
-const head = computed(() => p.pose && `${p.pose}.head` in places);
+const twice = computed(() => !!posed.value && !!src(posed.value + '2')),
+  /** The second moment is a patch over the first one, or the whole drawing again: then the first one is not seen behind it */
+  whole = computed(() => twice.value && place(posed.value + '2').width === '100%'),
+  head = computed(() => !!posed.value && `${posed.value}.head` in places.value),
+  mouths = computed(() => MOUTHS.filter(src)),
+  moods = computed(() => MOODS.filter(src));
 /** The mood gives way to the mouth: the drawing of a mood has its own */
-const shown = computed(() => (talking.value || p.mood === 'happy' ? undefined : p.mood));
-const smiling = computed(() => p.mood === 'happy' || (talking.value && p.mood === 'proud'));
+const shown = computed(() => (talking.value || mood.value === 'happy' ? undefined : mood.value));
+const smiling = computed(() => mood.value === 'happy' || (talking.value && mood.value === 'proud'));
 let lid = 0,
   move = 0,
   end = 0;
@@ -61,7 +65,7 @@ function blink() {
 }
 function step() {
   clearTimeout(move);
-  const r = p.pose && RHYTHM[p.pose];
+  const r = posed.value && RHYTHM[posed.value];
   if (!r || !r[0] || still) return;
   move = window.setTimeout(
     () => {
@@ -74,9 +78,16 @@ function step() {
 watch(
   () => q.pose,
   (x) => {
-    second.value = clapped.value = false;
+    clapped.value = false;
     clearTimeout(end);
     if (x === 'clap') end = window.setTimeout(() => (clapped.value = true), 4200);
+  },
+  { immediate: true },
+);
+watch(
+  posed,
+  () => {
+    second.value = false;
     step();
   },
   { immediate: true },
@@ -85,7 +96,7 @@ let down = 0;
 watch(
   () => q.beat,
   (b) => {
-    if (p.pose !== 'count' || !b) return;
+    if (posed.value !== 'count' || !b) return;
     second.value = true;
     clearTimeout(down);
     down = window.setTimeout(() => (second.value = false), 180);
@@ -96,8 +107,6 @@ onMounted(() => {
   if (!still) lid = window.setTimeout(blink, 1800);
 });
 onBeforeUnmount(() => [lid, move, down, end].forEach(clearTimeout));
-const MOUTHS = ['e', 'a', 'o'],
-  MOODS: Mood[] = ['down', 'listen', 'serious', 'think', 'surprise', 'proud', 'wait'];
 </script>
 <template>
   <span
@@ -108,41 +117,46 @@ const MOUTHS = ['e', 'a', 'o'],
   >
     <Transition name="fd"
       ><span v-if="posed" :key="posed" class="in ge">
-        <img
-          :src="src(posed)"
+        <img :src="src(posed)" alt="" :style="place(posed)" :class="{ off: second && whole }" /><img
+          v-if="twice"
+          :src="src(posed + '2')"
           alt=""
-          :style="place(posed)"
-          :class="{ off: second && WHOLE.includes(posed) }"
-        /><img :src="src(posed + '2')" alt="" :style="place(posed + '2')" :class="{ off: !second }" /><span
-          v-if="head"
-          class="hd"
-          :style="place(posed + '.head')"
+          :style="place(posed + '2')"
+          :class="{ off: !second }"
+        /><span v-if="head" class="hd" :style="place(posed + '.head')"
           ><img
-            v-if="posed !== 'flute'"
+            v-if="posed !== 'hold' && src('lids')"
             :src="src('lids')"
             alt=""
             :style="place('lids')"
             :class="{ off: !shut }" />
           <img
-            v-for="m in MOUTHS"
+            v-for="m in mouths"
             :key="m"
             :src="src(m)"
             alt=""
             :style="place(m)"
             :class="{ off: mouth !== m }"
         /></span> </span
-      ><span v-else class="in" :class="{ talking }">
+      ><span v-else-if="src('face')" key="face" class="in" :class="{ talking }">
         <img :src="src('face')" alt="" />
-        <img :src="src('eyes')" alt="" :style="place('eyes')" :class="{ off: !smiling }" />
-        <img :src="src('lids')" alt="" :style="place('lids')" :class="{ off: !shut || shown }" />
+        <img v-if="src('eyes')" :src="src('eyes')" alt="" :style="place('eyes')" :class="{ off: !smiling }" />
         <img
+          v-if="src('lids')"
+          :src="src('lids')"
+          alt=""
+          :style="place('lids')"
+          :class="{ off: !shut || shown }"
+        />
+        <img
+          v-if="src('happy')"
           :src="src('happy')"
           alt=""
           :style="place('happy')"
           :class="{ off: !smiling || mouth !== 'rest' }"
         />
         <img
-          v-for="m in MOUTHS"
+          v-for="m in mouths"
           :key="m"
           :src="src(m)"
           alt=""
@@ -150,7 +164,7 @@ const MOUTHS = ['e', 'a', 'o'],
           :class="{ off: mouth !== m }"
         />
         <img
-          v-for="m in MOODS"
+          v-for="m in moods"
           :key="m"
           :src="src(m)"
           alt=""

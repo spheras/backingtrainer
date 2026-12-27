@@ -1,4 +1,4 @@
-import type { Skill } from './skills';
+import type { Skill, Traits } from './skills';
 
 export type Ambience = 'fireflies' | 'stars' | 'snow' | 'petals' | 'bubbles' | 'confetti' | 'sparks' | 'none';
 
@@ -32,6 +32,7 @@ export interface PieceCard {
   /** id of the library it comes from (core/libraries.ts); none, if it is ours */ library?: string;
   /** its name, as it is shown */ from?: string;
   /** bytes of each of its files */ files?: Record<string, number>;
+  /** what its score asks for, if its library has measured it */ traits?: Traits;
   /** a work in several movements, which are pieces themselves (core/works.ts) */ moves?: PieceCard[];
 }
 
@@ -136,6 +137,7 @@ export interface Session {
   /** written by hand: music without the app */ manual?: boolean;
   /** somebody else was playing: not for the tutor */ skip?: boolean;
   /** when it was last changed by hand */ edited?: number;
+  /** whose student one was, if it was not the first teacher there was (core/teachers.ts) */ teacher?: string;
 }
 /** “Too easy” is +0.5 and “too hard”, −0.5; `to` is a level said in the profile */
 export type Nudge = { at: number; by: number } | { at: number; to: number };
@@ -153,8 +155,9 @@ export interface TutorPrefs {
     work?: string;
   };
   /** the advice on the app already given */ told?: number;
-  /** the day she was given off (see dayNo) */ free?: number;
+  /** the day the teacher was given off (see dayNo) */ free?: number;
   /** homework */ tasks?: import('./lesson').Task[];
+  /** the same with other teachers, for when one goes back to them */ others?: Record<string, TutorPrefs>;
 }
 /** What was prepared for a day (see core/lesson.ts) */
 export interface Today {
@@ -229,6 +232,7 @@ export interface Profile {
   level: number;
   color: string;
   created: number;
+  /** the library of the teacher; until there was a choice, nothing was said */ teacher?: string;
   instrument: string;
   transpose: number;
   goal: number;

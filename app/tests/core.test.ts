@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { TimeMap, SmoothClock, barAt, beatsOf, countIn, interp, mmss } from '../src/core/time';
 import {
@@ -16,7 +16,7 @@ import { FACES, portrait, SCENES } from '../src/core/portraits';
 import { style } from '../src/core/eras';
 import { person } from '../src/core/people';
 import { altered, chosen, nothing, options, pulses, pick, signature, written } from '../src/core/filter';
-import { fits, INSTRUMENTS } from '../src/core/instruments';
+import { fits } from '../src/core/instruments';
 import { checkBackup } from '../src/core/db';
 import type { Bar, PieceCard, Session } from '../src/core/types';
 
@@ -389,14 +389,19 @@ describe('filters of the catalogue', () => {
     expect([...new Set(l.filter((p) => !style(p)).map((p) => person(p.composer)))]).toEqual([]);
   });
   it('every portrait is somebody in the catalogue, and has its picture', () => {
-    const who = new Set(
-      (JSON.parse(readFileSync('public/content/index.json', 'utf8')).pieces as { composer: string }[]).map(
-        (p) => person(p.composer),
-      ),
-    );
-    for (const k of ['Barre/ML', 'Devienne/F', 'Gariboldi/G']) who.add(k); // they are in our second library
+    // Some of them only wrote what is in the library of the flute, which may be on this computer or not
+    const flute = ['../.tools/tutti-flute', '../../tutti-flute']
+        .map((d) => `${d}/site/index.json`)
+        .find((f) => existsSync(f)),
+      who = new Set(
+        ['public/content/index.json', ...(flute ? [flute] : [])].flatMap((f) =>
+          (JSON.parse(readFileSync(f, 'utf8')).pieces as { composer: string }[]).map((p) =>
+            person(p.composer),
+          ),
+        ),
+      );
     for (const k of Object.keys(FACES)) {
-      expect(who, k).toContain(k);
+      if (flute) expect(who, k).toContain(k);
       expect(portrait(k), k).toBeTruthy();
     }
   });
@@ -406,7 +411,7 @@ describe('filters of the catalogue', () => {
     expect(SCENES).toContain('greensleeves');
   });
   it('a score fits the flute, or another instrument, when it can reach its notes', () => {
-    expect(INSTRUMENTS.every((i) => fits({ range: [62, 74] }, i))).toBe(true);
+    expect(fits({ range: [60, 90] }, { low: 60, high: 84 })).toBe(false);
     expect(fits({ range: [60, 90] })).toBe(true);
     expect(fits({ range: [59, 90] })).toBe(false);
   });

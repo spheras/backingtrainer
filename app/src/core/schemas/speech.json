@@ -1,0 +1,15 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "speech",
+  "type": "object",
+  "propertyNames": {
+    "type": "string",
+    "maxLength": 500,
+    "minLength": 1
+  },
+  "additionalProperties": {
+    "type": "string",
+    "maxLength": 700,
+    "minLength": 1
+  }
+}

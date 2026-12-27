@@ -3,6 +3,7 @@ import { t } from '../core/i18n';
 import { computed, nextTick, ref, watch } from 'vue';
 import type { MarkKind } from '../core/types';
 import { kids } from '../core/state';
+import { called } from '../core/teachers';
 import { circle, stamp } from '../core/strokes';
 import { LEADS } from '../fx/looks';
 import Icon from './Icon.vue';
@@ -50,7 +51,11 @@ const tools = computed(() =>
 );
 const chips = computed(() =>
   (now.value.kind === 'finger' ? p.jot.offers : ((now.value as (typeof TOOLS)[number]).chips ?? [])).map(
-    (c) => ({ c, name: t(NAMES[c] ?? c), art: art(now.value.kind, t(c === '1 + 1' ? '1+1' : c)) }),
+    (c) => ({
+      c,
+      name: NAMES[c] ? t(NAMES[c]) : now.value.kind === 'finger' ? called(c) : t(c),
+      art: art(now.value.kind, now.value.kind === 'finger' ? called(c).replace(/ \+ /g, '+') : t(c)),
+    }),
   ),
 );
 

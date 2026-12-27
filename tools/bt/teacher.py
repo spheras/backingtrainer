@@ -1,11 +1,11 @@
-"""The teacher of the app: four drawn sheets, turned into a face, the pieces that move over it and the gestures.
+"""A teacher out of four drawn sheets: a face, the pieces that move over it and the gestures. This is how Aurelia was made.
 
-python -m bt.teacher FACES.png MOODS.png GESTURES.png GESTURES2.png [LOOK.png]
+python -m bt.teacher FOLDER FACES.png MOODS.png GESTURES.png GESTURES2.png [LOOK.png]
 
 Each sheet has six pictures, three by two, without background. The face is the first of FACES with the closed mouth of the fourth. Every mouth, every pair
-of eyes and every mood is a patch with a soft edge, lined up by the nose, so that nothing else moves when she speaks. GESTURES2 is the second moment of each
-gesture; when it can be, only what changes is kept. The mouths serve for the gestures too: `head` says where the face falls in each one. Where everything goes is written in
-places.json, for ui/Face.vue.
+of eyes and every mood is a patch with a soft edge, lined up by the nose, so that nothing else moves when somebody speaks. GESTURES2 is the second moment of each
+gesture; when it can be, only what changes is kept. The mouths serve for the gestures too: `head` says where the face falls in each one. FOLDER is the
+`teacher` of the library where they live: the drawings go there, and the place of each one to its teacher.json, for ui/Face.vue.
 """
 
 import json
@@ -15,7 +15,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageFilter
 
-OUT = Path(__file__).resolve().parents[2] / "app/src/assets/teacher"
+OUT = Path(sys.argv[1] if len(sys.argv) > 1 else ".")
 WIDE, TALL = 626, 876
 COLUMNS, ROWS = (51, 711, 1371), (130, 1121)
 NAMES = ("e", "a", "o", "shut", "happy", "down")
@@ -27,7 +27,7 @@ SCALE = 0.72
 # The gestures: columns that belong to each one, and where the corner and the size of the face fall in them (found by likeness)
 GESTURES = {
     "play": ((40, 716), None),
-    "flute": ((729, 1349), (842.9, 141.1, 0.625)),
+    "hold": ((729, 1349), (842.9, 141.1, 0.625)),
     "clap": ((1393, 1990), (1498.9, 141.1, 0.625)),
     "mind": ((48, 677), (179.2, 1143.8, 0.635)),
     "count": ((676, 1367), (863.9, 1128.1, 0.625)),
@@ -152,8 +152,8 @@ def changed(a, b):
 
 
 if __name__ == "__main__":
-    OUT.mkdir(parents=True, exist_ok=True)
-    c = dict(zip(NAMES, cells(sheet(sys.argv[1]))))
+    sheets = sys.argv[2:]
+    c = dict(zip(NAMES, cells(sheet(sheets[0]))))
     base = over(c["e"], moved(c["shut"], NOSE["shut"]), MOUTH["shut"])
     save(base, "face")
     save(c["down"], "down")
@@ -165,20 +165,22 @@ if __name__ == "__main__":
         save(m, n, MOUTH[n])
         c[n] = m
     save(moved(c["shut"], EYES["shut"]), "lids", LIDS)
-    save(moved(cells(sheet(sys.argv[1]))[4], EYES["happy"]), "eyes", SMILING)
-    for n, m in zip(MOODS, cells(sheet(sys.argv[2]))):
+    save(moved(cells(sheet(sheets[0]))[4], EYES["happy"]), "eyes", SMILING)
+    for n, m in zip(MOODS, cells(sheet(sheets[1]))):
         d = aside(base, m)
         print(n, "moved", d)
         m = moved(m, d)
         save(m, n, FACE)
         seen.append(over(base, m, FACE))
-    one, two = sheet(sys.argv[3]), sheet(sys.argv[4])
+    one, two = sheet(sheets[2]), sheet(sheets[3])
     for i, n in enumerate(GESTURES):
         a, b = gesture(one, n, i // 3), gesture(two, n, i // 3)
         k = changed(a, b)
+        if n == "cross":  # the second drawing has a watch, and no other one has: only the head is taken
+            k[HIGH // 2 :] = 0
         save(a, n)
         # A hand that leaves its place over nothing would still be seen below: then the second moment is whole
-        save(b, n + "2", k if n in ("flute", "clap", "cross") else None)
+        save(b, n + "2", k if n in ("hold", "clap", "cross") else None)
         seen += [a, over(a, b, k)]
         if head := GESTURES[n][1]:  # speaking, to see that the mouth fits
             px, py, w = places[n + ".head"]
@@ -189,13 +191,14 @@ if __name__ == "__main__":
             seen.append(np.array(p).astype(float))
         else:
             seen.append(a)
-    rows = ",\n".join(f"  {json.dumps(k)}: {json.dumps(v)}" for k, v in places.items())  # as Prettier has it
-    (OUT / "places.json").write_text(f"{{\n{rows}\n}}\n", encoding="utf8", newline="\n")
+    own = OUT / "teacher.json"
+    says = json.loads(own.read_text(encoding="utf8")) | {"places": places}
+    own.write_text(json.dumps(says, ensure_ascii=False, indent=2) + "\n", encoding="utf8", newline="\n")
     print(sum(f.stat().st_size for f in OUT.glob("*.webp")) // 1000, "kB in", OUT)
-    if len(sys.argv) > 5:
+    if len(sheets) > 4:
         look = Image.new("RGB", (400 * 6, 470 * 4), (12, 32, 39))
         for i, s in enumerate(seen):
             p = picture(s)
             p.thumbnail((400, 460))
             look.paste(p, (400 * (i % 6), 470 * (i // 6)), p)
-        look.save(sys.argv[5])
+        look.save(sheets[4])

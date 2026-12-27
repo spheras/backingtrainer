@@ -43,6 +43,7 @@ import { LATE, arrow, brackets, circle, ratingFor } from '../core/verdict';
 import { attach, hearing, note } from '../core/heard';
 import { following } from '../core/coach';
 import { after as nextInClass, briefing, card as cardById, measured, teaching } from '../core/teacher';
+import { FLUTE, instrument } from '../core/teachers';
 import { fingers } from '../core/touch';
 import { back, guards, route, swap } from '../core/nav';
 import Beat from '../ui/Beat.vue';
@@ -169,6 +170,10 @@ async function open() {
     }
   }
 }
+/** What the guide sounds like: a piece for the flute is played with the instrument of whoever teaches */
+const leads = computed(() =>
+  props.card.instrument === FLUTE.name ? instrument.value.name : props.card.instrument,
+);
 /** Written pitch for transposing instruments, as an interval Verovio understands */
 function transposition(semis: number) {
   const N: Record<number, string> = {
@@ -1310,7 +1315,7 @@ function pause() {
   halt();
   if (sess.seconds > 3 && !loop.value) heat(b.i, b.i);
 }
-/** What the teacher asks for before the first note. Then she is quiet. */
+/** What the teacher asks for before the first note. Then they are quiet. */
 const hint = ref('');
 let briefed = false;
 watch(phase, (x) => {
@@ -1941,7 +1946,7 @@ const rated = (r: Rating) => {
     >
       <button v-if="!led" class="btn" :aria-pressed="solo" :aria-busy="making" @click="setSolo()">
         <Icon :name="solo ? 'music' : 'nomusic'" :class="{ wait1: making }" />{{ solo ? t('With') : t('No') }}
-        {{ card.instrument === 'Solo' ? t('guide') : t(card.instrument).toLowerCase() }}</button
+        {{ card.instrument === 'Solo' ? t('guide') : t(leads).toLowerCase() }}</button
       ><button
         v-if="card.duo"
         class="btn"
@@ -2260,16 +2265,16 @@ const rated = (r: Rating) => {
       /></label>
       <div v-if="sings && !solo" class="row quiet">
         <span class="grow"
-          ><b>{{ t('{0} guide', t(card.instrument)) }}</b
+          ><b>{{ t('{0} guide', t(leads)) }}</b
           ><small class="dim">{{
             hush ? t('Silent while I listen to you through the microphone') : t('Off: you are playing')
           }}</small></span
         ><button class="btn soft" @click="setSolo(true)">{{ t('Let it play') }}</button>
       </div>
       <label v-else-if="sings" class="vol"
-        >{{ t('{0} guide', t(card.instrument))
+        >{{ t('{0} guide', t(leads))
         }}<Slider
-          :label="t('Guide flute')"
+          :label="t('{0} guide', t(leads))"
           :min="0"
           :max="100"
           :model-value="Math.round(settings.volSolo * 100)"

@@ -154,6 +154,67 @@
           "maximum": 1000000
         }
       }
+    },
+    "traits": {
+      "type": "object",
+      "required": ["hi", "lo", "sig", "foreign", "nps", "kinds", "sync", "leap", "span", "notes", "points"],
+      "properties": {
+        "hi": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 127
+        },
+        "lo": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 127
+        },
+        "sig": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 7
+        },
+        "foreign": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "nps": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 60
+        },
+        "kinds": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1000
+        },
+        "sync": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "leap": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "span": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1200
+        },
+        "notes": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 30000
+        },
+        "points": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        }
+      }
     }
   }
 }

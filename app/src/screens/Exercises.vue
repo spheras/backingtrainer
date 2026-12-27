@@ -12,12 +12,11 @@ import { pieces, profile, settings, stateOf, states } from '../core/state';
 import { go } from '../core/nav';
 import { LEVELS } from '../core/practice';
 import { FAMILIES, familyOf, noteName, paint, read, write } from '../core/drills';
-import { drillCard, FAMILY_NAMES, fit, keyTime, levelOf, nextStep, sleepy } from '../core/exercises';
-import { PATH } from '../core/path';
+import { drillCard, FAMILY_NAMES, fit, keyTime, nextStep, sleepy, way } from '../core/exercises';
 import DrillCover from '../ui/DrillCover.vue';
 import Icon from '../ui/Icon.vue';
 import Level from '../ui/Level.vue';
-/** The third shelf of the library: the way chosen for everybody, and the bench for one's own */
+/** The third shelf of the library: the way that the teacher has chosen, if they have, and the bench for one's own */
 defineProps<{ opened: string | null }>();
 const SHOWN: Record<Family, string> = {
   sound: 'x.swell.G.major.5.tongued',
@@ -28,18 +27,20 @@ const SHOWN: Record<Family, string> = {
 };
 const done = (id: string) => !!states[id]?.completed,
   tally = (l: { id: string }[]) => ({ done: l.filter((s) => done(s.id)).length, all: l.length });
-const steps = PATH.map((s, i) => ({ ...s, i, level: levelOf(i), family: familyOf(read(s.id)!) }));
-const next = computed(() => drillCard(nextStep(states, profile.value?.level ?? 1))!),
-  here = computed(() => steps.findIndex((s) => s.id === next.value.id)),
-  begun = computed(() => steps.some((s) => done(s.id))),
-  level = computed(() => stage.value || steps[here.value].level);
+const steps = computed(() => way.value.map((s) => ({ ...s, family: familyOf(read(s.id)!) })));
+const next = computed(() => drillCard(nextStep(states, profile.value?.level ?? 1))),
+  here = computed(() => steps.value.findIndex((s) => s.id === next.value?.id)),
+  begun = computed(() => steps.value.some((s) => done(s.id))),
+  level = computed(() => stage.value || (steps.value[here.value]?.level ?? 1));
 const stages = computed(() =>
-    [1, 2, 3, 4, 5].map((n) => ({ n, ...tally(steps.filter((s) => s.level === n)) })),
+    [1, 2, 3, 4, 5].map((n) => ({ n, ...tally(steps.value.filter((s) => s.level === n)) })),
   ),
-  families = computed(() => FAMILIES.map((f) => ({ f, ...tally(steps.filter((s) => s.family === f)) })));
+  families = computed(() =>
+    FAMILIES.map((f) => ({ f, ...tally(steps.value.filter((s) => s.family === f)) })),
+  );
 /** One stage of the path, or all that there is of a family */
 const list = computed(() =>
-  steps
+  steps.value
     .filter((s) => (family.value ? s.family === family.value : s.level === level.value))
     .map((s) => ({ ...s, card: drillCard(s.id)! })),
 );
@@ -51,7 +52,7 @@ const bench = computed(() => read(settings.bench) ?? read(SHOWN.scales)!),
 function onward() {
   stage.value = 0;
   family.value = '';
-  void go({ piece: next.value.id });
+  void go({ piece: next.value!.id });
 }
 function toBench(key?: string) {
   if (key) settings.bench = write(fit({ ...bench.value, mode: 'major', key }));
@@ -61,7 +62,7 @@ function toBench(key?: string) {
 <template>
   <div class="ex">
     <div class="own">
-      <button class="hero press" @click="onward">
+      <button v-if="next" class="hero press" @click="onward">
         <span class="art"><DrillCover :card="next" wide /></span
         ><span class="ov"
           ><small>{{
@@ -90,8 +91,8 @@ function toBench(key?: string) {
           ><small>{{ t('Take it to the bench') }}</small>
         </button>
       </div>
-      <h2>{{ t('By family') }}</h2>
-      <div class="fams">
+      <h2 v-if="next">{{ t('By family') }}</h2>
+      <div v-if="next" class="fams">
         <button
           v-for="x in families"
           :key="x.f"
@@ -102,12 +103,12 @@ function toBench(key?: string) {
           <span class="art"><DrillCover :card="drillCard(SHOWN[x.f])!" /></span
           ><b>{{ t(FAMILY_NAMES[x.f]) }}</b
           ><span class="bar"
-            ><i :style="{ transform: `scaleX(${x.done / x.all})`, background: paint(x.f)[2] }" /></span
+            ><i :style="{ transform: `scaleX(${x.done / (x.all || 1)})`, background: paint(x.f)[2] }" /></span
           ><small class="num">{{ t('{0} of {1}', x.done, x.all) }}</small>
         </button>
       </div>
     </div>
-    <div class="way">
+    <div v-if="next" class="way">
       <h2 class="hd">
         <span>{{ family ? t(FAMILY_NAMES[family]) : t('The path') }}</span><button
           v-if="family"
@@ -119,7 +120,7 @@ function toBench(key?: string) {
       <div v-if="!family" class="stages" role="group" :aria-label="t('Level')">
         <button v-for="x in stages" :key="x.n" :aria-pressed="x.n === level" @click="stage = x.n">
           <Level :n="x.n" /><span>{{ t(LEVELS[x.n]) }}</span
-          ><span class="bar"><i :style="{ transform: `scaleX(${x.done / x.all})` }" /></span>
+          ><span class="bar"><i :style="{ transform: `scaleX(${x.done / (x.all || 1)})` }" /></span>
         </button>
       </div>
       <ol>

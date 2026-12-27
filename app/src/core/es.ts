@@ -1,11 +1,9 @@
 import { CLASS } from './es-class';
-import { ES_COURSE } from './es-course';
-import { ES_PATH } from './es-path';
+import { ES_WORDS } from './es-words';
 
 /** What the app says, in Spanish. The key is the text as it is written in the code, in English. */
 export const ES: Record<string, string> = {
-  ...ES_PATH,
-  ...ES_COURSE,
+  ...ES_WORDS,
   ...CLASS,
   /* Places */
   Library: 'Biblioteca',
@@ -197,8 +195,6 @@ export const ES: Record<string, string> = {
   'Why this level: {0}.': 'Por qué este nivel: {0}.',
   'A score to play on your own: no accompaniment, and a metronome if you want it.':
     'Partitura para tocar a solas: sin acompañamiento, con metrónomo si lo quieres.',
-  'For two flutes: choose which part you play, and the other one plays along.':
-    'Para dos flautas: eliges qué voz tocas y la otra te acompaña.',
   'Playing with you: {0}.': 'Te acompañan: {0}.',
   'Saved to play without a connection. ': 'Guardada para tocar sin conexión. ',
   'Delete this piece?': '¿Borrar esta pieza?',

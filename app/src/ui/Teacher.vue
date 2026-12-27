@@ -1,13 +1,14 @@
 <script setup lang="ts">
-import { onBeforeUnmount, ref, watch } from 'vue';
+import { computed, onBeforeUnmount, ref, watch } from 'vue';
 import { t } from '../core/i18n';
 import { hush, say, speaks } from '../core/speech';
 import { settings } from '../core/state';
 import { HEAD, NAME } from '../core/teacher';
+import { teacher, type Teacher } from '../core/teachers';
 import Face, { type Mood, type Pose } from './Face.vue';
 import Icon from './Icon.vue';
 import Maestro, { type Bearing } from './Maestro.vue';
-/** The teacher and what she says. Touching her, she says it again, or something else (`more`). */
+/** The teacher and what they say. Touched, they say it again, or something else (`more`). */
 const p = defineProps<{
   text: string;
   size?: number;
@@ -16,30 +17,33 @@ const p = defineProps<{
   mute?: boolean;
   stage?: boolean;
   /** it is the head of the academy who speaks, and how he stands */ head?: Bearing;
+  /** it is not the teacher at hand */ who?: Teacher;
 }>();
 const emit = defineEmits<{ more: [] }>();
-const can = ref(speaks());
+const can = ref(speaks()),
+  by = () => (p.head ? { who: 'man' as const, pitch: 0.95 } : (p.who ?? teacher.value)?.voice),
+  name = computed(() => (p.head ? HEAD : (p.who?.name ?? NAME.value)));
 watch(
   () => p.text,
-  (x) => say(x, settings.speak, !!p.head),
+  (x) => say(x, settings.speak, by()),
   { immediate: true },
 );
 onBeforeUnmount(hush);
 function toggle() {
   settings.speak = !settings.speak;
   can.value = speaks();
-  if (settings.speak) say(p.text, true, !!p.head);
+  if (settings.speak) say(p.text, true, by());
   else hush();
 }
 </script>
 <template>
   <div class="te" :class="{ stage }">
-    <button class="who press" :aria-label="head ? HEAD : NAME" @click="emit('more')">
+    <button class="who press" :aria-label="name" @click="emit('more')">
       <Maestro v-if="head" :pose="head" />
-      <Face v-else :size="size ?? 104" :mood="mood" :pose="pose" :stage="stage" />
+      <Face v-else :who="who?.id" :size="size ?? 104" :mood="mood" :pose="pose" :stage="stage" />
     </button>
     <div class="say">
-      <b v-if="stage" class="nm">{{ head ? HEAD : NAME }}</b>
+      <b v-if="stage" class="nm">{{ name }}</b>
       <p :key="text" aria-live="polite">{{ text }}</p>
       <slot />
       <button

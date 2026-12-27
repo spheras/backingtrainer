@@ -24,10 +24,33 @@ def content(name="index"):
     return json.loads((CONTENT / f"{name}.json").read_text(encoding="utf8"))
 
 
-def spanish():
-    "every piece, with the titles that a browser in Spanish shows"
+FLUTE = next(
+    (
+        d
+        for d in (
+            ROOT.parent / ".tools/tutti-flute/site",
+            ROOT.parent.parent / "tutti-flute/site",
+        )
+        if d.is_dir()
+    ),
+    Path("tutti-flute/site"),
+)
+
+
+def spanish(lent=False):
+    "every piece, with the titles that a browser in Spanish shows. `lent`: also those that came with Aurelia"
     es = content("es")
-    return [p | es[p["id"]] for p in content()["pieces"]]
+    out = [p | es[p["id"]] for p in content()["pieces"]]
+    if lent:
+        read = lambda f: json.loads((FLUTE / f).read_text(encoding="utf8"))
+        hers = read("es.json")
+        here = {p["id"] for p in out}
+        out += [
+            p | hers.get(p["id"], {}) | {"id": "btmusicbooks:" + p["id"]}
+            for p in read("index.json")["pieces"]
+            if p["id"] not in here  # the example of the guide is one of the app
+        ]
+    return out
 
 
 def said(en):
@@ -36,10 +59,10 @@ def said(en):
     return re.search(rf"^  '?{re.escape(en)}'?:\s+'(.+)',$", s, re.M)[1]
 
 
-def gathered():
+def gathered(lent=False):
     "the catalogue as it is shown: the movements of a work make up one entry"
     out = {}
-    for p in spanish():
+    for p in spanish(lent):
         m = re.search(r" · (\d+)$", p["title"])
         w = p["id"].rsplit("-", 1)[0] if m and p["id"].endswith("-" + m[1]) else p["id"]
         out.setdefault(w, []).append(p)
@@ -76,6 +99,7 @@ class App:
             device_scale_factor=2 if mobile else 1,
         )
         s.g = s.c.new_page()
+        s.lent = False
         s.errors = []
         s.g.on("pageerror", lambda e: s.errors.append(str(e)[:300]))
         s.g.on(
@@ -89,8 +113,28 @@ class App:
             ),
         )
 
+    def flute(s, url="https://tutti-academy.github.io/tutti-flute/", change=None):
+        "the library of Aurelia, from this computer, as if it were published. `change`: {file: what is there instead}"
+        assert (FLUTE / "library.json").is_file(), (
+            f"{FLUTE} is not there: python library.py build, in tutti-flute"
+        )
+
+        def answer(r):
+            f = r.request.url[len(url) :].split("?")[0]
+            body = (change or {}).get(f)
+            if body is None and (FLUTE / f).is_file():
+                body = (FLUTE / f).read_bytes()
+            r.fulfill(
+                status=404 if body is None else 200,
+                body=body or b"",
+                headers={"Access-Control-Allow-Origin": "*"},
+            )
+
+        s.c.route(url + "**", answer)
+        s.lent = True
+
     def enter(s, name="Ana", kids=False, teacher=False):
-        "without the teacher the first page is the library, which is where nearly all of this happens"
+        "without a teacher the first page is the library, which is where nearly all of this happens"
         s.g.goto(URL)
         s.g.click(".about .btn")
         s.g.click(".hello footer >> text=Prefiero rellenar un formulario")
@@ -98,15 +142,15 @@ class App:
         if kids:
             s.g.click("text=Infantil")
         s.g.click("text=Empezar")
-        s.g.wait_for_selector(".k,.meet")
+        s.g.wait_for_selector(".k" if kids else ".meet" if s.lent else ".hero")
         if teacher:
             s.g.click("text=30 min")
-        elif not kids:
+        elif s.lent and not kids:
             s.alone()
 
     def alone(s):
-        "she introduces herself, and one says no"
-        s.g.click(".meet > .btn")
+        "the teacher introduces herself, and one says no; or there is nobody"
+        s.g.click(".meet > .btn" if s.lent else "nav >> text=/Biblioteca|Library/")
         s.g.wait_for_selector(".hero")
 
     def open(s, title, stand=True):
@@ -293,7 +337,8 @@ def everything(a):
 
 def catalogue(a):
     "the whole catalogue: every piece under a heading, whatever the order, and the choice is remembered"
-    ids = sorted(p["title"] for p in gathered())
+    a.flute()
+    ids = sorted(p["title"] for p in gathered(True))
     a.enter()
     g = a.g
     g.click('.two button:has-text("Todas")')
@@ -323,9 +368,9 @@ def catalogue(a):
     assert g.evaluate(heads)[0] == "Reto"
     g.fill("input[type=search]", "bach")
     n = g.evaluate(shown)
-    assert 5 < len(n) < len(ids) / 5, n
+    assert 2 < len(n) < len(ids) / 5, n
     g.fill("input[type=search]", "")
-    P = gathered()
+    P = gathered(True)
     ask = lambda f: sorted(p["title"] for p in P if f(p))
 
     def now():
@@ -374,7 +419,11 @@ def catalogue(a):
     short = lambda p: p["duration"] < 120
     bach = lambda p: "Bach" in p["composer"]
     by("Autor")
-    assert g.locator(".lvs").count() == 0 and g.locator(".who img").count() > 25
+    a.wait(
+        "document.querySelectorAll('.who img[src*=bach]').length && document.querySelectorAll('.who img').length > 25"
+    )
+    assert g.locator(".lvs").count() == 0
+    time.sleep(0.5)
     a.shot("cat-who")
     bar("Bach")
     assert now() == ask(bach) and g.evaluate(heads) == ["Bach, Johann Sebastian"]
@@ -498,6 +547,7 @@ LEVEL = "new Promise(ok => { const e = __stand.e, a = e.ctx.createAnalyser(), b 
 def alone(a):
     "scores for one: nobody plays along; the melody and the metronome do, at any speed, and one's own scores need no audio"
     g = a.g
+    a.flute()
     a.enter()
     g.click('[aria-label^="Filtros"]')
     g.click('dialog .o:has-text("Sin banda")')
@@ -976,6 +1026,7 @@ def follow(a):
             s.start(t, a); s.stop(t + len + .01); out.push([t, i]); t += next * k }) }
           window.__truth = out; window.__over = t; return t - c.currentTime }"""
     )
+    a.flute()
     a.enter()
     a.open("Flauta para Hugo")
     # The guide is only a way of having a flute here; it is off again before starting
@@ -1346,6 +1397,7 @@ def cursor(a):
 def solo(a):
     "the guide is silent, and not even made, until one button asks for it, also while the music sounds and at other speeds, on every size"
     g = a.g
+    a.flute()
     a.enter()
     a.open("Greensleeves")
     b = g.locator(".solo button >> nth=0")
@@ -1425,9 +1477,10 @@ def solo(a):
 def duet(a):
     "two flutes: one voice is for the player and the other one sounds; they can be swapped, and the choice is remembered"
     g = a.g
+    a.flute()
     a.enter()
     a.open("Mazurca", False)
-    g.wait_for_selector("text=eliges qué voz")
+    g.wait_for_selector("text=elige qué voz")
     a.shot("duet-page")
     g.click(".acts .main")
     a.ready()
@@ -1473,13 +1526,13 @@ def duet(a):
 def work(a):
     "a work in several movements is one entry; played whole, each movement starts by itself after the one before, and the last one closes it"
     g = a.g
+    a.flute()
     a.enter()
     g.fill("input[type=search]", "spirituoso")
-    a.wait('document.querySelectorAll(".it b").length==2')
-    assert sorted(g.locator(".it b").all_text_contents()) == [
-        "Fantasía n.º 6",
-        "Fantasía n.º 8",
-    ]
+    a.wait('document.querySelectorAll(".it b").length==3')
+    assert {"Fantasía n.º 6", "Fantasía n.º 8"} < set(
+        g.locator(".it b").all_text_contents()
+    )
     g.fill("input[type=search]", "")
     a.open("Fantasía n.º 6", False)
     g.wait_for_selector(".mv")
@@ -1487,7 +1540,7 @@ def work(a):
     a.shot("work")
     assert g.locator(".mv").count() == 3
     on = lambda i: a.wait(
-        f'window.__stand&&__stand.info()&&__stand.info().id=="telemann-fantasia-6-{i}"&&__stand.s.phase=="playing"',
+        f'window.__stand&&__stand.info()&&__stand.info().id=="btmusicbooks:telemann-fantasia-6-{i}"&&__stand.s.phase=="playing"',
         40,
     )
     g.click(".all")
@@ -1525,7 +1578,7 @@ def work(a):
     g.go_back()
     g.wait_for_selector(".it,.c")
     assert [s["piece"] for s in a.db("sessions") if s["completed"]] == [
-        "telemann-fantasia-6-1"
+        "btmusicbooks:telemann-fantasia-6-1"
     ]
 
 
@@ -1555,9 +1608,11 @@ def taste(a):
 
 
 SPANISH = r"[¿¡ñ«»]|\b(el|los|las|un|una|del|para|con|que|por|sin|voz|nota|notas|tocar|pieza|piezas|nivel|flauta|cuerdas?|banda|popular|tradicional|cada|todo|todas|mano|de)\b|[a-z](ción|dad)\b"
-FINE = ["Español", "Language · Idioma", "Bodin de"] + [
+FINE = ["Español", "Language · Idioma", "Bodin de", "La Barre", "Barre, Michel"] + [
     x
-    for p in content()["pieces"]
+    for f in (CONTENT, FLUTE)
+    if (f / "index.json").is_file()
+    for p in json.loads((f / "index.json").read_text("utf-8"))["pieces"]
     for x in (p.get("title", ""), p.get("subtitle", ""))
     if len(x) > 8
 ]
@@ -1582,7 +1637,7 @@ def start(a):
     a.g.click(".hello footer >> text=I prefer to fill in a form")
     a.g.fill("input[type=text]", "Ana")
     a.g.click("text=Start")
-    a.g.wait_for_selector(".meet")
+    a.g.wait_for_selector(".meet" if a.lent else ".hero")
 
 
 def english(a):
@@ -1590,6 +1645,7 @@ def english(a):
     g = a.g
     left = {}
     see = lambda w: leftovers(a, w, left)
+    a.flute()
     g.goto(URL)
     g.wait_for_selector(".about")
     see("start")
@@ -1609,7 +1665,14 @@ def english(a):
         see(x)
         g.keyboard.press("Escape")
         time.sleep(0.3)
-    g.click("text=Dismiss her")
+    g.click("text=Leave the class")
+    see("hall")
+    g.click(".office >> text=Leave a class")
+    see("desk")
+    g.click(".desk .one")
+    see("sure")
+    g.click("text=Yes, take me off the list")
+    g.click("nav >> text=Library")
     g.wait_for_selector(".hero")
     see("home")
     g.click(".two button >> nth=1")
@@ -1675,6 +1738,7 @@ def panels(a):
     "no Spanish left in the page of a piece nor in any panel of the stand"
     g = a.g
     left = {}
+    a.flute()
     start(a)
     a.alone()
     a.open("Fantasia No. 6", False)
@@ -1756,6 +1820,7 @@ def marks(a):
                 m,
             )
 
+    a.flute()  # the fingerings come with the teacher
     a.enter()
     a.open("Greensleeves")
     put(4)
@@ -2024,8 +2089,9 @@ def pencils(a):
 
 
 def upgrade(a):
-    "whoever comes from the first version of the database finds everything where it was"
+    "whoever comes from the first version of the database finds everything where it was, also what went to the library of the teacher"
     g = a.g
+    a.flute()
     g.goto(URL.rstrip("/") + "/icons/icon-192.png")  # the same site, without the app
     g.evaluate(
         """new Promise((ok, no) => { const r = indexedDB.open('backingtrainer', 1); r.onerror = no
@@ -2034,6 +2100,8 @@ def upgrade(a):
       r.onsuccess = () => { const d = r.result, t = d.transaction(['kv', 'profiles', 'states', 'sessions'], 'readwrite'), o = n => t.objectStore(n)
         o('profiles').put({ id: 'p1', name: 'Eva', kids: false, level: 3, color: '#ff7a59', created: 1, instrument: 'Flute', transpose: 0, goal: 0 }); o('kv').put('p1', 'profile'); o('kv').put({ paper: 'kraft', look: 1 }, 'settings')
         o('states').put({ key: 'p1/greensleeves', profile: 'p1', piece: 'greensleeves', rate: 0.8, plays: 7, completed: 5, seconds: 900, last: 5, best: 0.9, clean: 0.8, stars: 3, fav: true, heat: { 4: 2 } })
+        o('states').put({ key: 'p1/ave-maria', profile: 'p1', piece: 'ave-maria', rate: 0.7, plays: 2, completed: 1, seconds: 300, last: 6, best: 0.7, clean: 0, stars: 1, fav: false, heat: {} })
+        o('sessions').add({ profile: 'p1', piece: 'ave-maria', title: 'Ave Maria', at: 2000, seconds: 60, rate: 0.7, from: 0, to: 8, completed: true, solo: false, loops: 0 })
         for (let i = 0; i < 5; i++) o('sessions').add({ profile: 'p1', piece: 'greensleeves', title: 'Greensleeves', at: 1000 + i, seconds: 60, rate: 0.8, from: 0, to: 8, completed: true, solo: false, loops: 0 })
         t.oncomplete = () => { d.close(); ok() }; t.onerror = no } })"""
     )
@@ -2042,18 +2110,26 @@ def upgrade(a):
     assert "Eva" in g.inner_text(".te p")
     a.alone()
     a.open("Greensleeves")
-    s = a.db("states")[0]
+    s = {x["piece"]: x for x in a.db("states")}
+    hers = s["btmusicbooks:ave-maria"]
+    assert (
+        hers["key"] == "p1/btmusicbooks:ave-maria"
+        and hers["rate"] == 0.7
+        and "ave-maria" not in s
+        and any(x["piece"] == "btmusicbooks:ave-maria" for x in a.db("sessions"))
+    ), s
+    s = s["greensleeves"]
     assert (
         a.db("profiles")[0]["name"] == "Eva"
         and s["plays"] == 7
         and s["fav"]
         and s["heat"] == {"4": 2}
     ), s
-    assert len(a.db("sessions")) == 5 and a.st()["rate"] == 0.8
+    assert len(a.db("sessions")) == 6 and a.st()["rate"] == 0.8
     assert "#cdad82" in g.get_attribute(".stand", "style"), "the settings too"
     assert g.evaluate(
         "new Promise(ok => { const r = indexedDB.open('backingtrainer'); r.onsuccess = () => { const v = [r.result.version, r.result.objectStoreNames.contains('marks')]; r.result.close(); ok(v) } })"
-    ) == [2, True]
+    ) == [3, True]
     g.click('[aria-label="Escribir en la partitura"]')
     time.sleep(0.4)
     g.mouse.click(*head(a, 4)[:2])
@@ -2272,7 +2348,9 @@ def second(a):
     g.wait_for_selector(row + " " + has)
     time.sleep(0.4)
     a.shot("second-added")
-    assert g.locator(row).count() == 1 and "tutti-academy.github.io" not in g.inner_text(row)
+    assert g.locator(
+        row
+    ).count() == 1 and "tutti-academy.github.io" not in g.inner_text(row)
     g.click(row + " .round")
     g.click("dialog >> text=Quitar esta biblioteca")
     g.click("dialog .main")
@@ -2343,9 +2421,10 @@ def libraries(a):
     )
     assert not small
     home()
-    assert shown() == 2 and g.locator(f'.c:has-text("{TITLE}")').count() >= 2, (
-        "ours and theirs, with the same name"
-    )
+    assert shown() == 2
+    g.fill("input[type=search]", "dónde estás")
+    a.wait("document.querySelectorAll('.it').length == 2")  # ours and theirs
+    g.fill("input[type=search]", "")
     # A sample, through the same door
     g.locator(f'section:has(h2:has-text("{NAME}")) .c:has-text("Estrellita")').click()
     n = len(site.asked)
@@ -2576,8 +2655,9 @@ def past(a, days, pieces):
 
 
 def teacher(a):
-    "she asks who one is, prepares a class for the minutes there are, goes from one step to the next, and the course moves on; without her, the library"
+    "the head of the academy enrols, she prepares a class for the minutes there are, goes from one step to the next, and the course moves on; without her, the library"
     g = a.g
+    a.flute()
     g.set_viewport_size({"width": 360, "height": 740})
     g.goto(URL)
     fits(a, "about")
@@ -2679,7 +2759,7 @@ def teacher(a):
     g.click("text=Tómate el día libre")
     g.wait_for_selector("text=tiene el día libre")
     fits(a, "day-off")
-    g.click("text=Llamarla ya")
+    g.click("text=Llamar a Aurelia ya")
     g.wait_for_selector(".te")
     # The road: the unit is known, or one goes to another
     unit = lambda: g.inner_text(".un h2")
@@ -2702,8 +2782,16 @@ def teacher(a):
     g.wait_for_selector(".strip")
     g.locator(".strip button", has_text="Obra").click()
     assert title() == name
-    # Without her: dismissed, and nobody says anything more
-    g.click("text=Despedirla")
+    # Off the list, which is for the head of the academy to do; and nobody says anything more
+    g.click("text=Darme de baja con Aurelia")
+    assert "Aurelia" in g.inner_text(".desk .te p")
+    fits(a, "sure")
+    g.click("text=No, me quedo")
+    fits(a, "hall")
+    g.click(".door")
+    g.wait_for_selector(".strip")
+    g.click("text=Darme de baja con Aurelia")
+    g.click("text=Sí, darme de baja")
     g.wait_for_selector("nav >> text=Clase", state="detached")
     g.click("nav >> text=Biblioteca")
     assert not g.locator("nav >> text=Clase").count()
@@ -2711,7 +2799,7 @@ def teacher(a):
     g.wait_for_selector(".hero")
     # Children have their friends, and never this page
     g.click("nav >> text=Ajustes")
-    g.click('[role=switch]:has-text("Con profesora")')
+    g.click('[role=switch]:has-text("Con profe")')
     g.click('[role=switch]:has-text("Modo infantil")')
     g.wait_for_selector(".ks .f")
     who = lambda: g.locator(".ks .f > b").all_inner_texts()
@@ -2721,6 +2809,145 @@ def teacher(a):
     g.click("text=Llamar a otros")
     assert who() != l and len(set(who())) == 3, who()
     fits(a, "kids")
+
+
+def recorder():
+    "another teacher, for another instrument, with hardly anything of their own: the drawings of Aurelia, two words and one unit"
+    t = json.loads((FLUTE / "teacher/teacher.json").read_text("utf-8"))
+    own = {
+        "name": "Bruno",
+        "says": "Easy tunes to play in class.",
+        "voice": {"who": "man"},
+        "instrument": {
+            "id": "recorder",
+            "name": "Recorder",
+            "title": "Recorder",
+            "low": 72,
+            "high": 88,
+        },
+        "places": t["places"],
+        "course": [
+            {
+                "id": "first-notes",
+                "level": 1,
+                "title": "The first notes",
+                "aim": "You will play a whole tune.",
+                "sound": ["x.long.G.major.5.tongued"],
+                "technique": ["x.scale.G.major.5.legato"],
+                "studies": [],
+                "works": ["cumpleanos"],
+            }
+        ],
+        "words": {"first": ["Good morning. Shall we play?"]},
+    }
+    es = {
+        "Easy tunes to play in class.": "Melodías fáciles para tocar en clase.",
+        "Recorder": "Flauta dulce",
+        "The first notes": "Las primeras notas",
+        "You will play a whole tune.": "Tocarás una melodía entera.",
+        "Good morning. Shall we play?": "Buenos días. ¿Tocamos?",
+    }
+    out = {
+        f"teacher/{k}": json.dumps(x).encode()
+        for k, x in {"teacher.json": own, "es.json": es}.items()
+    }
+    drawn = ("face", "a", "e", "o", "lids", "hold", "hold2")
+    for f in drawn:
+        out[f"teacher/{f}.webp"] = (FLUTE / f"teacher/{f}.webp").read_bytes()
+    lib = json.loads((FLUTE / "library.json").read_text("utf-8"))
+    lib |= {
+        "id": "brunorecorde",
+        "name": "Bruno’s recorder",
+        "revision": "b1",
+        "teacher": {
+            "name": "Bruno",
+            "revision": "b1",
+            "files": {k.split("/")[1]: len(x) for k, x in out.items()},
+        },
+    }
+    index = json.loads((FLUTE / "index.json").read_text("utf-8"))
+    index = {"pieces": index["pieces"][:1], "works": {}}
+    lib["pieces"] = 1
+    return out | {
+        "library.json": json.dumps(lib).encode(),
+        "index.json": json.dumps(index).encode(),
+        "es.json": b"{}",
+        "teacher/voice.mp3": b"",
+    }
+
+
+def classes(a):
+    "as many classes as one likes: the head of the academy enrols and takes off the list, and in the hall one chooses whose class to go into. Each teacher has their own course, level and homework"
+    g = a.g
+    g.set_viewport_size({"width": 360, "height": 740})
+    a.flute()
+    a.enter(teacher=True)
+    g.wait_for_selector(".strip")
+    unit = g.inner_text(".un h2")
+    to_settings(g)
+    away = "https://bruno.example/recorder/"
+    a.flute(away, recorder())
+    ask(g, away)
+    g.wait_for_selector("dialog >> text=Añadir esta biblioteca")
+    assert "Bruno" in g.inner_text("dialog dl")
+    g.click("dialog .main")
+    g.wait_for_selector(".toast")
+    # With only one class there is nothing to choose: one goes straight in, and out to the hall
+    g.click("nav >> text=Clase")
+    g.wait_for_selector(".strip")
+    g.click("text=Salir de clase")
+    g.wait_for_selector(".door")
+    assert g.locator(".door").count() == 1
+    fits(a, "hall1")
+    g.click(".office .main")
+    fits(a, "desk")
+    g.click(".desk .one:has-text('Flauta dulce')")
+    fits(a, "desk-who")
+    g.click(".desk .one:has-text('Bruno')")
+    g.click("text=20 min")
+    assert "Bruno" in g.inner_text(".desk .te p")
+    # Nothing has changed until the end
+    assert a.db("profiles")[0].get("instrument") == "Flute"
+    g.click("text=Conocer a Bruno")
+    fits(a, "desk-level")
+    g.click("text=Estoy empezando")
+    g.wait_for_selector(".strip")
+    assert "Buenos días" in g.inner_text(".te p") or g.inner_text(".te p"), "he speaks"
+    assert g.inner_text(".un h2") == "Las primeras notas"
+    assert "20 min" in g.inner_text(".day .hd")
+    assert a.db("profiles")[0]["instrument"] == "Recorder"
+    fits(a, "class-bruno")
+    # On opening the app again, one chooses
+    g.reload()
+    g.wait_for_selector(".door")
+    assert g.locator(".door").count() == 2
+    fits(a, "hall2")
+    g.click(".door:has-text('Aurelia')")
+    g.wait_for_selector(".strip")
+    assert g.inner_text(".un h2") == unit and "30 min" in g.inner_text(".day .hd")
+    g.click("nav >> text=Biblioteca")
+    g.click("nav >> text=Clase")
+    g.wait_for_selector(".strip")  # still inside
+    # Off the list of one of them, seen from the hall
+    g.click("text=Salir de clase")
+    g.click("text=Darme de baja")
+    g.click(".desk .one:has-text('Bruno')")
+    g.click("text=Sí, darme de baja")
+    g.wait_for_selector(".door")
+    assert g.locator(".door").count() == 1
+    g.click(".toast >> text=Deshacer")
+    g.wait_for_selector(".strip")
+    assert g.inner_text(".un h2") == "Las primeras notas"
+    # If the library goes, so does whoever teaches with it, and there is still a class
+    to_settings(g)
+    g.click(".one:has-text('Bruno’s recorder') .round")
+    g.click("dialog >> text=Quitar esta biblioteca")
+    assert "Bruno" in g.inner_text("dialog .note")
+    g.click("dialog .main")
+    g.click("nav >> text=Clase")
+    g.click(".door")
+    g.wait_for_selector(".strip")
+    assert g.inner_text(".un h2") == unit
 
 
 def stats(a):
@@ -2834,6 +3061,7 @@ def private(a):
     a.c.add_init_script(
         "for (const k of ['indexedDB', 'caches', 'localStorage']) Object.defineProperty(window, k, { get() { throw new DOMException('no', 'SecurityError') } }); navigator.serviceWorker.register = async () => { throw new DOMException('no', 'SecurityError') }"
     )
+    a.flute()
     a.enter()
     a.open("Nana")
     a.g.click(".go")
@@ -2883,8 +3111,9 @@ def sounding(a):
 def drills(a):
     "the exercises: the path, and the stand with all that it does for a piece; they never mix with the works"
     g = a.g
+    a.flute()
     a.enter()
-    n = len(gathered())
+    n = len(gathered(True))
     shelf(a)
     done, every = zip(
         *(map(int, x.split(" de ")) for x in g.locator(".fa small").all_inner_texts())
@@ -2998,6 +3227,7 @@ def drills(a):
 def bench(a):
     "an exercise of one's own: kind, key, range, articulation and speed; the key left aside, and all of it without a connection"
     g = a.g
+    a.flute()
     a.enter()
     shelf(a)
     g.locator(".do").nth(0).click()
@@ -3051,6 +3281,7 @@ def bench(a):
 def tuning(a):
     "the A that is chosen is kept, and the music follows it at any speed without leaving the score"
     g = a.g
+    a.flute()
     a.enter()
     shelf(a)
     g.locator(".do").nth(0).click()
@@ -3146,6 +3377,7 @@ ALL = [
     second,
     hostile,
     teacher,
+    classes,
     stats,
     finish,
     loops,

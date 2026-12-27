@@ -1,0 +1,917 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "teacher",
+  "type": "object",
+  "required": ["name", "says", "instrument", "course"],
+  "properties": {
+    "name": {
+      "type": "string",
+      "maxLength": 40,
+      "minLength": 1
+    },
+    "says": {
+      "type": "string",
+      "maxLength": 160,
+      "minLength": 1
+    },
+    "voice": {
+      "type": "object",
+      "properties": {
+        "who": {
+          "enum": ["woman", "man"]
+        },
+        "pitch": {
+          "type": "number",
+          "minimum": 0.5,
+          "maximum": 2
+        },
+        "rate": {
+          "type": "number",
+          "minimum": 0.6,
+          "maximum": 1.5
+        }
+      }
+    },
+    "instrument": {
+      "type": "object",
+      "required": ["id", "name", "title", "low", "high"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+        },
+        "name": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Za-z ♭♯'-]{1,39}$"
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 40,
+          "minLength": 1
+        },
+        "transpose": {
+          "type": "integer",
+          "minimum": -36,
+          "maximum": 36
+        },
+        "low": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 127
+        },
+        "high": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 127
+        },
+        "fingerings": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["notes", "names"],
+            "properties": {
+              "notes": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 127
+                },
+                "maxItems": 20,
+                "minItems": 1
+              },
+              "names": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 30,
+                  "minLength": 1
+                },
+                "maxItems": 6,
+                "minItems": 2
+              }
+            }
+          },
+          "maxItems": 60
+        },
+        "tones": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["midi", "at", "loop", "atk"],
+            "properties": {
+              "midi": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 127
+              },
+              "at": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 60
+              },
+              "loop": {
+                "type": "array",
+                "items": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 30
+                },
+                "maxItems": 2,
+                "minItems": 2
+              },
+              "atk": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 2
+              }
+            }
+          },
+          "maxItems": 40,
+          "minItems": 1
+        }
+      }
+    },
+    "places": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9-]{0,30}(\\.head)?$"
+      },
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "type": "number",
+          "minimum": -100,
+          "maximum": 200
+        },
+        "maxItems": 3,
+        "minItems": 3
+      }
+    },
+    "course": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "level", "title", "aim", "sound", "technique", "studies", "works"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+          },
+          "level": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 80,
+            "minLength": 1
+          },
+          "aim": {
+            "type": "string",
+            "maxLength": 240,
+            "minLength": 1
+          },
+          "listen": {
+            "type": "string",
+            "maxLength": 240
+          },
+          "sound": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^([a-z2-7]{12}:)?[A-Za-z0-9][A-Za-z0-9.-]{0,79}$"
+            },
+            "maxItems": 6
+          },
+          "technique": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^([a-z2-7]{12}:)?[A-Za-z0-9][A-Za-z0-9.-]{0,79}$"
+            },
+            "maxItems": 8
+          },
+          "studies": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^([a-z2-7]{12}:)?[A-Za-z0-9][A-Za-z0-9.-]{0,79}$"
+            },
+            "maxItems": 10
+          },
+          "works": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^([a-z2-7]{12}:)?[A-Za-z0-9][A-Za-z0-9.-]{0,79}$"
+            },
+            "maxItems": 12
+          },
+          "duet": {
+            "type": "string",
+            "pattern": "^([a-z2-7]{12}:)?[A-Za-z0-9][A-Za-z0-9.-]{0,79}$"
+          }
+        }
+      },
+      "maxItems": 200
+    },
+    "path": {
+      "type": "object",
+      "properties": {
+        "stages": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 500
+          },
+          "maxItems": 5,
+          "minItems": 5
+        },
+        "steps": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "title", "purpose"],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^([a-z2-7]{12}:)?[A-Za-z0-9][A-Za-z0-9.-]{0,79}$"
+              },
+              "title": {
+                "type": "string",
+                "maxLength": 80,
+                "minLength": 1
+              },
+              "purpose": {
+                "type": "string",
+                "maxLength": 240,
+                "minLength": 1
+              }
+            }
+          },
+          "maxItems": 500
+        }
+      }
+    },
+    "notes": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^([a-z2-7]{12}:)?[A-Za-z0-9][A-Za-z0-9.-]{0,79}$"
+      },
+      "additionalProperties": {
+        "type": "string",
+        "maxLength": 400,
+        "minLength": 1
+      }
+    },
+    "words": {
+      "type": "object",
+      "properties": {
+        "introduce": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 400,
+            "minLength": 1
+          },
+          "maxItems": 12,
+          "minItems": 1,
+          "description": "Offering to teach somebody who already uses the app. {0}: the student, {1}: the teacher"
+        },
+        "level": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 400,
+            "minLength": 1
+          },
+          "maxItems": 12,
+          "minItems": 1,
+          "description": "The first day, asking how far the student has got. {0}: the student, {1}: the teacher"
+        },
+        "ear": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 400,
+            "minLength": 1
+          },
+          "maxItems": 12,
+          "minItems": 1,
+          "description": "Asking whether the microphone may be used"
+        },
+        "begin": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 400,
+            "minLength": 1
+          },
+          "maxItems": 12,
+          "minItems": 1,
+          "description": "The end of the first day, before the first class. {0}: minutes of each class"
+        },
+        "first": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 400,
+            "minLength": 1
+          },
+          "maxItems": 12,
+          "minItems": 1,
+          "description": "On opening the class, before anything has been played"
+        },
+        "empty": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 400,
+            "minLength": 1
+          },
+          "maxItems": 12,
+          "minItems": 1,
+          "description": "There is no music to make a class with"
+        },
+        "over": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 400,
+            "minLength": 1
+          },
+          "maxItems": 12,
+          "minItems": 1,
+          "description": "The class of today is finished"
+        },
+        "rest": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 400,
+            "minLength": 1
+          },
+          "maxItems": 12,
+          "minItems": 1,
+          "description": "After it: until tomorrow, with nothing left to do"
+        },
+        "tasks": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 400,
+            "minLength": 1
+          },
+          "maxItems": 12,
+          "minItems": 1,
+          "description": "After it: until tomorrow, with homework"
+        },
+        "one": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 400,
+            "minLength": 1
+          },
+          "maxItems": 12,
+          "minItems": 1,
+          "description": "Only one thing is left of the class"
+        },
+        "left": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 400,
+            "minLength": 1
+          },
+          "maxItems": 12,
+          "minItems": 1,
+          "description": "Several things are left. {0}: how many"
+        },
+        "now": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 400,
+            "minLength": 1
+          },
+          "maxItems": 12,
+          "minItems": 1,
+          "description": "What comes now. {0}: the title"
+        },
+        "handed": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 400,
+            "minLength": 1
+          },
+          "maxItems": 12,
+          "minItems": 1,
+          "description": "The homework of the other day is done"
+        },
+        "owed": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 400,
+            "minLength": 1
+          },
+          "maxItems": 12,
+          "minItems": 1,
+          "description": "The homework of the other day is not done"
+        },
+        "then": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 400,
+            "minLength": 1
+          },
+          "maxItems": 12,
+          "minItems": 1,
+          "description": "After that one: the class comes next"
+        },
+        "unit": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 400,
+            "minLength": 1
+          },
+          "maxItems": 12,
+          "minItems": 1,
+          "description": "A unit begins; its aim is said after it. {0}: the title"
+        },
+        "last": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 400,
+            "minLength": 1
+          },
+          "maxItems": 12,
+          "minItems": 1,
+          "description": "What was played last. {0}: the title"
+        },
+        "back": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 400,
+            "minLength": 1
+          },
+          "maxItems": 12,
+          "minItems": 1,
+          "description": "Greeting somebody who has not played for two weeks"
+        },
+        "calm": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 400,
+            "minLength": 1
+          },
+          "maxItems": 12,
+          "minItems": 1,
+          "description": "After that one: how to begin"
+        },
+        "end": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 400,
+            "minLength": 1
+          },
+          "maxItems": 12,
+          "minItems": 1,
+          "description": "The course is over, and the works are chosen from the whole library"
+        },
+        "sound": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 400,
+            "minLength": 1
+          },
+          "maxItems": 12,
+          "minItems": 1,
+          "description": "Before the first exercise of sound of the class"
+        },
+        "technique": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 400,
+            "minLength": 1
+          },
+          "maxItems": 12,
+          "minItems": 1,
+          "description": "Before the first exercise of technique"
+        },
+        "study": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 400,
+            "minLength": 1
+          },
+          "maxItems": 12,
+          "minItems": 1,
+          "description": "Before the study"
+        },
+        "work": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 400,
+            "minLength": 1
+          },
+          "maxItems": 12,
+          "minItems": 1,
+          "description": "Before the work"
+        },
+        "friend": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 400,
+            "minLength": 1
+          },
+          "maxItems": 12,
+          "minItems": 1,
+          "description": "Before the piece that is already known"
+        },
+        "bar": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 400,
+            "minLength": 1
+          },
+          "maxItems": 12,
+          "minItems": 1,
+          "description": "One bar went wrong last time. {0}: the bar"
+        },
+        "bars": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 400,
+            "minLength": 1
+          },
+          "maxItems": 12,
+          "minItems": 1,
+          "description": "Some bars went wrong last time. {0} and {1}: the first and the last"
+        },
+        "signs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 400,
+            "minLength": 1
+          },
+          "maxItems": 12,
+          "minItems": 1,
+          "description": "What to look at in the score: the key signature. {0}: its sharps or flats"
+        },
+        "top": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 400,
+            "minLength": 1
+          },
+          "maxItems": 12,
+          "minItems": 1,
+          "description": "What to look at: the highest note. {0}: the note, {1}: the bar"
+        },
+        "low": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 400,
+            "minLength": 1
+          },
+          "maxItems": 12,
+          "minItems": 1,
+          "description": "What to look at: the lowest note. {0}: the note, {1}: the bar"
+        },
+        "breath": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 400,
+            "minLength": 1
+          },
+          "maxItems": 12,
+          "minItems": 1,
+          "description": "What to look at: a long stretch without rests. {0}: seconds, {1}: the bar where it begins"
+        },
+        "fast": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 400,
+            "minLength": 1
+          },
+          "maxItems": 12,
+          "minItems": 1,
+          "description": "What to look at: the fastest passage. {0}: the bar"
+        },
+        "good": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 400,
+            "minLength": 1
+          },
+          "maxItems": 12,
+          "minItems": 1,
+          "description": "It came out clean, and the class goes on"
+        },
+        "on": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 400,
+            "minLength": 1
+          },
+          "maxItems": 12,
+          "minItems": 1,
+          "description": "After that one: to the next thing"
+        },
+        "enough": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 400,
+            "minLength": 1
+          },
+          "maxItems": 12,
+          "minItems": 1,
+          "description": "It has not come out, and it is time to go on"
+        },
+        "given": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 400,
+            "minLength": 1
+          },
+          "maxItems": 12,
+          "minItems": 1,
+          "description": "After that one: it will be homework"
+        },
+        "only": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 400,
+            "minLength": 1
+          },
+          "maxItems": 12,
+          "minItems": 1,
+          "description": "Repeat a single bar. {0}: the bar, {1}: the speed in hundredths"
+        },
+        "some": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 400,
+            "minLength": 1
+          },
+          "maxItems": 12,
+          "minItems": 1,
+          "description": "Repeat some bars. {0} and {1}: the first and the last, {2}: the speed"
+        },
+        "faster": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 400,
+            "minLength": 1
+          },
+          "maxItems": 12,
+          "minItems": 1,
+          "description": "Clean: once more, faster. {0}: the speed"
+        },
+        "same": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 400,
+            "minLength": 1
+          },
+          "maxItems": 12,
+          "minItems": 1,
+          "description": "Nearly: once more at the same speed"
+        },
+        "slower": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 400,
+            "minLength": 1
+          },
+          "maxItems": 12,
+          "minItems": 1,
+          "description": "Lost: once more, slower. {0}: the speed"
+        },
+        "neat": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 400,
+            "minLength": 1
+          },
+          "maxItems": 12,
+          "minItems": 1,
+          "description": "An exercise came out clean"
+        },
+        "again": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 400,
+            "minLength": 1
+          },
+          "maxItems": 12,
+          "minItems": 1,
+          "description": "An exercise did not come out"
+        },
+        "learnt": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 400,
+            "minLength": 1
+          },
+          "maxItems": 12,
+          "minItems": 1,
+          "description": "The work is learnt"
+        },
+        "clean": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 400,
+            "minLength": 1
+          },
+          "maxItems": 12,
+          "minItems": 1,
+          "description": "Clean, but not yet at full speed"
+        },
+        "quick": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 400,
+            "minLength": 1
+          },
+          "maxItems": 12,
+          "minItems": 1,
+          "description": "Clean and at full speed"
+        },
+        "slips": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 400,
+            "minLength": 1
+          },
+          "maxItems": 12,
+          "minItems": 1,
+          "description": "Nearly, with the slips shown on the page"
+        },
+        "nearly": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 400,
+            "minLength": 1
+          },
+          "maxItems": 12,
+          "minItems": 1,
+          "description": "Nearly, and nobody was listening"
+        },
+        "lost": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 400,
+            "minLength": 1
+          },
+          "maxItems": 12,
+          "minItems": 1,
+          "description": "The student got lost"
+        }
+      }
+    },
+    "rules": {
+      "type": "object",
+      "properties": {
+        "share": {
+          "type": "object",
+          "properties": {
+            "sound": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 10
+            },
+            "technique": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 10
+            },
+            "study": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 10
+            },
+            "work": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 10
+            },
+            "friend": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 10
+            }
+          }
+        },
+        "room": {
+          "type": "object",
+          "properties": {
+            "sound": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 120
+            },
+            "technique": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 120
+            },
+            "study": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 120
+            },
+            "work": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 120
+            },
+            "friend": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 120
+            }
+          }
+        },
+        "clean": {
+          "type": "number",
+          "minimum": 0.5,
+          "maximum": 1
+        },
+        "cleanStudy": {
+          "type": "number",
+          "minimum": 0.5,
+          "maximum": 1
+        },
+        "enough": {
+          "type": "number",
+          "minimum": 0.2,
+          "maximum": 1
+        },
+        "times": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10
+        },
+        "slowest": {
+          "type": "number",
+          "minimum": 0.3,
+          "maximum": 1
+        },
+        "tasks": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "handed": {
+          "type": "number",
+          "minimum": 10,
+          "maximum": 1800
+        }
+      }
+    }
+  }
+}

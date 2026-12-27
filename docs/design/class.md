@@ -7,12 +7,12 @@ Built on 2026-12-26. It answers a complaint of the owner: there was plenty of go
 - **She is optional.** She is hired on the first day, or not; she can be dismissed, given the day off and hired again. Without her the app is what it was: the first page is the library, and nobody gives orders. Nothing in the library is ever closed because of her.
 - **While she is there, she is on top of one.** She says what to begin with, prepares for the score, listens, tells how it went, decides whether to repeat or go on, and sets homework. An app that only suggests was already tried (`tutor.md`) and it was not enough.
 - **She is not an artificial intelligence, and says nothing she does not know.** Every sentence comes from the score, from the sessions or from the course.
-- One teacher for now, Aurelia. Others with another character were liked as an idea: that is now [teachers.md](teachers.md).
+- It was written for one teacher, Aurelia. Since 2026-12-27 there may be many, and each brings all this from their own library: [teachers.md](teachers.md). Where this says *she*, any of them.
 - The microphone is asked for once, and she works without it: then she asks how it went.
 
 ## The course
 
-`core/course.ts`: units in order, each with one theme (the B flat, the third octave, three against two), its exercises of sound and technique, studies, works to choose from and sometimes a duet. Works are few and chosen. `NOTES` has what a teacher would say of a piece. `tests/course.test.ts` looks after the order, the ids, the range and the bars that are named; `COURSE_TABLE=1 npx vitest run tests/course.test.ts` prints it.
+In teacher.json, `course`: units in order, each with one theme (the B flat, the third octave, three against two), its exercises of sound and technique, studies, works to choose from and sometimes a duet. Works are few and chosen. `notes` has what a teacher would say of a piece. `tests/course.test.ts` looks after the order, the ids, the range and the bars that are named; `COURSE_TABLE=1 npx vitest run tests/course.test.ts` prints it.
 
 The unit one is in is the first of the level that is not over. It is over with two of its exercises played, and one study and one work that go well, or when one says "I know this already". From the road one can go to any other. Pieces of a library that is not there are as if they were not in the unit.
 
@@ -41,7 +41,7 @@ The class of a day is kept with the profile and is not made again on the same da
 
 `core/speech.ts`: the voice of the system, if there is one in the language, and only if it is turned on. Without voice the mouth moves for as long as it would take to say it. The shapes of the mouth come from the vowels.
 
-The drawings were made with Gemini on a transparent background, in sheets: faces, moods, gestures, and the second moment of each gesture. `python -m bt.teacher FACES MOODS GESTURES GESTURES2` cuts them out, aligns each one with the first face, keeps only what changes and writes `places.json`.
+The drawings were made with Gemini on a transparent background, in sheets: faces, moods, gestures, and the second moment of each gesture. `python -m bt.teacher FOLDER FACES MOODS GESTURES GESTURES2` cuts them out, aligns each one with the first face, keeps only what changes and writes where each one goes in teacher.json.
 
 ## Left for later
 

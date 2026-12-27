@@ -9,9 +9,8 @@ import { plural, t } from '../core/i18n';
 import { LEVELS } from '../core/practice';
 import { mmss } from '../core/time';
 import { MINUTES, type Step, type Task } from '../core/lesson';
-import type { Unit } from '../core/course';
 import type { PieceCard } from '../core/types';
-import { accept, patchState, profile, saveTutor, settings, toast, tutorPrefs } from '../core/state';
+import { accept, patchState, profile, saveTutor, settings, tutorPrefs } from '../core/state';
 import { aside, cardOf, datedDay, level, offers, proposal, readmit, refuse } from '../core/coach';
 import { go } from '../core/nav';
 import { engine } from '../audio/engine';
@@ -20,13 +19,15 @@ import {
   call,
   card,
   course,
-  dismiss,
+  desk,
   done,
   following,
   goTo,
   greeting,
+  hall,
   harder,
   knows,
+  leaveClass,
   left,
   minutes,
   NAME,
@@ -51,6 +52,7 @@ import {
   why,
   worksOf,
 } from '../core/teacher';
+import { phrase, teacher, type Unit } from '../core/teachers';
 import { say } from '../core/speech';
 import Cover from '../ui/Cover.vue';
 import DrillCover from '../ui/DrillCover.vue';
@@ -64,6 +66,7 @@ import Teacher from '../ui/Teacher.vue';
 import Toggle from '../ui/Toggle.vue';
 import Why from '../ui/Why.vue';
 import Face from '../ui/Face.vue';
+import Hall from '../ui/Hall.vue';
 import Backdrop from '../ui/Backdrop.vue';
 import { Ear } from '../audio/ear';
 /** The place of the teacher: the class of today, one step in view at a time, and where the course is. All the rest is in the library. */
@@ -85,12 +88,12 @@ const step = computed<Step | undefined>(() => steps.value[at.value]),
   speed = computed(() => (step.value ? Math.round(pace(step.value.piece) * 100) : 100));
 /** What is proposed because of what was played has its figures to show */
 const offer = computed(() => (step.value && !it.value?.made ? proposal(step.value.piece) : null));
-/* What she says: the greeting, and touching her, something about the app each time */
+/* What the teacher says: the greeting, and when touched, something about the app each time */
 const told = ref(tutorPrefs.value.told ?? 0),
   line = ref(greeting());
 watch([minutes, left, unit, resting], () => (line.value = greeting()));
 watch(left, async (n) => n || (await assign(), (line.value = greeting())), { immediate: true });
-/** Her gesture: a finger up for an advice, applause at the end of the class, and arms crossed if nobody does anything for a while */
+/** The gesture: a finger up for an advice, applause at the end of the class, and arms crossed if nobody does anything for a while */
 const idle = ref(false),
   tip = ref(''),
   pose = computed(() =>
@@ -112,7 +115,7 @@ onMounted(awake);
 onBeforeUnmount(() => clearTimeout(bored));
 function more() {
   const x = t(TIPS[told.value % TIPS.length]);
-  if (line.value === x) say(x, settings.speak);
+  if (line.value === x) say(x, settings.speak, teacher.value?.voice);
   line.value = tip.value = x;
   void saveTutor({ told: ++told.value });
 }
@@ -133,9 +136,12 @@ function doTask(x: Task) {
   void patchState(x.piece, { rate: x.rate });
   void go({ piece: x.piece, stand: true, lesson: true, loop: x.bars ?? null, suite: false, flowing: false });
 }
-async function leave() {
-  await dismiss();
-  toast('You can hire me again in Settings', 'Undo', () => void saveTutor({ off: false }));
+/** Somebody new who is not wanted is not a class to leave: one goes on alone, as before */
+const alone = () => void saveTutor({ off: true });
+/** It is the head of the academy who takes one off the list */
+function leave() {
+  desk.value = { to: 'out', who: teacher.value?.id };
+  leaveClass();
 }
 async function pass1(s: Step) {
   await settle();
@@ -171,33 +177,28 @@ const dots = computed(() =>
 </script>
 <template>
   <div class="screen" @pointerdown.passive="awake" @scroll.passive="awake">
-    <div v-if="resting" class="mid off">
+    <button v-if="!hall && !stranger" class="out" @click="leaveClass()">
+      <Icon name="back" :size="20" />{{ t('Leave the class') }}
+    </button>
+    <Hall v-if="hall" />
+    <div v-else-if="resting" class="mid off">
       <Face :size="210" pose="play" />
       <h2>{{ t('{0} has the day off', NAME) }}</h2>
       <p class="dim">
-        {{ t('She comes back tomorrow with your class ready. Today, play whatever you like.') }}
+        {{ t('Tomorrow your class will be ready. Today, play whatever you like.') }}
       </p>
-      <button class="btn main big" @click="call()">{{ t('Call her now') }}</button>
+      <button class="btn main big" @click="call()">{{ t('Call {0} now', NAME) }}</button>
     </div>
     <div v-else-if="stranger" class="meet">
       <Backdrop />
-      <Teacher
-        class="tea"
-        :text="
-          t(
-            'Hello, {0}. I am {1}, and I would like to be your teacher: I would prepare your classes, listen to you and set you homework. How long do you usually have to play?',
-            profile!.name,
-            NAME,
-          )
-        "
-        pose="flute"
-        stage
-      />
+      <Teacher class="tea" :text="phrase('introduce', profile!.name, NAME)" pose="hold" stage />
       <div class="mins">
         <button v-for="n in MINUTES" :key="n" class="btn soft" @click="setMinutes(n)">{{ n }} min</button>
       </div>
-      <button class="btn soft" @click="leave">{{ t('I prefer to go on my own') }}</button>
-      <p class="dim">{{ t('You can dismiss her, give her the day off or hire her whenever you like.') }}</p>
+      <button class="btn soft" @click="alone">{{ t('I prefer to go on my own') }}</button>
+      <p class="dim">
+        {{ t('You can have a day off, enrol with other teachers or go on your own whenever you like.') }}
+      </p>
     </div>
     <div v-else class="wide cl">
       <Teacher
@@ -255,15 +256,15 @@ const dots = computed(() =>
       <aside>
         <section v-if="unit && p" class="panel un">
           <p class="kick"><Level :n="unit.level" />{{ t('Your unit') }}</p>
-          <h2>{{ t(unit.title) }}</h2>
-          <p>{{ t(unit.aim) }}</p>
+          <h2>{{ unit.title }}</h2>
+          <p>{{ unit.aim }}</p>
           <ul>
             <li v-for="[name, [n, all]] in dots" :key="name" :class="{ ok: n === all }">
               <Icon :name="n === all ? 'check' : 'music'" :size="20" /><b>{{ t(name) }}</b
               ><span class="num">{{ n }}/{{ all }}</span>
             </li>
           </ul>
-          <p v-if="following" class="dim nx">{{ t('Next: {0}', t(following.title)) }}</p>
+          <p v-if="following" class="dim nx">{{ t('Next: {0}', following.title) }}</p>
           <div class="acts">
             <button class="btn soft" @click="sheet = 'road'">{{ t('See the whole road') }}</button><button
               class="btn soft"
@@ -275,7 +276,7 @@ const dots = computed(() =>
         </section>
         <section v-else-if="course.length" class="panel un">
           <h2>{{ t('You have reached the end of the road') }}</h2>
-          <p>{{ t('From here on I choose for you among all there is in the library.') }}</p>
+          <p>{{ phrase('end') }}</p>
           <div class="acts">
             <button class="btn soft" @click="sheet = 'road'">{{ t('See the whole road') }}</button>
           </div>
@@ -308,7 +309,7 @@ const dots = computed(() =>
               class="btn soft"
               @click="leave()"
             >
-              {{ t('Dismiss her') }}
+              {{ t('Leave {0} for good', NAME) }}
             </button>
           </div>
         </section>
@@ -335,7 +336,7 @@ const dots = computed(() =>
     <Sheet v-if="sheet === 'works'" :title="t('Which one shall we study?')" @close="sheet = ''">
       <template
         v-for="[name, list] in [
-          [unit ? t(unit.title) : '', unit ? worksOf(unit) : []],
+          [unit ? unit.title : '', unit ? worksOf(unit) : []],
           [t('Others that suit you'), others],
         ] as [string, PieceCard[]][]"
         :key="name"
@@ -367,8 +368,8 @@ const dots = computed(() =>
       </p>
     </Sheet>
     <Sheet v-if="sheet === 'road'" :title="t('The road')" @close="sheet = ''"><Road @pick="look" /></Sheet>
-    <Sheet v-if="sheet === 'unit' && about" :title="t(about.title)" @close="sheet = 'road'">
-      <p>{{ t(about.aim) }}</p>
+    <Sheet v-if="sheet === 'unit' && about" :title="about.title" @close="sheet = 'road'">
+      <p>{{ about.aim }}</p>
       <h3>{{ t('Works to choose from') }}</h3>
       <button v-for="c in worksOf(about)" :key="c.id" class="row pick" @click="go({ piece: c.id })">
         <span class="ar"><Cover :card="c" now /></span
@@ -417,6 +418,15 @@ const dots = computed(() =>
   display: grid;
   gap: 20px;
   align-items: start;
+}
+.out {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-bottom: 8px;
+  color: var(--dim);
+  font-weight: 600;
 }
 .day {
   background: var(--bg2);

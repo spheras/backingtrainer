@@ -5,7 +5,8 @@ import type { Profile } from '../core/types';
 import { COLORS, profile, profiles, saveProfile, enter, toast } from '../core/state';
 import { LEVELS } from '../core/practice';
 import { declare, level, tutoring } from '../core/coach';
-import { PLAYS } from '../core/instruments';
+import { plays } from '../core/instruments';
+import { instrument, teacherId } from '../core/teachers';
 const p = defineProps<{ edit?: Profile; first?: boolean }>();
 const emit = defineEmits<{ done: [] }>();
 /** The level of somebody who plays is the one the tutor has seen, and not what was said on the first day */
@@ -25,7 +26,10 @@ async function save() {
     ...f,
     name: f.name.trim() || t('Musician'),
     level: p.edit && f.level === shown ? p.edit.level : f.level,
-    ...PLAYS,
+    // Somebody new begins with the teacher at hand; in Settings one chooses another
+    ...(p.edit
+      ? { teacher: p.edit.teacher, instrument: p.edit.instrument, transpose: p.edit.transpose }
+      : { teacher: teacherId.value, ...plays(instrument.value) }),
   };
   try {
     if (p.edit && f.level !== shown) await declare(f.level);

@@ -35,6 +35,7 @@ vi.stubGlobal('fetch', async (url: string, init: RequestInit = {}) => {
 });
 vi.spyOn(console, 'warn').mockImplementation(() => {}); // there is no database here, and it says so
 
+const { HOMES, OURS } = await import('../src/core/homes');
 const L = await import('../src/core/libraries');
 const { download, pieceFiles, stored, tidy } = await import('../src/core/content');
 const A = 'https://ana.github.io/duets/',
@@ -187,15 +188,23 @@ describe('libraries of other people', () => {
     await L.turn(ID, false);
     expect(L.due(false, later).length).toBe(0);
   });
-  it('our second one comes by itself, once, when it can', async () => {
-    const mine = () => L.libraries.value.some((l) => l.id === L.OURS.id);
+  it('those of our teachers come by themselves, once, when they can', async () => {
+    const mine = () => L.libraries.value.some((l) => l.id === OURS.id);
     await expect(L.settle()).rejects.toThrow(); // there is no connection: it will be another day
-    publish(L.OURS.url, L.OURS.id);
+    publish(OURS.url, OURS.id);
     expect(await L.settle()).toBe(true);
     expect(mine()).toBe(true);
-    await L.drop(L.OURS.id);
+    await L.drop(OURS.id);
     expect(await L.settle()).toBe(false);
     expect(mine()).toBe(false);
+    // A new teacher has come since then: only that one, and it can be asked for again when the site is not ready yet
+    const more = { id: OTHER, name: 'Another', url: 'https://other.example/' };
+    HOMES.push(more);
+    await expect(L.settle()).rejects.toThrow();
+    publish(more.url, OTHER);
+    expect(await L.settle()).toBe(true);
+    expect(L.libraries.value.map((l) => l.id)).toEqual([OTHER]);
+    HOMES.pop();
   });
   it('none passes for ours', () => {
     const l = (id: string, name: string) =>

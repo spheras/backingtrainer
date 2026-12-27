@@ -101,10 +101,13 @@ async function theirs(card: PieceCard, f: string, onBytes?: (f: number) => void)
 /** The first to come is the first to go */
 async function makeRoom(c: Cache, bytes: number) {
   const all = await Promise.all(
-    (await c.keys()).map(async (r) => ({
-      r,
-      n: +((await c.match(r))?.headers.get('content-length') ?? 0),
-    })),
+    // How a teacher looks and sounds is not music: it stays (core/teachers.ts)
+    (await c.keys())
+      .filter((r) => !r.url.includes('/teacher/'))
+      .map(async (r) => ({
+        r,
+        n: +((await c.match(r))?.headers.get('content-length') ?? 0),
+      })),
   );
   let sum = all.reduce((a, x) => a + x.n, bytes);
   for (const x of all) {
@@ -258,6 +261,7 @@ export async function tidy(cards: PieceCard[], library?: string, withdrawn: stri
   for (const r of await c.keys()) {
     const u = new URL(r.url),
       id = u.pathname.split('/').at(-2)!;
+    if (library && id === 'teacher') continue;
     const v = u.searchParams.get('v');
     const marks = good.get(id);
     if (v && (marks ? !marks.includes(v) : !library || withdrawn.includes(id))) await c.delete(r);

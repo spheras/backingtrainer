@@ -9,18 +9,18 @@ import {
   libraries,
   licenceName,
   look,
-  OURS,
-  ours,
   shelves,
   turn,
   writeTo,
   type Found,
   type Library,
 } from '../core/libraries';
+import { HOMES, ours } from '../core/homes';
 import { SAID, Trouble } from '../core/door';
 import { link } from '../core/guard';
 import { tab } from '../core/nav';
 import { open as showOnly } from '../screens/Library.vue';
+import { forget, lacking, teachers } from '../core/teachers';
 import { pieces, renew, restock, toast, told, wording } from '../core/state';
 import Cover from './Cover.vue';
 import Icon from './Icon.vue';
@@ -30,19 +30,30 @@ import Toggle from './Toggle.vue';
 const sheet = ref<'' | 'add' | 'one' | 'drop'>(''),
   typed = ref(''),
   busy = ref(false),
+  /** one of ours that was removed, and is asked for again */ asked = ref(''),
   error = ref(''),
   detail = ref(''),
   found = shallowRef<Found | null>(null),
   which = ref('');
 const own = computed(() => pieces.value.filter((p) => !p.library && !p.imported).length),
+  missing = computed(() => HOMES.filter((h) => !libraries.value.some((l) => l.id === h.id))),
   one = computed(() => libraries.value.find((l) => l.id === which.value)),
   sampler = ({ shelf, manifest }: Found) =>
     told(shelf.cards.slice(0, 8), wording(shelf.texts, manifest.languages[0])),
   face = (l: Library) => shelves.value[l.id]?.cards[0];
-const about = (l: Library) => plural(shelves.value[l.id]?.cards.length ?? l.pieces, 'piece', 'pieces');
+const about = (l: Library) =>
+  [
+    l.teacher && t('With {0} as your teacher', l.teacher.name),
+    plural(shelves.value[l.id]?.cards.length ?? l.pieces, 'piece', 'pieces'),
+  ]
+    .filter(Boolean)
+    .join(' · ');
+/** Who goes with it */
+const lost = computed(() => teachers.value.find((x) => x.id === which.value)?.name);
 /** Under this name its pieces are together in the library; nothing if it is off */
 const shown = computed(() => pieces.value.find((p) => p.library === which.value)?.from);
 const facts = (m: Found['manifest'], url: string) => [
+  ...(m.teacher ? [[t('Teacher'), m.teacher.name]] : []),
   [t('Made by'), m.by],
   ...(m.instruments?.length ? [[t('For'), m.instruments.map((x) => t(x)).join(', ')]] : []),
   [t('Licence'), licenceName(m.licence)],
@@ -71,6 +82,7 @@ async function take() {
   const f = found.value!;
   try {
     await add(f);
+    void renew(f.manifest.id); // and with it, whoever teaches there
     void navigator.storage?.persist?.().catch(() => {});
     await restock();
     toast(t('{0} is in your library', f.manifest.name));
@@ -82,7 +94,7 @@ async function take() {
 async function flip(l: Library, on: boolean) {
   await turn(l.id, on);
   await restock();
-  if (on && (!shelves.value[l.id] || Date.now() - l.checked > 864e5)) void renew(l.id);
+  if (on && (!shelves.value[l.id] || lacking(l) || Date.now() - l.checked > 864e5)) void renew(l.id);
 }
 async function check(id: string) {
   busy.value = true;
@@ -97,6 +109,7 @@ function see() {
 async function away(id: string) {
   sheet.value = '';
   await drop(id);
+  await forget(id);
   await restock();
 }
 </script>
@@ -129,14 +142,16 @@ async function away(id: string) {
         <Icon name="more" />
       </button>
     </div>
-    <div v-if="!libraries.some((l) => l.id === OURS.id)" class="one">
+    <div v-for="h in missing" :key="h.id" class="one">
       <img :src="'./icons/stand.webp'" alt="" class="tile fit" />
       <div class="grow us">
-        <b>Tutti Flute</b><small>{{ t('Whole books of studies and duets. It is ours too.') }}</small>
-        <p v-if="error && !sheet" role="alert" class="bad small">{{ t(error) }}</p>
+        <b>{{ h.name }}</b><small>{{
+          t('A teacher, a whole course and the music for it. It is ours too.')
+        }}</small>
+        <p v-if="error && !sheet && asked === h.url" role="alert" class="bad small">{{ t(error) }}</p>
       </div>
-      <button class="btn soft" :disabled="busy" @click="find(OURS.url)">
-        {{ busy && !sheet ? t('Looking…') : t('Add') }}
+      <button class="btn soft" :disabled="busy" @click="find((asked = h.url))">
+        {{ busy && !sheet && asked === h.url ? t('Looking…') : t('Add') }}
       </button>
     </div>
     <button class="btn soft plus" @click="open"><Icon name="plus" />{{ t('Add a library') }}</button>
@@ -255,6 +270,9 @@ async function away(id: string) {
     <button class="it" @click="sheet = 'drop'"><Icon name="trash" />{{ t('Remove this library') }}</button>
   </Sheet>
   <Sheet v-if="sheet === 'drop' && one" :title="t('Remove {0}?', one.name)" @close="sheet = ''">
+    <p v-if="lost" class="note">
+      {{ t('{0} teaches with it, and goes too. Your course will wait for both of them.', lost) }}
+    </p>
     <p>
       {{
         t(

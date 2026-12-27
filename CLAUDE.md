@@ -1,6 +1,6 @@
 # Tutti Academy
 
-An app to learn an instrument with a teacher, reading the score while the accompaniment plays. One chooses the teacher, who brings the instrument; for now there is one, Aurelia, for the transverse flute. It is a public project: everything that is written for it (code, comments, documents, commits, data) is in English, with the texts of the app translated into Spanish. Talk to the owner in Spanish.
+An app to learn an instrument with a teacher, reading the score while the accompaniment plays. One chooses the teacher, who brings the instrument; for now there is one, Aurelia, for the transverse flute, who lives in the library `tutti-flute` (a clone in `.tools/tutti-flute`, whose built `site` the tests use). It is a public project: everything that is written for it (code, comments, documents, commits, data) is in English, with the texts of the app translated into Spanish. Talk to the owner in Spanish.
 
 `app/` is the app and `tools/` the factory of pieces.
 
@@ -8,6 +8,7 @@ Read before touching:
 - `docs/architecture.md`: the clock, the audio, the score, the microphone, and the traps already paid for.
 - `docs/catalogue.md`: how pieces are made, the modules in `tools/bt`, texts and rights.
 - `docs/make-a-library.md`: the published format, for other people who make pieces. `tools/bt/library.py` is all they have: one file, only the standard library.
+- `docs/make-a-teacher.md`: what a teacher is, for whoever makes one.
 - `docs/design/`: what is agreed about features not built yet.
 
 ## Run and test
@@ -22,7 +23,7 @@ Read before touching:
 ## Rules
 
 - Never `bt.build` without ids: it records every stale piece again. Changing the code of `arrange.py` or `render.py` expires them all; comments, layout and texts do not (`bt/recipe.py`).
-- An instrument appears only with its teacher. The app is the base, and each teacher will live in a repository of their own, as data and never as code: `docs/design/teachers.md`.
+- An instrument appears only with its teacher. The app is the base, and each teacher lives in a repository of their own, as data and never as code: `docs/design/teachers.md`. Nothing in the app may know the name, the course or the instrument of one of them.
 - Pieces are whole works, worth playing, for the flute. Rights: `.claude/skills/create-piece/sources.md`.
 - Everything is used with a finger: every control is at least 40 px, no hidden gestures without a button that does the same, no flashes. Effects are optional.
 - Any text goes through `t('…')` and has its line in `core/es.ts`.

@@ -1,12 +1,23 @@
 <script setup lang="ts">
 import { computed, nextTick, onMounted, reactive, ref, watch } from 'vue';
 import { t } from '../core/i18n';
-import { PLAYS } from '../core/instruments';
+import { plays } from '../core/instruments';
 import { MINUTES } from '../core/lesson';
 import { hush } from '../core/speech';
-import { COLORS, enter, profiles, saveProfile, saveTutor, settings, toast } from '../core/state';
+import {
+  COLORS,
+  enter,
+  profiles,
+  saveProfile,
+  saveTutor,
+  seek,
+  seeking,
+  settings,
+  toast,
+} from '../core/state';
 import { home, tab } from '../core/nav';
-import { HEAD, NAME, SUBJECTS, TEACHERS } from '../core/teacher';
+import { HEAD, NAME, STARTS, taught, waiting } from '../core/teacher';
+import { dress, mine, phrase, teacher, teachers, type Teacher as Mate } from '../core/teachers';
 import Face from '../ui/Face.vue';
 import { Ear } from '../audio/ear';
 import ProfileForm from '../ui/ProfileForm.vue';
@@ -16,8 +27,9 @@ import { summon, type Bearing } from '../ui/Maestro.vue';
 import Teacher from '../ui/Teacher.vue';
 import Backdrop from '../ui/Backdrop.vue';
 import Demo from '../ui/Demo.vue';
+import { drawn as pic } from '../ui/instruments';
 /** The first day. The head of the academy receives and enrols, one chooses an instrument and a teacher, and the teacher goes on from there.
- *  Whoever prefers a form has it one touch away. */
+ *  Whoever prefers a form has it one touch away. The teachers come from their libraries, which are being brought meanwhile. */
 const f = reactive({ name: '', kids: false, minutes: 0, instrument: '', alone: false, level: 0 }),
   form = ref(false),
   field = ref<HTMLInputElement>();
@@ -30,12 +42,16 @@ const pages = computed<Page[]>(() => [
   'how',
   ...(f.kids ? [] : (['minutes'] as const)),
   'instrument',
-  ...(f.kids ? [] : (['teacher', ...(f.alone ? [] : ['meet']), 'level', 'ear'] as Page[])),
+  ...(f.kids
+    ? []
+    : ([...(mates.value.length ? ['teacher'] : []), ...(f.alone ? [] : ['meet']), 'level', 'ear'] as Page[])),
   ...(f.kids || f.alone ? [] : (['begin'] as const)),
 ]);
 const at = ref<Page>('about'),
   who = computed(() => f.name.trim() || t('Musician')),
-  mates = computed(() => TEACHERS.filter((x) => x.instrument === f.instrument)),
+  mates = computed(() => teachers.value.filter((x) => x.instrument.id === f.instrument)),
+  /** There is nobody to choose: they are on their way, or they cannot be reached */
+  nobody = computed(() => !taught.value.length),
   /** Until the teacher is introduced, and if there is none, it is the head who speaks */
   head = computed(() =>
     f.alone || pages.value.indexOf(at.value) <= pages.value.indexOf('meet')
@@ -52,25 +68,22 @@ const says = computed(
       ),
       how: t('Delighted, {0}. How would you like the academy?', who.value),
       minutes: t('How long do you usually have to play?'),
-      instrument: t('And the important question: what would you like to play?'),
+      instrument: !nobody.value
+        ? t('And the important question: what would you like to play?')
+        : seeking.value
+          ? t('One moment: I am calling the teachers.')
+          : t('I cannot reach the teachers. Is there a connection?'),
       teacher: t('Here is who can teach you. Who will it be?'),
       meet: t(
         'It is done, {0}: you are one of us. I leave you with {1}, in very good hands.',
         who.value,
-        NAME,
+        NAME.value,
       ),
       level: f.alone
-        ? t('Then the library is yours. How far have you got with the flute?')
-        : t(
-            'Hello, {0}! I am {1}. How far have you got with the flute? Do not be modest, nor brave: I will adjust it as we go.',
-            who.value,
-            NAME,
-          ),
-      ear: t('May I listen to you? That way I can tell you which notes did not come out.'),
-      begin: t(
-        'Each day I will have a class of {0} minutes ready: I listen to you, tell you what to repeat and set you homework. And the library is yours. Shall we begin?',
-        f.minutes,
-      ),
+        ? t('Then the library is yours. How far have you got?')
+        : phrase('level', who.value, NAME.value),
+      ear: phrase('ear'),
+      begin: phrase('begin', f.minutes),
     })[at.value],
 );
 const BEARING: Partial<Record<Page, Bearing>> = {
@@ -80,23 +93,30 @@ const BEARING: Partial<Record<Page, Bearing>> = {
   teacher: 'show',
   level: 'book',
 };
-const POSE: Partial<Record<Page, Pose>> = { level: 'flute', ear: 'cross', begin: 'mind' };
-const pics = import.meta.glob<string>('../assets/instruments/*.webp', { eager: true, import: 'default' }),
-  pic = (id: string) => pics[`../assets/instruments/${id}.webp`];
+const POSE: Partial<Record<Page, Pose>> = { level: 'hold', ear: 'cross', begin: 'mind' };
+watch(teachers, (l) => l.forEach((x) => void dress(x.id)), { immediate: true });
+/** An instrument, and until its teacher is chosen, the first of those who teach it. null: on one's own, with what there is */
+function pick(x: (typeof taught.value)[number] | null) {
+  f.instrument = x?.id ?? '';
+  f.alone = !x;
+  mine.value = x && { teacher: x.by };
+  on();
+}
+function meet(x: Mate) {
+  f.alone = false;
+  mine.value = { teacher: x.id };
+  on();
+}
 /** What there is here, in three lines */
 const DOES = [
   ['speed', 'At the speed you need, going over what resists you'],
   ['ear', 'It listens to you and tells you which notes did not come out'],
   ['library', 'Hundreds of works, studies and exercises for your level, free'],
 ];
-const LEVELS: [n: number, what: string][] = [
-  [1, 'I am beginning: five or six notes'],
-  [2, 'Easy tunes, within an octave'],
-  [3, 'Whole pieces, with up to three sharps or flats'],
-  [4, 'Studies and sonatas, up to the high notes'],
-  [5, 'Concert repertoire'],
-];
-onMounted(summon);
+onMounted(() => {
+  summon();
+  if (nobody.value) void seek();
+});
 watch(at, () => void nextTick(() => at.value === 'name' && field.value?.focus()));
 function on() {
   const next = pages.value[pages.value.indexOf(at.value) + 1];
@@ -105,7 +125,8 @@ function on() {
 }
 const back = () => (at.value = pages.value[pages.value.indexOf(at.value) - 1]);
 async function make() {
-  const kids = f.kids;
+  const kids = f.kids,
+    chosen = f.instrument ? teacher.value : null;
   try {
     const x = {
       id: 'p' + Date.now().toString(36),
@@ -114,7 +135,8 @@ async function make() {
       kids,
       level: kids ? 1 : f.level,
       color: COLORS[profiles.value.length % COLORS.length],
-      ...PLAYS,
+      ...(chosen && { teacher: chosen.id }),
+      ...plays(chosen?.instrument),
       goal: 0,
     };
     hush();
@@ -203,42 +225,33 @@ function listen(yes: boolean) {
         </button>
       </div>
       <div v-else-if="at === 'instrument'" class="a">
-        <button
-          v-for="x in SUBJECTS.filter((s) => s.taught)"
-          :key="x.id"
-          class="card1 press"
-          @click="
-            f.instrument = x.id;
-            on();
-          "
-        >
-          <img :src="pic(x.id)" alt="" /><b>{{ t(x.name) }}</b
+        <button v-for="x in taught" :key="x.id" class="card1 press" @click="pick(x)">
+          <img v-if="pic(x.id, x.by)" :src="pic(x.id, x.by)" alt="" /><b>{{ x.title }}</b
           ><Icon name="next" />
         </button>
-        <div class="soon">
+        <template v-if="nobody"
+          ><span v-if="seeking" class="load" role="status" :aria-label="t('Looking…')"><i /><i /><i /></span
+          ><button v-else class="btn main big" @click="seek(true)">{{ t('Try again') }}</button
+          ><button class="btn soft op mid" @click="pick(null)">
+            {{ t('Go on without a teacher for now') }}
+          </button></template
+        >
+        <div v-if="waiting.length" class="soon">
           <p class="dim">{{ t('Still without a teacher:') }}</p>
-          <figure v-for="x in SUBJECTS.filter((s) => !s.taught)" :key="x.id">
+          <figure v-for="x in waiting" :key="x.id">
             <img :src="pic(x.id)" alt="" />
             <figcaption>{{ t(x.name) }}</figcaption>
           </figure>
         </div>
       </div>
       <div v-else-if="at === 'teacher'" class="a">
-        <button
-          v-for="x in mates"
-          :key="x.id"
-          class="prof press"
-          @click="
-            f.alone = false;
-            on();
-          "
-        >
-          <Face :size="104" />
-          <span
+        <button v-for="x in mates" :key="x.id" class="prof press" @click="meet(x)">
+          <Face :who="x.id" :size="104" />
+          <span class="says"
             ><b>{{ x.name }}</b
-            ><em>{{ t(SUBJECTS.find((s) => s.id === x.instrument)!.name) }}</em
-            ><small>{{ t(x.says) }}</small></span
-          ><img :src="pic(x.instrument)" alt="" /></button
+            ><em>{{ x.instrument.title }}</em
+            ><small>{{ x.says }}</small></span
+          ><img v-if="pic(x.instrument.id, x.id)" :src="pic(x.instrument.id, x.id)" alt="" /></button
         ><button
           class="btn soft op mid"
           @click="
@@ -254,11 +267,11 @@ function listen(yes: boolean) {
       </div>
       <div v-else-if="at === 'level'" class="a">
         <button
-          v-for="[n, what] in LEVELS"
+          v-for="(what, n) in STARTS"
           :key="n"
           class="btn soft op"
           @click="
-            f.level = n;
+            f.level = n + 1;
             on();
           "
         >
@@ -275,7 +288,9 @@ function listen(yes: boolean) {
       </div>
       <div v-else class="a">
         <button class="btn main big" @click="on">{{ t('Let us begin') }}</button>
-        <p class="dim">{{ t('You can dismiss her, give her the day off or hire her whenever you like.') }}</p>
+        <p class="dim">
+          {{ t('You can have a day off, enrol with other teachers or go on your own whenever you like.') }}
+        </p>
       </div>
       <footer>
         <button class="lnk" @click="back">{{ t('Back') }}</button><button
@@ -294,7 +309,7 @@ function listen(yes: boolean) {
   display: grid;
   place-items: center;
 }
-/* How tall she is: with many answers there is less room for her */
+/* How tall whoever speaks is: with many answers there is less room for them */
 .in {
   --high: 40vh;
   --low: 24vh;
@@ -385,7 +400,7 @@ li :deep(svg) {
     font-size: 16px;
   }
 }
-/* Lying down there is no height: she goes to one side */
+/* Lying down there is no height: who speaks goes to one side */
 @media (max-height: 520px) and (min-width: 640px) {
   .in:not(.about) {
     width: min(860px, 100%);
@@ -425,7 +440,8 @@ li :deep(svg) {
   background: var(--card);
   text-align: left;
 }
-.prof span {
+/* By its class: the face is a span too, and would be squashed */
+.prof .says {
   flex: 1;
   display: grid;
   gap: 3px;
@@ -474,6 +490,31 @@ li :deep(svg) {
 .card1 :deep(svg) {
   flex: none;
   color: var(--amber);
+}
+.load {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  padding: 22px;
+}
+.load i {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--amber);
+  animation: load 1.1s ease-in-out infinite alternate;
+}
+.load i:nth-child(2) {
+  animation-delay: 0.25s;
+}
+.load i:nth-child(3) {
+  animation-delay: 0.5s;
+}
+@keyframes load {
+  from {
+    opacity: 0.25;
+    transform: scale(0.7);
+  }
 }
 /* They are not buttons, and it has to be seen */
 .soon {

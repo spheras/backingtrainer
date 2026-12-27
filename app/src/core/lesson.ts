@@ -1,4 +1,4 @@
-import type { Unit } from './course';
+import type { Unit } from './teachers';
 import type { Life } from './tutor';
 import { nextRate } from './practice';
 import type { PieceState, Rating, Session } from './types';
@@ -15,27 +15,48 @@ export interface Step {
 }
 export const MINUTES = [10, 20, 30, 45, 60];
 
-/** How the time is shared out. The work gets what is left over, and the most of it. */
-const SHARE: Record<Kind, number> = { sound: 1, technique: 1.4, study: 2.2, work: 3.6, friend: 1.4 };
-/** From how many minutes on there is room for each thing; the order is that of the class */
-const ROOM: [Kind, number][] = [
-  ['sound', 0],
-  ['technique', 15],
-  ['study', 25],
-  ['work', 0],
-  ['friend', 15],
-];
+/** How a teacher does things: what each one does not say is like this */
+export interface Rules {
+  /** how the time is shared out: the work gets what is left over, and the most of it */ share: Record<
+    Kind,
+    number
+  >;
+  /** from how many minutes on there is room for each thing */ room: Record<Kind, number>;
+  /** the speed at which a clean work is learnt, and a clean study */ clean: number;
+  cleanStudy: number;
+  /** the share of its minutes after which a step is done */ enough: number;
+  /** nobody plays the same thing more often than this in a class */ times: number;
+  /** the slowest that is asked for */ slowest: number;
+  /** homework, at the most */ tasks: number;
+  /** seconds on it that make it done */ handed: number;
+}
+export const RULES: Rules = {
+  share: { sound: 1, technique: 1.4, study: 2.2, work: 3.6, friend: 1.4 },
+  room: { sound: 0, technique: 15, study: 25, work: 0, friend: 15 },
+  clean: 0.9,
+  cleanStudy: 0.8,
+  enough: 0.6,
+  times: 3,
+  slowest: 0.5,
+  tasks: 2,
+  handed: 60,
+};
+/** The order of a class */
+const ORDER: Kind[] = ['sound', 'technique', 'study', 'work', 'friend'];
 /** What there is for each part of the class; what is missing leaves its time to the rest */
 export type Parts = Partial<Record<Kind, string>>;
-export function plan(minutes: number, parts: Parts): Step[] {
-  const some = ROOM.filter(([k, from]) => parts[k] && minutes >= from);
-  // With no old friend waiting, a short class has room for a study
-  if (parts.study && !parts.friend && minutes >= 15 && minutes < 25) some.splice(2, 0, ['study', 0]);
-  const all = some.reduce((a, [k]) => a + SHARE[k], 0);
-  const steps = some.map(([kind]) => ({
+export function plan(minutes: number, parts: Parts, { share, room }: Rules = RULES): Step[] {
+  const fits = (k: Kind) =>
+    !!parts[k] &&
+    (minutes >= room[k] ||
+      // With no old friend waiting, a short class has room for a study
+      (k === 'study' && !parts.friend && minutes >= room.friend));
+  const some = ORDER.filter(fits);
+  const all = some.reduce((a, k) => a + share[k], 0) || 1;
+  const steps = some.map((kind) => ({
     kind,
     piece: parts[kind]!,
-    minutes: Math.max(2, Math.round((minutes * SHARE[kind]) / all)),
+    minutes: Math.max(2, Math.round((minutes * share[kind]) / all)),
   }));
   const big = steps.find((s) => s.kind === 'work') ?? steps.at(-1);
   if (big) big.minutes = Math.max(2, big.minutes + minutes - steps.reduce((a, s) => a + s.minutes, 0));
@@ -45,7 +66,7 @@ export function plan(minutes: number, parts: Parts): Step[] {
 export type States = Record<string, PieceState | undefined>;
 export type Lives = Record<string, Life>;
 /** Finished as far as the course is concerned: learnt, or played clean at nearly full speed (a study, somewhat less) */
-export const mastered = (id: string, lives: Lives, states: States, enough = 0.9) =>
+export const mastered = (id: string, lives: Lives, states: States, enough = RULES.clean) =>
   lives[id]?.now === 'learnt' || (states[id]?.clean ?? 0) >= enough;
 export interface Progress {
   /** exercises played to the end, out of the ones asked for */ warm: [done: number, of: number];
@@ -55,14 +76,20 @@ export interface Progress {
   whole: boolean;
 }
 /** Two exercises, a study and a work close a unit. `there`: a piece may be missing, if a library is turned off. */
-export function progress(u: Unit, lives: Lives, states: States, there: (id: string) => boolean): Progress {
+export function progress(
+  u: Unit,
+  lives: Lives,
+  states: States,
+  there: (id: string) => boolean,
+  r: Rules = RULES,
+): Progress {
   const count = (l: string[], ok: (id: string) => boolean, of: number): [number, number] => {
       const n = Math.min(of, l.length);
       return [Math.min(n, l.filter(ok).length), n];
     },
     warm = count([...u.sound, ...u.technique], (id) => !!states[id]?.completed, 2),
-    study = count(u.studies.filter(there), (id) => mastered(id, lives, states, 0.8), 1),
-    work = count(u.works.filter(there), (id) => mastered(id, lives, states), 1),
+    study = count(u.studies.filter(there), (id) => mastered(id, lives, states, r.cleanStudy), 1),
+    work = count(u.works.filter(there), (id) => mastered(id, lives, states, r.clean), 1),
     done = warm[0] * 0.5 + study[0] * 1.5 + work[0] * 2.5,
     of = warm[1] * 0.5 + study[1] * 1.5 + work[1] * 2.5;
   return {
@@ -93,15 +120,21 @@ export const freshest = (ids: string[], states: States): string | undefined =>
       (states[a]?.last ?? 0) - (states[b]?.last ?? 0),
   )[0];
 /** The study at hand: one that was begun, or else the first that is not known */
-export const study = (u: Unit, lives: Lives, states: States, there: (id: string) => boolean) => {
-  const l = u.studies.filter((id) => there(id) && !mastered(id, lives, states, 0.8));
+export const study = (
+  u: Unit,
+  lives: Lives,
+  states: States,
+  there: (id: string) => boolean,
+  r: Rules = RULES,
+) => {
+  const l = u.studies.filter((id) => there(id) && !mastered(id, lives, states, r.cleanStudy));
   return l.find((id) => lives[id]) ?? l[0];
 };
 /** A step is done when it has been played for more or less the time it had, or to the end if it is a page to be played once or twice */
-export const enough = (s: Step, seconds: number, finished: number) =>
-  seconds >= s.minutes * 60 * 0.6 || finished >= (s.kind === 'work' || s.kind === 'study' ? 3 : 1);
+export const enough = (s: Step, seconds: number, finished: number, r: Rules = RULES) =>
+  seconds >= s.minutes * 60 * r.enough || finished >= (s.kind === 'work' || s.kind === 'study' ? r.times : 1);
 
-/* ── What comes after each time through: she decides ─── */
+/* ── What comes after each time through: the teacher decides ─── */
 export type Order =
   | { do: 'on' } // to the next thing
   | { do: 'again'; rate: number; why: 'slower' | 'faster' | 'same' }
@@ -116,9 +149,10 @@ export interface Outcome {
   /** an exercise */ drill: boolean;
 }
 /** Nobody is kept on the same thing for ever: after three times, or when the time is over, one goes on, and what is left is homework */
-export function decide(o: Outcome): Order {
-  const late = o.seconds >= o.room;
-  if (o.times >= 3 || (late && o.rating !== 'lost')) return { do: 'on' };
+export function decide(o: Outcome, r: Rules = RULES): Order {
+  const late = o.seconds >= o.room,
+    slow = Math.max(r.slowest, nextRate(o.rate, 'lost'));
+  if (o.times >= r.times || (late && o.rating !== 'lost')) return { do: 'on' };
   if (o.rating === 'clean')
     return o.rate >= 0.98 || o.drill || late
       ? { do: 'on' }
@@ -129,8 +163,8 @@ export function decide(o: Outcome): Order {
       : { do: 'again', rate: o.rate, why: 'same' };
   if (late && o.times > 1) return { do: 'on' };
   return o.hard && o.times > 1 && !o.drill
-    ? { do: 'bars', bars: o.hard, rate: Math.max(0.5, nextRate(o.rate, 'lost')) }
-    : { do: 'again', rate: Math.max(0.5, nextRate(o.rate, 'lost')), why: 'slower' };
+    ? { do: 'bars', bars: o.hard, rate: slow }
+    : { do: 'again', rate: slow, why: 'slower' };
 }
 
 /** Something to do before the next class */
@@ -140,26 +174,27 @@ export interface Task {
   rate: number;
   /** when it was given */ at: number;
 }
-/** What is left to do of the class: the passage of the work that resisted, or else the exercise that did not come out. Two things at most. */
+/** What is left to do of the class: the passage of the work that resisted, or else the exercise that did not come out. Two things, usually. */
 export function homework(
   steps: Step[],
   last: Record<string, { rating?: Rating; rate: number } | undefined>,
   hard: (piece: string) => [number, number] | null,
   at: number,
+  r: Rules = RULES,
 ): Task[] {
   const order: Kind[] = ['work', 'study', 'technique', 'sound', 'friend'],
     out: Task[] = [];
   for (const k of order) {
+    if (out.length >= r.tasks) break;
     const s = steps.find((x) => x.kind === k),
       l = s && last[s.piece];
     if (!s || !l || l.rating === 'clean') continue;
     const bars = k === 'work' || k === 'study' ? hard(s.piece) : null;
     if (!bars && l.rating === undefined) continue;
-    out.push({ piece: s.piece, ...(bars && { bars }), rate: Math.max(0.5, Math.min(0.8, l.rate)), at });
-    if (out.length === 2) break;
+    out.push({ piece: s.piece, ...(bars && { bars }), rate: Math.max(r.slowest, Math.min(0.8, l.rate)), at });
   }
   return out;
 }
 /** A minute on it after it was given is enough to call it done: there is nobody to cheat here */
-export const handed = (t: Task, sessions: Pick<Session, 'piece' | 'at' | 'seconds'>[]) =>
-  sessions.filter((s) => s.piece === t.piece && s.at > t.at).reduce((a, s) => a + s.seconds, 0) >= 60;
+export const handed = (t: Task, sessions: Pick<Session, 'piece' | 'at' | 'seconds'>[], r: Rules = RULES) =>
+  sessions.filter((s) => s.piece === t.piece && s.at > t.at).reduce((a, s) => a + s.seconds, 0) >= r.handed;

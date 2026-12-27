@@ -112,6 +112,10 @@ People can ask to hear the solo as well. For a flute the app plays it by itself,
 
 Put each voice in its own file, `duet.musicxml` and `duet.2.musicxml`, with the same bars. No mp3: whoever plays chooses a voice, and the app plays the other.
 
+### A teacher
+
+A library can also bring somebody who teaches with it: a face, a course, advice for each piece. That is another guide: [Make a teacher](make-a-teacher.md).
+
 ### Works in several movements
 
 Call them `sonata-1`, `sonata-2`, `sonata-3`, and give them all **the same title**. The app shows a single card and plays them one after another. To say something about the whole work, write it in `library.txt`: `work.sonata: Written in 1724…`
@@ -264,6 +268,7 @@ If the score comes out of a program of yours, `minuet.more.json` may say what ca
 - `played`: what sounds, with its ornaments and its short notes, for each voice: `[[quarter, length, pitch, strength], …]`.
 - `band`: what the others play: `[[instrument, quarter, length, pitch], …]`.
 - `swing`: `true` if the quavers are.
+- `traits`: what the score asks for, measured by the app itself (`app/scripts/measure.mjs`), so that it can be compared with the others. Without it, the app goes by the level.
 
 ### Another web space
 
@@ -275,7 +280,7 @@ Each score, 3 MB. Each mp3, 20 MB and 20 minutes; the sample, 1 MB. A library, 3
 
 ### An example
 
-[tutti-flute](https://github.com/tutti-academy/tutti-flute) is a real library made with this guide: our own second one. Look at its [library.txt](https://github.com/tutti-academy/tutti-flute/blob/main/library.txt) and at its folder [pieces](https://github.com/tutti-academy/tutti-flute/tree/main/pieces), and see [what comes out](https://tutti-academy.github.io/tutti-flute/).
+[tutti-flute](https://github.com/tutti-academy/tutti-flute) is a real library made with this guide: the one of our first teacher. Look at its [library.txt](https://github.com/tutti-academy/tutti-flute/blob/main/library.txt) and at its folder [pieces](https://github.com/tutti-academy/tutti-flute/tree/main/pieces), and see [what comes out](https://tutti-academy.github.io/tutti-flute/).
 
 ### For programmers
 
@@ -286,6 +291,7 @@ library.json      who makes it, licence, languages, and a mark that changes with
 index.json        one card for each piece
 es.json …         the texts in each of the other languages (optional)
 <piece>/          piece.json  score.musicxml  [score2.musicxml]  [backing.mp3]  [guide.mp3]  [sample.mp3]
+teacher/          teacher.json  [es.json …]  face.webp  [….webp]  [voice.mp3]   (optional)
 ```
 
 The rules are JSON Schemas, and they are inside `library.py` (`python library.py schemas FOLDER` writes them down): the app applies those very rules to whatever it opens. If you make libraries with a program of your own, `python library.py check` is what decides. Tutti Academy's own pieces are published in this same format.

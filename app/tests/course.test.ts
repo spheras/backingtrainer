@@ -1,19 +1,22 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { measure } from '../scripts/traits';
-import { COURSE, NOTES, type Unit } from '../src/core/course';
 import { isDrill, read } from '../src/core/drills';
-import { ES } from '../src/core/es';
-import { ES_COURSE } from '../src/core/es-course';
 import { drillCard } from '../src/core/exercises';
-import { shelfOf } from '../src/core/guard';
-import { OURS } from '../src/core/libraries';
+import { shelfOf, speechOf, teacherOf } from '../src/core/guard';
+import { OURS } from '../src/core/homes';
+import { hers } from '../src/core/moved';
 import { asks, rough } from '../src/core/skills';
+import type { Unit } from '../src/core/teachers';
 import type { PieceCard } from '../src/core/types';
 
-/** The pieces, and those of the second library if it is on this computer: BOOKS says where, when it is not beside the project */
+/** What Aurelia teaches. She lives in the library of the flute, so this is only looked at where it is on the computer: BOOKS says where its site
+ *  is, when it is not beside the project. */
 const DIR = 'public/content',
-  BOOKS = process.env.BOOKS ?? '../.tools/tutti-flute/site',
+  BOOKS =
+    process.env.BOOKS ??
+    ['../.tools/tutti-flute/site', '../../tutti-flute/site'].find((d) => existsSync(d)) ??
+    '',
   HEAD = `${OURS.id}:`,
   mine = existsSync(`${DIR}/index.json`),
   books = existsSync(`${BOOKS}/index.json`);
@@ -31,12 +34,25 @@ const bytes = (file: string) => new Uint8Array(readFileSync(file)).buffer as Arr
       'utf8',
     );
 
+const script = books ? teacherOf(bytes(`${BOOKS}/teacher/teacher.json`)) : null,
+  spanish = books ? speechOf(bytes(`${BOOKS}/teacher/es.json`)) : {},
+  /** By the name that it has in the app: of the library, or else common to everybody */
+  named = (id: string) => (cards.has(HEAD + id) ? HEAD + id : id),
+  COURSE: Unit[] = (script?.course ?? []).map((u) => ({
+    ...u,
+    studies: u.studies.map(named),
+    works: u.works.map(named),
+    ...(u.duet && { duet: named(u.duet) }),
+  })),
+  NOTES = Object.fromEntries(Object.entries(script?.notes ?? {}).map(([id, s]) => [named(id), s])),
+  PATH = script?.path?.steps ?? [],
+  STAGES = script?.path?.stages ?? [];
 const drills = (u: Unit) => [...u.sound, ...u.technique],
   music = (u: Unit) => [...u.studies, ...u.works, ...(u.duet ? [u.duet] : [])],
-  told = COURSE.flatMap((u) => [u.title, u.aim, u.listen]),
+  told = COURSE.flatMap((u) => [u.title, u.aim, u.listen!]),
   mean = (l: number[]) => l.reduce((a, x) => a + x, 0) / l.length;
 
-describe('the course', () => {
+describe.skipIf(!books)('the course', () => {
   it('has units of its own, in order of level', () => {
     expect(new Set(COURSE.map((u) => u.id)).size).toBe(COURSE.length);
     for (const u of COURSE) expect(u.id).toMatch(/^[a-z]+(-[a-z]+)*$/);
@@ -83,15 +99,11 @@ describe('the course', () => {
   });
   it('is told in both languages, in sentences', () => {
     const all = [...told, ...Object.values(NOTES)];
-    for (const s of all) expect(ES_COURSE[s], s).toBeTruthy();
-    for (const u of COURSE)
-      for (const s of [u.aim, u.listen]) {
-        expect(s).toMatch(/^[A-Z].{20,}[.?!]$/);
-        expect(ES_COURSE[s]).toMatch(/[.?!]$/);
-      }
-    expect(Object.keys(ES_COURSE).filter((s) => !all.includes(s))).toEqual([]);
-    // A title that is also the name of an exercise would take its Spanish
-    for (const s of all) expect(ES[s], s).toBe(ES_COURSE[s]);
+    for (const s of all) expect(spanish[s], s).toBeTruthy();
+    for (const s of [...COURSE.flatMap((u) => [u.aim, u.listen!]), ...PATH.map((x) => x.purpose)]) {
+      expect(s).toMatch(/^[A-Z].{20,}[.?!]$/);
+      expect(spanish[s]).toMatch(/[.?!]$/);
+    }
   });
   it('gives advice on most of its music, short and about that piece', () => {
     const pieces = COURSE.flatMap((u) => [...u.studies, ...u.works]);
@@ -106,16 +118,33 @@ describe('the course', () => {
   });
 });
 
-describe.skipIf(!mine)('the course and the pieces', () => {
+describe.skipIf(!books)('the path', () => {
+  it('goes from the easiest to the hardest, with steps that exist', () => {
+    expect(PATH.length).toBeGreaterThanOrEqual(80);
+    expect(PATH.filter((s) => !read(s.id))).toEqual([]);
+    expect(new Set(PATH.map((s) => s.id)).size).toBe(PATH.length);
+    expect(STAGES.reduce((a, b) => a + b)).toBe(PATH.length);
+    const level = (i: number) =>
+      STAGES.findIndex((_, n) => i < STAGES.slice(0, n + 1).reduce((a, b) => a + b)) + 1;
+    expect(PATH.filter((s, i) => drillCard(s.id)!.level !== level(i)).map((s) => s.id)).toEqual([]);
+  });
+});
+
+describe.skipIf(!mine || !books)('the course and the pieces', () => {
   const all = mine ? measure(DIR) : {},
-    whole = (id: string) => asks(all[id] ?? rough(cards.get(id)!)).whole,
+    whole = (id: string) => asks(all[id] ?? cards.get(id)!.traits ?? rough(cards.get(id)!)).whole,
     // In a table, one can see what a whole course is like: COURSE_TABLE=1 npx vitest run tests/course.test.ts
     works = (u: Unit) => mean(u.works.map(whole));
   it('every piece is there, and may be published', () => {
-    for (const id of COURSE.flatMap(music).filter(here)) {
+    for (const id of COURSE.flatMap(music)) {
       expect(cards.has(id), id).toBe(true);
       expect((cards.get(id) as PieceCard & { private?: boolean }).private, id).toBeFalsy();
     }
+  });
+  it('what went from the app to her library is there', () => {
+    expect(hers.length).toBe(122);
+    expect(hers.filter((id) => !cards.has(HEAD + id))).toEqual([]);
+    expect(hers.filter((id) => cards.has(id))).toEqual([]);
   });
   it('asks for more and more', () => {
     /*

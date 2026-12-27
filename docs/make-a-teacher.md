@@ -1,0 +1,250 @@
+# Make a teacher
+
+In Tutti Academy one learns with a teacher. Aurelia teaches the transverse flute, and she is not inside the app: she lives in [a library](https://github.com/tutti-academy/tutti-flute), with her drawings, her course, her advice and everything she says. Yours can live in one of yours, and teach any instrument, in any way you like.
+
+A teacher is **a folder in a library of pieces**. If you do not have a library yet, make one first: [Make a library of pieces](make-a-library.md) says how, and it takes an afternoon. A teacher needs at least a name, a face and a course; all the rest can come later, and meanwhile the app does it in its own way.
+
+1. [The folder](#1-the-folder)
+2. [Who they are](#2-who-they-are)
+3. [The course](#3-the-course)
+4. [What they say](#4-what-they-say)
+5. [How they look](#5-how-they-look)
+6. [The instrument](#6-the-instrument)
+7. [How they behave](#7-how-they-behave)
+8. [In another language](#8-in-another-language)
+9. [Build it and try it](#9-build-it-and-try-it)
+10. [What cannot be done](#10-what-cannot-be-done)
+
+## 1. The folder
+
+Beside `library.txt` and `pieces`, make a folder called `teacher`:
+
+```
+teacher/
+   teacher.json      everything that is said below
+   es.json           the same sentences in Spanish, or in any other language (optional)
+   face.webp         a drawing of the face
+   ….webp            more drawings (optional)
+   voice.mp3         a few notes of the instrument (optional)
+```
+
+One library has one teacher at the most. Whoever adds your library to the app finds your teacher at the desk of Maestro Tutti, who enrols people, beside all the others. One can be enrolled with as many teachers as one likes: each keeps the course, the level and the homework of their own class.
+
+This is a whole teacher:
+
+```json
+{
+  "name": "Ana",
+  "says": "Tunes that everybody knows, from the first day.",
+  "instrument": { "id": "recorder", "name": "Recorder", "title": "Recorder", "low": 72, "high": 86 },
+  "course": [
+    {
+      "id": "three-notes",
+      "level": 1,
+      "title": "B, A and G",
+      "aim": "You will play a whole tune with only three notes.",
+      "sound": ["x.long.G.major.5.tongued"],
+      "technique": ["x.scale.G.major.5.tongued"],
+      "studies": [],
+      "works": ["au-clair-lune", "my-own-tune"]
+    }
+  ]
+}
+```
+
+## 2. Who they are
+
+| Field | |
+|---|---|
+| `name` | How they are called |
+| `says` | One line, for their card, when somebody is choosing |
+| `voice` | For whoever turns on the voice of the device: `{"who": "woman", "pitch": 1, "rate": 1}`. `who` is `woman` or `man`; the app looks for a voice like that |
+
+## 3. The course
+
+`course` is a list of **units**, from the easiest to the hardest. Each has one theme: a new note, a key, the staccato. The class of each day is made with what is in the unit at hand.
+
+| Field | |
+|---|---|
+| `id` | Small letters and hyphens. **For ever**: what people have done hangs from it |
+| `level` | 1 to 5, the same scale as the pieces. It cannot go down along the course |
+| `title` | The theme, in a few words |
+| `aim` | What one will be able to do at the end, said to whoever is studying |
+| `listen` | What to listen to while practising (optional) |
+| `sound` | One or two exercises of sound |
+| `technique` | Two or three: scales, arpeggios, articulation |
+| `studies` | Pieces that are for studying. It may be empty |
+| `works` | To choose from: three to five is a good number, and one of them finishes the unit |
+| `duet` | Something to play with somebody (optional) |
+
+**Pieces** are called by their id. First they are looked for in your library, and then among those that come with the app, which are tunes for any instrument. A piece of somebody else's library is called `library:piece`, and is not in the unit if that library is not there.
+
+**Exercises** are made by the app, in every key, and are called by what they are: `x.scale.D.major.1.legato` is the scale of D major, one octave, slurred. The five parts, after the `x`:
+
+| Part | |
+|---|---|
+| What | Sound: `long`, `swell`, `semitones`, `octaves`. Scales: `scale`. Arpeggios: `arpeggio`, `broken`. Patterns: `thirds`, `fourths`, `sixths`, `threes`, `fours`, `fives`. Tongue: `turns` |
+| Key | `C`, `G`, `Bb`, `Fs`… (`b` is flat and `s`, sharp) |
+| Mode | `major`, `minor`, `harmonic`, `melodic`, `chromatic`… For arpeggios also the chords, as `dom7` |
+| How far | `5` for five notes; `1`, `2` or `3` octaves |
+| Articulation | `tongued`, `legato`, `slur2`, `slur3`, `staccato`, `three1`, `one3`, `two2`, `off`, `double`; `all`, for `turns` |
+
+Not everything goes with everything, and what does not exist is left out. [The course of Aurelia](https://github.com/tutti-academy/tutti-flute/blob/main/teacher/teacher.json) has more than a hundred and fifty that do.
+
+`notes` has your advice for each piece, which is said before playing it. It is worth more than anything else here, because only somebody who has taught it knows it:
+
+```json
+"notes": { "au-clair-lune": "Breathe where a singer would: after every fourth bar." }
+```
+
+`path` is a way through the exercises for whoever practises them on their own: `steps`, each with `id`, `title` and `purpose`, and `stages`, how many there are of each of the five levels.
+
+## 4. What they say
+
+`words` has their sentences, by the occasion. Give several to an occasion and a different one is said each day. In `{0}`, `{1}` the app writes what goes there. What you do not write is said in the words of the app, which are short and plain.
+
+```json
+"words": {
+  "first": ["Good morning! Is the recorder dry? Then let us begin."],
+  "good": ["Now that is a tune.", "Lovely."]
+}
+```
+
+| Occasion | When |
+|---|---|
+| `introduce` | Offering to teach somebody who already uses the app. {0}: the student, {1}: the teacher |
+| `level` | The first day, asking how far the student has got. {0}: the student, {1}: the teacher |
+| `ear` | Asking whether the microphone may be used |
+| `begin` | The end of the first day, before the first class. {0}: minutes of each class |
+| `first` | On opening the class, before anything has been played |
+| `empty` | There is no music to make a class with |
+| `over` | The class of today is finished |
+| `rest` | After it: until tomorrow, with nothing left to do |
+| `tasks` | After it: until tomorrow, with homework |
+| `one` | Only one thing is left of the class |
+| `left` | Several things are left. {0}: how many |
+| `now` | What comes now. {0}: the title |
+| `handed` | The homework of the other day is done |
+| `owed` | The homework of the other day is not done |
+| `then` | After that one: the class comes next |
+| `unit` | A unit begins; its aim is said after it. {0}: the title |
+| `last` | What was played last. {0}: the title |
+| `back` | Greeting somebody who has not played for two weeks |
+| `calm` | After that one: how to begin |
+| `end` | The course is over, and the works are chosen from the whole library |
+| `sound` | Before the first exercise of sound of the class |
+| `technique` | Before the first exercise of technique |
+| `study` | Before the study |
+| `work` | Before the work |
+| `friend` | Before the piece that is already known |
+| `bar` | One bar went wrong last time. {0}: the bar |
+| `bars` | Some bars went wrong last time. {0} and {1}: the first and the last |
+| `signs` | What to look at in the score: the key signature. {0}: its sharps or flats |
+| `top` | What to look at: the highest note. {0}: the note, {1}: the bar |
+| `low` | What to look at: the lowest note. {0}: the note, {1}: the bar |
+| `breath` | What to look at: a long stretch without rests. {0}: seconds, {1}: the bar where it begins |
+| `fast` | What to look at: the fastest passage. {0}: the bar |
+| `good` | It came out clean, and the class goes on |
+| `on` | After that one: to the next thing |
+| `enough` | It has not come out, and it is time to go on |
+| `given` | After that one: it will be homework |
+| `only` | Repeat a single bar. {0}: the bar, {1}: the speed in hundredths |
+| `some` | Repeat some bars. {0} and {1}: the first and the last, {2}: the speed |
+| `faster` | Clean: once more, faster. {0}: the speed |
+| `same` | Nearly: once more at the same speed |
+| `slower` | Lost: once more, slower. {0}: the speed |
+| `neat` | An exercise came out clean |
+| `again` | An exercise did not come out |
+| `learnt` | The work is learnt |
+| `clean` | Clean, but not yet at full speed |
+| `quick` | Clean and at full speed |
+| `slips` | Nearly, with the slips shown on the page |
+| `nearly` | Nearly, and nobody was listening |
+| `lost` | The student got lost |
+
+## 5. How they look
+
+Drawings are WebP pictures with a transparent background, of 250 kB and 1,600 pixels at the most. Only `face.webp` is compulsory: the head and the shoulders, upright, 626 × 876 (or any size of that shape), with the mouth closed.
+
+**Over the face** go the ones that move, each in its own file:
+
+| Drawing | What it is |
+|---|---|
+| `a`, `e`, `o` | The mouth, speaking: wide open, half open and round |
+| `lids` | The eyes closed, to blink |
+| `happy`, `eyes` | The mouth and the eyes of a smile |
+| `listen`, `think`, `serious`, `surprise`, `proud`, `down`, `wait` | A whole expression, for each mood |
+
+**Gestures** are whole figures from the waist up, 760 × 860, and may have a second moment, whose name ends in `2`, that comes and goes with the first:
+
+| Drawing | When |
+|---|---|
+| `hold` | Standing with the instrument in the hands, at the door of the class and on the first day. The second moment, with the eyes closed |
+| `play` | Playing, on the day off |
+| `clap` | Applauding, at the end of the class |
+| `mind` | A finger up, for an advice |
+| `count` | Counting a bar before beginning |
+| `cross` | Arms crossed, if nobody does anything for a while |
+
+`instrument` is a picture of the instrument alone, for the page where one chooses.
+
+In `places`, say where each drawing goes over the one below: left, top and width, in hundredths of its width and its height. `"a": [28, 42.8, 44]` puts the mouth in its place. A drawing that is as large as the face needs none. For the mouth to move in a gesture as well, say where the face falls in it: `"hold.head": [24.2, -0.6, 51.5]`.
+
+The easiest way is to draw each one whole, all alike, and cut out what changes with soft edges. Two programs of ours do it with sheets that have several figures, for those who know some Python: [teacher.py](https://github.com/tutti-academy/tutti-academy.github.io/blob/master/tools/bt/teacher.py). Do not use the face of somebody who has not said yes.
+
+## 6. The instrument
+
+| Field | |
+|---|---|
+| `id` | `recorder`: two teachers of the same instrument say the same |
+| `name` | In English, as the pieces say it: `Recorder` |
+| `title` | As it is read when choosing: `Recorder` |
+| `low`, `high` | What a student reaches without trouble, as it **sounds**, in MIDI numbers (60 is middle C). Pieces that go beyond are not offered |
+| `transpose` | Semitones from what sounds to what is written: `2` for a clarinet in B flat, `9` for an alto saxophone, `-12` for a soprano recorder, which is written an octave lower |
+| `fingerings` | For notes with more than one: `[{"notes": [70, 82], "names": ["1 + 1", "with the lever"]}]`. They are offered by the pencil when one writes on the score |
+| `tones` | The notes in `voice.mp3` |
+
+With `voice.mp3` the guide plays with the sound of your instrument: a few notes held for two seconds, some four or five semitones apart, one after another with a silence in between (a minute at the most, 1 MB). It begins with a click at 0.1 seconds, because each browser adds a silence of its own. `tones` says where each one is, counting from 0.1 seconds before the click: `{"midi": 72, "at": 0.2, "loop": [0.8, 1.9], "atk": 0.04}`; between the two points of `loop` it goes round for as long as the note lasts, and `atk` is how long it takes to speak. Without it, the guide is a plain sound.
+
+## 7. How they behave
+
+`rules` changes how a class goes. All of it is optional, and these are the values of the app:
+
+| Rule | | |
+|---|---|---|
+| `share` | How the time is shared out | `{"sound": 1, "technique": 1.4, "study": 2.2, "work": 3.6, "friend": 1.4}` |
+| `room` | From how many minutes on each thing has a place | `{"sound": 0, "technique": 15, "study": 25, "work": 0, "friend": 15}` |
+| `clean` | At what speed a clean work is learnt | `0.9` |
+| `cleanStudy` | The same for a study | `0.8` |
+| `enough` | Share of its minutes after which a thing is done | `0.6` |
+| `times` | How often the same thing is played in a class at the most | `3` |
+| `slowest` | Nothing is asked for slower than this | `0.5` |
+| `tasks` | Homework, at the most | `2` |
+| `handed` | Seconds on it that make it done | `60` |
+
+`friend` is a piece that one already knows, to finish. A teacher of children may want `tasks` at 0 and `share` with a big `friend`.
+
+## 8. In another language
+
+Write `teacher.json` in the language of your library. For another one, add a file with its code, `es.json`, that has each sentence and how it is said:
+
+```json
+{ "B, A and G": "Si, la y sol", "You will play a whole tune with only three notes.": "Tocarás una melodía entera con solo tres notas." }
+```
+
+All of them have to be there, and `library.py` says which are missing. The app speaks English and Spanish.
+
+## 9. Build it and try it
+
+```
+python library.py build
+python library.py try
+```
+
+`build` looks at the teacher as it does at the pieces: it says what is wrong, and how to put it right. `try` lends the library to the app on your own computer. Add it in *Settings*, *Libraries*, and enrol at the desk of Maestro Tutti, in *Class*.
+
+When it is published, people get the changes by themselves, within a day.
+
+## 10. What cannot be done
+
+A teacher brings data, and never a program: the app listens through a microphone and keeps the progress of whoever uses it, children among them, and no foreign code goes near that. If yours needs something that the app does not know how to do, [tell us](https://github.com/tutti-academy/tutti-academy.github.io/issues): the app will learn it, and then it is there for all of them.

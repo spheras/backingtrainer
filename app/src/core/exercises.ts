@@ -19,8 +19,9 @@ import {
   type Recipe,
   type Span,
 } from './drills';
+import { computed } from 'vue';
 import { t, tone } from './i18n';
-import { PATH, STAGES } from './path';
+import { teacher, type Stage } from './teachers';
 
 /* What the exercises are called, and how they come into the app as one more piece. The music is in core/drills.ts. */
 
@@ -64,7 +65,7 @@ export const SPAN_NAMES: Record<Span, string> = {
   5: 'Five notes',
   1: 'One octave',
   2: 'Two octaves',
-  3: 'The whole flute',
+  3: 'From end to end',
 };
 export const ART_NAMES: Record<Art, string> = {
   tongued: 'Tongued',
@@ -152,8 +153,10 @@ export const words = (r: Recipe) => ({
   about: t(ABOUT[r.kind]),
 });
 
-const made = new Map<string, Drill>(),
-  steps = new Map(PATH.map((s) => [s.id, s]));
+const made = new Map<string, Drill>();
+/** The way through the exercises that the teacher at hand has chosen */
+export const way = computed(() => (teacher.value?.path ?? []).filter((s) => read(s.id)));
+const steps = computed(() => new Map(way.value.map((s) => [s.id, s])));
 const music = (id: string): Drill | null => {
   const r = read(id);
   if (!r) return null;
@@ -166,31 +169,33 @@ export function drillInfo(id: string): PieceInfo | null {
     r = m && read(id);
   if (!r) return null;
   const w = words(r),
-    s = steps.get(id);
+    s = steps.value.get(id);
   return {
     ...m.info,
     ...w,
-    ...(s && { title: t(s.title), subtitle: `${w.title} · ${w.subtitle}`, about: t(s.purpose) }),
+    ...(s && { title: s.title, subtitle: `${w.title} · ${w.subtitle}`, about: s.purpose }),
   };
 }
 export const drillCard = (id: string | null): PieceCard | null => (id && isDrill(id) ? drillInfo(id) : null);
 export const drillScore = (id: string) => new TextEncoder().encode(music(id)!.xml).buffer as ArrayBuffer;
 
-/** Level of the step number `i` */
-export const levelOf = (i: number) => {
-  let n = 0;
-  while (i >= 0) i -= STAGES[n++];
-  return n;
-};
-/** Where one is in the path: what is easier than one's level is taken as known */
-export const nextStep = (states: Record<string, PieceState | undefined>, level: number): string => {
-  const left = PATH.map((s, i) => ({ id: s.id, i })).filter((s) => !states[s.id]?.completed);
-  return (left.find((s) => levelOf(s.i) >= level) ?? left[0] ?? PATH[0]).id;
+/** Where one is in the path: what is easier than one's level is taken as known. null: there is no path. */
+export const nextStep = (
+  states: Record<string, PieceState | undefined>,
+  level: number,
+  path: Stage[] = way.value,
+): string | null => {
+  const left = path.filter((s) => !states[s.id]?.completed);
+  return (left.find((s) => s.level >= level) ?? left[0] ?? path[0])?.id ?? null;
 };
 /** The one that comes after this in the path and has not been finished */
-export const following = (id: string, states: Record<string, PieceState | undefined>) => {
-  const i = PATH.findIndex((s) => s.id === id);
-  return i < 0 ? null : drillCard(PATH.slice(i + 1).find((s) => !states[s.id]?.completed)?.id ?? null);
+export const following = (
+  id: string,
+  states: Record<string, PieceState | undefined>,
+  path: Stage[] = way.value,
+) => {
+  const i = path.findIndex((s) => s.id === id);
+  return i < 0 ? null : drillCard(path.slice(i + 1).find((s) => !states[s.id]?.completed)?.id ?? null);
 };
 
 /* ── The bench ───────────────────────────────────────── */

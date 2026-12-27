@@ -24,14 +24,6 @@ export const blank = (
   last: 0,
 });
 
-/** What can be chosen for a note that has several fingerings, as it sounds. To call them something else, change it here and in `es.ts`. */
-const FINGERINGS = [
-  { notes: [70, 82], names: ['thumb', '1 + 1', 'lever'] }, // B♭; the one above has a fingering of its own
-  { notes: [66, 78, 90], names: ['ring finger', 'middle finger'] }, // F♯
-];
-export const fingerings = (midi: number): string[] =>
-  FINGERINGS.find((f) => f.notes.includes(midi))?.names ?? [];
-
 /** The notes of a score, as they sound whatever the instrument it is written for */
 export function basisOf(
   p: { notes: [q: number, d: number, midi: number][]; events: { q: number; rest: boolean }[] },

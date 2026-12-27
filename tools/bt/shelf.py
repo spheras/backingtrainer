@@ -1,6 +1,6 @@
-"""Takes pieces from the factory to the sources of a library: our second one, https://github.com/tutti-academy/tutti-flute
+"""Takes pieces from the factory to the sources of the library of a teacher: https://github.com/tutti-academy/tutti-flute
 
-    python -m bt.shelf LIBRARY [--from CONTENT] [id ...]
+    python -m bt.shelf LIBRARY [--from CONTENT] [id ...]     without ids, all that is hers (`THEIRS` in bt/build.py) and is not there or has changed
 
 Leaves in LIBRARY/pieces what a person would write (score, page, recording), with what only the factory knows
 in `.more.json`, and puts there today's program and guide. A work is named whole: `telemann-canon-1`."""
@@ -11,6 +11,7 @@ import shutil
 import sys
 from pathlib import Path
 
+from . import build as factory
 from .library import ABOUT_LIBRARY, Fault, build, notes_of
 
 APP = Path(__file__).resolve().parents[2]
@@ -54,6 +55,25 @@ def page(p, es):
     return "\n".join(lines) + "\n"
 
 
+def hers(source, to):
+    """The pieces and the works of a teacher that are not in the library as they are here"""
+    out = {}
+    for f in sorted(source.glob("*/piece.json")):
+        p = json.loads(f.read_text("utf-8"))
+        there = to / "pieces" / f.parent.name
+        if p["collection"] not in factory.THEIRS or p.get("private"):
+            continue
+        if all(
+            Path(f"{there}{b}").exists() and Path(f"{there}{b}").read_bytes() == (f.parent / a).read_bytes()
+            for a, b in FILES.items()
+            if (f.parent / a).exists()
+        ):
+            continue
+        whole = re.search(r" · \d+$", p["title"])
+        out[f.parent.name.rsplit("-", 1)[0] if whole else f.parent.name] = 1
+    return list(out)
+
+
 def main(args):
     source = APP / "app/public/content"
     if "--from" in args:
@@ -63,11 +83,12 @@ def main(args):
     to, ids = Path(args[0]), args[1:]
     (to / "docs").mkdir(exist_ok=True)
     shutil.copy(APP / "tools/bt/library.py", to)
-    shutil.copy(APP / "docs/make-a-library.md", to / "docs")
+    for guide in ("make-a-library", "make-a-teacher"):
+        shutil.copy(APP / f"docs/{guide}.md", to / "docs")
     es = json.loads((source / "es.json").read_text("utf-8"))
     works = json.loads((source / "index.json").read_text("utf-8"))["works"]
     said = notes_of(to / "library.txt", ABOUT_LIBRARY)
-    for want in ids:
+    for want in ids or hers(source, to):
         found = [source / want] if (source / want).is_dir() else sorted(source.glob(f"{want}-[0-9]*"))
         if not found:
             raise Fault(f"there is no {want} in {source}")
@@ -78,7 +99,10 @@ def main(args):
                 if (d / a).exists():
                     shutil.copy(d / a, f"{at}{b}")
             Path(f"{at}.txt").write_text(page(p, es.get(d.name, {})), "utf-8", newline="\n")
-            more = {k: p[k] for k in ("map", "played", "band", "swing") if p.get(k)}
+            if not p.get("played") and len(p["solo"][0]) > 3:
+                # the ornaments and the strength of each note, measured in the performance: the score does not say them
+                p["played"] = [x for x in (p["solo"], p.get("second")) if x]
+            more = {k: p[k] for k in ("map", "played", "band", "swing", "fire") if p.get(k)}
             Path(f"{at}.more.json").write_text(json.dumps(more, separators=(",", ":")), "utf-8")
         for key, text in (
             (f"work.{want}", works.get(want)),

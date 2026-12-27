@@ -2,8 +2,8 @@
 import { computed, onMounted, ref } from 'vue';
 import { t } from '../core/i18n';
 import { LEVELS } from '../core/practice';
-import type { Unit } from '../core/course';
 import { before, course, over, progressOf, unit } from '../core/teacher';
+import type { Unit } from '../core/teachers';
 import Level from './Level.vue';
 /** The whole course as a stave that winds down the page: a note for each unit, and where one is */
 const emit = defineEmits<{ pick: [u: Unit] }>();
@@ -62,7 +62,7 @@ onMounted(() => el.value?.querySelector('.now')?.scrollIntoView({ block: 'center
         <path d="M43 40V6" />
         <ellipse cx="32" cy="42" rx="13" ry="9.500" transform="rotate(-20 32 42)" />
         <path v-if="x.done" class="ck" d="M26.500 42l4 4 7-8" /></svg
-      ><b>{{ t(x.u.title) }}</b
+      ><b>{{ x.u.title }}</b
       ><small v-if="x.now">{{ t('You are here') }} · {{ Math.round(progressOf(x.u).part * 100) }} %</small>
     </button>
   </div>

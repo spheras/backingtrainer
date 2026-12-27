@@ -1,0 +1,302 @@
+import { computed, reactive, shallowRef } from 'vue';
+import type { Tone } from '../audio/voice';
+import { OURS } from './homes';
+import { drawer, libraries, shelves, type Library } from './libraries';
+import { db, getKV, setKV } from './db';
+import { pull, Trouble } from './door';
+import { mp3Seconds, Refused, speechOf, teacherOf, TUTOR, webpSize } from './guard';
+import { lang, t } from './i18n';
+import { RULES, type Rules } from './lesson';
+import type { Profile } from './types';
+import { WORDS, type Occasion } from './words';
+
+/**
+ * Who can teach. A teacher lives in a library, in a repository of their own (docs/design/teachers.md), and comes with it: how they look, what
+ * they say, the course, the advice on each piece, the instrument and how it sounds. All of it is data, read through the same door as the pieces.
+ * What one of them does not bring, the app has.
+ */
+
+/** A theme of the course */
+export interface Unit {
+  /** kept for ever: the progress of people hangs from it */ id: string;
+  level: 1 | 2 | 3 | 4 | 5;
+  title: string;
+  /** what one will be able to do at the end */ aim: string;
+  /** what the teacher asks to listen to while practising it */ listen?: string;
+  /** exercises of sound (core/drills.ts) */ sound: string[];
+  /** scales, arpeggios, patterns and articulation, in the keys of its works */ technique: string[];
+  studies: string[];
+  /** to choose from: one or two finish the unit */ works: string[];
+  /** for two */ duet?: string;
+}
+/** A step of the way through the exercises, for whoever goes on their own */
+export interface Stage {
+  id: string;
+  title: string;
+  purpose: string;
+  /** 1 to 5 */ level: number;
+}
+export interface Instrument {
+  id: string;
+  /** as the pieces call it: “Flute” */ name: string;
+  /** as it is chosen: “Transverse flute” */ title: string;
+  /** semitones from what sounds to what is written for it */ transpose?: number;
+  /** what a student reaches without trouble, as it sounds */ low: number;
+  high: number;
+  fingerings?: { notes: number[]; names: string[] }[];
+  tones?: Tone[];
+}
+/** teacher.json, as it is checked by core/guard.ts */
+export interface Script {
+  name: string;
+  says: string;
+  voice?: { who?: 'woman' | 'man'; pitch?: number; rate?: number };
+  instrument: Instrument;
+  places?: Record<string, [left: number, top: number, width: number]>;
+  course: Unit[];
+  path?: { stages?: number[]; steps?: Omit<Stage, 'level'>[] };
+  notes?: Record<string, string>;
+  words?: Partial<Record<Occasion, string[]>>;
+  rules?: { [K in keyof Rules]?: Partial<Rules[K]> };
+}
+/** What is kept of one of them, in the database: the drawings and the voice go to the drawer of the library */
+interface Kept {
+  revision: string;
+  files: Record<string, number>;
+  script: Script;
+  speech: Record<string, Record<string, string>>;
+}
+export interface Teacher extends Omit<Script, 'rules' | 'path' | 'words' | 'notes'> {
+  /** that of the library where they live */ id: string;
+  notes: Record<string, string>;
+  path: Stage[];
+  rules: Rules;
+  has: (picture: string) => boolean;
+}
+
+const kept = shallowRef<Record<string, Kept>>({});
+/** The languages that the app speaks */
+const SPOKEN = ['es', 'en'];
+
+/** Those of the libraries that are on, in the language in use, and with the pieces by the names that they have here */
+export const teachers = computed<Teacher[]>(() =>
+  libraries.value.flatMap((l) => {
+    const k = kept.value[l.id];
+    return l.on && k ? [told(l, k)] : [];
+  }),
+);
+function told(l: Library, k: Kept): Teacher {
+  const s = k.script,
+    say = l.languages[0] === lang.value ? undefined : (k.speech[lang.value] ?? k.speech.en),
+    x = (text: string) => (say && Object.hasOwn(say, text) ? say[text] : text),
+    mine = new Set(shelves.value[l.id]?.cards.map((c) => c.id));
+  /** Of their own library, or else of the app or of the library that is named */
+  const id = (p: string) => (mine.has(`${l.id}:${p}`) ? `${l.id}:${p}` : p);
+  return {
+    ...s,
+    id: l.id,
+    says: x(s.says),
+    instrument: { ...s.instrument, title: x(s.instrument.title) },
+    course: s.course.map((u) => ({
+      ...u,
+      title: x(u.title),
+      aim: x(u.aim),
+      ...(u.listen && { listen: x(u.listen) }),
+      studies: u.studies.map(id),
+      works: u.works.map(id),
+      ...(u.duet && { duet: id(u.duet) }),
+    })),
+    notes: Object.fromEntries(Object.entries(s.notes ?? {}).map(([p, text]) => [id(p), x(text)])),
+    path: (s.path?.steps ?? []).map((p, i) => ({
+      id: p.id,
+      title: x(p.title),
+      purpose: x(p.purpose),
+      level: levelOf(i, s.path?.stages ?? []),
+    })),
+    rules: {
+      ...RULES,
+      ...s.rules,
+      share: { ...RULES.share, ...s.rules?.share },
+      room: { ...RULES.room, ...s.rules?.room },
+    },
+    has: (picture) => `${picture}.webp` in k.files,
+  };
+}
+
+/** `stages`: how many steps there are of each level */
+const levelOf = (i: number, stages: number[]) => {
+  let n = 0;
+  while (i >= 0 && n < 5) i -= stages[n++] ?? 0;
+  return n || 1;
+};
+
+/** Whose student the person at hand is. Until there was a choice, everybody was of the first one. */
+export const mine = shallowRef<Pick<Profile, 'teacher'> | null>(null);
+export const OURS_ID = OURS.id;
+export const teacherId = computed(() => mine.value?.teacher ?? OURS_ID);
+export const teacher = computed(() => teachers.value.find((x) => x.id === teacherId.value) ?? null);
+/** The instrument at hand. Without a teacher, the flute, which is what there was. */
+export const FLUTE = {
+  id: 'flute',
+  name: 'Flute',
+  title: 'Transverse flute',
+  transpose: 0,
+  low: 60,
+  high: 93,
+};
+export const instrument = computed<Instrument>(() => teacher.value?.instrument ?? FLUTE);
+
+const day = () => Math.floor((Date.now() - new Date().getTimezoneOffset() * 6e4) / 864e5);
+/** What a teacher says on an occasion, in their own words or in those of the app. With several to choose from, another one each day. */
+export function saidBy(id: string, o: Occasion, ...args: unknown[]): string {
+  const k = kept.value[id],
+    l = teachers.value.some((x) => x.id === id) ? k?.script.words?.[o] : undefined;
+  if (!l?.length) return t(WORDS[o], ...args);
+  const s = l[(day() + o.length) % l.length],
+    own = libraries.value.find((x) => x.id === id)?.languages[0] === lang.value,
+    say = own ? undefined : (k.speech[lang.value] ?? k.speech.en);
+  return (say && Object.hasOwn(say, s) ? say[s] : s).replace(/\{(\d)\}/g, (_, i) => String(args[+i] ?? ''));
+}
+export const phrase = (o: Occasion, ...args: unknown[]) => saidBy(teacherId.value, o, ...args);
+/** The name of something of the instrument, a fingering or itself: said by the teacher, or by the app */
+export function called(name: string): string {
+  const say = kept.value[teacherId.value]?.speech[lang.value];
+  return say && Object.hasOwn(say, name) ? say[name] : t(name);
+}
+export const fingerings = (midi: number): string[] =>
+  instrument.value.fingerings?.find((f) => f.notes.includes(midi))?.names ?? [];
+
+/* ── Bringing them ───────────────────────────────────── */
+const key = (id: string) => `teacher/${id}`;
+/** What was brought other times */
+export async function openTeachers() {
+  const all: Record<string, Kept> = {};
+  for (const l of libraries.value) {
+    const k = l.teacher && (await getKV<Kept>(key(l.id)));
+    if (k) all[l.id] = k;
+  }
+  kept.value = all;
+}
+/** Brings what is new of the teacher of a library, or takes away one that is not there any more. -> whether something changed */
+export async function meet(l: Library): Promise<boolean> {
+  const now = kept.value[l.id],
+    w = l.teacher;
+  if (!w) {
+    if (!now) return false;
+    const { [l.id]: _, ...rest } = kept.value;
+    kept.value = rest;
+    await (await db()).delete('kv', key(l.id));
+    return true;
+  }
+  if (now?.revision === w.revision) return false;
+  const get = (f: string) => pull(`${l.url}teacher/${f}?v=${w.revision}`, TUTOR.json, { bytes: w.files[f] });
+  try {
+    const script = teacherOf(await get('teacher.json')),
+      speech: Kept['speech'] = {};
+    for (const x of SPOKEN) if (w.files[`${x}.json`]) speech[x] = speechOf(await get(`${x}.json`));
+    const k: Kept = { revision: w.revision, files: w.files, script, speech };
+    kept.value = { ...kept.value, [l.id]: k };
+    undress(l.id);
+    await setKV(key(l.id), k);
+    void clear(l.id, w.revision);
+    return true;
+  } catch (e) {
+    if (e instanceof Refused) throw new Trouble('broken', `teacher: ${e.message}`);
+    throw e;
+  }
+}
+
+/* ── How they look and sound ─────────────────────────── */
+const box = async (id: string) => {
+  try {
+    return 'caches' in self ? await caches.open(drawer(id)) : null;
+  } catch {
+    return null;
+  }
+};
+/** A drawing or the voice of a teacher: the one that is kept, or the one that is published */
+async function file(id: string, f: string): Promise<ArrayBuffer> {
+  const k = kept.value[id],
+    l = libraries.value.find((x) => x.id === id);
+  if (!k || !l || !k.files[f]) throw new Trouble('missing');
+  const url = new URL(`./content/@${id}/teacher/${f}?v=${k.revision}`, document.baseURI).href,
+    c = await box(id),
+    hit = await c?.match(url);
+  if (hit) return hit.arrayBuffer();
+  const b = await pull(`${l.url}teacher/${f}?v=${k.revision}`, f.endsWith('.mp3') ? TUTOR.mp3 : TUTOR.webp, {
+    bytes: k.files[f],
+  });
+  await c
+    ?.put(url, new Response(b.slice(0), { headers: { 'content-length': String(b.byteLength) } }))
+    .catch(() => {});
+  return b;
+}
+/** Throws away the drawings of before */
+async function clear(id: string, revision: string) {
+  const c = await box(id);
+  for (const r of (await c?.keys()) ?? [])
+    if (r.url.includes('/teacher/') && !r.url.endsWith(`?v=${revision}`)) await c!.delete(r);
+}
+/** Addresses of the drawings of each one, once they are here */
+const looks = reactive<Record<string, Record<string, string>>>({}),
+  dressing = new Map<string, Promise<void>>();
+export const look = (id: string, picture: string): string | undefined => looks[id]?.[picture];
+/** Brings all of their drawings, decoded: a mouth that had to be fetched would come late */
+export function dress(id: string): Promise<void> {
+  const k = kept.value[id];
+  if (!k) return Promise.resolve();
+  let p = dressing.get(id);
+  if (!p) {
+    const all = Object.keys(k.files).filter((f) => f.endsWith('.webp')),
+      one = async (f: string) => {
+        const b = await file(id, f),
+          [w, h] = webpSize(b);
+        if (Math.max(w, h) > TUTOR.wide) throw new Refused(`${f}: too big`);
+        const url = URL.createObjectURL(new Blob([b], { type: 'image/webp' })),
+          i = new Image();
+        i.src = url;
+        await i.decode().catch(() => {});
+        return [f.slice(0, -5), url] as const;
+      };
+    p = (async () => {
+      // The face and the instrument first, which are what is seen of somebody one does not know yet
+      const first = all.filter((f) => /^(face|instrument)\./.test(f));
+      looks[id] = Object.fromEntries(await Promise.all(first.map(one)));
+      const rest = await Promise.all(all.filter((f) => !first.includes(f)).map(one));
+      looks[id] = { ...looks[id], ...Object.fromEntries(rest) };
+    })();
+    dressing.set(id, p);
+    p.catch(() => dressing.delete(id)); // without a connection it will be another time
+  }
+  return p.catch(() => {});
+}
+function undress(id: string) {
+  for (const url of Object.values(looks[id] ?? {})) URL.revokeObjectURL(url);
+  delete looks[id];
+  dressing.delete(id);
+}
+/** The notes with which the guide plays, in the instrument at hand; null if it has none, or if they cannot be brought now */
+export async function voiceNotes(): Promise<{ id: string; tones: Tone[]; data: ArrayBuffer } | null> {
+  const x = teacher.value;
+  if (!x?.instrument.tones) return null;
+  try {
+    const data = await file(x.id, 'voice.mp3'),
+      s = mp3Seconds(data);
+    return s && s <= 61
+      ? { id: `${x.id}/${kept.value[x.id].revision}`, tones: x.instrument.tones, data }
+      : null;
+  } catch {
+    return null;
+  }
+}
+/** Whether a library says that somebody teaches with it, and they are not here as they are now. Ours has somebody since the end of 2026: if it
+ *  does not say so, what is here is from before. */
+export const lacking = (l: Library) =>
+  l.teacher?.revision !== kept.value[l.id]?.revision || (l.id === OURS_ID && !l.teacher);
+/** Its library is removed */
+export async function forget(id: string) {
+  const { [id]: _, ...rest } = kept.value;
+  kept.value = rest;
+  undress(id);
+  await (await db()).delete('kv', key(id));
+}

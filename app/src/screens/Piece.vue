@@ -234,11 +234,7 @@ async function remove() {
             {{ t('A score to play on your own: no accompaniment, and a metronome if you want it.') }}
           </p>
           <p v-if="card.duo" class="dim">
-            {{
-              card.library
-                ? t('For two: choose which part you play, and the other one plays along.')
-                : t('For two flutes: choose which part you play, and the other one plays along.')
-            }}
+            {{ t('For two: choose which part you play, and the other one plays along.') }}
           </p>
           <p v-else-if="info.parts?.length" class="dim">
             {{ t('Playing with you: {0}.', info.parts.map((x) => t(x).toLowerCase()).join(', ')) }}

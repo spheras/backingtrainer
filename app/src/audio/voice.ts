@@ -1,5 +1,4 @@
-import tones from '../assets/flute.json';
-import url from '../assets/flute.mp3?url';
+import { voiceNotes } from '../core/teachers';
 
 /** quarter, length in quarters, midi and, if it was measured from a performance, how strongly it is played */
 export type Sung = [q: number, d: number, midi: number, v?: number];
@@ -11,8 +10,8 @@ export interface Tone {
 }
 
 /*
- * The flute that guides is never downloaded: it is played here from nine real notes, with the loudness each one had in the performance the
- * factory measured (tools/bt/voice.py, which holds the same player to test with). It becomes ordinary samples: speed, loops and the ear treat it as a recording.
+ * The instrument that guides is never downloaded for each piece: it is played here from a few real notes that its teacher brings (nine, for the
+ * flute), with the loudness each one had in the performance the factory measured (tools/bt/voice.py, which holds the same player to test with). It becomes ordinary samples: speed, loops and the ear treat it as a recording.
  */
 /** Share of the work that goes in the notes; the rest is the hall */
 const NOTES = 0.6;
@@ -29,7 +28,7 @@ export async function mix(
   rate: number,
   seconds: number,
   x: Float32Array,
-  L: Tone[] = tones,
+  L: Tone[],
   tell: (f: number) => void = () => {},
 ): Promise<Float32Array<ArrayBuffer>> {
   const out = new Float32Array(Math.ceil(seconds * rate)),
@@ -81,17 +80,14 @@ export async function mix(
   return out;
 }
 
-let pack: Promise<Float32Array> | null = null;
-/** The nine notes, at the rate of the player. Half a megabyte, once. */
-function samples(ctx: BaseAudioContext) {
-  pack ??= (async () => {
-    const r = await fetch(url);
-    if (!r.ok) throw new Error(String(r.status));
-    return (await ctx.decodeAudioData(await r.arrayBuffer())).getChannelData(0);
-  })();
-  pack.catch(() => {
-    pack = null;
-  });
+let pack: { id: string; tones: Tone[]; x: Float32Array } | null = null;
+/** The notes of the instrument at hand, at the rate of the player: half a megabyte, once */
+async function samples(ctx: BaseAudioContext) {
+  const v = await voiceNotes();
+  if (!v) return null;
+  const id = `${v.id}/${ctx.sampleRate}`;
+  if (pack?.id !== id)
+    pack = { id, tones: v.tones, x: (await ctx.decodeAudioData(v.data)).getChannelData(0) };
   return pack;
 }
 
@@ -105,7 +101,9 @@ export async function voice(
 ): Promise<Float32Array<ArrayBuffer>> {
   let dry: Float32Array<ArrayBuffer>;
   try {
-    dry = await mix(notes, sec, ctx.sampleRate, seconds, await samples(ctx), tones, (f) => tell(f * NOTES));
+    const s = await samples(ctx);
+    if (!s) return plain(notes, sec, ctx.sampleRate, seconds);
+    dry = await mix(notes, sec, ctx.sampleRate, seconds, s.x, s.tones, (f) => tell(f * NOTES));
   } catch {
     return plain(notes, sec, ctx.sampleRate, seconds);
   }

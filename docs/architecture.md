@@ -24,7 +24,7 @@ The floor is Chrome 95, Firefox 114 and Safari 15.4, because the engraver (Verov
 
 ## The guide flute
 
-It is not recorded: `audio/voice.ts` plays it on the spot from six real notes (`assets/flute.mp3`, made by `python -m bt.voice`) and the strength of each note, which `bt/voice.py` measures in the performance of the factory (the fourth number of each note of `solo`). Both files are the same instrument: what changes in one changes in the other. It is off by default and is not prepared until somebody asks for it; meanwhile the music waits, showing the percentage, and goes on from the same bar. Its hall is worked out in a thread of its own (`audio/hall.ts`), with very long blocks: the convolver of the browser took five seconds for a long duet, and four times more on a tablet.
+It is not recorded: `audio/voice.ts` plays it on the spot from the real notes that the teacher at hand brings (six for the flute: `voice.mp3`, made by `python -m bt.voice`; without any, a plain sound) and the strength of each note, which `bt/voice.py` measures in the performance of the factory (the fourth number of each note of `solo`). Both files are the same instrument: what changes in one changes in the other. It is off by default and is not prepared until somebody asks for it; meanwhile the music waits, showing the percentage, and goes on from the same bar. Its hall is worked out in a thread of its own (`audio/hall.ts`), with very long blocks: the convolver of the browser took five seconds for a long duet, and four times more on a tablet.
 
 ## The score
 
@@ -72,7 +72,7 @@ It is not recorded: `audio/voice.ts` plays it on the spot from six real notes (`
 
 ## Catalogue
 
-Filters with counts are in `core/filter.ts` (a new facet is one entry in `FACETS`) and orders in `core/catalog.ts`. The filter at hand (`ui/Bar.vue`) is that of the order in use (`BAR`), and what was chosen stays when the order changes. The style of each composer is in `core/eras.ts`; a test says if somebody is missing. The movements of a work (`work-1`, “Work · 1”) are shown as a single card (`core/works.ts`, `Work.vue`) and played one after another (`route.suite`). The instrument comes with the teacher, and for now there is one, for the flute. What depends on it (transposition, comfortable range) is in `core/instruments.ts`: `OURS` says which one is played. The course, the fingerings, the live voice and what the ear expects are still those of the flute; `docs/design/teachers.md` says how they will come with each teacher.
+Filters with counts are in `core/filter.ts` (a new facet is one entry in `FACETS`) and orders in `core/catalog.ts`. The filter at hand (`ui/Bar.vue`) is that of the order in use (`BAR`), and what was chosen stays when the order changes. The style of each composer is in `core/eras.ts`; a test says if somebody is missing. The movements of a work (`work-1`, “Work · 1”) are shown as a single card (`core/works.ts`, `Work.vue`) and played one after another (`route.suite`). The instrument comes with the teacher (`core/teachers.ts`): its range, transposition, fingerings and the notes of the guide. Without one it is the flute, which is what there was. What the ear expects is the same for all of them.
 
 Pictures: portraits in `core/portraits.ts`, one file each in `assets/people` (public domain, cut out by `tools/bt/bust.py`; or drawn as engravings on a transparent ground, `tools/bt/drawn.py`, and then listed in `DRAWN` for the credits); the cover tints them with the colours of the piece. A picture made for one piece goes before the portrait: `python -m bt.scene picture.png <id> [left top side]` leaves it in `assets/scenes`. The icons of the app come from `docs/icon.png`: `python -m bt.icon`.
 
@@ -97,13 +97,21 @@ What each library brings is kept in its own drawer of the cache, `bt-library-<id
 They are written on the device from a rule, and nothing is stored: `core/drills.ts` turns a recipe (kind, key, mode, range and articulation) into MusicXML and the same card as any piece (`made: true`), so the stand does not know the difference. `content.ts` hands them over as if they had been downloaded, and they are not in `pieces`: neither the catalogue nor its counts nor the suggestions see them.
 
 - **The recipe is the id** (`x.thirds.A.major.2.slur2`), and the progress of people hangs from it: what an id plays never changes. If a rule has to say something else, it gets a new name. A test keeps the sum of the notes of every kind.
-- The chosen path is `core/path.ts` (Spanish in `core/es-path.ts`), in the order of the levels, which are worked out from the notes as `tools/bt/level.py` does; `STAGES` says how many there are of each, and a test says if one is out of place. What the exercises are called is in `core/exercises.ts`.
+- The chosen path comes with the teacher (`path` in teacher.json), in the order of the levels, which are worked out from the notes as `tools/bt/level.py` does; `stages` says how many there are of each. Without a teacher there is only the bench. What the exercises are called is in `core/exercises.ts`.
 - `tests/drills.ts` reads back all of them, more than fourteen thousand, as a player would: bars, accidentals, range, slurs, breaths and the last note. `tests/drills-page.ts` has Verovio draw every kind, key and range and listens to its complaints. A new fault is a line there.
 - The drone (`audio/drone.ts`) goes into the engine in the place of the band, so it follows the loops and the speed and the ear can take it away from the microphone. It has a little air on purpose: a sound that never changes does not say when it was played, and without that delay the ear took the drone for the player.
 
 ## The class
 
-`docs/design/class.md` has the why. The course is in `core/course.ts`; the rules, pure and tested, in `core/lesson.ts` and `core/brief.ts`; `core/teacher.ts` puts the state of the app around them and has everything she says. `screens/Class.vue` is the first page while she is hired, and `screens/Welcome.vue` the first day.
+`docs/design/class.md` has the why. The course comes with the teacher; the rules, pure and tested, in `core/lesson.ts` and `core/brief.ts`; `core/teacher.ts` puts the state of the app around them. `screens/Class.vue` is the first page for whoever has a teacher, and `screens/Welcome.vue` the first day.
+
+**Teachers are data, and live in the libraries** (`docs/make-a-teacher.md`, `docs/design/teachers.md`). `core/teachers.ts` brings them (`meet`), keeps the JSON in the database and the drawings and the voice in the drawer of the library, and gives them to the rest with their sentences already in the language in use. `library.json` says who there is and with what `revision`; `renew` in `core/state.ts` brings what is new, once a day. What a teacher does not say is in `core/words.ts`, and what they do not rule, in `RULES`. A drawing that is not there is not seen. Nothing outside the library of Aurelia knows her name.
+
+- The id of a teacher is that of the library. `profile.teacher` says whose class one is in; what the others know of the student waits in `TutorPrefs.others`, and `follow` changes one for the other. `enrolled`, `hall` and `desk` (`core/teacher.ts`) are for whoever has several: with more than one, one chooses a door (`ui/Hall.vue`) on opening the app. Only the head of the academy enrols and takes off the list (`ui/Desk.vue`), and nothing changes until the end.
+- Sessions say with whom they were (`teacher`), except those with Aurelia, who was there before the others. The level is worked out only from those of the teacher at hand; minutes, streak and statistics belong to the person.
+- On 2026-12-27 a hundred and twenty-two pieces went with her from the app to her library, and with them the progress: `core/moved.ts`, in the upgrade of the database and in every copy that is restored.
+- Tunes that any instrument can play stay in the app, and each teacher names them in their course with advice of their own.
+- The end-to-end tests have no teacher unless they ask for one: `a.flute()` lends the library that is on this computer.
 
 - A stand opened from the class has `lesson` in its route: then `Results.vue` obeys `verdict()`, and going back leads to the class. On children's profiles she does not appear: `ui/Friends.vue` proposes there.
 - `core/speech.ts` knows nothing about the settings, so that the tests can use it without a page: whoever calls it says whether it is aloud. `mouth` is what `ui/Face.vue` draws, with voice or without.
@@ -129,7 +137,7 @@ Spanish if the browser asks for it, English for everybody else; it can be chosen
 
 - The splash screen is whole in `index.html`, with the name already drawn as an outline, so that it does not wait for the app nor for its fonts. `vite.config.ts` moves the stylesheet after it: in the head it would hold back the first drawing. `core/splash.ts` takes it away when there is a screen behind, and not before 2.2 s the first time, when its picture is whole: four pieces (`docs/icon-parts.webp`, `docs/icon-instruments.webp`) that `python -m bt.icon` puts in their places. A touch takes it away at once.
 - On a phone or a tablet, before anything else, `screens/AsApp.vue` advises to install, once (`advise()` in `core/pwa.ts`). It goes before the first conversation because on an iPhone what is done in Safari does not go into the installed app. After a no it is only in the settings. The browser may not offer to install yet (Chrome waits for some use of the page): then the steps are explained.
-- `screens/Welcome.vue` says first what the app is, in one page with a score that moves (`ui/Demo.vue`; `python -m bt.welcome` engraves it), then who there is to learn with (`TEACHERS`), and only then does the teacher come out.
+- `screens/Welcome.vue` says first what the app is, in one page with a score that moves (`ui/Demo.vue`; `python -m bt.welcome` engraves it), then who there is to learn with, and only then does the teacher come out. The libraries are being brought meanwhile (`seek`); if they cannot be reached it says so, and one may go on without anybody.
 
 ## Children
 

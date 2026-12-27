@@ -4,6 +4,8 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { ES } from '../src/core/es';
 import { guess, plural, speak, t, tone } from '../src/core/i18n';
 import { profileNow, speakerNow } from '../src/core/once';
+import TEACHER from '../src/core/schemas/teacher.json';
+import { WORDS } from '../src/core/words';
 
 const files = (d: string): string[] =>
   readdirSync(d, { withFileTypes: true }).flatMap((e) =>
@@ -46,13 +48,19 @@ describe('the two languages', () => {
   });
   it('and so are the tables of the teacher, which are translated on being shown', () => {
     const src = readFileSync('src/core/teacher.ts', 'utf8');
-    for (const name of ['KINDS', 'TIPS', 'TEACHERS', 'SUBJECTS']) {
+    for (const name of ['KINDS', 'TIPS', 'SUBJECTS', 'STARTS']) {
       const table = src.match(new RegExp(String.raw`export const ${name}\b[^=]*= ([[{][\s\S]*?\n[\]}])`))![1],
         l = [...table.matchAll(new RegExp(STR, 'g'))].map((m) => m[1].replace(/\\(.)/g, '$1'));
       expect(l.length).toBeGreaterThan(3);
-      expect(
-        l.filter((x) => !(x in ES) && !/^(aurelia|Aurelia|flute|sax|melodica|recorder)$/.test(x)),
-      ).toEqual([]);
+      expect(l.filter((x) => !(x in ES) && !/^(sax|melodica|recorder)$/.test(x))).toEqual([]);
+    }
+  });
+  it('and what a teacher says when they have no words of their own, for the same occasions as in the format', () => {
+    expect(Object.values(WORDS).filter((x) => !(x in ES))).toEqual([]);
+    expect(Object.keys(WORDS)).toEqual(Object.keys(TEACHER.properties.words.properties));
+    for (const [k, text] of Object.entries(WORDS)) {
+      const told = (TEACHER.properties.words.properties as Record<string, { description: string }>)[k];
+      expect(gaps(text), k).toBe(gaps(told.description));
     }
   });
   it('with the same gaps', () =>

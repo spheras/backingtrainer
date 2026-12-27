@@ -3,7 +3,6 @@ import { drone } from '../src/audio/drone';
 import { judge, type Expected } from '../src/audio/judge';
 import { drill, everyDrill, isDrill, KINDS, read, write, type Kind } from '../src/core/drills';
 import { ES } from '../src/core/es';
-import { ES_PATH } from '../src/core/es-path';
 import {
   ART_NAMES,
   drillCard,
@@ -14,7 +13,6 @@ import {
   ground,
   KIND_NAMES,
   keyTime,
-  levelOf,
   MODE_NAMES,
   nextStep,
   sleepy,
@@ -22,8 +20,8 @@ import {
   words,
 } from '../src/core/exercises';
 import { speak } from '../src/core/i18n';
-import { PATH, STAGES } from '../src/core/path';
 import { newState } from '../src/core/practice';
+import type { Stage } from '../src/core/teachers';
 
 vi.stubGlobal('document', { documentElement: {} });
 afterEach(() => speak('es'));
@@ -82,33 +80,24 @@ describe('the recipes', () => {
     `);
   }, 30000);
 });
+/** Three steps of the first level and two of the third */
+const PATH: Stage[] = [
+  ['x.long.G.major.5.tongued', 1],
+  ['x.scale.G.major.5.legato', 1],
+  ['x.scale.G.major.1.legato', 1],
+  ['x.thirds.D.major.1.slur2', 3],
+  ['x.arpeggio.F.major.2.legato', 3],
+].map(([id, level]) => ({ id, level, title: '', purpose: '' }) as Stage);
 describe('the path', () => {
-  it('goes from the easiest to the hardest, with steps that exist', () => {
-    expect(PATH.length).toBeGreaterThanOrEqual(80);
-    expect(PATH.filter((s) => !read(s.id))).toEqual([]);
-    expect(new Set(PATH.map((s) => s.id)).size).toBe(PATH.length);
-    expect(STAGES.reduce((a, b) => a + b)).toBe(PATH.length);
-    expect(PATH.filter((s, i) => drillCard(s.id)!.level !== levelOf(i)).map((s) => s.id)).toEqual([]);
-  });
-  it('is told in both languages, in a sentence', () => {
-    for (const s of PATH) {
-      expect(ES_PATH[s.title], s.title).toBeTruthy();
-      expect(ES_PATH[s.purpose], s.purpose).toBeTruthy();
-      expect(s.purpose).toMatch(/^[A-Z].{20,}[.?!]$/);
-      expect(ES_PATH[s.purpose]).toMatch(/[.?!]$/);
-    }
-    expect(Object.keys(ES_PATH).filter((x) => !PATH.some((s) => s.title === x || s.purpose === x))).toEqual(
-      [],
-    );
-  });
   it('goes on where one is', () => {
-    expect(nextStep({}, 1)).toBe(PATH[0].id);
-    expect(nextStep({}, 2)).toBe(PATH[STAGES[0]].id);
-    expect(nextStep(played(PATH[0].id), 1)).toBe(PATH[1].id);
-    expect(following(PATH[0].id, played(PATH[1].id))!.id).toBe(PATH[2].id);
-    expect(following(PATH.at(-1)!.id, {})).toBeNull();
+    expect(nextStep({}, 1, PATH)).toBe(PATH[0].id);
+    expect(nextStep({}, 2, PATH)).toBe(PATH[3].id);
+    expect(nextStep({}, 1, [])).toBeNull();
+    expect(nextStep(played(PATH[0].id), 1, PATH)).toBe(PATH[1].id);
+    expect(following(PATH[0].id, played(PATH[1].id), PATH)!.id).toBe(PATH[2].id);
+    expect(following(PATH.at(-1)!.id, {}, PATH)).toBeNull();
     const all = Object.assign({}, ...PATH.map((s) => played(s.id)));
-    expect(nextStep(all, 3)).toBe(PATH[0].id);
+    expect(nextStep(all, 3, PATH)).toBe(PATH[0].id);
   });
 });
 describe('the names', () => {
@@ -140,7 +129,7 @@ describe('the names', () => {
       title: 'Thirds in A major',
       subtitle: 'Two octaves · Slurred in twos',
     });
-    expect(drillInfo(PATH[0].id)).toMatchObject({ title: PATH[0].title, about: PATH[0].purpose, made: true });
+    expect(drillInfo(PATH[0].id)).toMatchObject({ made: true });
   });
 });
 describe('the bench', () => {

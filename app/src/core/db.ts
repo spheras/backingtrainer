@@ -3,6 +3,7 @@ import type { MarkSheet, PieceInfo, PieceState, Profile, Session, TutorPrefs } f
 import { merge, rebuild, type Merge } from './history';
 import { newState } from './practice';
 import { profileNow } from './once';
+import { allNow, HERS, sessionNow, sheetNow, stateNow } from './moved';
 import { merge as together } from './marks';
 
 export interface ImportedPiece {
@@ -32,9 +33,9 @@ export const db = () =>
   }));
 const real = async () =>
   // The first name of the app: with another one, everybody would lose what they have
-  openDB<Schema>('backingtrainer', 2, {
+  openDB<Schema>('backingtrainer', 3, {
     /** One step for each version: whoever comes from an old one only takes the steps that are missing. Creating a store that exists throws, and all that was kept would seem lost. */
-    upgrade(d, old) {
+    async upgrade(d, old, _, tx) {
       if (old < 1) {
         d.createObjectStore('kv');
         d.createObjectStore('profiles', { keyPath: 'id' });
@@ -48,6 +49,35 @@ const real = async () =>
         const m = d.createObjectStore('marks', { keyPath: 'key' });
         m.createIndex('profile', 'profile');
         m.createIndex('piece', 'piece');
+      }
+      // The music of the flute went to the library of its teacher, and what hangs from it goes after it (core/moved.ts)
+      if (old > 0 && old < 3) {
+        const states = tx.objectStore('states'),
+          sessions = tx.objectStore('sessions'),
+          marks = tx.objectStore('marks'),
+          kv = tx.objectStore('kv');
+        for (const s of await states.getAll()) {
+          const n = stateNow(s);
+          if (n === s) continue;
+          await states.delete(s.key);
+          await states.put(n);
+        }
+        for (const s of await sessions.getAll()) if (sessionNow(s) !== s) await sessions.put(sessionNow(s));
+        for (const m of await marks.getAll())
+          if (sheetNow(m) !== m) {
+            await marks.delete(m.key);
+            await marks.put(sheetNow(m));
+          }
+        for (const k of await kv.getAllKeys())
+          if (k === 'known' || k.startsWith('tutor/')) await kv.put(allNow(await kv.get(k)), k);
+        // Whoever had removed that library, or turned it off, did not know that the teacher would live there
+        await kv.delete('settled');
+        const l = (await kv.get('libraries')) as { id: string; on: boolean }[] | undefined;
+        if (l)
+          await kv.put(
+            l.map((x) => (x.id === HERS ? { ...x, on: true } : x)),
+            'libraries',
+          );
       }
     },
     blocking() {
@@ -164,7 +194,14 @@ export function checkBackup(x: unknown): Backup {
     !(b.marks ?? []).every((m) => typeof m.key === 'string' && [m.marks, m.basis].every(Array.isArray))
   )
     throw new Error('The copy is damaged');
-  return b;
+  // It may be older than the last move of the pieces
+  return {
+    ...b,
+    states: b.states.map(stateNow),
+    sessions: b.sessions.map(sessionNow),
+    marks: b.marks?.map(sheetNow),
+    tutor: b.tutor && allNow(b.tutor),
+  };
 }
 
 /** What a copy would change here. The same practice session is never counted twice. */

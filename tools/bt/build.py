@@ -22,12 +22,14 @@ TEXTS = Path(__file__).resolve().parent.parent / "texts"
 WHO = {
     "id": "tutti",
     "name": "Tutti Academy",
-    "about": "The pieces that come with Tutti Academy, for the transverse flute.",
+    "about": "The pieces that come with Tutti Academy, which any instrument can play.",
     "by": "Tutti Academy",
     "contact": "https://github.com/tutti-academy/tutti-academy.github.io/issues",
     "languages": ["en", "es"],
     "licence": "GPL-3.0-only",
 }
+# What only a flute would play goes with its teacher, to https://github.com/tutti-academy/tutti-flute (bt/shelf.py). The app keeps what any instrument can.
+THEIRS = {"Repertoire", "Sonatas", "Solo flute", "Studies", "Flute duets"}
 CREDITS = "Sounds: Piano in 162 (Ivy Audio), Cams Flute (Campbell Barton) and VSCO 2 Community Edition (Versilian Studios, CC0)."
 
 
@@ -166,6 +168,8 @@ def index():
     L = []
     for f in OUT.glob("*/piece.json"):
         m = json.loads(f.read_text(encoding="utf-8"))
+        if m["collection"] in THEIRS and not m.get("private"):
+            continue
         s = m["solo"]
         k = max(1, len(s) // 28)
         L.append(

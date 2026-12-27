@@ -3,7 +3,11 @@ import CARD from './schemas/card.json';
 import INDEX from './schemas/index.json';
 import LIBRARY from './schemas/library.json';
 import PIECE from './schemas/piece.json';
+import SPEECH from './schemas/speech.json';
+import TEACHER from './schemas/teacher.json';
 import TEXTS from './schemas/texts.json';
+import type { Script } from './teachers';
+import { WORDS } from './words';
 
 /** Libraries are made by other people, so nothing they send is believed. What comes in is copied field by field, and only
  *  what the schemas name gets through (`python -m bt.library schemas` writes them: whoever makes a library is told the same). */
@@ -19,6 +23,8 @@ export const LIMITS = {
     Object.entries(CARD.properties.files.properties).map(([k, v]) => [k, v.maximum]),
   ) as Record<string, number>,
 };
+/** Bytes of each file of a teacher, and pixels of a drawing */
+export const TUTOR = { json: 1_000_000, webp: 250_000, mp3: 1_000_000, wide: 1600 };
 export const LONGEST = CARD.properties.duration.maximum;
 
 export interface Manifest {
@@ -34,6 +40,11 @@ export interface Manifest {
   /** changes when any of its lists does */ revision: string;
   pieces: number;
   /** its new address, if it has one */ moved?: string;
+  /** who teaches with it (core/teachers.ts) */ teacher?: {
+    name: string;
+    revision: string;
+    files: Record<string, number>;
+  };
 }
 export type Texts = Record<string, { title?: string; subtitle?: string; about?: string }>;
 /** What a library brings, with the ids as they are used in here */
@@ -192,6 +203,32 @@ export function shelfOf(b: ArrayBuffer, id: string): { shelf: Shelf; dropped: nu
 const within = <T>(x: Record<string, T>, id: string) =>
   Object.fromEntries(Object.entries(x).map(([k, v]) => [`${id}:${k}`, v]));
 export const textsOf = (b: ArrayBuffer, id: string): Texts => within(take(TEXTS as Schema, parse(b)), id);
+
+/** A teacher (docs/make-a-teacher.md). What the numbers have to agree on is looked at when the library is made; here, what would break something. */
+export function teacherOf(b: ArrayBuffer): Script {
+  const x = take(TEACHER as Schema, parse(b)) as Script,
+    ids = x.course.map((u) => u.id);
+  if (x.instrument.low >= x.instrument.high) throw new Refused('instrument: upside down');
+  if (new Set(ids).size < ids.length) throw new Refused('course: a unit is twice');
+  if ((x.path?.stages ?? []).reduce((a, n) => a + n, 0) !== (x.path?.steps ?? []).length)
+    throw new Refused('path: its stages do not add up');
+  for (const k of Object.keys(x.words ?? {})) if (!Object.hasOwn(WORDS, k)) delete x.words![k as 'one'];
+  return x;
+}
+export const speechOf = (b: ArrayBuffer): Record<string, string> => take(SPEECH as Schema, parse(b));
+/** Width and height of a WebP, without opening it */
+export function webpSize(data: ArrayBuffer): [number, number] {
+  const b = new Uint8Array(data),
+    says = (i: number, s: string) => [...s].every((c, k) => b[i + k] === c.charCodeAt(0)),
+    n = (i: number, bytes: number) =>
+      Array.from({ length: bytes }, (_, k) => b[i + k] * 2 ** (8 * k)).reduce((a, x) => a + x, 0);
+  if (b.length > 30 && says(0, 'RIFF') && says(8, 'WEBP')) {
+    if (says(12, 'VP8X')) return [1 + n(24, 3), 1 + n(27, 3)];
+    if (says(12, 'VP8L')) return [1 + (n(21, 4) & 0x3fff), 1 + ((n(21, 4) >>> 14) & 0x3fff)];
+    if (says(12, 'VP8 ')) return [n(26, 2) & 0x3fff, n(28, 2) & 0x3fff];
+  }
+  throw new Refused('not a WebP');
+}
 
 /** The page of a piece. Its card has already been through, so what they both say is what the card says. */
 export function infoOf(b: ArrayBuffer, card: PieceCard): PieceInfo {

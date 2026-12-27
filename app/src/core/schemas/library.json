@@ -83,6 +83,33 @@
     "moved": {
       "type": "string",
       "pattern": "^https://[^\\s]{4,280}$"
+    },
+    "teacher": {
+      "type": "object",
+      "required": ["name", "revision", "files"],
+      "properties": {
+        "name": {
+          "type": "string",
+          "maxLength": 40,
+          "minLength": 1
+        },
+        "revision": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9]{1,64}$"
+        },
+        "files": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]{0,30}\\.(json|webp|mp3)$"
+          },
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000000
+          }
+        }
+      }
     }
   }
 }

@@ -1,9 +1,8 @@
-import { computed, shallowRef } from 'vue';
+import { computed, ref, shallowRef, watch } from 'vue';
 import { NOTES as NAMES } from '../audio/pitch';
 import { sights, type Sight } from './brief';
-import { COURSE, NOTES, type Unit } from './course';
 import { drillCard } from './exercises';
-import { isDrill } from './drills';
+import { isDrill, read } from './drills';
 import { t, tone } from './i18n';
 import { cardOf, declare, level, offers, past, proposal, reason, speedOf, tutoring } from './coach';
 import {
@@ -24,52 +23,127 @@ import {
   type Step,
   type Task,
 } from './lesson';
-import { kids, pieces, profile, saveTutor, sessions, stateOf, states, tutorPrefs } from './state';
+import { follow, kids, pieces, profile, saveTutor, sessions, stateOf, states, tutorPrefs } from './state';
+import {
+  instrument,
+  OURS_ID,
+  phrase,
+  teacher,
+  teacherId,
+  teachers,
+  type Teacher,
+  type Unit,
+} from './teachers';
 import { dayNo } from './tutor';
 import { hardest } from './practice';
 import type { PieceCard, PieceInfo, Rating, Session, Today } from './types';
 
-/** The teacher in the app: the class of today, where the course goes, and what is said. The rules are in core/lesson.ts; what is worth playing, in core/tutor.ts. */
+/** The class: that of today, where the course goes, and what is said. Who gives it, and how, comes from the library of the teacher at hand
+ *  (core/teachers.ts); the rules are in core/lesson.ts, and what is worth playing, in core/tutor.ts. */
 
-/** Who there is to choose from: each teacher has an instrument. For now she lives in the app; docs/design/teachers.md
- *  says how the next ones will come, each from a repository of their own. */
-export const TEACHERS = [
-  {
-    id: 'aurelia',
-    name: 'Aurelia',
-    instrument: 'flute',
-    says: 'A clear sound, short exercises and music worth playing.',
-  },
-];
-export const NAME = TEACHERS[0].name;
-/** What is taught here, and what will be, as soon as it has a teacher */
+export const NAME = computed(() => teacher.value?.name ?? '');
+/** What will be taught here as soon as it has a teacher */
 export const SUBJECTS = [
-  { id: 'flute', name: 'Transverse flute' },
   { id: 'recorder', name: 'Recorder' },
   { id: 'melodica', name: 'Melodica' },
   { id: 'sax', name: 'Saxophone' },
-].map((x) => ({ ...x, taught: TEACHERS.some((p) => p.instrument === x.id) }));
+];
+/** What is taught: the instruments of the teachers there are */
+export const taught = computed(() => [
+  ...new Map(teachers.value.map((x) => [x.instrument.id, { ...x.instrument, by: x.id }])).values(),
+]);
+export const waiting = computed(() => SUBJECTS.filter((x) => !taught.value.some((y) => y.id === x.id)));
 /** Who receives whoever arrives: the head of the academy */
 export const HEAD = 'Maestro Tutti';
 const day = () => dayNo(Date.now());
-/** Children have their friends, and whoever prefers to go alone, the library */
-export const hired = computed(() => !!profile.value && !kids.value && tutoring.value);
-/** Given the day off, she is not seen until tomorrow, unless she is called */
+/** Children have their friends, and whoever prefers to go alone, the library. Until the teacher has been brought, one goes alone too. */
+export const hired = computed(
+  () => !!profile.value && !kids.value && tutoring.value && (!!teacher.value || !!enrolled.value.length),
+);
+/* ── With whom ───────────────────────────────────────── */
+export const known = (x: Teacher) =>
+  x.id === teacherId.value ? tutorPrefs.value : tutorPrefs.value.others?.[x.id];
+/** One may be enrolled with as many teachers as one likes: those who know how much time there is, and were not dismissed */
+export const enrolled = computed(() =>
+  teachers.value.filter((x) => {
+    const k = known(x);
+    return !!k && !k.off && !!k.minutes;
+  }),
+);
+/** Whose class one is in: null, before choosing; nobody's (''), in the hall */
+const inside = ref<string | null>(null);
+watch(
+  () => profile.value?.id,
+  () => {
+    inside.value = desk.value = null;
+  },
+  { flush: 'sync' },
+);
+/** The hall, to choose a class. With only one there is nothing to choose: one goes straight in, until one leaves. */
+export const hall = computed(
+  () =>
+    hired.value &&
+    (!teacher.value ||
+      (inside.value === null ? enrolled.value.length > 1 : inside.value !== teacherId.value)),
+);
+/** Into the class of one of them. Somebody new will introduce themselves first. */
+export async function attend(x: Teacher) {
+  await follow(x);
+  if (tutorPrefs.value.off) await saveTutor({ off: false });
+  inside.value = x.id;
+}
+/** Enrolled: how much time there is for this class, and the level, which is not the same with every instrument */
+export async function enrol(x: Teacher, said: { minutes: number; began: number }) {
+  await follow(x);
+  await saveTutor({ off: false, ...said });
+  inside.value = x.id;
+}
+export const leaveClass = () => (inside.value = '');
+/** At the desk of the head of the academy, in the hall: to enrol, or to leave a class (which one, if it is known) */
+export const desk = ref<{ to: 'in' | 'out'; who?: string } | null>(null);
+/** Off the list. The course waits, in case they come back. Without any other, one goes alone. */
+export async function leaveFor(x: Teacher) {
+  const id = teacherId.value,
+    to = enrolled.value.find((e) => e.id !== x.id && (x.id === id || e.id === id));
+  if (x.id !== id) await follow(x);
+  await saveTutor({ off: true });
+  if (to) await follow(to);
+  inside.value = '';
+}
+/** How things are with one of them, seen from the hall */
+export function standing(x: Teacher) {
+  const k = known(x),
+    now = day();
+  return {
+    free: k?.free === now,
+    done: k?.today?.day === now && !!k.today.given,
+    owed: (k?.tasks ?? []).some((h) => !handed(h, sessions.value, x.rules)),
+    last: sessions.value.filter((s) => (s.teacher ?? OURS_ID) === x.id).at(-1)?.at,
+  };
+}
+/** Given the day off, the teacher is not seen until tomorrow, unless one calls */
 export const resting = computed(() => hired.value && tutorPrefs.value.free === day());
-/** Whoever was here before her, or filled in the form, has not been introduced yet */
-export const stranger = computed(() => hired.value && !tutorPrefs.value.minutes);
+/** Whoever was here before the teacher, or filled in the form, has not been introduced yet */
+export const stranger = computed(() => hired.value && !!teacher.value && !tutorPrefs.value.minutes);
 export const teaching = computed(() => hired.value && !stranger.value && !resting.value);
 export const rest = () => saveTutor({ free: day() });
 export const call = () => saveTutor({ free: undefined });
-export const dismiss = () => saveTutor({ off: true });
-export const hire = () => saveTutor({ off: false, free: undefined });
 const cards = computed(() => new Map(pieces.value.map((p) => [p.id, p])));
 export const card = (id: string): PieceCard | null => cards.value.get(id) ?? drillCard(id);
 const there = (id: string) => cards.value.has(id);
 
 /* ── The course ──────────────────────────────────────── */
-/** It is written for the flute: with another instrument there would be a class without it */
-export const course = computed(() => (profile.value?.instrument === 'Flute' ? COURSE : []));
+export const course = computed<Unit[]>(() => {
+  const real = (l: string[]) => l.filter((id) => read(id));
+  return (teacher.value?.course ?? []).map((u) => ({
+    ...u,
+    sound: real(u.sound),
+    technique: real(u.technique),
+  }));
+});
+const rules = computed(() => teacher.value?.rules);
+/** What the teacher says of a piece, if there is something */
+const note = (id: string) => teacher.value?.notes[id];
 const log = computed(
   () =>
     tutorPrefs.value.course ?? {
@@ -77,7 +151,7 @@ const log = computed(
       known: [],
     },
 );
-export const progressOf = (u: Unit) => progress(u, past.value.lives, states, there);
+export const progressOf = (u: Unit) => progress(u, past.value.lives, states, there, rules.value);
 export const over = (u: Unit) => log.value.known.includes(u.id) || progressOf(u).whole;
 export const unit = computed(() =>
   course.value.length ? current(course.value, log.value.from, over) : null,
@@ -90,7 +164,7 @@ export const following = computed(() => {
 export const before = (u: Unit) =>
   course.value.indexOf(u) < course.value.findIndex((x) => x.id === log.value.from);
 export const worksOf = (u: Unit) => u.works.flatMap((id) => cards.value.get(id) ?? []);
-export const knows = (id: string) => mastered(id, past.value.lives, states);
+export const knows = (id: string) => mastered(id, past.value.lives, states, rules.value?.clean);
 const keep = (x: Partial<NonNullable<typeof tutorPrefs.value.course>>) =>
   saveTutor({ course: { ...log.value, ...x }, today: undefined });
 /** From this unit on: what comes before is taken as known */
@@ -130,7 +204,7 @@ const parts = computed<Parts>(() => {
   const u = unit.value,
     w = work.value,
     friend = offers.value.find((o) => o.slot === 'friend')?.piece,
-    s = u ? study(u, past.value.lives, states, there) : undefined;
+    s = u ? study(u, past.value.lives, states, there, rules.value) : undefined;
   return {
     sound: u ? freshest(u.sound, states) : 'x.long.G.major.1.tongued',
     technique: u ? freshest(u.technique, states) : 'x.scale.G.major.1.legato',
@@ -144,7 +218,12 @@ export const today = computed<Today>(() => {
   const kept = tutorPrefs.value.today;
   return kept?.day === day() && kept.steps.every((s) => card(s.piece))
     ? kept
-    : { day: day(), unit: unit.value?.id ?? null, steps: plan(minutes.value, parts.value), skip: [] };
+    : {
+        day: day(),
+        unit: unit.value?.id ?? null,
+        steps: plan(minutes.value, parts.value, rules.value),
+        skip: [],
+      };
 });
 export const settle = () =>
   tutorPrefs.value.today === today.value ? undefined : saveTutor({ today: today.value });
@@ -163,7 +242,7 @@ const played = computed(() => {
 });
 export const done = (s: Step) => {
   const p = played.value.get(s.piece);
-  return today.value.skip.includes(s.piece) || (!!p && enough(s, p.seconds, p.finished));
+  return today.value.skip.includes(s.piece) || (!!p && enough(s, p.seconds, p.finished, rules.value));
 };
 export const next = computed(() => today.value.steps.find((s) => !done(s)) ?? null);
 export const left = computed(() => today.value.steps.filter((s) => !done(s)).length);
@@ -197,49 +276,36 @@ export function why(s: Step): string {
   if (s.kind === 'sound' || s.kind === 'technique') return c?.about ?? '';
   const p = proposal(s.piece);
   if (p && p.why !== 'reach') return reason(p);
-  return NOTES[s.piece] ? t(NOTES[s.piece]) : p ? reason(p) : '';
+  return note(s.piece) ?? (p ? reason(p) : '');
 }
 const SHARPS = ['F♯', 'C♯', 'G♯', 'D♯', 'A♯', 'E♯', 'B♯'],
   FLATS = ['B♭', 'E♭', 'A♭', 'D♭', 'G♭', 'C♭', 'F♭'];
-const note = (midi: number) => {
-  const m = midi + (profile.value?.transpose ?? 0);
+const pitch = (midi: number) => {
+  const m = midi + (instrument.value.transpose ?? 0);
   return tone(NAMES[m % 12]) + (Math.floor(m / 12) - 1);
 };
 function point(s: Sight): string {
   switch (s.k) {
     case 'bars':
-      return s.bars[0] === s.bars[1]
-        ? t('Bar {0} put up a fight last time: look at it before you begin.', s.bars[0])
-        : t('Bars {0} to {1} put up a fight last time: look at them before you begin.', ...s.bars);
+      return s.bars[0] === s.bars[1] ? phrase('bar', s.bars[0]) : phrase('bars', ...s.bars);
     case 'signs':
-      return t(
-        'Look at the key signature before you begin: {0}.',
+      return phrase(
+        'signs',
         (s.n > 0 ? SHARPS : FLATS)
           .slice(0, Math.abs(s.n))
           .map((x) => tone(x))
           .join(', '),
       );
     case 'top':
-      return t('The highest note is {0}, in bar {1}: have the air ready for it.', note(s.midi), s.bar);
+      return phrase('top', pitch(s.midi), s.bar);
     case 'low':
-      return t('In bar {1} you go down to {0}: slow air, and do not push.', note(s.midi), s.bar);
+      return phrase('low', pitch(s.midi), s.bar);
     case 'breath':
-      return t(
-        'From bar {1} on there are {0} seconds without a rest: decide now where you will breathe.',
-        s.seconds,
-        s.bar,
-      );
+      return phrase('breath', s.seconds, s.bar);
     case 'fast':
-      return t('Where it runs is bar {0}: choose the speed for that one, and not for the first.', s.bar);
+      return phrase('fast', s.bar);
   }
 }
-const OPENING: Record<Kind, string> = {
-  sound: 'We begin with the sound.',
-  technique: 'Now, the fingers.',
-  study: 'Time for the study.',
-  work: 'And now, the work.',
-  friend: 'And something you already know, to enjoy it.',
-};
 /** Before the first note: what we are going to do, and one thing to look at in this very score. A different one each time it is opened. */
 export function briefing(
   info: PieceInfo,
@@ -249,52 +315,44 @@ export function briefing(
 ): string {
   const s = lesson ? today.value.steps.find((x) => x.piece === info.id) : undefined,
     st = stateOf(info.id),
-    open = s && !played.value.get(info.id) ? t(OPENING[s.kind]) : '';
+    open = s && !played.value.get(info.id) ? phrase(s.kind) : '',
+    own = note(info.id);
   if (info.made) return `${open} ${info.about}`.trim();
-  const l = [
-    ...(NOTES[info.id] ? [t(NOTES[info.id])] : []),
-    ...sights(info, barOf, hardest(st.heat, info.bars), sec).map(point),
-  ];
+  const l = [...(own ? [own] : []), ...sights(info, barOf, hardest(st.heat, info.bars), sec).map(point)];
   return `${open} ${l.length ? l[st.plays % l.length] : ''}`.trim();
 }
-/** After it: what she decides. Outside the class nobody is told what to do. */
+/** After it: what comes now. Outside the class nobody is told what to do. */
 export function verdict(s: Session, bars: number): Order {
   const p = played.value.get(s.piece),
     step = today.value.steps.find((x) => x.piece === s.piece);
-  return decide({
-    rating: s.rating!,
-    rate: s.rate,
-    times: p?.finished ?? 1,
-    seconds: p?.seconds ?? s.seconds,
-    room: (step?.minutes ?? 10) * 60,
-    hard: hardest(stateOf(s.piece).heat, bars),
-    drill: isDrill(s.piece),
-  });
+  return decide(
+    {
+      rating: s.rating!,
+      rate: s.rate,
+      times: p?.finished ?? 1,
+      seconds: p?.seconds ?? s.seconds,
+      room: (step?.minutes ?? 10) * 60,
+      hard: hardest(stateOf(s.piece).heat, bars),
+      drill: isDrill(s.piece),
+    },
+    rules.value,
+  );
 }
 const per = (x: number) => Math.round(x * 100);
 export function order(o: Order, rating: Rating): string {
   if (o.do === 'on')
     return rating === 'clean'
-      ? `${t('Very good: that is how it goes.')} ${t('We go on.')}`
-      : `${t('Enough of this for today: tomorrow it will come out better.')} ${t('It goes into your homework.')}`;
+      ? `${phrase('good')} ${phrase('on')}`
+      : `${phrase('enough')} ${phrase('given')}`;
   if (o.do === 'bars')
     return o.bars[0] === o.bars[1]
-      ? t(
-          'It gets stuck in bar {0}. Only that one, at {1}%, round and round until it comes out.',
-          o.bars[0] + 1,
-          per(o.rate),
-        )
-      : t(
-          'It gets stuck between bars {0} and {1}. Only those, at {2}%, round and round until they come out.',
-          o.bars[0] + 1,
-          o.bars[1] + 1,
-          per(o.rate),
-        );
+      ? phrase('only', o.bars[0] + 1, per(o.rate))
+      : phrase('some', o.bars[0] + 1, o.bars[1] + 1, per(o.rate));
   return o.why === 'faster'
-    ? t('Clean. Now a touch faster: at {0}%.', per(o.rate))
+    ? phrase('faster', per(o.rate))
     : o.why === 'same'
-      ? t('Nearly there. Once more, just the same, and listen to yourself.')
-      : t('Too much at once. Slower, at {0}%, and let the notes come.', per(o.rate));
+      ? phrase('same')
+      : phrase('slower', per(o.rate));
 }
 
 /* ── Homework ────────────────────────────────────────── */
@@ -304,7 +362,7 @@ export const measured = (id: string, bars: number) => (length.value = { ...lengt
 export const tasks = computed(() =>
   (tutorPrefs.value.tasks ?? [])
     .filter((x) => card(x.piece))
-    .map((x) => ({ ...x, done: handed(x, sessions.value) })),
+    .map((x) => ({ ...x, done: handed(x, sessions.value, rules.value) })),
 );
 /** At the end of the class, once a day */
 export async function assign() {
@@ -314,6 +372,7 @@ export async function assign() {
     Object.fromEntries([...played.value].map(([id, p]) => [id, p.last])),
     (id) => hardest(stateOf(id).heat, length.value[id] ?? 1e4),
     Date.now(),
+    rules.value,
   );
   await saveTutor({ today: { ...today.value, given: true }, tasks: l });
 }
@@ -324,12 +383,20 @@ export const task = (x: Task) =>
       : t('Bars {0} to {1}, at {2}%', x.bars[0] + 1, x.bars[1] + 1, per(x.rate))
     : t('Whole, at {0}%', per(x.rate));
 
+/** What one says of oneself on arriving: from 1 to 5 */
+export const STARTS = [
+  'I am beginning: five or six notes',
+  'Easy tunes, within an octave',
+  'Whole pieces, with up to three sharps or flats',
+  'Studies and sonatas, up to the high notes',
+  'Concert repertoire',
+];
 /** How the app is used, a little every day */
 export const TIPS = [
   'To stop, touch the score anywhere. Touch a bar and you will start from there.',
   'Is there a passage that resists? Touch Repeat, choose its first bar and its last, and it will go round and round.',
   'Slowing down does not change the pitch. Go down to a speed at which it comes out, and climb from there.',
-  'You can ask for a guide flute that plays your part, and take it away when you no longer need it.',
+  'You can ask for a guide that plays your part, and take it away when you no longer need it.',
   'If you let me listen to you, at the end I will tell you which notes did not come out, and you will be able to hear yourself.',
   'With the pencil you can write on the score, as on paper: a breath, a fingering, a circle.',
   'In Tuner you have a note that holds still: long notes over it are the best ear training there is.',
@@ -345,45 +412,29 @@ export function greeting(): string {
     u = unit.value,
     last = sessions.value.filter((s) => s.completed && !isDrill(s.piece)).at(-1),
     title = (id: string) => cardOf(id)?.title ?? card(id)?.title ?? '';
-  if (!sessions.value.length) return t('This is your place: a class made for you every day. Shall we begin?');
-  if (!today.value.steps.length)
-    return t('There is nothing here to prepare a class with yet. Look in the library.');
+  if (!sessions.value.length) return phrase('first');
+  if (!today.value.steps.length) return phrase('empty');
   const old = tasks.value.filter((x) => dayNo(x.at) < day());
-  if (!n)
-    return `${t('That is all for today.')} ${t(
-      tasks.value.some((x) => !x.done)
-        ? 'I leave you some homework. See you tomorrow.'
-        : 'What you have practised settles while you sleep. See you tomorrow.',
-    )}`;
+  if (!n) return `${phrase('over')} ${phrase(tasks.value.some((x) => !x.done) ? 'tasks' : 'rest')}`;
   if (left.value < today.value.steps.length)
-    return `${t(left.value === 1 ? 'Only one thing left.' : 'There are {0} things left.', left.value)} ${t('Now, “{0}”.', title(n.piece))}`;
+    return `${left.value === 1 ? phrase('one') : phrase('left', left.value)} ${phrase('now', title(n.piece))}`;
   if (old.length)
     return old.every((x) => x.done)
-      ? `${t('Homework done: well done.')} ${t('Now, “{0}”.', title(n.piece))}`
-      : `${t('Your homework is still there: five minutes, and we get it out of the way.')} ${t('Then, the class.')}`;
-  if (u && progressOf(u).part === 0 && past.value.steps.length)
-    return `${t('Today we begin something new: {0}.', t(u.title))} ${t(u.aim)}`;
+      ? `${phrase('handed')} ${phrase('now', title(n.piece))}`
+      : `${phrase('owed')} ${phrase('then')}`;
+  if (u && progressOf(u).part === 0 && past.value.steps.length) return `${phrase('unit', u.title)} ${u.aim}`;
   if (last && dayNo(last.at) >= day() - 14)
-    return `${t('Last time you played “{0}”.', last.title || title(last.piece))} ${worth(last)}`.trim();
-  return `${t('Good to hear you.')} ${t('Let us begin calmly.')}`;
+    return `${phrase('last', last.title || title(last.piece))} ${worth(last)}`.trim();
+  return `${phrase('back')} ${phrase('calm')}`;
 }
 /** What it was like, in a sentence, at the end of a piece */
 export function remark(s: Session, heardWell: boolean): string {
   const r = s.rating;
   if (!r) return '';
   const wins = knows(s.piece) && r === 'clean';
-  if (isDrill(s.piece))
-    return r === 'clean'
-      ? t('Even and calm. Tomorrow, in another key.')
-      : t('Slower, and only one thing in mind: that all the notes are alike.');
-  if (wins) return t('This one is yours now. I will bring it back in a few days, so that it stays.');
-  if (r === 'clean')
-    return s.rate < 0.98
-      ? t('Clean. When it comes out twice in a row, we go up a little.')
-      : t('Clean and at speed. One more day like that and you have learnt it.');
-  if (r === 'some')
-    return heardWell
-      ? t('Nearly there. Look where the slips are: they are usually always in the same place.')
-      : t('Nearly there. Do not repeat it whole: go to the bar that failed.');
-  return t('Too much at once. Take four bars, slowly, and forget the rest for today.');
+  if (isDrill(s.piece)) return r === 'clean' ? phrase('neat') : phrase('again');
+  if (wins) return phrase('learnt');
+  if (r === 'clean') return s.rate < 0.98 ? phrase('clean') : phrase('quick');
+  if (r === 'some') return heardWell ? phrase('slips') : phrase('nearly');
+  return phrase('lost');
 }

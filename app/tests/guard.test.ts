@@ -11,6 +11,8 @@ import {
   Newer,
   Refused,
   shelfOf,
+  speechOf,
+  teacherOf,
   textsOf,
 } from '../src/core/guard';
 import type { PieceCard } from '../src/core/types';
@@ -28,6 +30,8 @@ const READ: Record<string, (x: object) => unknown> = {
   },
   piece: (x) => infoOf(send(x), shelf(FORMAT.card).shelf.cards[0]),
   texts: (x) => textsOf(send(x), ID),
+  teacher: (x) => teacherOf(send(x)),
+  speech: (x) => speechOf(send(x)),
 };
 
 describe('what a library sends', () => {

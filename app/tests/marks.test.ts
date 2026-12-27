@@ -8,7 +8,6 @@ import {
   basisOf,
   blank,
   carry,
-  fingerings,
   inOrder,
   live,
   merge,
@@ -82,9 +81,6 @@ describe('where a mark hangs', () => {
     expect(along(l, { q: 0, midi: 1 }, 1, [])).toBe(1);
     expect(along(l, { q: 0, midi: 1 }, 1, [0.95, 1])).toBe(3);
     expect(along(l, { q: 0, midi: 1 }, -1, [])).toBeNull();
-  });
-  it('offers three fingerings for B flat and two for F sharp', () => {
-    expect([70, 82, 94, 66, 60].map((m) => fingerings(m).length)).toEqual([3, 3, 0, 2, 0]);
   });
   it('puts the fingerings by the staff and the breaths on top', () =>
     expect(

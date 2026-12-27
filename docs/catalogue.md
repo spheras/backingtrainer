@@ -21,12 +21,14 @@ A folder in `app/public/content/<id>/`:
 
 ## Two places
 
-There are two official libraries, and there will not be more:
+The official libraries are the one in the app and one for each teacher:
 
-- **The one in the app** (`app/public/content`, published with it) is **to play**: chosen works, nearly all with an accompaniment, that nobody has to look for.
-- **[tutti-flute](https://github.com/tutti-academy/tutti-flute)** is **to study**: whole books, that is, methods, studies, sets of duets, complete collections. It comes with the app, which adds it by itself the first time that there is a connection (`settle` in `core/libraries.ts`) and shows its studies among the studies and its duets among the duets; in Settings, Libraries, it can be turned off or removed. It is made like the library of anybody else, so it is also the example that the guide points to.
+- **The one in the app** (`app/public/content`, published with it) has **what any instrument can play**: tunes and songs of the world, carols, dances, the tunes for children, nearly all with an accompaniment.
+- **That of each teacher** has what only their instrument plays, and the teacher ([teachers.md](design/teachers.md)). For the flute, [tutti-flute](https://github.com/tutti-academy/tutti-flute): Aurelia, the repertoire, sonatas, solos, studies and duets, and whole books of them. The app adds it by itself the first time that there is a connection (`core/homes.ts` and `settle` in `core/libraries.ts`) and shows its pieces among ours. It is made like the library of anybody else, so it is also the example that the guide points to.
 
-A piece is in one of the two and never moves: progress hangs from its place. A book is never split between the two. The twelve fantasias of Telemann and the eighteen studies op. 41 of Andersen went to the app before this was settled, and they stay there; every new book goes to the second. To take new pieces to the second, build them with `BT_CONTENT` pointing to another folder (`bt.build`, `bt.duos` and `bt.check` obey it), and then `python -m bt.shelf <clone of tutti-flute> --from <folder> <id …>`, which also leaves there today's `library.py` and guide. Push it, and GitHub publishes it.
+Everything is made here, in the same folder: `THEIRS` in `bt/build.py` says which collections are not of the app, so they are not in its lists nor published with it. `python -m bt.shelf <clone of tutti-flute>` takes there all of those that are new or have changed, with today's `library.py` and guides; `node scripts/measure.mjs <clone>`, in `app/`, writes what each one asks for; then `python library.py build` there, and push: GitHub publishes it. (Whole books are built with `BT_CONTENT` pointing to another folder, which `bt.build`, `bt.duos` and `bt.check` obey, and taken with `--from <folder> <id …>`.)
+
+A piece never moves again: progress hangs from its place. On 2026-12-27, when the teacher left the app, a hundred and twenty-two did, and `core/moved.ts` takes the progress after them.
 
 ## The ways in
 

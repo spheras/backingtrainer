@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { Unit } from '../src/core/course';
+import type { Unit } from '../src/core/teachers';
 import { sights } from '../src/core/brief';
 import {
   current,
@@ -125,16 +125,16 @@ describe('the mouth', () => {
     expect(ms / s.length).toBeGreaterThan(45);
     expect(ms / s.length).toBeLessThan(110);
   });
-  it('looks for a voice in the language, a woman’s if there is one', () => {
+  it('looks for a voice in the language, and one like that of who speaks', () => {
     const v = (name: string, lang: string) => ({ name, lang, default: false }),
       l = [v('Pablo', 'es-ES'), v('Helena', 'es-ES'), v('Sabina', 'es-MX'), v('Zira', 'en-US')];
-    expect(choose(l, 'es', 'es-ES')?.name).toBe('Helena');
-    expect(choose(l, 'es', 'es-MX')?.name).toBe('Sabina');
+    expect(choose(l, 'es', 'es-ES', 'woman')?.name).toBe('Helena');
+    expect(choose(l, 'es', 'es-MX', 'woman')?.name).toBe('Sabina');
     expect(choose(l, 'en')?.name).toBe('Zira');
     expect(choose(l, 'fr')).toBeNull();
     // The head of the academy is a man
-    expect(choose(l, 'es', 'es-ES', true)?.name).toBe('Pablo');
-    expect(choose(l, 'en', '', true)?.name).toBe('Zira');
+    expect(choose(l, 'es', 'es-ES', 'man')?.name).toBe('Pablo');
+    expect(choose(l, 'en', '', 'man')?.name).toBe('Zira');
   });
 });
 

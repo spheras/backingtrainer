@@ -1,10 +1,13 @@
 """The flute that guides is not recorded: the app plays it on the spot (app/src/audio/voice.ts) from six real notes and the loudness of each one in the performance.
-  python -m bt.voice pack            makes app/src/assets/flute.mp3 and flute.json out of tools/samples/flute (`bt.sounds`)
+  python -m bt.voice pack            makes the voice.mp3 of its teacher, and says in teacher.json where each note is, out of tools/samples/flute (`bt.sounds`)
+The teacher lives in the library of the flute: BT_TEACHER says where its folder is, if it is not the usual one.
 `loudness` measures what the app needs from a performance; `live` is the same player, to test with."""
 
 import json
+import os
 import sys
 from functools import lru_cache
+from pathlib import Path
 
 import numpy as np
 import soundfile as sf
@@ -13,13 +16,28 @@ from scipy.signal import oaconvolve
 from . import render as R
 
 SR = R.SR
-HOME = R.ROOT.parent / "app/src/assets"
+HOME = next(  # beside the project, or beside a second copy of it
+    (
+        d
+        for d in (
+            Path(os.environ.get("BT_TEACHER", "?")),
+            R.ROOT.parent / ".tools/tutti-flute/teacher",
+            R.ROOT.parent.parent / "tutti-flute/teacher",
+        )
+        if d.is_dir()
+    ),
+    Path("teacher"),
+)
 MARK, GAP, OUT, LAST = (
     0.1,
     0.1,
     0.22,
     R.FADE["flute"],
 )  # where the click is, silence between notes, how long a note takes to die, and the last one
+
+
+def teacher():
+    return json.loads((HOME / "teacher.json").read_text(encoding="utf-8"))
 
 
 def pack():
@@ -45,16 +63,20 @@ def pack():
         out += [x, np.zeros(int(GAP * SR), "f4")]
         at += len(x) + int(GAP * SR)
     x = np.concatenate(out)
-    sf.write(HOME / "flute.mp3", x, SR, format="MP3", subtype="MPEG_LAYER_III", compression_level=0.45)
-    (HOME / "flute.json").write_text(json.dumps(tones), encoding="utf-8")
-    print(f"{len(x) / SR:.0f} s, {(HOME / 'flute.mp3').stat().st_size / 1e6:.2f} MB")
+    sf.write(HOME / "voice.mp3", x, SR, format="MP3", subtype="MPEG_LAYER_III", compression_level=0.45)
+    says = teacher()
+    says["instrument"]["tones"] = tones
+    (HOME / "teacher.json").write_text(
+        json.dumps(says, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n"
+    )
+    print(f"{len(x) / SR:.0f} s, {(HOME / 'voice.mp3').stat().st_size / 1e6:.2f} MB")
 
 
 @lru_cache(1)
 def tones():
-    x = sf.read(HOME / "flute.mp3", dtype="float32")[0]
+    x = sf.read(HOME / "voice.mp3", dtype="float32")[0]
     off = int(np.argmax(np.abs(x[: int(0.4 * SR)]))) - int(MARK * SR)
-    L = json.loads((HOME / "flute.json").read_text(encoding="utf-8"))
+    L = teacher()["instrument"]["tones"]
     return [
         {**t, "x": x[off + int(t["at"] * SR) : off + int((t["at"] + t["loop"][1] + 0.02) * SR)]} for t in L
     ]

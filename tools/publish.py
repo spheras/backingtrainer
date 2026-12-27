@@ -13,11 +13,15 @@ from bt import library
 ROOT = Path(__file__).resolve().parent.parent
 DIST = ROOT / "app/dist"
 KEPT = {".git", ".nojekyll"}  # what is not of the app
-HOLD = {
+LISTED = {p["id"] for p in json.loads((DIST / "content/index.json").read_text(encoding="utf8"))["pieces"]}
+PRIVATE = {
     f.parent.name
     for f in (DIST / "content").glob("*/piece.json")
     if json.loads(f.read_text(encoding="utf8")).get("private")
 }  # still under copyright: only for the copy at home
+HOLD = PRIVATE | {
+    f.parent.name for f in (DIST / "content").glob("*/piece.json") if f.parent.name not in LISTED
+}  # and what lives in the library of a teacher (bt.shelf)
 
 
 def git(*a, cwd=ROOT):
@@ -27,7 +31,7 @@ def git(*a, cwd=ROOT):
 
 
 assert (DIST / "index.html").exists(), "build it first: npm run build"
-assert HOLD, "which pieces are private is not known: python -m bt.legacy"
+assert PRIVATE, "which pieces are private is not known: python -m bt.legacy"
 if subprocess.run(
     ["git", "rev-parse", "-q", "--verify", "refs/heads/gh-pages"], cwd=ROOT, capture_output=True
 ).returncode:

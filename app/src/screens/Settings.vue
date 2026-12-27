@@ -5,6 +5,7 @@ import type { Profile } from '../core/types';
 import {
   childish,
   enter,
+  follow,
   kids,
   offline,
   pieces,
@@ -24,9 +25,11 @@ import { saveFile } from '../core/save';
 import { canStore, download } from '../core/content';
 import { keepAll } from '../core/libraries';
 import { home, tab } from '../core/nav';
-import { NAME } from '../core/teacher';
+import { enrolled } from '../core/teacher';
+import { teacher, teachers, type Teacher } from '../core/teachers';
 import { DRAWN, IMAGINED, PAINTERS } from '../core/portraits';
 import { standalone } from '../core/pwa';
+import Face from '../ui/Face.vue';
 import Icon from '../ui/Icon.vue';
 import Install from '../ui/Install.vue';
 import Sheet from '../ui/Sheet.vue';
@@ -46,6 +49,12 @@ async function change(p: Profile) {
   await enter(p);
   await nextTick(); // the first page is another one for children, and for whoever goes without a teacher
   tab(home.value);
+}
+/** Whoever has no class also chooses an instrument: the one that the guide plays, and that the scores are written for */
+async function choose(x: Teacher) {
+  const { off } = tutorPrefs.value;
+  await follow(x);
+  await saveTutor({ off });
 }
 async function getAll() {
   stopIt.value = false;
@@ -141,13 +150,34 @@ async function full() {
           :note="t('Big buttons, stars and note names')"
           @update:model-value="childish($event)"
         /><Toggle
+          v-if="!kids && teacher"
           :model-value="!tutorPrefs.off"
-          :label="t('With a teacher: {0}', NAME)"
-          :note="
-            t('She prepares your class every day and guides your study. It is all worked out on this device.')
+          :label="
+            enrolled.length
+              ? t('With a teacher: {0}', enrolled.map((x) => x.name).join(', '))
+              : t('With a teacher')
           "
+          :note="t('A class prepared for you every day. It is all worked out on this device.')"
           @update:model-value="saveTutor({ off: !$event, free: undefined })"
         />
+        <template v-if="(kids || tutorPrefs.off) && teachers.length > +!!teacher"
+          ><h3>{{ t('Your instrument') }}</h3>
+          <div class="tt">
+            <button
+              v-for="x in teachers"
+              :key="x.id"
+              class="press"
+              :aria-pressed="x === teacher"
+              @click="choose(x)"
+            >
+              <Face :who="x.id" :size="76" /><b>{{ x.instrument.title }}</b
+              ><small>{{ x.name }}</small>
+            </button>
+          </div></template
+        >
+        <p v-else-if="!kids && !teacher" class="dim">
+          {{ t('Each teacher comes with their library. You can add one below, in Libraries.') }}
+        </p>
       </section>
       <section class="panel">
         <h2>{{ t('Sound') }}</h2>
@@ -364,7 +394,7 @@ async function full() {
           {{ t('The faces of {0} are imagined: free drawings, not likenesses.', IMAGINED) }}
         </p>
         <p>
-          <b>{{ t('Aurelia and the pictures of the pieces:') }}</b>
+          <b>{{ t('Maestro Tutti, the teachers and the pictures of the pieces:') }}</b>
           {{ t('made for this app with Gemini, by Google.') }}
         </p>
         <p>
@@ -389,6 +419,36 @@ h2 {
 }
 section {
   margin-bottom: 12px;
+}
+h3 {
+  font-size: 18px;
+  margin: 16px 0 10px;
+}
+.tt {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.tt button {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  min-width: 128px;
+  padding: 14px 16px;
+  border-radius: 22px;
+  background: var(--card2);
+  border: 3px solid #0000;
+}
+.tt [aria-pressed='true'] {
+  border-color: var(--amber);
+}
+.tt b {
+  margin-top: 6px;
+  font: 700 19px/1.15 var(--display);
+}
+.tt small {
+  color: var(--dim);
+  font-size: 15px;
 }
 .ps {
   display: flex;

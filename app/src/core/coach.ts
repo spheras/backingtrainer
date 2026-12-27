@@ -18,6 +18,7 @@ import type { Skill } from './skills';
 import { isDrill } from './drills';
 import { drillCard } from './exercises';
 import { fits } from './instruments';
+import { instrument, OURS_ID, teacherId } from './teachers';
 import {
   C,
   chance,
@@ -52,7 +53,7 @@ export const cardOf = (id: string): Omit<Known, 'traits'> | undefined =>
  * Exercises are practice, but they are not works to learn, nor do they say at which level one plays. */
 export const past = computed<Past>(() =>
   replay(
-    sessions.value.filter((s) => !isDrill(s.piece)),
+    sessions.value.filter((s) => !isDrill(s.piece) && (s.teacher ?? OURS_ID) === teacherId.value),
     (id) => {
       const traits = asked.value[id] ?? known.value[id]?.traits;
       return traits && { traits, kids: cardOf(id)?.kids };
@@ -86,13 +87,13 @@ const now = computed<Now>(() => {
     no: new Set(tutorPrefs.value.no),
     later: tutorPrefs.value.later,
     taste,
-    flute: profile.value?.instrument === 'Flute',
+    flute: instrument.value.id === 'flute',
   };
 });
 const candidates = computed<Candidate[]>(() => {
   return pieces.value.flatMap((card) => {
     const traits = asked.value[card.id];
-    // Something being played already may go beyond the flute, and that is up to the player
+    // Something being played already may go beyond the instrument, and that is up to the player
     return traits && (fits(card) || card.imported || past.value.lives[card.id]) ? [{ card, traits }] : [];
   });
 });

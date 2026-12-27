@@ -7,7 +7,6 @@ import {
   basisOf,
   blank,
   carry,
-  fingerings,
   inOrder,
   live,
   nearest,
@@ -17,6 +16,7 @@ import {
 } from '../core/marks';
 import { circle, seedOf, stamp } from '../core/strokes';
 import { t } from '../core/i18n';
+import { called, fingerings } from '../core/teachers';
 import { marksOf, saveMarks, settings, toast } from '../core/state';
 import './jot.css';
 
@@ -87,7 +87,7 @@ export function jotter(show: (s: Spot) => void, who: () => Profile | null) {
     seen = computed(() => on.value || (settings.marks && marks.value.length > 0)),
     mark = computed(() => marks.value.find((m) => m.id === chosen.value) ?? null),
     /** fingerings to choose from for the note that is lit */ offers = computed(() =>
-      at.value && who()?.instrument === 'Flute' ? fingerings(at.value.midi) : [],
+      at.value ? fingerings(at.value.midi) : [],
     );
 
   /* ── Keeping ── */
@@ -415,7 +415,7 @@ export function jotter(show: (s: Spot) => void, who: () => Profile | null) {
       air.push([x - rx, x + rx, y - ry]);
       return `${tag}><path d="${circle(x, y, rx, ry, seed)}" stroke-width="${thick(0.19, k)}"/></g>`;
     }
-    const text = m.kind === 'finger' ? t(m.text ?? '') : (m.text ?? ''),
+    const text = m.kind === 'finger' ? called(m.text ?? '') : (m.text ?? ''),
       g = stamp(m, text === '1 + 1' ? '1+1' : text, k, seed),
       w = g?.w ?? text.length * k * 1.05,
       h = g?.h ?? k * 1.9;

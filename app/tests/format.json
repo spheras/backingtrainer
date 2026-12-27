@@ -53,6 +53,48 @@
     "parts": ["Piano"],
     "licence": "CC0-1.0"
   },
+  "teacher": {
+    "name": "Ana",
+    "says": "Short tunes, and all of them for two.",
+    "voice": { "who": "woman", "pitch": 1.1, "rate": 1 },
+    "instrument": {
+      "id": "recorder",
+      "name": "Recorder",
+      "title": "Recorder",
+      "transpose": -12,
+      "low": 72,
+      "high": 88,
+      "fingerings": [{ "notes": [77], "names": ["Baroque", "German"] }],
+      "tones": [{ "midi": 72, "at": 0, "loop": [0.5, 1.5], "atk": 0.05 }]
+    },
+    "places": { "a": [20, 40, 50], "hold.head": [24, -0.5, 51] },
+    "course": [
+      {
+        "id": "three-notes",
+        "level": 1,
+        "title": "Three notes",
+        "aim": "You will play a tune with only three notes.",
+        "sound": ["x.long.G.major.5.tongued"],
+        "technique": [],
+        "studies": [],
+        "works": ["study-1"]
+      }
+    ],
+    "path": {
+      "stages": [1, 0, 0, 0, 0],
+      "steps": [
+        {
+          "id": "x.long.G.major.5.tongued",
+          "title": "One long note",
+          "purpose": "It is where the sound is made."
+        }
+      ]
+    },
+    "notes": { "study-1": "Count the rest of the third bar." },
+    "words": { "first": ["Good morning. Shall we play?"] },
+    "rules": { "clean": 1, "share": { "sound": 0.1 } }
+  },
+  "speech": { "Good morning. Shall we play?": "Buenos días. ¿Tocamos?" },
   "texts": { "study-1": { "title": "Estudio en Do", "about": "Un estudio" } },
   "cases": [
     ["library", "as it should be", {}, true],
@@ -81,6 +123,45 @@
     ["library", "no languages", { "languages": [] }, false],
     ["library", "a count that is not one", { "pieces": "1" }, false],
     ["library", "a move to a place without https", { "moved": "http://example.org/" }, false],
+    [
+      "library",
+      "with a teacher",
+      { "teacher": { "name": "Ana", "revision": "a1", "files": { "teacher.json": 900 } } },
+      true
+    ],
+    [
+      "library",
+      "a teacher with a file that is a way out",
+      { "teacher": { "name": "Ana", "revision": "a1", "files": { "../x.json": 900 } } },
+      false
+    ],
+    [
+      "library",
+      "a teacher with a program",
+      { "teacher": { "name": "Ana", "revision": "a1", "files": { "teacher.js": 900 } } },
+      false
+    ],
+    ["teacher", "as it should be", {}, true],
+    [
+      "teacher",
+      "only what is needed",
+      { "voice": null, "places": null, "path": null, "notes": null, "words": null, "rules": null },
+      true
+    ],
+    ["teacher", "without an instrument", { "instrument": null }, false],
+    ["teacher", "without a course", { "course": null }, false],
+    [
+      "teacher",
+      "an occasion that this version does not know",
+      { "words": { "sneezing": ["Bless you."] } },
+      true
+    ],
+    ["teacher", "a rule that never ends a class", { "rules": { "share": { "sound": 90 } } }, false],
+    ["teacher", "a voice that nobody can hear", { "voice": { "pitch": 20 } }, false],
+    ["teacher", "a drawing in the next room", { "places": { "a": [4000, 0, 100] } }, false],
+    ["teacher", "a path that does not add up", { "path": { "stages": [2, 0, 0, 0, 0], "steps": [] } }, false],
+    ["speech", "as it should be", {}, true],
+    ["speech", "a list instead of a sentence", { "Hello": ["Hola"] }, false],
     ["card", "as it should be", {}, true],
     [
       "card",

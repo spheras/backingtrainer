@@ -25,6 +25,8 @@ for what, why, by, good in DATA["cases"]:
     e = L.wrong(x, L.SCHEMAS[what])
     if not e and what in ("card", "piece"):
         e = L.sense(x if what == "card" else DATA["card"], x if what == "piece" else None)
+    if not e and what == "teacher":
+        e = L.amiss(x)
     assert (e is None) == good, (what, why, e)
 print(len(DATA["cases"]), "cases of the format")
 
@@ -170,6 +172,10 @@ def quiet(f, *a):
         sys.stdout = out
 
 
+def fail():
+    raise L.Fault("")
+
+
 def heard(f, *a):
     try:
         quiet(f, *a)
@@ -243,6 +249,36 @@ with tempfile.TemporaryDirectory() as tmp:
     quiet(L.build, t / "a")
     index = json.loads((site / "index.json").read_text("utf-8"))
     assert [p["title"] for p in index["pieces"]] == ["My Waltz", "Sonata · 1", "Sonata · 2"], index
+    # Somebody who teaches with it: the folder `teacher`
+    T = t / "a/teacher"
+    T.mkdir()
+    ana = json.loads(json.dumps(DATA["teacher"]))
+    del ana["instrument"]["tones"]
+    ana["course"][0]["works"] = ["my-waltz"]
+    ana["notes"] = {}
+
+    def teach(x):
+        (T / "teacher.json").write_text(json.dumps(x), "utf-8")
+
+    teach(ana)
+    assert "needs a face" in heard(L.build, t / "a")
+
+    def drawn_as(w):
+        return b"RIFF" + bytes(4) + b"WEBPVP8X" + bytes(8) + (w - 1).to_bytes(3, "little") + bytes(3)
+
+    (T / "face.webp").write_bytes(b"GIF89a" + bytes(40))
+    assert "not a WebP" in heard(L.build, t / "a")
+    (T / "face.webp").write_bytes(drawn_as(9000))
+    assert "pixels" in heard(L.build, t / "a")
+    (T / "face.webp").write_bytes(drawn_as(600))
+    (T / "es.json").write_text('{"Good morning. Shall we play?": "Buenos días. ¿Tocamos?"}', "utf-8")
+    assert "sentences are not there" in heard(L.build, t / "a")
+    (T / "es.json").unlink()
+    ana["course"][0]["works"] = ["my-waltz", "greensleeves"]
+    teach(ana)
+    assert "1 pieces are not in this library" in heard(lambda x: (L.build(x), fail()), t / "a")
+    head = json.loads((site / "library.json").read_text("utf-8"))["teacher"]
+    assert (head["name"], sorted(head["files"])) == ("Ana", ["face.webp", "teacher.json"]), head
     before = (site / "index.json").read_bytes()
     (P / "bad.musicxml").write_text("nothing", "utf-8")
     assert "Nothing has been changed" in heard(L.build, t / "a")

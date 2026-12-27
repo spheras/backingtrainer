@@ -21,33 +21,22 @@ They are drawn in `docs/icon-instruments.webp`. A clarinet, a violin and a trump
 
 ## What a teacher is
 
-A library (`docs/make-a-library.md`), which already has its card, its texts in several languages, its checks and its way in, with one more file, `teacher.json`, and a folder of drawings:
-
-| Part | What it says | Where it is today |
-|---|---|---|
-| Who | name, a line about them, the languages they speak, pitch of the voice | `TEACHERS` in `core/teacher.ts`, `core/speech.ts` |
-| How they look | mouths, lids, moods and gestures, and where each patch goes | `assets/teacher` (0.8 MB), written by `bt/teacher.py` |
-| What they say | every sentence, by its occasion, several for each, with gaps for what is counted | `core/teacher.ts`, `core/es-class.ts`, `core/brief.ts` |
-| What they teach | units, exercises, studies, works, duets, notes on pieces | `core/course.ts`, `core/es-course.ts`, `core/path.ts` |
-| The instrument | what is written against what sounds, comfortable range by level, fingerings, the notes for its live voice, what the ear has to expect | `core/instruments.ts`, `core/fingerings.ts`, `assets/flute.mp3`, `audio/ear.ts` |
-| How they behave | how the minutes are shared out, how clean is clean, how many times before going on, how slow at the slowest, how much homework, how often they praise | constants in `core/lesson.ts` and `core/tutor.ts` |
-
-A sentence that is missing is said in the words of the app, and a rule that is missing has the value of today: a teacher can begin with a name, a face and a course.
+A folder in a library: [make-a-teacher.md](../make-a-teacher.md) has all of it, for whoever wants to make one. A sentence that is missing is said in the words of the app, a rule that is missing has the value of the app, and a drawing that is missing is not seen: a teacher can begin with a name, a face and a course.
 
 It goes through the same door as any library (`core/door.ts`, `core/guard.ts`): a schema with limits for each number, texts shown as text, drawings of a kind and a size that are checked, sounds counted before they are decoded.
 
 ## Steps
 
-1. **Done.** The name, and a page to choose the teacher when one arrives (`Welcome.vue`), with a list of one.
-2. Aurelia as data, still inside the app: `teacher.json` with its schema, and the class reading from it. Nothing changes for whoever plays; the tests of the class are the proof.
-3. Aurelia moves to `tutti-flute`, and with her the music for the flute. The app keeps none of it, and is small. Each instrument has then its own gigabyte of GitHub Pages: the flute alone takes 650 MB.
-4. The guide and the checks for whoever wants to make a teacher, as there are for libraries.
-5. The second teacher.
+1. **Done.** The name, and a page to choose the teacher when one arrives.
+2. **Done.** Aurelia as data.
+3. **Done, 2026-12-27.** Aurelia moved to `tutti-flute`, and with her the music that is only for the flute.
+4. **Done.** The guide and the checks for whoever wants to make a teacher.
+5. Bruno (recorder, `tutti-recorder`) and Lía (melodica, `tutti-melodica`), for school. Their drawings are ready. Still to be thought of: a class for children, who today have their own way without a teacher. The app brings by itself the libraries of `core/homes.ts`: a new teacher of ours is one more line there.
 
-## To be settled in step 3
+## How it was settled
 
-- **Ids.** Pieces of the app are called `greensleeves`, and those of a library, `library:piece`. The progress hangs from the id, so whoever comes from before needs a table from one to the other, as `core/once.ts` does.
-- **The first time without a connection.** The app will open, but there will be no teacher until there is one: it has to say so well.
-- **Children.** The recorder and the melodica of the school are for them, so a teacher has to be able to teach children. Sixty tunes are only for them. They are for the flute too, so they should go with her; the pencils, the covers and the stars are of the app.
-- **Whoever changes teacher.** The minutes, the streak and the statistics belong to the person; the level, the course and the homework, to the person with that teacher.
-- **Two copies of the same repertoire.** Tunes that any instrument plays could be in a library of their own that several teachers name.
+- **Music for several instruments.** What any instrument can play stays in the app: folk tunes, songs, dances, carols, the sixty tunes for children. What only one of them plays goes with its teacher: repertoire, sonatas, solos, studies and duets. Each teacher names the common tunes in their course, with their own advice, and the guide plays them with the instrument of the class.
+- **As many classes as one likes.** One is enrolled by Maestro Tutti, at his desk, and he also takes one off the list; the course is kept in case one comes back. With more than one class, one chooses the door on opening the app, and can leave a class and go into another at any time.
+- **What belongs to whom.** The minutes, the streak and the statistics, to the person; the level, the course and the homework, to the person with that teacher.
+- **Ids.** `core/moved.ts` has the pieces that moved, and brings the progress to their new names.
+- **Without a connection the first time.** Maestro Tutti says that he cannot reach the teachers, tries again when asked, and lets one go on alone.

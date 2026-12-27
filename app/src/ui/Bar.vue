@@ -2,7 +2,7 @@
 import { computed } from 'vue';
 import { t } from '../core/i18n';
 import type { FacetId, Option } from '../core/filter';
-import Face from './Face.vue';
+import Portrait from './Portrait.vue';
 import Levels from './Levels.vue';
 /** The filter at hand: the one that goes with the order in use */
 const p = defineProps<{ id: FacetId; name: string; options: Option[] }>();
@@ -31,7 +31,7 @@ const last = (s: string) => s.split(', ')[0];
         :aria-label="`${t(o.label)}: ${o.n}`"
         @click="emit('toggle', o.value)"
       >
-        <Face :who="o.value" /><b>{{ last(t(o.label)) }}</b
+        <Portrait :who="o.value" /><b>{{ last(t(o.label)) }}</b
         ><span class="num">{{ o.n }}</span>
       </button></template
     >
