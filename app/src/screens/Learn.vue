@@ -288,9 +288,19 @@ h1 {
 }
 .pic {
   width: 100%;
-  max-height: 46vh;
+  max-height: 42vh;
   object-fit: contain;
   border-radius: 24px;
+}
+/* Lying down, the drawing goes beside the words */
+@media (max-height: 520px) and (min-width: 640px) {
+  .pg:has(> .pic) {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+  }
+  .pic {
+    max-height: 48vh;
+  }
 }
 .kick {
   color: var(--amber);
