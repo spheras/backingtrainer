@@ -46,7 +46,7 @@ export function echo(
   mic: ArrayLike<number>,
   ref: ArrayLike<number>,
   sr: number,
-  max = 0.9,
+  max = 1.2,
 ): { delay: number; sure: number } {
   const n = sr > 16000 ? 65536 : 32768,
     f = new FFT(n),
@@ -100,6 +100,24 @@ export function echo(
   return { delay: best / sr, sure: sumR[best] / (Math.sqrt(e / top) + 1e-9) };
 }
 
+/** How far the peak of the speaker stands out when it is heard, and when it may be */
+const CLEAR = 9,
+  HINT = 5;
+/** A Bluetooth speaker lets the delay wander some milliseconds, and along a whole piece the peak is blurred: whether it is clear, and at the same
+ * place, in some stretch of it */
+function somewhere(mic: ArrayLike<number>, ref: ArrayLike<number>, sr: number, delay: number) {
+  const LONG = 12 * sr,
+    a = Float32Array.from(mic),
+    b = Float32Array.from(ref),
+    n = Math.min(8, Math.floor(a.length / LONG));
+  for (let i = 0; i < n; i++) {
+    const at = Math.floor(((a.length - LONG) * i) / Math.max(1, n - 1)),
+      e = echo(a.subarray(at, at + LONG), b.subarray(at, at + LONG), sr);
+    if (e.sure > CLEAR && Math.abs(e.delay - delay) < 0.03) return true;
+  }
+  return false;
+}
+
 export function judge(
   mic: ArrayLike<number>,
   ref: ArrayLike<number>,
@@ -128,7 +146,7 @@ export function judge(
     });
   if (!frames || !expected.length) return empty();
   const { delay, sure } = echo(mic, ref, sr),
-    leak = sure > 9;
+    leak = sure > CLEAR || (sure > HINT && somewhere(mic, ref, sr, delay));
   progress(0.1);
 
   // Up to 7 kHz, or as far as the recording goes

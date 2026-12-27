@@ -9,6 +9,13 @@ export interface Take {
   /** what the app was playing, if it was asked for */ y?: Int16Array<ArrayBuffer>;
   at: number;
   rate: number;
+  /** how it went, to know why a take lacks something */ health: Health;
+}
+/** Of the audio clock: times that it skipped, that it came back a little, and that all of it began again */
+export interface Health {
+  skips: number;
+  back: number;
+  again: number;
 }
 const KEEP = 12 * 60;
 let sr = 48000,
@@ -20,6 +27,7 @@ let sr = 48000,
   parts: { at: number; mic: Int16Array; ref: Int16Array; own: Int16Array; out?: Int16Array }[] = [],
   tails: Float32Array[] = [],
   next = -1,
+  health: Health = { skips: 0, back: 0, again: 0 },
   follower: Follower | null = null;
 function setup(rate: number) {
   sr = rate;
@@ -45,6 +53,10 @@ function sieve(by: number) {
   return taps.map((v) => v / s);
 }
 function clear() {
+  health = { skips: 0, back: 0, again: 0 };
+  forget();
+}
+function forget() {
   parts = [];
   tails = [taps, taps, few, few].map((t) => new Float32Array(t.length - 1));
   next = -1;
@@ -65,8 +77,17 @@ function thin(x: Float32Array, k: number, taps: Float32Array, by: number) {
   return out;
 }
 function take({ at, mic, ref }: { at: number; mic: Float32Array; ref: Float32Array }) {
-  if (at < next) clear();
-  else if (at > next) tails = tails.map((t) => new Float32Array(t.length)); // the sound card skipped: what was heard before is still good
+  if (next >= 0 && at !== next) {
+    // The sound card stumbled: what was heard before is still good, unless the clock is another one
+    if (at < next - sr) {
+      health.again++;
+      forget();
+    } else if (at < next) {
+      health.back++;
+      at = next;
+    } else health.skips++;
+    tails = tails.map((t) => new Float32Array(t.length));
+  }
   next = at + mic.length;
   parts.push({
     at,
@@ -107,7 +128,13 @@ self.onmessage = (e: MessageEvent) => {
       x.set(p.own, i);
       if (p.out) y?.set(p.out, i);
     }
-    const take: Take = { x, at: (first - (few.length - 1) / 2) / sr, rate: sr / fine, ...(y && { y }) };
+    const take: Take = {
+      x,
+      at: (first - (few.length - 1) / 2) / sr,
+      rate: sr / fine,
+      health,
+      ...(y && { y }),
+    };
     self.postMessage({ id: d.id, take }, { transfer: y ? [x.buffer, y.buffer] : [x.buffer] });
   } else if (d.notes) {
     const notes = d.notes as Expected[],

@@ -35,6 +35,10 @@ defineProps<{ answer?: boolean }>();
   </template>
 </template>
 <style scoped>
+.row {
+  width: 100%;
+  text-align: left;
+}
 b,
 small {
   display: block;

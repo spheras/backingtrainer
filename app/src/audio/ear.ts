@@ -19,6 +19,7 @@ export class Ear {
     { ok: (r: any) => void; no: (e: Error) => void; step?: (p: number) => void }
   >();
   name = '';
+  /** what was heard before this moment of the audio clock is not there: the microphone was not open yet, or it was forgotten */ since = 0;
   get on() {
     return !!this.stream?.active;
   }
@@ -82,6 +83,7 @@ export class Ear {
       this.w.postMessage({ port: ch.port2, rate: ctx.sampleRate }, [ch.port2]);
       this.src.connect(this.node, 0, 0);
       out.connect(this.node, 0, 1);
+      this.since = ctx.currentTime;
       this.node.connect(ctx.destination); // it gives silence; connected so that every browser runs it
     } catch (x) {
       this.close();
@@ -101,6 +103,7 @@ export class Ear {
   }
   /** Forget what was heard until now */
   clear() {
+    this.since = this.src?.context.currentTime ?? 0;
     this.w?.postMessage({ clear: true });
   }
   /** Notes in seconds of the audio clock. `from`: what was heard before does not count. */

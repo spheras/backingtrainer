@@ -14,7 +14,8 @@ const e = engine(),
   ready = ref(false),
   adding = ref(false),
   name = ref('');
-const EV = 1.2;
+const EV = 1.2,
+  /** ms: there are Bluetooth speakers that take most of a second */ SLOWEST = 1000;
 let c0 = 0,
   next = 0,
   raf = 0,
@@ -22,7 +23,7 @@ let c0 = 0,
 const reported = ref(0),
   ms = computed(() => Math.round((speaker.value.delay ?? reported.value) * 1000));
 const set = (v: number | null) => {
-  speaker.value.delay = v === null ? null : Math.max(0, Math.min(600, v)) / 1000;
+  speaker.value.delay = v === null ? null : Math.max(0, Math.min(SLOWEST, v)) / 1000;
 };
 function tick(at: number) {
   const c = e.ctx,
@@ -115,7 +116,7 @@ function drop(id: string) {
         class="grow"
         :label="t('Delay')"
         :min="0"
-        :max="600"
+        :max="SLOWEST"
         :step="5"
         :model-value="ms"
         @update:model-value="set"

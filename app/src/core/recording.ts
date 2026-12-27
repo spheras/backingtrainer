@@ -1,8 +1,9 @@
+import type { Health } from '../audio/ear.worker';
 import type { Expected, Report } from '../audio/judge';
 
 /**
- * A take that somebody wants to have looked at: what the microphone heard on the left and what the app was playing on the right, on the same samples,
- * and beside them what was written, what the ear made of it and how the device is. It is a WAV that any player opens, with one more chunk (`tuti`),
+ * A take that somebody wants to have looked at: what the microphone heard on the left and what the app was playing on the right, moved by what the
+ * speaker takes (a Bluetooth one, most of a second) so that whoever listens hears them together, and beside them what was written, what the ear made of it and how the device is. It is a WAV that any player opens, with one more chunk (`tuti`),
  * which tools/bt/recording.py reads. Nothing is sent: whoever records it decides what to do with the file.
  */
 export type Told = 'nothing' | 'well' | 'faults' | 'other';
@@ -31,6 +32,9 @@ export interface Facts {
     name: string;
     settings: MediaTrackSettings;
   };
+  /** the band was already sounding when the microphone was opened: the first seconds are not here */ late?: boolean;
+  /** how the clock of the microphone went */ health?: Health;
+  /** seconds that the right side has been moved, so that both sound together; what is written keeps the times of the app */ aligned?: number;
   device: { agent: string; rate: number; lag: number; instrument: string };
   /** by whoever played */ told?: Told;
   where?: 'speaker' | 'headphones';
@@ -47,6 +51,7 @@ export function wav({ mic, ref, rate }: Raw, facts: Facts): Blob {
   const text = new TextEncoder().encode(JSON.stringify(facts)),
     pad = text.length % 2,
     n = mic.length,
+    by = Math.round((facts.aligned ?? 0) * rate),
     size = 12 + 24 + 8 + text.length + pad + 8 + n * 4,
     b = new ArrayBuffer(size),
     v = new DataView(b);
@@ -80,7 +85,7 @@ export function wav({ mic, ref, rate }: Raw, facts: Facts): Blob {
   long(n * 4);
   for (let k = 0; k < n; k++) {
     short(mic[k]);
-    short(ref[k] ?? 0);
+    short(ref[k - by] ?? 0);
   }
   return new Blob([b], { type: 'audio/wav' });
 }

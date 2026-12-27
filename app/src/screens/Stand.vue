@@ -967,7 +967,14 @@ async function saveTake() {
     await new Promise((ok) => setTimeout(ok, 450)); // the last of it is still on its way
     const t = await ear.take(last.run.play - 0.5, now + 0.4);
     if (id !== takes || !alive || !t.x.length) return;
-    kept.value = { ...last, ...sounding(t) };
+    // Opened when the music was already sounding, it is heard from there
+    const { run } = last,
+      before = Math.max(0, t.at - run.play) * run.rate;
+    kept.value = {
+      ...last,
+      run: before > 0.1 ? { ...run, from: run.from + before, play: t.at } : run,
+      ...sounding(t),
+    };
   } catch {
     /* the microphone was closed meanwhile: there is nothing to listen to */
   }
@@ -1035,6 +1042,31 @@ const facts = (speed: number): Omit<Facts, 'notes' | 'report'> => ({
   mic: { name: ear.name, settings: ear.track },
   device: { agent: navigator.userAgent, rate: e.ctx.sampleRate, lag: e.lag, instrument: instrument.value.id },
 });
+/** With the speaker in the microphone it is known how long it really takes. A Bluetooth one takes longer than the browser says, and then the score goes
+ * ahead of the music. */
+let timed = false;
+function clocked(loop: number) {
+  const own = (ear.track as { latency?: number }).latency || 0.03,
+    real = Math.max(0, Math.round((loop - own) * 100) / 100),
+    s = speaker.value;
+  if (timed || kids.value || Math.abs(real - e.lag) < 0.12) return;
+  timed = true;
+  toast(
+    t(
+      'Your speaker is {0} ms late, and I was counting on {1}',
+      Math.round(real * 1000),
+      Math.round(e.lag * 1000),
+    ),
+    t('Adjust it'),
+    () => {
+      if (s.id === 'device') {
+        const id = `s${Date.now()}`;
+        settings.speakers.push({ id, name: t('Bluetooth speaker'), delay: real });
+        settings.speaker = id;
+      } else speaker.value.delay = real;
+    },
+  );
+}
 /** Judges the last time through, up to now. Called before the engine forgets it. */
 async function assess(): Promise<Report | null> {
   const solo = info.value?.solo ?? [],
@@ -1051,7 +1083,8 @@ async function assess(): Promise<Report | null> {
         ? [{ q, n: { t0: l.play + (a - l.from) / l.rate, t1, midi } as Expected }]
         : [];
     });
-  const runs = e.log.map((l) => ({ l, x: of(l) })),
+  const since = ear.since,
+    runs = e.log.map((l) => ({ l, x: of(l).filter((x) => x.n.t0 >= since) })),
     full = Math.max(0, ...runs.map((r) => r.x.length)),
     last = runs.reverse().find((r) => r.x.length >= full * 0.6);
   if (!last || last.x.length < 5) return null;
@@ -1084,8 +1117,11 @@ async function assess(): Promise<Report | null> {
           ...about,
           notes: last.x.map(({ q, n }) => ({ q, ...n, t0: n.t0 - b.at, t1: n.t1 - b.at })),
           report: r,
+          late: b.at > last.l.play + 0.5,
+          health: b.health,
         },
       };
+    if (r.leak) clocked(r.delay);
     report.value = r;
     late = r.deaf ? 0 : r.delay;
     told.value = r.deaf ? [] : last.x.map((x, i) => ({ q: x.q, h: r.notes[i] }));

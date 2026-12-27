@@ -234,6 +234,26 @@ describe('the ear', () => {
     ]);
     expect(r.ok).toBeGreaterThanOrEqual(12);
   });
+  it('knows a Bluetooth speaker, that takes most of a second and not always the same', () => {
+    const sr = 12000,
+      n = 40 * sr;
+    let seed = 7;
+    const dice = () => (seed = (seed * 16807) % 2147483647) / 2147483647 - 0.5,
+      ref = Float32Array.from({ length: n }, () => dice() * 0.4),
+      mic = Float32Array.from({ length: n }, (_, i) => {
+        const s = i / sr,
+          late = 0.77 + 0.0025 * Math.floor(s / 5);
+        return 0.02 * (ref[i - Math.round(late * sr)] ?? 0) + dice() * 0.05;
+      }),
+      r = judge(
+        mic,
+        ref,
+        sr,
+        Array.from({ length: 30 }, (_, i) => ({ t0: 1 + i, t1: 1.9 + i, midi: 72 })),
+      );
+    expect(r.leak).toBe(true);
+    expect(Math.abs(r.delay - 0.78)).toBeLessThan(0.02);
+  });
   it('says nothing about an empty recording', () => {
     expect(judge(new Float32Array(100), new Float32Array(100), SR, [{ t0: 0, t1: 1, midi: 70 }]).deaf).toBe(
       true,

@@ -21,7 +21,13 @@ const TOLD: [Told, string][] = [
     ['headphones', 'With headphones'],
   ] as const;
 function out(how: (name: string, data: Blob, type: string) => unknown) {
-  const x: Facts = { ...p.facts, told: f.told, where: f.where, words: f.words.trim() || undefined };
+  const x: Facts = {
+    ...p.facts,
+    told: f.told,
+    where: f.where,
+    words: f.words.trim() || undefined,
+    aligned: p.facts.sounding ? p.facts.report?.delay || p.facts.device.lag : 0,
+  };
   how(fileName(x), wav(p.raw, x), 'audio/wav');
 }
 </script>
@@ -33,6 +39,9 @@ function out(how: (name: string, data: Blob, type: string) => unknown) {
           'A sound file with what the microphone heard, what the app was playing and what it understood. It does not leave this device unless you send it.',
         )
       }}
+    </p>
+    <p v-if="facts.late" class="dim">
+      {{ t('The beginning is not in it: it starts where the microphone began to be heard.') }}
     </p>
     <h3>{{ t('How did you play?') }}</h3>
     <div class="ch">
