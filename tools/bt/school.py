@@ -381,7 +381,7 @@ LIST = [
         152,
         "Piae Cantiones · Finland and Sweden, 1582",
         "“Rejoice!”, sang the pupils of the schools of Finland and Sweden. The refrain dances, and the verse tells the story: play them as two different people.",
-        dict(by="Anonymous", minor=1, times=1),
+        dict(by="Anonymous", minor=1, times=1, beat=2.0),
     ),
     (
         "canaries",
