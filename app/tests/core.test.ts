@@ -1,6 +1,16 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { TimeMap, SmoothClock, barAt, beatsOf, countIn, interp, mmss } from '../src/core/time';
+import {
+  TimeMap,
+  SmoothClock,
+  barAt,
+  beatsOf,
+  clicksOf,
+  countIn,
+  interp,
+  mmss,
+  clickable,
+} from '../src/core/time';
 import {
   applySession,
   christmas,
@@ -100,6 +110,25 @@ describe('bars', () => {
     expect(beatsOf(0, 3, 1.5)).toEqual([0, 1.5]);
     expect(beatsOf(0, 0.5, 1.5, true)).toEqual([0.5].filter((x) => x < 0.5));
     expect(beatsOf(0, 2.5, 1, true)).toEqual([0.5, 1.5]);
+  });
+  it('clicks as the player likes: six in 6/8, or three, and never what does not fit', () => {
+    expect(clickable(3)).toEqual([0.5, 1, 1.5, 3]);
+    expect(clickable(4)).toEqual([0.5, 1, 2, 4]);
+    expect(clickable(4.5)).toEqual([0.5, 1.5]);
+    const six = { i: 1, q: 3, end: 6, beats: [3, 4.5] };
+    expect(clicksOf(six, 3, 1.5, 1.5)).toEqual([
+      { q: 3, soft: false },
+      { q: 4.5, soft: false },
+    ]);
+    expect(clicksOf(six, 3, 1.5, 0.5).map((x) => +x.soft)).toEqual([0, 1, 1, 0, 1, 1]);
+    // As if it were in 3/4: the clicks are beats of their own
+    expect(clicksOf(six, 3, 1.5, 1).map((x) => [x.q, x.soft])).toEqual([
+      [3, false],
+      [4, false],
+      [5, false],
+    ]);
+    // A bar of another length keeps its beats
+    expect(clicksOf({ i: 4, q: 0, end: 3.5, beats: [0, 1, 2, 3] }, 3, 1, 3).length).toBe(4);
   });
   const map = TimeMap.steady(60, 0, 9);
   it('counts one bar at the speed of the passage', () => {

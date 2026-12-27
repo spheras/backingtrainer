@@ -64,6 +64,25 @@ export function beatsOf(q: number, end: number, beat: number, first = false): nu
   return out;
 }
 
+/** What the metronome can tick in a bar of so many quarters: the quavers, the beat, half a bar… In 6/8, six, three, two or one. */
+export const clickable = (bar: number) =>
+  [0.5, 1, 1.5, 2, 3, 4].filter((x) => Math.abs(bar / x - Math.round(bar / x)) < 1e-6 && bar / x <= 12);
+/** The ticks of a bar that is felt in `beat` and clicked in `tick`: the ones in between are soft */
+export function clicksOf(
+  b: Pick<Bar, 'i' | 'q' | 'end' | 'beats'>,
+  full: number,
+  beat: number,
+  tick: number,
+): { q: number; soft: boolean }[] {
+  const n = (b.end - b.q) / tick,
+    split = Math.abs(beat / tick - Math.round(beat / tick)) < 1e-6,
+    fits = b.end - b.q < full - 1e-6 || Math.abs(n - Math.round(n)) < 1e-6;
+  return (fits ? beatsOf(b.q, b.end, tick, b.i === 0) : b.beats).map((q) => ({
+    q,
+    soft: fits && split && !b.beats.some((x) => Math.abs(x - q) < 1e-6),
+  }));
+}
+
 export function barAt(bars: Bar[], q: number): Bar {
   let a = 0,
     b = bars.length - 1;

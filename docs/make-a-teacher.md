@@ -166,6 +166,9 @@ Not everything goes with everything, and what does not exist is left out. [The c
 | `slips` | Nearly, with the slips shown on the page |
 | `nearly` | Nearly, and nobody was listening |
 | `lost` | The student got lost |
+| `whole` | A passage has been repeated: now, all of it |
+| `stopped` | The student stopped in the middle, and nothing went wrong |
+| `heard` | The student is listening to what they played |
 
 ## 5. How they look
 

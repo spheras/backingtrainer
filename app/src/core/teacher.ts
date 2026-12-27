@@ -22,7 +22,18 @@ import {
   type Step,
   type Task,
 } from './lesson';
-import { follow, kids, pieces, profile, saveTutor, sessions, stateOf, states, tutorPrefs } from './state';
+import {
+  follow,
+  kids,
+  patchState,
+  pieces,
+  profile,
+  saveTutor,
+  sessions,
+  stateOf,
+  states,
+  tutorPrefs,
+} from './state';
 import {
   instrument,
   OURS_ID,
@@ -34,6 +45,7 @@ import {
   type Unit,
 } from './teachers';
 import { lessonOf, log } from './notes';
+import { swap } from './nav';
 import { dayNo } from './tutor';
 import { hardest } from './practice';
 import type { PieceCard, PieceInfo, Rating, Session, Today } from './types';
@@ -350,6 +362,24 @@ export function order(o: Order, rating: Rating): string {
     : o.why === 'same'
       ? phrase('same')
       : phrase('slower', per(o.rate));
+}
+
+/** The same, on a button. `next`: what comes after this in the class. */
+export const command = (o: Order, next?: PieceCard | null) =>
+  o.do === 'on'
+    ? next
+      ? t('Go on with the class: {0}', next.title)
+      : t('Back to class')
+    : o.do === 'again'
+      ? t('Again at {0}%', per(o.rate))
+      : o.bars[0] === o.bars[1]
+        ? t('Repeat bar {0}', o.bars[0] + 1)
+        : t('Repeat bars {0}–{1}', o.bars[0] + 1, o.bars[1] + 1);
+export const SIGNS = { on: 'class', bars: 'loop', again: 'play' } as const;
+/** In class one goes from stand to stand, and coming back is always to the class */
+export function onward(next: PieceCard) {
+  void patchState(next.id, { rate: pace(next.id) });
+  void swap({ piece: next.id, stand: true, loop: null, suite: false, flowing: false });
 }
 
 /* ── Homework ────────────────────────────────────────── */

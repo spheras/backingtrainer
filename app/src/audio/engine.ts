@@ -13,7 +13,7 @@ export interface PassPlan {
   accents: number;
   countLength: number;
   tail: number;
-  clicks: { at: number; strong: boolean }[];
+  clicks: { at: number; strong: boolean; /** between two beats */ soft?: boolean }[];
 }
 interface Pass extends PassPlan {
   n: number;
@@ -389,7 +389,7 @@ export class Engine {
         const c = p.clicks[p.next],
           t = p.play + (c.at - p.from) / p.pace;
         if (t > now + 0.5) break;
-        if (t > now) this.tick(t, c.strong, 1, this.clickGain);
+        if (t > now) this.tick(t, c.strong, c.soft ? 0.45 : 1, this.clickGain);
         p.next++;
       }
     }

@@ -1124,6 +1124,39 @@
           "maxItems": 12,
           "minItems": 1,
           "description": "The student got lost"
+        },
+        "whole": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 400,
+            "minLength": 1
+          },
+          "maxItems": 12,
+          "minItems": 1,
+          "description": "A passage has been repeated: now, all of it"
+        },
+        "stopped": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 400,
+            "minLength": 1
+          },
+          "maxItems": 12,
+          "minItems": 1,
+          "description": "The student stopped in the middle, and nothing went wrong"
+        },
+        "heard": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 400,
+            "minLength": 1
+          },
+          "maxItems": 12,
+          "minItems": 1,
+          "description": "The student is listening to what they played"
         }
       }
     },

@@ -352,7 +352,6 @@ export const ES: Record<string, string> = {
   'Use the microphone': 'Usar el micrófono',
   'When you stop, the score shows which notes came out different':
     'Al parar verás en la partitura qué notas han salido distintas',
-  'Play the guide flute as well': 'Que suene también la flauta guía',
   'Only with headphones: through a speaker I would mistake it for you':
     'Solo con auriculares: por un altavoz la confundiría contigo',
   'The less the microphone hears of the band, the better it hears you: headphones are ideal, or the speaker far away and you close by. When it is not sure of a note, it does not count it.':
@@ -382,6 +381,42 @@ export const ES: Record<string, string> = {
   Listen: 'Escuchar',
   'Your take': 'Tu toma',
   'Follow me': 'Sígueme',
+  /* What each button does */
+  'And the next one': 'Y el siguiente',
+  'What each button does': 'Qué hace cada botón',
+  'The score listens to you and goes where you go, at your own pace. Nothing else sounds: it is the best way to study something new.':
+    'La partitura te escucha y va por donde tú vas, a tu paso. No suena nada más: es la mejor manera de estudiar algo nuevo.',
+  'The guide': 'La guía',
+  'It plays your part, to learn how it goes. While it sounds I do not listen to you, so take it away when you know the tune.':
+    'Toca tu parte, para aprender cómo va. Mientras suena no te escucho, así que quítala cuando te sepas la melodía.',
+  'The microphone listens to you while you play. When you stop, the score shows which notes came out different, and you can hear yourself.':
+    'El micrófono te escucha mientras tocas. Al parar, la partitura marca las notas que han salido distintas, y puedes oírte.',
+  'Choose the first bar and the last one of what resists you, and it goes round and round, also speeding up by itself.':
+    'Elige el primer compás y el último de lo que se te resiste, y se repite una y otra vez, también subiendo solo de velocidad.',
+  'Slower or faster, without changing the pitch. Go down until it comes out, and climb from there.':
+    'Más lento o más rápido, sin cambiar la afinación. Baja hasta que te salga, y sube desde ahí.',
+  'How loud each thing sounds, the metronome, how many clicks it gives in each bar, and the count before beginning.':
+    'Cuánto suena cada cosa, el metrónomo, cuántos golpes da en cada compás y la cuenta antes de empezar.',
+  'A held note under the exercise, to hear whether you are in tune.':
+    'Una nota mantenida debajo del ejercicio, para oír si estás afinando.',
+  'Breaths, fingerings, circles and words, as on paper. They stay in this score.':
+    'Respiraciones, digitaciones, círculos y palabras, como en papel. Se quedan en esta partitura.',
+  /* The guide and the microphone are not for the same time */
+  'While the guide sounds, I do not listen to you': 'Mientras suena la guía, no te escucho',
+  'The guide is silent now: I could not tell it from you': 'La guía se calla: no sabría distinguirla de ti',
+  'With the guide sounding I did not listen to you. Without it, I will tell you how it went.':
+    'Con la guía sonando no te he escuchado. Sin ella, te diré cómo ha ido.',
+  'I have finished listening': 'Ya me he escuchado',
+  /* The clicks of the metronome */
+  'Clicks in each bar': 'Golpes en cada compás',
+  'click in each bar': 'golpe en cada compás',
+  'clicks in each bar': 'golpes en cada compás',
+  'The usual here is {0}. More of them help to read slowly; fewer, to feel the bar.':
+    'Aquí lo normal es {0}. Con más se lee mejor despacio; con menos se siente el compás.',
+  'Repeat bar {0}': 'Repetir el compás {0}',
+  'Go on from here': 'Seguir desde aquí',
+  'Go on with the class': 'Seguir con la clase',
+  'Tell how it went': 'Decir cómo ha ido',
   'I follow you': 'Te sigo',
   'Play when you like': 'Toca cuando quieras',
   'Nothing sounds but you. Press play and start when you like: the score goes where you go, and waits when you wait. To change place, play from there or touch the bar.':
@@ -399,8 +434,10 @@ export const ES: Record<string, string> = {
     'He quitado los efectos para que la música vaya fina',
   'The guide flute could not be prepared': 'No se ha podido preparar la flauta guía',
   'The microphone could not be opened': 'No se ha podido abrir el micrófono',
-  'The guide flute is silent while I listen to you': 'La flauta guía se calla mientras te escucho',
   'The audio could not be started: ': 'No se ha podido arrancar el audio: ',
+  'I have not heard you play': 'No te he oído tocar',
+  'I have not heard you play. If you did, get closer to the microphone and turn down what sounds.':
+    'No te he oído tocar. Si has tocado, acércate más al micrófono y baja lo que suena.',
   'I could not hear you well this time. Try headphones, or get closer to the microphone':
     'Esta vez no te he oído bien. Prueba con auriculares o acércate al micrófono',
   'The sound output has changed': 'Ha cambiado la salida de sonido',

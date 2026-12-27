@@ -6,7 +6,7 @@ import { pathToFileURL } from 'node:url';
 import { Worker, isMainThread, parentPort, workerData } from 'node:worker_threads';
 
 const PAUSES = [5, 8, 13, 20, 0],
-  THREADS = 6,
+  THREADS = 10,
   dir = process.argv[2],
   show = process.argv[3];
 const KEYS = [
@@ -149,7 +149,9 @@ if (!isMainThread) {
   for (const n of [...new Set(idle.map(word))].sort()) {
     const l = idle.filter((r) => word(r) === n),
       s = (k) => l.reduce((a, r) => a + r.c[k], 0);
-    console.log(`  ${n.padEnd(28)} unheard ${p(s('deaf'), l.length)} taken as right ${p(s('taken'), s('idle'))} worst mark ${Math.max(0, ...l.map((r) => r.mark)).toFixed(2)}`);
+    console.log(
+      `  ${n.padEnd(28)} unheard ${p(s('deaf'), l.length)} taken as right ${p(s('taken'), s('idle'))} worst mark ${Math.max(0, ...l.map((r) => r.mark)).toFixed(2)}`,
+    );
   }
   console.log(`slowest ${Math.max(...rows.map((r) => r.ms)).toFixed(0)} ms`);
 }

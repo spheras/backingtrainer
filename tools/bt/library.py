@@ -397,6 +397,9 @@ SCHEMAS = {
             slips=when("Nearly, with the slips shown on the page"),
             nearly=when("Nearly, and nobody was listening"),
             lost=when("The student got lost"),
+            whole=when("A passage has been repeated: now, all of it"),
+            stopped=when("The student stopped in the middle, and nothing went wrong"),
+            heard=when("The student is listening to what they played"),
         ),
         rules=of(
             share=of(**{k: number(0, 10) for k in PARTS}),  # how the time is shared out

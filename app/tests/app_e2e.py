@@ -904,19 +904,28 @@ def ear(a):
     solo = "new Promise(ok => { const e = __stand.e, a = e.ctx.createAnalyser(), b = new Float32Array(2048); let m = 0, n = 0; e.soloGain.connect(a); const f = () => { a.getFloatTimeDomainData(b); for (const x of b) m = Math.max(m, Math.abs(x)); if (++n < 60) setTimeout(f, 40); else { e.soloGain.disconnect(a); ok(m) } }; setTimeout(f, 300) })"
     a.g.evaluate("__stand.play(9)")
     a.wait('__stand.s.where&&__stand.s.where.state=="play"')
-    a.g.wait_for_selector("text=La flauta guía se calla")
     q = a.g.evaluate(solo)
-    a.g.click('text="Que suene"')
+    a.g.click(".solo .gd")
+    a.g.wait_for_selector("text=Mientras suena la guía, no te escucho")
     time.sleep(0.3)
     r = a.g.evaluate(solo)
     print("   guide:", round(q, 3), "and, when asked for,", round(r, 3))
     assert q < 0.001 and r > 0.03
+    assert not a.g.locator(".top .mic.sel").count()
+    time.sleep(3)
     a.g.evaluate("__stand.pause()")
-    time.sleep(0.5)
-    a.g.click('[aria-label="Escucharme al tocar"]')
-    a.g.click("dialog >> text=Que suene también")
-    a.g.keyboard.press("Escape")
-    time.sleep(0.4)
+    time.sleep(1)
+    # With the guide in it, a take is nobody's: neither judged nor kept
+    assert not a.g.evaluate("__stand.report()")
+    assert not a.g.locator('text="Escucharme"').count()
+    a.g.click(".solo .gd")
+    assert a.g.locator(".top .mic.sel").count()
+    # With nobody playing, it says so, and gives no mark
+    a.g.evaluate("__stand.play(0)")
+    time.sleep(9)
+    a.g.evaluate("__stand.pause()")
+    a.g.wait_for_selector("text=No te he oído tocar", timeout=15000)
+    assert not a.g.locator(".said .num").count()
     a.g.evaluate("document.querySelector('[aria-label=\"Ir al principio\"]').click()")
     play()
     time.sleep(13)
@@ -992,7 +1001,7 @@ def ear(a):
     a.g.mouse.click(*b[:2])
     a.wait(f"__stand.s.where && __stand.s.q >= {b[2]} && __stand.s.q < {b[2] + 3}")
     a.g.keyboard.press("Space")
-    a.g.click('text="Volver a tocar"')
+    a.g.click('text="Ya me he escuchado"')
     a.g.wait_for_selector('text="Escucharme"')
     a.g.evaluate("__stand.e.where()")
     a.g.evaluate("document.querySelector('[aria-label=\"Ir al principio\"]').click()")
@@ -1032,6 +1041,12 @@ def ear(a):
     # A work that is played whole, without the guide, gets a mark
     mark = a.g.inner_text(".res .mk b")
     assert 5 <= float(mark.replace(",", ".")) < 10, mark
+    # Listening from there, one comes back there
+    a.g.click('.res >> text="Escucharme"')
+    a.wait('__stand.s.where && __stand.s.where.state == "play"')
+    a.g.evaluate("__stand.pause()")
+    a.g.click('text="Ya me he escuchado"')
+    a.g.wait_for_selector(".res .pc")
     a.g.click("text=Ver los fallos")
     a.wait(
         '__stand.told().filter(t => t.h.v == "wrong" || t.h.v == "missing").length == 4 && document.querySelectorAll(".pen path").length >= 4',
@@ -1146,7 +1161,7 @@ def follow(a):
     q = a.st()["q"]
     assert q < N[truth[20][1]] + 4, q
     g.keyboard.press("Space")
-    g.click('text="Volver a tocar"')
+    g.click('text="Ya me he escuchado"')
     # The end: the last three bars, and it stops by itself
     g.evaluate("__stand.play(__stand.parsed().bars.at(-6).q)")
     a.wait("__stand.steps().length")
@@ -2861,6 +2876,103 @@ def teacher(a):
     fits(a, "kids")
 
 
+def leads(a):
+    "in class there is always somebody who says what comes now: after stopping, after listening to oneself, after a passage; and the buttons are told one by one, and the metronome clicks as one likes"
+    g = a.g
+    a.flute()
+    a.c.add_init_script("addEventListener('DOMContentLoaded', () => { " + MIC + " })")
+    g.set_viewport_size({"width": 390, "height": 800})
+    a.enter(teacher=True)
+    g.wait_for_selector(".strip")
+
+    def stand():
+        if not g.locator(".strip").count():
+            g.click(".top [aria-label=Volver]")
+        g.locator(".strip button", has_text="Obra").click()
+        g.click(".st .go")
+        a.ready()
+
+    stand()
+    if g.locator(".tips li").count():
+        g.click(".tips .btn")
+        stand()
+    # The first time, what one button does; the next time, another one
+    g.wait_for_selector(".tour:has-text('Sígueme')")
+    assert g.locator(".ring").count() == 1
+    a.shot("leads-tour")
+    g.click(".tour >> text=Entendido")
+    g.wait_for_selector(".ad")
+    stand()
+    g.wait_for_selector(".tour:has-text('La guía')")
+    g.click(".tour >> text=Entendido")
+    g.click('[aria-label="Partitura y efectos"]')
+    g.click("dialog >> text=Qué hace cada botón")
+    names = []
+    while g.locator(".tour").count():
+        names.append(g.inner_text(".tour b"))
+        more = g.locator(".tour >> text=Y el siguiente")
+        (more if more.count() else g.locator(".tour >> text=Entendido")).click()
+        time.sleep(0.1)
+    assert len(names) >= 6 and "Repetir" in names, names
+    # The clicks of the metronome
+    g.click(".mx1")
+    chips = g.locator("dialog .tk")
+    full = g.evaluate("(p => p.meter[0] * 4 / p.meter[1])(__stand.parsed())")
+    assert chips.count() >= 3, chips.count()
+    fits(a, "leads-clicks")
+    chips.first.click()
+    n = int(chips.first.inner_text())
+    assert n == round(full * 2), (n, full)
+    g.keyboard.press("Escape")
+    a.wait("!document.querySelector('dialog[open]')")
+    # The guide is a way of having a flute here: it is off again when the microphone is turned on
+    g.click(".solo .gd")
+    a.wait("__stand.e.hasSolo", 30)
+    # With the microphone, a passage with slips
+    g.click(".top .mic")
+    g.click("dialog [role=switch] >> nth=0")
+    g.wait_for_selector("text=La guía se calla")
+    assert g.get_attribute(".solo .gd", "aria-pressed") == "false"
+    time.sleep(0.8)
+    g.keyboard.press("Escape")
+    a.wait("!document.querySelector('dialog[open]')")
+    g.evaluate("__stand.play()")
+    g.evaluate("x => __flute(x)", {"2": 2, "3": 2, "4": -2})
+    ticks = g.evaluate(
+        "(() => { const c = __stand.e.passes[0].clicks, b = __stand.parsed().bars[1]; return c.filter(x => x.at >= __stand.sec(b.q) - .001 && x.at < __stand.sec(b.end) - .001).map(x => [x.strong, !!x.soft]) })()"
+    )
+    assert len(ticks) == n and ticks[0] == [True, False] and any(x[1] for x in ticks), (
+        ticks
+    )
+    a.wait(
+        "__stand.s.q >= __stand.parsed().bars[Math.min(8, __stand.parsed().bars.length - 2)].q",
+        60,
+    )
+    g.evaluate("__stand.pause()")
+    g.wait_for_selector(".ld", timeout=15000)
+    a.wait("__stand.report()", 15)
+    time.sleep(0.5)
+    a.shot("leads-paused")
+    assert "Repetir" in g.inner_text(".ld .main"), g.inner_text(".ld")
+    # Having listened to oneself, she goes on
+    g.click(".ld >> text=Escucharme")
+    a.wait('__stand.s.where && __stand.s.where.state == "play"')
+    g.evaluate("__stand.pause()")
+    g.wait_for_selector(".ld:has-text('Escúchate')")
+    time.sleep(0.5)
+    a.shot("leads-listening")
+    g.click(".ld .main")
+    a.wait("document.querySelector('.ld .main')?.innerText.includes('Repetir')")
+    g.click(".ld .main")
+    a.wait("__stand.s.phase == 'playing' && __stand.s.loop")
+    g.wait_for_selector(".live:has-text('Vuelta 2')", timeout=60000)
+    time.sleep(1)
+    g.evaluate("__stand.pause()")
+    a.wait("/entera|Otra vez/.test(document.querySelector('.ld .main')?.innerText)", 15)
+    a.shot("leads-passage")
+    assert not a.errors, a.errors
+
+
 def recorder():
     "another teacher, for another instrument, with hardly anything of their own: the drawings of Aurelia, two words and one unit"
     t = json.loads((FLUTE / "teacher/teacher.json").read_text("utf-8"))
@@ -3856,7 +3968,9 @@ def exam(a):
                     break
                 g.wait_for_selector("footer .lead")
                 g.click("footer .main")
-                a.wait(f"document.querySelector('.qu h2').innerText != '' || {json.dumps(q)}")
+                a.wait(
+                    f"document.querySelector('.qu h2').innerText != '' || {json.dumps(q)}"
+                )
             g.click("header .btn")
             g.click("header .btn")
 
@@ -3971,6 +4085,7 @@ ALL = [
     second,
     hostile,
     teacher,
+    leads,
     lesson,
     byear,
     school,

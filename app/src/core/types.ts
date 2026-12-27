@@ -192,6 +192,7 @@ export interface PieceState {
   loop?: [number, number];
   /** accuracy of the last time it was listened to from start to end */ acc?: number;
   /** the score follows the player here, and nothing sounds */ follow?: boolean;
+  /** quarters in each click of the metronome, if it is not the usual one */ click?: number;
 }
 /** Where a mark hangs: the quarter where the note starts and how it sounds (0: a rest) */
 export interface Hook {
@@ -282,6 +283,7 @@ export interface Settings {
   /** the instrument that can be touched: it sounds, and its keys have their names */ fingersSound: boolean;
   fingersNames: boolean;
   /** the gestures of the stand have been explained */ shown: boolean;
+  /** and these of its buttons */ told: string[];
   /** and how the score follows the player */ led: boolean;
   volBand: number;
   volSolo: number;

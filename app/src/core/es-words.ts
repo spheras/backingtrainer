@@ -58,6 +58,10 @@ export const ES_WORDS: Record<string, string> = {
   'Clean and at full speed. One more day like that and you have learnt it.':
     'Limpio y a su velocidad. Otro día así y te la has aprendido.',
   'Nearly there. Look where the slips are.': 'Casi. Mira dónde están los fallos.',
+  'Good. Now, the whole thing.': 'Bien. Ahora, entera.',
+  'Whenever you like, we go on from here.': 'Cuando quieras, seguimos desde aquí.',
+  'Listen to yourself without hurry. When you have finished, we go on.':
+    'Escúchate sin prisa. Cuando termines, seguimos.',
   'Nearly there. Go back to the bar that failed.': 'Casi. Vuelve al compás que ha fallado.',
   'Take it slower, and only a few bars at a time.': 'Ve más despacio, y con pocos compases cada vez.',
 };

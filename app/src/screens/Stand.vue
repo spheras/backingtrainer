@@ -1,12 +1,12 @@
 <script lang="ts">
 /** said once, not in every piece */
-let hushed = false;
+let warned = false;
 </script>
 <script setup lang="ts">
 import { plural, t, tone } from '../core/i18n';
 import { computed, nextTick, onBeforeUnmount, onMounted, reactive, ref, shallowRef, watch } from 'vue';
 import type { Bar, PieceCard, PieceInfo, Rating, Session, Take } from '../core/types';
-import { TimeMap, barAt, clamp, countIn } from '../core/time';
+import { TimeMap, barAt, clamp, clicksOf, countIn, clickable } from '../core/time';
 import { download, pieceFiles, pieceInfo } from '../core/content';
 import { moveName } from '../core/works';
 import { following as nextDrill, ground } from '../core/exercises';
@@ -45,7 +45,20 @@ import { LATE, arrow, brackets, circle, ratingFor } from '../core/verdict';
 import { attach, hearing, note } from '../core/heard';
 import { interval } from '../core/instruments';
 import { following } from '../core/coach';
-import { after as nextInClass, briefing, card as cardById, measured, teaching } from '../core/teacher';
+import {
+  after as nextInClass,
+  briefing,
+  card as cardById,
+  command,
+  measured,
+  onward,
+  order,
+  SIGNS,
+  teaching,
+  verdict,
+} from '../core/teacher';
+import { phrase } from '../core/teachers';
+import { hardest, nextRate } from '../core/practice';
 import { FLUTE, instrument } from '../core/teachers';
 import { fingers } from '../core/touch';
 import { back, guards, route, swap } from '../core/nav';
@@ -62,6 +75,9 @@ import { jotter } from '../ui/jotter';
 import Results from './Results.vue';
 import Face from '../ui/Face.vue';
 import Advice from '../ui/Advice.vue';
+import Leading from '../ui/Leading.vue';
+import NoteSign from '../ui/NoteSign.vue';
+import Tour, { type Stop } from '../ui/Tour.vue';
 
 const props = defineProps<{ card: PieceCard }>();
 const e = engine();
@@ -112,8 +128,16 @@ let map: TimeMap,
   frame: Frame | null = null,
   alive = true,
   raf = 0,
-  fullBar = 4,
-  beat = 1;
+  fullBar = 4;
+/** Quarters in a beat, as the piece is felt, and in each click of the metronome, which the player may want otherwise */
+const beat = ref(1),
+  click = ref(st.click ?? 0),
+  clicked = computed(() => (ticks.value.includes(click.value) ? click.value : beat.value)),
+  ticks = ref<number[]>([]);
+function setClick(x: number) {
+  click.value = x;
+  void patchState(props.card.id, { click: x === beat.value ? undefined : x });
+}
 
 /** The scores of other people have this long to be drawn */
 const patience = props.card.library ? 20_000 : 0;
@@ -145,7 +169,8 @@ async function open() {
     parsed.value = p;
     await jot.load(props.card.id, part.value, p, tr, i.up);
     fullBar = (p.meter[0] * 4) / p.meter[1];
-    beat = i.beat;
+    beat.value = i.beat;
+    ticks.value = clickable(fullBar);
     if (!props.card.made) offline.value = new Set([...offline.value, props.card.id]);
     if (route.loop)
       loop.value = [clamp(route.loop[0], 0, p.bars.length - 1), clamp(route.loop[1], 0, p.bars.length - 1)];
@@ -358,7 +383,7 @@ function measure() {
     return { x, y: sys[s].t, w: Math.max(...l.map((r) => r.right)) - P.left - x, h: sys[s].b - sys[s].t, s };
   });
   jot.lay(pts, sys, score.value!);
-  cursor!.layout(pts, sys, p.end, beat);
+  cursor!.layout(pts, sys, p.end, beat.value);
   frame!.layout(pts, sys);
   lastSys = -1;
   stage?.size(W, H);
@@ -777,19 +802,19 @@ watch(
 /* ── The ear: it listens while playing and speaks when it is over ── */
 const ear = new Ear(),
   hears = computed(() => settings.ear),
-  hush = computed(() => hears.value && !guide.value),
+  /** the guide sounds: what the microphone would take is the guide, and nobody is judged by that */ rests =
+    computed(() => hears.value && solo.value),
   micError = ref(''),
   report = shallowRef<Report | null>(null),
   thinking = ref(false),
   told = shallowRef<{ q: number; h: Heard }[]>([]);
-/** The solo is for the player: the guide is silent, and not even made, until it is asked for. With the microphone on it has to be asked for again. */
 /** In a duet, which voice is the player's */
 function swapVoice() {
   if (phase.value === 'playing') pause();
   if (phase.value !== 'ready') return;
   const at = pos.value;
   part.value = part.value === 1 ? 2 : 1;
-  wanted.value = guide.value = false;
+  wanted.value = false;
   forget();
   drop();
   done.value = null;
@@ -802,27 +827,34 @@ function swapVoice() {
     }
   });
 }
+/** The solo is for the player: the guide is silent, and not even made, until it is asked for */
 const wanted = ref(false),
-  guide = ref(false),
   making = ref(false),
   made = ref(0),
   sings = computed(() => !!info.value?.solo.length),
-  solo = computed(() => (hears.value ? guide.value : wanted.value) && settings.volSolo > 0.02);
+  solo = computed(() => wanted.value && settings.volSolo > 0.02);
 let unwanted = false,
-  resume = false;
+  resume = false,
+  /** the guide has sounded in this take */ clouded = false;
 /** Not that long: the player goes on without it */
 function without() {
   unwanted = true;
   making.value = false;
-  wanted.value = guide.value = false;
+  wanted.value = false;
   if (resume) void play();
 }
 function setSolo(on = !solo.value) {
-  if (hears.value) guide.value = on;
-  else wanted.value = on;
+  wanted.value = on;
   if (on && settings.volSolo <= 0.02) settings.volSolo = 0.7;
   if (on) void conjure();
+  if (rests.value && !warned) {
+    warned = true;
+    toast(t('While the guide sounds, I do not listen to you'));
+  }
 }
+watch(solo, (on) => {
+  if (on && phase.value === 'playing') clouded = true;
+});
 async function conjure() {
   if (e.hasSolo || making.value || led.value) return;
   // The music waits for it, and goes on from the same bar
@@ -846,7 +878,7 @@ async function conjure() {
       if (rate.value !== 1) await e.prepare();
     }
   } catch {
-    wanted.value = guide.value = false;
+    wanted.value = false;
     if (alive) toast(t('The guide flute could not be prepared'));
   } finally {
     if (!unwanted) making.value = false;
@@ -878,6 +910,10 @@ async function open_ear(): Promise<boolean> {
 watch(
   () => settings.ear,
   (v) => {
+    if (v && solo.value) {
+      setSolo(false);
+      toast(t('The guide is silent now: I could not tell it from you'));
+    }
     volumes();
     if (v) void open_ear();
     else if (!led.value) ear.close();
@@ -924,7 +960,7 @@ async function saveTake() {
     })),
     most = Math.max(0, ...runs.map((r) => r.end - r.run.from)),
     last = runs.reverse().find((r) => r.end - r.run.from >= most * 0.6);
-  if (!ear.on || !last || most < 2) return;
+  if (!ear.on || clouded || !last || most < 2) return;
   try {
     await new Promise((ok) => setTimeout(ok, 450)); // the last of it is still on its way
     const t = await ear.take(last.run.play - 0.5, now + 0.4);
@@ -989,7 +1025,7 @@ const facts = (speed: number): Omit<Facts, 'notes' | 'report'> => ({
   rate: speed,
   a4: settings.a4,
   sounding: {
-    guide: guide.value && settings.volSolo > 0.02,
+    guide: solo.value,
     drone: !!props.card.made && settings.drone,
     band: props.card.made ? settings.volDrone : settings.volBand,
     click: settings.click ? settings.volClick : 0,
@@ -1003,7 +1039,7 @@ async function assess(): Promise<Report | null> {
     now = e.ctx.currentTime - e.lag - 0.15,
     takes = sess.takes,
     id = ++judged;
-  if (!ear.on || !solo.length) return null;
+  if (!ear.on || clouded || !solo.length) return null;
   const of = (l: (typeof e.log)[number]) =>
     solo.flatMap(([q, d, midi]) => {
       const a = map.sec(q),
@@ -1144,7 +1180,9 @@ function plan(n: number): PassPlan | null {
   if (!L && n > 0) return (plans[n] = null);
   const r = rateOf(n),
     first = p.events.find((x) => !x.rest)?.q ?? 0,
-    intro = a.i === 0 && first >= fullBar - 1e-6;
+    intro = a.i === 0 && first >= fullBar - 1e-6,
+    // A bar of one click is not a count
+    pulse = Math.min(clicked.value, beat.value);
   const c = countIn(
     map,
     p.bars,
@@ -1152,15 +1190,16 @@ function plan(n: number): PassPlan | null {
     n === 0 ? (intro ? 0 : settings.countIn) : settings.loopBreath ? 1 : 0,
     r,
     fullBar,
-    beat,
+    pulse,
   );
   const A = map.sec(a.q),
     Z = map.sec(z),
     clicks = p.bars
       .filter((b) => b.q >= a.q - 1e-6 && b.q < z - 1e-6)
       .flatMap((b) =>
-        b.beats.map((q, k) => ({
+        clicksOf(b, fullBar, beat.value, clicked.value).map(({ q, soft }, k) => ({
           at: map.sec(q),
+          soft,
           strong: k === 0 && (b.i > 0 || b.end - b.q >= fullBar - 1e-6),
         })),
       );
@@ -1169,7 +1208,7 @@ function plan(n: number): PassPlan | null {
     to: Z,
     rate: r,
     count: c.beats.map((b) => b.at),
-    accents: Math.max(1, Math.round(fullBar / beat)),
+    accents: Math.max(1, Math.round(fullBar / pulse)),
     countLength: c.length,
     tail: L ? 0.3 : Math.max(0.3, (e.duration - Z) / r - 0.05),
     clicks,
@@ -1184,7 +1223,8 @@ async function play(at?: number) {
   done.value = null;
   forget();
   drop();
-  if ((led.value || hears.value) && sings.value && !ear.on) {
+  if (rests.value && !led.value) ear.close(); // there is nothing to listen to
+  if ((led.value || (hears.value && !rests.value)) && sings.value && !ear.on) {
     if (!(await open_ear())) {
       toast(t(micError.value || 'The microphone could not be opened'));
       if (led.value) setLed(false);
@@ -1192,10 +1232,10 @@ async function play(at?: number) {
     if (!alive || phase.value !== 'ready') return;
   }
   if (led.value) return pursue(at ?? pos.value);
-  if (hush.value && ear.on && wanted.value && settings.volSolo > 0.02 && !hushed) {
-    hushed = true;
-    toast(t('The guide flute is silent while I listen to you'), t('Let it play'), () => setSolo(true));
-  }
+  clouded = solo.value;
+  tried.value = true;
+  ended.value = null;
+  stops.value = [];
   from = barAt(p.bars, at ?? pos.value);
   if (!loop.value && from.i === p.bars.length - 1) from = p.bars[0];
   plans = [];
@@ -1252,7 +1292,8 @@ function tick(t: number) {
   prev = t;
   if (w.state === 'count') {
     counting.value = true;
-    count.value = w.beat < 0 ? 0 : (w.beat % Math.max(1, Math.round(fullBar / beat))) + 1;
+    count.value =
+      w.beat < 0 ? 0 : (w.beat % Math.max(1, Math.round(fullBar / Math.min(clicked.value, beat.value)))) + 1;
   } else counting.value = false;
   if (w.pass !== lastPass) {
     if (loop.value) noteLap(lastPass, loop.value[1]);
@@ -1286,6 +1327,7 @@ function tick(t: number) {
       map.pos((k.steps ? along(k.steps, 0.1, tune()) : k.run.from) + 0.001),
     ).q;
     draw();
+    if (ended.value) close_review();
   } else void finish();
 }
 function halt() {
@@ -1335,7 +1377,11 @@ function pause() {
   if (ear.on && alive && !document.hidden)
     void assess().then((r) => {
       if (r?.deaf)
-        toast(t('I could not hear you well this time. Try headphones, or get closer to the microphone'));
+        toast(
+          r.nobody
+            ? t('I have not heard you play')
+            : t('I could not hear you well this time. Try headphones, or get closer to the microphone'),
+        );
       else if (r) resist();
     });
   void saveTake();
@@ -1351,6 +1397,7 @@ watch(phase, (x) => {
     i = info.value;
   if (x !== 'ready' || briefed || !p || !i) return;
   briefed = true;
+  if (!kids.value && (settings.shown || !coarse)) void nextTick(() => guided(false));
   measured(i.id, i.bars);
   if (teaching.value && !loop.value)
     hint.value = briefing(
@@ -1408,7 +1455,7 @@ async function finish() {
   draw();
   const s = await closeSession(whole),
     more = whole && after.value;
-  if (whole && s && !more) done.value = s;
+  if (whole && s && !more) ended.value = done.value = s;
   if (more) {
     await verdict;
     if (alive) {
@@ -1423,6 +1470,7 @@ async function finish() {
     const x = { ...s, accuracy: r.accuracy, rating: ratingFor(r.accuracy) };
     await saveRating(x);
     if (done.value?.id === s.id) done.value = x;
+    if (ended.value?.id === s.id) ended.value = x;
   } else if (s) await saveRating(s);
 }
 /** In a whole work, the movement that follows: after a breath it starts by itself */
@@ -1433,8 +1481,140 @@ const work = computed(() => works.value.find((w) => w.moves?.some((m) => m.id ==
   }),
   coming = shallowRef<PieceCard | null>(null);
 let leaving = 0;
-/** In class, a passage is for going back to the whole */
-const drilled = computed(() => teaching.value && route.lesson && !!loop.value && lap.value > 0);
+/** The last time through to the end, until something else is played: what was said of it can be come back to */
+const ended = shallowRef<Session | null>(null),
+  tried = ref(false);
+function close_review() {
+  review.value = false;
+  if (ended.value) done.value = ended.value;
+}
+/** In class nobody is left without knowing what comes now: whenever nothing sounds, the teacher says it, and a button does it */
+const turn = computed<{ says: string; label: string; icon: string; go: () => void } | null>(() => {
+  const i = info.value,
+    s = ended.value,
+    r = report.value && !report.value.deaf ? report.value : null;
+  if (!teaching.value || !route.lesson || !i || phase.value !== 'ready' || led.value) return null;
+  if (review.value)
+    return { says: phrase('heard'), label: t('Go on with the class'), icon: 'class', go: close_review };
+  if (s && !s.rating)
+    return {
+      says: t('And how did it go? Be honest: it is for you.'),
+      label: t('Tell how it went'),
+      icon: 'class',
+      go: () => (done.value = s),
+    };
+  if (s) {
+    const o = verdict(s, i.bars),
+      next = upcoming.value;
+    return {
+      says: order(o, s.rating!),
+      label: command(o, next),
+      icon: SIGNS[o.do],
+      go: () =>
+        o.do !== 'on'
+          ? again(o.rate, o.do === 'bars' ? o.bars : undefined)
+          : next
+            ? onward(next)
+            : void back(),
+    };
+  }
+  if (loop.value && lap.value > 0 && !report.value?.nobody) {
+    const slow = nextRate(rate.value, 'lost');
+    return r && r.accuracy < 0.85 && slow < rate.value
+      ? {
+          says: phrase('slower', Math.round(slow * 100)),
+          label: t('Again at {0}%', Math.round(slow * 100)),
+          icon: 'loop',
+          go: () => again(slow, loop.value!),
+        }
+      : { says: phrase('whole'), label: t('Now, the whole thing'), icon: 'play', go: () => again() };
+  }
+  if (!tried.value) return null;
+  // Where it went wrong this time, if that was heard. One slip is nothing.
+  const bad: Record<number, number> = {};
+  for (const x of told.value)
+    if (x.h.v === 'wrong' || x.h.v === 'missing') {
+      const b = barAt(parsed.value!.bars, x.q).i;
+      bad[b] = (bad[b] ?? 0) + 3; // once is enough: there is no other time to compare with
+    }
+  const bars = r && !loop.value && r.wrong + r.missing > 1 ? hardest(bad, i.bars) : null;
+  if (bars) {
+    const o = { do: 'bars', bars, rate: Math.min(rate.value, 0.9) } as const;
+    return {
+      says: order(o, 'some'),
+      label: command(o),
+      icon: 'loop',
+      go: () => again(o.rate, bars),
+    };
+  }
+  return { says: phrase('stopped'), label: t('Go on from here'), icon: 'play', go: () => void play() };
+});
+const upcoming = computed(() =>
+  route.lesson ? cardById(nextInClass(props.card.id)?.piece ?? '') : undefined,
+);
+
+/* ── What each button does, the first times ── */
+const STOPS: Stop[] = [
+  {
+    id: 'follow',
+    at: '.solo .lead',
+    name: 'Follow me',
+    says: 'The score listens to you and goes where you go, at your own pace. Nothing else sounds: it is the best way to study something new.',
+  },
+  {
+    id: 'guide',
+    at: '.solo .gd',
+    name: 'The guide',
+    says: 'It plays your part, to learn how it goes. While it sounds I do not listen to you, so take it away when you know the tune.',
+  },
+  {
+    id: 'ear',
+    at: '.top .mic',
+    name: 'Listen to me play',
+    says: 'The microphone listens to you while you play. When you stop, the score shows which notes came out different, and you can hear yourself.',
+  },
+  {
+    id: 'loop',
+    at: '.ctl .lp1',
+    name: 'Repeat',
+    says: 'Choose the first bar and the last one of what resists you, and it goes round and round, also speeding up by itself.',
+  },
+  {
+    id: 'speed',
+    at: '.ctl .sp1',
+    name: 'Speed',
+    says: 'Slower or faster, without changing the pitch. Go down until it comes out, and climb from there.',
+  },
+  {
+    id: 'mix',
+    at: '.ctl .mx1',
+    name: 'Volumes and metronome',
+    says: 'How loud each thing sounds, the metronome, how many clicks it gives in each bar, and the count before beginning.',
+  },
+  {
+    id: 'drone',
+    at: '.solo .dr',
+    name: 'Drone',
+    says: 'A held note under the exercise, to hear whether you are in tune.',
+  },
+  {
+    id: 'pencil',
+    at: '.top .pcl',
+    name: 'Write on the score',
+    says: 'Breaths, fingerings, circles and words, as on paper. They stay in this score.',
+  },
+];
+const stops = shallowRef<Stop[]>([]);
+/** One each time the stand is opened, until all have been told; or all in a row, for whoever asks */
+function guided(all: boolean) {
+  const l = STOPS.filter((s) => (all || !settings.told.includes(s.id)) && document.querySelector(s.at));
+  stops.value = (all ? l : l.slice(0, 1)).map((s) => ({ ...s, name: t(s.name), says: t(s.says) }));
+}
+function seen(all: boolean) {
+  const [now, ...rest] = stops.value;
+  if (now && !settings.told.includes(now.id)) settings.told = [...settings.told, now.id];
+  stops.value = all ? [] : rest;
+}
 function proceed() {
   clearTimeout(leaving);
   if (coming.value && alive && led.value) void patchState(coming.value.id, { follow: true });
@@ -1804,7 +1984,7 @@ const guard = () => {
     return true;
   }
   if (review.value) {
-    review.value = false;
+    close_review();
     return true;
   }
   return false;
@@ -1886,7 +2066,7 @@ const label = computed(() =>
     : t('Repeat'),
 );
 const rated = (r: Rating) => {
-  if (done.value) done.value = { ...done.value, rating: r };
+  if (done.value) ended.value = done.value = { ...done.value, rating: r };
 };
 /* for the automatic checks */
 (window as any).__stand = {
@@ -2004,7 +2184,7 @@ const rated = (r: Rating) => {
       class="solo"
       :class="{ made: card.made, many: (card.made || card.duo) && !led }"
     >
-      <button v-if="!led" class="btn" :aria-pressed="solo" :aria-busy="making" @click="setSolo()">
+      <button v-if="!led" class="btn gd" :aria-pressed="solo" :aria-busy="making" @click="setSolo()">
         <Icon :name="solo ? 'music' : 'nomusic'" :class="{ wait1: making }" />{{ solo ? t('With') : t('No') }}
         {{ card.instrument === 'Solo' ? t('guide') : t(leads).toLowerCase() }}</button
       ><button
@@ -2024,7 +2204,7 @@ const rated = (r: Rating) => {
         <Icon name="metronome" /></button
       ><button
         v-if="card.made && !led"
-        class="btn"
+        class="btn dr"
         :aria-pressed="settings.drone"
         @click="setDrone(!settings.drone)"
       >
@@ -2081,10 +2261,10 @@ const rated = (r: Rating) => {
       <template v-if="!kids"
         ><button
           v-if="info?.solo.length"
-          class="btn round soft"
-          :class="{ sel: settings.ear }"
+          class="btn round soft mic"
+          :class="{ sel: settings.ear && !rests }"
           :aria-label="t('Listen to me play')"
-          :aria-pressed="settings.ear"
+          :aria-pressed="settings.ear && !rests"
           @click="sheet = 'ear'"
         >
           <Icon name="mic" /></button
@@ -2097,7 +2277,7 @@ const rated = (r: Rating) => {
 
     <div v-if="phase === 'playing'" class="live">
       <span v-if="settings.fps" class="num fps">{{ fps }}</span><Icon
-        v-if="hears || replaying || trailing"
+        v-if="(hears && !rests) || replaying || trailing"
         :name="replaying ? 'ear' : 'mic'"
         :size="20"
       /><span v-if="replaying">{{ t('Your take') }}</span
@@ -2111,7 +2291,9 @@ const rated = (r: Rating) => {
       <button class="btn round soft" :aria-label="t('Go to the beginning')" @click="step(-9999)">
         <Icon name="start" /></button
       ><button class="btn main big" @click="listen()"><Icon name="ear" :size="28" />{{ t('Listen') }}</button
-      ><button class="btn soft" @click="review = false">{{ t('Back to playing') }}</button>
+      ><button v-if="!turn" class="btn soft" @click="close_review">
+        {{ t('I have finished listening') }}
+      </button>
     </footer>
     <footer v-else-if="phase === 'ready' && !picking && !done && !coming" class="ctl">
       <template v-if="kids"
@@ -2131,13 +2313,18 @@ const rated = (r: Rating) => {
         >
           <Icon name="start" />
         </button>
-        <button v-if="!led" class="btn soft" :disabled="!e.canStretch" @click="sheet = 'speed'">
+        <button v-if="!led" class="btn soft sp1" :disabled="!e.canStretch" @click="sheet = 'speed'">
           <Icon name="speed" /><span class="num">{{ Math.round(rate * 100) }} %</span>
         </button>
         <button class="btn main go" :aria-label="t('Play')" @click="play()">
           <Icon name="play" :size="30" />
         </button>
-        <button v-if="!led" class="btn soft" :class="{ sel: loop }" @click="loop ? (sheet = 'loop') : pick()">
+        <button
+          v-if="!led"
+          class="btn soft lp1"
+          :class="{ sel: loop }"
+          @click="loop ? (sheet = 'loop') : pick()"
+        >
           <Icon name="loop" /><span class="lbl">{{ label }}</span
           ><span class="lbl sh num">{{
             loop ? (loop[0] === loop[1] ? loop[0] + 1 : `${loop[0] + 1}–${loop[1] + 1}`) : t('Repeat')
@@ -2145,7 +2332,7 @@ const rated = (r: Rating) => {
         </button>
         <button
           v-if="!led"
-          class="btn round soft"
+          class="btn round soft mx1"
           :aria-label="t('Volumes and metronome')"
           @click="sheet = 'mix'"
         >
@@ -2160,7 +2347,9 @@ const rated = (r: Rating) => {
         !done &&
         !picking &&
         !kids &&
-        (thinking || kept || taken || (report && !report.deaf) || drilled)
+        (thinking || !turn) &&
+        !stops.length &&
+        (thinking || kept || taken || (report && !report.deaf))
       "
       class="said"
       role="status"
@@ -2187,11 +2376,33 @@ const rated = (r: Rating) => {
       ><button v-else-if="kept" class="btn soft hear" @click="listen()">
         <Icon name="ear" />{{ t('Listen to myself') }}</button
       ><button v-if="taken && !thinking" class="btn soft hear" @click="sheet = 'taken'">
-        <Icon name="download" />{{ t('Save the recording') }}</button
-      ><button v-if="drilled" class="btn soft hear" @click="again()">
-        <Icon name="play" />{{ t('Now, the whole thing') }}
+        <Icon name="download" />{{ t('Save the recording') }}
       </button>
     </div>
+    <Leading
+      v-else-if="turn && !stops.length && !jot.on && !done && !picking && !coming && !making"
+      class="said"
+      :says="turn.says"
+      :label="turn.label"
+      :icon="turn.icon"
+      :next="review || turn.icon === 'class' ? undefined : upcoming?.title"
+      @go="turn.go()"
+      @on="onward(upcoming!)"
+      ><template v-if="review">{{ t('Touch a bar to listen from there') }}</template
+      ><template v-else-if="report && !report.deaf"
+        ><b class="num">{{ Math.floor(report.accuracy * 100) }} %</b
+        ><span v-if="report.wrong">{{ plural(report.wrong, 'wrong note', 'wrong notes') }}</span
+        ><span v-if="report.missing">{{ t('{0} missing', report.missing) }}</span
+        ><span v-if="tardy">{{ plural(tardy, 'late', 'late') }}</span
+        ><span v-if="early">{{ plural(early, 'early', 'early') }}</span></template
+      ><template #more
+        ><button v-if="kept && !review" class="btn soft" @click="listen()">
+          <Icon name="ear" />{{ t('Listen to myself') }}</button
+        ><button v-if="taken && !review" class="btn soft" @click="sheet = 'taken'">
+          <Icon name="download" />{{ t('Save the recording') }}
+        </button></template
+      ></Leading
+    >
     <div
       v-if="phase === 'ready' && led && !settings.led && !jot.on && !done && !coming && !kept"
       class="said tips"
@@ -2237,6 +2448,16 @@ const rated = (r: Rating) => {
       </ul>
       <button class="btn soft" @click="learnt">{{ t('Got it') }}</button>
     </div>
+    <Tour
+      v-else-if="
+        stops.length && phase === 'ready' && !jot.on && !done && !coming && !making && !picking && !sheet
+      "
+      class="said"
+      :stop="stops[0]"
+      :more="stops.length > 1"
+      @next="seen(false)"
+      @close="seen(true)"
+    />
     <Advice
       v-else-if="
         phase === 'ready' &&
@@ -2329,7 +2550,7 @@ const rated = (r: Rating) => {
         <span class="grow"
           ><b>{{ t('{0} guide', t(leads)) }}</b
           ><small class="dim">{{
-            hush ? t('Silent while I listen to you through the microphone') : t('Off: you are playing')
+            hears ? t('Silent while I listen to you through the microphone') : t('Off: you are playing')
           }}</small></span
         ><button class="btn soft" @click="setSolo(true)">{{ t('Let it play') }}</button>
       </div>
@@ -2351,6 +2572,29 @@ const rated = (r: Rating) => {
           :model-value="Math.round(settings.volClick * 100)"
           @update:model-value="settings.volClick = $event / 100"
       /></label>
+      <template v-if="!kids && ticks.length > 1"
+        ><h3>{{ t('Clicks in each bar') }}</h3>
+        <div class="row wrap">
+          <button
+            v-for="x in ticks"
+            :key="x"
+            class="chip tk"
+            :aria-pressed="clicked === x"
+            :aria-label="plural(Math.round(fullBar / x), 'click in each bar', 'clicks in each bar')"
+            @click="setClick(x)"
+          >
+            <NoteSign :of="x" /><span class="num">{{ Math.round(fullBar / x) }}</span>
+          </button>
+        </div>
+        <p class="dim small">
+          {{
+            t(
+              'The usual here is {0}. More of them help to read slowly; fewer, to feel the bar.',
+              Math.round(fullBar / beat),
+            )
+          }}
+        </p></template
+      >
       <template v-if="!kids"
         ><ConcertA />
         <h3>{{ t('Before starting') }}</h3>
@@ -2444,19 +2688,22 @@ const rated = (r: Rating) => {
         :note="t('Below the score, while you play')"
       />
       <Graphics brief />
+      <button
+        v-if="!kids"
+        class="btn soft wr"
+        @click="
+          sheet = '';
+          guided(true);
+        "
+      >
+        {{ t('What each button does') }}
+      </button>
     </Sheet>
     <Sheet v-if="sheet === 'ear'" :title="t('Listen to me play')" @close="sheet = ''">
       <Toggle
         v-model="settings.ear"
         :label="t('Use the microphone')"
         :note="t('When you stop, the score shows which notes came out different')"
-      />
-      <Toggle
-        v-if="settings.ear && sings"
-        :model-value="guide"
-        :label="t('Play the guide flute as well')"
-        :note="t('Only with headphones: through a speaker I would mistake it for you')"
-        @update:model-value="setSolo($event)"
       />
       <Toggle
         v-if="settings.ear"
@@ -2523,7 +2770,7 @@ const rated = (r: Rating) => {
       :thinking="thinking"
       :kept="!!kept"
       :taken="!!taken && !thinking"
-      :lesson="route.lesson ? cardById(nextInClass(card.id)?.piece ?? '') : undefined"
+      :lesson="upcoming"
       @look="done = null"
       @listen="listen(0)"
       @save="sheet = 'taken'"
@@ -2974,6 +3221,13 @@ const rated = (r: Rating) => {
 }
 .tips b {
   font: 600 1em var(--body);
+}
+.stand .said :deep(.btn.soft) {
+  background: #1d181514;
+  color: inherit;
+}
+.stand.night .said :deep(.btn.soft) {
+  background: #ffffff1c;
 }
 .said .btn {
   width: auto;

@@ -59,6 +59,7 @@ const DEFAULTS: Settings = {
   fingersSound: true,
   fingersNames: true,
   shown: false,
+  told: [],
   led: false,
   volBand: 0.9,
   volSolo: 0.7,

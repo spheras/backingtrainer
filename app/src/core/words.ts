@@ -59,5 +59,9 @@ export const WORDS = {
   slips: 'Nearly there. Look where the slips are.',
   nearly: 'Nearly there. Go back to the bar that failed.',
   lost: 'Take it slower, and only a few bars at a time.',
+  /* When the music stops in the middle */
+  whole: 'Good. Now, the whole thing.',
+  stopped: 'Whenever you like, we go on from here.',
+  heard: 'Listen to yourself without hurry. When you have finished, we go on.',
 } as const;
 export type Occasion = keyof typeof WORDS;

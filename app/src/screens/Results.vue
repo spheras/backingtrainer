@@ -5,9 +5,9 @@ import type { PieceCard, PieceInfo, Rating, Session } from '../core/types';
 import type { Report } from '../audio/judge';
 import { lean, ratingFor, tuned } from '../core/verdict';
 import { RATINGS, hardest, nextRate, starsFor } from '../core/practice';
-import { kids, patchState, rate as saveRating, settings, stateOf } from '../core/state';
+import { kids, rate as saveRating, settings, stateOf } from '../core/state';
 import { swap } from '../core/nav';
-import { order, pace, remark, teaching, verdict } from '../core/teacher';
+import { command, onward, order, remark, SIGNS, teaching, verdict } from '../core/teacher';
 import { teacher } from '../core/teachers';
 import { say } from '../core/speech';
 import Stars from '../ui/Stars.vue';
@@ -38,7 +38,7 @@ const emit = defineEmits<{
 }>();
 const pct = computed(() => Math.round(p.session.rate * 100)),
   stars = computed(() => starsFor(p.session)),
-  mine = ref<Rating | null>(null);
+  mine = ref<Rating | null>(p.session.rating ?? null);
 const hard = computed(() => hardest(stateOf(p.info.id).heat, p.info.bars)),
   after = computed(() => (mine.value ? nextRate(p.session.rate, mine.value) : p.session.rate));
 const tip = computed(() =>
@@ -95,23 +95,11 @@ const said = computed(() =>
 function obey() {
   const o = said.value!;
   if (o.do === 'on') {
-    if (p.lesson) onward();
+    if (p.lesson) onward(p.lesson);
     else emit('leave');
   } else if (o.do === 'bars') emit('again', o.rate, o.bars);
   else emit('again', o.rate);
 }
-const command = computed(() => {
-  const o = said.value;
-  return !o
-    ? ''
-    : o.do === 'on'
-      ? p.lesson
-        ? t('Go on with the class: {0}', p.lesson.title)
-        : t('Back to class')
-      : o.do === 'bars'
-        ? t('Repeat bars {0}–{1}', o.bars[0] + 1, o.bars[1] + 1)
-        : t('Again at {0}%', Math.round(o.rate * 100));
-});
 /** What the teacher makes of it, or what the app says without one */
 const advice = computed(() =>
   !mine.value
@@ -133,11 +121,6 @@ watch(advice, (x) => teaching.value && !kids.value && say(x, settings.speak, tea
 });
 function follow() {
   void swap({ piece: p.next!.id, stand: false, loop: null, suite: false, flowing: false }, 1);
-}
-/** In class one goes from stand to stand, and coming back is always to the class */
-function onward() {
-  void patchState(p.lesson!.id, { rate: pace(p.lesson!.id) });
-  void swap({ piece: p.lesson!.id, stand: true, loop: null, suite: false, flowing: false });
 }
 </script>
 <template>
@@ -179,6 +162,9 @@ function onward() {
         <h2 v-else>
           {{ suite ? t('The whole work, from beginning to end') : t('From beginning to end, at {0}%', pct) }}
         </h2>
+        <p v-if="!heard && settings.ear && session.solo" class="dim">
+          {{ t('With the guide sounding I did not listen to you. Without it, I will tell you how it went.') }}
+        </p>
         <div v-if="thinking" class="th" role="status">
           <Face v-if="teaching" class="fc" :size="112" mood="think" />
           <i />
@@ -187,9 +173,13 @@ function onward() {
         <template v-else-if="!mine"
           ><p v-if="report?.deaf" class="dim">
             {{
-              t(
-                'I could not hear you well this time. Try headphones, or get closer to the microphone and turn the band down.',
-              )
+              report.nobody
+                ? t(
+                    'I have not heard you play. If you did, get closer to the microphone and turn down what sounds.',
+                  )
+                : t(
+                    'I could not hear you well this time. Try headphones, or get closer to the microphone and turn the band down.',
+                  )
             }}
           </p>
           <div v-if="teaching" class="tch">
@@ -215,7 +205,7 @@ function onward() {
           <p v-else class="dim">{{ advice }}</p>
           <div class="acts col">
             <button v-if="said" class="btn main" @click="obey">
-              <Icon :name="said.do === 'on' ? 'class' : said.do === 'bars' ? 'loop' : 'play'" />{{ command }}
+              <Icon :name="SIGNS[said.do]" />{{ command(said, lesson) }}
             </button>
             <button
               v-if="said?.do !== 'again'"
@@ -238,7 +228,7 @@ function onward() {
             >
               <Icon name="loop" />{{ t('Repeat bars {0}–{1}', hard[0] + 1, hard[1] + 1) }}
             </button>
-            <button v-if="lesson && said?.do !== 'on'" class="btn soft" @click="onward">
+            <button v-if="lesson && said?.do !== 'on'" class="btn soft" @click="onward(lesson)">
               <Icon name="class" />{{ t('Go on with the class: {0}', lesson.title) }}
             </button>
             <button

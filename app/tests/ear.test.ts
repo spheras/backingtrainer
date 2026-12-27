@@ -128,6 +128,18 @@ describe('the ear', () => {
       expect(r.deaf).toBe(true);
       expect(r.wrong + r.missing > 0 && !r.deaf).toBe(false);
     }
+    // A drone that is not known to come from the speaker has something of many of the notes, and nobody is playing them
+    const { mic, ref, notes } = take({ play: false }),
+      still = mic.slice();
+    for (const [m, x] of [
+      [55, 0.05],
+      [62, 0.03],
+      [67, 0.03],
+    ])
+      tone(still, 0.5, still.length / SR, m, x, BAND);
+    const r = judge(still, ref, SR, notes);
+    expect([r.nobody, r.deaf]).toEqual([true, true]);
+    expect(judge(take().mic, ref, SR, notes).nobody).toBe(false);
   });
   it('hears a high instrument and a late player', () => {
     const { mic, ref, notes } = take({ leak: 0.3, cents: 20, behind: 0.08 }),

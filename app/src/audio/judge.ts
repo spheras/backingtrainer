@@ -24,6 +24,7 @@ export interface Report {
   doubt: number;
   /** 0 to 1 of the notes that could be judged */ accuracy: number;
   /** too little was heard to say anything */ deaf: boolean;
+  /** nothing says that anybody played: what sounded does not change with the notes that are written */ nobody: boolean;
   /** the speaker reached the microphone */ leak: boolean;
   /** seconds from leaving the app until being recorded; without a leak it is seen in the playing, so the player's habit is in it, and 0 is not known */ delay: number;
   /** seconds the player tends to come after (or before, negative) the band; null when it cannot be known */ lean:
@@ -117,6 +118,7 @@ export function judge(
       doubt: expected.length,
       accuracy: 0,
       deaf: true,
+      nobody: false,
       leak: false,
       delay: 0,
       lean: null,
@@ -368,7 +370,9 @@ export function judge(
       sub: Math.min(peak(0.5), peak(1.5)), // both, as one of them alone may be a neighbour
     };
   };
-  const seen = expected.map((e, n) => look(e, n, D));
+  type Look = ReturnType<typeof look>;
+  const pitches = [...new Set(expected.map((e) => e.midi))],
+    seen = expected.map((e, n) => ({ ...look(e, n, D), all: pitches.map((m) => strength(spec, m)) }));
   const near = [1, 2, 3, 5, 6, 7],
     loud = median(seen.map((x) => Math.max(x.own, ...near.map((k) => x.s[k])))),
     noise =
@@ -378,10 +382,19 @@ export function judge(
           ]
         : 0,
     floor = Math.max(0.2 * loud, noise * 1.6, N * 1e-5); // the last one, for a microphone that gives nothing
-  const rivalOf = (x: (typeof seen)[number]) => near.reduce((k, c) => (x.s[c] > x.s[k] ? c : k));
+  /** Whether somebody plays at all. A drone, a hum or what is left of the band may have something of a written note in it all the time:
+   * whoever plays it makes it stand out when it is written, against when others are. In logarithms; the usual with somebody is above 2. */
+  const least = Math.max(0.05 * median(seen.map((x) => Math.max(...x.s))), N * 1e-5),
+    stands = seen.flatMap((x) => {
+      const k = pitches.indexOf(x.e.midi),
+        rest = seen.filter((y) => Math.abs(y.n - x.n) > 1 && (y.e.midi - x.e.midi) % 12);
+      return rest.length ? [Math.log((x.all[k] + least) / (median(rest.map((y) => y.all[k])) + least))] : [];
+    }),
+    nobody = stands.length >= 4 && median(stands) < 1;
+  const rivalOf = (x: Look) => near.reduce((k, c) => (x.s[c] > x.s[k] ? c : k));
   /** Whether what sounded is a written note so close that the window reaches it: a late change, or the room still ringing. In a short
    * note its octaves count too, and so does what is beside it if that sounds as well: it is the same note, sharp or flat. */
-  const nearby = (x: (typeof seen)[number], midi: number) =>
+  const nearby = (x: Look, midi: number) =>
     expected.slice(Math.max(0, x.n - 4), x.n + 5).some((e) => {
       const far = Math.abs(e.midi - midi);
       return (
@@ -395,7 +408,7 @@ export function judge(
             x.s[CAND.indexOf(e.midi - x.e.midi)] > 0.4 * x.s[CAND.indexOf(midi - x.e.midi)]))
       );
     });
-  const first = (x: (typeof seen)[number], pure = 0.03): Heard => {
+  const first = (x: Look, pure = 0.03): Heard => {
     const k = rivalOf(x),
       rival = x.s[k],
       who = x.e.midi + CAND[k];
@@ -432,7 +445,7 @@ export function judge(
     return { v: 'wrong', midi: who };
   };
   /** A mistake is only one if nothing else explains it, at any of the delays that are possible */
-  const excused = (x: (typeof seen)[number], h: Heard) => {
+  const excused = (x: Look, h: Heard) => {
     const { e } = x,
       a = Math.round((e.t0 + soonest) * sr),
       b = Math.round((e.t1 + latest) * sr);
@@ -518,7 +531,8 @@ export function judge(
     missing,
     doubt,
     accuracy: sure2 ? ok / sure2 : 0,
-    deaf: ok < Math.max(3, 0.2 * out.length) || sure2 < 0.4 * out.length,
+    nobody,
+    deaf: nobody || ok < Math.max(3, 0.2 * out.length) || sure2 < 0.4 * out.length,
     leak,
     delay: leak ? delay : (usual ?? (latest - soonest < 0.15 ? D : 0)),
     lean: leak && usual !== null ? usual - delay : null,
