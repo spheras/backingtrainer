@@ -6,10 +6,13 @@ import {
   Mesh,
   type MeshStandardMaterial,
   NeutralToneMapping,
+  type Object3D,
   PerspectiveCamera,
   PMREMGenerator,
   Quaternion,
+  Raycaster,
   Scene,
+  Vector2,
   Vector3,
   WebGLRenderer,
 } from 'three';
@@ -18,7 +21,8 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 /** An instrument that can be turned (`model.glb` of the teacher). Each part is a node with its name; `turn`, in its extras, are the degrees it
  *  turns about its own x when it is pressed; `with`, the ones that take it along; `cover`, that it closes a hole, and is only seen then. `view`, in the extras of the scene: `span`, what is shown of it, when it is more than where the
- *  fingers go, and `under`, the degrees it turns to be seen from behind. It lies along x with the mouth at the left, y goes up on the board and
+ *  fingers go, `under`, the degrees it turns to be seen from behind (0: there is
+ *  nothing to see), `thick`, its height on the board, when it is more than a tube, and `mine`, where the eye is and what it looks at, as whoever plays. It lies along x with the mouth at the left, y goes up on the board and
  *  z towards whoever looks at it, and it is 1000 long. It is only drawn when something changes. */
 export type Side = 'front' | 'mine' | 'under';
 export interface Held {
@@ -52,6 +56,7 @@ export async function stage(
   touched: string[],
   calm: boolean,
   lost: () => void,
+  drawn: () => void,
 ) {
   const gl = new WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'low-power' });
   gl.toneMapping = NeutralToneMapping;
@@ -99,10 +104,27 @@ export async function stage(
         return k ? [[id, new Box3().setFromObject(k.node).getCenter(new Vector3())] as const] : [];
       }),
     ),
+    v3 = new Vector3(),
+    // A little inside of its lower end, on its face; and the same at its side
+    feet = new Map(
+      touched.flatMap((id) => {
+        const k = keys.get(id);
+        if (!k) return [];
+        const { min, max } = new Box3().setFromObject(k.node),
+          y = min.y + (max.x - min.x) * 0.62;
+        return [[id, [new Vector3((min.x + max.x) / 2, y, max.z), new Vector3(max.x, y, max.z)]] as const];
+      }),
+    ),
     span = [...middle.values()].map((v) => v.x),
     // Where the fingers go, and what is shown of it: that, unless the model says otherwise
     [first, end] = [Math.min(...span) - 26, Math.max(...span) + 26],
-    view = (model.userData.view ?? {}) as { span?: [number, number]; under?: number },
+    view = (model.userData.view ?? {}) as {
+      span?: [number, number];
+      under?: number;
+      thick?: number;
+      mine?: [[number, number, number], [number, number, number]];
+    },
+    level = [...middle.values()].reduce((a, v) => a + v.y, 0) / middle.size || 0,
     [from, to] = view.span ?? [first, end],
     under = (-(view.under ?? 100) * Math.PI) / 180;
 
@@ -123,26 +145,31 @@ export async function stage(
     const ratio = wide / high,
       half = (24 * Math.PI) / 360,
       long = to - from,
-      thick = 112;
+      thick = view.thick ?? 112;
     let lean = 0,
       far = 0;
     if (side === 'mine') {
       // From the mouth, looking along the tube: what whoever plays sees when they look down
-      cam.fov = ratio > 1.6 ? 34 : 50;
-      cam.position.set(first - 90, -130, 210);
-      cam.up.set(0.5, 1, 0);
-      cam.lookAt(first + 130, 0, 0);
+      cam.fov = ratio > 1.6 ? 34 : view.mine ? 62 : 50;
+      const [eye, to] = view.mine ?? [
+        [first - 90, -130, 210],
+        [first + 130, 0, 0],
+      ];
+      cam.position.set(...eye);
+      cam.up.set(view.mine ? 0 : 0.5, 1, 0);
+      cam.lookAt(...to);
       cam.updateProjectionMatrix();
       return;
     }
     cam.fov = 24;
-    lean = ratio > 3 ? 0 : Math.min(0.85, Math.atan2(1, ratio) * 0.9);
+    lean = ratio > 3 || view.thick ? 0 : Math.min(0.85, Math.atan2(1, ratio) * 0.9);
     const across = long * Math.cos(lean) + thick * Math.sin(lean),
       up = long * Math.sin(lean) + thick * Math.cos(lean);
     far = (Math.max(across / 2 / (Math.tan(half) * ratio), up / 2 / Math.tan(half)) * 1.05 + 40) / zoom;
-    cam.position.set(focus, 0, far);
+    const y = zoom > 1 && view.thick ? level : 0;
+    cam.position.set(focus, y, far);
     cam.up.set(Math.sin(lean), Math.cos(lean), 0);
-    cam.lookAt(focus, 0, 0);
+    cam.lookAt(focus, y, 0);
     cam.updateProjectionMatrix();
   }
   function draw(now: number) {
@@ -172,10 +199,12 @@ export async function stage(
     body.rotateY(yaw);
     body.rotateX(roll);
     gl.render(scene, cam);
+    drawn();
     if (more) ask();
     else last = 0;
   }
-  const q = new Quaternion();
+  const ray = new Raycaster(),
+    q = new Quaternion();
   const ask = () => {
     if (!frame && !gone) frame = requestAnimationFrame(draw);
   };
@@ -186,6 +215,9 @@ export async function stage(
   canvas.addEventListener('webglcontextlost', gave);
 
   return {
+    /** from where it is worth seeing */ sides: (['front', 'mine', 'under'] as Side[]).filter(
+      (s) => s !== 'under' || view.under !== 0,
+    ),
     size(w: number, h: number) {
       if (!w || !h) return;
       [wide, high] = [w, h];
@@ -255,8 +287,23 @@ export async function stage(
       }
       ask();
     },
-    /** The part that is nearest to a point of the canvas, in pixels, among those that are not behind the tube */
+    /** Where the end of a key that is nearest to whoever plays is on the canvas, in pixels, and how wide the key is there; null if it is seen from behind */
+    foot(id: string): [x: number, y: number, wide: number] | null {
+      const f = feet.get(id);
+      if (!f) return null;
+      const [a, b] = f.map((v) => v.clone().applyMatrix4(body.matrixWorld)),
+        out = v3.set(0, 0, 1).applyQuaternion(body.quaternion).dot(cam.position) > 0;
+      a.project(cam);
+      b.project(cam);
+      return out
+        ? [((a.x + 1) / 2) * wide, ((1 - a.y) / 2) * high, Math.hypot((b.x - a.x) * wide, (b.y - a.y) * high)]
+        : null;
+    },
+    /** The part that is at a point of the canvas, in pixels; or else the nearest one, among those that are not behind the tube */
     at(x: number, y: number, most = 30): string | null {
+      ray.setFromCamera(new Vector2((2 * x) / wide - 1, 1 - (2 * y) / high), cam);
+      for (let o: Object3D | null = ray.intersectObject(model)[0]?.object ?? null; o; o = o.parent)
+        if (middle.has(o.name)) return o.name;
       let best: string | null = null,
         d = most;
       const v = new Vector3(),

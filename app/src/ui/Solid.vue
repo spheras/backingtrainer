@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { t } from '../core/i18n';
 import type { Part } from '../core/teachers';
 import type { Side, stage } from '../solid/stage';
@@ -13,6 +13,7 @@ const p = defineProps<{
   lit?: string[];
   no?: string[];
   touch?: boolean;
+  /** what is written on each key */ names?: Record<string, string>;
 }>();
 const emit = defineEmits<{ tap: [id: string]; fail: []; here: [] }>();
 const box = ref<HTMLElement>(),
@@ -24,7 +25,7 @@ let it: Awaited<ReturnType<typeof stage>> | undefined,
   eye: ResizeObserver | undefined,
   gone = false;
 const right = computed(() => new Set(p.parts.filter((x) => x.hand === 'right').map((x) => x.id)));
-const SIDES: Side[] = ['front', 'mine', 'under'],
+const sides = ref<Side[]>([]),
   says = (s: Side) =>
     s === 'front' ? t('From above') : s === 'mine' ? t('As you see it') : t('From behind');
 const hold = () =>
@@ -45,6 +46,7 @@ onMounted(async () => {
       p.parts.map((x) => x.id),
       matchMedia('(prefers-reduced-motion: reduce)').matches,
       () => emit('fail'),
+      written,
     );
     if (gone) return made.end();
     it = made;
@@ -52,6 +54,7 @@ onMounted(async () => {
     eye.observe(box.value!);
     it.size(box.value!.clientWidth, box.value!.clientHeight);
     hold();
+    sides.value = made.sides;
     here.value = true;
     emit('here');
   } catch (e) {
@@ -59,6 +62,19 @@ onMounted(async () => {
     if (!gone) emit('fail');
   }
 });
+/* The names go with the keys, if there is room for them */
+const marks = ref<HTMLElement[]>([]);
+function written() {
+  for (const m of marks.value) {
+    const f = it?.foot(m.dataset.of!);
+    m.hidden = !f || f[2] < 17;
+    if (f) m.style.transform = `translate(${f[0].toFixed(1)}px, ${f[1].toFixed(1)}px) translate(-50%, -50%)`;
+  }
+}
+watch(
+  () => p.names,
+  () => nextTick(written),
+);
 onBeforeUnmount(() => {
   gone = true;
   eye?.disconnect();
@@ -115,6 +131,18 @@ defineExpose({ at: (a: number, b: number) => it?.at(a, b) });
         @pointerup="up"
         @pointercancel="up"
       />
+      <template v-if="names"
+        ><b
+          v-for="k in parts.filter((x) => names?.[x.id])"
+          :key="k.id"
+          ref="marks"
+          class="mk"
+          :class="k.look"
+          :data-of="k.id"
+          hidden
+          >{{ names[k.id] }}</b
+        ></template
+      >
       <span v-if="!here" class="wait">{{ t('Bringing it…') }}</span><button
         v-else
         class="btn round soft zoom"
@@ -125,7 +153,7 @@ defineExpose({ at: (a: number, b: number) => it?.at(a, b) });
       </button>
     </div>
     <div class="chips" role="group" :aria-label="t('From where it is seen')">
-      <button v-for="s in SIDES" :key="s" class="chip" :aria-pressed="side === s" @click="see(s)">
+      <button v-for="s in sides" :key="s" class="chip" :aria-pressed="side === s" @click="see(s)">
         {{ says(s) }}</button><slot />
     </div>
   </div>
@@ -155,6 +183,24 @@ canvas:active {
 }
 .here canvas {
   opacity: 1;
+}
+.mk {
+  position: absolute;
+  top: 0;
+  left: 0;
+  font: 700 11px/1 var(--display);
+  color: #2b3a3f;
+  pointer-events: none;
+}
+.mk.black {
+  font-size: 9px;
+  color: #fff;
+}
+.mk[hidden] {
+  display: none;
+}
+.cv {
+  overflow: hidden;
 }
 .zoom {
   position: absolute;

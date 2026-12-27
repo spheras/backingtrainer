@@ -4225,6 +4225,20 @@ def school(a):
     g.wait_for_selector(".ex [data-part].on")
     assert g.locator(".ex [data-part].on.black").count() == 1
     fits(a, "school-keys")
+    # In three dimensions its keys are touched too, and have their names if there is room for them
+    g.click("text=Verlo en 3D")
+    g.wait_for_selector(".cv.here", timeout=20000)
+    assert g.locator(".cv .mk:visible").count() == 0
+    g.click(".cv .zoom")
+    time.sleep(1)
+    names = g.locator(".cv .mk:visible")
+    assert 8 < names.count() < 32, names.count()
+    at = g.locator(".cv .mk.white[data-of=d5]").bounding_box()
+    g.touchscreen.tap(at["x"] + at["width"] / 2, at["y"] + at["height"] / 2)
+    a.wait("document.querySelector('.ex h2').innerText.startsWith('Re')")
+    fits(a, "school-solid")
+    g.click(".cv .zoom")
+    g.click("text=/^Dibujo$/")
     g.click("header .btn")
     g.click("nav >> text=Biblioteca")
     a.open("María tenía un corderito")

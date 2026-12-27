@@ -202,6 +202,7 @@ const label = (x: Part) => p.call?.(x.id) ?? x.says ?? x.id;
       :lit="lit"
       :no="no"
       :touch="touch"
+      :names="names"
       @tap="emit('tap', $event)"
       @fail="failed = true"
       @here="seen"
