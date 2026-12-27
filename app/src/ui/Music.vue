@@ -7,7 +7,11 @@ const p = defineProps<{
   of: Snippet;
   /** height of the staff, in px */ size?: number;
   /** what is said of each note: whether it was right */ each?: boolean[];
+  /** the note that sounds now, and how many are done */ at?: number;
+  got?: number;
+  /** its notes can be touched */ touch?: boolean;
 }>();
+const emit = defineEmits<{ tap: [note: number] }>();
 const el = ref<HTMLElement>(),
   svg = ref(''),
   failed = ref(false);
@@ -34,9 +38,23 @@ function fit() {
   out.setAttribute('width', String(Math.round(w * k)));
 }
 function mark() {
-  el.value
-    ?.querySelectorAll('g.note')
-    .forEach((n, i) => n.classList.toggle('no', !!p.each && p.each[i] === false));
+  el.value?.querySelectorAll('g.note').forEach((n, i) => {
+    n.classList.toggle('no', !!p.each && p.each[i] === false);
+    n.classList.toggle('now', i === p.at);
+    n.classList.toggle('ok', i < (p.got ?? 0));
+  });
+}
+/** The note nearest to the finger */
+function tap(e: PointerEvent) {
+  if (!p.touch) return;
+  let best = -1,
+    far = 60;
+  el.value?.querySelectorAll('g.note').forEach((n, i) => {
+    const b = (n.querySelector('.notehead') ?? n).getBoundingClientRect(),
+      d = Math.abs(e.clientX - b.x - b.width / 2);
+    if (d < far) [best, far] = [i, d];
+  });
+  if (best >= 0) emit('tap', best);
 }
 watch(
   () => p.of,
@@ -56,12 +74,12 @@ watch(
   { immediate: true },
 );
 watch(
-  () => p.each,
+  () => [p.each, p.at, p.got],
   () => mark(),
 );
 </script>
 <template>
-  <span class="mu" :class="{ failed }">
+  <span class="mu" :class="{ failed, touch }" @pointerdown="tap">
     <!-- eslint-disable-next-line vue/no-v-html -- engraved here, from what the app has written -->
     <span ref="el" v-html="svg" />
   </span>
@@ -84,6 +102,17 @@ watch(
   display: block;
   max-width: 100%;
   height: auto;
+}
+.touch {
+  cursor: pointer;
+}
+.mu :deep(.ok) {
+  fill: #1d7f6d;
+  color: #1d7f6d;
+}
+.mu :deep(.now) {
+  fill: #d8481f;
+  color: #d8481f;
 }
 .mu :deep(.no) {
   fill: #c33a12;

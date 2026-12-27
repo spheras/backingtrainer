@@ -3606,6 +3606,192 @@ def byear(a):
     assert not a.errors, a.errors
 
 
+def doing(a):
+    "a lesson that is done and not read: hands, keys to touch, a tune in three times, air, rhythm, questions, cards, a list, and the stave"
+    g = a.g
+    site = FLUTE.parent.parent / "tutti-melodica/site"
+    script = json.loads((site / "teacher/teacher.json").read_text("utf-8"))
+    hand = {"right": ["g4", "a4", "b4", "c5", "d5"]}
+    steps = [
+        {"says": "Look.", "show": {"press": ["g4"]}},
+        {"says": "Which one is it?", "finger": {"hand": "right", "ask": [1, 3, 1]}},
+        {"says": "Find them.", "find": {"notes": [67, 69]}},
+        {"says": "Two of them.", "find": {"parts": ["fs4", "gs4"], "any": True}},
+        {"says": "Alone.", "find": {"notes": [71], "hidden": True}},
+        {"says": "A tune.", "tune": {"music": "G4 A4 B4:2", "bpm": 160}},
+        {"says": "Blow.", "blow": {"seconds": 1, "times": 2}},
+        {"says": "Clap.", "clap": {"music": "C5 C5:0.5 C5:0.5 C5:2", "bpm": 120}},
+        {
+            "says": "Say.",
+            "ask": {
+                "ask": "Which one?",
+                "say": ["This one", "That one"],
+                "why": "Because.",
+            },
+        },
+        {
+            "says": "Put them in order.",
+            "order": [{"says": "Card one"}, {"says": "Card two"}, {"says": "Card three"}],
+        },
+        {"says": "Look at yourself.", "check": ["My back", "My hand"]},
+        {"says": "Read.", "staff": {"music": "G4 A4 B4", "names": True}},
+        {"says": "Where do they live?", "place": {"notes": [67, 74]}},
+        {"says": "Read and touch.", "place": {"notes": [67], "on": "keys"}},
+        {"says": "Questions.", "drill": {"subject": "theory", "grade": 1, "long": 2}},
+    ]
+    first = script["course"][0]["lessons"][0]
+    next(x for x in script["lessons"] if x["id"] == first).update(
+        steps=steps, hands=hand
+    )
+    body = json.dumps(script).encode()
+    lib = json.loads((site / "library.json").read_text("utf-8"))
+    lib["teacher"]["files"]["teacher.json"] = len(body)
+    a.flute()
+    a.flute(
+        "https://tutti-academy.github.io/tutti-melodica/",
+        {"teacher/teacher.json": body, "library.json": json.dumps(lib).encode()},
+        site,
+    )
+    a.c.add_init_script(SOMEBODY)
+    g.set_viewport_size({"width": 360, "height": 740})
+    g.goto(URL)
+    g.click(".about .btn")
+    g.fill("input[type=text]", "Leo")
+    g.click("text=Siguiente")
+    g.click(".op.two >> nth=0")
+    g.click("text=20 min")
+    g.click(".card1:has-text('Melódica')")
+    g.click(".prof")
+    g.click("text=Conocer a Lía")
+    g.click("text=Estoy empezando")
+    g.click("text=De momento no")
+    g.click(".btn:has-text('Empezamos')")
+    g.click(".les .main")
+
+    def key(id):
+        g.dispatch_event(f".touch [data-part={id}]", "focus")
+        g.locator(f".touch [data-part={id}]").first.press("Enter")
+
+    def page(k, left=True):
+        a.wait(
+            f"document.querySelector('.pg .te p')?.innerText == {json.dumps(steps[k]['says'])}"
+        )
+        assert g.inner_text("footer .btn >> nth=-1") == (
+            "Saltar" if left else "Siguiente"
+        )
+        time.sleep(0.4)
+        fits(a, f"doing-{k}")
+
+    def done():
+        a.wait(
+            "document.querySelector('footer .btn:last-child').innerText == 'Siguiente'"
+        )
+        g.click("footer .btn >> nth=-1")
+
+    page(0, False)
+    assert g.locator(".hd.right .on").count() == 1, "the thumb is on its key"
+    done()
+    page(1)
+    finger = lambda k: g.locator(".oh g.touch").nth(k).dispatch_event("pointerdown")
+    finger(2)
+    a.wait("document.querySelector('.te p').innerText.includes('Ese es el 3')")
+    for k in (0, 2):
+        finger(k)
+        a.wait("!document.querySelector('.wave')")
+    assert not g.locator(".oh text").count(), "the second time, without its number"
+    finger(0)
+    done()
+    page(2)
+    assert g.locator(".lit").get_attribute("data-part") == "g4"
+    key("b4")
+    a.wait("document.querySelector('.te p').innerText == 'Eso es Si. Busca Sol.'")
+    key("g4")
+    a.wait("document.querySelector('.lit')?.dataset.part == 'a4'")
+    key("a4")
+    done()
+    page(3)
+    assert g.locator(".lit").count() == 2
+    key("gs4")
+    a.wait("document.querySelectorAll('.lit').length == 1")
+    key("fs4")
+    done()
+    page(4)
+    assert not g.locator(".lit").count()
+    key("g4")
+    a.wait("document.querySelector('.lit')?.dataset.part == 'b4'")  # now it is
+    key("b4")
+    done()
+    page(5)
+    g.click(".acts .main:has-text('Ahora tú')")
+    for k in ("g4", "a4", "b4"):
+        a.wait(f"document.querySelector('.lit')?.dataset.part == '{k}'")
+        key(k)
+    a.shot("doing-tune")
+    g.click(".acts .main:has-text('Ahora tú')")
+    g.click("text=Escúchame")
+    g.wait_for_selector(".ls1")
+    for k, n in enumerate((67, 69, 71)):
+        g.evaluate(f"__play({n})")
+        a.wait(f"document.querySelectorAll('.ws .ok').length == {k + 1}")
+    done()
+    page(6)
+    for k in range(2):
+        g.evaluate("__play(67)")
+        a.wait(f"document.querySelectorAll('.ct .on').length == {k + 1}")
+        g.evaluate("__play(0)")
+        time.sleep(1.8 if not k else 0.1)
+    done()
+    page(7)
+    g.click(".pad")
+    a.wait("document.querySelector('.pad.on')")
+    g.evaluate(
+        "() => { const pad = document.querySelector('.pad'); }"
+    )  # the tapping itself is measured by the scenario of the exams
+    g.click("footer .btn >> nth=-1")
+    page(8)
+    g.click(".ops >> text=That one")
+    a.wait("document.querySelector('.te p').innerText.includes('Casi')")
+    g.click(".ops >> text=This one")
+    a.wait("document.querySelector('.te p').innerText.includes('Because.')")
+    done()
+    page(9)
+    g.click(".cs >> text=Card three")
+    a.wait("document.querySelector('.te p').innerText.includes('primero')")
+    for x in ("Card one", "Card two", "Card three"):
+        g.click(f".cs >> text={x}")
+    done()
+    page(10)
+    for k in range(2):
+        g.locator("[role=checkbox]").nth(k).click()
+    done()
+    page(11)
+    g.click(".ns button >> nth=0")
+    g.click(".ns button >> nth=1")
+    done()
+    page(12)
+    g.click("text=Aquí")  # it is on the line of the B
+    a.wait("document.querySelector('.te p').innerText.includes('Ahí vive Si')")
+    for _ in range(2):
+        g.click("[aria-label='Un sitio más abajo']")
+    g.click("text=Aquí")
+    a.wait(
+        "document.querySelectorAll('.ct .on').length == 1 && !document.querySelector('.nt.won')"
+    )
+    for _ in range(2):
+        g.click("[aria-label='Un sitio más arriba']")
+    g.click("text=Aquí")
+    done()
+    page(13)
+    key("g4")
+    done()
+    page(14)
+    g.click("footer .btn >> nth=-1")
+    g.wait_for_selector("footer.col")
+    # On a tablet, lying down
+    g.set_viewport_size({"width": 1180, "height": 820})
+    g.click("header .btn")
+
+
 def school(a):
     "the recorder and the melodica of school: each with their teacher, their fingers and their octave, and the tunes of the app"
     g = a.g
@@ -4410,6 +4596,7 @@ ALL = [
     memory,
     nursery,
     lesson,
+    doing,
     byear,
     school,
     classes,

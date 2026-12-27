@@ -2,18 +2,25 @@
 import { computed } from 'vue';
 import { t } from '../core/i18n';
 import { told } from '../core/notes';
-import { instrument, type Position } from '../core/teachers';
+import { instrument, type Hands, type Position } from '../core/teachers';
 import Board from './Board.vue';
+import { nearHands } from './doing/near';
 /** The instrument, with the fingers of a note on it. The drawing and the position come from the library of the teacher. */
-const p = defineProps<{ of: Position }>();
+const p = defineProps<{
+  of: Position;
+  /** with the hands drawn; on a keyboard, where they rest */ hands?: Hands | true;
+}>();
 const board = computed(() => instrument.value.board),
-  hands = computed(() => told(p.of));
+  words = computed(() => told(p.of)),
+  near = computed(() =>
+    p.hands ? nearHands(p.hands === true ? undefined : p.hands, p.of.press) : undefined,
+  );
 </script>
 <template>
-  <div v-if="board" class="fg" :class="{ tall: board.size[1] > board.size[0] }">
-    <Board :press="of.press" :half="of.half" />
-    <div v-if="hands.length" class="hs1">
-      <p v-for="h in hands" :key="h.hand" :class="h.hand">
+  <div v-if="board" class="fg" :class="{ tall: board.size[1] > board.size[0], drawn: hands }">
+    <Board :press="of.press" :half="of.half" :hands="hands" :near="near" />
+    <div v-if="words.length" class="hs1">
+      <p v-for="h in words" :key="h.hand" :class="h.hand">
         <b>{{ h.hand === 'left' ? t('Left hand') : t('Right hand') }}</b> <span>{{ h.says }}</span>
       </p>
     </div>
@@ -32,27 +39,28 @@ const board = computed(() => instrument.value.board),
   gap: 6px;
 }
 /* What is tall goes beside the words, and not on top of them */
-.tall {
+.tall:not(.drawn) {
   grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
   gap: 18px;
   max-width: 420px;
   margin-inline: auto;
 }
-.tall .bd {
+.tall:not(.drawn) .bd {
   margin: 0;
 }
 .tall :deep(svg) {
+  margin-inline: auto;
   width: auto;
   height: min(38vh, 380px);
 }
-.tall .hs1 {
+.tall:not(.drawn) .hs1 {
   gap: 18px;
 }
-.tall p {
+.tall:not(.drawn) p {
   grid-template-columns: 1.1em 1fr;
 }
-.tall p span {
+.tall:not(.drawn) p span {
   grid-column: 2;
 }
 p {

@@ -91,6 +91,23 @@ async function samples(ctx: BaseAudioContext) {
   return pack;
 }
 
+/** One note, without the hall: there is no time for it when it is a finger that asks */
+export async function single(
+  midi: number,
+  ctx: BaseAudioContext,
+  long = 1.1,
+): Promise<Float32Array<ArrayBuffer>> {
+  const notes: Sung[] = [[0, long, midi]],
+    same = (q: number) => q;
+  try {
+    const s = await samples(ctx);
+    if (s) return await mix(notes, same, ctx.sampleRate, long + 0.7, s.x, s.tones);
+  } catch {
+    // the plain one
+  }
+  return plain(notes, same, ctx.sampleRate, long);
+}
+
 /** Mono, at the rate of the player. `tell`: how much is done, from 0 to 1 */
 export async function voice(
   notes: Sung[],

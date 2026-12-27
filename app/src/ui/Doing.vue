@@ -1,0 +1,95 @@
+<script setup lang="ts">
+import { computed } from 'vue';
+import { doingOf } from '../core/doing';
+import type { Hands, Page } from '../core/teachers';
+import type { Hearing } from './hearing';
+import Blow from './doing/Blow.vue';
+import Clap from './doing/Clap.vue';
+import Drill from './doing/Drill.vue';
+import Find from './doing/Find.vue';
+import FingerGame from './doing/FingerGame.vue';
+import Mirror from './doing/Mirror.vue';
+import Order from './doing/Order.vue';
+import Place from './doing/Place.vue';
+import Quiz from './doing/Quiz.vue';
+import Show from './doing/Show.vue';
+import Staff from './doing/Staff.vue';
+import Tune from './doing/Tune.vue';
+/** What is done in a page of a lesson (docs/design/lessons.md). Each kind is a component of `doing`, which says when it is done and what the teacher
+ *  has to say about it. A new kind is a file there, and its line here, in core/doing.ts and in tools/bt/library.py. */
+const p = defineProps<{ page: Page; /** those of the lesson */ hands?: Hands; ear: Hearing }>();
+const emit = defineEmits<{ done: []; say: [text: string, well?: boolean] }>();
+const kind = computed(() => doingOf(p.page)),
+  on = computed(() => p.page.hands ?? p.hands),
+  is = {
+    onDone: () => emit('done'),
+    onSay: (text: string, well?: boolean) => emit('say', text, well),
+  };
+</script>
+<template>
+  <div class="doing">
+    <Show v-if="kind === 'show'" :of="page.show!" :hands="on" />
+    <FingerGame v-else-if="kind === 'finger'" :of="page.finger!" v-bind="is" />
+    <Find v-else-if="kind === 'find'" :of="page.find!" :hands="on" v-bind="is" />
+    <Tune v-else-if="kind === 'tune'" :of="page.tune!" :hands="on" :ear="ear" v-bind="is" />
+    <Blow v-else-if="kind === 'blow'" :of="page.blow!" :ear="ear" v-bind="is" />
+    <Clap v-else-if="kind === 'clap'" :of="page.clap!" v-bind="is" />
+    <Quiz v-else-if="kind === 'ask'" :of="page.ask!" v-bind="is" />
+    <Order v-else-if="kind === 'order'" :of="page.order!" v-bind="is" />
+    <Mirror v-else-if="kind === 'check'" :of="page.check!" v-bind="is" />
+    <Staff v-else-if="kind === 'staff'" :of="page.staff!" @done="emit('done')" />
+    <Place v-else-if="kind === 'place'" :of="page.place!" :hands="on" v-bind="is" />
+    <Drill v-else-if="kind === 'drill'" :of="page.drill!" v-bind="is" />
+  </div>
+</template>
+<style>
+.doing .dg {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+.doing .mid1 {
+  justify-self: center;
+}
+.doing .asked {
+  display: grid;
+  place-items: center;
+  min-height: 56px;
+  font: 800 clamp(48px, 12vmin, 76px)/1 var(--display);
+  color: var(--amber);
+}
+.doing .asked svg {
+  height: 124px;
+  color: var(--ink);
+}
+.doing .acts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+.doing .er {
+  color: #ffc4b3;
+}
+.doing .ls1 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  font-weight: 600;
+}
+.doing .bd svg {
+  max-height: 54vh;
+}
+.doing .bd.tall svg {
+  width: auto;
+  height: min(56vh, 560px);
+  max-width: 100%;
+  margin-inline: auto;
+}
+.kids .doing .er {
+  color: #b3371a;
+}
+</style>

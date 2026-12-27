@@ -6,11 +6,14 @@ import { NOTES } from '../audio/pitch';
 import { t, tone } from '../core/i18n';
 import type { Game } from '../core/echo';
 import { back, go, route, swap } from '../core/nav';
+import { doingOf } from '../core/doing';
+import { isKeyboard } from '../core/hands';
 import { finish, kinds, known, learnt, lessons, ordered, positionsOf, range } from '../core/notes';
 import { pitch } from '../core/teacher';
 import { kids, tutorPrefs } from '../core/state';
-import { dress, instrument, look, teacher } from '../core/teachers';
+import { dress, instrument, look, teacher, type Page as Step } from '../core/teachers';
 import ByEar from '../ui/ByEar.vue';
+import Doing from '../ui/Doing.vue';
 import Explorer from '../ui/Explorer.vue';
 import Games from '../ui/Games.vue';
 import Icon from '../ui/Icon.vue';
@@ -27,7 +30,7 @@ if (who) void dress(who.id);
 /* ── The lesson ── */
 type Page =
   | { is: 'kind' }
-  | { is: 'step'; says: string; picture?: string }
+  | { is: 'step'; of: Step }
   | { is: 'note'; midi: number }
   | { is: 'ask' }
   | { is: 'game'; game: Game; notes?: number[] }
@@ -40,7 +43,7 @@ const pages = computed<Page[]>(() => {
   const notes = (l.notes ?? []).filter((n) => positionsOf(n).length);
   return [
     ...(unsure && l.notes ? [{ is: 'kind' as const }] : []),
-    ...(l.steps ?? []).map((s) => ({ is: 'step' as const, ...s })),
+    ...(l.steps ?? []).map((s) => ({ is: 'step' as const, of: s })),
     ...notes.map((midi) => ({ is: 'note' as const, midi })),
     ...(notes.length ? [{ is: 'ask' as const }] : []),
     ...(l.game ? [{ is: 'game' as const, game: l.game.is, notes: l.game.notes }] : []),
@@ -51,7 +54,25 @@ let wait = 0;
 const at = ref(0),
   page = computed(() => pages.value[at.value]);
 const top = ref<HTMLElement>();
+/** The hands on the notes of this lesson: on a keyboard, only if it says where they rest */
+const resting = computed(
+  () => lesson.value?.hands ?? (isKeyboard(instrument.value.board?.parts ?? []) ? undefined : true),
+);
+/* What is done in a page: what the teacher says of it, and whether it is finished. Nobody is kept in: one can always go on. */
+const said = ref(''),
+  well = ref(false),
+  did = ref(false),
+  doing = computed(() => (page.value?.is === 'step' ? doingOf(page.value.of) : undefined)),
+  /** there is something left to do here */ left = computed(
+    () => !!doing.value && doing.value !== 'show' && !did.value,
+  );
+function say(text: string, good = false) {
+  said.value = text;
+  well.value = good;
+}
 watch(at, () => {
+  say('');
+  did.value = false;
   clearTimeout(wait);
   top.value?.scrollTo(0, 0);
 });
@@ -138,24 +159,32 @@ function openLesson(id: string) {
         <section v-if="page.is === 'kind'" class="pg"><Kinds /></section>
         <section v-else-if="page.is === 'step'" :key="at" class="pg">
           <img
-            v-if="page.picture && look(who!.id, page.picture)"
-            :src="look(who!.id, page.picture)"
+            v-if="page.of.picture && look(who!.id, page.of.picture)"
+            :src="look(who!.id, page.of.picture)"
             alt=""
             class="pic"
           />
           <Teacher
-            :text="page.says"
-            :size="page.picture ? 96 : 128"
-            :stage="!page.picture"
-            :pose="page.picture ? undefined : at % 2 ? 'mind' : 'hold'"
+            :text="said || page.of.says"
+            :size="page.of.picture || doing ? 96 : 128"
+            :stage="!page.of.picture && !doing"
+            :pose="well ? 'clap' : page.of.picture || doing ? undefined : at % 2 ? 'mind' : 'hold'"
+          />
+          <Doing
+            v-if="doing"
+            :page="page.of"
+            :hands="lesson.hands"
+            :ear="ear"
+            @say="say"
+            @done="did = true"
           />
         </section>
         <section v-else-if="page.is === 'note'" :key="page.midi" class="pg">
-          <NoteCard :midi="page.midi" :ear="ear" />
+          <NoteCard :midi="page.midi" :ear="ear" :hands="resting" />
         </section>
         <section v-else-if="page.is === 'ask'" class="pg">
           <p class="kick">{{ t('Without looking: {0} of {1}', turn + 1, quiz.length) }}</p>
-          <NoteCard :key="turn" :midi="quiz[turn]" :ear="ear" hidden @got="got" />
+          <NoteCard :key="turn" :midi="quiz[turn]" :ear="ear" :hands="resting" hidden @got="got" />
         </section>
         <section v-else-if="page.is === 'game'" class="pg">
           <ByEar :game="page.game" :notes="page.notes" :ear="ear" />
@@ -191,7 +220,9 @@ function openLesson(id: string) {
             >
               {{ kids ? t('Go on') : t('Finish') }}
             </button></template
-          ><button v-else class="btn main big" @click="at++">{{ t('Next') }}</button>
+          ><button v-else class="btn big" :class="left ? 'soft' : 'main'" @click="at++">
+            {{ left ? t('Skip it') : t('Next') }}
+          </button>
         </footer>
       </template>
       <template v-else>

@@ -39,7 +39,7 @@ export function bars(s: string): Sign[][] {
   );
 }
 /** How it sounds */
-function sung(l: Sign[][], bpm: number): Heard {
+export function sung(l: Sign[][], bpm: number): Heard {
   let q = 0;
   return {
     bpm,
@@ -50,7 +50,7 @@ function sung(l: Sign[][], bpm: number): Heard {
     }),
   };
 }
-function question(w: Written, r: Luck): Question {
+export function question(w: Written, r: Luck): Question {
   const l = w.music ? bars(w.music) : [],
     heard = l.length ? sung(l, w.bpm ?? 96) : undefined;
   return {

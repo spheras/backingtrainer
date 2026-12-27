@@ -1,7 +1,10 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref, useId } from 'vue';
 import { cuts } from '../core/fingers';
-import { dress, instrument, look, teacher, type Part } from '../core/teachers';
+import { hands as handsOn, isKeyboard, type Hand } from '../core/hands';
+import { dress, teacher, type Hands, type Part } from '../core/teachers';
+import HandShape from './HandShape.vue';
+import { useTool } from './tool';
 /** The instrument, with the fingers on it. With `touch`, its keys and holes can be pressed. The picture (board.webp) and the places of everything
  *  come from the library of the teacher; without a picture, it is drawn with simple shapes. */
 const p = defineProps<{
@@ -10,16 +13,23 @@ const p = defineProps<{
   touch?: boolean;
   /** what is written on each key */ names?: Record<string, string>;
   /** how each part is called, for whoever does not see it */ call?: (id: string) => string;
+  /** with the hands drawn over it; on a keyboard, where they rest */ hands?: Hands | true;
+  /** the ones to be touched now */ lit?: string[];
+  /** what was touched and was not it */ no?: string[];
+  /** on a keyboard, only what is round these ones, and larger */ near?: string[];
 }>();
 const emit = defineEmits<{ tap: [id: string] }>();
-const board = computed(() => instrument.value.board),
-  picture = computed(() => (teacher.value ? look(teacher.value.id, 'board') : undefined)),
+const tool = useTool(),
+  board = computed(() => tool.value.instrument.board),
+  picture = computed(() => tool.value.picture),
   /** What some note asks for: the rest is only to be seen */ pressed = computed(
-    () => new Set((instrument.value.positions ?? []).flatMap((x) => [...x.press, ...(x.half ?? [])])),
+    () => new Set((tool.value.instrument.positions ?? []).flatMap((x) => [...x.press, ...(x.half ?? [])])),
   ),
-  parts = computed(() => (board.value?.parts ?? []).filter((x) => pressed.value.has(x.id))),
+  parts = computed(() =>
+    (board.value?.parts ?? []).filter((x) => pressed.value.has(x.id) || p.lit?.includes(x.id)),
+  ),
   bodies = computed(() => (board.value?.parts ?? []).filter((x) => !parts.value.includes(x))),
-  keys = computed(() => parts.value.some((x) => x.look === 'white')),
+  keys = computed(() => isKeyboard(parts.value)),
   tall = computed(() => !!board.value && board.value.size[1] > board.value.size[0]);
 if (teacher.value) void dress(teacher.value.id);
 const uid = useId();
@@ -41,21 +51,70 @@ onMounted(() => {
 });
 onBeforeUnmount(() => eye?.disconnect());
 const FINGER = 42;
+/** From where to where a keyboard is seen: with a key more at each side, and never fewer than eight */
+const shown = computed(() => {
+  const b = board.value!,
+    l = p.near?.flatMap((id) => b.parts.find((x) => x.id === id) ?? []) ?? [],
+    white = b.parts.filter((x) => x.look === 'white').sort((x, y) => x.at[0] - y.at[0]);
+  if (!keys.value || !l.length) return [0, b.size[0]];
+  const under = (x: number) => white.findIndex((k) => k.at[0] + k.at[2] > x + 1);
+  let a = under(Math.min(...l.map((x) => x.at[0]))) - 1,
+    z = under(Math.max(...l.map((x) => x.at[0] + x.at[2])) - 2) + 1;
+  while (z - a < 7 && (a > 0 || z < white.length - 1)) {
+    if (z < white.length - 1) z++;
+    if (z - a < 7 && a > 0) a--;
+  }
+  const first = white[Math.max(0, a)],
+    last = white[Math.min(white.length - 1, z)];
+  return [first.at[0], last.at[0] + last.at[2]];
+});
+const drawn = computed<Hand[]>(() =>
+  board.value && p.hands
+    ? handsOn(
+        board.value.size,
+        board.value.parts,
+        p.hands === true ? undefined : p.hands,
+        [...p.press, ...(p.half ?? [])],
+        tool.value.instrument.numbers,
+      )
+    : [],
+);
+/** Which hand presses it: on a keyboard, the one that is there */
+const side = (x: Part) =>
+  x.hand ?? drawn.value.find((h) => h.fingers.some((f) => f.part === x.id))?.side ?? 'left';
+/** Those of a row: the ones that touch something in it */
+const over = (x: number, w: number) =>
+  drawn.value.filter((h) =>
+    h.fingers.some((f) => {
+      const q = f.part && board.value!.parts.find((z) => z.id === f.part);
+      return q && q.at[0] + q.at[2] > x + 2 && q.at[0] < x + w - 2;
+    }),
+  );
 const rows = computed(() => {
   const b = board.value;
   if (!b) return [];
   const [w, h] = b.size;
-  if (tall.value || !width.value) return [[0, 0, w, h]];
-  // What a key takes: from the middle of one to the middle of its neighbour
-  const side = Math.min(...parts.value.filter((x) => x.look !== 'black').map((x) => x.at[2])),
-    step = keys.value ? side : side + 14,
-    n = p.touch ? Math.max(1, Math.min(3, Math.ceil((FINGER * w) / step / width.value - 0.6))) : 1,
-    c = cuts(b.parts, w, n);
-  return c.slice(1).map((x, i) => {
-    const l = b.parts.filter((q) => q.at[0] + q.at[2] > c[i] && q.at[0] < x),
-      top = Math.max(0, Math.min(...l.map((q) => q.at[1])) - 12),
-      low = Math.min(h, Math.max(...l.map((q) => q.at[1] + q.at[3])) + 14);
-    return [c[i], top, x - c[i], low - top];
+  if (tall.value) {
+    const l = drawn.value.map((x) => x.box),
+      left = Math.min(0, ...l.map((x) => x[0])),
+      right = Math.max(w, ...l.map((x) => x[2]));
+    return [[left, 0, right - left, h]];
+  }
+  const [from, to] = shown.value;
+  let edges = [from, to];
+  if (width.value && !p.near) {
+    // What a key takes: from the middle of one to the middle of its neighbour
+    const side = Math.min(...parts.value.filter((x) => x.look !== 'black').map((x) => x.at[2])),
+      step = keys.value ? side : side + 14,
+      n = p.touch ? Math.max(1, Math.min(3, Math.ceil((FINGER * w) / step / width.value - 0.6))) : 1;
+    edges = cuts(b.parts, w, n);
+  }
+  return edges.slice(1).map((x, i) => {
+    const l = b.parts.filter((q) => q.at[0] + q.at[2] > edges[i] && q.at[0] < x),
+      on = over(edges[i], x - edges[i]).map((q) => q.box),
+      top = Math.min(Math.max(0, Math.min(...l.map((q) => q.at[1])) - 12), ...on.map((q) => q[1])),
+      low = Math.max(Math.min(h, Math.max(...l.map((q) => q.at[1] + q.at[3])) + 14), ...on.map((q) => q[3]));
+    return [edges[i], top, x - edges[i], low - top];
   });
 });
 /** All the rows at the same scale, or the keys would change their size */
@@ -111,6 +170,7 @@ const label = (x: Part) => p.call?.(x.id) ?? x.says ?? x.id;
           <stop offset="1" :stop-color="c === 'l' ? '#d97e06' : '#cf4522'" />
         </radialGradient>
       </defs>
+      <HandShape v-for="q in over(x, w)" :key="q.side" :of="q" layer="under" />
       <image v-if="picture" :href="picture" :width="board.size[0]" :height="board.size[1]" />
       <rect
         v-for="z in picture ? [] : bodies"
@@ -125,7 +185,12 @@ const label = (x: Part) => p.call?.(x.id) ?? x.says ?? x.id;
       <g
         v-for="z in parts.filter((q) => q.at[0] + q.at[2] > x && q.at[0] < x + w)"
         :key="z.id"
-        :class="[z.look, z.hand, how(z), { drawn: !picture }]"
+        :class="[
+          z.look,
+          side(z),
+          how(z),
+          { drawn: !picture, lit: lit?.includes(z.id) && !how(z), no: no?.includes(z.id) },
+        ]"
         :role="touch ? 'button' : undefined"
         :tabindex="touch ? 0 : undefined"
         :aria-pressed="touch ? (how(z) === 'on' ? 'true' : how(z) ? 'mixed' : 'false') : undefined"
@@ -139,7 +204,7 @@ const label = (x: Part) => p.call?.(x.id) ?? x.says ?? x.id;
           v-if="how(z) === 'on' && z.look === 'white'"
           class="f"
           :d="white(z)"
-          :fill="`url(#${uid}${z.hand === 'right' ? 'r' : 'l'})`"
+          :fill="`url(#${uid}${side(z) === 'right' ? 'r' : 'l'})`"
         />
         <rect
           v-else-if="how(z) === 'on'"
@@ -149,22 +214,26 @@ const label = (x: Part) => p.call?.(x.id) ?? x.says ?? x.id;
           :width="z.at[2]"
           :height="z.at[3]"
           :rx="r(z)"
-          :fill="`url(#${uid}${z.hand === 'right' ? 'r' : 'l'})`"
+          :fill="`url(#${uid}${side(z) === 'right' ? 'r' : 'l'})`"
         />
         <path
           v-else-if="how(z)"
           class="f"
           :d="lower(z)"
-          :fill="`url(#${uid}${z.hand === 'right' ? 'r' : 'l'})`"
+          :fill="`url(#${uid}${side(z) === 'right' ? 'r' : 'l'})`"
         />
         <text
           v-if="names?.[z.id]"
           :x="z.at[0] + z.at[2] / 2"
-          :y="z.at[1] + z.at[3] - (z.look === 'black' ? 14 : 16)"
+          :class="{ up: drawn.length && keys }"
+          :y="drawn.length && keys ? z.at[1] - 9 : z.at[1] + z.at[3] - (z.look === 'black' ? 14 : 16)"
           :font-size="z.look === 'black' ? 11 : 15"
         >
           {{ names[z.id] }}
         </text>
+      </g>
+      <g class="hs" :class="{ keys }">
+        <HandShape v-for="q in over(x, w)" :key="q.side" :of="q" layer="over" />
       </g>
     </svg>
   </div>
@@ -222,6 +291,45 @@ g:focus-visible .s {
   stroke: var(--teal);
   stroke-width: 5;
 }
+.hs {
+  pointer-events: none;
+}
+.hs.keys {
+  opacity: 0.93;
+}
+/* What has to be touched now breathes, slowly: it does not flash */
+.lit .s {
+  stroke: #ffb02e;
+  stroke-width: 6;
+  animation: lit 1.5s ease-in-out infinite;
+}
+.lit.right .s {
+  stroke: #ff7a59;
+}
+.white.lit .s,
+.white.no .s {
+  fill: #ffb02e66;
+}
+.black.lit .s {
+  fill: #a9680a;
+}
+.no .s {
+  stroke: #8d9aa0;
+  stroke-width: 5;
+}
+.white.no .s {
+  fill: #8d9aa055;
+}
+@keyframes lit {
+  50% {
+    stroke-opacity: 0.45;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lit .s {
+    animation: none;
+  }
+}
 text {
   fill: #2b3a3f;
   font-family: var(--display);
@@ -229,13 +337,19 @@ text {
   text-anchor: middle;
   pointer-events: none;
 }
+text.up {
+  fill: #fff;
+  stroke: #17333a;
+  stroke-width: 4;
+  paint-order: stroke;
+}
 .black text {
   fill: #fff;
   stroke: #1c2224;
   stroke-width: 3;
   paint-order: stroke;
 }
-.on text {
+.on text:not(.up) {
   fill: #2a0f07;
   stroke: none;
 }

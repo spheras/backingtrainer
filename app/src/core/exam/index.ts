@@ -13,7 +13,7 @@ import { Luck, NOBODY, type About, type Grade, type Make, type Question, type Su
  */
 export * from './question';
 export { soundOf } from './beats';
-export { brought, type Brought, type Written } from './brought';
+export { bars, brought, question, sung, type Brought, type Written } from './brought';
 /** A new subject goes here, and nowhere else */
 export const SUBJECTS: Subject[] = [READING, RHYTHM, THEORY, POSITIONS];
 export const LONG = 10,

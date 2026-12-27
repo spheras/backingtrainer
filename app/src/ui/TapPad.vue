@@ -10,6 +10,7 @@ const p = defineProps<{
   grade: Grade;
   play: ReturnType<typeof player>;
   /** no more tries */ over?: boolean;
+  /** quarters a minute, if it is not the pace of the grade */ bpm?: number;
 }>();
 const emit = defineEmits<{ done: [Tapped] }>();
 type Is = 'ready' | 'count' | 'on';
@@ -19,7 +20,7 @@ const is = ref<Is>('ready'),
 let from = 0,
   taps: number[] = [],
   timers: number[] = [];
-const h = computed(() => soundOf(p.of, p.grade)),
+const h = computed(() => ({ ...soundOf(p.of, p.grade), ...(p.bpm && { bpm: p.bpm }) })),
   each = computed(() => ((h.value.ticks ?? 1) * 60) / h.value.bpm);
 const clear = () => {
   timers.forEach(clearTimeout);

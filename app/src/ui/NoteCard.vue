@@ -3,7 +3,7 @@ import { computed, ref, watch } from 'vue';
 import { NOTES } from '../audio/pitch';
 import { t, tone } from '../core/i18n';
 import { nameOf, positionsOf } from '../core/notes';
-import { instrument } from '../core/teachers';
+import { instrument, type Hands } from '../core/teachers';
 import Attempt from './Attempt.vue';
 import Fingers from './Fingers.vue';
 import StaffNote from './StaffNote.vue';
@@ -13,6 +13,7 @@ const p = defineProps<{
   midi: number;
   ear: Hearing;
   /** only the note: the position is asked for */ hidden?: boolean;
+  /** with the hands drawn; on a keyboard, where they rest */ hands?: Hands | true;
 }>();
 const emit = defineEmits<{ got: [] }>();
 const which = ref(0),
@@ -41,7 +42,7 @@ watch(
           {{ nameOf(x) || t('Usual') }}
         </button>
       </div>
-      <Fingers v-if="pos" :of="pos" />
+      <Fingers v-if="pos" :of="pos" :hands="hands" />
       <p v-if="pos?.says" class="tip">{{ pos.says }}</p></template
     ><button v-else class="btn soft see" @click="shown = true">{{ t('See the position') }}</button>
     <Attempt :midi="midi" :ear="ear" @got="emit('got')" />
