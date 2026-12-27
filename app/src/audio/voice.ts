@@ -91,6 +91,55 @@ async function samples(ctx: BaseAudioContext) {
   return pack;
 }
 
+/**
+ * Notes to tell a rhythm by, in seconds: each one begins at once, with its tongue, and is over before the next one, so that a note and two quavers
+ * cannot be taken for each other. Without the hall, which would tie them again. */
+export async function crisp(
+  notes: Sung[],
+  ctx: BaseAudioContext,
+  seconds: number,
+): Promise<Float32Array<ArrayBuffer>> {
+  const rate = ctx.sampleRate,
+    N = notes.map(([a, d, m], i): Sung => {
+      const next = notes[i + 1]?.[0] ?? Infinity,
+        air = Math.min(0.1, Math.max(0.045, d * 0.24));
+      return [a, Math.max(0.05, Math.min(d, next - a) - air), m];
+    });
+  const s = await samples(ctx).catch(() => null);
+  return s ? tongued(N, rate, seconds, s.x, s.tones) : plain(N, (q) => q, rate, seconds);
+}
+/** Straight into the sound of each note, a little stronger at first, and out of it at once. In seconds. */
+export function tongued(
+  notes: Sung[],
+  rate: number,
+  seconds: number,
+  x: Float32Array,
+  L: Tone[],
+): Float32Array<ArrayBuffer> {
+  const out = new Float32Array(Math.ceil(seconds * rate));
+  let mark = 0;
+  for (let i = 0; i < 0.4 * rate; i++) if (Math.abs(x[i]) > Math.abs(x[mark])) mark = i;
+  for (const [a, d, midi] of notes) {
+    const t = L.reduce((m, z) => (Math.abs(z.midi - midi) < Math.abs(m.midi - midi) ? z : m)),
+      rt = 2 ** ((midi - t.midi) / 12),
+      from = Math.round(a * rate),
+      n = Math.min(out.length - from, Math.round(d * rate)),
+      up = 0.005 * rate,
+      down = Math.min(0.03 * rate, n / 3),
+      zero = mark + (t.at - MARK) * rate,
+      lo = t.loop[0] * rate,
+      hi = t.loop[1] * rate;
+    for (let i = 0, p = t.atk * rate; i < n; i++, p += rt) {
+      if (p >= hi) p -= hi - lo;
+      const env = Math.min(1, i / up, (n - i) / down) * (0.62 + 0.4 * Math.exp(-i / (0.05 * rate))),
+        at = zero + p,
+        j = at | 0;
+      out[from + i] += env * (x[j] + (x[j + 1] - x[j]) * (at - j));
+    }
+  }
+  return out;
+}
+
 /** One note, without the hall: there is no time for it when it is a finger that asks */
 export async function single(
   midi: number,

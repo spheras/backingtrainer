@@ -1,8 +1,9 @@
 import { onBeforeUnmount } from 'vue';
 import { engine } from '../audio/engine';
-import { single } from '../audio/voice';
+import { crisp, single } from '../audio/voice';
 /** Notes that sound at once under a finger: each one is made the first time, and kept while the page is open */
-export function tones() {
+/** `long`: how much each one lasts, in seconds, for those that are held; they begin at once, as a rhythm does */
+export function tones(long?: number) {
   const made = new Map<number, Promise<AudioBuffer>>(),
     now: { src: AudioBufferSourceNode; g: GainNode }[] = [];
   let gone = false,
@@ -11,7 +12,7 @@ export function tones() {
     let p = made.get(midi);
     if (!p) {
       const c = engine().ctx;
-      p = single(midi, c).then((x) => {
+      p = (long ? crisp([[0, long, midi]], c, long + 0.1) : single(midi, c)).then((x) => {
         const b = c.createBuffer(1, x.length, c.sampleRate);
         b.copyToChannel(x, 0);
         return b;

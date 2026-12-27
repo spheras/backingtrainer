@@ -18,6 +18,7 @@ export interface Heard {
   ticks?: number;
   /** ticks alone before it begins */ count?: number;
   /** ticks in a bar, the first one stronger */ bar?: number;
+  /** what matters is when each note begins and ends: they are apart, and without a hall */ crisp?: boolean;
 }
 export interface Question {
   kind: 'pick' | 'tap' | 'press' | 'place';

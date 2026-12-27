@@ -4929,13 +4929,41 @@ def games(a):
     g.click(".row:has-text('La máquina de ritmos')")
     g.wait_for_selector(".pad")
     fits(a, "beats")
+    # A robot that reads it well, and holds each note
+    g.evaluate("window.__tap = null")
+    g.click(".pad")
+    a.wait("window.__tap")
+    g.evaluate("""() => {
+        const pad = document.querySelector('.pad'), say = (type, ms) => {
+            const e = new KeyboardEvent(type, { code: 'Space', key: ' ', bubbles: true, cancelable: true });
+            Object.defineProperty(e, 'timeStamp', { value: ms });
+            pad.dispatchEvent(e);
+        };
+        window.__words = [];
+        new MutationObserver(() => { const x = pad.querySelector('.wd'); if (x) window.__words.push(x.innerText); })
+            .observe(pad, { childList: true, subtree: true });
+        for (const [at, long] of __tap.want) {
+            const d = __tap.from + at * 1000, u = d + long * 850;
+            setTimeout(() => say('keydown', d), d - performance.now());
+            setTimeout(() => say('keyup', u), u - performance.now());
+        }
+    }""")
+    a.wait("document.querySelector('.pad .fill')")
+    g.wait_for_selector(".sk")
+    a.shot("beats-live")
+    g.wait_for_selector(".tr", timeout=30000)
+    assert g.inner_text(".be .lead") == "¡Perfecto!", g.inner_text(".be")
+    assert "¡Clavada!" in g.evaluate("__words"), g.evaluate("__words")
+    fits(a, "beats-done")
+    g.click(".be .main")
+    g.wait_for_selector(".pad")
     for k in range(3):
         g.click(".pad")
         g.wait_for_selector(".pad", state="detached", timeout=30000)
         if k < 2:
             g.click(".be .main")
             g.wait_for_selector(".pad")
-    assert "0 ritmos" in g.inner_text(".be")
+    assert "Un ritmo" in g.inner_text(".be")
     assert not a.errors, a.errors
 
 

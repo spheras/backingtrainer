@@ -1,5 +1,5 @@
 import { t } from '../i18n';
-import { decoys, drawn, length, onsets, rhythm, type Rhythm } from '../rhythm';
+import { decoys, drawn, rhythm, spans, type Rhythm } from '../rhythm';
 import { shape, type Snippet } from '../snippet';
 import { texts, type Grade, type Heard, type Make, type Subject } from './question';
 
@@ -10,21 +10,13 @@ export const paceOf = (r: Rhythm, g: Grade) => (r.beat === 0.5 ? 144 / 2 : r.bea
 export const countOf = (r: Rhythm) =>
   ((r.meter[0] * 4) / r.meter[1] / r.beat) * (r.meter[0] === 2 && r.meter[1] === 4 ? 2 : 1);
 export function soundOf(r: Rhythm, g: Grade): Heard {
-  const all = onsets(r),
-    end = length(r),
-    l = r.bars.flat();
-  let q = 0;
-  const longs = new Map<number, number>();
-  for (const b of l) {
-    if (!b.rest) longs.set(Math.round(q * 48), b.d);
-    q += b.d;
-  }
   return {
     bpm: paceOf(r, g),
     ticks: r.beat,
     count: countOf(r),
     bar: (r.meter[0] * 4) / r.meter[1] / r.beat,
-    notes: all.map((x) => [x, Math.min(end - x, longs.get(Math.round(x * 48)) ?? 0.5) * 0.9, BEAT_NOTE]),
+    crisp: true,
+    notes: spans(r).map(([at, long]) => [at, long, BEAT_NOTE]),
   };
 }
 const hearIt: Make = (g, r) => {

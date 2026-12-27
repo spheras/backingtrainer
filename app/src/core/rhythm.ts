@@ -169,18 +169,22 @@ export function rhythm(grade: number, long = 2, dice: Dice = Math.random, meter?
     return { meter: [n, u], beat, bars: l.map((b) => beats(b.flat())), ...(groups ? { groups } : {}) };
   }
 }
-/** Where each note begins, in quarters */
-export function onsets(r: Rhythm): number[] {
-  const l: number[] = [];
+/** Where each note begins, and how much it lasts with what is tied to it, in quarters */
+export function spans(r: Rhythm): [at: number, long: number][] {
+  const l: [number, number][] = [];
   let q = 0,
     tied = false;
   for (const b of r.bars.flat()) {
-    if (!b.rest && !tied) l.push(q);
+    if (!b.rest) {
+      if (tied) l[l.length - 1][1] += b.d;
+      else l.push([q, b.d]);
+    }
     tied = !!b.tie;
     q += b.d;
   }
   return l;
 }
+export const onsets = (r: Rhythm) => spans(r).map((x) => x[0]);
 export const length = (r: Rhythm) => sum(r.bars.flat().map((b) => b.d));
 const same = (a: Rhythm, b: Rhythm) =>
   JSON.stringify(onsets(a).map((x) => Math.round(x * 24))) ===
@@ -212,20 +216,22 @@ export interface Tapped {
   extra: number;
   /** how late all of them came, taken off before judging: loudspeakers and fingers have their own delay */ late: number;
   /** for each note, whether it was there */ each: boolean[];
+  /** and which of the taps it was, or -1 */ by: number[];
 }
 /** `want`, `got`: seconds. The usual delay of all the taps does not count, and that of each one does. */
 export function judge(want: number[], got: number[], near: number): Tapped {
   const guess = (shift: number) => {
     const free = got.map((x) => x - shift),
-      each = want.map((w) => {
+      by = want.map((w) => {
         let best = -1;
         free.forEach((x, i) => {
           if (Math.abs(x - w) <= near && (best < 0 || Math.abs(x - w) < Math.abs(free[best] - w))) best = i;
         });
         if (best >= 0) free[best] = Infinity;
-        return best >= 0;
-      });
-    return { each, ok: each.filter(Boolean).length, extra: free.filter((x) => x < Infinity).length };
+        return best;
+      }),
+      each = by.map((x) => x >= 0);
+    return { each, by, ok: each.filter(Boolean).length, extra: free.filter((x) => x < Infinity).length };
   };
   let best = { ...guess(0), late: 0 };
   // From a little early to as late as a wireless loudspeaker makes one
@@ -233,7 +239,125 @@ export function judge(want: number[], got: number[], near: number): Tapped {
     const x = guess(s);
     if (x.ok - x.extra > best.ok - best.extra) best = { ...x, late: s };
   }
-  return { ...best, of: want.length };
+  // Many delays may do: that of this person is in the middle of what each tap was late
+  const off = best.by.flatMap((g, i) => (g < 0 ? [] : [got[g] - want[i]])).sort((a, b) => a - b);
+  return { ...best, late: off.length ? off[off.length >> 1] : best.late, of: want.length };
 }
 export const tappedWell = (x: Tapped) =>
   x.ok >= Math.ceil(x.of * 0.85) && x.extra <= Math.max(1, x.of * 0.15);
+
+/* ── Pressing each note for as long as it lasts ── */
+/** From this length on, in seconds, it is told whether a note was held */
+export const LONG = 0.42;
+const /** of its length, what is enough */ ENOUGH = 0.6,
+  /** and how much after its end it may still sound, in seconds */ OVER = 0.32;
+/** `long`: what the note lasts; `held`: what the finger stayed. In seconds. */
+export const heldWell = (long: number, held: number) => held >= long * ENOUGH && held <= long + OVER;
+
+export type How = 'exact' | 'good' | 'no' | '';
+/** What is said while it is being tapped. It does not decide anything: that is for `judge`, which hears all of it before it speaks. */
+export class Live {
+  /** for each note */ readonly how: How[];
+  /** notes in a row, without a mistake between them */ streak = 0;
+  private open: { i: number; at: number } | null = null;
+  constructor(
+    /** seconds */ readonly want: [at: number, long: number][],
+    readonly near: number,
+    /** how late the taps of this person come, on this device */ public shift = 0,
+  ) {
+    this.how = want.map(() => '');
+  }
+  /** Which note it was, and how early (−) or late (+); null if there was none to be tapped */
+  down(at: number): { i: number; off: number; exact: boolean; long: number } | null {
+    const x = at - this.shift;
+    let i = -1;
+    this.want.forEach(([w], k) => {
+      if (
+        !this.how[k] &&
+        Math.abs(x - w) <= this.near &&
+        (i < 0 || Math.abs(x - w) < Math.abs(x - this.want[i][0]))
+      )
+        i = k;
+    });
+    this.open = null;
+    if (i < 0) {
+      this.streak = 0;
+      return null;
+    }
+    const off = x - this.want[i][0],
+      exact = Math.abs(off) <= this.near * 0.4;
+    this.how[i] = exact ? 'exact' : 'good';
+    this.streak++;
+    this.open = { i, at };
+    this.shift = Math.max(-0.08, Math.min(0.32, this.shift + off * 0.25));
+    return { i, off, exact, long: this.want[i][1] };
+  }
+  /** The finger goes up: whether the note had its length; null if it is too short for that */
+  up(at: number): { i: number; well: boolean; short: boolean } | null {
+    const o = this.open;
+    this.open = null;
+    if (!o || this.want[o.i][1] < LONG) return null;
+    const long = this.want[o.i][1],
+      held = at - o.at,
+      well = heldWell(long, held);
+    return { i: o.i, well, short: held < long };
+  }
+  /** Notes that have gone by without anybody */
+  pass(at: number): number[] {
+    const out: number[] = [];
+    this.want.forEach(([w], k) => {
+      if (!this.how[k] && at - this.shift > w + this.near) {
+        this.how[k] = 'no';
+        this.streak = 0;
+        out.push(k);
+      }
+    });
+    return out;
+  }
+}
+
+/** What was written and what was done, one over the other: seconds from the first beat, without the usual delay */
+export interface Trace {
+  want: [at: number, long: number][];
+  got: {
+    at: number;
+    long: number;
+    how: How;
+    /** it had its length; undefined if it is too short to tell */ kept?: boolean;
+  }[];
+  /** of the notes long enough, how many there were and how many were held */ long: number;
+  kept: number;
+  /** all of it, and in its place */ exact: boolean;
+}
+export function trace(
+  want: Trace['want'],
+  got: [down: number, up: number][],
+  x: Tapped,
+  near: number,
+): Trace {
+  const of = new Map(x.by.map((g, i) => [g, i])),
+    l = got.map(([a, b], g): Trace['got'][number] => {
+      const i = of.get(g) ?? -1,
+        at = a - x.late;
+      if (g < 0 || i < 0) return { at, long: b - a, how: 'no' };
+      const [w, long] = want[i];
+      return {
+        at,
+        long: b - a,
+        how: Math.abs(at - w) <= near * 0.45 ? 'exact' : 'good',
+        ...(long >= LONG && { kept: heldWell(long, b - a) }),
+      };
+    }),
+    long = want.filter((w) => w[1] >= LONG).length,
+    kept = l.filter((y) => y.kept).length;
+  return {
+    want,
+    got: l,
+    long,
+    kept,
+    exact:
+      x.ok === x.of && !x.extra && kept === long && l.filter((y) => y.how === 'exact').length >= x.of * 0.7,
+  };
+}
+/** Most of what is long was held: what the machine of rhythms asks for, besides the taps */
+export const keptWell = (x: Trace) => x.kept >= Math.floor(x.long * 0.6);

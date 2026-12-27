@@ -7,6 +7,7 @@ const p = defineProps<{
   of: Snippet;
   /** height of the staff, in px */ size?: number;
   /** what is said of each note: whether it was right */ each?: boolean[];
+  /** how each one went, while it goes on */ how?: string[];
   /** the note that sounds now, and how many are done */ at?: number;
   got?: number;
   /** its notes can be touched */ touch?: boolean;
@@ -39,9 +40,10 @@ function fit() {
 }
 function mark() {
   el.value?.querySelectorAll('g.note').forEach((n, i) => {
-    n.classList.toggle('no', !!p.each && p.each[i] === false);
+    n.classList.toggle('no', (!!p.each && p.each[i] === false) || p.how?.[i] === 'no');
     n.classList.toggle('now', i === p.at);
-    n.classList.toggle('ok', i < (p.got ?? 0));
+    n.classList.toggle('ok', i < (p.got ?? 0) || p.how?.[i] === 'good');
+    n.classList.toggle('best', p.how?.[i] === 'exact');
   });
 }
 /** The note nearest to the finger */
@@ -74,7 +76,7 @@ watch(
   { immediate: true },
 );
 watch(
-  () => [p.each, p.at, p.got],
+  () => [p.each, p.at, p.got, p.how],
   () => mark(),
 );
 </script>
@@ -109,6 +111,10 @@ watch(
 .mu :deep(.ok) {
   fill: #1d7f6d;
   color: #1d7f6d;
+}
+.mu :deep(.best) {
+  fill: #c67a0b;
+  color: #c67a0b;
 }
 .mu :deep(.now) {
   fill: #d8481f;

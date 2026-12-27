@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { echo, hall } from '../src/audio/hall';
-import { mix, plain, type Sung } from '../src/audio/voice';
+import { mix, plain, tongued, type Sung } from '../src/audio/voice';
 
 /** a made-up pack: the click and one steady tone, a wave that closes on itself at both ends of the loop */
 const R = 48000,
@@ -25,6 +25,32 @@ const pitch = (x: Float32Array, a: number, b: number) => {
   return n / (b - a);
 };
 const make = (n: Sung[], secs: number) => mix(n, (q) => 1 + q * 0.5, R, secs, pack, [tone]);
+
+describe('a rhythm that is heard', () => {
+  it('begins each note on its moment, and leaves silence before the next one', () => {
+    const x = tongued(
+      [
+        [0.5, 0.3, 69],
+        [0.9, 0.3, 69],
+        [1.3, 0.6, 69],
+      ],
+      R,
+      2.5,
+      pack,
+      [tone],
+    );
+    for (const [at, end] of [
+      [0.5, 0.8],
+      [0.9, 1.2],
+      [1.3, 1.9],
+    ]) {
+      expect(rms(x, at - 0.05, at)).toBeLessThan(1e-4);
+      expect(rms(x, at, at + 0.03)).toBeGreaterThan(0.03);
+      expect(rms(x, end - 0.1, end - 0.05)).toBeGreaterThan(0.05);
+      expect(rms(x, end, end + 0.05)).toBeLessThan(1e-4);
+    }
+  });
+});
 
 describe('the flute played on the spot', () => {
   it('gives every note its moment, its pitch and its strength', async () => {

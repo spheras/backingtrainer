@@ -1,6 +1,6 @@
 import { onBeforeUnmount } from 'vue';
 import { engine } from '../audio/engine';
-import { voice } from '../audio/voice';
+import { crisp, voice } from '../audio/voice';
 import type { Heard } from '../core/exam';
 
 /** One tick of the metronome, as those of the stand */
@@ -41,7 +41,11 @@ export function player() {
       notes = h.notes.map(([a, d, m]): [number, number, number] => [before + a * q, d * q, m]);
     await engine().unlock();
     const all = before + long + 1,
-      x = mute ? new Float32Array(Math.ceil(all * c.sampleRate)) : await voice(notes, (s) => s, c, all);
+      x = mute
+        ? new Float32Array(Math.ceil(all * c.sampleRate))
+        : h.crisp
+          ? await crisp(notes, c, all)
+          : await voice(notes, (s) => s, c, all);
     if (gone || mine !== last) return null;
     if (h.ticks)
       for (let k = 0; 0.06 + k * h.ticks * q < before + long - 0.02; k++)

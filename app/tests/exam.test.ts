@@ -26,7 +26,19 @@ import { best, markIn, markOf } from '../src/core/audition';
 import { cuts, nearest, sounds, touch } from '../src/core/fingers';
 import { speak } from '../src/core/i18n';
 import { fresh, height, medals, type Medal } from '../src/core/medals';
-import { decoys, judge, length, onsets, rhythm, tappedWell } from '../src/core/rhythm';
+import {
+  decoys,
+  judge,
+  keptWell,
+  length,
+  Live,
+  onsets,
+  rhythm,
+  spans,
+  tappedWell,
+  trace,
+  type Rhythm,
+} from '../src/core/rhythm';
 import { engrave, midiOf, nameOf, parse, spell } from '../src/core/snippet';
 import { FACTS, MARKS, NEARLY, TERMS } from '../src/core/terms';
 import type { Position } from '../src/core/teachers';
@@ -286,6 +298,65 @@ describe('the rhythms', () => {
         ),
       ),
     ).toBe(false);
+  });
+});
+
+describe('a rhythm that is held', () => {
+  const r: Rhythm = {
+    meter: [4, 4],
+    beat: 1,
+    bars: [
+      [{ d: 1 }, { d: 0.5 }, { d: 0.5 }, { d: 2, tie: true }],
+      [{ d: 1 }, { d: 1, rest: true }, { d: 2 }],
+    ],
+  };
+  const want = spans(r).map(([a, d]): [number, number] => [a * 0.75, d * 0.75]);
+  it('knows how much each note lasts, with what is tied to it', () => {
+    expect(spans(r)).toEqual([
+      [0, 1],
+      [1, 0.5],
+      [1.5, 0.5],
+      [2, 3],
+      [6, 2],
+    ]);
+  });
+  const done = (late: number, share: number) => {
+    const got = want.map(([a, l]): [number, number] => [a + late, a + late + l * share]);
+    return trace(
+      want,
+      got,
+      judge(
+        want.map((w) => w[0]),
+        got.map((g) => g[0]),
+        0.12,
+      ),
+      0.12,
+    );
+  };
+  it('has to be held, and the quavers are too short to tell', () => {
+    expect(done(0.2, 0.85)).toMatchObject({ long: 3, kept: 3, exact: true });
+    expect(keptWell(done(0, 0.85))).toBe(true);
+    const x = done(0, 0.2);
+    expect(x).toMatchObject({ long: 3, kept: 0, exact: false });
+    expect(keptWell(x)).toBe(false);
+    expect(x.got[1].kept).toBeUndefined();
+  });
+  it('is told while it goes on', () => {
+    const l = new Live(want, 0.12);
+    expect(l.down(0.02)).toMatchObject({ i: 0, exact: true });
+    expect(l.up(0.6)).toEqual({ i: 0, well: true, short: true });
+    expect(l.down(0.45 + 0.1 + 0.28)).toMatchObject({ i: 1, exact: false });
+    expect(l.streak).toBe(2);
+    expect(l.up(0.9)).toBeNull();
+    // Nobody played the next one, and then somebody came where there was nothing
+    expect(l.pass(1.4)).toEqual([2]);
+    expect(l.streak).toBe(0);
+    expect(l.down(3)).toBeNull();
+    expect(l.up(3.2)).toBeNull();
+    // And it learns that this person is always late
+    const late = new Live(want, 0.12);
+    want.forEach(([a]) => late.down(a + 0.1));
+    expect(late.shift).toBeGreaterThan(0.06);
   });
 });
 

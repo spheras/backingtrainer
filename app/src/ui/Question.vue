@@ -99,6 +99,7 @@ const state = (i: number) =>
         :grade="grade"
         :play="play"
         :over="(given.tries ?? 0) >= most"
+        :quiet="most < Infinity"
         @done="done"
       />
       <p v-if="tapped" class="said" role="status">
