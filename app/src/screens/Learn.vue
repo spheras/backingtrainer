@@ -1,0 +1,343 @@
+<script setup lang="ts">
+import { computed, onBeforeUnmount, ref, watch } from 'vue';
+import { NOTES } from '../audio/pitch';
+import { t, tone } from '../core/i18n';
+import { back, route, swap } from '../core/nav';
+import { finish, kinds, known, learnt, lessons, ordered, positionsOf, range, taughtIn } from '../core/notes';
+import { pitch } from '../core/teacher';
+import { tutorPrefs } from '../core/state';
+import { dress, instrument, look, teacher } from '../core/teachers';
+import Icon from '../ui/Icon.vue';
+import Kinds from '../ui/Kinds.vue';
+import NoteCard from '../ui/NoteCard.vue';
+import Sheet from '../ui/Sheet.vue';
+import Teacher from '../ui/Teacher.vue';
+import { hearing } from '../ui/hearing';
+/** The instrument itself: a lesson, one page after another, or, with no lesson asked for, the map of all its notes (docs/design/notes.md) */
+const ear = hearing();
+const lesson = computed(() => lessons.value.find((l) => l.id === route.learn)),
+  who = teacher.value;
+if (who) void dress(who.id);
+
+/* ── The lesson ── */
+type Page =
+  | { is: 'kind' }
+  | { is: 'step'; says: string; picture?: string }
+  | { is: 'note'; midi: number }
+  | { is: 'ask' }
+  | { is: 'end' };
+/** Which of the instruments that look alike one has: asked once, before the first note */
+const unsure = kinds.value.length > 0 && !tutorPrefs.value.kind;
+const pages = computed<Page[]>(() => {
+  const l = lesson.value;
+  if (!l) return [];
+  const notes = (l.notes ?? []).filter((n) => positionsOf(n).length);
+  return [
+    ...(unsure && l.notes ? [{ is: 'kind' as const }] : []),
+    ...(l.steps ?? []).map((s) => ({ is: 'step' as const, ...s })),
+    ...notes.map((midi) => ({ is: 'note' as const, midi })),
+    ...(notes.length ? [{ is: 'ask' as const }] : []),
+    { is: 'end' as const },
+  ];
+});
+let wait = 0;
+const at = ref(0),
+  page = computed(() => pages.value[at.value]);
+const top = ref<HTMLElement>();
+watch(at, () => {
+  clearTimeout(wait);
+  top.value?.scrollTo(0, 0);
+});
+
+/* Without looking: the new notes, among those of before, each one twice and never two alike in a row */
+const quiz = ref<number[]>([]),
+  turn = ref(0),
+  right = ref(false);
+watch(
+  () => page.value?.is,
+  (is) => {
+    if (is === 'end' && lesson.value) void finish(lesson.value.id);
+    if (is !== 'ask') return;
+    const fresh = lesson.value!.notes!.filter((n) => positionsOf(n).length),
+      old = [...known.value].filter((n) => !fresh.includes(n)).sort(() => Math.random() - 0.5);
+    let l = [...fresh, ...fresh, ...old.slice(0, Math.max(1, 6 - fresh.length * 2))];
+    for (let i = 0; i < 60; i++) {
+      l = l.sort(() => Math.random() - 0.5);
+      if (l.every((n, k) => n !== l[k - 1])) break;
+    }
+    quiz.value = l;
+    turn.value = 0;
+    right.value = false;
+  },
+);
+function on() {
+  clearTimeout(wait);
+  right.value = false;
+  if (turn.value + 1 < quiz.value.length) turn.value++;
+  else at.value++;
+}
+function got() {
+  right.value = true;
+  wait = window.setTimeout(on, 900);
+}
+onBeforeUnmount(() => clearTimeout(wait));
+/** The one that follows, if it is of the same unit */
+const following = computed(() => {
+  const u = teacher.value?.course.find((x) => x.lessons?.includes(route.learn!)),
+    l = u?.lessons ?? [];
+  return lessons.value.find((x) => x.id === l[l.indexOf(route.learn!) + 1]);
+});
+
+/* ── The map ── */
+const seen = ref<number | null>(null);
+const name = (midi: number) => tone(NOTES[(midi + (instrument.value.transpose ?? 0)) % 12]);
+const octave = (midi: number) => Math.floor((midi + (instrument.value.transpose ?? 0)) / 12) - 1;
+/** By octaves, as they are written: from C to B */
+const rows = computed(() => {
+  const m = new Map<number, number[]>();
+  for (const n of range.value) {
+    const o = octave(n);
+    m.set(o, [...(m.get(o) ?? []), n]);
+  }
+  return [...m.values()];
+});
+function openLesson(id: string) {
+  seen.value = null;
+  void swap({ learn: id });
+}
+</script>
+<template>
+  <div ref="top" class="screen">
+    <div class="mid ln">
+      <header>
+        <button class="btn round soft" :aria-label="t('Back')" @click="back()"><Icon name="back" /></button>
+        <h1>{{ lesson ? lesson.title : instrument.title }}</h1>
+      </header>
+      <template v-if="lesson && page">
+        <div class="bar" aria-hidden="true">
+          <i v-for="(_, i) in pages" :key="i" :class="{ ok: i <= at }" />
+        </div>
+        <section v-if="page.is === 'kind'" class="pg"><Kinds /></section>
+        <section v-else-if="page.is === 'step'" :key="at" class="pg">
+          <img
+            v-if="page.picture && look(who!.id, page.picture)"
+            :src="look(who!.id, page.picture)"
+            alt=""
+            class="pic"
+          />
+          <Teacher
+            :text="page.says"
+            :size="page.picture ? 96 : 128"
+            :stage="!page.picture"
+            :pose="page.picture ? undefined : at % 2 ? 'mind' : 'hold'"
+          />
+        </section>
+        <section v-else-if="page.is === 'note'" :key="page.midi" class="pg">
+          <NoteCard :midi="page.midi" :ear="ear" />
+        </section>
+        <section v-else-if="page.is === 'ask'" class="pg">
+          <p class="kick">{{ t('Without looking: {0} of {1}', turn + 1, quiz.length) }}</p>
+          <NoteCard :key="turn" :midi="quiz[turn]" :ear="ear" hidden @got="got" />
+        </section>
+        <section v-else class="pg">
+          <Teacher
+            :text="
+              lesson.notes
+                ? t('Now these notes are yours. You will find them in what comes next.')
+                : t('That is all. Come back to this lesson whenever you like.')
+            "
+            pose="clap"
+            stage
+          />
+        </section>
+        <footer :class="{ col: page.is === 'end' }">
+          <button v-if="at && page.is !== 'end'" class="btn soft" @click="at--">{{ t('Back') }}</button>
+          <template v-if="page.is === 'ask'"
+            ><button class="btn main" @click="on">
+              {{ right || ear.on.value ? t('Next') : t('It came out') }}
+            </button></template
+          ><template v-else-if="page.is === 'end'"
+            ><button
+              v-if="following && !learnt(following)"
+              class="btn main big"
+              @click="openLesson(following.id)"
+            >
+              {{ t('Next: {0}', following.title) }}</button
+            ><button
+              class="btn big"
+              :class="following && !learnt(following) ? 'soft' : 'main'"
+              @click="back()"
+            >
+              {{ t('Finish') }}
+            </button></template
+          ><button v-else class="btn main big" @click="at++">{{ t('Next') }}</button>
+        </footer>
+      </template>
+      <template v-else>
+        <Kinds v-if="kinds.length" />
+        <section v-if="rows.length" class="panel">
+          <h2>{{ t('The notes') }}</h2>
+          <p class="dim">
+            {{ t('You know {0} of {1}. Touch one to see where the fingers go.', known.size, range.length) }}
+          </p>
+          <div v-for="(l, i) in rows" :key="i" class="oct">
+            <button
+              v-for="n in l"
+              :key="n"
+              :class="{ ok: known.has(n) }"
+              :aria-label="`${pitch(n)}${known.has(n) ? ', ' + t('you know it') : ''}`"
+              @click="seen = n"
+            >
+              {{ name(n) }}<sub>{{ octave(n) }}</sub>
+            </button>
+          </div>
+        </section>
+        <section v-if="lessons.length" class="panel ls">
+          <h2>{{ t('Lessons') }}</h2>
+          <button v-for="l in ordered" :key="l.id" class="row" @click="openLesson(l.id)">
+            <Icon :name="learnt(l) ? 'check' : 'music'" :size="22" :class="{ ok: learnt(l) }" /><span
+              class="grow"
+              ><b>{{ l.title }}</b
+              ><small v-if="l.notes">{{ l.notes.map(name).join(' · ') }}</small></span
+            ><Icon name="next" :size="20" />
+          </button>
+        </section>
+      </template>
+    </div>
+    <Sheet v-if="seen !== null" :title="pitch(seen)" @close="seen = null">
+      <NoteCard :midi="seen" :ear="ear" />
+      <button
+        v-if="taughtIn(seen) && !known.has(seen)"
+        class="btn main wd"
+        @click="openLesson(taughtIn(seen)!.id)"
+      >
+        {{ t('Lesson: {0}', taughtIn(seen)!.title) }}
+      </button>
+    </Sheet>
+  </div>
+</template>
+<style scoped>
+.ln {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+  align-content: start;
+}
+header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+h1 {
+  font-size: clamp(24px, 4.5vw, 36px);
+}
+.panel h2 {
+  font-size: 22px;
+}
+.bar {
+  display: flex;
+  gap: 5px;
+}
+.bar i {
+  flex: 1;
+  height: 5px;
+  border-radius: 3px;
+  background: var(--card2);
+  transition: background-color 0.3s;
+}
+.bar .ok {
+  background: var(--amber);
+}
+.pg {
+  display: grid;
+  gap: 16px;
+  animation: pg 0.35s var(--ease);
+}
+@keyframes pg {
+  from {
+    opacity: 0;
+    transform: translateX(14px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pg {
+    animation: none;
+  }
+}
+.pic {
+  width: 100%;
+  max-height: 46vh;
+  object-fit: contain;
+  border-radius: 24px;
+}
+.kick {
+  color: var(--amber);
+  font-weight: 600;
+  text-align: center;
+}
+footer {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 12px 0 calc(16px + env(safe-area-inset-bottom));
+  background: linear-gradient(transparent, var(--bg) 18px);
+}
+footer .main,
+footer .big {
+  flex: 1;
+  height: auto;
+  min-height: 56px;
+  padding-block: 10px;
+  white-space: normal;
+}
+footer.col {
+  flex-direction: column;
+}
+footer.col .big {
+  flex: none;
+}
+.wd {
+  width: 100%;
+  height: auto;
+  min-height: 52px;
+  margin-top: 18px;
+  padding-block: 10px;
+  white-space: normal;
+}
+sub {
+  font-size: 0.68em;
+  font-weight: 500;
+  opacity: 0.7;
+}
+.oct {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(58px, 1fr));
+  gap: 8px;
+  margin-top: 14px;
+}
+.oct button {
+  min-height: 48px;
+  border-radius: 14px;
+  box-shadow: inset 0 0 0 1.5px var(--line);
+  font-weight: 700;
+}
+.oct .ok {
+  background: var(--amber);
+  color: var(--bg);
+  box-shadow: none;
+}
+.ls .row {
+  width: 100%;
+  min-height: 56px;
+  text-align: left;
+}
+.ls small {
+  display: block;
+  color: var(--dim);
+}
+.ls svg.ok {
+  color: var(--teal);
+}
+</style>

@@ -20,6 +20,7 @@ export const ES_WORDS: Record<string, string> = {
   'The homework is done.': 'Los deberes están hechos.',
   'The homework is still to be done.': 'Los deberes están por hacer.',
   'After it, the class.': 'Después, la clase.',
+  'Before playing, a lesson: {0}.': 'Antes de tocar, una lección: {0}.',
   'Today, something new: {0}.': 'Hoy, algo nuevo: {0}.',
   'The last thing you played was “{0}”.': 'Lo último que tocaste fue «{0}».',
   'Hello again.': 'Hola de nuevo.',

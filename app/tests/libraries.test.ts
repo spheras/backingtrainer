@@ -189,7 +189,8 @@ describe('libraries of other people', () => {
     expect(L.due(false, later).length).toBe(0);
   });
   it('those of our teachers come by themselves, once, when they can', async () => {
-    const mine = () => L.libraries.value.some((l) => l.id === OURS.id);
+    const mine = () => L.libraries.value.some((l) => l.id === OURS.id),
+      rest = HOMES.splice(1);
     await expect(L.settle()).rejects.toThrow(); // there is no connection: it will be another day
     publish(OURS.url, OURS.id);
     expect(await L.settle()).toBe(true);
@@ -204,7 +205,7 @@ describe('libraries of other people', () => {
     publish(more.url, OTHER);
     expect(await L.settle()).toBe(true);
     expect(L.libraries.value.map((l) => l.id)).toEqual([OTHER]);
-    HOMES.pop();
+    HOMES.splice(1, 1, ...rest);
   });
   it('none passes for ours', () => {
     const l = (id: string, name: string) =>

@@ -2,7 +2,7 @@
 
 In Tutti Academy one learns with a teacher. Aurelia teaches the transverse flute, and she is not inside the app: she lives in [a library](https://github.com/tutti-academy/tutti-flute), with her drawings, her course, her advice and everything she says. Yours can live in one of yours, and teach any instrument, in any way you like.
 
-A teacher is **a folder in a library of pieces**. If you do not have a library yet, make one first: [Make a library of pieces](make-a-library.md) says how, and it takes an afternoon. A teacher needs at least a name, a face and a course; all the rest can come later, and meanwhile the app does it in its own way.
+A teacher is **a folder in a library of pieces**. If you do not have a library yet, make one first: [Make a library of pieces](make-a-library.md) says how. It may have no pieces at all, and then your teacher uses the tunes that come with the app, which are for any instrument: that is what [Bruno](https://github.com/tutti-academy/tutti-recorder) and [Lía](https://github.com/tutti-academy/tutti-melodica) do. A teacher needs at least a name, a face and a course; all the rest can come later, and meanwhile the app does it in its own way.
 
 1. [The folder](#1-the-folder)
 2. [Who they are](#2-who-they-are)
@@ -10,10 +10,12 @@ A teacher is **a folder in a library of pieces**. If you do not have a library y
 4. [What they say](#4-what-they-say)
 5. [How they look](#5-how-they-look)
 6. [The instrument](#6-the-instrument)
-7. [How they behave](#7-how-they-behave)
-8. [In another language](#8-in-another-language)
-9. [Build it and try it](#9-build-it-and-try-it)
-10. [What cannot be done](#10-what-cannot-be-done)
+7. [Fingers and lessons](#7-fingers-and-lessons)
+8. [How they behave](#8-how-they-behave)
+9. [In another language](#9-in-another-language)
+10. [Build it and try it](#10-build-it-and-try-it)
+11. [What cannot be done](#11-what-cannot-be-done)
+12. [What is missing](#12-what-is-missing)
 
 ## 1. The folder
 
@@ -36,7 +38,7 @@ This is a whole teacher:
 {
   "name": "Ana",
   "says": "Tunes that everybody knows, from the first day.",
-  "instrument": { "id": "recorder", "name": "Recorder", "title": "Recorder", "low": 72, "high": 86 },
+  "instrument": { "id": "recorder", "name": "Recorder", "title": "Recorder", "low": 72, "high": 86, "transpose": -12 },
   "course": [
     {
       "id": "three-notes",
@@ -76,6 +78,7 @@ This is a whole teacher:
 | `studies` | Pieces that are for studying. It may be empty |
 | `works` | To choose from: three to five is a good number, and one of them finishes the unit |
 | `duet` | Something to play with somebody (optional) |
+| `lessons` | Lessons about the instrument that come before the rest: see [Fingers and lessons](#7-fingers-and-lessons) (optional) |
 
 **Pieces** are called by their id. First they are looked for in your library, and then among those that come with the app, which are tunes for any instrument. A piece of somebody else's library is called `library:piece`, and is not in the unit if that library is not there.
 
@@ -127,6 +130,7 @@ Not everything goes with everything, and what does not exist is left out. [The c
 | `handed` | The homework of the other day is done |
 | `owed` | The homework of the other day is not done |
 | `then` | After that one: the class comes next |
+| `lesson` | There is a lesson about the instrument to begin with. {0}: its title |
 | `unit` | A unit begins; its aim is said after it. {0}: the title |
 | `last` | What was played last. {0}: the title |
 | `back` | Greeting somebody who has not played for two weeks |
@@ -188,9 +192,9 @@ Drawings are WebP pictures with a transparent background, of 250 kB and 1,600 pi
 
 `instrument` is a picture of the instrument alone, for the page where one chooses.
 
-In `places`, say where each drawing goes over the one below: left, top and width, in hundredths of its width and its height. `"a": [28, 42.8, 44]` puts the mouth in its place. A drawing that is as large as the face needs none. For the mouth to move in a gesture as well, say where the face falls in it: `"hold.head": [24.2, -0.6, 51.5]`.
+In `places`, say where each drawing goes over the one below: left, top and width, in hundredths of its width and its height. `"a": [28, 42.8, 44]` puts the mouth in its place. A drawing that is as large as the face needs none. For the mouth to move in a gesture as well, say where the face falls in it: `"hold.head": [24.2, -0.6, 51.5]`. Not in `play`, if the instrument is at the mouth: the lips would be drawn over it.
 
-The easiest way is to draw each one whole, all alike, and cut out what changes with soft edges. Two programs of ours do it with sheets that have several figures, for those who know some Python: [teacher.py](https://github.com/tutti-academy/tutti-academy.github.io/blob/master/tools/bt/teacher.py). Do not use the face of somebody who has not said yes.
+The easiest way is to draw each one whole, all alike, and cut out what changes with soft edges. An open mouth lowers the chin: cut out the whole jaw, from the nose to the neck, and not only the lips. Two programs of ours do it with sheets that have several figures, for those who know some Python: [drawn.py](https://github.com/tutti-academy/tutti-academy.github.io/blob/master/tools/bt/drawn.py), for the least one needs, out of two sheets, and [teacher.py](https://github.com/tutti-academy/tutti-academy.github.io/blob/master/tools/bt/teacher.py), with moods. Do not use the face of somebody who has not said yes.
 
 ## 6. The instrument
 
@@ -199,14 +203,73 @@ The easiest way is to draw each one whole, all alike, and cut out what changes w
 | `id` | `recorder`: two teachers of the same instrument say the same |
 | `name` | In English, as the pieces say it: `Recorder` |
 | `title` | As it is read when choosing: `Recorder` |
-| `low`, `high` | What a student reaches without trouble, as it **sounds**, in MIDI numbers (60 is middle C). Pieces that go beyond are not offered |
+| `low`, `high` | What a student reaches without trouble, as it **sounds**, in MIDI numbers (60 is middle C). A piece that goes beyond is played an octave above or below, if it fits there, and if not it is not offered. That is why a soprano recorder reads the tunes of the app as they are, although it sounds higher |
 | `transpose` | Semitones from what sounds to what is written: `2` for a clarinet in B flat, `9` for an alto saxophone, `-12` for a soprano recorder, which is written an octave lower |
 | `fingerings` | For notes with more than one: `[{"notes": [70, 82], "names": ["1 + 1", "with the lever"]}]`. They are offered by the pencil when one writes on the score |
 | `tones` | The notes in `voice.mp3` |
 
 With `voice.mp3` the guide plays with the sound of your instrument: a few notes held for two seconds, some four or five semitones apart, one after another with a silence in between (a minute at the most, 1 MB). It begins with a click at 0.1 seconds, because each browser adds a silence of its own. `tones` says where each one is, counting from 0.1 seconds before the click: `{"midi": 72, "at": 0.2, "loop": [0.8, 1.9], "atk": 0.04}`; between the two points of `loop` it goes round for as long as the note lasts, and `atk` is how long it takes to speak. Without it, the guide is a plain sound.
 
-## 7. How they behave
+## 7. Fingers and lessons
+
+To learn an instrument is not only to read music: one has to know how to hold it, how to take care of it, and where the fingers go in each note. All of this is optional, and with it the app shows each note on the staff and on a drawing of the instrument, plays it, listens through the microphone whether it comes out, and keeps a map of the notes that one already knows. It can be looked up from the score too.
+
+**The drawing.** `instrument.board` is made of simple shapes: the app draws them and colours the ones that are pressed, each hand with its own colour.
+
+```json
+"board": {
+  "size": [160, 620],
+  "parts": [
+    { "id": "tube", "at": [50, 0, 60, 620], "look": "body", "round": 0.3 },
+    { "id": "t", "at": [8, 150, 30, 30], "look": "hole", "round": 1, "hand": "left", "finger": "thumb" },
+    { "id": "1", "at": [65, 170, 30, 30], "look": "hole", "round": 1, "hand": "left", "finger": "index" }
+  ]
+}
+```
+
+| Field | |
+|---|---|
+| `size` | Width and height of the drawing, in any unit: up to 2,000 |
+| `id` | A short name, for `positions` |
+| `at` | Left, top, width and height |
+| `look` | `body`, for what is not pressed; `hole`, `key`, or `white` and `black`, for a keyboard |
+| `round` | Corners: from 0, square, to 1, a circle |
+| `hand`, `finger` | Which one presses it: `left` or `right`; `thumb`, `index`, `middle`, `ring` or `little`. The app says it in words under the drawing. On a keyboard, where any finger may go anywhere, leave them out |
+| `says` | What it is called, if it has a name: `G sharp key` |
+
+They are drawn in order, one over another: the body goes first.
+
+**The positions.** `instrument.positions` says which parts are pressed in each note. Notes are the ones that **sound**, in MIDI numbers. When a note has several positions the usual one goes first, and the others have a `name`:
+
+```json
+"positions": [
+  { "notes": [83], "press": ["t", "1"], "says": "Only two fingers: the easiest one." },
+  { "notes": [88], "press": ["1", "2", "3", "4", "5"], "half": ["t"], "name": "Usual" }
+]
+```
+
+`half` has the ones that are covered only in part. `says` is one piece of advice about that note, and not a description of the fingers: they are already seen.
+
+**Kinds.** If there are two instruments that look alike and have different positions, as German and Baroque recorders, say so in `instrument.kinds`, with the most usual one first: `[{"name": "German", "tell": "How to know that it is this one."}, …]`. A position with `kind` is only for that one, and the others are for all. Each student chooses theirs.
+
+**The lessons** go in `lessons`, beside `course`, and each unit says which ones are its own:
+
+```json
+"lessons": [
+  {
+    "id": "b-a-g",
+    "title": "B, A and G",
+    "steps": [{ "says": "Cover the holes with the soft part of the finger, not with the tip.", "picture": "lesson-fingers" }],
+    "notes": [83, 81, 79]
+  }
+]
+```
+
+First come the `steps`, one page for each, with a drawing if there is one: `lesson-fingers.webp`, in the same folder. Then each of the `notes`, with its position. Then the app asks for them without showing the fingers, mixed with some of before. A lesson may have only steps, or only notes. Its `id` is **for ever**, as that of a unit.
+
+Nobody is locked out: a lesson can be skipped, and whoever starts the course further on is taken to know the ones of before. So teach each note in the unit where it is played for the first time.
+
+## 8. How they behave
 
 `rules` changes how a class goes. All of it is optional, and these are the values of the app:
 
@@ -224,7 +287,7 @@ With `voice.mp3` the guide plays with the sound of your instrument: a few notes 
 
 `friend` is a piece that one already knows, to finish. A teacher of children may want `tasks` at 0 and `share` with a big `friend`.
 
-## 8. In another language
+## 9. In another language
 
 Write `teacher.json` in the language of your library. For another one, add a file with its code, `es.json`, that has each sentence and how it is said:
 
@@ -234,7 +297,7 @@ Write `teacher.json` in the language of your library. For another one, add a fil
 
 All of them have to be there, and `library.py` says which are missing. The app speaks English and Spanish.
 
-## 9. Build it and try it
+## 10. Build it and try it
 
 ```
 python library.py build
@@ -245,6 +308,10 @@ python library.py try
 
 When it is published, people get the changes by themselves, within a day.
 
-## 10. What cannot be done
+## 11. What cannot be done
 
 A teacher brings data, and never a program: the app listens through a microphone and keeps the progress of whoever uses it, children among them, and no foreign code goes near that. If yours needs something that the app does not know how to do, [tell us](https://github.com/tutti-academy/tutti-academy.github.io/issues): the app will learn it, and then it is there for all of them.
+
+## 12. What is missing
+
+Nobody knows everything about an instrument. Keep a file called `TODO.md` in your repository with what you know is missing or could be better, and whoever knows more than you will know where to begin. [That of Aurelia](https://github.com/tutti-academy/tutti-flute/blob/main/TODO.md) is an example.

@@ -7,6 +7,7 @@ export interface Route {
   stand: boolean;
   importing: boolean;
   /** choosing an exercise */ bench: boolean;
+  /** a lesson about the instrument; '', all its notes */ learn: string | null;
   loop: [number, number] | null;
   /** playing a whole work, one movement after another; `flowing`: this one starts by itself */ suite: boolean;
   flowing: boolean;
@@ -18,6 +19,7 @@ const HOME: Route = {
   stand: false,
   importing: false,
   bench: false,
+  learn: null,
   loop: null,
   suite: false,
   flowing: false,

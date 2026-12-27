@@ -108,22 +108,24 @@ class App:
                 m.type == "error"
                 and "favicon.ico"
                 not in m.location.get("url", "")  # what a bare picture asks for
-                and "tutti-flute" not in m.location.get("url", "")
+                and "tutti-academy.github.io/tutti-" not in m.location.get("url", "")
                 and s.errors.append(m.text[:300])
             ),
         )
 
-    def flute(s, url="https://tutti-academy.github.io/tutti-flute/", change=None):
-        "the library of Aurelia, from this computer, as if it were published. `change`: {file: what is there instead}"
-        assert (FLUTE / "library.json").is_file(), (
-            f"{FLUTE} is not there: python library.py build, in tutti-flute"
+    def flute(
+        s, url="https://tutti-academy.github.io/tutti-flute/", change=None, site=FLUTE
+    ):
+        "the library of Aurelia, or of another teacher, from this computer, as if it were published. `change`: {file: what is there instead}"
+        assert (site / "library.json").is_file(), (
+            f"{site} is not there: python library.py build"
         )
 
         def answer(r):
             f = r.request.url[len(url) :].split("?")[0]
             body = (change or {}).get(f)
-            if body is None and (FLUTE / f).is_file():
-                body = (FLUTE / f).read_bytes()
+            if body is None and (site / f).is_file():
+                body = (site / f).read_bytes()
             r.fulfill(
                 status=404 if body is None else 200,
                 body=body or b"",
@@ -2876,6 +2878,242 @@ def recorder():
     }
 
 
+def lesson(a):
+    "the instrument itself: a lesson before the class, page after page; the notes that one plays into the microphone; the map of all of them, and the position from the score"
+    g = a.g
+    a.flute()
+    # Somebody who plays one note: __play(midi), or nothing
+    a.c.add_init_script(
+        """addEventListener('DOMContentLoaded', () => { navigator.mediaDevices.getUserMedia = async () => { const c = __app.ctx, d = c.createMediaStreamDestination(), o = c.createOscillator(), v = c.createGain()
+      o.type = 'triangle'; v.gain.value = 0; o.connect(v).connect(d); o.start(); window.__play = m => { v.gain.value = m ? .3 : 0; if (m) o.frequency.value = 440 * 2 ** ((m - 69) / 12) }; window.__track = d.stream.getTracks()[0]; return d.stream } })"""
+    )
+    g.set_viewport_size({"width": 360, "height": 740})
+    g.goto(URL)
+    g.click(".about .btn")
+    g.fill("input[type=text]", "Ana")
+    g.click("text=Siguiente")
+    g.click(".op.two >> nth=0")
+    g.click("text=20 min")
+    g.click(".card1")
+    g.click(".prof")
+    g.click("text=Conocer a Aurelia")
+    g.click("text=Estoy empezando")
+    g.click("text=De momento no")
+    g.click(".btn:has-text('Empezamos')")
+    g.wait_for_selector(".les")
+    course = json.loads((FLUTE / "teacher/teacher.json").read_text("utf-8"))
+    es = json.loads((FLUTE / "teacher/es.json").read_text("utf-8"))
+    own = {x["id"]: x for x in course["lessons"]}
+    first = [own[i] for i in course["course"][0]["lessons"]]
+    title = lambda: g.inner_text(".les h2")
+    assert title() == es[first[0]["title"]], title()
+    assert es[first[0]["title"]] in g.inner_text(".te p"), "she speaks of it"
+    fits(a, "lesson-class")
+    ahead = "footer .btn >> nth=-1"
+
+    # A lesson without notes: what she says, and the end. One goes to the next from there, or goes out
+    g.click(".les .main")
+    for i, s in enumerate(first[0]["steps"]):
+        a.wait(
+            f"document.querySelector('.pg .te p')?.innerText == {json.dumps(es[s['says']])}"
+        )
+        if not i:
+            fits(a, "lesson-step")
+        g.click(ahead)
+    fits(a, "lesson-end")
+    g.click("footer .main")
+    a.wait(
+        f"document.querySelector('h1').innerText == {json.dumps(es[first[1]['title']])}"
+    )
+    g.click("header .btn")
+    g.wait_for_selector(".les")
+    assert title() == es[first[1]["title"]], (
+        "the first one is done, the second one was left half way"
+    )
+    # What one knows already is not told
+    while "notes" not in (now := next(x for x in first if es[x["title"]] == title())):
+        was = title()
+        g.click("text=Esto ya lo sé")
+        a.wait(f"document.querySelector('.les h2')?.innerText != {json.dumps(was)}")
+
+    # The first three notes: the position, how it sounds, and whether it comes out
+    g.click(".les .main")
+    for _ in now["steps"]:
+        g.click(ahead)
+    names = ["Si", "La", "Sol"]
+    for k, n in enumerate(names):
+        a.wait(f"document.querySelector('.nc h2')?.innerText == '{n}'")
+        assert g.locator(".nc svg").count() >= 2 and "Mano izquierda" in g.inner_text(
+            ".nc"
+        )
+        if not k:
+            fits(a, "lesson-note")
+            g.click("text=Oírla")
+            g.click("text=Probarla")
+            g.wait_for_selector(".hear")
+            time.sleep(2.4)  # while it sounds, it is not listening
+        g.evaluate(f"__play({now['notes'][k] + (2 if not k else 0)})")
+        if not k:
+            a.wait(
+                "document.querySelector('.hear').innerText.includes('Do')"
+            )  # another one
+            assert not g.locator(".hear.got").count()
+            g.evaluate(f"__play({now['notes'][k] + 12})")
+            a.wait("document.querySelector('.hear').innerText.includes('octava')")
+            g.evaluate(f"__play({now['notes'][k]})")
+        g.wait_for_selector(".hear.got")
+        g.evaluate("__play(0)")
+        g.click(ahead)
+    # And without looking: the ones that come out go by themselves
+    total = int(g.inner_text(".kick").split()[-1])
+    assert total >= 6
+    back = {n: m for n, m in zip(names, now["notes"])}
+    fits(a, "lesson-quiz")
+    g.click("text=Ver la posición")
+    g.wait_for_selector(".nc .tip")
+    for i in range(total):
+        a.wait(f"document.querySelector('.kick')?.innerText.includes(': {i + 1} ')", 6)
+        g.evaluate(f"__play({back[g.inner_text('.nc h2')]})")
+        g.wait_for_selector(".hear.got")
+        g.evaluate("__play(0)")
+    g.wait_for_selector("footer.col")
+    assert g.evaluate("__track.readyState") == "live"
+    g.click("footer .btn >> nth=-1")
+    g.wait_for_selector(".strip")
+    a.wait("__track.readyState == 'ended'")
+
+    # The map: three notes known. The lesson of another one is there, and nothing is closed
+    g.click("text=/Sus notas, una/")
+    g.wait_for_selector(".oct")
+    notes = {n for p in course["instrument"]["positions"] for n in p["notes"]}
+    assert (g.locator(".oct button").count(), g.locator(".oct .ok").count()) == (
+        len(notes),
+        3,
+    )
+    fits(a, "lesson-map")
+    g.click(".oct button[aria-label^='Fa♯5']")
+    fits(a, "lesson-sheet")
+    chips = g.locator("dialog .chip")
+    assert chips.count() == 2, "two fingerings"
+    said = g.inner_text("dialog .nc")
+    chips.nth(1).click()
+    assert g.inner_text("dialog .nc") != said
+    g.click("dialog >> text=/^Lección: /")
+    a.wait("!document.querySelector('dialog[open]') && document.querySelector('.bar')")
+    g.click("header .btn")
+    g.wait_for_selector(".strip")
+    g.reload()
+    g.wait_for_selector(".strip")
+    after = first[first.index(now) + 1]
+    assert title() == es[after["title"]], ("they are kept", title())
+
+    # From the score, with the pencil of the fingers
+    g.click("nav >> text=Biblioteca")
+    g.set_viewport_size({"width": 820, "height": 1180})
+    a.open("Cumpleaños")
+    g.click('[aria-label="Escribir en la partitura"]')
+    g.click('.tray [aria-label="Digitación"]')
+    x, y, _ = head(a, 0)
+    g.mouse.click(x, y)
+    g.click(".tray >> text=Ver la posición")
+    g.wait_for_selector("dialog .nc .tip")
+    fits(a, "lesson-pencil")
+    assert not a.errors, a.errors
+
+
+def school(a):
+    "the recorder and the melodica of school: each with their teacher, their fingers and their octave, and the tunes of the app"
+    g = a.g
+    away = "https://tutti-academy.github.io/tutti-"
+    beside = {
+        n: FLUTE.parent.parent / f"tutti-{n}/site" for n in ("recorder", "melodica")
+    }
+    a.flute()
+    for n, site in beside.items():
+        a.flute(f"{away}{n}/", site=site)
+    g.set_viewport_size({"width": 360, "height": 740})
+    g.goto(URL)
+    g.click(".about .btn")
+    g.fill("input[type=text]", "Leo")
+    g.click("text=Siguiente")
+    g.click(".op.two >> nth=0")
+    g.click("text=20 min")
+    a.wait("document.querySelectorAll('.card1').length == 3")
+    fits(a, "school-instrument")
+    g.click(".card1:has-text('Flauta dulce')")
+    fits(a, "school-card")
+    g.click(".prof")
+    g.click("text=Conocer a Bruno")
+    g.click("text=Estoy empezando")
+    g.click("text=De momento no")
+    fits(a, "school-ready")
+    g.click(".btn:has-text('Empezamos')")
+    g.wait_for_selector(".les")
+    fits(a, "school-class")
+    assert "Cinco notas" in g.inner_text(".un h2")
+
+    # The first time with notes, which recorder one has. The F is not the same in the two of them
+    for _ in range(2):
+        was = g.inner_text(".les h2")
+        g.click("text=Esto ya lo sé")
+        a.wait(f"document.querySelector('.les h2')?.innerText != {json.dumps(was)}")
+    g.click(".les .main")
+    g.wait_for_selector("text=¿Cuál es la tuya?")
+    fits(a, "school-kind")
+    assert g.inner_text(".chip[aria-pressed=true]") == "Alemana"
+    g.click("footer .btn >> nth=-1")
+    g.click("footer .btn >> nth=-1")
+    a.wait("document.querySelector('.nc h2')?.innerText == 'Si'")
+    fits(a, "school-note")
+    g.click("header .btn")
+    g.wait_for_selector(".strip")
+    g.click("text=/Sus notas, una/")
+    low_f = ".oct button[aria-label^='Fa4']"
+    fingers = {}
+    for kind in ("Alemana", "Barroca"):
+        g.click(f".chip:has-text('{kind}')")
+        g.click(low_f)
+        fingers[kind] = g.inner_text("dialog .fg")
+        g.keyboard.press("Escape")
+        a.wait("!document.querySelector('dialog[open]')")
+    assert "meñique" in fingers["Barroca"] and "meñique" not in fingers["Alemana"], (
+        fingers
+    )
+    g.click("header .btn")
+    g.wait_for_selector(".strip")
+
+    # A tune of the app is the same page for a recorder, and sounds an octave higher
+    g.click("nav >> text=Biblioteca")
+    a.open("María tenía un corderito")
+    heard = g.evaluate("[...new Set(__stand.info().solo.map(n => n[2]))].sort()")
+    page = g.evaluate("[...new Set(__stand.parsed().notes.map(n => n[2]))].sort()")
+    assert (heard, page) == ([79, 81, 83, 86], [67, 69, 71, 74]), (heard, page)
+    a.shot("school-stand")
+
+    # And the melodica, on its keyboard and where it is written
+    g.goto(URL)
+    g.click("text=Salir de clase")
+    g.click(".office .main")
+    g.click(".desk .one:has-text('Melódica')")
+    g.click(".desk .one:has-text('Lía')")
+    g.click("text=20 min")
+    g.click("text=Conocer a Lía")
+    fits(a, "school-lia")
+    g.click("text=Estoy empezando")
+    g.wait_for_selector(".strip")
+    g.click("text=/Sus notas, una/")
+    g.click(".oct button[aria-label^='Si♭4']")
+    g.wait_for_selector("dialog .fg svg")
+    assert g.locator("dialog .fg rect.on.black").count() == 1
+    fits(a, "school-keys")
+    g.keyboard.press("Escape")
+    g.click("header .btn")
+    g.click("nav >> text=Biblioteca")
+    a.open("María tenía un corderito")
+    assert g.evaluate("Math.min(...__stand.info().solo.map(n => n[2]))") == 67
+    assert not a.errors, a.errors
+
+
 def classes(a):
     "as many classes as one likes: the head of the academy enrols and takes off the list, and in the hall one chooses whose class to go into. Each teacher has their own course, level and homework"
     g = a.g
@@ -3377,6 +3615,8 @@ ALL = [
     second,
     hostile,
     teacher,
+    lesson,
+    school,
     classes,
     stats,
     finish,

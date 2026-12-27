@@ -28,6 +28,33 @@ export interface Unit {
   studies: string[];
   /** to choose from: one or two finish the unit */ works: string[];
   /** for two */ duet?: string;
+  /** about the instrument itself, before playing */ lessons?: string[];
+}
+/** Something about the instrument itself: how to hold it, how to blow, how some notes are made */
+export interface Lesson {
+  id: string;
+  title: string;
+  steps?: { says: string; picture?: string }[];
+  /** the notes that are learnt in it, as they sound */ notes?: number[];
+}
+/** Something of the instrument, as it is drawn for the fingers: a hole, a key, or its body, which nobody presses */
+export interface Part {
+  id: string;
+  at: [left: number, top: number, width: number, height: number];
+  look: 'body' | 'hole' | 'key' | 'white' | 'black';
+  round?: number;
+  hand?: 'left' | 'right';
+  finger?: 'thumb' | 'index' | 'middle' | 'ring' | 'little';
+  says?: string;
+}
+/** Where the fingers go for a note */
+export interface Position {
+  notes: number[];
+  press: string[];
+  half?: string[];
+  /** when there are several */ name?: string;
+  /** only for this kind of the instrument */ kind?: string;
+  says?: string;
 }
 /** A step of the way through the exercises, for whoever goes on their own */
 export interface Stage {
@@ -44,6 +71,12 @@ export interface Instrument {
   /** what a student reaches without trouble, as it sounds */ low: number;
   high: number;
   fingerings?: { notes: number[]; names: string[] }[];
+  board?: { size: [width: number, height: number]; parts: Part[] };
+  /** kinds of the instrument with other positions, the usual one first, and how to tell which one it is */ kinds?: {
+    name: string;
+    tell: string;
+  }[];
+  positions?: Position[];
   tones?: Tone[];
 }
 /** teacher.json, as it is checked by core/guard.ts */
@@ -54,6 +87,7 @@ export interface Script {
   instrument: Instrument;
   places?: Record<string, [left: number, top: number, width: number]>;
   course: Unit[];
+  lessons?: Lesson[];
   path?: { stages?: number[]; steps?: Omit<Stage, 'level'>[] };
   notes?: Record<string, string>;
   words?: Partial<Record<Occasion, string[]>>;
@@ -96,7 +130,20 @@ function told(l: Library, k: Kept): Teacher {
     ...s,
     id: l.id,
     says: x(s.says),
-    instrument: { ...s.instrument, title: x(s.instrument.title) },
+    instrument: {
+      ...s.instrument,
+      title: x(s.instrument.title),
+      board: s.instrument.board && {
+        ...s.instrument.board,
+        parts: s.instrument.board.parts.map((p) => ({ ...p, ...(p.says && { says: x(p.says) }) })),
+      },
+      positions: s.instrument.positions?.map((p) => ({ ...p, ...(p.says && { says: x(p.says) }) })),
+    },
+    lessons: s.lessons?.map((l) => ({
+      ...l,
+      title: x(l.title),
+      steps: l.steps?.map((p) => ({ ...p, says: x(p.says) })),
+    })),
     course: s.course.map((u) => ({
       ...u,
       title: x(u.title),
@@ -164,7 +211,9 @@ export function called(name: string): string {
   return say && Object.hasOwn(say, name) ? say[name] : t(name);
 }
 export const fingerings = (midi: number): string[] =>
-  instrument.value.fingerings?.find((f) => f.notes.includes(midi))?.names ?? [];
+  instrument.value.fingerings?.find((f) => f.notes.includes(midi))?.names ??
+  instrument.value.positions?.flatMap((p) => (p.notes.includes(midi) && p.name) || []) ??
+  [];
 
 /* ── Bringing them ───────────────────────────────────── */
 const key = (id: string) => `teacher/${id}`;

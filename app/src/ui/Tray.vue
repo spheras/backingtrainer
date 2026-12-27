@@ -3,15 +3,23 @@ import { t } from '../core/i18n';
 import { computed, nextTick, ref, watch } from 'vue';
 import type { MarkKind } from '../core/types';
 import { kids } from '../core/state';
+import { positionsOf } from '../core/notes';
+import { pitch } from '../core/teacher';
 import { called } from '../core/teachers';
 import { circle, stamp } from '../core/strokes';
 import { LEADS } from '../fx/looks';
 import Icon from './Icon.vue';
+import NoteCard from './NoteCard.vue';
+import Sheet from './Sheet.vue';
+import { hearing } from './hearing';
 import { KID_TOOLS, TOOLS, type Jotter } from './jotter';
 /** The pencil case: what can be written on the score, and what can be done with what is written */
 const p = defineProps<{ jot: Jotter }>();
 defineEmits<{ done: [] }>();
 
+/** the note whose position is being looked at */
+const looking = ref<number | null>(null),
+  ear = hearing();
 const now = computed(() => [...TOOLS, ...KID_TOOLS].find((x) => x.kind === p.jot.tool)!),
   text = computed(() => p.jot.mark?.text ?? (p.jot.mark ? '' : (p.jot.said[p.jot.tool] ?? ''))),
   words = computed(() => p.jot.tool === 'text' || p.jot.tool === 'finger'),
@@ -85,6 +93,13 @@ function quit() {
       <b>{{ t(now.name) }}</b> {{ hint }}
     </p>
     <div v-if="!kids" class="opts">
+      <button
+        v-if="p.jot.tool === 'finger' && jot.sounding && positionsOf(jot.sounding).length"
+        class="ch"
+        @click="looking = jot.sounding"
+      >
+        {{ t('See the position') }}
+      </button>
       <button
         v-for="c in chips"
         :key="c.c"
@@ -174,6 +189,9 @@ function quit() {
         ><button class="ok" @click="$emit('done')">{{ t('Done') }}</button>
       </div>
     </div>
+    <Sheet v-if="looking !== null" :title="pitch(looking)" @close="looking = null">
+      <NoteCard :midi="looking" :ear="ear" />
+    </Sheet>
   </footer>
 </template>
 <style scoped>

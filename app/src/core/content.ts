@@ -4,6 +4,7 @@ import { pull, Trouble } from './door';
 import { infoOf, LIMITS, LONGEST, mp3Seconds, Refused, type Texts } from './guard';
 import { drawer, libraryOf } from './libraries';
 import { drillInfo, drillScore } from './exercises';
+import { lifted } from './instruments';
 import { pieceNow } from './once';
 import type { Traits } from './skills';
 
@@ -178,7 +179,9 @@ const parts = (c: PieceCard) => [
   ...(c.duo ? ['score2.musicxml'] : c.alone ? [] : ['backing.mp3']),
   ...(c.library && c.files?.['guide.mp3'] && !c.duo && !c.alone ? ['guide.mp3'] : []),
 ];
-export async function pieceInfo(card: PieceCard): Promise<PieceInfo> {
+/** All that there is to know of a piece, in the octave of the instrument at hand */
+export const pieceInfo = async (card: PieceCard): Promise<PieceInfo> => lifted(await kept(card));
+async function kept(card: PieceCard): Promise<PieceInfo> {
   if (card.made) return drillInfo(card.id)!;
   if (card.imported) return (await (await db()).get('pieces', card.id))!.info;
   const b = await get(card, 'piece.json');

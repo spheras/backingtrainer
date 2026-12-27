@@ -3,7 +3,8 @@ import { t, tone } from '../core/i18n';
 import { onBeforeUnmount, ref } from 'vue';
 import { engine } from '../audio/engine';
 import { useBusy } from '../core/awake';
-import { NOTES, pitch, toHz, toNote } from '../audio/pitch';
+import { hark } from '../audio/hark';
+import { NOTES, toHz, toNote } from '../audio/pitch';
 import { profile, settings } from '../core/state';
 import ConcertA from '../ui/ConcertA.vue';
 import Icon from '../ui/Icon.vue';
@@ -15,63 +16,38 @@ const on = ref(false),
   drone = ref<number | null>(null),
   steady = ref<number | null>(null);
 useBusy(() => on.value);
-let stream: MediaStream | null = null,
-  src: MediaStreamAudioSourceNode | null = null,
-  an: AnalyserNode,
-  raf = 0,
+let unhear: (() => void) | null = null,
   trace: (number | null)[] = [],
   miss = 0,
   voices: OscillatorNode[] = [],
   gain: GainNode | null = null,
-  busy = false;
+  busy = false,
+  gone = false;
 async function listen() {
   if (busy) return;
   busy = true;
   error.value = '';
+  trace = [];
   try {
-    if (!navigator.mediaDevices?.getUserMedia)
-      throw new Error(t('The microphone only works on https addresses.'));
-    const e = engine();
-    await e.unlock();
-    stream = await navigator.mediaDevices.getUserMedia({
-      audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false },
-    });
-    src = e.ctx.createMediaStreamSource(stream);
-    an = e.ctx.createAnalyser();
-    an.fftSize = 4096;
-    src.connect(an);
+    unhear = await hark(heard);
     on.value = true;
-    trace = [];
-    loop();
+    if (gone || document.hidden) stop();
   } catch (x) {
-    error.value =
-      x instanceof DOMException && x.name === 'NotAllowedError'
-        ? window.top !== window
-          ? t('This test page cannot use the microphone. In the installed app it works.')
-          : t('No permission to use the microphone. You can give it in the settings of the browser.')
-        : x instanceof DOMException
-          ? t('No microphone was found.')
-          : (x as Error).message;
+    error.value = (x as Error).message;
   } finally {
     busy = false;
   }
 }
 function stop() {
-  cancelAnimationFrame(raf);
-  src?.disconnect();
-  stream?.getTracks().forEach((t) => t.stop());
-  stream = null;
+  unhear?.();
+  unhear = null;
   on.value = false;
   note.value = null;
   steady.value = null;
 }
-const buf = new Float32Array(4096);
-function loop() {
-  raf = requestAnimationFrame(loop);
-  an.getFloatTimeDomainData(buf);
-  const p = pitch(buf, an.context.sampleRate);
-  if (p) {
-    const n = toNote(p.hz, settings.a4);
+function heard(hz: number | null) {
+  if (hz) {
+    const n = toNote(hz, settings.a4);
     shown.value =
       note.value && note.value.midi === n.midi ? shown.value + (n.cents - shown.value) * 0.25 : n.cents;
     note.value = n;
@@ -163,6 +139,7 @@ const hide = () => {
 };
 document.addEventListener('visibilitychange', hide);
 onBeforeUnmount(() => {
+  gone = true;
   stop();
   quiet();
   document.removeEventListener('visibilitychange', hide);

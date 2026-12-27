@@ -277,6 +277,24 @@ with tempfile.TemporaryDirectory() as tmp:
     ana["course"][0]["works"] = ["my-waltz", "greensleeves"]
     teach(ana)
     assert "1 pieces are not in this library" in heard(lambda x: (L.build(x), fail()), t / "a")
+    # What a lesson about the instrument speaks of has to be there
+    for change, says in (
+        (lambda x: x["instrument"]["positions"][0].update(press=["t", "9"]), "there is no 9 in the board"),
+        (lambda x: x["instrument"]["positions"][1].update(kind="Swiss"), "is not one of its kinds"),
+        (lambda x: x["instrument"]["board"]["parts"][0].update(id="t"), "t is there twice"),
+        (lambda x: x["course"][0].update(lessons=["c"]), "there is no lesson c"),
+        (lambda x: x["lessons"][0].pop("steps"), "how-to-hold-it is empty"),
+        (lambda x: x["lessons"][1].update(notes=[60]), "teaches the note 60"),
+        (lambda x: x["lessons"][0]["steps"][0].update(picture="lesson-hands"), "lesson-hands.webp"),
+    ):
+        x = json.loads(json.dumps(ana))
+        change(x)
+        teach(x)
+        assert says in heard(L.build, t / "a"), says
+    teach(ana)
+    (T / "lesson-hands.webp").write_bytes(drawn_as(600))
+    assert "no lesson shows it" in heard(L.build, t / "a")
+    (T / "lesson-hands.webp").unlink()
     head = json.loads((site / "library.json").read_text("utf-8"))["teacher"]
     assert (head["name"], sorted(head["files"])) == ("Ana", ["face.webp", "teacher.json"]), head
     before = (site / "index.json").read_bytes()
@@ -284,6 +302,14 @@ with tempfile.TemporaryDirectory() as tmp:
     assert "Nothing has been changed" in heard(L.build, t / "a")
     assert (site / "index.json").read_bytes() == before
     (P / "bad.musicxml").unlink()
+
+    # Somebody may teach with the tunes of the app, and bring none
+    alone = t / "alone"
+    (alone / "teacher").mkdir(parents=True)
+    for n in ("library.txt", "teacher/teacher.json", "teacher/face.webp"):
+        (alone / n).write_bytes((t / "a" / n).read_bytes())
+    assert "0 pieces" in heard(lambda x: (L.build(x), fail()), alone)
+    assert "the library of a teacher" in (alone / "site/index.html").read_text("utf-8")
 
     # Once published: what a half-uploaded or a badly kept library looks like
     def look():

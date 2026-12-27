@@ -16,7 +16,7 @@ import { FACES, portrait, SCENES } from '../src/core/portraits';
 import { style } from '../src/core/eras';
 import { person } from '../src/core/people';
 import { altered, chosen, nothing, options, pulses, pick, signature, written } from '../src/core/filter';
-import { fits } from '../src/core/instruments';
+import { fits, interval, lift } from '../src/core/instruments';
 import { checkBackup } from '../src/core/db';
 import type { Bar, PieceCard, Session } from '../src/core/types';
 
@@ -414,6 +414,18 @@ describe('filters of the catalogue', () => {
     expect(fits({ range: [60, 90] }, { low: 60, high: 84 })).toBe(false);
     expect(fits({ range: [60, 90] })).toBe(true);
     expect(fits({ range: [59, 90] })).toBe(false);
+  });
+  it('if it does not fit where it is written, it is looked for an octave above or below', () => {
+    const recorder = { low: 72, high: 91 };
+    expect(lift({ range: [62, 79] }, recorder)).toBe(12);
+    expect(lift({ range: [72, 84] }, recorder)).toBe(0);
+    expect(lift({ range: [90, 98] }, recorder)).toBe(-12);
+    expect(lift({ range: [60, 90] }, recorder)).toBe(null);
+  });
+  it('how far a score is written from what sounds, as an interval', () => {
+    expect([0, 2, 9, -3, 12, 14, 21, -12, 24, -24].map(interval)).toEqual(
+      ['', 'M2', 'M6', '-m3', 'P8', 'M9', 'M13', '-P8', 'P15', '-P15'], // as Verovio reads them
+    );
   });
   it('counts sharps and flats', () => {
     expect(['C major', 'A minor', 'B♭ major', 'F♯ major', 'C minor', 'C♯ minor', ''].map(signature)).toEqual([

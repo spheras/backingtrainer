@@ -2,7 +2,7 @@
 
 # Tutti Academy
 
-A music academy in your pocket: choose a teacher, read the score, and a real accompaniment plays with you. The first teacher, Aurelia, teaches the **transverse flute**; others will bring their own instruments. Each teacher lives in a repository of their own, with their drawings, course, words and music, and [you can make yours](docs/make-a-teacher.md).
+A music academy in your pocket: choose a teacher, read the score, and a real accompaniment plays with you. Aurelia teaches the **transverse flute**, Bruno the **recorder** and Lía the **melodica**; others will bring their own instruments. Each teacher lives in a repository of their own, with their drawings, course, words and music, and [you can make yours](docs/make-a-teacher.md).
 
 **Try it: <https://tutti-academy.github.io/>** (phone, tablet or computer; it can be installed and works offline)
 

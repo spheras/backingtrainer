@@ -65,6 +65,29 @@
       "low": 72,
       "high": 88,
       "fingerings": [{ "notes": [77], "names": ["Baroque", "German"] }],
+      "board": {
+        "size": [100, 400],
+        "parts": [
+          { "id": "tube", "at": [30, 0, 40, 400], "look": "body" },
+          { "id": "t", "at": [0, 40, 24, 24], "look": "hole", "round": 1, "hand": "left", "finger": "thumb" },
+          {
+            "id": "1",
+            "at": [38, 60, 24, 24],
+            "look": "hole",
+            "hand": "left",
+            "finger": "index",
+            "says": "first hole"
+          }
+        ]
+      },
+      "kinds": [
+        { "name": "German", "tell": "There is a G engraved behind." },
+        { "name": "Baroque", "tell": "There is a B engraved behind." }
+      ],
+      "positions": [
+        { "notes": [83], "press": ["t", "1"], "says": "The easiest one." },
+        { "notes": [84], "press": ["1"], "half": ["t"], "name": "Easy", "kind": "German" }
+      ],
       "tones": [{ "midi": 72, "at": 0, "loop": [0.5, 1.5], "atk": 0.05 }]
     },
     "places": { "a": [20, 40, 50], "hold.head": [24, -0.5, 51] },
@@ -77,8 +100,17 @@
         "sound": ["x.long.G.major.5.tongued"],
         "technique": [],
         "studies": [],
-        "works": ["study-1"]
+        "works": ["study-1"],
+        "lessons": ["how-to-hold-it", "b"]
       }
+    ],
+    "lessons": [
+      {
+        "id": "how-to-hold-it",
+        "title": "How to hold it",
+        "steps": [{ "says": "The left hand goes above." }]
+      },
+      { "id": "b", "title": "The first note", "notes": [83] }
     ],
     "path": {
       "stages": [1, 0, 0, 0, 0],
@@ -160,6 +192,48 @@
     ["teacher", "a voice that nobody can hear", { "voice": { "pitch": 20 } }, false],
     ["teacher", "a drawing in the next room", { "places": { "a": [4000, 0, 100] } }, false],
     ["teacher", "a path that does not add up", { "path": { "stages": [2, 0, 0, 0, 0], "steps": [] } }, false],
+    [
+      "teacher",
+      "a lesson with a picture that is a way out",
+      { "lessons": [{ "id": "b", "title": "B", "steps": [{ "says": "Look.", "picture": "../face" }] }] },
+      false
+    ],
+    [
+      "teacher",
+      "a lesson about a note that nobody can hear",
+      { "lessons": [{ "id": "b", "title": "B", "notes": [900] }] },
+      false
+    ],
+    [
+      "teacher",
+      "an instrument of only one kind, which is none",
+      {
+        "instrument": {
+          "id": "recorder",
+          "name": "Recorder",
+          "title": "Recorder",
+          "low": 72,
+          "high": 88,
+          "kinds": [{ "name": "German", "tell": "There is a G engraved behind." }]
+        }
+      },
+      false
+    ],
+    [
+      "teacher",
+      "an instrument with a hole of a shape that nobody can draw",
+      {
+        "instrument": {
+          "id": "recorder",
+          "name": "Recorder",
+          "title": "Recorder",
+          "low": 72,
+          "high": 88,
+          "board": { "size": [100, 400], "parts": [{ "id": "t", "at": [0, 0, 9, 9], "look": "<svg>" }] }
+        }
+      },
+      false
+    ],
     ["speech", "as it should be", {}, true],
     ["speech", "a list instead of a sentence", { "Hello": ["Hola"] }, false],
     ["card", "as it should be", {}, true],

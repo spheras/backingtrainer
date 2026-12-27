@@ -81,18 +81,26 @@ export function jotter(show: (s: Spot) => void, who: () => Profile | null) {
     pitches = new Map<string, number[]>(),
     drawn: Drawn[] = [],
     inked: string[] = [],
-    skies: (Box[] | undefined)[] = [];
+    skies: (Box[] | undefined)[] = [],
+    /** marks are kept on the notes of the page; this is how far from them they sound */ up = 0;
 
   const marks = computed(() => (sheet.value?.marks ?? []).filter(live)),
     seen = computed(() => on.value || (settings.marks && marks.value.length > 0)),
     mark = computed(() => marks.value.find((m) => m.id === chosen.value) ?? null),
     /** fingerings to choose from for the note that is lit */ offers = computed(() =>
-      at.value ? fingerings(at.value.midi) : [],
+      at.value ? fingerings(at.value.midi + up) : [],
     );
 
   /* ── Keeping ── */
-  async function load(piece: string, part: 1 | 2, parsed: Parameters<typeof basisOf>[0], transpose: number) {
+  async function load(
+    piece: string,
+    part: 1 | 2,
+    parsed: Parameters<typeof basisOf>[0],
+    transpose: number,
+    lift = 0,
+  ) {
     const p = who();
+    up = lift;
     past = new Past();
     can.value = past.can;
     at.value = null;
@@ -461,6 +469,9 @@ export function jotter(show: (s: Spot) => void, who: () => Profile | null) {
     marks,
     seen,
     offers,
+    /** what the note that is lit sounds, or null */ sounding: computed(() =>
+      at.value?.midi ? at.value.midi + up : null,
+    ),
     can,
     load,
     enter,

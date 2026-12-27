@@ -29,12 +29,14 @@ import {
   knows,
   leaveClass,
   left,
+  lesson,
   minutes,
   NAME,
   next,
   over,
   pace,
   pass,
+  pitch,
   progressOf,
   rest,
   resting,
@@ -52,6 +54,7 @@ import {
   why,
   worksOf,
 } from '../core/teacher';
+import { finish, lessons } from '../core/notes';
 import { phrase, teacher, type Unit } from '../core/teachers';
 import { say } from '../core/speech';
 import Cover from '../ui/Cover.vue';
@@ -91,7 +94,7 @@ const offer = computed(() => (step.value && !it.value?.made ? proposal(step.valu
 /* What the teacher says: the greeting, and when touched, something about the app each time */
 const told = ref(tutorPrefs.value.told ?? 0),
   line = ref(greeting());
-watch([minutes, left, unit, resting], () => (line.value = greeting()));
+watch([minutes, left, unit, resting, lesson], () => (line.value = greeting()));
 watch(left, async (n) => n || (await assign(), (line.value = greeting())), { immediate: true });
 /** The gesture: a finger up for an advice, applause at the end of the class, and arms crossed if nobody does anything for a while */
 const idle = ref(false),
@@ -218,6 +221,21 @@ const dots = computed(() =>
           ><Icon name="play" :size="22" />
         </button>
       </section>
+      <section v-if="lesson" class="panel les" :aria-label="t('Lesson')">
+        <div class="grow">
+          <p class="kick">{{ t('Lesson') }}</p>
+          <h2>{{ lesson.title }}</h2>
+          <p v-if="lesson.notes" class="dim">{{ lesson.notes.map(pitch).join(' · ') }}</p>
+        </div>
+        <div class="acts">
+          <button class="btn main" @click="go({ learn: lesson.id })">{{ t('Begin') }}</button><button
+            class="btn soft"
+            @click="finish(lesson.id)"
+          >
+            {{ t('I already know this') }}
+          </button>
+        </div>
+      </section>
       <section v-if="steps.length" class="day" :aria-label="t('Today’s class')">
         <div class="hd">
           <h2>{{ t('Today’s class') }}</h2>
@@ -296,6 +314,14 @@ const dots = computed(() =>
               {{ t('Too easy') }}
             </button>
           </div>
+        </section>
+        <section v-if="lessons.length" class="panel lv">
+          <button class="row" @click="go({ learn: '' })">
+            <Icon name="music" /><span class="grow"
+              ><b>{{ teacher?.instrument.title }}</b
+              ><small>{{ t('Its notes, one by one, and the lessons') }}</small></span
+            ><Icon name="next" :size="20" />
+          </button>
         </section>
         <section class="panel me">
           <Toggle
@@ -571,6 +597,16 @@ small {
   display: block;
   color: var(--dim);
   font-size: 15px;
+}
+.les {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 24px;
+}
+.les .grow {
+  flex: 1 1 240px;
 }
 .hw {
   grid-column: 1 / -1;

@@ -10,6 +10,8 @@ import { computed } from 'vue';
 import { t, tone } from '../core/i18n';
 import { pieces, profile, settings, stateOf, states } from '../core/state';
 import { go } from '../core/nav';
+import { lessons } from '../core/notes';
+import { instrument } from '../core/teachers';
 import { LEVELS } from '../core/practice';
 import { FAMILIES, familyOf, noteName, paint, read, write } from '../core/drills';
 import { drillCard, FAMILY_NAMES, fit, keyTime, nextStep, sleepy, way } from '../core/exercises';
@@ -91,6 +93,9 @@ function toBench(key?: string) {
           ><small>{{ t('Take it to the bench') }}</small>
         </button>
       </div>
+      <button v-if="lessons.length" class="do press its" @click="go({ learn: '' })">
+        <b>{{ instrument.title }}</b><small>{{ t('Its notes, one by one, and the lessons') }}</small>
+      </button>
       <h2 v-if="next">{{ t('By family') }}</h2>
       <div v-if="next" class="fams">
         <button
@@ -209,6 +214,10 @@ small {
 .do b,
 .fa b {
   font: 700 17px/1.15 var(--display);
+}
+.its {
+  width: 100%;
+  margin-top: 12px;
 }
 .fams {
   display: grid;

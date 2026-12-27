@@ -31,7 +31,7 @@ It goes through the same door as any library (`core/door.ts`, `core/guard.ts`): 
 2. **Done.** Aurelia as data.
 3. **Done, 2026-12-27.** Aurelia moved to `tutti-flute`, and with her the music that is only for the flute.
 4. **Done.** The guide and the checks for whoever wants to make a teacher.
-5. Bruno (recorder, `tutti-recorder`) and Lía (melodica, `tutti-melodica`), for school. Their drawings are ready. Still to be thought of: a class for children, who today have their own way without a teacher. The app brings by itself the libraries of `core/homes.ts`: a new teacher of ours is one more line there.
+5. **Done, 2026-12-27.** Bruno (recorder, `tutti-recorder`) and Lía (melodica, `tutti-melodica`), for school: a course with the easy tunes of the app, and lessons on each note. We do not teach either, so what they lack is in the `TODO.md` of each one, for whoever does. Still to be thought of: a class for children, who today have their own way without a teacher. The app brings by itself the libraries of `core/homes.ts`: a new teacher of ours is one more line there.
 
 ## How it was settled
 

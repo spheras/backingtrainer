@@ -1,6 +1,6 @@
 # Tutti Academy
 
-An app to learn an instrument with a teacher, reading the score while the accompaniment plays. One chooses the teacher, who brings the instrument; for now there is one, Aurelia, for the transverse flute, who lives in the library `tutti-flute` (a clone in `.tools/tutti-flute`, whose built `site` the tests use). It is a public project: everything that is written for it (code, comments, documents, commits, data) is in English, with the texts of the app translated into Spanish. Talk to the owner in Spanish.
+An app to learn an instrument with a teacher, reading the score while the accompaniment plays. One chooses the teacher, who brings the instrument: Aurelia, for the transverse flute, who comes first in everything, and Bruno (recorder) and Lía (melodica), for school. Each one lives in a library: `tutti-flute`, `tutti-recorder` and `tutti-melodica` (clones in `.tools/`, whose built `site` the tests use; `python library.py build` makes it). It is a public project: everything that is written for it (code, comments, documents, commits, data) is in English, with the texts of the app translated into Spanish. Talk to the owner in Spanish.
 
 `app/` is the app and `tools/` the factory of pieces.
 

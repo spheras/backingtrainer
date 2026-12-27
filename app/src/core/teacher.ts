@@ -13,7 +13,6 @@ import {
   handed,
   homework,
   mastered,
-  placed,
   plan,
   progress,
   study,
@@ -34,6 +33,7 @@ import {
   type Teacher,
   type Unit,
 } from './teachers';
+import { lessonOf, log } from './notes';
 import { dayNo } from './tutor';
 import { hardest } from './practice';
 import type { PieceCard, PieceInfo, Rating, Session, Today } from './types';
@@ -144,13 +144,6 @@ export const course = computed<Unit[]>(() => {
 const rules = computed(() => teacher.value?.rules);
 /** What the teacher says of a piece, if there is something */
 const note = (id: string) => teacher.value?.notes[id];
-const log = computed(
-  () =>
-    tutorPrefs.value.course ?? {
-      from: course.value.length ? placed(course.value, level.value) : '',
-      known: [],
-    },
-);
 export const progressOf = (u: Unit) => progress(u, past.value.lives, states, there, rules.value);
 export const over = (u: Unit) => log.value.known.includes(u.id) || progressOf(u).whole;
 export const unit = computed(() =>
@@ -180,6 +173,9 @@ export async function harder(by: 1 | -1) {
   if (to) await goTo(to);
   else await saveTutor({ today: undefined });
 }
+
+/** The lesson about the instrument that comes first in this unit, if there is one left */
+export const lesson = computed(() => (unit.value ? lessonOf(unit.value) : undefined));
 
 /* ── Today ───────────────────────────────────────────── */
 export const minutes = computed(() => tutorPrefs.value.minutes ?? 30);
@@ -280,7 +276,8 @@ export function why(s: Step): string {
 }
 const SHARPS = ['F♯', 'C♯', 'G♯', 'D♯', 'A♯', 'E♯', 'B♯'],
   FLATS = ['B♭', 'E♭', 'A♭', 'D♭', 'G♭', 'C♭', 'F♭'];
-const pitch = (midi: number) => {
+/** As it is written for the instrument at hand: G4 */
+export const pitch = (midi: number) => {
   const m = midi + (instrument.value.transpose ?? 0);
   return tone(NAMES[m % 12]) + (Math.floor(m / 12) - 1);
 };
@@ -412,6 +409,7 @@ export function greeting(): string {
     u = unit.value,
     last = sessions.value.filter((s) => s.completed && !isDrill(s.piece)).at(-1),
     title = (id: string) => cardOf(id)?.title ?? card(id)?.title ?? '';
+  if (lesson.value) return phrase('lesson', lesson.value.title);
   if (!sessions.value.length) return phrase('first');
   if (!today.value.steps.length) return phrase('empty');
   const old = tasks.value.filter((x) => dayNo(x.at) < day());

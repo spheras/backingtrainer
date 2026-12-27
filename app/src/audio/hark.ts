@@ -1,0 +1,43 @@
+import { t } from '../core/i18n';
+import { engine } from './engine';
+import { pitch } from './pitch';
+
+/** Listens to one note after another, and says how high each moment is; null, if nothing clear sounds. What comes in goes nowhere else. */
+export async function hark(tell: (hz: number | null) => void, low = 180): Promise<() => void> {
+  if (!navigator.mediaDevices?.getUserMedia)
+    throw new Error(t('The microphone only works on https addresses.'));
+  const e = engine();
+  await e.unlock();
+  let stream: MediaStream;
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({
+      audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false },
+    });
+  } catch (x) {
+    throw new Error(
+      x instanceof DOMException && x.name === 'NotAllowedError'
+        ? window.top !== window
+          ? t('This test page cannot use the microphone. In the installed app it works.')
+          : t('No permission to use the microphone. You can give it in the settings of the browser.')
+        : t('No microphone was found.'),
+      { cause: x },
+    );
+  }
+  const src = e.ctx.createMediaStreamSource(stream),
+    an = e.ctx.createAnalyser(),
+    buf = new Float32Array(4096);
+  an.fftSize = 4096;
+  src.connect(an);
+  let raf = 0;
+  const loop = () => {
+    raf = requestAnimationFrame(loop);
+    an.getFloatTimeDomainData(buf);
+    tell(pitch(buf, an.context.sampleRate, low)?.hz ?? null);
+  };
+  loop();
+  return () => {
+    cancelAnimationFrame(raf);
+    src.disconnect();
+    stream.getTracks().forEach((x) => x.stop());
+  };
+}

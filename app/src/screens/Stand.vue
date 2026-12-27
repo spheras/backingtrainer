@@ -41,6 +41,7 @@ import { friend } from '../core/friends';
 import { NOTES } from '../audio/pitch';
 import { LATE, arrow, brackets, circle, ratingFor } from '../core/verdict';
 import { attach, hearing, note } from '../core/heard';
+import { interval } from '../core/instruments';
 import { following } from '../core/coach';
 import { after as nextInClass, briefing, card as cardById, measured, teaching } from '../core/teacher';
 import { FLUTE, instrument } from '../core/teachers';
@@ -122,8 +123,8 @@ async function open() {
       i = { ...i, solo: i.second, second: i.solo, played: i.played?.slice().reverse() };
     info.value = i;
     notes = null;
-    const tr = profile.value?.transpose ?? 0,
-      name = tr ? transposition(tr) : '';
+    const tr = (profile.value?.transpose ?? 0) + (i.up ?? 0),
+      name = interval(tr);
     const f = await pieceFiles(props.card, (p) => (progress.value = p * 0.8), part.value);
     if (!alive) return;
     map = new TimeMap(i.map.q, i.map.t);
@@ -140,7 +141,7 @@ async function open() {
     if (props.card.made && settings.drone) await hum();
     progress.value = 0.95;
     parsed.value = p;
-    await jot.load(props.card.id, part.value, p, tr);
+    await jot.load(props.card.id, part.value, p, tr, i.up);
     fullBar = (p.meter[0] * 4) / p.meter[1];
     beat = i.beat;
     if (!props.card.made) offline.value = new Set([...offline.value, props.card.id]);
@@ -174,21 +175,6 @@ async function open() {
 const leads = computed(() =>
   props.card.instrument === FLUTE.name ? instrument.value.name : props.card.instrument,
 );
-/** Written pitch for transposing instruments, as an interval Verovio understands */
-function transposition(semis: number) {
-  const N: Record<number, string> = {
-    2: 'M2',
-    9: 'M6',
-    '-3': '-m3',
-    12: 'P8',
-    7: 'P5',
-    14: 'M9',
-    21: 'M13',
-    '-12': '-P8',
-  };
-  return N[semis] ?? '';
-}
-
 /* ── The page: one SVG per line of music, measured once ── */
 interface Point {
   q: number;

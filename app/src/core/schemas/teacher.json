@@ -94,6 +94,138 @@
           },
           "maxItems": 60
         },
+        "board": {
+          "type": "object",
+          "required": ["size", "parts"],
+          "properties": {
+            "size": {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "minimum": 10,
+                "maximum": 2000
+              },
+              "maxItems": 2,
+              "minItems": 2
+            },
+            "parts": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["id", "at", "look"],
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9][a-z0-9-]{0,15}$"
+                  },
+                  "at": {
+                    "type": "array",
+                    "items": {
+                      "type": "number",
+                      "minimum": -200,
+                      "maximum": 2200
+                    },
+                    "maxItems": 4,
+                    "minItems": 4
+                  },
+                  "look": {
+                    "enum": ["body", "hole", "key", "white", "black"]
+                  },
+                  "round": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "hand": {
+                    "enum": ["left", "right"]
+                  },
+                  "finger": {
+                    "enum": ["thumb", "index", "middle", "ring", "little"]
+                  },
+                  "says": {
+                    "type": "string",
+                    "maxLength": 40,
+                    "minLength": 1
+                  }
+                }
+              },
+              "maxItems": 120,
+              "minItems": 1
+            }
+          }
+        },
+        "kinds": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name", "tell"],
+            "properties": {
+              "name": {
+                "type": "string",
+                "maxLength": 30,
+                "minLength": 1
+              },
+              "tell": {
+                "type": "string",
+                "maxLength": 300,
+                "minLength": 1
+              }
+            }
+          },
+          "maxItems": 4,
+          "minItems": 2
+        },
+        "positions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["notes", "press"],
+            "properties": {
+              "notes": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 127
+                },
+                "maxItems": 20,
+                "minItems": 1
+              },
+              "press": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9][a-z0-9-]{0,15}$"
+                },
+                "maxItems": 20
+              },
+              "half": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9][a-z0-9-]{0,15}$"
+                },
+                "maxItems": 6
+              },
+              "name": {
+                "type": "string",
+                "maxLength": 30,
+                "minLength": 1
+              },
+              "kind": {
+                "type": "string",
+                "maxLength": 30,
+                "minLength": 1
+              },
+              "says": {
+                "type": "string",
+                "maxLength": 240,
+                "minLength": 1
+              }
+            }
+          },
+          "maxItems": 300
+        },
         "tones": {
           "type": "array",
           "items": {
@@ -213,6 +345,62 @@
           "duet": {
             "type": "string",
             "pattern": "^([a-z2-7]{12}:)?[A-Za-z0-9][A-Za-z0-9.-]{0,79}$"
+          },
+          "lessons": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+            },
+            "maxItems": 12
+          }
+        }
+      },
+      "maxItems": 200
+    },
+    "lessons": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "title"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 80,
+            "minLength": 1
+          },
+          "steps": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["says"],
+              "properties": {
+                "says": {
+                  "type": "string",
+                  "maxLength": 300,
+                  "minLength": 1
+                },
+                "picture": {
+                  "type": "string",
+                  "pattern": "^lesson-[a-z0-9-]{1,23}$"
+                }
+              }
+            },
+            "maxItems": 12
+          },
+          "notes": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 127
+            },
+            "maxItems": 12,
+            "minItems": 1
           }
         }
       },
@@ -436,6 +624,17 @@
           "maxItems": 12,
           "minItems": 1,
           "description": "After that one: the class comes next"
+        },
+        "lesson": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 400,
+            "minLength": 1
+          },
+          "maxItems": 12,
+          "minItems": 1,
+          "description": "There is a lesson about the instrument to begin with. {0}: its title"
         },
         "unit": {
           "type": "array",

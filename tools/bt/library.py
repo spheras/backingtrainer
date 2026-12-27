@@ -32,8 +32,10 @@ from pathlib import Path
 
 APP = "https://tutti-academy.github.io/"
 OURS = {
-    "btmusicbooks": "tutti-academy/tutti-flute"
-}  # an id that may get copied with our example, and where it is right
+    "btmusicbooks": "tutti-academy/tutti-flute",
+    "tuttirecorde": "tutti-academy/tutti-recorder",
+    "tuttimelodic": "tutti-academy/tutti-melodica",
+}  # ids that may get copied with our examples, and where each one is right
 SCHEMA = 1  # goes up only when the apps already out there could not read what is new
 
 # ── The format ──────────────────────────────────────────────────────────────────────────────────
@@ -58,6 +60,7 @@ TUTOR, PICTURE, SOUND = (
 WIDEST = 1600  # pixels of a drawing: once decoded, it takes four bytes for each one
 LONGEST = 1200  # seconds: half an hour of music, once decoded, does not fit in a phone
 MOODS = ["fireflies", "stars", "snow", "petals", "bubbles", "confetti", "sparks", "none"]
+PART, PIC = "^[a-z0-9][a-z0-9-]{0,15}$", "^lesson-[a-z0-9-]{1,23}$"
 NAME, LICENCE = "^[a-z0-9][a-z0-9-]{0,63}$", "^[A-Za-z0-9][A-Za-z0-9.+-]{1,39}$"
 
 
@@ -220,6 +223,37 @@ SCHEMAS = {
             fingerings=many(
                 record("notes names", notes=many(PITCH, 20, 1), names=many(text(30, 1), 6, 2)), 60
             ),
+            board=record(  # the drawing of the instrument on which the fingers are shown
+                "size parts",
+                size=many(number(10, 2000), 2, 2),
+                parts=many(
+                    record(
+                        "id at look",
+                        id=like(PART),
+                        at=many(number(-200, 2200), 4, 4),  # left, top, width and height
+                        look={"enum": ["body", "hole", "key", "white", "black"]},
+                        round=number(0, 1),  # 0, square corners; 1, a circle
+                        hand={"enum": ["left", "right"]},
+                        finger={"enum": ["thumb", "index", "middle", "ring", "little"]},
+                        says=text(40, 1),  # how it is called, if it is worth saying: the G sharp key
+                    ),
+                    120,
+                    1,
+                ),
+            ),
+            kinds=many(record("name tell", name=text(30, 1), tell=text(300, 1)), 4, 2),
+            positions=many(
+                record(
+                    "notes press",
+                    notes=many(PITCH, 20, 1),
+                    press=many(like(PART), 20),
+                    half=many(like(PART), 6),  # pressed or covered only in part
+                    name=text(30, 1),  # if the note has several
+                    kind=text(30, 1),  # one of `kinds`, if it is only of that one
+                    says=text(240, 1),
+                ),
+                300,
+            ),
             tones=many(  # the notes in voice.mp3, with which the guide plays
                 record(
                     "midi at loop atk",
@@ -250,6 +284,17 @@ SCHEMAS = {
                 studies=many(like(ID), 10),
                 works=many(like(ID), 12),
                 duet=like(ID),
+                lessons=many(like(NAME), 12),
+            ),
+            200,
+        ),
+        lessons=many(  # about the instrument itself: how to hold it, how each note is made
+            record(
+                "id title",
+                id=like(NAME),
+                title=text(80, 1),
+                steps=many(record("says", says=text(300, 1), picture=like(PIC)), 12),
+                notes=many(PITCH, 12, 1),  # the ones that are learnt in it
             ),
             200,
         ),
@@ -278,6 +323,7 @@ SCHEMAS = {
             handed=when("The homework of the other day is done"),
             owed=when("The homework of the other day is not done"),
             then=when("After that one: the class comes next"),
+            lesson=when("There is a lesson about the instrument to begin with. {0}: its title"),
             unit=when("A unit begins; its aim is said after it. {0}: the title"),
             last=when("What was played last. {0}: the title"),
             back=when("Greeting somebody who has not played for two weeks"),
@@ -1172,6 +1218,14 @@ def spoken(x):
     yield from (x["says"], i["name"], i["title"])
     for f in i.get("fingerings", ()):
         yield from f["names"]
+    yield from (a["says"] for a in i.get("board", {}).get("parts", ()) if "says" in a)
+    for k in i.get("kinds", ()):
+        yield from (k["name"], k["tell"])
+    for a in i.get("positions", ()):
+        yield from (a[k] for k in ("name", "says") if k in a)
+    for l in x.get("lessons", ()):
+        yield l["title"]
+        yield from (s["says"] for s in l.get("steps", ()))
     for u in x["course"]:
         yield from (u["title"], u["aim"], *([u["listen"]] if u.get("listen") else []))
     for s in p.get("steps", ()):
@@ -1209,6 +1263,27 @@ def amiss(t):
         return f"course: {next(k for k in ids if ids.count(k) > 1)} is there twice"
     if any(a["level"] > b["level"] for a, b in zip(units, units[1:])):
         return "course: the levels go down on the way"
+    parts = [p["id"] for p in i.get("board", {}).get("parts", ())]
+    kinds, places = {k["name"] for k in i.get("kinds", ())}, i.get("positions", [])
+    if twice := next((p for p in parts if parts.count(p) > 1), None):
+        return f"instrument.board: {twice} is there twice"
+    for n, p in enumerate(places):
+        if lost := next((x for x in [*p["press"], *p.get("half", ())] if x not in parts), None):
+            return f"instrument.positions[{n}]: there is no {lost} in the board"
+        if "kind" in p and p["kind"] not in kinds:
+            return f"instrument.positions[{n}]: {show(p['kind'])} is not one of its kinds"
+    lessons, known = [l["id"] for l in t.get("lessons", ())], {n for p in places for n in p["notes"]}
+    given = [l for u in units for l in u.get("lessons", ())]
+    for what, l in (("lessons", lessons), ("course: the lesson", given)):
+        if twice := next((x for x in l if l.count(x) > 1), None):
+            return f"{what}: {twice} is there twice"
+    if lost := next((x for x in given if x not in lessons), None):
+        return f"course: there is no lesson {lost}"
+    for l in t.get("lessons", ()):
+        if not l.get("steps") and not l.get("notes"):
+            return f"lessons: {l['id']} is empty"
+        if lost := next((n for n in l.get("notes", ()) if n not in known), None):
+            return f"lessons: {l['id']} teaches the note {lost}, and its position is not there"
     for k in uses(t):
         if k.startswith("x.") and not DRILL.fullmatch(k):
             return f"{k}: no exercise is written so"
@@ -1237,7 +1312,7 @@ def tutor(files, languages):
             if e := wrong(x[n], SCHEMAS["teacher" if n == "teacher.json" else "speech"]):
                 return f"{n}{e if e[0] in '.[' else ' ' + e}"
         elif n.endswith(".webp"):
-            if n[:-5] not in DRAWINGS:
+            if n[:-5] not in DRAWINGS and not re.fullmatch(PIC, n[:-5]):
                 near = difflib.get_close_matches(n[:-5], DRAWINGS, 1)
                 return f"{n}: no drawing is called so" + (f"; is it “{near[0]}”?" if near else "")
             try:
@@ -1256,6 +1331,13 @@ def tutor(files, languages):
         return e
     if e := amiss(t):
         return e
+    seen = {
+        f"{s['picture']}.webp" for l in t.get("lessons", ()) for s in l.get("steps", ()) if "picture" in s
+    }
+    if lost := sorted(seen - files.keys()):
+        return f"{lost[0]}: a lesson shows it, and it is not there"
+    if left := sorted(n for n in files if n.startswith("lesson-") and n not in seen):
+        return f"{left[0]}: no lesson shows it"
     i = t["instrument"]
     if ("tones" in i) != ("voice.mp3" in files):
         return "instrument.tones and voice.mp3 go together: the notes of the guide, and where each one is"
@@ -1410,7 +1492,7 @@ def build(folder):
         for p in (folder / "pieces").glob("*")
         if p.suffix.lower() in SCORES and not p.name[: -len(p.suffix)].endswith(".2")
     )
-    if not found:
+    if not found and not (folder / "teacher").is_dir():  # a teacher may do with the tunes of the app
         raise Fault(f"there are no scores (.musicxml) in {(folder / 'pieces').resolve()}")
     made, bad, ids = [], 0, {}
     for x, page in worked([Piece(p, lib) for p in found]):
@@ -1522,7 +1604,10 @@ def movements(made):
 def page_of(head, cards):
     """The page that people see when they open the address of the library in a browser"""
     e = html.escape
-    c = cards[0]["palette"]
+    c = cards[0]["palette"] if cards else ("#1f5f6b", "#e0a050")
+    what, how = (
+        ("a library of pieces", f"{len(cards)} pieces. ") if cards else ("the library of a teacher", "")
+    )
     by = "".join(
         f"<li><b>{e(p['title'])}</b> <span>{e(' · '.join(x for x in (p['composer'], p['subtitle']) if x))}</span></li>"
         for p in cards
@@ -1546,10 +1631,10 @@ a {{ color: #ffb454; }}
 </style>
 <header><h1>{e(head["name"])}</h1><p>{e(head.get("about", ""))}</p></header>
 <main>
-<p>This is a library of pieces for <a href="{APP}">Tutti Academy</a>. To play them, open the app, go to Settings, Libraries, Add a library, and write this address:</p>
+<p>This is {what} for <a href="{APP}">Tutti Academy</a>. To use it, open the app, go to Settings, Libraries, Add a library, and write this address:</p>
 <code id="a">the address of this page</code>
 <ul>{by}</ul>
-<p><small>{len(cards)} pieces. {e(head["by"])} answers for them: {e(head["contact"])}. Licence: {e(head["licence"])}, unless the piece says otherwise.</small></p>
+<p><small>{how}{e(head["by"])} answers for them: {e(head["contact"])}. Licence: {e(head["licence"])}, unless the piece says otherwise.</small></p>
 </main>
 <script>document.getElementById("a").textContent = location.href.replace(/[^/]*$/, "")</script>
 </html>

@@ -20,6 +20,7 @@ const Progress = defineAsyncComponent(() => import('./screens/Progress.vue')),
   Settings = defineAsyncComponent(() => import('./screens/Settings.vue')),
   Import = defineAsyncComponent(() => import('./screens/Import.vue')),
   Bench = defineAsyncComponent(() => import('./screens/Bench.vue')),
+  Learn = defineAsyncComponent(() => import('./screens/Learn.vue')),
   AsApp = defineAsyncComponent(() => import('./screens/AsApp.vue')),
   Welcome = defineAsyncComponent(() => import('./screens/Welcome.vue'));
 const card = computed(
@@ -59,7 +60,7 @@ const every: { id: Tab; icon: string; name: string }[] = [
   { id: 'settings', icon: 'settings', name: 'Settings' },
 ];
 const all = computed(() => every.filter((x) => x.id !== 'class' || hired.value));
-const deep = computed(() => !!card.value || route.importing || route.bench);
+const deep = computed(() => !!card.value || route.importing || route.bench || route.learn !== null);
 const DRAWN: Record<string, string> = {
   library: 'books',
   progress: 'trophy',
@@ -78,11 +79,15 @@ const DRAWN: Record<string, string> = {
         v-else-if="card"
         :key="card.id"
         :card="card"
-      /><Import v-else-if="route.importing" /><Bench v-else-if="route.bench" /><Class
-        v-else-if="route.tab === 'class'"
-      /><Library v-else-if="route.tab === 'library'" :opened="last" /><Progress
-        v-else-if="route.tab === 'progress'"
-      /><Tuner v-else-if="route.tab === 'tuner'" /><Settings v-else />
+      /><Import v-else-if="route.importing" /><Bench v-else-if="route.bench" /><Learn
+        v-else-if="route.learn !== null"
+        :key="route.learn"
+      /><Class v-else-if="route.tab === 'class'" /><Library
+        v-else-if="route.tab === 'library'"
+        :opened="last"
+      /><Progress v-else-if="route.tab === 'progress'" /><Tuner v-else-if="route.tab === 'tuner'" /><Settings
+        v-else
+      />
     </main>
     <nav v-if="!deep" :aria-label="t('Sections')">
       <button

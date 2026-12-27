@@ -161,10 +161,15 @@ export async function settle(
 }
 /** Its files go; the progress stays, in case it comes back */
 export async function drop(id: string) {
-  libraries.value = libraries.value.filter((l) => l.id !== id);
-  const { [id]: _, ...rest } = shelves.value;
-  shelves.value = rest;
-  await save();
+  const others = () => libraries.value.filter((l) => l.id !== id);
+  // Written before it is seen: whoever closes the app on seeing it gone does not find it again
+  try {
+    await setKV('libraries', others());
+  } finally {
+    libraries.value = others();
+    const { [id]: _, ...rest } = shelves.value;
+    shelves.value = rest;
+  }
   await (await db()).delete('kv', `library/${id}`);
   try {
     await caches.delete(drawer(id));

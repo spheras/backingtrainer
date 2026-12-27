@@ -22,6 +22,7 @@ export const WORDS = {
   handed: 'The homework is done.',
   owed: 'The homework is still to be done.',
   then: 'After it, the class.',
+  lesson: 'Before playing, a lesson: {0}.',
   unit: 'Today, something new: {0}.',
   last: 'The last thing you played was “{0}”.',
   back: 'Hello again.',

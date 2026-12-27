@@ -44,6 +44,7 @@ export interface PieceInfo extends PieceCard {
   bars: number;
   end: number;
   map: { q: number[]; t: number[] };
+  /** semitones that it goes up for the instrument at hand: `solo` and the rest are so already, and the score is not */ up?: number;
   /** quarter, length, midi and how strongly the guide plays it */ solo: [
     q: number,
     d: number,
@@ -154,6 +155,8 @@ export interface TutorPrefs {
     known: string[];
     work?: string;
   };
+  /** lessons about the instrument that are done, and which kind of it one has */ lessons?: string[];
+  kind?: string;
   /** the advice on the app already given */ told?: number;
   /** the day the teacher was given off (see dayNo) */ free?: number;
   /** homework */ tasks?: import('./lesson').Task[];
