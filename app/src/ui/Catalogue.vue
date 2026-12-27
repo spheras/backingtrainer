@@ -217,7 +217,7 @@ h2 small {
   flex: none;
 }
 .fav {
-  color: var(--coral);
+  color: var(--flame);
 }
 @media (min-width: 900px) {
   h2 {

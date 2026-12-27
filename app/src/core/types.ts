@@ -156,6 +156,12 @@ export interface TutorPrefs {
   nudges: Nudge[];
   /** the level said the first time, if another one was said later */ began?: number;
   /** the minutes of a class */ minutes?: number;
+  /** the days of the week on which one can, from Monday (0), and how this week goes (core/week.ts) */ days?: number[];
+  week?: import('./week').Week;
+  /** at what time, and whether the app itself reminds of it (core/remind.ts) */ remind?: {
+    at?: string;
+    app?: boolean;
+  };
   /** the class of a day: it does not change under whoever is doing it */ today?: Today;
   /** where the course began, the units passed by hand, and the work chosen for the class */ course?: {
     from: string;
@@ -183,6 +189,8 @@ export interface Today {
   unit: string | null;
   steps: import('./lesson').Step[];
   /** the ones passed over */ skip: string[];
+  /** what goes before them: homework of another day (its pieces), and lessons about the instrument */ tasks?: string[];
+  lessons?: string[];
   /** the homework for the next day has been given */ given?: boolean;
 }
 export interface PieceState {
@@ -275,6 +283,8 @@ export interface Settings {
   sort: string;
   reverse: boolean;
   zoom: number;
+  /** the background of the app (core/themes.ts) */ theme:
+    'night' | 'walnut' | 'plum' | 'coal' | 'green' | 'cream';
   /** id of a paper in fx/looks.ts */ paper: string;
   names: boolean;
   /** only the name of the note that sounds */ nameNow: boolean;

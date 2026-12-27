@@ -234,10 +234,10 @@ h2 {
   box-shadow: inset 0 0 0 3px var(--coral);
 }
 .op.ok > svg {
-  color: var(--teal);
+  color: var(--leaf);
 }
 .op.ko > svg {
-  color: var(--coral);
+  color: var(--flame);
 }
 .op.off {
   opacity: 0.45;

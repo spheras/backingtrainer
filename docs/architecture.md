@@ -9,7 +9,7 @@ The floor is Chrome 95, Firefox 114 and Safari 15.4, because the engraver (Verov
 | `core/` | data and rules without a screen: catalogue, filters, levels, languages, database, time |
 | `audio/` | playing, stretching, the live flute, the microphone and its verdict |
 | `score/` | the worker that draws the score with Verovio |
-| `fx/` | cursors, papers, colours and effects |
+| `fx/` | cursors, papers, colours and effects of the score |
 | `screens/`, `ui/` | the screens and their pieces |
 
 ## Time
@@ -103,9 +103,13 @@ They are written on the device from a rule, and nothing is stored: `core/drills.
 - `tests/drills.ts` reads back all of them, more than fourteen thousand, as a player would: bars, accidentals, range, slurs, breaths and the last note. `tests/drills-page.ts` has Verovio draw every kind, key and range and listens to its complaints. A new fault is a line there.
 - The drone (`audio/drone.ts`) goes into the engine in the place of the band, so it follows the loops and the speed and the ear can take it away from the microphone. It has a little air on purpose: a sound that never changes does not say when it was played, and without that delay the ear took the drone for the player.
 
+## The background
+
+Six of them, to choose in the settings (`core/themes.ts`; children have their own). Each is a class of the page that changes the variables of `style.css`; what is lit (coral, amber, teal) is the same in all. A colour of a word is `--gold`, `--flame` or `--leaf`, never the lit one, which on the cream cannot be read; what lies on a picture is `--snow`, whatever the background. A new screen is looked at in *Midnight* and in *Cream*: whatever works in both works in all.
+
 ## The class
 
-`docs/design/class.md` has the why. The course comes with the teacher; the rules, pure and tested, in `core/lesson.ts` and `core/brief.ts`; `core/teacher.ts` puts the state of the app around them. `screens/Class.vue` is the first page for whoever has a teacher, and `screens/Welcome.vue` the first day.
+`docs/design/class.md` has the why. The course comes with the teacher; the rules, pure and tested, in `core/lesson.ts` and `core/brief.ts`; `core/teacher.ts` puts the state of the app around them. The week is in `core/week.ts`, also pure, and `core/agenda.ts` puts everything there is to do today in one list, which the page shows, the button goes through, and the stand asks for what comes next (`after`). `screens/Class.vue` is the first page for whoever has a teacher, and `screens/Welcome.vue` the first day.
 
 **Teachers are data, and live in the libraries** (`docs/make-a-teacher.md`, `docs/design/teachers.md`). `core/teachers.ts` brings them (`meet`), keeps the JSON in the database and the drawings and the voice in the drawer of the library, and gives them to the rest with their sentences already in the language in use. `library.json` says who there is and with what `revision`; `renew` in `core/state.ts` brings what is new, once a day. What a teacher does not say is in `core/words.ts`, and what they do not rule, in `RULES`. A drawing that is not there is not seen. Nothing outside the library of Aurelia knows her name.
 

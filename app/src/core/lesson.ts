@@ -13,7 +13,7 @@ export interface Step {
   kind: Kind;
   piece: string;
   minutes: number;
-  /** of a `recall` */ bars?: [number, number];
+  /** only these: of a `recall`, or the part of the work that is read today */ bars?: [number, number];
   rate?: number;
 }
 export const MINUTES = [10, 20, 30, 45, 60];
@@ -134,8 +134,10 @@ export const study = (
   return l.find((id) => lives[id]) ?? l[0];
 };
 /** A step is done when it has been played for more or less the time it had, or to the end if it is a page to be played once or twice */
-export const enough = (s: Step, seconds: number, finished: number, r: Rules = RULES) =>
-  seconds >= s.minutes * 60 * r.enough || finished >= (s.kind === 'work' || s.kind === 'study' ? r.times : 1);
+export const enough = (s: Step, seconds: number, finished: number, r: Rules = RULES, laps = 0) =>
+  seconds >= s.minutes * 60 * r.enough ||
+  finished >= (s.kind === 'work' || s.kind === 'study' ? r.times : 1) ||
+  (!!s.bars && laps >= r.times);
 
 /* ── What comes after each time through: the teacher decides ─── */
 export type Order =

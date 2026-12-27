@@ -144,13 +144,13 @@ h3 {
   margin: 0 0 6px;
 }
 .stuck h3 {
-  color: var(--amber);
+  color: var(--gold);
 }
 .better h3 {
   color: var(--ink);
 }
 .over h3 {
-  color: var(--teal);
+  color: var(--leaf);
 }
 .row {
   display: flex;

@@ -6,7 +6,7 @@ they come one by one, and each instrument goes to the card of its teacher."""
 
 from pathlib import Path
 
-from PIL import Image, ImageChops, ImageFilter
+from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "app/public/icons"
@@ -48,7 +48,19 @@ def put(pic, ground, width, top):
     return Image.alpha_composite(ground, layer)
 
 
+def badge(n: int = 96) -> Image.Image:
+    """Two quavers in white: what the telephone draws in its bar for a notice, where only the shape counts"""
+    im = Image.new("RGBA", (n * 4, n * 4))
+    d, u = ImageDraw.Draw(im), n * 4 / 24
+    for x in (6.5, 16.5):
+        d.ellipse([(x - 3.6) * u, 15.4 * u, (x + 3.2) * u, 21 * u], fill="white")
+        d.rectangle([(x + 1.4) * u, 4.5 * u, (x + 3.2) * u, 18.2 * u], fill="white")
+    d.polygon([(7.9 * u, 3.6 * u), (19.7 * u, 2.4 * u), (19.7 * u, 7 * u), (7.9 * u, 8.2 * u)], fill="white")
+    return im.resize((n, n), Image.Resampling.LANCZOS)
+
+
 def main():
+    badge().save(OUT / "badge.png", optimize=True)
     im = together(1000)
     im = im.crop(im.getchannel("A").point(lambda v: 255 * (v > 20)).getbbox())
     im.save(ROOT / "docs/icon.png", optimize=True)

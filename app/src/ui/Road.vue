@@ -88,7 +88,7 @@ h3 {
   align-items: center;
   gap: 10px;
   font-size: 17px;
-  color: var(--amber);
+  color: var(--gold);
   background: var(--bg2);
   padding: 8px 4px 8px 14px;
   border-radius: 12px;
@@ -108,7 +108,7 @@ b {
   font: 600 18px/1.15 var(--display);
 }
 small {
-  color: var(--coral);
+  color: var(--flame);
   font-size: 15px;
   font-weight: 600;
 }
@@ -128,7 +128,7 @@ small {
   stroke-width: 4;
 }
 .ok .n {
-  color: var(--teal);
+  color: var(--leaf);
 }
 .ok ellipse {
   fill: currentcolor;
@@ -141,7 +141,7 @@ small {
   color: var(--ink);
 }
 .now .n {
-  color: var(--coral);
+  color: var(--flame);
 }
 .now ellipse {
   fill: currentcolor;

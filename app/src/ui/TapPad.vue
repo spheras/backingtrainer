@@ -111,7 +111,7 @@ small {
 }
 .n {
   font-size: 76px;
-  color: var(--amber);
+  color: var(--gold);
 }
 .on {
   background: #1f5f55;

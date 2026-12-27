@@ -1,3 +1,15 @@
+/* What does not change from one background to another: what is lit, and the ink on a picture */
+:root {
+  --coral: #ff7a59;
+  --coral-rgb: 255 122 89;
+  --amber: #ffb454;
+  --amber-rgb: 255 180 84;
+  --teal: #5fd0b8;
+  --on: #2a0f07;
+  --snow: #f7f0e1;
+}
+/* The background (core/themes.ts). `gold`, `flame` and `leaf` are the amber, the coral and the teal of the words, that have to be read; `inner`,
+   the same on what is said, which is the other way round. */
 :root {
   color-scheme: dark;
   --bg: #0c2027;
@@ -8,12 +20,14 @@
   --ink: #f7f0e1;
   --ink-rgb: 247 240 225; /* the same, for rgb(… / 40%) */
   --dim: #a8bfc2;
-  --coral: #ff7a59;
-  --coral-rgb: 255 122 89;
-  --amber: #ffb454;
-  --amber-rgb: 255 180 84;
-  --teal: #5fd0b8;
-  --on: #2a0f07;
+  --bg-0: #0c202700;
+  --glow: #2f8584;
+  --dusk: #1c545a;
+  --veil: #ffffff14;
+  --gold: var(--amber);
+  --flame: var(--coral);
+  --leaf: var(--teal);
+  --inner: #8d4a00;
   --r: 20px;
   --gap: 16px;
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
@@ -30,6 +44,65 @@
   :root {
     --tall: 100dvh;
   }
+}
+.t-night {
+  --bg: #0f1424;
+  --bg-0: #0f142400;
+  --bg2: #161d33;
+  --card: #1f2843;
+  --card2: #2a3556;
+  --dim: #a9b2cb;
+  --glow: #3d5599;
+  --dusk: #232f5e;
+}
+.t-walnut {
+  --bg: #21140d;
+  --bg-0: #21140d00;
+  --bg2: #2e1d14;
+  --card: #3e291c;
+  --card2: #523727;
+  --dim: #ceb5a0;
+  --glow: #8a5230;
+  --dusk: #54311d;
+}
+.t-plum {
+  --bg: #1d1019;
+  --bg-0: #1d101900;
+  --bg2: #291824;
+  --card: #382232;
+  --card2: #4a2e42;
+  --dim: #c9afbd;
+  --glow: #7d3a5e;
+  --dusk: #4b2239;
+}
+.t-coal {
+  --bg: #171514;
+  --bg-0: #17151400;
+  --bg2: #211e1c;
+  --card: #2d2926;
+  --card2: #3b3531;
+  --dim: #bdb2a6;
+  --glow: #6b5a4c;
+  --dusk: #3a312b;
+}
+.t-cream {
+  color-scheme: light;
+  --bg: #f3eadb;
+  --bg-0: #f3eadb00;
+  --bg2: #fffaf0;
+  --card: #fffaf0;
+  --card2: #eadfc9;
+  --line: #3a2a1a24;
+  --ink: #2c2018;
+  --ink-rgb: 44 32 24;
+  --dim: #6e5e49;
+  --glow: #fff8e8;
+  --dusk: #f8ecd2;
+  --veil: #3a2a1a14;
+  --gold: #9a4f06;
+  --flame: #c03d1b;
+  --leaf: #14705e;
+  --inner: #ffb454;
 }
 .kids {
   color-scheme: light;
@@ -192,7 +265,7 @@ input[type='range']::-moz-range-thumb {
   color: var(--on);
 }
 .btn.soft {
-  background: #ffffff14;
+  background: var(--veil);
 }
 .btn.round {
   width: 50px;

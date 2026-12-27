@@ -393,7 +393,7 @@ const says = computed(() => {
   stroke-linejoin: round;
 }
 .home {
-  color: var(--amber);
+  color: var(--gold);
 }
 .row1 {
   display: flex;

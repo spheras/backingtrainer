@@ -1792,15 +1792,26 @@ def english(a):
     start(a)
     see("meet")
     g.click("text=30 min")
-    g.wait_for_selector(".strip")
-    for i in range(g.locator(".strip button").count()):
-        g.locator(".strip button").nth(i).click()
+    g.wait_for_selector(".plan")
+    for i in range(g.locator(".plan .it").count()):
+        g.locator(".plan .it").nth(i).click()
         see(f"class{i}")
     for i in range(8):
         g.click(".te .who")
         see(f"tip{i}")
-    for x in ("30 min", "See the whole road", "Your level"):
-        g.click(f"text={x}")
+    g.click(".doors .btn >> nth=1")
+    see("alone")
+    g.keyboard.press("Escape")
+    time.sleep(0.3)
+    for x in (
+        "How long I have today",
+        "The days I can",
+        "Where the course goes",
+        "Your level",
+    ):
+        g.click(".doors .btn >> nth=0")
+        see("talk")
+        g.click(f"dialog >> text={x}")
         see(x)
         g.keyboard.press("Escape")
         time.sleep(0.3)
@@ -2740,6 +2751,41 @@ def fits(a, where):
     assert not r["small"] and not r["out"] and not r["wide"], (where, r)
 
 
+def talk(g, what):
+    "what one tells the teacher, behind the first door of the class"
+    g.click(".doors .btn >> nth=0")
+    g.click(f"dialog .row:has-text('{what}'), dialog .btn:has-text('{what}')")
+
+
+def by_oneself(g, what):
+    "what one does without her, behind the second one"
+    g.click(".doors .btn >> nth=1")
+    g.click(f"dialog .row:has-text('{what}')")
+
+
+def unit_of(g):
+    "where the course goes, as the teacher says it"
+    g.click(".doors .btn >> nth=0")
+    x = g.inner_text("dialog .row:has-text('Por dónde va el curso') small")
+    g.keyboard.press("Escape")
+    g.wait_for_selector("dialog[open]", state="detached")
+    return x
+
+
+def lesson_of(g):
+    "the lesson that is the next thing to be done"
+    return g.inner_text(".plan li.now.lesson b").removeprefix("Lección: ")
+
+
+def known(g):
+    "that lesson, passed over"
+    was = lesson_of(g)
+    if not g.locator(".plan li.now.open").count():
+        g.click(".plan li.now .it")
+    g.click(".plan li.now >> text=Esto ya lo sé")
+    g.wait_for_selector(f".plan li.now b:not(:text-is('Lección: {was}'))")
+
+
 PUT = """([sessions, states]) => new Promise((ok, no) => { const r = indexedDB.open('backingtrainer'); r.onerror = no;
   r.onsuccess = () => { const d = r.result, t = d.transaction(['profiles', 'sessions', 'states'], 'readwrite'); t.objectStore('profiles').getAll().onsuccess = e => { const profile = e.target.result[0].id;
     for (const s of sessions) t.objectStore('sessions').add({ ...s, profile }); for (const s of states) t.objectStore('states').put({ ...s, profile, key: `${profile}/${s.piece}` }) }; t.oncomplete = () => { d.close(); ok() } } })"""
@@ -2826,26 +2872,26 @@ def teacher(a):
     g.click("text=Piezas enteras")
     g.click("text=De momento no")
     g.click(".btn:has-text('Empezamos')")
-    g.wait_for_selector(".day")
-    assert "20 min" in g.inner_text(".day .hd")
-    steps = lambda: g.locator(".strip b").all_inner_texts()
-    assert steps()[:2] == ["Sonido", "Técnica"] and "Obra" in steps(), steps()
+    g.wait_for_selector(".plan")
+    assert "20 min" in g.text_content(".tea .now")
+    kinds = ("sound", "technique", "study", "work")
+    assert all(g.locator(f".plan li.{x}").count() == 1 for x in kinds)
     fits(a, "class")
     # More time, more things; and no clock
-    g.click(".day .hd button")
+    talk(g, "El tiempo que tengo hoy")
     g.click("dialog >> text=45 min")
     a.wait("!document.querySelector('dialog[open]')")
-    mins = [int(x.split()[0]) for x in g.locator(".strip small").all_inner_texts()]
+    mins = [int(x.split()[0]) for x in g.locator(".plan .it .num").all_inner_texts()]
     assert sum(mins) == 45, mins
     # She has something else to say each time
     said = g.inner_text(".te p")
     g.click(".te .who")
     assert g.inner_text(".te p") != said
     # Another work, chosen among those of the unit
-    g.locator(".strip button", has_text="Obra").click()
-    title = lambda: g.inner_text(".st strong")
+    g.click(".plan li.work .it")
+    title = lambda: g.inner_text(".plan li.work .it b").split(", la ")[0]
     was = title()
-    g.click(".st >> text=Elegir otra")
+    g.click(".plan li.work >> text=Elegir otra")
     g.wait_for_selector("dialog .pick")
     fits(a, "works")
     other = next(x for x in g.locator("dialog .pick b").all_inner_texts() if x != was)
@@ -2853,9 +2899,9 @@ def teacher(a):
     a.wait("!document.querySelector('dialog[open]')")
     assert title() == other, (title(), other)
     # One step after another without going back to the class
-    g.locator(".strip button").first.click()
-    first = title()
-    g.click(".st .go")
+    first = g.inner_text(".plan li.sound .it b")
+    g.click(".plan li.sound .it")
+    g.click(".plan li.sound .more .btn >> nth=0")
     a.ready()
     if g.locator(".tips").count():
         g.click(".tips .btn")
@@ -2877,36 +2923,39 @@ def teacher(a):
     a.wait("!document.querySelector('.res')")
     a.ready()
     g.click(".top [aria-label=Volver]")
-    g.wait_for_selector(".strip")
-    assert g.locator(".strip .ok").count() == 1, first
+    g.wait_for_selector(".plan")
+    assert g.locator(".plan .ok").count() == 1, first
     s = a.db("sessions")
     assert s[0]["slot"] == "warm" and s[0]["completed"], s
     # It is all there on coming back, and one can pass over things
     g.reload()
-    g.wait_for_selector(".strip")
-    assert g.locator(".strip .ok").count() == 1
-    n = g.locator(".strip button").count()
-    for _ in range(n - 1):
-        g.click(".st >> text=Saltar")
+    g.wait_for_selector(".plan")
+    assert g.locator(".plan .ok").count() == 1
+    n = g.locator(".plan li").count()
+    for _ in range(n + 8):
+        if not g.locator(".plan li.now").count():
+            break
+        g.click(".plan li.now .it")
+        g.click(".plan li.now >> text=/Hoy no|Esto ya lo sé/")
         time.sleep(0.25)
-    assert g.locator(".strip .ok").count() == n
+    assert not g.locator(".plan li.now").count()
     # What did not come out is homework, and it opens where it has to be played
     assert "deberes" in g.inner_text(".te p"), g.inner_text(".te p")
-    assert first in g.inner_text(".hw")
+    assert "Hacer los deberes" in g.inner_text(".tea .now")
     fits(a, "homework")
     # A day off, and back at once if one changes one's mind
-    g.click("text=Tómate el día libre")
+    talk(g, "Hoy no puedo")
     g.wait_for_selector("text=tiene el día libre")
     fits(a, "day-off")
     g.click("text=Llamar a Aurelia ya")
     g.wait_for_selector(".te")
     # The road: the unit is known, or one goes to another
-    unit = lambda: g.inner_text(".un h2")
+    unit = lambda: unit_of(g)
     was = unit()
-    g.click(".un >> text=Esto ya lo sé")
+    talk(g, "Es demasiado fácil")
     time.sleep(0.3)
     assert unit() != was
-    g.click(".un >> text=Ver todo el camino")
+    talk(g, "Por dónde va el curso")
     fits(a, "road")
     g.click(f'.road button:has-text("{was}")')
     g.click("dialog >> text=/Ir a esta unidad|Volver a repasarla/")
@@ -2918,18 +2967,18 @@ def teacher(a):
     name = g.inner_text(".pc h1")
     g.click("text=Estudiarla en clase")
     g.click(".toast >> text=A clase")
-    g.wait_for_selector(".strip")
-    g.locator(".strip button", has_text="Obra").click()
+    g.wait_for_selector(".plan")
+    g.click(".plan li.work .it")
     assert title() == name
     # Off the list, which is for the head of the academy to do; and nobody says anything more
-    g.click("text=Darme de baja con Aurelia")
+    talk(g, "Darme de baja con Aurelia")
     assert "Aurelia" in g.inner_text(".desk .te p")
     fits(a, "sure")
     g.click("text=No, me quedo")
     fits(a, "hall")
     g.click(".door")
-    g.wait_for_selector(".strip")
-    g.click("text=Darme de baja con Aurelia")
+    g.wait_for_selector(".plan")
+    talk(g, "Darme de baja con Aurelia")
     g.click("text=Sí, darme de baja")
     # The head of the academy is always there
     g.wait_for_selector(".te:has-text('Bienvenid'), .ask")
@@ -2959,13 +3008,16 @@ def leads(a):
     a.c.add_init_script("addEventListener('DOMContentLoaded', () => { " + MIC + " })")
     g.set_viewport_size({"width": 390, "height": 800})
     a.enter(teacher=True)
-    g.wait_for_selector(".strip")
+    g.wait_for_selector(".plan")
 
     def stand():
-        if not g.locator(".strip").count():
+        if not g.locator(".plan").count():
             g.click(".top [aria-label=Volver]")
-        g.locator(".strip button", has_text="Obra").click()
-        g.click(".st .go")
+            g.wait_for_selector(".plan")
+            time.sleep(0.3)
+        if not g.locator(".plan li.work.open").count():
+            g.click(".plan li.work .it")
+        g.click(".plan .more .btn >> nth=0")
         a.ready()
 
     stand()
@@ -3004,6 +3056,11 @@ def leads(a):
     # The guide is a way of having a flute here: it is off again when the microphone is turned on
     g.click(".solo .gd")
     a.wait("__stand.e.hasSolo", 30)
+    # The whole work, and not the part of it that is for today
+    if g.evaluate("!!__stand.s.loop"):
+        g.click(".lp1")
+        g.click("dialog >> text=Tocar entera")
+        a.wait("!document.querySelector('dialog[open]')")
     # With the microphone, a passage with slips
     g.click(".top .mic")
     g.click("dialog [role=switch] >> nth=0")
@@ -3052,16 +3109,155 @@ def leads(a):
     assert not a.errors, a.errors
 
 
+SHIFT = """{ const D = Date, k = () => +(localStorage.shift ?? 0) * 864e5
+window.Date = class extends D { constructor(...x) { x.length ? super(...x) : super(D.now() + k()) } static now() { return D.now() + k() } } }"""
+
+
+def week(a):
+    "the class is led: a week with its days, a class that could not be and goes to another day, a day without one, one more because one feels like it, and other days to choose"
+    g = a.g
+    a.flute()
+    a.c.add_init_script(SHIFT)
+    g.set_viewport_size({"width": 360, "height": 740})
+    g.goto(URL)
+
+    def on(day):
+        "that day of the first week there is, from Monday (0) on; the first one is a Tuesday"
+        now = (time.localtime().tm_wday, day)
+        g.evaluate(f"localStorage.shift = {now[1] - now[0]}")
+        g.reload()
+
+    on(1)
+    a.enter(teacher=True)
+    g.wait_for_selector(".plan")
+    says, head = (
+        lambda: g.inner_text(".tea .say p >> nth=0"),
+        lambda: g.inner_text(".wh"),
+    )
+    kinds = lambda: [
+        x.split(": ")[1].split(",")[0]
+        for x in g.locator(".wek svg title, .wek [aria-label*=': ']").evaluate_all(
+            "l => l.map(e => e.getAttribute('aria-label') ?? e.textContent)"
+        )
+    ]
+    # Whoever comes on a Tuesday has a class on that Tuesday, and three that week: the one of the next day waits
+    assert head() == "Martes · clase 1 de 3", head()
+    assert kinds() == [
+        "descanso",
+        "clase",
+        "descanso",
+        "descanso",
+        "clase",
+        "descanso",
+        "clase",
+    ], kinds()
+    fits(a, "week-first")
+    # Its time, from one thing to the next: what is done is done, and the button is always the same
+    n = g.locator(".plan li").count()
+    assert "Empezar la clase" in g.inner_text(".tea .go")
+    for _ in range(n + 8):  # a lesson that is known leaves its place to another
+        if not g.locator(".plan li.now").count():
+            break
+        g.click(".plan li.now .it")
+        g.click(".plan li.now >> text=/Hoy no|Esto ya lo sé/")
+        time.sleep(0.25)
+    assert "Lo que hemos hecho hoy" in g.inner_text(".plan"), g.inner_text(".plan")
+    # Things passed over are not a class: the day is still to be used
+    on(2)
+    g.wait_for_selector(".tea")
+    assert head().startswith("Miércoles · clase 1 de"), head()
+    # Not today: it goes to another day, and she says which one
+    talk(g, "Hoy no puedo")
+    g.wait_for_selector("text=tiene el día libre")
+    assert "Tu clase pasa al" in g.inner_text(".off"), g.inner_text(".off")
+    fits(a, "week-moved")
+    g.click("text=Llamar a Aurelia ya")
+    g.wait_for_selector(".plan")
+    # Other days
+    talk(g, "Los días que puedo")
+    fits(a, "week-days")
+    for x in ("martes", "sábado", "lunes", "miércoles", "viernes", "domingo"):
+        b = g.locator(f"dialog .btn:text-is('{x}')")
+        if (b.get_attribute("aria-pressed") == "true") != (x in ("martes", "sábado")):
+            b.click()
+    g.keyboard.press("Escape")
+    a.wait("!document.querySelector('dialog[open]')")
+    on(3)
+    g.wait_for_selector(".tea")
+    fits(a, "week-off")
+    if "clase" not in head():
+        assert "Tener clase hoy" in g.inner_text(".tea .now"), says()
+        g.click("text=Tener clase hoy")
+    g.wait_for_selector(".plan .now")
+    assert "Jueves · clase" in head(), head()
+    # The two doors
+    for k in (0, 1):
+        g.click(f".doors .btn >> nth={k}")
+        fits(a, f"week-door{k}")
+        g.keyboard.press("Escape")
+        a.wait("!document.querySelector('dialog[open]')")
+    # The next week begins afresh, with nothing owed
+    on(8)
+    g.wait_for_selector(".tea")
+    assert head() == "Martes · clase 1 de 2", head()
+    assert not a.errors, a.errors
+
+
+def remind(a):
+    "the classes in the calendar, and the notice of the app: neither of them without asking, and once a day at the most"
+    g = a.g
+    a.flute()
+    a.c.grant_permissions(["notifications"])
+    g.set_viewport_size({"width": 360, "height": 740})
+    a.enter(teacher=True)
+    g.wait_for_selector(".plan")
+    talk(g, "Los días que puedo")
+    g.fill("dialog input[type=time]", "17:15")
+    g.keyboard.press("Tab")
+    fits(a, "remind")
+    with g.expect_download() as d:
+        g.click("dialog >> text=A mi calendario")
+    s = Path(d.value.path()).read_text("utf-8")
+    assert "T171500" in s and "BYDAY=MO,WE,FR,SU" in s and "Aurelia" in s, s
+    assert a.db("profiles")[0].get("tutor", {}).get("remind", {"at": "17:15"}) == {
+        "at": "17:15"
+    }
+    # The worker that would wake up: today, once; and nothing on a day without a class
+    a.wait("navigator.serviceWorker.ready.then(() => true)", 60)
+    w = a.c.service_workers[0]
+    plan = "(d) => caches.open('tutti-remind').then(c => c.put('remind-plan', new Response(JSON.stringify({ title: 'Hoy', body: '', days: [d] }))))"
+    told = "caches.open('tutti-remind').then(c => c.match('remind-plan')).then(r => r.json()).then(p => p.told ?? null)"
+    now = int(
+        (time.time() - time.timezone + (3600 if time.localtime().tm_isdst else 0))
+        // 86400
+    )
+    g.goto("about:blank")
+    w.evaluate("Date.prototype.getHours = () => 12")
+    w.evaluate(plan, now + 1)
+    w.evaluate("remind()")
+    assert w.evaluate(told) is None
+    w.evaluate(plan, now)
+    w.evaluate("remind()")
+    assert w.evaluate(told) == now
+    assert (
+        len(
+            w.evaluate("registration.getNotifications().then(l => l.map(x => x.title))")
+        )
+        == 1
+    )
+    assert not a.errors, a.errors
+
+
 def memory(a):
     "what went wrong on several days is remembered: a step of the class goes back to it, the teacher says how it went, and there is a notebook with what resists, what gets better and what is over"
     g = a.g
     a.flute()
     a.c.add_init_script("addEventListener('DOMContentLoaded', () => { " + MIC + " })")
     a.enter(teacher=True)
-    g.wait_for_selector(".strip")
+    g.wait_for_selector(".plan")
     g.set_viewport_size({"width": 360, "height": 740})
-    assert "Memoria" not in g.locator(".strip b").all_inner_texts()
-    g.click("text=Lo que recuerda Aurelia")
+    assert not g.locator(".plan li.recall").count()
+    talk(g, "¿Qué recuerdas de mí?")
     g.wait_for_selector("dialog .none")
     fits(a, "memory-empty")
     names = {p["id"]: p["title"] for p in spanish()}
@@ -3115,10 +3311,9 @@ def memory(a):
         ],
     )
     g.reload()
-    g.wait_for_selector(".strip")
-    steps = g.locator(".strip b").all_inner_texts()
-    assert "Memoria" in steps, steps
-    g.click("text=Lo que recuerda Aurelia")
+    g.wait_for_selector(".plan")
+    assert g.locator(".plan li.recall").count() == 1
+    talk(g, "¿Qué recuerdas de mí?")
     g.wait_for_selector("dialog .stuck .row")
     fits(a, "memory-notebook")
     said = g.inner_text("dialog .nb")
@@ -3133,12 +3328,12 @@ def memory(a):
     g.keyboard.press("Escape")
     a.wait("!document.querySelector('dialog[open]')")
     # The step of the class goes to those bars, from the one before
-    g.locator(".strip button", has_text="Memoria").click()
-    assert "compases 3–5" in g.inner_text(".st"), g.inner_text(".st")
-    assert "Cumpleaños" in g.inner_text(".st .why")
+    g.click(".plan li.recall .it")
+    said = g.inner_text(".plan li.recall")
+    assert "compases 3–5" in said and "Cumpleaños" in said, said
     time.sleep(0.4)
     a.shot("memory-class")
-    g.click(".st .go")
+    g.click(".plan li.recall .more .btn >> nth=0")
     a.ready()
     if g.locator(".tips li").count():
         g.click(".tips .btn")
@@ -3177,7 +3372,7 @@ def memory(a):
     assert "Ahí está" in said and "compases 4–5" in said, said
     assert "Seguir" in g.inner_text(".ld .main"), said
     g.click(".top [aria-label=Volver]")
-    g.wait_for_selector(".strip")
+    g.wait_for_selector(".plan")
     g.click("nav >> text=Progreso")
     g.click(".seg.top >> text=Memoria")
     g.wait_for_selector(".nb .better:has-text('Cumpleaños')")
@@ -3399,19 +3594,18 @@ def lesson(a):
     g.click("text=Estoy empezando")
     g.click("text=De momento no")
     g.click(".btn:has-text('Empezamos')")
-    g.wait_for_selector(".les")
+    g.wait_for_selector(".plan li.lesson")
     course = json.loads((FLUTE / "teacher/teacher.json").read_text("utf-8"))
     es = json.loads((FLUTE / "teacher/es.json").read_text("utf-8"))
     own = {x["id"]: x for x in course["lessons"]}
     first = [own[i] for i in course["course"][0]["lessons"]]
-    title = lambda: g.inner_text(".les h2")
+    title = lambda: lesson_of(g)
     assert title() == es[first[0]["title"]], title()
-    assert es[first[0]["title"]] in g.inner_text(".te p"), "she speaks of it"
     fits(a, "lesson-class")
     ahead = "footer .btn >> nth=-1"
 
     # A lesson without notes: what she says, and the end. One goes to the next from there, or goes out
-    g.click(".les .main")
+    g.click(".tea .go")
     for i, s in enumerate(first[0]["steps"]):
         a.wait(
             f"document.querySelector('.pg .te p')?.innerText == {json.dumps(es[s['says']])}"
@@ -3425,18 +3619,16 @@ def lesson(a):
         f"document.querySelector('h1').innerText == {json.dumps(es[first[1]['title']])}"
     )
     g.click("header .btn")
-    g.wait_for_selector(".les")
+    g.wait_for_selector(".plan li.lesson")
     assert title() == es[first[1]["title"]], (
         "the first one is done, the second one was left half way"
     )
     # What one knows already is not told
     while "notes" not in (now := next(x for x in first if es[x["title"]] == title())):
-        was = title()
-        g.click("text=Esto ya lo sé")
-        a.wait(f"document.querySelector('.les h2')?.innerText != {json.dumps(was)}")
+        known(g)
 
     # The first three notes: the position, how it sounds, and whether it comes out
-    g.click(".les .main")
+    g.click(".tea .go")
     for _ in now["steps"]:
         g.click(ahead)
     names = ["Si", "La", "Sol"]
@@ -3478,11 +3670,11 @@ def lesson(a):
     g.wait_for_selector("footer.col")
     assert g.evaluate("__track.readyState") == "live"
     g.click("footer .btn >> nth=-1")
-    g.wait_for_selector(".strip")
+    g.wait_for_selector(".plan")
     a.wait("__track.readyState == 'ended'")
 
     # The map: three notes known. The lesson of another one is there, and nothing is closed
-    g.click("text=/Sus notas, una/")
+    by_oneself(g, "Sus notas, una")
     g.wait_for_selector(".oct")
     notes = {n for p in course["instrument"]["positions"] for n in p["notes"]}
     assert (g.locator(".oct button").count(), g.locator(".oct .ok").count()) == (
@@ -3535,11 +3727,10 @@ def lesson(a):
     g.click(".ex >> text=/^Lección: /")
     a.wait("!document.querySelector('.ex') && document.querySelector('.bar')")
     g.click("header .btn")
-    g.wait_for_selector(".strip")
+    g.wait_for_selector(".plan")
     g.reload()
-    g.wait_for_selector(".strip")
-    after = first[first.index(now) + 1]
-    assert title() == es[after["title"]], ("they are kept", title())
+    g.wait_for_selector(".plan")
+    assert g.locator(".plan li.lesson.ok").count() == 2, "they are kept"
 
     # From the score, with the pencil of the fingers
     g.click("nav >> text=Biblioteca")
@@ -3563,8 +3754,8 @@ def byear(a):
     a.c.add_init_script("Math.random = () => .3")  # always the same tune
     g.set_viewport_size({"width": 360, "height": 740})
     a.enter(teacher=True)
-    g.wait_for_selector(".strip")
-    g.click(".lv .row:has-text('El eco')")
+    g.wait_for_selector(".plan")
+    by_oneself(g, "El eco")
     g.wait_for_selector(".be")
     fits(a, "echo-ready")
     turn = lambda: g.wait_for_selector(".hear:has-text('Te toca')", timeout=15000)
@@ -3627,7 +3818,7 @@ def byear(a):
     a.wait("__track.readyState == 'ended'")
 
     # A question, and an answer that does not end until it comes home
-    g.click("text=/Sus notas, una/")
+    by_oneself(g, "Sus notas, una")
     fits(a, "echo-map")
     g.click("text=Pregunta y respuesta")
     g.click("text=Escúchame")
@@ -3817,7 +4008,7 @@ def doing(a):
     g.click("text=Estoy empezando")
     g.click("text=De momento no")
     g.click(".btn:has-text('Empezamos')")
-    g.click(".les .main")
+    g.click(".tea .go")
 
     def key(id):
         g.dispatch_event(f".touch [data-part={id}]", "focus")
@@ -3970,9 +4161,9 @@ def school(a):
     g.click("text=De momento no")
     fits(a, "school-ready")
     g.click(".btn:has-text('Empezamos')")
-    g.wait_for_selector(".les")
+    g.wait_for_selector(".plan li.lesson")
     fits(a, "school-class")
-    assert "Tres notas" in g.inner_text(".un h2")
+    assert "Tres notas" in unit_of(g)
 
     # The first time with notes, which recorder one has. The F is not the same in the two of them
     course = json.loads(
@@ -3981,10 +4172,8 @@ def school(a):
     own = {x["id"]: x for x in course["lessons"]}
     before = [bool(own[i].get("notes")) for i in course["course"][0]["lessons"]]
     for _ in range(before.index(True)):
-        was = g.inner_text(".les h2")
-        g.click("text=Esto ya lo sé")
-        a.wait(f"document.querySelector('.les h2')?.innerText != {json.dumps(was)}")
-    g.click(".les .main")
+        known(g)
+    g.click(".tea .go")
     g.wait_for_selector("text=¿Cuál es la tuya?")
     fits(a, "school-kind")
     assert g.inner_text(".chip[aria-pressed=true]") == "Alemana"
@@ -3999,8 +4188,8 @@ def school(a):
     on = g.locator(".gp .left.on text").all_text_contents()
     assert on == ["0", "1"], f"the fingers of B on the real hands: {on}"
     g.click("header .btn")
-    g.wait_for_selector(".strip")
-    g.click("text=/Sus notas, una/")
+    g.wait_for_selector(".plan")
+    by_oneself(g, "Sus notas, una")
     low_f = ".oct button[aria-label^='Fa4']"
     fingers = {}
     for kind in ("Alemana", "Barroca"):
@@ -4010,7 +4199,7 @@ def school(a):
         fingers[kind] = g.locator(".ex [data-part].on").count()
     assert fingers["Barroca"] > fingers["Alemana"], fingers
     g.click("header .btn")
-    g.wait_for_selector(".strip")
+    g.wait_for_selector(".plan")
 
     # A tune of the app is the same page for a recorder, and sounds an octave higher
     g.click("nav >> text=Biblioteca")
@@ -4030,8 +4219,8 @@ def school(a):
     g.click("text=Conocer a Lía")
     fits(a, "school-lia")
     g.click("text=Estoy empezando")
-    g.wait_for_selector(".strip")
-    g.click("text=/Sus notas, una/")
+    g.wait_for_selector(".plan")
+    by_oneself(g, "Sus notas, una")
     g.click(".oct button[aria-label^='Si♭4']")
     g.wait_for_selector(".ex [data-part].on")
     assert g.locator(".ex [data-part].on.black").count() == 1
@@ -4049,8 +4238,8 @@ def classes(a):
     g.set_viewport_size({"width": 360, "height": 740})
     a.flute()
     a.enter(teacher=True)
-    g.wait_for_selector(".strip")
-    unit = g.inner_text(".un h2")
+    g.wait_for_selector(".plan")
+    unit = unit_of(g)
     to_settings(g)
     away = "https://bruno.example/recorder/"
     a.flute(away, recorder())
@@ -4061,7 +4250,7 @@ def classes(a):
     g.wait_for_selector(".toast")
     # With only one class there is nothing to choose: one goes straight in, and out to the hall
     g.click("nav >> text=Clase")
-    g.wait_for_selector(".strip")
+    g.wait_for_selector(".plan")
     g.click("text=Salir de clase")
     g.wait_for_selector(".door")
     assert g.locator(".door").count() == 1
@@ -4078,10 +4267,10 @@ def classes(a):
     g.click("text=Conocer a Bruno")
     fits(a, "desk-level")
     g.click("text=Estoy empezando")
-    g.wait_for_selector(".strip")
+    g.wait_for_selector(".plan")
     assert "Buenos días" in g.inner_text(".te p") or g.inner_text(".te p"), "he speaks"
-    assert g.inner_text(".un h2") == "Las primeras notas"
-    assert "20 min" in g.inner_text(".day .hd")
+    assert unit_of(g) == "Las primeras notas"
+    assert "20 min" in g.text_content(".tea .now")
     assert a.db("profiles")[0]["instrument"] == "Recorder"
     fits(a, "class-bruno")
     # On opening the app again, one chooses
@@ -4090,11 +4279,11 @@ def classes(a):
     assert g.locator(".door").count() == 2
     fits(a, "hall2")
     g.click(".door:has-text('Aurelia')")
-    g.wait_for_selector(".strip")
-    assert g.inner_text(".un h2") == unit and "30 min" in g.inner_text(".day .hd")
+    g.wait_for_selector(".plan")
+    assert unit_of(g) == unit and "30 min" in g.text_content(".tea .now")
     g.click("nav >> text=Biblioteca")
     g.click("nav >> text=Clase")
-    g.wait_for_selector(".strip")  # still inside
+    g.wait_for_selector(".plan")  # still inside
     # Off the list of one of them, seen from the hall
     g.click("text=Salir de clase")
     g.click("text=Darme de baja")
@@ -4103,8 +4292,8 @@ def classes(a):
     g.wait_for_selector(".door")
     assert g.locator(".door").count() == 1
     g.click(".toast >> text=Deshacer")
-    g.wait_for_selector(".strip")
-    assert g.inner_text(".un h2") == "Las primeras notas"
+    g.wait_for_selector(".plan")
+    assert unit_of(g) == "Las primeras notas"
     # If the library goes, so does whoever teaches with it, and there is still a class
     to_settings(g)
     g.click(".one:has-text('Bruno’s recorder') .round")
@@ -4113,8 +4302,8 @@ def classes(a):
     g.click("dialog .main")
     g.click("nav >> text=Clase")
     g.click(".door")
-    g.wait_for_selector(".strip")
-    assert g.inner_text(".un h2") == unit
+    g.wait_for_selector(".plan")
+    assert unit_of(g) == unit
 
 
 def stats(a):
@@ -4543,8 +4732,8 @@ def exam(a):
     )
     g.set_viewport_size({"width": 360, "height": 740})
     a.enter(teacher=True)
-    g.wait_for_selector(".strip")
-    g.click(".lv .row:has-text('Exámenes')")
+    g.wait_for_selector(".plan")
+    by_oneself(g, "Exámenes")
     fits(a, "exam-hall")
     assert g.locator(".gr button").count() == 20
     teacher = json.loads((FLUTE / "teacher/teacher.json").read_text("utf-8"))
@@ -4646,8 +4835,8 @@ def exam(a):
           takes: [{ rate: 1, from: 0, to: 20, whole: true, at: Date.now(), heard: { ok: 95, wrong: 5, missing: 0, doubt: 3, bad: {}, by: { rhythm: [90, 100] } } }] }); t.oncomplete = () => { d.close(); ok() } } })"""
     )
     g.reload()
-    g.wait_for_selector(".strip")
-    g.click(".lv .row:has-text('Exámenes')")
+    g.wait_for_selector(".plan")
+    by_oneself(g, "Exámenes")
     g.click(".row:has-text('Greensleeves')")
     fits(a, "exam-work")
     assert "8,8" in g.inner_text("dialog .big"), g.inner_text("dialog .big")
@@ -4751,6 +4940,8 @@ ALL = [
     hostile,
     teacher,
     leads,
+    week,
+    remind,
     memory,
     nursery,
     lesson,

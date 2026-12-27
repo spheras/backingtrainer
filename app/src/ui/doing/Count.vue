@@ -23,7 +23,7 @@ i {
     transform 0.3s var(--ease);
 }
 .on {
-  color: var(--amber);
+  color: var(--gold);
   transform: scale(1.12);
 }
 </style>

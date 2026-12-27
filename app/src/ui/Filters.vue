@@ -67,7 +67,7 @@ h3 {
 }
 .more {
   background: none;
-  color: var(--amber);
+  color: var(--gold);
   box-shadow: inset 0 0 0 1.5px var(--line);
 }
 .o[aria-pressed='true'] {

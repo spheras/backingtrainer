@@ -39,7 +39,7 @@ const notes = [0, 1].flatMap((turn) =>
   inset: 0;
   overflow: hidden;
   pointer-events: none;
-  background: radial-gradient(80vmax 58vmax at 50% 22%, #2f8584 0%, #1c545a 40%, #0c202700 80%);
+  background: radial-gradient(80vmax 58vmax at 50% 22%, var(--glow) 0%, var(--dusk) 40%, var(--bg-0) 80%);
 }
 svg {
   position: absolute;
@@ -50,12 +50,12 @@ svg {
 }
 path {
   fill: none;
-  stroke: #f7f0e1;
+  stroke: var(--ink);
   stroke-opacity: 0.13;
   stroke-width: 1.6;
 }
 g {
-  fill: #f7f0e1;
+  fill: var(--ink);
   opacity: 0.2;
 }
 g.big {

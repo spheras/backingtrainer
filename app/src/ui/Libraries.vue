@@ -342,7 +342,7 @@ h2 {
   overflow-wrap: anywhere;
 }
 .bad {
-  color: var(--coral);
+  color: var(--flame);
 }
 .one .bad {
   margin: -4px 0 10px;

@@ -56,7 +56,7 @@ const kind = computed(() => doingOf(p.page)),
   place-items: center;
   min-height: 56px;
   font: 800 clamp(48px, 12vmin, 76px)/1 var(--display);
-  color: var(--amber);
+  color: var(--gold);
 }
 .doing .top1 {
   display: grid;

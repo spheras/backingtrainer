@@ -199,7 +199,7 @@ function back() {
 .one em {
   font-style: normal;
   font-weight: 600;
-  color: var(--amber);
+  color: var(--gold);
 }
 .one small {
   font-size: 16px;
@@ -208,7 +208,7 @@ function back() {
 }
 .one :deep(svg) {
   flex: none;
-  color: var(--amber);
+  color: var(--gold);
 }
 .ch {
   display: grid;

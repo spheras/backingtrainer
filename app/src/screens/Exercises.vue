@@ -187,7 +187,7 @@ small {
   padding: 14px 20px 18px;
 }
 .ov small {
-  color: var(--amber);
+  color: var(--gold);
   font-size: 16px;
   font-weight: 600;
 }
@@ -217,7 +217,7 @@ small {
 }
 .do strong {
   font: 800 46px/52px var(--display);
-  color: var(--amber);
+  color: var(--gold);
 }
 .do b,
 .fa b {
@@ -261,7 +261,7 @@ small {
   display: block;
   height: 5px;
   border-radius: 3px;
-  background: #ffffff1f;
+  background: var(--veil);
   overflow: hidden;
 }
 .bar i {
@@ -280,7 +280,7 @@ small {
 .hd button {
   min-height: 44px;
   margin-block: -8px;
-  color: var(--amber);
+  color: var(--gold);
   font: 600 16px var(--body);
 }
 .stages {
@@ -338,7 +338,7 @@ li:not(:last-child)::before {
   top: 40px;
   bottom: -6px;
   width: 4px;
-  background: #ffffff24;
+  background: var(--veil);
 }
 li.done:not(:last-child)::before {
   background: var(--amber);
@@ -377,7 +377,7 @@ em {
   font-style: normal;
   font-weight: 600;
   font-size: 15px;
-  color: var(--amber);
+  color: var(--gold);
 }
 .ok {
   position: absolute;

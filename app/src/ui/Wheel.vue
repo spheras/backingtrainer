@@ -168,7 +168,7 @@ g:focus-visible .b {
   min-height: 42px;
   min-width: 64px;
   margin-bottom: -12px;
-  color: var(--amber);
+  color: var(--gold);
   font-weight: 700;
 }
 </style>

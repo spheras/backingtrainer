@@ -99,7 +99,7 @@ small {
   font-size: 14px;
 }
 .ok {
-  color: var(--teal);
+  color: var(--leaf);
 }
 .ok ellipse {
   fill: currentcolor;
@@ -108,11 +108,11 @@ small {
   color: var(--ink);
 }
 .on .n {
-  color: var(--coral);
+  color: var(--flame);
   transform: scale(1.4);
 }
 .on.ok .n {
-  color: var(--teal);
+  color: var(--leaf);
 }
 .on ellipse {
   fill: currentcolor;

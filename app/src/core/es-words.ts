@@ -7,13 +7,23 @@ export const ES_WORDS: Record<string, string> = {
     '¿Puedo escucharte, para decirte qué notas no han salido?',
   'Each day there will be a class of {0} minutes ready for you. Shall we begin?':
     'Cada día tendrás lista una clase de {0} minutos. ¿Empezamos?',
-  'Every day there will be a class for you here. Shall we begin?':
-    'Cada día habrá aquí una clase para ti. ¿Empezamos?',
+  'Your class is ready. Shall we begin?': 'Tu clase está lista. ¿Empezamos?',
+  'This week we are going for “{0}”.': 'Esta semana vamos a por «{0}».',
+  'We go on with “{0}”.': 'Seguimos con «{0}».',
+  'Today is the day: you play “{0}” whole, and I listen.': 'Hoy es el día: tocas «{0}» entera y te escucho.',
+  'Today we read {0}, without hurrying.': 'Hoy leemos {0}, sin prisa.',
+  'I will take you from one thing to the next.': 'Yo te voy llevando.',
+  'I have moved here the class that could not be.': 'He traído aquí la clase que no pudo ser.',
+  'There is no class today: the next one is on {0}.': 'Hoy no hay clase: la próxima es el {0}.',
+  'The classes of this week are over. Next week, more.':
+    'Se acabaron las clases de esta semana. La que viene, más.',
+  'Meanwhile, there is the homework.': 'Mientras, tienes los deberes.',
   'There is nothing here to prepare a class with yet. Look in the library.':
     'Aún no hay nada con lo que prepararte una clase. Mira en la biblioteca.',
   'The class of today is done.': 'La clase de hoy está hecha.',
-  'See you tomorrow.': 'Hasta mañana.',
-  'There is some homework for tomorrow.': 'Quedan unos deberes para mañana.',
+  'Now, have a rest.': 'Ahora, a descansar.',
+  'See you on {0}.': 'Nos vemos el {0}.',
+  'There is some homework.': 'Quedan unos deberes.',
   'One thing left.': 'Queda una cosa.',
   '{0} things left.': 'Quedan {0} cosas.',
   'Now, “{0}”.': 'Ahora, «{0}».',
@@ -51,7 +61,7 @@ export const ES_WORDS: Record<string, string> = {
   'Now a little faster: at {0}%.': 'Ahora un poco más rápido: al {0} %.',
   'Once more, at the same speed.': 'Otra vez, a la misma velocidad.',
   'Now slower: at {0}%.': 'Ahora más despacio: al {0} %.',
-  'Clean. Tomorrow, another one.': 'Limpio. Mañana, otro.',
+  'Clean. Next time, another one.': 'Limpio. La próxima vez, otro.',
   'Slower, and with all the notes alike.': 'Más despacio, y con todas las notas iguales.',
   'You have learnt it. It will come back in a few days.': 'Ya te la sabes. Volverá dentro de unos días.',
   'Clean. Twice in a row, and the speed goes up a little.':

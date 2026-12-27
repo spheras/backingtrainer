@@ -99,7 +99,7 @@ li {
 }
 li :deep(svg) {
   flex: none;
-  color: var(--amber);
+  color: var(--gold);
 }
 .st {
   margin: 4px 0 8px;

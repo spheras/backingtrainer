@@ -6,8 +6,9 @@ import type { Report } from '../audio/judge';
 import { lean, ratingFor, tuned } from '../core/verdict';
 import { RATINGS, hardest, nextRate, starsFor } from '../core/practice';
 import { kids, rate as saveRating, settings, stateOf, aloud } from '../core/state';
+import { start, type Item } from '../core/agenda';
 import { swap } from '../core/nav';
-import { command, news, onward, order, remark, SIGNS, teaching, verdict } from '../core/teacher';
+import { command, news, order, remark, SIGNS, teaching, verdict } from '../core/teacher';
 import { phrase, teacher } from '../core/teachers';
 import { say } from '../core/speech';
 import Stars from '../ui/Stars.vue';
@@ -27,7 +28,7 @@ const p = defineProps<{
   /** what was played can be listened to */ kept: boolean;
   /** and saved to a file */ taken?: boolean;
   /** the last movement of a work played whole */ suite?: boolean;
-  /** what comes next in the class, if this was part of it; null if it was the last thing */ lesson?: PieceCard | null;
+  /** what comes next in the class, if this was part of it; null if it was the last thing */ lesson?: Item | null;
 }>();
 const emit = defineEmits<{
   rated: [r: Rating];
@@ -98,7 +99,7 @@ const said = computed(() =>
 function obey() {
   const o = said.value!;
   if (o.do === 'on') {
-    if (p.lesson) onward(p.lesson);
+    if (p.lesson) void start(p.lesson, true);
     else emit('leave');
   } else if (o.do === 'bars') emit('again', o.rate, o.bars);
   else emit('again', o.rate);
@@ -251,7 +252,7 @@ function follow() {
             >
               <Icon name="loop" />{{ t('Repeat bars {0}–{1}', hard[0] + 1, hard[1] + 1) }}
             </button>
-            <button v-if="lesson && said?.do !== 'on'" class="btn soft" @click="onward(lesson)">
+            <button v-if="lesson && said?.do !== 'on'" class="btn soft" @click="start(lesson, true)">
               <Icon name="class" />{{ t('Go on with the class: {0}', lesson.title) }}
             </button>
             <button

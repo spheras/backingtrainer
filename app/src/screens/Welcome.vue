@@ -361,7 +361,7 @@ li {
 }
 li :deep(svg) {
   flex: none;
-  color: var(--amber);
+  color: var(--gold);
 }
 @media (min-width: 860px) {
   .about {
@@ -452,7 +452,7 @@ li :deep(svg) {
 .prof em {
   font-style: normal;
   font-weight: 600;
-  color: var(--amber);
+  color: var(--gold);
 }
 .prof small {
   font-size: 16px;
@@ -489,7 +489,7 @@ li :deep(svg) {
 }
 .card1 :deep(svg) {
   flex: none;
-  color: var(--amber);
+  color: var(--gold);
 }
 .load {
   display: flex;

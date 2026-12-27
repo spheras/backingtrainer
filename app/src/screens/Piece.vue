@@ -330,6 +330,7 @@ async function remove() {
 }
 .top .btn {
   background: #07161c99;
+  color: var(--snow);
 }
 .body {
   position: relative;
@@ -415,7 +416,7 @@ dd {
   gap: 0 8px;
   min-height: 44px;
   max-width: 100%;
-  color: var(--amber);
+  color: var(--gold);
   font-weight: 600;
 }
 .links small {

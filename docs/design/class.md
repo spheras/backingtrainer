@@ -35,6 +35,24 @@ Before the first note she points at one thing in the score (`core/brief.ts`): th
 
 The class of a day is kept with the profile and is not made again on the same day, except for the parts that are changed.
 
+## The week, and a page that says what to do
+
+**Built, 2026-12-27.** The owner opened the class and did not know what to do: her comment, and under it a pile of things. *Are these what my teacher wants, or not? I understand it as a guided section, with a plan, even a weekly one.* So the page has one voice and one button.
+
+- **She leads.** She says what the week is for and what today is, and one button begins the class. From the end of each thing one goes to the next, without coming back to choose.
+- **What we will do today**: one list, in order, with the minutes and the reason of each thing, whatever it is: homework of another day, a lesson, the steps with music, and an exam if there is one to propose (`core/agenda.ts`). A row opens to see it, to do it out of turn, or to say *not today* or *I already know this*. The minutes said are those of the whole class, lessons included.
+- **Your week** is a stave: a note is a class, a rest is a day off, the frame is today. It has a goal, and the last class of the week is to play the work whole, for her.
+- **A class that could not be goes to another day**, without a word about it (`core/week.ts`, pure). Nothing is carried over to the next week. Whoever comes on a day without a class can have one, and the next one is free. The first class is on the day one arrives, whatever it is. A day counts once half of its class is done.
+- **The work is read in parts**: halves, or more if it is long (`pieces`), one for each class; then whole, and at the end of the week, for her.
+- **Everything else is behind two doors.** *Talk to her*: the time there is, the days, it is too hard, another work, where the course goes, what she remembers. *On my own*: the notes, the theory, the games, the exams, the library. None of it is homework, and it says so.
+
+### Being reminded
+
+Only if one asks for it, and nothing of it is on from the beginning (`core/remind.ts`). There is no server that could send a notice, so there are two ways:
+
+- **The calendar of the telephone**: a file for any calendar, or the page of Google filled in. Its reminder is at its time, and it works everywhere.
+- **The app itself**, where the browser lets it wake up now and then: an app installed on Android, with Chrome. `public/remind.js`, inside the service worker, reads the days that the app wrote down and shows one notice a day at most. The browser chooses the moment, from eight to ten in the evening, and may miss one; the text next to the switch says so. Where it cannot be, the switch is not there.
+
 ## How she looks and speaks
 
 `ui/Face.vue`: a face, mouths laid over it, lids, seven moods, and six gestures of two moments each. A gesture means something: the flute, to greet; a finger up, for an advice; the watch, if nobody does anything; the applause, at the end; the beat, in the count-in; playing with her eyes closed, on her day off. With reduced motion everything is still.

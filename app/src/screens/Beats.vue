@@ -127,7 +127,7 @@ header,
 }
 .hl {
   gap: 6px;
-  color: var(--coral);
+  color: var(--flame);
 }
 .no {
   opacity: 0.3;
@@ -138,7 +138,7 @@ h1 {
 }
 .cn {
   font: 800 34px/1 var(--display);
-  color: var(--amber);
+  color: var(--gold);
 }
 .lead {
   font-size: 22px;
@@ -146,11 +146,11 @@ h1 {
   text-align: center;
 }
 .yes {
-  color: var(--teal);
+  color: var(--leaf);
 }
 .no.lead {
   opacity: 1;
-  color: var(--coral);
+  color: var(--flame);
 }
 .ct {
   text-align: center;

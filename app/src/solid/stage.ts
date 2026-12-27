@@ -17,8 +17,9 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 /** An instrument that can be turned (`model.glb` of the teacher). Each part is a node with its name; `turn`, in its extras, are the degrees it
- *  turns about its own x when it is pressed, and `with`, the ones that take it along. It lies along x with the mouth at the left, y goes up on
- *  the board and z towards whoever looks at it, and it is 1000 long. It is only drawn when something changes. */
+ *  turns about its own x when it is pressed; `with`, the ones that take it along; `cover`, that it closes a hole, and is only seen then. `view`, in the extras of the scene: `span`, what is shown of it, when it is more than where the
+ *  fingers go, and `under`, the degrees it turns to be seen from behind. It lies along x with the mouth at the left, y goes up on the board and
+ *  z towards whoever looks at it, and it is 1000 long. It is only drawn when something changes. */
 export type Side = 'front' | 'mine' | 'under';
 export interface Held {
   on: (id: string) => boolean;
@@ -32,6 +33,7 @@ interface Key {
   rest: Quaternion;
   turn: number;
   with: string[];
+  cover: boolean;
   skin: MeshStandardMaterial[];
   plain: Color[];
   metal: number[];
@@ -70,7 +72,7 @@ export async function stage(
 
   const keys = new Map<string, Key>();
   for (const node of model.children) {
-    const more = node.userData as { turn?: number; with?: string[] },
+    const more = node.userData as { turn?: number; with?: string[]; cover?: boolean },
       skin: MeshStandardMaterial[] = [];
     node.traverse((o) => {
       if (o instanceof Mesh) {
@@ -83,6 +85,7 @@ export async function stage(
       rest: node.quaternion.clone(),
       turn: ((more.turn ?? 0) * Math.PI) / 180,
       with: more.with ?? [],
+      cover: !!more.cover,
       skin,
       plain: skin.map((m) => m.color.clone()),
       metal: skin.map((m) => m.metalness),
@@ -97,8 +100,11 @@ export async function stage(
       }),
     ),
     span = [...middle.values()].map((v) => v.x),
-    from = Math.min(...span) - 26,
-    to = Math.max(...span) + 26;
+    // Where the fingers go, and what is shown of it: that, unless the model says otherwise
+    [first, end] = [Math.min(...span) - 26, Math.max(...span) + 26],
+    view = (model.userData.view ?? {}) as { span?: [number, number]; under?: number },
+    [from, to] = view.span ?? [first, end],
+    under = (-(view.under ?? 100) * Math.PI) / 180;
 
   let wide = 1,
     high = 1,
@@ -123,9 +129,9 @@ export async function stage(
     if (side === 'mine') {
       // From the mouth, looking along the tube: what whoever plays sees when they look down
       cam.fov = ratio > 1.6 ? 34 : 50;
-      cam.position.set(from - 90, -130, 210);
+      cam.position.set(first - 90, -130, 210);
       cam.up.set(0.5, 1, 0);
-      cam.lookAt(from + 130, 0, 0);
+      cam.lookAt(first + 130, 0, 0);
       cam.updateProjectionMatrix();
       return;
     }
@@ -192,7 +198,7 @@ export async function stage(
     /** From where it is seen */
     see(s: Side) {
       side = s;
-      want = { roll: s === 'under' ? -1.75 : 0, yaw: 0 };
+      want = { roll: s === 'under' ? under : 0, yaw: 0 };
       // By the shortest way
       roll =
         ((((roll - want.roll + Math.PI) % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI)) -
@@ -237,6 +243,7 @@ export async function stage(
         k.lit = h.lit(id);
         const tint = is || h.lit(id) ? (h.right(id) ? RIGHT : LEFT) : h.no(id) ? GREY : null,
           much = h.on(id) ? 1 : 0.55;
+        if (k.cover) k.node.visible = !!tint;
         k.skin.forEach((m, i) => {
           m.color.copy(k.plain[i]);
           m.metalness = k.metal[i];

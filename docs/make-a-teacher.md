@@ -124,7 +124,7 @@ Not everything goes with everything, and what does not exist is left out. [The c
 | `first` | On opening the class, before anything has been played |
 | `empty` | There is no music to make a class with |
 | `over` | The class of today is finished |
-| `rest` | After it: until tomorrow, with nothing left to do |
+| `rest` | After it: there is nothing left to do (and `until` is said next) |
 | `tasks` | After it: until tomorrow, with homework |
 | `one` | Only one thing is left of the class |
 | `left` | Several things are left. {0}: how many |
@@ -137,6 +137,16 @@ Not everything goes with everything, and what does not exist is left out. [The c
 | `last` | What was played last. {0}: the title |
 | `back` | Greeting somebody who has not played for two weeks |
 | `calm` | After that one: how to begin |
+| `week` | The first class of a week. {0}: the work it is for |
+| `weekOn` | Another class of the same week. {0}: the work |
+| `weekWhole` | The last class of the week: the student plays the work for you. {0}: the work |
+| `weekPart` | Which part of the work is read today. {0}: “the first half”, or “bars 1–16” |
+| `lead` | The end of the greeting: you say what comes after each thing |
+| `moved` | The class of another day, which could not be, is today |
+| `dayOff` | There is no class today. {0}: the day of the next one, like this: Thursday |
+| `until` | After that: see you on the day of the next class. {0}: the day, like this: Thursday |
+| `weekOver` | There are no more classes this week |
+| `meanwhile` | After one of those two: the homework can be done |
 | `end` | The course is over, and the works are chosen from the whole library |
 | `sound` | Before the first exercise of sound of the class |
 | `technique` | Before the first exercise of technique |
@@ -389,7 +399,7 @@ Ask what is worth knowing and has one answer. All of it is translated with the r
 | `enough` | Share of its minutes after which a thing is done | `0.6` |
 | `times` | How often the same thing is played in a class at the most | `3` |
 | `slowest` | Nothing is asked for slower than this | `0.5` |
-| `tasks` | Homework, at the most | `2` |
+| `tasks` | After it: there is homework (and `until` is said next) |
 | `handed` | Seconds on it that make it done | `60` |
 
 `recall` is a passage of another work that resisted some other day, when there is one waiting: the app remembers them by itself. `friend` is a piece that one already knows, to finish. A teacher of children may want `tasks` at 0 and `share` with a big `friend`.

@@ -189,7 +189,7 @@ const lesson = computed(() =>
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: clamp(12px, 4vw, 30px);
+  gap: clamp(4px, 2.4vw, 30px);
   min-height: 118px;
 }
 .nt :deep(svg) {
@@ -220,7 +220,7 @@ sub {
   line-height: 1.45;
   text-wrap: balance;
 }
-.ex :deep(.tall svg) {
+.ex :deep(.tall > svg) {
   width: auto;
   height: 580px;
   max-width: 100%;

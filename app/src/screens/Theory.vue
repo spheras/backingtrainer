@@ -265,7 +265,7 @@ h3 {
   display: flex;
   align-items: center;
   gap: 9px;
-  color: var(--amber);
+  color: var(--gold);
   font-weight: 600;
   margin-bottom: 6px;
 }
@@ -323,10 +323,10 @@ small {
   flex: none;
 }
 .ls svg.ok {
-  color: var(--teal);
+  color: var(--leaf);
 }
 .road .on b {
-  color: var(--amber);
+  color: var(--gold);
 }
 .kids .road .on b {
   color: var(--ink);

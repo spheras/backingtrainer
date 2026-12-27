@@ -49,7 +49,7 @@ i {
   position: relative;
   border-radius: 8px;
   overflow: hidden;
-  background: #ffffff0f;
+  background: var(--veil);
 }
 u {
   position: absolute;

@@ -69,7 +69,7 @@ def main():
                 g.click("text=Estoy empezando")
                 g.click("text=De momento no")
                 g.click(".btn:has-text('Empezamos')")
-                g.click(".les .main", timeout=60000)
+                g.click(".tea .go", timeout=60000)
             k = 0
             while True:
                 g.wait_for_selector(".pg, footer.col")

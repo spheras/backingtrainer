@@ -308,7 +308,7 @@ footer {
   gap: 14px;
   margin: 18px -20px 0;
   padding: 22px 20px calc(16px + var(--sb));
-  background: linear-gradient(#0c202700, var(--bg) 26%);
+  background: linear-gradient(var(--bg-0), var(--bg) 26%);
 }
 footer .big {
   flex: 1;

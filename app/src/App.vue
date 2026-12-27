@@ -1,13 +1,16 @@
 <script setup lang="ts">
 import { t } from './core/i18n';
 import { computed, defineAsyncComponent, ref, watch } from 'vue';
-import { dismiss, kids, pieces, profile, toasts, works } from './core/state';
+import { dismiss, kids, pieces, profile, settings, toasts, works } from './core/state';
+import { wear } from './core/themes';
 import { home, route, tab, type Tab } from './core/nav';
 import { drillCard } from './core/exercises';
 import { hired, stranger, teaching } from './core/teacher';
 import { hush } from './core/speech';
 import { advised } from './core/pwa';
 import { award } from './core/honours';
+import { plan } from './core/agenda';
+import { keep } from './core/remind';
 import Class from './screens/Class.vue';
 import KidClass from './screens/KidClass.vue';
 import Face from './ui/Face.vue';
@@ -47,7 +50,8 @@ watch(
   },
   { flush: 'sync' },
 );
-watch(kids, (k) => document.documentElement.classList.toggle('kids', k), { immediate: true });
+watch([() => settings.theme, kids], ([x, k]) => wear(x, k), { immediate: true });
+watch(plan, (p, old) => (p || old !== undefined) && void keep(p));
 /** Whoever has a teacher begins in class. Without one, that page is of the head of the academy, and one begins in the library. */
 watch(
   () => teaching.value || stranger.value,
@@ -255,11 +259,10 @@ nav button:active span {
 .hello {
   display: grid;
   place-items: center;
-  background: radial-gradient(circle at 50% -10%, #2c7a7b, #0c2027 62%);
+  background: radial-gradient(circle at 50% -10%, var(--glow), var(--bg) 62%);
 }
 .card {
   width: min(560px, 100%);
-  --card: #1c414b;
 }
 .card header {
   display: flex;
@@ -278,7 +281,7 @@ nav button:active span {
   font-size: clamp(16px, 4.4vw, 19px);
   line-height: 1.35;
   margin-top: 6px;
-  color: #cfe0e2;
+  color: var(--dim);
 }
 .toasts {
   position: fixed;

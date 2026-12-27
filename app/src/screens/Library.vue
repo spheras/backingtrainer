@@ -351,6 +351,7 @@ h1 {
   inset: auto 0 0;
   padding: 70px 22px 18px;
   background: linear-gradient(#07161c00, #07161cd9);
+  color: var(--snow);
   display: flex;
   flex-direction: column;
   gap: 3px;
@@ -427,7 +428,7 @@ h1 {
   gap: 10px;
   margin: 20px -22px calc(-24px - var(--sb));
   padding: 14px 22px calc(18px + var(--sb));
-  background: linear-gradient(#112b3400, var(--bg2) 22%);
+  background: linear-gradient(#0000, var(--bg2) 22%);
 }
 .hd {
   display: flex;
@@ -442,7 +443,7 @@ h1 {
   min-height: 44px;
   margin-block: -8px;
   font: 600 16px var(--body);
-  color: var(--amber);
+  color: var(--gold);
   white-space: nowrap;
 }
 aside {
@@ -533,7 +534,7 @@ h2 {
   color: var(--dim);
 }
 .lnk {
-  color: var(--amber);
+  color: var(--gold);
   font-weight: 600;
   min-height: 44px;
   text-decoration: underline;

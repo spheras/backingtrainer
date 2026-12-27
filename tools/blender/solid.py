@@ -2,7 +2,10 @@
 
 blender -b -Y --factory-startup -P tools/blender/solid.py -- SOURCE.blend PLAN.json OUT.glb [TRIANGLES]
 
-PLAN.json says which objects of the source make each part, where its hinge is and how far it turns: see `flute.json`. Nothing of the shape is changed.
+PLAN.json says which objects of the source make each part, where its hinge is and how far it turns: see `flute.json`. Nothing of the shape is
+changed, except what the plan asks for: `frame`, when the source is not laid along the axes; `holes`, which of them are made wider or narrower
+(`recorder.json`: from the baroque fingering to the German one). `view` goes to the app: how much of it is shown, and what it turns to be seen from
+behind. A part with `cover` is what closes a hole: it is only seen when it is pressed.
 Each part is a node with its name. What lies in the shadow of something else is baked into the colours of the points: without it, the keys float.
 
 The shape in the file: x goes along the instrument (the mouth at the left), y up on the board and z towards whoever looks at it. Its length is 1000.
@@ -19,6 +22,7 @@ import bmesh
 import bpy
 import numpy as np
 from mathutils import Matrix, Vector
+from mathutils.bvhtree import BVHTree
 
 SOURCE, PLAN, OUT, *REST = sys.argv[sys.argv.index("--") + 1 :]
 PLAN = json.loads(Path(PLAN).read_text("utf-8"))
@@ -28,6 +32,12 @@ S = bpy.context.scene
 DEPS = bpy.context.evaluated_depsgraph_get()
 USED = set()  # what several parts share
 LEFT = {o.name for o in S.objects if o.type in ("MESH", "SURFACE")} - set(PLAN.get("leave", []))
+
+
+FRAME = Matrix()
+if "frame" in PLAN:
+    x, z = (Vector(PLAN["frame"][k]).normalized() for k in "xz")
+    FRAME = Matrix((x, z.cross(x), z)).to_4x4()
 
 
 def pieces(b):
@@ -57,7 +67,7 @@ def joined(name, wanted, ends=None):
             USED.add(n) if ends else LEFT.remove(n)
             o = S.objects[n].evaluated_get(DEPS)
             m = bpy.data.meshes.new_from_object(o)
-            m.transform(o.matrix_world)
+            m.transform(FRAME @ o.matrix_world)
             if o.matrix_world.determinant() < 0:
                 m.flip_normals()
             b.from_mesh(m)
@@ -80,7 +90,7 @@ def joined(name, wanted, ends=None):
     return o
 
 
-PARTS = {k: joined(k, v["of"], v.get("ends")) for k, v in PLAN["parts"].items()}
+PARTS = {k: joined(k, v["of"], v.get("ends")) for k, v in PLAN["parts"].items() if "of" in v}
 LEFT -= USED
 PARTS["body"] = joined("body", sorted(re.escape(n) for n in LEFT))
 for o in list(S.objects):
@@ -104,6 +114,18 @@ ALL = sum(map(count, PARTS.values()))
 print("triangles", ALL)
 for k, o in PARTS.items():
     o.data.transform(MOVE)
+    if k == "body":
+        for x, turn, r, much in PLAN.get("holes", []):
+            around = np.array([v.co for v in o.data.vertices])
+            wide = np.hypot(around[:, 1], around[:, 2])
+            side = (np.arctan2(around[:, 1], around[:, 2]) - turn + math.pi) % (2 * math.pi) - math.pi
+            # Laid flat: along the tube, and round it. The hole grows whole, and what is next to it gives way
+            far = np.hypot(around[:, 0] - x, side * wide)
+            soft = np.clip((2.4 * r - far) / (1.25 * r), 0, 1)
+            grow = 1 + (much - 1) * soft * soft * (3 - 2 * soft)
+            side = turn + side * grow
+            for v, a, w, q, g in zip(o.data.vertices, around, wide, side, grow, strict=True):
+                v.co = (x + (a[0] - x) * g, w * math.sin(q), w * math.cos(q))
     m = o.modifiers.new("fewer", "DECIMATE")
     m.ratio = min(1, MOST / ALL * PLAN["parts"].get(k, {}).get("fine", 1))
     bpy.context.view_layer.objects.active = o
@@ -120,6 +142,44 @@ for k, o in PARTS.items():
     b.free()
     bpy.ops.object.shade_smooth_by_angle(angle=math.radians(PLAN.get("edge", 38)))
     o.select_set(False)
+
+# What closes a hole: a cushion that follows the tube, like the tip of a finger
+if any("cover" in p for p in PLAN["parts"].values()):
+    o = PARTS["body"]
+    skin = BVHTree.FromPolygons([v.co for v in o.data.vertices], [f.vertices for f in o.data.polygons])
+    for k, p in PLAN["parts"].items():
+        if "cover" not in p:
+            continue
+        x, turn, r = p["cover"]
+
+        def out(a, x=x):
+            way = Vector((0, math.sin(a), math.cos(a)))
+            return 200 - skin.ray_cast(Vector((x, 0, 0)) + way * 200, -way)[3]
+
+        tube = np.median([out(turn + s * (r + 4) / 30) for s in (-1.3, -1.15, -1, 1, 1.15, 1.3)])
+        b = bmesh.new()
+        rings = [[b.verts.new((x, (tube + 1.6) * math.sin(turn), (tube + 1.6) * math.cos(turn)))]]
+        for i in range(1, 7):
+            q, ring = i / 6, []
+            for j in range(28):
+                c = 2 * math.pi * j / 28
+                a, h = turn + q * r * math.sin(c) / tube, tube + 1.6 - 3 * q**4
+                ring.append(b.verts.new((x + q * r * math.cos(c), h * math.sin(a), h * math.cos(a))))
+            rings.append(ring)
+        for one, two in zip(rings, rings[1:], strict=False):
+            for j in range(28):
+                n = (j + 1) % 28
+                b.faces.new([one[0], two[j], two[n]] if len(one) == 1 else [one[j], two[j], two[n], one[n]])
+        bmesh.ops.triangulate(b, faces=b.faces)
+        b.normal_update()
+        if sum(f.normal.dot(f.calc_center_median() - Vector((x, 0, 0))) for f in b.faces) < 0:
+            bmesh.ops.reverse_faces(b, faces=b.faces)
+        m = bpy.data.meshes.new(k)
+        b.to_mesh(m)
+        b.free()
+        PARTS[k] = bpy.data.objects.new(f"part {k}", m)
+        S.collection.objects.link(PARTS[k])
+        PARTS[k].hide_render = False
 
 # The keys as they stay when nobody touches them
 for k, p in PLAN["parts"].items():
@@ -143,12 +203,15 @@ S.cycles.use_denoising = False
 if not S.world:
     S.world = bpy.data.worlds.new("w")
 S.world.light_settings.distance = 60
+COVERS = [PARTS[k] for k, p in PLAN["parts"].items() if "cover" in p]
 for o in PARTS.values():
     a = o.data.color_attributes.new("ao", "FLOAT_COLOR", "POINT")
     o.data.color_attributes.active_color = a
     o.data.materials.clear()
     o.data.materials.append(bpy.data.materials.get("plain") or bpy.data.materials.new("plain"))
-    o.select_set(True)
+    o.select_set(o not in COVERS)
+    if o in COVERS:  # they are not there most of the time: they give no shadow
+        o.hide_render = True
 bpy.context.view_layer.objects.active = PARTS["body"]
 S.render.bake.target = "VERTEX_COLORS"
 bpy.ops.object.bake(type="AO", target="VERTEX_COLORS")
@@ -174,7 +237,7 @@ for k, o in PARTS.items():
     m.calc_loop_triangles()
     p = PLAN["parts"].get(k, {})
     at = np.array([v.co for v in m.vertices])
-    ao = np.array([c.color[0] for c in m.color_attributes["ao"].data])
+    ao = np.array([1 if o in COVERS else c.color[0] for c in m.color_attributes["ao"].data])
     normal = np.array([n.vector for n in m.corner_normals])
     corner = np.array([t.loops for t in m.loop_triangles]).ravel()
     vert = np.array([lo.vertex_index for lo in m.loops])
@@ -229,7 +292,7 @@ for k, o in PARTS.items():
         "translation": [round(float(x), 3) for x in p.get("at", (0, 0, 0))],
         "rotation": [round(x, 6) for x in (turned.x, turned.y, turned.z, turned.w)],
     }
-    more = {x: p[x] for x in ("turn", "with") if x in p}
+    more = {x: p[x] for x in ("turn", "with") if x in p} | ({"cover": True} if "cover" in p else {})
     if more:
         node["extras"] = more
     nodes.append(node)
@@ -241,7 +304,7 @@ g = {
     "extensionsUsed": ["KHR_mesh_quantization"],
     "extensionsRequired": ["KHR_mesh_quantization"],
     "scene": 0,
-    "scenes": [{"nodes": tops}],
+    "scenes": [{"nodes": tops} | ({"extras": {"view": PLAN["view"]}} if "view" in PLAN else {})],
     "nodes": nodes,
     "meshes": meshes,
     "materials": [

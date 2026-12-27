@@ -1,6 +1,6 @@
 <script lang="ts">
 import { ref as keep } from 'vue';
-/** The step that was being looked at, on coming back from it */
+/** What was being looked at, on coming back from it */
 const last = keep<string | null>(null);
 </script>
 <script setup lang="ts">
@@ -8,9 +8,9 @@ import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { plural, t } from '../core/i18n';
 import { LEVELS } from '../core/practice';
 import { mmss } from '../core/time';
-import { MINUTES, type Step, type Task } from '../core/lesson';
+import { MINUTES } from '../core/lesson';
 import type { PieceCard } from '../core/types';
-import { accept, patchState, profile, saveTutor, settings, tutorPrefs, aloud } from '../core/state';
+import { accept, aloud, profile, saveTutor, settings, toast, tutorPrefs } from '../core/state';
 import {
   aside,
   cardOf,
@@ -26,48 +26,63 @@ import {
 import { go, tab } from '../core/nav';
 import { engine } from '../audio/engine';
 import {
+  agenda,
+  aim,
+  begun,
+  inCalendar,
+  homework,
+  last as closing,
+  nextItem,
+  opening,
+  pass as over1,
+  prepare,
+  start,
+  total,
+  which,
+  type Item,
+} from '../core/agenda';
+import {
   assign,
   call,
   card,
+  coming,
   course,
   desk,
-  done,
-  following,
   goTo,
-  greeting,
   hall,
   harder,
   HEAD,
   knows,
   leaveClass,
   left,
-  lesson,
   minutes,
   NAME,
-  next,
+  ofWeek,
+  oneMore,
+  onDay,
   over,
-  pace,
-  pass,
-  pitch,
-  progressOf,
   rest,
   resting,
+  setDays,
   setMinutes,
   settle,
-  skip,
   stranger,
   takeUp,
   task,
   tasks,
   TIPS,
-  today,
   unit,
-  unskip,
+  wanted,
+  week,
+  weekday,
   why,
+  work,
   worksOf,
 } from '../core/teacher';
-import { proposed, putOff } from '../core/honours';
-import { finish, lessons } from '../core/notes';
+import { putOff, proposed } from '../core/honours';
+import { lessons } from '../core/notes';
+import { able, allow, calendarFile, googleLink, look as look1 } from '../core/remind';
+import { download } from '../core/save';
 import { phrase, teacher, type Unit } from '../core/teachers';
 import { say } from '../core/speech';
 import Cover from '../ui/Cover.vue';
@@ -79,45 +94,47 @@ import LevelPanel from '../ui/LevelPanel.vue';
 import Notebook from '../ui/Notebook.vue';
 import Road from '../ui/Road.vue';
 import Sheet from '../ui/Sheet.vue';
-import Strip from '../ui/Strip.vue';
 import Teacher from '../ui/Teacher.vue';
 import Toggle from '../ui/Toggle.vue';
+import WeekStave from '../ui/WeekStave.vue';
 import Why from '../ui/Why.vue';
 import Face from '../ui/Face.vue';
 import Hall from '../ui/Hall.vue';
 import Backdrop from '../ui/Backdrop.vue';
 import { Ear } from '../audio/ear';
-/** The place of the teacher: the class of today, one step in view at a time, and where the course is. All the rest is in the library. */
-const sheet = ref<'' | 'memory' | 'minutes' | 'works' | 'road' | 'unit' | 'level' | 'why'>(''),
+/** The place of the teacher. She says what the week is for and what today is, and one button goes through all of it; the rest waits behind two
+ *  doors: what one tells her, and what one does alone (docs/design/class.md). */
+const sheet = ref<
+    '' | 'memory' | 'minutes' | 'works' | 'road' | 'unit' | 'level' | 'why' | 'talk' | 'own' | 'days'
+  >(''),
   about = ref<Unit | null>(null);
-const steps = computed(() => today.value.steps),
-  oks = computed(() => steps.value.map(done));
-const at = ref(0);
-watch(
-  () => [steps.value, next.value] as const,
-  () => {
-    const back = steps.value.findIndex((s) => s.piece === last.value && !done(s));
-    at.value = back >= 0 ? back : Math.max(0, steps.value.indexOf(next.value!));
-  },
-  { immediate: true },
-);
-const step = computed<Step | undefined>(() => steps.value[at.value]),
-  it = computed(() => (step.value ? card(step.value.piece) : null)),
-  speed = computed(() => (step.value ? Math.round(pace(step.value.piece) * 100) : 100));
+/** One of the list may be open, to see what it is, or to do it out of turn */
+const open = ref<string | null>(last.value);
+last.value = null;
+const step = computed(() => {
+    const x = agenda.value.find((y) => y.key === open.value);
+    return x?.is === 'step' ? x.step : undefined;
+  }),
+  it = computed(() => (step.value ? card(step.value.piece) : null));
 /** What is proposed because of what was played has its figures to show */
 const offer = computed(() => (step.value && !it.value?.made ? proposal(step.value.piece) : null));
 /* What the teacher says: the greeting, and when touched, something about the app each time */
 const told = ref(tutorPrefs.value.told ?? 0),
-  line = ref(greeting());
-watch([minutes, left, unit, resting, lesson], () => (line.value = greeting()));
-watch(left, async (n) => n || (await assign(), (line.value = greeting())), { immediate: true });
+  line = ref(opening());
+watch(
+  [minutes, left, () => unit.value?.id, resting, onDay, work, () => nextItem.value?.key],
+  () => (line.value = opening()),
+);
+watch(left, async (n) => n || (await assign(), (line.value = opening())), { immediate: true });
+watch(work, prepare, { immediate: true });
 /** The gesture: a finger up for an advice, applause at the end of the class, and arms crossed if nobody does anything for a while */
 const idle = ref(false),
   tip = ref(''),
+  finished = computed(() => !nextItem.value && begun.value),
   pose = computed(() =>
     tip.value && line.value === tip.value
       ? 'mind'
-      : steps.value.length && !next.value
+      : finished.value
         ? 'clap'
         : idle.value
           ? 'cross'
@@ -137,42 +154,44 @@ function more() {
   line.value = tip.value = x;
   void saveTutor({ told: ++told.value });
 }
-async function play(s: Step) {
+async function play(x: Item) {
   void engine().unlock();
-  await settle();
-  last.value = s.piece;
-  accept(
-    s.piece,
-    { sound: 'warm', technique: 'warm', recall: 'passage', study: 'work', work: 'work', friend: 'friend' }[
-      s.kind
-    ] as 'warm',
-  );
-  void patchState(s.piece, { rate: pace(s.piece) });
-  void go({
-    piece: s.piece,
-    stand: true,
-    lesson: true,
-    loop: s.bars ?? null,
-    suite: false,
-    flowing: false,
-  });
+  if (x.is === 'step') {
+    await settle();
+    last.value = x.key;
+    accept(
+      x.step.piece,
+      {
+        sound: 'warm',
+        technique: 'warm',
+        recall: 'passage',
+        study: 'work',
+        work: 'work',
+        friend: 'friend',
+      }[x.step.kind] as 'warm',
+    );
+  }
+  await start(x);
 }
-/** Homework goes straight to its bars */
-function doTask(x: Task) {
-  void engine().unlock();
-  void patchState(x.piece, { rate: x.rate });
-  void go({ piece: x.piece, stand: true, lesson: true, loop: x.bars ?? null, suite: false, flowing: false });
-}
+/** On a day without a class there may be homework, and nothing more is asked for */
+const owed = computed(() => tasks.value.filter((x) => !x.done));
 /** Somebody new who is not wanted is not a class to leave: one goes on alone, as before */
 const alone = () => void saveTutor({ off: true }).then(() => tab('library'));
 /** It is the head of the academy who takes one off the list */
 function leave() {
+  sheet.value = '';
   desk.value = { to: 'out', who: teacher.value?.id };
   leaveClass();
 }
-async function pass1(s: Step) {
-  await settle();
-  await (oks.value[at.value] ? unskip(s) : skip(s));
+function put(x: Item) {
+  if (x.is === 'exam') void putOff(proposed.value!);
+  else void over1(x);
+  open.value = null;
+}
+/** One day less, or one more; there has to be some */
+function can(i: number) {
+  const l = wanted.value.includes(i) ? wanted.value.filter((x) => x !== i) : [...wanted.value, i].sort();
+  if (l.length) void setDays(l);
 }
 /** Works to choose from: those of the unit, and what suits for other reasons */
 const others = computed(() => {
@@ -180,9 +199,26 @@ const others = computed(() => {
     has = new Set(mine.map((c) => c.id));
   return offers.value.flatMap((o) => (has.has(o.piece) ? [] : (card(o.piece) ?? [])));
 });
+/* The classes, in the calendar of whoever wants them there (core/remind.ts) */
+const at = computed({
+    get: () => inCalendar().at,
+    set: (x) => x && void saveTutor({ remind: { ...tutorPrefs.value.remind, at: x } }),
+  }),
+  reminds = computed({
+    get: () => !!tutorPrefs.value.remind?.app,
+    set: (on) =>
+      void (async () => {
+        if (on && !(await allow()))
+          return toast('Notifications are blocked: they are allowed in the settings of the telephone');
+        await saveTutor({ remind: { ...tutorPrefs.value.remind, app: on } });
+      })(),
+  });
+const toCalendar = () =>
+  download('tutti-academy.ics', calendarFile(inCalendar(), `class-${teacher.value?.id}`), 'text/calendar');
+const toGoogle = () => void window.open(googleLink(inCalendar()), '_blank', 'noopener');
+watch(sheet, (x) => x === 'days' && void look1());
 function choose(c: PieceCard) {
   sheet.value = '';
-  last.value = c.id;
   void takeUp(c.id);
 }
 function look(u: Unit) {
@@ -203,18 +239,10 @@ const recalled = computed(() => {
     t('What resists you, and what is already yours')
   );
 });
-const p = computed(() => (unit.value ? progressOf(unit.value) : null));
-const dots = computed(() =>
-  p.value
-    ? (
-        [
-          ['Exercises', p.value.warm],
-          ['Study', p.value.study],
-          ['Work', p.value.work],
-        ] as [string, [number, number]][]
-      ).filter(([, [, n]]) => n)
-    : [],
-);
+async function tell(by: 1 | -1) {
+  sheet.value = '';
+  await harder(by);
+}
 </script>
 <template>
   <div class="screen" @pointerdown.passive="awake" @scroll.passive="awake">
@@ -226,7 +254,11 @@ const dots = computed(() =>
       <Face :size="210" pose="play" />
       <h2>{{ t('{0} has the day off', NAME) }}</h2>
       <p class="dim">
-        {{ t('Tomorrow your class will be ready. Today, play whatever you like.') }}
+        {{
+          coming
+            ? t('Your class goes to {0}. Today, play whatever you like.', weekday(coming))
+            : t('Next week your classes will be ready. Today, play whatever you like.')
+        }}
       </p>
       <button class="btn main big" @click="call()">{{ t('Call {0} now', NAME) }}</button>
     </div>
@@ -242,195 +274,277 @@ const dots = computed(() =>
       </p>
     </div>
     <div v-else class="wide cl">
-      <Teacher
-        class="tea"
-        :text="line"
-        :size="128"
-        :pose="pose"
-        :mood="next ? undefined : 'happy'"
-        @more="more"
-      />
-      <section v-if="tasks.length" class="panel hw" :aria-label="t('Homework')">
-        <h2>{{ t('Homework') }}</h2>
-        <button v-for="x in tasks" :key="x.piece" class="row" :class="{ ok: x.done }" @click="doTask(x)">
-          <Icon :name="x.done ? 'check' : 'pencil'" /><span class="grow"
-            ><b>{{ card(x.piece)?.title }}</b
-            ><small>{{ task(x) }}</small></span
-          ><Icon name="play" :size="22" />
-        </button>
-      </section>
-      <section v-if="lesson" class="panel les" :aria-label="t('Lesson')">
-        <div class="grow">
-          <p class="kick">{{ t('Lesson') }}</p>
-          <h2>{{ lesson.title }}</h2>
-          <p v-if="lesson.notes" class="dim">{{ lesson.notes.map(pitch).join(' · ') }}</p>
-        </div>
-        <div class="acts">
-          <button class="btn main" @click="go({ learn: lesson.id })">{{ t('Begin') }}</button><button
-            class="btn soft"
-            @click="finish(lesson.id)"
+      <Teacher class="tea" :text="line" :pose="pose" :mood="nextItem ? undefined : 'happy'" stage @more="more"
+        ><p class="wh">{{ which }}</p>
+        <div class="now">
+          <template v-if="!onDay"
+            ><button v-if="owed.length" class="btn main big" @click="play(homework(owed[0]))">
+              <Icon name="pencil" :size="24" />{{ t('Do the homework') }}</button
+            ><button class="btn big" :class="owed.length ? 'dark' : 'main'" @click="oneMore()">
+              {{ t('Have a class today') }}
+            </button></template
+          ><template v-else-if="nextItem"
+            ><button class="btn main big go" @click="play(nextItem)">
+              <Icon name="play" :size="28" />{{ begun ? t('Go on with it') : t('Begin the class') }}</button
+            ><span class="num">{{ minutes }} min</span></template
+          ><button v-else-if="owed.length" class="btn dark big" @click="play(homework(owed[0]))">
+            <Icon name="pencil" :size="24" />{{ t('Do the homework') }}
+          </button>
+        </div></Teacher
+      >
+      <section v-if="onDay" class="plan" :aria-label="t('Today’s class')">
+        <h2>
+          {{ finished ? t('What we did today') : t('What we will do today')
+          }}<span class="num">{{ total }} min</span>
+        </h2>
+        <ol>
+          <li
+            v-for="(x, i) in agenda"
+            :key="x.key"
+            :class="[
+              x.is,
+              x.is === 'step' && x.step.kind,
+              { ok: x.done, now: x === nextItem, open: open === x.key },
+            ]"
           >
-            {{ t('I already know this') }}
-          </button>
-        </div>
+            <button class="it" :aria-expanded="open === x.key" @click="open = open === x.key ? null : x.key">
+              <i
+                ><Icon v-if="x.done" name="check" :size="20" /><template v-else>{{ i + 1 }}</template></i
+              ><span class="grow"
+                ><b>{{ x.title }}</b
+                ><small v-if="x.says">{{ x.says }}</small></span
+              ><span class="num">{{ x.minutes }} min</span><Icon name="next" :size="18" class="ch" />
+            </button>
+            <div v-if="open === x.key" class="more">
+              <template v-if="x.is === 'step' && it">
+                <button class="art press" :aria-label="it.title" @click="go({ piece: it.id })">
+                  <DrillCover v-if="it.made" :card="it" wide /><Cover v-else :card="it" wide />
+                  <span class="m"
+                    ><Level :n="it.level" />{{
+                      x.step.bars
+                        ? placed({ piece: it.id, bars: x.step.bars }, true)
+                        : it.made
+                          ? it.subtitle
+                          : t(it.composer)
+                    }}<span class="num">{{ mmss(it.duration) }}</span></span
+                  >
+                </button>
+                <button v-if="offer" class="why" @click="sheet = 'why'">
+                  {{ why(x.step) }} <b>{{ t('Why?') }}</b>
+                </button>
+                <p v-else-if="why(x.step)" class="why">{{ why(x.step) }}</p>
+              </template>
+              <div class="acts">
+                <button class="btn" :class="x === nextItem ? 'main' : 'soft'" @click="play(x)">
+                  <Icon name="play" :size="22" />{{
+                    x.done ? t('Again') : x.is === 'step' || x.is === 'task' ? t('Play') : t('Begin')
+                  }}</button
+                ><button
+                  v-if="x.is === 'step' && x.step.kind === 'work'"
+                  class="btn soft"
+                  @click="sheet = 'works'"
+                >
+                  {{ t('Choose another') }}</button
+                ><button v-if="x.is === 'lesson' && !x.done" class="btn soft" @click="put(x)">
+                  {{ t('I already know this') }}</button
+                ><button v-else-if="x.is === 'step' || x.is === 'exam'" class="btn soft" @click="put(x)">
+                  {{ x.done ? t('Not done yet') : t('Not today') }}
+                </button>
+              </div>
+            </div>
+          </li>
+        </ol>
       </section>
-      <section v-if="steps.length" class="day" :aria-label="t('Today’s class')">
-        <div class="hd">
-          <h2>{{ t('Today’s class') }}</h2>
-          <button @click="sheet = 'minutes'">
-            <span class="num">{{ minutes }} min</span><Icon name="next" :size="18" />
-          </button>
-        </div>
-        <Strip :steps="steps" :done="oks" :at="at" @pick="at = $event" />
-        <article v-if="step && it" :key="step.piece" class="st">
-          <button class="art press" :aria-label="it.title" @click="go({ piece: it.id })">
-            <DrillCover v-if="it.made" :card="it" wide /><Cover v-else :card="it" wide />
-            <span class="tx"
-              ><strong>{{ it.title }}</strong
-              ><span class="m"
-                ><Level :n="it.level" />{{
-                  step.bars
-                    ? placed({ piece: it.id, bars: step.bars }, true)
-                    : it.made
-                      ? it.subtitle
-                      : t(it.composer)
-                }}<span class="num">{{ mmss(it.duration) }}</span></span
-              ></span
-            >
-          </button>
-          <button v-if="offer" class="why" @click="sheet = 'why'">
-            {{ why(step) }} <b>{{ t('Why?') }}</b>
-          </button>
-          <p v-else class="why">{{ why(step) }}</p>
-          <div class="acts">
-            <button class="btn main big go" @click="play(step)">
-              <Icon name="play" :size="28" />{{ oks[at] ? t('Again') : t('Play')
-              }}<span v-if="speed !== 100" class="num pc">{{ speed }} %</span>
+      <section v-else-if="tasks.length" class="plan" :aria-label="t('Homework')">
+        <h2>{{ t('Homework') }}</h2>
+        <ol>
+          <li v-for="(x, i) in tasks" :key="x.piece" class="task" :class="{ ok: x.done, now: x === owed[0] }">
+            <button class="it" @click="play(homework(x))">
+              <i
+                ><Icon v-if="x.done" name="check" :size="20" /><template v-else>{{ i + 1 }}</template></i
+              ><span class="grow"
+                ><b>{{ card(x.piece)?.title }}</b
+                ><small>{{ task(x) }}</small></span
+              ><Icon name="play" :size="20" />
             </button>
-            <button v-if="step.kind === 'work'" class="btn soft" @click="sheet = 'works'">
-              {{ t('Choose another') }}</button><button class="btn soft" @click="pass1(step)">
-              {{ oks[at] ? t('Not done yet') : t('Skip it') }}
-            </button>
-          </div>
-        </article>
+          </li>
+        </ol>
       </section>
-      <aside>
-        <section v-if="unit && p" class="panel un">
-          <p class="kick"><Level :n="unit.level" />{{ t('Your unit') }}</p>
-          <h2>{{ unit.title }}</h2>
-          <p>{{ unit.aim }}</p>
-          <ul>
-            <li v-for="[name, [n, all]] in dots" :key="name" :class="{ ok: n === all }">
-              <Icon :name="n === all ? 'check' : 'music'" :size="20" /><b>{{ t(name) }}</b
-              ><span class="num">{{ n }}/{{ all }}</span>
-            </li>
-          </ul>
-          <p v-if="following" class="dim nx">{{ t('Next: {0}', following.title) }}</p>
-          <div class="acts">
-            <button class="btn soft" @click="sheet = 'road'">{{ t('See the whole road') }}</button><button
-              class="btn soft"
-              @click="pass(unit)"
-            >
-              {{ t('I already know this') }}
-            </button>
-          </div>
-        </section>
-        <section v-else-if="course.length" class="panel un">
-          <h2>{{ t('You have reached the end of the road') }}</h2>
-          <p>{{ phrase('end') }}</p>
-          <div class="acts">
-            <button class="btn soft" @click="sheet = 'road'">{{ t('See the whole road') }}</button>
-          </div>
-        </section>
-        <section class="panel lv">
-          <button class="row" @click="sheet = 'level'">
-            <Level :n="level" /><span class="grow"
-              ><b>{{ t('Your level') }}</b
-              ><small>{{ t(LEVELS[level]) }}</small></span
-            ><Icon name="next" :size="20" />
+      <section class="wek" :aria-label="t('Your week')">
+        <h2>
+          {{ t('Your week')
+          }}<button @click="sheet = 'days'">
+            {{ plural(ofWeek, 'class', 'classes') }}<Icon name="pencil" :size="18" />
           </button>
-          <div class="acts">
-            <button class="btn soft" @click="harder(-1)">{{ t('Too hard') }}</button><button
-              class="btn soft"
-              @click="harder(1)"
-            >
-              {{ t('Too easy') }}
-            </button>
-          </div>
-        </section>
-        <section class="panel lv">
-          <button class="row" @click="sheet = 'memory'">
-            <Icon name="pencil" /><span class="grow"
-              ><b>{{ t('What {0} remembers', NAME) }}</b
-              ><small>{{ recalled }}</small></span
-            ><Icon name="next" :size="20" />
-          </button>
-        </section>
-        <section v-if="proposed" class="panel un exm">
-          <p class="kick"><Icon name="pencil" :size="20" />{{ t('An exam?') }}</p>
-          <h2>{{ proposed.title }}</h2>
-          <p>
-            {{ t('I think you are ready for it. If you would rather practise first, that is there too.') }}
+        </h2>
+        <WeekStave />
+        <div v-if="aim" class="aim">
+          <p class="kick">
+            {{ closing && ofWeek > 1 ? t('On {0}', weekday(closing.day)) : t('What the week is for') }}
           </p>
-          <div class="acts">
-            <button class="btn main" @click="go({ exam: proposed.id })">
-              {{ t('Let us see') }}</button><button class="btn soft" @click="putOff(proposed)">
-              {{ t('Another day') }}
-            </button>
-          </div>
-        </section>
-        <section v-if="lessons.length" class="panel lv">
-          <button class="row" @click="go({ learn: '' })">
-            <Icon name="music" /><span class="grow"
-              ><b>{{ teacher?.instrument.title }}</b
-              ><small>{{ t('Its notes, one by one, and the lessons') }}</small></span
-            ><Icon name="next" :size="20" />
+          <b>{{ aim.title }}</b>
+          <p v-if="aim.says">{{ aim.says }}</p>
+        </div>
+        <div class="doors">
+          <button class="btn soft" @click="sheet = 'talk'">{{ t('Talk to {0}', NAME) }}</button><button
+            class="btn soft"
+            @click="sheet = 'own'"
+          >
+            {{ t('On my own') }}
           </button>
-        </section>
-        <section class="panel lv">
-          <button class="row" @click="go({ theory: '' })">
-            <Icon name="class" /><span class="grow"
-              ><b>{{ t('Reading and theory') }}</b
-              ><small>{{ t('With {0}, without an instrument', HEAD) }}</small></span
-            ><Icon name="next" :size="20" />
-          </button>
-        </section>
-        <section class="panel lv">
-          <h2>{{ t('Games') }}</h2>
-          <Games />
-        </section>
-        <section class="panel lv">
-          <button class="row" @click="go({ exam: '' })">
-            <Icon name="pencil" /><span class="grow"
-              ><b>{{ t('Exams') }}</b
-              ><small>{{ t('Reading, rhythm, theory, positions and works, by grades') }}</small></span
-            ><Icon name="next" :size="20" />
-          </button>
-          <button class="row" @click="go({ prizes: true })">
-            <Icon name="progress" /><span class="grow"
-              ><b>{{ t('Prizes') }}</b
-              ><small>{{ t('Your medals and your certificates') }}</small></span
-            ><Icon name="next" :size="20" />
-          </button>
-        </section>
-        <section class="panel me">
-          <Toggle
-            v-if="Ear.possible"
-            v-model="settings.ear"
-            :label="t('Listen to me play')"
-            :note="t('So that I can tell you which notes did not come out')"
-          />
-          <div class="acts">
-            <button class="btn soft" @click="rest()">{{ t('Take the day off') }}</button><button
-              class="btn soft"
-              @click="leave()"
-            >
-              {{ t('Leave {0} for good', NAME) }}
-            </button>
-          </div>
-        </section>
-      </aside>
+        </div>
+      </section>
     </div>
+    <Sheet v-if="sheet === 'talk'" :title="t('What would you like to tell me?')" @close="sheet = ''">
+      <div class="rows">
+        <button class="row" @click="sheet = 'minutes'">
+          <Icon name="speed" /><span class="grow"
+            ><b>{{ t('How long I have today') }}</b
+            ><small>{{ minutes }} min</small></span
+          ><Icon name="next" :size="20" /></button
+        ><button class="row" @click="sheet = 'days'">
+          <Icon name="class" /><span class="grow"
+            ><b>{{ t('The days I can') }}</b
+            ><small>{{ wanted.map((i) => weekday(week.from + i, 'short')).join(' · ') }}</small></span
+          ><Icon name="next" :size="20" /></button
+        ><button
+          v-if="onDay"
+          class="row"
+          @click="
+            sheet = '';
+            rest();
+          "
+        >
+          <Icon name="moon" /><span class="grow"
+            ><b>{{ t('I cannot today') }}</b
+            ><small>{{ t('I will find it another day') }}</small></span
+          ></button
+        ><button v-if="course.length" class="row" @click="tell(-1)">
+          <Icon name="down" /><span class="grow"
+            ><b>{{ t('It is too hard') }}</b
+            ><small>{{ t('We go back one unit') }}</small></span
+          ></button
+        ><button v-if="course.length" class="row" @click="tell(1)">
+          <Icon name="up" /><span class="grow"
+            ><b>{{ t('It is too easy') }}</b
+            ><small>{{ t('We go on to the next unit') }}</small></span
+          ></button
+        ><button class="row" @click="sheet = 'works'">
+          <Icon name="music" /><span class="grow"
+            ><b>{{ t('I would like to study another work') }}</b
+            ><small v-if="work">{{ t('Now, “{0}”', card(work)?.title) }}</small></span
+          ><Icon name="next" :size="20" /></button
+        ><button v-if="course.length" class="row" @click="sheet = 'road'">
+          <Icon name="follow" /><span class="grow"
+            ><b>{{ t('Where the course goes') }}</b
+            ><small>{{ unit ? unit.title : t('You have reached the end of the road') }}</small></span
+          ><Icon name="next" :size="20" /></button
+        ><button class="row" @click="sheet = 'memory'">
+          <Icon name="pencil" /><span class="grow"
+            ><b>{{ t('What do you remember of me?') }}</b
+            ><small>{{ recalled }}</small></span
+          ><Icon name="next" :size="20" /></button
+        ><button class="row" @click="sheet = 'level'">
+          <Level :n="level" /><span class="grow"
+            ><b>{{ t('Your level') }}</b
+            ><small>{{ t(LEVELS[level]) }}</small></span
+          ><Icon name="next" :size="20" /></button
+        ><button
+          class="row"
+          @click="
+            sheet = '';
+            more();
+          "
+        >
+          <Icon name="spark" /><span class="grow"
+            ><b>{{ t('Give me some advice on the app') }}</b></span
+          >
+        </button>
+      </div>
+      <Toggle
+        v-if="Ear.possible"
+        v-model="settings.ear"
+        :label="t('Listen to me play')"
+        :note="t('So that I can tell you which notes did not come out')"
+      />
+      <button class="btn soft wd" @click="leave()">{{ t('Leave {0} for good', NAME) }}</button>
+    </Sheet>
+    <Sheet v-if="sheet === 'own'" :title="t('On my own')" @close="sheet = ''">
+      <p class="dim">
+        {{ t('None of this is homework: it is there for whenever you feel like it.') }}
+      </p>
+      <div class="rows">
+        <button v-if="lessons.length" class="row" @click="go({ learn: '' })">
+          <Icon name="music" /><span class="grow"
+            ><b>{{ teacher?.instrument.title }}</b
+            ><small>{{ t('Its notes, one by one, and the lessons') }}</small></span
+          ><Icon name="next" :size="20" /></button
+        ><button class="row" @click="go({ theory: '' })">
+          <Icon name="class" /><span class="grow"
+            ><b>{{ t('Reading and theory') }}</b
+            ><small>{{ t('With {0}, without an instrument', HEAD) }}</small></span
+          ><Icon name="next" :size="20" /></button
+        ><Games /><button class="row" @click="go({ exam: '' })">
+          <Icon name="pencil" /><span class="grow"
+            ><b>{{ t('Exams') }}</b
+            ><small>{{ t('Reading, rhythm, theory, positions and works, by grades') }}</small></span
+          ><Icon name="next" :size="20" /></button
+        ><button class="row" @click="go({ prizes: true })">
+          <Icon name="progress" /><span class="grow"
+            ><b>{{ t('Prizes') }}</b
+            ><small>{{ t('Your medals and your certificates') }}</small></span
+          ><Icon name="next" :size="20" /></button
+        ><button class="row" @click="tab('library')">
+          <Icon name="library" /><span class="grow"
+            ><b>{{ t('I choose what I play') }}</b
+            ><small>{{ t('All the pieces, in the library') }}</small></span
+          ><Icon name="next" :size="20" />
+        </button>
+      </div>
+    </Sheet>
+    <Sheet v-if="sheet === 'days'" :title="t('Which days can you?')" @close="sheet = ''">
+      <div class="dys">
+        <button
+          v-for="i in 7"
+          :key="i"
+          class="btn soft"
+          :aria-pressed="wanted.includes(i - 1)"
+          @click="can(i - 1)"
+        >
+          {{ weekday(week.from + i - 1) }}
+        </button>
+      </div>
+      <p class="dim">
+        {{ t('If one day it cannot be, I move the class to another. Nothing happens.') }}
+      </p>
+      <h3>{{ t('Shall something remind you?') }}</h3>
+      <p class="dim">
+        {{
+          t(
+            'Only if you like. In your calendar they are at their time every week, with a reminder ten minutes before.',
+          )
+        }}
+      </p>
+      <label class="at"
+        ><span>{{ t('At what time?') }}</span
+        ><input v-model.lazy="at" type="time"
+      /></label>
+      <div class="acts">
+        <button class="btn soft" @click="toCalendar()">
+          <Icon name="download" />{{ t('To my calendar') }}</button
+        ><button class="btn soft" @click="toGoogle()">{{ t('To Google Calendar') }}</button>
+      </div>
+      <Toggle
+        v-if="able || reminds"
+        v-model="reminds"
+        :label="t('Let the app remind me')"
+        :note="
+          t(
+            'A notice on the days with a class, if I have not come yet. Android chooses the moment, and may miss one.',
+          )
+        "
+      />
+    </Sheet>
     <Why v-if="sheet === 'why' && offer" :offer="offer" @close="sheet = ''" />
     <Sheet v-if="sheet === 'minutes'" :title="t('How long do you have today?')" @close="sheet = ''">
       <div class="mins">
@@ -535,7 +649,8 @@ const dots = computed(() =>
 <style scoped>
 .cl {
   display: grid;
-  gap: 20px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 26px 44px;
   align-items: start;
 }
 .out {
@@ -543,79 +658,177 @@ const dots = computed(() =>
   align-items: center;
   gap: 8px;
   min-height: 44px;
-  margin-bottom: 8px;
   color: var(--dim);
   font-weight: 600;
 }
-.day {
-  background: var(--bg2);
-  border-radius: 28px;
-  padding: 18px 18px 20px;
+/* ── The teacher, and the one thing to do now ── */
+.tea {
+  --fig: min(30vh, 260px);
 }
-.hd {
+.wh {
+  order: -1;
+  color: var(--inner);
+  font: 700 16px var(--display);
+  animation: none;
+}
+.now {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 18px;
+}
+.now .big {
+  flex: 1 1 auto;
+}
+.now .num {
+  opacity: 0.65;
+  font-weight: 600;
+}
+.dark {
+  background: #8d7d6638;
+  color: inherit;
+}
+h2 {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 6px;
+  gap: 12px;
+  min-height: 44px;
+  margin-bottom: 8px;
+  font-size: 23px;
 }
-h2 {
-  font-size: 24px;
+h2 .num,
+h2 button {
+  color: var(--dim);
+  font: 600 16px var(--body, inherit);
 }
-.hd button {
+h2 button {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   min-height: 44px;
-  color: var(--amber);
-  font-weight: 600;
 }
-.st {
-  margin-top: 8px;
-  animation: st 0.4s var(--ease);
+/* ── What is done today, one thing after another ── */
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+li {
+  position: relative;
+}
+li:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  left: 18px;
+  top: 50px;
+  bottom: -12px;
+  width: 2px;
+  background: rgb(var(--ink-rgb) / 18%);
+}
+.it {
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr) auto 18px;
+  align-items: center;
+  gap: 0 14px;
+  width: 100%;
+  min-height: 64px;
+  padding: 8px 0;
+  text-align: left;
+}
+.task .it {
+  grid-template-columns: 38px minmax(0, 1fr) auto;
+}
+i {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 2.5px solid rgb(var(--ink-rgb) / 35%);
+  background: var(--bg);
+  color: var(--dim);
+  font: 700 17px var(--display);
+}
+.now > .it i {
+  background: var(--coral);
+  border-color: var(--coral);
+  color: var(--on);
+}
+.ok > .it i {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: var(--on);
+}
+.ok > .it b {
+  color: var(--dim);
+}
+.it b {
+  display: block;
+  font: 700 18px/1.2 var(--display);
+}
+.it .num {
+  color: var(--dim);
+  font-size: 15.5px;
+  white-space: nowrap;
+}
+.ch {
+  color: var(--dim);
+  transition: transform 0.2s;
+}
+.open .ch {
+  transform: rotate(90deg);
+}
+small {
+  display: block;
+  margin-top: 2px;
+  color: var(--dim);
+  font-size: 15.5px;
+  line-height: 1.3;
+}
+.more {
+  padding: 4px 0 18px 52px;
+  animation: st 0.3s var(--ease);
 }
 @keyframes st {
   from {
     opacity: 0;
-    transform: translateY(8px);
+    transform: translateY(-6px);
   }
 }
 .art {
   position: relative;
   display: block;
   width: 100%;
-  height: clamp(150px, 24vh, 230px);
-  border-radius: 22px;
+  height: clamp(120px, 18vh, 170px);
+  border-radius: 20px;
   overflow: hidden;
   contain: paint;
   text-align: left;
 }
-.tx {
+.m {
   position: absolute;
   inset: auto 0 0;
-  display: grid;
-  gap: 4px;
-  padding: 60px 18px 14px;
-  background: linear-gradient(#07161c00, #07161ce0);
-}
-.tx strong {
-  font: 800 clamp(23px, 4vw, 32px)/1.08 var(--display);
-}
-.m {
   display: flex;
   align-items: center;
   gap: 9px;
+  padding: 40px 14px 11px;
+  background: linear-gradient(#07161c00, #07161ce0);
   color: #dbe6e6;
-  font-size: 16px;
+  font-size: 15.5px;
 }
 .why {
   display: block;
   min-height: 44px;
-  font-size: 18px;
-  margin: 12px 4px 14px;
+  margin: 10px 0 12px;
+  font-size: 17px;
+  line-height: 1.35;
   text-align: left;
 }
 .why b {
-  color: var(--amber);
+  color: var(--gold);
   font-weight: 600;
   white-space: nowrap;
 }
@@ -624,100 +837,83 @@ h2 {
   flex-wrap: wrap;
   gap: 10px;
 }
-.go {
-  flex: 1 1 100%;
-}
-.acts .soft {
+.acts .btn {
   flex: 1 1 auto;
-  padding-inline: 14px;
+  padding-inline: 16px;
 }
-.pc {
-  opacity: 0.75;
+/* ── The week ── */
+.aim {
+  margin-top: 8px;
+  padding: 15px 18px;
+  border-radius: 20px;
+  background: var(--bg2);
 }
-aside {
-  display: grid;
-  gap: 16px;
+.aim b {
+  font: 700 19px/1.25 var(--display);
 }
-.panel {
-  margin: 0;
+.aim p {
+  margin-top: 4px;
+  color: var(--dim);
+  font-size: 16px;
+  line-height: 1.35;
 }
-.kick {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  color: var(--amber);
+.aim .kick {
+  margin: 0 0 3px;
+  color: var(--gold);
   font-weight: 600;
-  margin-bottom: 6px;
 }
-.un h2 {
-  margin-bottom: 8px;
-}
-ul {
-  list-style: none;
-  margin: 16px 0;
-  padding: 0;
+.doors {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 20px;
+  gap: 12px;
+  margin-top: 16px;
 }
-li {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  color: var(--dim);
+.doors .btn {
+  flex: 1 1 150px;
+  min-height: 54px;
+  padding-inline: 12px;
 }
-li b {
-  font-weight: 600;
+/* ── What waits behind the doors ── */
+.rows {
+  display: grid;
+  margin-bottom: 12px;
 }
-li.ok {
-  color: var(--teal);
-}
-.nx {
-  margin-bottom: 14px;
-}
-.exm .acts {
-  margin-top: 14px;
-}
-.lv .row {
+.rows :deep(.row) {
   width: 100%;
-  min-height: 52px;
+  gap: 14px;
+  min-height: 62px;
+  padding-block: 7px;
   text-align: left;
-  margin-bottom: 10px;
 }
 .row b,
 .pick b {
   display: block;
   font-weight: 600;
 }
-small {
-  display: block;
-  color: var(--dim);
-  font-size: 15px;
+.dys {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(128px, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
 }
-.les {
-  grid-column: 1 / -1;
+.dys .btn {
+  text-transform: capitalize;
+}
+.at {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: 14px 24px;
+  justify-content: space-between;
+  gap: 14px;
+  margin: 12px 0;
+  font-weight: 600;
 }
-.les .grow {
-  flex: 1 1 240px;
-}
-.hw {
-  grid-column: 1 / -1;
-  padding-bottom: 8px;
-}
-.hw .row {
-  width: 100%;
-  min-height: 62px;
-  text-align: left;
-}
-.hw .ok {
-  color: var(--teal);
-}
-.me .acts {
-  margin-top: 12px;
+.at input {
+  min-height: 50px;
+  padding: 0 14px;
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  background: var(--bg);
+  font-size: 19px;
 }
 .meet {
   display: grid;
@@ -738,7 +934,8 @@ small {
   gap: 10px;
   margin-bottom: 14px;
 }
-.mins [aria-pressed='true'] {
+.mins [aria-pressed='true'],
+.dys [aria-pressed='true'] {
   background: var(--ink);
   color: var(--bg);
 }
@@ -777,12 +974,36 @@ h3 {
 .as {
   min-height: 62px;
 }
+.rows .lv {
+  width: 24px;
+  gap: 1.5px;
+}
+@media (max-width: 520px) {
+  .tea .num {
+    display: none;
+  }
+}
+/* With room, she stands beside what she says, and the week beside the day */
 @media (min-width: 900px) {
   .cl {
-    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
   .tea {
     grid-column: 1 / -1;
+    flex-direction: row !important;
+    align-items: flex-end !important;
+  }
+  .tea :deep(.say) {
+    flex: 1;
+    align-self: flex-end !important;
+    margin: 0 0 14px -4px !important;
+    border-radius: 26px 26px 26px 6px !important;
+  }
+  .tea :deep(.nm) {
+    display: none;
+  }
+  .now .big {
+    flex: 0 0 auto;
   }
 }
 </style>

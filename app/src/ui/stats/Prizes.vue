@@ -117,7 +117,7 @@ strong {
   font: 800 44px/1 var(--display);
 }
 .st {
-  color: var(--amber);
+  color: var(--gold);
 }
 .wk {
   display: flex;

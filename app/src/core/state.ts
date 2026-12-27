@@ -39,6 +39,7 @@ const DEFAULTS: Settings = {
   sort: 'level',
   reverse: false,
   zoom: 1,
+  theme: 'night',
   paper: 'paper',
   names: false,
   nameNow: false,

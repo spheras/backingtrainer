@@ -9,7 +9,8 @@ import { back, go, route, swap } from '../core/nav';
 import { doingOf } from '../core/doing';
 import { isKeyboard } from '../core/hands';
 import { finish, kinds, known, learnt, lessons, ordered, positionsOf, range } from '../core/notes';
-import { pitch } from '../core/teacher';
+import { pitch, teaching } from '../core/teacher';
+import { nextItem, start } from '../core/agenda';
 import { kids, tutorPrefs } from '../core/state';
 import { dress, instrument, teacher, type Page as Step } from '../core/teachers';
 import ByEar from '../ui/ByEar.vue';
@@ -111,6 +112,8 @@ const following = computed(() => {
   return lessons.value.find((x) => x.id === l[l.indexOf(route.learn!) + 1]);
 });
 
+/** In class it is the class that goes on */
+const then = computed(() => (teaching.value && !kids.value && route.lesson ? nextItem.value : null));
 /* ── The map ── */
 /** The note that the instrument shows: one that is known, to begin with */
 const seen = ref<number | null>(
@@ -187,6 +190,10 @@ function openLesson(id: string) {
             ><button class="btn main" @click="on">
               {{ right || ear.on.value ? t('Next') : t('It came out') }}
             </button></template
+          ><template v-else-if="page.is === 'end' && then"
+            ><button class="btn main big" @click="start(then, true)">
+              {{ t('Go on with the class: {0}', then.title) }}</button
+            ><button class="btn soft" @click="back()">{{ t('Back to class') }}</button></template
           ><template v-else-if="page.is === 'end'"
             ><button
               v-if="following && !learnt(following)"
@@ -260,7 +267,7 @@ function openLesson(id: string) {
   font-size: 22px;
 }
 .kick {
-  color: var(--amber);
+  color: var(--gold);
   font-weight: 600;
   text-align: center;
 }
@@ -311,6 +318,6 @@ sub {
   color: var(--dim);
 }
 .ls svg.ok {
-  color: var(--teal);
+  color: var(--leaf);
 }
 </style>

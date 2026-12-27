@@ -366,7 +366,7 @@ h2 {
 }
 .cnt {
   font-weight: 700;
-  color: var(--amber);
+  color: var(--gold);
   white-space: nowrap;
 }
 .sb .row {
@@ -402,7 +402,7 @@ footer .lead {
   font: 800 21px var(--display);
 }
 .mk.ok {
-  color: var(--teal);
+  color: var(--leaf);
 }
 .mk.top {
   background: #e0ad45;
@@ -447,7 +447,7 @@ footer .lead {
   height: 76px;
 }
 .kick {
-  color: var(--amber);
+  color: var(--gold);
   font-weight: 600;
   margin-bottom: 4px;
 }
@@ -462,7 +462,7 @@ footer .lead {
   font-weight: 600;
 }
 .mark.pass span {
-  color: var(--teal);
+  color: var(--leaf);
 }
 .acts {
   display: flex;
@@ -476,11 +476,11 @@ footer .lead {
   margin-left: 10px;
 }
 .yes {
-  color: var(--teal);
+  color: var(--leaf);
   font-weight: 700;
 }
 .no {
-  color: var(--coral);
+  color: var(--flame);
   font-weight: 700;
 }
 .wd {

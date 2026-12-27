@@ -108,7 +108,7 @@ b {
 em {
   font-style: normal;
   font-weight: 600;
-  color: var(--amber);
+  color: var(--gold);
 }
 small {
   font-size: 16px;

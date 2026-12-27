@@ -44,16 +44,15 @@ import { NOTES } from '../audio/pitch';
 import { LATE, arrow, brackets, circle, ratingFor } from '../core/verdict';
 import { attach, hearing, note } from '../core/heard';
 import { interval } from '../core/instruments';
+import { after as nextInClass, start as onto, type Item } from '../core/agenda';
 import { following, placed as whereIs } from '../core/coach';
 import {
-  after as nextInClass,
   briefing,
-  card as cardById,
   command,
   measured,
   news,
-  onward,
   order,
+  pace,
   SIGNS,
   teaching,
   today,
@@ -1540,7 +1539,7 @@ function close_review() {
 /** Going back to a place that resisted, as a part of the class */
 const pending = computed(() =>
   route.lesson && !kids.value && loop.value
-    ? today.value.steps.find((s) => s.kind === 'recall' && s.piece === props.card.id)
+    ? today.value.steps.find((s) => !!s.bars && s.piece === props.card.id && `${s.bars}` === `${loop.value}`)
     : undefined,
 );
 /** In class nobody is left without knowing what comes now: whenever nothing sounds, the teacher says it, and a button does it */
@@ -1582,7 +1581,7 @@ const turn = computed<{ says: string; label: string; icon: string; go: () => voi
       next = upcoming.value,
       ok = !r || r.accuracy >= 0.9;
     // Slower once, and that is all: it is one more day, and there will be others
-    if (!ok && slow >= Math.max(0.5, pending.value.rate! - 0.16))
+    if (!ok && slow >= Math.max(0.5, (pending.value.rate ?? pace(i.id)) - 0.16))
       return {
         says: phrase('slower', Math.round(slow * 100)),
         label: t('Again at {0}%', Math.round(slow * 100)),
@@ -1591,7 +1590,9 @@ const turn = computed<{ says: string; label: string; icon: string; go: () => voi
       };
     const won = ok
       ? news(i.id, { piece: i.id, at: Date.now(), takes: sess.takes, completed: false, rate: sess.rate })
-      : phrase('placeStill', whereIs({ piece: i.id, bars: pending.value.bars! }, true));
+      : pending.value.kind !== 'recall'
+        ? `${phrase('enough')} ${phrase('given')}`
+        : phrase('placeStill', whereIs({ piece: i.id, bars: pending.value.bars! }, true));
     return {
       says: ok ? `${won} ${phrase('on')}`.trim() : won,
       label: command({ do: 'on' }, next),
@@ -1630,8 +1631,9 @@ const turn = computed<{ says: string; label: string; icon: string; go: () => voi
   }
   return { says: phrase('stopped'), label: t('Go on from here'), icon: 'play', go: () => void play() };
 });
+const onward = (x: Item) => void onto(x, true);
 const upcoming = computed(() =>
-  route.lesson ? (kids.value ? null : cardById(nextInClass(props.card.id)?.piece ?? '')) : undefined,
+  route.lesson ? (kids.value ? null : nextInClass(props.card.id)) : undefined,
 );
 
 /* ── What each button does, the first times ── */
@@ -2513,7 +2515,7 @@ const rated = (r: Rating) => {
         !coming &&
         !making &&
         !picking &&
-        !loop &&
+        (!loop || pending) &&
         !thinking &&
         !kept &&
         !report

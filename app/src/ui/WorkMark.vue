@@ -47,10 +47,10 @@ function open() {
   margin-left: 10px;
 }
 .ok span {
-  color: var(--teal);
+  color: var(--leaf);
 }
 .top span {
-  color: var(--amber);
+  color: var(--gold);
 }
 .acts {
   display: flex;

@@ -3,7 +3,7 @@ import { NOTES as NAMES } from '../audio/pitch';
 import { sights, type Sight } from './brief';
 import { drillCard } from './exercises';
 import { isDrill, read } from './drills';
-import { t, tone } from './i18n';
+import { lang, t, tone } from './i18n';
 import {
   cardOf,
   declare,
@@ -38,18 +38,7 @@ import {
   type Step,
   type Task,
 } from './lesson';
-import {
-  follow,
-  kids,
-  patchState,
-  pieces,
-  profile,
-  saveTutor,
-  sessions,
-  stateOf,
-  states,
-  tutorPrefs,
-} from './state';
+import { follow, kids, pieces, profile, saveTutor, sessions, stateOf, states, tutorPrefs } from './state';
 import {
   instrument,
   OURS_ID,
@@ -60,12 +49,13 @@ import {
   type Teacher,
   type Unit,
 } from './teachers';
-import { leftIn, lessonOf, log } from './notes';
+import { learnt, leftIn, lessonOf, lessons, log } from './notes';
 import { grown } from './child';
-import { swap } from './nav';
 import { dayNo } from './tutor';
 import { hardest } from './practice';
 import type { PieceCard, PieceInfo, Rating, Session, Today } from './types';
+import { pieceInfo } from './content';
+import { calendar, DAYS, goal, monday, stage, type Bars, type Stage, type Week } from './week';
 
 /** The class: that of today, where the course goes, and what is said. Who gives it, and how, comes from the library of the teacher at hand
  *  (core/teachers.ts); the rules are in core/lesson.ts, and what is worth playing, in core/tutor.ts. */
@@ -151,7 +141,7 @@ export function standing(x: Teacher) {
     last: sessions.value.filter((s) => (s.teacher ?? OURS_ID) === x.id).at(-1)?.at,
   };
 }
-/** Given the day off, the teacher is not seen until tomorrow, unless one calls */
+/** Given the day off, the teacher is not seen until the next day, unless one calls */
 export const resting = computed(() => hired.value && !kids.value && tutorPrefs.value.free === day());
 /** Whoever was here before the teacher, or filled in the form, has not been introduced yet */
 export const stranger = computed(
@@ -263,32 +253,117 @@ const parts = computed<Parts & { place?: Place }>(() => {
     friend: friend !== w && friend !== s ? friend : undefined,
   };
 });
+/* ── The week ────────────────────────────────────────── */
+export const wanted = computed(() => tutorPrefs.value.days ?? DAYS);
+export const setDays = (days: number[]) => saveTutor({ days, today: undefined });
+/** This one. The first one there is begins today, whatever day it is: nobody signs up to be told to come back tomorrow. */
+export const week = computed<Week>(() => {
+  const w = tutorPrefs.value.week,
+    from = monday(day());
+  return w?.from === from
+    ? w
+    : w
+      ? { from, since: from, held: [] }
+      : { from, since: day(), held: [], more: [day()] };
+});
+export const days = computed(() => calendar(day(), wanted.value, week.value, tutorPrefs.value.free));
+/** Those with a class, held or to come; and which one is that of today, if there is one */
+const classes = computed(() => days.value.filter((d) => d.is !== 'rest')),
+  here = computed(() => classes.value.findIndex((d) => d.day === day()));
+export const onDay = computed(() => here.value >= 0);
+export const nth = computed(() => here.value + 1);
+export const ofWeek = computed(() => classes.value.length);
+/** The first one there is after today, if it is this week */
+export const coming = computed(() => classes.value.find((d) => d.day > day())?.day);
+/** The name of a day (see dayNo): “Sunday” */
+export const weekday = (day: number, how: 'long' | 'short' = 'long') =>
+  new Date(1970, 0, 1 + day, 12).toLocaleDateString(lang.value, { weekday: how });
+/** On a day without a class, one more */
+export const oneMore = () =>
+  saveTutor({ week: { ...week.value, more: [...(week.value.more ?? []), day()] }, free: undefined });
+/** How many bars a piece has is only known once it has been opened */
+const length = shallowRef<Record<string, number>>({});
+export const measured = (id: string, bars: number) => (length.value = { ...length.value, [id]: bars });
+/** Looks for it beforehand, to share the work out among the classes of the week */
+export async function measure(id: string) {
+  const c = cards.value.get(id);
+  if (!c || length.value[id]) return;
+  const i = await pieceInfo(c).catch(() => null);
+  if (i) measured(id, i.bars);
+}
+const readIn = (id: string) => {
+  const l = sessions.value.filter((s) => s.piece === id);
+  return (b: Bars) => l.some((s) => s.from <= b[0] && s.to >= b[1]);
+};
+/** What a class of this week does with the work: that of today, or one after it */
+const stageOf = (id: string, n: number): Stage =>
+  stage(n, ofWeek.value, length.value[id], !!stateOf(id).completed, readIn(id));
+/** As far as the week goes with the work: a bar, or null if it is the whole of it */
+export const reach = computed(() => {
+  const id = work.value;
+  if (!id) return null;
+  const to = classes.value.filter((d) => d.day >= day() && d.is === 'class').length;
+  return goal(Math.max(1, to), length.value[id], !!stateOf(id).completed, readIn(id));
+});
+/** The part of the work of today, if it is not all of it: “bars 1–16”, or “the first half” */
+export function partOf(s: Step): string {
+  if (s.kind !== 'work' || !s.bars) return '';
+  const all = length.value[s.piece];
+  if (s.bars[0] === 0 && all && s.bars[1] + 1 >= all * 0.4 && s.bars[1] + 1 <= all * 0.6)
+    return t('the first half');
+  if (all && s.bars[1] === all - 1 && s.bars[0] >= all * 0.4 && s.bars[0] <= all * 0.6)
+    return t('the second half');
+  return t('bars {0}–{1}', s.bars[0] + 1, s.bars[1] + 1);
+}
+export const listening = computed(
+  () => !!work.value && onDay.value && stageOf(work.value, nth.value).do === 'listen',
+);
+
+/** Lessons before the class: one, or some more for whoever begins and has several waiting */
+const LESSON = 5,
+  TASK = 3;
+export const minutesOf = { lesson: LESSON, task: TASK };
+const firstLessons = () => {
+  const l = unit.value ? leftIn(unit.value) : [];
+  return l.slice(0, l.length > 3 ? Math.max(1, Math.floor(minutes.value / 10)) : 1).map((x) => x.id);
+};
+/** Homework of another day that is still to be done */
+const owed = () => tasks.value.filter((x) => !x.done && dayNo(x.at) < day()).map((x) => x.piece);
 /** What was prepared this morning is what there is until tomorrow, whatever happens meanwhile */
 export const today = computed<Today>(() => {
   const kept = tutorPrefs.value.today;
-  return kept?.day === day() && kept.steps.every((s) => card(s.piece))
-    ? kept
-    : {
-        day: day(),
-        unit: unit.value?.id ?? null,
-        steps: plan(minutes.value, parts.value, rules.value).map((s) =>
-          s.kind === 'recall'
-            ? { ...s, bars: passage(parts.value.place!), rate: speed(parts.value.place!) }
-            : s,
-        ),
-        skip: [],
-      };
+  if (kept?.day === day() && kept.steps.every((s) => card(s.piece))) return kept;
+  const first = firstLessons(),
+    old = owed(),
+    // A class has the minutes that were said, with everything there is in it
+    room = Math.max(8, minutes.value - first.length * LESSON - old.length * TASK),
+    now = work.value ? stageOf(work.value, Math.max(1, nth.value)) : null;
+  return {
+    day: day(),
+    unit: unit.value?.id ?? null,
+    lessons: first,
+    tasks: old,
+    steps: plan(room, parts.value, rules.value).map((s) =>
+      s.kind === 'recall'
+        ? { ...s, bars: passage(parts.value.place!), rate: speed(parts.value.place!) }
+        : s.kind === 'work' && now?.do === 'part'
+          ? { ...s, bars: now.bars }
+          : s,
+    ),
+    skip: [],
+  };
 });
 export const settle = () =>
   tutorPrefs.value.today === today.value ? undefined : saveTutor({ today: today.value });
 const played = computed(() => {
-  const m = new Map<string, { seconds: number; finished: number; last: Session }>();
+  const m = new Map<string, { seconds: number; finished: number; laps: number; last: Session }>();
   for (const s of sessions.value) {
     if (dayNo(s.at) !== day()) continue;
     const x = m.get(s.piece);
     m.set(s.piece, {
       seconds: (x?.seconds ?? 0) + s.seconds,
       finished: (x?.finished ?? 0) + +s.completed,
+      laps: (x?.laps ?? 0) + s.loops,
       last: s,
     });
   }
@@ -296,7 +371,7 @@ const played = computed(() => {
 });
 export const done = (s: Step) => {
   const p = played.value.get(s.piece);
-  return today.value.skip.includes(s.piece) || (!!p && enough(s, p.seconds, p.finished, rules.value));
+  return today.value.skip.includes(s.piece) || (!!p && enough(s, p.seconds, p.finished, rules.value, p.laps));
 };
 export const next = computed(() => today.value.steps.find((s) => !done(s)) ?? null);
 export const left = computed(() => today.value.steps.filter((s) => !done(s)).length);
@@ -304,12 +379,21 @@ export const skip = (s: Step) =>
   saveTutor({ today: { ...today.value, skip: [...today.value.skip, s.piece] } });
 export const unskip = (s: Step) =>
   saveTutor({ today: { ...today.value, skip: today.value.skip.filter((x) => x !== s.piece) } });
-/** The one after this in the class, for the end of a piece */
-export const after = (piece: string) => {
+/** Half of a class is a class: what is written down on the week */
+const half = computed(() => {
   const l = today.value.steps,
-    i = l.findIndex((s) => s.piece === piece);
-  return l.slice(i + 1).find((s) => !done(s)) ?? l.find((s) => s.piece !== piece && !done(s)) ?? null;
-};
+    all = l.reduce((a, s) => a + s.minutes, 0),
+    got = l.reduce((a, s) => a + (played.value.has(s.piece) && done(s) ? s.minutes : 0), 0),
+    know = (today.value.lessons ?? []).filter((id) => {
+      const x = lessons.value.find((y) => y.id === id);
+      return x && learnt(x);
+    }).length;
+  return all > 0 && got > 0 && got + know * LESSON >= (all + (today.value.lessons?.length ?? 0) * LESSON) / 2;
+});
+watch(
+  () => teaching.value && !kids.value && half.value && !week.value.held.includes(day()),
+  (yes) => yes && void saveTutor({ week: { ...week.value, held: [...week.value.held, day()] } }),
+);
 /** The speed to play it at: the one that suits, for what is studied; the last one, for the exercises */
 export const pace = (piece: string) => {
   const s = today.value.steps.find((x) => x.piece === piece);
@@ -350,7 +434,7 @@ export function news(piece: string, now?: Lesson): string {
   return phrase(p.clean + 1 >= M.settled ? 'placeOver' : 'placeOut', placed(p, true));
 }
 /** On arriving: something settled the last day, or how one of the sides goes. Not every day, or nobody would listen. */
-function remembered(): string {
+export function remembered(): string {
   const { places, topics } = memory.value,
     then = Math.max(0, ...mine.value.map((s) => dayNo(s.at)).filter((d) => d < day())),
     won = places.find((p) => p.how === 'over' && p.last === then && p.clean === M.settled);
@@ -459,7 +543,7 @@ export function order(o: Order, rating: Rating): string {
 }
 
 /** The same, on a button. `next`: what comes after this in the class. */
-export const command = (o: Order, next?: PieceCard | null) =>
+export const command = (o: Order, next?: { title: string } | null) =>
   o.do === 'on'
     ? next
       ? t('Go on with the class: {0}', next.title)
@@ -470,17 +554,22 @@ export const command = (o: Order, next?: PieceCard | null) =>
         ? t('Repeat bar {0}', o.bars[0] + 1)
         : t('Repeat bars {0}–{1}', o.bars[0] + 1, o.bars[1] + 1);
 export const SIGNS = { on: 'class', bars: 'loop', again: 'play' } as const;
-/** In class one goes from stand to stand, and coming back is always to the class */
-export function onward(next: PieceCard) {
-  const s = today.value.steps.find((x) => x.piece === next.id);
-  void patchState(next.id, { rate: pace(next.id) });
-  void swap({ piece: next.id, stand: true, loop: s?.bars ?? null, suite: false, flowing: false });
+/** One that is known already gives its place in the class to the next one of the unit */
+export async function swapLesson(id: string) {
+  await settle();
+  const u = unit.value,
+    has = today.value.lessons ?? [],
+    to = u && leftIn(u).find((x) => x.id !== id && !has.includes(x.id));
+  await saveTutor({
+    lessons: [...(tutorPrefs.value.lessons ?? []), id],
+    today: {
+      ...today.value,
+      lessons: [...has.filter((x) => x !== id), ...(to && has.includes(id) ? [to.id] : [])],
+    },
+  });
 }
 
 /* ── Homework ────────────────────────────────────────── */
-const length = shallowRef<Record<string, number>>({});
-/** How many bars a piece has is only known once it has been opened */
-export const measured = (id: string, bars: number) => (length.value = { ...length.value, [id]: bars });
 export const tasks = computed(() =>
   (tutorPrefs.value.tasks ?? [])
     .filter((x) => card(x.piece))
@@ -542,7 +631,12 @@ export function greeting(): string {
   if (!sessions.value.length) return phrase('first');
   if (!today.value.steps.length) return phrase('empty');
   const old = tasks.value.filter((x) => dayNo(x.at) < day());
-  if (!n) return `${phrase('over')} ${phrase(tasks.value.some((x) => !x.done) ? 'tasks' : 'rest')}`;
+  if (!n)
+    return [
+      phrase('over'),
+      phrase(tasks.value.some((x) => !x.done) ? 'tasks' : 'rest'),
+      coming.value ? phrase('until', weekday(coming.value)) : phrase('weekOver'),
+    ].join(' ');
   if (left.value < today.value.steps.length)
     return `${left.value === 1 ? phrase('one') : phrase('left', left.value)} ${phrase('now', title(n.piece))}`;
   if (old.length)

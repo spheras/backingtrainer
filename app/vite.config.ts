@@ -70,6 +70,7 @@ export default defineConfig({
         globPatterns: ['**/*.{js,mjs,css,html,woff2,svg,png,webp,wasm,mp3}'],
         globIgnores: ['content/**'],
         maximumFileSizeToCacheInBytes: 12_000_000,
+        importScripts: ['remind.js'], // what it does when the browser wakes it up
       },
       manifest: {
         name: 'Tutti Academy',

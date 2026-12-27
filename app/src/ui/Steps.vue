@@ -32,6 +32,6 @@ li i {
   height: 48px;
   border-radius: 50%;
   background: var(--card2);
-  color: var(--amber);
+  color: var(--gold);
 }
 </style>

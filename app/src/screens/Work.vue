@@ -77,6 +77,7 @@ function whole() {
 }
 .top .btn {
   background: #07161c99;
+  color: var(--snow);
 }
 .body {
   position: relative;

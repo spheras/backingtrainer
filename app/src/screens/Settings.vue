@@ -2,6 +2,7 @@
 import { lang, plural, t } from '../core/i18n';
 import { computed, nextTick, ref, shallowRef } from 'vue';
 import type { Profile } from '../core/types';
+import { THEMES } from '../core/themes';
 import {
   childish,
   enter,
@@ -277,6 +278,22 @@ async function full() {
       </section>
       <section class="panel gfx">
         <h2>{{ t('Looks and performance') }}</h2>
+        <template v-if="!kids"
+          ><h3>{{ t('Background') }}</h3>
+          <div class="th" role="group" :aria-label="t('Background')">
+            <button
+              v-for="x in THEMES"
+              :key="x.id"
+              :aria-pressed="settings.theme === x.id"
+              @click="settings.theme = x.id"
+            >
+              <i :style="{ background: x.bg, color: x.ink }"
+                ><b :style="{ background: x.card }" /><b :style="{ background: '#ff7a59' }" /><b
+                  :style="{ background: '#ffb454' }" /></i
+              >{{ t(x.name) }}
+            </button>
+          </div></template
+        >
         <Graphics />
       </section>
       <Libraries v-if="!kids" />
@@ -580,5 +597,42 @@ h3 {
 }
 .cred p {
   margin-bottom: 12px;
+}
+.th {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+  gap: 12px 10px;
+}
+.th button {
+  color: var(--dim);
+  font-size: 15px;
+  font-weight: 600;
+  text-align: center;
+}
+.th i {
+  display: flex;
+  align-items: flex-end;
+  gap: 5px;
+  height: 58px;
+  margin-bottom: 5px;
+  padding: 9px;
+  border-radius: 14px;
+  box-shadow: inset 0 0 0 1px rgb(var(--ink-rgb) / 18%);
+}
+.th i b {
+  flex: 1;
+  height: 100%;
+  border-radius: 6px;
+}
+.th i b + b {
+  height: 45%;
+}
+.th [aria-pressed='true'] {
+  color: var(--ink);
+}
+.th [aria-pressed='true'] i {
+  box-shadow:
+    0 0 0 3px var(--bg2),
+    0 0 0 6px var(--amber);
 }
 </style>

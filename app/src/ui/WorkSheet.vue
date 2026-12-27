@@ -178,7 +178,7 @@ h3 {
   margin-top: 18px;
 }
 .lnk {
-  color: var(--amber);
+  color: var(--gold);
   font-weight: 600;
   min-height: 44px;
 }

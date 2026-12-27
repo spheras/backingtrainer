@@ -579,6 +579,7 @@ canvas {
 .hud .btn {
   pointer-events: auto;
   background: #07161c99;
+  color: var(--snow);
 }
 .ti {
   flex: 1;
@@ -617,7 +618,7 @@ canvas {
   font-weight: 700;
 }
 .sc .up {
-  color: var(--amber);
+  color: var(--gold);
 }
 .cd,
 .st {
@@ -632,7 +633,7 @@ canvas {
 .st {
   top: calc(76px + var(--st));
   font-size: 22px;
-  color: var(--amber);
+  color: var(--gold);
   animation: in 0.4s var(--ease);
 }
 @keyframes in {

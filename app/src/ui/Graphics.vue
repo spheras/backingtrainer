@@ -215,7 +215,7 @@ p {
   min-height: 56px;
   margin-top: 20px;
   padding: 12px 0;
-  border-top: 1px solid #ffffff1f;
+  border-top: 1px solid var(--line);
   text-align: left;
 }
 .exp b {

@@ -241,7 +241,7 @@ const sheet = computed(() => sheets.value.find((x) => at.value < x.to) ?? sheets
   flex: none;
 }
 .seg button.ok svg {
-  color: var(--teal);
+  color: var(--leaf);
 }
 /* Three ways do not fit with their drawings on a phone */
 @media (max-width: 520px) {
