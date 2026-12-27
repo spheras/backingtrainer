@@ -354,6 +354,10 @@ export const CLASS: Record<string, string> = {
   'I choose what I play': 'Elijo yo lo que toco',
   'All the pieces, in the library': 'Todas las piezas, en la biblioteca',
   'As a drawing': 'Dibujo',
+  'With hands': 'Con manos',
+  'Hands in three dimensions:': 'Manos en tres dimensiones:',
+  'by SparrowHawk, at Blend Swap (CC0), with changes of ours.':
+    'de SparrowHawk, en Blend Swap (CC0), con cambios nuestros.',
   'See it from near': 'Verlo de cerca',
   'See it whole': 'Verlo entero',
   'The instrument in 3D': 'El instrumento en 3D',

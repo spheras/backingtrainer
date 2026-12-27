@@ -103,6 +103,14 @@ They are written on the device from a rule, and nothing is stored: `core/drills.
 - `tests/drills.ts` reads back all of them, more than fourteen thousand, as a player would: bars, accidentals, range, slurs, breaths and the last note. `tests/drills-page.ts` has Verovio draw every kind, key and range and listens to its complaints. A new fault is a line there.
 - The drone (`audio/drone.ts`) goes into the engine in the place of the band, so it follows the loops and the speed and the ear can take it away from the microphone. It has a little air on purpose: a sound that never changes does not say when it was played, and without that delay the ear took the drone for the player.
 
+## The instrument in three dimensions
+
+`solid/` draws the `model.glb` of the teacher with three.js, which comes only when somebody asks for it. It is drawn when something moves and never else.
+
+- **The model** is made by `tools/blender/solid.py` from the work of somebody else and a list of what each thing is (`flute.json`, `recorder.json`, `melodica.json`): one node for each part of the board, with the same name, so that everything that the drawing does the model does too. A file from the internet is opened with `-Y` and `--factory-startup`: it may bring programs.
+- **The hands** are one, `solid/hand.glb`, made by `tools/blender/hand.py`; the left one is its reflection. `tools/blender/grip.py` looks for the angles of the joints that take each fingertip to its key without going through the tube, and `solid.py` keeps them inside of the model (`hands`). A new instrument needs only its `grip`.
+- The arm ends in a cuff. It faded away at first, and from behind one saw into a hollow hand.
+
 ## The background
 
 Six of them, to choose in the settings (`core/themes.ts`; children have their own). Each is a class of the page that changes the variables of `style.css`; what is lit (coral, amber, teal) is the same in all. A colour of a word is `--gold`, `--flame` or `--leaf`, never the lit one, which on the cream cannot be read; what lies on a picture is `--snow`, whatever the background. A new screen is looked at in *Midnight* and in *Cream*: whatever works in both works in all.

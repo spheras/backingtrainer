@@ -2,6 +2,7 @@
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { t } from '../core/i18n';
 import type { Part } from '../core/teachers';
+import { settings } from '../core/state';
 import type { Side, stage } from '../solid/stage';
 import Icon from './Icon.vue';
 /** The instrument in three dimensions: a finger turns it, and touching a key is pressing it. What draws it comes only when somebody asks for it. */
@@ -20,7 +21,8 @@ const box = ref<HTMLElement>(),
   canvas = ref<HTMLCanvasElement>(),
   side = ref<Side | null>('front'),
   near = ref(false),
-  here = ref(false);
+  here = ref(false),
+  held = ref(false);
 let it: Awaited<ReturnType<typeof stage>> | undefined,
   eye: ResizeObserver | undefined,
   gone = false;
@@ -55,6 +57,8 @@ onMounted(async () => {
     it.size(box.value!.clientWidth, box.value!.clientHeight);
     hold();
     sides.value = made.sides;
+    held.value = made.held;
+    if (settings.solidHands) void made.grasp(true).catch((e) => console.warn('hands', e));
     here.value = true;
     emit('here');
   } catch (e) {
@@ -80,6 +84,10 @@ onBeforeUnmount(() => {
   eye?.disconnect();
   it?.end();
 });
+watch(
+  () => settings.solidHands,
+  (is) => void it?.grasp(is).catch(() => {}),
+);
 watch(() => [p.press, p.half, p.lit, p.no], hold, { deep: true });
 function see(s: Side) {
   side.value = s;
@@ -154,7 +162,14 @@ defineExpose({ at: (a: number, b: number) => it?.at(a, b) });
     </div>
     <div class="chips" role="group" :aria-label="t('From where it is seen')">
       <button v-for="s in sides" :key="s" class="chip" :aria-pressed="side === s" @click="see(s)">
-        {{ says(s) }}</button><slot />
+        {{ says(s) }}</button><button
+        v-if="held"
+        class="chip"
+        :aria-pressed="settings.solidHands"
+        @click="settings.solidHands = !settings.solidHands"
+      >
+        {{ t('With hands') }}</button
+      ><slot />
     </div>
   </div>
 </template>

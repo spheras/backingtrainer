@@ -306,6 +306,7 @@ export interface Settings {
   /** the instrument that can be touched: it sounds, and its keys have their names */ fingersSound: boolean;
   fingersNames: boolean;
   /** the instrument is seen in three dimensions, if its teacher has brought it */ solid: boolean;
+  /** and with hands that hold it */ solidHands: boolean;
   /** the gestures of the stand have been explained */ shown: boolean;
   /** and these of its buttons */ told: string[];
   /** whoever teaches children says it aloud too */ tell: boolean;

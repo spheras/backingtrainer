@@ -67,7 +67,7 @@ export default defineConfig({
       injectRegister: false,
       includeAssets: ['icons/*'],
       workbox: {
-        globPatterns: ['**/*.{js,mjs,css,html,woff2,svg,png,webp,wasm,mp3}'],
+        globPatterns: ['**/*.{js,mjs,css,html,woff2,svg,png,webp,wasm,mp3,glb}'],
         globIgnores: ['content/**'],
         maximumFileSizeToCacheInBytes: 12_000_000,
         importScripts: ['remind.js'], // what it does when the browser wakes it up

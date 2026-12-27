@@ -20,7 +20,7 @@ from scipy.optimize import least_squares
 from scipy.spatial.transform import Rotation as R
 
 HERE = Path(__file__).parent
-HAND = HERE.parent.parent / "app/public/hand.glb"
+HAND = HERE.parent.parent / "app/src/solid/hand.glb"
 FINGERS = ("index", "middle", "ring", "little")
 D = np.pi / 180
 
@@ -173,7 +173,7 @@ def solve(hand, size, tubes):
 
     best = None
     for tilt in hand.get("tries", [0, 25, -25, 50]):
-        side, up = np.array([hand["thumbs"], 0, 0], float), None
+        side = np.array([hand["thumbs"], 0, 0], float)
         y = arm - side * (arm @ side)
         y = unit(y)
         z = np.cross(side, y)
@@ -288,7 +288,9 @@ def main(plan, _model, *more):
                 p, t = skinned(r["at"], r["turn"], every, size)
                 if side == "left":
                     p, t = p * [-1, 1, 1], t[:, ::-1]
-                lines = ["v %.2f %.2f %.2f" % tuple(v) for v in p] + ["f %d %d %d" % tuple(v + 1) for v in t]
+                lines = [f"v {a:.2f} {b:.2f} {c:.2f}" for a, b, c in p] + [
+                    f"f {a} {b} {c}" for a, b, c in t + 1
+                ]
                 (Path(more[1]) / f"{side}-{name}.obj").write_text("\n".join(lines))
     path.with_suffix(".hands.json").write_text(
         json.dumps(found, separators=(", ", ": ")) + "\n", "utf-8", newline="\n"

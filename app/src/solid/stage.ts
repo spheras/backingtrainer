@@ -17,6 +17,7 @@ import {
   WebGLRenderer,
 } from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { graspOf, hands } from './hands';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 /** An instrument that can be turned (`model.glb` of the teacher). Each part is a node with its name; `turn`, in its extras, are the degrees it
@@ -128,6 +129,11 @@ export async function stage(
     [from, to] = view.span ?? [first, end],
     under = (-(view.under ?? 100) * Math.PI) / 180;
 
+  const grasp = graspOf(model.userData.hands);
+  let two: Awaited<ReturnType<typeof hands>> | null = null,
+    coming = false,
+    shown = false,
+    was: Held | null = null;
   let wide = 1,
     high = 1,
     side: Side = 'front',
@@ -145,7 +151,7 @@ export async function stage(
     const ratio = wide / high,
       half = (24 * Math.PI) / 360,
       long = to - from,
-      thick = view.thick ?? 112;
+      thick = view.thick ?? (shown ? Math.max(112, grasp!.size * 480) : 112);
     let lean = 0,
       far = 0;
     if (side === 'mine') {
@@ -156,6 +162,7 @@ export async function stage(
         [first + 130, 0, 0],
       ];
       cam.position.set(...eye);
+      if (shown && !view.mine) cam.position.set(first - 210, -230, 330);
       cam.up.set(view.mine ? 0 : 0.5, 1, 0);
       cam.lookAt(...to);
       cam.updateProjectionMatrix();
@@ -195,6 +202,7 @@ export async function stage(
       k.at = near(k.at, k.to);
       if (k.turn) k.node.quaternion.copy(k.rest).multiply(q.setFromAxisAngle(X, k.turn * k.at));
     }
+    if (shown && two?.step(calm ? 1 : Math.min(1, dt * 1.5))) more = true;
     body.rotation.set(0, 0, 0);
     body.rotateY(yaw);
     body.rotateX(roll);
@@ -267,7 +275,28 @@ export async function stage(
       place();
       ask();
     },
+    /** whether there are hands to hold it */ held: !!grasp,
+    /** Brings the hands, or takes them away */
+    async grasp(is: boolean) {
+      shown = is && !!grasp;
+      if (shown && !two && !coming) {
+        coming = true;
+        try {
+          two = await hands(grasp!, { left: LEFT, right: RIGHT });
+          if (gone) return;
+          body.add(two.group);
+          if (was) two.hold((x) => was!.on(x) || was!.half(x), was.lit);
+        } finally {
+          coming = false;
+        }
+      }
+      if (two) two.group.visible = shown;
+      place();
+      ask();
+    },
     hold(h: Held) {
+      was = h;
+      two?.hold((x) => h.on(x) || h.half(x), h.lit);
       for (const [id, k] of keys) {
         const is = h.on(id) || h.half(id);
         k.to = is || k.with.some((x) => h.on(x)) ? 1 : 0;

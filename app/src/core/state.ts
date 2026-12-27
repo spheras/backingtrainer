@@ -61,6 +61,7 @@ const DEFAULTS: Settings = {
   tapSound: true,
   fingersNames: true,
   solid: false,
+  solidHands: true,
   shown: false,
   told: [],
   tell: true,

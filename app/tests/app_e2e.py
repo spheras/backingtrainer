@@ -3689,7 +3689,18 @@ def lesson(a):
     if (Path(FLUTE) / "teacher/model.glb").exists():
         g.click("text=Verlo en 3D")
         g.wait_for_selector(".cv.here", timeout=20000)
+        # Two hands hold it, if one wants them
+        a.wait(
+            "performance.getEntriesByType('resource').some((x) => /hand-.*glb/.test(x.name))"
+        )
+        time.sleep(1)
         fits(a, "lesson-solid")
+        held = g.locator(".cv canvas").screenshot()
+        g.click(".ex .chips >> text=Con manos")
+        time.sleep(0.5)
+        assert g.locator(".cv canvas").screenshot() != held, "the hands do not go"
+        g.click(".ex .chips >> text=Con manos")
+        time.sleep(0.5)
         g.click("text=Por detrás")
         g.click(".zoom")
         g.click("text=Desde arriba")

@@ -193,11 +193,11 @@ const lesson = computed(() =>
   min-height: 118px;
 }
 .nt :deep(svg) {
-  height: clamp(84px, 26vw, 112px);
+  height: clamp(72px, 21vw, 112px);
   width: auto;
 }
 h2 {
-  font: 800 clamp(44px, 12vmin, 72px)/1 var(--display);
+  font: 800 clamp(38px, 11vmin, 72px)/1 var(--display);
 }
 sub {
   font-size: 0.45em;

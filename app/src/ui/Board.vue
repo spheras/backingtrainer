@@ -295,7 +295,7 @@ const label = (x: Part) => p.call?.(x.id) ?? x.says ?? x.id;
       </g></svg
     ><button v-if="turns && !solid" class="chip td" @click="show(true)">
       {{ t('See it in 3D') }}</button
-    ><Grip v-if="real" :press="press" :half="half" :lit="lit" />
+    ><Grip v-if="real && !(solid && settings.solidHands)" :press="press" :half="half" :lit="lit" />
   </div>
 </template>
 <style scoped>

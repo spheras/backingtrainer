@@ -1,4 +1,4 @@
-"""The hand of the app: app/public/hand.glb, out of the hands of SparrowHawk (https://blendswap.com/blend/22269, CC0).
+"""The hand of the app: app/src/solid/hand.glb, out of the hands of SparrowHawk (https://blendswap.com/blend/22269, CC0).
 
 blender -b -Y --factory-startup SOURCE.blend -P tools/blender/hand.py -- OUT.glb [TRIANGLES]
 
@@ -50,7 +50,7 @@ for n in names:
 S.collection.objects.link(hand)
 bpy.context.view_layer.objects.active = hand
 hand.select_set(True)
-# Not much of the arm: it would only be in the way
+# Not much of the arm, which would only be in the way: it ends in the cuff of a shirt
 ARM = 150
 b = bmesh.new()
 b.from_mesh(mesh)
@@ -155,8 +155,6 @@ N = np.zeros((len(pos), 4), np.int8)
 N[:, :3] = np.round(normal * 127)
 C = np.full((len(pos), 4), 255, np.uint8)
 C[:, :3] = np.round(np.clip(0.35 + 0.65 * ao, 0, 1) * 255)[:, None]
-# The arm fades away
-C[:, 3] = np.round(np.clip((ARM - 6 - pos[:, 1]) / 90, 0, 1) * 255)
 attributes = {
     "POSITION": put(
         P,
@@ -178,6 +176,75 @@ rest = [Matrix.Translation(p) @ r.to_4x4() for _, _, p, r in JOINTS]
 bind = np.array([np.array((m.inverted() @ Matrix.Scale(size, 4)).transposed()) for m in rest], np.float32)
 inverse = put(bind.reshape(-1, 16), None, componentType=5126, type="MAT4")
 order = [j[0] for j in JOINTS]
+
+
+def round_arm(y):
+    """The ellipse that goes round the arm there: its middle and its two radii"""
+    p = pos[np.abs(pos[:, 1] - y) < 9][:, [0, 2]]
+    low, high = p.min(0), p.max(0)
+    return (low + high) / 2, (high - low) / 2
+
+
+# (along the arm, how much wider than it): it begins inside of it, turns over and is closed at the end
+CUFF = [
+    (78, 0.96),
+    (70, 1.03),
+    (66, 1.1),
+    (69, 1.17),
+    (76, 1.2),
+    (110, 1.23),
+    (150, 1.27),
+    (176, 1.29),
+    (184, 1.24),
+    (186, 1.1),
+    (186, 0.0),
+]
+(m0, r0), (m1, r1) = round_arm(75), round_arm(ARM - 6)
+ring = []
+for y, wide in CUFF:
+    k = min(1, max(0, (y - 75) / (ARM - 81)))
+    m, r = m0 + (m1 - m0) * k, (r0 + (r1 - r0) * k) * wide
+    ring.append(
+        [(m[0] + r[0] * np.cos(a), y, m[1] + r[1] * np.sin(a)) for a in np.linspace(0, 2 * np.pi, 41)]
+    )
+ring = np.array(ring)
+cuff = []
+for i in range(len(CUFF) - 1):
+    for j in range(40):
+        a, b_, c_, d = (i * 41 + j, i * 41 + j + 1, (i + 1) * 41 + j + 1, (i + 1) * 41 + j)
+        cuff += [(a, b_, c_), (a, c_, d)]
+cuff, flat = np.array(cuff), ring.reshape(-1, 3)
+face = np.cross(flat[cuff[:, 1]] - flat[cuff[:, 0]], flat[cuff[:, 2]] - flat[cuff[:, 0]])
+if (face[len(face) // 2] @ (flat[cuff[len(face) // 2]].mean(0) - [m1[0], ring[5, 0, 1], m1[1]])) < 0:
+    cuff, face = cuff[:, ::-1], -face
+soft = np.zeros_like(flat)
+for k in range(3):
+    np.add.at(soft, cuff[:, k], face)
+soft = soft.reshape(ring.shape)
+soft[:, 0] = soft[:, 40] = soft[:, 0] + soft[:, 40]
+soft = soft.reshape(-1, 3)
+soft /= np.maximum(1e-9, np.linalg.norm(soft, axis=1))[:, None]
+span = float(np.abs(flat).max())
+P2 = np.zeros((len(flat), 4), np.int16)
+P2[:, :3] = np.round(flat / span * 32767)
+N2 = np.zeros((len(flat), 4), np.int8)
+N2[:, :3] = np.round(soft * 127)
+sleeve = {
+    "attributes": {
+        "POSITION": put(
+            P2,
+            34962,
+            componentType=5122,
+            normalized=True,
+            type="VEC3",
+            min=P2[:, :3].min(0).tolist(),
+            max=P2[:, :3].max(0).tolist(),
+        ),
+        "NORMAL": put(N2, 34962, componentType=5120, normalized=True, type="VEC3"),
+    },
+    "indices": put(cuff.astype(np.uint16).ravel(), 34963, componentType=5123, type="SCALAR"),
+    "material": 1,
+}
 nodes = []
 for i, (name, up, _, _) in enumerate(JOINTS):
     m = rest[order.index(up)].inverted() @ rest[i] if up else rest[i]
@@ -192,6 +259,8 @@ for i, (name, up, _, _) in enumerate(JOINTS):
     if name in EXTRAS:
         node["extras"] = EXTRAS[name]
     nodes.append(node)
+nodes.append({"name": "cuff", "mesh": 1, "scale": [span] * 3})
+nodes[0]["children"].append(len(nodes) - 1)
 nodes.append({"name": "skin", "mesh": 0, "skin": 0})
 g = {
     "asset": {
@@ -205,17 +274,27 @@ g = {
     "scenes": [{"nodes": [0, len(nodes) - 1]}],
     "nodes": nodes,
     "skins": [{"joints": list(range(len(JOINTS))), "inverseBindMatrices": inverse, "skeleton": 0}],
-    "meshes": [{"primitives": [{"attributes": attributes, "indices": indices, "material": 0}]}],
+    "meshes": [
+        {"primitives": [{"attributes": attributes, "indices": indices, "material": 0}]},
+        {"primitives": [sleeve]},
+    ],
     "materials": [
         {
             "name": "skin",
-            "alphaMode": "BLEND",
             "pbrMetallicRoughness": {
-                "baseColorFactor": [0.8, 0.52, 0.38, 1],
+                "baseColorFactor": [0.62, 0.34, 0.215, 1],
                 "metallicFactor": 0,
                 "roughnessFactor": 0.62,
             },
-        }
+        },
+        {
+            "name": "cuff",
+            "pbrMetallicRoughness": {
+                "baseColorFactor": [0.36, 0.42, 0.55, 1],
+                "metallicFactor": 0,
+                "roughnessFactor": 0.85,
+            },
+        },
     ],
     "accessors": access,
     "bufferViews": views,

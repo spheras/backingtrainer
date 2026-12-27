@@ -27,6 +27,7 @@ from mathutils import Matrix, Vector
 from mathutils.bvhtree import BVHTree
 
 SOURCE, PLAN, OUT, *REST = sys.argv[sys.argv.index("--") + 1 :]
+HANDS = Path(PLAN).with_suffix(".hands.json")  # what grip.py found: who holds it, and how
 PLAN = json.loads(Path(PLAN).read_text("utf-8"))
 MOST = int(REST[0]) if REST else 60000
 if SOURCE.endswith(".fbx"):
@@ -340,13 +341,16 @@ for k, o in PARTS.items():
     nodes.append(node)
     print(k, len(index) // 3)
 
+EXTRAS = {"view": PLAN["view"]} if "view" in PLAN else {}
+if HANDS.exists():
+    EXTRAS["hands"] = json.loads(HANDS.read_text("utf-8"))
 tops = [i for i, n in enumerate(nodes) if "name" in n]
 g = {
     "asset": {"version": "2.0", "generator": "tutti-academy solid.py", "copyright": PLAN["credit"]},
     "extensionsUsed": ["KHR_mesh_quantization"],
     "extensionsRequired": ["KHR_mesh_quantization"],
     "scene": 0,
-    "scenes": [{"nodes": tops} | ({"extras": {"view": PLAN["view"]}} if "view" in PLAN else {})],
+    "scenes": [{"nodes": tops} | ({"extras": EXTRAS} if EXTRAS else {})],
     "nodes": nodes,
     "meshes": meshes,
     "materials": [

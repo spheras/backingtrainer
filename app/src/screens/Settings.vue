@@ -450,6 +450,10 @@ async function full() {
           <b>{{ t('Typefaces:') }}</b> {{ t('Gabarito and Figtree (SIL Open Font License).') }}
         </p>
         <p>
+          <b>{{ t('Hands in three dimensions:') }}</b>
+          {{ t('by SparrowHawk, at Blend Swap (CC0), with changes of ours.') }}
+        </p>
+        <p>
           <b>{{ t('Children’s illustrations:') }}</b> {{ t('Fluent Emoji, by Microsoft (MIT).') }}
         </p>
         <p>
