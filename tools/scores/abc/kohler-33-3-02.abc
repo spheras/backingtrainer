@@ -1,0 +1,31 @@
+X:2
+T:Moderato
+C:Ernesto Köhler
+M:6/8
+L:1/16
+K:Am
+V:1
+"^Moderato"(LAEcAec LaecAEc) | (LAEcAec LaecAEA) | (L^GEdBed LbedBEA) |
+(L^GEdBed LbedBEB) | (A^GAcea) (c'e'^d'e'^^c'd' | ^c'=d'^bc'=b=c' ^ab^^ga^g=a |
+^^f^g^f=g^ef =e=f^de=d=c | B)&(^DEF^FG ^G)&(=f=dB^Ge) | (AEcAec aecA^DE) |
+(AEcAec aecA^DE) | (^G^EBGdB b^edBGE) | (^G^EBGdB b^edBGE) |
+(D^G^EBGd B^ed^geb) | (^gf'dbfd' Bgdb^Gf) | (edB^GE^D EGB=de^g) |
+(edBfdB edBdB^G) | (E^GB^^FGB edB=fdB | edBdB^G EGB^^FGB) | (edBfdB edBfdB |
+edBfdB edBfdB | edB^gdB "^rall."^fdBed^G) | "^a tempo"(AE^cAec ^c'ecAEc) | (AE^cAec ^c'ecAEA) |
+(^GEdBed ^c'edBEA) | (^GEdBed ^c'edBEB) | (A^GA^cea e'^c'aecA) |
+(^A^^GA^c^f^a ^f'^c'afcA) | (B^ABd^fa) (^G^^FGBe^g) | (A^GA=c=fa) (=FEF_Bdf) |
+(E^DEFED EDEFED) | (E^DEG_Bc "^rall."e)&L=dLcLBLGLE | "^a tempo"(FAcALfA LeALdALcA) | (FAcALfA LeALdALcA) |
+(d_BEBFB ^FBGBEB) | (C_BeBfB ^fBgB=fB) | (e_BEBFB ^FBGB=FB) | (E_BDBCB ^CBDBEB) |
+(FAcAfA eAdAcA) | (FAcAfA eAdAcA) | (_EAcAaA gAfA_eA) | (_EAcAaA gAfA_eA) |
+(D_BdB_bB aBgBfB) | (D_BdB_bB aBgBfB) | L.g(Ac_ecF) L.g'(AcecF) | (Lg'A)&(L_e'F)&(Lf'A) L.g'(_BdfdF) |
+L._b(D^DEF_B) (=D=d)&(Ff)&(Bb) | L.g(Ac_ecF) Lg'(AcecF) | (Lg'A)&(L_e'F)&(Lf'A) (g'f'e'f')a'_b' | (^c'd')&(e'f')&(a_b) (c'd')&(ef)&(ab) |
+(af'_e'd'c'_b agf_edc) | (_Bdfd_bd adgdfd) | (_Bdfd_bd adgdfd) | (g_eAeGe AeFeAe |
+g_eAeGe AeFeAe) | (g^f=f=ef_b) (_e'd'^c'd'bg) | (^f=fd_BFD) (BFdBa)z/.g/ | (g_eAeGe AeFeAe |
+g_eAeGe AeFeAe) | (gd_BdAd BdFdBd | gd_BdAd BdFdBd) | (f_ecAF_E) (afecAF) |
+(c'af_ecA) (_e'c'afec) | (g'f'_e'd'c'_b agf_edc | _BAGF=EF AGF_edc) |
+(_BDFGAB cd_efga | _b4) z2 Hz4 z2 | (AEcAec aecAEc) | (AEcAec aecAEA) |
+(^GEdBed =bedBEA) | (^GEdBed bedBEB) | (A^GAcea) (c'e'^d'e'^^c'd' |
+^c'=d'^b^c'=b=c' ^ab^^ga^g=a | ^^f^g^f=g^ef =e=f^de=d=c | B)&(^DEF^FG ^G)&(=f=dB^Ge) |
+(AEcAec aecA^DE) | (AEcAec aecA^DE) | (F=DAFdA afdAFD) | (FDAFdA afdAFD) |
+(EAceac') (E^GBe^gb) | (Aceac'e') (^GeBeGe) | (Aceac'e') (e^GeBeG) |
+(AE^DEAc e)&(A^GAce | a)&(cBcea c')&(a^gac'e' | a'6) a6 | HA12 |]

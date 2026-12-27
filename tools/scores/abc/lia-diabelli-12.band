@@ -1,0 +1,17 @@
+% Anton Diabelli, Melodische Übungsstücke op. 149, no. 12: the teacher's part (secondo), complete
+% From the LilyPond file of the Mutopia Project (ftp/DiabelliA/O149/op149-12.ly), typeset by Alberto Simões, CC BY-SA 4.0; converted by a program
+M:3/4
+L:1/8
+K:F
+V:rh piano clef=bass
+|: !p!(FC FC EC) | ([CE]F) !f!(FC A,F,) | !p!(EC G,C F,C) | C2 [E,C](E, G,C) & (F,E,) z4 |
+(FC FC FC) | (EC EC EC) | (CD !<(![CE]2 [DF]2) | !>(!([DF]2 !>)![CE])(C [=B,D][_B,E]) & G,3 z3 :|:
+!p!!,!([A,E]G, E,G, E,G,) | (F,A, DA, [F,D]A,) | ([A,_E]F, [A,E]F, [A,E]F,) | ([B,D]F, [B,D]F, [B,D]F,) |
+(EC B,C [B,E]C) | ([A,F]C [A,F]!f!C A,F,) | [E,G,B,C]z [E,G,B,C]z [E,B,C]2 | C3(A, CF) & ([E,B,]2 [F,A,]) z3 :|
+!ff!!,![CG]3/2[CG]/2 [CF].C/2.C/2 (=B,/2C/2D/2C/2) | [G,B,E]3/2B,/2 A,.A,/2.A,/2 (^G,/2A,/2B,/2A,/2) | !to:.8!.Dz .[B,D]z !pp![E,B,C]2 | C4 Hz2 & ([E,B,]2 [F,A,]2) z2 |]
+V:lh piano clef=bass
+|: [F,,F,]2 z2 C,2 | F,,4 z2 | C,,2 E,,2 F,,2 | C,,2 C,2 z2 |
+F,,2 A,,2 C,2 | C,,2 C,2 C,,2 | F,,D,, (G,,^F,, G,,!<)!G,,,) | (C,,C, C,,)(E, F,G,) & z3C,3 :|:
+[^C,,^C,]2 z2 [C,,C,]2 | [D,,D,]2 (D,,F,, A,,D,) | [C,,C,]2 z2 [C,,C,]2 | [B,,,B,,]2 (B,,,D,, F,,B,,) |
+[C,,C,]2 z2 [C,,C,]2 | F,,2 z(C, A,,F,, | .C,,)z [C,,C,]z [C,,C,]2 | F,,,F,, F,,,z z2 :|
+[E,,E,]3/2[E,,E,]/2 [F,,F,]2 z2 | [^C,,^C,]3/2[C,,C,]/2 [D,,D,]2 z2 | .[B,,,B,,]z [G,,,G,,]z [C,,C,]2 | [F,,,F,,]4 Hz2 |]

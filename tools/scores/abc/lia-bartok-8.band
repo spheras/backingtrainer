@@ -1,0 +1,9 @@
+T:The First Term at the Piano, no. 8
+C:Bela Bartok
+M:4/4
+L:1/8
+K:G
+V:left piano clef=bass
+!p! z2 !cresc! (G,A, B,CDC | B,A,G,A, !sf! B,3 .G,) | (!sf! B,3 .G,) (!sf! B,3 .G,) | !f! (CB,CD B,)z !p! z.G, | (LCB,CD .B,2) z2 |
+!f! (A,B,CD G,A,B,D) | (A,B,CD G,A,B,D) | (A,B,CD) !p! (G,A,B,D | !cresc! G,A,B,D G,A,B,D |
+G,A,B,D G,B,CA, | !f! DB,DC B,G,) !p! z.G, | (LCB,CD B,G,) !f! z.G, | !dim! !end:.8! (LC2 B,2 C2 D2 | !p! G,2) z2 z4 |]

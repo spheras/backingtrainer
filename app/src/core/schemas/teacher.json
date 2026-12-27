@@ -401,6 +401,25 @@
             },
             "maxItems": 12,
             "minItems": 1
+          },
+          "game": {
+            "type": "object",
+            "required": ["is"],
+            "properties": {
+              "notes": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 127
+                },
+                "maxItems": 8,
+                "minItems": 2
+              },
+              "is": {
+                "enum": ["echo", "answer"]
+              }
+            }
           }
         }
       },

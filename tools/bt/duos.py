@@ -591,7 +591,7 @@ def one(o):
         subtitle=o["subtitle"].replace("{key}", score.keyname(key)),
         composer=o["composer"],
         collection=o.get("collection", "Flute duets" if len(voices) > 1 else "Studies"),
-        kids=False,
+        kids=o.get("kids", False),
         level=o.get("level") or lvl,
         bpm=o["bpm"],
         meter=[num, den],
@@ -657,7 +657,10 @@ def recipe(o):
 
 
 if __name__ == "__main__":
+    from .firsts import DUOS
+
     sys.stdout.reconfigure(encoding="utf-8")
+    LIST += DUOS
     for o in LIST:
         if len(sys.argv) < 2 or o["id"] in sys.argv[1:]:
             print(one(o), flush=True)

@@ -1,0 +1,21 @@
+% Anton Diabelli, Melodische Übungsstücke op. 149, no. 9: the teacher's part (secondo), complete
+% From the LilyPond file of the Mutopia Project (ftp/DiabelliA/O149/op149-9.ly), typeset by Alberto Simões, CC BY-SA 4.0; converted by a program
+M:6/8
+L:1/8
+K:G
+V:rh piano clef=bass
+|: !p!(B,DF, G,DA,) | (B,DB, G,DG,) | (A,DA, G,DG,) | (F,DA, F,A,D) |
+(B,DF, G,DA,) | !<(!(B,DB, G,D!<)!G,) | !f!(F,DF, G,^CG,) | (F,A,F, [F,A,D]2)z :|:
+!p!!,!(A,D^G, A,DF,) | !>(!(B,D!>)!B, G,DG,) | z[F,CD][F,CD] z[F,CD][F,CD] | z[G,B,D][G,B,D] z[G,B,D][G,B,D] |
+(A,D^G, A,DF,) | !>(!(B,D!>)!B, G,DG,) | !f!z[F,CD][F,CD] z[F,CD][F,CD] | z[G,B,D][G,B,D] z[G,B,D][G,B,D] :|
+!p!!,!(G,D=F) (G,DF) | (G,CE) (G,CE) | !sf!(^G,DE) (G,DE) | (A,CE) (A,CE) |
+!<(!(A,CD) (A,C!<)!D) | !f!(G,B,D) (G,B,D) | !<(!(F,CD) (F,C!<)!D) | !p!([G,B,]DB,) (LCDC) & z3F,3 |
+([G,B,]DB,) (LCDC) & z3F,3 | !pp!([G,B,]DB, !to:.72!G,B,D) | (B,DB, G,B,D) | H[G,B,D]6 |]
+V:lh piano clef=bass
+|: G,,2z z2z | G,,,3 G,,3 | (F,,3 G,,2)B,, | D,3 D,,2z |
+G,,2z z2z | G,,,3 G,,3 | A,,3 [A,,,A,,]3 | D,,2[D,,D,] [D,,D,]2z :|:
+D,,3 D,3 | G,,,3 G,,3 | [D,,D,]2z [D,,D,]2z | G,,2z G,,2z |
+D,,3 D,3 | G,,,3 G,,3 | [D,,D,]2z [D,,D,]2z | G,,2[G,,,G,,] [G,,,G,,]2z :|
+G,,,2z G,,2z | C,,2z C,2z | E,,2z E,2z | A,,,2z A,,2z |
+F,,,2z [F,,,F,,]2z | [G,,,G,,]2z [B,,,B,,]2z | [D,,D,]2z D,,2z | G,,2z [D,,D,]3 |
+G,,2z [D,,D,]3 | [G,,,G,,]6 | [G,,,G,,]6 | H[G,,,G,,]6 |]

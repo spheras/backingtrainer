@@ -1,0 +1,960 @@
+% Tunes for the first years of any instrument, each in the key and at the pitch of its source, which is in S:.
+% The chords are ours. The key where each one is played, and what is said of it, are in bt/school.py.
+
+X:1
+T:gegant-pi
+S:PDMX, https://doi.org/10.5281/zenodo.15571083, QmQ93VpZgCdhgyjdkiKJo3c3LUE35EYFdDhWkpNj4PjhwZ, Public Domain Mark
+M:2/4
+L:1/8
+K:G
+"G"B c d2 | "G"B2 G2 | "D7"c B A G | "D7"A A "G"B G | "G"B c d2 | "G"B2 G2 | "D7"c B A G | "D7"A B "G"G2 |
+"G"B c d d | "G"B B G2 | "D7"c B A G | "D7"A A "G"B G | "G"B c d d | "G"B B G2 | "D7"c B A G | "D7"A B "G"G2 |]
+
+X:2
+T:matarile
+S:Allena Luce, Canciones populares, Silver Burdett, 1921, p. 122
+M:4/4
+L:1/8
+K:G
+"G"B2 G-G B2 d2 | "D7"c B A A A A "G"B G | "G"B2 G-G B2 d2 | "D7"c B A A d d "G"G2 |]
+
+X:3
+T:arroz-con-leche
+S:Allena Luce, Canciones populares, Silver Burdett, 1921, p. 132
+M:3/4
+L:1/8
+K:G
+D2 | "G"G4 B2 | "G"G2 G2 D2 | "G"G2 G2 B2 | "D7"A4 A2 | "D7"c2 c2 c2 | "G"B2 B2 B2 | "D7"A2 A2 A2 | "G"G4 D2 |
+"G"G4 B2 | "G"G4 D2 | "G"G4 B2 | "D7"A4 A2 | "D7"c2 c2 c2 | "G"B2 B2 B2 | "D7"A2 A2 A2 | "G"G4 |]
+
+X:4
+T:pajara-pinta
+S:Allena Luce, Canciones populares, Silver Burdett, 1921, p. 133
+M:6/8
+L:1/8
+K:G
+D | "G"G G G "D7"A A A | "G"B2 G B2 B | "D7"A A A A B A | "G"G3- G D D |
+"G"G G G "D7"A A A | "G"B2 G B2 B | "D7"A A A A B A | "G"G2 z "D7"d2 D | "G"G2 z "D7"D2 D |
+"G"G G G "D7"A A A | "G"B2 G "D7"A A A | "G"B2 G "D7"A A A | "G"B2 G "D7"A A A | "G"B2 G "D7"A A A | "D7"A A A A B A | "G"G3 G z |]
+
+X:5
+T:canto-madre
+S:Allena Luce, Canciones populares, Silver Burdett, 1921, p. 123
+M:4/4
+L:1/8
+K:F
+"F"F2 "C7"G2 "F"A2 c2 | "Dm"F2 "C7"G2 "F"A2 c2 | "Bb"F2 "C7"G2 "F"A2 c2 | "F"A2 "C7"G2 "F"F4 |
+"F"F2 "C7"G2 "F"A2 c2 | "Dm"F2 "C7"G2 "F"A2 c2 | "Bb"F2 "C7"G2 "F"A2 c2 | "F"A2 "C7"G2 "F"F4 |]
+
+X:6
+T:san-serenin
+S:Allena Luce, Canciones populares, Silver Burdett, 1921, p. 124
+M:4/4
+L:1/8
+K:Eb
+"Eb"B2 B B e2 G2 | "Ab"c4 "Eb"B4 | "Eb"B2 B B e2 G2 | "Ab"(c4 "Eb"B4) |
+"Eb"e2 e e e2 e2 | "Bb7"d4 d4 | "Bb7"d2 d d c2 d2 | "Eb"e4 z4 |]
+
+X:7
+T:viudita
+S:Allena Luce, Canciones populares, Silver Burdett, 1921, p. 130
+M:2/4
+L:1/8
+K:G
+"G"G2 B2 | "G"d2 d2 | "C"e2 e-e | "G"d2 d2 | "D7"c2 c-c | "G"B2 B B | "D7"A2 A A | "G"G2 z2 |
+"G"G2 B2 | "G"d2 d2 | "C"e2 e e | "G"d2 d2 | "D7"c2 c c | "G"B2 B2 | "D7"A2 A A | "G"G2 z2 |]
+
+X:8
+T:vibora
+S:Allena Luce, Canciones populares, Silver Burdett, 1921, p. 129
+M:2/4
+L:1/8
+K:C
+G/G/ | "C"(3cGG (3cGG | "C"c d e2 | "C"c d e e | "G7"d d "C"c z |
+"C"G G c G | "C"c d e2 | "C"c d e e | "G7"d d "C"c z | "C"G G c G | "C"c d e2 | "C"c d e e | "G7"d d "C"c z |
+"C"G G c G | "C"c d e e | "C"c d e e | "G7"d d "C"c2 |
+"C"c c/c/ c z | "C"c c/c/ c z | "F"A B c d | "G7"c B "C"c z | "C"c c/c/ c z | "C"c c/c/ c z | "F"A B c d | "G7"c B "C"c z |]
+
+X:9
+T:barquero
+S:María Diez de Oñate, Cancionero español, Vermont Printing Co., 1924, p. 62
+M:2/4
+L:1/8
+K:C
+E F | "C"G2 c2 | "G7"B B D E | "F"F2 A2 | "C"G G/ z/ E F | "C"G2 c2 | "F"A A F F | "G7"D2 G2 | "C"E E/ z/
+E F | "C"G2 c2 | "G7"B B D E | "F"F2 A2 | "C"G-G/ z/ E F | "C"G2 c2 | "F"A A "G7"d d | "C"c2 "G7"B2 | "C"c2 |]
+
+X:10
+T:arroyo-claro
+S:María Diez de Oñate, Cancionero español, Vermont Printing Co., 1924, p. 60
+M:2/4
+L:1/8
+K:D
+F | "D"A2 "G"G B | "D"A2 z F | "D"A2 "G"G B | "D"A2 z A | "D"d c "Bm"B A | "G"B2 G B | "A7"A2 G E | "D"D2 z F |
+"D"A2 "G"G B | "D"A2 z F | "D"A2 "G"G B | "D"A2 z A | "D"d c "Bm"B A | "G"B2 G B | "A7"A2 G E | "D"D2 z |]
+
+X:11
+T:virgen-lavando
+S:María Diez de Oñate, Cancionero español, Vermont Printing Co., 1924, p. 58
+M:3/4
+L:1/8
+K:Em
+"Em"E3/2 E/ E F G E | "Em"G2 "B7"F4 | "B7"F3/2 ^E/ F B B A | "Em"G3/2 F/ E4 | "G"B3/2 A/ B c d c | "G"B2 "D"A4 |
+"Am"A3/2 B/ c A "D7"G F | "D"A G "Em"E3/2 F/ G A | "Em"B2 E3/2 F/ G A | "Em"B2 B3/2 B/ c B |
+"D7"A F A3/2 A/ B A | "Em"G E G G "B7"F F | "Em"E6- | "Em"E6- | "Em"E2 z4 |]
+
+X:12
+T:pirolito
+S:Alexandre Rey Colaço, Pirolito que bate que bate, 1905, p. 1
+M:6/8
+L:1/8
+K:G
+B c | "G"d d d d d B | "C"e e z z e d | "D7"c c c c2 B | "D7"A2 z z2 B | "D7"c c c c2 A | "G"d d z z2 c | "G"B B B "D7"B2 A | "G"G2 z z
+B c | "G"d d d d d B | "C"e e z z e d | "D7"c c c c2 B | "D7"A2 z z2 B | "D7"c c c c2 A | "G"d d z z2 c | "G"B B B "D7"B2 A | "G"G3 z |]
+
+X:13
+T:peixe-vivo
+S:Alexina de Magalhães Pinto, Cantigas das creanças e do povo e danças populares, Rio de Janeiro, p. 135
+M:2/4
+L:1/8
+K:Eb
+B B | "Bb7"B3/2 A/4A/4 F c | "Eb"c B G B | "Bb7"B A F D | "Eb"E3/2 z/ G B | "Bb7"B A F c | "Eb"(c B) G B |
+"Bb7"B A F D | "Eb"E3/2 z/ G B | "Bb7"B A F c | "Eb"c B G B | "Bb7"B A F D | "Eb"E2 |]
+
+X:14
+T:pollitos
+S:PDMX, https://doi.org/10.5281/zenodo.15571083, QmXPZpM9WKzV8aTmFZN12fo8C7Y9nfq2VntszjAUhPutHE, CC0
+M:4/4
+L:1/8
+K:C
+"C"C D E F G2 G2 | "F"A A A A "C"G2 G2 | "G7"F F F F "C"E2 E2 | "G7"D D D D "C"C2 C2 |]
+
+X:15
+T:bells-do-ring
+S:Luther Whiting Mason after C. H. Hohmann, The New First Music Reader, Ginn, Boston, 1886, p. 5
+M:2/4
+L:1/4
+K:G
+"G"GG | "D7"A z | "D7"AA | "G"G z |]
+
+X:16
+T:flowers-fair
+S:Luther Whiting Mason after C. H. Hohmann, The New First Music Reader, Ginn, Boston, 1886, p. 6 (nos. 7 and 8)
+M:2/4
+L:1/4
+K:G
+"G"G"D7"A | "G"B2 | "G"B"D7"A | "G"G2 | "G"GG | "G"B2 | "D7"A"G"B | "G"G2 |]
+
+X:17
+T:come-to-the-grove
+S:Luther Whiting Mason after C. H. Hohmann, The New First Music Reader, Ginn, Boston, 1886, p. 7
+M:3/4
+L:1/4
+K:G
+"G"GGG | "D7"A2 z | "D7"AAA | "G"B2 z | "C"ccc | "G"BAG | "D7"ABA | "G"G2 z |]
+
+X:18
+T:joys-of-summer
+S:Luther Whiting Mason after C. H. Hohmann, The New First Music Reader, Ginn, Boston, 1886, p. 10
+M:2/4
+L:1/8
+K:G
+"G"BcdB | "D7"ABcA | "G"GABc | "G"dB "D7"A2 | "G"BcdB | "D7"ABcA | "G"Bd"C"cB | "D7"AB "G"G2 |]
+
+X:19
+T:bom-bam-beieren
+S:Meertens Tune Collections, MTC-FS-INST-2.0, NLB126731_01 (source of 1894), https://zenodo.org/records/3551003
+M:6/8
+L:1/8
+K:C
+"G7"D3 "C"E3 | "G7"D2D "C"C2C | "G7"D2D "C"E2E | "G7"D2D "C"C2E |
+"G7"D2D "C"C2z | "G7"D3/D/D "C"C2z | "G7"D3/D/D "C"E3/E/E | "G7"D2D "C"C2z |]
+
+X:20
+T:eia-popeia
+S:Meertens Tune Collections, MTC-FS-INST-2.0, NLB126489_01 (source of 1894), https://zenodo.org/records/3551003
+M:3/8
+L:1/8
+K:C
+"C"CCC | "C"EEE | "G7"DDD | "C"C2z | "C"CCC | "C"EEE | "G7"DDD | "C"C2z |
+"C"ECC | "F"C2C | "C"EEE | "Am"E2z | "G7"DDC | "G7"DDE | "C"CCC | "C"C2z |]
+
+X:21
+T:morgens-frueh
+S:Wikipedia, “Morgens früh um sechs” (in German, CC BY-SA 4.0)
+M:2/4
+L:1/8
+K:C
+"C"EE EE | "F"F2 z2 | "G7"DD DD | "C"E2 z2 | "C"EE EE | "F"F2 z2 | "G7"DD DD | "C"E2 z2 |
+"C"EE EE | "F"F2 z2 | "G7"DD DD | "C"E2 z2 | "C"EE EE | "F"F2 z2 | "G7"DD DD | "C"E2 z2 |
+"C"GG GE | "F"AA A2 | "G7"GG AB | "C"cc c2 |]
+
+X:22
+T:carillon-vendome
+S:Wikipedia, “Le Carillon de Vendôme” (in French, CC BY-SA 4.0)
+M:2/4
+L:1/8
+K:G
+"D7"A2 "G"B2 | "G"G3G | "D7"A2 "G"B2 | "G"G4 | "D7"A2 "G"B2 | "C"c2 "G"B2 | "D7"A2 "G"B2 | "G"G4 |
+"D7"A2 "G"B2 | "G"G4 | "D7"A2 "G"B2 | "G"G4 | "D7"A2 "G"B2 | "C"c2 "G"B2 | "D7"A2 "G"B2 | "G"G2 B2 |
+"D7"A4 | "G"G2 B2 | "D7"A4 | "G"G2 z2 |]
+
+X:23
+T:capucine
+S:Jean-Baptiste Weckerlin, Chansons et rondes enfantines, 1889, p. 77
+M:2/4
+L:1/8
+K:F
+"F"F2 "C7"GG | "F"cc AA | "F"F2 "C7"GG | "F"cc A2 | "F"F2 "C7"GG | "F"cc AA | "F"F2 "C7"GG | "F"cc A2 |]
+
+X:24
+T:hoedje-papier
+S:Meertens Tune Collections, MTC-FS-INST-2.0, NLB128647_01 (source of 1894), https://zenodo.org/records/3551003
+M:4/4
+L:1/8
+K:F
+"F"F2 A2 c2 A2 | "C7"BB G2 "F"AA F2 | "F"F2 A2 c2 A2 | "C7"BB GG "F"F2 z2 |
+"C7"GG GG GA B2 | "F"AA AA AB c2 | "F"F2 A2 c2 A2 | "C7"BB GG "F"F2 z2 |]
+
+X:25
+T:schlaf-kindlein
+S:Wikipedia, “Schlaf, Kindlein, schlaf” (in German, CC BY-SA 4.0)
+M:2/4
+L:1/8
+K:F
+"F"A2 "C7"GG | "F"F2 zF/A/ | "F"cc "Gm"BB | "F"A2 zA | "Gm"BB GG | "F"cc AA | "C7"BB GG | "F"cc A2 | "Gm"B2 "C7"GG | "F"F2 z2 |]
+
+X:26
+T:droemte-mig
+S:Wikipedia, “Drømte mig en drøm i nat” (in German, CC BY-SA 4.0)
+M:3/4
+L:1/8
+K:G
+"G"B2 Bd cd | "G"B2 "D"A2 "G"G2 | "G"B2 d2 dd | "G"dB "G"G4 |]
+
+X:27
+T:row-your-boat
+S:Wikipedia, “Row, Row, Row Your Boat” (in English, CC BY-SA 4.0)
+M:6/8
+L:1/8
+K:C
+"C"C3 C3 | "C"C2D E3 | "C"E2D E2F | "C"G6 | "C"ccc GGG | "C"EEE CCC | "G7"G2F E2D | "C"C6 |]
+
+X:28
+T:bobby-shafto
+S:Hollis Dann, First Year Music, American Book Company, 1914, p. 11
+M:4/4
+L:1/4
+K:A
+"A"cBAB | "A"cde z | "D"dc"E7"BA | "E7"GAB z | "A"cBAB | "A"cde z | "D"dc"E7"Bc | "E7"B2 "A"A z |]
+
+X:29
+T:dagobert
+S:Jean-Baptiste Weckerlin, Chansons et rondes enfantines, Garnier, 1870, p. 65, transcribed in Wikisource (CC BY-SA 4.0)
+M:6/8
+L:1/8
+K:G
+B | "G"B2 A "D7"A2 G | "G"G3 "D7"A3 | "G"BcB "D7"AGA | "D7"A3-A2 B | "G"B2 A "D7"A2 G | "G"G3 "D7"A3 | "G"BcB "D7"AGA | "G"G3-G GA |
+"G"B2 B Bcd | "D7"A2 A AGA | "G"B2 B Bcd | "D7"A2 A A2 B | "G"B2 A "D7"A2 G | "G"G3 "D7"A3 | "G"BcB "D7"AGA | "G"G3-G z |]
+
+X:30
+T:bon-tabac
+S:Vieilles chansons et rondes pour les petits enfants, no. 1 (Plon-Nourrit), transcribed in Wikisource (CC BY-SA 4.0)
+M:4/4
+L:1/8
+K:G
+"G"GABG | "D7"A2 AB c2 c2 | "G"B2 B2 GABG | "D7"A2 AB c2 d2 | "G"G4 d2 dc | "G"B2 AB "C"c2 "G"d2 | "D7"A4 "G"d2 dc | "G"B2 AB "C"c2 "G"d2 |
+"D7"A4 "G"GABG | "D7"A2 AB c2 c2 | "G"B2 B2 GABG | "D7"A2 AB c2 d2 | "G"G4 |]
+
+X:31
+T:dodo-colas
+S:Vieilles chansons et rondes pour les petits enfants (Plon-Nourrit), transcribed in Wikisource (CC BY-SA 4.0)
+M:6/8
+L:1/8
+K:G
+"G"B2 A | "G"G2 G "D7"AGA | "G"B2 G B2 A | "G"G2 G "D7"ABA | "G"G2 B Bcd | "D7"A2 B "G"Bcd | "D7"A2 B "G"Bcd |
+"D7"ABc "G"Bcd | "D7"A3 "G"B2 A | "G"G2 G "D7"AGA | "G"B2 G B2 A | "G"G2 G "D7"ABA | "G"G3 z2 z |]
+
+X:32
+T:canaries
+S:Thoinot Arbeau, Orchésographie, Langres, 1589; PDMX, https://doi.org/10.5281/zenodo.15571083, MuseScore 4715860, Public Domain Mark
+M:2/2
+L:1/4
+K:G
+|: "G"G2 A B | "G"G2 A B | "C"c2 "G"d B | "D"A2 "G"B G :|
+|: "G"G2 d c | "G"B2 c d | "C"c2 c "G"B | "D"A2 A "G"G :|
+
+X:33
+T:branle-chevaux
+S:Thoinot Arbeau, Orchésographie, Langres, 1589; PDMX, https://doi.org/10.5281/zenodo.15571083, MuseScore 4982060, Public Domain Mark
+M:2/2
+L:1/4
+K:G
+|: "G"G3/ A/ B B | "C"c B "Am"A c | "G"B A G =F | "C"E2 "G"D2 |
+"G"G3/ A/ B B | "C"c B "Am"A c | "G"B G "D"A A | "G"G4 :|
+|: "G"d3/ c/ "Am"A A/ B/ | "C"c B/ A/ "G"G B | "F"A G =F G | "Am"A2 A2 |
+"G"d c/ B/ "Am"A A/ B/ | "C"c B/ A/ "G"G B | "Am"A G "F"G =F | "G"G4 :|
+
+X:34
+T:gaudete
+S:Piae Cantiones, 1582; PDMX, https://doi.org/10.5281/zenodo.15571083, MuseScore 5887710, CC0
+M:2/2
+L:1/4
+Y:RSRSR
+K:Am
+P:R
+"Am"A2 | "Am"A2 "G"G2 | "Am"A B "C"c2 | "C"c "G"B2 "Am"A | "G"G2 G2 | "C"G2 "F"A2 | "G"B3 "Am"A | "G"G2 "F"A "G"B- | "G"B "F"A "G"G2 | "Am"A2
+P:S
+z2 | "Am"A A "G"G "Am"A | "C"c "G"B "Am"A2 | "F"A F "C"E "F"F | "Dm"D2 D2 | "Dm"D D "F"F "Dm"D | "F"F "C"G "F"A2 | "Am"c A "G"B "C"c | "Am"A2
+
+X:35
+T:strela-do-dia
+S:PDMX, https://doi.org/10.5281/zenodo.15571083, QmdAQm1rxY5obzzS1GGKGibd6hL4XCnF2UVSkcG1RxQQ1u, CC0
+M:2/4
+L:1/8
+K:Ddor
+"Dm"A2 G F | "C"E2 E F | "G"G2 "Dm"A2 | "Dm"D2 D2 |
+"Dm"A2 G F | "C"E2 D E | "Dm"F E D C | "Dm"D2 D2 |
+"Dm"A2 G F | "C"E2 E F | "G"G2 "Dm"A2 | "Dm"D2 D2 |
+"Dm"A2 G F | "C"E2 D E | "Dm"F E D C | "Dm"D2 D2 |
+"G"G2 "Dm"A2 | "G"B3 A | "Am"c B A B | "G"G2 G2 |
+"G"G2 "Dm"A2 | "G"B3 A | "Am"c B A G | "Am"A2 A2 |
+"G"B2 "C"c2 | "G"d3 B | "C"c d c/2 B/2 A | "G"B2 B2 |
+"G"B2 B2 | "G"B3 A | "Am"c B A B | "G"G2 G2 |
+"Dm"A2 G F | "C"E2 E F | "G"G2 "Dm"A2 | "Dm"D2 D2 |
+"Dm"A2 G F | "C"E2 D E | "Dm"F E D C | "Dm"D2 D2 |]
+
+X:36
+T:spring-vivaldi
+S:PDMX, https://doi.org/10.5281/zenodo.15571083, QmRGekqdmK9cx6YXm4p36AzcmN19nvAzyNNWiAD3jmiKHm, Public Domain Mark
+M:4/4
+L:1/8
+K:A
+A2 | "A"c2 c2 c2 B A | "A"e6 e d | "A"c2 c2 c2 B A |
+"A"e6 e d | "A"c2 d e "E7"d2 c2 | "E"B4 z2 A2 | "A"c2 c2 c2 B A |
+"A"e6 e d | "A"c2 c2 c2 B A | "A"e6 e d | "A"c2 d e "E7"d2 c2 |
+"E"B4 z2 A2 | "A"e2 d c d2 e2 | "D"f2 "A"e4 A2 | "A"e2 d c d2 e2 |
+"D"f2 "A"e4 A2 | "D"f2 "A"e4 d2 | "A"c2 B A "E"B4 | "A"A4 z2 A2 |
+"A"e2 d c d2 e2 | "D"f2 "A"e4 A2 | "A"e2 d c d2 e2 | "D"f2 "A"e4 A2 |
+"D"f2 "A"e4 d2 | "A"c2 B A "E"B4 | "A"A6 z2 |]
+
+X:37
+T:barcarolle
+S:PDMX, https://doi.org/10.5281/zenodo.15571083, QmeuBYZsVbuCMEp4fY678ZWa19jx8LukSS2C7hrjyycDVB, CC0
+M:6/8
+L:1/8
+K:D
+"D"F2 G "A7"G2 F | "D"F E G "A7"G2 F | "D"F E G "A7"G2 F | "D"F2 B "G"B2 A |
+"D"F2 G "A7"G2 F | "D"F E G "A7"G2 F | "D"F E G "A7"G2 F | "D"F6 |
+"D"A2 B "G"B2 c | "A7"c2 d "D"d2 c | "A7"c2 B "G"B2 A | "D"A6 |
+"D"A2 B "G"B2 c | "A7"c2 d "D"d2 c | "A7"c2 B "G"B2 A | "D"A6 |
+"D"F2 G "A7"G2 F | "D"F E G "A7"G2 F | "D"F E G "A7"G2 F | "D"F2 B "G"B2 A |
+"D"F2 G "A7"G2 F | "D"F E G "A7"G2 F | "D"F E G "A7"G2 F | "D"F6 |]
+
+X:38
+T:habanera
+S:PDMX, https://doi.org/10.5281/zenodo.15571083, Qmc6P2a11mJaEgAdyvsqiWW9dSt7HazcVSSsU7oRtQ3ptu, CC0
+M:2/4
+L:1/8
+K:Dm
+d ^c | "Dm"(3c c c =B _B | "Dm"A3/2 A/2 ^G =G | "Dm"(3F/2 G/2 F/2 E/2 F/2 G F |
+"A7"E2 d ^c | "A7"(3c c c =B _B | "A7"A3/2 A/2 G F | "A7"(3E/2 F/2 E/2 D/2 E/2 F E |
+"Dm"D2 d ^c | "Dm"(3c c c =B _B | "Dm"A3/2 A/2 ^G =G | "Dm"(3F/2 G/2 F/2 E/2 F/2 G F |
+"A7"E2 d ^c | "A7"(3c c c =B _B | "A7"A3/2 A/2 G F | "A7"(3E/2 F/2 E/2 D/2 E/2 F E |
+"D"D3/2 A/2 D E | "D"^F3/2 A/2 F E | "D"D3/2 E/2 ^F G | "D"A/2 A/2 A/2 A/2 =B A |
+"Em"G3/2 =B/2 E ^F | "Em"G3/2 =B/2 G ^F | "A7"E3/2 ^F/2 G A | "G"=B/2 B/2 B/2 B/2 "A7"^c B |
+"D"A3/2 A/2 D E | "D"^F3/2 A/2 F E | "D"D3/2 E/2 ^F G | "D"A/2 A/2 A/2 A/2 d ^c |
+"Em"G3/2 =B/2 E ^F | "Em"G3/2 =B/2 G ^F | "A7"E3/2 ^F/2 G A | "A7"^c =B A G |
+"D"^F3/2 E/2 D2 |]
+
+X:39
+T:little-night-music
+S:PDMX, https://doi.org/10.5281/zenodo.15571083, QmRwu8AxPxRz95pNGgNb4stEV25XsVqMj39UWJJh7JBCd6, Public Domain Mark
+M:4/4
+L:1/8
+K:G
+"G"g2 z d g2 z d | "G"g d g b d'2 z2 | "D7"c'2 z a c'2 z a | "D7"c' a f a d2 z2 |
+"G"g2 g3 b a g | "D7"g f f3 a c' f | "G"a g g3 b a g | "D7"g f f3 a c' f |
+"G"g g g/2 f/2 e/2 f/2 g g b/2 a/2 g/2 a/2 | "G"b b d'/2 c'/2 b/2 c'/2 d'2 z2 | "G"d'4 "C"e'4 | "D7"d' c' c' c' "G"c' b b b |
+"D7"b a a a g f e f | "G"g2 a2 b4 | "G"d'4 "C"e'4 | "D7"d' c' c' c' "G"c' b b b |
+"D7"b a a a g f e f | "G"g2 a2 b4 | "G"g8 |]
+
+X:40
+T:silent-night-easy
+S:PDMX, https://doi.org/10.5281/zenodo.15571083, QmbxYxei4jwcAAeHi8iUWgtcfTjZ46hhgKLy25v3n2AMN4, CC0
+M:3/4
+L:1/8
+K:C
+"C"G3 A G2 | "C"E6 | "C"G3 A G2 | "C"E6 |
+"G7"d4 d2 | "G7"B6 | "C"c4 c2 | "C"G6 |
+"F"A4 A2 | "F"c3 B A2 | "C"G3 A G2 | "C"E6 |
+"F"A4 A2 | "F"c3 B A2 | "C"G3 A G2 | "C"E6 |
+"G7"d4 d2 | "G7"f3 d B2 | "C"c6 | "C"e6 |
+"C"c2 G2 E2 | "G7"G3 F D2 | "C"C6- | "C"C6 |]
+
+X:41
+T:minuet-g-easy
+S:PDMX, https://doi.org/10.5281/zenodo.15571083, QmZdCAPv5TJshahGMxm9Agrg8gaqRsfcxAAxYBua71u5Tr, Public Domain Mark
+M:3/4
+L:1/8
+K:G
+"G"d2 G A B c | "G"d2 G2 G2 | "C"e2 c d e f | "G"g2 G2 G2 |
+"Am"c2 d c B A | "G"B2 c B A G | "D7"F2 G A B G | "D7"A6 |
+"G"d2 G A B c | "G"d2 G2 G2 | "C"e2 c d e f | "G"g2 G2 G2 |
+"Am"c2 d c B A | "G"B2 c B A G | "D7"A2 B A G F | "G"G6 |]
+
+X:42
+T:canon-easy
+S:PDMX, https://doi.org/10.5281/zenodo.15571083, QmdjNKAbWccRvmiLHbuWVcsxQdQTq3t3vXrSHZ5vvZ4tEB, Public Domain Mark
+M:4/4
+L:1/8
+K:D
+"D"f4 "A"e4 | "Bm"d4 "F#m"c4 | "G"B4 "D"A4 | "G"B4 "A"c4 |
+"D"d4 "A"c4 | "Bm"B4 "F#m"A4 | "G"G4 "D"F4 | "G"G4 "A"E4 |
+"D"f c d F "A"e A G A | "Bm"d d c B "F#m"c f a b | "G"g f e g "D"f e d c | "G"B A B d "A"d2 c2 |
+"D"d8 |]
+
+X:43
+T:morning-easy
+S:PDMX, https://doi.org/10.5281/zenodo.15571083, QmaoTg2HDUBohMRFjjDrmGJGmo9HzEa76VoKEx4oZnYNH3, CC0
+M:6/8
+L:1/8
+K:E
+"E"B G F E F G | "E"B G F E F/2 G/2 F/2 G/2 | "E"B G B "C#m"c G c | "E"B G F E2 z |
+"E"B G F E F G | "E"B G F E F/2 G/2 F/2 G/2 | "E"B G B "C#m"c G c | "G#"d ^B ^A G2 z |
+"G#"d ^B ^A G A B | "G#"d ^B ^A G A/2 B/2 A/2 B/2 | "G#"d ^B d e B e | "G#"d ^B ^A G2 z |
+"G#"d ^B ^A G A B | "G#"d ^B ^A G A/2 B/2 A/2 B/2 | "G#"d ^B d "C#m"e c e | "B"f d c B2 z |
+"B"f d c B c/2 d/2 c/2 d/2 | "B"f d c B c/2 d/2 c/2 d/2 | "B"f d B f d B | "B7"f d B f d B |
+"E"B G F E F G | "E"B G F E F/2 G/2 F/2 G/2 | "E"B G B "C#m"c G c | "E"B G F E3 |]
+
+X:44
+T:scarborough-fair
+S:PDMX, https://doi.org/10.5281/zenodo.15571083, QmX7UE4wSHonpKWehzs93aU5ChsdQLbYcGhorMTs1pDCNJ, CC0
+M:3/4
+L:1/8
+K:Edor
+"Em"E4 E2 | "Em"B4 B2 | "D"F3 G F2 | "Em"E6- |
+"Em"E2 B2 d2 | "Em"e4 d2 | "G"B2 c2 "A"A2 | "Em"B6- |
+"Em"B4 e2 | "Em"e4 e2 | "G"d4 B2 | "G"B2 A2 G2 |
+"D"F2 D4- | "D"D4 F2 | "Em"E4 B2 | "D"A4 G2 |
+"D"F2 E2 D2 | "Em"E6 |]
+
+X:45
+T:surprise-haydn
+S:PDMX, https://doi.org/10.5281/zenodo.15571083, QmdiZdpBddXVhNdo6susa817hCuVFX3UZwqTmqbQrooz4c, Public Domain Mark
+M:2/4
+L:1/8
+K:G
+"G"G G B B | "G"d d B2 | "D7"c c A A | "D7"F F D2 |
+"G"G G B B | "G"d d B2 | "A7"g g ^c c | "D"d2 D z |
+"G"G G B B | "G"d d B2 | "D7"c c A A | "D7"F F D2 |
+"G"G G B B | "G"d d B2 | "A7"g g ^c c | "D"d2 D z |
+"D7"c c "G"B B | "D7"A A A/2 B/2 c/2 ^c/2 | "G"d d "D7"c c | "G"B B B/2 A/2 B/2 c/2 |
+"G"B B d d | "G"g g b2 | "D7"a a f f | "G"g2 G z |
+"D7"c c "G"B B | "D7"A A A/2 B/2 c/2 ^c/2 | "G"d d "D7"c c | "G"B B B/2 A/2 B/2 c/2 |
+"G"B B d d | "G"g g b2 | "D7"a a f f | "G"g2 G z |]
+
+X:46
+T:greensleeves-easy
+S:PDMX, https://doi.org/10.5281/zenodo.15571083, QmQNqsspDfCChXVoAFUo13GUEcSrZcVQVt1JcW4x1B16Qe, CC0
+M:6/8
+L:1/8
+K:Am
+A | "Am"c2 d e3/2 f/2 e | "G"d2 B G3/2 A/2 B | "Am"c2 A A3/2 ^G/2 A |
+"E"B2 ^G E2 A | "Am"c2 d e3/2 f/2 e | "G"d2 B G3/2 A/2 B | "Am"c3/2 B/2 A "E"^G3/2 ^F/2 G |
+"Am"A6 | "C"g3 g3/2 ^f/2 e | "G"d2 B G3/2 A/2 B | "Am"c2 A A3/2 ^G/2 A |
+"E"B2 ^G E3 | "C"g3 g3/2 ^f/2 e | "G"d2 B G3/2 A/2 B | "Am"c3/2 B/2 A "E"^G3/2 ^F/2 G |
+"Am"A6 |]
+
+X:47
+T:te-deum
+S:PDMX, https://doi.org/10.5281/zenodo.15571083, QmVDyyutRMV6q87UwemL8Vrst84A7frCKioPSgvmhGHJgf, CC0
+M:4/4
+L:1/8
+K:G
+D2 | "G"G2 G A B2 G2 | "G"d4 B3 B | "C"c2 d c "G"B c d2 |
+"D"A G A B A2 D2 | "G"G2 G A B2 G2 | "G"d4 B3 B | "C"c d "G"B c "D7"A3 G |
+"G"G6 D2 | "G"G2 G A B2 G2 | "G"d4 B3 B | "C"c2 d c "G"B c d2 |
+"D"A G A B A2 D2 | "G"G2 G A B2 G2 | "G"d4 B3 B | "C"c d "G"B c "D7"A3 G |
+"G"G6 z2 |]
+
+X:48
+T:sarabande-handel
+S:PDMX, https://doi.org/10.5281/zenodo.15571083, QmbuTvmTjfxDMBt8ngKNx44YMCuu7dVUS6ejfJZBQcFUwH, CC0
+M:3/2
+L:1/8
+K:Dm
+"Dm"F4 F4 z2 G2 | "A7"E4 E4 z4 | "F"A4 A4 z2 B2 | "C"G4 G4 z2 A2 |
+"Gm"B4 B4 z2 c2 | "F"A4 A4 z2 A2 | "Bb"d4 d4 z2 e2 | "A"^c4 c4 z4 |
+"Dm"F4 F4 z2 G2 | "A7"E4 E4 z4 | "F"A4 A4 z2 B2 | "C"G4 G4 z2 A2 |
+"Gm"B4 B4 z2 c2 | "Dm"A8 "A7"z2 ^c2 | "Dm"d2 e2 f4 "A7"e2 d2 | "Dm"d8 z4 |]
+
+X:49
+T:gaudeamus
+S:PDMX, https://doi.org/10.5281/zenodo.15571083, QmUxtAkdTfMmWDsFLjU7dZURAWnttYMk585A9A9dbPeLAX, CC0
+M:3/4
+L:1/8
+K:Bb
+"Bb"B3/2 F/2 F2 B2 | "Eb"G3/2 G/2 G4 | "F7"A3/2 B/2 c2 A2 | "Bb"B d B4 |
+"Bb"B3/2 F/2 F2 B2 | "Eb"G3/2 G/2 G4 | "F7"A3/2 B/2 c2 A2 | "Bb"B d B4 |
+"F7"A3/2 B/2 c2 c2 | "Bb"d B "F"c2 c2 | "F7"A3/2 B/2 c2 c2 | "Bb"d B "F"c2 c2 |
+"Eb"B3/2 A/2 G2 e c | "Bb"B2 "F7"A2 "Bb"B2 | "Eb"B3/2 A/2 G2 e c | "Bb"d2 "F7"c2 "Bb"B2 |]
+
+X:50
+T:marcha-real
+S:PDMX, https://doi.org/10.5281/zenodo.15571083, QmWsUh3YWJJDW79rJLuE9rcK3UzScW7KsgWRLnKVodiJNE, CC0
+M:4/4
+L:1/8
+K:C
+"C"c2 G2 e2 c g | "G7"f e d c "C"c B A G | "C"c2 d2 e3 g | "G7"f e d c g4 |
+"C"c2 G2 e2 c g | "G7"f e d c "C"c B A G | "C"c2 d2 e3 g | "G7"f e d c g4 |
+"C"g2 e3/2 g/2 "G7"f2 d3/2 f/2 | "C"e2 c3/2 e/2 "G"d G A B | "C"c2 d2 e3/2 f/2 g f | "C"e2 "G7"d2 "C"c4 |
+"C"g2 e3/2 g/2 "G7"f2 d3/2 f/2 | "C"e2 c3/2 e/2 "G"d G A B | "C"c2 d2 e3/2 f/2 g f | "C"e2 "G7"d2 "C"c4 |]
+
+X:51
+T:papageno
+S:PDMX, https://doi.org/10.5281/zenodo.15571083, QmYAnRXNgckRohHGpz2GYqU6LcMNtF1kRqx65zby746L3p, Public Domain Mark
+M:2/4
+L:1/8
+K:G
+B/2 A/2 | "G"G G A/2 G/2 F/2 G/2 | "D7"A B A A/2 F/2 | "G"D3/2 D/2 d3/2 d/2 |
+"G"B A G G/2 B/2 | "D7"A/2 G/2 F/2 G/2 A/2 G/2 F/2 G/2 | "D"A d A3/2 A/2 | "D7"d3/2 d/2 A3/2 A/2 |
+"D"F E D D/2 F/2 | "D7"A A B/2 A/2 G/2 A/2 | "G"B A G d | "D7"F F A/2 G/2 F/2 G/2 |
+"D7"A B A F | "G"G G/4 A/4 B/4 c/4 d c | "G"B G/4 A/4 B/4 c/4 d G/2 A/2 | "G"B3/2 d/2 "D7"d/2 c/2 B/2 A/2 |
+"G"G B G D/2 F/2 | "D7"A A B/2 A/2 G/2 A/2 | "G"B A G d | "D7"F F A/2 G/2 F/2 G/2 |
+"D7"A B A F | "G"G G/4 A/4 B/4 c/4 d c | "G"B G/4 A/4 B/4 c/4 d G/2 A/2 | "G"B3/2 d/2 "D7"d/2 c/2 B/2 A/2 |
+"G"G B G z |]
+
+X:52
+T:radetzky
+S:PDMX, https://doi.org/10.5281/zenodo.15571083, QmXEX4PRkSRKpgibvKQTEkiErGaDjeYoEZvPQfas2Rs7Dy, CC0
+M:2/2
+L:1/8
+K:D
+f ^e | "D"f z f ^e f z f e | "D"f z e z d z f ^e | "D"f z f ^e f z f e |
+"D"f z b z a z a f | "A7"g z b z a z a e | "D"f z b z a z a f | "A"e z c'2 "E7"d z b2 |
+"A"a z a ^g a b a =g | "D"f z f ^e f z f e | "D"f z e z d z f ^e | "D"f z f ^e f z f e |
+"D"f z b z a z a f | "E7"^g z f' z "A"e'4 | "D"f z e' z d'4 | "A7"c'3 b a g f e |
+"D"d2 d2 d2 |]
+
+X:53
+T:turkish-march
+S:PDMX, https://doi.org/10.5281/zenodo.15571083, QmRc72qvsdoJZcp9zVjKXy7qskvXtMCpxjhp59DreLwzv4, CC0
+M:2/4
+L:1/8
+K:Am
+B/2 A/2 ^G/2 A/2 | "Am"c z d/2 c/2 B/2 c/2 | "Am"e z f/2 e/2 ^d/2 e/2 | "Am"b/2 a/2 ^g/2 a/2 b/2 a/2 g/2 a/2 |
+"Am"c'2 a c' | "Em"b a g a | "Em"b a g a | "Em"b a g ^f |
+"Em"e2 B/2 A/2 ^G/2 A/2 | "Am"c z d/2 c/2 B/2 c/2 | "Am"e z f/2 e/2 ^d/2 e/2 | "Am"b/2 a/2 ^g/2 a/2 b/2 a/2 g/2 a/2 |
+"Am"c'2 a c' | "Em"b a g a | "Em"b a g a | "Em"b a g ^f |
+"Em"e2 "C"e f | "C"g g a/2 g/2 f/2 e/2 | "G7"d2 e f | "C"g g a/2 g/2 f/2 e/2 |
+"G7"d2 c d | "Am"e e f/2 e/2 d/2 c/2 | "E7"B2 c d | "Am"e e f/2 e/2 d/2 c/2 |
+"E7"B2 B/2 A/2 ^G/2 A/2 | "Am"c z d/2 c/2 B/2 c/2 | "Am"e z f/2 e/2 ^d/2 e/2 | "Am"b/2 a/2 ^g/2 a/2 b/2 a/2 g/2 a/2 |
+"Am"c'2 a b | "Am"c' b a ^g | "Am"a e "Dm"f d | "Am"c2 "E7"B3/2 A/4 B/4 |
+"Am"A4 |]
+
+X:54
+T:allegretto-beethoven
+S:PDMX, https://doi.org/10.5281/zenodo.15571083, QmW3YQV2KfPNYR1ZSEPx5qj1B3iNbsX2kqfmXPUDkyh4se, CC0
+M:2/4
+L:1/8
+K:Am
+"Am"E,2 E, E, | "E"E,2 E,2 | "E"E,2 E, E, | "Am"E,2 E,2 |
+"Am"E,2 E, ^F, | "C"G,2 G,2 | "G"G,2 G, G, | "C"G,2 z2 |
+"C"G,2 G, A, | "B"B,2 B,2 | "Bm"^F,2 F, ^G, | "Am"A,2 A,2 |
+"Am"E,2 E, E, | "E"E,2 "Am"E,2 | "E"E,2 ^F, ^G, | "Am"A,2 z2 |
+"C"G,2 G, A, | "B"B,2 B,2 | "Bm"^F,2 F, ^G, | "Am"A,2 A,2 |
+"Am"E,2 E, E, | "E"E,2 "Am"E,2 | "E"E,2 ^F, ^G, | "Am"A,2 z2 |]
+
+X:55
+T:pomp-and-circumstance
+S:PDMX, https://doi.org/10.5281/zenodo.15571083, QmSs39BMgee1AD4TYD4kJNZuAcved3jt316TsRXJbdmVsi, CC0
+M:2/4
+L:1/8
+K:G
+"G"g4 | "D7"f g a2 | "Em"e4 | "G"d4 |
+"C"c4 | "G"B c d2 | "A7"A4- | "D"A3 z |
+"G"B4 | "A7"^c d2 e | "D"a4 | "Bm"d4 |
+"Em"g4 | "A7"g f2 e | "D"d4- | "D7"d4 |
+"G"g4 | "D7"f g a2 | "Em"e4 | "G"d4 |
+"C"c4 | "G"B c d2 | "A7"A4- | "D"A3 z |
+"G"B4 | "A7"^c d2 e | "D"a4 | "D"d4 |
+"C"c'4 | "D7"c' b2 a | "G"b4 | "G7"b4 |
+"C"e4 | "D7"f g2 a | "G"d4 | "Em"g4 |
+"C"g4 | "D7"c' b2 a | "G"g4- | "G"g4 |]
+
+X:56
+T:blue-danube
+S:PDMX, https://doi.org/10.5281/zenodo.15571083, QmUwUf26anbUDsiuAisJMJapX3KPaUyfLSER91isDcpuwx, CC0
+M:3/4
+L:1/8
+K:C
+C2 | "C"C2 E2 G2 | "C"G2 z2 G2 | "C"G2 z2 E2 |
+"C"E2 z2 C2 | "C"C2 E2 G2 | "C"G2 z2 G2 | "G7"G2 z2 F2 |
+"G7"F2 z2 B,2 | "G7"B,2 D2 A2 | "G7"A2 z2 A2 | "G7"A2 z2 F2 |
+"G7"F2 z2 B,2 | "G7"B,2 D2 A2 | "G7"A2 z2 A2 | "G7"A2 z2 E2 |
+"C"E2 z2 C2 | "C"C2 E2 G2 | "C"c2 z2 c2 | "C"c2 z2 G2 |
+"C"G2 z2 C2 | "C"C2 E2 G2 | "F"c2 z2 c2 | "F"c2 z2 A2 |
+"F"A2 z2 D2 | "Dm"D2 F2 A2 | "Dm"A6- | "Dm"A2 ^F2 G2 |
+"C"e6- | "C"e2 c2 E2 | "C"E4 "G7"D2 | "G7"A4 G2 |
+"C"C6 |]
+
+X:57
+T:can-can
+S:PDMX, https://doi.org/10.5281/zenodo.15571083, QmbZXPGEUdTSXBqe53jb8yeT8TnKAJSUp5NCSAc8czDZUm, CC0
+M:2/4
+L:1/8
+K:C
+"C"C2 C2 | "G7"D F E D | "C"G2 G2 | "C"G A E F |
+"G7"D2 D2 | "G7"D F E D | "C"C c B A | "G7"G F E D |
+"C"C2 C2 | "G7"D F E D | "C"G2 G2 | "C"G A E F |
+"G7"D2 D2 | "G7"D F E D | "C"C G "G7"D E | "C"C4 |]
+
+X:58
+T:william-tell
+S:PDMX, https://doi.org/10.5281/zenodo.15571083, QmZAKKQbxEPJBN87mZ32wwdu4kQ4R9qDcGoSSqGev4kBku, CC0
+M:4/4
+L:1/8
+K:E
+B/2 B/2 | "E"B B/2 B/2 B B/2 B/2 e f g B/2 B/2 | "E"B B/2 B/2 e g/2 g/2 "B7"f d B B/2 B/2 | "E"B B/2 B/2 B B/2 B/2 e f g e/2 g/2 |
+"B7"b2 b/2 a/2 g/2 f/2 "E"e g e B/2 B/2 | "E"B B/2 B/2 B B/2 B/2 e f g B/2 B/2 | "E"B B/2 B/2 e g/2 g/2 "B7"f d B B/2 B/2 | "E"B B/2 B/2 B B/2 B/2 e f g e/2 g/2 |
+"B7"b2 b/2 a/2 g/2 f/2 "E"e g e g/2 g/2 | "C#m"g g/2 g/2 g g/2 g/2 g c' g c' | "C#m"g c' g f e d c g/2 g/2 | "C#m"g g/2 g/2 g g/2 g/2 g c' g c' |
+"C#m"g c' "F#7"b ^a "B"b3 B/2 B/2 | "E"B B/2 B/2 B B/2 B/2 e f g B/2 B/2 | "E"B B/2 B/2 e g/2 g/2 "B7"f d B B/2 B/2 | "E"B B/2 B/2 B B/2 B/2 e f g e/2 g/2 |
+"B7"b2 b/2 a/2 g/2 f/2 "E"e2 z2 |]
+
+X:59
+T:la-donna-e-mobile
+S:PDMX, https://doi.org/10.5281/zenodo.15571083, QmQJXjY5JG4vKFTJibGJnaYuMzE8oRH52nJrzHG69UUAMT, CC0
+M:3/8
+L:1/8
+K:Bb
+"Bb"d d d | "F7"f3/4 e/4 c2 | "F7"c c c | "Bb"e3/4 d/4 B2 |
+"Bb"d c B | "F"B3/4 A/4 A2 | "C7"c B G | "F7"G3/4 F/4 F2 |
+"Bb"d d d | "F7"f3/4 e/4 c2 | "F7"c c c | "Bb"e3/4 d/4 B2 |
+"Bb"d c B | "F"B3/4 A/4 A2 | "C7"c B G | "F7"G3/4 F/4 F2 |
+"F7"c3/4 d/4 c c | "F7"f/2 z/2 c2 | "Bb"d3/4 e/4 d d | "Gm"g/2 z/2 d2 |
+"Bb"f3/4 g/4 f f | "Eb"g2 f | "F7"(3e/2 f/2 e/2 d/2 z/2 c/2 z/2 | "Bb"B3 |]
+
+X:60
+T:funiculi
+S:PDMX, https://doi.org/10.5281/zenodo.15571083, QmZZ4Gnxx9wa7cCNrPqrQ9ZXrfqPWGQXPqXVBFr44Z7ghe, CC0
+M:6/8
+L:1/8
+K:Eb
+B | "Eb"e6 | "Eb"e2 e "Bb7"d2 d | "Eb"B2 B "Ab"c2 c |
+"Eb"G3 G3 | "Eb"G2 G "Bb7"F2 E | "Eb"E6 | "Eb"E z G "Bb7"F2 E |
+"Eb"E6 | "Eb"E z4 B | "Eb"e6 | "Eb"e2 e "Bb7"d2 d |
+"Eb"B2 B "Ab"c2 c | "Eb"G3 G3 | "Eb"G2 G "Bb7"F2 E | "Eb"E6 |
+"Eb"E z G "Bb7"F2 E | "Eb"E6 | "Eb"E z4 G | "Gm"G6 |
+"Gm"G2 G "D7"=A2 A | "Gm"G2 G "D7"=A2 A | "Gm"G3 G3 | "Gm"G2 D "D7"D2 D |
+"Gm"D6 | "Gm"D z D "D7"D2 D | "Gm"D6 | "Gm"D z4 B |
+"Bb"B6 | "Bb"B2 B "F7"c2 c | "Bb"B2 B "F7"c2 c | "Bb"B3 B3 |
+"Bb"B2 F "F7"F2 F | "Bb"F6 | "Bb"F z F "F7"F2 F | "Bb"F6 |
+"Bb7"F z5 | "Bb7"d3 c z2 | "Bb7"d3 c z2 | "Eb"e2 d "Ab"c2 e |
+"Bb7"d3 d z2 | "Bb7"d3 c z2 | "Bb7"d3 c z2 | "Eb"e2 d "Ab"c2 e |
+"G7"d z G G2 G | "G7"G2 G G2 G | "G7"G2 G G2 G | "G7"G2 G G2 G |
+"Cm"e6 | "Fm"f2 e c2 e | "Eb"B z G G2 G | "Bb7"B2 A G2 F |
+"Eb"E z5 |]
+
+X:61
+T:sakura
+S:PDMX, https://doi.org/10.5281/zenodo.15571083, QmPEyQ3TWU9xEdsv8uNkCjwAbtjpWrZ8nroKGs25eozFV6, Public Domain Mark
+M:4/4
+L:1/8
+K:Am
+"Am"A2 A2 "Esus4"B4 | "Am"A2 A2 "Esus4"B4 | "Am"A2 B2 c2 B2 | "Am"A2 B A "F"F4 |
+"Am"E2 C2 E2 F2 | "Am"E2 E C "E"B,4 | "Am"A2 B2 c2 B2 | "Am"A2 B A "F"F4 |
+"Am"E2 C2 E2 F2 | "Am"E2 E C "E"B,4 | "Am"A2 A2 "Esus4"B4 | "Am"A2 A2 "Esus4"B4 |
+"F"E2 F2 B A F2 | "Am"E8 |]
+
+X:62
+T:campana-sobre-campana
+S:PDMX, https://doi.org/10.5281/zenodo.15571083, QmU5kYq8xZEq6Na3BePwgtx6nrueGMpsUQgnVAJwYizatX, CC0
+M:2/4
+L:1/8
+K:F
+"F"F2 F F | "F"F2 E F | "C7"G3 E | "C7"C4 |
+"C7"G2 G A | "C7"B2 A G | "F"A3 G | "F"F2 z2 |
+"F"F2 F F | "F"F2 E F | "C7"G3 E | "C7"C4 |
+"C7"G2 G A | "C7"B2 A G | "F"A3 G | "F"F2 z A |
+"F"c2 z c | "Bb"d c B d | "F"c2 z c | "Bb"d c d e |
+"F"f c A d | "C7"c B A G | "F"F2 z2 | "F"A3 B |
+"F"A G F2 | "F"c3 d | "F"c B A2 | "C"c2 c c |
+"G7"=B A G2 | "C7"c3 B | "F"A G F2 | "F"A2 A B |
+"F"A G F2 | "F"c3 d | "F"c B A2 | "C"c3 c |
+"G7"=B A G2 | "C7"c3 B | "F"A G F A | "F"c2 z c |
+"Bb"d c B d | "F"c2 z c | "Bb"d c d e | "F"f c A d |
+"C7"c B A G | "F"F4 |]
+
+X:63
+T:burra-a-belen
+S:PDMX, https://doi.org/10.5281/zenodo.15571083, QmXNw8tFZXW5s3Kqqx81JH5618xioQcjQYqMeDPzp8knrv, CC0
+M:3/4
+L:1/8
+K:G
+D2 | "G"G2 G2 G2 | "G"G4 B2 | "G"d2 c2 B2 |
+"D7"A2 A G F G | "D7"A B A G F G | "D7"A2 A G F G | "D7"A B A G F G |
+"D7"A6 | "D7"z4 A2 | "G"B2 c2 e2 | "D7"d4 c2 |
+"G"B4 A2 | "G"G4 D2 | "G"G2 G2 G2 | "G"G4 B2 |
+"G"d2 c2 B2 | "D7"A2 A G F G | "D7"A B A G F G | "D7"A2 A G F G |
+"D7"A B A G F G | "D7"A6 | "D7"z4 A2 | "G"B2 c2 e2 |
+"D7"d4 c2 | "G"B4 A2 | "G"G4 B B | "D7"d2 d2 A2 |
+"G"B2 z2 B B | "D7"d2 d2 A2 | "G"B2 z2 G G | "Am"c2 c2 A2 |
+"G"B2 B2 G2 | "D7"A2 A2 F2 | "G"G6 |]
+
+X:64
+T:gatatumba
+S:PDMX, https://doi.org/10.5281/zenodo.15571083, QmfAKEbprDqB5SgVmt5iCLVAFRLa5eKt7K4FmUBiLEFUhq, Public Domain Mark
+M:2/4
+L:1/8
+K:C
+G F | "C"E E G F | "C"E E G F | "C"E E D E |
+"G7"F D A G | "G7"F F A G | "G7"F F A G | "G7"F F E F |
+"C"G E G F | "C"E E G F | "C"E E G F | "C"E E F G |
+"F"A2 A G | "G7"F F G F | "C"E E D E | "G7"F G A B |
+"C"c4 |]
+
+X:65
+T:kalinka
+S:PDMX, https://doi.org/10.5281/zenodo.15571083, QmZ66jMLMrimsbn6MpzEJZebNoDXQNGjGPzAMWdDD6KDUW, CC0
+M:2/4
+L:1/8
+K:Dm
+A2 | "A7"G2 E F | "A7"G2 E F | "A7"G2 F E |
+"Dm"D2 A A | "A7"G3/2 G/2 E F | "A7"G2 E F | "A7"G2 F E |
+"Dm"D2 z2 | "F"A2 c2 | "C7"B2 A G | "F"F4 | "F"C4 |
+"F"A2 c2 | "C7"B2 A G | "F"F4 | "F"C4 |
+"Bb"D4 | "Bb"D2 E2 | "C7"G2 F2 | "C7"E2 D2 | "F"C4 | "F"C4 | "F"C4 | "F"z4 |
+"Bb"D4 | "Bb"D2 E2 | "C7"G2 F2 | "C7"E2 D2 | "C7"c4 | "C7"B4 | "F"A4- | "F"A2 A2 | "A7"G2 E F | "A7"G2 E F | "A7"G2 F E |
+"Dm"D2 A A | "A7"G3/2 G/2 E F | "A7"G2 E F | "A7"G2 F E |
+"Dm"D2 z2 |]
+
+X:66
+T:libiamo
+S:PDMX, https://doi.org/10.5281/zenodo.15571083, Qma7QR7qQB4dv1eqrVSz12FkQD26kWFudj7bGPUNrpmt8W, CC0
+M:3/4
+L:1/8
+K:C
+G2 | "C"e6- | "C"e2 G2 e2 | "C"e2 G2 e2 | "C"e f/2 e/2 ^d2 e2 |
+"C"g6- | "C"g2 f2 e2 | "G7"d2 d ^c d e | "G7"d2 d ^c d e | "G7"d4 c2 | "C"G2 z2 G2 |
+"C"e6- | "C"e2 G2 e2 | "C"e2 G2 e2 | "C"e f/2 e/2 ^d2 e2 |
+"C"g6- | "C"g2 f2 e2 | "G7"d2 d ^c d e | "G7"d2 d ^c d e | "G7"d4 c2 | "G7"G2 z2 G2 |
+"C"c6 | "C"z4 c2 | "F"f4 f2 | "F"f2 f e f g | "C"f4 e2 | "C"e4 G2 |
+"G7"d4 d2 | "G7"d2 d ^c d e | "C"d6 | "C"c4 c2 | "F"f4 f2 | "F"f2 f e f g | "Em"f6 | "Em"e4 g2 |
+"B7"B4 B2 | "B7"B2 B ^A B c | "Em"B6- | "G7"B2 d2 G2 |
+"C"e6- | "C"e2 G2 e2 | "C"e2 G2 e2 | "C"e f/2 e/2 ^d2 e2 | "F"a6- | "F"a2 g2 f2 |
+"C"e2 e ^d e f | "G7"d2 d ^c d e | "C"c2 "G7"d2 "C"e2 | "G7"d2 "C"e2 "G7"d2 | "C"e6 | "C"c6 |]
+
+X:67
+T:swan-lake-theme
+S:PDMX, https://doi.org/10.5281/zenodo.15571083, QmXw1JouGSKb7wd1ypVYQJJn15VXr3gUVHuYQ5qcZt7ne7, Public Domain Mark
+M:4/4
+L:1/8
+K:Bm
+"Bm"f4 B c d e | "Bm"f3 d f3 d | "Bm"f3 B "G"d B G d | "Bm"B4 B e d c |
+"Bm"f4 B c d e | "Bm"f3 d f3 d | "Bm"f3 B "G"d B G d | "Bm"B6 z2 |
+"Bm"f4 B c d e | "Bm"f3 d f3 d | "Bm"f3 B "G"d B G d | "Bm"B4 B e d c |
+"Bm"f4 B c d e | "Bm"f3 d f3 d | "Bm"f3 B "G"d B G d | "Bm"B8 |]
+
+X:68
+T:sleeping-beauty-waltz
+S:PDMX, https://doi.org/10.5281/zenodo.15571083, QmbQK9GGeiEDimTVvEYWW8euJvUdeHQWG2fx3ccHbTP1VF, Public Domain Mark
+M:3/4
+L:1/8
+K:F
+"F"F6 | "C"E6 | "Dm"F4 D2 | "C7"E2 F2 D2 |
+"C7"E4 G2 | "D7"A4 ^F2 | "Gm"G6- | "C7"G6 |
+"F"c6 | "G7"=B6 | "C7"B4 G2 | "C7"B2 A2 G2 |
+"Bb"d4 c2 | "Gm"B4 A2 | "D7"A2 G2 ^F2 | "C7"G2 D2 E2 |
+"F"F6 | "C"E6 | "Dm"F4 D2 | "C7"E2 F2 ^F2 |
+"Gm"G4 D2 | "D7"A4 ^F2 | "Gm"B6 | "Bb"B4 d2 |
+"F"A4 B2 | "Bb"B2 "G7"=B4 | "F"d4 c2 | "F"c2 A4 |
+"Gm"B4 A2 | "C7"A2 G4 | "F"F6- | "F"F6 |]
+
+X:69
+T:toreador
+S:PDMX, https://doi.org/10.5281/zenodo.15571083, QmexDKqvS5iT9qZdigt6JjNqsStFFjXpTpgNMczZZrbp6E, Public Domain Mark
+M:4/4
+L:1/8
+K:C
+"C"g2 a3/2 g/2 e2 e2 | "C"e3/2 d/2 e3/2 f/2 e4 | "G7"f2 d3/2 g/2 "C"e4 | "F"c2 A3/2 d/2 "G"G2 z2 |
+"G7"d4 d a g f | "C"e d e f e4 | "Em"B2 e2 e2 "B7"^d3/2 ^f/2 | "Em"b6 z2 |
+"Dm"z a ^g a d e f z | "C"z e c a g4 | "C"z c G f e2 "G7"d2 | "C"c4 z4 |
+"C"g2 a3/2 g/2 e2 e2 | "C"e3/2 d/2 e3/2 f/2 e4 | "G7"f2 d3/2 g/2 "C"e4 | "F"c2 A3/2 d/2 "G"G2 z2 |
+"G7"d4 d a g f | "C"e d e f e4 | "Em"B2 e2 e2 "B7"^d3/2 ^f/2 | "Em"b6 z2 |
+"Dm"z a ^g a d e f2 | "C"z e c a g4 | "C"z c G f e2 "G7"d2 | "C"c8 |]
+
+X:70
+T:wish-you-merry
+S:PDMX, https://doi.org/10.5281/zenodo.15571083, QmRSYgs3jvLQMTdwaDaGV4EAJKyndRhoxFQppHXwfjKWCE, Public Domain Mark
+M:3/4
+L:1/8
+K:G
+D2 | "G"G2 G A G F | "C"E2 E2 E2 | "A7"A2 A B A G |
+"D"F2 D2 D2 | "B7"B2 B c B A | "Em"G2 E2 D D | "C"E2 "D7"A2 F2 |
+"G"G2 z2 D2 | "G"G2 G2 G2 | "D"F4 F2 | "Em"G2 F2 "A7"E2 |
+"D"D2 z2 A2 | "G"B2 A A G G | "D7"d2 D2 D D | "C"E2 "D7"A2 F2 |
+"G"G4 z2 |]
+
+X:71
+T:first-noel
+S:PDMX, https://doi.org/10.5281/zenodo.15571083, QmbH7PjeJoE4sFYy6AmuaWooZinqkEmdmM7CV1Fk8FDrQb, Public Domain Mark
+M:3/4
+L:1/8
+K:D
+F E | "D"D3 E F G | "D"A4 B c | "D"d2 "A"c2 "G"B2 |
+"D"A4 B c | "D"d2 "A"c2 "G"B2 | "A7"A2 B2 c2 | "D"d2 A2 G2 |
+"D"F4 F E | "D"D3 E F G | "D"A4 B c | "D"d2 "A"c2 "G"B2 |
+"D"A4 B c | "D"d2 "A"c2 "G"B2 | "A7"A2 B2 c2 | "D"d2 A2 G2 |
+"D"F4 F E | "D"D3 E F G | "D"A4 d c | "G"B4 B2 |
+"D"A6 | "D"d2 "A"c2 "G"B2 | "A7"A2 B2 c2 | "D"d2 A2 G2 |
+"D"F4 z2 |]
+
+X:72
+T:marseillaise
+S:PDMX, https://doi.org/10.5281/zenodo.15571083, QmRX1gfijt3WQWUBzAK1PgPVYpKHJTcyu3oyUj49JK8GY4, CC0
+M:4/4
+L:1/8
+K:F
+C/2 C3/2 C/2 | "F"F2 F2 "C7"G2 G2 | "F"c3 A F3/2 F/2 A3/2 F/2 | "Bb"D2 B4 "C7"G3/2 E/2 |
+"F"F4 z2 F3/2 G/2 | "F"A2 A2 A2 B3/2 A/2 | "F"A2 "C"G2 z2 G3/2 A/2 | "C7"B2 B2 B2 c3/2 B/2 |
+"F"A4 z2 c3/2 c/2 | "F"c2 A3/2 F/2 c2 A3/2 F/2 | "F"C4 z3/2 C/2 C3/2 E/2 | "C7"G4 B2 G3/2 E/2 |
+"C7"G2 "F"F2 "F7"_E4 | "Bb"D2 F3/2 F/2 F2 E3/2 F/2 | "C"G6 G2 | "Fm"_A3 A A A B c |
+"C"G6 _A G | "Fm"F3 F F _A G F | "Fm"F2 "C"E4 z3/2 c/2 | "F"c4 c3/2 c/2 A3/2 F/2 |
+"C7"G6 z3/2 c/2 | "F"c4 c3/2 c/2 A3/2 F/2 | "C"G4 G z C2 | "F"F6 G2 |
+"F"A6 z2 | "Bb"B4 c2 d2 | "Gm"G4 G z d2 | "F"c4 c3/2 A/2 "C7"B3/2 G/2 |
+"F"F4 z4 |]
+
+X:73
+T:yankee-doodle
+S:PDMX, https://doi.org/10.5281/zenodo.15571083, QmTa7YTepiTQEhLAhtQAVJjTCEVxC2rQVQ9Sd33k8NZK1p, CC0
+M:4/4
+L:1/8
+K:G
+"G"G2 G2 A2 B2 | "G"G2 B2 "D7"A2 D2 | "G"G2 G2 A2 B2 | "G"G4 "D"F4 |
+"G"G2 G2 A2 B2 | "C"c2 B2 "D7"A2 G2 | "D7"F2 D2 E2 F2 | "G"G4 G2 z2 |
+"C"E3 F E2 D2 | "C"E2 F2 "G"G4 | "G"D3 E D2 C2 | "G"B,4 D4 |
+"C"E3 F E2 D2 | "C"E2 F2 G2 E2 | "G"D2 G2 "D7"F2 A2 | "G"G4 G2 z2 |]
+
+X:74
+T:tres-hojitas
+S:PDMX, https://doi.org/10.5281/zenodo.15571083, QmNit8z6V7zsUyVoL373ZK52TGfGhJGz2DKTwyYZyzHEHk, CC0
+M:2/4
+L:1/8
+K:Am
+"Am"A, B, C D | "Am"E E E E | "Dm"F2 D2 | "Am"E4 |
+"Am"A, B, C D | "Am"E E E E | "Dm"F2 D2 | "Am"E2 C C |
+"E7"D2 B,2 | "Am"C2 B, A, | "E"B,2 ^G,2 | "Am"A,3 A, |
+"E7"D3 B, | "Am"C2 B, A, | "E"B,2 ^G,2 | "Am"A,3 A, |
+"E7"D3 B, | "Am"C2 B, A, | "E"B,2 ^G,2 | "Am"A,4 |]
+
+X:75
+T:cuncti-simus
+S:PDMX, https://doi.org/10.5281/zenodo.15571083, QmcqABoMYaBurZ18MCbgD4jyNaViCyXakokxQ8fqKdqA16, CC0
+M:3/8
+L:1/8
+K:Gdor
+"Gm"B2 B | "F"A2 A | "Gm"G F G | "F"A2 G |
+"Gm"z2 D | "F"F2 F | "Gm"G A F | "Gm"G2 z |
+"Gm"B2 B | "F"A2 A | "Gm"G F G | "F"A2 G |
+"Gm"z2 D | "F"F2 F | "Gm"G A F | "Gm"G2 z |
+"Gm"G2 G | "Gm"B2 B | "F"c d2 | "Gm"d2 c |
+"F"c2 B | "F"A G2 | "F"F A2 | "Gm"G2 z |
+"Gm"G2 G | "Gm"B2 B | "F"c d2 | "Gm"d2 c |
+"F"c2 B | "F"A G2 | "F"F A2 | "Gm"G2 z |
+"Gm"B2 B | "F"A2 A | "Gm"G F G | "F"A2 G |
+"Gm"z2 D | "F"F2 F | "Gm"G A F | "Gm"G2 z |]
+
+X:76
+T:mas-vale-trocar
+S:PDMX, https://doi.org/10.5281/zenodo.15571083, QmPEEkdqQ1o8rQhNvgGNpmzxu9XXJBmK8ffS9VuWUbCLg1, Public Domain Mark
+M:3/4
+L:1/8
+K:Dm
+d2 | "C"e2 e2 f2 | "C"g4 g2 | "F"a2 a2 b2 |
+"F"c'2 a4 | "Bb"d'3 c' b a | "C"g2 f2 g2 | "Dm"a3 g f e |
+"Dm"d2 "A"e4 | "Dm"d6- | "Dm"d4 a2 | "Dm"a2 a2 a2 |
+"Gm"b2 g2 d'2 | "Bb"d'2 d'2 c'2 | "F"a4 a2 | "F"a2 a2 a2 |
+"Gm"b2 g2 d'2 | "Bb"d'2 d'2 c'2 | "F"a4 d2 | "C"e2 e2 f2 |
+"C"g4 g2 | "F"a2 a2 b2 | "F"c'2 a4 | "Bb"d'3 c' b a |
+"C"g2 f2 g2 | "Dm"a3 g f e | "Dm"d2 "A"e4 | "Dm"d6 |]
+
+X:77
+T:hungarian-dance
+S:PDMX, https://doi.org/10.5281/zenodo.15571083, Qmd129e6mmy5t3eJP8DdJFw2SqESim6nnQnyobtV9ZFvmS, CC0
+M:4/4
+L:1/8
+K:Dm
+"Dm"A6 d2 | "Dm"f6 d2 | "A7"^c6 d e | "Dm"d8 |
+"Gm"B6 c d | "Dm"A8 | "A7"G F F E E2 A2 | "Dm"D8 |
+"Dm"A6 d f | "Dm"a6 f2 | "A7"e6 f g | "Dm"f8 |
+"Gm"B6 c d | "Dm"A8 | "A7"G F F E E2 A2 | "Dm"D8 |]
+
+X:78
+T:emperor-hymn
+S:PDMX, https://doi.org/10.5281/zenodo.15571083, QmVg4UppXRNGdKZLJPycG4LK6xFPh8HsmEpWNKqPKv8qnC, Public Domain Mark
+M:4/4
+L:1/8
+K:F
+"F"F3 G A2 "C"G2 | "C7"B2 "F"A2 "C7"G E "F"F2 | "Bb"d2 "F"c2 "C7"B2 "F"A2 | "C7"G2 "F"A F "C"c4 |
+"F"F3 G A2 "C"G2 | "C7"B2 "F"A2 "C7"G E "F"F2 | "Bb"d2 "F"c2 "C7"B2 "F"A2 | "C7"G2 "F"A F "C"c4 |
+"C7"G2 A2 G E C2 | "C7"B2 A2 G E C2 | "F"c2 "C7"B2 "F"A3 A | "G7"=B3 B "C"c4 |
+"F"f3 e "C"e d c2 | "Bb"d3 c "F"c B A2 | "C7"G3 A/2 B/2 c d B G | "F"F2 A G F4 |
+"F"f3 e "C"e d c2 | "Bb"d3 c "F"c B A2 | "C7"G3 A/2 B/2 c d B G | "F"F2 A G F4 |]
+
+X:79
+T:hava-nagila
+S:PDMX, https://doi.org/10.5281/zenodo.15571083, Qmf3HW4FuboW2seYSYhVibf4TVLx3ZRvRNvGYujcFe8jCg, Public Domain Mark
+M:4/4
+L:1/8
+K:Am
+"E"E2 E2 z ^G F E | "E"^G2 G2 z B A G | "Am"A2 A2 z c B A | "E"^G2 (3F E F G4 |
+"E"E2 E2 z ^G F E | "E"^G2 G2 z B A G | "Am"A2 A2 z c B A | "E"^G2 (3F E F E4 |
+"E"^G G2 F E E E2 | "Dm"F F2 E D D D2 | "Dm"D2 F3/2 E/2 D D A2 | "E"^G2 (3F E F E4 |
+"E"^G G2 F E E E2 | "Dm"F F2 E D D D2 | "Dm"D2 F3/2 E/2 D D A2 | "E"^G2 (3F E F E4 |
+"Am"A4 A4 | "Am"A2 A2 A2 A2 | "Am"(3A A A c3/2 B/2 A c B A | "Am"(3A A A c3/2 B/2 A c B A |
+"E7"(3B B B d3/2 c/2 B d c B | "E7"(3B B B d3/2 c/2 B d c B | "E7"(3B B B e2 (3B B B e3/2 E/2 | "E7"E E c B "Am"A4 |]
+
+X:80
+T:over-the-waves
+S:PDMX, https://doi.org/10.5281/zenodo.15571083, QmUqe5AYCrg1Ygjgdgi9ob2BpLA96W55z5c7KBuW7YdGER, Public Domain Mark
+M:3/4
+L:1/4
+K:G
+"G"B,3 | "G"^A, B, D | "G"G3 | "G"G F G |
+"G"A G F | "G"G B, D | "D7"F3 | "D7"z3 |
+"D7"C3 | "D7"B, C D | "D7"F3 | "D7"F ^E F |
+"D7"G F ^E | "D7"F C F | "G"B,3 | "G"z3 |
+"G"B,3 | "G"^A, B, D | "G"G3 | "G"G F G |
+"G"A G F | "G"G B, E | "C"E3 | "C"z3 |
+"Am"E3 | "Am"A c e | "G"d3 | "G"d c B |
+"D7"A G F | "D7"E F A | "G"G3 | "G"z3 |]
+
+X:81
+T:song-of-the-birds
+S:PDMX, https://doi.org/10.5281/zenodo.15571083, QmXFyQPLFGdj6Mou4edPxbW63EzUyiBoeoRAkRYveeLuaV, CC0
+M:4/4
+L:1/8
+K:Dm
+A2 | "Dm"d2 e2 f2 g2 | "Dm"a8- | "Dm"a6 d'2 |
+"A7"^c'2 a2 "Gm"b2 =c'2 | "Dm"a6 b2 | "C7"c'2 b2 "Bb"d'2 d'2 | "A7"^c'3 b a4- |
+"A7"a8 | "D7"a8 | "D7"^f2 g2 a2 b2 | "Gm"g8- |
+"Gm"g6 g2 | "C7"c'2 b2 a2 g2 | "F"a6 g f | "A7"e2 f2 g2 f2 |
+"Dm"a8 | "Dm"d8- | "Dm"d8 | "D7"a8 |
+"D7"^f2 g2 a b c' b | "Gm"g8- | "Gm"g6 g2 | "C7"c'2 b2 a2 g2 |
+"F"a6 g f | "A7"e2 f2 g2 f2 | "A7"a8 | "Dm"d8 |]
+
+X:82
+T:nanita-nana
+S:PDMX, https://doi.org/10.5281/zenodo.15571083, QmWbCM9fA9CxRG762u5vJJ2cycGvk8L7ysCcpFZptH49z8, Public Domain Mark
+M:3/4
+L:1/8
+K:Dm
+"Dm"D2 D E F G | "Dm"A2 A A B G | "Dm"A2 A A B G | "Dm"d2 A4 |
+"Gm"G2 A B c B | "Dm"A G F G A F | "A7"G F E F G E | "Dm"F E D4 |
+"Dm"D2 D E F G | "Dm"A2 A A B G | "Dm"A2 A A B G | "Dm"d2 A4 |
+"Gm"G2 A B c B | "Dm"A G F G A F | "A7"G F E F G E | "Dm"F E D4 |
+"D"^F A d2 ^c =B | "A7"^c2 A4 | "G"=B2 A2 G2 | "D"^F G A4 |
+"D"^F A d2 ^c =B | "A7"^c2 A4 | "G"=B2 A2 G2 | "D"^F G A4 |
+"Gm"B2 B B B B | "Dm"A2 A4 | "C7"G2 G2 G2 | "F"F G A4 |
+"Gm"G2 G G G G | "Dm"F2 F4 | "A7"E2 E2 E2 | "Dm"F E D4 |]

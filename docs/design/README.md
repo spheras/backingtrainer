@@ -9,6 +9,7 @@ Research and proposals written before the code. They say what was considered and
 | [class.md](class.md) | A teacher with a face, a course by units, the class of the day and homework | Built |
 | [teachers.md](teachers.md) | An academy: each teacher with an instrument, in a repository of their own; as many classes as one likes | Steps 1 to 4 built |
 | [notes.md](notes.md) | The instrument itself: lessons about holding it and playing each note, with the fingers drawn | Built |
+| [by-ear.md](by-ear.md) | Playing without a score: the echo, and question and answer | Built |
 | [exercises.md](exercises.md) | Exercises of every kind written by the app itself | Step 1 built (path, bench, drone); steps 2 to 4 not started |
 | [live-ear.md](live-ear.md) | Lighting up the right notes while playing | Proposed; after the repair of the ear |
 | [annotations.md](annotations.md) | Writing on the score | Step 1 (stamps) built; the rest, not started |

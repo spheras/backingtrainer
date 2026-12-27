@@ -2,11 +2,13 @@
 import { computed, onBeforeUnmount, ref, watch } from 'vue';
 import { NOTES } from '../audio/pitch';
 import { t, tone } from '../core/i18n';
-import { back, route, swap } from '../core/nav';
+import type { Game } from '../core/echo';
+import { back, go, route, swap } from '../core/nav';
 import { finish, kinds, known, learnt, lessons, ordered, positionsOf, range, taughtIn } from '../core/notes';
 import { pitch } from '../core/teacher';
 import { tutorPrefs } from '../core/state';
 import { dress, instrument, look, teacher } from '../core/teachers';
+import ByEar from '../ui/ByEar.vue';
 import Icon from '../ui/Icon.vue';
 import Kinds from '../ui/Kinds.vue';
 import NoteCard from '../ui/NoteCard.vue';
@@ -25,6 +27,7 @@ type Page =
   | { is: 'step'; says: string; picture?: string }
   | { is: 'note'; midi: number }
   | { is: 'ask' }
+  | { is: 'game'; game: Game; notes?: number[] }
   | { is: 'end' };
 /** Which of the instruments that look alike one has: asked once, before the first note */
 const unsure = kinds.value.length > 0 && !tutorPrefs.value.kind;
@@ -37,6 +40,7 @@ const pages = computed<Page[]>(() => {
     ...(l.steps ?? []).map((s) => ({ is: 'step' as const, ...s })),
     ...notes.map((midi) => ({ is: 'note' as const, midi })),
     ...(notes.length ? [{ is: 'ask' as const }] : []),
+    ...(l.game ? [{ is: 'game' as const, game: l.game.is, notes: l.game.notes }] : []),
     { is: 'end' as const },
   ];
 });
@@ -139,6 +143,9 @@ function openLesson(id: string) {
           <p class="kick">{{ t('Without looking: {0} of {1}', turn + 1, quiz.length) }}</p>
           <NoteCard :key="turn" :midi="quiz[turn]" :ear="ear" hidden @got="got" />
         </section>
+        <section v-else-if="page.is === 'game'" class="pg">
+          <ByEar :game="page.game" :notes="page.notes" :ear="ear" />
+        </section>
         <section v-else class="pg">
           <Teacher
             :text="
@@ -191,6 +198,21 @@ function openLesson(id: string) {
               {{ name(n) }}<sub>{{ octave(n) }}</sub>
             </button>
           </div>
+        </section>
+        <section v-if="lessons.length" class="panel ls">
+          <h2>{{ t('By ear') }}</h2>
+          <button class="row" @click="go({ game: 'echo' })">
+            <Icon name="ear" :size="22" /><span class="grow"
+              ><b>{{ t('The echo') }}</b
+              ><small>{{ t('I play a little tune, and you give it back') }}</small></span
+            ><Icon name="next" :size="20" />
+          </button>
+          <button class="row" @click="go({ game: 'answer' })">
+            <Icon name="ear" :size="22" /><span class="grow"
+              ><b>{{ t('Question and answer') }}</b
+              ><small>{{ t('I begin a tune, and you invent how it ends') }}</small></span
+            ><Icon name="next" :size="20" />
+          </button>
         </section>
         <section v-if="lessons.length" class="panel ls">
           <h2>{{ t('Lessons') }}</h2>

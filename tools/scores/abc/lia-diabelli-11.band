@@ -1,0 +1,19 @@
+% Anton Diabelli, Melodische Übungsstücke op. 149, no. 11: the teacher's part (secondo), complete
+% From the LilyPond file of the Mutopia Project (ftp/DiabelliA/O149/op149-11.ly), typeset by Alberto Simões, CC BY-SA 4.0; converted by a program
+M:6/8
+L:1/8
+K:Gm
+V:rh piano clef=bass
+|: !p!(G,B,D) (G,B,D) | (A,CD) (A,CD) | !<(!(G,B,D) (G,A,!<)!C) | !>(!(^F,A,D) (F,A,!>)!D) |
+!p!(G,B,D) (_A,B,D) | !<(!(G,B,E) (G,B,!<)!_D) | !f!(F,B,D) (F,A,E) | [1 (F,B,C) (LDCA,) & z3^F,3 :|
+[2 (F,B,D) [D,B,]zz |: !p!!,!(F,G,D) (F,G,D) | (E,G,E) (E,G,E) | !cresc!(G,B,=E) (G,B,E) |
+!f!([^F,D]3- !>(![F,D]C!>)!A,) | !p!(G,B,D) (G,B,D) | (A,CD) (A,CD) | (G,B,D) (^F,CD) |
+[1 (G,B,D [G,B,])zz :| [2 (G,B,D) !sf!(^F,CD) | (G,B,D) !sf!(^F,CD) | !<(!!to:.8!(G,B,!<)!D) !>(!(G,B,!>)!D) |
+[G,B,]2z !pp![G,B,]2z | H[G,B,]6 |]
+V:lh piano clef=bass
+|: G,,,2z G,,2z | ^F,,,2z ^F,,2z | [G,,,G,,]2z [E,,E,]2z | [D,,D,]3- [D,,D,]2z |
+G,,2z F,,2z | E,,2z =E,,2z | F,,2z [F,,,F,,]3 | [1 [B,,,B,,]2z [A,,,A,,]2D,, :|
+[2 [B,,,B,,]3- [B,,,B,,]zz |: =B,,,2z =B,,2z | C,,2z C,2z | ^C,,2z ^C,2z |
+(D,A,,^F,,) D,,2z | G,,,2z G,,2z | ^F,,,2z ^F,,2z | [G,,,G,,]2z [D,,D,]2z |
+[1 [G,,D,,]3- [G,,D,,]zz :| [2 [G,,,G,,]6 | [G,,,G,,]6 | [G,,,G,,]6 |
+(G,,,D,,G,,) (G,,,D,,G,,) | H[G,,,D,,G,,]6 |]

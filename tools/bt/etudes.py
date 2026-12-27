@@ -633,11 +633,79 @@ EXERCISES_2 = [
     ),
 ]
 
+EXERCISES_3 = [
+    (
+        1,
+        "E minor",
+        "Andante mosso",
+        dict(bpm=58, tempo={65: 58, 73: 72}),
+        5,
+        "Demisemiquavers that slide down by semitones and climb back over the chord, all in one breath: practise them in groups of four, slowly, and hear where each group begins. In E and in A major the same fingers have to rock without hurrying. Keep something for the Più vivo: it is loud, then the same very soft, and it ends on a run of semitones.",
+    ),
+    (
+        2,
+        "A minor",
+        "Moderato",
+        dict(bpm=96, beat=1.5),
+        5,
+        "Broken chords over two octaves, and the accents of the first bars show where each group begins; go on feeling them where they are no longer written. Play only those first notes to begin with: they are the tune, and the rest is its harmony. Then add the others without letting the slur weigh on the low notes. Where the semitones come, move the fingers close to the keys.",
+    ),
+    (
+        3,
+        "A major",
+        "Presto furioso",
+        dict(bpm=132),
+        5,
+        "Every beat is a note, its lower neighbour and the note again: a bite of a semitone that must not become a trill. Learn it slowly with even triplets and quicken only when the three notes weigh the same. Near the end there is a low B: if your flute stops at C, play that one an octave higher.",
+    ),
+    (
+        4,
+        "B minor",
+        "Moderato",
+        dict(bpm=69, key="b"),
+        5,
+        "Everything that is said very loud comes back as an echo: change the speed of the air and not the pitch. The sextuplets run on their own if you think of the first note of each. Where two notes are slurred and the others have dots, let the slur give the push and keep the tongue light.",
+    ),
+    (
+        5,
+        "G major",
+        "Allegro ben staccato",
+        dict(bpm=92),
+        5,
+        "A staccato of leaps, page after page, through keys that change at every line. Practise it slurred first, so that the lips learn each distance, and then with a short tongue and the same air. Take a breath in the same places every time, because the study itself does not leave you any.",
+    ),
+    (
+        6,
+        "C minor",
+        "Allegro",
+        dict(bpm=84),
+        5,
+        "Two notes slurred, first inside the beat and, from bar 8, across it: the second note of each pair is said again by the tongue at the start of the next. Tap the beat with your foot, for the slurs will try to move it. In the sextuplets one note stays still while the others walk; let those be heard.",
+    ),
+    (
+        7,
+        "F sharp minor",
+        "Allegro spiritoso",
+        dict(bpm=100, beat=0.5),
+        5,
+        "Arpeggios that answer each other, one low and one high, with the accent on the note that changes. In the 3/8 one voice repeats and the other moves: play the moving one alone until you can sing it. There, the accidentals change from bar to bar: read a line ahead.",
+    ),
+    (
+        8,
+        "G major",
+        "Adagio",
+        dict(bpm=50, beat=0.5),
+        5,
+        "A study of trills on nearly every note of the flute, most of them with small notes at the end. Decide how many turns fit in each and always play the same number; the small notes belong to the trill and arrive with it at the next note. Count in quavers. Where there is a sign above a trill, it says how far away the other note is; where there is none, the key signature does.",
+    ),
+]
+
 PRINTS = {
     "gariboldi-131": "Old edition in the public domain: Études mignonnes op. 131 by Giuseppe Gariboldi (Alphonse Leduc, Paris, 1877), copied note by note for this app from the one in the Bibliothèque nationale de France.",
     "gariboldi-30": "Old edition in the public domain: Thirty easy and progressive studies by Giuseppe Gariboldi (Augener & Co., London, 1892), copied note by note for this app.",
     "kohler-33-1": "Old edition in the public domain: Fifteen easy exercises, book I of The Progress in Flute Playing op. 33, by Ernesto Köhler (Jul. Heinr. Zimmermann, Leipzig), copied note by note for this app.",
     "kohler-33-2": "Old edition in the public domain: Twelve exercises of medium difficulty, book II of The Progress in Flute Playing op. 33, by Ernesto Köhler (Carl Fischer, New York, 1905), copied note by note for this app.",
+    "kohler-33-3": "Old edition in the public domain: Eight difficult exercises, book III of The Progress in Flute Playing op. 33, by Ernesto Köhler (Carl Fischer, New York, 1905), copied note by note for this app.",
 }
 
 
@@ -690,5 +758,13 @@ LIST += book(
     "Op. 33, book II",
     EXERCISES_2,
     dict(palette=("#1d3b34", "#a4a85c", "#fff2c6"), ambience="fireflies"),
+    **KOHLER,
+)
+LIST += book(
+    "kohler-33-3",
+    "Difficult exercise",
+    "Op. 33, book III",
+    EXERCISES_3,
+    dict(palette=("#1f2a4d", "#c47a5a", "#ffe9c6"), ambience="fireflies"),
     **KOHLER,
 )

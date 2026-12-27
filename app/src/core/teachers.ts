@@ -2,6 +2,7 @@ import { computed, reactive, shallowRef } from 'vue';
 import type { Tone } from '../audio/voice';
 import { OURS } from './homes';
 import { drawer, libraries, shelves, type Library } from './libraries';
+import type { Game } from './echo';
 import { db, getKV, setKV } from './db';
 import { pull, Trouble } from './door';
 import { mp3Seconds, Refused, speechOf, teacherOf, TUTOR, webpSize } from './guard';
@@ -36,6 +37,10 @@ export interface Lesson {
   title: string;
   steps?: { says: string; picture?: string }[];
   /** the notes that are learnt in it, as they sound */ notes?: number[];
+  /** played by ear with the teacher at the end; its notes, if they are not all that are known, home first */ game?: {
+    is: Game;
+    notes?: number[];
+  };
 }
 /** Something of the instrument, as it is drawn for the fingers: a hole, a key, or its body, which nobody presses */
 export interface Part {

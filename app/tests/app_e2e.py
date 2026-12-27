@@ -156,11 +156,17 @@ class App:
         s.g.wait_for_selector(".hero")
 
     def open(s, title, stand=True):
-        c = f'.c:has-text("{title}"), .k:has-text("{title}")'  # each row of the first page shows a few: the rest, by their name
-        if not s.g.locator(c).count():
+        "the one called exactly like that, before the others that have it in their name. Each row of the first page shows a few: the rest, by their name"
+        same = lambda x: s.g.locator(f'{x}:has(:text-is("{title}"))')
+        some = lambda x: s.g.locator(f'{x}:has-text("{title}")')
+        near = next((l for l in (same(".c"), same(".k")) if l.count()), None)
+        if not near and title not in NAMES and some(".c").count():
+            near = some(".c")
+        if not near and s.g.locator("input[type=search]").count():
             s.g.fill("input[type=search]", title)
-            c = f'.it:has-text("{title}")'
-        s.g.locator(c).first.click()
+            some(".it").first.wait_for()
+            near = same(".it") if same(".it").count() else some(".it")
+        (near or some(".k")).first.click()
         s.g.wait_for_selector(".pc h1")
         if stand:
             s.g.click(".acts .main")
@@ -638,10 +644,9 @@ def offline(a):
     a.g.go_back()
     a.g.wait_for_selector(".pc")
     a.g.go_back()
-    a.g.wait_for_selector(".hero")
+    a.g.wait_for_selector("input[type=search]")
     a.errors.clear()
-    a.g.click('.c:has-text("Minueto")')
-    a.g.wait_for_selector(".pc h1")
+    a.open("Minueto", False)
     a.g.click(".acts .main")
     a.g.wait_for_selector("text=No hay conexión")
     a.shot("offline")
@@ -1609,8 +1614,23 @@ def taste(a):
     assert g.evaluate("__snd.paused")
 
 
+NAMES = {
+    x.get("title")
+    for f in (CONTENT / "index.json", CONTENT / "es.json")
+    if f.is_file()
+    for d in [json.loads(f.read_text("utf-8"))]
+    for x in (d["pieces"] if "pieces" in d else d.values())
+}
 SPANISH = r"[¿¡ñ«»]|\b(el|los|las|un|una|del|para|con|que|por|sin|voz|nota|notas|tocar|pieza|piezas|nivel|flauta|cuerdas?|banda|popular|tradicional|cada|todo|todas|mano|de)\b|[a-z](ción|dad)\b"
-FINE = ["Español", "Language · Idioma", "Bodin de", "La Barre", "Barre, Michel"] + [
+FINE = [
+    "Español",
+    "Language · Idioma",
+    "Bodin de",
+    "La Barre",
+    "Barre, Michel",
+    "Encina",
+    "Rouget de",
+] + [
     x
     for f in (CONTENT, FLUTE)
     if (f / "index.json").is_file()
@@ -2878,15 +2898,16 @@ def recorder():
     }
 
 
+# Somebody who plays one note: __play(midi), or nothing
+SOMEBODY = """addEventListener('DOMContentLoaded', () => { navigator.mediaDevices.getUserMedia = async () => { const c = __app.ctx, d = c.createMediaStreamDestination(), o = c.createOscillator(), v = c.createGain()
+      o.type = 'triangle'; v.gain.value = 0; o.connect(v).connect(d); o.start(); window.__play = m => { v.gain.value = m ? .3 : 0; if (m) o.frequency.value = 440 * 2 ** ((m - 69) / 12) }; window.__track = d.stream.getTracks()[0]; return d.stream } })"""
+
+
 def lesson(a):
     "the instrument itself: a lesson before the class, page after page; the notes that one plays into the microphone; the map of all of them, and the position from the score"
     g = a.g
     a.flute()
-    # Somebody who plays one note: __play(midi), or nothing
-    a.c.add_init_script(
-        """addEventListener('DOMContentLoaded', () => { navigator.mediaDevices.getUserMedia = async () => { const c = __app.ctx, d = c.createMediaStreamDestination(), o = c.createOscillator(), v = c.createGain()
-      o.type = 'triangle'; v.gain.value = 0; o.connect(v).connect(d); o.start(); window.__play = m => { v.gain.value = m ? .3 : 0; if (m) o.frequency.value = 440 * 2 ** ((m - 69) / 12) }; window.__track = d.stream.getTracks()[0]; return d.stream } })"""
-    )
+    a.c.add_init_script(SOMEBODY)
     g.set_viewport_size({"width": 360, "height": 740})
     g.goto(URL)
     g.click(".about .btn")
@@ -3021,6 +3042,98 @@ def lesson(a):
     assert not a.errors, a.errors
 
 
+def byear(a):
+    "the games by ear: the teacher plays a little tune and it comes back, with a microphone or without; and an invented answer that comes home"
+    g = a.g
+    a.flute()
+    a.c.add_init_script(SOMEBODY)
+    a.c.add_init_script("Math.random = () => .3")  # always the same tune
+    g.set_viewport_size({"width": 360, "height": 740})
+    a.enter(teacher=True)
+    g.wait_for_selector(".strip")
+    g.click(".lv .row:has-text('El eco')")
+    g.wait_for_selector(".be")
+    fits(a, "echo-ready")
+    turn = lambda: g.wait_for_selector(".hear:has-text('Te toca')", timeout=15000)
+    said = lambda x: a.wait(
+        f"document.querySelector('.be .te p').innerText.includes({json.dumps(x)})", 8
+    )
+
+    # Without a microphone: it plays, it can be shown, and one says that it came out
+    g.click(".be .main")
+    g.wait_for_selector(".row1 .lit")
+    fits(a, "echo-hers")
+    turn()
+    assert g.locator(".row1 i").count() == 3 and not g.inner_text(".row1").strip()
+    g.click("text=Enséñamela")
+    names = g.locator(".row1 i").all_inner_texts()
+    assert all(names)
+    fits(a, "echo-shown")
+    g.click("text=Me ha salido")
+    said("Eso es")
+
+    # With it: what comes back is painted; what does not is only higher or lower, and in another octave it counts
+    g.click("text=Escúchame")
+    step = {"Do": 0, "Re": 2, "Mi": 4, "Fa": 5, "Sol": 7, "La": 9, "Si": 11}
+    height = lambda n: (
+        60 + step[n[:-1] if n[-1] in "♯♭" else n] + (n[-1] == "♯") - (n[-1] == "♭")
+    )
+
+    def play(l, off=0):
+        for i, n in enumerate(l):
+            g.evaluate(f"__play({height(n) + 12 + off})")
+            time.sleep(0.32)
+            g.evaluate("__play(0)")
+            time.sleep(0.12)
+
+    g.click("text=Otro eco")
+    turn()
+    g.evaluate(f"__play({height(names[0]) + 11})")
+    g.wait_for_selector(".hear:has-text('Un poco más arriba')")
+    g.evaluate("__play(0)")
+    play(names)
+    said("la has encontrado")
+    assert g.locator(".row1 .on").count() == 3
+    fits(a, "echo-done")
+    for words in ("Igual que la mía", "Dos seguidas"):
+        g.click("text=Otro eco")
+        turn()
+        play(names)
+        said(words)
+    assert "4 notas" in g.inner_text(".len")
+    g.click('[aria-label="Más corta"]')
+    a.wait("document.querySelector('.len').innerText.includes('3 notas')")
+
+    # The notes of the game have their card, and what is played there is not an echo
+    turn()
+    g.click(".nt >> nth=0")
+    g.wait_for_selector("dialog .nc")
+    g.keyboard.press("Escape")
+    a.wait("!document.querySelector('dialog[open]')")
+    g.click("header .btn")
+    a.wait("__track.readyState == 'ended'")
+
+    # A question, and an answer that does not end until it comes home
+    g.click("text=/Sus notas, una/")
+    fits(a, "echo-map")
+    g.click("text=Pregunta y respuesta")
+    g.click("text=Escúchame")
+    g.click(".be .main")
+    turn()
+    home = g.inner_text(".nt.home")
+    other = next(x for x in g.locator(".nt:not(.home)").all_inner_texts() if x != home)
+    play([other, home, other])
+    g.wait_for_selector(f".hear:has-text('La casa es {home}')")
+    fits(a, "answer-air")
+    play([other, home])
+    said("Ha vuelto a casa")
+    assert g.locator(".mine .on").count() == 5
+    fits(a, "answer-done")
+    g.click("text=Oírnos a los dos")
+    g.wait_for_selector(".mine .lit", timeout=15000)
+    assert not a.errors, a.errors
+
+
 def school(a):
     "the recorder and the melodica of school: each with their teacher, their fingers and their octave, and the tunes of the app"
     g = a.g
@@ -3050,10 +3163,15 @@ def school(a):
     g.click(".btn:has-text('Empezamos')")
     g.wait_for_selector(".les")
     fits(a, "school-class")
-    assert "Cinco notas" in g.inner_text(".un h2")
+    assert "Tres notas" in g.inner_text(".un h2")
 
     # The first time with notes, which recorder one has. The F is not the same in the two of them
-    for _ in range(2):
+    course = json.loads(
+        (beside["recorder"] / "teacher/teacher.json").read_text("utf-8")
+    )
+    own = {x["id"]: x for x in course["lessons"]}
+    before = [bool(own[i].get("notes")) for i in course["course"][0]["lessons"]]
+    for _ in range(before.index(True)):
         was = g.inner_text(".les h2")
         g.click("text=Esto ya lo sé")
         a.wait(f"document.querySelector('.les h2')?.innerText != {json.dumps(was)}")
@@ -3616,6 +3734,7 @@ ALL = [
     hostile,
     teacher,
     lesson,
+    byear,
     school,
     classes,
     stats,

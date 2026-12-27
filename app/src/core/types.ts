@@ -157,6 +157,7 @@ export interface TutorPrefs {
   };
   /** lessons about the instrument that are done, and which kind of it one has */ lessons?: string[];
   kind?: string;
+  /** how many notes the echo has got to */ echo?: number;
   /** the advice on the app already given */ told?: number;
   /** the day the teacher was given off (see dayNo) */ free?: number;
   /** homework */ tasks?: import('./lesson').Task[];

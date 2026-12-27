@@ -47,3 +47,5 @@ philidor-re|A complete sonata from Philidor’s first book, printed in Paris in 
 barre-suite-4|Michel de La Barre played the flute for Louis XIV and was one of the first to print duets for two flutes with nobody else. This suite of 1711, in B minor, is a serious one: a grave Prélude, an Allemande, a Rondeau that sighs and a Fugue.
 barre-suite-5|From the same book of 1711, in G minor. The two flutes follow each other like a person and their shadow, and the Sarabande in the middle is the piece to begin with.
 barre-suite-7|A suite of 1713 in A major, a bright key for the wooden flute of the time. It goes from the slowest piece to the lightest, and it ends with a Gavotte that everybody hums.
+lia-beyer-1|The first piece of Beyer's piano school for a pupil and a teacher. The pupil has five notes, C to G, and says one tune of eight bars in thirteen ways; here it goes in two halves, and the first one is where to begin.
+lia-beyer-2|The second piece of Beyer's school for a pupil and a teacher. It begins with three notes only, G, A and B, and grows to five; here it goes in two halves, and the first one needs no other note.

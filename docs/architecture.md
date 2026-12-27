@@ -111,6 +111,7 @@ They are written on the device from a rule, and nothing is stored: `core/drills.
 - Sessions say with whom they were (`teacher`), except those with Aurelia, who was there before the others. The level is worked out only from those of the teacher at hand; minutes, streak and statistics belong to the person.
 - On 2026-12-27 a hundred and twenty-two pieces went with her from the app to her library, and with them the progress: `core/moved.ts`, in the upgrade of the database and in every copy that is restored.
 - The instrument itself, its notes and the lessons about it (`docs/design/notes.md`): `core/notes.ts` says what is known, `screens/Learn.vue` has the pages and the map (`route.learn`; empty, the map), `ui/NoteCard.vue` one note, also from the tray of the pencil, and `ui/Fingers.vue` draws the board. `audio/hark.ts` is the ear of these pages and of the tuner: a pitch at each moment, and nothing else.
+- Playing by ear (`docs/design/by-ear.md`): `core/echo.ts` invents the tunes and follows what is heard, `ui/ByEar.vue` is the game, in a lesson or in its own page (`route.game`), and `ui/hearing.ts` plays the notes and listens.
 - Tunes that any instrument can play stay in the app, and each teacher names them in their course with advice of their own.
 - The end-to-end tests have no teacher unless they ask for one: `a.flute()` lends the library that is on this computer.
 

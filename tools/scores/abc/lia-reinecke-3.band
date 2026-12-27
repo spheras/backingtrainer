@@ -1,0 +1,17 @@
+T:Pieces for piano four hands, op. 54 no. 3
+C:Carl Reinecke
+M:6/8
+L:1/16
+K:F
+V:right piano clef=bass
+!mf! z(C,F,A, ^F,A,) z(D,G,B,G,D,) | z(C,G,B,G,C,) z(E,G,CF,C) | z(C,F,A,^G,D,) z(C,E,A,F,A,) | (E,A,CE[^G,D]E) !>(! (CA,E,C,) !>)! z2 ||
+|: !f! z(F,_B,DB,F,) z(E,B,CG,E,) | (F,A,CFB,F) (A,CDCA,F,) | !p! z(F,B,DB,F,) z(E,B,CB,E,) | !to:.8! z(F,A,C[D,^G,]D) H[E,A,^C]6 |
+!at! !mf! z(D,A,DA,D,) z(D,A,CA,D,) | z(D,G,B,G,D,) !<(! z(D,^F,CF,D,) | z(D,G,B,G,D,) !<)! !>(! z(F,G,B,G,F,) | z(F,G,B, !>)! G,F,) (E,G,CG,E,C,) | !p! z(C,^F,CF,D,) z(D,G,DG,D,) | z(E,G,CG,E,) z(E,G,CF,C) |
+[1 z(C,F,A,^G,D,) z(C,E,A,F,A,) | !>(! z(E,^G,DG,E,) z(E,A,CA, !>)! E,) :| [2 (LF4 G2) (C3D_E2) & x(A,CA,xA,) x(F,A,xxF,) | (LF4 _E2) (E4 D2) & x(F,G,F,A,F,) x(F,A,F,B,F,) |
+z(F,B,_DB,F,) (E,G,B,CDB,) | !>(! (L[E,B,_D]12 | !end:.7! [F,C]6 [F,B,]6 | !>)! !pp! [F,C]6) z2 z(F,A,C) | [A,F]6 [A,F]6 | H[A,F]12 |]
+V:left piano clef=bass
+F,,12 | E,,6 F,,6 | F,,6 E,,4 D,,2 | E,,6 (A,,,4 A,,2) ||
+|: G,,6 C,,6 | F,,12 | G,,6 C,,6 | F,,4 [B,,,B,,]2 H[A,,,A,,]6 |
+[F,,,F,,]6 [^F,,,^F,,]6 | [G,,,G,,]6 [A,,,A,,]6 | [B,,,B,,]6 L[_D,,_D,]6 | [C,,C,]6- [C,,C,]4 [B,,,B,,]2 | [A,,,A,,]6 {B,,,}(B,,3A,,G,,2) | C,,6 F,,6 |
+[1 F,,6 E,,4 D,,2 | E,,6 [A,,,A,,]6 :| [2 [F,,,F,,]12 | [F,,,F,,]12 |
+[F,,,F,,]12 | (LB,,,F,,B,,,F,,B,,,F,,B,,,F,,B,,,F,,B,,,F,,) | (C,,F,,C,,F,,C,,F,, _D,,F,,D,,F,,D,,F,,) | [F,,,C,,]3 (F,,,A,,,C,, F,,A,,C,) z z2 | [F,,C,]6 [F,,C,]6 | H[F,,C,]12 |]

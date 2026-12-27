@@ -33,7 +33,7 @@ const written = (xml: string) =>
   );
 
 /** Two notes that are out of the way: what is said of those pieces speaks of them */
-const WARNED = ['scotland-brave 60', 'silva-serata 59'];
+const WARNED = ['scotland-brave 60', 'silva-serata 59', 'kohler-33-3-3 59'];
 
 describe.each(HOMES.map((h) => ({ ...h, site: siteOf(h.id, h.url) })).filter((h) => h.site))(
   'the lessons of $name',
@@ -105,8 +105,8 @@ describe.each(HOMES.map((h) => ({ ...h, site: siteOf(h.id, h.url) })).filter((h)
           for (const n of notes) if (!known.has(n + (up ?? 0))) early.push(`${id} ${n}`);
         }
       }
+      expect(early.filter((w) => !WARNED.includes(w))).toEqual([]);
       for (const w of early) {
-        expect(WARNED).toContain(w);
         expect(x.notes![w.split(' ')[0]], w).toMatch(/low [BC]\b/);
       }
     });

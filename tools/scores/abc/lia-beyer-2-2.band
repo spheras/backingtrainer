@@ -1,0 +1,23 @@
+T:For three hands, no. 2 · 2
+C:Ferdinand Beyer, op. 101
+M:3/4
+L:1/8
+K:G
+V:right piano clef=bass
+(B,D B,D B,D | B,D B,D B,D | CD B,D CD | B,D B,D B,D | B,D B,D B,D | B,D B,D B,D | CD CD CD | B,D B,D B,D) |
+([G,A,]^C [G,A,]C [G,A,]C | [G,A,]^C [G,A,]C [G,A,]C | [G,A,]^C [G,A,]C [G,A,]C | [F,A,]D ^CD =CD) | (B,D B,D B,D | B,D B,D B,D | CD CD CD- | [G,B,D]6) |
+[M:4/4] !,! !mf! [G,B,D]2 [G,B,D]2 [G,B,D]2 [G,B,D]2 | [G,B,D]2 [G,B,D]2 [G,B,D]2 [G,B,D]2 | [G,A,D]2 [F,A,D]2 [E,G,D]2 [F,A,D]2 | [G,B,D]2 [G,B,D]2 [G,B,D]2 [G,B,D]2 | [G,B,D]2 [G,B,D]2 [G,B,D]2 [G,B,D]2 | [G,B,D]2 [G,B,D]2 [G,B,D]2 [G,B,D]2 | [G,A,D]2 [F,A,D]2 [E,G,D]2 [F,A,D]2 | [G,B,D]2 [G,B,D]2 [G,B,D]2 [G,B,D]2 |
+!p! [G,A,D]2 [F,A,D]2 [E,G,D]2 [F,A,D]2 | [G,B,D]2 [G,B,D]2 [G,B,D]2 [G,B,D]2 | !f! [A,D]2 [A,D]2 [G,D]2 [F,A,D]2 | [G,B,D]2 [G,B,D]2 [G,B,D]2 [G,B,D]2 | !p! [G,B,D]2 [G,B,D]2 [G,B,D]2 [G,B,D]2 | [G,B,D]2 [G,B,D]2 [G,B,D]2 [G,B,D]2 | [G,A,D]2 [F,A,D]2 [E,G,D]2 [F,A,D]2 | [G,B,D]2 [G,B,D]2 [G,B,D]4 |
+!,! !mf! [G,B,D]2 [G,B,D]3/2[G,B,D]/2 [G,B,D]2 [G,B,D]2 | [G,B,D]2 [G,B,D]3/2[G,B,D]/2 [G,B,D]2 [G,B,D]2 | [F,A,D]2 [F,A,D]3/2[F,A,D]/2 [F,A,D]2 [F,A,D]2 | [G,B,D]2 [G,B,D]3/2[G,B,D]/2 [G,B,D]2 [G,B,D]2 | [G,B,D]2 [G,B,D]3/2[G,B,D]/2 [G,B,D]2 [G,B,D]2 | [G,B,D]2 [G,B,D]3/2[G,B,D]/2 [G,B,D]2 [G,B,D]2 | [F,A,D]2 [F,A,D]3/2[F,A,D]/2 [F,A,D]2 [F,A,D]2 | [G,B,D]2 [G,B,D]3/2[G,B,D]/2 [G,B,D]2 [G,B,D]2 |
+[F,A,D]2 [F,A,D]3/2[F,A,D]/2 [F,A,D]2 [F,A,D]2 | [G,B,D]2 [G,B,D]3/2[G,B,D]/2 [G,B,D]2 [G,B,D]2 | [F,A,D]2 [F,A,D]3/2[F,A,D]/2 [F,A,D]2 [F,A,D]2 | [G,B,D]2 [G,B,D]3/2[G,B,D]/2 [G,B,D]2 [G,B,D]2 | [G,B,D]2 [G,B,D]3/2[G,B,D]/2 [G,B,D]2 [G,B,D]2 | [G,B,D]2 [G,B,D]3/2[G,B,D]/2 [G,B,D]2 [G,B,D]2 | [F,A,D]2 [F,A,D]3/2[F,A,D]/2 [F,A,D]2 [F,CD]2 | [G,B,D]2 [G,B,D]3/2[G,B,D]/2 [G,B,D]4 |
+[M:3/4] !,! !p! (3z(D,G, (3B,G,D, (3B,G,D,) | (3z(D,G, (3B,G,D, (3B,G,D,) | (3z(D,F, (3A,F,D, (3CF,D,) | (3z(D,G, (3B,G,D, (3B,G,D,) | (3z(D,G, (3B,G,D, (3B,G,D,) | (3z(D,G, (3B,G,D, (3B,G,D,) | (3z(D,F, (3CF,D, (3A,F,D,) | (3z(D,G, (3B,G,D, (3B,G,D,) |
+(3z(D,F, (3A,F,D, (3A,F,D,) | (3z(D,G, (3B,G,D, (3B,G,D,) | (3z(D,F, (3A,F,D, (3A,F,D,) | (3z(D,G, (3B,G,D, (3B,G,D,) | (3z(D,G, (3B,G,D, (3B,G,D,) | (3z(D,G, (3B,G,D, (3B,G,D,) | !end:.7! (3z(D,F, (3CF,D, (3A,F,D,) | (3z(D,G, (3B,G,D, G,2) |]
+V:left piano clef=bass
+[G,,G,]6 | [G,,G,]6 | D,6 | [G,,G,]6 | [G,,G,]6 | [G,,G,]6 | [D,F,]6 | [G,,G,]6 |
+[E,,E,]6 | [E,,E,]6 | [A,,,A,,]6 | [D,,D,]6 | [G,,G,]6 | [G,,G,]6 | [D,F,]6 | [G,,G,]6 |
+[M:4/4][G,,D,]2 [G,,D,]2 [G,,D,]2 [G,,D,]2 | [G,,D,]2 [G,,D,]2 [G,,D,]2 [G,,D,]2 | [D,,D,]2 [D,,D,]2 [D,,D,]2 [D,,D,]2 | [G,,D,]2 [G,,D,]2 [G,,D,]2 [G,,D,]2 | [G,,D,]2 [G,,D,]2 [G,,D,]2 [G,,D,]2 | [G,,D,]2 [G,,D,]2 [G,,D,]2 [G,,D,]2 | [D,,D,]2 [D,,D,]2 [D,,D,]2 [D,,D,]2 | [G,,D,]2 [G,,D,]2 [G,,D,]2 [G,,D,]2 |
+[D,,D,]2 [D,,D,]2 [D,,D,]2 [D,,D,]2 | [G,,D,]2 [G,,D,]2 [G,,D,]2 [G,,D,]2 | [G,,G,]2 [F,,F,]2 [E,,E,]2 [D,,D,]2 | [G,,,G,,]8 | [G,,D,]2 [G,,D,]2 [G,,D,]2 [G,,D,]2 | [G,,D,]2 [G,,D,]2 [G,,D,]2 [G,,D,]2 | [D,,D,]2 [D,,D,]2 [D,,D,]2 [D,,D,]2 | [G,,D,]2 [G,,D,]2 [G,,D,]4 |
+{D,,E,,F,,}G,,8 | {D,,E,,F,,}G,,8 | {A,,,B,,,^C,,}D,,8 | {D,,E,,F,,}G,,8 | {D,,E,,F,,}G,,8 | {D,,E,,F,,}G,,8 | {A,,,B,,,^C,,}D,,8 | {D,,E,,F,,}G,,8 |
+{A,,,B,,,^C,,}D,,8 | {D,,E,,F,,}G,,8 | {A,,,B,,,^C,,}D,,8 | {D,,E,,F,,}G,,8 | {D,,E,,F,,}G,,8 | {D,,E,,F,,}G,,8 | {A,,,B,,,^C,,}D,,8 | {D,,E,,F,,}G,,4 G,,,4 |
+[M:3/4][G,,,G,,]6 | [G,,,G,,]6 | D,,6 | [G,,,G,,]6 | [G,,,G,,]6 | [G,,,G,,]6 | D,,6 | [G,,,G,,]6 |
+D,,6 | [G,,,G,,]6 | D,,6 | [G,,,G,,]6 | [G,,,G,,]6 | [G,,,G,,]6 | D,,4 D,,2 | [G,,,G,,]6 |]

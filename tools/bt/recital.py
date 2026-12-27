@@ -952,6 +952,9 @@ if __name__ == "__main__":
     if "--draw" in sys.argv:
         draw(*[x for x in sys.argv[1:] if x != "--draw"])
         sys.exit()
+    from .firsts import WITH
+
+    LIST += WITH
     todo = [o for o in LIST if len(sys.argv) < 2 or o["id"] in sys.argv[1:]]
     bad = 0
     with ProcessPoolExecutor(1) as ex:

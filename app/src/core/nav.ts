@@ -1,4 +1,5 @@
 import { nextTick, reactive, ref } from 'vue';
+import type { Game } from './echo';
 
 export type Tab = 'class' | 'library' | 'progress' | 'tuner' | 'settings';
 export interface Route {
@@ -8,6 +9,7 @@ export interface Route {
   importing: boolean;
   /** choosing an exercise */ bench: boolean;
   /** a lesson about the instrument; '', all its notes */ learn: string | null;
+  /** playing by ear with the teacher */ game: Game | null;
   loop: [number, number] | null;
   /** playing a whole work, one movement after another; `flowing`: this one starts by itself */ suite: boolean;
   flowing: boolean;
@@ -20,6 +22,7 @@ const HOME: Route = {
   importing: false,
   bench: false,
   learn: null,
+  game: null,
   loop: null,
   suite: false,
   flowing: false,

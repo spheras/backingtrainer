@@ -1,0 +1,15 @@
+% Anton Diabelli, Melodische Übungsstücke op. 149, no. 28: the teacher's part (secondo), complete
+% From the LilyPond file of the Mutopia Project (ftp/DiabelliA/O149/op149-28.ly), typeset by Alberto Simões, CC BY-SA 4.0; converted by a program
+M:4/4
+L:1/8
+K:Em
+V:rh piano clef=bass
+|: !p!(.[E,G,B,].[E,G,B,] .[E,G,B,].[E,G,B,] .[E,G,B,].[E,G,B,] .[E,G,B,].[E,G,B,]) | !<(!(.[E,G,B,].[E,G,B,] .[E,G,B,].[E,G,B,] .[E,G,B,].[E,G,B,] .[E,G,B,]!<)!.[E,G,B,]) | !p!(.[F,A,B,].[F,A,B,] .[F,A,B,].[F,A,B,] .[F,A,B,].[F,A,B,] .[F,A,B,].[F,A,B,]) | !<(!(.[F,A,B,].[F,A,B,] .[F,A,B,].[F,A,B,] .[F,A,B,].[F,A,B,] .[F,A,B,]!<)!.[F,A,B,]) |
+!cresc!(.[E,G,B,].[E,G,B,] .[E,G,B,].[E,G,B,]) (.[F,A,B,].[F,A,B,] .[F,A,B,].[F,A,B,]) | (.[E,G,B,].[E,G,B,] .[E,G,B,].[E,G,B,]) (.[F,A,B,].[F,A,B,] .[F,A,B,].[F,A,B,]) | !ff![E,G,B,]2 E,3/2F,/2 G,2 E,2 | .B,.F, .^D,.F, B,,2 z2 :|:
+!p!!,!(.[F,A,B,].[F,A,B,] .[F,A,B,].[F,A,B,] .[F,A,B,].[F,A,B,] .[F,A,B,].[F,A,B,]) | (.[E,G,B,].[E,G,B,] .[E,G,B,].[E,G,B,] .[E,G,B,].[E,G,B,] .[E,G,B,].[E,G,B,]) | !cresc!z[F,A,B,] z[E,G,B,] z[F,A,B,] z[E,G,B,] | !<(![^D,F,B,]B, B,B, B,L[A,B,] L[G,B,]!<)!L[F,B,] |
+!f!!,!(.[E,G,B,].[E,G,B,] .[E,G,B,].[E,G,B,]) (.[F,A,B,].[F,A,B,] .[F,A,B,].[F,A,B,]) | (.[E,G,B,].[E,G,B,] .[E,G,B,].[E,G,B,]) (.[F,A,B,].[F,A,B,] .[F,A,B,].[F,A,B,]) | !ff![E,G,B,]2 E,3/2G,/2 B,2 (B,/2A,/2G,/2F,/2) | E,2 [E,G,B,]2 [E,G,B,]2 z2 :|
+V:lh piano clef=bass
+|: E,,2 z2 z4 | E,,2 B,,,2 E,,2 z2 | ^D,,2 z2 z4 | ^D,,2 B,,,2 D,,2 z2 |
+.E,,2 .B,,,2 .^D,,2 .B,,,2 | .E,,2 .B,,,2 .^D,,2 .B,,,2 | E,,2 E,,3/2F,,/2 G,,2 E,,2 | .B,,.F,, .^D,,.F,, B,,,2 z2 :|:
+^D,,2 z2 .D,,2 .B,,,2 | E,,2 z2 .E,,2 .B,,,2 | ^D,,z E,,z D,,z E,,z | B,,,B,, B,,B,, B,,L[A,,B,,] L[G,,B,,]L[F,,B,,] |
+.E,,2 .B,,,2 .^D,,2 .B,,,2 | .E,,2 .B,,,2 .^D,,2 .B,,,2 | E,,2 E,,3/2G,,/2 B,,2 (B,,/2A,,/2G,,/2F,,/2) | E,,2 [E,,G,,B,,]2 [E,,G,,B,,]2 z2 :|

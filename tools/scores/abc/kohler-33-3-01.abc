@@ -1,0 +1,40 @@
+X:1
+T:Andante mosso
+C:Ernesto Köhler
+M:2/4
+L:1/32
+K:Em
+V:1
+"^Andante mosso"L(eB^A=A^G=GF=F E)&(GAGcBg^f | Le)&(B^A=A^G=GF=F E)&(GAGcBg^f |
+e)&(B^A=A^G=GF=F E)&(b^a=a^g=g^f=f | Le)&(B^A=A^G=GF=F E^DEGBg^fe |
+^d)&(B^A=A^G=G^FE ^D)&(FAcBAfe | ^d)&(B^A=A^G=G^FE ^D)&(FAcBAfe |
+^d)&(FAB^dfab ^d'f'a'f'd'baf | ^dBAF^DE^EF G^GA^ABcBD) |
+(E^GB^cBG^gf e)&(B^ABGBFB | E)&(^GB^cBG^gf e)&(B^ABGBFB |
+(E)B^DBEB^GB ^cB^ABGBFB) | (EB^DBEB^GB ^cB^ABGBEB) |
+(^DFB^cBAa^g f)&(B^AB=ABFB | ^D)&(FB^cBAa^g f)&(B^AB=ABFB |
+(^D)B^CBDBEB ^GBFB^EBFB) | (^DB^^CBDBEB ^GBFBABDB) |
+(E^GB^cBG^gf e)&(B^ABGBFB | E)&(^GB^cBG^gf e)&(B^ABGBFB |
+E)&(^A^c=gfe^c'b ^a)&(cAc=GcFc | E)&(^A^c=gfe^c'b ^a)&(cEcGcAc) |
+(Be^gb^a=a^gf e^d^cBA^GFE | ^DFA^c=cB^A=A ^GB!prall!=AGADHG3/2F/) || [K:E] [M:3/4] [L:1/16]
+E2(3(BGE (3^AGE(3BGE (3^cGE(3BGE) | (3(gBG(3fBG (3eBG(3dBG (3eBG(3gBG) | (3(EG^A(3BGE (3AGE(3BGE (3cGE(3BGE) |
+(3(gBG(3fBG (3eBG(3dBG (3eBG(3gBG | (3c')&(BA(3FBA (3=FBA(3EBA) (3Lc'&(BA(3^DBA) | (3Lc'&(BA(3FBA (3=FBA(3EBA) (3Lc'&(BA(3^DBA) |
+(3(c'bg(3ba^e (3gf=d(3=e^d^A (3cBG(3B=AF | (3BA^E(3BA=E (3BA^D(3E^EF (3^^FGA(3^ABg | e2)&(3(BGE (3^AGE(3BGE (3cGE(3=dGE |
+(3fBG(3eBG (3ecA(3EcA (3CcA(3^D)&E(e | (3g)&(e=d(3adB (3GBd(3egc') (3(c'ed(3bdB) | (3(agb(3agf) (3(ea)&(c(3e)&(Ac) (3(AGB(3AGF |
+E2)&(3(BGE (3^AGE(3BGE (3cGE(3=dGE | (3fcA(3ecA (3ecA(3CcA (3=D=dB)&(3(bdB) | (3(=d'f=d)&(3(bdB) (3(a^de(3cAE) (3(C=D=F(3BAF) |
+"_allargando"(6(^DE=FEeE) (6(F^F=GFfF) (6(=G^GAGgG) || [K:A] [M:3/4] "_a tempo dolce"(6(A^deAaA) (6(G^ABGgG) (6(FABFfF) | (6(G=deGgG) (6(EGBdeg (6e'd'gedG) |
+(6(A^deAaA) (6(G^ABGgG) (6(F^ABFfF) | (6(G=deGgG) (6(AceAe'A) (6(GBeGe'G) | (6(AceAe'A) (6(^AcfAf'A) (6(BdfBf'B) |
+(6(^AcfAf'A) (6(BdfBf'B) (6(BdfBf'B) | (6(DFdBd'f) (6(CEcAc'e) (6(degbf'e') | (6(ac')&(ga)&(^de) A4 z4 |
+(6(c'afcAF (6CD^DE^EF) (6(fcA)&(afc) | (6(c'ga^efc) (6(=e'^bc'^^g^af) (6(d'=bfdBF) | (6(DFBdfb) (6(^afec^AF) (6(f'c'a)&(e'af) |
+(6(d'bfdBF (6DFBdfb) (6(bfd)&(d'bf) | (6(c'aecAE (6CEAceg) (6(aec)&(c'ae) | (6(d'edBGE (6DEGBde) (6(gfedFG) |
+(6(A^deAaA) (6(G^ABGgG) (6(FABFfF) | (6(G=deGgG) (6(EGBdeg (6e'd'gedG) | (6(AceAaA) (6(c'aecAE (6CEAcea) |
+(6(^AcfA^aA) (6(c'afcAF (6CFAcfa) | (6(BdfBbf) (6(d'bfdBF (6DFBdfb) | (6(Bd=fB^gf) (6(d'bgfdf (6gbd'=f'g')&L=F |
+(6(^FB^dfb^d' (6f'd'bfdB) (6(FBf')&(Bdf') | (6(FB^dfb^d' (6f'd'bfdB) (6(FBf')&(Bdf') | (6(F^Aef^ae' (6f'e'afeA) (6(FAf')&(Acf') |
+(6(F^Aef^ae' (6f'e'afeA) (6(FAf')&(Acf') | !p!(6(B^DFB^df (6bfdBFD) "_allargando"(6(BDFBdf) | (6(B^DFB^df (6baf^dBA (6FGABcd) || [K:Em] [M:2/4] [L:1/32]
+"^Tempo I""_a tempo"!p!L(eB^A=A^G=GF=F E)&(GAGcBg^f | Le)&(B^A=A^G=GF=F E)&(GAGcBg^f |
+Le)&(B^A=A^G=G^F=F LE)&(b^a=a^g=g^f=f | Le)&(B^A=A^G=GF=F E^DEGBg^fe |
+L^d)&(B^A=A^G=GFE L^D)&(FAcBAfe | L^d)&(B^A=A^G=GFE L^D)&(FAcBAfe |
+L^d)&(FAB^dfab =c'b^ab=abfb | L^d)&(B^AB=ABFB ^D^^CDFA=cBD) || "^Più vivo"!ff!(3(E2^D2E2(3G2F2E2 (3F2^E2F2(3A2G2F2 |
+(3G2F2G2(3B2A2G2 (3A2^G2A2(3c2A2F2 | (3=G2F2G2(3B2G2E2 (3F2^E2F2(3A2F2^D2) | !pp!(3(E2^D2E2(3G2F2E2 (3F2^E2F2(3A2G2F2 |
+(3=G2F2G2(3B2A2G2 (3A2^G2A2(3c2A2F2 | (3=G2F2G2(3B2G2E2 (3F2^E2F2(3A2F2^D2) | "_con bravura"!f!(3(E2G2B2(3e2g2b2) (3(G2B2e2(3g2b2e'2) |
+(3(F2A2B2(3^d2f2b2) (3(^D2F2B2(3d2f2b2) | (3(E2G2B2(3e2g2b2) (3(G2B2e2(3g2b2e'2) | (3(F2A2B2(3^d2f2b2) (3(^D2F2B2(3d2f2b2) |
+(3(E2G2B2(3e2g2b2) (3(e'2b2g2(3b2g2e2 | (3g2e2B2(3e2B2G2) !p!(E^EFG^GA^AB | "_con furia"c!<(!^cd^de^efg ^ga^ab!<)!=c'^c'=d'^d' | e'4) z4 {(g'}!f!Le4 z4 |]

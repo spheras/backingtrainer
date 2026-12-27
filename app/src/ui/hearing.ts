@@ -2,14 +2,15 @@ import { computed, onBeforeUnmount, ref } from 'vue';
 import { engine } from '../audio/engine';
 import { hark } from '../audio/hark';
 import { toHz, toNote } from '../audio/pitch';
-import { voice } from '../audio/voice';
+import { voice, type Sung } from '../audio/voice';
 import { useBusy } from '../core/awake';
 import { settings } from '../core/state';
 import { instrument } from '../core/teachers';
 
 /** How long a note has to hold for it to count, in ms, and how long after it another may be heard */
 const HOLD = 450,
-  GAP = 700;
+  GAP = 700,
+  /** and what is left in the room of what was played for them */ ECHOES = 450;
 
 /** For the pages about the instrument: they play a note, and listen whether it comes back. The microphone is closed on leaving. */
 export function hearing() {
@@ -24,6 +25,7 @@ export function hearing() {
     last = 0,
     lost = 0,
     then: (() => void) | null = null,
+    each: ((midi: number | null, at: number, dt: number) => void) | null = null,
     src: AudioBufferSourceNode | null = null;
   useBusy(() => on.value);
   function heard(hz: number | null) {
@@ -32,6 +34,7 @@ export function hearing() {
     last = now;
     if (now < deaf) return;
     const m = hz ? toNote(hz, settings.a4).midi : null;
+    each?.(m, now, dt);
     if (m === null) {
       if ((lost += dt) > 160) {
         note.value = null;
@@ -73,24 +76,37 @@ export function hearing() {
     then = f;
     held.value = 0;
   }
-  /** Plays it, as the guide of the stand would, and does not take it for the student */
-  async function sound(midi: number) {
-    const c = engine().ctx;
-    await engine().unlock();
-    const x = await voice([[0, 1.6, midi]], (q) => q, c, 2.6);
-    if (gone) return;
-    src?.stop();
-    const b = c.createBuffer(1, x.length, c.sampleRate);
-    b.copyToChannel(x, 0);
-    src = c.createBufferSource();
-    src.buffer = b;
-    // As far from concert pitch as the A one tunes to
-    src.playbackRate.value = settings.a4 / 440;
-    src.connect(c.destination);
-    src.start();
-    deaf = performance.now() + 2300;
+  /** Tells every moment of what is heard, besides the note that is waited for */
+  const follow = (f: typeof each) => void (each = f);
+  /** Plays a tune, with its times in seconds, as the guide of the stand would, and does not take it for the student. -> when it began and when
+   *  it ends, in the time of the page; null, if there is nobody there any more */
+  async function sing(notes: Sung[]): Promise<[from: number, to: number] | null> {
+    const c = engine().ctx,
+      end = Math.max(...notes.map(([q, d]) => q + d));
+    deaf = Infinity;
     held.value = 0;
+    try {
+      await engine().unlock();
+      const x = await voice(notes, (q) => q, c, end + 1);
+      if (gone) return null;
+      src?.stop();
+      const b = c.createBuffer(1, x.length, c.sampleRate);
+      b.copyToChannel(x, 0);
+      src = c.createBufferSource();
+      src.buffer = b;
+      // As far from concert pitch as the A one tunes to
+      src.playbackRate.value = settings.a4 / 440;
+      src.connect(c.destination);
+      src.start();
+      const from = performance.now() + 1000 * (c.outputLatency || c.baseLatency || 0);
+      deaf = from + end * 1000 + ECHOES;
+      return [from, from + end * 1000];
+    } catch (e) {
+      deaf = 0;
+      throw e;
+    }
   }
+  const sound = (midi: number) => sing([[0, 1.6, midi]]);
   const hide = () => {
     if (document.hidden) stop();
   };
@@ -113,6 +129,8 @@ export function hearing() {
     start,
     stop,
     wait,
+    follow,
+    sing,
     sound,
   };
 }

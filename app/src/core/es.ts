@@ -146,6 +146,7 @@ export const ES: Record<string, string> = {
   'Songs of the world': 'Canciones del mundo',
   'Concert songs': 'Canciones de concierto',
   'First steps': 'Primeros pasos',
+  'With the teacher': 'Con tu profe',
   Christmas: 'Navidad',
   'Ireland and Scotland': 'Irlanda y Escocia',
   Repertoire: 'Repertorio',
@@ -315,7 +316,7 @@ export const ES: Record<string, string> = {
   Faster: 'Más rápido',
   'The tempo changes, the pitch does not.': 'Cambia el tempo, pero no la afinación.',
   Volumes: 'Volúmenes',
-  'The other flute': 'La otra flauta',
+  'Second voice': 'Segunda voz',
   Band: 'Banda',
   '{0} guide': '{0} guía',
   'Silent while I listen to you through the microphone': 'Callada mientras te escucho por el micrófono',
@@ -767,6 +768,30 @@ export const ES: Record<string, string> = {
     'Obra en dominio público. Partitura del catálogo de 2017.',
   'Work under copyright: for personal use only, not published.':
     'Obra con derechos de autor: solo para uso personal, no se publica.',
+  'Old edition in the public domain: Davidson’s Musical Miracles, 84 Duets for a Shilling (London, about 1860), copied note by note for this app from the copy in the National Library of Scotland. The arranger is not named.':
+    'Edición antigua en dominio público: Davidson’s Musical Miracles, 84 Duets for a Shilling (Londres, hacia 1860), copiada nota a nota para esta app del ejemplar de la Biblioteca Nacional de Escocia. No dice quién hizo el arreglo.',
+  'Old edition in the public domain: Erster Flötenunterricht op. 387 by Wilhelm Popp (Peters, Leipzig, 1887), copied note by note for this app from the scan at the Internet Archive.':
+    'Edición antigua en dominio público: Erster Flötenunterricht op. 387 de Wilhelm Popp (Peters, Leipzig, 1887), copiada nota a nota para esta app del escaneo de Internet Archive.',
+  'Old edition in the public domain: Eight difficult exercises, book III of The Progress in Flute Playing op. 33, by Ernesto Köhler (Carl Fischer, New York, 1905), copied note by note for this app.':
+    'Edición antigua en dominio público: Ocho ejercicios difíciles, libro III de El progreso en el estudio de la flauta op. 33, de Ernesto Köhler (Carl Fischer, Nueva York, 1905), copiada nota a nota para esta app.',
+  'Work in the public domain. The four voices are those of Arbeau, from a public domain transcription in the PDMX collection (MuseScore 4607714); the instruments are ours, CC BY-SA 4.0.':
+    'Obra en dominio público. Las cuatro voces son las de Arbeau, de una transcripción en dominio público de la colección PDMX (MuseScore 4607714); los instrumentos son nuestros, CC BY-SA 4.0.',
+  'Traditional tune, copied from a public domain transcription in the PDMX collection. Our own accompaniment, CC BY-SA 4.0.':
+    'Melodía tradicional, copiada de una transcripción en dominio público de la colección PDMX. Acompañamiento propio, CC BY-SA 4.0.',
+  'Tune in the public domain, copied from: Wikipedia, “Uhrenkanon” (in German, CC BY-SA 4.0).':
+    'Melodía en dominio público, copiada de: Wikipedia, «Uhrenkanon» (en alemán, CC BY-SA 4.0).',
+  'Tune in the public domain, copied from: Alice Bertha Gomme, Children’s Singing Games, second series, 1894, p. 15, with a second voice taken from its piano part.':
+    'Melodía en dominio público, copiada de: Alice Bertha Gomme, Children’s Singing Games, segunda serie, 1894, p. 15, con una segunda voz sacada de su parte de piano.',
+  'Tune in the public domain, copied from: Luther Whiting Mason after C. H. Hohmann, The New First Music Reader, Ginn, Boston, 1886.':
+    'Melodía en dominio público, copiada de: Luther Whiting Mason, según C. H. Hohmann, The New First Music Reader, Ginn, Boston, 1886.',
+  'Work in the public domain, copied note by note for this app from the first print (Der Fluyten Lust-hof, Amsterdam, 1649).':
+    'Obra en dominio público, copiada nota a nota para esta app de la primera edición (Der Fluyten Lust-hof, Ámsterdam, 1649).',
+  'Written by Ferdinand Beyer (1803 or 1806–1863) for his piano school op. 101, with a part for the pupil and two hands for the teacher. Copied note by note for this app from the edition of Universal-Edition, Vienna (No. 167), in the public domain, scanned by the Internet Archive.':
+    'Escrito por Ferdinand Beyer (1803 o 1806–1863) para su método de piano op. 101, con una parte para quien aprende y dos manos para quien enseña. Copiado nota a nota para esta app de la edición de Universal-Edition, Viena (n.º 167), en dominio público, escaneada por Internet Archive.',
+  'Written by Carl Reinecke (1824–1910): Pieces for piano four hands within the compass of five notes, op. 54. Copied note by note for this app from the edition of Bartholf Senff, Leipzig (plate 187), in the public domain, scanned by the Sibley Music Library, Eastman School of Music, University of Rochester. The pupil has both hands in octaves in the print: here the lower one is played.':
+    'Escrito por Carl Reinecke (1824–1910): Piezas para piano a cuatro manos en el ámbito de cinco notas, op. 54. Copiado nota a nota para esta app de la edición de Bartholf Senff, Leipzig (plancha 187), en dominio público, escaneada por la Sibley Music Library (Eastman School of Music, Universidad de Rochester). En la edición quien aprende toca con las dos manos en octavas: aquí se toca la de abajo.',
+  'Work in the public domain, copied from a public domain transcription in the PDMX collection: the trumpet and the second violin.':
+    'Obra en dominio público, copiada de una transcripción en dominio público de la colección PDMX: la trompeta y el segundo violín.',
   'Work by José Amuedo, under the CC BY-SA licence.': 'Obra de José Amuedo, con licencia CC BY-SA.',
   'Original Tutti Academy exercise, GPL-3.0.': 'Ejercicio original de Tutti Academy, GPL-3.0.',
   'Original Tutti Academy piece, GPL-3.0.': 'Pieza original de Tutti Academy, GPL-3.0.',
@@ -809,6 +834,8 @@ export const ES: Record<string, string> = {
     'Edición antigua en dominio público: XIIX Canons mélodieux, ou VI Sonates en duo, de Telemann (París, 1738), copiada nota a nota para esta app y comparada compás a compás con la edición de Johan Tufvesson.',
   'Sounds: Salamander Grand Piano (Alexander Holm, CC BY 3.0) and VSCO 2 Community Edition (Versilian Studios, CC0).':
     'Sonidos: Salamander Grand Piano (Alexander Holm, CC BY 3.0) y VSCO 2 Community Edition (Versilian Studios, CC0).',
+  'Sounds: Piano in 162 (Ivy Audio) and VSCO 2 Community Edition (Versilian Studios, CC0).':
+    'Sonidos: Piano in 162 (Ivy Audio) y VSCO 2 Community Edition (Versilian Studios, CC0).',
   'Sounds: VSCO 2 Community Edition (Versilian Studios, CC0).':
     'Sonidos: VSCO 2 Community Edition (Versilian Studios, CC0).',
   'Work in the public domain, copied note by note for this app from an old edition: the full score of Orpheus edited by Alfred Dörffel (1821–1905), Peters, Leipzig, in the Internet Archive.':
@@ -1208,6 +1235,32 @@ export const PATTERNS: [RegExp, string | ((all: string, ...x: string[]) => strin
     /^Traditional or public domain tune\. Score consulted on Wikipedia, “(.+)” \(in ([^,]+), CC BY-SA 4\.0\)\. Our own chords and arrangement, CC BY-SA 4\.0\.$/,
     (_, name, tongue) =>
       `Melodía tradicional o de dominio público. Partitura consultada en Wikipedia, «${name}» (en ${TONGUES[tongue] ?? tongue}, CC BY-SA 4.0). Acordes y arreglo propios, CC BY-SA 4.0.`,
+  ],
+  [
+    /^Traditional or public domain tune, copied from: (.+)\. Our own chords and arrangement, CC BY-SA 4\.0\.$/,
+    (_, from) =>
+      `Melodía tradicional o de dominio público, copiada de: ${from
+        .replace(/ after (?=\p{Lu})/u, ', según ')
+        .replace('transcribed in', 'transcrito en')
+        .replace(
+          /“(.+)” \(in ([^,]+),/,
+          (_: string, name: string, tongue: string) => `«${name}» (en ${TONGUES[tongue] ?? tongue},`,
+        )}. Acordes y arreglo propios, CC BY-SA 4.0.`,
+  ],
+  [
+    /^Traditional tune from the Meertens Tune Collections \((.+) and others\), (.+), CC BY-NC-SA 3\.0\. Our own chords and arrangement, CC BY-NC-SA 4\.0: not to be sold\.$/,
+    (_, who, which) =>
+      `Melodía tradicional de las Meertens Tune Collections (${who} y otros), ${which.replace('source of', 'fuente de')}, CC BY-NC-SA 3.0. Acordes y arreglo propios, CC BY-NC-SA 4.0: no se puede vender.`,
+  ],
+  [
+    /^Written by Béla Bartók \(1881–1945\) for the piano method of Bartók and Reschofsky, of which nothing else is used here\. .+ since 2026, in Spain\.(?:( The two voices are the two hands of the piano)(; the lower one .+)?\.)?$/,
+    (_, hands, up) =>
+      `Escrito por Béla Bartók (1881–1945) para el método de piano de Bartók y Reschofsky, del que no se usa nada más. Copiado nota a nota para esta app de The First Term at the Piano (Rózsavölgyi, Budapest, 1929), escaneado por la Sibley Music Library (Eastman School of Music, Universidad de Rochester). En dominio público en la Unión Europea y, desde 2026, en España.${hands ? ` Las dos voces son las dos manos del piano${up ? '; la de abajo está escrita aquí una octava más alta que en la edición' : ''}.` : ''}`,
+  ],
+  [
+    /^Work in the public domain, by Anton Diabelli \(1781–1858\): Melodische Übungsstücke op\. 149, no\. (\d+), .+\((Mutopia-[^,]+), .+ Changed for this app: the solo is the (pupil's left hand)?.+?(, without the lower .+)?; the part of the teacher.+$/,
+    (_, no, which, left, less) =>
+      `Obra en dominio público, de Anton Diabelli (1781–1858): Melodische Übungsstücke op. 149, n.º ${no}, para piano a cuatro manos. Edición de Alberto Simões para el proyecto Mutopia (${which}, mutopiaproject.org), con licencia CC BY-SA 4.0. Cambios para esta app: el solo es ${left ? 'la mano izquierda de quien aprende, que toca lo mismo que la derecha' : 'la melodía de la mano derecha de quien aprende, una octava más abajo'}${less ? ', sin la más grave de las dos voces que tiene en los compases 9 a 12' : ''}; la parte de quien enseña está completa. Esta versión también es CC BY-SA 4.0 (creativecommons.org/licenses/by-sa/4.0).`,
   ],
   [/^It could not be downloaded \((\d+)\)$/, 'No se ha podido descargar ($1)'],
   [/ and (?=\p{Lu})/u, ' y '],

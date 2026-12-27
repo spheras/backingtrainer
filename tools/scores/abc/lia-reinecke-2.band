@@ -1,0 +1,15 @@
+T:Pieces for piano four hands, op. 54 no. 2
+C:Carl Reinecke
+M:4/4
+L:1/8
+K:F
+V:right piano clef=bass
+!p! [A,CF]2 [G,B,E]2 [A,CF]2 z[A,C] | !>(! [G,B,]2 !>)! (.[G,B,].[F,G,B,]) [G,B,]4 & z4 (F,2 E,2) | [F,A,]2 !<(! [G,=B,]2 [G,C]2 [_B,^C] !<)! [A,D] | !>(! =C2 [F,G,=B,]2 !>)! [E,G,C]2 z2 | !p! [F,A,]2 [F,_B,]2 [F,A,]2 [F,C]2 |
+(CB,)DB, (B,2 A,2) & F,4 F,4 | [G,C]2 [F,G,=B,]2 [E,G,C]2 [A,C]2 | [G,C]2 [F,G,=B,]2 [E,G,C]2 z2 | !cresc! [EG_B]2 [FGB]2 [GB]4 & z4 (E2 D2) | [CGB]2 [DFB]2 [EGB]4 |
+!f! [GB]2 [Ac]2 [GB]2 [FA]2 | !>(! [EG]2 B2 [GB]4 !>)! & z2 ED C4 | !p! [CFA]2 [=B,F^G]2 [CFA]2 [F,C]2 | (CB,)(DB,) (B,2 A,2) & F,4 F,4 | !<(! [F,B,]2 [G,B,C]2 [F,A,C]2 !<)! [F,G,D]2 |
+!>(! [F,A,C]2 [G,B,C]2 !>)! !pp! [F,A,C]2 z2 | [_E,F,A,]4 [D,F,B,]2 z2 | [C,G,B,]4 [C,F,A,]4 | !to:.8! [_E,F,A,]4 [D,F,B,]2 [D,G,B,]2 | (.[F,A,]2 .[G,B,]2 .[F,A,]2) z2 |]
+V:left piano clef=bass
+F,2 F,2 F,2 z2 | Z | z2 F,2 E,2 F,2 | G,2 G,,2 C,2 z2 | [F,,C,]2 [F,,B,,]2 [F,,C,]2 A,,2 |
+B,,4 F,,4 | E,,2 D,,2 C,,2 F,,2 | G,,2 G,,2 C,2 C,,2 | Z | Z |
+Z | Z | F,,2 F,,2 F,,2 A,,2 | B,,4 F,,4 | B,,2 G,,2 A,,2 B,,2 |
+C,2 C,2 (.F,,.F,,.F,,.F,,) | (.F,,.F,,.F,,.F,,) (.F,,.F,,.F,,.F,,) | (.F,,.F,,.F,,.F,,) (.F,,.F,,.F,,.F,,) | (.F,,.F,,.F,,.F,,) [B,,,F,,]2 [B,,,B,,]2 | (.[C,,C,]2 .[C,,C,]2 .[F,,C,]2) z2 |]

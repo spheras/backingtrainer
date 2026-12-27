@@ -1,0 +1,13 @@
+% Anton Diabelli, Melodische Übungsstücke op. 149, no. 28: the tune of the pupil's right hand, an octave lower
+% From the LilyPond file of the Mutopia Project (ftp/DiabelliA/O149/op149-28.ly), typeset by Alberto Simões, CC BY-SA 4.0; converted by a program
+X:1
+T:Melodic Study no. 28
+C:Anton Diabelli
+M:4/4
+L:1/8
+K:Em
+V:1
+|: "^Allegro"!p!.E.B .G.F E2 z2 | !<(!.E.F .G.A !<)!B2 z2 | !p!F.B .A.G F2 z2 | !<(!F.G .A.F !<)!B2 z2 |
+.G(E/2F/2 !cresc!.G)(F/2G/2 .A).F LB2 | .G(E/2F/2 .G)(F/2G/2 .A).F LB2 | !ff!G2 E3/2F/2 !marcato!G2 !marcato!E2 | MB6 z2 :|:
+!p!.A.B .G.A F2 z2 | .G.A .F.G E2 z2 | .A.F !cresc!.G.E .A.F .G.E | !<(!(FB) .B.B .B.A .G!<)!.F |
+!f!.G(E/2F/2 .G)(F/2G/2 .A).F LB2 | .G(E/2F/2 .G)(F/2G/2 .A).F LB2 | !ff!G2 E3/2G/2 B2 (B/2A/2G/2F/2) | .E2 .G2 .E2 z2 :|

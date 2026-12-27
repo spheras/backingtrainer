@@ -295,6 +295,13 @@ SCHEMAS = {
                 title=text(80, 1),
                 steps=many(record("says", says=text(300, 1), picture=like(PIC)), 12),
                 notes=many(PITCH, 12, 1),  # the ones that are learnt in it
+                game=record(  # played by ear with the teacher at the end
+                    "is",
+                    notes=many(
+                        PITCH, 8, 2
+                    ),  # only with these ones, home first; without them, those that are known
+                    **{"is": {"enum": ["echo", "answer"]}},
+                ),
             ),
             200,
         ),
@@ -1280,7 +1287,7 @@ def amiss(t):
     if lost := next((x for x in given if x not in lessons), None):
         return f"course: there is no lesson {lost}"
     for l in t.get("lessons", ()):
-        if not l.get("steps") and not l.get("notes"):
+        if not l.get("steps") and not l.get("notes") and "game" not in l:
             return f"lessons: {l['id']} is empty"
         if lost := next((n for n in l.get("notes", ()) if n not in known), None):
             return f"lessons: {l['id']} teaches the note {lost}, and its position is not there"

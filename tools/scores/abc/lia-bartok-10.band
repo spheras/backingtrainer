@@ -1,0 +1,9 @@
+T:The First Term at the Piano, no. 10
+C:Bela Bartok
+M:2/4
+L:1/8
+K:F
+V:left piano clef=bass
+!f! ([F,A,]C[F,A,]C | [F,A,]C[F,A,]C | [F,A,]C[F,A,]C | [F,A,]C[F,A,]C) ||
+|: ([F,G,]C[F,G,]C | [F,A,]C[F,A,]C) | ([F,B,]C[F,B,]C | [F,A,]C[F,A,]C) | ([F,G,]C[F,G,]C | [F,A,]C[F,A,]C) | ([F,B,]C[F,B,]C | [F,A,]C[F,A,]C) :|
+|: ([F,G,]C[F,G,]C | [F,A,]C[F,A,]C | [F,B,]C[F,B,]C | [F,A,]C[F,A,]C) | ([F,G,]C[F,G,]C | [F,A,]C[F,A,]C | [F,B,]C[F,B,]C | [1 [F,A,]C[F,A,]C) :| [2 ([F,A,]C) ([F,B,]C | [F,A,]C) ([F,B,]C | [F,A,]C) ([F,B,]C | [F,A,]C[F,B,]C | [F,A,]2) .[F,A,]2 |]

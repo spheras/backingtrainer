@@ -322,6 +322,12 @@ const dots = computed(() =>
               ><small>{{ t('Its notes, one by one, and the lessons') }}</small></span
             ><Icon name="next" :size="20" />
           </button>
+          <button class="row" @click="go({ game: 'echo' })">
+            <Icon name="ear" /><span class="grow"
+              ><b>{{ t('The echo') }}</b
+              ><small>{{ t('I play a little tune, and you give it back') }}</small></span
+            ><Icon name="next" :size="20" />
+          </button>
         </section>
         <section class="panel me">
           <Toggle

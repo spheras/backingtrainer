@@ -1,0 +1,21 @@
+T:For three hands, no. 1 · 1
+C:Ferdinand Beyer, op. 101
+M:4/4
+L:1/8
+K:C
+V:right piano clef=bass
+[G,CE]2 [G,CE]2 [G,CE]2 [G,CE]2 | [G,D]2 [G,D]2 [G,D]2 [G,D]2 | [G,CE]2 [G,CE]2 [G,CE]2 [G,CE]2 | [G,B,D]2 [G,B,D]2 [G,B,D]2 [G,B,D]2 | [G,DF]2 [G,DF]2 [G,DF]2 [G,DF]2 | [G,CE]2 [G,CE]2 [G,CE]2 [G,CE]2 | [G,B,D]2 [G,B,D]2 [F,B,D]2 [F,B,D]2 | [E,G,C]2 [E,G,C]2 [E,G,C]4 |
+!,! [G,CE]2 [G,CE]2 [G,CE]2 [G,CE]2 | [G,D]2 [G,D]2 [G,D]2 [G,D]2 | [G,CE]2 [G,CE]2 [G,CE]2 [G,CE]2 | [G,B,D]2 [G,B,D]2 [G,B,D]2 [G,B,D]2 | [G,DF]2 [G,DF]2 [G,DF]2 [G,DF]2 | [G,CE]2 [G,CE]2 [G,CE]2 [G,CE]2 | [G,B,D]2 [G,B,D]2 [F,B,D]2 [F,B,D]2 | [E,G,C]2 [E,G,C]2 [E,G,C]4 |
+!,! [G,CE]2 [G,CE]2 [G,CE]2 [G,CE]2 | [G,D]2 [G,D]2 [G,D]2 [G,D]2 | [G,CE]2 [G,CE]2 [G,CE]2 [G,CE]2 | [G,B,D]2 [G,B,D]2 [G,B,D]2 [G,B,D]2 | [G,DF]2 [G,DF]2 [G,DF]2 [G,DF]2 | [G,CE]2 [G,CE]2 [G,CE]2 [G,CE]2 | [G,B,D]2 [G,B,D]2 [G,CE]2 [F,B,D]2 | [E,G,C]2 [E,G,C]2 [E,G,C]4 |
+[M:3/4] !,! [E,C]2 G,2 G,2 | [E,C]2 G,2 G,2 | [F,B,]2 G,2 G,2 | [F,B,]2 G,2 G,2 | [E,C]2 G,2 G,2 | [E,C]2 G,2 G,2 | [F,B,]2 G,2 G,2 | [E,C]6 |
+[M:4/4] !,! [G,CE]4 [G,CE]2 [G,CE]2 | [G,DF]4 [G,DF]2 [G,DF]2 | [G,CE]4 [G,CE]2 [G,CE]2 | [G,B,D]8 | [G,DF]4 [G,DF]2 [G,DF]2 | [G,CE]4 [A,CE]2 [A,CE]2 | [A,CD]2 [A,CD]2 [F,B,D]4 | [E,G,C]2 [E,G,C]2 [E,G,C]4 |
+!,! z2 [G,CE]3/2[G,CE]/2 [G,CE]2 [G,CE]2 | z2 [G,B,D]3/2[G,B,D]/2 [G,B,D]2 [G,B,D]2 | z2 [G,CE]3/2[G,CE]/2 [G,CE]2 [G,CE]2 | z2 [G,B,D]3/2[G,B,D]/2 [G,B,D]2 [G,B,D]2 | z2 [G,DF]3/2[G,DF]/2 [G,DF]2 [G,DF]2 | z2 [G,CE]3/2[G,CE]/2 [G,CE]2 [G,CE]2 | z2 [F,B,D]3/2[F,B,D]/2 [F,B,D]2 [F,B,D]2 | z2 [E,G,C]3/2[E,G,C]/2 [E,G,C]4 |
+!,! (E2 D2 C4 | F2 E2 D4 | C2 D2 E2 C2 | [B,D]8) | (B,2 C2 D4 | C2 D2 E2 C2 | !end:.7! [CD]4 [G,E]2 [F,B,D]2 & A,2 _A,2 x4 | [E,C]8) |]
+V:left piano clef=bass
+C,8 | B,,8 | C,8 | G,,8 | B,,8 | C,8 | G,,8 | C,8 |
+C,4 C,4 | B,,4 B,,4 | C,4 C,4 | G,,4 G,,4 | B,,4 B,,4 | C,4 C,4 | G,,4 G,,4 | C,4 C,,4 |
+C,2 C,2 C,2 C,2 | B,,2 B,,2 B,,2 B,,2 | C,2 C,2 C,2 C,2 | G,,2 G,,2 G,,2 G,,2 | B,,2 B,,2 B,,2 B,,2 | C,2 C,2 C,2 C,2 | G,,2 G,,2 G,,2 G,,2 | C,2 G,,2 C,,4 |
+[M:3/4] [C,,C,]6 | [C,,C,]6 | [G,,,G,,]6 | [G,,,G,,]6 | [C,,C,]6 | [C,,C,]6 | [G,,,G,,]6 | [C,,C,]2 G,,2 C,,2 |
+[M:4/4] C,4 C,2 C,2 | B,,4 B,,2 B,,2 | C,4 E,2 C,2 | G,,2 D,2 B,,2 G,,2 | B,,4 B,,2 B,,2 | C,4 A,,2 A,,2 | F,,2 F,,2 G,,4 | C,2 G,,2 C,,4 |
+[C,,C,]8 | [G,,,G,,]8 | [C,,C,]8 | [G,,,G,,]8 | [B,,,B,,]8 | [C,,C,]8 | [G,,,G,,]8 | [C,,C,]4 [C,,C,]4 |
+[C,,C,]6 [G,,G,]2 | [G,,,G,,]6 [G,,G,]2 | [C,,C,]6 [E,,E,]2 | [G,,,G,,]2 [B,,,B,,]2 [D,,D,]2 [G,,G,]2 | [G,,,G,,]6 [G,,G,]2 | [C,,C,]6 [E,,E,]2 | [F,,,F,,]4 [G,,,G,,]4 | [C,,C,]2 [G,,,G,,]2 [C,,C,]4 |]

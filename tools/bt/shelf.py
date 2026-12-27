@@ -24,8 +24,24 @@ FILES = {
 }
 
 
-def page(p, es):
-    """The page of a piece, as in docs/make-a-library.md"""
+def licence(rights):
+    """The licence that the sentence of the rights names, or the public domain. When an edition is prepared with
+    another, the narrower one counts, and then the newer one"""
+    named = re.findall(r"CC[ -](BY(?:-NC)?(?:-SA)?)[ -](\d\.\d)", rights)
+    if named:
+        kind, number = max(named, key=lambda n: ("NC" in n[0], "SA" in n[0], n[1]))
+        return f"CC-{kind}-{number}"
+    if "CC0" in rights:
+        return "CC0-1.0"
+    if "GPL-3.0" in rights:
+        return "GPL-3.0-only"
+    return "LicenseRef-Public-Domain" if "n the public domain" in rights else ""
+
+
+def page(p, es, instrument="Flute"):
+    """The page of a piece, as in docs/make-a-library.md. In the library of another instrument the guide is not our flute."""
+    if instrument != "Flute":
+        p = {**p, "credits": re.sub(r"(?:Sounds: |, )Cams Flute \(Campbell Barton\)\.?", "", p["credits"])}
     bare = lambda s: re.sub(r" · \d+$", "", s)  # noqa: E731
     said = {
         "title": bare(p["title"]),
@@ -34,7 +50,7 @@ def page(p, es):
         "collection": p["collection"],
         "about": p["about"],
         "rights": p["rights"],
-        "licence": "LicenseRef-Public-Domain" if re.match("Old edition|Work in", p["rights"]) else "",
+        "licence": licence(p["rights"]),
         "credits": p["credits"],
         "level": p["level"],
         "children": "yes" if p.get("kids") else "",
@@ -98,7 +114,9 @@ def main(args):
             for a, b in FILES.items():
                 if (d / a).exists():
                     shutil.copy(d / a, f"{at}{b}")
-            Path(f"{at}.txt").write_text(page(p, es.get(d.name, {})), "utf-8", newline="\n")
+            Path(f"{at}.txt").write_text(
+                page(p, es.get(d.name, {}), said.get("instrument", "Flute")), "utf-8", newline="\n"
+            )
             if not p.get("played") and len(p["solo"][0]) > 3:
                 # the ornaments and the strength of each note, measured in the performance: the score does not say them
                 p["played"] = [x for x in (p["solo"], p.get("second")) if x]

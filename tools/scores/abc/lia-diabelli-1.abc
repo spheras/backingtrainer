@@ -1,0 +1,16 @@
+% Anton Diabelli, Melodische Übungsstücke op. 149, no. 1: the tune of the pupil's right hand, an octave lower, where the left hand plays it too
+% From the LilyPond file of the Mutopia Project (ftp/DiabelliA/O149/diabeli.op149.1.ly), typeset by Alberto Simões, CC BY-SA 4.0; converted by a program
+X:1
+T:Melodic Study no. 1
+C:Anton Diabelli
+M:4/4
+L:1/8
+K:C
+V:1
+|: "^Andante"!f!(c4 d4 | e4 c4) | (d4 e4 | f4 d4) |
+(e4 f4 | g4 f4 | e4 d4 | [1 c8) :|
+[2 c8) |: (d4 e4 | f4 d4) | (e4 f4 |
+g4 e4) | (f4 e4 | d4 c4 | d4 e4 |
+d8) | (e4 f4 | g4 c4 | f4 d4 |
+e4 c4) | (d4 e4 | f4 d4 | e4 d4 |
+[1 c8) :| [2 c8) |]

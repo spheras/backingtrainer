@@ -1,0 +1,13 @@
+% Anton Diabelli, Melodische Übungsstücke op. 149, no. 25: the tune of the pupil's right hand, an octave lower
+% From the LilyPond file of the Mutopia Project (ftp/DiabelliA/O149/op149-25.ly), typeset by Alberto Simões, CC BY-SA 4.0; converted by a program
+X:1
+T:Melodic Study no. 25
+C:Anton Diabelli
+M:4/4
+L:1/8
+K:Am
+V:1
+|: "^Allegro"!p!(c/2d/2B/2c/2) .Az (c/2d/2B/2c/2) .Az | (d/2e/2c/2d/2) .Bz (d/2e/2c/2d/2) .Bz | (c/2e/2B/2e/2 A/2e/2B/2e/2) (c/2e/2!<(!B/2e/2 c/2e/2!<)!A/2e/2) | !f!(B/2c/2d/2c/2 B/2c/2d/2c/2) (B/2c/2d/2c/2 e/2d/2c/2B/2) |
+!p!(c/2d/2B/2c/2) .Az (c/2d/2B/2c/2) .Az | (d/2e/2c/2d/2) !cresc!.Bz (d/2e/2c/2d/2) .Bz | !f!(e/2d/2c/2d/2 c/2d/2e/2c/2) (d/2c/2B/2c/2 B/2c/2d/2B/2) | (c/2d/2c/2B/2 c/2e/2c/2e/2) Mc2 z2 :|:
+!f!.e.e .e.e .e.e .e.e | .e.e .e.e .e.e .e.e | .e.e .e.e .e.e .e.e | .e.e .e.e .e(B/2c/2 e/2d/2c/2B/2) |
+!p!(c/2d/2B/2c/2) .Az (c/2d/2B/2c/2) .Az | !<(!(d/2e/2c/2d/2) .Bz (d/2e/2c/2d/2) .B!<)!z | !f!(c/2e/2d/2c/2 B/2d/2c/2B/2 A/2c/2B/2A/2 B/2e/2B/2e/2 | A/2e/2c/2B/2 A/2e/2c/2B/2 MA2) z2 :|

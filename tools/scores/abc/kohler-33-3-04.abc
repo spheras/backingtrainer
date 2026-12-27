@@ -1,0 +1,31 @@
+X:4
+T:Moderato
+C:Ernesto Köhler
+M:4/4
+L:1/16
+K:Bm
+V:1
+"^Moderato"!ff!(6(B^ABdfe (6dcBAcG (6F^EFAc=e (6fgfedc) | (6(B^ABdfe (6dcBAcG (6F^EFAc=e (6fgfedc) |
+(6(Bdfbag (6fedcBA (6GBegfe (6dcBAGF) | (6(EFGFEF (6EFGBeg) (6(FBdfbd') (6(F^Acf^ac') |
+!pp!"_(eco)"(6(B^ABdfe (6dcBAcG (6F^EFAc=e (6fgfedc) | (6(B^ABdfe (6dcBAcG (6F^EFAc=e (6fgfedc) |
+(6(Bdfbag (6fedcBA (6GBegfe (6dcBAGF) | (6(EFGFEF (6EFGBeg) (6(FBdfbd') (6(F^Acf^ac') |
+(6(b^a=a^g=gf (6=fe^d=dc=c (6B^A=A^G=G^F (6^EFG^GA^A | B4) z4 z8 || [K:B]
+!f!"_con slancio"(6(d'd).B.d.F.d (6(Dd).F.d.b.d (6(d'd).B.d.F.d (6(Dd).F.d.b.d | (6(f'c).^A.c.F.c (6(Ec).F.c.^a.c (6(f'c).A.c.F.c (6(EF).A.c.fa |
+(6(e'd').b.f.d.B (6(c'b).f.d.B.F (6(gf).d.B.F.D (6(=gf).d.B.F.D | (6(d'd).B.d.F.d (6(Dd).F.d.b.d (6(d'd).^B.d.G.d (6(Dd).G.d.^b.d |
+(6(f'c)G.c.E.c (6(Cc).E.c.g.c (6.^b.c.c'.c.d'.c (6.e'.^B.c'.^^F.g.E | (6T(fd).BF.Bf' (6Af'Gf'Ff' (6T(ec).A.FGf' (6Ff'Ef'Cf' |
+(9(D/F/B/d/B/F/)&(c/e/c/) (9(B/d/f/b/f/d/)&(e/g/e/) (9(c/A/c/e/c/B/A/G/F/ (9^E/F/^^F/G/^^G/A/^G/^F/=E/) |
+(9(D/F/B/d/B/F/)&(c/e/c/) (9(B/d/f/b/f/d/)&(e/g/e/) (9(f/b/"_dim."d'/f'/).d'/.b/.f/.d/.B/ (3(G/c/e/(3g/).f/"^rall.".e/(3.c/.A/.F/H(d3/4c/4) || [K:Bm]
+"^Tempo I"!ff!"_a tempo"(6(B^ABdfe (6dcBAcG (6F^EFAc=e (6fgfedc) | (6(B^ABdfe (6dcBAcG (6F^EFAc=e (6fgfedc) |
+(6(Bdfbag (6fedcBA (6GBegfe (6dcBAGF) | (6(EFGFEF (6EFGBeg) (6(FBdfbd') (6(F^Acf^ac') |
+!pp!"_(eco)"(6(B^ABdfe (6dcBAcG (6F^EFAc=e (6fgfedc) | (6(B^ABdfe (6dcBAcG (6F^EFAc=e (6fgfedc) |
+(6(Bdfbag (6fedcBA (6GBegfe (6dcBAGF) | (6(EFGFEF (6GBegbe') (6(Adfa"_rall."d'f') (6(Acgac'Ha') |
+!f!"_a tempo"(6(d'f'e'd'c'b) (6(ba).a.a.a.a (6(abafdB) (6(BA).A.A.A.A | (6(ed).d.d.d.d (6(gf).f.f.f.f (6(ba).a.a.a.a (6(e'd').d'.d'.d'.d' |
+(6(d'c')&(c'a')&(a'c') (6(c'b).b.b.b.b (6(c'b)&(bg')&(g'b) (6(ba).a.a.a.a | (6(ba)&(af')&(f'a) (6(ag)&(ge')&(e'g) (6(ge)&(ec)&(cA) (6(A^A)&(AB)&(Bc) |
+!p!(6(d=fed=c_B) (6(BA).A.A.A.A (6(dfedcB) (6(BA).A.A.A.A | (6(eg=fed^c) (6(_BA).A.A.A.A (6(egfedc) (6(BA).A.A.A.A |
+!f!(6(d'=f'e'd'=c'_b) (6(ba).a.a.a.a (6(d'f'e'd'c'b) (6(ba).a.a.a.a | (6(e'g'=f'e'd'^c') (6(_ba).a.a.a.a (6(_BA).A.A.A.A (6(G=FED^CA) |
+!p!(6(D=F_BDFB (6^D^F=Bb).B.B (6(EG=cEGc (6^E^G^c^c').c.c | (6(FAdd').d.d (6!<(!(G_B_e_e').e.e (6(^G=B=e=e').e.!<)!e (6(GB=f=f').f.f |
+!f!(6(^f^f'e'd'c'=b) (6(ba).a.a.a.a (6(abafdB) (6(BA).A.A.A.A | (6(fe).e.e.e.e (6(ba).a.a.a.a (6(f'e').e'.e'.e'.e' (6(a'c').c'.c'.c'.c' |
+!p!(6(D=F_BDFB (6^D^F=B=b).B.B (6(EG=cEGc (6^E^G^c^c').c.c | (6(FAdd').d.d (6!<(!(G_B_e_e').e.e (6(^G=B=e=e').e.e (6(GB=f=f').f!<)!.f |
+!f!(6(^f^f'e'd'^c'=b) (6(ba).a.a.a.a (6(abafdB) (6(BA).A.A.A.A | (6(fe).e.e.e.e (6(ba).a.a.a.a (6(f'e').e'.e'.e'.e' (6(a'c').c'.c'.c'.c' |
+!f!(6(d'a).a.a.f'.a (6.e'.a.a'.a.c'.a (6(d'a).a.a.f'.a (6.e'.a.a'.a.c'.a | (6(d'f).f.f.f.^g (6(ad).d.d!>(!.d.^e (6(fA).A.A.A.c (6(dF).F.F.!>)!F.A |
+!p!(6(_BG).G.G.G.B (6(AF).F.F.F.A (6(BG).G.G.G.B (6(AF).F.F.F.^G | (6(AF).F.F.F.^G (6(AF).F.F.F.G (6!<(!.A.d.f.a!<)!.d'.f' !f!d2 z2 |]

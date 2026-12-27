@@ -1,0 +1,64 @@
+M:2/4
+L:1/8
+K:Am
+V:right pvla
+!p!z [CE] z [CE] | z [CE] z [CE] | L[CEA]2 L[B,E^G]2 | L[CEA]3 z |
+!p!z [CE] z [CE] | z [B,DE] z [B,DE] | L[CEA]2 L[B,E^G]2 | L[CEA]3 z |
+z [CE] z [CE] | z [B,DE] z [B,DE] | L[CEA]2 L[B,E^G]2 | L[CEA]2 z2 |
+z [CEG] z [B,DG] | z [CEG] z [CEG] | z [CEG] z [B,DG] | z [CEG] z [^G,B,D] |
+z [A,DF] z [A,DF] | z [B,DE] z [B,DE] | z [A,CE] z [A,CE] | [M:3/4] z [B,DE] L[CEA]2 L[B,E^G]2 |
+[M:2/4] L[CEA]4 | !mf!z [CE] z [CE] | z [B,DE] z [B,DE] | L[CEA]2 L[B,E^G]2 |
+L[CEA]3 z | z [CE] z [CE] | z [B,DE] z [B,DE] | L[CEA]2 L[B,E^G]2 |
+L[CEA]2 z2 | z [CEG] z [B,DG] | z [CEG] z [CEG] | z [CEG] z [B,DG] |
+z [CEG] z [^G,B,D] | z [A,DF] z [A,DF] | z [B,DE] z [B,DE] | z [A,CE] z [A,CE] |
+[M:3/4] z [B,DE] L[CEA]2 L[B,E^G]2 | [M:2/4] L[CEA]4 | !f!z [CE] z [CE] | z [B,DE] z [B,DE] |
+L[CEA]2 L[B,E^G]2 | L[CEA]3 z | z [CE] z [CE] | z [B,DE] z [B,DE] |
+L[CEA]2 L[B,E^G]2 | L[CEA]2 z2 | z [CEG] z [B,DG] | z [CEG] z [CEG] |
+z [CEG] z [B,DG] | z [CEG] z [^G,B,D] | z [A,DF] z [A,DF] | z [B,DE] z [B,DE] |
+z [A,CE] z [A,CE] | [M:3/4] z [B,DE] L[CEA]2 L[B,E^G]2 | [M:2/4] L[CEA]4 |]
+V:low pvc clef=bass
+A,,2 E,,2 | A,,2 E,,2 | A,,2 E,,2 | A,,3 z |
+A,,2 E,,2 | E,,2 ^G,,2 | A,,2 E,,2 | A,,3 z |
+A,,2 E,,2 | E,,2 ^G,,2 | A,,2 E,,2 | A,,2 z2 |
+C,2 G,,2 | C,2 E,2 | C,2 G,,2 | C,2 E,,2 |
+D,,2 F,,2 | E,,2 ^G,,2 | A,,2 C,2 | [M:3/4] E,,2 A,,2 E,,2 |
+[M:2/4] A,,4 | A,,2 E,,2 | E,,2 ^G,,2 | A,,2 E,,2 |
+A,,3 z | A,,2 E,,2 | E,,2 ^G,,2 | A,,2 E,,2 |
+A,,2 z2 | C,2 G,,2 | C,2 E,2 | C,2 G,,2 |
+C,2 E,,2 | D,,2 F,,2 | E,,2 ^G,,2 | A,,2 C,2 |
+[M:3/4] E,,2 A,,2 E,,2 | [M:2/4] A,,4 | A,,2 E,,2 | E,,2 ^G,,2 |
+A,,2 E,,2 | A,,3 z | A,,2 E,,2 | E,,2 ^G,,2 |
+A,,2 E,,2 | A,,2 z2 | C,2 G,,2 | C,2 E,2 |
+C,2 G,,2 | C,2 E,,2 | D,,2 F,,2 | E,,2 ^G,,2 |
+A,,2 C,2 | [M:3/4] E,,2 A,,2 E,,2 | [M:2/4] A,,4 |]
+V:deep pcb =low
+V:keys marimba
+z4 | z4 | z4 | z4 |
+z4 | z4 | z4 | z4 |
+z4 | z4 | z4 | z4 |
+z4 | z4 | z4 | z4 |
+z4 | z4 | z4 | [M:3/4]z6 |
+[M:2/4]z4 | z [CE] z [CE] | z [B,DE] z [B,DE] | L[CEA]2 L[B,E^G]2 |
+L[CEA]3 z | z [CE] z [CE] | z [B,DE] z [B,DE] | L[CEA]2 L[B,E^G]2 |
+L[CEA]2 z2 | z [CEG] z [B,DG] | z [CEG] z [CEG] | z [CEG] z [B,DG] |
+z [CEG] z [^G,B,D] | z [A,DF] z [A,DF] | z [B,DE] z [B,DE] | z [A,CE] z [A,CE] |
+[M:3/4] z [B,DE] L[CEA]2 L[B,E^G]2 | [M:2/4] L[CEA]4 | z [CE] z [CE] | z [B,DE] z [B,DE] |
+L[CEA]2 L[B,E^G]2 | L[CEA]3 z | z [CE] z [CE] | z [B,DE] z [B,DE] |
+L[CEA]2 L[B,E^G]2 | L[CEA]2 z2 | z [CEG] z [B,DG] | z [CEG] z [CEG] |
+z [CEG] z [B,DG] | z [CEG] z [^G,B,D] | z [A,DF] z [A,DF] | z [B,DE] z [B,DE] |
+z [A,CE] z [A,CE] | [M:3/4] z [B,DE] L[CEA]2 L[B,E^G]2 | [M:2/4] L[CEA]4 |]
+V:drum perc clef=bass
+z ^F, z ^F, | z ^F, z ^F, | C,,2 C,,2 | C,,3 z |
+z ^F, z ^F, | z ^F, z ^F, | C,,2 C,,2 | C,,3 z |
+z ^F, z ^F, | z ^F, z ^F, | C,,2 C,,2 | C,,2 z2 |
+z ^F, z ^F, | z ^F, z ^F, | z ^F, z ^F, | z ^F, z ^F, |
+z ^F, z ^F, | z ^F, z ^F, | z ^F, z ^F, | [M:3/4] z ^F, C,,2 C,,2 |
+[M:2/4] C,,4 | z ^F, z ^F, | z ^F, z ^F, | C,,2 C,,2 |
+C,,3 z | z ^F, z ^F, | z ^F, z ^F, | C,,2 C,,2 |
+C,,2 z2 | z ^F, z ^F, | z ^F, z ^F, | z ^F, z ^F, |
+z ^F, z ^F, | z ^F, z ^F, | z ^F, z ^F, | z ^F, z ^F, |
+[M:3/4] z ^F, C,,2 C,,2 | [M:2/4] C,,4 | z ^F, z ^F, | z ^F, z ^F, |
+C,,2 C,,2 | C,,3 z | z ^F, z ^F, | z ^F, z ^F, |
+C,,2 C,,2 | C,,2 z2 | z ^F, z ^F, | z ^F, z ^F, |
+z ^F, z ^F, | z ^F, z ^F, | z ^F, z ^F, | z ^F, z ^F, |
+z ^F, z ^F, | [M:3/4] z ^F, C,,2 C,,2 | [M:2/4] C,,4 |]

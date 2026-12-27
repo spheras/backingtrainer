@@ -1,0 +1,33 @@
+X:6
+T:Allegro
+C:Ernesto Köhler
+M:3/4
+L:1/16
+K:Cm
+V:1
+"^Allegro"z2!pp!(Gc) (cd)&(de) | (ed)&(dG) (GF)&(Fd) (dG)&(Gd) | (dc)&(cG) (G^F)&(FG) (Gc)&(ce) |
+(ed)&(dG) (GF)&(Fd) (dG)&(Gd) | (dc)&(cG) (G^F)&(FG) (Gc)&(cg) | (gd)&(dG) (G^F)&(FG) (Gd)&(dg) |
+(gc)&(cG) (G^F)&(FG) (Gc)&(c=B) | (=B=A)&(A^G) (GA)&(AB) (Bc)&(c^c) | (d4 d'2)G(G c)&(cd)&(d |
+e)&(ed)&(d G)&(GF)&(F d)&(dG)&(G | d)&(dc)&(c G)&(G^F)&(F G)&(Gc)&(c | e)&(ed)&(d G)&(GF)&(F d)&(dG)&(G |
+d)&(dc)&(c G)&(G^F)&(F G)&(Gc)&(c | g)&(ge)&(e c)&(cG)&(G c)&(ce)&(e | a)&(ae)&(e c)&(cA)&(A c)&(ce)&(e |
+=a)&(ae)&(e c)&(cB)&(B d)&(df)&(f | b)&(bf)&(f d)&(dB)&(B d)&(df)&(f | c')&(c'a)&(a f)&(fd)&(d f)&(fa)&(a |
+d')&(d'c')&(c' b)&(ba)&(a g)&(gf)&(f | e)&(ed)&(d c)&(cB)&(B A)&(AG)&(G | _G)&(GF)&(F =E)&(E_E)&(E D)&(DE)E |
+(6(FBD)&(DBF) (6(FBA)&(ABF) (6(FBD)&(DBF) | (6(FBD)&(DBF) (6(FBA)&(ABF) (6(FBD)&(DBF) |
+(6(FBD)&(DBF) (6(FBG)&(GBF) (6(FBD)&(DBF) | (6(FBD)&(DBF) (6(FBG)&("^rall."GBF) (6(FBD)&(DBD) |
+"^a tempo"!p!(6(EBEFBF (6GBGABA (6GBGFBF) | (6(EBEFBF (6GBGABA (6GBGFBF) |
+(6(EBEDBD (6EBEFBF (6GBGEBE) | (6(=EcEFcF (6GcGAcA (6GcGFcF) |
+(6(=EcEFcF (6GcGAcA (6GcGFcF) | (6(_EcEDBD (6FBFGBG (6ABADGF) |
+!pp!(6(ebefbf (6gbgaba (6gbgfbf) | (6(ebefbf (6gbgaba (6gbgebe) |
+(6(cacdad (6eaefaf (6eaedad) | (6(cacdad (6eaefaf (6eaedad) |
+(6(cacBgB (6AfAG_dF (6EBFGcB) | "^energico"!f!(AE)&(FG) (AG)&(BA) (cB)&(_dc) |
+(fe=de) (_dc)&(ed) (fe)&(=gf) | (ag)&(ba) (c'b)&(_d'c') (=d'e'f'g') | (a'_d')&(f'a) (d'f)&(a_d) (FAdf) |
+(a'c')&(e'a) (c'e)&(ac) (=DEGB) | (f'd')&(e'c') (_d'=a)&(b^f) (ge_dB) | (AE)&(FG) (AG)&(BA) (cB)&(_dc) |
+(fe=de) (_dc)&(ed) (fe)&(gf) | (ag)&(ba) (c'b)&(_d'c') (=d'e'f'g') | (a'_d')&(f'a) (d'f)&(a_d) (FAdf) |
+(a'c')&(e'a) (c'e)&(ac) (DEBA) | .G(EF)&(=E ^F)&(=FG)&(^F ^G)&(=G=A)&(_A | _B)&(=A=B)&(_B c)&(_c_d)&(=c !<(!=d)&(_de)&(=d |
+=e)&(_ef)&(=e ^f)&(=fg)&(^f ^g)&(=g=a)&(_a | _b)&(=a=b)&(_b c')&(_c'_d')&(=c' =d')&(_d'e')!<)!=d' | !ff!(f'e'_d'c' bagf e_dcB) |
+(AGB_d f=e_e=d _dBFG) | (A4 Ha2)"^Tempo I"!p!(Gc) (cd)&(de) | (ed)&(dG) (GF)&(Fd) (dG)&(Gd) |
+(dc)&(cG) (G^F)&(FG) (Gc)&(ce) | (ed)&(dG) (GF)&(Fd) (dG)&(Gd) | (dc)&(cG) (G^F)&(FG) (Gc)&(cg) |
+(gd)&(dG) (G^F)&(FG) (Gd)&(dg) | (gc)&(cG) (G^F)&(FG) (Gc)&(c=B) | (=B=A)&(A^G) (GA)&(AB) (Bc)&(c^c) |
+(d4 d'2).G.g .c.c'.d.d' | .e.e'.d.d' .G.g.F.f .d.d'.G.g | .d.d'.c.c' .G.g.^F.^f .G.g.c.c' |
+.e.e'.d.d' .G.g.F.f .d.d'.G.g | .d.d'.c.c' .G.g.^F.^f .G.gcc' | gg'ee' Gg^F^f Ggcc' |
+ee'cc' EeDd EeGg | cc'Aa GgFf EeDd | C4 z4 z4 |]

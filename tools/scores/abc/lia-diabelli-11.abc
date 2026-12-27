@@ -1,0 +1,15 @@
+% Anton Diabelli, Melodische Übungsstücke op. 149, no. 11: the tune of the pupil's right hand, an octave lower
+% From the LilyPond file of the Mutopia Project (ftp/DiabelliA/O149/op149-11.ly), typeset by Alberto Simões, CC BY-SA 4.0; converted by a program
+X:1
+T:Melodic Study no. 11
+C:Anton Diabelli
+M:6/8
+L:1/8
+K:Gm
+V:1
+|: "^Romanze. Andantino"!p!G2(G BAG) | (d3 A3) | B2!<(!B {c}(BA!<)!G) | !>(!(A2c/2B/2 !>)!A2)z |
+!p!B2B (BcB) | (B2!<(!G B2)(B/2!<)!c/2) | !f!d2d (cdc) | [1 B2z z2z :|
+[2 B3- Bz!p!d |: (d2G) G2G | (G2c) Mc3 | !cresc!B2B (BA)G |
+!f!A3- A2z | !p!G2(G BAG) | (d3 A3) | B2B (ABA) |
+[1 G3- Gz!p!d :| [2 G3 !sf!(ABA) | G3 !sf!(ABA) | !<(!(G2!<)!B !>(!d2!>)!B) |
+G2z !pp!G2z | HG6 |]

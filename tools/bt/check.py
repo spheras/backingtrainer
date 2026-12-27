@@ -34,6 +34,7 @@ PC = {"C": 0, "D": 2, "E": 4, "F": 5, "G": 7, "A": 9, "B": 11}
 SHARP, FLAT = "FCGDAEB", "BEADGCF"
 ACC = {"sharp": 1, "flat": -1, "natural": 0, "double-sharp": 2, "sharp-sharp": 2, "flat-flat": -2}
 LOW, HIGH = 59, 98  # B3 (with the B foot) and D7
+REACH = {"With the teacher": (53, 84)}  # those of the melodica: F3 and C6
 LONG_SLUR = 6  # bars
 EXCUSED = {  # (id, rule): why
     ("telemann-fantasia-4-1", "beat"): "slow, with demisemiquavers: quavers are counted",
@@ -42,6 +43,9 @@ EXCUSED = {  # (id, rule): why
     ("telemann-fantasia-11-3", "beat"): "a gigue in 6/4: two dotted minims in a bar",
     ("telemann-fantasia-12-1", "beat"): "3/2, 3/4 and 4/4 take turns: the crotchet is what they share",
     ("kohler-33-1-13", "beat"): "6/8 and then 2/4: the quaver is what they share",
+    ("kohler-33-3-7", "beat"): "4/4 and then 3/8: the quaver is what they share",
+    ("kohler-33-3-7", "slur-open"): "one slur over eight bars, as printed",
+    ("kohler-33-3-8", "beat"): "an adagio with demisemiquavers and trills: quavers are counted",
     ("kohler-33-1-13", "slur-open"): "one slur over eight bars, as printed",
     ("kohler-33-2-5", "beat"): "4/4 and then 3/8: the quaver is what they share",
     ("kohler-33-2-10", "beat"): "an adagio with demisemiquavers and turns: quavers are counted",
@@ -221,7 +225,7 @@ def ours(m):
     )
 
 
-def notation(path, say, mine=True):
+def notation(path, say, mine=True, reach=(LOW, HIGH)):
     notes, bars = read(path)
     by = defaultdict(list)
     for n in notes:
@@ -358,8 +362,8 @@ def notation(path, say, mine=True):
                 break
     ms = [n.midi for n in notes if n.midi]
     lo, hi = min(ms), max(ms)
-    if lo < LOW or hi > HIGH:
-        say("ERROR", "range", "", f"beyond the flute: from {lo} to {hi}")
+    if lo < reach[0] or hi > reach[1]:
+        say("ERROR", "range", "", f"beyond the instrument: from {lo} to {hi}")
     elif lo < 60 or hi > 96:
         say("REMARK", "range", "", f"at the edge of the flute: from {lo} to {hi}")
     return notes, bars
@@ -628,7 +632,7 @@ def one(job):
         for k, f in enumerate(("score.musicxml", "score2.musicxml")):
             if not (d / f).exists():
                 continue
-            notes, bars = notation(d / f, say, ours(m))
+            notes, bars = notation(d / f, say, ours(m), REACH.get(m["collection"], (LOW, HIGH)))
             if not k:
                 music(m, notes, bars, (d / f).read_text(encoding="utf-8"), say)
             app_reads(d / f, m, k, say)

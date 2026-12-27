@@ -1,0 +1,27 @@
+X:8
+T:Adagio
+C:Ernesto Köhler
+M:4/4
+L:1/16
+K:G
+V:1
+"^Adagio"!mf!(Tb8{>^ab} e')&(d'/b/g/d/B/G/ D3)g | (Tf8{>^efac'=e'} d'2) z2 z3 d | (Tc'8{>bc'} f')&(e'/c'/(6a/f/d/c/A/F/ D3)a |
+"_espressivo"(Tg8{>fgbd'a'} g'2) z2 z3 d | (Tb8{>^ab} g')&(e'/b/g/e/B/G/ E3)g | (Tf8{>^ef} d'2) z2 z3 f | (Te8{>^de} a2) z2 (T^c4{>Bc} |
+d2) z2 "_allargando"Td4{>^ef} Ta4{>^ga} T^a4{>^^ga} | "_a tempo"(Tb8{>^ab} e')&(d'/b/g/d/B/G/ D3)g | (Tf8{>^efac'=e'} d'2) z2 z3 d | (Tc'8{>bc'} f')&(e'/c'/(6a/f/d/c/A/F/ D3)a |
+(Tg8{>fgbd'a'} g'2) z2 z4 | (Tb8{>^ab} a')&(g'/d'/b/g/d/B/ G3)F | (TE8{>^DEAceac'} e'6 ^d'2 | =d'2) z2 Td4{>^cd} (=c'afd =cAFD) |
+(TG8{>FGBdgbd'} g'2) z2 z4 | (TD8{>^CD} =c2) z2 T^F4{>^EF} | (TG8{>FG} g2) z2 Td4{>^cd} | (Tf8{>^ef} e'2) z2 (Td'4{>^c'd'} | b2) z2 (Td'2b2) (Ta2g2) (Tf2e2) | (T^d8{>^^cd} =c'2) z2 Tb4{>^ab} |
+(Te8{>^de} c'2) z2 Tb4{>^ab} | (TF8{>^EF} =e2) z2 Td4{>^cd} | (TG8{>FG} e2) z2 Td4{>^cd} | (T^c8{>^Bc} a2) z2 Te'4{>^d'e'} | =d'2 z2 "_allargando"(Td2{>^cd}d') z (T^c'2{>^bc'}e) z (Tf2{>^ef}=c') z |
+"_a tempo"(Tb8{>^ab} e')&(d'/b/g/d/B/G/ D3)g | (Tf8{>^efac'=e'} d'2) z2 z3 d | (Tc'8{>bc'} f')&(e'/c'/(6a/f/d/c/A/F/ D3)a | (Tg8{>fgbd'a'} g'2) z2 z3 d |
+(Tb8{>^ab} =a')&(g'/d'/b/g/d/B/ G3)F | (TE8{>^DEAceac'} e'6 ^d'2 | =d'2) z2 Td4{>^cd} (=c'afd =cAFD) | (TG8{>FGBdgbd'} g'2)LG2LG2LG2 || [K:Eb]
+(3(EBG)Tg2- (3g(de(3Gdc B2) TB2- B(=A/B/ c/B/G/E/) | (3(DcB)Ta2- (3a(=ef(3Adc B2) TB2- B(=A/B/ d/c/B/_A/) | G2 z2 (TG2E2) (TB2G2) (Te2B2) |
+(Tg2e2) (Tb2g2) Te'4{>d'e'} (=e'/c'/b/g/=e/c/B/G/) | A2 z2 (TA2F2) (!_!Tc2A2) (Tf2c2) | (Ta2f2) (!_!Tc'2a2) Tf'4{>=e'f'} (f'/d'/c'/=a/^f/=d/c/=A/) | B2 z2 (TB2G2) (Td2B2) (!=!Tg2d2) |
+(Tb2g2) (Td2B2) (Tg2d2) (Tb2g2) | d'2 z2 (T=B2G2) (!=!Td2B2) (!=!Tg2d2) | (T=b2g2) (!=!Td2=B2) (!=!Tg2d2) (Tb2g2) | c'2 z2 (Tc2G2) (Te2c2) (Tg2e2) |
+(Tc'2g2) (Te'2c'2) (Tg'2e'2) (Tc'2g2) | ^d'2 z2 (!^!T^F2^D2) (!=!T=A2F2) (!^!T=B2A2) | (!=!T^d2=B2) (!^!T^f2d2) (!=!T=a2f2) (!^!T=b2=B2) | (3(=E=B^G)!=!T^g2- (3g(^d=e(3Gd^c =B2) TB2- B(^A/B/ c/B/G/e/) |
+(3(^d=b=a)!=!T^d'2- (3d'(=ba)!^!T^f'2- (3f'(^d'b(3a^fd (3=B=A^F(3^D^cB) | (3(=E=B=G)!=!T=g2- (3g(^d=e(3G=d=c =B2) !=!TB2- B(^A/B/ =c/B/G/E/) |
+(3(^D=B=A)!=!T^d2- (3d(=B=A)!=!T^f2- (3f(^ef(3=b^a=a (3^fdB(3A^FD) | =E2 z2 (!=!TE2{>^DE}c2) (!=!TG2{>^FG}=e2) (Tc2{>=Bc}g2) | (!=!T=e2{>^de}c'2) (!=!Tg2{>^fg}=e'2) (Tc'2{>=bc'}g'2) (6z.e'.c'.g.=e.c |
+=B2 z2 (TF2{>=EF}=B2) (!=!TG2{>^FG}d2) (TB2{>=AB}g2) | (!=!Td2{>^cd}=b2) (!=!Tf2{>=ef}d'2) (Tb2{>^ab}g'2) (6z.f'.d'.=b.g.f | =e2 z2 (!=!T=E2{>^DE}c2) (!=!TG2{>^FG}=e2) (Tc2{>=Bc}g2) | (T=e2{>^de}c'2) (!=!Tg2{>^fg}=e'2) (Tc'2{>=bc'}g'2) (Te'4{>^d'e'} |
+f'2) z2 (!=!TF2{>=EF}c2) (T=A2{>^GA}f2) (Tc2{>=Bc}=a2) | (Tf2{>=ef}c'2) (T=a2{>^ga}f'2) (Tc'2{>=bc'}=a'2) (!_!Tf'4{>=e'f'} | _g'2) z2 (T_G2{>FG}_d2) (!_!TB2{>=AB}_g2) (Td2{>cd}b2) | (T_g2{>fg}_d'2) (!_!Tb2{>=ab}_g'2) (T_d'2{>c'd'}b'2) (!=!T^f'4{>=e'f'} |
+=g'2) z2 (!=!TG2{>^FG}d2) (TB2{>=AB}g2) (Td2{>^cd}b2) | (!=!Tg2{>^fg}d'2) (Tb2{>=ab}g'2) (Td'2{>^c'd'}b'2) (!_!Tg'4{>^f'g'} | ^g'2) z2 (!=!T^G2{>^^FG}d2) (!^!T=B2{>^AB}^g2) (!=!Td2{>^cd}=b2) | (!=!T^g2{>^^fg}d'2) (!^!T=b2{>^ab}^g'2) (!=!Td'2{>^c'd'}=b'2) (!=!T^g'4{>^^f'g'} |
+=a'8-) a'(^f'd'=a ^fd=A^F) | ^f'8- f'(d'=a^f d=A^FD) | ^C8- C(=EG=B ^G=A^c=e) | (=b^c_bc =ac^gc =g)&(=A{=BA}^GA) (H^f3=e) |
+d4 z2 d2 "_allargando"=e2^f2g2^g2 | =a6 d2 ^a6 d2 || [K:G] "^Tempo I"(Tb8{>^ab} e')&(d'/b/g/d/B/G/ D3)g | (Tf8{>^efac'=e'} d'2) z2 z3 d | "_rall."(Tc'8{>bc'} f')&(e'/c'/(6a/f/d/c/A/F/ D3)a |
+(Tg8{>fgbd'a'} g'2) z2 z3 d | (Tb8{>^ab} =a')&(g'/d'/b/g/d/B/ G3)F | (TE8{>^DEAceac'} (e'6) ^d'2) | =d'2 z2 Td4{>^cd} (=c'afd =cAFD) | (TG8{>FGBdgbd'} g'2) z2 z4 |]

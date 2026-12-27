@@ -1,0 +1,15 @@
+% Anton Diabelli, Melodische Übungsstücke op. 149, no. 25: the teacher's part (secondo), complete
+% From the LilyPond file of the Mutopia Project (ftp/DiabelliA/O149/op149-25.ly), typeset by Alberto Simões, CC BY-SA 4.0; converted by a program
+M:4/4
+L:1/8
+K:Am
+V:rh piano
+|: !p!.E.D .Cz .E.D .Cz | .B,.A, .^G,z .B,.A, .G,z | !<(!.E.D .C.D .E.D .E!<)!.C | !f![^G,B,E]2 [G,B,E]2 [G,B,E]2 z2 |
+!p!.E.D .Cz .E.D .Cz | .F.E .D!cresc!z .F.E .Dz | !f!(G/2F/2E/2F/2 E/2F/2G/2E/2) (F/2E/2D/2E/2 D/2E/2F/2D/2) | (E/2F/2E/2D/2 E/2G/2E/2G/2) ME2 z2 :|:
+!f!!,!.B,.A, .^G,.A, .B,.A, .B,.G, | .E.D .C.D .E.D .E.C | .[^G,E].B, .[A,E].C .[G,E].B, .[A,E].C | .[^G,B,E].[A,CE] .[G,B,E].[A,CE] [G,B,E]z z2 |
+!p!!,!.E.D .Cz .E.D .Cz | !<(!.B,.A, .^G,z .B,.A, .G,!<)!z | !f!z[A,CE] z[A,B,F] z[A,CE] z[^G,DE] | [A,CE]z [A,CE]z M[A,CE]2 z2 :|
+V:lh piano clef=bass
+|: A,,2 z.E, A,,2 z.E, | E,,2 z.E, E,,2 z.E, | A,,E, E,E, A,,E, E,E, & A,,4 A,,4 | E,,E, E,,E, E,,2 z2 |
+A,,2 z.E, A,,2 z.E, | G,,2 z.G, G,,2 z.G, | .C,.G, .C,.G, .G,,.G, .G,,.G, | .C,.G, .C,.G, MC,2 z2 :|:
+E,,E, E,E, E,,E, E,E, & E,,4 E,,4 | A,,E, E,E, A,,E, E,E, & A,,4 A,,4 | E,,E, A,,E, E,,E, A,,E, | .[E,,E,].[A,,E,] .[E,,E,].[A,,E,] [E,,E,]z z2 |
+A,,2 z.E, A,,2 z.E, | E,,2 z.E, E,,2 z.E, | A,,z D,z E,z E,,z | .A,,.E, .A,,.E, MA,,2 z2 :|

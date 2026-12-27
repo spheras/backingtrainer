@@ -29,7 +29,7 @@ WHO = {
     "licence": "GPL-3.0-only",
 }
 # What only a flute would play goes with its teacher, to https://github.com/tutti-academy/tutti-flute (bt/shelf.py). The app keeps what any instrument can.
-THEIRS = {"Repertoire", "Sonatas", "Solo flute", "Studies", "Flute duets"}
+THEIRS = {"Repertoire", "Sonatas", "Solo flute", "Studies", "Flute duets", "With the teacher"}
 CREDITS = "Sounds: Piano in 162 (Ivy Audio), Cams Flute (Campbell Barton) and VSCO 2 Community Edition (Versilian Studios, CC0)."
 
 
@@ -162,6 +162,7 @@ def index():
         "Studies",
         "Solo flute",
         "Flute duets",
+        "With the teacher",
         "Early music",
         "Repertoire",
     ]
@@ -235,9 +236,9 @@ def lines(name):
 
 
 def main(ids):
-    from . import check, folk, lied, pieces, world
+    from . import check, folk, lied, pieces, school, world
 
-    ALL = pieces.ALL + folk.pieces() + world.pieces() + lied.pieces(ids)
+    ALL = pieces.ALL + folk.pieces() + world.pieces() + school.pieces() + lied.pieces(ids)
     assert len({p.id for p in ALL}) == len(ALL)
 
     def stale(p):

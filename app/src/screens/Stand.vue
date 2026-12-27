@@ -2241,7 +2241,7 @@ const rated = (r: Rating) => {
             @update:model-value="settings.volDrone = $event / 100" /></label
       ></template>
       <label v-else-if="e.hasBand" class="vol"
-        >{{ card.duo ? t('The other flute') : t('Band')
+        >{{ card.duo ? t('Second voice') : t('Band')
         }}<Slider
           :label="t('Band')"
           :min="0"

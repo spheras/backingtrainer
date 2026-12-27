@@ -1,0 +1,19 @@
+T:For three hands, no. 1 · 2
+C:Ferdinand Beyer, op. 101
+M:4/4
+L:1/8
+K:C
+V:right piano clef=bass
+[CE]8 & z2 G,2 G,2 G,2 | [DF]8 & z2 G,2 G,2 G,2 | [CE]8 & z2 G,2 G,2 G,2 | [B,D]8 & z2 G,2 G,2 G,2 | [DF]8 & z2 G,2 G,2 G,2 | [CE]8 & z2 G,2 G,2 G,2 | [B,D]6 [B,D]2 & z2 G,2 G,2 F,2 | [E,C]2 [E,C]2 [E,C]4 |
+[M:3/4] !,! [G,CE]6 | [G,CE]6 | [G,DF]6 | [G,DF]6 | [G,CE]6 | [G,CE]6 | [F,B,DG]6 | [E,C]6 |
+[M:4/4] !,! [G,CE]6 [G,CE]2 | [G,B,D]6 [G,DF]2 | [G,CE]6 [G,CE]2 | [G,B,D]2 [G,B,D]3/2[G,CE]/2 [G,B,D]4 | [G,DF]6 [G,DF]2 | [G,CE]6 ([A,CE]2 | [A,CD]2 [_A,F]2 [G,E]2 [F,D]2 | [E,C]4) [E,C]4 |
+!,! [G,CE]4 [G,CE]2 [G,CE]2 | [G,DF]4 [G,DF]2 [G,DF]2 | [G,CE]4 [G,CE]2 ([G,CE]2 | [G,B,D]8) | [G,DF]4 [G,DF]2 [G,DF]2 | [G,CE]4 [A,CE]2 [A,CE]2 | [A,CD]2 [A,CD]2 [F,B,D]4 | [E,G,C]2 [E,G,C]2 [E,G,C]4 |
+!,! (E2 D2 C4 | F2 E2 D4 | C2 D2 E2 C2 | [B,D]8) | (B,2 C2 D4 | C2 D2 E2 C2 | [CD]4 [G,E]2 [F,D]2 & A,2 _A,2 x4 | [E,C]8) |
+!,! (E,G,LB,G, LCG,LEG, | LB,G,LCG, LDG,LB,G, | CG,EG,) z[G,G] z[G,E] | z [G,D]3- [G,B,D] z z2 & x C B, A, x4 | ([B,D]G,[CE]G, [DF]G,[B,D]G, | [CE]G,[DF]G, [EG]G,[CE]G, | !end:.7! [B,D]G,[B,G]G, [B,D]G,GG, | [CE]G,[CE]G, [CE]4) |]
+V:left piano clef=bass
+C,,8 | [B,,,B,,]8 | [C,,C,]8 | [G,,,G,,]8 | [B,,,B,,]8 | [C,,C,]8 | [G,,,G,,]6 [G,,,G,,]2 | [C,,C,]2 [C,,C,]2 [C,,C,]4 |
+[M:3/4] C,6 | C,6 | B,,6 | B,,6 | C,6 | C,6 | G,,6 | C,6 |
+[M:4/4] [C,,C,]6 [C,,C,]2 | [B,,,B,,]6 [B,,,B,,]2 | [C,,C,]6 [E,,E,]2 | [G,,,G,,]6 [G,,,G,,]2 | [B,,,B,,]6 [B,,,B,,]2 | [C,,C,]6 [A,,,A,,]2 | [F,,,F,,]4 [G,,,G,,]4 | [C,,C,]4 [C,,C,]4 |
+C,4 C,2 C,2 | B,,4 B,,2 B,,2 | C,4 E,2 (C,2 | G,,2) D,2 B,,2 G,,2 | B,,4 B,,2 B,,2 | C,4 A,,2 A,,2 | F,,2 F,,2 G,,4 | C,2 G,,2 C,,4 |
+[C,,C,]6 [G,,G,]2 | [G,,,G,,]6 [G,,G,]2 | [C,,C,]6 [E,,E,]2 | [G,,,G,,]2 [B,,,B,,]2 [D,,D,]2 [G,,G,]2 | [G,,,G,,]6 [G,,G,]2 | [C,,C,]6 [E,,E,]2 | [F,,,F,,]4 [G,,,G,,]4 | [C,,C,]2 [G,,,G,,]2 [C,,C,]4 |
+[C,,C,]8 | [G,,,G,,]8 | [C,,C,]4 [E,,E,]2 [C,,C,]2 | [G,,,G,,]4 z [G,,G,] [D,,D,] [B,,,B,,] | [G,,,G,,]8 | [C,,C,]8 | [G,,,G,,]8 | [C,,C,]8 |]

@@ -66,8 +66,10 @@ describe.skipIf(!books)('the course', () => {
         expect(l.length, `${u.id} ${what}`).toBeGreaterThanOrEqual(from);
         expect(l.length, `${u.id} ${what}`).toBeLessThanOrEqual(to);
       };
-      within(u.sound, 1, 2, 'sound');
-      within(u.technique, 2, 4, 'technique');
+      // With only three notes there is no exercise yet
+      const some = u === COURSE[0] ? 0 : 1;
+      within(u.sound, some, 2, 'sound');
+      within(u.technique, 2 * some, 4, 'technique');
       within(u.studies, u.level === 1 ? 0 : 1, 3, 'studies');
       within(u.works, 3, 5, 'works');
     }

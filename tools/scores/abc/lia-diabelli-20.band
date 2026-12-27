@@ -1,0 +1,15 @@
+% Anton Diabelli, Melodische Übungsstücke op. 149, no. 20: the teacher's part (secondo), complete
+% From the LilyPond file of the Mutopia Project (ftp/DiabelliA/O149/op149-20.ly), typeset by Alberto Simões, CC BY-SA 4.0; converted by a program
+M:2/4
+L:1/8
+K:Dm
+V:rh piano
+|: !f!z[A,DF]2[A,DF] | z[A,DF]2[A,DF] | z[A,EG]2[A,EG] | z[A,EG]2[A,EG] |
+z[A,DF]2[A,DF] | z[A,DF]2[A,DF] | z[B,EG]2[B,EG] | [A,F][A,CF] [A,CF]z :|:
+!f!!,!(B,/2E/2C/2E/2 B,/2E/2C/2E/2 | !p!B,)!>(![B,CE]2!>)![B,CE] | !f!(A,/2F/2C/2F/2 A,/2F/2C/2F/2 | !p!A,)!>(![A,CF]2!>)![A,CF] |
+!f!z[A,EG]2[A,EG] | !>(!z[A,DF]2!>)![A,DF] | z[B,DE] z[A,^CEG] | [A,DF]({E}D/2^C/2) .Dz :|
+V:lh piano clef=bass
+|: [D,,D,]z [D,,D,]z | [D,,D,]z [D,,D,]z | [^C,,^C,]z [A,,,A,,]z | [^C,,^C,]z [A,,,A,,]z |
+[D,,D,]z [D,,D,]z | [D,,D,]z [D,,D,]z | [C,,C,]z [C,,C,]z | [F,,F,][F,,F,] [F,,F,]z :|:
+C,,z C,z | C,,[C,,C,]2[C,,C,] | F,,z F,z | F,,[F,,F,]2[F,,F,] |
+^C,z A,,z | D,z F,,z | G,,z A,,z | .D,,.[D,,F,,A,,D,] [D,,F,,A,,D,]z :|

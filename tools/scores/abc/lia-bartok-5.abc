@@ -1,0 +1,10 @@
+T:The First Term at the Piano, no. 5
+C:Bela Bartok
+M:4/4
+L:1/8
+Q:"Moderato" 1/4=52
+K:C
+V:1
+!f!(GABA .G2) .G2|(AG .A2) (Bc .d2)|(cBAG .A2) (AB|cBAG .A2) z2|.d2 .d2 .c2 .c2|.B2 .B2 (A2 GA|.B2) .B2 (A2 GA|.G2) .G2 .G2 z2|]
+V:2
+!f!(G,A,B,A, .G,2) .G,2|(A,G, .A,2) (B,C .D2)|(CB,A,G, .A,2) (A,B,|CB,A,G, .A,2) z2|.B,2 .B,2 .A,2 .A,2|(G,A,B,C .D2) z2|(G,A,B,C D3 C|.B,2) .A,2 .G,2 z2|]

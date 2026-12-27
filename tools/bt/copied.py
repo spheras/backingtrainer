@@ -1,5 +1,5 @@
 """Scores copied by hand from old editions, in ABC notation (a file each in scores/abc), turned into MusicXML and into notes.
-What is understood, which is what these editions use: X T C Q M L K V lines, notes with ^ = _ and octaves, lengths, rests z and Z, ties -, slurs ( ), triplets (3 (or (3:2:n for n unequal notes), sextuplets (6, grace {..} (crushed before the beat, and with a length, {f2}, leaning on it; {(fg} with a slur of their own to it, where another slur begins; {&fg} with none, where the slur that ends covers them; at the end of a bar, they finish its last note; {>ef} finishes the note before it anywhere, under a slur),
+What is understood, which is what these editions use: X T C Q M L K V lines, notes with ^ = _ and octaves, lengths, rests z and Z, ties -, slurs ( ), triplets (3 (or (3:2:n for n unequal notes), sextuplets (6, groups of nine in the time of eight (9, grace {..} (crushed before the beat, and with a length, {f2}, leaning on it; {(fg} with a slur of their own to it, where another slur begins; {&fg} with none, where the slur that ends covers them; at the end of a bar, they finish its last note; {>ef} finishes the note before it anywhere, under a slur),
 .staccato, and before a note: L accent, T trill, H fermata, M tenuto, !p! !f! !cresc! !<(! !<)! !>(! !>)! !prall! !mordent! !marcato! !wedge! (very short), !turn! (after the note), !^! !=! !_! the accidental over a trill or a prall and under a turn, "^words", and after a note !,! to breathe, bars | || |] |: :| [1 [2, and [K:..] [M:..] [L:..] in between, [M:13/8 free] for a cadenza whose metre is not printed; & where a slur ends and the next begins under the same beam, and after a rest that the beam passes over.
   python -m bt.copied FILE [OMR.mxl ...]      checks the bars and, against what a machine read in the same page, the notes"""
 
@@ -28,7 +28,7 @@ MINOR = {"A": 0, "E": 1, "B": 2, "F#": 3, "C#": 4, "G#": 5, "D": -1, "G": -2, "C
 PC = dict(zip("CDEFGAB", (0, 2, 4, 5, 7, 9, 11)))
 WORDS = {"^": 1, "^^": 2, "=": 0, "_": -1, "__": -2}
 TOKEN = re.compile(
-    r'(?P<deco>![^!]+!)|(?P<text>"[^"]*")|(?P<field>\[[KMLQ]:[^\]]*\])|(?P<end>\[[12])|(?P<bar>\|\]|:\|:?|\|\||\|:|\|)|(?P<tup>\((?:3(?::2:(?P<few>\d))?|6))|(?P<open>\()|(?P<close>\))|(?P<grace>\{[^}]*\})|(?P<mark>[.LTHM](?=[.LTHM^_=A-Ga-gz!"({]))|(?P<rest>[zZ])(?P<rl>\d*/*\d*)|(?P<acc>\^\^|\^|__|_|=)?(?P<name>[A-Ga-g])(?P<oct>[,\']*)(?P<nl>\d*/*\d*)(?P<tie>-)?|(?P<join>&)|(?P<skip>\s+|\\|`)'
+    r'(?P<deco>![^!]+!)|(?P<text>"[^"]*")|(?P<field>\[[KMLQ]:[^\]]*\])|(?P<end>\[[12])|(?P<bar>\|\]|:\|:?|\|\||\|:|\|)|(?P<tup>\((?:3(?::2:(?P<few>\d))?|6|9))|(?P<open>\()|(?P<close>\))|(?P<grace>\{[^}]*\})|(?P<mark>[.LTHM](?=[.LTHM^_=A-Ga-gz!"({]))|(?P<rest>[zZ])(?P<rl>\d*/*\d*)|(?P<acc>\^\^|\^|__|_|=)?(?P<name>[A-Ga-g])(?P<oct>[,\']*)(?P<nl>\d*/*\d*)(?P<tie>-)?|(?P<join>&)|(?P<skip>\s+|\\|`)'
 )
 
 
@@ -40,7 +40,7 @@ class Note:
     alter: int = 0
     octave: int = 0
     tie: bool = False
-    tup: int = 0  # 3 or 6: of what it is a part
+    tup: int = 0  # 3, 6 or 9: of what it is a part
     bracket: str = ""  # of a group of unequal notes: where it begins and ends
     opens: int = 0
     closes: int = 0
@@ -155,8 +155,8 @@ def voice(text, meter, unit, key):
         elif v("end"):
             ending = int(v("end")[1])
         elif v("tup"):
-            six = v("tup") == "(6"
-            triple = few = 6 if six else int(v("few") or 3)
+            six = v("tup")[1:] in ("6", "9")
+            triple = few = int(v("tup")[1:]) if six else int(v("few") or 3)
         elif v("open"):
             begins += 1
         elif v("close"):
@@ -186,13 +186,15 @@ def voice(text, meter, unit, key):
             d = (
                 F(sig[0] * 4, sig[1])
                 if v("rest") == "Z"
-                else length(v("rl") if v("rest") else v("nl")) * unit * (F(2, 3) if triple else 1)
+                else length(v("rl") if v("rest") else v("nl"))
+                * unit
+                * (F(8, 9) if triple and few == 9 else F(2, 3) if triple else 1)
             )
             n = Note(
                 q,
                 d,
                 None,
-                tup=triple and (6 if few == 6 else 3),
+                tup=triple and (few if few in (6, 9) else 3),
                 bracket=""
                 if few == 3 or not triple
                 else "start"
@@ -484,6 +486,9 @@ def musicxml(head, bars, path, name="Flute", times=None):
             if x.tup == 6:
                 y.duration = duration.Duration(x.d * F(3, 2))
                 y.duration.appendTuplet(duration.Tuplet(6, 4))
+            elif x.tup == 9:
+                y.duration = duration.Duration(x.d * F(9, 8))
+                y.duration.appendTuplet(duration.Tuplet(9, 8, y.duration.type))
             elif x.tup and x.d * 3 in (F(3, 2), F(3, 4), F(3, 8)):  # dotted inside a triplet
                 y.duration = duration.Duration(x.d * F(3, 2))
                 y.duration.appendTuplet(duration.Tuplet(3, 2))

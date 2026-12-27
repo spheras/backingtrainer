@@ -1,0 +1,16 @@
+T:For three hands, no. 2 · 1
+C:Ferdinand Beyer, op. 101
+M:4/4
+L:1/8
+Q:"Moderato" 1/4=96
+K:C
+"^Tema"(G8|B8|A8|B8|G8|B8|A8|G8)||
+(A8|B8|A8|B8|G8|B8|A8|G8)||
+"^Var. 1"G4 (G4|B4) (B4|A4) (A4|B8)|G4 (G4|B4) (B4|A4) (A4|G8)||
+A4 (A4|B4 G4|A4) (A4|B8)|G4 (G4|B4) (B4|A4) (A4|G8)||
+"^Var. 2"(G6 A2|B6 G2|A6) (A2|B8)|(G6 A2|B6 G2|A4 B2 A2|G8)||
+A6 (A2|B4 G4|A6) (A2|B6 A2|(G6) A2|B6 G2|A4 B2 A2|G8)||
+[M:3/4]"^Var. 3"(G2 A2 B2)|(B2 A2 G2|A2) A2 (A2|B6)|(G2 A2 B2)|(B2 A2 G2|A2) A2 (A2|G6)||
+A2 A2 (A2|B4) (G2|A2) A2 (A2|B6)|(G2 A2 B2)|(B2 A2 G2|A2) A2 (A2|G6)||
+[M:2/4]"^Var. 4"G2 (G2|B4|A2) (A2|B2 A2|G2) (G2|B4|A2) (A2|G4)||
+A2 (A2|B2 G2|A2) (A2|B2 A2|G2) (G2|B4|A2) (A2|G4)|]

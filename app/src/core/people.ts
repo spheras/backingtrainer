@@ -10,7 +10,8 @@ export function byline(composer: string): string {
     one = first.includes(' ') || !more.length,
     name = one ? first : c,
     rest = one && more.length ? ' and ' + more.join(' and ') : '';
-  const i = name.lastIndexOf(' ');
+  // “Johann Strauss II” is a Strauss; “Alfonso X” is only that
+  const i = name.replace(/ [IVX]+$/, '').lastIndexOf(' ');
   return i < 0 ? name + rest : `${name.slice(i + 1)}, ${name.slice(0, i)}${rest}`;
 }
 /** “Bach, J. S.” and “Bach, Johann Sebastian” are the same person; “Bach, C. P. E.” is not */

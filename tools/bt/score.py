@@ -34,6 +34,42 @@ def pieces(t, d, beat=1.0):
     return out
 
 
+def spell(p, line):
+    """The notes that lead to another one, written as what they are: the semitone below, between two equal notes (F sharp, E sharp, F sharp),
+    and the third of a chord (A sharp over F#7)"""
+    steps = "CDEFGAB"
+
+    def name(n, step):
+        for x in (n.pitch.octave - 1, n.pitch.octave, n.pitch.octave + 1):
+            for sign in ("", "#", "-"):
+                y = mpitch.Pitch(f"{step}{sign}{x}")
+                if y.midi == n.pitch.midi:
+                    n.pitch = y
+
+    for a, b, c in zip(line, line[1:], line[2:]):
+        if (
+            a.pitch.midi == c.pitch.midi == b.pitch.midi + 1
+            and b.pitch.step == a.pitch.step
+            and a.pitch.alter >= 0
+        ):
+            name(b, steps[steps.index(a.pitch.step) - 1])
+    bars = [x.split() for x in p.chords.split("|")]
+    for n in line if not p.shift else ():
+        q = float(n.getOffsetInHierarchy(n.activeSite)) if n.activeSite else float(n.offset)
+        i = min(int(q // p.bar), len(bars) - 1)
+        sym = bars[i][min(int((q - i * p.bar) / p.bar * len(bars[i])), len(bars[i]) - 1)]
+        root, kind = re.match(r"([A-G][#b]?)(.*)", sym).groups()
+        third = steps[(steps.index(root[0]) + 2) % 7]
+        pc = (dict(zip(steps, (0, 2, 4, 5, 7, 9, 11)))[root[0]] + root.count("#") - root.count("b") + 4) % 12
+        if (
+            n.pitch.alter
+            and n.pitch.midi % 12 == pc
+            and n.pitch.step != third
+            and kind[:1] not in ("m", "d", "s")
+        ):
+            name(n, third)
+
+
 def write(p, path):
     part = stream.Part(id="P1")
     part.partName = "Flute"
@@ -66,6 +102,7 @@ def write(p, path):
             x.duration = duration.Duration(opFrac(k))
             part.insert(opFrac(t), x)
             t = float(opFrac(t + k))
+    spell(p, [n for n in part.flatten().notes if not n.tie or n.tie.type == "start"])
     q = part.makeNotation()
     s = stream.Score()
     s.metadata = metadata.Metadata(title=p.title, composer=p.composer)

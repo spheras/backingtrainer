@@ -1,0 +1,21 @@
+% Anton Diabelli, Melodische Übungsstücke op. 149, no. 2: the teacher's part (secondo), complete
+% From the LilyPond file of the Mutopia Project (ftp/DiabelliA/O149/diabeli.op149.2.ly), typeset by Alberto Simões, CC BY-SA 4.0; converted by a program
+M:4/4
+L:1/8
+K:C
+V:rh piano
+|: !p!(G2 G,2 G2 G,2) | !<(!(G2 G,2 B,2 !<)!C2) | !p!(D2 G,2 C2 G,2) | (C2 G,2 B,2 G,2) |
+!<(!(C2 G,2) .G,2 !<)!.G,2 | !>(!(B,2 G,2 B,2 !>)!G,2) | !<(!(C2 G,2 B,2 !<)!C2) | !f!(C2 G,2 B,2 G,2) :|:
+!f!!,!(D2 !p!G,2 C2 D2) | (B,2 G,2 C2 D2) | !f!(E2 !p!G,2 D2 E2) | (C2 G,2 D,2 E,2) |
+(D,2 G,2 C2 B,2) | (C2 G,2 F,2 E,2) | !f!(G,2 D2 C2 G,2) | B,8 |
+!p!!,!(G2 G,2 G2 G,2) | !<(!(G2 G,2) [G,G]2 !<)![G,G]2 | !p![DG]2 G,2 [CG]2 G,2 | (C2 G,2 B,2 G,2) |
+!<(!(C2 G,2 B,2 !<)!_B,2) | !>(!(A,2 ^C2 D2 !>)!F2) | !p!!end:.8!(E2 G,2 [B,F]2 G,2) | [1 [G,CE]8 :|
+[2 [G,CE]8 |]
+V:lh piano clef=bass
+|: (C,,4 F,,4 | E,,4 D,,2 C,,2) | (B,,,4 C,,2 E,,2 | G,,8) |
+(C,,4 D,,2 E,,2 | F,,8) | (E,,4 D,,2 C,,2 | G,,,4 G,,4) :|:
+(G,,,4 G,,4) | (G,,,4 G,,4) | (G,,,4 G,,4) | (G,,,4 G,,4) |
+[G,,,G,,]8 | [G,,,G,,]8 | ([B,,,B,,]4 [C,,C,]2) [E,,E,]2 | .[G,,G,]2 .[F,,F,]2 .[E,,E,]2 .[D,,D,]2 |
+([C,,C,]4 [F,,F,]4 | [E,,E,]4 [D,,D,]2 [C,,C,]2) | ([B,,,B,,]4 [C,,C,]2 E,,2 | G,,8) |
+(C,,8 | [F,,,F,,]8) | [G,,,G,,]4 [G,,,G,,]4 | [1 ([C,,C,]2 G,,2 E,,2 C,,2) :|
+[2 [C,,C,]8 |]

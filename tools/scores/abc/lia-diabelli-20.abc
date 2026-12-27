@@ -1,0 +1,13 @@
+% Anton Diabelli, Melodische Übungsstücke op. 149, no. 20: the tune of the pupil's right hand, an octave lower
+% From the LilyPond file of the Mutopia Project (ftp/DiabelliA/O149/op149-20.ly), typeset by Alberto Simões, CC BY-SA 4.0; converted by a program
+X:1
+T:Melodic Study no. 20
+C:Anton Diabelli
+M:2/4
+L:1/8
+K:Dm
+V:1
+|: "^Hongroise"!f!dLd2d | {(g}.f/2.e/2.d {(g}.f/2.e/2.d | eLa2a | eLa2(g/2e/2) |
+dLd2d | {(g}.f/2.e/2.d {(g}.f/2.e/2.d | .e(e/2f/2 ga/2g/2 | f){(g}.f/2.e/2 .fz :|:
+!f!.e/2.f/2Lg2g | !p!.e/2.f/2!>(!.g/2.f/2 .e/2.f/2!>)!.g/2.f/2 | !f!.f/2.g/2La2a | !p!.f/2.g/2!>(!.a/2.g/2 .f/2.g/2!>)!.a/2.g/2 |
+!f!.g/2.a/2.f/2.g/2 .e/2.f/2.g/2.e/2 | !>(!.f/2.g/2.e/2.f/2 .d/2.e/2!>)!.f/2.d/2 | e{(f}(e/2d/2 ef/2e/2 | d)z z2 :|

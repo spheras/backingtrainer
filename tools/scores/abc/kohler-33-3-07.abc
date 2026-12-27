@@ -1,0 +1,33 @@
+X:7
+T:Allegro spiritoso
+C:Ernesto Köhler
+M:4/4
+L:1/16
+K:F#m
+V:1
+"^Allegro spiritoso""_con bravura"(fcAF ^EFAc) (LfcAF) (LgcAF) | (LacAF ^EFAc) (LgcAF) (LfcAF) | (LfdBG ^EGBd) (LgdBE) (Lc'dBE) |
+(bdBG ^EGBd) (LadBE) (LgdBE) | (LgfcA) (Lbafc) (Ld'c'af) (Lg'f'c'a) | (Ld'c'af) (Lbafc) (LgfcA) (LdcAF) |
+(GDC^E Gc^eg Ld')&(DCE Gceg | Lc')&(DC^E Gc^eg) (Lbgec EGce) | (LfcAF ^EFAc) (LfcAF) (LgcAF) |
+(LacAF ^EFAc) (LgcAF) (LfcAF) | (Lf=edB =EBde) (LfedB) (LgedB) | (LfedB EBde) (fedB) (edBG) |
+(cAFC) (ca)&(Bg) (Af)&(G^e) (Bg)&(Af) | (dBFD) (db)&(ca) (Bg)&(Af) (ca)&(Bg) | (fcAF) (ac'af) Ld'(dc=c Bc^cd) |
+(d'B)&(bF) (d'B)&(bF) Lc'(c=cB ^ABc^c) | (c'A)&(aF) (c'A)&(aF) Lb(B^A=A GA^AB) | (bG)&(g^E) (bG)&(gE) (fcAF) ((afcA) |
+G)&(d'bg ^edBc') (fcAF) ((afcA) | G)&(d'bg ^edBc') (fc)&(^ec) (fc)&(ec) | (f^efe fefe fefe fefe |
+=e2)&(^DE GB=de gbd'f' e'd'bg) | (Lae=cA ^GAce) (LaecA) (LbecA) | (L=c'e=cA GAce) (becA) (aecA) |
+(a=fdB ^GBdf) (bfdG) (e'fdG) | (d'=fdB ^GBdf) (=c'fdG) (bfed | =c)&(=C^CD ^DE^F^G) A(E=CE Acea) |
+(E=F^GB d=f^gb) (=f'd'bg fdBG) | .e(A=ce) (EAce a=c'e'c' aecA) | e(A=ce) (EAce a=c'e'c' aecA) |
+.e(^GBe) (EGBe gbe'b geBG) | .e(^Gde) (EGBd e^g"_dim."^c')Lb LgLeLdLB || [M:3/8] "_a tempo"(AcAGcG | FE^DEFG) |
+(AcAGcG | FE^DEFG | AcAGcG | FcFEcE | ^DcDEcE | FcFE) z2 |
+(BdB^AdA | BEF^GA^A | BdB^AdA | BEFGA^A | BdBAdA | GdGFdF |
+EBAGfe | G=feGcB) | (Ac').A(Gc').G | (FE).^D.E.F.G | (Ac').A(Gc').G | (FE).^D.E.F.G | (Ac').A(Gc').G |
+(Fc').F(Ec').E | (^Dc').D(Ec').E | (Fc').F.E z2 | (Bd').B(^Ad').A | (BE).F.^G.A.^A | (Bd').B(^Ad').A | (BE).F.G.A.^A |
+(Bd').B(Ad').A | (Gd').G(Fd').F | (EB).A(Gf).e | (gf').e'.d'.c'.b || [K:F] (afcAFA | cfafcA) | (afcAFA | cfafcA) |
+(aecBEB | ceaecB) | (gecBEB | cegecB) | (d'ecBEG | B=Bceg^g) | (ab=bd'c'a) |
+(fg^gbaf) | (cdegfc) | (AB=BdcA) | (FCDEFG) | (Acdefg) | (afcAFA | cfafcA) |
+(afcAFA | cfafcA) | (afdAFA | dfafdA) | (afdAFA | dfafdA) | (a^fcA^FA |
+c^fafcA) | (a^fcA^FA | c^faf^dc | ^c2)(^C^FA^c | ^fa^c'^f'e'd' | ^c')&(^f^ef^gf) | "^rall."(a4^g2) || [K:F#m] [M:4/4]
+"^Tempo I"(fcAF ^EFAc) (fcAF) (gcAF) | (acAF ^EFAc) (gcAF) (fcAF) | (fdBG ^EGBd) (gdBE) (c'dBE) |
+(bdBG ^EGBd) (adBE) (gdBE) | (gfcA) (bafc) (d'c'af) (g'f'c'a) | (d'c'af) (bafc) (gfcA) (dcAF |
+(G)DC^E Gc^eg d')&(DCE Gceg | c')&(DC^E Gc^eg) (bgec) (EGce) | (fcAF ^EFAc) (fcAF) (gcAF) |
+(acAF ^EFAc) (gcAF) (fcAF) | (fedB =EBde) (fedB) (gedB) | (fedB EBde) (fedB) (edBG) |
+(AFCF Acfa) (c'^e'f'c' afcA | G)&(d'c'd' e'd'bg ^e)&(c^Bc d^d=e^e) | (fcAF CD^DE) (^ecB^E) (c'cBE) |
+(fcAF CD^DE) (^ecB^E) (c'cBE) | (fa^eg faeg faeg faeg) | (FA^EG F(A)CF GAcf ac'f'a') | f'4 F4 Hz8 |]

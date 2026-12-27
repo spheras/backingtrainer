@@ -958,7 +958,7 @@ def build(row, data=None, rights=RIGHTS):
 
     ms = [m for *_, m in notes]
     best = None
-    for sh in range(-9, 10):
+    for sh in [o["up"]] if "up" in o else range(-9, 10):
         lo, hi = min(ms) + sh, max(ms) + sh
         if lo < 60 or hi > 91:
             continue
@@ -1019,6 +1019,9 @@ def build(row, data=None, rights=RIGHTS):
     intro = 4 if bar * 60 / bpm < 2.2 else 2
     head = [k1, sub, k1, dom] if intro == 4 else [k1, dom]
     times = o.get("times") or max(1, min(3, math.ceil(52 / sec(L))))
+    # a tune that comes home in the middle of its last bar rests one bar more, with everybody on the chord where it ends
+    home = rows[-1].split()
+    rest = int(len(set(home)) > 1 and home[-1] == k1 and home[0] != k1)
     mel, q = [], 0.0
 
     def put(a, d, m):
@@ -1034,8 +1037,9 @@ def build(row, data=None, rights=RIGHTS):
             a += base + r * L
             end = base + (r + 1) * L - (u if r + 1 < times else 0)
             if i == len(notes) - 1 and r + 1 == times:
-                d = end - a  # the last one stays
-            d = min(d, end - a)
+                d = end - a + rest * bar  # the last one stays
+            else:
+                d = min(d, end - a)
             if d > 1e-6:
                 put(a, d, m)
     secs = [S(intro, 0)]
@@ -1046,6 +1050,7 @@ def build(row, data=None, rights=RIGHTS):
             secs.append(
                 S(min(g, n - j * g), max(1, min(4, round(1 + 3 * (r * c + j) / max(1, times * c - 1)))))
             )
+    secs[-1].bars += rest
     z = zlib.crc32(pid.encode())
     pal = PAL.get(style, PAL["reel"])
     key = (k[0].lower() + k[1:].replace("b", "-")) if minor else k.replace("b", "-")
@@ -1056,13 +1061,14 @@ def build(row, data=None, rights=RIGHTS):
         collection=coll,
         bpm=bpm,
         meter=meter,
-        key=key,
+        key=o.get("sign", key),
         melody=" ".join(mel),
-        chords=" | ".join(head + rows * times),
+        chords=" | ".join(head + rows * times + [k1] * rest),
         sections=secs,
         style=style,
-        beat=2.0 if meter == (3, 2) else beat,
+        beat=o.get("beat", 2.0 if meter == (3, 2) else beat),
         kids=bool(o.get("kids")),
+        level=o.get("level", 0),
         subtitle=subtitle,
         about=about,
         palette=pal[z % len(pal)],

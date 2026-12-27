@@ -267,6 +267,8 @@ They are drawn in order, one over another: the body goes first.
 
 First come the `steps`, one page for each, with a drawing if there is one: `lesson-fingers.webp`, in the same folder. Then each of the `notes`, with its position. Then the app asks for them without showing the fingers, mixed with some of before. A lesson may have only steps, or only notes. Its `id` is **for ever**, as that of a unit.
 
+A lesson may also end in a game to play by ear. In `{"is": "echo", "notes": [79, 81, 83]}` they play a few notes and the student gives them back; in `"answer"` the student invents the end of the tune. The first of `notes` is home, where a tune rests; without `notes`, the app takes the ones that are known. It goes in `game`, and a lesson may have nothing else.
+
 Nobody is locked out: a lesson can be skipped, and whoever starts the course further on is taken to know the ones of before. So teach each note in the unit where it is played for the first time.
 
 ## 8. How they behave
