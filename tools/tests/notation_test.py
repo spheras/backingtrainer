@@ -6,7 +6,7 @@ from fractions import Fraction as F
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from bt import check, continuo, copied, duos, ly, recital, score, tidy
+from bt import abc, check, continuo, copied, duos, ly, recital, score, tidy
 
 
 def faults(path):
@@ -448,3 +448,14 @@ for mood in ("petals", "waves"):
     check.card(m, Path("none"), {"petals", "waves"}, lambda *x, mood=mood: said.append((mood, x[1])))
 assert [x for x in said if x[1] == "card"] == [("waves", "card")], said
 print("ok   an ambience that does not exist")
+
+# a tune of the database whose second part is in another key: its signature lasts until the next one, and is that of the part wherever it is played
+with tempfile.TemporaryDirectory() as tmp:
+    f = Path(tmp) / "x.abc"
+    f.write_text(
+        "X:1\nT:x\nY:BA\nM:4/4\nL:1/4\nK:D\nP:A\ncfcf|cfcf|\nK:G\nP:B\ncfcf|cf=fc|\n", encoding="latin-1"
+    )
+    notes = abc.read(abc.tunes(f)["x"][0])[0]
+seen = [m % 12 for *_, m in notes]
+assert seen == [0, 6, 0, 6, 0, 6, 5, 0] + [1, 6] * 4, seen
+print("ok   a change of key in the middle of a tune")

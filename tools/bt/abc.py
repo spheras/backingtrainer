@@ -100,18 +100,19 @@ def read(t):
     num, den = (4, 4) if t["M"].startswith("C") else map(int, re.match(r"(\d+)/(\d+)", t["M"]).groups())
     unit = F(*map(int, t["L"].split("/"))) * 4 if t.get("L") else (F(1, 2) if num / den >= 0.75 else F(1, 4))
     unit = F(unit)
-    k = re.match(r"([A-G][#b]?)\s*(\w*)", t["K"])
-    mode = k[2].lower()[:3]
-    mode = "m" if mode == "min" else mode
-    fif = SHARPS[k[1]] + MODES.get(mode, 0)
-    sig = {**dict.fromkeys("FCGDAEB"[: max(0, fif)], 1), **dict.fromkeys("BEADGCF"[: max(0, -fif)], -1)}
+    tonic, mode, sig = signature(t["K"])
     order = list(re.sub(r"(\w)(\d)", lambda m: m[1] * int(m[2]), t.get("Y", "")).replace(" ", "")) or list(
         t["parts"]
     )
     order = [x for x in order if x in t["parts"]] or list(t["parts"])
+    scanned = {}
+    for name, text in t[
+        "parts"
+    ].items():  # as they are written: a change of key lasts until the next one, whatever is played after
+        scanned[name], sig = scan(text, unit, sig)
     items = []  # ('n', dur, midi or None), ('c', symbol), ('|',)
     for name in order:
-        items += expand(scan(t["parts"][name], unit, sig))
+        items += expand(scanned[name])
     notes, chords, q, tie = [], [], F(0), False
     for x in items:
         if x[0] == "n":
@@ -143,12 +144,37 @@ def read(t):
     bar = F(num * 4, den)
     u = first % bar
     square = sum((m - u) % bar == 0 for m in marks if 0 < m < q) / max(1, sum(0 < m < q for m in marks))
-    return notes, chords, q, (num, den), (k[1], MODES.get(mode, 0) in (-3, -2)), u, square
+    return notes, chords, q, (num, den), (tonic, MODES.get(mode, 0) in (-3, -2)), u, square
+
+
+def signature(k):
+    """-> tonic, mode, {step: 1 or -1}"""
+    m = re.match(r"([A-G][#b]?)\s*(\w*)", k)
+    mode = m[2].lower()[:3]
+    mode = "m" if mode == "min" else mode
+    n = SHARPS[m[1]] + MODES.get(mode, 0)
+    return (
+        m[1],
+        mode,
+        {**dict.fromkeys("FCGDAEB"[: max(0, n)], 1), **dict.fromkeys("BEADGCF"[: max(0, -n)], -1)},
+    )
 
 
 def scan(text, unit, sig):
+    """-> what there is in it, and the key signature at the end"""
+    out = []
+    for i, x in enumerate(re.split(r"!\[(.*?)\]!", text)):
+        if not i % 2:
+            out += run(x, unit, sig)
+        elif x.startswith("K:"):
+            sig = signature(x[2:])[2]
+        elif out:
+            raise ValueError(f"a change that is not read yet: {x}")
+    return out, sig
+
+
+def run(text, unit, sig):
     out, acc, trip, k = [], {}, [0, F(1)], None
-    text = re.sub(r"!\[.*?\]!", "", text)
 
     def put(d, p):
         nonlocal k

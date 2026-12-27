@@ -34,7 +34,10 @@ def read(f):
         at += 8 + n + n % 2
     if facts is None:
         raise ValueError(f"{f}: it is only sound; whatever sent it took the rest away")
-    return facts, rate, sound[:, 0], sound[:, 1]
+    mic, ref = sound[:, 0], sound[:, 1]
+    if by := round(facts.get("aligned", 0) * rate):  # moved for whoever listens to it: back to its place
+        ref = np.concatenate((ref[by:], np.zeros(min(by, len(ref)), ref.dtype)))
+    return facts, rate, mic, ref
 
 
 def level(x):
@@ -61,15 +64,16 @@ def bench(f, out):
     d, rate, mic, ref = read(f)
     told = d.get("told")
     name = Path(f).stem
+    notes = [n for n in d["notes"] if n["t0"] >= 0]  # the others sounded before the microphone was open
     g = np.gcd(SR, rate)
     for x, end in ((mic, "0"), (ref, "ref")):
         resample_poly(x, SR // g, rate // g).astype("<f4").tofile(out / f"{name}-{end}.f32")
     meta = dict(
         sr=SR,
-        lead=d["notes"][0]["t0"],
+        lead=notes[0]["t0"],
         late=0,
-        notes=d["notes"],
-        truth=[0] * len(d["notes"]),
+        notes=notes,
+        truth=[0] * len(notes),
         mics=["nobody plays" if told == "nothing" else told or "other"],
     )
     (out / f"{name}.json").write_text(json.dumps(meta), encoding="utf8")

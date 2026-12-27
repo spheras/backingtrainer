@@ -60,7 +60,7 @@ KIDS, WORLD, CELT, DANCE, XMAS, OLD = (
     "Early music",
 )
 
-# title in the database | id | title | collection | style | bpm (quarters) | subtitle | about | options: n (which one of that title), order (parts to play), key (fixed), kids, times
+# title in the database | id | title | collection | style | bpm (quarters) | subtitle | about | options: n (which one of that title), order (parts to play), key (fixed), kids, times, mend (a slip of the database, and what it should say)
 LIST = [
     (
         "Polly Put the Kettle on",
@@ -621,7 +621,7 @@ LIST = [
         152,
         "Reel",
         "One of the oldest in the repertoire: people were already dancing to it in 1760.",
-        {},
+        {"mend": ('"E7"GE', '"Em"GE')},  # a G sharp under the G of the tune
     ),
     (
         "Fisher's Hornpipe",
@@ -742,7 +742,7 @@ LIST = [
         160,
         "Polka",
         "Dedicated to the soprano they called the Swedish Nightingale.",
-        {},
+        {"level": 3},  # the naturals of its second half are only G major
     ),
     (
         "The Swiss Boy",
@@ -830,7 +830,8 @@ LIST = [
         116,
         "English carol",
         "Of all the trees that are in the wood, the holly bears the crown.",
-        {},
+        # The database puts it in F with chords in D, and an F natural in the upbeat: it is the turn of its third bar
+        {"mend": ("![K:F]! =Fde", "Ade"), "up": -2},
     ),
     (
         "God rest you, merry gentlemen",
@@ -937,6 +938,10 @@ def build(row, data=None, rights=RIGHTS):
     title, pid, name, coll, style, bpm, subtitle, about, o = row
     if not data:
         t = abc.tunes(SRC)[title][o.get("n", 0)]
+        if o.get("mend"):
+            was, now = o["mend"]
+            assert was in "".join(t["parts"].values()), f"{pid}: there is nothing to mend"
+            t = {**t, "parts": {k: v.replace(was, now) for k, v in t["parts"].items()}}
         data = abc.read({**t, "Y": o["order"]} if o.get("order") else t)
     notes, chords, total, meter, (tonic, minor), u, square = data
     bar = meter[0] * 4 / meter[1]

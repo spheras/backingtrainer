@@ -35,7 +35,7 @@ A piece never moves again: progress hangs from its place. On 2026-12-27, when th
 | Module | For | To add one |
 |---|---|---|
 | `bt/pieces.py` | our own arrangements | an `add(...)` with melody, chords, sections and style (fields in `Piece`, `music.py`; styles in `arrange.py`) |
-| `bt/folk.py` | tunes of the Nottingham Music Database (`scores/nottingham.abc`) | a line in `LIST`; key, sections and band are worked out |
+| `bt/folk.py` | tunes of the Nottingham Music Database (`scores/nottingham.abc`) | a line in `LIST`; key, sections and band are worked out. A `K:` in the middle of a tune changes its key, and `mend` corrects a slip of the database |
 | `bt/school.py` | tunes for the first years, for school above all (`scores/school.abc`, each with where it was copied from) | the tune with its chords in `school.abc` and a line in `LIST`. They are played in the key in which they are written, because a beginner knows only a few notes |
 | `bt/world.py` | songs of many countries, from Wikipedia | melody and chords in `scores/world.txt`, and a line in `LIST` |
 | `bt/lied.py` | songs of OpenScore (CC0) with their original piano | `python -m bt.lied <folder of MusicXML> <id>` keeps what is needed in `scores/songs`; a line in `LIST` |
