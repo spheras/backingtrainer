@@ -4232,6 +4232,8 @@ def doing(a):
     g.click("text=Estoy empezando")
     g.click("text=De momento no")
     g.click(".btn:has-text('Empezamos')")
+    g.wait_for_selector(".plan li.lesson")
+    only_hers(a)
     g.click(".tea .go")
 
     def key(id):
