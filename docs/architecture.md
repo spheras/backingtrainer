@@ -22,6 +22,10 @@ The floor is Chrome 95, Firefox 114 and Safari 15.4, because the engraver (Verov
 - Five minutes of music take 160 MB once decoded, and changing the speed needs as much again: it is only prepared when needed, and everything is let go on leaving the stand.
 - The app does not call a piece finished until its last note has died away (`tail`).
 
+## What a finger plays
+
+A key of the drawing sounds some 5 ms after the finger, plus what the sound card takes (`ui/tones.ts`). It was half a second once, for three reasons that must not come back: the player of the pieces asks for `latencyHint: 'playback'`, a large cushion that is right for a work and wrong for a finger, so what is touched has an `AudioContext` of its own, `interactive`, awake while the page is open; the note was read from the database, made and put in the hall before it was heard, and now the notes of the teacher are played as they are; and it began with its breath. Scenario `school` measures it. A rhythm that is tapped has no sound under the finger: even 50 ms put one off the beat, and with a wireless loudspeaker they are 200.
+
 ## The guide flute
 
 It is not recorded: `audio/voice.ts` plays it on the spot from the real notes that the teacher at hand brings (six for the flute: `voice.mp3`, made by `python -m bt.voice`; without any, a plain sound) and the strength of each note, which `bt/voice.py` measures in the performance of the factory (the fourth number of each note of `solo`). Both files are the same instrument: what changes in one changes in the other. It is off by default and is not prepared until somebody asks for it; meanwhile the music waits, showing the percentage, and goes on from the same bar. Its hall is worked out in a thread of its own (`audio/hall.ts`), with very long blocks: the convolver of the browser took five seconds for a long duet, and four times more on a tablet.

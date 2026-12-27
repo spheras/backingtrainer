@@ -6,6 +6,7 @@ import { voice, type Sung } from '../audio/voice';
 import { useBusy } from '../core/awake';
 import { settings } from '../core/state';
 import { instrument } from '../core/teachers';
+import { tones } from './tones';
 
 /** How long a note has to hold for it to count, in ms, and how long after it another may be heard */
 const HOLD = 450,
@@ -19,6 +20,7 @@ export function hearing() {
     /** the note that sounds now */ note = ref<number | null>(null),
     /** the one that is waited for */ want = ref<number | null>(null),
     /** how much of it has been held, 0 to 1 */ held = ref(0);
+  const keys = tones();
   let unhear: (() => void) | null = null,
     gone = false,
     deaf = 0,
@@ -106,7 +108,12 @@ export function hearing() {
       throw e;
     }
   }
-  const sound = (midi: number) => sing([[0, 1.6, midi]]);
+  /** One note at once, for a finger that asks. It is not the student either. */
+  const sound = (midi: number) => {
+    deaf = Math.max(deaf, performance.now() + 1600 + ECHOES);
+    held.value = 0;
+    keys.hold(midi, 1.6);
+  };
   const hide = () => {
     if (document.hidden) stop();
   };

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, reactive, ref } from 'vue';
+import { computed, onBeforeUnmount, reactive, ref } from 'vue';
 import { NOTES } from '../../audio/pitch';
 import { Search, type Goal } from '../../core/doing';
 import { single } from '../../core/fingers';
@@ -52,7 +52,6 @@ const /** the one that has just come out */ won = ref<Goal>(),
     ),
   );
 let wait = 0;
-onMounted(() => play.ready(goals.flatMap((g) => g.midi ?? [])));
 onBeforeUnmount(() => clearTimeout(wait));
 function tap(id: string) {
   if (won.value) return;

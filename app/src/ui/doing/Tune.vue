@@ -130,7 +130,6 @@ const hear = new Notes((midi, _, held) => {
   if (echo.done) end();
 });
 onMounted(() => {
-  key.ready([...new Set(notes.value)]);
   p.ear.follow((m, now, dt) => sounding.value || hear.hear(m, now, dt));
   timers.push(window.setTimeout(() => way.value === 'listen' && void listen(), 700));
 });

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
+import { computed, onBeforeUnmount, ref } from 'vue';
 import { drawnLine, lineNames, soundLine } from '../../core/doing';
 import { t, tone } from '../../core/i18n';
 import type { Page } from '../../core/teachers';
@@ -46,7 +46,6 @@ async function hear() {
     emit('done');
   });
 }
-onMounted(() => key.ready([...new Set(notes.value)]));
 onBeforeUnmount(still);
 </script>
 <template>

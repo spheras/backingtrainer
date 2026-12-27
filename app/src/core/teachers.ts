@@ -430,6 +430,11 @@ function undress(id: string) {
   dressing.delete(id);
 }
 /** The notes with which the guide plays, in the instrument at hand; null if it has none, or if they cannot be brought now */
+/** Whose notes they would be, without opening them */
+export const voiceOf = () => {
+  const x = teacher.value;
+  return x?.instrument.tones ? `${x.id}/${kept.value[x.id]?.revision}` : null;
+};
 export async function voiceNotes(): Promise<{ id: string; tones: Tone[]; data: ArrayBuffer } | null> {
   const x = teacher.value;
   if (!x?.instrument.tones) return null;

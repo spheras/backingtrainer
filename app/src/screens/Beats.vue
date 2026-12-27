@@ -16,7 +16,7 @@ import {
   type Trace,
 } from '../core/rhythm';
 import { soundOf } from '../core/exam';
-import { profile, settings } from '../core/state';
+import { profile } from '../core/state';
 import { dress, teacher } from '../core/teachers';
 import { warmUp } from '../score/client';
 import Icon from '../ui/Icon.vue';
@@ -140,14 +140,6 @@ async function tapped(x: Tapped, y: Trace) {
         <p v-if="!last && !done && lives === LIVES" class="dim ct">
           {{ t('Read the rhythm. Touch, wait for the count, and press each note for as long as it lasts.') }}
         </p>
-        <button
-          v-if="!last"
-          class="chip snd"
-          :aria-pressed="settings.tapSound"
-          @click="settings.tapSound = !settings.tapSound"
-        >
-          {{ t('It sounds on pressing') }}
-        </button>
       </template>
     </div>
   </div>
@@ -195,8 +187,7 @@ h1 {
 .ct {
   text-align: center;
 }
-.st,
-.snd {
+.st {
   justify-self: center;
 }
 </style>

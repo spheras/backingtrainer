@@ -302,7 +302,6 @@ export interface Settings {
   /** which defaults these settings have known, to bring the looks up to date once */ look: number;
   /** judge the playing with the microphone */ ear: boolean;
   /** each take can be saved to a file, to improve the ear */ lab: boolean;
-  /** a rhythm sounds under the finger that taps it */ tapSound: boolean;
   /** the instrument that can be touched: it sounds, and its keys have their names */ fingersSound: boolean;
   fingersNames: boolean;
   /** the instrument is seen in three dimensions, if its teacher has brought it */ solid: boolean;

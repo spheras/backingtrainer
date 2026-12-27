@@ -14,12 +14,11 @@ import {
   type Tapped,
   type Trace,
 } from '../core/rhythm';
-import { settings, speaker } from '../core/state';
 import type { player } from './player';
 import { Sparks } from './sparks';
-import { tones } from './tones';
 /** Where a rhythm is tapped, with a finger or with the space bar, each note for as long as it lasts. The metronome counts first, and goes on under it.
- *  It says how it goes while it goes, but never what comes: that is what has to be read. */
+ *  It says how it goes while it goes, but never what comes: that is what has to be read. Nothing sounds under the finger: a tablet always takes some
+ *  thousandths of a second, and a note that comes after the finger that made it puts one off the beat. The pad fills instead. */
 const p = defineProps<{
   of: Rhythm;
   grade: Grade;
@@ -47,9 +46,7 @@ const is = ref<Is>('ready'),
   }>(),
   canvas = ref<HTMLCanvasElement>(),
   pad = ref<HTMLElement>();
-const calm = matchMedia('(prefers-reduced-motion: reduce)').matches,
-  sound = tones(6),
-  NOTE = 71;
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let from = 0,
   taps: [down: number, up: number][] = [],
   timers: number[] = [],
@@ -58,10 +55,7 @@ let from = 0,
   frame = 0,
   k = 0;
 const h = computed(() => ({ ...soundOf(p.of, p.grade), ...(p.bpm && { bpm: p.bpm }) })),
-  each = computed(() => ((h.value.ticks ?? 1) * 60) / h.value.bpm),
-  /** under the finger, if it can be on time: a wireless loudspeaker cannot */ sings = computed(
-    () => !p.quiet && settings.tapSound && (speaker.value.delay ?? 0) < 0.08,
-  );
+  each = computed(() => ((h.value.ticks ?? 1) * 60) / h.value.bpm);
 const clear = () => {
   timers.forEach(clearTimeout);
   timers = [];
@@ -77,7 +71,6 @@ async function begin() {
   beat.value = -1;
   word.value = fill.value = undefined;
   is.value = 'count';
-  if (sings.value) sound.ready([NOTE]);
   const at = await p.play.play(h.value, true).catch(() => null);
   if (!at) return void (is.value = 'ready');
   from = at.from;
@@ -132,7 +125,6 @@ function tap(at: number, x?: number, y?: number) {
   const s = (at - from) / 1000;
   taps.push([s, Infinity]);
   hits.value++;
-  if (sings.value) void sound.touch(NOTE);
   const r = live.down(s),
     box = pad.value!.getBoundingClientRect(),
     [cx, cy] = [
@@ -161,7 +153,6 @@ function lift(at: number) {
   const last = taps[taps.length - 1];
   if (!last || last[1] < Infinity) return;
   last[1] = Math.max(last[0] + 0.02, (at - from) / 1000);
-  sound.hush();
   const r = live?.up(last[1]);
   fill.value = undefined;
   if (!r || p.quiet) return;
@@ -211,13 +202,7 @@ let usual = 0;
       @keyup.enter.prevent="lift($event.timeStamp)"
       @contextmenu.prevent
     >
-      <i
-        v-if="fill"
-        :key="fill.k"
-        class="fill"
-        :class="fill.how"
-        :style="{ animationDuration: `${fill.ms}ms` }"
-      />
+      <i v-if="fill" :key="fill.k" class="fill" :class="fill.how" :style="{ '--ms': `${fill.ms}ms` }" />
       <b v-if="is === 'ready'"
         >{{ over ? t('Done') : t('Touch to begin')
         }}<small v-if="!over">{{ t('or the space bar') }}</small></b
@@ -287,16 +272,23 @@ small {
 .on.down {
   background: #245159;
 }
-/* The note grows for as long as it lasts: at the other side, it is time to let go */
+/* The note grows for as long as it lasts. At the other side it is time to let go, and it goes away by itself */
 .fill {
   position: absolute;
   inset: 0;
   transform-origin: left;
   background: linear-gradient(90deg, #2f8f7c, #43c2a4);
-  animation: grow linear both;
+  animation:
+    grow var(--ms) linear both,
+    ebb 0.35s var(--ms) ease-in forwards;
 }
 .fill.exact {
   background: linear-gradient(90deg, #c67a0b, #f7a824);
+}
+@keyframes ebb {
+  to {
+    opacity: 0;
+  }
 }
 @keyframes grow {
   from {

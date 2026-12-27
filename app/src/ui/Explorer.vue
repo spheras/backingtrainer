@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, ref, watch } from 'vue';
+import { computed, ref, watch } from 'vue';
 import { NOTES } from '../audio/pitch';
 import { nearest, single, sounds, touch, type Held } from '../core/fingers';
 import { t, tone } from '../core/i18n';
@@ -50,8 +50,6 @@ watch(
   },
   { immediate: true },
 );
-let wait = 0;
-onBeforeUnmount(() => clearTimeout(wait));
 function tap(id: string) {
   held.value = touch(held.value, id, all.value);
   const l = found.value.map((x) => x.midi);
@@ -67,12 +65,9 @@ function tap(id: string) {
     );
   }
   midi.value = to;
-  clearTimeout(wait);
-  // A keyboard answers at once; with several fingers one waits until they have all arrived
-  if (to !== null && settings.fingersSound)
-    wait = window.setTimeout(() => void hear(to), keyboard.value ? 0 : 420);
+  // At once, also with several fingers: an instrument does not wait until all of them have arrived
+  if (to !== null && settings.fingersSound) p.ear.sound(to);
 }
-const hear = (m: number) => p.ear.sound(m).catch(() => {});
 function step(by: number) {
   const l = range.value,
     from = midi.value ?? was.value ?? l[0],

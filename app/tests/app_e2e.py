@@ -4237,6 +4237,25 @@ def school(a):
     g.wait_for_selector(".ex [data-part].on")
     assert g.locator(".ex [data-part].on.black").count() == 1
     fits(a, "school-keys")
+    # A key sounds at once: from the finger to the sound card, and with nothing before the sound
+    g.evaluate("""() => {
+        window.__late = [];
+        let at = 0;
+        addEventListener('pointerdown', (e) => (at = e.timeStamp), true);
+        const start = AudioBufferSourceNode.prototype.start;
+        AudioBufferSourceNode.prototype.start = function (...x) {
+            __late.push([performance.now() - at, this.context.baseLatency * 1000]);
+            return start.apply(this, x);
+        };
+    }""")
+    for k in ("c5", "e5", "g5"):
+        g.locator(f".ex [data-part={k}]").tap(force=True)
+        time.sleep(0.2)
+    late = g.evaluate("__late")
+    print("   from the finger to the sound:", [round(x) for x, _ in late], "ms")
+    assert len(late) == 3 and sorted(x for x, _ in late)[1] < 60, late
+    assert all(x < 60 for _, x in late), late
+    g.click(".oct button[aria-label^='Si♭4']")
     # In three dimensions its keys are touched too, and have their names if there is room for them
     g.click("text=Verlo en 3D")
     g.wait_for_selector(".cv.here", timeout=20000)

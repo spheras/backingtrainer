@@ -58,7 +58,6 @@ const DEFAULTS: Settings = {
   ear: false,
   lab: false,
   fingersSound: true,
-  tapSound: true,
   fingersNames: true,
   solid: false,
   solidHands: true,

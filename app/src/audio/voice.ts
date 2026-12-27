@@ -1,4 +1,4 @@
-import { voiceNotes } from '../core/teachers';
+import { voiceNotes, voiceOf } from '../core/teachers';
 
 /** quarter, length in quarters, midi and, if it was measured from a performance, how strongly it is played */
 export type Sung = [q: number, d: number, midi: number, v?: number];
@@ -83,12 +83,23 @@ export async function mix(
 let pack: { id: string; tones: Tone[]; x: Float32Array } | null = null;
 /** The notes of the instrument at hand, at the rate of the player: half a megabyte, once */
 async function samples(ctx: BaseAudioContext) {
+  if (pack && pack.id === `${voiceOf()}/${ctx.sampleRate}`) return pack;
   const v = await voiceNotes();
   if (!v) return null;
   const id = `${v.id}/${ctx.sampleRate}`;
   if (pack?.id !== id)
     pack = { id, tones: v.tones, x: (await ctx.decodeAudioData(v.data)).getChannelData(0) };
   return pack;
+}
+/** The same, to be played as they are, without making anything. `zero`: what is added to the `at` of each note, in seconds */
+export async function sampled(ctx: BaseAudioContext) {
+  const s = await samples(ctx);
+  if (!s) return null;
+  const buffer = ctx.createBuffer(1, s.x.length, ctx.sampleRate);
+  buffer.copyToChannel(s.x as Float32Array<ArrayBuffer>, 0);
+  let mark = 0;
+  for (let i = 0; i < 0.4 * ctx.sampleRate; i++) if (Math.abs(s.x[i]) > Math.abs(s.x[mark])) mark = i;
+  return { buffer, tones: s.tones, zero: mark / ctx.sampleRate - MARK };
 }
 
 /**
@@ -138,23 +149,6 @@ export function tongued(
     }
   }
   return out;
-}
-
-/** One note, without the hall: there is no time for it when it is a finger that asks */
-export async function single(
-  midi: number,
-  ctx: BaseAudioContext,
-  long = 1.1,
-): Promise<Float32Array<ArrayBuffer>> {
-  const notes: Sung[] = [[0, long, midi]],
-    same = (q: number) => q;
-  try {
-    const s = await samples(ctx);
-    if (s) return await mix(notes, same, ctx.sampleRate, long + 0.7, s.x, s.tones);
-  } catch {
-    // the plain one
-  }
-  return plain(notes, same, ctx.sampleRate, long);
 }
 
 /** Mono, at the rate of the player. `tell`: how much is done, from 0 to 1 */
