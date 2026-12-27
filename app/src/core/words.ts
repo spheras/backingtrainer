@@ -63,5 +63,19 @@ export const WORDS = {
   whole: 'Good. Now, the whole thing.',
   stopped: 'Whenever you like, we go on from here.',
   heard: 'Listen to yourself without hurry. When you have finished, we go on.',
+  /* With children: few words, and said aloud */
+  kidHello: 'Hello, {0}! I am {1}. Let us play!',
+  kidLesson: 'Come, I will show you something: {0}.',
+  kidNotes: 'Today we learn {0}.',
+  kidSong: 'Now, a song: “{0}”.',
+  kidFriend: 'Do you remember “{0}”?',
+  kidQuiz: 'How many notes do you know? Let us see!',
+  kidGame: 'And now, a game!',
+  kidReady: 'When you are ready, touch Play.',
+  kidStopped: 'Shall we go on?',
+  kidBravo: 'Bravo! That was beautiful.',
+  kidGreat: 'Very good! I liked it a lot.',
+  kidWell: 'Well done! You got to the end.',
+  kidOver: 'What a good class! Here is your sticker.',
 } as const;
 export type Occasion = keyof typeof WORDS;

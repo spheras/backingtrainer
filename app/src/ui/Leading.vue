@@ -2,7 +2,7 @@
 import { onBeforeUnmount, watch } from 'vue';
 import { t } from '../core/i18n';
 import { hush, say } from '../core/speech';
-import { settings } from '../core/state';
+import { aloud } from '../core/state';
 import { teacher } from '../core/teachers';
 import Face from './Face.vue';
 import Icon from './Icon.vue';
@@ -16,7 +16,7 @@ const p = defineProps<{
 defineEmits<{ go: []; on: [] }>();
 watch(
   () => p.says,
-  (x) => say(x, settings.speak, teacher.value?.voice),
+  (x) => say(x, aloud.value, teacher.value?.voice),
   { immediate: true },
 );
 onBeforeUnmount(hush);

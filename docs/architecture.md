@@ -120,7 +120,7 @@ They are written on the device from a rule, and nothing is stored: `core/drills.
 - Tunes that any instrument can play stay in the app, and each teacher names them in their course with advice of their own.
 - The end-to-end tests have no teacher unless they ask for one: `a.flute()` lends the library that is on this computer.
 
-- A stand opened from the class has `lesson` in its route: then `Results.vue` obeys `verdict()`, and going back leads to the class. On children's profiles she does not appear: `ui/Friends.vue` proposes there.
+- A stand opened from the class has `lesson` in its route: then `Results.vue` obeys `verdict()`, and going back leads to the class. Children have a class of their own (see Children).
 - `core/speech.ts` knows nothing about the settings, so that the tests can use it without a page: whoever calls it says whether it is aloud. `mouth` is what `ui/Face.vue` draws, with voice or without.
 - The pictures of the face are all in the page from the beginning, unseen. A mouth that has to be decoded when it is needed comes late.
 
@@ -149,6 +149,8 @@ Spanish if the browser asks for it, English for everybody else; it can be chosen
 ## Children
 
 A light theme (`.kids` in `style.css`), covers with a character for each song (`core/friends.ts`, `ui/KidCover.vue`) and coloured notes. One goes from one mode to the other in the settings, without barriers (`childish`, in `state.ts`).
+
+With a teacher there is also a class for them (`screens/KidClass.vue`, `core/child.ts`, `core/nursery.ts`; what is agreed, in `docs/design/children.md`): one thing at a time, read aloud, without marks, and a sticker at the end. Without a teacher, `ui/Friends.vue` proposes.
 
 ## Add an effect
 

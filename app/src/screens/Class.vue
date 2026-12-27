@@ -10,7 +10,7 @@ import { LEVELS } from '../core/practice';
 import { mmss } from '../core/time';
 import { MINUTES, type Step, type Task } from '../core/lesson';
 import type { PieceCard } from '../core/types';
-import { accept, patchState, profile, saveTutor, settings, tutorPrefs } from '../core/state';
+import { accept, patchState, profile, saveTutor, settings, tutorPrefs, aloud } from '../core/state';
 import { aside, cardOf, datedDay, level, offers, proposal, readmit, refuse } from '../core/coach';
 import { go } from '../core/nav';
 import { engine } from '../audio/engine';
@@ -120,7 +120,7 @@ onMounted(awake);
 onBeforeUnmount(() => clearTimeout(bored));
 function more() {
   const x = t(TIPS[told.value % TIPS.length]);
-  if (line.value === x) say(x, settings.speak, teacher.value?.voice);
+  if (line.value === x) say(x, aloud.value, teacher.value?.voice);
   line.value = tip.value = x;
   void saveTutor({ told: ++told.value });
 }

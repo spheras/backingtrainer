@@ -1157,6 +1157,149 @@
           "maxItems": 12,
           "minItems": 1,
           "description": "The student is listening to what they played"
+        },
+        "kidHello": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 400,
+            "minLength": 1
+          },
+          "maxItems": 12,
+          "minItems": 1,
+          "description": "The first class of a child. {0}: their name, {1}: yours"
+        },
+        "kidLesson": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 400,
+            "minLength": 1
+          },
+          "maxItems": 12,
+          "minItems": 1,
+          "description": "A child is going to be shown something. {0}: the title of the lesson"
+        },
+        "kidNotes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 400,
+            "minLength": 1
+          },
+          "maxItems": 12,
+          "minItems": 1,
+          "description": "A child is going to learn some notes. {0}: which ones"
+        },
+        "kidSong": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 400,
+            "minLength": 1
+          },
+          "maxItems": 12,
+          "minItems": 1,
+          "description": "A song for a child. {0}: its title"
+        },
+        "kidFriend": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 400,
+            "minLength": 1
+          },
+          "maxItems": 12,
+          "minItems": 1,
+          "description": "A song that the child has played before. {0}: its title"
+        },
+        "kidQuiz": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 400,
+            "minLength": 1
+          },
+          "maxItems": 12,
+          "minItems": 1,
+          "description": "The child is going to be asked for the notes they know, as a game"
+        },
+        "kidGame": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 400,
+            "minLength": 1
+          },
+          "maxItems": 12,
+          "minItems": 1,
+          "description": "The child is going to play a game"
+        },
+        "kidReady": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 400,
+            "minLength": 1
+          },
+          "maxItems": 12,
+          "minItems": 1,
+          "description": "The child is before the score, and has not begun"
+        },
+        "kidStopped": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 400,
+            "minLength": 1
+          },
+          "maxItems": 12,
+          "minItems": 1,
+          "description": "The child has stopped in the middle of a song"
+        },
+        "kidBravo": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 400,
+            "minLength": 1
+          },
+          "maxItems": 12,
+          "minItems": 1,
+          "description": "A song, or a game, came out perfect"
+        },
+        "kidGreat": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 400,
+            "minLength": 1
+          },
+          "maxItems": 12,
+          "minItems": 1,
+          "description": "A song came out well"
+        },
+        "kidWell": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 400,
+            "minLength": 1
+          },
+          "maxItems": 12,
+          "minItems": 1,
+          "description": "A song was played to the end"
+        },
+        "kidOver": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 400,
+            "minLength": 1
+          },
+          "maxItems": 12,
+          "minItems": 1,
+          "description": "The class of a child is over, and they get a sticker"
         }
       }
     },

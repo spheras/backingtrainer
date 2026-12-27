@@ -2862,10 +2862,12 @@ def teacher(a):
     assert not g.locator("nav >> text=Clase").count()
     g.reload()
     g.wait_for_selector(".hero")
-    # Children have their friends, and never this page
+    # Children have a class of their own, and their friends among the songs
     g.click("nav >> text=Ajustes")
     g.click('[role=switch]:has-text("Con profe")')
     g.click('[role=switch]:has-text("Modo infantil")')
+    g.wait_for_selector(".kc")
+    g.click("nav >> text=Canciones")
     g.wait_for_selector(".ks .f")
     who = lambda: g.locator(".ks .f > b").all_inner_texts()
     l = who()
@@ -2964,12 +2966,129 @@ def leads(a):
     g.click(".ld .main")
     a.wait("document.querySelector('.ld .main')?.innerText.includes('Repetir')")
     g.click(".ld .main")
-    a.wait("__stand.s.phase == 'playing' && __stand.s.loop")
+    a.wait("__stand.s.phase == 'playing' && __stand.s.loop && __app.log[0]")
+    g.evaluate("x => __flute(x)", {})
     g.wait_for_selector(".live:has-text('Vuelta 2')", timeout=60000)
     time.sleep(1)
     g.evaluate("__stand.pause()")
     a.wait("/entera|Otra vez/.test(document.querySelector('.ld .main')?.innerText)", 15)
     a.shot("leads-passage")
+    assert not a.errors, a.errors
+
+
+def nursery(a):
+    "children have a teacher too: large, aloud, and with one thing at a time; what comes next appears by itself, the notes are a game, and at the end there is a sticker"
+    g = a.g
+    a.flute()
+    g.set_viewport_size({"width": 360, "height": 740})
+    g.goto(URL)
+    g.click(".about .btn")
+    g.fill("input[type=text]", "Leo")
+    g.click("text=Siguiente")
+    g.click(".op.two >> nth=1")
+    g.click(".card1")
+    g.wait_for_selector(".kc")
+    says = lambda: g.inner_text(".kc .te p")
+    assert "Leo" in says() and "Aurelia" in says(), says()
+    assert g.locator("nav button").count() == 5
+    fits(a, "nursery-home")
+    course = json.loads((FLUTE / "teacher/teacher.json").read_text("utf-8"))
+    own = {x["id"]: x for x in course["lessons"]}
+    unit = course["course"][0]
+    todo = unit["lessons"]
+
+    def lesson():
+        "one of them, page after page"
+        g.click(".do")
+        g.wait_for_selector(".ln .bar")
+        for _ in range(30):
+            if g.locator("footer.col").count():
+                break
+            g.click("footer .btn >> nth=-1")
+            time.sleep(0.12)
+        a.shot("nursery-lesson")
+        g.click("footer .btn >> nth=-1")
+        g.wait_for_selector(".kc")
+
+    # Three things to be shown, and a game: there is no song until its notes have been taught
+    n = g.locator(".way li").count()
+    assert n == 4, n
+    for k in range(3):
+        assert g.locator(".way .ok").count() == k
+        lesson()
+    assert g.locator(".way .ok").count() == 3
+    g.wait_for_selector(".do:has-text('Jugar')")
+    a.shot("nursery-game")
+    g.click("text=Otra cosa")
+    g.wait_for_selector(".stk")
+    time.sleep(1)
+    fits(a, "nursery-sticker")
+    first = g.get_attribute(".stk", "src")
+    # Another class, at once: the notes, and a song with them
+    g.click("text=¡Otra clase!")
+    g.wait_for_selector(".do")
+    notes = next(i for i in todo if own[i].get("notes"))
+    assert todo.index(notes) == 3, todo
+    assert "Hoy aprendemos" in says(), says()
+    lesson()
+    g.wait_for_selector(".do:has-text('A tocar')")
+    fits(a, "nursery-song")
+    g.click(".do")
+    a.ready()
+    assert a.st()["rate"] == 0.7
+    assert "Tocar" in g.inner_text(".ad p")
+    g.click(".ctl .main")
+    a.wait("__stand.s.where && __stand.s.where.state == 'play'")
+    time.sleep(1.5)
+    g.evaluate("__stand.pause()")
+    g.wait_for_selector(".ld:has-text('¿Seguimos?')")
+    a.shot("nursery-stopped")
+    g.evaluate("__stand.play(__stand.parsed().bars.at(-2).q)")
+    g.wait_for_selector(".res", timeout=60000)
+    time.sleep(1.4)
+    a.shot("nursery-stars")
+    assert "%" not in g.inner_text(".res"), "children get no figures"
+    g.click(".res >> text=Seguir")
+    g.wait_for_selector(".kc")
+    # The game of the notes: a wrong one only goes pale
+    g.wait_for_selector(".do")
+    g.click(".do")
+    g.wait_for_selector(".kq")
+    by = {
+        n: m for p in course["instrument"]["positions"] for n in p["notes"] for m in [p]
+    }
+    names = {71: "Si", 69: "La", 67: "Sol"}
+    fits(a, "nursery-quiz")
+    for k in range(5):
+        a.wait(
+            f"document.querySelectorAll('.row5 .on').length == {k} && !document.querySelector('.as .yes')",
+            5,
+        )
+        kind = "fingers" if g.locator(".as.fingers").count() else "name"
+        if k < 2:
+            a.shot(f"nursery-quiz-{kind}")
+        for i in range(g.locator(".as button").count()):
+            g.locator(".as button").nth(i).click()
+            if g.locator(".as .yes").count():
+                break
+    a.wait("document.querySelectorAll('.row5 .on').length == 5")
+    g.click(".kq .main")
+    g.wait_for_selector(".do:has-text('Jugar')")
+    g.reload()
+    g.wait_for_selector(".do:has-text('Jugar')")
+    g.click("text=Otra cosa")
+    g.wait_for_selector(".stk")
+    assert g.get_attribute(".stk", "src") != first
+    g.click("text=Mis pegatinas")
+    g.wait_for_selector(".al img")
+    assert g.locator(".al img").count() == 2
+    fits(a, "nursery-album")
+    # She can be left out, as with grown-ups, and then there are the songs
+    g.click("nav >> text=Ajustes")
+    g.click("[role=switch]:has-text('Con profe')")
+    g.wait_for_selector("nav >> text=Clase", state="detached")
+    g.click("nav >> text=Canciones")
+    g.wait_for_selector(".k")
     assert not a.errors, a.errors
 
 
@@ -4086,6 +4205,7 @@ ALL = [
     hostile,
     teacher,
     leads,
+    nursery,
     lesson,
     byear,
     school,

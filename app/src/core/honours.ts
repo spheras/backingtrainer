@@ -144,7 +144,9 @@ export function award() {
         prizes: { ...p.prizes, ...Object.fromEntries(l.map((x) => [`${x.medal.id}.${x.step}`, now])) },
       }).finally(() => (busy = false));
       const best = l.at(-1);
-      if (news && best) toast(t('A new medal: {0}', t(best.medal.title)), t('See it'), openPrizes);
+      // A child in class has the sticker, and nothing to read over the notes of the game; the medals are all with the prizes
+      if (news && best && !(p.kids && hired.value))
+        toast(t('A new medal: {0}', t(best.medal.title)), t('See it'), openPrizes);
     },
     { immediate: true, flush: 'post' },
   );

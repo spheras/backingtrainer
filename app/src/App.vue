@@ -9,6 +9,8 @@ import { hush } from './core/speech';
 import { advised } from './core/pwa';
 import { award } from './core/honours';
 import Class from './screens/Class.vue';
+import KidClass from './screens/KidClass.vue';
+import Face from './ui/Face.vue';
 import Library from './screens/Library.vue';
 import Piece from './screens/Piece.vue';
 import Stand from './screens/Stand.vue';
@@ -103,12 +105,11 @@ const DRAWN: Record<string, string> = {
       /><Exam v-else-if="route.exam !== null" :key="route.exam" /><Learn
         v-else-if="route.learn !== null"
         :key="route.learn"
-      /><Class v-else-if="route.tab === 'class'" /><Library
-        v-else-if="route.tab === 'library'"
-        :opened="last"
-      /><Progress v-else-if="route.tab === 'progress'" /><Tuner v-else-if="route.tab === 'tuner'" /><Settings
-        v-else
-      />
+      /><KidClass v-else-if="route.tab === 'class' && kids" /><Class
+        v-else-if="route.tab === 'class'"
+      /><Library v-else-if="route.tab === 'library'" :opened="last" /><Progress
+        v-else-if="route.tab === 'progress'"
+      /><Tuner v-else-if="route.tab === 'tuner'" /><Settings v-else />
     </main>
     <nav v-if="!deep" :aria-label="t('Sections')">
       <button
@@ -117,7 +118,11 @@ const DRAWN: Record<string, string> = {
         :aria-current="route.tab === x.id ? 'page' : undefined"
         @click="tab(x.id)"
       >
-        <span><img v-if="kids" :src="pic(DRAWN[x.id])" alt="" /><Icon v-else :name="x.icon" /></span
+        <span
+          ><Face v-if="kids && x.id === 'class'" :size="44" /><img
+            v-else-if="kids"
+            :src="pic(DRAWN[x.id])"
+            alt="" /><Icon v-else :name="x.icon" /></span
         >{{
           kids && x.id === 'progress' ? t('My prizes') : kids && x.id === 'library' ? t('Songs') : t(x.name)
         }}
@@ -288,6 +293,12 @@ nav button:active span {
   color: #b03a1b;
   min-height: 44px;
   font-weight: 700;
+}
+:global(.kids .toast) {
+  color: #fff;
+}
+:global(.kids .toast button) {
+  color: #ffc55a;
 }
 .t-enter-active,
 .t-leave-active {

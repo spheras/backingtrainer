@@ -68,6 +68,11 @@ const PICS = import.meta.glob('../assets/kids/*.webp', {
   query: '?url',
   import: 'default',
 }) as Record<string, string>;
+/** What can be won as a sticker: all of them but the signs of the pages */
+const SIGNS = ['books', 'gear', 'musical_notes', 'trophy', 'cloud', 'sun_behind_cloud'];
+export const STICKERS = Object.keys(PICS)
+  .map((k) => k.slice('../assets/kids/'.length, -'.webp'.length))
+  .filter((x) => !SIGNS.includes(x));
 export const pic = (name: string) => PICS[`../assets/kids/${name}.webp`];
 export const seed = (id: string) => {
   let h = 2166136261;

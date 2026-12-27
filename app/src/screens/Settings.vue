@@ -165,14 +165,20 @@ async function full() {
           :note="t('Big buttons, stars and note names')"
           @update:model-value="childish($event)"
         /><Toggle
-          v-if="!kids && teacher"
+          v-if="teacher"
           :model-value="!tutorPrefs.off"
           :label="
-            enrolled.length
-              ? t('With a teacher: {0}', enrolled.map((x) => x.name).join(', '))
-              : t('With a teacher')
+            kids
+              ? t('With a teacher: {0}', teacher.name)
+              : enrolled.length
+                ? t('With a teacher: {0}', enrolled.map((x) => x.name).join(', '))
+                : t('With a teacher')
           "
-          :note="t('A class prepared for you every day. It is all worked out on this device.')"
+          :note="
+            kids
+              ? t('Short classes, one thing at a time, and stickers')
+              : t('A class prepared for you every day. It is all worked out on this device.')
+          "
           @update:model-value="saveTutor({ off: !$event, free: undefined })"
         />
         <template v-if="(kids || tutorPrefs.off) && teachers.length > +!!teacher"

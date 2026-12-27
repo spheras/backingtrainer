@@ -8,7 +8,7 @@ import type { Game } from '../core/echo';
 import { back, go, route, swap } from '../core/nav';
 import { finish, kinds, known, learnt, lessons, ordered, positionsOf, range } from '../core/notes';
 import { pitch } from '../core/teacher';
-import { tutorPrefs } from '../core/state';
+import { kids, tutorPrefs } from '../core/state';
 import { dress, instrument, look, teacher } from '../core/teachers';
 import ByEar from '../ui/ByEar.vue';
 import Explorer from '../ui/Explorer.vue';
@@ -90,6 +90,7 @@ function got() {
 onBeforeUnmount(() => clearTimeout(wait));
 /** The one that follows, if it is of the same unit */
 const following = computed(() => {
+  if (kids.value) return undefined; // the class says what comes next
   const u = teacher.value?.course.find((x) => x.lessons?.includes(route.learn!)),
     l = u?.lessons ?? [];
   return lessons.value.find((x) => x.id === l[l.indexOf(route.learn!) + 1]);
@@ -188,7 +189,7 @@ function openLesson(id: string) {
               :class="following && !learnt(following) ? 'soft' : 'main'"
               @click="back()"
             >
-              {{ t('Finish') }}
+              {{ kids ? t('Go on') : t('Finish') }}
             </button></template
           ><button v-else class="btn main big" @click="at++">{{ t('Next') }}</button>
         </footer>
@@ -319,6 +320,9 @@ footer {
   gap: 10px;
   padding: 12px 0 calc(16px + env(safe-area-inset-bottom));
   background: linear-gradient(transparent, var(--bg) 18px);
+}
+:global(.kids .ln footer) {
+  background: none;
 }
 footer .main,
 footer .big {

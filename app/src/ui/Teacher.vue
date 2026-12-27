@@ -2,7 +2,7 @@
 import { computed, onBeforeUnmount, ref, watch } from 'vue';
 import { t } from '../core/i18n';
 import { hush, say, speaks } from '../core/speech';
-import { settings } from '../core/state';
+import { aloud } from '../core/state';
 import { HEAD, NAME } from '../core/teacher';
 import { teacher, type Teacher } from '../core/teachers';
 import Face, { type Mood, type Pose } from './Face.vue';
@@ -25,14 +25,14 @@ const can = ref(speaks()),
   name = computed(() => (p.head ? HEAD : (p.who?.name ?? NAME.value)));
 watch(
   () => p.text,
-  (x) => say(x, settings.speak, by()),
+  (x) => say(x, aloud.value, by()),
   { immediate: true },
 );
 onBeforeUnmount(hush);
 function toggle() {
-  settings.speak = !settings.speak;
+  aloud.value = !aloud.value;
   can.value = speaks();
-  if (settings.speak) say(p.text, true, by());
+  if (aloud.value) say(p.text, true, by());
   else hush();
 }
 </script>
@@ -47,13 +47,13 @@ function toggle() {
       <p :key="text" aria-live="polite">{{ text }}</p>
       <slot />
       <button
-        v-if="!mute && (can || settings.speak)"
+        v-if="!mute && (can || aloud)"
         class="vo"
-        :aria-pressed="settings.speak"
-        :aria-label="settings.speak ? t('Do not speak aloud') : t('Speak aloud')"
+        :aria-pressed="aloud"
+        :aria-label="aloud ? t('Do not speak aloud') : t('Speak aloud')"
         @click="toggle"
       >
-        <Icon :name="settings.speak ? 'volume' : 'mute'" :size="20" />
+        <Icon :name="aloud ? 'volume' : 'mute'" :size="20" />
       </button>
     </div>
   </div>

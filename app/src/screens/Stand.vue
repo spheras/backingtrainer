@@ -1399,7 +1399,8 @@ watch(phase, (x) => {
   briefed = true;
   if (!kids.value && (settings.shown || !coarse)) void nextTick(() => guided(false));
   measured(i.id, i.bars);
-  if (teaching.value && !loop.value)
+  if (teaching.value && kids.value) hint.value = route.lesson ? phrase('kidReady') : '';
+  else if (teaching.value && !loop.value)
     hint.value = briefing(
       i,
       (q) => barAt(p.bars, q).i + 1,
@@ -1494,6 +1495,10 @@ const turn = computed<{ says: string; label: string; icon: string; go: () => voi
     s = ended.value,
     r = report.value && !report.value.deaf ? report.value : null;
   if (!teaching.value || !route.lesson || !i || phase.value !== 'ready' || led.value) return null;
+  if (kids.value)
+    return tried.value && !ended.value
+      ? { says: phrase('kidStopped'), label: t('Go on from here'), icon: 'play', go: () => void play() }
+      : null;
   if (review.value)
     return { says: phrase('heard'), label: t('Go on with the class'), icon: 'class', go: close_review };
   if (s && !s.rating)
@@ -1550,7 +1555,7 @@ const turn = computed<{ says: string; label: string; icon: string; go: () => voi
   return { says: phrase('stopped'), label: t('Go on from here'), icon: 'play', go: () => void play() };
 });
 const upcoming = computed(() =>
-  route.lesson ? cardById(nextInClass(props.card.id)?.piece ?? '') : undefined,
+  route.lesson ? (kids.value ? null : cardById(nextInClass(props.card.id)?.piece ?? '')) : undefined,
 );
 
 /* ── What each button does, the first times ── */

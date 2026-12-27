@@ -60,6 +60,7 @@ const DEFAULTS: Settings = {
   fingersNames: true,
   shown: false,
   told: [],
+  tell: true,
   led: false,
   volBand: 0.9,
   volSolo: 0.7,
@@ -155,6 +156,11 @@ export const NO_PREFS: TutorPrefs = { off: false, no: [], later: {}, nudges: [] 
 export const tutorPrefs = ref<TutorPrefs>({ ...NO_PREFS });
 export const offline = ref<Set<string>>(new Set());
 export const kids = computed(() => !!profile.value?.kids);
+/** Whether whoever teaches is heard. Children hear them until it is turned off: many cannot read yet. */
+export const aloud = computed({
+  get: () => (kids.value ? settings.tell : settings.speak),
+  set: (on) => (settings[kids.value ? 'tell' : 'speak'] = on),
+});
 export const speaker = computed<Speaker>(
   () => settings.speakers.find((s) => s.id === settings.speaker) ?? settings.speakers[0],
 );

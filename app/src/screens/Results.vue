@@ -5,13 +5,14 @@ import type { PieceCard, PieceInfo, Rating, Session } from '../core/types';
 import type { Report } from '../audio/judge';
 import { lean, ratingFor, tuned } from '../core/verdict';
 import { RATINGS, hardest, nextRate, starsFor } from '../core/practice';
-import { kids, rate as saveRating, settings, stateOf } from '../core/state';
+import { kids, rate as saveRating, settings, stateOf, aloud } from '../core/state';
 import { swap } from '../core/nav';
 import { command, onward, order, remark, SIGNS, teaching, verdict } from '../core/teacher';
-import { teacher } from '../core/teachers';
+import { phrase, teacher } from '../core/teachers';
 import { say } from '../core/speech';
 import Stars from '../ui/Stars.vue';
 import Face from '../ui/Face.vue';
+import Teacher from '../ui/Teacher.vue';
 import Icon from '../ui/Icon.vue';
 import { friend } from '../core/friends';
 import { figure, markIn, said as word, SLOWEST, TOP, PASSED } from '../core/audition';
@@ -41,6 +42,8 @@ const pct = computed(() => Math.round(p.session.rate * 100)),
   mine = ref<Rating | null>(p.session.rating ?? null);
 const hard = computed(() => hardest(stateOf(p.info.id).heat, p.info.bars)),
   after = computed(() => (mine.value ? nextRate(p.session.rate, mine.value) : p.session.rate));
+/** To a child in class: something good, whatever happened */
+const cheer = computed(() => phrase((['kidWell', 'kidWell', 'kidGreat', 'kidBravo'] as const)[stars.value]));
 const tip = computed(() =>
   stars.value === 1
     ? t('Play at normal speed to win another star.')
@@ -116,7 +119,7 @@ const advice = computed(() =>
             ? t('Slow down a little and let the notes come by themselves.')
             : t('Once more at the same speed is usually enough.'),
 );
-watch(advice, (x) => teaching.value && !kids.value && say(x, settings.speak, teacher.value?.voice), {
+watch(advice, (x) => teaching.value && !kids.value && say(x, aloud.value, teacher.value?.voice), {
   immediate: true,
 });
 function follow() {
@@ -126,7 +129,16 @@ function follow() {
 <template>
   <div class="res" role="dialog" aria-modal="true" :aria-label="t('End of the piece')">
     <div class="box">
-      <template v-if="kids"
+      <template v-if="kids && teaching && lesson !== undefined">
+        <Stars :n="stars" :size="72" pop />
+        <Teacher class="kt" :text="cheer" pose="clap" stage />
+        <div class="acts">
+          <button class="btn main big" @click="emit('leave')">
+            <Icon name="next" :size="28" />{{ t('Go on') }}</button
+          ><button class="btn big soft" @click="emit('again')">{{ t('Again') }}</button>
+        </div></template
+      >
+      <template v-else-if="kids"
         ><img class="fr" :src="friend(info.id)" alt="" width="150" height="150" /><Stars
           :n="stars"
           :size="72"
@@ -304,6 +316,9 @@ h2 {
   font-size: 18px;
   line-height: 1.35;
   margin-top: 14px;
+}
+.kt {
+  --fig: 30vh;
 }
 .quiet {
   background: none;

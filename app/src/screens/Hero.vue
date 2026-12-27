@@ -3,6 +3,7 @@ import { computed, nextTick, onBeforeUnmount, onMounted, ref, shallowRef } from 
 import { AHEAD, Highway } from '../ui/highway';
 import { chart, Run, times, WAYS, type Best, type Way } from '../core/hero';
 import { keepGame, playable, scoreOf } from '../core/games';
+import { didIf } from '../core/nursery';
 import { NOTES } from '../audio/pitch';
 import { voice } from '../audio/voice';
 import { engine } from '../audio/engine';
@@ -197,6 +198,7 @@ async function end() {
   record.value = !!old && r.score > old.score;
   result.value = r;
   is.value = 'end';
+  void didIf('game');
   await keepGame(`${card.value!.id}:${way.value.id}`, r);
 }
 let stopped = 0;

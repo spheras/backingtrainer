@@ -14,7 +14,7 @@ Agreed with the owner on 2026-12-26. The app was turning into one for flautists 
 
 The work goes into the flute. Of the others only these are expected, and only these are announced:
 
-- **Recorder and melodica**, for the children who learn them at school: very easy scores, in the first notes. They need little music, so either could be the second teacher; what they ask of the app is a class for children, who today have their own way without a teacher (nor lessons, nor exams).
+- **Recorder and melodica**, for the children who learn them at school: very easy scores, in the first notes. They need little music, so either could be the second teacher; what they ask of the app is a class for children: `children.md`.
 - **Saxophone**, perhaps, with the help of somebody who is studying it.
 
 They are drawn in `docs/icon-instruments.webp`. A clarinet, a violin and a trumpet are drawn too, in `docs/instruments.webp`, in case somebody wants to be their teacher.
@@ -31,7 +31,7 @@ It goes through the same door as any library (`core/door.ts`, `core/guard.ts`): 
 2. **Done.** Aurelia as data.
 3. **Done, 2026-12-27.** Aurelia moved to `tutti-flute`, and with her the music that is only for the flute.
 4. **Done.** The guide and the checks for whoever wants to make a teacher.
-5. **Done, 2026-12-27.** Bruno (recorder, `tutti-recorder`) and Lía (melodica, `tutti-melodica`), for school: a course with the easy tunes of the app, and lessons on each note. We do not teach either, so what they lack is in the `TODO.md` of each one, for whoever does. Still to be thought of: a class for children, who today have their own way without a teacher. The app brings by itself the libraries of `core/homes.ts`: a new teacher of ours is one more line there.
+5. **Done, 2026-12-27.** Bruno (recorder, `tutti-recorder`) and Lía (melodica, `tutti-melodica`), for school: a course with the easy tunes of the app, and lessons on each note. We do not teach either, so what they lack is in the `TODO.md` of each one, for whoever does. The class for children came the same day: `children.md`. The app brings by itself the libraries of `core/homes.ts`: a new teacher of ours is one more line there.
 
 ## How it was settled
 

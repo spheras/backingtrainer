@@ -30,9 +30,10 @@ export function learnt(l: Lesson): boolean {
     of = c.findIndex((u) => u.lessons?.includes(l.id));
   return of >= 0 && (of < c.findIndex((u) => u.id === log.value.from) || log.value.known.includes(c[of].id));
 }
-/** The one that comes first in a unit, if there is one left */
-export const lessonOf = (u: Unit) =>
-  (u.lessons ?? []).flatMap((id) => lessons.value.find((l) => l.id === id) ?? []).find((l) => !learnt(l));
+/** The ones of a unit that are left, in order; and the first */
+export const leftIn = (u: Unit) =>
+  (u.lessons ?? []).flatMap((id) => lessons.value.find((l) => l.id === id) ?? []).filter((l) => !learnt(l));
+export const lessonOf = (u: Unit): Lesson | undefined => leftIn(u)[0];
 export const finish = (id: string) =>
   done.value.has(id) ? undefined : saveTutor({ lessons: [...(tutorPrefs.value.lessons ?? []), id] });
 

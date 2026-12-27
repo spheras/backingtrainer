@@ -44,7 +44,8 @@ import {
   type Teacher,
   type Unit,
 } from './teachers';
-import { lessonOf, log } from './notes';
+import { leftIn, lessonOf, log } from './notes';
+import { grown } from './child';
 import { swap } from './nav';
 import { dayNo } from './tutor';
 import { hardest } from './practice';
@@ -68,9 +69,9 @@ export const waiting = computed(() => SUBJECTS.filter((x) => !taught.value.some(
 /** Who receives whoever arrives: the head of the academy */
 export const HEAD = 'Maestro Tutti';
 const day = () => dayNo(Date.now());
-/** Children have their friends, and whoever prefers to go alone, the library. Until the teacher has been brought, one goes alone too. */
+/** Children have a class of their own (core/nursery.ts), and whoever prefers to go alone, the library. Until the teacher has been brought, one goes alone too. */
 export const hired = computed(
-  () => !!profile.value && !kids.value && tutoring.value && (!!teacher.value || !!enrolled.value.length),
+  () => !!profile.value && tutoring.value && (!!teacher.value || !!enrolled.value.length),
 );
 /* ── With whom ───────────────────────────────────────── */
 export const known = (x: Teacher) =>
@@ -95,6 +96,7 @@ watch(
 export const hall = computed(
   () =>
     hired.value &&
+    !kids.value &&
     (!teacher.value ||
       (inside.value === null ? enrolled.value.length > 1 : inside.value !== teacherId.value)),
 );
@@ -134,10 +136,12 @@ export function standing(x: Teacher) {
   };
 }
 /** Given the day off, the teacher is not seen until tomorrow, unless one calls */
-export const resting = computed(() => hired.value && tutorPrefs.value.free === day());
+export const resting = computed(() => hired.value && !kids.value && tutorPrefs.value.free === day());
 /** Whoever was here before the teacher, or filled in the form, has not been introduced yet */
-export const stranger = computed(() => hired.value && !!teacher.value && !tutorPrefs.value.minutes);
-export const teaching = computed(() => hired.value && !stranger.value && !resting.value);
+export const stranger = computed(
+  () => hired.value && !kids.value && !!teacher.value && !tutorPrefs.value.minutes,
+);
+export const teaching = computed(() => hired.value && !!teacher.value && !stranger.value && !resting.value);
 export const rest = () => saveTutor({ free: day() });
 export const call = () => saveTutor({ free: undefined });
 const cards = computed(() => new Map(pieces.value.map((p) => [p.id, p])));
@@ -157,7 +161,9 @@ const rules = computed(() => teacher.value?.rules);
 /** What the teacher says of a piece, if there is something */
 const note = (id: string) => teacher.value?.notes[id];
 export const progressOf = (u: Unit) => progress(u, past.value.lives, states, there, rules.value);
-export const over = (u: Unit) => log.value.known.includes(u.id) || progressOf(u).whole;
+export const over = (u: Unit) =>
+  log.value.known.includes(u.id) ||
+  (kids.value ? grown(u, leftIn(u).length, there, (id) => stateOf(id).stars) : progressOf(u).whole);
 export const unit = computed(() =>
   course.value.length ? current(course.value, log.value.from, over) : null,
 );

@@ -169,6 +169,19 @@ Not everything goes with everything, and what does not exist is left out. [The c
 | `whole` | A passage has been repeated: now, all of it |
 | `stopped` | The student stopped in the middle, and nothing went wrong |
 | `heard` | The student is listening to what they played |
+| `kidHello` | The first class of a child. {0}: their name, {1}: yours |
+| `kidLesson` | A child is going to be shown something. {0}: the title of the lesson |
+| `kidNotes` | A child is going to learn some notes. {0}: which ones |
+| `kidSong` | A song for a child. {0}: its title |
+| `kidFriend` | A song that the child has played before. {0}: its title |
+| `kidQuiz` | The child is going to be asked for the notes they know, as a game |
+| `kidGame` | The child is going to play a game |
+| `kidReady` | The child is before the score, and has not begun |
+| `kidStopped` | The child has stopped in the middle of a song |
+| `kidBravo` | A song, or a game, came out perfect |
+| `kidGreat` | A song came out well |
+| `kidWell` | A song was played to the end |
+| `kidOver` | The class of a child is over, and they get a sticker |
 
 ## 5. How they look
 

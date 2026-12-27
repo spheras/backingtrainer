@@ -407,6 +407,16 @@ export const ES: Record<string, string> = {
   'With the guide sounding I did not listen to you. Without it, I will tell you how it went.':
     'Con la guía sonando no te he escuchado. Sin ella, te diré cómo ha ido.',
   'I have finished listening': 'Ya me he escuchado',
+  /* The class of a child */
+  'Show me!': '¡Enséñamelo!',
+  'Play the game': 'Jugar',
+  'Play the song': '¡A tocar!',
+  'Your sticker': 'Tu pegatina',
+  'My stickers': 'Mis pegatinas',
+  'Another class!': '¡Otra clase!',
+  'Nearly! Look again.': '¡Casi! Mira otra vez.',
+  'Where do the fingers go for {0}?': '¿Dónde van los dedos para el {0}?',
+  'Short classes, one thing at a time, and stickers': 'Clases cortas, una cosa cada vez, y pegatinas',
   /* The clicks of the metronome */
   'Clicks in each bar': 'Golpes en cada compás',
   'click in each bar': 'golpe en cada compás',

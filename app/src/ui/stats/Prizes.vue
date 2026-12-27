@@ -3,7 +3,8 @@ import { computed, ref } from 'vue';
 import { t } from '../../core/i18n';
 import { day, monday } from '../../core/practice';
 import { cardOf } from '../../core/coach';
-import { friend } from '../../core/friends';
+import { friend, pic } from '../../core/friends';
+import { stickers } from '../../core/nursery';
 import { pieces, sessions, states } from '../../core/state';
 import { go } from '../../core/nav';
 import Icon from '../Icon.vue';
@@ -47,6 +48,20 @@ const friends = computed(() =>
       ><span>{{ t('days with music this week') }}</span>
     </div>
   </div>
+  <section v-if="stickers.length" class="mw">
+    <h2>{{ t('My stickers') }}</h2>
+    <div class="al">
+      <img
+        v-for="(x, i) in stickers"
+        :key="i"
+        :src="pic(x)"
+        alt=""
+        width="72"
+        height="72"
+        draggable="false"
+      />
+    </div>
+  </section>
   <section class="mw">
     <h2>{{ t('Friends you have won') }}</h2>
     <p v-if="!friends.length">{{ t('Play a song to the end and its friend will come here.') }}</p>
@@ -84,6 +99,19 @@ const friends = computed(() =>
   flex-wrap: wrap;
   text-align: center;
   font-weight: 600;
+}
+.al {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+.al img {
+  padding: 6px;
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 5px 0 #17324d24;
 }
 strong {
   font: 800 44px/1 var(--display);
