@@ -23,7 +23,7 @@ import {
   readmit,
   refuse,
 } from '../core/coach';
-import { go } from '../core/nav';
+import { go, tab } from '../core/nav';
 import { engine } from '../audio/engine';
 import {
   assign,
@@ -37,6 +37,7 @@ import {
   greeting,
   hall,
   harder,
+  HEAD,
   knows,
   leaveClass,
   left,
@@ -163,7 +164,7 @@ function doTask(x: Task) {
   void go({ piece: x.piece, stand: true, lesson: true, loop: x.bars ?? null, suite: false, flowing: false });
 }
 /** Somebody new who is not wanted is not a class to leave: one goes on alone, as before */
-const alone = () => void saveTutor({ off: true });
+const alone = () => void saveTutor({ off: true }).then(() => tab('library'));
 /** It is the head of the academy who takes one off the list */
 function leave() {
   desk.value = { to: 'out', who: teacher.value?.id };
@@ -383,6 +384,14 @@ const dots = computed(() =>
             <Icon name="music" /><span class="grow"
               ><b>{{ teacher?.instrument.title }}</b
               ><small>{{ t('Its notes, one by one, and the lessons') }}</small></span
+            ><Icon name="next" :size="20" />
+          </button>
+        </section>
+        <section class="panel lv">
+          <button class="row" @click="go({ theory: '' })">
+            <Icon name="class" /><span class="grow"
+              ><b>{{ t('Reading and theory') }}</b
+              ><small>{{ t('With {0}, without an instrument', HEAD) }}</small></span
             ><Icon name="next" :size="20" />
           </button>
         </section>

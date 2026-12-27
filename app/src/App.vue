@@ -16,6 +16,7 @@ import Piece from './screens/Piece.vue';
 import Stand from './screens/Stand.vue';
 import Work from './screens/Work.vue';
 import Icon from './ui/Icon.vue';
+import Maestro from './ui/Maestro.vue';
 import Meadow from './ui/Meadow.vue';
 import { pic } from './core/friends';
 const Progress = defineAsyncComponent(() => import('./screens/Progress.vue')),
@@ -24,6 +25,7 @@ const Progress = defineAsyncComponent(() => import('./screens/Progress.vue')),
   Import = defineAsyncComponent(() => import('./screens/Import.vue')),
   Bench = defineAsyncComponent(() => import('./screens/Bench.vue')),
   Learn = defineAsyncComponent(() => import('./screens/Learn.vue')),
+  Theory = defineAsyncComponent(() => import('./screens/Theory.vue')),
   Exam = defineAsyncComponent(() => import('./screens/Exam.vue')),
   Prizes = defineAsyncComponent(() => import('./screens/Prizes.vue')),
   Beats = defineAsyncComponent(() => import('./screens/Beats.vue')),
@@ -46,13 +48,12 @@ watch(
   { flush: 'sync' },
 );
 watch(kids, (k) => document.documentElement.classList.toggle('kids', k), { immediate: true });
-/** Whoever has a teacher begins in class. Without one, that page is not there. */
+/** Whoever has a teacher begins in class. Without one, that page is of the head of the academy, and one begins in the library. */
 watch(
   () => teaching.value || stranger.value,
   (on) => {
     home.value = on ? 'class' : 'library';
-    if (on ? route.tab === 'library' && !route.piece : route.tab === 'class' && !hired.value)
-      route.tab = home.value;
+    if (on && route.tab === 'library' && !route.piece) route.tab = 'class';
   },
   { immediate: true, flush: 'sync' },
 );
@@ -68,13 +69,13 @@ const every: { id: Tab; icon: string; name: string }[] = [
   { id: 'tuner', icon: 'tuner', name: 'Tuner' },
   { id: 'settings', icon: 'settings', name: 'Settings' },
 ];
-const all = computed(() => every.filter((x) => x.id !== 'class' || hired.value));
 const deep = computed(
   () =>
     !!card.value ||
     route.importing ||
     route.bench ||
     route.learn !== null ||
+    route.theory !== null ||
     !!route.game ||
     route.hero !== null ||
     route.exam !== null ||
@@ -105,24 +106,28 @@ const DRAWN: Record<string, string> = {
       /><Exam v-else-if="route.exam !== null" :key="route.exam" /><Learn
         v-else-if="route.learn !== null"
         :key="route.learn"
-      /><KidClass v-else-if="route.tab === 'class' && kids" /><Class
-        v-else-if="route.tab === 'class'"
-      /><Library v-else-if="route.tab === 'library'" :opened="last" /><Progress
-        v-else-if="route.tab === 'progress'"
-      /><Tuner v-else-if="route.tab === 'tuner'" /><Settings v-else />
+      /><Theory v-else-if="route.theory !== null || (route.tab === 'class' && !hired)" /><KidClass
+        v-else-if="route.tab === 'class' && kids"
+      /><Class v-else-if="route.tab === 'class'" /><Library
+        v-else-if="route.tab === 'library'"
+        :opened="last"
+      /><Progress v-else-if="route.tab === 'progress'" /><Tuner v-else-if="route.tab === 'tuner'" /><Settings
+        v-else
+      />
     </main>
     <nav v-if="!deep" :aria-label="t('Sections')">
       <button
-        v-for="x in all"
+        v-for="x in every"
         :key="x.id"
         :aria-current="route.tab === x.id ? 'page' : undefined"
         @click="tab(x.id)"
       >
         <span
-          ><Face v-if="kids && x.id === 'class'" :size="44" /><img
-            v-else-if="kids"
-            :src="pic(DRAWN[x.id])"
-            alt="" /><Icon v-else :name="x.icon" /></span
+          ><Maestro v-if="kids && x.id === 'class' && !hired" class="ms" pose="arms" /><Face
+            v-else-if="kids && x.id === 'class'"
+            :size="44" /><img v-else-if="kids" :src="pic(DRAWN[x.id])" alt="" /><Icon
+            v-else
+            :name="x.icon" /></span
         >{{
           kids && x.id === 'progress' ? t('My prizes') : kids && x.id === 'library' ? t('Songs') : t(x.name)
         }}
@@ -211,6 +216,15 @@ nav button:active span {
   width: 40px;
   height: 40px;
   transition: transform 0.25s var(--ease);
+}
+/* The head of the academy, from the chest up */
+.ms {
+  width: 88px;
+  align-self: start;
+  margin-top: -2px;
+}
+.kids nav span:has(> .ms) {
+  overflow: hidden;
 }
 .kids nav [aria-current] span {
   background: #ffe08a;

@@ -21,6 +21,7 @@ import {
 } from '../core/state';
 import { backup, checkBackup, compare, restore, type Backup } from '../core/db';
 import { joined } from '../core/exam';
+import { alike } from '../core/studied';
 import { together } from '../core/hero';
 import type { Merge } from '../core/history';
 import { saveFile } from '../core/save';
@@ -128,6 +129,7 @@ async function join() {
               ...p,
               exams: joined(here.exams, p.exams),
               games: here.games || p.games ? together(here.games, p.games) : undefined,
+              academy: alike(here.academy, p.academy),
               prizes: here.prizes || p.prizes ? { ...p.prizes, ...here.prizes } : undefined,
             }
           : p,

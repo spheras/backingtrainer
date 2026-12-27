@@ -3,6 +3,7 @@ import { computed } from 'vue';
 import { t } from '../core/i18n';
 import { dated } from '../core/coach';
 import { attend, desk, enrolled, HEAD, standing } from '../core/teacher';
+import { go } from '../core/nav';
 import { teachers, type Teacher } from '../core/teachers';
 import Face from './Face.vue';
 import Desk from './Desk.vue';
@@ -45,6 +46,9 @@ function news(x: Teacher): string {
           }}
         </p>
         <div class="acts">
+          <button class="btn soft" @click="go({ theory: '' })">
+            <Icon name="class" />{{ t('Reading and theory') }}
+          </button>
           <button v-if="free" class="btn main" @click="desk = { to: 'in' }">
             <Icon name="plus" />{{ t('Enrol in another class') }}</button
           ><button class="btn soft" @click="desk = { to: 'out' }">{{ t('Leave a class') }}</button>

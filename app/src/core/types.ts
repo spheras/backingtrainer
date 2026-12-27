@@ -262,6 +262,7 @@ export interface Profile {
     number
   >;
   /** the best of each game (core/games.ts) */ games?: Scores;
+  /** what is known of reading and theory (core/theory.ts) */ academy?: import('./studied').Studied;
   /** the name for the certificates, if it is not the same */ fullName?: string;
 }
 export interface Settings {

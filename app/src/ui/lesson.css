@@ -1,0 +1,87 @@
+/* The pages of a lesson, whoever gives it */
+.ln {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+  align-content: start;
+}
+.ln > header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.ln > header h1 {
+  font-size: clamp(24px, 4.5vw, 36px);
+}
+.ln > .bar {
+  display: flex;
+  gap: 5px;
+}
+.ln > .bar i {
+  flex: 1;
+  height: 5px;
+  border-radius: 3px;
+  background: var(--card2);
+  transition: background-color 0.3s;
+}
+.ln > .bar .ok {
+  background: var(--amber);
+}
+.ln > .pg {
+  display: grid;
+  gap: 16px;
+  animation: pg 0.35s var(--ease);
+}
+@keyframes pg {
+  from {
+    opacity: 0;
+    transform: translateX(14px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ln > .pg {
+    animation: none;
+  }
+}
+.ln .pic {
+  width: 100%;
+  max-height: 42vh;
+  object-fit: contain;
+  border-radius: 24px;
+}
+/* Lying down, the drawing goes beside the words */
+@media (max-height: 520px) and (min-width: 640px) {
+  .ln > .pg:has(> .pic) {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+  }
+  .ln .pic {
+    max-height: 48vh;
+  }
+}
+.ln > footer {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 12px 0 calc(16px + env(safe-area-inset-bottom));
+  background: linear-gradient(transparent, var(--bg) 18px);
+}
+.kids .ln > footer {
+  background: none;
+}
+.ln > footer .main,
+.ln > footer .big {
+  flex: 1;
+  height: auto;
+  min-height: 56px;
+  padding-block: 10px;
+  white-space: normal;
+}
+.ln > footer.col {
+  flex-direction: column;
+}
+.ln > footer.col .big {
+  flex: none;
+}

@@ -11,16 +11,17 @@ import { isKeyboard } from '../core/hands';
 import { finish, kinds, known, learnt, lessons, ordered, positionsOf, range } from '../core/notes';
 import { pitch } from '../core/teacher';
 import { kids, tutorPrefs } from '../core/state';
-import { dress, instrument, look, teacher, type Page as Step } from '../core/teachers';
+import { dress, instrument, teacher, type Page as Step } from '../core/teachers';
 import ByEar from '../ui/ByEar.vue';
-import Doing from '../ui/Doing.vue';
 import Explorer from '../ui/Explorer.vue';
 import Games from '../ui/Games.vue';
 import Icon from '../ui/Icon.vue';
 import Kinds from '../ui/Kinds.vue';
+import LessonPage from '../ui/LessonPage.vue';
 import NoteCard from '../ui/NoteCard.vue';
 import Teacher from '../ui/Teacher.vue';
 import { hearing } from '../ui/hearing';
+import '../ui/lesson.css';
 /** The instrument itself: a lesson, one page after another, or, with no lesson asked for, the map of all its notes (docs/design/notes.md) */
 const ear = hearing();
 const lesson = computed(() => lessons.value.find((l) => l.id === route.learn)),
@@ -58,20 +59,13 @@ const top = ref<HTMLElement>();
 const resting = computed(
   () => lesson.value?.hands ?? (isKeyboard(instrument.value.board?.parts ?? []) ? undefined : true),
 );
-/* What is done in a page: what the teacher says of it, and whether it is finished. Nobody is kept in: one can always go on. */
-const said = ref(''),
-  well = ref(false),
-  did = ref(false),
+/* Whether what is done in a page is finished. Nobody is kept in: one can always go on. */
+const did = ref(false),
   doing = computed(() => (page.value?.is === 'step' ? doingOf(page.value.of) : undefined)),
   /** there is something left to do here */ left = computed(
     () => !!doing.value && doing.value !== 'show' && !did.value,
   );
-function say(text: string, good = false) {
-  said.value = text;
-  well.value = good;
-}
 watch(at, () => {
-  say('');
   did.value = false;
   clearTimeout(wait);
   top.value?.scrollTo(0, 0);
@@ -157,28 +151,15 @@ function openLesson(id: string) {
           <i v-for="(_, i) in pages" :key="i" :class="{ ok: i <= at }" />
         </div>
         <section v-if="page.is === 'kind'" class="pg"><Kinds /></section>
-        <section v-else-if="page.is === 'step'" :key="at" class="pg">
-          <img
-            v-if="page.of.picture && look(who!.id, page.of.picture)"
-            :src="look(who!.id, page.of.picture)"
-            alt=""
-            class="pic"
-          />
-          <Teacher
-            :text="said || page.of.says"
-            :size="page.of.picture || doing ? 96 : 128"
-            :stage="!page.of.picture && !doing"
-            :pose="well ? 'clap' : page.of.picture || doing ? undefined : at % 2 ? 'mind' : 'hold'"
-          />
-          <Doing
-            v-if="doing"
-            :page="page.of"
-            :hands="lesson.hands"
-            :ear="ear"
-            @say="say"
-            @done="did = true"
-          />
-        </section>
+        <LessonPage
+          v-else-if="page.is === 'step'"
+          :key="at"
+          :page="page.of"
+          :n="at"
+          :hands="lesson.hands"
+          :ear="ear"
+          @done="did = true"
+        />
         <section v-else-if="page.is === 'note'" :key="page.midi" class="pg">
           <NoteCard :midi="page.midi" :ear="ear" :hands="resting" />
         </section>
@@ -275,99 +256,13 @@ function openLesson(id: string) {
   </div>
 </template>
 <style scoped>
-.ln {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 18px;
-  align-content: start;
-}
-header {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-}
-h1 {
-  font-size: clamp(24px, 4.5vw, 36px);
-}
 .panel h2 {
   font-size: 22px;
-}
-.bar {
-  display: flex;
-  gap: 5px;
-}
-.bar i {
-  flex: 1;
-  height: 5px;
-  border-radius: 3px;
-  background: var(--card2);
-  transition: background-color 0.3s;
-}
-.bar .ok {
-  background: var(--amber);
-}
-.pg {
-  display: grid;
-  gap: 16px;
-  animation: pg 0.35s var(--ease);
-}
-@keyframes pg {
-  from {
-    opacity: 0;
-    transform: translateX(14px);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .pg {
-    animation: none;
-  }
-}
-.pic {
-  width: 100%;
-  max-height: 42vh;
-  object-fit: contain;
-  border-radius: 24px;
-}
-/* Lying down, the drawing goes beside the words */
-@media (max-height: 520px) and (min-width: 640px) {
-  .pg:has(> .pic) {
-    grid-template-columns: 1fr 1fr;
-    align-items: center;
-  }
-  .pic {
-    max-height: 48vh;
-  }
 }
 .kick {
   color: var(--amber);
   font-weight: 600;
   text-align: center;
-}
-footer {
-  position: sticky;
-  bottom: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  padding: 12px 0 calc(16px + env(safe-area-inset-bottom));
-  background: linear-gradient(transparent, var(--bg) 18px);
-}
-:global(.kids .ln footer) {
-  background: none;
-}
-footer .main,
-footer .big {
-  flex: 1;
-  height: auto;
-  min-height: 56px;
-  padding-block: 10px;
-  white-space: normal;
-}
-footer.col {
-  flex-direction: column;
-}
-footer.col .big {
-  flex: none;
 }
 .wd {
   width: 100%;

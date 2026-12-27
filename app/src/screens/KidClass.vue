@@ -9,7 +9,7 @@ import { go, tab } from '../core/nav';
 import { lessons } from '../core/notes';
 import { another, begin, did, overs, place, plan, reward, thing } from '../core/nursery';
 import { patchState, profile, sessions, stateOf, tutorPrefs } from '../core/state';
-import { card, NAME } from '../core/teacher';
+import { card, HEAD, NAME } from '../core/teacher';
 import { instrument, phrase } from '../core/teachers';
 import Icon from '../ui/Icon.vue';
 import KidCover from '../ui/KidCover.vue';
@@ -120,8 +120,8 @@ onMounted(() =>
           class="btn soft"
           @click="tab('progress')"
         >
-          {{ t('My stickers') }}
-        </button>
+          {{ t('My stickers') }}</button
+        ><button class="btn soft" @click="go({ theory: '' })">{{ t('With {0}', HEAD) }}</button>
       </div>
     </div>
   </div>

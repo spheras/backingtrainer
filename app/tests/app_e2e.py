@@ -136,6 +136,16 @@ class App:
         s.c.route(url + "**", answer)
         s.lent = True
 
+    def academy(s, course, es):
+        "the course of the head of the academy, instead of that of the app"
+        for name, x in (("course", course), ("es", es)):
+            s.c.route(
+                f"**/assets/{name}-*.js",
+                lambda r, _, b=f"export default {json.dumps(x)}": r.fulfill(
+                    body=b, content_type="text/javascript"
+                ),
+            )
+
     def enter(s, name="Ana", kids=False, teacher=False):
         "without a teacher the first page is the library, which is where nearly all of this happens"
         s.g.goto(URL)
@@ -2921,9 +2931,9 @@ def teacher(a):
     g.wait_for_selector(".strip")
     g.click("text=Darme de baja con Aurelia")
     g.click("text=Sí, darme de baja")
-    g.wait_for_selector("nav >> text=Clase", state="detached")
+    # The head of the academy is always there
+    g.wait_for_selector(".te:has-text('Bienvenid'), .ask")
     g.click("nav >> text=Biblioteca")
-    assert not g.locator("nav >> text=Clase").count()
     g.reload()
     g.wait_for_selector(".hero")
     # Children have a class of their own, and their friends among the songs
@@ -3288,7 +3298,8 @@ def nursery(a):
     # She can be left out, as with grown-ups, and then there are the songs
     g.click("nav >> text=Ajustes")
     g.click("[role=switch]:has-text('Con profe')")
-    g.wait_for_selector("nav >> text=Clase", state="detached")
+    g.click("nav >> text=Clase")
+    g.wait_for_selector(".now .main")
     g.click("nav >> text=Canciones")
     g.wait_for_selector(".k")
     assert not a.errors, a.errors
@@ -3606,6 +3617,112 @@ def byear(a):
     assert not a.errors, a.errors
 
 
+def theory(a):
+    "the class of the head of the academy, for whoever has no teacher: where to begin, a lesson on the keyboard, the road, the exam of the grade, and a copy"
+    g = a.g
+    step = lambda n: {"says": f"Page {n}.", "show": {"press": ["k60"]}}
+    lesson = lambda id: {"id": id, "title": f"The {id}", "steps": [step(1)]}
+    unit = lambda id, grade, *l: {
+        "id": id,
+        "grade": grade,
+        "title": f"Unit {id}",
+        "aim": "An aim.",
+        "lessons": l,
+        "drill": {"subject": "rhythm", "grade": grade},
+    }
+    course = {
+        "units": [
+            unit("a", 1, "one", "two"),
+            unit("b", 2, "three"),
+            unit("c", 3, "four"),
+        ],
+        "lessons": [lesson(x) for x in ("one", "two", "three", "four")],
+    }
+    course["lessons"][0]["steps"] = [
+        {"says": "Find the C.", "find": {"notes": [60]}},
+        {"says": "Now read it.", "place": {"notes": [64], "on": "keys"}},
+        {"says": "Look.", "staff": {"music": "C4 E4 G4", "names": True}},
+    ]
+    a.academy(course, {"Find the C.": "Busca el Do.", "The one": "La primera"})
+    g.set_viewport_size({"width": 360, "height": 740})
+    a.enter()
+    g.click("nav >> text=Clase")
+    g.wait_for_selector(".ask .op")
+    assert g.locator(".ask .op").count() == 5
+    fits(a, "theory-start")
+    g.click(".ask .op >> nth=0")
+    a.wait("document.querySelector('.now h2')?.innerText == 'La primera'")
+    fits(a, "theory")
+    g.click(".now .main")
+    says = lambda x: a.wait(f"document.querySelector('.pg .te p')?.innerText == '{x}'")
+
+    def key(n):
+        k = g.locator(f".touch [data-part=k{n}]").first
+        k.dispatch_event("focus")
+        k.press("Enter")
+
+    def on():
+        a.wait(
+            "document.querySelector('footer .btn:last-child').innerText == 'Siguiente'"
+        )
+        g.click("footer .btn >> nth=-1")
+
+    says("Busca el Do.")
+    fits(a, "theory-find")
+    key(62)
+    says("Eso es Re. Busca Do.")
+    key(60)
+    on()
+    says("Now read it.")
+    key(64)
+    on()
+    says("Look.")
+    fits(a, "theory-staff")
+    g.click("footer .btn >> nth=-1")
+    g.click(".btn:has-text('Siguiente: The two')")
+    says("Page 1.")
+    g.click("footer .btn >> nth=-1")
+    # The grade is over: what comes next, and its exam
+    g.wait_for_selector(".btn:has-text('Siguiente: The three')")
+    g.click("footer >> text=Terminar")
+    a.wait("document.querySelector('.now h2')?.innerText == 'The three'")
+    g.click(".btn:has-text('Vamos a ver')")
+    g.wait_for_selector("h1:has-text('Grado 1')")
+    g.go_back()
+    g.click(".btn:has-text('Otro día')")
+    # Straight to what one wants: a unit from the road, passed by hand, and another one to go on from
+    g.click(".road .row:has-text('Unit b')")
+    fits(a, "theory-unit")
+    g.click("dialog >> text=Esto ya lo sé")
+    a.wait("document.querySelector('.now h2')?.innerText == 'The four'")
+    g.click(".road .row:has-text('Unit a')")
+    g.click("dialog >> text=The two")
+    says("Page 1.")
+    g.go_back()
+    g.wait_for_selector("dialog >> text=The two")  # back to the unit it was opened from
+    g.keyboard.press("Escape")
+    g.click("text=Preguntas de esta unidad")
+    g.wait_for_selector("h1:has-text('Grado 3')")
+    # It is there the next day
+    g.reload()
+    g.click("nav >> text=Clase")
+    a.wait("document.querySelector('.now h2')?.innerText == 'The four'")
+    kept = g.evaluate(
+        """() => new Promise(ok => { const r = indexedDB.open('backingtrainer'); r.onsuccess = () => {
+          const q = r.result.transaction('profiles').objectStore('profiles').getAll(); q.onsuccess = () => ok(q.result[0].academy) } })"""
+    )
+    assert kept == {"from": "a", "lessons": ["one", "two"], "known": ["b"]}, kept
+    # A child is not asked, and has fewer things
+    g.click("nav >> text=Ajustes")
+    g.click('[role=switch]:has-text("Modo infantil")')
+    g.click("nav >> text=Clase")
+    g.wait_for_selector(".now .main")
+    assert not g.locator(".kick svg, .now .dim").count()
+    fits(a, "theory-kids")
+    # In English, with the words of the course as they were written
+    assert not a.errors, a.errors
+
+
 def doing(a):
     "a lesson that is done and not read: hands, keys to touch, a tune in three times, air, rhythm, questions, cards, a list, and the stave"
     g = a.g
@@ -3631,7 +3748,11 @@ def doing(a):
         },
         {
             "says": "Put them in order.",
-            "order": [{"says": "Card one"}, {"says": "Card two"}, {"says": "Card three"}],
+            "order": [
+                {"says": "Card one"},
+                {"says": "Card two"},
+                {"says": "Card three"},
+            ],
         },
         {"says": "Look at yourself.", "check": ["My back", "My hand"]},
         {"says": "Read.", "staff": {"music": "G4 A4 B4", "names": True}},
@@ -4597,6 +4718,7 @@ ALL = [
     nursery,
     lesson,
     doing,
+    theory,
     byear,
     school,
     classes,

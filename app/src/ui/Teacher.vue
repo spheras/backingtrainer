@@ -39,7 +39,7 @@ function toggle() {
 <template>
   <div class="te" :class="{ stage }">
     <button class="who press" :aria-label="name" @click="emit('more')">
-      <Maestro v-if="head" :pose="head" />
+      <Maestro v-if="head" :pose="head" :style="stage ? undefined : { width: `${size ?? 104}px` }" />
       <Face v-else :who="who?.id" :size="size ?? 104" :mood="mood" :pose="pose" :stage="stage" />
     </button>
     <div class="say">

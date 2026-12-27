@@ -32,4 +32,38 @@ export const LESSONS: Record<string, string> = {
   'Hear all of it': 'Oírlo todo',
   'Now touch it here, slowly.': 'Ahora tócala aquí, despacio.',
   'And now for real: play it.': 'Y ahora de verdad: tócala con tu instrumento.',
+  /* The class of reading and theory */
+  'Reading and theory': 'Lectura y teoría',
+  'With {0}, without an instrument': 'Con el {0}, sin instrumento',
+  'With {0}': 'Con el {0}',
+  'I cannot read music yet': 'Todavía no sé leer música',
+  'I know the notes, but I read them slowly': 'Conozco las notas, pero las leo despacio',
+  'I read easy pieces': 'Leo piezas fáciles',
+  'I read well, and I want to understand what I play': 'Leo bien, y quiero entender lo que toco',
+  'I know quite a lot: let us see the most difficult': 'Sé bastante: vamos con lo más difícil',
+  'Welcome to my class, {0}. Here nothing is played: one learns to read music and to understand it. Where shall we begin?':
+    'Te doy la bienvenida a mi clase, {0}. Aquí no hace falta instrumento: se aprende a leer la música y a entenderla. ¿Por dónde empezamos?',
+  'You have been through my whole course, {0}. Bravo! Practise so as not to forget it.':
+    'Has hecho mi curso entero, {0}. ¡Bravo! Practica para que no se te olvide.',
+  'Let us begin, {0}: five minutes, and something to do in each page.':
+    'Empezamos, {0}: cinco minutos, y algo que hacer en cada página.',
+  'That grade is over, {0}. Do you dare with its exams?':
+    'Ya tienes ese grado, {0}. ¿Te atreves con sus exámenes?',
+  'Here you are again, {0}! We go on where we were.': '¡Hola otra vez, {0}! Seguimos donde lo dejamos.',
+  'Here you are again, {0}! Today, something new.': '¡Hola otra vez, {0}! Hoy, algo nuevo.',
+  'The course could not be brought. Is there a connection?': 'No he podido traer el curso. ¿Hay conexión?',
+  'Practise without an end': 'Practicar sin fin',
+  Questions: 'Preguntas',
+  'Questions of this unit': 'Preguntas de esta unidad',
+  'Never the same ones, and with the reason of each answer':
+    'Nunca son las mismas, y cada respuesta tiene su porqué',
+  'Each subject, by grades, with a certificate': 'Cada materia, por grados y con certificado',
+  'Would you like to play an instrument?': '¿Te gustaría tocar un instrumento?',
+  'My teachers prepare a class for you every day.': 'Mis profes te preparan una clase cada día.',
+  'Choose a teacher': 'Elegir profe',
+  'Go on from here': 'Seguir desde aquí',
+  'Well done! That is all for this lesson.': '¡Muy bien! Esta lección ya está.',
+  'Well done! With this one the grade is over: its exams are waiting for you.':
+    '¡Muy bien! Con esta has terminado el grado: te esperan sus exámenes.',
+  'Well done! With this one the unit is over.': '¡Muy bien! Con esta has terminado la unidad.',
 };

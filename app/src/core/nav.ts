@@ -9,6 +9,7 @@ export interface Route {
   importing: boolean;
   /** choosing an exercise */ bench: boolean;
   /** a lesson about the instrument; '', all its notes */ learn: string | null;
+  /** the class of reading and theory: a lesson; '', its page */ theory: string | null;
   /** playing by ear with the teacher, or the machine of rhythms */ game: Game | 'beat' | null;
   /** the rain of notes, with this work; '', to choose one */ hero: string | null;
   /** an exam, “rhythm.2”; '', all of them */ exam: string | null;
@@ -25,6 +26,7 @@ const HOME: Route = {
   importing: false,
   bench: false,
   learn: null,
+  theory: null,
   game: null,
   hero: null,
   exam: null,
