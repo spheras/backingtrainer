@@ -66,6 +66,33 @@ const kind = computed(() => doingOf(p.page)),
   height: 124px;
   color: var(--ink);
 }
+.doing .ws {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+.doing .ws span {
+  min-width: 40px;
+  padding: 7px 8px;
+  border-radius: 13px;
+  background: var(--card2);
+  text-align: center;
+  font: 700 19px/1.1 var(--display);
+  transition: background-color 0.12s;
+}
+.doing .ws .ok {
+  background: var(--teal);
+  color: #082019;
+}
+.doing .ws .now {
+  background: var(--amber);
+  color: var(--on);
+}
+.doing .ws .no {
+  background: var(--card2);
+  color: var(--flame);
+}
 .doing .acts {
   display: flex;
   flex-wrap: wrap;

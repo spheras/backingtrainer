@@ -72,6 +72,8 @@ def faults(c, es):
                 yield at + e
             if s.get("picture") or any("picture" in x for x in (s.get("ask", {}), *s.get("order", ()))):
                 yield at + "he has no drawings"
+            if "check" in s:
+                yield at + "nobody can answer a list: something to do, that the app hears or sees"
             if (d := s.get("drill")) and d["subject"] not in ("reading", "rhythm", "theory"):
                 yield at + f"there is no drill of {d['subject']}"
             for k in ("tune", "clap", "staff", "ask"):

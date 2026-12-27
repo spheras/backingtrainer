@@ -85,10 +85,10 @@ export interface Page {
     /** in its octave */ exact?: boolean;
     /** without the instrument: the microphone has nothing to hear */ air?: boolean;
   };
-  /** a rhythm to be tapped */ clap?: Line;
+  /** a rhythm to be tapped, with what is said on each note */ clap?: Line & { words?: string[] };
   ask?: Written;
   /** cards to be put in their order */ order?: { says: string; picture?: string }[];
-  /** to be looked at oneself */ check?: string[];
+  /** what to look at in oneself. Nobody answers: only for the body and the instrument */ check?: string[];
   /** music to look at, that sounds when touched */ staff?: Line & { names?: boolean };
   /** notes to be put on the stave, or on a keyboard */ place?: { notes: number[]; on?: 'staff' | 'keys' };
   /** questions that the app writes */ drill?: { subject: string; grade: number; long?: number };
@@ -260,6 +260,7 @@ export const pageIn = (p: Page, x: (s: string) => string): Page => ({
   ...(p.order && { order: p.order.map((c) => ({ ...c, says: x(c.says) })) }),
   ...(p.check && { check: p.check.map(x) }),
   ...(p.tune?.words && { tune: { ...p.tune, words: p.tune.words.map(x) } }),
+  ...(p.clap?.words && { clap: { ...p.clap, words: p.clap.words.map(x) } }),
 });
 
 /** `stages`: how many steps there are of each level */

@@ -205,29 +205,6 @@ const sheet = computed(() => sheets.value.find((x) => at.value < x.to) ?? sheets
   </div>
 </template>
 <style scoped>
-.ws {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 6px;
-}
-.ws span {
-  min-width: 40px;
-  padding: 7px 8px;
-  border-radius: 13px;
-  background: var(--card2);
-  text-align: center;
-  font: 700 19px/1.1 var(--display);
-  transition: background-color 0.12s;
-}
-.ws .ok {
-  background: var(--teal);
-  color: #082019;
-}
-.ws .now {
-  background: var(--amber);
-  color: var(--on);
-}
 .seg button {
   display: flex;
   align-items: center;

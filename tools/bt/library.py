@@ -152,7 +152,7 @@ DOING = dict(  # what is done in a page of a lesson: one of these, or nothing (d
         exact=YES,  # in its octave
         air=YES,  # without the instrument: the microphone has nothing to hear
     ),
-    clap=record("music", **WRITTEN),
+    clap=record("music", **WRITTEN, words=many(text(12), 64, 1)),  # “ti”, “ka”: what is said on each note
     ask=record("ask say", **QUESTION),
     order=many(record("says", says=text(80, 1), picture=like(PIC)), 6, 2),  # as it should be
     check=many(text(120, 1), 6, 1),
@@ -1379,7 +1379,8 @@ def told(s):
         yield from (q["ask"], *q["say"], *([q["why"]] if "why" in q else []))
     yield from (c["says"] for c in s.get("order", ()))
     yield from s.get("check", ())
-    yield from (w for w in s.get("tune", {}).get("words", ()) if re.search(r"[^\W\d_]", w))
+    for k in ("tune", "clap"):
+        yield from (w for w in s.get(k, {}).get("words", ()) if re.search(r"[^\W\d_]", w))
 
 
 def shown(s):
@@ -1405,10 +1406,13 @@ def undone(s, l, parts, known, i):
         return "find: it wants notes, or parts"
     if lost := next((n for n in s.get("find", {}).get("notes", ()) if n not in known), None):
         return f"find: the note {lost} has no position"
-    if t := s.get("tune"):
+    for k in ("tune", "clap"):
+        t = s.get(k, {"music": ""})
         notes = [x for x in t["music"].replace("|", " ").split() if x[0] != "r"]
         if len(t.get("words", notes)) != len(notes):
-            return f"tune: {len(notes)} notes, and {len(t['words'])} words"
+            return f"{k}: {len(notes)} notes, and {len(t['words'])} words"
+    if t := s.get("tune"):
+        notes = [x for x in t["music"].replace("|", " ").split() if x[0] != "r"]
         sounds = [pitched(x) - i.get("transpose", 0) for x in notes]
         if known and (lost := next((x for x, n in zip(notes, sounds) if n not in known), None)):
             return f"tune: the note {lost} has no position"

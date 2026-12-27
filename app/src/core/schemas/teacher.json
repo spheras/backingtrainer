@@ -768,6 +768,15 @@
                       "type": "number",
                       "minimum": 30,
                       "maximum": 240
+                    },
+                    "words": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "maxLength": 12
+                      },
+                      "maxItems": 64,
+                      "minItems": 1
                     }
                   }
                 },

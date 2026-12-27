@@ -317,10 +317,10 @@ First come the `steps`, one page for each, up to 24. Every page has `says`, one 
 | `find` | To be touched on the drawing, and it sounds: `{"notes": [83, 81]}` one after another, or `parts` for what is not a note. With `"any": true`, all of them in any order; with `"hidden": true`, the next one is not lit until it goes wrong |
 | `tune` | A tune to be heard, touched on the drawing and played: `{"music": "B5 A5 G5:2", "bpm": 60}`. `words`: a syllable or a number for each note. `ways`: which of `listen`, `touch` and `play`. `exact`: on being played, each note counts only in its octave, for lessons about jumping to another one |
 | `blow` | Air that holds, in seconds: `{"seconds": 4, "times": 3}`, and with `note`, that note, in any octave; with `exact`, only in its own. `air`: without the instrument, so the microphone is not offered |
-| `clap` | A rhythm to be tapped: `{"music": "C5 C5:0.5 C5:0.5 C5:2", "bpm": 72}` |
+| `clap` | A rhythm to be tapped: `{"music": "C5 C5:0.5 C5:0.5 C5:2", "bpm": 72, "words": ["ta", "ti", "ti", "ta-a"]}`. The `words`, if there are, light up while it is heard |
 | `ask` | A question, written as those of the exams below |
 | `order` | Cards to be put in their order, written in the right one: `[{"says": "Put the head on", "picture": "lesson-head"}, …]` |
-| `check` | What to look at in a mirror: `["My shoulders are down", …]` |
+| `check` | What to look at in a mirror: `["My shoulders are down", …]`. Nobody answers it, so only for the body, and seldom |
 | `staff` | Music to look at, that sounds when it is touched: `{"music": "B5 A5 G5", "names": true}` |
 | `place` | Notes to be put on the stave with a finger: `{"notes": [83, 81]}`; on a drawn keyboard, with `"on": "keys"` |
 | `drill` | Questions that the app writes: `{"subject": "reading", "grade": 1, "long": 5}` |

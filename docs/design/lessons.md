@@ -16,10 +16,10 @@ A page is a step of the lesson. It always has `says`: one or two short sentences
 | `find` | Touch it on the drawing of the instrument, and it sounds. `{"notes": [67, 69, 71]}` one after another, with the next one lit up; with `"hidden": true` it is not lit until it goes wrong; with `"any": true` all of them in any order ("find every C"). `parts` instead of `notes` for what is not a note: the two black keys, the mouthpiece |
 | `tune` | A little tune in three times: **listen** (the notes light up on the stave and the fingers move on the instrument), **touch it** on the drawing, **play it** on the real one, by microphone or saying so. `{"music": "G4 A4 B4:2", "bpm": 60}`. `words` are syllables or numbers of fingers, one for each note. `"ways": ["listen", "play"]` leaves some of the three out |
 | `blow` | A boat that sails while the sound holds: by microphone, or by holding a finger on the screen while one blows. `{"seconds": 4, "times": 3}`; with `note`, that one, and with `exact`, in its octave. `air`: only air, without the instrument, and then the microphone is not offered |
-| `clap` | A rhythm with the finger, after hearing it: `{"music": "C5 C5:0.5 C5:0.5", "bpm": 72}` |
+| `clap` | A rhythm with the finger, after hearing it: `{"music": "C5 C5:0.5 C5:0.5", "bpm": 72}`. `words`, one for each note, are written under it and light up as it is heard: `["ta", "ti", "ti"]` |
 | `ask` | A question with drawings, music or words for answers, as in the exams: `{"ask": "...", "say": ["right", "wrong"], "why": "..."}`. A wrong answer is explained and asked again |
 | `order` | Cards out of order, to be put right: how the flute is put together, what is done first. A list of `{"says": "...", "picture": "..."}` as it should be |
-| `check` | A list to look at oneself, in a mirror or with somebody: `["My shoulders are down", "..."]`. Each one is ticked |
+| `check` | What to look at in oneself, with the instrument in the hands or in a mirror: `["My shoulders are down", "..."]`. Nothing is ticked: the app cannot see it. Only for the body and the instrument, once in a lesson at the most, and never in theory |
 | `staff` | A line of music to look at and touch: each note sounds. `{"music": "...", "names": true}` |
 | `place` | Put a note on the stave with the finger, or on the drawn keyboard: `{"notes": [67, 71]}` |
 | `drill` | Questions written by the app itself: `{"subject": "reading", "grade": 1, "long": 5}` |
@@ -37,6 +37,18 @@ A child learns from seeing the hand on the instrument, and has to see a hand tha
 - On a keyboard the hand moves: `hands` in the lesson, or in one step, from the thumb to the little finger: `{"right": ["g4", "a4", "b4", "c5", "d5"]}`. An empty text is a finger that touches nothing.
 
 `numbers` in the instrument says what is written on each finger, from the thumb to the little one, if it is not 1 to 5: `{"left": ["0", "1", "2", "3", ""], "right": ["", "4", "5", "6", "7"]}`.
+
+## Does this page stay?
+
+The owner opened a lesson of Maestro Tutti, read *“Walk with a slow beat. Inside each step say ti-ti, and then ti-ka-ti-ka”*, with two boxes under it, *“Two syllables fit in each step”* and *“And four, all equal”*, and asked: what is this? Do I tick it? What for? Is it an exercise? They were right, and no reader of the text had seen it: it reads well, and nothing happens in it. So each page has to pass these, in this order, looking at the **screen** and not at the text:
+
+1. **Without reading, one sees what to touch.** One thing to do, and only one.
+2. **The app answers.** It hears it, sees it or knows it. What it cannot check is not an exercise: it is said in passing, in the page where it is of use, or it is left out.
+3. **No word before its sound.** “Ti-ka”, “upbeat”, “syncopation”: first it is heard and seen moving, then it is done, and then it is given its name.
+4. **Somebody would miss it.** If the lesson is the same without the page, the page goes. A question whose answer was in the sentence above it teaches nothing.
+5. **It is not the third one the same.** After two questions, something with the hands or the ears.
+
+A lesson that a stranger of ten years cannot get through without asking anybody is not finished.
 
 ## How to write a good one
 

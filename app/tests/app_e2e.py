@@ -4115,8 +4115,7 @@ def doing(a):
         g.click(f".cs >> text={x}")
     done()
     page(10)
-    for k in range(2):
-        g.locator("[role=checkbox]").nth(k).click()
+    g.click("text=Ya me he fijado")
     done()
     page(11)
     g.click(".ns button >> nth=0")
