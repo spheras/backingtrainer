@@ -647,4 +647,72 @@ export const EXAM: Record<string, string> = {
   'On stage': 'En el escenario',
   'work with a pass mark': 'obra aprobada',
   'works with a pass mark': 'obras aprobadas',
+  'The exam of course {0}': 'El examen del curso {0}',
+  'Everything that the course explains': 'Todo lo que explica el curso',
+  'Part passed': 'Parte aprobada',
+  'I would rather prove it: the exam of course {0}': 'Prefiero demostrarlo: el examen del curso {0}',
+  Accredited: 'Acreditado',
+  'With it the whole course is yours, also without its lessons':
+    'Con él, el curso entero es tuyo, también sin dar sus clases',
+  'has passed the exam of course {0} of reading and theory':
+    'ha aprobado el examen del curso {0} de lectura y teoría',
+  Dictation: 'Dictado',
+  Writing: 'Escritura',
+  COURSE: 'CURSO',
+  'Touch the figures in the order that you hear them': 'Toca las figuras en el orden en que las oyes',
+  'Rub out the last one': 'Borrar la última',
+  'Reading a whole score, {0} of 2': 'Leer una partitura entera, {0} de 2',
+  'The rhythm of a whole score, {0} of 2': 'El ritmo de una partitura entera, {0} de 2',
+  '{0} questions about everything in the course': '{0} preguntas sobre todo lo del curso',
+  'Notes on the stave, and what a signature changes': 'Notas en el pentagrama, y lo que cambia una armadura',
+  'Notes on the stave, by their names': 'Notas en el pentagrama, por su nombre',
+  'Melodies and rhythms: you hear them, and write them down': 'Melodías y ritmos: los oyes y los escribes',
+  'On the keyboard. The hardest thing in it: {0}': 'En el teclado. Lo más difícil que hay: {0}',
+  'On the drum. The hardest thing in it: {0}': 'En el tambor. Lo más difícil que hay: {0}',
+  'So far, {0} of {1}': 'Hasta ahora, {0} de {1}',
+  'You have shown me that course {0} is yours, {1}. Here is your certificate.':
+    'Me has demostrado que el curso {0} es tuyo, {1}. Aquí tienes tu certificado.',
+  'You have passed a higher course, so I take this one as known, {0}.':
+    'Has aprobado un curso más alto, así que este lo doy por sabido, {0}.',
+  'You have {0} of {1} parts, {2}. The rest, whenever you like: what is passed is kept.':
+    'Llevas {0} de {1} partes, {2}. El resto, cuando quieras: lo aprobado se guarda.',
+  'This is a real exam, {0}: long, and of doing things. Whoever passes it has the whole course, also without its lessons. Take each part on the day that you like, and as many times as you need.':
+    'Este es un examen de verdad, {0}: largo, y de hacer cosas. Quien lo aprueba tiene el curso entero, también sin dar sus clases. Haz cada parte el día que quieras, y las veces que te haga falta.',
+  Passed: 'Aprobado',
+  'In the questions, the writing and the dictation, eight out of ten are needed. In what is read, nine.':
+    'En las preguntas, la escritura y el dictado hacen falta ocho de cada diez. En lo que se lee, nueve.',
+  'Write these notes. In any of their places they are right.':
+    'Escribe estas notas. En cualquiera de sus sitios están bien.',
+  'Touch all the notes that this signature makes sharp or flat.':
+    'Toca todas las notas que esta armadura convierte en sostenido o en bemol.',
+  'Hear the melody as many times as you like, and write it. The first note is there already.':
+    'Oye la melodía las veces que quieras, y escríbela. La primera nota ya está puesta.',
+  'Hear the rhythm, after the ticks, and write it with these figures.':
+    'Oye el ritmo, después de los golpes del metrónomo, y escríbelo con estas figuras.',
+  'Some notes have to be written, and in some lines you look for what the signature changes. There is no hurry.':
+    'Unas veces escribes notas, y otras buscas en una línea lo que cambia la armadura. No hay prisa.',
+  'I tell you the notes, and you write them. There is no hurry.':
+    'Yo te digo las notas, y tú las escribes. No hay prisa.',
+  'Three melodies and three rhythms. Hear each one as many times as you like. Sing it first: what is sung is written.':
+    'Tres melodías y tres ritmos. Oye cada uno las veces que quieras. Cántalo primero: lo que se canta, se escribe.',
+  'And with this one, all of it is done: course {0} is yours. Congratulations!':
+    'Y con esta parte ya está todo: el curso {0} es tuyo. ¡Enhorabuena!',
+  'Passed! This part is kept, and you need not do it again.':
+    '¡Aprobada! Esta parte queda guardada, y no tienes que repetirla.',
+  'Not yet, and nothing is lost. Look at what went wrong, and take it again whenever you like: it is never the same.':
+    'Todavía no, y no se pierde nada. Mira lo que ha fallado, y repítela cuando quieras: nunca es igual.',
+  'The best so far: {0} of {1}': 'Lo mejor hasta ahora: {0} de {1}',
+  'Back to the exam': 'Volver al examen',
+  'As it was': 'Así era',
+  'The stave where you write': 'El pentagrama donde escribes',
+  'Touch the stave where the note goes': 'Toca el pentagrama donde va la nota',
+  'The note before': 'La nota anterior',
+  'The next note': 'La nota siguiente',
+  'In an exam the music goes at its speed. Take another one, without making it slower.':
+    'En un examen la música va a su velocidad. Coge otra, sin ponerla más lenta.',
+  'All of it right, but still spelling: at least {0} notes a minute are needed.':
+    'Todo bien, pero todavía deletreando: hacen falta al menos {0} notas por minuto.',
+  'It was going well, but it has to be read to the end.': 'Iba bien, pero hay que leerla hasta el final.',
+  'Not yet, and nothing is lost: nine out of ten are needed. Look at what went wrong, and try another.':
+    'Todavía no, y no se pierde nada: hacen falta nueve de cada diez. Mira lo que ha fallado, y prueba con otra.',
 };

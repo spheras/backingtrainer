@@ -11,7 +11,7 @@ Research and proposals written before the code. They say what was considered and
 | [children.md](children.md) | The class of a child: one thing at a time, aloud, without marks, and a sticker | Built |
 | [memory.md](memory.md) | What the teacher remembers: topics that go well, topics and places that resist, and going back to them | Built |
 | [lessons.md](lessons.md) | First lessons that are done and not read: hands, a keyboard to touch, rhythms, cards | Built. Its kinds of pages are being gone over with the owner, one by one |
-| [theory.md](theory.md) | The class of Maestro Tutti: reading and theory, without an instrument and for everybody | Built. The exam that accredits a whole course is not |
+| [theory.md](theory.md) | The class of Maestro Tutti: reading and theory, without an instrument and for everybody | Built, with the exam that gives a whole course to whoever knows it |
 | [training.md](training.md) | Reading and rhythm, trained for months on whole scores, with a drum or a small keyboard | Built |
 | [notes.md](notes.md) | The instrument itself: lessons about holding it and playing each note, with the fingers drawn | Built |
 | [by-ear.md](by-ear.md) | Playing without a score: the echo, and question and answer | Built |

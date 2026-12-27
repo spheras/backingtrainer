@@ -35,6 +35,7 @@ def main():
             g.click("nav >> text=Clase")
             if not kids:
                 g.click(".ask .op")
+                g.click("text=Este es mi curso")
             g.click(".now .main")
             k = 0
             while True:

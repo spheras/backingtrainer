@@ -129,6 +129,7 @@ export const ES: Record<string, string> = {
   sharp: 'sostenido',
   sharps: 'sostenidos',
   flat: 'bemol',
+  natural: 'becuadro',
   flats: 'bemoles',
   One: 'Uno',
   Two: 'Dos',

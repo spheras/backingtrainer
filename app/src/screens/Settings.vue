@@ -288,9 +288,11 @@ async function full() {
               @click="settings.theme = x.id"
             >
               <i :style="{ background: x.bg, color: x.ink }"
-                ><b :style="{ background: x.card }" /><b :style="{ background: '#ff7a59' }" /><b
-                  :style="{ background: '#ffb454' }" /></i
-              >{{ t(x.name) }}
+                ><b :style="{ background: x.card }" /><b
+                  v-for="c in x.lit"
+                  :key="c"
+                  :style="{ background: c }" /></i
+              ><span :style="{ fontFamily: x.font && `'${x.font}'` }">{{ t(x.name) }}</span>
             </button>
           </div></template
         >

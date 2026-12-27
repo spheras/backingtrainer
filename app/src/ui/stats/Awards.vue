@@ -2,6 +2,7 @@
 import { computed, ref } from 'vue';
 import { figure, PASSED, TOP } from '../../core/audition';
 import { GRADES, honours, passed, whole } from '../../core/exam';
+import { courseTitle, proved } from '../../core/theory';
 import { all, idOf, ofGrade, played, resultOf, results, subjects, theirs, won } from '../../core/honours';
 import { dated } from '../../core/coach';
 import { plural, t } from '../../core/i18n';
@@ -68,6 +69,14 @@ const paper = ref<InstanceType<typeof CertificateSheet>['$props']['of']>();
     </section>
     <section>
       <h2>{{ t('Certificates') }}</h2>
+      <div v-if="GRADES.some(proved)" class="panel pa">
+        <button v-for="g in GRADES.filter(proved)" :key="g" class="row" @click="paper = { course: g }">
+          <Seal :grade="g" state="honours" /><span class="grow"
+            ><b>{{ courseTitle(g) }}</b
+            ><small>{{ t('Reading and theory') }}</small></span
+          ><Icon name="next" :size="20" />
+        </button>
+      </div>
       <div v-for="x in papers" :key="x.grade" class="panel pa">
         <button v-if="x.all" class="row dip" @click="paper = { grade: x.grade }">
           <Seal :grade="x.grade" state="honours" /><span class="grow"

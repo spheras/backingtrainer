@@ -3,6 +3,7 @@ import { computed, onBeforeUnmount, ref, watch } from 'vue';
 import { paint, type Certificate } from '../core/certificate';
 import { figure, TOP, type Played } from '../core/audition';
 import { honours, type Exam, type Grade } from '../core/exam';
+import { PARTS, partId } from '../core/exam/course';
 import { idOf, resultOf, subjects } from '../core/honours';
 import { cardOf } from '../core/coach';
 import { byline } from '../core/people';
@@ -11,11 +12,14 @@ import { saveFile } from '../core/save';
 import { profile, saveProfile } from '../core/state';
 import { HEAD } from '../core/teacher';
 import { dress, look, teacher } from '../core/teachers';
+import { courseTitle } from '../core/theory';
 import head from '../assets/maestro/baton.webp';
 import Icon from './Icon.vue';
 import Sheet from './Sheet.vue';
 /** The certificate of an exam or of a work, or the diploma of a whole grade: to look at, save, share or print. With one's name as one wants it. */
-const p = defineProps<{ of: { exam: Exam } | { grade: Grade } | { work: Played } }>();
+const p = defineProps<{
+  of: { exam: Exam } | { grade: Grade } | { work: Played } | { /** of reading and theory */ course: Grade };
+}>();
 defineEmits<{ close: [] }>();
 const name = ref(profile.value?.fullName || profile.value?.name || ''),
   url = ref(''),
@@ -66,6 +70,20 @@ function body(): Body {
       over: exam.grade ? t('GRADE') : t('MARK'),
       at: r.at!,
       honours: honours(r),
+    };
+  }
+  if ('course' in x) {
+    const l = PARTS.map((p) => resultOf(partId(x.course, p))!);
+    return {
+      title: t('Certificate'),
+      says: [
+        t('has passed the exam of course {0} of reading and theory', x.course),
+        [t('Reading'), t('Rhythm'), t('Dictation'), t('Writing'), t('Theory')].join(' · '),
+      ],
+      figure: String(x.course),
+      over: t('COURSE'),
+      at: Math.max(...l.map((r) => r.at ?? 0)),
+      honours: l.every((r) => r.best / r.of >= 0.95),
     };
   }
   const l = subjects.value.map((s) => resultOf(idOf(s, x.grade))!);
@@ -123,7 +141,14 @@ onBeforeUnmount(() => {
 });
 const file = computed(() => {
   const x = p.of,
-    is = 'work' in x ? x.work.title : 'exam' in x ? x.exam.title : `${what.value.title} ${x.grade}`;
+    is =
+      'work' in x
+        ? x.work.title
+        : 'exam' in x
+          ? x.exam.title
+          : 'course' in x
+            ? courseTitle(x.course)
+            : `${what.value.title} ${x.grade}`;
   return `Tutti Academy - ${is} - ${what.value.name}.png`
     .replace(/[\\/:*?"<>|·]+/g, '')
     .replace(/ {2,}/g, ' ');

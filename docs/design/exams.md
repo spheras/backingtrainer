@@ -25,6 +25,22 @@ Built on 2026-12-27. The class said what to play and listened to it, and nothing
 
 The ear has its doubts, and they are never the fault of the player: a doubtful note does not count, and if more than a third are doubtful there is no mark, and the page says why. Marks are not stored: they come out of the sessions, so a better rule corrects the past too.
 
+## The exam of a course
+
+`core/exam/course.ts`, and its screens in `ui/exam/`. Seven parts, in any order and on as many days as one likes. What is passed is kept.
+
+| Part | What is done | To pass |
+|---|---|---|
+| `theory` | From 22 questions up: three of each topic of the course that has a test, and those of reading, rhythm and theory of that grade | 80 % |
+| `writing` | Notes put on the stave with the finger, with their signs, and the notes of a line that its signature changes | 80 % |
+| `dictation` | Three melodies and three rhythms, that are heard as many times as one likes and written down | 80 % |
+| `reading.1`, `reading.2` | A whole score at the stand, never seen before, on the keyboard. In course 5, in time | 90 %, at the first touch |
+| `rhythm.1`, `rhythm.2` | The rhythm of a whole score, on the drum and with the metronome. From 70 % of its speed in course 1 up to the whole of it in course 5 | 90 % |
+
+How hard the scores are is not written anywhere: it is the last step of each ladder ([training.md](training.md)) whose theory belongs to that course or to one before. So a new step, or a topic that changes course, moves the exam with it.
+
+With the last part the course is **accredited**, and all those before it: their topics count as settled for every teacher, the training goes on from the next step, and there is a certificate. Nothing is ever taken away by failing, and nobody has to take it: seeing the lessons, or saying “this one I know”, still opens the same doors.
+
 ## Prizes
 
 - A **certificate** for each exam and for each work with a pass, and a **diploma** for a whole grade. It is an image with the name of the student, to save, share or print. It is something between the student and the app: it has no official value, and nothing in it pretends otherwise.
@@ -32,14 +48,13 @@ The ear has its doubts, and they are never the fault of the player: a doubtful n
 
 ## The teacher proposes them
 
-When half of the units of a level are done, the class shows an exam of that grade, one at a time. “Later” leaves it for a week. Never two, and never before the music.
+With a teacher of an instrument, when half of the units of a level are done, the class shows an exam of that grade, one at a time. “Later” leaves it for a week. Never two, and never before the music.
 
 ## What hangs for ever
 
-The ids: `theory.1`, `positions-flute.2`, `tutti-flute:tunes`. If the questions of an exam change so much that it is another one, give it another id.
+The ids: `theory.1`, `course.3.reading.1`, `positions-flute.2`, `tutti-flute:tunes`. If the questions of an exam change so much that it is another one, give it another id.
 
 ## Left for later
 
 - Sight-reading: a short tune never seen, played with the microphone on, once.
-- Dictation: writing what is heard on the staff, note by note.
 - Asking again, in the class, what was failed in the last exam.

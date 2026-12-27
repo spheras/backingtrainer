@@ -69,7 +69,9 @@ const says = computed(
       how: t('Delighted, {0}. How would you like the academy?', who.value),
       minutes: t('How long do you usually have to play?'),
       instrument: !nobody.value
-        ? t('And the important question: what would you like to play?')
+        ? t(
+            'With me you learn to read music and its theory, a little each day, until you know all that it takes. And beside that, the important thing: what would you like to play?',
+          )
         : seeking.value
           ? t('One moment: I am calling the teachers.')
           : t('I cannot reach the teachers. Is there a connection?'),

@@ -94,8 +94,8 @@ export const CLASS: Record<string, string> = {
   'Welcome to Tutti Academy! I am {0}, and this is your house. Let us enrol you: what is your name?':
     '¡Te damos la bienvenida a Tutti Academy! Soy {0}, y esta es tu casa. Vamos a inscribirte: ¿cómo te llamas?',
   'Delighted, {0}. How would you like the academy?': 'Encantado, {0}. ¿Cómo quieres la academia?',
-  'And the important question: what would you like to play?':
-    'Y la pregunta importante: ¿qué te gustaría tocar?',
+  'With me you learn to read music and its theory, a little each day, until you know all that it takes. And beside that, the important thing: what would you like to play?':
+    'Conmigo aprendes a leer música y su teoría, un poco cada día, hasta que sepas todo lo que hace falta. Y a la vez, lo importante: ¿qué te gustaría tocar?',
   'Still without a teacher:': 'Aún sin profe:',
   'Transverse flute': 'Flauta travesera',
   Saxophone: 'Saxofón',
@@ -305,6 +305,10 @@ export const CLASS: Record<string, string> = {
   Curtain: 'Telón',
   Charcoal: 'Carbón',
   Lagoon: 'Laguna',
+  Gramophone: 'Gramófono',
+  'Record player': 'Tocadiscos',
+  Cassette: 'Casete',
+  Arcade: 'Recreativa',
   'Homework: {0}': 'Deberes: {0}',
   'What is new today': 'Lo que hoy es nuevo',
   'At {0}% of its speed.': 'Al {0} % de su velocidad.',

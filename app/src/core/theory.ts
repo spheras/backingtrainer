@@ -1,10 +1,15 @@
 import { computed, shallowRef } from 'vue';
-import { passed, sitting, SUBJECTS, type Exam, type Grade, type Test } from './exam';
-import { aboutFor, ofGrade, resultOf } from './honours';
-import { lang } from './i18n';
+import { marked, passed, questions, sitting, SUBJECTS, type Exam, type Grade, type Test } from './exam';
+import { partId, PARTS, rungFor, type Part } from './exam/course';
+import { aboutFor, resultOf, results } from './honours';
+import { lang, t } from './i18n';
 import { kids, profile, saveProfile, tutorPrefs } from './state';
 import type { Studied } from './studied';
+import { LADDERS, rungs, type Ladder } from './ladder';
+import type { Route } from './nav';
+import { studyId } from './studies';
 import { pageIn, type Lesson } from './teachers';
+import { climbOf, climbTo } from './training';
 import { dayNo } from './tutor';
 
 /**
@@ -90,8 +95,13 @@ export function testOf(id: string): Exam | null {
 }
 /** What comes of its test */
 export const markOf = (u: Chapter) => (u.test ? resultOf(`topic.${u.id}`) : undefined);
+/** The exam of the whole course: all its parts */
+export const proved = (g: number) => PARTS.every((p) => passed(resultOf(partId(g as Grade, p))));
+/** With the exam of a course, that course and those before it are known, whatever lessons one has seen */
+export const accredited = (g: number) => [1, 2, 3, 4, 5].some((x) => x >= g && proved(x));
 /** Seen here, and passed: nobody has to say so */
-export const settled = (u: Chapter) => (u.test ? passed(markOf(u)) : doneIn(u) === u.lessons.length);
+export const settled = (u: Chapter) =>
+  accredited(u.grade) || (u.test ? passed(markOf(u)) : doneIn(u) === u.lessons.length);
 /** They said that they know it */
 export const said = (u: Chapter) => !!mine.value.known?.includes(u.id);
 /** What is built on it can come */
@@ -145,16 +155,72 @@ export function beginAt(to: Chapter | Grade) {
   const u = typeof to === 'number' ? chapters.value.find((c) => c.grade >= to) : to;
   return u && keep({ from: u.id, known: (mine.value.known ?? []).filter((id) => id !== u.id) });
 }
-/** With all the units of a grade over, it is time for its exams, one at a time */
-export const due = computed(() => {
+/** With all the topics of a course over, it is time for its exam */
+export const due = computed<{ id: string; title: string } | null>(() => {
   const today = dayNo(Date.now());
   for (const g of [5, 4, 3, 2, 1] as Grade[]) {
-    const l = chapters.value.filter((u) => u.grade === g);
-    if (!l.length || !l.every(over)) continue;
-    const e = SUBJECTS.filter((s) => !s.own)
-      .map((s) => ofGrade(s, g))
-      .find((e) => !passed(resultOf(e.id)) && (tutorPrefs.value.exams?.[e.id] ?? 0) <= today);
-    if (e) return e;
+    const l = chapters.value.filter((u) => u.grade === g),
+      id = `course.${g}`;
+    if (l.length && l.every(over) && !accredited(g) && (tutorPrefs.value.exams?.[id] ?? 0) <= today)
+      return { id, title: courseTitle(g) };
   }
   return null;
 });
+
+/* ── The exam of a course (core/exam/course.ts) ── */
+export const courseTitle = (g: Grade) => t('The exam of course {0}', g);
+const courseOf = (id: string) => topic(id)?.grade;
+export const topOf = (l: Ladder, g: Grade) => rungFor(l, g, courseOf);
+/** How fast a rhythm has to go, against what is written */
+export const SPEED: Record<Grade, number> = { 1: 0.7, 2: 0.75, 3: 0.8, 4: 0.9, 5: 1 };
+/** Its questions: of its topics, and of reading, rhythm and theory, as those of any exam */
+export function askedIn(g: Grade): Exam {
+  const tests = chapters.value.flatMap((u) => (u.grade === g && u.test ? [testOf(`topic.${u.id}`)!] : [])),
+    all = () => [
+      ...tests.flatMap((x) => x.questions().slice(0, 3)),
+      ...SUBJECTS.filter((s) => !s.own).flatMap((s) =>
+        questions(s, g, aboutFor(g), Math.random, s.id === 'theory' ? 10 : 6),
+      ),
+    ];
+  return {
+    id: partId(g, 'theory'),
+    title: courseTitle(g),
+    says: t('Everything that the course explains'),
+    grade: g,
+    part: g,
+    long: 22 + tests.length * 3,
+    questions: all,
+    another: () => all()[0],
+  };
+}
+/** The whole score that has to be read: another one each time */
+export const sheetFor = (g: Grade, part: Part): Partial<Route> => {
+  const hand = part.split('.')[0] as Ladder;
+  return {
+    train: `exam.${g}.${part}`,
+    piece: studyId({ ladder: hand, rung: topOf(hand, g), seed: 1 + Math.floor(Math.random() * 999_998) }),
+    stand: true,
+    hand,
+    loop: null,
+  };
+};
+/** A part is handed in. With the last one the course is over, and the training goes on from there. Whether it was the last one. */
+export async function handIn(g: Grade, part: Part, ok: number, of: number, good?: boolean): Promise<boolean> {
+  const p = profile.value,
+    id = partId(g, part),
+    was = proved(g);
+  if (!p) return false;
+  await saveProfile({
+    ...p,
+    exams: { ...results.value, [id]: marked(results.value[id], ok, of, Date.now(), good) },
+  });
+  if (was || !proved(g)) return false;
+  for (const l of LADDERS) {
+    const next = Math.min(rungs(l).length, topOf(l, g) + 1);
+    if (climbOf(l).at < next) await climbTo(l, next);
+  }
+  const first = chapters.value.find((u) => u.grade === g);
+  if (!begun.value && first) await keep({ from: first.id });
+  if (!chapter.value) await keep({ whole: true });
+  return true;
+}

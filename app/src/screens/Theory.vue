@@ -9,7 +9,9 @@ import { kids, profile } from '../core/state';
 import { desk, hired } from '../core/teacher';
 import { teachers } from '../core/teachers';
 import {
+  accredited,
   beginAt,
+  courseTitle,
   begun,
   chapter,
   chapters,
@@ -61,7 +63,7 @@ const says = computed(() => {
   if (!chapter.value)
     return t('You have been through my whole course, {0}. Bravo! Practise so as not to forget it.', n);
   if (fresh.value) return t('Let us begin, {0}: five minutes, and something to do in each page.', n);
-  if (due.value && !kids.value) return t('That grade is over, {0}. Do you dare with its exams?', n);
+  if (due.value && !kids.value) return t('That course is over, {0}. Do you dare with its exam?', n);
   return doneIn(chapter.value)
     ? t('Here you are again, {0}! We go on where we were.', n)
     : t('Here you are again, {0}! Today, something new.', n);
@@ -138,6 +140,9 @@ async function start(g: Grade) {
                 }}
               </p>
               <button class="btn main big" @click="start(picked!)">{{ t('This is my course') }}</button>
+              <button v-if="i" class="btn soft" @click="go({ exam: `course.${i}` })">
+                <Icon name="pencil" :size="20" />{{ t('I would rather prove it: the exam of course {0}', i) }}
+              </button>
             </section>
           </template>
         </div>
@@ -265,6 +270,18 @@ async function start(g: Grade) {
                   }}</small></span
                 ><Icon name="next" :size="20" />
               </button>
+              <button v-if="!kids" class="row" @click="go({ exam: `course.${course.g}` })">
+                <span class="no" :class="{ ok: accredited(course.g) }"
+                  ><Icon :name="accredited(course.g) ? 'check' : 'pencil'" :size="20" /></span
+                ><span class="grow"
+                  ><b>{{ courseTitle(course.g) }}</b
+                  ><small>{{
+                    accredited(course.g)
+                      ? t('Accredited')
+                      : t('With it the whole course is yours, also without its lessons')
+                  }}</small></span
+                ><Icon name="next" :size="20" />
+              </button>
             </template>
           </section>
           <section v-if="more" class="panel off">
@@ -327,6 +344,11 @@ h3 {
 .pk {
   display: grid;
   gap: 10px;
+}
+.pk .btn {
+  height: auto;
+  padding-block: 12px;
+  white-space: normal;
 }
 .pk ul {
   padding-left: 22px;

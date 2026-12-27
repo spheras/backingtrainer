@@ -81,8 +81,8 @@ export default defineConfig({
         display_override: ['fullscreen', 'standalone'],
         orientation: 'any',
         start_url: './',
-        background_color: '#0c2027',
-        theme_color: '#0c2027',
+        background_color: '#0f1424',
+        theme_color: '#0f1424',
         categories: ['music', 'education'],
         icons: [
           { src: 'icons/icon-192.png', sizes: '192x192', type: 'image/png' },

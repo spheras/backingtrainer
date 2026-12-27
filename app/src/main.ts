@@ -2,6 +2,10 @@ import { able } from './core/older'; // the first: the rest already counts on it
 import { createApp } from 'vue';
 import '@fontsource-variable/gabarito';
 import '@fontsource-variable/figtree';
+import '@fontsource/caprasimo/latin.css'; // the letters of the old backgrounds: they are not fetched until one of them is worn
+import '@fontsource/limelight/latin.css';
+import '@fontsource/pixelify-sans/latin-600.css';
+import '@fontsource/righteous/latin.css';
 import './style.css';
 import App from './App.vue';
 import { boot, toast } from './core/state';

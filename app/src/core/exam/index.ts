@@ -31,6 +31,7 @@ export interface Exam {
   questions: () => Question[];
   /** one more, to practise */ another: (before?: Question) => Question;
   /** the topic of the class of theory that it closes (topic.ts): it has no certificate */ topic?: string;
+  /** it is a part of the exam of a course (course.ts) */ part?: Grade;
 }
 
 export const keyIn = (q: Question) => JSON.stringify([q.ask, q.music ?? q.heard ?? q.midi]);
@@ -91,9 +92,14 @@ export const passed = (r?: Result) => !!r?.at;
 export const honours = (r?: Result) => passed(r) && r!.best === r!.of;
 export const enough = (of: number) => Math.ceil((of * PASS) / LONG);
 /** The first pass is the date of the certificate; a better mark later goes into it too */
-export function marked(old: Result | undefined, ok: number, of: number, now = Date.now()): Result {
-  const good = ok >= enough(of),
-    better = !old || ok / of > old.best / old.of;
+export function marked(
+  old: Result | undefined,
+  ok: number,
+  of: number,
+  now = Date.now(),
+  good = ok >= enough(of),
+): Result {
+  const better = !old || ok / of > old.best / old.of;
   return {
     ...(old?.at ? { at: old.at } : good ? { at: now } : {}),
     best: better ? ok : old!.best,

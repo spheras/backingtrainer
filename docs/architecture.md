@@ -125,7 +125,7 @@ Any score can be read on the stand without playing it (`docs/design/training.md`
 
 ## The background
 
-Six of them, to choose in the settings (`core/themes.ts`; children have their own). Each is a class of the page that changes the variables of `style.css`; what is lit (coral, amber, teal) is the same in all. A colour of a word is `--gold`, `--flame` or `--leaf`, never the lit one, which on the cream cannot be read; what lies on a picture is `--snow`, whatever the background. A new screen is looked at in *Midnight* and in *Cream*: whatever works in both works in all.
+Ten of them, to choose in the settings (`core/themes.ts`; children have their own). Each is a class of the page that changes the variables of `style.css`; what is lit (coral, amber, teal) is the same in the six plain ones. The other four remember the ways in which music has been heard (*Gramophone*, *Record player*, *Cassette*, *Arcade*): they bring their own lights, the letters of their titles, which are only fetched when they are worn, and a drawing made of gradients (`--deco`). `tests/themes.test.ts` measures that everything can be read in all of them. A colour of a word is `--gold`, `--flame` or `--leaf`, never the lit one, which on the cream cannot be read; what lies on a picture is `--snow`, whatever the background. A new screen is looked at in *Midnight* and in *Cream*: whatever works in both works in all.
 
 ## The class
 

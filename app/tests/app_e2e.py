@@ -3943,12 +3943,12 @@ def theory(a):
     g.click(".btn:has-text('Siguiente: The two')")
     says("Page 1.")
     g.click("footer .btn >> nth=-1")
-    # The grade is over: what comes next, and its exam
+    # The course is over: what comes next, and its exam
     g.wait_for_selector(".btn:has-text('Siguiente: The three')")
     g.click("footer >> text=Terminar")
     a.wait("document.querySelector('.now h2')?.innerText == 'Unit b'")
     g.click(".btn:has-text('Vamos a ver')")
-    g.wait_for_selector("h1:has-text('Grado 1')")
+    g.wait_for_selector("h1:has-text('El examen del curso 1')")
     g.go_back()
     g.click(".btn:has-text('Otro día')")
     # Straight to what one wants: a unit from the road, passed by hand, and another one to go on from
@@ -4119,6 +4119,158 @@ def training(a):
     assert not a.errors, a.errors
 
 
+def course(a):
+    "the exam that gives a whole course to whoever knows it already: what is written, what is heard, whole scores, the questions, and its certificate"
+    g = a.g
+    a.c.add_init_script(
+        """const r = Math.random; let a = 0
+        window.__dice = (x) => { a = x; Math.random = x ? () => (a = (a * 16807) % 2147483647) / 2147483647 : r }"""
+    )
+    g.set_viewport_size({"width": 360, "height": 740})
+    a.enter()
+    g.click("nav >> text=Clase")
+    g.click(".ask .op >> nth=1")
+    fits(a, "course-choose")
+    g.click("text=Prefiero demostrarlo")
+    g.wait_for_selector("h1:has-text('El examen del curso 1')")
+    fits(a, "course-door")
+    part = lambda i: g.click(f".ls .row >> nth={i}")
+    exams = lambda: a.db("profiles")[0]["exams"]
+
+    def paper(what, wrong=False):
+        """Everything as it was asked, but for what is wrong on purpose"""
+        g.click(".btn:has-text('Empezar'), .btn:has-text('Repetirlo')")
+        i = 0
+        while not g.locator(".tot").count():
+            i += 1
+            if i < 3 and not wrong:
+                fits(a, f"course-{what}-{i}")
+            t = g.evaluate("__paper.task()")
+            g.evaluate(
+                "x => __paper.write(x)",
+                t["rhythm"]["bars"]
+                if t["is"] == "beat"
+                else ["A4"] * len(t["notes"])
+                if wrong
+                else t["notes"],
+            )
+            g.click("footer .main")
+            time.sleep(0.1)
+
+    # With the finger on the stave, and with the buttons
+    part(1)
+    g.click(".btn:has-text('Empezar')")
+    box = g.locator(".sp svg").first.bounding_box()
+    g.mouse.click(box["x"] + box["width"] * 0.45, box["y"] + box["height"] * 0.5)
+    a.wait("document.querySelectorAll('.sp ellipse').length === 1")
+    g.click("[aria-label='La nota siguiente']")
+    g.click("[aria-label='Un sitio más arriba']")
+    a.wait("document.querySelectorAll('.sp ellipse').length === 2")
+    g.go_back()
+    part(1)
+    paper("writing", wrong=True)
+    fits(a, "course-failed")
+    assert not exams()["course.1.writing"].get("at")
+    paper("writing")
+    g.wait_for_selector("text=¡Aprobada!")
+    g.click(".btn.main:has-text('Seguir')")
+    part(2)
+    paper("dictation")
+    g.wait_for_selector("text=¡Aprobada!")
+    g.click(".btn.main:has-text('Seguir')")
+    kept = exams()
+    assert all(kept[f"course.1.{x}"]["at"] for x in ("writing", "dictation")), kept
+
+    # Whole scores: one is failed, and it is another one the next time
+    def read(slips=0):
+        score(a)
+        assert not g.locator(".lp1").count()
+        for i, n in enumerate(g.evaluate("__stand.info().solo.map(n => n[2])")):
+            if i < slips:
+                key(g, n + 1)
+            key(g, n)
+            if not i:
+                a.wait("__stand.s.phase === 'playing'")
+        g.wait_for_selector(".td")
+
+    part(3)
+    read(20)
+    fits(a, "course-read")
+    first = g.evaluate("__stand.info().id")
+    g.click(".td .btn.main")
+    a.wait(f"window.__stand && __stand.info() && __stand.info().id !== '{first}'")
+    read()
+    g.click(".td .btn.main")
+    part(4)
+    read()
+    g.click(".td .btn.main")
+    part(5)
+    g.wait_for_selector(".desk .pad")
+    score(a)
+    tap(a)
+    g.wait_for_selector(".td", timeout=70000)
+    fits(a, "course-rhythm")
+    r = g.evaluate("__stand.result()")
+    assert r["ok"] / r["of"] > 0.9, r
+    g.click(".td .btn.main")
+    g.wait_for_selector("text=Llevas 5 de 7 partes")
+    # The other rhythm is the same thing again: it is taken as done
+    g.evaluate(
+        """() => new Promise(ok => { const r = indexedDB.open('backingtrainer'); r.onsuccess = () => {
+          const s = r.result.transaction('profiles', 'readwrite').objectStore('profiles'), q = s.getAll();
+          q.onsuccess = () => { const p = q.result[0]; p.exams['course.1.rhythm.2'] = p.exams['course.1.rhythm.1']; s.put(p).onsuccess = ok } } })"""
+    )
+    g.reload()
+    g.click("nav >> text=Clase")
+    g.click(".ask .op >> nth=1")
+    g.click("text=Prefiero demostrarlo")
+    g.wait_for_selector("text=Llevas 6 de 7 partes")
+
+    def questions(answers=None):
+        g.evaluate("__dice(7)")
+        g.click(f".acts .btn:has-text('{'Repetirlo' if answers else 'Empezar'}')")
+        g.evaluate("__dice(0)")
+        i = 0
+        while not g.locator(".mark").count():
+            i += 1
+            a.wait(
+                f"document.querySelector('.mark') || document.querySelector('.cnt')?.innerText.startsWith('{i}/')"
+            )
+            if g.locator(".mark").count():
+                break
+            if answers and i <= len(answers) and answers[i - 1] is not None:
+                g.click(f".op >> nth={answers[i - 1]}")
+            g.click("footer .btn:visible >> nth=-1")
+        return i - 1
+
+    part(0)
+    fits(a, "course-questions")
+    n = questions()
+    assert n >= 22, n
+    right = g.evaluate(
+        "[...document.querySelectorAll('.qu')].map(q => { const i = [...q.querySelectorAll('.op')].findIndex(o => o.matches('.ok')); return i < 0 ? null : i })"
+    )
+    questions(right)
+    g.wait_for_selector("text=el curso 1 es tuyo")
+    fits(a, "course-over")
+    kept = a.db("profiles")[0]
+    assert kept["exams"]["course.1.theory"].get("at"), (
+        g.inner_text(".mark"),
+        right,
+    )
+    assert kept["academy"]["climbs"]["reading"]["at"] > 1, kept["academy"]
+    # The course is given: its certificate, and the class goes on with the next one
+    g.go_back()
+    g.click("text=Tu certificado")
+    g.wait_for_selector(".ce img")
+    fits(a, "course-certificate")
+    g.reload()
+    g.click("nav >> text=Clase")
+    g.wait_for_selector(".now .kick:has-text('Curso 2')")
+    fits(a, "course-class")
+    assert not a.errors, a.errors
+
+
 def drumming(a):
     "the rhythm of a whole score on the drum: what resisted goes round until it comes out; and a work of the catalogue with its band, that is read and not played"
     g = a.g
@@ -4137,7 +4289,9 @@ def drumming(a):
     score(a)
     fits(a, "training-drum")
     tap(a, 3)
-    g.wait_for_selector(".td", timeout=70000)
+    g.wait_for_selector(
+        ".td", timeout=200000
+    )  # which score it is changes with the day, and some are long
     r = g.evaluate("__stand.result()")
     assert abs(r["ok"] / r["of"] - 2 / 3) < 0.08 and not r["extra"], r
     kept = a.db("profiles")[0]["academy"]["climbs"]["rhythm"]
@@ -5235,6 +5389,7 @@ ALL = [
     doing,
     theory,
     training,
+    course,
     drumming,
     byear,
     school,

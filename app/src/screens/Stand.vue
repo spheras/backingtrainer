@@ -82,10 +82,13 @@ import Tour, { type Stop } from '../ui/Tour.vue';
 import Drum from '../ui/Drum.vue';
 import OctaveKeys from '../ui/OctaveKeys.vue';
 import Told from '../ui/train/Told.vue';
+import Trial from '../ui/exam/Trial.vue';
 import { reading } from '../ui/reading';
 import { altered, signature, written } from '../core/filter';
 import { stretch } from '../core/reader';
 import { climbOf, paceOf, practice, studyToday } from '../core/training';
+import { sheetFor, SPEED } from '../core/theory';
+import { partIn } from '../core/exam/course';
 
 const props = defineProps<{ card: PieceCard }>();
 const e = engine();
@@ -181,7 +184,8 @@ async function open() {
     await jot.load(props.card.id, part.value, p, tr, i.up);
     fullBar = (p.meter[0] * 4) / p.meter[1];
     beat.value = i.beat;
-    if (hand === 'rhythm' && e.canStretch) rate.value = live.value = paceOf(i, i.beat);
+    if (hand === 'rhythm' && e.canStretch)
+      rate.value = live.value = Math.max(paceOf(i, i.beat), finger.r.trial ? SPEED[finger.r.trial.grade] : 0);
     ticks.value = clickable(fullBar);
     if (!props.card.made) offline.value = new Set([...offline.value, props.card.id]);
     if (route.loop)
@@ -2554,7 +2558,7 @@ const rated = (r: Rating) => {
           <Icon name="play" :size="30" />
         </button>
         <button
-          v-if="!led"
+          v-if="!led && !f.trial"
           class="btn soft lp1"
           :class="{ sel: loop }"
           @click="loop ? (sheet = 'loop') : pick()"
@@ -2759,8 +2763,17 @@ const rated = (r: Rating) => {
           @lift="finger.lift"
         />
       </div>
+      <Trial
+        v-if="f.result && f.trial && phase === 'ready'"
+        :of="f.result"
+        :ladder="hand"
+        :trial="f.trial"
+        @close="forget"
+        @again="swap(sheetFor(f.trial.grade, partIn(route.train!.replace('exam', 'course'))!.part!))"
+        @back="back()"
+      />
       <Told
-        v-if="f.result && phase === 'ready'"
+        v-else-if="f.result && phase === 'ready'"
         :of="f.result"
         :ladder="hand"
         :part="f.part"

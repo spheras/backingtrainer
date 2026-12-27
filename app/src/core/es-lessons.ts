@@ -51,8 +51,8 @@ export const LESSONS: Record<string, string> = {
     'Has hecho mi curso entero, {0}. ¡Bravo! Practica para que no se te olvide.',
   'Let us begin, {0}: five minutes, and something to do in each page.':
     'Empezamos, {0}: cinco minutos, y algo que hacer en cada página.',
-  'That grade is over, {0}. Do you dare with its exams?':
-    'Ya tienes ese grado, {0}. ¿Te atreves con sus exámenes?',
+  'That course is over, {0}. Do you dare with its exam?':
+    'Ya tienes ese curso, {0}. ¿Te atreves con su examen?',
   'Here you are again, {0}! We go on where we were.': '¡Hola otra vez, {0}! Seguimos donde lo dejamos.',
   'Here you are again, {0}! Today, something new.': '¡Hola otra vez, {0}! Hoy, algo nuevo.',
   'The course could not be brought. Is there a connection?': 'No he podido traer el curso. ¿Hay conexión?',
@@ -67,8 +67,8 @@ export const LESSONS: Record<string, string> = {
   'Choose a teacher': 'Elegir profe',
   'Go on from here': 'Seguir desde aquí',
   'Well done! That is all for this lesson.': '¡Muy bien! Esta lección ya está.',
-  'Well done! With this one the grade is over: its exams are waiting for you.':
-    '¡Muy bien! Con esta has terminado el grado: te esperan sus exámenes.',
+  'Well done! With this one the course is over: its exam is waiting for you.':
+    '¡Muy bien! Con esta has terminado el curso: te espera su examen.',
   'Well done! With this one the unit is over.': '¡Muy bien! Con esta has terminado la unidad.',
   /* The syllabus, its topics and whole pages */
   'This topic is settled: you have passed its test. You can take it again whenever you like.':

@@ -286,7 +286,7 @@ export interface Settings {
   reverse: boolean;
   zoom: number;
   /** the background of the app (core/themes.ts) */ theme:
-    'night' | 'walnut' | 'plum' | 'coal' | 'green' | 'cream';
+    'night' | 'walnut' | 'plum' | 'coal' | 'green' | 'cream' | 'gramophone' | 'vinyl' | 'cassette' | 'arcade';
   /** id of a paper in fx/looks.ts */ paper: string;
   names: boolean;
   /** only the name of the note that sounds */ nameNow: boolean;

@@ -2,9 +2,12 @@ import { reactive, ref } from 'vue';
 import type { PassPlan } from '../audio/engine';
 import { t, tone } from '../core/i18n';
 import type { Ladder } from '../core/ladder';
-import { right } from '../core/ladder';
+import { cleanly, right } from '../core/ladder';
 import { rungIn, climbed, climbOf, rungOf } from '../core/training';
 import { route } from '../core/nav';
+import type { Grade } from '../core/exam';
+import { partIn } from '../core/exam/course';
+import { handIn, SPEED } from '../core/theory';
 import { InTime, Waiting, type Read, type Sign } from '../core/reader';
 import type { Lead } from '../core/trail';
 import type { How } from '../core/rhythm';
@@ -34,10 +37,14 @@ interface Desk {
  */
 export function reading(hand: Ladder | null, desk: Desk) {
   const rung = rungIn((route.train ?? '').replace(/\.leap$/, '')),
+    /** a part of the exam of a course */ trial = partIn((route.train ?? '').replace(/^exam\./, 'course.')),
     r = reactive({
       /** the rung that is being climbed, if one came from there, and whether this is the test to go up at once */ rung,
       leap: !!route.train?.endsWith('.leap'),
-      /** the notes too, in time with the music */ strict: false,
+      /** it is an exam: how this part went, and whether with it the course is over */ trial: trial?.part
+        ? { grade: trial.grade, passed: false, slow: false, over: false }
+        : null,
+      /** the notes too, in time with the music */ strict: hand === 'reading' && trial?.grade === 5,
       /** without anybody who plays, the metronome is what one leans on */ tick: true,
       result: null as Read | null,
       /** only a passage, the one that resisted */ part: false,
@@ -54,6 +61,7 @@ export function reading(hand: Ladder | null, desk: Desk) {
     how = new Map<number, How>(),
     /** the laps of a passage that came out, one after another, and the last one */ well = 0,
     lap: Read | null = null,
+    /** how fast it goes, against what is written */ speed = 1,
     timer = 0;
   const key = (midi: number) => (((midi + desk.up()) % 12) + 12) % 12,
     paint = (signs: Sign[], l: How[]) => {
@@ -84,6 +92,7 @@ export function reading(hand: Ladder | null, desk: Desk) {
           pc: key(n.midi),
         }));
       spelt = null;
+      speed = pace;
       beats = new InTime(signs, hand === 'reading', usual);
       paint([], []);
     },
@@ -202,6 +211,14 @@ export function reading(hand: Ladder | null, desk: Desk) {
       r.lit = r.wrong = undefined;
       r.clue = '';
       if (!x || x.of < 3) return;
+      if (r.trial && trial?.part) {
+        r.trial.slow = hand === 'rhythm' && speed < SPEED[trial.grade as Grade] - 0.01;
+        r.trial.passed =
+          all && !r.trial.slow && cleanly(hand!, x) && (hand === 'rhythm' || trial.grade < 5 || r.strict);
+        r.trial.over = await handIn(trial.grade, trial.part, x.ok, x.of, r.trial.passed);
+        r.result = x;
+        return;
+      }
       const at = hand && climbOf(hand).at,
         is = (hand && rungOf(desk.id, hand)) ?? 0;
       // A good stretch of a long work is a page too

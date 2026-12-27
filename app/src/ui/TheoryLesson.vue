@@ -60,7 +60,7 @@ const bye = computed(() =>
           'Well done! You have been through the whole topic. A short test, and we will know that it is yours.',
         )
       : due.value && !kids.value
-        ? t('Well done! With this one the grade is over: its exams are waiting for you.')
+        ? t('Well done! With this one the course is over: its exam is waiting for you.')
         : t('Well done! With this one the unit is over.'),
 );
 </script>

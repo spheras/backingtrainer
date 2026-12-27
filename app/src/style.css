@@ -104,6 +104,117 @@
   --leaf: #14705e;
   --inner: #ffb454;
 }
+/* The old ones, one for each time in which music was heard in another way. Each has its letters and its lights, and a drawing that is hardly seen. */
+.t-gramophone {
+  --bg: #14100f;
+  --bg-0: #14100f00;
+  --bg2: #1f1817;
+  --card: #30241f;
+  --card2: #43322b;
+  --ink: #f6ead2;
+  --ink-rgb: 246 234 210;
+  --dim: #cbb79a;
+  --coral: #e0a94e;
+  --coral-rgb: 224 169 78;
+  --amber: #f0c674;
+  --amber-rgb: 240 198 116;
+  --teal: #9cc7b0;
+  --on: #241604;
+  --glow: #7a4b22;
+  --dusk: #43281a;
+  --r: 6px;
+  --display: 'Limelight', 'Gabarito Variable', serif;
+  --deco: repeating-conic-gradient(from 270deg at 50% 100%, #e0a94e12 0 5deg, #e0a94e00 5deg 10deg);
+}
+.t-vinyl {
+  --bg: #2a1220;
+  --bg-0: #2a122000;
+  --bg2: #36192a;
+  --card: #472235;
+  --card2: #5c2c3c;
+  --ink: #fdeccf;
+  --ink-rgb: 253 236 207;
+  --dim: #dfbda6;
+  --coral: #ff8a3d;
+  --coral-rgb: 255 138 61;
+  --amber: #ffc145;
+  --amber-rgb: 255 193 69;
+  --teal: #7fd1b0;
+  --on: #2d0f04;
+  --glow: #b0432c;
+  --dusk: #6b2530;
+  --r: 28px;
+  --display: 'Caprasimo', 'Gabarito Variable', serif;
+  --deco: radial-gradient(
+    circle at 100% 100%,
+    #ffc14500 0 22vmin,
+    #ffc14526 22vmin 29vmin,
+    #ff8a3d26 29vmin 36vmin,
+    #e0503426 36vmin 43vmin,
+    #a02c4426 43vmin 50vmin,
+    #a02c4400 50vmin
+  );
+}
+.t-cassette {
+  --bg: #150a2b;
+  --bg-0: #150a2b00;
+  --bg2: #1f1040;
+  --card: #2c1856;
+  --card2: #3d2370;
+  --ink: #f4ecff;
+  --ink-rgb: 244 236 255;
+  --dim: #c0b0e6;
+  --coral: #ff6ec0;
+  --coral-rgb: 255 110 192;
+  --amber: #ffd166;
+  --amber-rgb: 255 209 102;
+  --teal: #45e0e0;
+  --on: #2b0620;
+  --glow: #a02a8c;
+  --dusk: #4a1c78;
+  --display: 'Righteous', 'Gabarito Variable', sans-serif;
+  --deco:
+    linear-gradient(#150a2b, #150a2b00 70%),
+    repeating-linear-gradient(90deg, #45e0e01f 0 1px, #45e0e000 1px 44px),
+    repeating-linear-gradient(0deg, #ff6ec01f 0 1px, #ff6ec000 1px 44px);
+}
+.t-arcade {
+  --bg: #0a0a14;
+  --bg-0: #0a0a1400;
+  --bg2: #12122a;
+  --card: #1d1d3a;
+  --card2: #2b2b52;
+  --ink: #f2f5ff;
+  --ink-rgb: 242 245 255;
+  --dim: #aab0dc;
+  --coral: #ff6464;
+  --coral-rgb: 255 100 100;
+  --amber: #ffd83d;
+  --amber-rgb: 255 216 61;
+  --teal: #42e695;
+  --on: #2a0308;
+  --glow: #2b3cc4;
+  --dusk: #1c1f66;
+  --r: 0px;
+  --display: 'Pixelify Sans', 'Gabarito Variable', monospace;
+  --deco: repeating-linear-gradient(0deg, #ffffff09 0 2px, #ffffff00 2px 5px);
+}
+/* Their letters have only one weight, and a false bold blurs them */
+.t-gramophone,
+.t-vinyl,
+.t-cassette,
+.t-arcade {
+  font-synthesis: none;
+}
+.t-arcade .btn,
+.t-arcade .chip,
+.t-arcade .seg,
+.t-arcade .seg button {
+  border-radius: 4px;
+}
+.t-gramophone .btn:not(.round) {
+  border-radius: 8px;
+}
 .kids {
   color-scheme: light;
   --bg: #cdefff;
@@ -135,7 +246,8 @@ html {
 }
 body {
   margin: 0;
-  background: var(--bg);
+  background-color: var(--bg);
+  background-image: var(--deco, none); /* apart: a browser that cannot draw it keeps the colour */
   color: var(--ink);
   font: 400 17px/1.45 var(--body);
   overflow: hidden;

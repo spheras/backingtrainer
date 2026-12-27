@@ -43,6 +43,6 @@ In the class. Whoever has a teacher finds him in the plan of the day, with his p
 
 `app/src/core/academy/course.json`, with the lessons in the format of the teachers, and `es.json`, their Spanish. It is data in the app, checked by the same rules (`python -m bt.academy`); `python tests/theory_shots.py` photographs them. What is done is kept as the lessons of any teacher are, under `academy`, in the student and not in what each teacher knows of them. Ids are for ever.
 
-## Not there yet
+## Proving a course
 
-The exam that gives a whole course to whoever knows it already, without its lessons: a long one, of doing things and not of choosing among three answers, in parts that are kept from one day to another.
+Whoever knows a course already can say so and be believed, or prove it: each course has an exam that gives it whole, without its lessons, together with those before it. It is long, it is about doing things and not about choosing among three answers, and its parts are kept from one day to another. It is offered where one says where to begin, at the end of each course in the syllabus, and in the class when all the topics of a course are over. It is described in [exams.md](exams.md#the-exam-of-a-course).

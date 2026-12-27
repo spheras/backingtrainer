@@ -104,7 +104,7 @@ export const proposed = computed<Exam | null>(() => {
   }
   return null;
 });
-export const putOff = (x: Exam) =>
+export const putOff = (x: { id: string }) =>
   saveTutor({ exams: { ...tutorPrefs.value.exams, [x.id]: dayNo(Date.now()) + WEEK } });
 
 /* ── The works, which are the best exam there is ── */
@@ -118,8 +118,8 @@ export const all = computed(() =>
     sessions: sessions.value,
     states,
     card: cardOf,
-    // The tests of the topics of a course are not exams
-    exams: Object.fromEntries(Object.entries(results.value).filter(([id]) => !id.startsWith('topic.'))),
+    // The tests of the topics, and the parts of the exam of a course, are not exams by themselves
+    exams: Object.fromEntries(Object.entries(results.value).filter(([id]) => !/^(topic|course)\./.test(id))),
     stars: starsIn(profile.value?.games),
     marks: played.value.map((x) => x.mark),
     units: hired.value
