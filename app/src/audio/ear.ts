@@ -108,8 +108,16 @@ export class Ear {
     return this.ask({ notes, from }, step);
   }
   /** What the microphone heard between two moments of the audio clock */
-  take(from: number, to: number): Promise<Take> {
-    return this.ask({ take: [from, to] });
+  take(from: number, to: number, both = false): Promise<Take> {
+    return this.ask({ take: [from, to], both });
+  }
+  /** Whether what the app plays is kept whole as well */
+  lab(on: boolean) {
+    this.w?.postMessage({ lab: on });
+  }
+  /** The microphone as it is, whatever it was asked for */
+  get track() {
+    return this.stream?.getAudioTracks()[0]?.getSettings() ?? {};
   }
   /** Says which note is being played, as it is heard, beginning with the note `from`. The moments are those of the audio clock. */
   follow(notes: Written[], from: number, tell: (p: Place) => void) {

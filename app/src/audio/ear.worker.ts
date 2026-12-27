@@ -6,6 +6,7 @@ import { judge, type Expected, type Report } from './judge';
 /** The microphone, from a moment of the audio clock */
 export interface Take {
   x: Int16Array<ArrayBuffer>;
+  /** what the app was playing, if it was asked for */ y?: Int16Array<ArrayBuffer>;
   at: number;
   rate: number;
 }
@@ -15,7 +16,8 @@ let sr = 48000,
   fine = 2,
   taps = new Float32Array(1),
   few = new Float32Array(1),
-  parts: { at: number; mic: Int16Array; ref: Int16Array; own: Int16Array }[] = [],
+  /** what the app plays is kept at half the rate too, for whoever wants to save a take */ lab = false,
+  parts: { at: number; mic: Int16Array; ref: Int16Array; own: Int16Array; out?: Int16Array }[] = [],
   tails: Float32Array[] = [],
   next = -1,
   follower: Follower | null = null;
@@ -44,7 +46,7 @@ function sieve(by: number) {
 }
 function clear() {
   parts = [];
-  tails = [taps, taps, few].map((t) => new Float32Array(t.length - 1));
+  tails = [taps, taps, few, few].map((t) => new Float32Array(t.length - 1));
   next = -1;
 }
 function thin(x: Float32Array, k: number, taps: Float32Array, by: number) {
@@ -71,6 +73,7 @@ function take({ at, mic, ref }: { at: number; mic: Float32Array; ref: Float32Arr
     mic: thin(mic, 0, taps, by),
     ref: thin(ref, 1, taps, by),
     own: thin(mic, 2, few, fine),
+    ...(lab && { out: thin(ref, 3, few, fine) }),
   });
   while (parts.length * mic.length > KEEP * sr) parts.shift();
   if (!follower) return;
@@ -85,7 +88,8 @@ self.onmessage = (e: MessageEvent) => {
   if (d.port) {
     setup(d.rate);
     (d.port as MessagePort).onmessage = (m) => take(m.data);
-  } else if (d.clear) clear();
+  } else if (d.lab !== undefined) lab = d.lab;
+  else if (d.clear) clear();
   else if (d.follow !== undefined) {
     follower = d.follow && new Follower(d.follow as Written[], sr / by);
     follower?.go(d.from);
@@ -95,10 +99,16 @@ self.onmessage = (e: MessageEvent) => {
       use = parts.filter((p) => p.at + p.own.length * fine > from && p.at < to),
       last = use.at(-1),
       first = use[0]?.at ?? 0,
-      x = new Int16Array(last ? Math.round((last.at - first) / fine) + last.own.length : 0);
-    for (const p of use) x.set(p.own, Math.round((p.at - first) / fine));
-    const take: Take = { x, at: (first - (few.length - 1) / 2) / sr, rate: sr / fine };
-    self.postMessage({ id: d.id, take }, { transfer: [x.buffer] });
+      n = last ? Math.round((last.at - first) / fine) + last.own.length : 0,
+      x = new Int16Array(n),
+      y = d.both ? new Int16Array(n) : undefined;
+    for (const p of use) {
+      const i = Math.round((p.at - first) / fine);
+      x.set(p.own, i);
+      if (p.out) y?.set(p.out, i);
+    }
+    const take: Take = { x, at: (first - (few.length - 1) / 2) / sr, rate: sr / fine, ...(y && { y }) };
+    self.postMessage({ id: d.id, take }, { transfer: y ? [x.buffer, y.buffer] : [x.buffer] });
   } else if (d.notes) {
     const notes = d.notes as Expected[],
       rate = sr / by,

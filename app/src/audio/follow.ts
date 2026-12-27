@@ -15,6 +15,10 @@ export interface Place {
   /** when it was found, in seconds of the clock of `feed` */ at: number;
   /** seconds of playing for each second of the recording, lately */ pace: number;
   /** nothing sounds: a rest, a breath, or they have stopped */ quiet: boolean;
+  /** the notes among which they are being looked for, after a stop or when it is not known where they are */ zone?: [
+    number,
+    number,
+  ];
 }
 const DT = 0.015,
   clamp = (x: number, a: number, b: number) => Math.min(b, Math.max(a, x)),
@@ -170,6 +174,11 @@ export const F = {
   close: 0.2, // the share of the notes around, for the mark to move among them
   sure: 0.9, // and that of a place far away
   long: 0.5, // seconds knowing that it is not here, to go to the likeliest place
+  back: 4, // bars that somebody may go back, to repeat them
+  ahead: 2, // or skip. Whoever goes farther says so with a finger: a mistake may look like any other place
+  drift: 3, // and some more ahead while it is not known where they are, as they go on playing
+  stop: 0.5, // seconds of silence, besides what is written, after which they may begin again farther back,
+  again: 5, // and those of playing that there are to find out where
   chat: 0.35, // from here on, what sounds is taken for a voice
   slides: 0.3,
   quick: 0.02,
@@ -191,6 +200,7 @@ export class Follower {
   private age: Float64Array;
   private stays: Float64Array;
   private calm = 0;
+  /** seconds of playing left to find where somebody begins again after a stop */ private again = 0;
   private lost = 0;
   private long: Float64Array;
   private pitches: number[];
@@ -198,6 +208,8 @@ export class Follower {
   private like: Float64Array;
   private bars: Float64Array;
   private turn: Int32Array;
+  /** where each bar begins, and in which one each note is */ private heads: number[] = [];
+  private bar: Int32Array;
   private buf: Float32Array;
   private fill = 0;
   private held = 0;
@@ -236,6 +248,10 @@ export class Follower {
     this.turn = new Int32Array(n);
     for (let i = n - 1; i > 0; i--)
       this.turn[i] = i + 1 < n && this.kind[i + 1] === this.kind[i] ? this.turn[i + 1] : i + 1;
+    this.bar = Int32Array.from({ length: n }, (_, i) => {
+      if (i < 2 || notes[i - 1].bar) this.heads.push(i);
+      return this.heads.length - 1;
+    });
     this.buf = new Float32Array(this.ear.size + this.ear.hop);
     const w = Math.tan((Math.PI * hz(lo) * 0.6) / sr),
       q = 1 / (1 + Math.SQRT2 * w + w * w);
@@ -251,6 +267,26 @@ export class Follower {
     this.G[i] = 1;
     this.lost = 0;
     this.place = { i: i - 1, sure: 1, at: this.time, pace: this.pace, quiet: true };
+  }
+  /** From where to where the player may be, without having said so */
+  private around(now: number): [number, number] {
+    const { bar, heads, n } = this,
+      b = bar[now],
+      // Without bars, some lines of music
+      few = heads.length < 4;
+    let on = 0;
+    if (this.lost && !few) {
+      const t = this.notes[Math.max(0, now - 1)].t0 + this.lost / this.pace;
+      while (
+        on < F.drift &&
+        b + on + 1 < heads.length &&
+        this.notes[Math.max(0, heads[b + on + 1] - 1)].t0 < t
+      )
+        on++;
+    }
+    return few
+      ? [Math.max(0, now - 24), Math.min(n - 1, now + 12)]
+      : [this.again ? 0 : heads[Math.max(0, b - F.back)], (heads[b + F.ahead + on + 1] ?? n) - 1];
   }
   /** More sound, as it comes; `at`: the moment of its first sample. Returns where the player is, if it has changed or they have gone quiet. */
   feed(x: ArrayLike<number>, at: number): Place | null {
@@ -292,6 +328,9 @@ export class Follower {
       }
     }
     this.calm = v < 0.3 ? this.calm + DT : 0;
+    const said = now ? (this.notes[now]?.t0 ?? 0) - this.notes[now - 1].t1 : 0;
+    if (this.calm > F.stop + Math.max(0, said) * this.pace) this.again = F.again;
+    else if (v > 0.5) this.again = Math.max(0, this.again - DT);
     // Silence says nothing new, however long it is: without this the odds would go on by themselves, a note every few seconds
     if (this.calm > F.rest && v < 0.1) return this.hush();
     const P = F.power;
@@ -379,14 +418,15 @@ export class Follower {
         x2[i] += x - j - next - back - skip - bad - gap;
       }
     }
-    // To anywhere else: near and at the start of a bar rather than far away
+    // To another place: not far, and at the start of a bar rather than anywhere
+    const [from, to] = this.around(now);
     const near = (i: number) => {
       const b = i - now;
       return bars[i] * (0.02 + (b < 0 ? Math.exp(b / 40) : 0.35 * Math.exp(-b / 40)));
     };
     let w = 0;
-    for (let i = 1; i < n; i++) w += near(i);
-    for (let i = 1; i < n; i++) s2[i] += (far * near(i)) / w;
+    for (let i = Math.max(1, from); i <= to; i++) w += near(i);
+    if (w) for (let i = Math.max(1, from); i <= to; i++) s2[i] += (far * near(i)) / w;
     let sum = 0;
     for (let i = 0; i < n; i++) {
       age[i] = s2[i] > 1e-12 ? (stays[i] / s2[i]) * (age[i] + DT) : 0;
@@ -403,7 +443,16 @@ export class Follower {
     this.decide(now);
   }
   private hush() {
-    if (!this.place.quiet) this.place = { ...this.place, quiet: true };
+    this.still(true);
+  }
+  /** The same note, but it may have gone quiet, or be looking for them */
+  private still(quiet: boolean) {
+    const p = this.place,
+      look = this.again > 0 || this.lost > F.long,
+      [a, b] = look ? this.around(p.i + 1) : [0, 0],
+      zone: Place['zone'] = look ? [Math.max(0, a - 1), Math.max(0, b - 1)] : undefined;
+    if (quiet !== p.quiet || zone?.[0] !== p.zone?.[0] || zone?.[1] !== p.zone?.[1])
+      this.place = { ...p, quiet, zone };
   }
   private decide(now: number) {
     const { n, S, G, X } = this,
@@ -423,8 +472,9 @@ export class Follower {
       }
     }
     if (b === now || close < F.close || most < (b > now && b < now + 3 ? 0.5 : 0.7) * close) b = now;
-    let f = 0;
-    for (let i = 0; i < n; i++) if (odds(i) > odds(f)) f = i;
+    const [from, to] = this.around(now);
+    let f = from;
+    for (let i = from; i <= to; i++) if (odds(i) > odds(f)) f = i;
     // The same verse may be written in several places, and then none is ever sure: it is enough that it is not here
     this.lost = close < 0.1 ? this.lost + DT : 0;
     const sure = this.lost > F.long * 3 ? 0.35 : this.lost > F.long ? 0.5 : F.sure;
@@ -432,9 +482,7 @@ export class Follower {
     most = odds(b);
     this.place.sure = most;
     if (b === now) {
-      const quiet = this.calm > 0.12;
-      if (quiet !== this.place.quiet) this.place = { ...this.place, quiet };
-      return;
+      return this.still(this.calm > 0.12);
     }
     const by = b - now;
     const was = this.place,

@@ -55,7 +55,7 @@ function measure(id, judge) {
         const e = m.truth[i],
           v = r.deaf ? 'doubt' : h.v, // then the app shows nothing
           bad = v === 'wrong' || v === 'missing';
-        if (mic === 'nobody plays') {
+        if (mic.startsWith('nobody')) {
           c.idle++;
           c.taken += +(v === 'ok');
         } else if (e === 0) {
@@ -77,6 +77,7 @@ function measure(id, judge) {
       });
       c.deaf = +r.deaf;
       rows.push({
+        mark: r.deaf ? 0 : r.accuracy,
         late: r.leak || !r.delay ? null : Math.abs(r.delay - m.late),
         mic,
         pause,
@@ -87,7 +88,7 @@ function measure(id, judge) {
       });
       lines.push(
         `${id} · ${mic} · ${pause || 'whole'}: ${c.accused} accused, delay ${r.delay.toFixed(3)} (${(m.late ?? 0).toFixed(3)} with the habit) leak ${r.leak} lean ${r.lean?.toFixed(3)} tuning ${r.tuning} accuracy ${(r.accuracy * 100).toFixed(0)}% doubt ${r.doubt}/${r.notes.length} deaf ${r.deaf} (${ms.toFixed(0)} ms)`,
-        ...(mic === 'nobody plays' ? [] : odd),
+        ...(mic.startsWith('nobody') ? [] : odd),
       );
     }
   });
@@ -119,7 +120,7 @@ if (!isMainThread) {
     }),
   );
   const p = (a, b) => `${a}/${b} (${b ? ((100 * a) / b).toFixed(1) : 0}%)`.padEnd(18),
-    playing = rows.filter((r) => r.mic !== 'nobody plays'),
+    playing = rows.filter((r) => !r.mic.startsWith('nobody')),
     table = (key, l) => {
       console.log(
         `\n${key.padEnd(18)} ${['right accepted', 'RIGHT ACCUSED', 'missing caught', 'wrong caught', 'and named', 'mistake accepted', 'unheard'].map((x) => x.padEnd(18)).join('')}`,
@@ -139,10 +140,16 @@ if (!isMainThread) {
   console.log(
     `\ndelay seen without a leak, with the habit of the player: half of them within ${(late[late.length >> 1] * 1000).toFixed(0)} ms, nine in ten within ${(late[Math.floor(late.length * 0.9)] * 1000).toFixed(0)} ms`,
   );
-  const idle = rows.filter((r) => r.mic === 'nobody plays'),
+  const idle = rows.filter((r) => r.mic.startsWith('nobody')),
     sum = (k) => idle.reduce((a, r) => a + r.c[k], 0);
   console.log(
     `\nnobody plays: unheard ${p(sum('deaf'), idle.length)} taken as right ${p(sum('taken'), sum('idle'))}`,
   );
+  const word = (r) => `${r.mic}${r.piece.startsWith('drone') ? ' (drone)' : ''}`;
+  for (const n of [...new Set(idle.map(word))].sort()) {
+    const l = idle.filter((r) => word(r) === n),
+      s = (k) => l.reduce((a, r) => a + r.c[k], 0);
+    console.log(`  ${n.padEnd(28)} unheard ${p(s('deaf'), l.length)} taken as right ${p(s('taken'), s('idle'))} worst mark ${Math.max(0, ...l.map((r) => r.mark)).toFixed(2)}`);
+  }
   console.log(`slowest ${Math.max(...rows.map((r) => r.ms)).toFixed(0)} ms`);
 }

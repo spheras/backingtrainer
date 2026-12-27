@@ -210,6 +210,11 @@ async function full() {
           v-model="settings.ear"
           :label="t('Listen to me play')"
           :note="t('With the microphone, to tell you which notes came out. Nothing leaves this device.')"
+        /><Toggle
+          v-if="settings.ear"
+          v-model="settings.lab"
+          :label="t('Let me save the recordings')"
+          :note="t('A button after each take, to send it to whoever improves the app')"
         />
         <Toggle
           v-model="settings.keepAwake"

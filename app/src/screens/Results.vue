@@ -24,6 +24,7 @@ const p = defineProps<{
   report: Report | null;
   thinking: boolean;
   /** what was played can be listened to */ kept: boolean;
+  /** and saved to a file */ taken?: boolean;
   /** the last movement of a work played whole */ suite?: boolean;
   /** what comes next in the class, if this was part of it; null if it was the last thing */ lesson?: PieceCard | null;
 }>();
@@ -33,6 +34,7 @@ const emit = defineEmits<{
   leave: [];
   look: [];
   listen: [];
+  save: [];
 }>();
 const pct = computed(() => Math.round(p.session.rate * 100)),
   stars = computed(() => starsFor(p.session)),
@@ -250,6 +252,9 @@ function onward() {
         >
         <button v-if="kept && !mine" class="btn soft" @click="emit('listen')">
           <Icon name="ear" />{{ t('Listen to myself') }}
+        </button>
+        <button v-if="taken" class="btn soft" @click="emit('save')">
+          <Icon name="download" />{{ t('Save the recording') }}
         </button>
         <button class="btn quiet" @click="emit('leave')">
           {{ lesson === undefined ? t('Leave') : t('Back to class') }}

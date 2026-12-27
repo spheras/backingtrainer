@@ -21,7 +21,7 @@ const some = (a: number, b: number): Played[] => TUNE.slice(a, b).map((midi, k) 
 const rest = (long: number): Played => ({ midi: 0, long });
 
 /** Plays it, and says where the mark was in the middle of each thing that was played */
-function play(l: Played[], { cents = 0, noise = 0.002, from = 0, long = 0.42 } = {}) {
+function play(l: Played[], { cents = 0, noise = 0.002, from = 0, long = 0.42, notes = NOTES } = {}) {
   let n = Math.round(0.6 * SR);
   const at = l.map((p) => {
       const a = n;
@@ -38,10 +38,10 @@ function play(l: Played[], { cents = 0, noise = 0.002, from = 0, long = 0.42 } =
       x[i] += 0.12 * e * (Math.sin(w) + 0.5 * Math.sin(2 * w + 1) + 0.2 * Math.sin(3 * w + 2));
     }
   });
-  return { ...listen(x, from), at };
+  return { ...listen(x, from, notes), at };
 }
-function listen(x: Float32Array, from = 0) {
-  const f = new Follower(NOTES, SR),
+function listen(x: Float32Array, from = 0, notes = NOTES) {
+  const f = new Follower(notes, SR),
     way: Place[] = [f.place];
   f.go(from);
   way[0] = f.place;
@@ -85,6 +85,18 @@ describe('the score follows the player', () => {
   it('finds them when they skip ahead', () => {
     const d = marks([...some(0, 6), rest(0.5), ...some(12, 24)]);
     expect(d.slice(7 + 5).filter((x) => x)).toEqual([]);
+  });
+  it('never goes far away by itself, whatever it hears', () => {
+    const far = [60, 61, 63, 65, 68, 70, 73, 75, 77, 80, 82, 80, 77, 75, 73, 70],
+      long = [...TUNE, ...TUNE, ...far].map((midi, i) => ({
+        t0: i / 2,
+        t1: i / 2 + 0.46,
+        midi,
+        bar: i % 4 === 0,
+      })),
+      l = [...some(0, 6), ...far.map((midi) => ({ midi }))],
+      r = play(l, { notes: long });
+    expect(Math.max(...r.way.map((p) => p.i))).toBeLessThan(6 + 4 * 6);
   });
   it('forgives a wrong note, one that is missing and one too many', () => {
     const wrong = some(0, 24);

@@ -8,7 +8,7 @@ from pathlib import Path
 
 import numpy as np
 import soundfile as sf
-from scipy.signal import butter, fftconvolve, resample_poly, sosfilt
+from scipy.signal import butter, fftconvolve, istft, resample_poly, sosfilt, stft
 
 from . import voice
 
@@ -25,6 +25,15 @@ PIECES = [
     "trencito-suabo",  # repeated notes
     "largo-nuevo-mundo",  # slow
 ]
+# Exercises over the drone: the tonic of the drone, and the notes
+SCALE = [0, 2, 4, 5, 7, 9, 11, 12, 11, 9, 7, 5, 4, 2, 0]
+DRILLS = {
+    "drone-c-scale": (60, [(1, 72 + x) for x in SCALE] * 2),
+    "drone-g-scale": (55, [(0.5, 67 + x) for x in SCALE] * 4),
+    "drone-f-arpeggio": (53, [(1, 65 + x) for x in (0, 4, 7, 12, 16, 12, 7, 4)] * 4),
+    "drone-d-long": (62, [(4, 74 + x) for x in (0, 2, 4, 5, 7, 5, 4, 2, 0)]),
+    "drone-c-first": (60, [(2, 72 + x) for x in (-1, -3, -5, -3, -1, -1, -3, -3, -5, -3, -1, -3, -5)]),
+}
 # How it is played and heard. Delays, habits and lengths in seconds, tuning and vibrato in cents, levels in dB
 USUAL = dict(lag=0.21, habit=0.035, jitter=0.018, tuning=12, vibrato=0, levels=0, short=1, limit=70)
 WAYS = {
@@ -60,15 +69,61 @@ def clicks(ref, at, amp=0.5):
         )
 
 
+def drone(tonic, seconds):
+    """The one of the app (app/src/audio/drone.ts)"""
+    t = np.arange(int(seconds * SR)) / SR
+    x = np.zeros(len(t))
+    for v, (ratio, gain) in enumerate(((1, 1), (1.5, 0.62), (2, 0.4))):
+        for k, p in enumerate((1, 0.55, 0.36, 0.2, 0.12, 0.07, 0.04)):
+            f = round(440 * 2 ** ((tonic - 69) / 12) * ratio * (k + 1) * 10) / 10
+            sway = np.sin(2 * np.pi * (1 + (k + v) % 3) / 10 * t + k * 2.4 + v)
+            x += gain * p * np.sin(2 * np.pi * f * t) * (1 + 0.22 * sway)
+    top = np.abs(x).max()
+    air = np.random.default_rng(7).uniform(-1, 1, len(t))
+    x += top * 0.03 * sosfilt(butter(1, 4000, fs=SR, output="sos"), air)
+    return 0.17 * x / top * np.minimum(1, t / 0.5)
+
+
+def phone(x, r):
+    """A small loudspeaker near its limit, and a microphone that turns itself up and down although it was asked not to"""
+    x = sosfilt(butter(3, [450, 7000], "band", fs=SR, output="sos"), x)
+    x = np.tanh(2.5 * x / (np.abs(x).max() + 1e-9))
+    level = np.sqrt(sosfilt(butter(1, 1.5, fs=SR, output="sos"), x**2).clip(1e-6))
+    return x / (level + 0.05)
+
+
+def cleaned(x):
+    """What a phone does to clean a call: it takes away what does not change"""
+    f, t, z = stft(x, SR, nperseg=512)
+    m = np.abs(z)
+    still = np.zeros(len(f))
+    g = np.zeros_like(m)
+    for i in range(m.shape[1]):
+        still = np.where(m[:, i] < still, 0.9 * still + 0.1 * m[:, i], still * 1.01 + 0.004 * m[:, i])
+        g[:, i] = np.clip(1 - 1.5 * still / (m[:, i] + 1e-9), 0.08, 1)
+    return istft(z * g, SR, nperseg=512)[1][: len(x)]
+
+
+def score(pid):
+    if pid not in DRILLS:
+        d = json.loads((C / pid / "piece.json").read_text(encoding="utf8"))
+        return d, load(C / pid / "backing.mp3")
+    tonic, l = DRILLS[pid]
+    solo, q = [], 0
+    for x, m in l:
+        solo.append([q, x, m])
+        q += x
+    return dict(map=dict(q=[0, q + 8], t=[0, (q + 8) * 0.6]), solo=solo), drone(tonic, q * 0.6 + 2)
+
+
 def case(pid, seed, way="usual"):
     how = USUAL | WAYS[way]
     r = np.random.default_rng(seed)
-    d = json.loads((C / pid / "piece.json").read_text(encoding="utf8"))
+    d, band = score(pid)
 
     def at(x):
         return float(np.interp(x, d["map"]["q"], d["map"]["t"]))
 
-    band = load(C / pid / "backing.mp3")
     lead = 2.4
     notes = [(at(a), at(a + b), m) for a, b, m, *_ in d["solo"]][: how["limit"]]
     L = int((notes[-1][1] + 1.2) * SR)
@@ -121,7 +176,13 @@ def case(pid, seed, way="usual"):
     for name, db in (("headphones", None), ("flute +10 dB", 10), ("even", 0), ("speaker +8 dB", -8)):
         m = mine + (0 if db is None else leak * loud / ll * 10 ** (-db / 20))
         mics[name] = m * 0.1 / loud + r.standard_normal(len(m)) * 0.0008
-    mics["nobody plays"] = leak * 0.1 / ll + r.standard_normal(len(leak)) * 0.0008
+    air = r.standard_normal(len(leak)) * 0.0008
+    mics["nobody plays"] = leak * 0.1 / ll + air
+    mics["nobody, far"] = leak * 0.006 / ll + air
+    mics["nobody, very far"] = leak * 0.0015 / ll + air
+    mics["nobody, phone"] = fftconvolve(phone(small, r), room(r))[: len(small)] * 0.05 + air[: len(small)]
+    mics["nobody, cleaned"] = cleaned(leak * 0.05 / ll + air)
+    mics["nobody, silence"] = air
     return (
         dict(
             sr=SR,
@@ -155,7 +216,7 @@ if __name__ == "__main__":
     with ProcessPoolExecutor(6) as pool:
         jobs = [
             pool.submit(write, out, pid, n + 5, way)
-            for n, pid in enumerate(sys.argv[2:] or PIECES)
+            for n, pid in enumerate(sys.argv[2:] or [*PIECES, *DRILLS])
             for way in WAYS
         ]
         for j in jobs:

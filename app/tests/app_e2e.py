@@ -4,6 +4,7 @@ import json
 import math
 import os
 import re
+import struct
 import sys
 import time
 import traceback
@@ -882,6 +883,7 @@ def ear(a):
     a.g.click('[aria-label="Escucharme al tocar"]')
     a.g.click("dialog [role=switch]")
     time.sleep(0.8)
+    a.g.click("dialog [role=switch]:has-text('Poder guardar')")
     a.shot("ear1")
     assert a.g.evaluate("__stand.ear.on")
     a.g.keyboard.press("Escape")
@@ -935,6 +937,28 @@ def ear(a):
         and sum(x[0] == "ok" for x in v) >= len(v) - 4
         and a.g.locator(".pen path").count() >= 1
     )
+    # The take can be saved to a file, with everything that is needed to look at it (tools/bt/recording.py)
+    a.g.click('text="Guardar la grabación"')
+    a.g.click("text=Con fallos a propósito")
+    a.g.click("dialog >> text=Por el altavoz")
+    a.shot("ear-save")
+    with a.g.expect_download() as w:
+        a.g.click('dialog >> text="Guardar el archivo"')
+    f = Path(w.value.path()).read_bytes()
+    n = int.from_bytes(f[40:44], "little")
+    facts, data = json.loads(f[44 : 44 + n]), f[44 + n + n % 2 :]
+    assert f[36:40] == b"tuti" and data[:4] == b"data", f[:60]
+    size = int.from_bytes(data[4:8], "little") / 4 / 24000
+    assert size > 10 and len(facts["notes"]) == len(v) == len(facts["report"]["notes"])
+    assert facts["told"] == "faults" and not facts["sounding"]["guide"], facts
+    assert 0 < facts["notes"][0]["t0"] < facts["notes"][-1]["t1"] < size
+    left, right = (
+        max(abs(x) for x in struct.unpack(f"<{(len(data) - 8) // 2}h", data[8:])[k::2])
+        for k in (0, 1)
+    )
+    assert left > 300 and right > 300, (left, right)
+    a.g.keyboard.press("Escape")
+    a.wait("!document.querySelector('dialog[open]')")
     # What was played can be heard again, at its place in the score, and the band is silent
     a.g.click('text="Escucharme"')
     a.wait('__stand.s.where && __stand.s.where.state == "play"')

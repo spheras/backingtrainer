@@ -214,12 +214,12 @@ def perform(notes, bars, how, r, limit):
                 k = k - 1 if y < 0.6 else first[of[k - 1]]
                 what = "stop, and back"
         elif x < how["stop"] + how["back"]:
-            back = int(r.choice([0, 0, 1, 1, 2, 4, 8]))
+            back = int(r.choice([0, 0, 1, 1, 2, 3, 4]))
             k = first[max(0, of[k - 1] - back)]
             t += r.choice([0, 0.25, 0.8])
             what = "back"
         elif x < how["stop"] + how["back"] + how["ahead"]:
-            k = first[min(len(first) - 2, of[k - 1] + int(r.integers(2, 11)))]
+            k = first[min(len(first) - 2, of[k - 1] + 2)]
             t += r.choice([0.25, 0.8, 1.5])
             what = "ahead"
         else:

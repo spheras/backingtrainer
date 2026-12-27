@@ -12,6 +12,10 @@ export async function saveFile(name: string, data: string | Blob, type: string) 
       if ((x as Error).name === 'AbortError') return;
     }
   }
+  download(name, f);
+}
+export function download(name: string, data: string | Blob, type?: string) {
+  const f = data instanceof File ? data : new File([data], name, { type });
   if (window.top !== window)
     return toast(t('Files cannot be saved from this test page. In the installed app they can.'));
   const a = document.createElement('a');

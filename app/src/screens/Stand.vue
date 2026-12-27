@@ -35,6 +35,8 @@ import { SCALE, channels, colours, leadStyle, pageStyle, paperOf, inkOf, toneOf 
 import { Cursor, Frame } from '../fx/cursor';
 import { voice } from '../audio/voice';
 import { drone } from '../audio/drone';
+import type { Facts, Raw } from '../core/recording';
+import RecordingSheet from '../ui/RecordingSheet.vue';
 import { Ear, type Expected, type Heard, type Place, type Report } from '../audio/ear';
 import { along, lead, type Step } from '../core/trail';
 import { friend } from '../core/friends';
@@ -74,7 +76,7 @@ const phase = ref<'loading' | 'ready' | 'playing' | 'failed'>('loading'),
   error = ref(''),
   count = ref(0),
   counting = ref(false),
-  sheet = ref<'' | 'speed' | 'mix' | 'view' | 'speaker' | 'loop' | 'ear'>('');
+  sheet = ref<'' | 'speed' | 'mix' | 'view' | 'speaker' | 'loop' | 'ear' | 'taken'>('');
 const info = shallowRef<PieceInfo>(),
   parsed = shallowRef<Parsed>(),
   done = shallowRef<Session | null>(null);
@@ -861,6 +863,7 @@ async function open_ear(): Promise<boolean> {
     await e.unlock();
     await ear.open(e.ctx, e.output);
     micAt = performance.now();
+    ear.lab(settings.lab);
     if (!alive || !(settings.ear || led.value)) {
       ear.close();
       return false;
@@ -889,6 +892,15 @@ interface Kept {
   level: number;
   /** when the score followed the player: where they were at each second of the take */ steps?: Step[];
 }
+/** The last take, for whoever wants to send it to be looked at (core/recording.ts) */
+const taken = shallowRef<{ raw: Raw; facts: Facts } | null>(null);
+watch(
+  () => settings.lab,
+  (on) => {
+    ear.lab(on);
+    if (!on) taken.value = null;
+  },
+);
 const kept = shallowRef<Kept | null>(null),
   /** Listening back instead of playing: until it is left, everything that plays, plays the take */
   review = ref(false),
@@ -898,7 +910,7 @@ let takes = 0,
   rest = 0;
 function drop() {
   takes++;
-  kept.value = null;
+  kept.value = taken.value = null;
   review.value = false;
   late = 0;
 }
@@ -968,6 +980,23 @@ const forget = () => {
   told.value = [];
   thinking.value = false;
 };
+/** What goes with a recording that is saved */
+const facts = (speed: number): Omit<Facts, 'notes' | 'report'> => ({
+  format: 1,
+  piece: props.card.id,
+  title: props.card.title,
+  at: new Date().toISOString(),
+  rate: speed,
+  a4: settings.a4,
+  sounding: {
+    guide: guide.value && settings.volSolo > 0.02,
+    drone: !!props.card.made && settings.drone,
+    band: props.card.made ? settings.volDrone : settings.volBand,
+    click: settings.click ? settings.volClick : 0,
+  },
+  mic: { name: ear.name, settings: ear.track },
+  device: { agent: navigator.userAgent, rate: e.ctx.sampleRate, lag: e.lag, instrument: instrument.value.id },
+});
 /** Judges the last time through, up to now. Called before the engine forgets it. */
 async function assess(): Promise<Report | null> {
   const solo = info.value?.solo ?? [],
@@ -991,6 +1020,8 @@ async function assess(): Promise<Report | null> {
   thinking.value = true;
   try {
     await new Promise((ok) => setTimeout(ok, 450));
+    const both = settings.lab ? ear.take(last.l.start - 0.3, now + 0.6, true) : null,
+      about = facts(last.l.speed);
     const r = await ear.judge(
       last.x.map((x) => x.n),
       last.l.start - 0.3,
@@ -1007,6 +1038,16 @@ async function assess(): Promise<Report | null> {
       ),
     );
     if (id !== judged || !alive) return null;
+    const b = await both;
+    if (b?.y)
+      taken.value = {
+        raw: { mic: b.x, ref: b.y, rate: b.rate, at: b.at },
+        facts: {
+          ...about,
+          notes: last.x.map(({ q, n }) => ({ q, ...n, t0: n.t0 - b.at, t1: n.t1 - b.at })),
+          report: r,
+        },
+      };
     report.value = r;
     late = r.deaf ? 0 : r.delay;
     told.value = r.deaf ? [] : last.x.map((x, i) => ({ q: x.q, h: r.notes[i] }));
@@ -1476,6 +1517,7 @@ function pursue(at: number) {
   trailing.value = waiting.value = true;
   since = now;
   steps = [{ t: now, on: now, i: i - 1, wait: i, pace: 1.1, quiet: true }];
+  zone.value = null;
   smooth = tune()[i].q;
   ear.clear();
   ear.follow(tune(), i, placed);
@@ -1487,6 +1529,9 @@ function placed(x: Place) {
   const was = steps.at(-1)!,
     same = x.i === was.i;
   if (!same) waiting.value = false;
+  const bars = parsed.value!.bars,
+    z = x.zone?.map((i) => barAt(bars, tune()[i].q).i);
+  if (z?.[0] !== zone.value?.[0] || z?.[1] !== zone.value?.[1]) zone.value = z ? [z[0], z[1]] : null;
   steps.push({
     t: x.at,
     on: same ? was.on : x.at,
@@ -1507,6 +1552,7 @@ function send(bar: number) {
     i = firstOf(b.q),
     now = e.ctx.currentTime;
   from = b;
+  zone.value = null;
   ear.go(i);
   waiting.value = true;
   since = now;
@@ -1542,7 +1588,7 @@ async function saveTrail() {
   if (!ear.on || !first || until - first.t < 2) return;
   try {
     await new Promise((ok) => setTimeout(ok, 250));
-    const x = await ear.take(first.t - 0.8, until + 0.2);
+    const x = await ear.take(first.t - 0.8, until + 0.2, settings.lab);
     if (id !== takes || !alive || !x.x.length) return;
     // The mark comes a moment after the note: listening back there is no need to wait for it
     const start = Math.max(x.at, first.t - 0.8),
@@ -1554,6 +1600,17 @@ async function saveTrail() {
       end,
       steps: y,
     };
+    if (x.y)
+      taken.value = {
+        raw: { mic: x.x, ref: x.y, rate: x.rate, at: x.at },
+        facts: {
+          ...facts(1),
+          sounding: null,
+          notes: tune().map(({ q, t0, t1, midi }) => ({ q, t0, t1, midi })),
+          steps: way.map((s) => ({ t: s.t - x.at, i: s.i, quiet: s.quiet })),
+          report: null,
+        },
+      };
   } catch {
     /* the microphone was closed meanwhile */
   }
@@ -1814,6 +1871,13 @@ const next = computed(() => {
   return pieces.value.find((p) => p.id === id) ?? null;
 });
 const looped = computed(() => (loop.value ? rects.value.slice(loop.value[0], loop.value[1] + 1) : []));
+/** Where the player is being looked for, when the score follows them: they see that it waits, and how far a finger is needed */
+const zone = shallowRef<[number, number] | null>(null),
+  sought = computed(() =>
+    zone.value && trailing.value && phase.value === 'playing'
+      ? rects.value.slice(zone.value[0], zone.value[1] + 1)
+      : [],
+  );
 const label = computed(() =>
   loop.value
     ? loop.value[0] === loop.value[1]
@@ -1878,6 +1942,16 @@ const rated = (r: Rating) => {
             :key="i"
             class="lp"
             :class="{ a: i === 0, z: i === looped.length - 1 }"
+            :style="{
+              transform: `translate(${r.x}px,${r.y - r.h * 0.5}px)`,
+              width: r.w + 'px',
+              height: r.h * 2 + 'px',
+            }"
+          />
+          <i
+            v-for="(r, i) in sought"
+            :key="`z${i}`"
+            class="lp zn"
             :style="{
               transform: `translate(${r.x}px,${r.y - r.h * 0.5}px)`,
               width: r.w + 'px',
@@ -2086,7 +2160,7 @@ const rated = (r: Rating) => {
         !done &&
         !picking &&
         !kids &&
-        (thinking || kept || (report && !report.deaf) || drilled)
+        (thinking || kept || taken || (report && !report.deaf) || drilled)
       "
       class="said"
       role="status"
@@ -2112,6 +2186,8 @@ const rated = (r: Rating) => {
       ><small v-if="review">{{ t('Touch a bar to listen from there') }}</small
       ><button v-else-if="kept" class="btn soft hear" @click="listen()">
         <Icon name="ear" />{{ t('Listen to myself') }}</button
+      ><button v-if="taken && !thinking" class="btn soft hear" @click="sheet = 'taken'">
+        <Icon name="download" />{{ t('Save the recording') }}</button
       ><button v-if="drilled" class="btn soft hear" @click="again()">
         <Icon name="play" />{{ t('Now, the whole thing') }}
       </button>
@@ -2382,6 +2458,12 @@ const rated = (r: Rating) => {
         :note="t('Only with headphones: through a speaker I would mistake it for you')"
         @update:model-value="setSolo($event)"
       />
+      <Toggle
+        v-if="settings.ear"
+        v-model="settings.lab"
+        :label="t('Let me save the recordings')"
+        :note="t('A button after each take, to send it to whoever improves the app')"
+      />
       <p v-if="micError" role="alert" class="er">{{ t(micError) }}</p>
       <p class="dim small tip">
         {{
@@ -2399,6 +2481,12 @@ const rated = (r: Rating) => {
       </p>
     </Sheet>
     <SpeakerSheet v-if="sheet === 'speaker'" @close="sheet = ''" />
+    <RecordingSheet
+      v-if="sheet === 'taken' && taken"
+      :raw="taken.raw"
+      :facts="taken.facts"
+      @close="sheet = ''"
+    />
     <Transition name="pop"
       ><div v-if="making" class="nxt mk" role="status">
         <small>{{ t('Getting the guide flute ready…') }}</small><strong class="num"
@@ -2434,9 +2522,11 @@ const rated = (r: Rating) => {
       :report="report"
       :thinking="thinking"
       :kept="!!kept"
+      :taken="!!taken && !thinking"
       :lesson="route.lesson ? cardById(nextInClass(card.id)?.piece ?? '') : undefined"
       @look="done = null"
       @listen="listen(0)"
+      @save="sheet = 'taken'"
       @rated="rated"
       @again="again"
       @leave="back()"
@@ -2750,6 +2840,16 @@ const rated = (r: Rating) => {
 }
 .lp.a.z {
   border-radius: 14px;
+}
+.lp.zn {
+  background: var(--pen);
+  opacity: 0.06;
+  animation: seek 0.6s ease;
+}
+@keyframes seek {
+  from {
+    opacity: 0;
+  }
 }
 .tag {
   position: absolute;

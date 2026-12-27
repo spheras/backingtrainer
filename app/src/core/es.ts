@@ -360,6 +360,25 @@ export const ES: Record<string, string> = {
   'What you play is kept only until you play again or leave the piece, and it never leaves this device.':
     'Lo que tocas se guarda solo hasta que vuelvas a tocar o salgas de la pieza, y nunca sale de este dispositivo.',
   'Listen to myself': 'Escucharme',
+  'Save the recording': 'Guardar la grabación',
+  'Let me save the recordings': 'Poder guardar las grabaciones',
+  'A button after each take, to send it to whoever improves the app':
+    'Un botón después de tocar, para mandársela a quien mejora la app',
+  'Save this recording': 'Guardar esta grabación',
+  'A sound file with what the microphone heard, what the app was playing and what it understood. It does not leave this device unless you send it.':
+    'Un archivo de sonido con lo que oyó el micrófono, lo que sonaba en la app y lo que esta entendió. No sale de este dispositivo si tú no lo envías.',
+  'How did you play?': '¿Cómo has tocado?',
+  'I did not play at all': 'No he tocado nada',
+  'As well as I could': 'Lo mejor que he podido',
+  'With mistakes on purpose': 'Con fallos a propósito',
+  'Something else': 'Otra cosa',
+  'How was the band sounding?': '¿Por dónde sonaba el acompañamiento?',
+  'Through the speaker': 'Por el altavoz',
+  'With headphones': 'Con auriculares',
+  'Anything worth knowing': 'Algo que convenga saber',
+  'In bar 3 I played a G instead of an A': 'En el compás 3 he tocado un Sol en vez de un La',
+  'Share it': 'Compartirla',
+  'Save the file': 'Guardar el archivo',
   Listen: 'Escuchar',
   'Your take': 'Tu toma',
   'Follow me': 'Sígueme',
@@ -1151,7 +1170,6 @@ export const ES: Record<string, string> = {
   'Heard: {0} right, {1} wrong, {2} missing, and {3} in doubt. The microphone makes mistakes too.':
     'Oído: {0} bien, {1} mal, {2} sin sonar y {3} dudosas. El micrófono también se equivoca.',
   'What did you play?': '¿Qué has tocado?',
-  'Something else': 'Otra cosa',
   When: 'Cuándo',
   Minutes: 'Minutos',
   '5 minutes less': '5 minutos menos',
