@@ -320,6 +320,14 @@ svg {
   grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
 }
+/* What is not the drawing nor the hands has the whole row, under them */
+.tall.real > .td {
+  grid-column: 1 / -1;
+  order: 1;
+}
+.tall.real > :deep(.so) {
+  grid-column: 1 / -1;
+}
 .tall.real :deep(.gp) {
   height: var(--h);
   aspect-ratio: auto;
