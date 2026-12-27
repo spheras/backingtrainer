@@ -27,6 +27,7 @@ teacher/
    es.json           the same sentences in Spanish, or in any other language (optional)
    face.webp         a drawing of the face
    board.webp        the instrument, as large as it can be, to show the fingers on it (optional)
+   model.glb         the same in three dimensions, to be turned with a finger (optional)
    ….webp            more drawings (optional)
    voice.mp3         a few notes of the instrument (optional)
 ```
@@ -267,6 +268,8 @@ To learn an instrument is not only to read music: one has to know how to hold it
 They are drawn in order, one over another: the body goes first.
 
 If there is a `board.webp` it takes the place of the body, and the holes and the keys are laid over it, so its shape must be the one of `size` and each `at` must fall where the key is in the picture. Students can press them, so make them no smaller than they are.
+
+With a `model.glb` (binary glTF, 1 MB and 80 000 triangles at the most) the instrument can also be turned, and seen from behind and as whoever plays sees it. Everything has to be inside of the file. The instrument lies along x with the mouth at the left, 1000 long, with y up on the board and z towards whoever looks at it. Each part of the board that is pressed is a node on top with the same name, and the rest can be called as you like. In the `extras` of a node, `turn` says how many degrees it turns about its own x when it is pressed, so put its origin on the hinge; and `with`, which other parts take it along: `{"turn": -8, "with": ["r1", "r2"]}`. `asset.copyright` says whose the model is and with which licence, and it is shown under it. Many models that others have made can be used if you say so (CC0, CC BY). `tools/blender/solid.py`, in the repository of the app, makes one from a Blender file and a list of what each thing is: `tools/blender/flute.json` is that of the flute.
 
 **The positions.** `instrument.positions` says which parts are pressed in each note. Notes are the ones that **sound**, in MIDI numbers. When a note has several positions the usual one goes first, and the others have a `name`:
 

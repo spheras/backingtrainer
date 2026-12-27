@@ -1,6 +1,8 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref, useId } from 'vue';
+import { computed, defineAsyncComponent, onBeforeUnmount, onMounted, ref, useId } from 'vue';
 import { cuts } from '../core/fingers';
+import { t } from '../core/i18n';
+import { settings } from '../core/state';
 import { hands as handsOn, isKeyboard, type Hand } from '../core/hands';
 import { dress, teacher, type Hands, type Part } from '../core/teachers';
 import HandShape from './HandShape.vue';
@@ -34,6 +36,11 @@ const tool = useTool(),
   keys = computed(() => isKeyboard(parts.value)),
   tall = computed(() => !!board.value && board.value.size[1] > board.value.size[0]);
 if (teacher.value) void dress(teacher.value.id);
+/** It can be turned with a finger, if there is a model of it and this device can draw it */
+const Solid = defineAsyncComponent(() => import('./Solid.vue')),
+  failed = ref(false),
+  turns = computed(() => !!tool.value.solid && !failed.value && !!(p.touch || p.hands)),
+  solid = computed(() => turns.value && settings.solid);
 const uid = useId();
 const r = (x: Part) => ((x.round ?? 0) * Math.min(x.at[2], x.at[3])) / 2,
   how = (x: Part) => (p.press.includes(x.id) ? 'on' : p.half?.includes(x.id) ? 'half' : ''),
@@ -178,8 +185,21 @@ const label = (x: Part) => p.call?.(x.id) ?? x.says ?? x.id;
 </script>
 <template>
   <div v-if="board" ref="box" class="bd" :class="{ tall, touch, real }">
+    <Solid
+      v-if="solid"
+      :model="tool.solid!"
+      :parts="parts"
+      :press="press"
+      :half="half"
+      :lit="lit"
+      :no="no"
+      :touch="touch"
+      @tap="emit('tap', $event)"
+      @fail="failed = true"
+      ><button class="chip" @click="settings.solid = false">{{ t('As a drawing') }}</button></Solid
+    >
     <svg
-      v-for="([x, y, w, h], i) in rows"
+      v-for="([x, y, w, h], i) in solid ? [] : rows"
       :key="i"
       :viewBox="`${x} ${y} ${w} ${h}`"
       :style="tall ? {} : { width: `${(100 * w) / widest}%` }"
@@ -263,6 +283,8 @@ const label = (x: Part) => p.call?.(x.id) ?? x.says ?? x.id;
       <g class="hs" :class="{ keys }">
         <HandShape v-for="q in over(x, w)" :key="q.side" :of="q" layer="over" />
       </g></svg
+    ><button v-if="turns && !solid" class="chip td" @click="settings.solid = true">
+      {{ t('See it in 3D') }}</button
     ><Grip v-if="real" :press="press" :half="half" :lit="lit" />
   </div>
 </template>
@@ -276,6 +298,9 @@ svg {
   display: block;
   width: 100%;
   overflow: hidden;
+}
+.td {
+  justify-self: center;
 }
 /* The hands go under what is wide, and beside what is tall, which is cut at the sides if there is no room: what matters is the fingertips */
 .real {

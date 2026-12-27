@@ -288,6 +288,29 @@ with tempfile.TemporaryDirectory() as tmp:
             **what,
         }
 
+    def solid(names, **more):
+        g = {
+            "asset": {"version": "2.0", "copyright": "Ana, CC BY 4.0"},
+            "scenes": [{"nodes": list(range(len(names)))}],
+            "nodes": [{"name": n} for n in names],
+            "accessors": [{"type": "SCALAR", "count": 300}],
+        } | more
+        j = json.dumps(g).encode()
+        return b"glTF" + bytes(8) + len(j).to_bytes(4, "little") + b"JSON" + j
+
+    need = {"t", "1"}
+    assert L.solid(solid(["body", "t", "1"]), need) is None
+    for b, says in (
+        (b"RIFF" + bytes(40), "not a binary glTF"),
+        (solid(["body", "t"]), "called 1, which is pressed"),
+        (solid(["t", "1"], asset={"version": "2.0"}), "whose is it"),
+        (solid(["t", "1"], images=[{"uri": "https://example.org/a.png"}]), "inside of it"),
+        (solid(["t", "1"], extensionsRequired=["KHR_draco_mesh_compression"]), "does not know KHR_draco"),
+        (solid(["t", "1"], accessors=[{"type": "SCALAR", "count": 900_000}]), "300000 triangles"),
+        (solid(["t", "1"], scenes=[]), "cannot be read"),
+    ):
+        assert says in (L.solid(b, need) or ""), (says, L.solid(b, need))
+
     for change, says in (
         (lambda x: x["instrument"]["positions"][0].update(press=["t", "9"]), "there is no 9 in the board"),
         (lambda x: x["instrument"]["positions"][1].update(kind="Swiss"), "is not one of its kinds"),

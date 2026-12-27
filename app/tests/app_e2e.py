@@ -3493,6 +3493,30 @@ def lesson(a):
     g.click(".oct button[aria-label^='Fa♯5']")
     a.wait("document.querySelector('.ex h2')?.innerText == 'Fa♯5'")
     fits(a, "lesson-explorer")
+    # In three dimensions: it is turned, seen from behind, and its keys are pressed as those of the drawing
+    if (Path(FLUTE) / "teacher/model.glb").exists():
+        g.click("text=Verlo en 3D")
+        g.wait_for_selector(".cv.here", timeout=20000)
+        fits(a, "lesson-solid")
+        g.click("text=Por detrás")
+        g.click(".zoom")
+        g.click("text=Desde arriba")
+        g.click(".zoom")
+        time.sleep(0.8)
+        x, y, w, h = (
+            g.locator(".cv canvas").bounding_box()[k]
+            for k in ("x", "y", "width", "height")
+        )
+        said = "document.querySelector('.ex .nt').innerText"
+        was = g.evaluate(said)
+        for k in range(12):  # along the tube, until a key answers
+            g.mouse.click(x + w * (0.2 + 0.05 * k), y + h * (0.8 - 0.05 * k))
+            if g.evaluate(said) != was:
+                break
+        assert g.evaluate(said) != was, "no key of the model answers"
+        g.click(".ex .chips >> text=Dibujo")
+        g.click(".oct button[aria-label^='Fa♯5']")
+        a.wait("document.querySelector('.ex h2')?.innerText == 'Fa♯5'")
     down = "[...document.querySelectorAll('.ex [data-part].on')].map(x => x.dataset.part).sort().join()"
     chips = g.locator(".ex .chips >> nth=0 >> .chip")
     assert chips.count() == 2, "two fingerings"

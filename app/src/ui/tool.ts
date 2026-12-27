@@ -1,6 +1,6 @@
 import { computed, inject, type ComputedRef, type InjectionKey } from 'vue';
 import { kind } from '../core/notes';
-import { instrument, look, teacher, type Instrument, type Position } from '../core/teachers';
+import { instrument, look, solidOf, teacher, type Instrument, type Position } from '../core/teachers';
 import { KEYBOARD } from '../core/keyboard';
 
 /** The instrument that a page is about: that of the teacher, or the drawn keyboard of the academy, for whoever has none in their hands */
@@ -8,6 +8,7 @@ export interface Tool {
   instrument: Instrument;
   /** the picture under its parts */ picture?: string;
   /** the one with the hands that hold it */ grip?: string;
+  /** brings the one that can be turned */ solid?: () => Promise<ArrayBuffer>;
   positions: Position[];
 }
 const OF: InjectionKey<ComputedRef<Tool>> = Symbol('tool');
@@ -18,6 +19,7 @@ const theirs = computed<Tool>(() => ({
     teacher.value && instrument.value.grip
       ? look(teacher.value.id, instrument.value.grip.picture)
       : undefined,
+  solid: teacher.value ? solidOf(teacher.value.id) : undefined,
   positions: (instrument.value.positions ?? []).filter((p) => !p.kind || p.kind === kind.value),
 }));
 export const keyboard = computed<Tool>(() => ({

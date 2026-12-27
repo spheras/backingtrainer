@@ -58,6 +58,7 @@ const DEFAULTS: Settings = {
   lab: false,
   fingersSound: true,
   fingersNames: true,
+  solid: false,
   shown: false,
   told: [],
   tell: true,

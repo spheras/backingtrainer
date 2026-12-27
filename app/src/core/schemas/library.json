@@ -101,7 +101,7 @@
           "type": "object",
           "propertyNames": {
             "type": "string",
-            "pattern": "^[a-z][a-z0-9-]{0,30}\\.(json|webp|mp3)$"
+            "pattern": "^[a-z][a-z0-9-]{0,30}\\.(json|webp|mp3|glb)$"
           },
           "additionalProperties": {
             "type": "integer",

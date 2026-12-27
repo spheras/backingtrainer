@@ -56,7 +56,8 @@ TUTOR, PICTURE, SOUND = (
     MB,
     MB // 4,
     MB,
-)  # each file of a teacher: the JSON ones, each drawing and the notes of the voice
+)  # each file of a teacher: the JSON ones, each drawing, and the notes of the voice or the model of the instrument
+TRIANGLES = 80_000  # of the model of an instrument
 WIDEST = 1600  # pixels of a drawing: once decoded, it takes four bytes for each one
 LONGEST = 1200  # seconds: half an hour of music, once decoded, does not fit in a phone
 MOODS = ["fireflies", "stars", "snow", "petals", "bubbles", "confetti", "sparks", "none"]
@@ -109,7 +110,7 @@ NOTE["additionalItems"] = False
 NOTES = many(NOTE, 30000)
 PARTS = ("sound", "technique", "recall", "study", "work", "friend")  # of a class
 SAID = {"title": text(120, 1), "subtitle": text(160), "about": text(1500)}
-FILE = r"^[a-z][a-z0-9-]{0,30}\.(json|webp|mp3)$"
+FILE = r"^[a-z][a-z0-9-]{0,30}\.(json|webp|mp3|glb)$"
 HAND = many(
     like("^([a-z0-9][a-z0-9-]{0,15})?$"), 5, 5
 )  # where each finger rests, from the thumb; "" is nowhere
@@ -1331,9 +1332,33 @@ def webp(b):
     raise Fault("it is a WebP of a kind that is not known")
 
 
+def solid(b, needed):
+    """What is wrong with the model of the instrument (model.glb), or None. `needed`: the parts that are pressed"""
+    if b[:4] != b"glTF" or len(b) < 20 or b[16:20] != b"JSON":
+        return "it is not a binary glTF"
+    try:
+        g = loads(b[20 : 20 + int.from_bytes(b[12:16], "little")])
+        nodes, points = g["nodes"], [a["count"] for a in g["accessors"] if a["type"] == "SCALAR"]
+        names = {nodes[i].get("name") for i in g["scenes"][0]["nodes"]}
+        credit = g["asset"].get("copyright")
+    except (ValueError, KeyError, IndexError, TypeError) as e:
+        return f"it cannot be read ({type(e).__name__}: {e})"
+    if any("uri" in x for k in ("buffers", "images") for x in g.get(k, ())):
+        return "everything has to be inside of it"
+    if odd := set(g.get("extensionsRequired", ())) - {"KHR_mesh_quantization"}:
+        return f"the app does not know {min(odd)}"
+    if sum(points) > 3 * TRIANGLES:
+        return f"{sum(points) // 3} triangles, and the most is {TRIANGLES}"
+    if lost := sorted(needed - names):
+        return f"no node on top is called {lost[0]}, which is pressed"
+    if not credit:
+        return "asset.copyright: whose is it, and with which licence?"
+    return None
+
+
 def room(name):
     """How big a file of the teacher may be"""
-    return TUTOR if name.endswith(".json") else SOUND if name.endswith(".mp3") else PICTURE
+    return TUTOR if name.endswith(".json") else SOUND if name.endswith((".mp3", ".glb")) else PICTURE
 
 
 def told(s):
@@ -1527,7 +1552,7 @@ def tutor(files, languages):
                     return f"{n}: {'×'.join(map(str, webp(b)))} pixels, and the most is {WIDEST}"
             except Fault as e:
                 return f"{n}: {e}"
-        elif n != "voice.mp3":
+        elif n not in ("voice.mp3", "model.glb"):
             return f"{n}: it has no use here"
     t = x.get("teacher.json")
     if not t:
@@ -1564,6 +1589,12 @@ def tutor(files, languages):
         (w, h), (a, b) = webp(files[f"{i['grip']['picture']}.webp"]), i["grip"]["size"]
         if abs(w * b / (h * a) - 1) > 0.02:
             return f"instrument.grip.size: the picture is {w}×{h}, and not {a:g}×{b:g}"
+    if "model.glb" in files:
+        if "board" not in i:
+            return "model.glb: there is no instrument.board to say what its parts are"
+        used = {x for p in i.get("positions", ()) for x in (*p["press"], *p.get("half", ()))}
+        if e := solid(files["model.glb"], used):
+            return f"model.glb: {e}"
     if ("tones" in i) != ("voice.mp3" in files):
         return "instrument.tones and voice.mp3 go together: the notes of the guide, and where each one is"
     if i.get("tones"):
@@ -1610,7 +1641,9 @@ def teacher_of(folder, base, own):
     if not d.is_dir():
         return None
     files = {
-        p.name: p.read_bytes() for p in sorted(d.iterdir()) if p.suffix.lower() in (".json", ".webp", ".mp3")
+        p.name: p.read_bytes()
+        for p in sorted(d.iterdir())
+        if p.suffix.lower() in (".json", ".webp", ".mp3", ".glb")
     }
     langs = [n[:-5] for n in files if re.fullmatch(r"[a-z]{2,3}\.json", n)]
     if base in langs:

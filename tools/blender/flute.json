@@ -1,0 +1,41 @@
+{
+  "credit": "Flute by gnotev (blendswap.com/blend/12915), CC BY 4.0, with other materials",
+  "leave": ["Flute_Root"],
+  "axis": [0, 0.007, -0.061],
+  "shadow": 0.7,
+  "materials": {
+    "body": { "color": [0.8, 0.8, 0.79], "metal": 1, "rough": 0.2 },
+    "rods": { "color": [0.74, 0.74, 0.73], "metal": 1, "rough": 0.26 },
+    "keys": { "color": [0.9, 0.9, 0.88], "metal": 1, "rough": 0.14 }
+  },
+  "parts": {
+    "rods": {
+      "of": ["axle_.*", "main_axle", "la_si_axle.*", "lft_thmb_buts_axle", "SurfSphere.*", "Cylinder", "Cylinder\\.0(0[0-35689]|04|1\\d|2[3-6]|3[23])", "Circle.*", "Cube\\.00[2678]"],
+      "material": "rods"
+    },
+    "t": { "of": ["Cube\\.001"], "ends": [-1, 0.078], "material": "keys", "hinge": [-0.016, -0.04, -0.07], "rest": 3.5, "turn": -3.5, "with": ["tb"] },
+    "tb": { "of": ["Cube\\.001"], "ends": [0.078, 1], "material": "keys", "hinge": [-0.016, -0.04, -0.07], "rest": 3.5, "turn": -3.5 },
+    "x1": { "of": ["top3"], "material": "keys", "hinge": [-0.047, -0.015], "rest": 8, "turn": -8, "with": ["l1"] },
+    "l1": { "of": ["top4"], "material": "keys", "hinge": [-0.047, -0.015], "rest": 8, "turn": -8 },
+    "x2": { "of": ["re\\.001"], "material": "keys", "hinge": [-0.047, -0.015], "rest": 8, "turn": -8, "with": ["l2", "r1", "tb", "lv"] },
+    "l2": { "of": ["do"], "material": "keys", "hinge": [-0.047, -0.015], "rest": 8, "turn": -8 },
+    "l3": { "of": ["si"], "material": "keys", "hinge": [-0.0245, -0.002], "rest": 8, "turn": -8 },
+    "x3": { "of": ["la"], "material": "keys", "hinge": [-0.0245, -0.002], "turn": 8, "with": ["gs"] },
+    "gs": { "of": ["Cube\\.004"], "material": "keys", "hinge": [-0.0165, -0.019], "turn": -6 },
+    "x4": { "of": ["sol"], "material": "keys", "hinge": [-0.047, -0.015], "rest": 8, "turn": -8, "with": ["r1", "r2", "r3"] },
+    "r1": { "of": ["fa"], "material": "keys", "hinge": [-0.047, -0.015], "rest": 8, "turn": -8 },
+    "r2": { "of": ["mi"], "material": "keys", "hinge": [-0.047, -0.015], "rest": 8, "turn": -8 },
+    "r3": { "of": ["re"], "material": "keys", "hinge": [-0.047, -0.015], "rest": 8, "turn": -8 },
+    "lv": { "of": ["Cube\\.005"], "material": "keys", "hinge": [-0.047, -0.015], "turn": -7 },
+    "t1": { "of": ["btwn_fa-sol"], "material": "keys", "hinge": [-0.047, -0.015], "turn": -6 },
+    "t2": { "of": ["btwn_mi-fa"], "material": "keys", "hinge": [-0.047, -0.015], "turn": -6 },
+    "x5": { "of": ["top1"], "material": "keys", "hinge": [-0.0615, -0.0375], "turn": 8, "with": ["t2"] },
+    "x6": { "of": ["top1\\.001"], "material": "keys", "hinge": [-0.0615, -0.0375], "turn": 8, "with": ["t1"] },
+    "eb": { "of": ["re#"], "material": "keys", "hinge": [0.0315, -0.004], "turn": 7 },
+    "x7": { "of": ["Cylinder\\.007"], "material": "keys", "hinge": [0.0315, -0.004], "turn": 8, "with": ["eb"] },
+    "cs": { "of": ["Cube\\.003"], "material": "keys", "hinge": [0.0315, -0.004], "turn": 6 },
+    "c": { "of": ["Cylinder\\.034"], "material": "keys", "hinge": [0.0315, -0.004], "turn": 6 },
+    "x8": { "of": ["but_lower_2"], "material": "keys", "hinge": [0.0315, -0.004], "rest": -8, "turn": 8, "with": ["cs", "c"] },
+    "x9": { "of": ["but_lower_1"], "material": "keys", "hinge": [0.0315, -0.004], "rest": -8, "turn": 8, "with": ["c"] }
+  }
+}

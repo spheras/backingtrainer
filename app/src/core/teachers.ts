@@ -362,14 +362,27 @@ async function file(id: string, f: string): Promise<ArrayBuffer> {
     c = await box(id),
     hit = await c?.match(url);
   if (hit) return hit.arrayBuffer();
-  const b = await pull(`${l.url}teacher/${f}?v=${k.revision}`, f.endsWith('.mp3') ? TUTOR.mp3 : TUTOR.webp, {
-    bytes: k.files[f],
-  });
+  const kind = f.slice(f.lastIndexOf('.') + 1) as 'webp' | 'mp3' | 'glb',
+    b = await pull(`${l.url}teacher/${f}?v=${k.revision}`, TUTOR[kind], { bytes: k.files[f] });
   await c
     ?.put(url, new Response(b.slice(0), { headers: { 'content-length': String(b.byteLength) } }))
     .catch(() => {});
   return b;
 }
+/** The instrument that can be turned, for whoever asks for it; undefined if there is none */
+export const solidOf = (id: string) =>
+  kept.value[id]?.files['model.glb']
+    ? async () => {
+        const b = await file(id, 'model.glb'),
+          v = new DataView(b),
+          long = v.getUint32(12, true),
+          j = JSON.parse(new TextDecoder().decode(new Uint8Array(b, 20, long))) as Record<string, unknown[]>;
+        // Everything has to be inside: it is not to go and fetch anything
+        if ([...(j.buffers ?? []), ...(j.images ?? [])].some((x) => 'uri' in (x as object)))
+          throw new Refused('model.glb: something of it is outside');
+        return b;
+      }
+    : undefined;
 /** Throws away the drawings of before */
 async function clear(id: string, revision: string) {
   const c = await box(id);
