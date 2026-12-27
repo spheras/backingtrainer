@@ -203,6 +203,16 @@ export const READING: Subject = {
   id: 'reading',
   name: 'Reading',
   says: 'Notes on the staff, key signatures and accidentals, and following with the eyes what is heard',
+  by: {
+    name: nameIt,
+    find: findIt,
+    key: inKey,
+    lasts,
+    words: wordsOf,
+    order: inOrder,
+    ear: byEar,
+    twins,
+  },
   plan: {
     1: [
       [nameIt, 3],

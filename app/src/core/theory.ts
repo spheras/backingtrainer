@@ -1,6 +1,6 @@
 import { computed, shallowRef } from 'vue';
-import { passed, SUBJECTS, type Grade } from './exam';
-import { ofGrade, resultOf } from './honours';
+import { passed, sitting, SUBJECTS, type Exam, type Grade, type Test } from './exam';
+import { aboutFor, ofGrade, resultOf } from './honours';
 import { lang } from './i18n';
 import { kids, profile, saveProfile, tutorPrefs } from './state';
 import type { Studied } from './studied';
@@ -9,7 +9,11 @@ import { dayNo } from './tutor';
 
 /**
  * The class of reading and theory of the head of the academy, which is there for everybody, with a teacher or without one (docs/design/theory.md).
- * Its course is data of the app itself, and what is done is kept with the student, whoever their teacher is.
+ * Its courses are data of the app itself, and what is done is kept with the student, whoever their teacher is.
+ *
+ * A topic is built on others, its `needs`, and it is settled when its test is passed; one that has no test yet, when its lessons are over. Whoever
+ * comes from outside is believed: they say in which course they are, and, when a topic needs something that was never seen here, whether they know
+ * it. What they say once is kept, and not asked again. Nothing is closed: one may go in all the same.
  */
 export interface Chapter {
   id: string;
@@ -17,10 +21,13 @@ export interface Chapter {
   title: string;
   aim: string;
   lessons: string[];
+  /** the topics that it is built on */ needs?: string[];
+  /** how one knows that it is known */ test?: Test;
   /** what is practised in it without an end */ drill?: { subject: string; grade: Grade };
+  /** its number in the course: “2.6” */ number: string;
 }
 interface Book {
-  units: Chapter[];
+  units: Omit<Chapter, 'number'>[];
   lessons: Lesson[];
 }
 /* ── The book: it is only brought when somebody goes to this class ── */
@@ -41,8 +48,15 @@ const x = computed(() => {
   return (s: string) => (es && Object.hasOwn(es, s) ? es[s] : s);
 });
 export const chapters = computed<Chapter[]>(() =>
-  (book.value?.course.units ?? []).map((u) => ({ ...u, title: x.value(u.title), aim: x.value(u.aim) })),
+  (book.value?.course.units ?? []).map((u, _, l) => ({
+    ...u,
+    title: x.value(u.title),
+    aim: x.value(u.aim),
+    number: `${u.grade}.${l.filter((y) => y.grade === u.grade).indexOf(u) + 1}`,
+  })),
 );
+export const topic = (id: string) => chapters.value.find((u) => u.id === id);
+export const topicOf = (lesson: string) => chapters.value.find((u) => u.lessons.includes(lesson));
 const all = computed(() => new Map(book.value?.course.lessons.map((l) => [l.id, l])));
 export const titleOf = (id: string) => x.value(all.value.get(id)?.title ?? id);
 export function lessonFor(id: string): Lesson | undefined {
@@ -58,7 +72,40 @@ const keep = async (s: Partial<Studied>) => {
 };
 export const studied = (id: string) => done.value.has(id);
 export const doneIn = (u: Chapter) => u.lessons.filter(studied).length;
-export const over = (u: Chapter) => !!mine.value.known?.includes(u.id) || doneIn(u) === u.lessons.length;
+/** The test of a topic, as an exam that one takes */
+export function testOf(id: string): Exam | null {
+  const u = topic(id.replace(/^topic\./, ''));
+  if (!u?.test || !id.startsWith('topic.')) return null;
+  const say = x.value,
+    questions = u.test.questions?.map((q) => ({
+      ...q,
+      ask: say(q.ask),
+      say: q.say.map(say),
+      ...(q.why && { why: say(q.why) }),
+    }));
+  return sitting(
+    { id: u.id, title: u.title, says: u.aim, grade: u.grade, test: { ...u.test, questions } },
+    () => aboutFor(u.grade),
+  );
+}
+/** What comes of its test */
+export const markOf = (u: Chapter) => (u.test ? resultOf(`topic.${u.id}`) : undefined);
+/** Seen here, and passed: nobody has to say so */
+export const settled = (u: Chapter) => (u.test ? passed(markOf(u)) : doneIn(u) === u.lessons.length);
+/** They said that they know it */
+export const said = (u: Chapter) => !!mine.value.known?.includes(u.id);
+/** What is built on it can come */
+export const over = (u: Chapter) => settled(u) || said(u);
+/** What is before the course where one began, and has not been asked about yet */
+export const before = (u: Chapter) => {
+  const l = chapters.value;
+  return !over(u) && l.indexOf(u) < l.findIndex((y) => y.id === mine.value.from);
+};
+/** What a topic is built on, and is not settled */
+export const missing = (u: Chapter): Chapter[] =>
+  (u.needs ?? []).flatMap((id) => topic(id) ?? []).filter((y) => !over(y));
+/** What is built on it */
+export const opens = (u: Chapter): Chapter[] => chapters.value.filter((y) => y.needs?.includes(u.id));
 /** Whether it has been said where to begin. A child begins at the beginning, and is not asked. */
 export const begun = computed(() => kids.value || !!mine.value.from || mine.value.lessons.length > 0);
 /** The first unit left, from the one where one began on */
@@ -76,9 +123,23 @@ export const chapter = computed(() => {
   );
 });
 export const nextLesson = computed(() => chapter.value?.lessons.find((id) => !studied(id)));
-export const learnt = (id: string) =>
-  studied(id) ? undefined : keep({ lessons: [...mine.value.lessons, id] });
-export const skipOver = (u: Chapter) => keep({ known: [...(mine.value.known ?? []), u.id] });
+export async function learnt(id: string) {
+  await keep({
+    day: dayNo(Date.now()),
+    ...(!studied(id) && { lessons: [...mine.value.lessons, id] }),
+  });
+  // Theory has an end: from then on, all the time is for the instrument
+  const whole = begun.value && !chapter.value;
+  if (whole !== !!mine.value.whole) await keep({ whole });
+}
+/** A lesson was finished today */
+export const heldToday = computed(() => mine.value.day === dayNo(Date.now()));
+/** Of these topics, which a teacher asks for, the ones that are not known yet */
+export const wanting = (ids: string[] = []): Chapter[] =>
+  ids.flatMap((id) => topic(id) ?? []).filter((u) => !over(u));
+/** “I know this”, or “I do not, after all” */
+export const say = (u: Chapter, know: boolean) =>
+  keep({ known: [...(mine.value.known ?? []).filter((id) => id !== u.id), ...(know ? [u.id] : [])] });
 /** From the first unit of a grade, or from this one: it is gone over again if it was already known */
 export function beginAt(to: Chapter | Grade) {
   const u = typeof to === 'number' ? chapters.value.find((c) => c.grade >= to) : to;

@@ -1,12 +1,11 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
 import { Ear } from '../../audio/ear';
-import { drawnLine, lineNames, soundLine } from '../../core/doing';
+import { drawnLine, lineNames, soundLine, systems } from '../../core/doing';
 import { Echo, Notes } from '../../core/echo';
 import { single } from '../../core/fingers';
 import { t, tone } from '../../core/i18n';
 import { finger } from '../../core/notes';
-import type { Snippet } from '../../core/snippet';
 import type { Hands, Page } from '../../core/teachers';
 import Board from '../Board.vue';
 import Icon from '../Icon.vue';
@@ -30,19 +29,8 @@ const tool = useTool(),
   heard = computed(() => soundLine(p.of, up.value)),
   notes = computed(() => heard.value.notes.map((n) => n[2])),
   /** on a phone, two bars at a time, that can be read */ sheets = computed(() => {
-    const all = drawnLine(p.of),
-      l = all.bars,
-      two = narrow && l.length > 2,
-      out: { of: Snippet; from: number; to: number }[] = [];
-    for (let i = 0, from = 0; i < l.length;) {
-      const next = !two || l.length - i <= 3 ? l.length : i + 2,
-        b = l.slice(i, next),
-        to = from + b.flat().filter((x) => typeof x.n === 'string').length;
-      out.push({ of: { ...all, bars: b, ...(i && { meter: undefined }) }, from, to });
-      i = next;
-      from = to;
-    }
-    return out;
+    const all = drawnLine(p.of);
+    return systems(all, narrow && all.bars.length > 2 ? 2 : Infinity);
   }),
   words = computed(() => p.of.words ?? lineNames(p.of).map(tone)),
   places = computed(() => notes.value.map((n) => placesOf(tool.value, n)[0])),

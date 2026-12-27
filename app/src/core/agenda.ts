@@ -43,7 +43,11 @@ import {
 import { phrase, teacher, type Lesson } from './teachers';
 import { ahead, type Classes, type Plan } from './remind';
 import { dayNo } from './tutor';
-import { go, swap } from './nav';
+import { rungs, type Ladder } from './ladder';
+import { begun as begunTheory, chapter, chapters, heldToday, nextLesson, wanting } from './theory';
+import './reads';
+import { climbOf, practice, trainedToday } from './training';
+import { go, swap, type Route } from './nav';
 
 /** What is done in class today, in order and in one list, whatever each thing is: homework of another day, a lesson, the steps with music, and an
  *  exam if there is one to propose. The page of the class shows it, and its one button goes through it. */
@@ -58,6 +62,7 @@ export type Item = {
   | { is: 'lesson'; lesson: Lesson }
   | { is: 'step'; step: Step }
   | { is: 'exam'; id: string }
+  | { is: 'theory'; to: Partial<Route> }
 );
 const EXAM = 5;
 const cut = (s: string) => {
@@ -73,6 +78,42 @@ export const homework = (h: Task & { done: boolean }): Item => ({
   minutes: minutesOf.task,
   done: h.done,
   task: h,
+});
+/** The topics that the unit is built on, and which are not known yet */
+export const lacking = computed(() => wanting(unit.value?.needs));
+/** The time with the head of the academy: what the instrument is waiting for, a lesson of the course, or whole pages to read, in turns */
+const theory = computed<Item[]>(() => {
+  const minutes = today.value.theory;
+  if (!minutes || !chapters.value.length) return [];
+  const first = lacking.value[0],
+    lesson = nextLesson.value,
+    day = dayNo(Date.now()),
+    ladder: Ladder = (day >> 1) % 2 ? 'reading' : 'rhythm',
+    pages = !!lesson && begunTheory.value && !first && day % 2 === 1,
+    rung = climbOf(ladder).at;
+  return [
+    {
+      is: 'theory',
+      key: 'theory',
+      title: t('With Maestro Tutti'),
+      says: !begunTheory.value
+        ? t('To read and to understand what you play: where do we begin?')
+        : first
+          ? t('First, what this unit is built on: {0}', first.title)
+          : pages || !chapter.value
+            ? t('Whole scores to read: {0}', t(rungs(ladder)[rung - 1].title))
+            : chapter.value.title,
+      minutes,
+      done: today.value.skip.includes('theory') || heldToday.value || trainedToday.value > 1,
+      to: !begunTheory.value
+        ? { theory: '' }
+        : first
+          ? { theory: `@${first.id}` }
+          : pages || !lesson
+            ? practice(ladder, rung)
+            : { theory: lesson },
+    },
+  ];
 });
 export const agenda = computed<Item[]>(() => {
   const x = today.value,
@@ -119,6 +160,7 @@ export const agenda = computed<Item[]>(() => {
     e = proposed.value;
   return [
     ...old,
+    ...theory.value,
     ...learn,
     ...steps,
     ...(e
@@ -158,6 +200,7 @@ export async function start(x: Item, then = false) {
   if (x.is === 'lesson')
     return to({ learn: x.lesson.id, lesson: true, piece: null, stand: false, loop: null });
   if (x.is === 'exam') return to({ exam: x.id });
+  if (x.is === 'theory') return to({ ...x.to, piece: null, stand: false, loop: null, learn: null });
   const id = x.is === 'task' ? x.task.piece : x.step.piece,
     bars = x.is === 'task' ? x.task.bars : x.step.bars;
   void patchState(id, { rate: x.is === 'task' ? x.task.rate : pace(id) });
@@ -174,7 +217,8 @@ export async function start(x: Item, then = false) {
 /** Not today; or, if it was passed over, today after all */
 export async function pass(x: Item) {
   await settle();
-  if (x.is === 'step') await (x.done ? unskip(x.step) : skip(x.step));
+  const what = x.is === 'step' ? x.step.piece : x.is;
+  if (x.is === 'step' || x.is === 'theory') await (x.done ? unskip : skip)(what);
   if (x.is === 'lesson') await swapLesson(x.lesson.id);
 }
 

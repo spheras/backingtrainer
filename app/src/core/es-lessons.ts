@@ -70,4 +70,77 @@ export const LESSONS: Record<string, string> = {
   'Well done! With this one the grade is over: its exams are waiting for you.':
     '¡Muy bien! Con esta has terminado el grado: te esperan sus exámenes.',
   'Well done! With this one the unit is over.': '¡Muy bien! Con esta has terminado la unidad.',
+  /* The syllabus, its topics and whole pages */
+  'This topic is settled: you have passed its test. You can take it again whenever you like.':
+    'Este tema ya está asentado: has pasado su prueba. Puedes repetirla cuando quieras.',
+  'Begin the test': 'Empezar la prueba',
+  'Topic settled': 'Tema asentado',
+  'Course {0}': 'Curso {0}',
+  'Topic {0}': 'Tema {0}',
+  'First: {0}': 'Antes: {0}',
+  'Take the test': 'Hacer la prueba',
+  'See the topic': 'Ver el tema',
+  'The syllabus': 'El temario',
+  Courses: 'Cursos',
+  Settled: 'Asentado',
+  'Built on: {0}': 'Antes: {0}',
+  '{0} of {1} lessons': '{0} de {1} lecciones',
+  'You can begin it': 'Puedes empezarlo',
+  'The signature says nothing about {0}. Look at which sign it is.':
+    'La armadura no dice nada del {0}. Mira bien qué signo hay.',
+  'That {0} was right. Listen again, and follow it with your finger.':
+    'Ese {0} estaba bien. Escucha otra vez, y síguela con el dedo.',
+  'That is one of them: {0}.': 'Esa es una: {0}.',
+  'You have them all.': 'Ya las tienes todas.',
+  'Mended! Now it sounds as it should.': '¡Arreglada! Ahora suena como debe.',
+  'Look: the signs have gone to the beginning, all in one. It sounds the same, and there is less to read.':
+    'Mira: los signos se han ido al principio, todos en uno. Suena igual, y hay menos que leer.',
+  'Write them only once': 'Escribirlos una sola vez',
+  'First only its rhythm, from beginning to end. Touch the drum, count, and go in.':
+    'Primero solo el ritmo, de principio a fin. Toca el tambor, cuenta y entra.',
+  'Now its notes. There is no hurry: the music waits for you.':
+    'Ahora sus notas. No hay prisa: la música te espera.',
+  'That was {0}. Look at the signature: here it is {1}.': 'Eso era {0}. Mira la armadura: aquí es {1}.',
+  'Not that one. Look: in which line is it, or in which space?':
+    'Esa no. Mira: ¿en qué línea está, o en qué espacio?',
+  'It is {0}.': 'Es {0}.',
+  'The whole page, and not a single slip. Bravo!': 'La página entera, y ni un solo tropiezo. ¡Bravo!',
+  'You have read the whole page. {0} of {1} at the first touch.':
+    'Has leído la página entera. {0} de {1} al primer toque.',
+  'The whole page in its place! You could play in a band.':
+    '¡La página entera en su sitio! Podrías tocar en una banda.',
+  '{0} of {1} in their place. Once more, and count aloud.':
+    '{0} de {1} en su sitio. Otra vez, y cuenta en voz alta.',
+  'Its rhythm': 'Su ritmo',
+  'Its notes': 'Sus notas',
+  'at the first touch': 'al primer toque',
+  'of those that the signature changes': 'de las que cambia la armadura',
+  'Now its notes': 'Ahora sus notas',
+  'Say that again': 'Repíteme eso',
+  'Well done! You have been through the whole topic. A short test, and we will know that it is yours.':
+    '¡Bien hecho! Has recorrido el tema entero. Una prueba corta, y sabremos que ya es tuyo.',
+  'The test of this topic': 'La prueba de este tema',
+  'This topic is settled. Come in whenever you like: going over things is also learning.':
+    'Este tema está asentado. Entra cuando quieras: repasar también es aprender.',
+  'This topic is built on another one. Is it clear to you? Show me with its test, or go over it first.':
+    'Este tema se apoya en otro. ¿Lo tienes claro? Demuéstramelo con su prueba, o repásalo antes.',
+  'This topic is built on others. Are they clear to you? Show me with their tests, or go over them first.':
+    'Este tema se apoya en otros. ¿Los tienes claros? Demuéstramelo con sus pruebas, o repásalos antes.',
+  'You have done all its lessons. With its test we will know that it is yours.':
+    'Has hecho todas sus lecciones. Con la prueba sabremos que ya es tuyo.',
+  'We go on where we were.': 'Seguimos donde estábamos.',
+  'Let us see it slowly, from the beginning.': 'Vamos a verlo despacio, desde el principio.',
+  'What you need to know first': 'Lo que hay que saber antes',
+  'Still to be settled': 'Sin asentar todavía',
+  Test: 'Prueba',
+  'Go over it': 'Repasar',
+  'Its lessons': 'Sus lecciones',
+  'Passed without a mistake': 'Superada sin un fallo',
+  'Passed: {0} of {1}': 'Superada: {0} de {1}',
+  'So far, {0} of {1}. With {2} it is passed.': 'Por ahora, {0} de {1}. Con {2} se supera.',
+  '{0} questions. If you know it already, begin here.': '{0} preguntas. Si ya te lo sabes, empieza por aquí.',
+  'Go in all the same': 'Entrar de todos modos',
+  'What comes after it': 'Lo que viene después',
+  'These topics are built on this one.': 'Estos temas se apoyan en este.',
+  'Follow the course from here': 'Seguir el curso desde aquí',
 };

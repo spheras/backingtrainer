@@ -3,6 +3,7 @@ import type { Tone } from '../audio/voice';
 import { OURS } from './homes';
 import { drawer, libraries, shelves, type Library } from './libraries';
 import type { Game } from './echo';
+import type { Clef } from './snippet';
 import type { Brought, Written } from './exam/brought';
 import { db, getKV, setKV } from './db';
 import { pull, Trouble } from './door';
@@ -30,6 +31,7 @@ export interface Unit {
   studies: string[];
   /** to choose from: one or two finish the unit */ works: string[];
   /** for two */ duet?: string;
+  /** the topics of theory that it is built on (core/academy/course.json) */ needs?: string[];
   /** about the instrument itself, before playing */ lessons?: string[];
 }
 /** Something about the instrument itself: how to hold it, how to blow, how some notes are made */
@@ -52,12 +54,24 @@ export interface Line {
   key?: number;
   meter?: [number, number];
   bpm?: number;
+  clef?: Clef;
+}
+/** What a teacher says while pointing at the music */
+export interface Beat {
+  says: string;
+  /** these notes, counted from 0 */ notes?: number[];
+  /** or one of the signs at the beginning */ sign?: 'clef' | 'key' | 'meter';
+  /** it is heard, too */ hear?: boolean;
 }
 /** A page of a lesson: something to see or to do, one thing in each (docs/design/lessons.md) */
 export interface Page {
   says: string;
   picture?: string;
   hands?: Hands;
+  /** what may go wrong here, as whoever it happens to would say it, and what is to be done then */ help?: {
+    if: string;
+    do: string;
+  }[];
   /** the instrument, with these parts pressed; `off`, only the hands on it */ show?: {
     press?: string[];
     half?: string[];
@@ -89,9 +103,30 @@ export interface Page {
   ask?: Written;
   /** cards to be put in their order */ order?: { says: string; picture?: string }[];
   /** what to look at in oneself. Nobody answers: only for the body and the instrument */ check?: string[];
+  /** music on the wall: it stays there, and the teacher goes on explaining it, a thing at a time */ tell?: Line & {
+    /** what it is, and whose */ by?: string;
+    /** with what the page says */ hear?: boolean;
+    /** what comes after that */ beats: Beat[];
+  };
+  /** the notes with a sharp or a flat are looked for. They are written without it, and it sounds wrong until each one is mended; with a `key`,
+   *  the ones that the signature changes, and nothing sounds wrong */
+  mend?: Line & {
+    /** once they are all mended, their signs are gathered into this signature */ gather?: number;
+  };
+  /** a whole page of music, tapped on a drum and touched on the drawn instrument, for as long as it takes */ score?: Line & {
+    title: string;
+    by?: string;
+    ways?: ('drum' | 'keys')[];
+    /** the key is not lit when it goes wrong */ alone?: boolean;
+  };
   /** music to look at, that sounds when touched */ staff?: Line & { names?: boolean };
   /** notes to be put on the stave, or on a keyboard */ place?: { notes: number[]; on?: 'staff' | 'keys' };
-  /** questions that the app writes */ drill?: { subject: string; grade: number; long?: number };
+  /** questions that the app writes */ drill?: {
+    subject: string;
+    grade: number;
+    long?: number;
+    /** only about these things (`by`, in core/exam) */ only?: string[];
+  };
 }
 /** Something of the instrument, as it is drawn for the fingers: a hole, a key, or its body, which nobody presses */
 export interface Part {
@@ -257,7 +292,18 @@ export const pageIn = (p: Page, x: (s: string) => string): Page => ({
   ...(p.ask && {
     ask: { ...p.ask, ask: x(p.ask.ask), say: p.ask.say.map(x), ...(p.ask.why && { why: x(p.ask.why) }) },
   }),
+  ...(p.help && { help: p.help.map((h) => ({ if: x(h.if), do: x(h.do) })) }),
   ...(p.order && { order: p.order.map((c) => ({ ...c, says: x(c.says) })) }),
+  ...(p.tell && {
+    tell: {
+      ...p.tell,
+      ...(p.tell.by && { by: x(p.tell.by) }),
+      beats: p.tell.beats.map((b) => ({ ...b, says: x(b.says) })),
+    },
+  }),
+  ...(p.score && {
+    score: { ...p.score, title: x(p.score.title), ...(p.score.by && { by: x(p.score.by) }) },
+  }),
   ...(p.check && { check: p.check.map(x) }),
   ...(p.tune?.words && { tune: { ...p.tune, words: p.tune.words.map(x) } }),
   ...(p.clap?.words && { clap: { ...p.clap, words: p.clap.words.map(x) } }),

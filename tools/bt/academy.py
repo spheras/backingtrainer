@@ -15,12 +15,28 @@ COURSE = lib.record(
     "units lessons",
     units=lib.many(
         lib.record(
-            "id grade title aim lessons drill",
+            "id grade title aim lessons drill needs",
             id=lib.like(lib.NAME),
             grade=lib.number(1, 5, "integer"),
             title=lib.text(80, 1),
             aim=lib.text(240, 1),
             lessons=lib.many(lib.like(lib.NAME), 12, 1),
+            needs=lib.many(lib.like(lib.NAME), 8),  # the topics that it is built on, all of them before it
+            test=lib.record(  # how one knows that it is known
+                "long",
+                long=lib.number(4, 12, "integer"),
+                rules=lib.many(  # questions that the app writes
+                    lib.record(
+                        "subject kind grade many",
+                        subject={"enum": ["reading", "rhythm", "theory"]},
+                        kind=lib.like(lib.NAME),
+                        grade=lib.number(1, 5, "integer"),
+                        many=lib.number(1, 12, "integer"),
+                    ),
+                    8,
+                ),
+                questions=lib.many(lib.record("ask say why", **lib.QUESTION), 60),
+            ),
             drill=lib.record(  # what is practised in it without an end
                 "subject grade",
                 subject={"enum": ["reading", "rhythm", "theory"]},
@@ -44,6 +60,8 @@ OURS = {"id": "keyboard", "transpose": 0}
 def spoken(c):
     for u in c["units"]:
         yield from (u["title"], u["aim"])
+        for q in u.get("test", {}).get("questions", ()):
+            yield from (q["ask"], *q["say"], q["why"])
     for l in c["lessons"]:
         yield l["title"]
         for s in l["steps"]:
@@ -65,6 +83,23 @@ def faults(c, es):
     grades = [u["grade"] for u in c["units"]]
     if grades != sorted(grades):
         yield "units: the grades are not in order"
+    if {k: [u["id"] for u in c["units"] if u["grade"] == k] for k in lib.THEORY} != lib.THEORY:
+        yield "THEORY, in bt/library.py, does not say the same topics in the same courses"
+    before = []
+    for u in c["units"]:
+        for x in u["needs"]:
+            if x not in before:
+                yield f"{u['id']}: it is built on {x}, which does not come before"
+        before.append(u["id"])
+        if t := u.get("test"):
+            rules, own = sum(r["many"] for r in t.get("rules", ())), len(t.get("questions", ()))
+            if rules + own < t["long"]:
+                yield f"{u['id']}: its test asks {t['long']}, and there are {rules + own}"
+            if own and rules + own < t["long"] + 2:
+                yield f"{u['id']}: its test would nearly always be the same"
+            for q in t.get("questions", ()):
+                if len({x.casefold() for x in q["say"]}) < len(q["say"]):
+                    yield f"{u['id']}: two answers are the same: {q['ask']}"
     for l in c["lessons"]:
         for n, s in enumerate(l["steps"], 1):
             at = f"{l['id']}, page {n}: "
@@ -76,13 +111,13 @@ def faults(c, es):
                 yield at + "nobody can answer a list: something to do, that the app hears or sees"
             if (d := s.get("drill")) and d["subject"] not in ("reading", "rhythm", "theory"):
                 yield at + f"there is no drill of {d['subject']}"
-            for k in ("tune", "clap", "staff", "ask"):
+            for k in ("tune", "clap", "staff", "ask", "tell", "mend", "score"):
                 music = s.get(k, {}).get("music")
                 if not music:
                     continue
                 n4, of = s[k].get("meter", (0, 4))
                 for b in music.split("|"):
-                    long = sum(float(x.split(":")[1]) if ":" in x else 1 for x in b.split())
+                    long = sum(map(lib.lasts, b.split()))
                     if n4 and "|" in music and abs(long - n4 * 4 / of) > 1e-6:
                         yield at + f"{k}: a bar of {long:g} quarters: {b.strip()}"
         if sum(any(k in s for k in lib.DOING) for s in l["steps"]) * 2 < len(l["steps"]):

@@ -22,6 +22,7 @@ import { kind } from '../core/notes';
 import { LEVELS } from '../core/practice';
 import { profile } from '../core/state';
 import { hired } from '../core/teacher';
+import { testOf } from '../core/theory';
 import { dress, instrument, teacher } from '../core/teachers';
 import { engine } from '../audio/engine';
 import { warmUp } from '../score/client';
@@ -34,7 +35,7 @@ import WorkMark from '../ui/WorkMark.vue';
 import type { Pose } from '../ui/Face.vue';
 /** The exams (docs/design/exams.md): the hall with all of them, and one of them: what is in it, its ten questions, and how it went. Practising is
  *  the same without an end, and with the answer at once. */
-const one = examOf(route.exam ?? '');
+const one = testOf(route.exam ?? '') ?? examOf(route.exam ?? '');
 if (teacher.value) void dress(teacher.value.id);
 onMounted(warmUp);
 const here = computed(() => (hired.value ? teacher.value : null)),
@@ -103,6 +104,8 @@ const ready = computed(() => !!q.value && answered(q.value, given.value[at.value
 /* ── What is said ── */
 const door = computed(() => {
   const r = old.value;
+  if (one!.topic && passed(r))
+    return t('This topic is settled: you have passed its test. You can take it again whenever you like.');
   if (honours(r))
     return t('This one you have without a single mistake. You can take it again whenever you like.');
   if (passed(r))
@@ -129,7 +132,7 @@ const diploma = computed(
 /** The one that comes after this */
 const following = computed<Exam | null>(() => {
   const g = one?.grade;
-  if (!g) return null;
+  if (!g || one.topic) return null;
   const s = subjects.value.find((y) => !passed(resultOf(idOf(y, g))));
   return s ? ofGrade(s, g) : g < 5 ? ofGrade(subjects.value[0], (g + 1) as Grade) : null;
 });
@@ -232,7 +235,14 @@ const FEW = 5,
       </template>
 
       <template v-else-if="is === 'door'">
-        <Teacher v-if="here" :text="door" :size="128" pose="hold" stage />
+        <Teacher
+          v-if="here || one.topic"
+          :text="door"
+          :size="128"
+          pose="hold"
+          :head="one.topic ? 'book' : undefined"
+          stage
+        />
         <p v-else class="lead">{{ door }}</p>
         <section class="panel in">
           <Seal :grade="one.grade ?? ''" :state="seal(one.id)" />
@@ -242,19 +252,27 @@ const FEW = 5,
           </div>
         </section>
         <div class="acts">
-          <button class="btn main big" @click="begin('exam')">{{ t('Begin the exam') }}</button><button
+          <button class="btn main big" @click="begin('exam')">
+            {{ one.topic ? t('Begin the test') : t('Begin the exam') }}</button><button
             class="btn soft big"
             @click="begin('practice')"
           >
             {{ t('Practise') }}</button
-          ><button v-if="passed(old)" class="btn soft big" @click="paper = true">
+          ><button v-if="passed(old) && !one.topic" class="btn soft big" @click="paper = true">
             <Icon name="file" />{{ t('Your certificate') }}
           </button>
         </div>
       </template>
 
       <template v-else-if="is === 'end'">
-        <Teacher v-if="here" :text="verdict.text" :size="128" :pose="verdict.pose" stage />
+        <Teacher
+          v-if="here || one.topic"
+          :text="verdict.text"
+          :size="128"
+          :pose="verdict.pose"
+          :head="one.topic ? (pass ? 'arms' : 'book') : undefined"
+          stage
+        />
         <p v-else class="lead">{{ verdict.text }}</p>
         <section class="panel in mark" :class="{ pass }">
           <Seal
@@ -265,11 +283,20 @@ const FEW = 5,
             >{{ ok }}<small>/{{ list.length }}</small></strong
           >
           <span class="grow">{{
-            pass ? t('Exam passed') : t('{0} right answers are needed', enough(list.length))
+            pass
+              ? one.topic
+                ? t('Topic settled')
+                : t('Exam passed')
+              : t('{0} right answers are needed', enough(list.length))
           }}</span>
         </section>
         <div class="acts">
-          <button v-if="pass" class="btn main big" @click="paper = true">
+          <button v-if="pass && one.topic" class="btn main big" @click="back()">
+            {{ t('Go on') }}</button><button
+            v-if="pass && !one.topic"
+            class="btn main big"
+            @click="paper = true"
+          >
             <Icon name="file" />{{ t('Your certificate') }}</button
           ><button v-if="pass && following" class="btn soft big" @click="back()">
             {{ t('Another exam') }}</button

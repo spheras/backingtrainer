@@ -306,6 +306,7 @@ export const THEORY: Subject = {
   id: 'theory',
   name: 'Theory',
   says: 'Signs and words of the score, scales, intervals and forms',
+  by: { word, mark, fact: know, signature: keyOf, interval, degree, relative, arpeggio, whose, fits },
   plan: {
     1: [
       [know, 4],

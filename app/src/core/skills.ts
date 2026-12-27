@@ -1,4 +1,5 @@
 import type { PieceCard, PieceInfo } from './types';
+import { rungsOf } from './figures';
 import { interp } from './time';
 import { signature } from './filter';
 
@@ -20,6 +21,8 @@ export interface Traits {
   /** longest stretch, in seconds, without two of rest */ span: number;
   notes: number;
   /** of tools/bt/level.py */ points: number;
+  /** the rungs of the training of rhythm and of reading where one can read it (core/figures.ts) */ rhythm?: number;
+  reading?: number;
 }
 
 type Anchors = [measure: number, level: number][];
@@ -104,7 +107,7 @@ export const asks = (r: Traits, rate = 1): Asks => ({
   stamina: along(ANCHORS.stamina, r.span / rate),
 });
 
-export type Tune = Pick<PieceInfo, 'solo' | 'map' | 'beat' | 'keyName'>;
+export type Tune = Pick<PieceInfo, 'solo' | 'map' | 'beat' | 'keyName'> & Partial<Pick<PieceInfo, 'meter'>>;
 /** The value that leaves this share of the list below it */
 const cut = (l: number[], share: number) => {
   const s = [...l].sort((a, b) => a - b);
@@ -170,6 +173,7 @@ export function traits(p: Tune, points: number): Traits {
     span: Math.round(Math.max(...a.since.map((s, i) => s + a.long[i]))),
     notes: n,
     points: near(points, 1),
+    ...(p.meter && rungsOf({ ...p, meter: p.meter })),
   };
 }
 /** When a score could not be measured: what its card says, and the usual of its level for the rest */

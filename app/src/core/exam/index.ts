@@ -13,6 +13,7 @@ import { Luck, NOBODY, type About, type Grade, type Make, type Question, type Su
  */
 export * from './question';
 export { soundOf } from './beats';
+export { sitting, type Rule, type Test } from './topic';
 export { bars, brought, question, sung, type Brought, type Written } from './brought';
 /** A new subject goes here, and nowhere else */
 export const SUBJECTS: Subject[] = [READING, RHYTHM, THEORY, POSITIONS];
@@ -29,9 +30,10 @@ export interface Exam {
   /** how many are asked */ long: number;
   questions: () => Question[];
   /** one more, to practise */ another: (before?: Question) => Question;
+  /** the topic of the class of theory that it closes (topic.ts): it has no certificate */ topic?: string;
 }
 
-const keyIn = (q: Question) => JSON.stringify([q.ask, q.music ?? q.heard ?? q.midi]);
+export const keyIn = (q: Question) => JSON.stringify([q.ask, q.music ?? q.heard ?? q.midi]);
 /** The questions of an exam, mixed, none twice. Fewer, if there is not enough to ask about. */
 export function questions(
   subject: Subject,
@@ -65,12 +67,14 @@ export function another(
   about: About,
   before?: Question,
   dice: Dice = Math.random,
+  /** only these kinds */ only?: string[],
 ): Question {
   const r = new Luck(dice),
-    bag = subject.plan[grade].flatMap(([m, n]) => Array<Make>(n).fill(m));
+    bag = only?.map((x) => subject.by[x]) ?? subject.plan[grade].flatMap(([m, n]) => Array<Make>(n).fill(m));
   for (let k = 0; ; k++) {
     const q = r.one(bag)(grade, r, about);
-    if (q && (k > 60 || !before || (keyIn(q) !== keyIn(before) && q.topic !== before.topic))) return q;
+    if (q && (k > 60 || !before || (keyIn(q) !== keyIn(before) && (!!only || q.topic !== before.topic))))
+      return q;
     if (k > 400) throw new Error('nothing to ask');
   }
 }

@@ -197,6 +197,7 @@ export const RHYTHM: Subject = {
   id: 'rhythm',
   name: 'Rhythm',
   says: 'Figures and rests, bars and meters, telling rhythms by ear, and tapping them',
+  by: { hear: hearIt, tap: tapIt, long: lengthOf, missing, meter: whichMeter, fits },
   plan: {
     1: [
       [lengthOf, 2],

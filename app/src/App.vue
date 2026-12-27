@@ -29,6 +29,7 @@ const Progress = defineAsyncComponent(() => import('./screens/Progress.vue')),
   Bench = defineAsyncComponent(() => import('./screens/Bench.vue')),
   Learn = defineAsyncComponent(() => import('./screens/Learn.vue')),
   Theory = defineAsyncComponent(() => import('./screens/Theory.vue')),
+  Train = defineAsyncComponent(() => import('./screens/Train.vue')),
   Exam = defineAsyncComponent(() => import('./screens/Exam.vue')),
   Prizes = defineAsyncComponent(() => import('./screens/Prizes.vue')),
   Beats = defineAsyncComponent(() => import('./screens/Beats.vue')),
@@ -80,6 +81,7 @@ const deep = computed(
     route.bench ||
     route.learn !== null ||
     route.theory !== null ||
+    route.train !== null ||
     !!route.game ||
     route.hero !== null ||
     route.exam !== null ||
@@ -95,7 +97,7 @@ const DRAWN: Record<string, string> = {
 <template>
   <AsApp v-if="!advised" />
   <Welcome v-else-if="!profile" />
-  <template v-else-if="card && route.stand"><Stand :key="card.id" :card="card" /></template>
+  <template v-else-if="card && route.stand"><Stand :key="`${card.id}${route.hand}`" :card="card" /></template>
   <div v-else class="shell" :class="{ deep }">
     <Meadow v-if="kids" />
     <main class="body">
@@ -110,14 +112,13 @@ const DRAWN: Record<string, string> = {
       /><Exam v-else-if="route.exam !== null" :key="route.exam" /><Learn
         v-else-if="route.learn !== null"
         :key="route.learn"
-      /><Theory v-else-if="route.theory !== null || (route.tab === 'class' && !hired)" /><KidClass
-        v-else-if="route.tab === 'class' && kids"
-      /><Class v-else-if="route.tab === 'class'" /><Library
-        v-else-if="route.tab === 'library'"
-        :opened="last"
-      /><Progress v-else-if="route.tab === 'progress'" /><Tuner v-else-if="route.tab === 'tuner'" /><Settings
-        v-else
-      />
+      /><Train v-else-if="route.train !== null" /><Theory
+        v-else-if="route.theory !== null || (route.tab === 'class' && !hired)"
+      /><KidClass v-else-if="route.tab === 'class' && kids" /><Class
+        v-else-if="route.tab === 'class'"
+      /><Library v-else-if="route.tab === 'library'" :opened="last" /><Progress
+        v-else-if="route.tab === 'progress'"
+      /><Tuner v-else-if="route.tab === 'tuner'" /><Settings v-else />
     </main>
     <nav v-if="!deep" :aria-label="t('Sections')">
       <button

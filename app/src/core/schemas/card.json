@@ -213,6 +213,16 @@
           "type": "number",
           "minimum": 0,
           "maximum": 100
+        },
+        "rhythm": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 40
+        },
+        "reading": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 40
         }
       }
     }

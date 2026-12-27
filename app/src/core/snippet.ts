@@ -36,7 +36,16 @@ export interface Snippet {
   /** how long each group of beams is, in quarters, if it is not the beat */ groups?: number[];
   /** the last bar line: the end, a repeat, or an open bar */ end?: 'end' | 'repeat' | 'plain';
   /** only the rhythm: one line, all in the same place */ rhythm?: boolean;
+  /** which clef, if it is not the treble one */ clef?: Clef;
 }
+/** Treble, bass, alto, and the treble one an octave higher, of the recorder */
+export type Clef = 'G' | 'F' | 'C' | 'G8';
+const CLEF: Record<Clef, string> = {
+  G: '<sign>G</sign><line>2</line>',
+  F: '<sign>F</sign><line>4</line>',
+  C: '<sign>C</sign><line>3</line>',
+  G8: '<sign>G</sign><line>2</line><clef-octave-change>1</clef-octave-change>',
+};
 const DIV = 24,
   WHOLE: [d: number, type: string, dots: number][] = [
     [4, 'whole', 0],
@@ -199,7 +208,7 @@ export function engrave(s: Snippet): string {
       : `<attributes><divisions>${DIV}</divisions><key><fifths>${fifths}</fifths></key>${s.meter ? `<time><beats>${beats}</beats><beat-type>${value}</beat-type></time>` : ''}${
           s.rhythm
             ? '<staff-details><staff-lines>1</staff-lines></staff-details><clef><sign>percussion</sign></clef>'
-            : '<clef><sign>G</sign><line>2</line></clef>'
+            : `<clef>${CLEF[s.clef ?? 'G']}</clef>`
         }</attributes>`;
     return `<measure number="${b + 1}">${head}${notes.join('')}${line}</measure>`;
   });

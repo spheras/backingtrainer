@@ -1,15 +1,18 @@
 import { nextTick, reactive, ref } from 'vue';
 import type { Game } from './echo';
+import type { Ladder } from './ladder';
 
 export type Tab = 'class' | 'library' | 'progress' | 'tuner' | 'settings';
 export interface Route {
   tab: Tab;
   piece: string | null;
   stand: boolean;
+  /** at the stand, its rhythm or its notes are read with a finger, instead of being played */ hand: Ladder | null;
   importing: boolean;
   /** choosing an exercise */ bench: boolean;
   /** a lesson about the instrument; '', all its notes */ learn: string | null;
   /** the class of reading and theory: a lesson; '', its page */ theory: string | null;
+  /** the training of reading and rhythm: “rhythm.7”, a rung; '', both ladders */ train: string | null;
   /** playing by ear with the teacher, or the machine of rhythms */ game: Game | 'beat' | null;
   /** the rain of notes, with this work; '', to choose one */ hero: string | null;
   /** an exam, “rhythm.2”; '', all of them */ exam: string | null;
@@ -23,10 +26,12 @@ const HOME: Route = {
   tab: 'library',
   piece: null,
   stand: false,
+  hand: null,
   importing: false,
   bench: false,
   learn: null,
   theory: null,
+  train: null,
   game: null,
   hero: null,
   exam: null,
@@ -90,7 +95,15 @@ export function perform(piece: string) {
   push();
   push();
   return change('open', () =>
-    Object.assign(route, { piece, stand: true, loop: null, suite: false, flowing: false, lesson: false }),
+    Object.assign(route, {
+      piece,
+      stand: true,
+      hand: null,
+      loop: null,
+      suite: false,
+      flowing: false,
+      lesson: false,
+    }),
   );
 }
 /** Changes screen without leaving a step to come back to */

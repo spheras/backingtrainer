@@ -24,7 +24,12 @@ import {
   toast,
 } from '../core/state';
 import { back, go, tab } from '../core/nav';
-import { takeUp, teaching, today } from '../core/teacher';
+import { NAME, takeUp, teaching, today } from '../core/teacher';
+import { within } from '../core/coach';
+import { known as taught, taughtIn } from '../core/notes';
+import type { Ladder } from '../core/ladder';
+import { toRead } from '../core/reads';
+import { openBook } from '../core/theory';
 import { playable } from '../core/games';
 import { figure, said } from '../core/audition';
 import { markOfWork } from '../core/honours';
@@ -47,6 +52,7 @@ const info = shallowRef<PieceInfo>(),
   st = computed(() => stateOf(p.card.id));
 onMounted(async () => {
   warmUp();
+  if (profile.value?.academy) void openBook().catch(() => {});
   info.value = await pieceInfo(p.card).catch(() => undefined);
 });
 const hard = computed(() => (info.value ? hardest(st.value.heat, info.value.bars) : null));
@@ -56,12 +62,18 @@ const mine = computed(() => sessions.value.filter((s) => s.piece === p.card.id))
 /** The one of the score that will be read, which some instruments have transposed */
 const keyName = computed(() => written(p.card.keyName, profile.value?.transpose ?? 0));
 const fifths = computed(() => signature(keyName.value));
-const stand = (x: { loop?: [number, number] | null; rate?: number } = {}) => {
+const stand = (x: { loop?: [number, number] | null; rate?: number; hand?: Ladder } = {}) => {
   hush();
   void engine().unlock();
   if (x.rate) void patchState(p.card.id, { rate: x.rate });
-  void go({ stand: true, loop: x.loop ?? null, suite: false, flowing: false });
+  void go({ stand: true, hand: x.hand ?? null, loop: x.loop ?? null, suite: false, flowing: false });
 };
+/** The first note of it that one has not been taught, and where it is */
+const beyond = computed(() => {
+  if (!teaching.value || p.card.made || within(p.card)) return null;
+  const n = (info.value?.solo ?? []).map((s) => s[2]).find((m) => !taught.value.has(m) && taughtIn(m));
+  return { lesson: n === undefined ? undefined : taughtIn(n) };
+});
 /** As in an exam: the ear on, the guide off, and at its speed */
 const examinable = computed(() => Ear.possible && !p.card.made && !!info.value?.solo?.length),
   mark = computed(() => markOfWork(p.card.id)),
@@ -199,6 +211,16 @@ async function remove() {
             }}
           </button>
         </div>
+        <p v-for="u in toRead(card.id)" :key="u.id" class="dim by">
+          {{ t('To read it one needs to know: {0}.', u.title) }}
+          <button class="lk" @click="go({ theory: `@${u.id}` })">{{ t('See it with Maestro Tutti') }}</button>
+        </p>
+        <p v-if="beyond" class="dim by">
+          {{ t('It has notes that {0} has not taught you yet.', NAME) }}
+          <button v-if="beyond.lesson" class="lk" @click="go({ learn: beyond.lesson.id })">
+            {{ t('Lesson: {0}', beyond.lesson.title) }}
+          </button>
+        </p>
         <button v-if="teaching && !card.made" class="btn soft hard" :disabled="chosen" @click="study">
           <Icon :name="chosen ? 'check' : 'class'" />{{
             chosen ? t('It is the work of your class') : t('Study it in class')
@@ -207,6 +229,14 @@ async function remove() {
         <button v-if="playable(card)" class="btn soft hard" @click="go({ hero: card.id })">
           <Icon name="spark" />{{ t('Tap it as a game') }}
         </button>
+        <div v-if="!card.moves && info?.solo.length" class="rd">
+          <p class="dim">{{ t('First you read it, and then you play it') }}</p>
+          <button class="btn soft" @click="stand({ hand: 'rhythm' })">
+            <Icon name="metronome" />{{ t('Its rhythm, on the drum') }}</button
+          ><button class="btn soft" @click="stand({ hand: 'reading' })">
+            <Icon name="music" />{{ t('Its notes, on the keyboard') }}
+          </button>
+        </div>
         <button v-if="examinable" class="btn soft hard" @click="perform">
           <Icon name="pencil" />{{ mark ? t('Play it again for a better mark') : t('Play it for a mark') }}
         </button>
@@ -358,6 +388,20 @@ h1 {
 .at {
   font: 600 17px var(--body);
   opacity: 0.75;
+}
+.rd {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 14px 0;
+}
+.rd p {
+  flex: 1 0 100%;
+}
+.rd .btn {
+  flex: 1 1 auto;
+  padding-block: 10px;
+  white-space: normal;
 }
 .hard + .hard {
   margin-top: 10px;

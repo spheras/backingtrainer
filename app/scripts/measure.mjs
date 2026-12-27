@@ -17,9 +17,11 @@ for (const id of readdirSync(`${library}/site`)) {
     ours = `${content}/${id}/piece.json`;
   if (!existsSync(page)) continue;
   const more = existsSync(file) ? read(file) : {};
-  if (more.traits) continue;
+  if (more.traits?.rhythm) continue;
   const p = read(content && existsSync(ours) ? ours : page);
-  more.traits = traits(p, p.points ?? points(p.solo, new TimeMap(p.map.q, p.map.t)));
+  const now = traits(p, p.points ?? points(p.solo, new TimeMap(p.map.q, p.map.t)));
+  // What was measured once stays as it is: only the rungs of rhythm and of reading are new
+  more.traits = more.traits ? { ...more.traits, rhythm: now.rhythm, reading: now.reading } : now;
   writeFileSync(file, JSON.stringify(more));
   n++;
 }

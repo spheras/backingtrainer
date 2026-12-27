@@ -1,0 +1,213 @@
+import { reactive, ref } from 'vue';
+import type { PassPlan } from '../audio/engine';
+import { t, tone } from '../core/i18n';
+import type { Ladder } from '../core/ladder';
+import { right } from '../core/ladder';
+import { rungIn, climbed, climbOf, rungOf } from '../core/training';
+import { route } from '../core/nav';
+import { InTime, Waiting, type Read, type Sign } from '../core/reader';
+import type { Lead } from '../core/trail';
+import type { How } from '../core/rhythm';
+import type Drum from './Drum.vue';
+import { tones } from './tones';
+
+/** How late the touches come on this device: what has been learnt of it goes on to the next score */
+let usual = 0;
+interface Desk {
+  /** the piece */ id: string;
+  /** the notes of the player */ tune: () => Lead[];
+  /** what the instrument of the reader is written above its sound */ up: () => number;
+  /** seconds after the first note of the pass that is heard, at a moment of the page */ when: (
+    stamp: number,
+  ) => number | null;
+  /** the name of the note that is written there, “F♯”, and whether it is the signature that says so */ named: (
+    q: number,
+  ) => {
+    name: string;
+    signed: boolean;
+  } | null;
+  /** draws on the page how each note went */ stain: (how: Map<number, How>) => void;
+}
+/**
+ * The stand, when a score is read with a finger instead of being played: its rhythm on a drum, in time with the music, or its notes on a keyboard,
+ * and then the score waits for each one. What is right is decided by core/reader.ts; here is what the page knows of it.
+ */
+export function reading(hand: Ladder | null, desk: Desk) {
+  const rung = rungIn((route.train ?? '').replace(/\.leap$/, '')),
+    r = reactive({
+      /** the rung that is being climbed, if one came from there, and whether this is the test to go up at once */ rung,
+      leap: !!route.train?.endsWith('.leap'),
+      /** the notes too, in time with the music */ strict: false,
+      /** without anybody who plays, the metronome is what one leans on */ tick: true,
+      result: null as Read | null,
+      /** only a passage, the one that resisted */ part: false,
+      counted: false,
+      up: false,
+      /** the key that was not it, and the one that is */ wrong: undefined as number | undefined,
+      lit: undefined as number | undefined,
+      clue: '',
+    }),
+    drum = ref<InstanceType<typeof Drum>>(),
+    sounds = hand === 'reading' ? tones() : null;
+  let beats: InTime | null = null,
+    spelt: Waiting | null = null,
+    how = new Map<number, How>(),
+    /** the laps of a passage that came out, one after another, and the last one */ well = 0,
+    lap: Read | null = null,
+    timer = 0;
+  const key = (midi: number) => (((midi + desk.up()) % 12) + 12) % 12,
+    paint = (signs: Sign[], l: How[]) => {
+      how = new Map(signs.flatMap((x, i) => (l[i] ? [[x.q, l[i]] as const] : [])));
+      desk.stain(how);
+    };
+  function clear() {
+    r.result = null;
+    r.clue = '';
+    r.wrong = r.lit = undefined;
+    paint([], []);
+  }
+  return {
+    r,
+    drum,
+    /** the music goes on, whatever happens */ timed: () => hand === 'rhythm' || r.strict,
+    clear,
+    repaint: () => desk.stain(how),
+    /** The notes of a time through the piece, or through a passage, begin to be waited for */
+    begin(p: PassPlan, pace: number) {
+      const signs = desk
+        .tune()
+        .filter((n) => n.t0 >= p.from - 0.02 && n.t0 < p.to - 0.02)
+        .map((n) => ({
+          q: n.q,
+          at: (n.t0 - p.from) / pace,
+          long: (n.t1 - n.t0) / pace,
+          pc: key(n.midi),
+        }));
+      spelt = null;
+      beats = new InTime(signs, hand === 'reading', usual);
+      paint([], []);
+    },
+    /** The notes, one by one: the score waits. From which one */
+    spell(i: number, to: number) {
+      beats = null;
+      spelt = new Waiting(
+        desk.tune().map((n) => ({ q: n.q, at: n.t0, long: n.t1 - n.t0, pc: key(n.midi) })),
+        i,
+        to,
+      );
+      paint([], []);
+    },
+    go: (i: number) => spelt?.go(i),
+    /** With each picture */
+    pass(stamp: number) {
+      const at = beats && desk.when(stamp);
+      if (at === null || !beats!.pass(at)) return;
+      drum.value?.missed();
+      paint(beats!.signs, beats!.live.how);
+    },
+    /** On the drum */
+    down(stamp: number) {
+      const at = desk.when(stamp);
+      // What comes long before the first note is only a foot that is counting
+      if (!beats || at === null || at < -0.3) return;
+      const x = beats.down(at);
+      drum.value?.hit(x, beats.live.streak);
+      paint(beats.signs, beats.live.how);
+    },
+    lift(stamp: number) {
+      const at = desk.when(stamp);
+      drum.value?.freed((at !== null && beats?.up(at)) || null);
+    },
+    /** On the keyboard. The note that was read, if it was that one: only when the score waits */
+    key(pc: number, stamp: number): number | null {
+      const flash = (x: number) => {
+        r.wrong = x;
+        clearTimeout(timer);
+        timer = window.setTimeout(() => (r.wrong = undefined), 450);
+      };
+      if (beats) {
+        const at = desk.when(stamp);
+        if (at === null || at < -0.3) return null;
+        const x = beats.down(at, pc);
+        if (!x) flash(pc);
+        paint(beats.signs, beats.live.how);
+        return null;
+      }
+      const x = spelt?.now;
+      if (!spelt || !x) return null;
+      const n = spelt.i,
+        want = desk.tune()[n].midi,
+        /** in the octave that is written */ off = ((pc - x.pc + 18) % 12) - 6;
+      sounds?.touch(want + off);
+      if (spelt.down(stamp / 1000, pc)) {
+        r.lit = r.wrong = undefined;
+        r.clue = '';
+        paint(spelt.signs, spelt.how);
+        return n;
+      }
+      flash(pc);
+      const w = desk.named(x.q),
+        name = w ? tone(w.name) : '';
+      // First, where to look; and then, which one it is
+      if (spelt.tries > 1) {
+        r.lit = x.pc;
+        r.clue = t('It is {0}.', name);
+      } else
+        r.clue =
+          w && w.name.length > 1 && Math.abs(off) === 1
+            ? w.signed
+              ? t('Look at the signature: here it is {0}.', name)
+              : t('Look at the signs of the bar: here it is {0}.', name)
+            : t('Not that one. Look at its line or its space.');
+      return null;
+    },
+    /** What is asked for, and when it begins on the clock of the page: for the automatic checks */
+    want() {
+      const now = performance.now(),
+        at = desk.when(now);
+      return beats && at !== null
+        ? { from: now - at * 1000, want: beats.signs.map((x) => [x.at, x.long]) }
+        : null;
+    },
+    /** All its notes have been read */ read: () => !!spelt?.over,
+    /** A passage was gone through once more. Whether it is enough: twice well, one after another */
+    lap(): boolean {
+      if (!beats) return false;
+      lap = beats.end();
+      usual = (lap as ReturnType<InTime['end']>).late || usual;
+      well = right(lap, 0.85) ? well + 1 : 0;
+      return r.part && well > 1;
+    },
+    /** `last`: it was read up to its last note */
+    async end(last: boolean, stamp = performance.now()) {
+      let x: Read | null = null,
+        all = false;
+      if (beats) {
+        const at = desk.when(stamp) ?? 0,
+          y = beats.end(last ? Infinity : at);
+        all = last && beats.signs.length === desk.tune().length;
+        // A passage that was left in the middle of a lap: the one before is what counts
+        if (r.part && lap && y.of < beats.signs.length * 0.7) x = lap;
+        else {
+          x = y;
+          usual = y.late || usual;
+          paint(beats.signs, y.how);
+        }
+      } else if (spelt) {
+        x = spelt.end();
+        all = spelt.whole;
+      }
+      beats = spelt = lap = null;
+      well = 0;
+      r.lit = r.wrong = undefined;
+      r.clue = '';
+      if (!x || x.of < 3) return;
+      const at = hand && climbOf(hand).at,
+        is = (hand && rungOf(desk.id, hand)) ?? 0;
+      // A good stretch of a long work is a page too
+      r.counted = !!hand && !r.part && (all || x.of >= 32) && is >= at!;
+      r.up = r.counted && (await climbed(hand!, x, r.leap));
+      r.result = x;
+    },
+  };
+}

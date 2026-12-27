@@ -71,7 +71,7 @@ This is a whole teacher:
 | Field | |
 |---|---|
 | `id` | Small letters and hyphens. **For ever**: what people have done hangs from it |
-| `level` | 1 to 5, the same scale as the pieces. It cannot go down along the course |
+| `level` | 1 to 5, the same scale as the pieces, and the same course of theory: see below. It cannot go down along the course |
 | `title` | The theme, in a few words |
 | `aim` | What one will be able to do at the end, said to whoever is studying |
 | `listen` | What to listen to while practising (optional) |
@@ -81,6 +81,23 @@ This is a whole teacher:
 | `works` | To choose from: three to five is a good number, and one of them finishes the unit |
 | `duet` | Something to play with somebody (optional) |
 | `lessons` | Lessons about the instrument that come before the rest: see [Fingers and lessons](#7-fingers-and-lessons) (optional) |
+| `needs` | What one has to know of theory before it: see [Theory](#theory-is-not-yours-to-teach) (optional, and you should say it) |
+
+### Theory is not yours to teach
+
+Reading, rhythm and theory are the same for every instrument, and Maestro Tutti teaches them, in the app. Whoever enrols with you has a part of each class with him, and the rest with you. **Teach what belongs to your instrument, and say what you count on**: the unit about the dotted notes says `"needs": ["dot-and-tie"]`. When somebody gets to that unit without knowing it, the app shows them the list. What they passed in the app is ticked already; what they learnt somewhere else, they tick themselves, and are believed; and for the rest there is a door to its lessons. Nobody is locked out.
+
+His courses are five, as your levels are, and both go side by side: **a unit cannot need a topic of a course above its own level**, and the checker says so. If a unit needs ornaments, which are of the fourth course, it is a unit of level 4, or it does not need them yet.
+
+| Course | Topics |
+|---|---|
+| 1 | `pulse`, `high-and-low`, `long-and-short`, `the-stave`, `up-to-d`, `bars-and-meters`, `whole-stave`, `home`, `first-signs`, `first-tunes` |
+| 2 | `ledger-lines`, `clefs`, `dot-and-tie`, `sharps-and-flats`, `major-scales`, `key-signature`, `upbeat`, `the-road`, `speed-and-force`, `leaps`, `reading-in-a-key` |
+| 3 | `semiquavers`, `compound-time`, `syncopation`, `triplets`, `interval-quality`, `minor-keys`, `signatures`, `degrees`, `phrases`, `minor-tunes` |
+| 4 | `circle-of-fifths`, `minor-scales`, `triads`, `cadences`, `articulation`, `ornaments`, `transposing` |
+| 5 | `irregular-meters`, `modes`, `other-scales`, `double-accidentals`, `seventh-chords`, `modulation`, `forms`, `sonata`, `styles`, `the-whole-score` |
+
+The works need nothing written: the app measures the hardest rhythm and the hardest notes of each one, and offers first those that can be read. And no work is offered with a note higher or lower than the ones that your [lessons](#7-fingers-and-lessons) have taught.
 
 **Pieces** are called by their id. First they are looked for in your library, and then among those that come with the app, which are tunes for any instrument. A piece of somebody else's library is called `library:piece`, and is not in the unit if that library is not there.
 
@@ -323,7 +340,14 @@ First come the `steps`, one page for each, up to 24. Every page has `says`, one 
 | `check` | What to look at in a mirror: `["My shoulders are down", …]`. Nobody answers it, so only for the body, and seldom |
 | `staff` | Music to look at, that sounds when it is touched: `{"music": "B5 A5 G5", "names": true}` |
 | `place` | Notes to be put on the stave with a finger: `{"notes": [83, 81]}`; on a drawn keyboard, with `"on": "keys"` |
+| `tell` | Music that stays on the page while you explain it, one thing after another, for what does not fit in a sentence: see [design/lessons.md](design/lessons.md) |
+| `mend` | A line without its sharps or flats, which sounds wrong until they are found: `{"music": "G5 A5 B5 C6 | D6 E6 F#6 G6:1"}` |
+| `score` | A whole page of music, to tap on a drum and touch on the drawing: `{"title": "Study", "music": "…"}` |
 | `drill` | Questions that the app writes: `{"subject": "reading", "grade": 1, "long": 5}` |
+
+**What may go wrong** goes in `help`, in the page where it happens, and as the student would say it. It is a button under the exercise, for whoever needs it, and you answer: `"help": [{"if": "It squeaks", "do": "Blow less: nearly every squeak goes away with that."}]`. Up to four.
+
+`ask` is for what one has to look at, listen to or work out. If the right answer is known without having come to the lesson, it is not a question: it is advice, and goes in `says` or in `help`.
 
 Music is written as it is **read**, and `notes` are the ones that **sound**, as everywhere else.
 

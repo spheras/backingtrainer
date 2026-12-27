@@ -30,6 +30,7 @@ import {
   aim,
   begun,
   inCalendar,
+  lacking,
   homework,
   last as closing,
   nextItem,
@@ -81,6 +82,7 @@ import {
 } from '../core/teacher';
 import { putOff, proposed } from '../core/honours';
 import { lessons } from '../core/notes';
+import { openBook, topic } from '../core/theory';
 import { able, allow, calendarFile, googleLink, look as look1 } from '../core/remind';
 import { download } from '../core/save';
 import { phrase, teacher, type Unit } from '../core/teachers';
@@ -91,6 +93,7 @@ import Games from '../ui/Games.vue';
 import Icon from '../ui/Icon.vue';
 import Level from '../ui/Level.vue';
 import LevelPanel from '../ui/LevelPanel.vue';
+import Needs from '../ui/Needs.vue';
 import Notebook from '../ui/Notebook.vue';
 import Road from '../ui/Road.vue';
 import Sheet from '../ui/Sheet.vue';
@@ -146,7 +149,10 @@ function awake() {
   clearTimeout(bored);
   bored = window.setTimeout(() => (idle.value = true), 25_000);
 }
-onMounted(awake);
+onMounted(() => {
+  awake();
+  void openBook().catch(() => {});
+});
 onBeforeUnmount(() => clearTimeout(bored));
 function more() {
   const x = t(TIPS[told.value % TIPS.length]);
@@ -334,6 +340,17 @@ async function tell(by: 1 | -1) {
                 </button>
                 <p v-else-if="why(x.step)" class="why">{{ why(x.step) }}</p>
               </template>
+              <template v-if="x.is === 'theory' && lacking.length">
+                <p class="why">
+                  {{
+                    t(
+                      'In “{0}” we are going to use this. Do you know it already? Tick it, and we go on; if not, Maestro Tutti explains it to you.',
+                      unit?.title,
+                    )
+                  }}
+                </p>
+                <Needs :of="lacking" />
+              </template>
               <div class="acts">
                 <button class="btn" :class="x === nextItem ? 'main' : 'soft'" @click="play(x)">
                   <Icon name="play" :size="22" />{{
@@ -347,7 +364,11 @@ async function tell(by: 1 | -1) {
                   {{ t('Choose another') }}</button
                 ><button v-if="x.is === 'lesson' && !x.done" class="btn soft" @click="put(x)">
                   {{ t('I already know this') }}</button
-                ><button v-else-if="x.is === 'step' || x.is === 'exam'" class="btn soft" @click="put(x)">
+                ><button
+                  v-else-if="['step', 'exam', 'theory'].includes(x.is)"
+                  class="btn soft"
+                  @click="put(x)"
+                >
                   {{ x.done ? t('Not done yet') : t('Not today') }}
                 </button>
               </div>
@@ -562,6 +583,16 @@ async function tell(by: 1 | -1) {
         </button>
       </div>
       <p class="dim">{{ t('It is a guide: no clock runs, and nothing is cut short.') }}</p>
+      <Toggle
+        :model-value="tutorPrefs.theory !== false"
+        :label="t('A part of it, with Maestro Tutti')"
+        :note="
+          t(
+            'A third of each class, to read and to understand what you play, until you know all that you need',
+          )
+        "
+        @update:model-value="saveTutor({ theory: $event, today: undefined })"
+      />
     </Sheet>
     <Sheet v-if="sheet === 'memory'" :title="t('What {0} remembers', NAME)" @close="sheet = ''">
       <Notebook />
@@ -603,6 +634,10 @@ async function tell(by: 1 | -1) {
     <Sheet v-if="sheet === 'road'" :title="t('The road')" @close="sheet = ''"><Road @pick="look" /></Sheet>
     <Sheet v-if="sheet === 'unit' && about" :title="about.title" @close="sheet = 'road'">
       <p>{{ about.aim }}</p>
+      <template v-if="about.needs?.length">
+        <h3>{{ t('What it is built on, with Maestro Tutti') }}</h3>
+        <Needs :of="about.needs.flatMap((id) => topic(id) ?? [])" />
+      </template>
       <h3>{{ t('Works to choose from') }}</h3>
       <button v-for="c in worksOf(about)" :key="c.id" class="row pick" @click="go({ piece: c.id })">
         <span class="ar"><Cover :card="c" now /></span

@@ -3,6 +3,7 @@ import { computed, ref } from 'vue';
 import { doingOf } from '../core/doing';
 import { look, teacher, type Hands, type Page } from '../core/teachers';
 import Doing from './Doing.vue';
+import Icon from './Icon.vue';
 import type { Hearing } from './hearing';
 import Teacher from './Teacher.vue';
 /** A page of a lesson: what is said, and what is done in it. What comes of it is said by the same person. */
@@ -14,7 +15,8 @@ const p = defineProps<{
   /** it is the head of the academy who gives it */ head?: boolean;
 }>();
 const emit = defineEmits<{ done: [] }>();
-const said = ref(''),
+const root = ref<HTMLElement>(),
+  said = ref(''),
   well = ref(false),
   doing = computed(() => doingOf(p.page)),
   picture = computed(() =>
@@ -24,9 +26,14 @@ function say(text: string, good = false) {
   said.value = text;
   well.value = good;
 }
+/** What to do when it does not come out: the teacher says it, and has to be seen */
+function rescue(text: string) {
+  say(text);
+  root.value?.scrollIntoView({ block: 'start', behavior: 'smooth' });
+}
 </script>
 <template>
-  <section class="pg">
+  <section ref="root" class="pg">
     <img v-if="picture" :src="picture" alt="" class="pic" />
     <Teacher
       :text="said || page.says"
@@ -36,5 +43,18 @@ function say(text: string, good = false) {
       :pose="well ? 'clap' : page.picture || doing ? undefined : n % 2 ? 'mind' : 'hold'"
     />
     <Doing v-if="doing" :page="page" :hands="hands" :ear="ear" @say="say" @done="emit('done')" />
+    <div v-if="page.help" class="help">
+      <button v-for="h in page.help" :key="h.if" class="btn soft" @click="rescue(h.do)">
+        <Icon name="help" /> {{ h.if }}
+      </button>
+    </div>
   </section>
 </template>
+<style scoped>
+.help {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+</style>

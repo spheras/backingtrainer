@@ -2742,7 +2742,7 @@ def fits(a, where):
     time.sleep(0.35)
     a.shot("fits-" + where)
     r = a.g.evaluate(
-        """() => { const top = document.querySelector('dialog[open]') ?? document.querySelector('main'), box = top.querySelector('.screen') ?? top;
+        """() => { const top = document.querySelector('dialog[open]') ?? document.querySelector('main, .stand'), box = top.querySelector('.screen') ?? top;
       const small = [...top.querySelectorAll('button,input,select,textarea,[role=slider],[role=switch]')].filter(e => e.type !== 'file' && e.checkVisibility()).map(e => [e, e.getBoundingClientRect()])
         .filter(([, b]) => b.width && Math.min(b.width, b.height) < 39.5).map(([e, b]) => `${e.className} ${e.textContent.trim().slice(0, 20)} ${Math.round(b.width)}x${Math.round(b.height)}`);
       const out = [...top.querySelectorAll('*')].filter(e => !e.closest('.hs,svg') && e.checkVisibility() && e.getBoundingClientRect().right > innerWidth + 1).map(e => e.className || e.tagName);
@@ -2770,6 +2770,15 @@ def unit_of(g):
     g.keyboard.press("Escape")
     g.wait_for_selector("dialog[open]", state="detached")
     return x
+
+
+def only_hers(a):
+    "the class without the part of the head of the academy: everything is for the instrument"
+    g = a.g
+    talk(g, "El tiempo que tengo hoy")
+    g.click("dialog [role=switch]:has-text('Una parte, con Maestro Tutti')")
+    g.keyboard.press("Escape")
+    a.wait("!document.querySelector('dialog[open]')")
 
 
 def lesson_of(g):
@@ -2874,13 +2883,23 @@ def teacher(a):
     g.click(".btn:has-text('Empezamos')")
     g.wait_for_selector(".plan")
     assert "20 min" in g.text_content(".tea .now")
-    kinds = ("sound", "technique", "study", "work")
-    assert all(g.locator(f".plan li.{x}").count() == 1 for x in kinds)
+    # A third of it is for the head of the academy, and the rest, for the instrument
+    assert "Maestro Tutti" in g.inner_text(".plan li.theory .it")
+    assert g.inner_text(".plan li.theory .num") == "7 min"
+    assert all(g.locator(f".plan li.{x}").count() == 1 for x in ("sound", "work"))
     fits(a, "class")
     # More time, more things; and no clock
     talk(g, "El tiempo que tengo hoy")
+    fits(a, "class-minutes")
     g.click("dialog >> text=45 min")
     a.wait("!document.querySelector('dialog[open]')")
+    mins = [int(x.split()[0]) for x in g.locator(".plan .it .num").all_inner_texts()]
+    assert sum(mins) == 45, mins
+    kinds = ("theory", "sound", "technique", "study", "work")
+    assert all(g.locator(f".plan li.{x}").count() == 1 for x in kinds)
+    # Unless one does not want it
+    only_hers(a)
+    assert not g.locator(".plan li.theory").count()
     mins = [int(x.split()[0]) for x in g.locator(".plan .it .num").all_inner_texts()]
     assert sum(mins) == 45, mins
     # She has something else to say each time
@@ -3600,6 +3619,7 @@ def lesson(a):
     es = json.loads((FLUTE / "teacher/es.json").read_text("utf-8"))
     own = {x["id"]: x for x in course["lessons"]}
     first = [own[i] for i in course["course"][0]["lessons"]]
+    only_hers(a)
     title = lambda: lesson_of(g)
     assert title() == es[first[0]["title"]], title()
     fits(a, "lesson-class")
@@ -3613,6 +3633,13 @@ def lesson(a):
         )
         if not i:
             fits(a, "lesson-step")
+        # What may go wrong has its button there, and she answers
+        for h in s.get("help", ()):
+            fits(a, "lesson-help")
+            g.click(f".pg .help >> text={es[h['if']]}")
+            a.wait(
+                f"document.querySelector('.pg .te p')?.innerText == {json.dumps(es[h['do']])}"
+            )
         g.click(ahead)
     fits(a, "lesson-end")
     g.click("footer .main")
@@ -3867,7 +3894,7 @@ def theory(a):
         "units": [
             unit("a", 1, "one", "two"),
             unit("b", 2, "three"),
-            unit("c", 3, "four"),
+            {**unit("c", 3, "four"), "needs": ["a", "b"]},
         ],
         "lessons": [lesson(x) for x in ("one", "two", "three", "four")],
     }
@@ -3882,9 +3909,10 @@ def theory(a):
     g.click("nav >> text=Clase")
     g.wait_for_selector(".ask .op")
     assert g.locator(".ask .op").count() == 5
-    fits(a, "theory-start")
     g.click(".ask .op >> nth=0")
-    a.wait("document.querySelector('.now h2')?.innerText == 'La primera'")
+    fits(a, "theory-start")
+    g.click("text=Este es mi curso")
+    a.wait("document.querySelector('.now h2')?.innerText == 'Unit a'")
     fits(a, "theory")
     g.click(".now .main")
     says = lambda x: a.wait(f"document.querySelector('.pg .te p')?.innerText == '{x}'")
@@ -3918,32 +3946,42 @@ def theory(a):
     # The grade is over: what comes next, and its exam
     g.wait_for_selector(".btn:has-text('Siguiente: The three')")
     g.click("footer >> text=Terminar")
-    a.wait("document.querySelector('.now h2')?.innerText == 'The three'")
+    a.wait("document.querySelector('.now h2')?.innerText == 'Unit b'")
     g.click(".btn:has-text('Vamos a ver')")
     g.wait_for_selector("h1:has-text('Grado 1')")
     g.go_back()
     g.click(".btn:has-text('Otro día')")
     # Straight to what one wants: a unit from the road, passed by hand, and another one to go on from
-    g.click(".road .row:has-text('Unit b')")
+    g.click(".road .seg button >> nth=2")
+    g.click(".road .row:has-text('Unit c')")
+    # What it needs: the one that was seen here is ticked, and the other one is asked about
+    g.wait_for_selector(".tk[aria-checked=true][disabled]:has-text('Unit a')")
     fits(a, "theory-unit")
-    g.click("dialog >> text=Esto ya lo sé")
-    a.wait("document.querySelector('.now h2')?.innerText == 'The four'")
-    g.click(".road .row:has-text('Unit a')")
-    g.click("dialog >> text=The two")
+    g.click(".tk[aria-checked=false]:has-text('Unit b')")
+    g.wait_for_selector(".tk[aria-checked=true]:has-text('Me dijiste que lo sabes')")
+    g.click(".btn.main:has-text('Empezar')")
     says("Page 1.")
     g.go_back()
-    g.wait_for_selector("dialog >> text=The two")  # back to the unit it was opened from
-    g.keyboard.press("Escape")
+    g.click(".nd >> nth=1 >> .btn")
+    g.wait_for_selector("h1:has-text('Unit b')")
+    g.click("text=The three")
+    says("Page 1.")
+    g.go_back()
+    g.wait_for_selector("h1:has-text('Unit b')")  # back to the topic it was opened from
+    g.go_back()
+    g.go_back()
+    a.wait("document.querySelector('.now h2')?.innerText == 'Unit c'")
     g.click("text=Preguntas de esta unidad")
     g.wait_for_selector("h1:has-text('Grado 3')")
     # It is there the next day
     g.reload()
     g.click("nav >> text=Clase")
-    a.wait("document.querySelector('.now h2')?.innerText == 'The four'")
+    a.wait("document.querySelector('.now h2')?.innerText == 'Unit c'")
     kept = g.evaluate(
         """() => new Promise(ok => { const r = indexedDB.open('backingtrainer'); r.onsuccess = () => {
           const q = r.result.transaction('profiles').objectStore('profiles').getAll(); q.onsuccess = () => ok(q.result[0].academy) } })"""
     )
+    assert kept.pop("day") > 20000
     assert kept == {"from": "a", "lessons": ["one", "two"], "known": ["b"]}, kept
     # A child is not asked, and has fewer things
     g.click("nav >> text=Ajustes")
@@ -3953,6 +3991,180 @@ def theory(a):
     assert not g.locator(".kick svg, .now .dim").count()
     fits(a, "theory-kids")
     # In English, with the words of the course as they were written
+    assert not a.errors, a.errors
+
+
+def score(a):
+    "a score that is read with a finger is open, and waits"
+    a.wait("window.__stand && __stand.s.phase === 'ready' && !__stand.result()")
+
+
+def key(g, pc):
+    "a key of the small keyboard"
+    g.evaluate(
+        """pc => {
+          const white = [0, 2, 4, 5, 7, 9, 11].indexOf(pc), black = [1, 3, 6, 8, 10].indexOf(pc),
+            el = white < 0 ? document.querySelectorAll('.ok .b')[black] : document.querySelectorAll('.ok .w')[white];
+          el.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }));
+        }""",
+        pc % 12,
+    )
+
+
+def tap(a, miss=0):
+    """The rhythm of the score, in time; one of each `miss` notes is left out"""
+    g = a.g
+    g.click(".desk .pad")
+    a.wait("!!__stand.want()")
+    g.evaluate(
+        """miss => {
+          const t = __stand.want(), el = document.querySelector('.desk .pad'), box = el.getBoundingClientRect();
+          const go = (type, at) => setTimeout(() => el.dispatchEvent(new PointerEvent(type, { bubbles: true, pointerId: 1, clientX: box.left + 40, clientY: box.top + 40 })), at - performance.now());
+          t.want.forEach(([at, long], i) => {
+            if (miss && i % miss === miss - 1) return;
+            go('pointerdown', t.from + at * 1000); go('pointerup', t.from + (at + long * 0.8) * 1000);
+          });
+        }""",
+        miss,
+    )
+
+
+def training(a):
+    "the training of reading and rhythm: a whole score read on the keyboard, what resisted, and what a rung opens on the instrument"
+    g = a.g
+    g.set_viewport_size({"width": 360, "height": 740})
+    a.enter()
+    g.click("nav >> text=Clase")
+    g.click(".ask .op >> nth=0")
+    g.click("text=Este es mi curso")
+    g.click("text=Lectura y ritmo, cada día")
+    g.wait_for_selector(".tr .cl")
+    fits(a, "training")
+
+    def read(slips=0):
+        """All the notes of the score, as whoever knows how to read, but for some at the beginning"""
+        score(a)
+        for i, n in enumerate(
+            g.evaluate(
+                "[...new Map(__stand.info().solo.map(n => [n[0], n[2]])).values()]"
+            )
+        ):
+            if i < slips:
+                key(g, n + 1)
+                key(g, n + 1)
+                g.wait_for_selector(".ok .lit")
+            key(g, n)
+            if not i:
+                a.wait("__stand.s.phase === 'playing'")
+        g.wait_for_selector(".td")
+
+    # What is new, and then a whole score, that waits for each note and does not say its name
+    g.click(".now >> nth=1 >> text=Practicar")
+    g.wait_for_selector(".fr .mu svg.definition-scale")
+    fits(a, "training-new")
+    g.click("text=A la partitura")
+    g.wait_for_selector(".desk .ok .w")
+    score(a)
+    assert not g.locator(".stand .tag").count()
+    fits(a, "training-read")
+    read(5)
+    fits(a, "training-told")
+    r = g.evaluate("__stand.result()")
+    assert (r["ok"], len(r["bad"])) == (r["of"] - 5, 5), r
+    assert g.locator(".stand g.h-no").count() == 5
+    g.click(".td .btn:has-text('Los compases que se resistieron')")
+    a.wait("__stand.s.phase === 'playing' && __stand.s.loop")
+    for n in g.evaluate(
+        "(([a, z]) => __stand.info().solo.filter(n => n[0] >= __stand.parsed().bars[a].q && n[0] < __stand.parsed().bars[z].end).map(n => n[2]))(__stand.s.loop)"
+    ):
+        key(g, n)
+    g.wait_for_selector("text=Ahora sí salen")
+    g.click(".td .btn:has-text('La partitura entera')")
+    a.wait("__stand.s.phase === 'playing' && !__stand.s.loop")
+    for n in g.evaluate("__stand.info().solo.map(n => n[2])"):
+        key(g, n)
+    g.wait_for_selector("text=Una página limpia")
+    kept = a.db("profiles")[0]["academy"]["climbs"]["reading"]
+    assert (kept["at"], kept["clean"], kept["days"], kept["today"]) == (1, 2, 1, 2), (
+        kept
+    )
+    first = g.evaluate("__stand.info().id")
+    g.click(".td .btn:has-text('Otra partitura')")
+    a.wait(f"window.__stand && __stand.info() && __stand.info().id !== '{first}'")
+    score(a)
+    g.go_back()
+    # Whoever knows it already goes up with one page
+    g.wait_for_selector(".fr, .rg, .tr")
+    while not g.locator(".tr").count():
+        g.go_back()
+        time.sleep(0.4)
+    g.click(".now >> nth=1 >> text=Ver el escalón")
+    g.click("text=ponme a prueba")
+    g.wait_for_selector(".desk .ok .w")
+    read()
+    g.wait_for_selector("text=Te lo sabías")
+    g.click("text=Siguiente: Hasta el re")
+    g.wait_for_selector("h1:has-text('Hasta el re')")
+    # The same thing, on the instrument
+    g.click("text=El estudio de hoy")
+    g.wait_for_selector("h1:has-text('Hasta el re')")
+    g.click(".btn.main >> nth=0")
+    g.wait_for_selector(".stand svg.definition-scale", timeout=20000)
+    assert not g.locator(".desk").count()
+    g.go_back()
+    g.go_back()
+    while not g.locator(".tr").count():
+        g.go_back()
+        time.sleep(0.4)
+    assert not a.errors, a.errors
+
+
+def drumming(a):
+    "the rhythm of a whole score on the drum: what resisted goes round until it comes out; and a work of the catalogue with its band, that is read and not played"
+    g = a.g
+    g.set_viewport_size({"width": 360, "height": 740})
+    a.enter()
+    g.click("nav >> text=Clase")
+    g.click(".ask .op >> nth=0")
+    g.click("text=Este es mi curso")
+    g.click("text=Lectura y ritmo, cada día")
+    # On the drum, with the metronome, and the bars that resisted go round until they come out
+    g.click(".now >> nth=0 >> text=Practicar")
+    g.wait_for_selector(".ws b")
+    fits(a, "training-figure")
+    g.click("text=A la partitura")
+    g.wait_for_selector(".desk .pad")
+    score(a)
+    fits(a, "training-drum")
+    tap(a, 3)
+    g.wait_for_selector(".td", timeout=70000)
+    r = g.evaluate("__stand.result()")
+    assert abs(r["ok"] / r["of"] - 2 / 3) < 0.08 and not r["extra"], r
+    kept = a.db("profiles")[0]["academy"]["climbs"]["rhythm"]
+    assert (kept["clean"], kept["today"]) == (0, 1), kept
+    g.click(".td .btn:has-text('Los compases que se resistieron')")
+    a.wait("__stand.s.phase === 'playing' && __stand.s.loop && !!__stand.want()")
+    g.click(".live button")
+    a.wait("__stand.s.phase === 'ready'")
+    # A work of the catalogue, from its page: with its band, left in the middle
+    g.goto(URL)
+    g.wait_for_selector("nav")
+    a.open("Greensleeves", stand=False)
+    g.click("text=Su ritmo, en el tambor")
+    g.wait_for_selector(".desk .pad")
+    score(a)
+    tap(a)
+    a.wait("__stand.s.q > 20", 40000)
+    g.click(".live button")
+    g.wait_for_selector(".td")
+    r = g.evaluate("__stand.result()")
+    assert r["of"] > 8 and r["ok"] / r["of"] > 0.9, r
+    assert g.evaluate("__stand.s.rate") <= 1
+    g.click(".td .btn:has-text('Ahora sus notas')")
+    g.wait_for_selector(".desk .ok .w")
+    g.go_back()
+    g.go_back()
+    assert not a.db("sessions"), "reading is not playing"
     assert not a.errors, a.errors
 
 
@@ -4182,6 +4394,7 @@ def school(a):
     )
     own = {x["id"]: x for x in course["lessons"]}
     before = [bool(own[i].get("notes")) for i in course["course"][0]["lessons"]]
+    only_hers(a)
     for _ in range(before.index(True)):
         known(g)
     g.click(".tea .go")
@@ -5019,6 +5232,8 @@ ALL = [
     lesson,
     doing,
     theory,
+    training,
+    drumming,
     byear,
     school,
     classes,

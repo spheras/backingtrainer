@@ -10,7 +10,10 @@ const p = defineProps<{
   /** how each one went, while it goes on */ how?: string[];
   /** the note that sounds now, and how many are done */ at?: number;
   got?: number;
+  /** what is being spoken of: these notes, or one of the signs at the beginning */ light?: number[];
+  sign?: 'clef' | 'key' | 'meter';
   /** its notes can be touched */ touch?: boolean;
+  /** without its own piece of paper: it is a row of a page (Leaf.vue) */ bare?: boolean;
 }>();
 const emit = defineEmits<{ tap: [note: number] }>();
 const el = ref<HTMLElement>(),
@@ -38,13 +41,17 @@ function fit() {
   out.removeAttribute('height');
   out.setAttribute('width', String(Math.round(w * k)));
 }
+const SIGNS = { clef: 'g.clef', key: 'g.keySig', meter: 'g.meterSig' };
 function mark() {
   el.value?.querySelectorAll('g.note').forEach((n, i) => {
     n.classList.toggle('no', (!!p.each && p.each[i] === false) || p.how?.[i] === 'no');
     n.classList.toggle('now', i === p.at);
     n.classList.toggle('ok', i < (p.got ?? 0) || p.how?.[i] === 'good');
     n.classList.toggle('best', p.how?.[i] === 'exact');
+    n.classList.toggle('light', !!p.light?.includes(i));
   });
+  for (const [x, of] of Object.entries(SIGNS))
+    el.value?.querySelectorAll(of).forEach((n) => n.classList.toggle('light', x === p.sign));
 }
 /** The note nearest to the finger */
 function tap(e: PointerEvent) {
@@ -76,12 +83,12 @@ watch(
   { immediate: true },
 );
 watch(
-  () => [p.each, p.at, p.got, p.how],
+  () => [p.each, p.at, p.got, p.how, p.light, p.sign],
   () => mark(),
 );
 </script>
 <template>
-  <span class="mu" :class="{ failed, touch }" @pointerdown="tap">
+  <span class="mu" :class="{ failed, touch, bare }" @pointerdown="tap">
     <!-- eslint-disable-next-line vue/no-v-html -- engraved here, from what the app has written -->
     <span ref="el" v-html="svg" />
   </span>
@@ -95,6 +102,12 @@ watch(
   border-radius: 18px;
   background: #fbf5e6;
   color: #1b1a17;
+}
+.mu.bare {
+  min-height: 62px;
+  padding: 0;
+  border-radius: 0;
+  background: none;
 }
 .mu > span {
   max-width: 100%;
@@ -119,6 +132,13 @@ watch(
 .mu :deep(.now) {
   fill: #d8481f;
   color: #d8481f;
+}
+.mu :deep(.light) {
+  fill: #c4400f;
+  color: #c4400f;
+  stroke: #ffb02e;
+  stroke-width: 34px;
+  paint-order: stroke;
 }
 .mu :deep(.no) {
   fill: #c33a12;

@@ -5,6 +5,7 @@
       "grade": 1,
       "title": "The heart of the music",
       "aim": "You will feel the beat that goes under every tune, quick or slow, and tap with it.",
+      "needs": [],
       "lessons": ["the-beat", "quick-and-slow"],
       "drill": {
         "subject": "rhythm",
@@ -16,6 +17,7 @@
       "grade": 1,
       "title": "High and low",
       "aim": "You will hear whether a tune goes up or down, and find your way on a keyboard.",
+      "needs": [],
       "lessons": ["up-and-down", "find-the-c"],
       "drill": {
         "subject": "rhythm",
@@ -27,6 +29,7 @@
       "grade": 1,
       "title": "Long and short",
       "aim": "You will read and tap crotchets, quavers, minims, semibreves and their rests.",
+      "needs": ["pulse"],
       "lessons": ["walk-and-run", "notes-that-wait", "sound-and-silence"],
       "drill": {
         "subject": "rhythm",
@@ -38,6 +41,7 @@
       "grade": 1,
       "title": "A ladder with five lines",
       "aim": "You will know the stave and its clef, and read three notes: G, A and B.",
+      "needs": ["high-and-low"],
       "lessons": ["lines-and-spaces", "g-a-b"],
       "drill": {
         "subject": "reading",
@@ -49,6 +53,7 @@
       "grade": 1,
       "title": "Two more steps",
       "aim": "You will read five notes, from G to D, and play a real tune with them.",
+      "needs": ["the-stave"],
       "lessons": ["up-to-high-d", "joy-with-five-notes"],
       "drill": {
         "subject": "reading",
@@ -60,6 +65,7 @@
       "grade": 1,
       "title": "The strong beat",
       "aim": "You will hear where each bar begins, and count in two, in three and in four.",
+      "needs": ["long-and-short"],
       "lessons": ["the-strong-beat", "two-three-four"],
       "drill": {
         "subject": "rhythm",
@@ -71,7 +77,37 @@
       "grade": 1,
       "title": "The whole house",
       "aim": "You will read all the notes of the stave, from low D to high F, by steps and by leaps.",
+      "needs": ["up-to-d"],
       "lessons": ["the-spaces", "lines-e-g-b-d-f", "steps-and-skips"],
+      "test": {
+        "long": 8,
+        "rules": [
+          {
+            "subject": "reading",
+            "kind": "name",
+            "grade": 1,
+            "many": 3
+          },
+          {
+            "subject": "reading",
+            "kind": "find",
+            "grade": 1,
+            "many": 2
+          },
+          {
+            "subject": "reading",
+            "kind": "order",
+            "grade": 1,
+            "many": 2
+          },
+          {
+            "subject": "reading",
+            "kind": "words",
+            "grade": 1,
+            "many": 1
+          }
+        ]
+      },
       "drill": {
         "subject": "reading",
         "grade": 1
@@ -82,6 +118,7 @@
       "grade": 1,
       "title": "The note where one rests",
       "aim": "You will hear when a tune asks and when it answers, and invent the end of one.",
+      "needs": ["up-to-d"],
       "lessons": ["question-and-answer"],
       "drill": {
         "subject": "reading",
@@ -93,6 +130,7 @@
       "grade": 1,
       "title": "Signs on the road",
       "aim": "You will know the first signs of a score: loud and soft, repeat, breathe, sharp and flat.",
+      "needs": ["whole-stave", "bars-and-meters"],
       "lessons": ["loud-and-soft", "repeat-and-end", "black-keys"],
       "drill": {
         "subject": "theory",
@@ -104,6 +142,7 @@
       "grade": 1,
       "title": "You can read",
       "aim": "You will read whole tunes you know, and recognise others without hearing them.",
+      "needs": ["whole-stave", "bars-and-meters", "first-signs"],
       "lessons": ["read-the-stars", "the-detective"],
       "drill": {
         "subject": "reading",
@@ -115,6 +154,7 @@
       "grade": 2,
       "title": "Little lines of their own",
       "aim": "You will read the notes that do not fit on the stave: middle C below, and high G, A, B and C above.",
+      "needs": ["whole-stave"],
       "lessons": ["middle-c", "over-the-roof"],
       "drill": {
         "subject": "reading",
@@ -122,10 +162,98 @@
       }
     },
     {
+      "id": "clefs",
+      "grade": 2,
+      "title": "The clef",
+      "aim": "You will know what a clef says, why there are several, and how to find the notes in each one.",
+      "needs": ["whole-stave", "ledger-lines"],
+      "lessons": ["what-a-clef-says", "the-other-clefs"],
+      "test": {
+        "long": 8,
+        "rules": [
+          {
+            "subject": "reading",
+            "kind": "name",
+            "grade": 1,
+            "many": 2
+          }
+        ],
+        "questions": [
+          {
+            "ask": "What does a clef say?",
+            "say": ["The name of one of the lines", "How many beats each bar has", "Which notes are sharp"],
+            "why": "With the name of one line, all the others are known by counting."
+          },
+          {
+            "ask": "Round which line does the treble clef curl?",
+            "say": [
+              "The second one from below",
+              "The first one from below",
+              "The one in the middle",
+              "The highest line"
+            ],
+            "why": "The second line, and that line is G."
+          },
+          {
+            "ask": "This note is…",
+            "say": ["F", "D", "A"],
+            "why": "The two dots of the bass clef have the line of F between them.",
+            "music": "F3:4",
+            "clef": "F"
+          },
+          {
+            "ask": "This note is…",
+            "say": ["G", "E", "B"],
+            "why": "In the bass clef F is on the fourth line. This is one step higher.",
+            "music": "G3:4",
+            "clef": "F"
+          },
+          {
+            "ask": "This note is…",
+            "say": ["A", "F", "C"],
+            "why": "In the bass clef F is on the fourth line. This is two steps higher.",
+            "music": "A3:4",
+            "clef": "F"
+          },
+          {
+            "ask": "This note is…",
+            "say": ["C", "B", "D"],
+            "why": "In the C clef, C is where the two curves meet.",
+            "music": "C4:4",
+            "clef": "C"
+          },
+          {
+            "ask": "Which clef does a cello nearly always read?",
+            "say": ["The bass clef", "The treble clef", "None"],
+            "why": "It is a low instrument, and in that clef its notes are inside the stave."
+          },
+          {
+            "ask": "Why are there several clefs?",
+            "say": [
+              "To read low and high notes without so many little lines",
+              "To play faster or slower",
+              "To play louder or softer"
+            ],
+            "why": "Each instrument uses the one that leaves most of its notes inside the stave."
+          },
+          {
+            "ask": "A treble clef with a little 8 on top says that it sounds…",
+            "say": ["An octave higher", "Eight times", "Eight beats long"],
+            "why": "The names of the notes are the same."
+          }
+        ]
+      },
+      "drill": {
+        "subject": "reading",
+        "grade": 1
+      }
+    },
+    {
       "id": "dot-and-tie",
       "grade": 2,
       "title": "The dot and the tie",
       "aim": "You will read and tap dotted notes, and notes tied together, even over a bar line.",
+      "needs": ["bars-and-meters"],
       "lessons": ["the-dot", "the-tie"],
       "drill": {
         "subject": "rhythm",
@@ -137,7 +265,80 @@
       "grade": 2,
       "title": "The smallest step",
       "aim": "You will tell tones from semitones, and read sharps, flats and naturals, and know how long they last.",
+      "needs": ["whole-stave", "first-signs"],
       "lessons": ["tone-and-semitone", "two-names", "how-long-it-lasts"],
+      "test": {
+        "long": 8,
+        "rules": [
+          {
+            "subject": "reading",
+            "kind": "lasts",
+            "grade": 1,
+            "many": 2
+          }
+        ],
+        "questions": [
+          {
+            "ask": "What does a sharp do?",
+            "say": [
+              "It raises the note a semitone",
+              "It lowers the note a semitone",
+              "It makes the note longer"
+            ],
+            "why": "To the next key on the right, white or black."
+          },
+          {
+            "ask": "What does a flat do?",
+            "say": [
+              "It lowers the note a semitone",
+              "It raises the note a semitone",
+              "It makes the note softer"
+            ],
+            "why": "To the next key on the left, white or black."
+          },
+          {
+            "ask": "What does a natural do?",
+            "say": [
+              "It takes away the sharp or the flat",
+              "It raises the note a tone",
+              "It repeats the note"
+            ],
+            "why": "The note is again as it is without any sign."
+          },
+          {
+            "ask": "How many semitones are there in a tone?",
+            "say": ["Two", "One", "Four"],
+            "why": "From C to D there is a tone, and in between there is a black key."
+          },
+          {
+            "ask": "Between which white keys is there only a semitone?",
+            "say": ["E and F, B and C", "C and D, F and G", "D and E, A and B"],
+            "why": "They are the two places without a black key in between."
+          },
+          {
+            "ask": "Which key is F sharp?",
+            "say": ["The black one just after F", "The black one just before F", "The white one after F"],
+            "why": "After it is higher, and the sharp raises."
+          },
+          {
+            "ask": "B flat is the same key as…",
+            "say": ["A sharp", "C sharp", "A flat"],
+            "why": "The black key between A and B has both names."
+          },
+          {
+            "ask": "This note is…",
+            "say": ["C sharp", "C flat", "C"],
+            "why": "The sign in front is a sharp.",
+            "music": "C#5:4"
+          },
+          {
+            "ask": "This note is…",
+            "say": ["E flat", "E sharp", "E"],
+            "why": "The sign in front is a flat.",
+            "music": "Eb5:4"
+          }
+        ]
+      },
       "drill": {
         "subject": "theory",
         "grade": 2
@@ -147,10 +348,175 @@
       "id": "major-scales",
       "grade": 2,
       "title": "The major scale",
-      "aim": "You will build the scales of C, G and F, and know what a key signature is for.",
-      "lessons": ["the-pattern", "the-same-from-g", "the-key-signature"],
+      "aim": "You will build the scales of C, G and F, and know why each one needs its own notes.",
+      "needs": ["sharps-and-flats"],
+      "lessons": ["the-pattern", "the-same-from-g"],
+      "test": {
+        "long": 8,
+        "questions": [
+          {
+            "ask": "Where are the semitones of a major scale?",
+            "say": [
+              "Between 3 and 4, and between 7 and 8",
+              "Between 1 and 2, and between 5 and 6",
+              "Between 2 and 3, and between 6 and 7"
+            ],
+            "why": "In C they are E–F and B–C. In all the others, in the same steps."
+          },
+          {
+            "ask": "How is a major scale made?",
+            "say": ["Five tones and two semitones", "Seven tones", "Four tones and three semitones"],
+            "why": "Tone, tone, semitone; tone; tone, tone, semitone."
+          },
+          {
+            "ask": "Listen. Is it a major scale?",
+            "say": ["Yes", "No"],
+            "why": "It is that of G, with its F sharp.",
+            "music": "G4 A4 B4 C5 D5 E5 F#5 G5:2",
+            "hear": true,
+            "bpm": 108
+          },
+          {
+            "ask": "Listen well to the end. Is it a major scale?",
+            "say": ["No", "Yes"],
+            "why": "From G, with F and not F sharp: the last step is too wide.",
+            "music": "G4 A4 B4 C5 D5 E5 F5 G5:2",
+            "hear": true,
+            "bpm": 108
+          },
+          {
+            "ask": "Listen to the middle. Is it a major scale?",
+            "say": ["No", "Yes"],
+            "why": "From F, with B and not B flat: the fourth step is too high.",
+            "music": "F4 G4 A4 B4 C5 D5 E5 F5:2",
+            "hear": true,
+            "bpm": 108
+          },
+          {
+            "ask": "Which note does the scale of G major need?",
+            "say": ["F sharp", "B flat", "None: only white keys"],
+            "why": "So that there is a semitone between the seventh step and the eighth."
+          },
+          {
+            "ask": "Which note does the scale of F major need?",
+            "say": ["B flat", "F sharp", "None: only white keys"],
+            "why": "So that there is a semitone between the third step and the fourth."
+          },
+          {
+            "ask": "Which major scale has only white keys?",
+            "say": ["That of C", "That of G", "That of F"],
+            "why": "Its semitones are where there is no black key: E–F and B–C."
+          },
+          {
+            "ask": "Which scale is this?",
+            "say": ["G major", "F major", "C major"],
+            "why": "It begins and ends on G, and it has F sharp.",
+            "music": "G4 A4 B4 C5 D5 E5 F#5 G5"
+          },
+          {
+            "ask": "Which scale is this?",
+            "say": ["F major", "G major", "C major"],
+            "why": "It begins and ends on F, and it has B flat.",
+            "music": "F4 G4 A4 Bb4 C5 D5 E5 F5"
+          }
+        ]
+      },
       "drill": {
         "subject": "theory",
+        "grade": 2
+      }
+    },
+    {
+      "id": "key-signature",
+      "grade": 2,
+      "title": "The key signature",
+      "aim": "You will know what those signs beside the clef are, why they are there and how far they reach, and you will read whole pages without forgetting them.",
+      "needs": ["whole-stave", "clefs", "sharps-and-flats", "major-scales"],
+      "lessons": [
+        "something-sounds-wrong",
+        "how-far-it-reaches",
+        "with-flats",
+        "look-before-playing",
+        "two-whole-pages"
+      ],
+      "test": {
+        "long": 10,
+        "rules": [
+          {
+            "subject": "reading",
+            "kind": "key",
+            "grade": 2,
+            "many": 4
+          }
+        ],
+        "questions": [
+          {
+            "ask": "What does the key signature say?",
+            "say": ["Which notes are always sharp or flat", "How many beats each bar has", "Which line is G"],
+            "why": "The beats are said by the two numbers, and G, by the clef."
+          },
+          {
+            "ask": "Where is the key signature written?",
+            "say": [
+              "After the clef, and before the numbers of the bar",
+              "Before the clef",
+              "At the end of each line"
+            ],
+            "why": "Clef, signature, and numbers: always in that order."
+          },
+          {
+            "ask": "With this signature, the first note is…",
+            "say": ["F sharp", "F", "F flat"],
+            "why": "The sharp is drawn high up, but it is for every F.",
+            "music": "F#4 G4 A4:2",
+            "key": 1
+          },
+          {
+            "ask": "How long does a key signature last?",
+            "say": [
+              "Until the end, or until another one comes",
+              "Until the end of the bar",
+              "Until the end of the line"
+            ],
+            "why": "It is written again in each line only as a reminder."
+          },
+          {
+            "ask": "The F of the second bar is…",
+            "say": ["F sharp", "F"],
+            "why": "The natural lasted until the bar line. After it, the signature rules again.",
+            "music": "G4 F4 A4 G4 | A4 F#4 G4:2",
+            "key": 1,
+            "meter": [4, 4],
+            "bpm": 88
+          },
+          {
+            "ask": "With one flat, which notes change?",
+            "say": ["All the Bs", "All the Fs", "Only the first B"],
+            "why": "The first flat is always B flat."
+          },
+          {
+            "ask": "With two sharps, which notes change?",
+            "say": ["F and C", "B and E", "F and G"],
+            "why": "The first sharp is F, and the second one, C."
+          },
+          {
+            "ask": "How many of these notes does the signature change?",
+            "say": ["Two", "Only one", "None"],
+            "why": "The two Fs: the high one and the low one.",
+            "music": "G4 F#4 A4 F#5",
+            "key": 1
+          },
+          {
+            "ask": "How many of these notes does the signature change?",
+            "say": ["Only one", "Two", "None"],
+            "why": "Only the B, which is B flat.",
+            "music": "F4 A4 Bb4 C5",
+            "key": -1
+          }
+        ]
+      },
+      "drill": {
+        "subject": "reading",
         "grade": 2
       }
     },
@@ -159,6 +525,7 @@
       "grade": 2,
       "title": "Before the first beat",
       "aim": "You will recognise an upbeat, and hear where a phrase begins, where it ends and where it breathes.",
+      "needs": ["bars-and-meters"],
       "lessons": ["the-upbeat"],
       "drill": {
         "subject": "rhythm",
@@ -170,6 +537,7 @@
       "grade": 2,
       "title": "The road of a score",
       "aim": "You will find your way through repeats, first and second endings, and Da Capo.",
+      "needs": ["first-signs"],
       "lessons": ["repeats-and-endings"],
       "drill": {
         "subject": "theory",
@@ -181,6 +549,7 @@
       "grade": 2,
       "title": "How fast, how loud, how",
       "aim": "You will understand the words and signs that say how music is to be played.",
+      "needs": ["first-signs"],
       "lessons": ["how-fast", "how-loud", "how-to-say-it"],
       "drill": {
         "subject": "theory",
@@ -192,6 +561,7 @@
       "grade": 2,
       "title": "Measuring leaps",
       "aim": "You will call each distance by its number, from the second to the octave, and find it by ear in songs you know.",
+      "needs": ["whole-stave"],
       "lessons": ["count-the-names", "leaps-in-songs"],
       "drill": {
         "subject": "theory",
@@ -203,6 +573,7 @@
       "grade": 2,
       "title": "Reading with a signature",
       "aim": "You will read whole tunes in G and in F major, without forgetting what the signature changes.",
+      "needs": ["key-signature"],
       "lessons": ["a-minuet", "flat-country"],
       "drill": {
         "subject": "reading",
@@ -214,6 +585,7 @@
       "grade": 3,
       "title": "Four in a beat",
       "aim": "You will read and tap semiquavers, their mixtures with quavers, and the dotted quaver.",
+      "needs": ["dot-and-tie"],
       "lessons": ["four-in-a-beat", "horses", "dotted-quaver"],
       "drill": {
         "subject": "rhythm",
@@ -225,6 +597,7 @@
       "grade": 3,
       "title": "Beats of three",
       "aim": "You will feel beats that divide in three, and read in 6/8, 9/8 and 12/8.",
+      "needs": ["dot-and-tie"],
       "lessons": ["rocking", "six-eight-or-three-four", "morning-in-the-north"],
       "drill": {
         "subject": "rhythm",
@@ -236,6 +609,7 @@
       "grade": 3,
       "title": "Against the beat",
       "aim": "You will play between the beats and across them, without losing them.",
+      "needs": ["dot-and-tie"],
       "lessons": ["between-the-beats", "ragtime"],
       "drill": {
         "subject": "rhythm",
@@ -243,10 +617,23 @@
       }
     },
     {
+      "id": "triplets",
+      "grade": 3,
+      "title": "Three against two",
+      "aim": "You will put three notes where two fit, and two where three fit, and hear a hemiola.",
+      "needs": ["compound-time"],
+      "lessons": ["the-triplet", "two-in-three"],
+      "drill": {
+        "subject": "rhythm",
+        "grade": 4
+      }
+    },
+    {
       "id": "interval-quality",
       "grade": 3,
       "title": "Large and small",
       "aim": "You will tell major, minor and perfect intervals, by counting semitones and by ear.",
+      "needs": ["sharps-and-flats", "leaps"],
       "lessons": ["seconds-and-thirds", "the-perfect-ones", "sixths-and-sevenths"],
       "drill": {
         "subject": "theory",
@@ -258,6 +645,7 @@
       "grade": 3,
       "title": "The other light",
       "aim": "You will tell major from minor, and know the natural minor scale and its relative major.",
+      "needs": ["major-scales", "key-signature"],
       "lessons": ["sun-and-shade", "the-relative"],
       "drill": {
         "subject": "theory",
@@ -269,6 +657,7 @@
       "grade": 3,
       "title": "The order of the sharps",
       "aim": "You will recognise the major and minor keys up to three sharps and three flats.",
+      "needs": ["key-signature"],
       "lessons": ["order-of-sharps"],
       "drill": {
         "subject": "theory",
@@ -280,6 +669,7 @@
       "grade": 3,
       "title": "Everybody has a job",
       "aim": "You will know the names of the degrees of a scale, and hear which ones pull and which ones rest.",
+      "needs": ["major-scales"],
       "lessons": ["tonic-and-dominant", "the-seven-names"],
       "drill": {
         "subject": "theory",
@@ -291,6 +681,7 @@
       "grade": 3,
       "title": "Music has commas",
       "aim": "You will find motifs and phrases, and hear how a question is answered.",
+      "needs": ["upbeat", "home"],
       "lessons": ["motifs-and-phrases"],
       "drill": {
         "subject": "theory",
@@ -302,6 +693,7 @@
       "grade": 3,
       "title": "Reading by candlelight",
       "aim": "You will read whole tunes in minor keys, with their signature, their accidentals and their meter.",
+      "needs": ["reading-in-a-key", "compound-time", "minor-keys"],
       "lessons": ["greensleeves", "trolls-and-pedlars"],
       "drill": {
         "subject": "reading",
@@ -309,21 +701,11 @@
       }
     },
     {
-      "id": "triplets",
-      "grade": 4,
-      "title": "Three against two",
-      "aim": "You will put three notes where two fit, and two where three fit, and hear a hemiola.",
-      "lessons": ["the-triplet", "two-in-three"],
-      "drill": {
-        "subject": "rhythm",
-        "grade": 4
-      }
-    },
-    {
       "id": "circle-of-fifths",
       "grade": 4,
       "title": "The circle of fifths",
       "aim": "You will order all the keys on a circle, and find the neighbours of each one.",
+      "needs": ["signatures"],
       "lessons": ["round-the-clock", "neighbours"],
       "drill": {
         "subject": "theory",
@@ -335,6 +717,7 @@
       "grade": 4,
       "title": "Three dresses for a minor scale",
       "aim": "You will build and recognise the natural, harmonic and melodic minor scales.",
+      "needs": ["interval-quality", "minor-keys"],
       "lessons": ["harmonic-minor", "melodic-minor"],
       "drill": {
         "subject": "theory",
@@ -346,6 +729,7 @@
       "grade": 4,
       "title": "Three notes that are friends",
       "aim": "You will build triads of four kinds, and recognise them played one note after another.",
+      "needs": ["interval-quality", "degrees"],
       "lessons": ["two-thirds", "four-kinds", "three-pillars"],
       "drill": {
         "subject": "theory",
@@ -357,6 +741,7 @@
       "grade": 4,
       "title": "How a phrase ends",
       "aim": "You will tell by ear the four ways in which a phrase comes to rest.",
+      "needs": ["degrees", "phrases"],
       "lessons": ["comma-and-full-stop", "amen-and-surprise"],
       "drill": {
         "subject": "theory",
@@ -368,6 +753,7 @@
       "grade": 4,
       "title": "The consonants of music",
       "aim": "You will understand how notes begin and end: joined, separated, leaned on or bitten.",
+      "needs": ["speed-and-force"],
       "lessons": ["beginnings-and-ends", "words-with-character"],
       "drill": {
         "subject": "theory",
@@ -379,6 +765,7 @@
       "grade": 4,
       "title": "The lace of the melody",
       "aim": "You will hear and play trills, mordents, turns and appoggiaturas, and know what they are for.",
+      "needs": ["semiquavers", "sharps-and-flats"],
       "lessons": ["trill-and-mordent", "turn-and-appoggiatura"],
       "drill": {
         "subject": "theory",
@@ -390,6 +777,7 @@
       "grade": 4,
       "title": "Moving house",
       "aim": "You will move a tune to another key, and understand why some instruments do not sound what they read.",
+      "needs": ["interval-quality", "signatures"],
       "lessons": ["moving-a-tune", "instruments-that-lie"],
       "drill": {
         "subject": "reading",
@@ -401,6 +789,7 @@
       "grade": 5,
       "title": "Uneven steps",
       "aim": "You will count bars of five and of seven, by adding twos and threes.",
+      "needs": ["compound-time"],
       "lessons": ["bars-of-five", "bars-of-seven"],
       "drill": {
         "subject": "rhythm",
@@ -412,6 +801,7 @@
       "grade": 5,
       "title": "Old colours",
       "aim": "You will recognise the Dorian, Phrygian, Lydian and Mixolydian modes, by ear and by their notes.",
+      "needs": ["minor-scales"],
       "lessons": ["dorian-and-phrygian", "lydian-and-mixolydian"],
       "drill": {
         "subject": "theory",
@@ -423,6 +813,7 @@
       "grade": 5,
       "title": "Other staircases",
       "aim": "You will hear and play scales of five, six and twelve notes.",
+      "needs": ["interval-quality"],
       "lessons": ["five-notes", "equal-steps"],
       "drill": {
         "subject": "theory",
@@ -434,6 +825,7 @@
       "grade": 5,
       "title": "Twice up, twice down",
       "aim": "You will read double sharps and double flats, and notes far from the stave.",
+      "needs": ["ledger-lines", "signatures"],
       "lessons": ["double-sharps", "far-from-the-stave"],
       "drill": {
         "subject": "reading",
@@ -445,6 +837,7 @@
       "grade": 5,
       "title": "The fourth note",
       "aim": "You will recognise the seventh chords as arpeggios, and hear how the dominant seventh resolves.",
+      "needs": ["triads"],
       "lessons": ["the-dominant-seventh", "other-sevenths"],
       "drill": {
         "subject": "theory",
@@ -456,6 +849,7 @@
       "grade": 5,
       "title": "Changing home",
       "aim": "You will hear when music changes key, and find the note that gives it away.",
+      "needs": ["degrees", "circle-of-fifths"],
       "lessons": ["the-note-that-opens", "a-round-trip"],
       "drill": {
         "subject": "theory",
@@ -467,6 +861,7 @@
       "grade": 5,
       "title": "How music is built",
       "aim": "You will recognise binary, ternary, rondo, variations and canon by listening to them.",
+      "needs": ["phrases"],
       "lessons": ["two-and-three-parts", "rondo-and-variations"],
       "drill": {
         "subject": "theory",
@@ -478,6 +873,7 @@
       "grade": 5,
       "title": "A story with two characters",
       "aim": "You will follow the plot of a sonata form, and know what a cadenza is.",
+      "needs": ["modulation", "forms"],
       "lessons": ["sonata-form"],
       "drill": {
         "subject": "theory",
@@ -489,6 +885,7 @@
       "grade": 5,
       "title": "Four centuries in one ear",
       "aim": "You will recognise the ages of music by how they sound.",
+      "needs": ["forms"],
       "lessons": ["baroque-and-classical", "romantic-and-after"],
       "drill": {
         "subject": "theory",
@@ -500,6 +897,7 @@
       "grade": 5,
       "title": "The conductor’s chair",
       "aim": "You will read an unknown score as a musician does: with everything you have learnt at once.",
+      "needs": ["minor-tunes", "circle-of-fifths", "articulation", "ornaments"],
       "lessons": ["the-last-rehearsal"],
       "drill": {
         "subject": "reading",
@@ -3111,96 +3509,8 @@
           "says": "Brother John in F major. There is its B flat, in the middle of the climb.",
           "tune": {
             "music": "F4 G4 A4 F4 | A4 Bb4 C5:2 | C5:0.5 D5:0.5 C5:0.5 Bb4:0.5 A4 F4 | F4 C4 F4:2",
-            "key": -1,
             "bpm": 92,
             "ways": ["listen", "touch"]
-          }
-        }
-      ]
-    },
-    {
-      "id": "the-key-signature",
-      "title": "The signature",
-      "steps": [
-        {
-          "says": "To avoid writing the same sharp a hundred times, it is written once, after the clef. It rules everything.",
-          "ask": {
-            "ask": "The second note is…",
-            "say": ["F sharp", "F", "F flat"],
-            "music": "G4 F#4 G4:2",
-            "key": 1,
-            "why": "One sharp in the signature: every F is F sharp."
-          }
-        },
-        {
-          "says": "It is drawn on the high F, but it is for all of them.",
-          "ask": {
-            "ask": "This low F is…",
-            "say": ["F sharp too", "An ordinary F"],
-            "music": "F#4:4",
-            "key": 1,
-            "why": "High or low, near or far."
-          }
-        },
-        {
-          "says": "And with one flat?",
-          "ask": {
-            "ask": "The second note is…",
-            "say": ["B flat", "B", "A flat"],
-            "music": "A4 Bb4 C5:2",
-            "key": -1,
-            "why": "The first flat is always B flat."
-          }
-        },
-        {
-          "says": "Do not let it frighten you: look for the notes that change. How many are there here?",
-          "ask": {
-            "ask": "How many of these four have a sharp?",
-            "say": ["1", "2", "4"],
-            "music": "G4 A4 F#4 G4",
-            "key": 1,
-            "why": "Only the F. The others go on as always."
-          }
-        },
-        {
-          "says": "Two sharps are F sharp and C sharp. The last sharp is the seventh step: home is the next key.",
-          "ask": {
-            "ask": "With two sharps, the major scale begins on…",
-            "say": ["D", "C", "G"],
-            "why": "A semitone above C sharp: D major."
-          }
-        },
-        {
-          "says": "With flats, home is the last but one. Two flats: B flat and E flat.",
-          "ask": {
-            "ask": "With two flats, the major scale begins on…",
-            "say": ["B flat", "E flat", "F"],
-            "why": "One flat alone has no last but one: that is F major, by heart."
-          }
-        },
-        {
-          "says": "Read, and remember who has a sharp. Here it is written each time, to help you.",
-          "place": {
-            "notes": [66, 67, 78, 73, 74],
-            "on": "keys"
-          }
-        },
-        {
-          "says": "Two bars of a minuet from Bach’s house, in G major. Every F has its sharp, though you do not see it beside it.",
-          "tune": {
-            "music": "E5 C5:0.5 D5:0.5 E5:0.5 F#5:0.5 | G5 G4 G4",
-            "key": 1,
-            "meter": [3, 4],
-            "bpm": 100,
-            "ways": ["listen", "touch"]
-          }
-        },
-        {
-          "says": "Signatures, signs and a few words. If you miss one, read why: that is where one learns.",
-          "drill": {
-            "subject": "theory",
-            "grade": 2,
-            "long": 4
           }
         }
       ]
@@ -8958,6 +9268,768 @@
         },
         {
           "says": "Bravo! I have nothing left to teach you here, except one thing: music is made with people. Go and look for them."
+        }
+      ]
+    },
+    {
+      "id": "what-a-clef-says",
+      "title": "What a clef says",
+      "steps": [
+        {
+          "says": "Look at this tune. Before the notes there is a great sign, full of curls. You have seen it a hundred times. Today we stop to look at it.",
+          "tell": {
+            "music": "G4 A4 B4 A4 | G4:4",
+            "hear": true,
+            "beats": [
+              {
+                "says": "It is the clef. Without it, a stave is five lines and four spaces, and none of them has a name. Nobody could play a single note.",
+                "sign": "clef"
+              },
+              {
+                "says": "The word means “key”. It opens the stave, and so it is the first thing one looks at, before any note.",
+                "sign": "clef"
+              },
+              {
+                "says": "This one says one thing, and only one: where G is. Follow its curl: it goes round the second line, counting from below.",
+                "sign": "clef"
+              },
+              {
+                "says": "So a note on that line is G. The clef has given a name to one line, and that is enough.",
+                "notes": [0, 4]
+              },
+              {
+                "says": "From there one counts, a step at a time: the space above is A, and the next line is B.",
+                "notes": [1, 2]
+              },
+              {
+                "says": "Listen to it again, and look at the G each time that the tune goes by it.",
+                "notes": [0, 4],
+                "hear": true
+              }
+            ]
+          }
+        },
+        {
+          "says": "Let us see whether it is clear.",
+          "ask": {
+            "ask": "What does the treble clef say?",
+            "say": ["Where G is", "How fast the music goes", "How loud it is"],
+            "why": "It goes round the line of G. That is why it is also called the G clef."
+          }
+        },
+        {
+          "says": "G lives where the clef curls. Count from there, up or down, and put each note in its place.",
+          "place": {
+            "notes": [69, 71, 65, 64, 72]
+          }
+        },
+        {
+          "says": "Now the other way round: you see the note, and say its name. Begin at G and count. You will soon see them without counting.",
+          "drill": {
+            "subject": "reading",
+            "grade": 1,
+            "long": 6,
+            "only": ["name"]
+          }
+        },
+        {
+          "says": "And now, a problem. This is what a cello plays, written with our clef. A cello sounds much lower than a flute.",
+          "tell": {
+            "music": "C3 E3 G3 C4",
+            "bpm": 70,
+            "hear": true,
+            "beats": [
+              {
+                "says": "Look at the first note. How many little lines does it need? Four. And a cello goes lower still.",
+                "notes": [0]
+              },
+              {
+                "says": "A whole page like that cannot be read: one would spend the day counting little lines.",
+                "notes": [0, 1, 2]
+              },
+              {
+                "says": "So another clef was made for it. The five lines are the same, but they have other names, lower ones, and the notes are inside again."
+              }
+            ]
+          }
+        },
+        {
+          "says": "Here is the same music, with the clef of the cello. Compare: where are the little lines now?",
+          "ask": {
+            "ask": "Why is there more than one clef?",
+            "say": [
+              "So that low and high instruments can be read without so many little lines",
+              "Because each country has its own",
+              "To make the page look nicer"
+            ],
+            "why": "Each instrument uses the one that leaves most of its notes inside the stave.",
+            "music": "C3 E3 G3 C4",
+            "clef": "F",
+            "bpm": 70
+          }
+        },
+        {
+          "says": "Ours is the treble one: that of the flute, the violin, and nearly any song. A slow tune by Dvořák, to read it calmly.",
+          "score": {
+            "music": "B4:1.5 D5:0.5 D5:2 | B4:1.5 A4:0.5 G4:2 | A4:1.5 B4:0.5 D5:1.5 B4:0.5 | A4:4 | B4:1.5 D5:0.5 D5:2 | B4:1.5 A4:0.5 G4:2 | A4:1.5 B4:0.5 A4:1.5 G4:0.5 | G4:4",
+            "meter": [4, 4],
+            "bpm": 84,
+            "ways": ["keys"],
+            "title": "Largo from the New World",
+            "by": "Antonín Dvořák, 1893"
+          }
+        }
+      ]
+    },
+    {
+      "id": "the-other-clefs",
+      "title": "The other clefs",
+      "steps": [
+        {
+          "says": "Here is the one of the cello. It is called the bass clef, or the F clef. It is also that of the bassoon, the tuba, and the left hand of the piano.",
+          "tell": {
+            "music": "F3 G3 A3 G3 | F3:4",
+            "clef": "F",
+            "bpm": 76,
+            "hear": true,
+            "beats": [
+              {
+                "says": "Long ago it was a letter F, and it has changed with the years. What matters are its two dots: they leave a line between them, the fourth.",
+                "sign": "clef"
+              },
+              {
+                "says": "That line is F. The same idea as before: the clef gives a name to one line.",
+                "notes": [0, 4]
+              },
+              {
+                "says": "And from there one counts. A step up, G; another one, A.",
+                "notes": [1, 2]
+              }
+            ]
+          }
+        },
+        {
+          "says": "Careful: the eyes want to read it as always. Look at the clef first.",
+          "ask": {
+            "ask": "This note is…",
+            "say": ["F", "D", "G"],
+            "why": "It is on the fourth line, between the two dots. In our clef, that place is D.",
+            "music": "F3:4",
+            "clef": "F"
+          }
+        },
+        {
+          "says": "Count from the F.",
+          "ask": {
+            "ask": "This note is…",
+            "say": ["E", "C", "F"],
+            "why": "One step below F.",
+            "music": "E3:4",
+            "clef": "F"
+          }
+        },
+        {
+          "says": "Now a surprise. In our clef, middle C was below, on its own little line. Look where it is here.",
+          "tell": {
+            "music": "A3 B3 C4 B3 | A3:4",
+            "clef": "F",
+            "bpm": 76,
+            "beats": [
+              {
+                "says": "Above, and also on its own little line. It is the same C and the same key of the piano.",
+                "notes": [2]
+              },
+              {
+                "says": "Middle C is the door between the two clefs: where one ends, the other begins. That is why a piano uses both.",
+                "notes": [2],
+                "hear": true
+              }
+            ]
+          }
+        },
+        {
+          "says": "There is a third one, which you will hardly ever need. But you may meet it in an orchestra: it belongs to the viola.",
+          "tell": {
+            "music": "C4 D4 E4 D4 | C4:4",
+            "clef": "C",
+            "bpm": 76,
+            "hear": true,
+            "beats": [
+              {
+                "says": "It is the C clef. Two curves meet in the middle, and where they meet, on the third line, is C.",
+                "sign": "clef"
+              },
+              {
+                "says": "Middle C, again, and now right in the middle of the stave.",
+                "notes": [0, 4]
+              }
+            ]
+          }
+        },
+        {
+          "says": "Three clefs, and each one names a line.",
+          "ask": {
+            "ask": "This note is…",
+            "say": ["C", "B", "G"],
+            "why": "The two curves meet on its line. In our clef, that place is B.",
+            "music": "C4:4",
+            "clef": "C"
+          }
+        },
+        {
+          "says": "And the last one looks like ours, with a little 8 on top. Some recorder books use it.",
+          "tell": {
+            "music": "G5 A5 B5 A5 | G5:4",
+            "clef": "G8",
+            "hear": true,
+            "beats": [
+              {
+                "says": "The names are the same as in ours, in the same places: this is a G.",
+                "notes": [0, 4]
+              },
+              {
+                "says": "The 8 says only that it sounds an octave higher than it is written. Nothing changes for whoever reads.",
+                "sign": "clef"
+              }
+            ]
+          }
+        },
+        {
+          "says": "One last question, and the clef will have no secrets.",
+          "ask": {
+            "ask": "You open a score that you have never seen. What do you look at first?",
+            "say": ["The clef, to know which line has a name", "The first note", "The last bar"],
+            "why": "Without the clef, the first note has no name."
+          }
+        },
+        {
+          "says": "And now some music in ours, which is the one that you will read nearly always. The whole page, without hurry.",
+          "score": {
+            "music": "E4 E4 F4 G4 | G4 F4 E4 D4 | C4 C4 D4 E4 | E4:1.5 D4:0.5 D4:2 | E4 E4 F4 G4 | G4 F4 E4 D4 | C4 C4 D4 E4 | D4:1.5 C4:0.5 C4:2",
+            "meter": [4, 4],
+            "bpm": 92,
+            "title": "Ode to Joy",
+            "by": "Ludwig van Beethoven, 1824"
+          }
+        }
+      ]
+    },
+    {
+      "id": "something-sounds-wrong",
+      "title": "Something sounds wrong",
+      "steps": [
+        {
+          "says": "You know this tune. I play what is written here, and something sounds wrong. Touch the notes that are out of place, and they will be mended.",
+          "mend": {
+            "music": "r:2 D4:0.75 D4:0.25 | E4 D4 G4 | F#4:2 D4:0.75 D4:0.25 | E4 D4 A4 | G4:2 D4:0.75 D4:0.25 | D5 B4 G4 | F#4 E4 C5:0.75 C5:0.25 | B4 G4 A4 | G4:3",
+            "meter": [3, 4],
+            "bpm": 104
+          }
+        },
+        {
+          "says": "What have we done? Let us look at it calmly.",
+          "tell": {
+            "music": "r:2 D4:0.75 D4:0.25 | E4 D4 G4 | F#4:2 D4:0.75 D4:0.25 | E4 D4 A4 | G4:2 D4:0.75 D4:0.25 | D5 B4 G4 | F#4 E4 C5:0.75 C5:0.25 | B4 G4 A4 | G4:3",
+            "meter": [3, 4],
+            "bpm": 104,
+            "by": "Happy birthday · the Hill sisters",
+            "beats": [
+              {
+                "says": "There were two notes out of place. Here they are, and now each one has its sharp.",
+                "notes": [5, 17]
+              },
+              {
+                "says": "And look at which ones they are: F, and F again. No other note needed anything.",
+                "notes": [5, 17]
+              },
+              {
+                "says": "It is not by chance. The tune goes home to G: listen to how it ends.",
+                "notes": [24],
+                "hear": true
+              },
+              {
+                "says": "It is in G major. And you know the scale of G: for it to sound right, its F has to be sharp. Not this F or that one: all of them.",
+                "notes": [5, 17]
+              }
+            ]
+          }
+        },
+        {
+          "says": "Think of it before you go on.",
+          "ask": {
+            "ask": "Another tune in G major. Which note will need a sharp?",
+            "say": [
+              "F, each time that it comes",
+              "G, which is the home note",
+              "A different one in each tune"
+            ],
+            "why": "What needs the sharp is the scale, and the scale is the same for all the tunes in G major."
+          }
+        },
+        {
+          "says": "In a famous minuet in G there are fourteen F sharps in one page. Whoever copied it by hand could draw fourteen signs, one by one, and forget one. Musicians soon found something better.",
+          "ask": {
+            "ask": "If every F of the page is sharp, what would you do?",
+            "say": ["Say it only once, at the beginning", "Write it on each F, always", "Not write any F"],
+            "why": "That is just what they did."
+          }
+        },
+        {
+          "says": "Let us do it. This carol is also in G. Mend it as before: listen, and touch the notes that are out of place. Then, write their signs only once.",
+          "mend": {
+            "music": "r:2 D4 F#4 | G4:1.5 G4:0.5 G4:0.5 F#4:0.5 G4:0.5 A4:0.5 | A4 G4 G4 B4 | D5:1.5 B4:0.5 B4:0.5 A4:0.5 G4:0.5 F#4:0.5 | G4:4",
+            "meter": [4, 4],
+            "bpm": 96,
+            "gather": 1
+          }
+        },
+        {
+          "says": "That is the key signature: the signs that stand at the beginning and are for the whole piece. Look at it in our first tune.",
+          "tell": {
+            "music": "r:2 D4:0.75 D4:0.25 | E4 D4 G4 | F#4:2 D4:0.75 D4:0.25 | E4 D4 A4 | G4:2 D4:0.75 D4:0.25 | D5 B4 G4 | F#4 E4 C5:0.75 C5:0.25 | B4 G4 A4 | G4:3",
+            "key": 1,
+            "meter": [3, 4],
+            "bpm": 104,
+            "by": "Happy birthday · the Hill sisters",
+            "beats": [
+              {
+                "says": "First comes the clef, as always: it says where G is.",
+                "sign": "clef"
+              },
+              {
+                "says": "Next, the key signature. One sharp, drawn on the line of F.",
+                "sign": "key"
+              },
+              {
+                "says": "And then, the two numbers of the bar. They always come in this order.",
+                "sign": "meter"
+              },
+              {
+                "says": "Now look at the Fs. They have nothing beside them. And they are F sharps: the signature has said so.",
+                "notes": [5, 17]
+              },
+              {
+                "says": "Listen to the whole of it: nothing is missing.",
+                "hear": true
+              }
+            ]
+          }
+        },
+        {
+          "says": "Your turn. Look at the beginning, and then at the note.",
+          "ask": {
+            "ask": "The second note is…",
+            "say": ["F sharp", "F", "G"],
+            "why": "There is one sharp in the signature: every F is F sharp, though it has nothing beside it.",
+            "music": "G4 F#4 G4:2",
+            "key": 1
+          }
+        },
+        {
+          "says": "Now nobody mends anything for you: it is well written. Touch all the notes that the signature changes.",
+          "mend": {
+            "music": "G4 A4 B4 G4 | A4 F#4 D4:2 | E4 F#4 G4 A4 | G4 F#4 G4:2",
+            "key": 1,
+            "meter": [4, 4],
+            "bpm": 100
+          }
+        },
+        {
+          "says": "Before you go, tell me in your own way what it is for.",
+          "ask": {
+            "ask": "The key signature is there…",
+            "say": [
+              "To say once which notes are always sharp or flat",
+              "To say how fast to play",
+              "To say on which note to begin"
+            ],
+            "why": "Less to write, less to read, and nobody forgets a sign."
+          }
+        }
+      ]
+    },
+    {
+      "id": "how-far-it-reaches",
+      "title": "How far it reaches",
+      "steps": [
+        {
+          "says": "The sharp of the signature is drawn on one line. Does it only rule there? Look at this tune.",
+          "tell": {
+            "music": "D4 F#4 A4 D5 | F#5 E5 D5:2 | A4 F#4 E4 D4 | G4:4",
+            "key": 1,
+            "meter": [4, 4],
+            "bpm": 100,
+            "beats": [
+              {
+                "says": "This F is on the fifth line, just where the sharp is drawn.",
+                "notes": [4]
+              },
+              {
+                "says": "And these two are below, in the first space. They are F sharps, too.",
+                "notes": [1, 8]
+              },
+              {
+                "says": "The signature does not speak of a place, but of a name. It says “F”, and all the Fs answer: high ones and low ones.",
+                "notes": [1, 4, 8],
+                "hear": true
+              }
+            ]
+          }
+        },
+        {
+          "says": "Look for them, wherever they are.",
+          "mend": {
+            "music": "F#5 G5 F#5 D5 | E5 D5 C5 A4 | F#4 A4 G4 F#4 | G4:4",
+            "key": 1,
+            "meter": [4, 4],
+            "bpm": 100
+          }
+        },
+        {
+          "says": "And for how long? You know that a sharp met on the way lasts until the end of its bar. The one of the signature does not.",
+          "tell": {
+            "music": "G4:0.75 D4:0.25 D4 G4 | E4:0.75 E4:0.25 E4:2 | F#4:0.75 G4:0.25 A4 F#4 | G4:0.5 B4:0.5 G4:2 | G4:0.75 D4:0.25 D4 G4 | E4:0.75 E4:0.25 E4:2 | F#4:0.75 G4:0.25 A4 F#4 | G4:0.5 B4:0.5 G4:2 | F#4:0.75 G4:0.25 A4 A4 | B4:0.5 G4:0.5 A4 A4 | F#4:0.75 G4:0.25 A4 A4 | B4:0.5 G4:0.5 A4 A4 | G4:0.75 F#4:0.25 E4 C5:0.5 A4:0.5 | G4 F#4 G4 | G4:0.75 F#4:0.25 E4 C5:0.5 A4:0.5 | B4 A4 G4",
+            "key": 1,
+            "meter": [3, 4],
+            "bpm": 104,
+            "by": "Gaudeamus igitur · the song of the students",
+            "beats": [
+              {
+                "says": "It lasts for the whole piece, from the first bar to the last.",
+                "notes": [7, 10, 21, 24, 28, 36, 45, 50, 53]
+              },
+              {
+                "says": "That is why it is written again at the beginning of each line. It is not a new order: it is so that nobody forgets.",
+                "sign": "key"
+              },
+              {
+                "says": "Listen to it, and look at each F as it goes by.",
+                "notes": [7, 10, 21, 24, 28, 36, 45, 50, 53],
+                "hear": true
+              }
+            ]
+          }
+        },
+        {
+          "says": "Careful with this one: many people get it wrong.",
+          "ask": {
+            "ask": "One sharp in the signature. The F of the last bar, twenty lines below, is…",
+            "say": ["F sharp", "F, because it is very far", "F, unless the sign is written on it"],
+            "why": "The signature lasts until the end, or until another one comes."
+          }
+        },
+        {
+          "says": "And if the composer wants, for once, an ordinary F? Look at the middle bar.",
+          "tell": {
+            "music": "G4 F#4 G4 A4 | G4 F4 G4 A4 | G4 F#4 G4:2",
+            "key": 1,
+            "meter": [4, 4],
+            "bpm": 88,
+            "hear": true,
+            "beats": [
+              {
+                "says": "Here is an old friend: the natural. For now, F without its sharp.",
+                "notes": [5]
+              },
+              {
+                "says": "But it was met on the way, so it lasts until the end of its bar, and no more.",
+                "notes": [4, 5, 6, 7]
+              },
+              {
+                "says": "In the next bar the signature rules again, and nobody has to say so. This F is sharp.",
+                "notes": [9]
+              },
+              {
+                "says": "Listen to the three, one after another: sharp, natural, and sharp again.",
+                "notes": [1, 5, 9],
+                "hear": true
+              }
+            ]
+          }
+        },
+        {
+          "says": "Now you decide.",
+          "ask": {
+            "ask": "The F of the second bar is…",
+            "say": ["F sharp", "F"],
+            "why": "The natural was over at the bar line, and the signature goes on.",
+            "music": "A4 F4 G4 F4 | G4 F#4 G4:2",
+            "key": 1,
+            "meter": [4, 4],
+            "bpm": 88
+          }
+        },
+        {
+          "says": "Two Fs in the same bar, and the sign is only on the first one.",
+          "ask": {
+            "ask": "The last note is…",
+            "say": ["F, without a sharp", "F sharp"],
+            "why": "The natural lasts until the end of its bar, and that note is still inside.",
+            "music": "G4 F4 A4 F4",
+            "key": 1,
+            "meter": [4, 4],
+            "bpm": 88
+          }
+        },
+        {
+          "says": "And now the tune that sounded wrong, whole. If you forget a sharp, the music will wait for you.",
+          "score": {
+            "music": "r:2 D4:0.75 D4:0.25 | E4 D4 G4 | F#4:2 D4:0.75 D4:0.25 | E4 D4 A4 | G4:2 D4:0.75 D4:0.25 | D5 B4 G4 | F#4 E4 C5:0.75 C5:0.25 | B4 G4 A4 | G4:3",
+            "key": 1,
+            "meter": [3, 4],
+            "bpm": 104,
+            "ways": ["keys"],
+            "title": "Happy birthday",
+            "by": "The Hill sisters, 1893"
+          }
+        }
+      ]
+    },
+    {
+      "id": "with-flats",
+      "title": "And with flats?",
+      "steps": [
+        {
+          "says": "The same tune, a step lower, so that a deeper voice can sing it. Again, something sounds wrong. Listen and mend it.",
+          "mend": {
+            "music": "r:2 C4:0.75 C4:0.25 | D4 C4 F4 | E4:2 C4:0.75 C4:0.25 | D4 C4 G4 | F4:2 C4:0.75 C4:0.25 | C5 A4 F4 | E4 D4 Bb4:0.75 Bb4:0.25 | A4 F4 G4 | F4:3",
+            "meter": [3, 4],
+            "bpm": 104,
+            "gather": -1
+          }
+        },
+        {
+          "says": "This time it was a flat, and the note, B. Look at how it is written.",
+          "tell": {
+            "music": "r:2 C4:0.75 C4:0.25 | D4 C4 F4 | E4:2 C4:0.75 C4:0.25 | D4 C4 G4 | F4:2 C4:0.75 C4:0.25 | C5 A4 F4 | E4 D4 Bb4:0.75 Bb4:0.25 | A4 F4 G4 | F4:3",
+            "key": -1,
+            "meter": [3, 4],
+            "bpm": 104,
+            "by": "Happy birthday · the Hill sisters",
+            "beats": [
+              {
+                "says": "One flat, on the third line, which is that of B. So every B is B flat.",
+                "sign": "key"
+              },
+              {
+                "says": "Here they are, with nothing beside them, as before.",
+                "notes": [19, 20]
+              },
+              {
+                "says": "The tune goes home to F. You remember the scale of F: it needed B flat, for its fourth step.",
+                "notes": [24],
+                "hear": true
+              }
+            ]
+          }
+        },
+        {
+          "says": "Find them here. There are high ones and low ones.",
+          "mend": {
+            "music": "F4 A4 C5 Bb4 | A4 G4 F4:2 | G4 Bb4 D5 C5 | Bb4 G4 F4:2",
+            "key": -1,
+            "meter": [4, 4],
+            "bpm": 100
+          }
+        },
+        {
+          "says": "Can there be more than one sign? Yes. Each scale needs its own. This is a carol in D major.",
+          "tell": {
+            "music": "A4:1.5 B4:0.5 A4 G4 | F#4:2 E4:2 | D4 E4:0.5 F#4:0.5 G4 F#4 | E4:3 r | F#4 A4 B4 A4 | D5:2 C#5 B4 | A4 G4:0.5 F#4:0.5 G4 A4 | F#4:4",
+            "key": 2,
+            "meter": [4, 4],
+            "bpm": 100,
+            "by": "Every year again · Friedrich Silcher",
+            "beats": [
+              {
+                "says": "Two sharps. The first one is that of F, the one that you know.",
+                "sign": "key"
+              },
+              {
+                "says": "The second one is on C. So here all the Fs are sharp, and all the Cs, too.",
+                "notes": [4, 8, 10, 12, 17, 21, 24]
+              },
+              {
+                "says": "They always come in the same order. If there is one, it is F. If there are two, F and C. You never have to guess.",
+                "sign": "key"
+              },
+              {
+                "says": "Listen to it, with both.",
+                "notes": [4, 8, 10, 12, 17, 21, 24],
+                "hear": true
+              }
+            ]
+          }
+        },
+        {
+          "says": "Flats have their order, too: the first one is B, and the second one, E.",
+          "ask": {
+            "ask": "Which notes change with two flats?",
+            "say": ["B and E", "F and C", "Only B"],
+            "why": "B flat and E flat. F and C are for the sharps.",
+            "music": "D5 Eb5 C5 Bb4",
+            "key": -2
+          }
+        },
+        {
+          "says": "Two sharps. Touch all the notes that they change.",
+          "mend": {
+            "music": "D5 C#5 B4 A4 | G4 F#4 E4 D4 | E4 F#4 A4 C#5 | D5:4",
+            "key": 2,
+            "meter": [4, 4],
+            "bpm": 100
+          }
+        },
+        {
+          "says": "Perhaps you wonder: why not write everything in C major, which needs no signs?",
+          "tell": {
+            "music": "r:2 C4:0.75 C4:0.25 | D4 C4 F4 | E4:2 C4:0.75 C4:0.25 | D4 C4 G4 | F4:2 C4:0.75 C4:0.25 | C5 A4 F4 | E4 D4 Bb4:0.75 Bb4:0.25 | A4 F4 G4 | F4:3",
+            "key": -1,
+            "meter": [3, 4],
+            "bpm": 104,
+            "beats": [
+              {
+                "says": "Because each voice has its size. If a tune is too high for you, you sing it lower. And when it moves, the signs that it needs change."
+              },
+              {
+                "says": "Instruments, too: on a flute, D major lies very well under the fingers; on a clarinet, F major."
+              },
+              {
+                "says": "The signature lets you play in any of them, and read it nearly as easily as in C.",
+                "sign": "key"
+              }
+            ]
+          }
+        },
+        {
+          "says": "Now the app writes them for you, never the same ones. First look at the signature, and then at the note.",
+          "drill": {
+            "subject": "reading",
+            "grade": 2,
+            "long": 8,
+            "only": ["key"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "look-before-playing",
+      "title": "Three looks before playing",
+      "steps": [
+        {
+          "says": "Whoever reads well does not begin with the first note. First they look three times at the page. It takes five seconds, and saves many stumbles.",
+          "tell": {
+            "music": "G4:0.75 D4:0.25 D4 G4 | E4:0.75 E4:0.25 E4:2 | F#4:0.75 G4:0.25 A4 F#4 | G4:0.5 B4:0.5 G4:2 | G4:0.75 D4:0.25 D4 G4 | E4:0.75 E4:0.25 E4:2 | F#4:0.75 G4:0.25 A4 F#4 | G4:0.5 B4:0.5 G4:2 | F#4:0.75 G4:0.25 A4 A4 | B4:0.5 G4:0.5 A4 A4 | F#4:0.75 G4:0.25 A4 A4 | B4:0.5 G4:0.5 A4 A4 | G4:0.75 F#4:0.25 E4 C5:0.5 A4:0.5 | G4 F#4 G4 | G4:0.75 F#4:0.25 E4 C5:0.5 A4:0.5 | B4 A4 G4",
+            "key": 1,
+            "meter": [3, 4],
+            "bpm": 104,
+            "by": "Gaudeamus igitur · the song of the students",
+            "beats": [
+              {
+                "says": "First look: the signature. One sharp. I say it to myself, in a low voice: “all the Fs are sharp”.",
+                "sign": "key"
+              },
+              {
+                "says": "Second look: the numbers. Three crotchets in each bar. I count a whole bar before going in: one, two, three.",
+                "sign": "meter"
+              },
+              {
+                "says": "Third look: where are those Fs? Here. So they will not take me by surprise.",
+                "notes": [7, 10, 21, 24, 28, 36, 45, 50, 53]
+              },
+              {
+                "says": "Now I can begin. Listen to it once, following it with your finger.",
+                "hear": true
+              }
+            ]
+          }
+        },
+        {
+          "says": "Your fingers have to know it, too. Where is F sharp on the keyboard? There are two of them.",
+          "find": {
+            "parts": ["k66", "k78"],
+            "any": true
+          }
+        },
+        {
+          "says": "You do the third look: touch all the Fs of the first two lines.",
+          "mend": {
+            "music": "G4:0.75 D4:0.25 D4 G4 | E4:0.75 E4:0.25 E4:2 | F#4:0.75 G4:0.25 A4 F#4 | G4:0.5 B4:0.5 G4:2 | G4:0.75 D4:0.25 D4 G4 | E4:0.75 E4:0.25 E4:2 | F#4:0.75 G4:0.25 A4 F#4 | G4:0.5 B4:0.5 G4:2",
+            "key": 1,
+            "meter": [3, 4],
+            "bpm": 104
+          }
+        },
+        {
+          "says": "And now, the whole page. First only its rhythm, on the drum, and then its notes. As many times as you like: nobody is in a hurry.",
+          "score": {
+            "music": "G4:0.75 D4:0.25 D4 G4 | E4:0.75 E4:0.25 E4:2 | F#4:0.75 G4:0.25 A4 F#4 | G4:0.5 B4:0.5 G4:2 | G4:0.75 D4:0.25 D4 G4 | E4:0.75 E4:0.25 E4:2 | F#4:0.75 G4:0.25 A4 F#4 | G4:0.5 B4:0.5 G4:2 | F#4:0.75 G4:0.25 A4 A4 | B4:0.5 G4:0.5 A4 A4 | F#4:0.75 G4:0.25 A4 A4 | B4:0.5 G4:0.5 A4 A4 | G4:0.75 F#4:0.25 E4 C5:0.5 A4:0.5 | G4 F#4 G4 | G4:0.75 F#4:0.25 E4 C5:0.5 A4:0.5 | B4 A4 G4",
+            "key": 1,
+            "meter": [3, 4],
+            "bpm": 84,
+            "title": "Gaudeamus igitur",
+            "by": "The song of the students"
+          }
+        }
+      ]
+    },
+    {
+      "id": "two-whole-pages",
+      "title": "Two whole pages",
+      "steps": [
+        {
+          "says": "Two scores that you have not read yet. Do the three looks. What does this signature say?",
+          "ask": {
+            "ask": "Which note changes?",
+            "say": ["B: it is B flat", "F: it is F sharp", "None"],
+            "why": "One flat: that of B.",
+            "music": "A4 C5 A4 C5 | Bb4 Bb4 r Bb4",
+            "key": -1,
+            "meter": [4, 4],
+            "bpm": 112
+          }
+        },
+        {
+          "says": "The cuckoo and the donkey argue over who sings best. There are nearly twenty B flats. Let us see how many come out at the first touch.",
+          "score": {
+            "music": "r:2 r C5 | A4 C5 A4 C5 | Bb4 Bb4 r Bb4 | G4 Bb4 G4 Bb4 | A4:2 r C5:0.5 Bb4:0.5 | A4 A4 A4 A4 | Bb4 Bb4 r Bb4:0.5 A4:0.5 | G4 G4 G4 G4 | A4 A4 r F4 | F4 G4 A4 Bb4 | C5:1.5 D5:0.5 C5 Bb4 | A4 A4 G4 G4 | F4:4",
+            "key": -1,
+            "meter": [4, 4],
+            "bpm": 100,
+            "title": "The cuckoo and the donkey",
+            "by": "Carl Friedrich Zelter, 1810"
+          }
+        },
+        {
+          "says": "The second one has two signs. Say them before you begin.",
+          "ask": {
+            "ask": "Which notes change?",
+            "say": ["F and C", "B and E", "F and G"],
+            "why": "The first sharp is always F, and the second one, C.",
+            "music": "D5:2 C#5 B4 | A4 G4 F#4:2",
+            "key": 2,
+            "meter": [4, 4],
+            "bpm": 100
+          }
+        },
+        {
+          "says": "Look for their keys: F sharp and C sharp. All of them.",
+          "find": {
+            "parts": ["k61", "k66", "k73", "k78"],
+            "any": true
+          }
+        },
+        {
+          "says": "And this one, on your own: no key will be lit. If you play it with hardly a slip, the test will be easy for you.",
+          "score": {
+            "music": "A4:1.5 B4:0.5 A4 G4 | F#4:2 E4:2 | D4 E4:0.5 F#4:0.5 G4 F#4 | E4:3 r | F#4 A4 B4 A4 | D5:2 C#5 B4 | A4 G4:0.5 F#4:0.5 G4 A4 | F#4:4",
+            "key": 2,
+            "meter": [4, 4],
+            "bpm": 92,
+            "alone": true,
+            "title": "Every year again",
+            "by": "Friedrich Silcher, 1842"
+          }
         }
       ]
     }

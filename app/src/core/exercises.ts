@@ -19,6 +19,8 @@ import {
   type Recipe,
   type Span,
 } from './drills';
+import { rungs } from './ladder';
+import { study, studyIn } from './studies';
 import { computed } from 'vue';
 import { t, tone } from './i18n';
 import { teacher, type Stage } from './teachers';
@@ -158,15 +160,29 @@ const made = new Map<string, Drill>();
 export const way = computed(() => (teacher.value?.path ?? []).filter((s) => read(s.id)));
 const steps = computed(() => new Map(way.value.map((s) => [s.id, s])));
 const music = (id: string): Drill | null => {
-  const r = read(id);
-  if (!r) return null;
-  if (!made.has(id)) made.set(id, drill(r));
+  const s = studyIn(id),
+    r = s ? null : read(id);
+  if (!s && !r) return null;
+  if (!made.has(id)) made.set(id, s ? study(s) : drill(r!));
   return made.get(id)!;
 };
 /** An exercise as one more piece, in the language in use. The ones in the path have a name and a purpose of their own. */
 export function drillInfo(id: string): PieceInfo | null {
   const m = music(id),
+    of = studyIn(id),
     r = m && read(id);
+  // What was learnt in the class of theory, to be played
+  if (m && of)
+    return {
+      ...m.info,
+      title: t(rungs(of.ladder)[of.rung - 1].title),
+      subtitle: t(of.ladder === 'rhythm' ? 'Study of rhythm' : 'Study of reading'),
+      about: t(
+        of.ladder === 'rhythm'
+          ? 'The figures that you have learnt, now with your instrument. Count aloud a bar before you go in.'
+          : 'The notes that you have learnt to read, now with your instrument. Look ahead, and do not stop.',
+      ),
+    };
   if (!r) return null;
   const w = words(r),
     s = steps.value.get(id);
@@ -246,6 +262,7 @@ export function sleepy(time: Record<string, number>, mode: Mode, level: number, 
 
 /** What the drone holds: the tonic, and its fifth when the scale has one */
 export const ground = (id: string): { tonic: number; fifth: boolean } => {
-  const r = read(id)!;
+  const r = read(id);
+  if (!r) return { tonic: 55, fifth: true };
   return { tonic: 48 + sounds(r.key), fifth: r.mode !== 'whole' };
 };

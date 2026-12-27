@@ -18,7 +18,9 @@ import { lagging, remember, spot, type Place } from './memory';
 import type { Skill } from './skills';
 import { isDrill } from './drills';
 import { drillCard } from './exercises';
-import { fits } from './instruments';
+import { known as taught } from './notes';
+import type { PieceCard } from './types';
+import { fits, lift } from './instruments';
 import { instrument, OURS_ID, teacherId } from './teachers';
 import {
   C,
@@ -109,11 +111,19 @@ const now = computed<Now>(() => {
     focus: lagging(memory.value),
   };
 });
+/** Nobody is given a note that their teacher has not taught them. Without lessons about notes, nothing is known of it. */
+export const within = (c: Pick<PieceCard, 'range'>) => {
+  const l = [...taught.value],
+    up = lift(c) ?? 0;
+  return l.length < 3 || (c.range[0] + up >= Math.min(...l) && c.range[1] + up <= Math.max(...l));
+};
 const candidates = computed<Candidate[]>(() => {
   return pieces.value.flatMap((card) => {
     const traits = asked.value[card.id];
-    // Something being played already may go beyond the instrument, and that is up to the player
-    return traits && (fits(card) || card.imported || past.value.lives[card.id]) ? [{ card, traits }] : [];
+    // Something being played already may go beyond the instrument, or beyond what was taught of it, and that is up to the player
+    return traits && ((fits(card) && within(card)) || card.imported || past.value.lives[card.id])
+      ? [{ card, traits }]
+      : [];
   });
 });
 

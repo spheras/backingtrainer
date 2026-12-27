@@ -204,6 +204,8 @@ export const lesson = computed(() => (unit.value ? lessonOf(unit.value) : undefi
 /* ── Today ───────────────────────────────────────────── */
 export const minutes = computed(() => tutorPrefs.value.minutes ?? 30);
 export const setMinutes = (n: number) => saveTutor({ minutes: n, today: undefined });
+/** Whether a work can be read with the theory that is known: core/reads.ts says it, which knows of it */
+export const legible = shallowRef<(id: string) => boolean>(() => true);
 /** The work of the class: the one chosen, the one being studied, the one of the unit, or what the tutor would propose */
 export const work = computed<string | undefined>(() => {
   const mine = log.value.work,
@@ -214,6 +216,8 @@ export const work = computed<string | undefined>(() => {
   return (
     on ??
     going ??
+    // First, those that can be read with what has been learnt
+    u?.works.find((id) => there(id) && !knows(id) && legible.value(id)) ??
     u?.works.find((id) => there(id) && !knows(id)) ??
     offers.value.find((o) => o.slot === 'new')?.piece
   );
@@ -329,6 +333,12 @@ const firstLessons = () => {
 };
 /** Homework of another day that is still to be done */
 const owed = () => tasks.value.filter((x) => !x.done && dayNo(x.at) < day()).map((x) => x.piece);
+/** Everybody studies theory with the head of the academy, for as long as there is some left: a third of each class, unless one does not want it */
+export const theory = computed(() =>
+  tutorPrefs.value.theory === false || kids.value || profile.value?.academy?.whole
+    ? 0
+    : Math.min(15, Math.max(4, Math.round(minutes.value / 3))),
+);
 /** What was prepared this morning is what there is until tomorrow, whatever happens meanwhile */
 export const today = computed<Today>(() => {
   const kept = tutorPrefs.value.today;
@@ -336,13 +346,14 @@ export const today = computed<Today>(() => {
   const first = firstLessons(),
     old = owed(),
     // A class has the minutes that were said, with everything there is in it
-    room = Math.max(8, minutes.value - first.length * LESSON - old.length * TASK),
+    room = Math.max(8, minutes.value - theory.value - first.length * LESSON - old.length * TASK),
     now = work.value ? stageOf(work.value, Math.max(1, nth.value)) : null;
   return {
     day: day(),
     unit: unit.value?.id ?? null,
     lessons: first,
     tasks: old,
+    ...(theory.value && { theory: theory.value }),
     steps: plan(room, parts.value, rules.value).map((s) =>
       s.kind === 'recall'
         ? { ...s, bars: passage(parts.value.place!), rate: speed(parts.value.place!) }
@@ -375,10 +386,11 @@ export const done = (s: Step) => {
 };
 export const next = computed(() => today.value.steps.find((s) => !done(s)) ?? null);
 export const left = computed(() => today.value.steps.filter((s) => !done(s)).length);
-export const skip = (s: Step) =>
-  saveTutor({ today: { ...today.value, skip: [...today.value.skip, s.piece] } });
-export const unskip = (s: Step) =>
-  saveTutor({ today: { ...today.value, skip: today.value.skip.filter((x) => x !== s.piece) } });
+/** `what`: a piece, or “theory” */
+export const skip = (what: string) =>
+  saveTutor({ today: { ...today.value, skip: [...today.value.skip, what] } });
+export const unskip = (what: string) =>
+  saveTutor({ today: { ...today.value, skip: today.value.skip.filter((x) => x !== what) } });
 /** Half of a class is a class: what is written down on the week */
 const half = computed(() => {
   const l = today.value.steps,

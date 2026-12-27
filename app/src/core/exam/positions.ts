@@ -39,5 +39,6 @@ export const POSITIONS: Subject = {
   name: 'Positions',
   says: 'Where the fingers go for each note, on the drawing of the instrument',
   own: true,
+  by: { press, place },
   plan: { 1: PLAN, 2: PLAN, 3: PLAN, 4: PLAN, 5: PLAN },
 };

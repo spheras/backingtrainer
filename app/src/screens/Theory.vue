@@ -1,12 +1,12 @@
 <script setup lang="ts">
-import { computed, onMounted, ref } from 'vue';
+import { computed, onMounted, ref, watch } from 'vue';
 import { GRADES, type Grade } from '../core/exam';
 import { putOff } from '../core/honours';
 import { t } from '../core/i18n';
 import { back, go, route } from '../core/nav';
 import { LEVELS } from '../core/practice';
 import { kids, profile } from '../core/state';
-import { desk, HEAD, hired } from '../core/teacher';
+import { desk, hired } from '../core/teacher';
 import { teachers } from '../core/teachers';
 import {
   beginAt,
@@ -15,10 +15,12 @@ import {
   chapters,
   doneIn,
   due,
+  before,
+  missing,
   nextLesson,
   openBook,
   over,
-  skipOver,
+  settled,
   studied,
   titleOf,
   type Chapter,
@@ -27,9 +29,9 @@ import Desk from '../ui/Desk.vue';
 import Icon from '../ui/Icon.vue';
 import Level from '../ui/Level.vue';
 import Maestro from '../ui/Maestro.vue';
-import Sheet from '../ui/Sheet.vue';
 import Teacher from '../ui/Teacher.vue';
 import TheoryLesson from '../ui/TheoryLesson.vue';
+import Topic from '../ui/Topic.vue';
 /** The class of the head of the academy: reading and theory (docs/design/theory.md). It is there for everybody. For whoever has no teacher, it is
  *  the page of the class; for the others, a page that opens from theirs. */
 const failed = ref(false);
@@ -46,8 +48,8 @@ const STARTS = [
   'I read well, and I want to understand what I play',
   'I know quite a lot: let us see the most difficult',
 ];
+/** the course that is being looked at, before saying “here” */ const picked = ref<Grade>();
 const asking = computed(() => !begun.value && chapters.value.length > 0),
-  whole = computed(() => !!chapters.value.length && chapters.value.every(over)),
   fresh = computed(() => !chapters.value.some(doneIn));
 const says = computed(() => {
   const n = profile.value?.name ?? '';
@@ -64,23 +66,36 @@ const says = computed(() => {
     ? t('Here you are again, {0}! We go on where we were.', n)
     : t('Here you are again, {0}! Today, something new.', n);
 });
-const about = ref<Chapter | null>(null);
-/** The road, by grades. A child sees where they are, and not everything that is left. */
-const road = computed(() =>
-  GRADES.flatMap((g) => {
-    const units = chapters.value.filter((u) => u.grade === g);
-    return units.length && (!kids.value || g <= (chapter.value?.grade ?? 5)) ? [{ g, units }] : [];
-  }),
+/** The syllabus, by courses. It opens at one's own; a child sees as far as theirs, and not everything that is left. */
+const courses = computed(() =>
+    GRADES.flatMap((g) => {
+      const units = chapters.value.filter((u) => u.grade === g);
+      return units.length && (!kids.value || g <= (chapter.value?.grade ?? 5))
+        ? [{ g, units, known: units.filter(over).length }]
+        : [];
+    }),
+  ),
+  seen = ref<Grade>(1),
+  course = computed(() => courses.value.find((c) => c.g === seen.value) ?? courses.value[0]);
+watch(
+  () => chapter.value?.grade,
+  (g) => g && (seen.value = g),
+  { immediate: true },
 );
 const more = computed(() => !hired.value && !kids.value && teachers.value.length > 0);
-const learn = (id: string) => void go({ theory: id });
+const learn = (id: string) => void go({ theory: id }),
+  open = (u: Chapter) => void go({ theory: `@${u.id}` });
+/** What the topic of today is built on comes first; and with all its lessons over, its test */
+const onward = (u: Chapter) =>
+  nextLesson.value && (doneIn(u) || !missing(u).length) ? learn(nextLesson.value) : open(u);
 const drill = (u: Chapter) => void go({ exam: `${u.drill!.subject}.${u.drill!.grade}` });
 async function start(g: Grade) {
   await beginAt(g);
 }
 </script>
 <template>
-  <TheoryLesson v-if="route.theory" :id="route.theory" :key="route.theory" />
+  <Topic v-if="route.theory?.startsWith('@')" :id="route.theory.slice(1)" :key="route.theory" />
+  <TheoryLesson v-else-if="route.theory" :id="route.theory" :key="route.theory" />
   <div v-else class="screen">
     <Desk v-if="desk && !hired" />
     <div v-else class="wide th">
@@ -101,14 +116,39 @@ async function start(g: Grade) {
           :stage="asking || kids"
         />
         <div v-if="asking" class="ask">
-          <button v-for="(x, i) in STARTS" :key="i" class="btn soft op" @click="start((i + 1) as Grade)">
-            {{ t(x) }}
-          </button>
+          <template v-for="(x, i) in STARTS" :key="i">
+            <button
+              class="btn soft op"
+              :aria-expanded="picked === i + 1"
+              @click="picked = picked === i + 1 ? undefined : ((i + 1) as Grade)"
+            >
+              <Level :n="i + 1" />{{ t(x) }}
+            </button>
+            <section v-if="picked === i + 1" class="panel pk">
+              <h2>{{ t('Course {0}', i + 1) }}</h2>
+              <p class="dim">{{ t('This is what one learns in it:') }}</p>
+              <ul>
+                <li v-for="u in chapters.filter((c) => c.grade === i + 1)" :key="u.id">{{ u.title }}</li>
+              </ul>
+              <p v-if="i" class="dim">
+                {{
+                  t(
+                    'What comes before, I take as known: when something of it is needed, I will ask you, and you can always go back.',
+                  )
+                }}
+              </p>
+              <button class="btn main big" @click="start(picked!)">{{ t('This is my course') }}</button>
+            </section>
+          </template>
         </div>
         <template v-else>
-          <section v-if="chapter && nextLesson" class="panel now">
-            <p class="kick"><Level v-if="!kids" :n="chapter.grade" />{{ chapter.title }}</p>
-            <h2>{{ titleOf(nextLesson) }}</h2>
+          <section v-if="chapter" class="panel now">
+            <p class="kick">
+              <span v-if="!kids"
+                >{{ t('Course {0}', chapter.grade) }} · {{ t('Topic {0}', chapter.number) }}</span
+              ><span v-else>{{ chapter.title }}</span>
+            </p>
+            <h2>{{ kids && nextLesson ? titleOf(nextLesson) : chapter.title }}</h2>
             <p v-if="!kids" class="dim">{{ chapter.aim }}</p>
             <div class="dots" :aria-label="t('{0} of {1}', doneIn(chapter), chapter.lessons.length)">
               <i
@@ -117,9 +157,25 @@ async function start(g: Grade) {
                 :class="{ ok: studied(id), on: id === nextLesson }"
               />
             </div>
-            <button class="btn main big" @click="learn(nextLesson)">
-              <Icon name="play" :size="26" />{{ doneIn(chapter) ? t('Go on') : t('Begin') }}
-            </button>
+            <p v-if="missing(chapter).length && !doneIn(chapter)" class="ms">
+              {{
+                t(
+                  'First: {0}',
+                  missing(chapter)
+                    .map((x) => x.title)
+                    .join(' · '),
+                )
+              }}
+            </p>
+            <div class="acts">
+              <button class="btn main big" @click="onward(chapter)">
+                <Icon name="play" :size="26" />{{
+                  !nextLesson ? t('Take the test') : doneIn(chapter) ? t('Go on') : t('Begin')
+                }}</button
+              ><button v-if="!kids" class="btn soft big" @click="open(chapter)">
+                {{ t('See the topic') }}
+              </button>
+            </div>
           </section>
           <section v-if="due && !kids" class="panel">
             <p class="kick"><Icon name="pencil" :size="20" />{{ t('An exam?') }}</p>
@@ -135,7 +191,14 @@ async function start(g: Grade) {
           </section>
           <section class="panel ls">
             <h2>{{ kids ? t('Games') : t('Practise without an end') }}</h2>
-            <button v-if="chapter?.drill" class="row" @click="drill(chapter)">
+            <button v-if="!kids" class="row" @click="go({ train: '' })">
+              <Icon name="music" :size="22" /><span class="grow"
+                ><b>{{ t('Reading and rhythm, every day') }}</b
+                ><small>{{
+                  t('Whole pages, rung by rung, and what they open on your instrument')
+                }}</small></span
+              ><Icon name="next" :size="20" /></button
+            ><button v-if="chapter?.drill" class="row" @click="drill(chapter)">
               <Icon name="pencil" :size="22" /><span class="grow"
                 ><b>{{ kids ? t('Questions') : t('Questions of this unit') }}</b
                 ><small>{{ t('Never the same ones, and with the reason of each answer') }}</small></span
@@ -153,21 +216,54 @@ async function start(g: Grade) {
             </button>
           </section>
           <section class="panel ls road">
-            <h2>{{ t('The road') }}</h2>
-            <template v-for="{ g, units } in road" :key="g">
-              <h3><Level :n="g" />{{ t(LEVELS[g]) }}</h3>
+            <h2>{{ kids ? t('The road') : t('The syllabus') }}</h2>
+            <div v-if="courses.length > 1" class="seg" role="group" :aria-label="t('Courses')">
               <button
-                v-for="u in units"
+                v-for="c in courses"
+                :key="c.g"
+                :aria-pressed="c.g === course?.g"
+                :aria-label="t('Course {0}', c.g)"
+                @click="seen = c.g"
+              >
+                <b>{{ c.g }}</b><small class="num">{{ c.known }}/{{ c.units.length }}</small>
+              </button>
+            </div>
+            <template v-if="course">
+              <h3><Level :n="course.g" />{{ t('Course {0}', course.g) }} · {{ t(LEVELS[course.g]) }}</h3>
+              <button
+                v-for="u in course.units"
                 :key="u.id"
                 class="row"
                 :class="{ on: u.id === chapter?.id }"
-                @click="about = u"
+                @click="open(u)"
               >
-                <Icon :name="over(u) ? 'check' : 'music'" :size="22" :class="{ ok: over(u) }" /><span
-                  class="grow"
+                <span class="no num" :class="{ ok: over(u) }"
+                  ><Icon v-if="over(u)" name="check" :size="20" /><template v-else>{{
+                    u.number
+                  }}</template></span
+                ><span class="grow"
                   ><b>{{ u.title }}</b
-                  ><small v-if="!kids">{{ u.aim }}</small></span
-                ><span class="num">{{ doneIn(u) }}/{{ u.lessons.length }}</span>
+                  ><small v-if="!kids">{{
+                    u.id === chapter?.id
+                      ? t('You are here')
+                      : over(u)
+                        ? settled(u)
+                          ? t('Settled')
+                          : t('You told me that you know it')
+                        : before(u)
+                          ? t('From before your course')
+                          : missing(u).length
+                            ? t(
+                                'Built on: {0}',
+                                missing(u)
+                                  .map((x) => x.title)
+                                  .join(' · '),
+                              )
+                            : doneIn(u)
+                              ? t('{0} of {1} lessons', doneIn(u), u.lessons.length)
+                              : t('You can begin it')
+                  }}</small></span
+                ><Icon name="next" :size="20" />
               </button>
             </template>
           </section>
@@ -182,39 +278,6 @@ async function start(g: Grade) {
         </template>
       </template>
     </div>
-    <Sheet v-if="about" :title="about.title" @close="about = null">
-      <p>{{ about.aim }}</p>
-      <div class="ls">
-        <button v-for="id in about.lessons" :key="id" class="row" @click="learn(id)">
-          <Icon :name="studied(id) ? 'check' : 'music'" :size="22" :class="{ ok: studied(id) }" /><span
-            class="grow"
-            ><b>{{ titleOf(id) }}</b></span
-          ><Icon name="next" :size="20" />
-        </button>
-      </div>
-      <div class="acts">
-        <button v-if="about.drill" class="btn soft" @click="drill(about)">{{ t('Practise') }}</button><button
-          v-if="!kids && about.id !== chapter?.id"
-          class="btn soft"
-          @click="
-            beginAt(about);
-            about = null;
-          "
-        >
-          {{ t('Go on from here') }}</button
-        ><button
-          v-if="!kids && !over(about)"
-          class="btn soft"
-          @click="
-            skipOver(about);
-            about = null;
-          "
-        >
-          {{ t('I already know this') }}
-        </button>
-      </div>
-      <p v-if="!whole && !kids" class="dim by">{{ t('With {0}', HEAD) }}</p>
-    </Sheet>
   </div>
 </template>
 <style scoped>
@@ -261,6 +324,14 @@ h3 {
   white-space: normal;
   text-align: left;
 }
+.pk {
+  display: grid;
+  gap: 10px;
+}
+.pk ul {
+  padding-left: 22px;
+  line-height: 1.6;
+}
 .kick {
   display: flex;
   align-items: center;
@@ -274,7 +345,7 @@ h3 {
   margin-bottom: 6px;
 }
 .now .big {
-  width: 100%;
+  flex: 1 1 auto;
 }
 .dots {
   display: flex;
@@ -308,6 +379,37 @@ h3 {
   min-height: 58px;
   text-align: left;
 }
+.seg {
+  margin: 10px 0 4px;
+}
+.seg button {
+  min-height: 52px;
+  padding-inline: 4px;
+  line-height: 1.15;
+}
+.seg b {
+  font-size: 20px;
+}
+.seg small {
+  font-size: 14px;
+}
+.no {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 42px;
+  height: 36px;
+  border-radius: 12px;
+  background: var(--card2);
+  font-weight: 700;
+}
+.no.ok {
+  color: var(--leaf);
+}
+.ms {
+  margin-bottom: 4px;
+  color: var(--dim);
+}
 .ls b,
 small {
   display: block;
@@ -322,9 +424,6 @@ small {
 .ls svg {
   flex: none;
 }
-.ls svg.ok {
-  color: var(--leaf);
-}
 .road .on b {
   color: var(--gold);
 }
@@ -332,9 +431,6 @@ small {
   color: var(--ink);
   text-decoration: underline 3px var(--amber);
   text-underline-offset: 5px;
-}
-.num {
-  color: var(--dim);
 }
 .off {
   display: flex;
@@ -352,9 +448,6 @@ small {
 .fig {
   flex: none;
   width: clamp(92px, 24vw, 150px);
-}
-.by {
-  margin-top: 14px;
 }
 @media (min-width: 900px) {
   .th {

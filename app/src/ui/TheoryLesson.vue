@@ -2,9 +2,19 @@
 import { computed, onMounted, provide, ref, watch } from 'vue';
 import { doingOf } from '../core/doing';
 import { t } from '../core/i18n';
-import { back, swap } from '../core/nav';
+import { back, go, swap } from '../core/nav';
 import { kids } from '../core/state';
-import { chapters, due, learnt, lessonFor, nextLesson, openBook, over, titleOf } from '../core/theory';
+import {
+  due,
+  learnt,
+  lessonFor,
+  nextLesson,
+  openBook,
+  over,
+  studied,
+  titleOf,
+  topicOf,
+} from '../core/theory';
 import { summon } from './Maestro.vue';
 import { hearing } from './hearing';
 import Icon from './Icon.vue';
@@ -36,14 +46,22 @@ watch(at, () => {
   top.value?.scrollTo(0, 0);
 });
 watch(end, (e) => e && void learnt(p.id));
-const unit = computed(() => chapters.value.find((u) => u.lessons.includes(p.id))),
-  last = computed(() => !!unit.value && over(unit.value));
+const unit = computed(() => topicOf(p.id)),
+  /** what is left of this topic, and then its test: one topic is finished before another one */ rest =
+    computed(() => unit.value?.lessons.find((id) => id !== p.id && !studied(id))),
+  test = computed(() => !!unit.value?.test && !over(unit.value) && !rest.value),
+  following = computed(() => rest.value ?? (test.value ? undefined : nextLesson.value)),
+  last = computed(() => !!unit.value && !rest.value);
 const bye = computed(() =>
   !last.value
     ? t('Well done! That is all for this lesson.')
-    : due.value && !kids.value
-      ? t('Well done! With this one the grade is over: its exams are waiting for you.')
-      : t('Well done! With this one the unit is over.'),
+    : test.value
+      ? t(
+          'Well done! You have been through the whole topic. A short test, and we will know that it is yours.',
+        )
+      : due.value && !kids.value
+        ? t('Well done! With this one the grade is over: its exams are waiting for you.')
+        : t('Well done! With this one the unit is over.'),
 );
 </script>
 <template>
@@ -70,9 +88,15 @@ const bye = computed(() =>
         <section v-else class="pg"><Teacher :text="bye" head="arms" stage /></section>
         <footer :class="{ col: end }">
           <template v-if="end"
-            ><button v-if="nextLesson" class="btn main big" @click="swap({ theory: nextLesson })">
-              {{ t('Next: {0}', titleOf(nextLesson)) }}</button
-            ><button class="btn big" :class="nextLesson ? 'soft' : 'main'" @click="back()">
+            ><button
+              v-if="test"
+              class="btn main big"
+              @click="(swap({ theory: `@${unit!.id}` }), go({ exam: `topic.${unit!.id}` }))"
+            >
+              {{ t('The test of this topic') }}</button
+            ><button v-else-if="following" class="btn main big" @click="swap({ theory: following })">
+              {{ t('Next: {0}', titleOf(following)) }}</button
+            ><button class="btn big" :class="following || test ? 'soft' : 'main'" @click="back()">
               {{ t('Finish') }}
             </button></template
           ><template v-else

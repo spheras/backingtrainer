@@ -17,7 +17,9 @@ const keys = KEYBOARD.positions!,
 describe('what is done in a lesson', () => {
   it('is the same as in the format', () => {
     const step = SCHEMA.properties.lessons.items.properties.steps.items.properties;
-    expect(Object.keys(step).filter((k) => !['says', 'picture', 'hands'].includes(k))).toEqual([...DOING]);
+    expect(Object.keys(step).filter((k) => !['says', 'picture', 'hands', 'help'].includes(k))).toEqual([
+      ...DOING,
+    ]);
     expect(doingOf({ says: 'x' })).toBeUndefined();
     expect(doingOf({ says: 'x', blow: { seconds: 2 } })).toBe('blow');
   });

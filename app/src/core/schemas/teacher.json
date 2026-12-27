@@ -533,6 +533,62 @@
               "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
             },
             "maxItems": 12
+          },
+          "needs": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "pulse",
+                "high-and-low",
+                "long-and-short",
+                "the-stave",
+                "up-to-d",
+                "bars-and-meters",
+                "whole-stave",
+                "home",
+                "first-signs",
+                "first-tunes",
+                "ledger-lines",
+                "clefs",
+                "dot-and-tie",
+                "sharps-and-flats",
+                "major-scales",
+                "key-signature",
+                "upbeat",
+                "the-road",
+                "speed-and-force",
+                "leaps",
+                "reading-in-a-key",
+                "semiquavers",
+                "compound-time",
+                "syncopation",
+                "triplets",
+                "interval-quality",
+                "minor-keys",
+                "signatures",
+                "degrees",
+                "phrases",
+                "minor-tunes",
+                "circle-of-fifths",
+                "minor-scales",
+                "triads",
+                "cadences",
+                "articulation",
+                "ornaments",
+                "transposing",
+                "irregular-meters",
+                "modes",
+                "other-scales",
+                "double-accidentals",
+                "seventh-chords",
+                "modulation",
+                "forms",
+                "sonata",
+                "styles",
+                "the-whole-score"
+              ]
+            },
+            "maxItems": 8
           }
         }
       },
@@ -590,6 +646,27 @@
                       "minItems": 5
                     }
                   }
+                },
+                "help": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": ["if", "do"],
+                    "properties": {
+                      "if": {
+                        "type": "string",
+                        "maxLength": 60,
+                        "minLength": 1
+                      },
+                      "do": {
+                        "type": "string",
+                        "maxLength": 300,
+                        "minLength": 1
+                      }
+                    }
+                  },
+                  "maxItems": 4,
+                  "minItems": 1
                 },
                 "show": {
                   "type": "object",
@@ -670,12 +747,15 @@
                   "properties": {
                     "music": {
                       "type": "string",
-                      "pattern": "^(?:r|[A-G](?:##?|bb?)?[1-7])(?::(?:0\\.25|0\\.375|0\\.5|0\\.75|1|1\\.5|2|3|4|6))?(?: (?:\\| )?(?:r|[A-G](?:##?|bb?)?[1-7])(?::(?:0\\.25|0\\.375|0\\.5|0\\.75|1|1\\.5|2|3|4|6))?){0,63}$"
+                      "pattern": "^(?:r|[A-G](?:##?|bb?)?[1-7])(?::(?:0\\.25|0\\.375|0\\.5|0\\.75|1|1\\.5|2|3|4|6)|:(?:0\\.25|0\\.5|1)t)?~?(?: (?:\\| )?(?:r|[A-G](?:##?|bb?)?[1-7])(?::(?:0\\.25|0\\.375|0\\.5|0\\.75|1|1\\.5|2|3|4|6)|:(?:0\\.25|0\\.5|1)t)?~?){0,63}$"
                     },
                     "key": {
                       "type": "integer",
                       "minimum": -7,
                       "maximum": 7
+                    },
+                    "clef": {
+                      "enum": ["G", "F", "C", "G8"]
                     },
                     "meter": {
                       "type": "array",
@@ -747,12 +827,15 @@
                   "properties": {
                     "music": {
                       "type": "string",
-                      "pattern": "^(?:r|[A-G](?:##?|bb?)?[1-7])(?::(?:0\\.25|0\\.375|0\\.5|0\\.75|1|1\\.5|2|3|4|6))?(?: (?:\\| )?(?:r|[A-G](?:##?|bb?)?[1-7])(?::(?:0\\.25|0\\.375|0\\.5|0\\.75|1|1\\.5|2|3|4|6))?){0,63}$"
+                      "pattern": "^(?:r|[A-G](?:##?|bb?)?[1-7])(?::(?:0\\.25|0\\.375|0\\.5|0\\.75|1|1\\.5|2|3|4|6)|:(?:0\\.25|0\\.5|1)t)?~?(?: (?:\\| )?(?:r|[A-G](?:##?|bb?)?[1-7])(?::(?:0\\.25|0\\.375|0\\.5|0\\.75|1|1\\.5|2|3|4|6)|:(?:0\\.25|0\\.5|1)t)?~?){0,63}$"
                     },
                     "key": {
                       "type": "integer",
                       "minimum": -7,
                       "maximum": 7
+                    },
+                    "clef": {
+                      "enum": ["G", "F", "C", "G8"]
                     },
                     "meter": {
                       "type": "array",
@@ -810,12 +893,15 @@
                     },
                     "music": {
                       "type": "string",
-                      "pattern": "^(?:r|[A-G](?:##?|bb?)?[1-7])(?::(?:0\\.25|0\\.375|0\\.5|0\\.75|1|1\\.5|2|3|4|6))?(?: (?:\\| )?(?:r|[A-G](?:##?|bb?)?[1-7])(?::(?:0\\.25|0\\.375|0\\.5|0\\.75|1|1\\.5|2|3|4|6))?){0,63}$"
+                      "pattern": "^(?:r|[A-G](?:##?|bb?)?[1-7])(?::(?:0\\.25|0\\.375|0\\.5|0\\.75|1|1\\.5|2|3|4|6)|:(?:0\\.25|0\\.5|1)t)?~?(?: (?:\\| )?(?:r|[A-G](?:##?|bb?)?[1-7])(?::(?:0\\.25|0\\.375|0\\.5|0\\.75|1|1\\.5|2|3|4|6)|:(?:0\\.25|0\\.5|1)t)?~?){0,63}$"
                     },
                     "key": {
                       "type": "integer",
                       "minimum": -7,
                       "maximum": 7
+                    },
+                    "clef": {
+                      "enum": ["G", "F", "C", "G8"]
                     },
                     "meter": {
                       "type": "array",
@@ -873,12 +959,15 @@
                   "properties": {
                     "music": {
                       "type": "string",
-                      "pattern": "^(?:r|[A-G](?:##?|bb?)?[1-7])(?::(?:0\\.25|0\\.375|0\\.5|0\\.75|1|1\\.5|2|3|4|6))?(?: (?:\\| )?(?:r|[A-G](?:##?|bb?)?[1-7])(?::(?:0\\.25|0\\.375|0\\.5|0\\.75|1|1\\.5|2|3|4|6))?){0,63}$"
+                      "pattern": "^(?:r|[A-G](?:##?|bb?)?[1-7])(?::(?:0\\.25|0\\.375|0\\.5|0\\.75|1|1\\.5|2|3|4|6)|:(?:0\\.25|0\\.5|1)t)?~?(?: (?:\\| )?(?:r|[A-G](?:##?|bb?)?[1-7])(?::(?:0\\.25|0\\.375|0\\.5|0\\.75|1|1\\.5|2|3|4|6)|:(?:0\\.25|0\\.5|1)t)?~?){0,63}$"
                     },
                     "key": {
                       "type": "integer",
                       "minimum": -7,
                       "maximum": 7
+                    },
+                    "clef": {
+                      "enum": ["G", "F", "C", "G8"]
                     },
                     "meter": {
                       "type": "array",
@@ -935,6 +1024,180 @@
                       "type": "integer",
                       "minimum": 1,
                       "maximum": 10
+                    },
+                    "only": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+                      },
+                      "maxItems": 6,
+                      "minItems": 1
+                    }
+                  }
+                },
+                "tell": {
+                  "type": "object",
+                  "required": ["music", "beats"],
+                  "properties": {
+                    "music": {
+                      "type": "string",
+                      "pattern": "^(?:r|[A-G](?:##?|bb?)?[1-7])(?::(?:0\\.25|0\\.375|0\\.5|0\\.75|1|1\\.5|2|3|4|6)|:(?:0\\.25|0\\.5|1)t)?~?(?: (?:\\| )?(?:r|[A-G](?:##?|bb?)?[1-7])(?::(?:0\\.25|0\\.375|0\\.5|0\\.75|1|1\\.5|2|3|4|6)|:(?:0\\.25|0\\.5|1)t)?~?){0,63}$"
+                    },
+                    "key": {
+                      "type": "integer",
+                      "minimum": -7,
+                      "maximum": 7
+                    },
+                    "clef": {
+                      "enum": ["G", "F", "C", "G8"]
+                    },
+                    "meter": {
+                      "type": "array",
+                      "items": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 16
+                      },
+                      "maxItems": 2,
+                      "minItems": 2
+                    },
+                    "bpm": {
+                      "type": "number",
+                      "minimum": 30,
+                      "maximum": 240
+                    },
+                    "by": {
+                      "type": "string",
+                      "maxLength": 80,
+                      "minLength": 1
+                    },
+                    "hear": {
+                      "type": "boolean"
+                    },
+                    "beats": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": ["says"],
+                        "properties": {
+                          "says": {
+                            "type": "string",
+                            "maxLength": 300,
+                            "minLength": 1
+                          },
+                          "notes": {
+                            "type": "array",
+                            "items": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 399
+                            },
+                            "maxItems": 64,
+                            "minItems": 1
+                          },
+                          "sign": {
+                            "enum": ["clef", "key", "meter"]
+                          },
+                          "hear": {
+                            "type": "boolean"
+                          }
+                        }
+                      },
+                      "maxItems": 12,
+                      "minItems": 1
+                    }
+                  }
+                },
+                "mend": {
+                  "type": "object",
+                  "required": ["music"],
+                  "properties": {
+                    "music": {
+                      "type": "string",
+                      "pattern": "^(?:r|[A-G](?:##?|bb?)?[1-7])(?::(?:0\\.25|0\\.375|0\\.5|0\\.75|1|1\\.5|2|3|4|6)|:(?:0\\.25|0\\.5|1)t)?~?(?: (?:\\| )?(?:r|[A-G](?:##?|bb?)?[1-7])(?::(?:0\\.25|0\\.375|0\\.5|0\\.75|1|1\\.5|2|3|4|6)|:(?:0\\.25|0\\.5|1)t)?~?){0,63}$"
+                    },
+                    "key": {
+                      "type": "integer",
+                      "minimum": -7,
+                      "maximum": 7
+                    },
+                    "clef": {
+                      "enum": ["G", "F", "C", "G8"]
+                    },
+                    "meter": {
+                      "type": "array",
+                      "items": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 16
+                      },
+                      "maxItems": 2,
+                      "minItems": 2
+                    },
+                    "bpm": {
+                      "type": "number",
+                      "minimum": 30,
+                      "maximum": 240
+                    },
+                    "gather": {
+                      "type": "integer",
+                      "minimum": -7,
+                      "maximum": 7
+                    }
+                  }
+                },
+                "score": {
+                  "type": "object",
+                  "required": ["music", "title"],
+                  "properties": {
+                    "music": {
+                      "type": "string",
+                      "pattern": "^(?:r|[A-G](?:##?|bb?)?[1-7])(?::(?:0\\.25|0\\.375|0\\.5|0\\.75|1|1\\.5|2|3|4|6)|:(?:0\\.25|0\\.5|1)t)?~?(?: (?:\\| )?(?:r|[A-G](?:##?|bb?)?[1-7])(?::(?:0\\.25|0\\.375|0\\.5|0\\.75|1|1\\.5|2|3|4|6)|:(?:0\\.25|0\\.5|1)t)?~?){0,399}$"
+                    },
+                    "key": {
+                      "type": "integer",
+                      "minimum": -7,
+                      "maximum": 7
+                    },
+                    "clef": {
+                      "enum": ["G", "F", "C", "G8"]
+                    },
+                    "meter": {
+                      "type": "array",
+                      "items": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 16
+                      },
+                      "maxItems": 2,
+                      "minItems": 2
+                    },
+                    "bpm": {
+                      "type": "number",
+                      "minimum": 30,
+                      "maximum": 240
+                    },
+                    "title": {
+                      "type": "string",
+                      "maxLength": 80,
+                      "minLength": 1
+                    },
+                    "by": {
+                      "type": "string",
+                      "maxLength": 80,
+                      "minLength": 1
+                    },
+                    "ways": {
+                      "type": "array",
+                      "items": {
+                        "enum": ["drum", "keys"]
+                      },
+                      "maxItems": 2,
+                      "minItems": 1
+                    },
+                    "alone": {
+                      "type": "boolean"
                     }
                   }
                 }
@@ -1060,12 +1323,15 @@
                 },
                 "music": {
                   "type": "string",
-                  "pattern": "^(?:r|[A-G](?:##?|bb?)?[1-7])(?::(?:0\\.25|0\\.375|0\\.5|0\\.75|1|1\\.5|2|3|4|6))?(?: (?:\\| )?(?:r|[A-G](?:##?|bb?)?[1-7])(?::(?:0\\.25|0\\.375|0\\.5|0\\.75|1|1\\.5|2|3|4|6))?){0,63}$"
+                  "pattern": "^(?:r|[A-G](?:##?|bb?)?[1-7])(?::(?:0\\.25|0\\.375|0\\.5|0\\.75|1|1\\.5|2|3|4|6)|:(?:0\\.25|0\\.5|1)t)?~?(?: (?:\\| )?(?:r|[A-G](?:##?|bb?)?[1-7])(?::(?:0\\.25|0\\.375|0\\.5|0\\.75|1|1\\.5|2|3|4|6)|:(?:0\\.25|0\\.5|1)t)?~?){0,63}$"
                 },
                 "key": {
                   "type": "integer",
                   "minimum": -7,
                   "maximum": 7
+                },
+                "clef": {
+                  "enum": ["G", "F", "C", "G8"]
                 },
                 "meter": {
                   "type": "array",

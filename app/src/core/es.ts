@@ -2,6 +2,7 @@ import { CLASS } from './es-class';
 import { EXAM } from './es-exam';
 import { GAMES } from './es-games';
 import { LESSONS } from './es-lessons';
+import { TRAIN } from './es-train';
 import { ES_WORDS } from './es-words';
 
 /** What the app says, in Spanish. The key is the text as it is written in the code, in English. */
@@ -11,6 +12,7 @@ export const ES: Record<string, string> = {
   ...GAMES,
   ...CLASS,
   ...LESSONS,
+  ...TRAIN,
   /* Places */
   Library: 'Biblioteca',
   Progress: 'Progreso',

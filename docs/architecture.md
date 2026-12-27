@@ -107,6 +107,14 @@ They are written on the device from a rule, and nothing is stored: `core/drills.
 - `tests/drills.ts` reads back all of them, more than fourteen thousand, as a player would: bars, accidentals, range, slurs, breaths and the last note. `tests/drills-page.ts` has Verovio draw every kind, key and range and listens to its complaints. A new fault is a line there.
 - The drone (`audio/drone.ts`) goes into the engine in the place of the band, so it follows the loops and the speed and the ear can take it away from the microphone. It has a little air on purpose: a sound that never changes does not say when it was played, and without that delay the ear took the drone for the player.
 
+## Reading with a finger
+
+Any score can be read on the stand without playing it (`docs/design/training.md`): `hand` in the route is `rhythm`, a drum in time with the music, or `reading`, a small keyboard, and then the score waits. `core/reader.ts` judges, pure; `ui/reading.ts` holds the state, and the stand gives it the page and the sound.
+
+- The key of the stand in `App.vue` has the `hand` in it: with only the id of the piece, going from reading a work to playing it kept the old one.
+- The moment of a tap is the `timeStamp` of its event, as in the games (`engine.when`).
+- `core/training.ts` puts the student around the ladders and chooses what to read; `core/studies.ts` writes the studies, whose recipe is their id.
+
 ## The instrument in three dimensions
 
 `solid/` draws the `model.glb` of the teacher with three.js, which comes only when somebody asks for it. It is drawn when something moves and never else.
@@ -128,7 +136,7 @@ Six of them, to choose in the settings (`core/themes.ts`; children have their ow
 - The id of a teacher is that of the library. `profile.teacher` says whose class one is in; what the others know of the student waits in `TutorPrefs.others`, and `follow` changes one for the other. `enrolled`, `hall` and `desk` (`core/teacher.ts`) are for whoever has several: with more than one, one chooses a door (`ui/Hall.vue`) on opening the app. Only the head of the academy enrols and takes off the list (`ui/Desk.vue`), and nothing changes until the end.
 - Sessions say with whom they were (`teacher`), except those with Aurelia, who was there before the others. The level is worked out only from those of the teacher at hand; minutes, streak and statistics belong to the person.
 - On 2026-12-27 a hundred and twenty-two pieces went with her from the app to her library, and with them the progress: `core/moved.ts`, in the upgrade of the database and in every copy that is restored.
-- The class of the head of the academy, reading and theory, which is there with a teacher or without one: `core/theory.ts`, `screens/Theory.vue` and the course in `core/academy/` (`docs/design/theory.md`).
+- The class of the head of the academy, reading and theory, which is there with a teacher or without one: `core/theory.ts`, `screens/Theory.vue` and the course in `core/academy/` (`docs/design/theory.md`). What the units of a teacher need of it (`needs`) is asked with the same list, `ui/Needs.vue`, and `core/reads.ts` says what is missing to read a work.
 - The instrument itself, its notes and the lessons about it (`docs/design/notes.md`): `core/notes.ts` says what is known, `screens/Learn.vue` has the pages and the map (`route.learn`; empty, the map), `ui/NoteCard.vue` one note, also from the tray of the pencil, and `ui/Fingers.vue` draws the board. `audio/hark.ts` is the ear of these pages and of the tuner: a pitch at each moment, and nothing else.
 - Playing by ear (`docs/design/by-ear.md`): `core/echo.ts` invents the tunes and follows what is heard, `ui/ByEar.vue` is the game, in a lesson or in its own page (`route.game`), and `ui/hearing.ts` plays the notes and listens.
 - The instrument can be touched: `core/fingers.ts` says what sounds with the keys that are pressed, `ui/Board.vue` draws the picture of the teacher with its keys over it, and `ui/Explorer.vue` goes from the note to the fingers and back.

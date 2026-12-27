@@ -168,6 +168,7 @@ export interface TutorPrefs {
     known: string[];
     work?: string;
   };
+  /** false: nothing of Maestro Tutti in this class */ theory?: boolean;
   /** exams put off, and until which day */ exams?: Record<string, number>;
   /** lessons about the instrument that are done, and which kind of it one has */ lessons?: string[];
   kind?: string;
@@ -191,6 +192,7 @@ export interface Today {
   /** the ones passed over */ skip: string[];
   /** what goes before them: homework of another day (its pieces), and lessons about the instrument */ tasks?: string[];
   lessons?: string[];
+  /** minutes with Maestro Tutti */ theory?: number;
   /** the homework for the next day has been given */ given?: boolean;
 }
 export interface PieceState {

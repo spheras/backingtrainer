@@ -300,7 +300,7 @@ function placed(low: number, make: (octave: number) => Ladder): [Ladder, octave:
 
 /* ── The page ────────────────────────────────────────── */
 /** Lengths are in semiquavers */
-interface Note {
+export interface Note {
   p: Pitch | null;
   d: number;
   slur?: 'start' | 'stop';
@@ -312,7 +312,7 @@ interface Note {
   /** begins or ends growing (+1) or dying away (-1) */ wedge?: number;
   /** how long a group is: the notes in it share a beam */ group?: number;
 }
-interface Bar {
+export interface Bar {
   notes: Note[];
   /** double line after it */ close?: boolean;
 }
@@ -597,6 +597,7 @@ const SIGNS: Record<string, string> = {
   SHAPES: Record<number, [type: string, dots: number]> = {
     1: ['16th', 0],
     2: ['eighth', 0],
+    3: ['eighth', 1],
     4: ['quarter', 0],
     6: ['quarter', 1],
     8: ['half', 0],
@@ -632,7 +633,7 @@ function beams(notes: Note[], window: number): Map<Note, string[]> {
   let at = 0;
   for (const n of notes) {
     if (n.p && n.d < 4) {
-      const k = Math.floor(at / window);
+      const k = Math.floor(at / window + 0.01);
       groups.set(k, [...(groups.get(k) ?? []), n]);
     }
     at += n.d;
@@ -640,22 +641,67 @@ function beams(notes: Note[], window: number): Map<Note, string[]> {
   for (const g of groups.values())
     if (g.length > 1)
       g.forEach((n, i) => {
-        const how = i === 0 ? 'begin' : i === g.length - 1 ? 'end' : 'continue';
-        out.set(n, n.d === 1 ? [how, how] : [how]);
+        const how = i === 0 ? 'begin' : i === g.length - 1 ? 'end' : 'continue',
+          // The second beam joins only semiquavers; one alone has a stump, towards the beat
+          [was, is] = [g[i - 1]?.d === 1, g[i + 1]?.d === 1];
+        out.set(
+          n,
+          n.d !== 1
+            ? [how]
+            : [
+                how,
+                was && is ? 'continue' : is ? 'begin' : was ? 'end' : i ? 'backward hook' : 'forward hook',
+              ],
+        );
       });
   return out;
 }
 
-function engrave(page: Page, sharps: number, minor: boolean, [beats, value]: [number, number]): string {
+/** Where each group of three begins and ends: those of a beat go together */
+function tuplets(notes: Note[]): Map<Note, string> {
+  const out = new Map<Note, string>();
+  let from: Note | null = null,
+    sum = 0;
+  for (const n of notes) {
+    if (n.d % 1 > 0.01) {
+      from ??= n;
+      if (from === n) out.set(n, 'start');
+      sum += n.d;
+      if (Math.abs(sum / 4 - Math.round(sum / 4)) < 0.01) {
+        out.set(n, 'stop');
+        from = null;
+        sum = 0;
+      }
+    }
+  }
+  return out;
+}
+
+export function engrave(
+  page: { bars: Bar[] },
+  sharps: number,
+  minor: boolean,
+  [beats, value]: [number, number],
+): string {
   const signs = accidentals(page.bars, sharps),
+    /** three in the time of two: only where there are some, everything is counted in twelfths */ three = (
+      n: Note,
+    ) => n.d % 1 > 0.01,
+    unit = page.bars.some((b) => b.notes.some(three)) ? 3 : 1,
     wedge = (type: string) =>
       `<direction placement="below"><direction-type><wedge type="${type}"/></direction-type></direction>`;
-  const note = (n: Note, joined: Map<Note, string[]>) => {
-    const [type, dots] = SHAPES[n.d];
+  const note = (n: Note, joined: Map<Note, string[]>, ends: Map<Note, string>) => {
+    const [type, dots] = SHAPES[three(n) ? Math.round(n.d * 1.5) : n.d],
+      long = Math.round(n.d * unit),
+      time = three(n)
+        ? '<time-modification><actual-notes>3</actual-notes><normal-notes>2</normal-notes></time-modification>'
+        : '',
+      group = ends.has(n) ? `<tuplet type="${ends.get(n)}" bracket="${joined.has(n) ? 'no' : 'yes'}"/>` : '';
     if (!n.p)
-      return `<note><rest/><duration>${n.d}</duration><type>${type}</type>${'<dot/>'.repeat(dots)}</note>`;
+      return `<note><rest/><duration>${long}</duration><type>${type}</type>${'<dot/>'.repeat(dots)}${time}${group && `<notations>${group}</notations>`}</note>`;
     const marks = [
         n.tie ? `<tied type="${n.tie}"/>` : '',
+        group,
         n.slur ? `<slur type="${n.slur}" number="1"/>` : '',
         n.dot || n.breath
           ? `<articulations>${n.dot ? '<staccato/>' : ''}${n.breath ? '<breath-mark/>' : ''}</articulations>`
@@ -665,16 +711,17 @@ function engrave(page: Page, sharps: number, minor: boolean, [beats, value]: [nu
         (n.loud
           ? `<direction placement="below"><direction-type><dynamics><${n.loud}/></dynamics></direction-type></direction>`
           : '') + (n.wedge ? wedge(n.wedge > 0 ? 'crescendo' : 'diminuendo') : '');
-    return `${before}<note><pitch><step>${'CDEFGAB'[n.p.step]}</step>${n.p.alter ? `<alter>${n.p.alter}</alter>` : ''}<octave>${n.p.octave}</octave></pitch><duration>${n.d}</duration>${n.tie ? `<tie type="${n.tie}"/>` : ''}<type>${type}</type>${'<dot/>'.repeat(dots)}${signs.has(n) ? `<accidental>${signs.get(n)}</accidental>` : ''}${(joined.get(n) ?? []).map((b, i) => `<beam number="${i + 1}">${b}</beam>`).join('')}${marks ? `<notations>${marks}</notations>` : ''}${n.says ? `<lyric><syllabic>single</syllabic><text>${n.says}</text></lyric>` : ''}</note>${n.wedge ? wedge('stop') : ''}`;
+    return `${before}<note><pitch><step>${'CDEFGAB'[n.p.step]}</step>${n.p.alter ? `<alter>${n.p.alter}</alter>` : ''}<octave>${n.p.octave}</octave></pitch><duration>${long}</duration>${n.tie ? `<tie type="${n.tie}"/>` : ''}<type>${type}</type>${'<dot/>'.repeat(dots)}${signs.has(n) ? `<accidental>${signs.get(n)}</accidental>` : ''}${time}${(joined.get(n) ?? []).map((b, i) => `<beam number="${i + 1}">${b}</beam>`).join('')}${marks ? `<notations>${marks}</notations>` : ''}${n.says ? `<lyric><syllabic>single</syllabic><text>${n.says}</text></lyric>` : ''}</note>${n.wedge ? wedge('stop') : ''}`;
   };
   const measures = page.bars.map((b, i) => {
     const joined = beams(b.notes, b.notes[0].group ?? 8),
+      ends = tuplets(b.notes),
       end = i === page.bars.length - 1 ? 'light-heavy' : b.close ? 'light-light' : '';
     return `<measure number="${i + 1}">${
       i
         ? ''
-        : `<attributes><divisions>4</divisions><key><fifths>${sharps}</fifths><mode>${minor ? 'minor' : 'major'}</mode></key><time><beats>${beats}</beats><beat-type>${value}</beat-type></time><clef><sign>G</sign><line>2</line></clef></attributes>`
-    }${b.notes.map((n) => note(n, joined)).join('')}${end ? `<barline location="right"><bar-style>${end}</bar-style></barline>` : ''}</measure>`;
+        : `<attributes><divisions>${4 * unit}</divisions><key><fifths>${sharps}</fifths><mode>${minor ? 'minor' : 'major'}</mode></key><time><beats>${beats}</beats><beat-type>${value}</beat-type></time><clef><sign>G</sign><line>2</line></clef></attributes>`
+    }${b.notes.map((n) => note(n, joined, ends)).join('')}${end ? `<barline location="right"><bar-style>${end}</bar-style></barline>` : ''}</measure>`;
   });
   return `<?xml version="1.0" encoding="UTF-8"?>\n<score-partwise version="4.0"><part-list><score-part id="P1"><part-name>Flute</part-name></score-part></part-list><part id="P1">${measures.join('\n')}</part></score-partwise>\n`;
 }
@@ -683,7 +730,7 @@ function engrave(page: Page, sharps: number, minor: boolean, [beats, value]: [nu
 type Sung = [q: number, d: number, midi: number, v: number];
 const FORCE = { p: 0.5, mf: 0.72, f: 0.9 };
 /** What is written, and what the guide does with it: short staccatos, joined slurs and time to breathe */
-function perform(page: Page): { solo: Sung[]; played: Sung[]; end: number } {
+export function perform(page: { bars: Bar[] }): { solo: Sung[]; played: Sung[]; end: number } {
   const solo: Sung[] = [],
     played: Sung[] = [];
   let q = 0,

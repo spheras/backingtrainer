@@ -8,12 +8,15 @@ import Clap from './doing/Clap.vue';
 import Drill from './doing/Drill.vue';
 import Find from './doing/Find.vue';
 import FingerGame from './doing/FingerGame.vue';
+import Mend from './doing/Mend.vue';
 import Mirror from './doing/Mirror.vue';
 import Order from './doing/Order.vue';
 import Place from './doing/Place.vue';
 import Quiz from './doing/Quiz.vue';
+import Score from './doing/Score.vue';
 import Show from './doing/Show.vue';
 import Staff from './doing/Staff.vue';
+import Tell from './doing/Tell.vue';
 import Tune from './doing/Tune.vue';
 /** What is done in a page of a lesson (docs/design/lessons.md). Each kind is a component of `doing`, which says when it is done and what the teacher
  *  has to say about it. A new kind is a file there, and its line here, in core/doing.ts and in tools/bt/library.py. */
@@ -40,6 +43,9 @@ const kind = computed(() => doingOf(p.page)),
     <Staff v-else-if="kind === 'staff'" :of="page.staff!" @done="emit('done')" />
     <Place v-else-if="kind === 'place'" :of="page.place!" :hands="on" v-bind="is" />
     <Drill v-else-if="kind === 'drill'" :of="page.drill!" v-bind="is" />
+    <Tell v-else-if="kind === 'tell'" :of="page.tell!" v-bind="is" />
+    <Mend v-else-if="kind === 'mend'" :of="page.mend!" v-bind="is" />
+    <Score v-else-if="kind === 'score'" :of="page.score!" :hands="on" v-bind="is" />
   </div>
 </template>
 <style>

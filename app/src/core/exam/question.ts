@@ -56,6 +56,7 @@ export interface Subject {
     Grade,
     [make: Make, share: number][]
   >;
+  /** each kind of question, by its name: for whoever wants only one thing asked */ by: Record<string, Make>;
   /** it is about the instrument at hand, so its marks are of that one */ own?: boolean;
 }
 

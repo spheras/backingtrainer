@@ -439,6 +439,15 @@ export class Engine {
       return { state: 'done', media: p.to, pass: p.n, rate: p.pace, speed: p.rate, beat: -1 };
     return { state: 'play', media: Math.min(media, p.to), pass: p.n, rate: p.pace, speed: p.rate, beat: -1 };
   }
+  /** Which pass was being heard at a moment of the page (`event.timeStamp`), and how many seconds after its first note: less than 0 while it is counted in */
+  when(stamp: number): { pass: number; at: number } | null {
+    const now = performance.now(),
+      t = this.clock.read(this.ctx.currentTime, now / 1000) - this.lag + (stamp - now) / 1000;
+    let p = this.passes[0];
+    // Where a passage begins again at once, a touch a little before its first note is already for that one
+    for (const x of this.passes) if (x.start - 0.1 <= t) p = x;
+    return p ? { pass: p.n, at: t - p.play } : null;
+  }
   /** Seconds from now until a moment of the recording is heard (negative if it already was) */
   until(media: number) {
     const w = this.where();

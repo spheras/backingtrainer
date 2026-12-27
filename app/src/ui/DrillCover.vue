@@ -22,8 +22,8 @@ const TOUCH: Partial<Record<Art, { of: number; arcs?: [number, number][]; dots?:
 const id = computed(() => 'd' + p.card.id.replace(/\W/g, '') + (p.wide ? 'w' : '')),
   W = computed(() => (p.wide ? 640 : 300));
 const art = computed(() => {
-  const r = read(p.card.id)!,
-    held = r.kind === 'long' || r.kind === 'swell',
+  const r = read(p.card.id), // a study of the training has none (core/studies.ts)
+    held = r?.kind === 'long' || r?.kind === 'swell',
     w = W.value,
     edge = p.wide ? 0.13 : 0.09,
     n = Math.min(p.card.contour.length, held ? 5 : p.wide ? 16 : 8),
@@ -44,7 +44,7 @@ const art = computed(() => {
     const x = w * (edge + ((1 - 2 * edge) * (i + 0.5)) / n);
     return { x, y: y(h, x), r: gap * open(x) * 0.98 };
   });
-  const touch = TOUCH[r.art],
+  const touch = r && TOUCH[r.art],
     arcs = held
       ? []
       : (touch?.arcs ?? []).flatMap(([a, b]) =>
@@ -59,7 +59,7 @@ const art = computed(() => {
         );
   return {
     held,
-    swell: r.kind === 'swell',
+    swell: r?.kind === 'swell',
     strings: [0, 1, 2, 3, 4].map(string),
     notes: notes.map((q, i) => ({ ...q, dot: !!touch?.dots?.includes(i % touch.of) })),
     arcs: arcs.filter(Boolean),

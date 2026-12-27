@@ -1,7 +1,7 @@
-import { bars, type Heard } from './exam';
+import { bars, sung, type Heard } from './exam';
 import { sounds, type Held } from './fingers';
 import type { Beat, Rhythm } from './rhythm';
-import { midiOf, nameOf, parse, type Snippet } from './snippet';
+import { nameOf, parse, type Snippet } from './snippet';
 import type { Line, Page, Position } from './teachers';
 
 /** What is done in the pages of a lesson, without its drawing (ui/doing). Pure. See docs/design/lessons.md. */
@@ -18,6 +18,9 @@ export const DOING = [
   'staff',
   'place',
   'drill',
+  'tell',
+  'mend',
+  'score',
 ] as const;
 export type Doing = (typeof DOING)[number];
 export const doingOf = (p: Page): Doing | undefined => DOING.find((k) => p[k] !== undefined);
@@ -27,8 +30,37 @@ export const drawnLine = (l: Line): Snippet => ({
   bars: bars(l.music),
   fifths: l.key,
   meter: l.meter,
+  clef: l.clef,
   end: 'plain',
 });
+/** A part of a page of music, as wide as there is room for */
+export interface System {
+  of: Snippet;
+  /** its notes, among all of them */ from: number;
+  to: number;
+}
+/** The music in rows of so many bars, with the clef and the signature in each one. A last bar is not left alone, if there is room for it. */
+export function systems(of: Snippet, per: number): System[] {
+  const l = of.bars,
+    out: System[] = [];
+  for (let i = 0, from = 0; i < l.length;) {
+    const rest = l.slice(i, i + per + 1),
+      next =
+        l.length - i <= per + 1 && (rest.length <= per || rest.flat().length <= per * 4 + 1)
+          ? l.length
+          : i + per,
+      bars = l.slice(i, next),
+      to = from + bars.flat().filter((x) => x.n !== null).length;
+    out.push({
+      of: { ...of, bars, ...(i && { meter: undefined }), ...(next < l.length && { end: 'plain' }) },
+      from,
+      to,
+    });
+    i = next;
+    from = to;
+  }
+  return out;
+}
 /** The names of its notes, as they are written: an A♭ is not a G♯ */
 export const lineNames = (l: Line): string[] =>
   bars(l.music)
@@ -36,17 +68,8 @@ export const lineNames = (l: Line): string[] =>
     .flatMap((x) => (typeof x.n === 'string' ? [nameOf(parse(x.n))] : []));
 /** And to be heard: `up`, semitones from what sounds to what is written */
 export function soundLine(l: Line, up = 0): Heard {
-  let q = 0;
-  return {
-    bpm: l.bpm ?? 80,
-    notes: bars(l.music)
-      .flat()
-      .flatMap((x): [number, number, number][] => {
-        const at = q;
-        q += x.d;
-        return typeof x.n === 'string' ? [[at, x.d, midiOf(parse(x.n)) - up]] : [];
-      }),
-  };
+  const s = sung(bars(l.music), l.bpm ?? 80);
+  return { ...s, notes: s.notes.map(([q, d, m]) => [q, d, m - up]) };
 }
 /** Only when it is played */
 export function rhythmLine(l: Line): Rhythm {
@@ -55,7 +78,62 @@ export function rhythmLine(l: Line): Rhythm {
   return {
     meter,
     beat: of === 8 ? (n % 3 ? 0.5 : 1.5) : 4 / of,
-    bars: bars(l.music).map((b) => b.map((x): Beat => ({ d: x.d, ...(x.n === null && { rest: true }) }))),
+    bars: bars(l.music).map((b) =>
+      b.map((x): Beat => ({
+        d: x.d,
+        ...(x.n === null && { rest: true }),
+        ...(x.tie && { tie: true }),
+        ...(x.trip && { trip: true }),
+      })),
+    ),
+  };
+}
+
+/** The notes of a line, and which of them have a sharp or a flat */
+export const namesOf = (l: Line) =>
+  bars(l.music)
+    .flat()
+    .flatMap((x) => (typeof x.n === 'string' ? [parse(x.n)] : []));
+/** Which note is struck where each one is written: two joined by a tie are the same one */
+export function headsOf(l: Line): number[] {
+  let i = -1,
+    tied = false;
+  return bars(l.music)
+    .flat()
+    .flatMap((x) => {
+      if (x.n === null) return [];
+      if (!tied) i++;
+      tied = !!x.tie;
+      return [i];
+    });
+}
+/** What has to be mended in a line: each one is a note, and the same ones after it in its bar, which a sharp or a flat reaches too */
+export function wrongIn(l: Line, each = false): number[][] {
+  let i = 0;
+  return bars(l.music).flatMap((b) => {
+    const now = new Map<string, number[]>(),
+      out: number[][] = [];
+    for (const x of b) {
+      if (typeof x.n !== 'string') continue;
+      const k = i++;
+      if (!parse(x.n).alter) continue;
+      const same = each ? undefined : now.get(x.n);
+      if (same) same.push(k);
+      else out.push([k]);
+      now.set(x.n, out[out.length - 1]);
+    }
+    return out;
+  });
+}
+/** The same line, in which only these notes have their sharp or their flat */
+export function mended(l: Line, done: number[], fifths = l.key): Line {
+  let i = 0;
+  return {
+    ...l,
+    key: fifths,
+    music: l.music.replace(/([A-G])([#b]+)?(\d)/g, (all, a: string, sign: string | undefined, o: string) =>
+      done.includes(i++) || sign === undefined ? all : a + o,
+    ),
   };
 }
 

@@ -118,7 +118,8 @@ export const all = computed(() =>
     sessions: sessions.value,
     states,
     card: cardOf,
-    exams: results.value,
+    // The tests of the topics of a course are not exams
+    exams: Object.fromEntries(Object.entries(results.value).filter(([id]) => !id.startsWith('topic.'))),
     stars: starsIn(profile.value?.games),
     marks: played.value.map((x) => x.mark),
     units: hired.value

@@ -63,9 +63,10 @@ LONGEST = 1200  # seconds: half an hour of music, once decoded, does not fit in 
 MOODS = ["fireflies", "stars", "snow", "petals", "bubbles", "confetti", "sparks", "none"]
 FINGERS = ("thumb", "index", "middle", "ring", "little")
 PART, PIC = "^[a-z0-9][a-z0-9-]{0,15}$", "^lesson-[a-z0-9-]{1,23}$"
-# “G4 A4:0.5 r:0.5 | F#4:3”: notes and rests with their quarters, and the bars
-SIGNS = r"(?:r|[A-G](?:##?|bb?)?[1-7])(?::(?:0\.25|0\.375|0\.5|0\.75|1|1\.5|2|3|4|6))?"
+# “G4 A4:0.5 r:0.5 | F#4:3~ | F#4”: notes and rests with their quarters, tied to the next one, and the bars; “:0.5t”, one of a triplet
+SIGNS = r"(?:r|[A-G](?:##?|bb?)?[1-7])(?::(?:0\.25|0\.375|0\.5|0\.75|1|1\.5|2|3|4|6)|:(?:0\.25|0\.5|1)t)?~?"
 MUSIC = f"^{SIGNS}(?: (?:\\| )?{SIGNS}){{0,63}}$"
+PAGE = f"^{SIGNS}(?: (?:\\| )?{SIGNS}){{0,399}}$"  # a whole one
 NAME, LICENCE = "^[a-z0-9][a-z0-9-]{0,63}$", "^[A-Za-z0-9][A-Za-z0-9.+-]{1,39}$"
 
 
@@ -123,11 +124,14 @@ QUESTION = dict(
     picture=like(PIC),
     music=like(MUSIC),
     key=number(-7, 7, "integer"),  # sharps, or flats if negative
+    clef={
+        "enum": ["G", "F", "C", "G8"]
+    },  # treble, bass, alto, and treble an octave higher; the first, if it is not said
     meter=many(number(1, 16, "integer"), 2, 2),
     hear=YES,  # the music is heard, and not seen
     bpm=number(30, 240),
 )
-WRITTEN = {k: QUESTION[k] for k in ("music", "key", "meter", "bpm")}
+WRITTEN = {k: QUESTION[k] for k in ("music", "key", "clef", "meter", "bpm")}
 DOING = dict(  # what is done in a page of a lesson: one of these, or nothing (docs/make-a-teacher.md)
     show=of(press=many(like(PART), 20), half=many(like(PART), 6), off=YES),
     finger=record("hand ask", hand={"enum": ["left", "right"]}, ask=many(number(1, 5, "integer"), 12, 1)),
@@ -163,9 +167,49 @@ DOING = dict(  # what is done in a page of a lesson: one of these, or nothing (d
         subject={"enum": ["reading", "rhythm", "theory", "positions"]},
         grade=number(1, 5, "integer"),
         long=number(1, 10, "integer"),
+        only=many(like(NAME), 6, 1),  # these kinds of question (`by`, in app/src/core/exam)
+    ),
+    tell=record(  # music on the wall, that is explained without hurry: it stays there, and what is spoken of lights up
+        "music beats",
+        **WRITTEN,
+        by=text(80, 1),  # what it is, and whose
+        hear=YES,  # with the first sentence, that of the page
+        beats=many(
+            record(
+                "says",
+                says=text(300, 1),
+                notes=many(number(0, 399, "integer"), 64, 1),  # the ones that light up, from 0
+                sign={"enum": ["clef", "key", "meter"]},
+                hear=YES,
+            ),
+            12,
+            1,
+        ),
+    ),
+    mend=record(  # the notes with a sharp or a flat are looked for. Without `key`, it sounds wrong until they are found
+        "music",
+        **WRITTEN,
+        gather=number(-7, 7, "integer"),  # and then all their signs go into this signature
+    ),
+    score=record(  # a whole page: its rhythm on a drum, and its notes on the drawn instrument
+        "music title",
+        **WRITTEN | {"music": like(PAGE)},
+        title=text(80, 1),
+        by=text(80, 1),
+        ways=many({"enum": ["drum", "keys"]}, 2, 1),
+        alone=YES,  # nothing is lit when it goes wrong
     ),
 )
 ID = r"^([a-z2-7]{12}:)?[A-Za-z0-9][A-Za-z0-9.-]{0,79}$"  # greensleeves, a7m2q3xw4t3a:minuet, x.scale.G.major.1.legato
+THEORY = {  # the topics of the class of theory of the app, by courses: what a unit may ask to know before (`needs`). `bt/academy.py` checks it
+    1: "pulse high-and-low long-and-short the-stave up-to-d bars-and-meters whole-stave home first-signs first-tunes".split(),
+    2: "ledger-lines clefs dot-and-tie sharps-and-flats major-scales key-signature upbeat the-road speed-and-force leaps reading-in-a-key".split(),
+    3: "semiquavers compound-time syncopation triplets interval-quality minor-keys signatures degrees phrases minor-tunes".split(),
+    4: "circle-of-fifths minor-scales triads cadences articulation ornaments transposing".split(),
+    5: "irregular-meters modes other-scales double-accidentals seventh-chords modulation forms sonata styles the-whole-score".split(),
+}
+COURSE_OF = {k: g for g, l in THEORY.items() for k in l}
+
 SCHEMAS = {
     "library": record(
         "format schema id name by contact languages licence revision pieces",
@@ -231,6 +275,9 @@ SCHEMAS = {
             span=number(0, LONGEST),
             notes=number(0, 30000),
             points=number(0, 100),
+            # the rung of the training where one can read it (app/src/core/ladder.ts)
+            rhythm=number(1, 40, "integer"),
+            reading=number(1, 40, "integer"),
         ),
     ),
     "piece": record(
@@ -356,6 +403,7 @@ SCHEMAS = {
                 works=many(like(ID), 12),
                 duet=like(ID),
                 lessons=many(like(NAME), 12),
+                needs=many({"enum": [*COURSE_OF]}, 8),
             ),
             200,
         ),
@@ -364,7 +412,19 @@ SCHEMAS = {
                 "id title",
                 id=like(NAME),
                 title=text(80, 1),
-                steps=many(record("says", says=text(300, 1), picture=like(PIC), hands=HANDS, **DOING), 24),
+                steps=many(
+                    record(
+                        "says",
+                        says=text(300, 1),
+                        picture=like(PIC),
+                        hands=HANDS,
+                        help=many(  # what may go wrong, as the student would say it, and what is to be done
+                            record("if do", **{"if": text(60, 1), "do": text(300, 1)}), 4, 1
+                        ),
+                        **DOING,
+                    ),
+                    24,
+                ),
                 hands=HANDS,  # where the fingers rest in this lesson, if the instrument does not say it
                 notes=many(PITCH, 12, 1),  # the ones that are learnt in it
                 game=record(  # played by ear with the teacher at the end
@@ -1379,6 +1439,9 @@ def told(s):
         yield from (q["ask"], *q["say"], *([q["why"]] if "why" in q else []))
     yield from (c["says"] for c in s.get("order", ()))
     yield from s.get("check", ())
+    yield from (h[k] for h in s.get("help", ()) for k in ("if", "do"))
+    yield from (b["says"] for b in s.get("tell", {}).get("beats", ()))
+    yield from (s[k][x] for k in ("tell", "score") for x in ("title", "by") if x in s.get(k, {}))
     for k in ("tune", "clap"):
         yield from (w for w in s.get(k, {}).get("words", ()) if re.search(r"[^\W\d_]", w))
 
@@ -1411,17 +1474,44 @@ def undone(s, l, parts, known, i):
         notes = [x for x in t["music"].replace("|", " ").split() if x[0] != "r"]
         if len(t.get("words", notes)) != len(notes):
             return f"{k}: {len(notes)} notes, and {len(t['words'])} words"
-    if t := s.get("tune"):
+    if t := s.get("tell"):
+        notes = [x for x in t["music"].replace("|", " ").split() if x[0] != "r"]
+        if lost := next((n for b in t["beats"] for n in b.get("notes", ()) if n >= len(notes)), None):
+            return f"tell: there is no note {lost}"
+        if any(b.get("sign") == "key" for b in t["beats"]) and not t.get("key"):
+            return "tell: there is no key signature to look at"
+    if t := s.get("mend"):
+        notes = [x for x in t["music"].replace("|", " ").split() if x[0] != "r"]
+        if not any(x[1] in "#b" for x in notes):
+            return "mend: nothing in it has a sharp or a flat"
+        if (k := t.get("key") or t.get("gather")) and (
+            lost := next(
+                (x for x in notes if x[1:].rstrip("0123456789:.t~") != altered(k).get(x[0], "")), None
+            )
+        ):
+            return f"mend: the signature does not say {lost}"
+    if t := s.get("tune") or s.get("score"):
         notes = [x for x in t["music"].replace("|", " ").split() if x[0] != "r"]
         sounds = [pitched(x) - i.get("transpose", 0) for x in notes]
         if known and (lost := next((x for x, n in zip(notes, sounds) if n not in known), None)):
-            return f"tune: the note {lost} has no position"
+            return f"{'tune' if 'tune' in s else 'score'}: the note {lost} has no position"
     if q := s.get("ask"):
         if len({x.casefold() for x in q["say"]}) < len(q["say"]):
             return "ask: two of its answers are the same"
     if "says" in s and len({c["says"] for c in s.get("order", ())}) < len(s.get("order", ())):
         return "order: two cards are the same"
     return None
+
+
+def lasts(x):
+    """“F#4:0.5t” -> quarters"""
+    d = x.rstrip("~").partition(":")[2] or "1"
+    return float(d[:-1]) * 2 / 3 if d[-1] == "t" else float(d)
+
+
+def altered(key):
+    """What a signature does: 1 -> {"F": "#"}"""
+    return dict.fromkeys("FCGDAEB"[:key], "#") if key > 0 else dict.fromkeys("BEADGCF"[:-key], "b")
 
 
 def pitched(x):
@@ -1488,6 +1578,12 @@ def amiss(t):
         return f"course: {next(k for k in ids if ids.count(k) > 1)} is there twice"
     if any(a["level"] > b["level"] for a, b in zip(units, units[1:])):
         return "course: the levels go down on the way"
+    for u in units:
+        if late := next((k for k in u.get("needs", ()) if COURSE_OF[k] > u["level"]), None):
+            return (
+                f"course: {u['id']}, of level {u['level']}, needs “{late}”, "
+                f"which is of course {COURSE_OF[late]} of theory: both go side by side"
+            )
     parts = [p["id"] for p in i.get("board", {}).get("parts", ())]
     if g := i.get("grip"):
         (w, h), (x, y, a, b) = g["size"], g.get("view", [0, 0, *g["size"]])
