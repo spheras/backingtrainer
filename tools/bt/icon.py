@@ -10,7 +10,10 @@ from PIL import Image, ImageChops, ImageFilter
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "app/public/icons"
-TOP, BOTTOM = (44, 122, 123), (12, 32, 39)  # the teal of the app, down to its darkest
+TOP, BOTTOM = (
+    (255, 201, 87),
+    (240, 128, 38),
+)  # amber: the paper of the book stands out, and so does the icon among the others
 N = 1024
 # Each part: where it is in the picture of the parts; its scale, its turn in degrees and its centre in the finished one
 PARTS = {

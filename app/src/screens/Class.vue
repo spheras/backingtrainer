@@ -11,7 +11,18 @@ import { mmss } from '../core/time';
 import { MINUTES, type Step, type Task } from '../core/lesson';
 import type { PieceCard } from '../core/types';
 import { accept, patchState, profile, saveTutor, settings, tutorPrefs, aloud } from '../core/state';
-import { aside, cardOf, datedDay, level, offers, proposal, readmit, refuse } from '../core/coach';
+import {
+  aside,
+  cardOf,
+  datedDay,
+  level,
+  memory,
+  offers,
+  placed,
+  proposal,
+  readmit,
+  refuse,
+} from '../core/coach';
 import { go } from '../core/nav';
 import { engine } from '../audio/engine';
 import {
@@ -64,6 +75,7 @@ import Games from '../ui/Games.vue';
 import Icon from '../ui/Icon.vue';
 import Level from '../ui/Level.vue';
 import LevelPanel from '../ui/LevelPanel.vue';
+import Notebook from '../ui/Notebook.vue';
 import Road from '../ui/Road.vue';
 import Sheet from '../ui/Sheet.vue';
 import Strip from '../ui/Strip.vue';
@@ -75,7 +87,7 @@ import Hall from '../ui/Hall.vue';
 import Backdrop from '../ui/Backdrop.vue';
 import { Ear } from '../audio/ear';
 /** The place of the teacher: the class of today, one step in view at a time, and where the course is. All the rest is in the library. */
-const sheet = ref<'' | 'minutes' | 'works' | 'road' | 'unit' | 'level' | 'why'>(''),
+const sheet = ref<'' | 'memory' | 'minutes' | 'works' | 'road' | 'unit' | 'level' | 'why'>(''),
   about = ref<Unit | null>(null);
 const steps = computed(() => today.value.steps),
   oks = computed(() => steps.value.map(done));
@@ -130,10 +142,19 @@ async function play(s: Step) {
   last.value = s.piece;
   accept(
     s.piece,
-    { sound: 'warm', technique: 'warm', study: 'work', work: 'work', friend: 'friend' }[s.kind] as 'warm',
+    { sound: 'warm', technique: 'warm', recall: 'passage', study: 'work', work: 'work', friend: 'friend' }[
+      s.kind
+    ] as 'warm',
   );
   void patchState(s.piece, { rate: pace(s.piece) });
-  void go({ piece: s.piece, stand: true, lesson: true, loop: null, suite: false, flowing: false });
+  void go({
+    piece: s.piece,
+    stand: true,
+    lesson: true,
+    loop: s.bars ?? null,
+    suite: false,
+    flowing: false,
+  });
 }
 /** Homework goes straight to its bars */
 function doTask(x: Task) {
@@ -167,6 +188,20 @@ function look(u: Unit) {
   about.value = u;
   sheet.value = 'unit';
 }
+/** In a line: how much resists, and how much does not any more */
+const recalled = computed(() => {
+  const n = (...how: string[]) =>
+      [...memory.value.places, ...memory.value.topics].filter((x) => how.includes(x.how)).length,
+    l = [
+      [n('stuck'), 'resists', 'resist'],
+      [n('better'), 'getting better', 'getting better'],
+      [n('over', 'good'), 'overcome', 'overcome'],
+    ] as const;
+  return (
+    l.flatMap(([k, one, many]) => (k ? plural(k, one, many) : [])).join(' · ') ||
+    t('What resists you, and what is already yours')
+  );
+});
 const p = computed(() => (unit.value ? progressOf(unit.value) : null));
 const dots = computed(() =>
   p.value
@@ -252,7 +287,12 @@ const dots = computed(() =>
             <span class="tx"
               ><strong>{{ it.title }}</strong
               ><span class="m"
-                ><Level :n="it.level" />{{ it.made ? it.subtitle : t(it.composer)
+                ><Level :n="it.level" />{{
+                  step.bars
+                    ? placed({ piece: it.id, bars: step.bars }, true)
+                    : it.made
+                      ? it.subtitle
+                      : t(it.composer)
                 }}<span class="num">{{ mmss(it.duration) }}</span></span
               ></span
             >
@@ -316,6 +356,14 @@ const dots = computed(() =>
               {{ t('Too easy') }}
             </button>
           </div>
+        </section>
+        <section class="panel lv">
+          <button class="row" @click="sheet = 'memory'">
+            <Icon name="pencil" /><span class="grow"
+              ><b>{{ t('What {0} remembers', NAME) }}</b
+              ><small>{{ recalled }}</small></span
+            ><Icon name="next" :size="20" />
+          </button>
         </section>
         <section v-if="proposed" class="panel un exm">
           <p class="kick"><Icon name="pencil" :size="20" />{{ t('An exam?') }}</p>
@@ -391,6 +439,9 @@ const dots = computed(() =>
         </button>
       </div>
       <p class="dim">{{ t('It is a guide: no clock runs, and nothing is cut short.') }}</p>
+    </Sheet>
+    <Sheet v-if="sheet === 'memory'" :title="t('What {0} remembers', NAME)" @close="sheet = ''">
+      <Notebook />
     </Sheet>
     <Sheet v-if="sheet === 'works'" :title="t('Which one shall we study?')" @close="sheet = ''">
       <template

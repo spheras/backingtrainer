@@ -38,23 +38,25 @@ import { drone } from '../audio/drone';
 import type { Facts, Raw } from '../core/recording';
 import RecordingSheet from '../ui/RecordingSheet.vue';
 import { Ear, type Expected, type Heard, type Place, type Report } from '../audio/ear';
-import { along, lead, type Step } from '../core/trail';
+import { along, lead, returns, type Step } from '../core/trail';
 import { friend } from '../core/friends';
 import { NOTES } from '../audio/pitch';
 import { LATE, arrow, brackets, circle, ratingFor } from '../core/verdict';
 import { attach, hearing, note } from '../core/heard';
 import { interval } from '../core/instruments';
-import { following } from '../core/coach';
+import { following, placed as whereIs } from '../core/coach';
 import {
   after as nextInClass,
   briefing,
   card as cardById,
   command,
   measured,
+  news,
   onward,
   order,
   SIGNS,
   teaching,
+  today,
   verdict,
 } from '../core/teacher';
 import { phrase } from '../core/teachers';
@@ -1154,7 +1156,16 @@ let from: Bar,
   lastPass = 0,
   plans: (PassPlan | null)[] = [];
 function fresh() {
-  return { seconds: 0, min: Infinity, max: 0, start: Infinity, loops: 0, rate: 1, takes: [] as Take[] };
+  return {
+    seconds: 0,
+    min: Infinity,
+    max: 0,
+    start: Infinity,
+    loops: 0,
+    rate: 1,
+    takes: [] as Take[],
+    back: {} as Record<number, number>,
+  };
 }
 /** Every time through is written down, up to the bar where it ended: a passage taken from 60 to 90 % is more than its last lap */
 function noteLap(n: number, to: number, whole = false) {
@@ -1400,7 +1411,7 @@ watch(phase, (x) => {
   if (!kids.value && (settings.shown || !coarse)) void nextTick(() => guided(false));
   measured(i.id, i.bars);
   if (teaching.value && kids.value) hint.value = route.lesson ? phrase('kidReady') : '';
-  else if (teaching.value && !loop.value)
+  else if (teaching.value && (!loop.value || pending.value))
     hint.value = briefing(
       i,
       (q) => barAt(p.bars, q).i + 1,
@@ -1435,6 +1446,7 @@ async function closeSession(completed: boolean): Promise<Session | null> {
     solo: solo.value,
     loops: s.loops,
     takes: s.takes,
+    ...(Object.keys(s.back).length ? { back: s.back } : {}),
   });
 }
 async function finish() {
@@ -1489,6 +1501,12 @@ function close_review() {
   review.value = false;
   if (ended.value) done.value = ended.value;
 }
+/** Going back to a place that resisted, as a part of the class */
+const pending = computed(() =>
+  route.lesson && !kids.value && loop.value
+    ? today.value.steps.find((s) => s.kind === 'recall' && s.piece === props.card.id)
+    : undefined,
+);
 /** In class nobody is left without knowing what comes now: whenever nothing sounds, the teacher says it, and a button does it */
 const turn = computed<{ says: string; label: string; icon: string; go: () => void } | null>(() => {
   const i = info.value,
@@ -1521,6 +1539,28 @@ const turn = computed<{ says: string; label: string; icon: string; go: () => voi
           : next
             ? onward(next)
             : void back(),
+    };
+  }
+  if (pending.value && (lap.value > 0 || r) && !report.value?.nobody) {
+    const slow = nextRate(rate.value, 'lost'),
+      next = upcoming.value,
+      ok = !r || r.accuracy >= 0.9;
+    // Slower once, and that is all: it is one more day, and there will be others
+    if (!ok && slow >= Math.max(0.5, pending.value.rate! - 0.16))
+      return {
+        says: phrase('slower', Math.round(slow * 100)),
+        label: t('Again at {0}%', Math.round(slow * 100)),
+        icon: 'loop',
+        go: () => again(slow, loop.value!),
+      };
+    const won = ok
+      ? news(i.id, { piece: i.id, at: Date.now(), takes: sess.takes, completed: false, rate: sess.rate })
+      : phrase('placeStill', whereIs({ piece: i.id, bars: pending.value.bars! }, true));
+    return {
+      says: ok ? `${won} ${phrase('on')}`.trim() : won,
+      label: command({ do: 'on' }, next),
+      icon: SIGNS.on,
+      go: () => (next ? onward(next) : void back()),
     };
   }
   if (loop.value && lap.value > 0 && !report.value?.nobody) {
@@ -1762,8 +1802,12 @@ function watchful() {
     void finish();
   }
 }
-/** The take, with the way of the player through the score, to listen back to it */
+/** The take, with the way of the player through the score, to listen back to it. And what the teacher remembers of it: where they went back from. */
 async function saveTrail() {
+  for (const i of returns(steps)) {
+    const b = barAt(parsed.value!.bars, tune()[i].q).i;
+    sess.back[b] = (sess.back[b] ?? 0) + 1;
+  }
   const id = ++takes,
     now = e.ctx.currentTime,
     way = steps,

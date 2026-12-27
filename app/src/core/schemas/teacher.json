@@ -154,6 +154,29 @@
             }
           }
         },
+        "numbers": {
+          "type": "object",
+          "properties": {
+            "left": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "maxLength": 3
+              },
+              "maxItems": 5,
+              "minItems": 5
+            },
+            "right": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "maxLength": 3
+              },
+              "maxItems": 5,
+              "minItems": 5
+            }
+          }
+        },
         "kinds": {
           "type": "array",
           "items": {
@@ -387,10 +410,385 @@
                 "picture": {
                   "type": "string",
                   "pattern": "^lesson-[a-z0-9-]{1,23}$"
+                },
+                "hands": {
+                  "type": "object",
+                  "properties": {
+                    "left": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "pattern": "^([a-z0-9][a-z0-9-]{0,15})?$"
+                      },
+                      "maxItems": 5,
+                      "minItems": 5
+                    },
+                    "right": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "pattern": "^([a-z0-9][a-z0-9-]{0,15})?$"
+                      },
+                      "maxItems": 5,
+                      "minItems": 5
+                    }
+                  }
+                },
+                "show": {
+                  "type": "object",
+                  "properties": {
+                    "press": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "pattern": "^[a-z0-9][a-z0-9-]{0,15}$"
+                      },
+                      "maxItems": 20
+                    },
+                    "half": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "pattern": "^[a-z0-9][a-z0-9-]{0,15}$"
+                      },
+                      "maxItems": 6
+                    },
+                    "off": {
+                      "type": "boolean"
+                    }
+                  }
+                },
+                "finger": {
+                  "type": "object",
+                  "required": ["hand", "ask"],
+                  "properties": {
+                    "hand": {
+                      "enum": ["left", "right"]
+                    },
+                    "ask": {
+                      "type": "array",
+                      "items": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 5
+                      },
+                      "maxItems": 12,
+                      "minItems": 1
+                    }
+                  }
+                },
+                "find": {
+                  "type": "object",
+                  "properties": {
+                    "notes": {
+                      "type": "array",
+                      "items": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 127
+                      },
+                      "maxItems": 16,
+                      "minItems": 1
+                    },
+                    "parts": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "pattern": "^[a-z0-9][a-z0-9-]{0,15}$"
+                      },
+                      "maxItems": 16,
+                      "minItems": 1
+                    },
+                    "any": {
+                      "type": "boolean"
+                    },
+                    "hidden": {
+                      "type": "boolean"
+                    }
+                  }
+                },
+                "tune": {
+                  "type": "object",
+                  "required": ["music"],
+                  "properties": {
+                    "music": {
+                      "type": "string",
+                      "pattern": "^(?:r|[A-G](?:##?|bb?)?[1-7])(?::(?:0\\.25|0\\.375|0\\.5|0\\.75|1|1\\.5|2|3|4|6))?(?: (?:\\| )?(?:r|[A-G](?:##?|bb?)?[1-7])(?::(?:0\\.25|0\\.375|0\\.5|0\\.75|1|1\\.5|2|3|4|6))?){0,63}$"
+                    },
+                    "key": {
+                      "type": "integer",
+                      "minimum": -7,
+                      "maximum": 7
+                    },
+                    "meter": {
+                      "type": "array",
+                      "items": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 16
+                      },
+                      "maxItems": 2,
+                      "minItems": 2
+                    },
+                    "bpm": {
+                      "type": "number",
+                      "minimum": 30,
+                      "maximum": 240
+                    },
+                    "words": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "maxLength": 12
+                      },
+                      "maxItems": 64,
+                      "minItems": 1
+                    },
+                    "ways": {
+                      "type": "array",
+                      "items": {
+                        "enum": ["listen", "touch", "play"]
+                      },
+                      "maxItems": 3,
+                      "minItems": 1
+                    }
+                  }
+                },
+                "blow": {
+                  "type": "object",
+                  "required": ["seconds"],
+                  "properties": {
+                    "seconds": {
+                      "type": "number",
+                      "minimum": 1,
+                      "maximum": 20
+                    },
+                    "times": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 6
+                    },
+                    "note": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 127
+                    }
+                  }
+                },
+                "clap": {
+                  "type": "object",
+                  "required": ["music"],
+                  "properties": {
+                    "music": {
+                      "type": "string",
+                      "pattern": "^(?:r|[A-G](?:##?|bb?)?[1-7])(?::(?:0\\.25|0\\.375|0\\.5|0\\.75|1|1\\.5|2|3|4|6))?(?: (?:\\| )?(?:r|[A-G](?:##?|bb?)?[1-7])(?::(?:0\\.25|0\\.375|0\\.5|0\\.75|1|1\\.5|2|3|4|6))?){0,63}$"
+                    },
+                    "key": {
+                      "type": "integer",
+                      "minimum": -7,
+                      "maximum": 7
+                    },
+                    "meter": {
+                      "type": "array",
+                      "items": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 16
+                      },
+                      "maxItems": 2,
+                      "minItems": 2
+                    },
+                    "bpm": {
+                      "type": "number",
+                      "minimum": 30,
+                      "maximum": 240
+                    }
+                  }
+                },
+                "ask": {
+                  "type": "object",
+                  "required": ["ask", "say"],
+                  "properties": {
+                    "ask": {
+                      "type": "string",
+                      "maxLength": 240,
+                      "minLength": 1
+                    },
+                    "say": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "maxLength": 120,
+                        "minLength": 1
+                      },
+                      "maxItems": 5,
+                      "minItems": 2
+                    },
+                    "why": {
+                      "type": "string",
+                      "maxLength": 300,
+                      "minLength": 1
+                    },
+                    "picture": {
+                      "type": "string",
+                      "pattern": "^lesson-[a-z0-9-]{1,23}$"
+                    },
+                    "music": {
+                      "type": "string",
+                      "pattern": "^(?:r|[A-G](?:##?|bb?)?[1-7])(?::(?:0\\.25|0\\.375|0\\.5|0\\.75|1|1\\.5|2|3|4|6))?(?: (?:\\| )?(?:r|[A-G](?:##?|bb?)?[1-7])(?::(?:0\\.25|0\\.375|0\\.5|0\\.75|1|1\\.5|2|3|4|6))?){0,63}$"
+                    },
+                    "key": {
+                      "type": "integer",
+                      "minimum": -7,
+                      "maximum": 7
+                    },
+                    "meter": {
+                      "type": "array",
+                      "items": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 16
+                      },
+                      "maxItems": 2,
+                      "minItems": 2
+                    },
+                    "hear": {
+                      "type": "boolean"
+                    },
+                    "bpm": {
+                      "type": "number",
+                      "minimum": 30,
+                      "maximum": 240
+                    }
+                  }
+                },
+                "order": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": ["says"],
+                    "properties": {
+                      "says": {
+                        "type": "string",
+                        "maxLength": 80,
+                        "minLength": 1
+                      },
+                      "picture": {
+                        "type": "string",
+                        "pattern": "^lesson-[a-z0-9-]{1,23}$"
+                      }
+                    }
+                  },
+                  "maxItems": 6,
+                  "minItems": 2
+                },
+                "check": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "maxLength": 120,
+                    "minLength": 1
+                  },
+                  "maxItems": 6,
+                  "minItems": 1
+                },
+                "staff": {
+                  "type": "object",
+                  "required": ["music"],
+                  "properties": {
+                    "music": {
+                      "type": "string",
+                      "pattern": "^(?:r|[A-G](?:##?|bb?)?[1-7])(?::(?:0\\.25|0\\.375|0\\.5|0\\.75|1|1\\.5|2|3|4|6))?(?: (?:\\| )?(?:r|[A-G](?:##?|bb?)?[1-7])(?::(?:0\\.25|0\\.375|0\\.5|0\\.75|1|1\\.5|2|3|4|6))?){0,63}$"
+                    },
+                    "key": {
+                      "type": "integer",
+                      "minimum": -7,
+                      "maximum": 7
+                    },
+                    "meter": {
+                      "type": "array",
+                      "items": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 16
+                      },
+                      "maxItems": 2,
+                      "minItems": 2
+                    },
+                    "bpm": {
+                      "type": "number",
+                      "minimum": 30,
+                      "maximum": 240
+                    },
+                    "names": {
+                      "type": "boolean"
+                    }
+                  }
+                },
+                "place": {
+                  "type": "object",
+                  "required": ["notes"],
+                  "properties": {
+                    "notes": {
+                      "type": "array",
+                      "items": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 127
+                      },
+                      "maxItems": 8,
+                      "minItems": 1
+                    },
+                    "on": {
+                      "enum": ["staff", "keys"]
+                    }
+                  }
+                },
+                "drill": {
+                  "type": "object",
+                  "required": ["subject", "grade"],
+                  "properties": {
+                    "subject": {
+                      "enum": ["reading", "rhythm", "theory", "positions"]
+                    },
+                    "grade": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 5
+                    },
+                    "long": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 10
+                    }
+                  }
                 }
               }
             },
-            "maxItems": 12
+            "maxItems": 24
+          },
+          "hands": {
+            "type": "object",
+            "properties": {
+              "left": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^([a-z0-9][a-z0-9-]{0,15})?$"
+                },
+                "maxItems": 5,
+                "minItems": 5
+              },
+              "right": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^([a-z0-9][a-z0-9-]{0,15})?$"
+                },
+                "maxItems": 5,
+                "minItems": 5
+              }
+            }
           },
           "notes": {
             "type": "array",
@@ -828,6 +1226,17 @@
           "minItems": 1,
           "description": "Before the first exercise of technique"
         },
+        "recall": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 400,
+            "minLength": 1
+          },
+          "maxItems": 12,
+          "minItems": 1,
+          "description": "Before a passage that resisted, some other day and in another work"
+        },
         "study": {
           "type": "array",
           "items": {
@@ -1158,6 +1567,105 @@
           "minItems": 1,
           "description": "The student is listening to what they played"
         },
+        "placeAgain": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 400,
+            "minLength": 1
+          },
+          "maxItems": 12,
+          "minItems": 1,
+          "description": "Going back to a place that resisted. {0}: which one, like this: “Title”, bars 3–5"
+        },
+        "placeCheck": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 400,
+            "minLength": 1
+          },
+          "maxItems": 12,
+          "minItems": 1,
+          "description": "Going back to a place that was settled, to see whether it stays. {0}: which one"
+        },
+        "placeStuck": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 400,
+            "minLength": 1
+          },
+          "maxItems": 12,
+          "minItems": 1,
+          "description": "Before a work with a place that resists. {0}: its bars, {1}: how many days"
+        },
+        "placeOut": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 400,
+            "minLength": 1
+          },
+          "maxItems": 12,
+          "minItems": 1,
+          "description": "A place that resisted has come out today. {0}: its bars"
+        },
+        "placeOver": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 400,
+            "minLength": 1
+          },
+          "maxItems": 12,
+          "minItems": 1,
+          "description": "A place that resisted has come out for two days in a row. {0}: which one"
+        },
+        "placeStill": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 400,
+            "minLength": 1
+          },
+          "maxItems": 12,
+          "minItems": 1,
+          "description": "A place that resisted still does. {0}: its bars"
+        },
+        "topicOver": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 400,
+            "minLength": 1
+          },
+          "maxItems": 12,
+          "minItems": 1,
+          "description": "Something that was hard is not any more. {0}: what, like this: the high notes"
+        },
+        "topicBetter": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 400,
+            "minLength": 1
+          },
+          "maxItems": 12,
+          "minItems": 1,
+          "description": "Something hard is getting better. {0}: what"
+        },
+        "topicStuck": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 400,
+            "minLength": 1
+          },
+          "maxItems": 12,
+          "minItems": 1,
+          "description": "What costs the student most these days. {0}: what"
+        },
         "kidHello": {
           "type": "array",
           "items": {
@@ -1319,6 +1827,11 @@
               "minimum": 0,
               "maximum": 10
             },
+            "recall": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 10
+            },
             "study": {
               "type": "number",
               "minimum": 0,
@@ -1345,6 +1858,11 @@
               "maximum": 120
             },
             "technique": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 120
+            },
+            "recall": {
               "type": "number",
               "minimum": 0,
               "maximum": 120

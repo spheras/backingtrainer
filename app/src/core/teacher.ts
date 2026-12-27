@@ -4,7 +4,23 @@ import { sights, type Sight } from './brief';
 import { drillCard } from './exercises';
 import { isDrill, read } from './drills';
 import { t, tone } from './i18n';
-import { cardOf, declare, level, offers, past, proposal, reason, speedOf, tutoring } from './coach';
+import {
+  cardOf,
+  declare,
+  level,
+  memory,
+  mine,
+  offers,
+  past,
+  placed,
+  proposal,
+  reason,
+  SIDE,
+  speedOf,
+  tutoring,
+} from './coach';
+import { fate, lagging, M, passage, recall, remember, speed, type Lesson, type Place } from './memory';
+import type { Skill } from './skills';
 import {
   current,
   decide,
@@ -214,14 +230,34 @@ export const work = computed<string | undefined>(() => {
 });
 export const takeUp = (piece: string) => keep({ work: piece });
 /** Without a course, the exercises are those of the path (core/exercises.ts) */
-const parts = computed<Parts>(() => {
+const HELPS: Partial<Record<Skill, string[]>> = {
+  high: ['octaves', 'swell', 'long'],
+  low: ['octaves', 'swell', 'long'],
+  keys: ['scale', 'arpeggio'],
+  fingers: ['scale', 'broken'],
+  leaps: ['arpeggio', 'broken', 'octaves'],
+  stamina: ['long', 'swell'],
+};
+/** Of the exercises of the unit, those that help with what costs most, if there are any */
+const apt = (l: string[]) => {
+  const kinds = HELPS[lagging(memory.value)!] ?? [],
+    some = l.filter((id) => kinds.includes(read(id)?.kind ?? ''));
+  return some.length ? some : l;
+};
+const parts = computed<Parts & { place?: Place }>(() => {
   const u = unit.value,
     w = work.value,
     friend = offers.value.find((o) => o.slot === 'friend')?.piece,
-    s = u ? study(u, past.value.lives, states, there, rules.value) : undefined;
+    s = u ? study(u, past.value.lives, states, there, rules.value) : undefined,
+    // Somewhere else that resisted: what resists in the work or in the study is seen to there
+    place =
+      recall(memory.value.places, day(), (id) => there(id) && id !== w && id !== s && id !== friend) ??
+      undefined;
   return {
-    sound: u ? freshest(u.sound, states) : 'x.long.G.major.1.tongued',
-    technique: u ? freshest(u.technique, states) : 'x.scale.G.major.1.legato',
+    place,
+    recall: place?.piece,
+    sound: u ? freshest(apt(u.sound), states) : 'x.long.G.major.1.tongued',
+    technique: u ? freshest(apt(u.technique), states) : 'x.scale.G.major.1.legato',
     study: s !== w ? s : undefined,
     work: w,
     friend: friend !== w && friend !== s ? friend : undefined,
@@ -235,7 +271,11 @@ export const today = computed<Today>(() => {
     : {
         day: day(),
         unit: unit.value?.id ?? null,
-        steps: plan(minutes.value, parts.value, rules.value),
+        steps: plan(minutes.value, parts.value, rules.value).map((s) =>
+          s.kind === 'recall'
+            ? { ...s, bars: passage(parts.value.place!), rate: speed(parts.value.place!) }
+            : s,
+        ),
         skip: [],
       };
 });
@@ -272,6 +312,8 @@ export const after = (piece: string) => {
 };
 /** The speed to play it at: the one that suits, for what is studied; the last one, for the exercises */
 export const pace = (piece: string) => {
+  const s = today.value.steps.find((x) => x.piece === piece);
+  if (s?.rate) return s.rate;
   const p = isDrill(piece) ? null : proposal(piece);
   return p ? speedOf(p) : stateOf(piece).rate;
 };
@@ -280,13 +322,55 @@ export const pace = (piece: string) => {
 export const KINDS: Record<Kind, string> = {
   sound: 'Sound',
   technique: 'Technique',
+  recall: 'Memory',
   study: 'Study',
   work: 'Work',
   friend: 'Review',
 };
+/* What is remembered */
+/** The place that this step goes back to */
+const placeOf = (s: Step) =>
+  memory.value.places.find((p) => p.piece === s.piece && p.bars[0] <= s.bars![1] && p.bars[1] >= s.bars![0]);
+/** Before going back to a place */
+export function again(s: Step): string {
+  const p = placeOf(s),
+    at = placed(p ?? { piece: s.piece, bars: s.bars! });
+  return phrase(p?.how === 'over' ? 'placeCheck' : 'placeAgain', at);
+}
+/** What became today of a place of this piece that used to resist, if it came out. `now`: what has been played and is not written down yet. */
+export function news(piece: string, now?: Lesson): string {
+  const all = mine.value.filter((s) => s.piece === piece),
+    before = remember(
+      all.filter((s) => dayNo(s.at) < day()),
+      tutorPrefs.value.forgot,
+    ),
+    since: Lesson[] = [...all.filter((s) => dayNo(s.at) === day()), ...(now ? [now] : [])],
+    p = before.places.find((x) => x.how !== 'over' && fate(x, since) === 'out');
+  if (!p) return '';
+  return phrase(p.clean + 1 >= M.settled ? 'placeOver' : 'placeOut', placed(p, true));
+}
+/** On arriving: something settled the last day, or how one of the sides goes. Not every day, or nobody would listen. */
+function remembered(): string {
+  const { places, topics } = memory.value,
+    then = Math.max(0, ...mine.value.map((s) => dayNo(s.at)).filter((d) => d < day())),
+    won = places.find((p) => p.how === 'over' && p.last === then && p.clean === M.settled);
+  if (won) return phrase('placeOver', placed(won));
+  const l = topics.flatMap((x) =>
+    x.how === 'good'
+      ? []
+      : [
+          phrase(
+            ({ over: 'topicOver', better: 'topicBetter', stuck: 'topicStuck' } as const)[x.how],
+            t(SIDE[x.id]),
+          ),
+        ],
+  );
+  return l[day() % (2 * l.length)] ?? '';
+}
 /** Why this step: one sentence */
 export function why(s: Step): string {
   const c = card(s.piece);
+  if (s.kind === 'recall') return again(s);
   if (s.kind === 'sound' || s.kind === 'technique') return c?.about ?? '';
   const p = proposal(s.piece);
   if (p && p.why !== 'reach') return reason(p);
@@ -333,6 +417,10 @@ export function briefing(
     open = s && !played.value.get(info.id) ? phrase(s.kind) : '',
     own = note(info.id);
   if (info.made) return `${open} ${info.about}`.trim();
+  if (s?.kind === 'recall') return `${open} ${again(s)}`.trim();
+  // What resists here is said every other time: there are more things in a score
+  const p = memory.value.places.find((x) => x.piece === info.id && x.how === 'stuck');
+  if (p && st.plays % 2 === 0) return `${open} ${phrase('placeStuck', placed(p, true), p.days)}`.trim();
   const l = [...(own ? [own] : []), ...sights(info, barOf, hardest(st.heat, info.bars), sec).map(point)];
   return `${open} ${l.length ? l[st.plays % l.length] : ''}`.trim();
 }
@@ -384,8 +472,9 @@ export const command = (o: Order, next?: PieceCard | null) =>
 export const SIGNS = { on: 'class', bars: 'loop', again: 'play' } as const;
 /** In class one goes from stand to stand, and coming back is always to the class */
 export function onward(next: PieceCard) {
+  const s = today.value.steps.find((x) => x.piece === next.id);
   void patchState(next.id, { rate: pace(next.id) });
-  void swap({ piece: next.id, stand: true, loop: null, suite: false, flowing: false });
+  void swap({ piece: next.id, stand: true, loop: s?.bars ?? null, suite: false, flowing: false });
 }
 
 /* ── Homework ────────────────────────────────────────── */
@@ -403,7 +492,10 @@ export async function assign() {
   const l = homework(
     today.value.steps,
     Object.fromEntries([...played.value].map(([id, p]) => [id, p.last])),
-    (id) => hardest(stateOf(id).heat, length.value[id] ?? 1e4),
+    (id) => {
+      const p = memory.value.places.find((x) => x.piece === id && x.how === 'stuck');
+      return p ? passage(p) : hardest(stateOf(id).heat, length.value[id] ?? 1e4);
+    },
     Date.now(),
     rules.value,
   );
@@ -456,6 +548,8 @@ export function greeting(): string {
     return old.every((x) => x.done)
       ? `${phrase('handed')} ${phrase('now', title(n.piece))}`
       : `${phrase('owed')} ${phrase('then')}`;
+  const known = remembered();
+  if (known) return `${known} ${phrase('now', title(n.piece))}`;
   if (u && progressOf(u).part === 0 && past.value.steps.length) return `${phrase('unit', u.title)} ${u.aim}`;
   if (last && dayNo(last.at) >= day() - 14)
     return `${phrase('last', last.title || title(last.piece))} ${worth(last)}`.trim();

@@ -6,7 +6,7 @@ import { KINDS } from '../core/teacher';
 /** The class of today written on a stave: a note for each step, wider the longer it takes. Touching one, it is seen below. */
 const p = defineProps<{ steps: Step[]; done: boolean[]; at: number }>();
 const emit = defineEmits<{ pick: [i: number] }>();
-const HIGH: Record<Kind, number> = { sound: 4, technique: 2, study: 3, work: 0, friend: 2 },
+const HIGH: Record<Kind, number> = { sound: 4, technique: 2, recall: 1, study: 3, work: 0, friend: 2 },
   W = 100;
 const notes = computed(() =>
   p.steps.map((s, i) => ({ s, x: (i + 0.5) * W, y: 20 + HIGH[s.kind] * 7, up: HIGH[s.kind] > 1 })),
@@ -14,7 +14,7 @@ const notes = computed(() =>
 const line = computed(() => notes.value.map((n, i) => `${i ? 'L' : 'M'}${n.x} ${n.y}`).join(''));
 </script>
 <template>
-  <div class="strip" :style="{ '--n': steps.length }">
+  <div class="strip" :class="{ many: steps.length > 5 }" :style="{ '--n': steps.length }">
     <svg :viewBox="`0 0 ${W * steps.length} 74`" preserveAspectRatio="none" aria-hidden="true">
       <path
         v-for="i in 5"
@@ -120,6 +120,11 @@ small {
 @media (max-width: 380px) {
   b {
     font-size: 14px;
+  }
+}
+@media (max-width: 460px) {
+  .many b {
+    font-size: 12px;
   }
 }
 </style>

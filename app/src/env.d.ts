@@ -17,3 +17,5 @@ declare module 'signalsmith-stretch' {
   };
   export default create;
 }
+/** When this version was built (vite.config.ts) */
+declare const __BUILT__: string;

@@ -130,6 +130,7 @@ The sessions are the only truth. `core/tutor.ts` is pure: `replay()` goes over t
 
 - What a score asks for (`core/skills.ts`) is measured by the build, not by the factory: `scripts/traits.ts` is a Vite plugin that writes `content/traits.json` in `dist/` and answers the same in development. Without content it is empty, and a piece without traits goes by its card. It is made from whatever is in `public/content`, private works too: `tools/publish.py` takes those out.
 - The microphone is not trusted. `Session.takes` keeps what it found of each time through (`core/heard.ts`), but only the share of right notes moves the level, capped at 95 %. Which side of the playing lags behind (`SIDES` in `coach.ts`) is worked out and tested, and switched off until the ear is checked against a real flute. The rating of the player, if changed by hand, rules over the microphone.
+- What the teacher remembers (`core/memory.ts`, `docs/design/memory.md`) is worked out from the sessions too: places that resisted on two days or more, and the sides of playing. `Hearing.at` tells the hearings that can be trusted from the older ones.
 - The three stars of a child do not prove a level: they come by finishing. They only say that it was not too hard.
 - `core/history.ts`: the name of a session (`uid`, or `profile/at/piece` in the old ones) never changes, also if it is moved to another day. Deleted names stay in `kv` (`gone/<profile>`) and travel in the copies, or an old copy would bring the sessions back. `rebuild()` makes the sums of a piece again and keeps the choices of the player, and whatever the state knew that no session tells.
 - The version of the database did not change, on purpose: with a newer one, an old tab falls silently back to memory and looks empty. Everything new is an optional field or a key of `kv`.
@@ -145,6 +146,17 @@ Spanish if the browser asks for it, English for everybody else; it can be chosen
 - The splash screen is whole in `index.html`, with the name already drawn as an outline, so that it does not wait for the app nor for its fonts. `vite.config.ts` moves the stylesheet after it: in the head it would hold back the first drawing. `core/splash.ts` takes it away when there is a screen behind, and not before 2.2 s the first time, when its picture is whole: four pieces (`docs/icon-parts.webp`, `docs/icon-instruments.webp`) that `python -m bt.icon` puts in their places. A touch takes it away at once.
 - On a phone or a tablet, before anything else, `screens/AsApp.vue` advises to install, once (`advise()` in `core/pwa.ts`). It goes before the first conversation because on an iPhone what is done in Safari does not go into the installed app. After a no it is only in the settings. The browser may not offer to install yet (Chrome waits for some use of the page): then the steps are explained.
 - `screens/Welcome.vue` says first what the app is, in one page with a score that moves (`ui/Demo.vue`; `python -m bt.welcome` engraves it), then who there is to learn with, and only then does the teacher come out. The libraries are being brought meanwhile (`seek`); if they cannot be reached it says so, and one may go on without anybody.
+
+## New versions
+
+A tablet keeps an installed app open for weeks, so a new version has to find its way in by itself, and without ever taking the score away from somebody who plays. `core/pwa.ts`:
+
+- It looks for one on opening, on coming back to the app (every half an hour at the most) and with the button of the settings, which also says which version this is.
+- **One that arrives while the app is being used only asks.** One that was waiting on opening comes in by itself, if nobody has touched anything beyond the splash screen. Left to the browser it would wait until every window of the app were closed, which on a tablet can be never.
+- **It is never asked for while the page is loading** (`settled`): Chrome leaves the change half done, and says nothing. If it is stuck in any case, the service worker is dismissed and the page brought again (`force`); what is kept of the person is in the database and is not touched.
+- If it was another window that let it in, this one is told, and does not load again by itself.
+
+The scenario `renews` has all of it, with two versions served one after the other.
 
 ## Children
 

@@ -820,6 +820,12 @@ export const ES: Record<string, string> = {
   'Its library is off or gone': 'Su biblioteca está apagada o ya no está',
   /* Notices */
   'There is a new version': 'Hay una versión nueva',
+  'Version of {0}': 'Versión del {0}',
+  'Look for a new version': 'Buscar versión nueva',
+  'Looking for it…': 'Buscando…',
+  'Update now': 'Actualizar ahora',
+  'You have the latest version': 'Tienes la última versión',
+  'It could not be checked. Is there a connection?': 'No se ha podido mirar. ¿Hay conexión?',
   Update: 'Actualizar',
   'The settings could not be saved: the browser does not allow it':
     'No se han podido guardar los ajustes: el navegador no deja escribir',

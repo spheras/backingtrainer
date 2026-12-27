@@ -655,6 +655,70 @@ def offline(a):
     a.errors.clear()
 
 
+def renews(a):
+    "a new version comes in by itself on opening the app, even with another window of it open; if it arrives later, it asks"
+    import re
+    import shutil
+    import tempfile
+
+    here = Path(tempfile.mkdtemp())
+    dist = Path(__file__).resolve().parent.parent / "dist"
+    shutil.copytree(
+        dist, here, dirs_exist_ok=True, ignore=shutil.ignore_patterns("content")
+    )
+    (here / "content").mkdir()
+    shutil.copy(dist / "content/index.json", here / "content")
+    web = Site(here, 4197)
+
+    def publish(n):
+        page, sw = here / "index.html", here / "sw.js"
+        page.write_text(
+            re.sub(
+                r"<body( data-v=.\d+.)?", f'<body data-v="{n}"', page.read_text("utf-8")
+            ),
+            "utf-8",
+        )
+        new, k = re.subn(
+            r'(url:"index.html",revision:")\w*', rf"\g<1>test{n}", sw.read_text("utf-8")
+        )
+        assert k == 1
+        sw.write_text(new, "utf-8")
+
+    version = "document.body.dataset.v"
+    publish(1)
+    try:
+        g = a.g
+        g.goto(web.url)
+        g.evaluate("navigator.serviceWorker.ready.then(() => 1)")
+        g.reload()  # from here on it is the kept one that answers
+        g.click(".about .btn")
+        assert g.evaluate(version) == "1"
+        assert g.evaluate("!!navigator.serviceWorker.controller")
+        other = a.c.new_page()  # a tab left behind
+        other.goto(web.url)
+        other.click(".about .btn")
+        # It arrives while the app is being used: it asks, and changes nothing
+        publish(2)
+        g.evaluate("navigator.serviceWorker.getRegistration().then((r) => r.update())")
+        g.wait_for_selector(".toast >> text=Hay una versión nueva", timeout=30000)
+        assert g.evaluate(version) == "1"
+        # Nobody answers. The next time it is opened, it is the new one
+        g.reload()
+        a.wait(f"{version} === '2'")
+        g.wait_for_selector("#app > *")
+        time.sleep(1)
+        assert g.evaluate(version) == "2" and not g.locator(".toast").count()
+        # and the tab left behind is told that it is an old one
+        other.wait_for_selector(".toast >> text=Hay una versión nueva")
+        other.click(".toast >> text=Actualizar")
+        a.g = other
+        a.wait(f"{version} === '2'")
+        a.errors.clear()  # the pictures of the pieces are not here
+    finally:
+        web.server.shutdown()
+        shutil.rmtree(here, ignore_errors=True)
+
+
 def turn(a):
     "turns the device while playing; the cursor stays on the note"
     a.enter()
@@ -870,7 +934,7 @@ def smooth(a):
 
 
 MIC = """navigator.mediaDevices.getUserMedia = async () => { const e = __app, c = e.ctx, d = c.createMediaStreamDestination(), l = c.createDelay(1), g = c.createGain(); l.delayTime.value = .15; g.gain.value = .3; e.output.connect(l).connect(g).connect(d); window.__mic = d; return d.stream }
-window.__flute = wrong => { (window.__old ?? []).forEach(s => s.stop()); window.__old = []; const e = __app, c = e.ctx, l = e.log[0], v = c.createGain(); v.gain.value = .9; v.connect(__mic); __stand.info().solo.forEach(([q, d, m], i) => { const a = __stand.sec(q), n = __stand.sec(q + d) - a, x = i in wrong ? wrong[i] : 0; if (x === null || a < l.from - .01) return; const s = c.createBufferSource(), g = c.createGain(), t = l.play + a - l.from + .17; s.buffer = e.solo; s.playbackRate.value = 2 ** (x / 12); s.connect(g).connect(v); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(1, t + .01); g.gain.setValueAtTime(1, t + n - .02); g.gain.linearRampToValueAtTime(0, t + n); s.start(t, a); s.stop(t + n + .01); __old.push(s) }) }"""
+window.__flute = wrong => { (window.__old ?? []).forEach(s => s.stop()); window.__old = []; const e = __app, c = e.ctx, l = e.log[0], v = c.createGain(); v.gain.value = .9; v.connect(__mic); __stand.info().solo.forEach(([q, d, m], i) => { const a = __stand.sec(q), n = (__stand.sec(q + d) - a) / l.rate, x = i in wrong ? wrong[i] : 0; if (x === null || a < l.from - .01) return; const s = c.createBufferSource(), g = c.createGain(), t = l.play + (a - l.from) / l.rate + .17; s.buffer = e.solo; s.playbackRate.value = 2 ** (x / 12); s.connect(g).connect(v); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(1, t + .01); g.gain.setValueAtTime(1, t + n - .02); g.gain.linearRampToValueAtTime(0, t + n); if (l.rate < .99) { s.loop = true; s.loopStart = a + n * l.rate * .4; s.loopEnd = a + n * l.rate * .8 } s.start(t, a); s.stop(t + n + .01); __old.push(s) }) }"""
 
 
 def ear(a):
@@ -2966,13 +3030,148 @@ def leads(a):
     g.click(".ld .main")
     a.wait("document.querySelector('.ld .main')?.innerText.includes('Repetir')")
     g.click(".ld .main")
-    a.wait("__stand.s.phase == 'playing' && __stand.s.loop && __app.log[0]")
+    a.wait(
+        "__stand.s.phase == 'playing' && __stand.s.loop && __app.log[0]?.play > __app.ctx.currentTime - .4"
+    )
     g.evaluate("x => __flute(x)", {})
     g.wait_for_selector(".live:has-text('Vuelta 2')", timeout=60000)
     time.sleep(1)
     g.evaluate("__stand.pause()")
     a.wait("/entera|Otra vez/.test(document.querySelector('.ld .main')?.innerText)", 15)
     a.shot("leads-passage")
+    assert not a.errors, a.errors
+
+
+def memory(a):
+    "what went wrong on several days is remembered: a step of the class goes back to it, the teacher says how it went, and there is a notebook with what resists, what gets better and what is over"
+    g = a.g
+    a.flute()
+    a.c.add_init_script("addEventListener('DOMContentLoaded', () => { " + MIC + " })")
+    a.enter(teacher=True)
+    g.wait_for_selector(".strip")
+    g.set_viewport_size({"width": 360, "height": 740})
+    assert "Memoria" not in g.locator(".strip b").all_inner_texts()
+    g.click("text=Lo que recuerda Aurelia")
+    g.wait_for_selector("dialog .none")
+    fits(a, "memory-empty")
+    names = {p["id"]: p["title"] for p in spanish()}
+
+    def day(ago, piece, bad, high=(9, 10)):
+        "a time through, whole, some days ago"
+        return {
+            "piece": piece,
+            "title": names[piece],
+            "at": time.time() * 1000 - ago * 864e5,
+            "seconds": 90,
+            "rate": 0.8,
+            "from": 0,
+            "to": 7,
+            "completed": True,
+            "solo": False,
+            "loops": 0,
+            "accuracy": 0.85,
+            "rating": "some",
+            "takes": [
+                {
+                    "rate": 0.8,
+                    "from": 0,
+                    "to": 7,
+                    "whole": True,
+                    "at": 0,
+                    "heard": {
+                        "ok": 30 - len(bad),
+                        "wrong": len(bad),
+                        "missing": 0,
+                        "doubt": 0,
+                        "bad": {str(b): 1 for b in bad},
+                        "at": {"high": [3]},
+                        "by": {"high": list(high)},
+                    },
+                }
+            ],
+        }
+
+    g.evaluate(
+        PUT,
+        [
+            [
+                *[day(d, "cumpleanos", [3, 4], (5, 10)) for d in (4, 3, 2)],
+                day(9, "greensleeves", [1]),
+                day(8, "greensleeves", [1]),
+                day(7, "greensleeves", []),
+                day(6, "greensleeves", []),
+            ],
+            [],
+        ],
+    )
+    g.reload()
+    g.wait_for_selector(".strip")
+    steps = g.locator(".strip b").all_inner_texts()
+    assert "Memoria" in steps, steps
+    g.click("text=Lo que recuerda Aurelia")
+    g.wait_for_selector("dialog .stuck .row")
+    fits(a, "memory-notebook")
+    said = g.inner_text("dialog .nb")
+    assert "Cumpleaños" in said and "compases 4–5" in said, said
+    assert "otas agudas" in said, said
+    assert "Greensleeves" in g.inner_text("dialog .over"), said
+    # Forgotten, and remembered again
+    g.click("dialog .stuck >> text=Olvidar")
+    a.wait("!document.querySelector('dialog .stuck .pl')")
+    g.click("dialog .gone >> text=Deshacer")
+    g.wait_for_selector("dialog .stuck .pl")
+    g.keyboard.press("Escape")
+    a.wait("!document.querySelector('dialog[open]')")
+    # The step of the class goes to those bars, from the one before
+    g.locator(".strip button", has_text="Memoria").click()
+    assert "compases 3–5" in g.inner_text(".st"), g.inner_text(".st")
+    assert "Cumpleaños" in g.inner_text(".st .why")
+    time.sleep(0.4)
+    a.shot("memory-class")
+    g.click(".st .go")
+    a.ready()
+    if g.locator(".tips li").count():
+        g.click(".tips .btn")
+    while g.locator(".tour").count():
+        g.click(".tour >> text=Entendido")
+    assert g.evaluate("[...__stand.s.loop]") == [2, 4]
+    # Whoever plays here is the guide, by the microphone: it has to be made first
+    g.click(".solo .gd")
+    a.wait("__stand.e.hasSolo", 30)
+    g.click(".top .mic")
+    g.click("dialog [role=switch] >> nth=0")
+    time.sleep(0.8)
+    g.keyboard.press("Escape")
+    a.wait("!document.querySelector('dialog[open]')")
+
+    def lap(wrong):
+        g.evaluate("__stand.play()")
+        a.wait(
+            "__stand.s.phase == 'playing' && __app.log[0]?.play > __app.ctx.currentTime - .4"
+        )
+        g.evaluate("x => __flute(x)", wrong)
+        g.wait_for_selector(".live:has-text('Vuelta 2')", timeout=60000)
+        time.sleep(0.8)
+        g.evaluate("__stand.pause()")
+        g.wait_for_selector(".ld", timeout=15000)
+        a.wait("__stand.report()", 15)
+        time.sleep(0.6)
+
+    # Two of its five notes, a tone higher: slower. And then as it should be.
+    lap({"2": 2, "4": 2})
+    a.shot("memory-still")
+    assert "Otra vez al" in g.inner_text(".ld .main"), g.inner_text(".ld")
+    lap({})
+    a.shot("memory-out")
+    said = g.inner_text(".ld")
+    assert "Ahí está" in said and "compases 4–5" in said, said
+    assert "Seguir" in g.inner_text(".ld .main"), said
+    g.click(".top [aria-label=Volver]")
+    g.wait_for_selector(".strip")
+    g.click("nav >> text=Progreso")
+    g.click(".seg.top >> text=Memoria")
+    g.wait_for_selector(".nb .better:has-text('Cumpleaños')")
+    fits(a, "memory-progress")
     assert not a.errors, a.errors
 
 
@@ -3069,7 +3268,10 @@ def nursery(a):
             a.shot(f"nursery-quiz-{kind}")
         for i in range(g.locator(".as button").count()):
             g.locator(".as button").nth(i).click()
-            if g.locator(".as .yes").count():
+            # On a busy computer the next one is already there
+            if g.evaluate(
+                f"!!document.querySelector('.as .yes') || document.querySelectorAll('.row5 .on').length > {k}"
+            ):
                 break
     a.wait("document.querySelectorAll('.row5 .on').length == 5")
     g.click(".kq .main")
@@ -4205,6 +4407,7 @@ ALL = [
     hostile,
     teacher,
     leads,
+    memory,
     nursery,
     lesson,
     byear,
@@ -4217,6 +4420,7 @@ ALL = [
     catalogue,
     bring,
     offline,
+    renews,
     turn,
     kids,
     alone,

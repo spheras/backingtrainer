@@ -106,9 +106,54 @@ PITCH, QUARTER = number(0, 127, "integer"), number(0, 20000)
 NOTE = {"type": "array", "items": [QUARTER, number(0, 2000), PITCH, number(0, 4)], "minItems": 3}
 NOTE["additionalItems"] = False
 NOTES = many(NOTE, 30000)
-PARTS = ("sound", "technique", "study", "work", "friend")  # of a class
+PARTS = ("sound", "technique", "recall", "study", "work", "friend")  # of a class
 SAID = {"title": text(120, 1), "subtitle": text(160), "about": text(1500)}
 FILE = r"^[a-z][a-z0-9-]{0,30}\.(json|webp|mp3)$"
+HAND = many(
+    like("^([a-z0-9][a-z0-9-]{0,15})?$"), 5, 5
+)  # where each finger rests, from the thumb; "" is nowhere
+HANDS = of(left=HAND, right=HAND)
+QUESTION = dict(
+    ask=text(240, 1),
+    say=many(text(120, 1), 5, 2),  # the answers, the right one first
+    why=text(300, 1),  # for whoever got it wrong
+    picture=like(PIC),
+    music=like(MUSIC),
+    key=number(-7, 7, "integer"),  # sharps, or flats if negative
+    meter=many(number(1, 16, "integer"), 2, 2),
+    hear=YES,  # the music is heard, and not seen
+    bpm=number(30, 240),
+)
+WRITTEN = {k: QUESTION[k] for k in ("music", "key", "meter", "bpm")}
+DOING = dict(  # what is done in a page of a lesson: one of these, or nothing (docs/make-a-teacher.md)
+    show=of(press=many(like(PART), 20), half=many(like(PART), 6), off=YES),
+    finger=record("hand ask", hand={"enum": ["left", "right"]}, ask=many(number(1, 5, "integer"), 12, 1)),
+    find=of(
+        notes=many(PITCH, 16, 1),
+        parts=many(like(PART), 16, 1),  # what is not a note
+        any=YES,  # all of them, in any order
+        hidden=YES,  # the next one is not lit
+    ),
+    tune=record(
+        "music",
+        **WRITTEN,
+        words=many(text(12), 64, 1),  # a syllable or the number of a finger for each note
+        ways=many({"enum": ["listen", "touch", "play"]}, 3, 1),
+    ),
+    blow=record("seconds", seconds=number(1, 20), times=number(1, 6, "integer"), note=PITCH),
+    clap=record("music", **WRITTEN),
+    ask=record("ask say", **QUESTION),
+    order=many(record("says", says=text(80, 1), picture=like(PIC)), 6, 2),  # as it should be
+    check=many(text(120, 1), 6, 1),
+    staff=record("music", **WRITTEN, names=YES),
+    place=record("notes", notes=many(PITCH, 8, 1), on={"enum": ["staff", "keys"]}),
+    drill=record(
+        "subject grade",
+        subject={"enum": ["reading", "rhythm", "theory", "positions"]},
+        grade=number(1, 5, "integer"),
+        long=number(1, 10, "integer"),
+    ),
+)
 ID = r"^([a-z2-7]{12}:)?[A-Za-z0-9][A-Za-z0-9.-]{0,79}$"  # greensleeves, a7m2q3xw4t3a:minuet, x.scale.G.major.1.legato
 SCHEMAS = {
     "library": record(
@@ -244,6 +289,9 @@ SCHEMAS = {
                     1,
                 ),
             ),
+            numbers=of(  # what is written on each finger, from the thumb, if it is not 1 to 5
+                left=many(text(3), 5, 5), right=many(text(3), 5, 5)
+            ),
             kinds=many(record("name tell", name=text(30, 1), tell=text(300, 1)), 4, 2),
             positions=many(
                 record(
@@ -296,7 +344,8 @@ SCHEMAS = {
                 "id title",
                 id=like(NAME),
                 title=text(80, 1),
-                steps=many(record("says", says=text(300, 1), picture=like(PIC)), 12),
+                steps=many(record("says", says=text(300, 1), picture=like(PIC), hands=HANDS, **DOING), 24),
+                hands=HANDS,  # where the fingers rest in this lesson, if the instrument does not say it
                 notes=many(PITCH, 12, 1),  # the ones that are learnt in it
                 game=record(  # played by ear with the teacher at the end
                     "is",
@@ -317,18 +366,7 @@ SCHEMAS = {
                 level=number(1, 5, "integer"),
                 long=number(5, 30, "integer"),  # how many are asked: ten, if it does not say
                 questions=many(
-                    record(
-                        "ask say",
-                        ask=text(240, 1),
-                        say=many(text(120, 1), 5, 2),  # the answers, the right one first
-                        why=text(300, 1),  # for whoever got it wrong
-                        picture=like(PIC),
-                        music=like(MUSIC),
-                        key=number(-7, 7, "integer"),  # sharps, or flats if negative
-                        meter=many(number(1, 16, "integer"), 2, 2),
-                        hear=YES,  # the music is heard, and not seen
-                        bpm=number(30, 240),
-                    ),
+                    record("ask say", **QUESTION),
                     300,
                     5,
                 ),
@@ -368,6 +406,7 @@ SCHEMAS = {
             end=when("The course is over, and the works are chosen from the whole library"),
             sound=when("Before the first exercise of sound of the class"),
             technique=when("Before the first exercise of technique"),
+            recall=when("Before a passage that resisted, some other day and in another work"),
             study=when("Before the study"),
             work=when("Before the work"),
             friend=when("Before the piece that is already known"),
@@ -400,6 +439,19 @@ SCHEMAS = {
             whole=when("A passage has been repeated: now, all of it"),
             stopped=when("The student stopped in the middle, and nothing went wrong"),
             heard=when("The student is listening to what they played"),
+            placeAgain=when(
+                "Going back to a place that resisted. {0}: which one, like this: “Title”, bars 3–5"
+            ),
+            placeCheck=when(
+                "Going back to a place that was settled, to see whether it stays. {0}: which one"
+            ),
+            placeStuck=when("Before a work with a place that resists. {0}: its bars, {1}: how many days"),
+            placeOut=when("A place that resisted has come out today. {0}: its bars"),
+            placeOver=when("A place that resisted has come out for two days in a row. {0}: which one"),
+            placeStill=when("A place that resisted still does. {0}: its bars"),
+            topicOver=when("Something that was hard is not any more. {0}: what, like this: the high notes"),
+            topicBetter=when("Something hard is getting better. {0}: what"),
+            topicStuck=when("What costs the student most these days. {0}: what"),
             kidHello=when("The first class of a child. {0}: their name, {1}: yours"),
             kidLesson=when("A child is going to be shown something. {0}: the title of the lesson"),
             kidNotes=when("A child is going to learn some notes. {0}: which ones"),
@@ -1266,6 +1318,60 @@ def room(name):
     return TUTOR if name.endswith(".json") else SOUND if name.endswith(".mp3") else PICTURE
 
 
+def told(s):
+    """Every sentence of a page of a lesson"""
+    yield s["says"]
+    if q := s.get("ask"):
+        yield from (q["ask"], *q["say"], *([q["why"]] if "why" in q else []))
+    yield from (c["says"] for c in s.get("order", ()))
+    yield from s.get("check", ())
+    yield from (w for w in s.get("tune", {}).get("words", ()) if re.search(r"[^\W\d_]", w))
+
+
+def shown(s):
+    """Every drawing of a page of a lesson, or of a question"""
+    yield from (
+        y["picture"] for y in (s, s.get("ask"), *s.get("order", ())) if type(y) is dict and "picture" in y
+    )
+
+
+def undone(s, l, parts, known, i):
+    """What does not agree in a page of a lesson, or None"""
+    if len(what := [k for k in DOING if k in s]) > 1:
+        return f"it is {what[0]} and {what[1]}: one thing in each page"
+    hands = [h for x in (l, s) for h in x.get("hands", {}).values()]
+    used = [
+        *(p for h in hands for p in h if p),
+        *(s.get("show", {}).get("press", ())),
+        *(s.get("show", {}).get("half", ())),
+    ]
+    if lost := next((p for p in [*used, *s.get("find", {}).get("parts", ())] if p not in parts), None):
+        return f"there is no {lost} in the board"
+    if "find" in s and ("notes" in s["find"]) == ("parts" in s["find"]):
+        return "find: it wants notes, or parts"
+    if lost := next((n for n in s.get("find", {}).get("notes", ()) if n not in known), None):
+        return f"find: the note {lost} has no position"
+    if t := s.get("tune"):
+        notes = [x for x in t["music"].replace("|", " ").split() if x[0] != "r"]
+        if len(t.get("words", notes)) != len(notes):
+            return f"tune: {len(notes)} notes, and {len(t['words'])} words"
+        sounds = [pitched(x) - i.get("transpose", 0) for x in notes]
+        if known and (lost := next((x for x, n in zip(notes, sounds) if n not in known), None)):
+            return f"tune: the note {lost} has no position"
+    if q := s.get("ask"):
+        if len({x.casefold() for x in q["say"]}) < len(q["say"]):
+            return "ask: two of its answers are the same"
+    if "says" in s and len({c["says"] for c in s.get("order", ())}) < len(s.get("order", ())):
+        return "order: two cards are the same"
+    return None
+
+
+def pitched(x):
+    """“F#4:3” -> 66"""
+    _, letter, sign, octave = re.match(r"(([A-G])(#*|b*)(\d))", x).groups()
+    return 12 * (int(octave) + 1) + "C D EF G A B".index(letter) + sign.count("#") - sign.count("b")
+
+
 def spoken(x):
     """Every sentence of a teacher that can be said in another language"""
     i, p = x["instrument"], x.get("path", {})
@@ -1279,7 +1385,8 @@ def spoken(x):
         yield from (a[k] for k in ("name", "says") if k in a)
     for l in x.get("lessons", ()):
         yield l["title"]
-        yield from (s["says"] for s in l.get("steps", ()))
+        for s in l.get("steps", ()):
+            yield from told(s)
     for u in x["course"]:
         yield from (u["title"], u["aim"], *([u["listen"]] if u.get("listen") else []))
     for e in x.get("exams", ()):
@@ -1342,6 +1449,9 @@ def amiss(t):
             return f"lessons: {l['id']} is empty"
         if lost := next((n for n in l.get("notes", ()) if n not in known), None):
             return f"lessons: {l['id']} teaches the note {lost}, and its position is not there"
+        for n, s in enumerate(l.get("steps", ())):
+            if e := undone(s, l, parts, known, i):
+                return f"lessons: {l['id']}, page {n + 1}: {e}"
     exams = [e["id"] for e in t.get("exams", ())]
     if twice := next((x for x in exams if exams.count(x) > 1), None):
         return f"exams: {twice} is there twice"
@@ -1403,13 +1513,13 @@ def tutor(files, languages):
     if e := amiss(t):
         return e
     seen = {
-        f"{s['picture']}.webp"
+        f"{p}.webp"
         for l in (
             *(x.get("steps", ()) for x in t.get("lessons", ())),
             *(x["questions"] for x in t.get("exams", ())),
         )
         for s in l
-        if "picture" in s
+        for p in shown(s)
     }
     if lost := sorted(seen - files.keys()):
         return f"{lost[0]}: it is shown, and it is not there"

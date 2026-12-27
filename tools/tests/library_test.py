@@ -278,6 +278,7 @@ with tempfile.TemporaryDirectory() as tmp:
     teach(ana)
     assert "1 pieces are not in this library" in heard(lambda x: (L.build(x), fail()), t / "a")
     # What a lesson about the instrument speaks of has to be there
+    page = lambda x, **what: x["lessons"][0]["steps"][0].update(what)  # noqa: E731
     for change, says in (
         (lambda x: x["instrument"]["positions"][0].update(press=["t", "9"]), "there is no 9 in the board"),
         (lambda x: x["instrument"]["positions"][1].update(kind="Swiss"), "is not one of its kinds"),
@@ -286,6 +287,17 @@ with tempfile.TemporaryDirectory() as tmp:
         (lambda x: x["lessons"][0].pop("steps"), "how-to-hold-it is empty"),
         (lambda x: x["lessons"][1].update(notes=[60]), "teaches the note 60"),
         (lambda x: x["lessons"][0]["steps"][0].update(picture="lesson-hands"), "lesson-hands.webp"),
+        (lambda x: page(x, show={"press": ["9"]}), "page 1: there is no 9 in the board"),
+        (lambda x: page(x, show={}, check=["Sit up"]), "one thing in each page"),
+        (lambda x: page(x, hands={"left": ["t", "9", "", "", ""]}), "there is no 9 in the board"),
+        (lambda x: page(x, find={"any": True}), "it wants notes, or parts"),
+        (lambda x: page(x, find={"notes": [60]}), "the note 60 has no position"),
+        (lambda x: page(x, tune={"music": "C4 C4"}), "the note C4 has no position"),
+        (lambda x: page(x, tune={"music": "B5 B5", "words": ["la"]}), "2 notes, and 1 words"),
+        (lambda x: page(x, ask={"ask": "Which?", "say": ["a", "A"]}), "answers are the same"),
+        (lambda x: page(x, order=[{"says": "a"}, {"says": "a"}]), "two cards are the same"),
+        (lambda x: page(x, blow={"seconds": 40}), "seconds"),
+        (lambda x: page(x, ask={"ask": "Which?", "say": ["a", "b"], "picture": "lesson-x"}), "lesson-x.webp"),
         (lambda x: x["exams"].append(x["exams"][0]), "is there twice"),
         (lambda x: x["exams"][0]["questions"][0].update(say=["Three", "three"]), "answers are the same"),
         (lambda x: x["exams"][0]["questions"][0].update(hear=True), "it has no music"),

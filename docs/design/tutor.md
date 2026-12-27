@@ -5,7 +5,7 @@ Design of 2026-12-26. **Steps 1 and 2 of section 11 are built** (how, in `docs/a
 What came out different from what is written below:
 - The figures of section 6 were kind: the sketch forgot the weak side when it worked out how many notes a student gets right. Counting it, the level ends 0.4 (in the harsh world 0.7) from the truth for Ana, 0.15 for Bruno and 0.25 for Dani. **Carla, who says Intermediate and plays Challenge, is 0.6 away, and 1.6 in the harsh world:** with a microphone that calls right notes wrong, only "too easy" gets her out of there.
 - Three stars count as "not too hard" and not as "clean": otherwise the level of a child went up a whole step by finishing songs.
-- The sides are learnt by the code but not used until step 4 (`SIDES` in `core/coach.ts`). What a *work* asks for is said; what the *player* lacks is not.
+- The sides do not move the level until step 4 (`SIDES` in `core/coach.ts`). What the player lacks is said since 2026-12-27 by the memory of the teacher, which only compares the sides with one another: `memory.md`.
 - Each place has its own works for "Another", so that asking in one does not move the others.
 - `traits.json` is 39 KB (8 compressed), with names instead of arrays.
 - Statistics are Summary, Works and History; Skills waits for step 4 and the Diary for step 5. A session can already have a note.

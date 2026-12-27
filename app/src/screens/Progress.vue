@@ -10,9 +10,10 @@ import WorkSheet from '../ui/WorkSheet.vue';
 import Awards from '../ui/stats/Awards.vue';
 import History from '../ui/stats/History.vue';
 import Prizes from '../ui/stats/Prizes.vue';
+import Notebook from '../ui/Notebook.vue';
 import Summary from '../ui/stats/Summary.vue';
 import Works from '../ui/stats/Works.vue';
-const VIEWS = { Summary, Works, History, Prizes: Awards },
+const VIEWS = { Summary, Works, Memory: Notebook, History, Prizes: Awards },
   view = ref<keyof typeof VIEWS>('Summary'),
   /** The session on view: null to write down a new one */ session = ref<Session | null>(),
   work = ref('');

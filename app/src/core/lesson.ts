@@ -7,11 +7,14 @@ import type { PieceState, Rating, Session } from './types';
  * The class of today: a few steps in the order a teacher would put them, that fit in the minutes there are. What is known goes in and the
  * steps come out: no clock, no storage. How the course moves on is here too. See docs/design/class.md.
  */
-export type Kind = 'sound' | 'technique' | 'study' | 'work' | 'friend';
+/** `recall` is a passage that resisted, some other day and in some other work (core/memory.ts) */
+export type Kind = 'sound' | 'technique' | 'recall' | 'study' | 'work' | 'friend';
 export interface Step {
   kind: Kind;
   piece: string;
   minutes: number;
+  /** of a `recall` */ bars?: [number, number];
+  rate?: number;
 }
 export const MINUTES = [10, 20, 30, 45, 60];
 
@@ -31,8 +34,8 @@ export interface Rules {
   /** seconds on it that make it done */ handed: number;
 }
 export const RULES: Rules = {
-  share: { sound: 1, technique: 1.4, study: 2.2, work: 3.6, friend: 1.4 },
-  room: { sound: 0, technique: 15, study: 25, work: 0, friend: 15 },
+  share: { sound: 1, technique: 1.4, recall: 0.7, study: 2.2, work: 3.6, friend: 1.4 },
+  room: { sound: 0, technique: 15, recall: 15, study: 25, work: 0, friend: 15 },
   clean: 0.9,
   cleanStudy: 0.8,
   enough: 0.6,
@@ -42,7 +45,7 @@ export const RULES: Rules = {
   handed: 60,
 };
 /** The order of a class */
-const ORDER: Kind[] = ['sound', 'technique', 'study', 'work', 'friend'];
+const ORDER: Kind[] = ['sound', 'technique', 'recall', 'study', 'work', 'friend'];
 /** What there is for each part of the class; what is missing leaves its time to the rest */
 export type Parts = Partial<Record<Kind, string>>;
 export function plan(minutes: number, parts: Parts, { share, room }: Rules = RULES): Step[] {

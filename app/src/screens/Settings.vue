@@ -30,7 +30,7 @@ import { home, tab } from '../core/nav';
 import { enrolled } from '../core/teacher';
 import { teacher, teachers, type Teacher } from '../core/teachers';
 import { DRAWN, IMAGINED, PAINTERS } from '../core/portraits';
-import { standalone } from '../core/pwa';
+import { built, canCheck, check, newer, renew, standalone } from '../core/pwa';
 import Face from '../ui/Face.vue';
 import Icon from '../ui/Icon.vue';
 import Install from '../ui/Install.vue';
@@ -45,6 +45,20 @@ const sheet = ref<'' | 'new' | 'edit' | 'speaker' | 'drop' | 'credits'>(''),
   getting = ref(''),
   stopIt = ref(false),
   file = ref<HTMLInputElement>();
+const looking = ref(false),
+  version = built.toLocaleString(lang.value, {
+    day: 'numeric',
+    month: 'long',
+    hour: '2-digit',
+    minute: '2-digit',
+  });
+async function look() {
+  looking.value = true;
+  const x = await check();
+  looking.value = false;
+  if (!x)
+    toast(x === null ? 'It could not be checked. Is there a connection?' : 'You have the latest version');
+}
 const left = computed(() => pieces.value.filter((p) => !offline.value.has(p.id))),
   mb = computed(() => Math.round(left.value.reduce((a, p) => a + p.size, 0) / 1e6));
 async function change(p: Profile) {
@@ -266,6 +280,17 @@ async function full() {
       <Libraries v-if="!kids" />
       <section class="panel">
         <h2>{{ t('On this device') }}</h2>
+        <button v-if="newer" class="it" @click="renew()">
+          <Icon name="spark" /><span class="grow"
+            ><b>{{ t('Update now') }}</b
+            ><small>{{ t('There is a new version') }}</small></span
+          ></button
+        ><button v-else-if="canCheck" class="it" :disabled="looking" @click="look">
+          <Icon name="loop" /><span class="grow"
+            ><b>{{ looking ? t('Looking for it…') : t('Look for a new version') }}</b
+            ><small>{{ t('Version of {0}', version) }}</small></span
+          >
+        </button>
         <Install v-slot="{ go }">
           <button class="it" @click="go">
             <Icon name="download" /><span class="grow"

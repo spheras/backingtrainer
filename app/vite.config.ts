@@ -73,7 +73,7 @@ export default defineConfig({
       },
       manifest: {
         name: 'Tutti Academy',
-        short_name: 'Tutti',
+        short_name: 'Tutti Academy',
         description: 'Choose your teacher, read the score, and the band plays with you',
         lang: 'en',
         display: 'fullscreen',
@@ -91,6 +91,7 @@ export default defineConfig({
       },
     }),
   ],
+  define: { __BUILT__: JSON.stringify(new Date().toISOString()) }, // which version this is, in the settings
   worker: { format: 'es' },
   // Old tablets too: `core/older.ts` brings what is not syntax
   build: { target: ['chrome95', 'edge95', 'firefox114', 'safari15.4'], chunkSizeWarningLimit: 9000 },

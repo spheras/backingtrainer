@@ -31,6 +31,7 @@ export const WORDS = {
   /* Before the first note */
   sound: 'First, the sound.',
   technique: 'Now, the technique.',
+  recall: 'Before going on, something we left half done.',
   study: 'Now, the study.',
   work: 'Now, the work.',
   friend: 'And to finish, something you already know.',
@@ -63,6 +64,16 @@ export const WORDS = {
   whole: 'Good. Now, the whole thing.',
   stopped: 'Whenever you like, we go on from here.',
   heard: 'Listen to yourself without hurry. When you have finished, we go on.',
+  /* What is remembered. The places go like this: “Title”, bars 3–5 */
+  placeAgain: 'Do you remember? It would not come out: {0}. Let us see how it goes today.',
+  placeCheck: 'You got the better of this one: {0}. Let us see whether it still comes out.',
+  placeStuck: 'Careful here: {0}. It has gone wrong on {1} different days.',
+  placeOut: 'There it is: {0}, clean. Last time it did not come out.',
+  placeOver: 'This is yours now: {0}. It used to go wrong every time.',
+  placeStill: 'It still resists: {0}. That is enough for today; we will come back to it.',
+  topicOver: 'It used to be hard for you, and not any more: {0}.',
+  topicBetter: 'I can hear it: better and better at this: {0}.',
+  topicStuck: 'What costs you most these days: {0}. We will give it some time.',
   /* With children: few words, and said aloud */
   kidHello: 'Hello, {0}! I am {1}. Let us play!',
   kidLesson: 'Come, I will show you something: {0}.',

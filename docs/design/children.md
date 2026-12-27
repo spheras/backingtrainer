@@ -24,7 +24,7 @@ Anything can be passed over with "Something else", without a word about it.
 
 - **Marks.** Neither numbers nor certificates: an exam is the game above. The stars of a song come by finishing it, as always, and the microphone is not asked for.
 - **Homework, minutes, streaks, or anything lost** by not coming.
-- **Weak sides named.** The memory of the teacher (`memory.md`) works for children too, but only chooses: it is never told to them.
+- **Weak sides named.** The memory of the teacher (`memory.md`) is for whoever is not a child.
 
 ## The prize
 

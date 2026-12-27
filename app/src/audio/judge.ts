@@ -16,6 +16,8 @@ export interface Heard {
   /** seconds after its moment, against the player's own usual */ off?: number;
   /** how far from the pitch that sounded (`midi`, or the written one) at A 440, in cents; only when it could be read */ cents?: number;
 }
+/** Notes of a passage too short for the written ones to say by themselves whether somebody plays */
+const FEW = 12;
 export interface Report {
   notes: Heard[];
   ok: number;
@@ -371,7 +373,12 @@ export function judge(
     };
   };
   type Look = ReturnType<typeof look>;
-  const pitches = [...new Set(expected.map((e) => e.midi))],
+  // Every pitch there may be, also those of the mistakes
+  const lowest = Math.min(...expected.map((e) => e.midi)) - 4,
+    pitches = Array.from(
+      { length: Math.max(...expected.map((e) => e.midi)) + 5 - lowest },
+      (_, i) => lowest + i,
+    ),
     seen = expected.map((e, n) => ({ ...look(e, n, D), all: pitches.map((m) => strength(spec, m)) }));
   const near = [1, 2, 3, 5, 6, 7],
     loud = median(seen.map((x) => Math.max(x.own, ...near.map((k) => x.s[k])))),
@@ -385,12 +392,16 @@ export function judge(
   /** Whether somebody plays at all. A drone, a hum or what is left of the band may have something of a written note in it all the time:
    * whoever plays it makes it stand out when it is written, against when others are. In logarithms; the usual with somebody is above 2. */
   const least = Math.max(0.05 * median(seen.map((x) => Math.max(...x.s))), N * 1e-5),
-    stands = seen.flatMap((x) => {
-      const k = pitches.indexOf(x.e.midi),
-        rest = seen.filter((y) => Math.abs(y.n - x.n) > 1 && (y.e.midi - x.e.midi) % 12);
-      return rest.length ? [Math.log((x.all[k] + least) / (median(rest.map((y) => y.all[k])) + least))] : [];
-    }),
-    nobody = stands.length >= 4 && median(stands) < 1;
+    /** `what`: the pitch of each note */ apart = (what: number[]) =>
+      seen.flatMap((x) => {
+        const m = what[x.n],
+          k = m - lowest,
+          rest = seen.filter((y) => Math.abs(y.n - x.n) > 1 && (what[y.n] - m) % 12);
+        return rest.length && pitches[k]
+          ? [Math.log((x.all[k] + least) / (median(rest.map((y) => y.all[k])) + least))]
+          : [];
+      }),
+    stands = apart(expected.map((e) => e.midi));
   const rivalOf = (x: Look) => near.reduce((k, c) => (x.s[c] > x.s[k] ? c : k));
   /** Whether what sounded is a written note so close that the window reaches it: a late change, or the room still ringing. In a short
    * note its octaves count too, and so does what is beside it if that sounds as well: it is the same note, sharp or flat. */
@@ -517,6 +528,11 @@ export function judge(
   }
   const usual = offs.length >= 6 ? median(offs.map((o) => o.off)) : null;
   if (usual !== null) for (const o of offs) out[o.n].off = o.off - usual;
+  /** In a passage of a few notes, two wrong ones hide the rest: there it is also asked whether what was heard stands out where it was */
+  const nobody =
+    stands.length >= 4 &&
+    median(stands) < 1 &&
+    (expected.length > FEW || median(apart(out.map((h, n) => h.midi ?? expected[n].midi))) < 1);
   const count = (v: Verdict) => out.filter((x) => x.v === v).length,
     ok = count('ok'),
     wrong = count('wrong'),

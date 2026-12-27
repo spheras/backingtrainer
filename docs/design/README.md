@@ -8,6 +8,9 @@ Research and proposals written before the code. They say what was considered and
 | [tutor.md](tutor.md) | Level, evolution and advice worked out from the practice; statistics | Steps 1 and 2 built. Since then, what to play is said by the teacher: class.md |
 | [class.md](class.md) | A teacher with a face, a course by units, the class of the day and homework | Built |
 | [teachers.md](teachers.md) | An academy: each teacher with an instrument, in a repository of their own; as many classes as one likes | Steps 1 to 4 built |
+| [children.md](children.md) | The class of a child: one thing at a time, aloud, without marks, and a sticker | Built |
+| [memory.md](memory.md) | What the teacher remembers: topics that go well, topics and places that resist, and going back to them | Built |
+| [lessons.md](lessons.md) | First lessons that are done and not read: hands, a keyboard to touch, rhythms, cards | Being built |
 | [notes.md](notes.md) | The instrument itself: lessons about holding it and playing each note, with the fingers drawn | Built |
 | [by-ear.md](by-ear.md) | Playing without a score: the echo, and question and answer | Built |
 | [exams.md](exams.md) | Exams of the academy and of each teacher, marks for the works, medals and certificates | Built |

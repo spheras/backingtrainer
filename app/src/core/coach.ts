@@ -14,6 +14,7 @@ import {
   tutorPrefs,
   type Known,
 } from './state';
+import { lagging, remember, spot, type Place } from './memory';
 import type { Skill } from './skills';
 import { isDrill } from './drills';
 import { drillCard } from './exercises';
@@ -63,6 +64,22 @@ export const past = computed<Past>(() =>
     SIDES,
   ),
 );
+/** What there is to remember of this student, with this teacher (docs/design/memory.md) */
+export const mine = computed(() =>
+  sessions.value.filter(
+    (s) => s.piece && !s.skip && !s.manual && !isDrill(s.piece) && (s.teacher ?? OURS_ID) === teacherId.value,
+  ),
+);
+export const memory = computed(() => remember(mine.value, tutorPrefs.value.forgot));
+/** The student says that it comes out, or that it never was a mistake: the ear may have been wrong. -> how to remember it again */
+export function forget(p: Place) {
+  const was = tutorPrefs.value.forgot,
+    day = dayNo(Date.now()),
+    now: Record<string, number> = {};
+  for (let i = p.bars[0]; i <= p.bars[1]; i++) now[spot(p.piece, i)] = day;
+  void saveTutor({ forgot: { ...was, ...now } });
+  return () => saveTutor({ forgot: was });
+}
 export const tutoring = computed(() => !tutorPrefs.value.off);
 export const level = computed(() => past.value.level);
 
@@ -88,6 +105,8 @@ const now = computed<Now>(() => {
     later: tutorPrefs.value.later,
     taste,
     flute: instrument.value.id === 'flute',
+    // Against the rest of what was played, which is hard for the ear in the same way: then it is the player, and not the microphone
+    focus: lagging(memory.value),
   };
 });
 const candidates = computed<Candidate[]>(() => {
@@ -173,6 +192,22 @@ const NAMES: Partial<Record<Skill, string>> = {
   leaps: 'The leaps will be the work.',
   stamina: 'The breath will be the work.',
 };
+/** The sides of playing, in the middle of a sentence */
+export const SIDE: Record<Skill, string> = {
+  high: 'the high notes',
+  low: 'the low notes',
+  keys: 'sharps and flats',
+  fingers: 'the fast notes',
+  rhythm: 'coming in on time',
+  leaps: 'the leaps',
+  stamina: 'the end of the long phrases',
+};
+/** “Greensleeves”, bars 3–5. `short`: without the title, when it is before one's eyes */
+export const placed = (p: Pick<Place, 'piece' | 'bars'>, short = false) => {
+  const [a, b] = p.bars,
+    bars = a === b ? t('bar {0}', a + 1) : t('bars {0}–{1}', a + 1, b + 1);
+  return short ? bars : `${t('“{0}”', cardOf(p.piece)?.title ?? '')}, ${bars}`;
+};
 /** What the work asks most for, if it stands out. Rhythm and low notes are measured too roughly to be named. */
 const toil = (p: Proposal) => {
   const s = p.gap.hardest;
@@ -223,6 +258,8 @@ export function reason(p: Proposal): string {
   switch (p.why) {
     case 'begin':
       return `${t('You told me “{0}”, so I begin here.', t(LEVELS[profile.value?.level ?? 1]))} ${toil(p)}`.trim();
+    case 'focus':
+      return `${stands(p)} ${t('It asks for what costs you most these days, so that it grows.')}`;
     case 'change':
       return `${t('Nothing like the last ones.')} ${stands(p)}`;
     case 'few':

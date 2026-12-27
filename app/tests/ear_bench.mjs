@@ -5,7 +5,7 @@ import { registerHooks } from 'node:module';
 import { pathToFileURL } from 'node:url';
 import { Worker, isMainThread, parentPort, workerData } from 'node:worker_threads';
 
-const PAUSES = [5, 8, 13, 20, 0],
+const PAUSES = process.env.PAUSES?.split(',').map(Number) ?? [5, 8, 13, 20, 0],
   THREADS = 10,
   dir = process.argv[2],
   show = process.argv[3];

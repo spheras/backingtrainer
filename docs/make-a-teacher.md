@@ -139,6 +139,7 @@ Not everything goes with everything, and what does not exist is left out. [The c
 | `end` | The course is over, and the works are chosen from the whole library |
 | `sound` | Before the first exercise of sound of the class |
 | `technique` | Before the first exercise of technique |
+| `recall` | Before a passage that resisted, some other day and in another work |
 | `study` | Before the study |
 | `work` | Before the work |
 | `friend` | Before the piece that is already known |
@@ -169,6 +170,15 @@ Not everything goes with everything, and what does not exist is left out. [The c
 | `whole` | A passage has been repeated: now, all of it |
 | `stopped` | The student stopped in the middle, and nothing went wrong |
 | `heard` | The student is listening to what they played |
+| `placeAgain` | Going back to a place that resisted. {0}: which one, like this: “Title”, bars 3–5 |
+| `placeCheck` | Going back to a place that was settled, to see whether it stays. {0}: which one |
+| `placeStuck` | Before a work with a place that resists. {0}: its bars, {1}: how many days |
+| `placeOut` | A place that resisted has come out today. {0}: its bars |
+| `placeOver` | A place that resisted has come out for two days in a row. {0}: which one |
+| `placeStill` | A place that resisted still does. {0}: its bars |
+| `topicOver` | Something that was hard is not any more. {0}: what, like this: the high notes |
+| `topicBetter` | Something hard is getting better. {0}: what |
+| `topicStuck` | What costs the student most these days. {0}: what |
 | `kidHello` | The first class of a child. {0}: their name, {1}: yours |
 | `kidLesson` | A child is going to be shown something. {0}: the title of the lesson |
 | `kidNotes` | A child is going to learn some notes. {0}: which ones |
@@ -284,7 +294,31 @@ If there is a `board.webp` it takes the place of the body, and the holes and the
 ]
 ```
 
-First come the `steps`, one page for each, with a drawing if there is one: `lesson-fingers.webp`, in the same folder. Then each of the `notes`, with its position. Then the app asks for them without showing the fingers, mixed with some of before. A lesson may have only steps, or only notes. Its `id` is **for ever**, as that of a unit.
+First come the `steps`, one page for each, up to 24. Every page has `says`, one or two short sentences that are read aloud, and besides it **one** thing to see or to do:
+
+| | |
+|---|---|
+| `picture` | A drawing: `lesson-fingers.webp`, in the same folder |
+| `show` | The instrument with the hands on it: `{"press": ["t", "1"]}`; `{"off": true}`, resting |
+| `finger` | Which finger is that one, on a drawn hand: `{"hand": "right", "ask": [1, 3, 5, 2]}`. The thumb is always 1 here |
+| `find` | To be touched on the drawing, and it sounds: `{"notes": [83, 81]}` one after another, or `parts` for what is not a note. With `"any": true`, all of them in any order; with `"hidden": true`, the next one is not lit until it goes wrong |
+| `tune` | A tune to be heard, touched on the drawing and played: `{"music": "B5 A5 G5:2", "bpm": 60}`. `words`: a syllable or a number for each note. `ways`: which of `listen`, `touch` and `play` |
+| `blow` | Air that holds, in seconds: `{"seconds": 4, "times": 3}`, and with `note`, that note |
+| `clap` | A rhythm to be tapped: `{"music": "C5 C5:0.5 C5:0.5 C5:2", "bpm": 72}` |
+| `ask` | A question, written as those of the exams below |
+| `order` | Cards to be put in their order, written in the right one: `[{"says": "Put the head on", "picture": "lesson-head"}, …]` |
+| `check` | What to look at in a mirror: `["My shoulders are down", …]` |
+| `staff` | Music to look at, that sounds when it is touched: `{"music": "B5 A5 G5", "names": true}` |
+| `place` | Notes to be put on the stave with a finger: `{"notes": [83, 81]}`; on a drawn keyboard, with `"on": "keys"` |
+| `drill` | Questions that the app writes: `{"subject": "reading", "grade": 1, "long": 5}` |
+
+Music is written as it is **read**, and `notes` are the ones that **sound**, as everywhere else.
+
+**The hands** are drawn over the instrument. If each finger has its own hole or key, the app knows it by the `hand` and the `finger` of each part. On a keyboard say where they rest, from the thumb to the little finger, in the lesson or in one page: `"hands": {"right": ["g4", "a4", "b4", "c5", "d5"]}`. If the fingers of your instrument are not numbered from 1 to 5, `instrument.numbers` says how: `{"left": ["0", "1", "2", "3", ""], "right": ["", "4", "5", "6", "7"]}`.
+
+How to write a lesson that teaches something, page by page, is in [design/lessons.md](design/lessons.md): one idea in each page, and something to do in most of them.
+
+Then come each of the `notes`, with its position. Then the app asks for them without showing the fingers, mixed with some of before. A lesson may have only steps, or only notes. Its `id` is **for ever**, as that of a unit.
 
 A lesson may also end in a game to play by ear. In `{"is": "echo", "notes": [79, 81, 83]}` they play a few notes and the student gives them back; in `"answer"` the student invents the end of the tune. The first of `notes` is home, where a tune rests; without `notes`, the app takes the ones that are known. It goes in `game`, and a lesson may have nothing else.
 
@@ -328,8 +362,8 @@ Ask what is worth knowing and has one answer. All of it is translated with the r
 
 | Rule | | |
 |---|---|---|
-| `share` | How the time is shared out | `{"sound": 1, "technique": 1.4, "study": 2.2, "work": 3.6, "friend": 1.4}` |
-| `room` | From how many minutes on each thing has a place | `{"sound": 0, "technique": 15, "study": 25, "work": 0, "friend": 15}` |
+| `share` | How the time is shared out | `{"sound": 1, "technique": 1.4, "recall": 0.7, "study": 2.2, "work": 3.6, "friend": 1.4}` |
+| `room` | From how many minutes on each thing has a place | `{"sound": 0, "technique": 15, "recall": 15, "study": 25, "work": 0, "friend": 15}` |
 | `clean` | At what speed a clean work is learnt | `0.9` |
 | `cleanStudy` | The same for a study | `0.8` |
 | `enough` | Share of its minutes after which a thing is done | `0.6` |
@@ -338,7 +372,7 @@ Ask what is worth knowing and has one answer. All of it is translated with the r
 | `tasks` | Homework, at the most | `2` |
 | `handed` | Seconds on it that make it done | `60` |
 
-`friend` is a piece that one already knows, to finish. A teacher of children may want `tasks` at 0 and `share` with a big `friend`.
+`recall` is a passage of another work that resisted some other day, when there is one waiting: the app remembers them by itself. `friend` is a piece that one already knows, to finish. A teacher of children may want `tasks` at 0 and `share` with a big `friend`.
 
 ## 9. In another language
 

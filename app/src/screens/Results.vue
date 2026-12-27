@@ -7,7 +7,7 @@ import { lean, ratingFor, tuned } from '../core/verdict';
 import { RATINGS, hardest, nextRate, starsFor } from '../core/practice';
 import { kids, rate as saveRating, settings, stateOf, aloud } from '../core/state';
 import { swap } from '../core/nav';
-import { command, onward, order, remark, SIGNS, teaching, verdict } from '../core/teacher';
+import { command, news, onward, order, remark, SIGNS, teaching, verdict } from '../core/teacher';
 import { phrase, teacher } from '../core/teachers';
 import { say } from '../core/speech';
 import Stars from '../ui/Stars.vue';
@@ -119,9 +119,17 @@ const advice = computed(() =>
             ? t('Slow down a little and let the notes come by themselves.')
             : t('Once more at the same speed is usually enough.'),
 );
-watch(advice, (x) => teaching.value && !kids.value && say(x, aloud.value, teacher.value?.voice), {
-  immediate: true,
-});
+/** What used to resist in this piece, and today came out */
+const won = computed(() =>
+  teaching.value && !kids.value && mine.value && mine.value !== 'lost' ? news(p.info.id) : '',
+);
+watch(
+  advice,
+  (x) => teaching.value && !kids.value && say(`${won.value} ${x}`.trim(), aloud.value, teacher.value?.voice),
+  {
+    immediate: true,
+  },
+);
 function follow() {
   void swap({ piece: p.next!.id, stand: false, loop: null, suite: false, flowing: false }, 1);
 }
@@ -212,7 +220,10 @@ function follow() {
               :pose="mine === 'clean' && said?.do !== 'again' ? 'clap' : undefined"
               :mood="mine === 'clean' ? 'happy' : mine === 'lost' ? 'serious' : 'proud'"
             />
-            <p>{{ advice }}</p>
+            <div>
+              <p v-if="won" class="won">{{ won }}</p>
+              <p>{{ advice }}</p>
+            </div>
           </div>
           <p v-else class="dim">{{ advice }}</p>
           <div class="acts col">

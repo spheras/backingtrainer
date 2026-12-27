@@ -29,6 +29,7 @@ export const ES_WORDS: Record<string, string> = {
     'A partir de aquí, tus obras se eligen entre todo lo que hay en la biblioteca.',
   'First, the sound.': 'Primero, el sonido.',
   'Now, the technique.': 'Ahora, la técnica.',
+  'Before going on, something we left half done.': 'Antes de seguir, algo que dejamos a medias.',
   'Now, the study.': 'Ahora, el estudio.',
   'Now, the work.': 'Ahora, la obra.',
   'And to finish, something you already know.': 'Y para terminar, algo que ya te sabes.',
@@ -58,6 +59,21 @@ export const ES_WORDS: Record<string, string> = {
   'Clean and at full speed. One more day like that and you have learnt it.':
     'Limpio y a su velocidad. Otro día así y te la has aprendido.',
   'Nearly there. Look where the slips are.': 'Casi. Mira dónde están los fallos.',
+  'Do you remember? It would not come out: {0}. Let us see how it goes today.':
+    '¿Te acuerdas? No había manera: {0}. A ver qué tal hoy.',
+  'You got the better of this one: {0}. Let us see whether it still comes out.':
+    'Con esto pudiste: {0}. A ver si sigue saliendo.',
+  'Careful here: {0}. It has gone wrong on {1} different days.':
+    'Cuidado aquí: {0}. Se te ha atascado {1} días distintos.',
+  'There it is: {0}, clean. Last time it did not come out.': 'Ahí está: {0}, limpio. La última vez no salía.',
+  'This is yours now: {0}. It used to go wrong every time.':
+    'Esto ya es tuyo: {0}. Y antes se te atascaba siempre.',
+  'It still resists: {0}. That is enough for today; we will come back to it.':
+    'Todavía se resiste: {0}. Por hoy ya está bien; volveremos.',
+  'It used to be hard for you, and not any more: {0}.': 'Antes te costaba, y ya no: {0}.',
+  'I can hear it: better and better at this: {0}.': 'Se nota, cada vez mejor en esto: {0}.',
+  'What costs you most these days: {0}. We will give it some time.':
+    'Lo que más te cuesta estos días: {0}. Vamos a dedicarle un rato.',
   'Hello, {0}! I am {1}. Let us play!': '¡Hola, {0}! Soy {1}. ¡Vamos a tocar!',
   'Come, I will show you something: {0}.': 'Ven, que te enseño una cosa: {0}.',
   'Today we learn {0}.': 'Hoy aprendemos {0}.',

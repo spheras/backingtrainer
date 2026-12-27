@@ -3,7 +3,7 @@ import type { Tone } from '../audio/voice';
 import { OURS } from './homes';
 import { drawer, libraries, shelves, type Library } from './libraries';
 import type { Game } from './echo';
-import type { Brought } from './exam/brought';
+import type { Brought, Written } from './exam/brought';
 import { db, getKV, setKV } from './db';
 import { pull, Trouble } from './door';
 import { mp3Seconds, Refused, speechOf, teacherOf, TUTOR, webpSize } from './guard';
@@ -36,12 +36,52 @@ export interface Unit {
 export interface Lesson {
   id: string;
   title: string;
-  steps?: { says: string; picture?: string }[];
+  steps?: Page[];
+  /** where the fingers rest in it, if the instrument does not say it */ hands?: Hands;
   /** the notes that are learnt in it, as they sound */ notes?: number[];
   /** played by ear with the teacher at the end; its notes, if they are not all that are known, home first */ game?: {
     is: Game;
     notes?: number[];
   };
+}
+/** Which part each finger rests on, from the thumb to the little one; '' is none */
+export type Hands = Partial<Record<'left' | 'right', string[]>>;
+/** A line of music, as in the exams: “G4 A4:0.5 r | F#4:3” */
+export interface Line {
+  music: string;
+  key?: number;
+  meter?: [number, number];
+  bpm?: number;
+}
+/** A page of a lesson: something to see or to do, one thing in each (docs/design/lessons.md) */
+export interface Page {
+  says: string;
+  picture?: string;
+  hands?: Hands;
+  /** the instrument, with these parts pressed; `off`, only the hands on it */ show?: {
+    press?: string[];
+    half?: string[];
+    off?: boolean;
+  };
+  /** which finger is that one, on a drawn hand. The thumb is 1. */ finger?: {
+    hand: 'left' | 'right';
+    ask: number[];
+  };
+  /** to be touched on the drawing of the instrument */ find?: {
+    notes?: number[];
+    parts?: string[];
+    /** in any order */ any?: boolean;
+    /** the next one is not lit until it goes wrong */ hidden?: boolean;
+  };
+  /** heard, touched and played */ tune?: Line & { words?: string[]; ways?: ('listen' | 'touch' | 'play')[] };
+  /** air, as long as it holds */ blow?: { seconds: number; times?: number; note?: number };
+  /** a rhythm to be tapped */ clap?: Line;
+  ask?: Written;
+  /** cards to be put in their order */ order?: { says: string; picture?: string }[];
+  /** to be looked at oneself */ check?: string[];
+  /** music to look at, that sounds when touched */ staff?: Line & { names?: boolean };
+  /** notes to be put on the stave, or on a keyboard */ place?: { notes: number[]; on?: 'staff' | 'keys' };
+  /** questions that the app writes */ drill?: { subject: string; grade: number; long?: number };
 }
 /** Something of the instrument, as it is drawn for the fingers: a hole, a key, or its body, which nobody presses */
 export interface Part {
@@ -78,6 +118,7 @@ export interface Instrument {
   high: number;
   fingerings?: { notes: number[]; names: string[] }[];
   board?: { size: [width: number, height: number]; parts: Part[] };
+  /** what is written on each finger, from the thumb, if it is not 1 to 5 */ numbers?: Hands;
   /** kinds of the instrument with other positions, the usual one first, and how to tell which one it is */ kinds?: {
     name: string;
     tell: string;
@@ -149,7 +190,7 @@ function told(l: Library, k: Kept): Teacher {
     lessons: s.lessons?.map((l) => ({
       ...l,
       title: x(l.title),
-      steps: l.steps?.map((p) => ({ ...p, says: x(p.says) })),
+      steps: l.steps?.map((p) => pageIn(p, x)),
     })),
     exams: s.exams?.map((e) => ({
       ...e,
@@ -187,6 +228,18 @@ function told(l: Library, k: Kept): Teacher {
     has: (picture) => `${picture}.webp` in k.files,
   };
 }
+
+/** A page of a lesson in the language of the app */
+export const pageIn = (p: Page, x: (s: string) => string): Page => ({
+  ...p,
+  says: x(p.says),
+  ...(p.ask && {
+    ask: { ...p.ask, ask: x(p.ask.ask), say: p.ask.say.map(x), ...(p.ask.why && { why: x(p.ask.why) }) },
+  }),
+  ...(p.order && { order: p.order.map((c) => ({ ...c, says: x(c.says) })) }),
+  ...(p.check && { check: p.check.map(x) }),
+  ...(p.tune?.words && { tune: { ...p.tune, words: p.tune.words.map(x) } }),
+});
 
 /** `stages`: how many steps there are of each level */
 const levelOf = (i: number, stages: number[]) => {

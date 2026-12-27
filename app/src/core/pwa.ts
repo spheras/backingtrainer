@@ -62,7 +62,74 @@ export async function install(): Promise<boolean> {
   return true;
 }
 
-/** New versions wait until the user accepts: nobody loses a take because of an update */
+/* ── New versions ── */
+/** There is a new one, waiting for a yes */
+export const newer = ref(false),
+  /** this page can look for one */ canCheck = ref(false);
+export const built = new Date(__BUILT__);
+let reg: ServiceWorkerRegistration | undefined,
+  update = async (_reload?: boolean) => {},
+  looked = Date.now();
+let mine = false;
+export const renew = () => {
+  mine = true;
+  // Another window may have let it in already
+  if (!reg?.waiting) return location.reload();
+  void update(true);
+  setTimeout(() => void force(), STUCK);
+};
+/** The browser may leave the change half done, for as long as it likes: then all of it is brought again. What is kept of the person is not there. */
+async function force() {
+  try {
+    await fetch(location.href, { method: 'HEAD', cache: 'no-store' }); // without a network there would be nothing to open
+    await reg?.unregister();
+    location.reload();
+  } catch {
+    // the next time
+  }
+}
+/** Loaded, and quiet: Chrome never finishes a change that is asked for while the page is still asking for its files */
+const settled = () =>
+  new Promise<void>((ok) => {
+    const then = () => setTimeout(ok, QUIET);
+    if (document.readyState === 'complete') then();
+    else addEventListener('load', then, { once: true });
+  });
+/** Just opened, and nobody has touched anything behind the splash screen: there is nothing to lose */
+let fresh = true;
+const FRESH = 8e3,
+  QUIET = 1200,
+  STUCK = 5e3;
+const used = () => {
+  if (document.querySelector('#splash:not(.gone)')) return;
+  fresh = false;
+  removeEventListener('pointerdown', used, true);
+  removeEventListener('keydown', used, true);
+};
+/** Asks now. -> whether there is one; null if it could not be asked */
+export async function check(): Promise<boolean | null> {
+  if (!reg) return null;
+  looked = Date.now();
+  try {
+    await reg.update();
+  } catch {
+    return null; // without a network
+  }
+  // It has to be brought whole before it can be offered
+  const w = reg.installing;
+  if (w)
+    await new Promise<void>((ok) => {
+      const f = () => /installing/.test(w.state) || ok();
+      w.addEventListener('statechange', f);
+      f();
+    });
+  if (reg.waiting) newer.value = true;
+  return newer.value;
+}
+/**
+ * New versions wait until the user accepts: nobody loses a take because of an update. The one that was already waiting on opening
+ * the app comes in by itself: left alone it would wait for every window of the app to be closed, which on a tablet can be never.
+ */
 export function startPwa() {
   addEventListener('beforeinstallprompt', (e) => {
     e.preventDefault();
@@ -72,11 +139,37 @@ export function startPwa() {
     done.value = true;
     ask.value = null;
   });
+  const offer = () => {
+    newer.value = true;
+    toast('There is a new version', 'Update', renew);
+  };
+  // A screen of a version that is no longer there
+  addEventListener('vite:preloadError', () => navigator.onLine && offer());
   if (!import.meta.env.PROD || !('serviceWorker' in navigator)) return;
+  addEventListener('pointerdown', used, true);
+  addEventListener('keydown', used, true);
+  // If it was another window that let it in, somebody may be playing in this one: it is told, and no more
+  const before = navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (mine) location.reload();
+    else if (before) offer();
+  });
   void import('virtual:pwa-register')
     .then(({ registerSW }) => {
-      const update = registerSW({
-        onNeedRefresh: () => toast('There is a new version', 'Update', () => void update(true)),
+      update = registerSW({
+        onNeedRefresh: () => {
+          if (!fresh || performance.now() > FRESH) return offer();
+          void settled().then(() => (fresh ? renew() : offer()));
+        },
+        onNeedReload: () => {}, // above
+        onRegisteredSW: (_, r) => {
+          reg = r;
+          canCheck.value = !!r;
+        },
+      });
+      // An app is not opened again and again, as a page is: it looks on coming back to it, twice an hour at the most
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden && Date.now() - looked > 18e5) void check();
       });
     })
     .catch(() => {});

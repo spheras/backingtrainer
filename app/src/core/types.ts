@@ -97,6 +97,10 @@ export interface Hearing {
     Record<Skill, [ok: number, judged: number]>
   >;
   /** bar index -> mistakes heard */ bad?: Record<number, number>;
+  /** the bars where each side went wrong. Without it, it was heard before 2026-12-27, when the ear could take the band for the player */ at?: Partial<
+    Record<Skill, number[]>
+  >;
+  /** bars where nothing could be told */ dim?: number[];
   /** seconds: against the band, and how much the notes vary around the player's own usual */ lean?:
     number | null;
   spread?: number | null;
@@ -130,6 +134,7 @@ export interface Session {
   completed: boolean;
   solo: boolean;
   loops: number;
+  /** with the score following: bar index -> times one went back from it */ back?: Record<number, number>;
   rating?: Rating;
   /** 0 to 1: written notes that were heard, if the app was listening */ accuracy?: number;
   /* Everything from here on came later: old sessions, and old copies, do not have it */
@@ -161,6 +166,10 @@ export interface TutorPrefs {
   /** lessons about the instrument that are done, and which kind of it one has */ lessons?: string[];
   kind?: string;
   /** how many notes the echo has got to */ echo?: number;
+  /** bars that resisted and are not worth remembering any more, and since which day (core/memory.ts) */ forgot?: Record<
+    string,
+    number
+  >;
   /** the advice on the app already given */ told?: number;
   /** the day the teacher was given off (see dayNo) */ free?: number;
   /** homework */ tasks?: import('./lesson').Task[];

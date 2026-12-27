@@ -1,0 +1,52 @@
+# Lessons one does
+
+**Agreed 2026-12-27; being built.** The first lessons were sentences with a picture now and then. The owner tried those of the melodica: "nobody can learn like this; *your fingers are 1 2 3 4 5* is something no child understands". They are right. A teacher in a room does not read out instructions: shows, takes the hand of the child, puts the finger where it goes, says *now you*, looks, and says *that is it*.
+
+So a lesson is a chain of things **to do**. Each page has one idea, something to look at or listen to, and something to touch, blow or play. What is done is answered at once.
+
+## What a page can be
+
+A page is a step of the lesson. It always has `says`: one or two short sentences, read aloud, that a child of seven understands. Besides it, **one** of these:
+
+| | What the student sees and does |
+|---|---|
+| (nothing), `picture` | Only looks. For the first page and the last, and little else |
+| `show` | The instrument with these parts pressed, and the hands on it: `{"press": ["g4"]}`. With `"off": true` the fingers rest and nothing is pressed |
+| `finger` | A drawn hand. The teacher says a finger and the child touches it on the drawing; it waves. `{"hand": "right", "ask": [1, 3, 5, 2]}`: the thumb is always 1, whatever number the instrument writes on it (`numbers`) |
+| `find` | Touch it on the drawing of the instrument, and it sounds. `{"notes": [67, 69, 71]}` one after another, with the next one lit up; with `"hidden": true` it is not lit until it goes wrong; with `"any": true` all of them in any order ("find every C"). `parts` instead of `notes` for what is not a note: the two black keys, the mouthpiece |
+| `tune` | A little tune in three times: **listen** (the notes light up on the stave and the fingers move on the instrument), **touch it** on the drawing, **play it** on the real one, by microphone or saying so. `{"music": "G4 A4 B4:2", "bpm": 60}`. `words` are syllables or numbers of fingers, one for each note. `"ways": ["listen", "play"]` leaves some of the three out |
+| `blow` | A boat that sails while the sound holds: by microphone, or by holding a finger on the screen while one blows. `{"seconds": 4, "times": 3}`; with `note`, that one |
+| `clap` | A rhythm with the finger, after hearing it: `{"music": "C5 C5:0.5 C5:0.5", "bpm": 72}` |
+| `ask` | A question with drawings, music or words for answers, as in the exams: `{"ask": "...", "say": ["right", "wrong"], "why": "..."}`. A wrong answer is explained and asked again |
+| `order` | Cards out of order, to be put right: how the flute is put together, what is done first. A list of `{"says": "...", "picture": "..."}` as it should be |
+| `check` | A list to look at oneself, in a mirror or with somebody: `["My shoulders are down", "..."]`. Each one is ticked |
+| `staff` | A line of music to look at and touch: each note sounds. `{"music": "...", "names": true}` |
+| `place` | Put a note on the stave with the finger, or on the drawn keyboard: `{"notes": [67, 71]}` |
+| `drill` | Questions written by the app itself: `{"subject": "reading", "grade": 1, "long": 5}` |
+
+After the steps come, as before, the new `notes` one by one, the same ones without looking, and the `game`.
+
+## The hands
+
+A child learns from seeing the hand on the instrument. The app draws it: five fingers, each with its number, the ones that press down and the ones that wait above. It has to know where they rest:
+
+- On an instrument where each finger has its own hole or key (flute, recorder), from `hand` and `finger` of each part of the `board`.
+- On a keyboard the hand moves: `hands` in the lesson, or in one step, from the thumb to the little finger: `{"right": ["g4", "a4", "b4", "c5", "d5"]}`. An empty text is a finger that touches nothing.
+
+`numbers` in the instrument says what is written on each finger, from the thumb to the little one, if it is not 1 to 5: `{"left": ["0", "1", "2", "3", ""], "right": ["", "4", "5", "6", "7"]}`.
+
+## How to write a good one
+
+1. **One idea in each page**, and after at most two pages of looking, one of doing.
+2. **See it, do it slowly, do it alone.** The same thing three times, with less help each time: lit up, hidden, on the real instrument.
+3. **Say what to do, not how things are.** "Put your thumb on the yellow key", and not "the thumb corresponds to G".
+4. **What it feels like**, for what cannot be drawn: mist on a window, a hot soup, holding a bird.
+5. **What goes wrong, and how one notices.** The two or three mistakes everybody makes, each with a page of its own where they come up: the hole that is not covered and squeaks, blowing too hard, the flat fingers.
+6. **It ends with music.** Two notes are already a tune. No lesson ends without something that can be shown at home.
+7. **Five minutes.** Eight to fourteen pages. What does not fit is another lesson.
+8. **Nothing is lost by going wrong**, nobody is told off, and nothing is compared.
+9. Without a microphone, without an instrument in the hands, and without reading, one can get to the end.
+
+## The academy itself
+
+Reading and theory need no instrument, so their teacher is the head of the academy, Maestro Tutti, who is always there, whichever other teachers one has. It is the only class that lives in the app: `docs/design/theory.md`.

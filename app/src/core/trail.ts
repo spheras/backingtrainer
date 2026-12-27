@@ -27,6 +27,17 @@ export function lead(solo: PieceInfo['solo'], map: TimeMap, bars: Bar[]): Lead[]
   }
   return l;
 }
+/** The notes from which the player went back to an earlier place: once may be a slip of the ear, and twice from the same bar, a bar that resists */
+export function returns(steps: Pick<Step, 'i' | 'wait'>[]): number[] {
+  const out: number[] = [];
+  let top = -1;
+  for (const s of steps) {
+    const i = s.wait ?? s.i;
+    if (top > 0 && i < top - 1) out.push(top);
+    top = i;
+  }
+  return out;
+}
 /**
  * The moment of the score, in seconds of the recording. From each note it goes on at the pace of the player, slower and slower,
  * and never gets to the next one: that is for the player to do. It only goes into a rest when nothing sounds.

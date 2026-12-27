@@ -10,12 +10,12 @@ const middle = (l: number[]) => {
 };
 /**
  * What is kept of a verdict once it has been shown: which notes put each side to the test and how many came out, the bars with mistakes,
- * the moment and the tuning. `at`: the place in the score (quarters) of each note judged. `a4`: the A
+ * the moment and the tuning. `places`: where in the score (quarters) each note judged is. `a4`: the A
  * that was chosen. The sound itself is never kept.
  */
 export function hearing(
   p: Tune,
-  at: number[],
+  places: number[],
   r: Report,
   barOf: (q: number) => number,
   a4 = 440,
@@ -25,23 +25,29 @@ export function hearing(
     index = new Map(p.solo.map((n, i) => [n[0], i])),
     by: Hearing['by'] = {},
     bad: Record<number, number> = {},
+    at: NonNullable<Hearing['at']> = {},
+    told = new Map<number, boolean>(),
     cents: Record<number, number[]> = {},
     off: number[] = [];
   r.notes.forEach((h: Heard, k) => {
-    const i = index.get(at[k]);
+    const i = index.get(places[k]);
     if (i === undefined) return;
+    const bar = barOf(places[k]);
+    told.set(bar, told.get(bar) || h.v !== 'doubt');
     if (h.off !== undefined) off.push(h.off);
     if (h.v === 'ok' && h.cents !== undefined) (cents[p.solo[i][2]] ??= []).push(h.cents - above(a4));
     if (h.v === 'doubt') return;
-    if (h.v !== 'ok') bad[barOf(at[k])] = (bad[barOf(at[k])] ?? 0) + 1;
+    if (h.v !== 'ok') bad[bar] = (bad[bar] ?? 0) + 1;
     for (const s of SKILLS) {
       if (s === 'rhythm' ? h.off === undefined : !test[s](i)) continue;
       const good = s === 'rhythm' ? Math.abs(h.off!) <= LATE : h.v === 'ok',
         x = (by[s] ??= [0, 0]);
       x[0] += +good;
       x[1]++;
+      if (!good && !at[s]?.includes(bar)) (at[s] ??= []).push(bar);
     }
   });
+  const dim = [...told].filter(([, x]) => !x).map(([b]) => b);
   const round = (x: number) => Math.round(x * 1000) / 1000;
   return {
     ok: r.ok,
@@ -50,6 +56,8 @@ export function hearing(
     doubt: r.doubt,
     ...(Object.keys(by).length ? { by } : {}),
     ...(Object.keys(bad).length ? { bad } : {}),
+    at,
+    ...(dim.length ? { dim } : {}),
     ...(r.lean === null ? {} : { lean: round(r.lean) }),
     ...(off.length < 6 ? {} : { spread: round(middle(off.map(Math.abs))) }),
     ...(Object.keys(cents).length
