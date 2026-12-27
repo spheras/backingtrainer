@@ -157,6 +157,7 @@ class App:
 
     def open(s, title, stand=True):
         "the one called exactly like that, before the others that have it in their name. Each row of the first page shows a few: the rest, by their name"
+        s.g.wait_for_selector(".c, .k, input[type=search]")
         same = lambda x: s.g.locator(f'{x}:has(:text-is("{title}"))')
         some = lambda x: s.g.locator(f'{x}:has-text("{title}")')
         near = next((l for l in (same(".c"), same(".k")) if l.count()), None)
