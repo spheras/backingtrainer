@@ -3487,6 +3487,7 @@ def nursery(a):
     a.wait("document.querySelectorAll('.row5 .on').length == 5")
     g.click(".kq .main")
     g.wait_for_selector(".do:has-text('Jugar')")
+    time.sleep(0.5)  # nobody reloads before it is written down
     g.reload()
     g.wait_for_selector(".do:has-text('Jugar')")
     g.click("text=Otra cosa")
