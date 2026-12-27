@@ -270,6 +270,7 @@ SCHEMAS = {
         "name says instrument course",
         name=text(40, 1),
         says=text(160, 1),
+        credits=text(1000, 1),  # what is by others in this folder, and its licence
         voice=of(who={"enum": ["woman", "man"]}, pitch=number(0.5, 2), rate=number(0.6, 1.5)),
         instrument=record(
             "id name title low high",
@@ -1429,6 +1430,8 @@ def spoken(x):
     """Every sentence of a teacher that can be said in another language"""
     i, p = x["instrument"], x.get("path", {})
     yield from (x["says"], i["name"], i["title"])
+    if "credits" in x:
+        yield x["credits"]
     for f in i.get("fingerings", ()):
         yield from f["names"]
     yield from (a["says"] for a in i.get("board", {}).get("parts", ()) if "says" in a)

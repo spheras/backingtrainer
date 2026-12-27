@@ -467,6 +467,9 @@ async function full() {
           <b>{{ t('Maestro Tutti, the teachers and the pictures of the pieces:') }}</b>
           {{ t('made for this app with Gemini, by Google.') }}
         </p>
+        <p v-for="x in teachers.filter((x) => x.credits)" :key="x.id">
+          <b>{{ x.name }}:</b> {{ x.credits }}
+        </p>
         <p>
           {{
             t(

@@ -149,6 +149,7 @@ export interface Instrument {
 export interface Script {
   name: string;
   says: string;
+  /** what is by others in what they bring */ credits?: string;
   voice?: { who?: 'woman' | 'man'; pitch?: number; rate?: number };
   instrument: Instrument;
   places?: Record<string, [left: number, top: number, width: number]>;
@@ -197,6 +198,7 @@ function told(l: Library, k: Kept): Teacher {
     ...s,
     id: l.id,
     says: x(s.says),
+    credits: s.credits && x(s.credits),
     instrument: {
       ...s.instrument,
       title: x(s.instrument.title),

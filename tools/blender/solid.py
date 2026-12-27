@@ -4,7 +4,9 @@ blender -b -Y --factory-startup -P tools/blender/solid.py -- SOURCE.blend PLAN.j
 
 PLAN.json says which objects of the source make each part, where its hinge is and how far it turns: see `flute.json`. Nothing of the shape is
 changed, except what the plan asks for: `frame`, when the source is not laid along the axes; `holes`, which of them are made wider or narrower
-(`recorder.json`: from the baroque fingering to the German one). `view` goes to the app: how much of it is shown, and what it turns to be seen from
+(`recorder.json`: from the baroque fingering to the German one); `shorter`, from where on the body loses how much, when it has more keys than wanted
+(`melodica.json`); `bevel`, in a part, a corner that catches the light. `apart` is the object of a source that has everything in one, and `without`, the
+materials of it that are no thing at all, but its drawn outline. `view` goes to the app: how much of it is shown, and what it turns to be seen from
 behind. A part with `cover` is what closes a hole: it is only seen when it is pressed.
 Each part is a node with its name. What lies in the shadow of something else is baked into the colours of the points: without it, the keys float.
 
@@ -27,13 +29,12 @@ from mathutils.bvhtree import BVHTree
 SOURCE, PLAN, OUT, *REST = sys.argv[sys.argv.index("--") + 1 :]
 PLAN = json.loads(Path(PLAN).read_text("utf-8"))
 MOST = int(REST[0]) if REST else 60000
-bpy.ops.wm.open_mainfile(filepath=SOURCE, use_scripts=False, load_ui=False)
+if SOURCE.endswith(".fbx"):
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    bpy.ops.import_scene.fbx(filepath=SOURCE)
+else:
+    bpy.ops.wm.open_mainfile(filepath=SOURCE, use_scripts=False, load_ui=False)
 S = bpy.context.scene
-DEPS = bpy.context.evaluated_depsgraph_get()
-USED = set()  # what several parts share
-LEFT = {o.name for o in S.objects if o.type in ("MESH", "SURFACE")} - set(PLAN.get("leave", []))
-
-
 FRAME = Matrix()
 if "frame" in PLAN:
     x, z = (Vector(PLAN["frame"][k]).normalized() for k in "xz")
@@ -55,6 +56,36 @@ def pieces(b):
                     seen.add(y)
                     wait.append(y)
         yield one
+
+
+def taken_apart(o):
+    """An object that is everything at once, as one for each piece: its name is how many points it has, and its place along the instrument"""
+    b = bmesh.new()
+    b.from_mesh(o.data)
+    b.transform(FRAME @ o.matrix_world)
+    skins = [m.name for m in o.data.materials]
+    out = [f for f in b.faces if skins[f.material_index] in PLAN.get("without", [])]
+    bmesh.ops.delete(b, geom=out, context="FACES")
+    bmesh.ops.remove_doubles(b, verts=b.verts, dist=1e-5)
+    many = {}
+    for one in sorted(pieces(b), key=lambda one: min(v.co.x for v in one) + max(v.co.x for v in one)):
+        no = many[len(one)] = many.get(len(one), -1) + 1
+        at, m = {v: i for i, v in enumerate(one)}, bpy.data.meshes.new("piece")
+        faces = dict.fromkeys(f for v in one for f in v.link_faces)
+        m.from_pydata([v.co for v in one], [], [[at[v] for v in f.verts] for f in faces])
+        x = bpy.data.objects.new(f"{len(one)}-{no}", m)
+        x.matrix_world = FRAME.inverted()
+        S.collection.objects.link(x)
+    b.free()
+    bpy.data.objects.remove(o)
+
+
+if "apart" in PLAN:
+    taken_apart(S.objects[PLAN["apart"]])
+    bpy.context.view_layer.update()
+DEPS = bpy.context.evaluated_depsgraph_get()
+USED = set()  # what several parts share
+LEFT = {o.name for o in S.objects if o.type in ("MESH", "SURFACE")} - set(PLAN.get("leave", []))
 
 
 def joined(name, wanted, ends=None):
@@ -96,6 +127,17 @@ PARTS["body"] = joined("body", sorted(re.escape(n) for n in LEFT))
 for o in list(S.objects):
     if o not in PARTS.values():
         bpy.data.objects.remove(o)
+if "shorter" in PLAN:
+    x, much = PLAN["shorter"]
+    for v in PARTS["body"].data.vertices:
+        v.co.x -= much * (v.co.x > x)
+for k, o in PARTS.items():
+    if "bevel" in (p := PLAN["parts"].get(k, {})):
+        b = bmesh.new()
+        b.from_mesh(o.data)
+        bmesh.ops.bevel(b, geom=b.edges, offset=p["bevel"], segments=2, profile=0.5, affect="EDGES")
+        b.to_mesh(o.data)
+        b.free()
 
 pts = np.array([v.co for o in PARTS.values() for v in o.data.vertices])
 low, high = pts.min(0), pts.max(0)

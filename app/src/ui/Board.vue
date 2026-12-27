@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, defineAsyncComponent, onBeforeUnmount, onMounted, ref, useId } from 'vue';
+import { computed, defineAsyncComponent, nextTick, onBeforeUnmount, onMounted, ref, useId } from 'vue';
 import { cuts } from '../core/fingers';
 import { t } from '../core/i18n';
 import { settings } from '../core/state';
@@ -41,6 +41,14 @@ const Solid = defineAsyncComponent(() => import('./Solid.vue')),
   failed = ref(false),
   turns = computed(() => !!tool.value.solid && !failed.value && !!(p.touch || p.hands)),
   solid = computed(() => turns.value && settings.solid);
+/** One is not as tall as the other: what has just been asked for is not to be left out of the screen */
+let asked = false;
+const seen = () => asked && box.value?.scrollIntoView({ block: 'nearest' });
+async function show(is: boolean) {
+  settings.solid = asked = is;
+  await nextTick();
+  if (!is) box.value?.scrollIntoView({ block: 'nearest' });
+}
 const uid = useId();
 const r = (x: Part) => ((x.round ?? 0) * Math.min(x.at[2], x.at[3])) / 2,
   how = (x: Part) => (p.press.includes(x.id) ? 'on' : p.half?.includes(x.id) ? 'half' : ''),
@@ -196,7 +204,8 @@ const label = (x: Part) => p.call?.(x.id) ?? x.says ?? x.id;
       :touch="touch"
       @tap="emit('tap', $event)"
       @fail="failed = true"
-      ><button class="chip" @click="settings.solid = false">{{ t('As a drawing') }}</button></Solid
+      @here="seen"
+      ><button class="chip" @click="show(false)">{{ t('As a drawing') }}</button></Solid
     >
     <svg
       v-for="([x, y, w, h], i) in solid ? [] : rows"
@@ -283,7 +292,7 @@ const label = (x: Part) => p.call?.(x.id) ?? x.says ?? x.id;
       <g class="hs" :class="{ keys }">
         <HandShape v-for="q in over(x, w)" :key="q.side" :of="q" layer="over" />
       </g></svg
-    ><button v-if="turns && !solid" class="chip td" @click="settings.solid = true">
+    ><button v-if="turns && !solid" class="chip td" @click="show(true)">
       {{ t('See it in 3D') }}</button
     ><Grip v-if="real" :press="press" :half="half" :lit="lit" />
   </div>

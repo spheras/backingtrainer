@@ -14,13 +14,12 @@ const p = defineProps<{
   no?: string[];
   touch?: boolean;
 }>();
-const emit = defineEmits<{ tap: [id: string]; fail: [] }>();
+const emit = defineEmits<{ tap: [id: string]; fail: []; here: [] }>();
 const box = ref<HTMLElement>(),
   canvas = ref<HTMLCanvasElement>(),
   side = ref<Side | null>('front'),
   near = ref(false),
-  here = ref(false),
-  credit = ref('');
+  here = ref(false);
 let it: Awaited<ReturnType<typeof stage>> | undefined,
   eye: ResizeObserver | undefined,
   gone = false;
@@ -54,7 +53,7 @@ onMounted(async () => {
     it.size(box.value!.clientWidth, box.value!.clientHeight);
     hold();
     here.value = true;
-    credit.value = made.credit;
+    emit('here');
   } catch (e) {
     console.warn('model', e);
     if (!gone) emit('fail');
@@ -129,7 +128,6 @@ defineExpose({ at: (a: number, b: number) => it?.at(a, b) });
       <button v-for="s in SIDES" :key="s" class="chip" :aria-pressed="side === s" @click="see(s)">
         {{ says(s) }}</button><slot />
     </div>
-    <small v-if="credit">{{ credit }}</small>
   </div>
 </template>
 <style scoped>
@@ -169,11 +167,6 @@ canvas:active {
   display: grid;
   place-items: center;
   color: var(--dim);
-}
-.so small {
-  color: var(--dim);
-  font-size: 13px;
-  text-align: center;
 }
 .chips {
   display: flex;

@@ -56,7 +56,7 @@ export async function stage(
   const gl = new WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'low-power' });
   gl.toneMapping = NeutralToneMapping;
   gl.setPixelRatio(Math.min(2, devicePixelRatio));
-  const { scene: model, asset } = await new GLTFLoader().parseAsync(data, ''),
+  const { scene: model } = await new GLTFLoader().parseAsync(data, ''),
     scene = new Scene(),
     cam = new PerspectiveCamera(24, 1, 5, 9000),
     body = new Group(), // turns with the finger
@@ -186,7 +186,6 @@ export async function stage(
   canvas.addEventListener('webglcontextlost', gave);
 
   return {
-    /** whose it is, and with which licence */ credit: asset.copyright ?? '',
     size(w: number, h: number) {
       if (!w || !h) return;
       [wide, high] = [w, h];
