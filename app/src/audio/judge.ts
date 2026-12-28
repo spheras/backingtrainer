@@ -101,8 +101,8 @@ export function echo(
 }
 
 /** How far the peak of the speaker stands out when it is heard, and when it may be */
-const CLEAR = 9,
-  HINT = 5;
+export const CLEAR = 9;
+const HINT = 5;
 /** A Bluetooth speaker lets the delay wander some milliseconds, and along a whole piece the peak is blurred: whether it is clear, and at the same
  * place, in some stretch of it */
 function somewhere(mic: ArrayLike<number>, ref: ArrayLike<number>, sr: number, delay: number) {

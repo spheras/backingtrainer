@@ -259,6 +259,9 @@ export const ES: Record<string, string> = {
   /* The stand */
   'Getting the score ready…': 'Preparando la partitura…',
   'Getting the band ready…': 'Preparando la banda…',
+  'Your speaker may not go with the score. Set it once by ear, and from then on I will know':
+    'Puede que tu altavoz no vaya a la par con la partitura. Ajústalo una vez de oído y ya lo sabré',
+  'Set it': 'Ajustarlo',
   'It could not be opened': 'No se ha podido abrir',
   'The music has not come whole. Try again; if it goes on, look at the connection.':
     'La música no ha llegado entera. Vuelve a intentarlo; si sigue igual, mira la conexión.',

@@ -5891,6 +5891,49 @@ def halves(a):
     assert g.evaluate("__app.duration") == long
 
 
+def fit(a):
+    "the speaker is set by ear, with a ball and a knock that no speaker sleeps through; then it is known what the microphone takes, and when the speaker is another one"
+    g = a.g
+    a.c.add_init_script(
+        """(() => { const f = AudioNode.prototype.connect; AudioNode.prototype.connect = function (d, ...r) { if (d instanceof AudioDestinationNode) { const c = d.context;
+          if (!c.__an) { c.__an = c.createAnalyser(); c.__an.fftSize = 4096; window.__an = c.__an } f.call(this, c.__an) } return f.call(this, d, ...r) } })()"""
+    )
+    a.c.add_init_script(
+        "addEventListener('DOMContentLoaded', () => { " + MIC.split("\n")[0] + " })"
+    )
+    a.enter(kids=False)
+    a.open("Suenan las campanas", False)
+    g.click("text=Jugar con ella")
+    g.click(".ways button:has-text('Con tu instrumento')")
+    g.click("button:has-text('Altavoz')")
+    g.wait_for_selector(".ball")
+    # Every 50 ms, how loud it is: a knock every 1.2 s, and never silence
+    loud = g.evaluate(
+        """async () => { const l = [], b = new Float32Array(2048); for (let k = 0; k < 80; k++) { await new Promise((r) => setTimeout(r, 50)); __an.getFloatTimeDomainData(b); l.push(Math.sqrt(b.reduce((a, x) => a + x * x, 0) / b.length)) } return l }"""
+    )[10:]
+    knocks = sum(x > 0.05 and y <= 0.05 for x, y in zip(loud[1:], loud))
+    print(
+        f"   {knocks} knocks in 3.5 s, up to {max(loud):.2f}, and between them {min(loud):.4f}"
+    )
+    assert 2 <= knocks <= 4 and min(loud) > 0.001
+    # The bluetooth speaker of this test takes nothing, and the microphone 150 ms
+    for _ in range(2):
+        g.click("[aria-label='Subir 10 milisegundos']")
+    a.shot("fit")
+    g.keyboard.press("Escape")
+    g.wait_for_selector(".ball", state="detached")
+    g.click(".go")
+    g.wait_for_selector(".fin", timeout=80000)
+    kept = """new Promise((ok) => { const r = indexedDB.open('backingtrainer'); r.onsuccess = () => { const q = r.result.transaction('kv').objectStore('kv').get('settings'); q.onsuccess = () => { r.result.close(); ok([q.result?.micTakes, q.result?.speakers]) } } })"""
+    until = time.time() + 12
+    while g.evaluate(kept)[0] is None and time.time() < until:
+        time.sleep(0.3)
+    mic, speakers = g.evaluate(kept)
+    print("   the microphone takes", mic, speakers)
+    assert mic is not None and 0.09 < mic < 0.17 and speakers[0]["byEar"]
+    assert not a.errors, a.errors
+
+
 def games_played(a):
     "the rain of notes with the instrument: the microphone hears the band and somebody who plays, who skips a note, and plays another one that is not; nothing is tapped; and without leave for the microphone, it says so"
     g = a.g
@@ -5945,18 +5988,17 @@ def games_played(a):
     g.wait_for_selector(".fin .bt.open")
     kept = a.db("profiles")[0]["games"]
     assert any(k.endswith(":play") for k in kept), kept
-    # Once more, with a speaker that takes half a second more than it says: the road finds out, and goes with what is heard
-    lag = g.evaluate("__app.lag")
+    # Once more, with a speaker that takes half a second more than it says: it is found out, and nothing is lost for it
     g.evaluate("window.__run = null")
     g.click(".fin .bt .main")
     a.wait("window.__run && window.__app?.log[0] && __app.playing", 40)
     g.evaluate(perform, 0.5)
     a.wait("__run.hits > 10", 40)
-    more, hits, gone = g.evaluate("[__app.lag, __run.hits, __run.gone]")
+    wait, hits, gone = g.evaluate("[__run.wait, __run.hits, __run.gone]")
     print(
-        f"   half a second later: it finds {more - lag:.2f} s; {hits} caught and {gone} gone"
+        f"   half a second later: it waits {wait:.2f} s; {hits} caught and {gone} gone"
     )
-    assert abs(more - lag - 0.5) < 0.12 and gone <= 5
+    assert 0.6 < wait < 0.95 and gone <= 5
     g.go_back()
     g.click(".box .quiet")
     g.wait_for_selector(".sr")
@@ -6135,6 +6177,7 @@ ALL = [
     games_alone,
     games_played,
     halves,
+    fit,
     english,
     panels,
     upgrade,

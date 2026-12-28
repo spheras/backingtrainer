@@ -19,23 +19,49 @@ const EV = 1.2,
 let c0 = 0,
   next = 0,
   raf = 0,
-  off = 0;
+  off = 0,
+  gone = false;
 const reported = ref(0),
   ms = computed(() => Math.round((speaker.value.delay ?? reported.value) * 1000));
 const set = (v: number | null) => {
+  speaker.value.byEar = v !== null;
+  settings.micTakes = null; // it is seen again, now that the other one is known
   speaker.value.delay = v === null ? null : Math.max(0, Math.min(SLOWEST, v)) / 1000;
 };
+/** A knock on wood: with body, since a small speaker does not give the low part and a big one the high one */
 function tick(at: number) {
+  const c = e.ctx;
+  for (const [f, v, long] of [
+    [420, 0.45, 0.2],
+    [1130, 0.35, 0.14],
+    [2350, 0.15, 0.06],
+  ]) {
+    const o = c.createOscillator(),
+      g = c.createGain();
+    o.frequency.value = f;
+    g.gain.setValueAtTime(0, at);
+    g.gain.linearRampToValueAtTime(v, at + 0.002);
+    g.gain.exponentialRampToValueAtTime(0.001, at + long);
+    o.connect(g).connect(c.destination);
+    o.start(at);
+    o.stop(at + long + 0.02);
+  }
+}
+/** A breath of air all the time. A Bluetooth speaker falls asleep between two knocks, and takes longer to wake up than the knock lasts: nothing was heard */
+let air: AudioBufferSourceNode | null = null;
+function breathe() {
   const c = e.ctx,
-    o = c.createOscillator(),
+    b = c.createBuffer(1, 3 * c.sampleRate, c.sampleRate),
+    x = b.getChannelData(0),
     g = c.createGain();
-  o.frequency.value = 1200;
-  g.gain.setValueAtTime(0, at);
-  g.gain.linearRampToValueAtTime(0.7, at + 0.002);
-  g.gain.exponentialRampToValueAtTime(0.001, at + 0.07);
-  o.connect(g).connect(c.destination);
-  o.start(at);
-  o.stop(at + 0.1);
+  let v = 0;
+  for (let i = 0; i < x.length; i++) x[i] = v += (Math.random() * 2 - 1 - v) * 0.12;
+  air = c.createBufferSource();
+  air.buffer = b;
+  air.loop = true;
+  g.gain.value = 0.05;
+  air.connect(g).connect(c.destination);
+  air.start();
 }
 function draw() {
   raf = requestAnimationFrame(draw);
@@ -55,12 +81,18 @@ function draw() {
 }
 onMounted(async () => {
   await e.unlock();
+  if (gone) return;
   c0 = next = e.ctx.currentTime + 0.5;
   off = -1e9;
   ready.value = true;
+  breathe();
   draw();
 });
-onBeforeUnmount(() => cancelAnimationFrame(raf));
+onBeforeUnmount(() => {
+  gone = true;
+  cancelAnimationFrame(raf);
+  air?.stop();
+});
 function add() {
   const n = name.value.trim();
   if (!n) return;

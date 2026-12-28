@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { t } from './core/i18n';
 import { computed, defineAsyncComponent, ref, watch } from 'vue';
-import { dismiss, kids, pieces, profile, settings, toasts, works } from './core/state';
+import { dismiss, fitting, kids, pieces, profile, settings, toasts, works } from './core/state';
 import { wear } from './core/themes';
 import { home, route, tab, type Tab } from './core/nav';
 import { drillCard } from './core/exercises';
@@ -21,6 +21,7 @@ import Work from './screens/Work.vue';
 import Icon from './ui/Icon.vue';
 import Maestro from './ui/Maestro.vue';
 import Meadow from './ui/Meadow.vue';
+import SpeakerSheet from './ui/SpeakerSheet.vue';
 import { pic } from './core/friends';
 watch(
   () => settings.volAll,
@@ -119,19 +120,18 @@ const DRAWN: Record<string, string> = {
         :card="card"
       /><Import v-else-if="route.importing" /><Bench v-else-if="route.bench" /><Beats
         v-else-if="route.game === 'beat'"
-      /><ByEar v-else-if="route.game" :key="route.game" /><Games v-else-if="route.games" /><Prizes v-else-if="route.prizes" /><Exam
-        v-else-if="route.exam !== null"
-        :key="route.exam"
-      /><Learn v-else-if="route.learn !== null" :key="route.learn" /><Train
-        v-else-if="route.train !== null"
-      /><Theory v-else-if="route.theory !== null || (route.tab === 'class' && !hired)" /><KidClass
-        v-else-if="route.tab === 'class' && kids"
-      /><Class v-else-if="route.tab === 'class'" /><Library
-        v-else-if="route.tab === 'library'"
-        :opened="last"
-      /><Progress v-else-if="route.tab === 'progress'" /><Tuner v-else-if="route.tab === 'tuner'" /><Settings
-        v-else
-      />
+      /><ByEar v-else-if="route.game" :key="route.game" /><Games v-else-if="route.games" /><Prizes
+        v-else-if="route.prizes"
+      /><Exam v-else-if="route.exam !== null" :key="route.exam" /><Learn
+        v-else-if="route.learn !== null"
+        :key="route.learn"
+      /><Train v-else-if="route.train !== null" /><Theory
+        v-else-if="route.theory !== null || (route.tab === 'class' && !hired)"
+      /><KidClass v-else-if="route.tab === 'class' && kids" /><Class
+        v-else-if="route.tab === 'class'"
+      /><Library v-else-if="route.tab === 'library'" :opened="last" /><Progress
+        v-else-if="route.tab === 'progress'"
+      /><Tuner v-else-if="route.tab === 'tuner'" /><Settings v-else />
     </main>
     <nav v-if="!deep" :aria-label="t('Sections')">
       <button
@@ -152,6 +152,7 @@ const DRAWN: Record<string, string> = {
       </button>
     </nav>
   </div>
+  <SpeakerSheet v-if="fitting" @close="fitting = false" />
   <div class="toasts" aria-live="polite">
     <TransitionGroup name="t"
       ><div v-for="m in toasts" :key="m.id" class="toast">

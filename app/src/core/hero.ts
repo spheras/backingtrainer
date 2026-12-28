@@ -187,7 +187,7 @@ export class Run {
     readonly near: number,
     /** seconds of the recording in a second */ readonly rate = 1,
     /** when each phrase begins, in seconds of the recording */ cuts: number[] = [],
-    /** seconds that the news of a note may take to come: a microphone needs to hear some of it */ private readonly wait = 0,
+    /** seconds that the news of a note may take to come: a microphone needs to hear some of it */ public wait = 0,
   ) {
     this.phrases = cuts.map((from) => ({ from, all: 0, hit: 0, won: false }));
     for (const g of gems) {

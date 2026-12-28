@@ -259,6 +259,8 @@ export interface Speaker {
   id: string;
   name: string;
   delay: number | null;
+  /** set by whoever heard it */ byEar?: boolean;
+  /** it has been said that it may not be right */ doubted?: boolean;
 }
 export interface Profile {
   id: string;
@@ -336,6 +338,8 @@ export interface Settings {
   countIn: 0 | 1 | 2;
   wait: 0 | 3 | 6;
   loopBreath: boolean;
+  /** seconds that the microphone of this device takes, once it is known (core/latency.ts) */ micTakes:
+    number | null;
   a4: number;
   speakers: Speaker[];
   speaker: string;

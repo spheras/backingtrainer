@@ -1,7 +1,7 @@
 import '../core/older';
 import { Catcher, type Awaited } from './catch';
 import { Follower, type Written } from './follow';
-import { judge, type Expected, type Report } from './judge';
+import { CLEAR, echo, judge, type Expected, type Report } from './judge';
 
 /** Keeps the last minutes at a quarter of the rate, and judges them when asked; and the microphone at half, to be heard again. Nothing is stored or sent anywhere. */
 /** The microphone, from a moment of the audio clock */
@@ -126,7 +126,12 @@ self.onmessage = (e: MessageEvent) => {
     follower?.go(d.from);
   } else if (d.await !== undefined) catcher = d.await && new Catcher(d.await as Awaited[], sr / by, d.tuning);
   else if (d.go !== undefined) follower?.go(d.go);
-  else if (d.take) {
+  else if (d.loop) {
+    const last = parts.slice(-Math.ceil((14 * sr) / (parts[0]?.mic.length * by || 1))),
+      all = (f: 'mic' | 'ref') => Float32Array.from(last.flatMap((p) => Array.from(p[f], (v) => v / 32768))),
+      x = echo(all('mic'), all('ref'), sr / by);
+    self.postMessage({ id: d.id, report: { delay: x.delay, clear: x.sure > CLEAR } });
+  } else if (d.take) {
     const [from, to] = (d.take as [number, number]).map((t) => t * sr),
       use = parts.filter((p) => p.at + p.own.length * fine > from && p.at < to),
       last = use.at(-1),

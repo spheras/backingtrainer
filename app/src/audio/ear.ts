@@ -123,6 +123,14 @@ export class Ear {
   lab(on: boolean) {
     this.w?.postMessage({ lab: on });
   }
+  /** What the browser says that it takes */
+  get latency(): number {
+    return (this.track as { latency?: number }).latency || 0.03;
+  }
+  /** Seconds between what the app has just played and its coming in by the microphone. `clear`: it is heard well enough to believe it */
+  loop(): Promise<{ delay: number; clear: boolean }> {
+    return this.ask({ loop: true });
+  }
   /** The microphone as it is, whatever it was asked for */
   get track() {
     return this.stream?.getAudioTracks()[0]?.getSettings() ?? {};

@@ -26,6 +26,7 @@ import { points } from './grade';
 import { TimeMap } from './time';
 import { gather, together } from './works';
 import { lang, speak, t } from './i18n';
+import { weigh } from './latency';
 import { profileNow, speakerNow } from './once';
 import { home, route, tab } from './nav';
 
@@ -83,6 +84,7 @@ const DEFAULTS: Settings = {
   countIn: 1,
   wait: 0,
   loopBreath: true,
+  micTakes: null,
   a4: 440,
   speakers: [{ id: 'device', name: 'This device', delay: null }],
   speaker: 'device',
@@ -198,8 +200,25 @@ export function toast(text: string, action?: string, run?: () => void) {
   toasts.value = [...toasts.value.slice(-1), { id, text: t(text), action: action && t(action), run }];
   setTimeout(() => dismiss(id), action ? 9000 : 4200);
 }
+/** Whether the page to set the speaker by ear is open */
+export const fitting = ref(false);
+/** The speaker has been heard by the microphone. `loop`: seconds that both take; `lag`: what the speaker was counted to take; `said`: what the browser says of the microphone */
+export function timeSpeaker(loop: number, lag: number, said: number) {
+  const s = speaker.value,
+    x = weigh({ loop, lag, said, byEar: !!s.byEar, mic: settings.micTakes });
+  if (x.is === 'learnt') settings.micTakes = x.mic;
+  else if (x.is === 'late') lateSpeaker(x.real, lag);
+  else if (x.is === 'doubt' && !s.doubted) {
+    s.doubted = true;
+    toast(
+      t('Your speaker may not go with the score. Set it once by ear, and from then on I will know'),
+      t('Set it'),
+      () => (fitting.value = true),
+    );
+  }
+}
 /** The speaker takes longer than what was believed, and then the score goes ahead of the music */
-export function lateSpeaker(real: number, believed: number) {
+function lateSpeaker(real: number, believed: number) {
   toast(
     t(
       'Your speaker is {0} ms late, and I was counting on {1}',

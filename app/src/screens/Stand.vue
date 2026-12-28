@@ -23,7 +23,7 @@ import {
   restock,
   saveState,
   settings,
-  lateSpeaker,
+  timeSpeaker,
   speaker,
   stateOf,
   states,
@@ -1121,15 +1121,12 @@ const facts = (speed: number): Omit<Facts, 'notes' | 'report'> => ({
   mic: { name: ear.name, settings: ear.track },
   device: { agent: navigator.userAgent, rate: e.ctx.sampleRate, lag: e.lag, instrument: instrument.value.id },
 });
-/** With the speaker in the microphone it is known how long it really takes. A Bluetooth one takes longer than the browser says, and then the score goes
- * ahead of the music. */
+/** With the speaker in the microphone it is known how long both of them take */
 let timed = false;
 function clocked(loop: number) {
-  const own = (ear.track as { latency?: number }).latency || 0.03,
-    real = Math.max(0, Math.round((loop - own) * 100) / 100);
-  if (timed || kids.value || Math.abs(real - e.lag) < 0.12) return;
+  if (timed || kids.value) return;
   timed = true;
-  lateSpeaker(real, e.lag);
+  timeSpeaker(loop, e.lag, ear.latency);
 }
 /** Judges the last time through, up to now. Called before the engine forgets it. */
 async function assess(): Promise<Report | null> {

@@ -17,7 +17,7 @@ import { useBusy } from '../core/awake';
 import { t, tone } from '../core/i18n';
 import { signed } from '../core/catalog';
 import { back, go, guards, route } from '../core/nav';
-import { hush, kids, lateSpeaker, pieces, settings, speaker } from '../core/state';
+import { fitting, hush, kids, pieces, settings, speaker, timeSpeaker } from '../core/state';
 import { instrument } from '../core/teachers';
 import { mmss, TimeMap } from '../core/time';
 import type { PieceCard, PieceInfo } from '../core/types';
@@ -111,7 +111,7 @@ async function begin() {
   hush(true);
   progress.value = 0;
   deaf.value = '';
-  believed = null;
+  known = 0;
   if (!played.value) ear.close();
   else
     try {
@@ -153,7 +153,7 @@ async function begin() {
       way.value.near,
       rate.value,
       phrases(),
-      played.value ? 0.25 : 0,
+      played.value ? WAIT : 0,
     );
     written = line.value ? heights(line.value, run.gems, (q) => map.sec(q)) : new Map();
     game.value = run;
@@ -181,7 +181,7 @@ async function play(at: number) {
     beat = Math.min(1.2, Math.max(0.3, (beats[i + 1] - beats[i]) / rate.value)),
     n = Math.max(4, Math.ceil(AHEAD / beat));
   from = at;
-  if (believed === null) e.delay = speaker.value.delay;
+  e.delay = speaker.value.delay;
   e.tuning = settings.a4 / 440;
   e.volume('band', Math.max(0.3, settings.volBand));
   e.volume('click', settings.volClick);
@@ -199,7 +199,7 @@ async function play(at: number) {
             count: Array.from({ length: n }, (_, j) => j * beat),
             accents: n,
             countLength: n * beat,
-            tail: Math.max(0.3, (e.duration - map.sec(info.end)) / rate.value - 0.05),
+            tail: Math.max(played.value ? 0.9 : 0.3, (e.duration - map.sec(info.end)) / rate.value - 0.05),
             // With nobody else, what gets away would leave nothing to go by
             clicks: card.value?.alone
               ? beats.filter((b) => b >= at - 1e-3).map((b) => ({ at: b, strong: false, soft: true }))
@@ -221,10 +221,13 @@ let count = { beat: 0.5, n: 4 };
 const ear = new Ear(),
   /** what is heard: a semitone, or 0 */ hears = ref(0);
 let fades = 0,
-  /** what the speaker was thought to take, if it was not so */ believed: number | null = null;
+  /** what the speaker and the microphone take, over what was believed; it is seen in the playing */ known = 0;
+/** seconds that a note may take to be known */
+const WAIT = 0.25;
 /** The notes that are still to come, from a second of the recording, are waited for by the microphone */
 function listen(at: number) {
-  const late = e.lag + ((ear.track as { latency?: number }).latency || 0.03),
+  const base = known,
+    late = e.lag + (settings.micTakes ?? ear.latency) + base,
     of = run.gems.flatMap((g, i) => {
       if (g.is !== 'coming' || g.at < at - 0.05) return [];
       const when = (s: number) => e.log[0].play + (s - at) / rate.value + late,
@@ -235,16 +238,15 @@ function listen(at: number) {
     }),
     seen = (l: Caught[], note: number, shift: number) => {
       if (is.value !== 'playing') return;
-      if (shift !== moved) {
-        // The road goes with what is heard, and not with what was believed
-        believed ??= e.lag;
-        e.delay = Math.max(0, e.lag + shift - moved);
-        moved = shift;
+      if (known !== base + shift) {
+        // What sounded on time was heard late, and nothing was missed
+        known = base + shift;
+        run.wait = WAIT + Math.max(0, known);
         run.back();
       }
       for (const h of l) {
         const { g, t0 } = of[h.i];
-        if (h.on) strike(g, g.at + (h.at - t0 - moved) * rate.value);
+        if (h.on) strike(g, g.at + (h.at - t0 - (known - base)) * rate.value);
         else {
           run.lift(g.lane);
           road!.release(g.lane);
@@ -254,7 +256,6 @@ function listen(at: number) {
       clearTimeout(fades);
       fades = window.setTimeout(() => (hears.value = note), note ? 50 : 350);
     };
-  let moved = 0;
   hears.value = 0;
   ear.expect(
     of.map(({ t0, t1, midi }) => ({ t0, t1, midi })),
@@ -317,7 +318,13 @@ async function end() {
   const r = run.result(),
     old = best.value;
   record.value = !!old && r.score > old.score;
-  if (believed !== null) lateSpeaker(e.lag, believed);
+  if (played.value && ear.on) {
+    const lag = e.lag;
+    void ear
+      .loop()
+      .then((x) => x.clear && timeSpeaker(x.delay, lag, ear.latency))
+      .catch(() => {});
+  }
   result.value = r;
   is.value = 'end';
   road!.bow(r.stars);
@@ -594,6 +601,9 @@ const praise = computed(() =>
             :label="t('Vibration')"
           />
         </div>
+        <button class="btn soft" @click="fitting = true">
+          <Icon name="speaker" />{{ t('Speaker') }}: {{ t(speaker.name) }}
+        </button>
         <button class="btn main big go" @click="start"><Icon name="play" :size="28" />{{ t('Play') }}</button>
         <p v-if="best" class="dim ct">
           {{ t('Your record: {0} points, {1}% of the notes', best.score, Math.round(best.hit * 100)) }}
