@@ -206,7 +206,7 @@ export interface PieceFiles {
   /** null: a piece for one */ backing: ArrayBuffer | null;
   /** only in one's own pieces and in those of some libraries: the rest is played on the spot */ solo: ArrayBuffer | null;
 }
-/** Only what is read, to print it: the recordings are not brought */
+/** Only what is read, to print it or to tear it into pieces: the recordings are not brought */
 export async function pieceScore(card: PieceCard, part = 1): Promise<ArrayBuffer> {
   if (card.made) return drillScore(card.id);
   if (card.imported) return (await (await db()).get('pieces', card.id))!.score.arrayBuffer();
@@ -244,10 +244,6 @@ export async function pieceFiles(
   ]);
   return { score, backing, solo };
 }
-
-/** Only its score, for whoever needs a few of its bars and not its music */
-export const pieceScore = async (card: PieceCard): Promise<ArrayBuffer> =>
-  card.imported || card.made ? (await pieceFiles(card)).score : get(card, 'score.musicxml');
 
 export async function stored(cards: PieceCard[]): Promise<Set<string>> {
   const out = new Set(cards.filter((x) => x.imported).map((x) => x.id)),

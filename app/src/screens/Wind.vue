@@ -5,7 +5,7 @@ import { voice } from '../audio/voice';
 import cloth from '../assets/cloth.webp';
 import wood from '../assets/floor.webp';
 import { useBusy } from '../core/awake';
-import { signed } from '../core/catalog';
+import { folk } from '../core/catalog';
 import { pieceFiles, pieceInfo, pieceScore } from '../core/content';
 import { keepGame, playable, scoreOf } from '../core/games';
 import { starsOf, type Best } from '../core/hero';
@@ -192,7 +192,7 @@ async function furnish(): Promise<boolean> {
     morning: light(),
     calm: calm(),
     title: card.value!.title,
-    under: t(signed(card.value!)),
+    under: t(folk(card.value!) ? card.value!.subtitle : card.value!.composer),
   }));
   x.changed = () => (hands.value = x.hands);
   x.lands = (glued) => (glued ? rustle?.stick() : rustle?.settle());
@@ -667,7 +667,11 @@ const choose = (c: PieceCard) => void go({ wind: c.id });
         <Pick :won="won" :first="fresh ? (kids ? FIRST_KIDS : FIRST) : []" @choose="choose" />
       </template>
       <template v-else>
-        <p class="dim">{{ [t(signed(card)), mmss(card.duration)].filter(Boolean).join(' · ') }}</p>
+        <p class="dim">
+          {{
+            [t(folk(card) ? card.subtitle : card.composer), mmss(card.duration)].filter(Boolean).join(' · ')
+          }}
+        </p>
         <div class="ways" role="group" :aria-label="t('How')">
           <button
             v-for="w in WAYS"
