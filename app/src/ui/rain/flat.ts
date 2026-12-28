@@ -1,4 +1,5 @@
-import type { Run } from '../../core/hero';
+import type { Gem, Run } from '../../core/hero';
+import { figure } from './figure';
 import { AHEAD, tint, written, type Look, type Road } from './road';
 
 /** The road drawn on a flat canvas: for whoever has no graphics card, or wants no theatre around it */
@@ -41,7 +42,7 @@ export class Flat implements Road {
     this.el.width = Math.round(w * this.k);
     this.el.height = Math.round(h * this.k);
   }
-  /** How deep the road is. Whole figures need room: they are written on a flatter one. */
+  /** How deep the road is. With one lane all the notes come by the same place, and need room: it is flatter. */
   private get deep() {
     return this.look.lanes === 1 ? 1.1 : 2.7;
   }
@@ -72,7 +73,17 @@ export class Flat implements Road {
     return Math.max(0, Math.min(n - 1, Math.round((x - this.W / 2) / this.each + (n - 1) / 2)));
   }
   spot(lane: number) {
-    return { x: this.x(lane, 1), y: this.line };
+    return { x: this.x(lane, 1), y: this.line, r: this.round };
+  }
+  /** how large the rings are */
+  private get round() {
+    return Math.min(this.each * 0.4, this.look.lanes === 1 ? 62 : 48, this.H * 0.1);
+  }
+  under() {
+    // The letters of the keyboard are there
+    const top = this.line + this.round * 0.82 + (this.look.keys ? 38 : 4),
+      wide = Math.min(this.W - 16, this.wide);
+    return { top, left: (this.W - wide) / 2, wide };
   }
   press(lane: number) {
     this.pressed.set(lane, 1);
@@ -80,8 +91,8 @@ export class Flat implements Road {
   release(lane: number) {
     this.pressed.set(lane, 0.99);
   }
-  burst(lane: number, midi: number, exact: boolean) {
-    const colour = tint(midi),
+  burst(lane: number, gem: Gem, exact: boolean) {
+    const colour = tint(gem.midi),
       x = this.x(lane, 1);
     this.rings.push({ lane, age: 0, colour, exact });
     if (this.look.calm) return;
@@ -99,6 +110,16 @@ export class Flat implements Road {
         colour,
       });
     }
+  }
+  bow() {
+    // There is no stage to go to
+  }
+  whole(lane: number, gem: Gem) {
+    this.burst(lane, gem, true);
+  }
+  cheer() {
+    for (let i = 0; i < this.look.lanes; i++)
+      this.rings.push({ lane: i, age: 0, colour: '#f2cf88', exact: true });
   }
   /** The head of a note, lying as they are written */
   private head(x: number, y: number, r: number, colour: string, hollow = false) {
@@ -121,35 +142,6 @@ export class Flat implements Road {
       c.fill();
     }
     c.restore();
-  }
-  /** A whole figure: head, stem, flags and dot, by what it lasts */
-  private figure(x: number, y: number, r: number, colour: string, d: number) {
-    const c = this.c,
-      [base, dot] = written(d);
-    this.head(x, y, r, colour, base >= 2);
-    c.strokeStyle = c.fillStyle = colour;
-    if (base < 4) {
-      const sx = x + r * 1.1,
-        top = y - r * 3.9;
-      c.lineWidth = Math.max(1.2, r * 0.24);
-      c.beginPath();
-      c.moveTo(sx, y - r * 0.3);
-      c.lineTo(sx, top);
-      c.stroke();
-      for (let i = 0, f = base; f < 1; f *= 2, i++) {
-        const t = top + i * r * 1.15;
-        c.beginPath();
-        c.moveTo(sx, t);
-        c.bezierCurveTo(sx + r * 0.3, t + r * 1.1, sx + r * 2, t + r * 1.3, sx + r * 1.3, t + r * 3);
-        c.bezierCurveTo(sx + r * 1.5, t + r * 1.9, sx + r * 0.5, t + r * 1.4, sx, t + r * 1.2);
-        c.fill();
-      }
-    }
-    if (dot) {
-      c.beginPath();
-      c.arc(x + r * 2, y - r * 0.3, r * 0.3, 0, 7);
-      c.fill();
-    }
   }
   draw(run: Run, now: number, beats: number[], dt: number) {
     const { c, W, H } = this,
@@ -207,7 +199,7 @@ export class Flat implements Road {
     }
 
     /* Where they are tapped */
-    const R = Math.min(this.each * 0.4, n === 1 ? 62 : 48, H * 0.1);
+    const R = this.round;
     for (let i = 0; i < n; i++) {
       const x = this.x(i, 1),
         p = this.pressed.get(i) ?? 0;
@@ -260,19 +252,40 @@ export class Flat implements Road {
         c.lineTo(this.x(m.lane, b.s) + w * b.s, b.y);
         c.lineTo(this.x(m.lane, a.s) + w * a.s, a.y);
         c.fill();
+        if (held) {
+          // What it is charged with goes up
+          const part = (now - m.at) / (m.end - m.at),
+            to = this.at(Math.min(1, tail) * (1 - (1 - part) ** 2.4)),
+            e = c.createLinearGradient(0, a.y, 0, to.y);
+          e.addColorStop(0, '#fff3cf');
+          e.addColorStop(0.7, '#fff3cfaa');
+          e.addColorStop(1, '#ffffff');
+          c.fillStyle = e;
+          c.beginPath();
+          c.moveTo(this.x(m.lane, a.s) - w * 0.5 * a.s, a.y);
+          c.lineTo(this.x(m.lane, to.s) - w * 0.5 * to.s, to.y);
+          c.lineTo(this.x(m.lane, to.s) + w * 0.5 * to.s, to.y);
+          c.lineTo(this.x(m.lane, a.s) + w * 0.5 * a.s, a.y);
+          c.fill();
+        }
       }
       c.globalAlpha = lost ? 0.35 : Math.min(1, (1 - k) * 5);
       if (k < -0.1 && !held) continue;
       const x = this.x(m.lane, a.s);
-      if (this.look.name) {
-        this.head(x, a.y, r, colour);
-        if (r > 9) {
+      this.head(x, a.y, r, colour);
+      if (r > 9) {
+        if (this.look.name) {
           c.font = `800 ${(r * 0.86).toFixed(1)}px 'Gabarito Variable', sans-serif`;
           c.textAlign = 'center';
           c.fillStyle = '#10181c';
-          c.fillText(this.look.name(m.midi), x, a.y + r * 0.3);
+          c.fillText(this.look.name(m), x, a.y + r * 0.3);
+        } else {
+          c.save();
+          c.translate(x, a.y);
+          figure(c, ...written(m.d), r * 1.3, '#10181c');
+          c.restore();
         }
-      } else this.figure(x, a.y, r * 0.42, colour, m.d);
+      }
     }
     c.globalAlpha = 1;
 

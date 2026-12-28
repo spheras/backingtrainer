@@ -28,6 +28,57 @@ const sec = (q: number) => q / 2,
   ] as [number, number, number][],
   gem = (at: number, lane = 0, end = at): Gem => ({ at, end, lane, midi: 60, d: 1, is: 'coming', held: 0 });
 
+describe('what is won', () => {
+  const row = (n: number, d = 0.5) => Array.from({ length: n }, (_, i) => gem(i * d));
+  it('says how each tap was, and counts them', () => {
+    const r = new Run(row(4), 0.16);
+    expect(r.tap(0, 0)).toMatchObject({ how: 'perfect', points: 100 });
+    r.late = 0;
+    expect(r.tap(0, 0.6)).toMatchObject({ how: 'good', points: 60 });
+    r.late = 0;
+    expect(r.tap(0, 1.15)).toMatchObject({ how: 'late' });
+    r.late = 0;
+    expect(r.tap(0, 1.35)).toMatchObject({ how: 'early' });
+    expect(r.said).toEqual({ perfect: 1, good: 1, early: 1, late: 1 });
+  });
+  it('tells once each multiplication and each whole phrase, and a phrase with a gap is not whole', () => {
+    const r = new Run(row(12), 0.16, 1, [0, 2, 4]);
+    const news = r.gems.flatMap((g, i) => {
+      if (i !== 5) r.tap(0, g.at);
+      r.pass(g.at + 0.3);
+      return r.told();
+    });
+    // The third one is all there; the second one lost a note
+    expect(news.filter((n) => n.is === 'phrase').map((n) => n.n)).toEqual([0, 2]);
+    expect(r.phrases.map((p) => p.won)).toEqual([true, false, true]);
+    const l = new Run(row(21), 0.16);
+    l.gems.forEach((g) => l.tap(0, g.at));
+    expect(l.told()).toEqual([
+      { is: 'times', times: 2, row: 10 },
+      { is: 'times', times: 3, row: 20 },
+    ]);
+  });
+  it('gives something more for what is held to its end, and adds up', () => {
+    const r = new Run(
+      [gem(0, 0, 1), gem(2, 0, 3), ...row(30).map((g) => ({ ...g, at: g.at + 5, end: g.at + 5 }))],
+      0.16,
+    );
+    r.tap(0, 0);
+    r.pass(1.1);
+    expect(r.told()).toMatchObject([{ is: 'whole', points: 50 }]);
+    r.tap(0, 2);
+    r.pass(2.3);
+    r.lift(0);
+    r.pass(3.2);
+    expect(r.told()).toEqual([]);
+    expect(r.ends).toBe(1);
+    r.gems.slice(2).forEach((g) => r.tap(0, g.at));
+    const w = r.won;
+    expect(w.notes).toBe(3200);
+    expect(w.row).toBeGreaterThan(3000);
+    expect(w.notes + w.row + w.held + w.phrases).toBeCloseTo(r.score, 6);
+  });
+});
 describe('the road', () => {
   it('goes to the right when the melody goes up, and stays where it is when it does', () => {
     const l = lanes([60, 62, 64, 64, 62, 60, 60, 67, 72], 5);

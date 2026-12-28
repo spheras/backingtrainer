@@ -61,6 +61,9 @@ const DEFAULTS: Settings = {
   breeze: true,
   rustle: true,
   theatre: true,
+  stave: true,
+  buzz: true,
+  applause: true,
   roll: true,
   fingersSound: true,
   fingersNames: true,
@@ -181,8 +184,16 @@ export const COLORS = ['#ff7a59', '#ffb454', '#5fd0b8', '#7fb2ff', '#c79bff', '#
 export const loadError = ref('');
 
 export const toasts = ref<{ id: number; text: string; action?: string; run?: () => void }[]>([]);
-let tn = 0;
+const waiting: (() => void)[] = [];
+let tn = 0,
+  hushed = false;
+/** Over a game there is nothing to read: what there is to say waits until it is left */
+export function hush(on: boolean) {
+  hushed = on;
+  if (!on) for (const f of waiting.splice(0)) f();
+}
 export function toast(text: string, action?: string, run?: () => void) {
+  if (hushed) return void waiting.push(() => toast(text, action, run));
   const id = ++tn;
   toasts.value = [...toasts.value.slice(-1), { id, text: t(text), action: action && t(action), run }];
   setTimeout(() => dismiss(id), action ? 9000 : 4200);

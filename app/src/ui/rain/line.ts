@@ -1,3 +1,4 @@
+import type { Gem } from '../../core/hero';
 import type { PieceCard } from '../../core/types';
 import { layoutScore, loadScore } from '../../score/client';
 import { bare, places } from '../../score/torn';
@@ -107,6 +108,24 @@ function opening(svg: string, first: number): { lead: number; from: number } {
   // The first system may begin further in
   const line = +(/class="staff\b[^"]*"[^>]*>\s*<path d="M([-\d.]+)/.exec(bar)?.[1] ?? 0);
   return { lead: dx + line, from: Math.max(first, ...signs) };
+}
+/** Where each note of the game is written, from the first line down: what is missing is not in the score */
+export function heights(line: Line, gems: Gem[], sec: (q: number) => number): Map<Gem, number> {
+  const out = new Map<Gem, number>(),
+    l = line.heads;
+  let i = 0;
+  for (const g of gems) {
+    while (i < l.length - 1 && sec(l[i].q) < g.at - 0.004) i++;
+    if (l[i] && Math.abs(sec(l[i].q) - g.at) < 0.03) out.set(g, l[i].y);
+  }
+  return out;
+}
+/** The name that a note has where it is written, “D♯” and not “E♭”. `midi`: as it is written, in any octave */
+export function spelt(y: number, midi: number): string {
+  // The first line is the high F, and there is a step in each half of a space
+  const step = 38 - Math.round(y / 90),
+    off = (((midi - [0, 2, 4, 5, 7, 9, 11][step % 7]) % 12) + 12) % 12;
+  return 'CDEFGAB'[step % 7] + ({ 0: '', 1: '♯', 11: '♭' }[off] ?? '');
 }
 /** half of the head of a note */
 const HALF = 118;

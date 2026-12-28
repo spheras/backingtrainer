@@ -1,4 +1,5 @@
 import '../core/older';
+import { Catcher, type Awaited } from './catch';
 import { Follower, type Written } from './follow';
 import { judge, type Expected, type Report } from './judge';
 
@@ -28,7 +29,9 @@ let sr = 48000,
   tails: Float32Array[] = [],
   next = -1,
   health: Health = { skips: 0, back: 0, again: 0 },
-  follower: Follower | null = null;
+  follower: Follower | null = null,
+  catcher: Catcher | null = null,
+  heard = 0;
 function setup(rate: number) {
   sr = rate;
   by = Math.max(1, Math.round(rate / 12000));
@@ -97,6 +100,12 @@ function take({ at, mic, ref }: { at: number; mic: Float32Array; ref: Float32Arr
     ...(lab && { out: thin(ref, 3, few, fine) }),
   });
   while (parts.length * mic.length > KEEP * sr) parts.shift();
+  if (catcher) {
+    const p = parts[parts.length - 1],
+      real = (x: Int16Array) => Float32Array.from(x, (v) => v / 32768),
+      caught = catcher.feed(real(p.mic), real(p.ref), (at - (taps.length - 1) / 2) / sr);
+    if (caught.length || heard !== catcher.note) self.postMessage({ caught, note: (heard = catcher.note) });
+  }
   if (!follower) return;
   const place = follower.feed(
     Float32Array.from(parts[parts.length - 1].mic, (v) => v / 32768),
@@ -114,7 +123,8 @@ self.onmessage = (e: MessageEvent) => {
   else if (d.follow !== undefined) {
     follower = d.follow && new Follower(d.follow as Written[], sr / by);
     follower?.go(d.from);
-  } else if (d.go !== undefined) follower?.go(d.go);
+  } else if (d.await !== undefined) catcher = d.await && new Catcher(d.await as Awaited[], sr / by, d.tuning);
+  else if (d.go !== undefined) follower?.go(d.go);
   else if (d.take) {
     const [from, to] = (d.take as [number, number]).map((t) => t * sr),
       use = parts.filter((p) => p.at + p.own.length * fine > from && p.at < to),

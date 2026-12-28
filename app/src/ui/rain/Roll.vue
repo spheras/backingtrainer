@@ -15,7 +15,8 @@ const el = ref<HTMLElement>(),
   high = ref(0),
   staff = ref(0),
   /** the clef and the key in sight, which do not move */ now = ref(0),
-  seen = shallowRef<[number, number]>([0, 1]);
+  seen = shallowRef<[number, number]>([0, 1]),
+  /** where the phrases are that were played whole, on the roll */ won = ref<number[]>([]);
 let W = 0,
   needle = 0,
   way: [sec: number, x: number][] = [],
@@ -98,6 +99,10 @@ function move(s: number) {
     if (from !== seen.value[0] || till !== seen.value[1]) seen.value = [from, till];
     if (from !== now.value) now.value = from;
   }
+  if (p.run.phrases.filter((x) => x.won).length !== won.value.length)
+    won.value = p.run.phrases.flatMap((x, i, l) =>
+      x.won ? [(place(x.from) + (l[i + 1] ? place(l[i + 1].from) : p.line.long)) / 2] : [],
+    );
   const h = heads.findLast((n) => n.at <= s + 0.02);
   if (mark.value) {
     mark.value.style.opacity = h ? '1' : '0';
@@ -145,6 +150,18 @@ const at = (c: Line['stretches'][number]) => ({
         >
           <div class="sv" :style="drawn(c, c.from)" v-html="c.svg" />
         </div>
+        <svg
+          v-for="x in won"
+          :key="x"
+          class="sr"
+          viewBox="0 0 24 24"
+          :style="{ left: `${x * k}px` }"
+          aria-hidden="true"
+        >
+          <path
+            d="M12 2.600l2.700 6 6.500.700-4.900 4.400 1.400 6.400L12 16.800l-5.700 3.300 1.400-6.400L2.800 9.300l6.500-.700z"
+          />
+        </svg>
         <i ref="mark" class="mk" :style="{ width: `${560 * k}px`, height: `${560 * k}px` }" />
       </div>
       <div class="cl" :style="{ width: `${head()}px`, backgroundImage: `url(${paper})` }">
@@ -220,6 +237,26 @@ const at = (c: Line['stretches'][number]) => ({
   overflow: hidden;
   background-size: 420px;
   box-shadow: 5px 0 8px -4px #4a36204d;
+}
+/* A gold star stuck over a phrase that was played whole */
+.sr {
+  position: absolute;
+  top: 3px;
+  width: 24px;
+  height: 24px;
+  margin-left: -12px;
+  fill: #e9a520;
+  stroke: #a86c0a;
+  stroke-width: 1.2;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 1px 1px #0005);
+  animation: stick 0.45s cubic-bezier(0.2, 1.7, 0.4, 1);
+}
+@keyframes stick {
+  from {
+    transform: scale(2.4) rotate(-50deg);
+    opacity: 0;
+  }
 }
 /* What sounds */
 .mk {

@@ -13,9 +13,7 @@ from pathlib import Path
 from playwright.sync_api import Error, sync_playwright
 
 URL = os.environ.get("BT_URL", "http://127.0.0.1:4173/")
-OLD = os.environ.get(
-    "BT_CHROME"
-)  # the path of another Chromium: old tablets have old ones
+OLD = os.environ.get("BT_CHROME")  # the path of another Chromium: old tablets have old ones
 ROOT = Path(__file__).resolve().parent.parent
 CONTENT = ROOT / "public/content"
 SHOTS = Path(sys.argv[1]) if len(sys.argv) > 1 and "/" in sys.argv[1] else None
@@ -107,20 +105,15 @@ class App:
             "console",
             lambda m: (
                 m.type == "error"
-                and "favicon.ico"
-                not in m.location.get("url", "")  # what a bare picture asks for
+                and "favicon.ico" not in m.location.get("url", "")  # what a bare picture asks for
                 and "tutti-academy.github.io/tutti-" not in m.location.get("url", "")
                 and s.errors.append(m.text[:300])
             ),
         )
 
-    def flute(
-        s, url="https://tutti-academy.github.io/tutti-flute/", change=None, site=FLUTE
-    ):
+    def flute(s, url="https://tutti-academy.github.io/tutti-flute/", change=None, site=FLUTE):
         "the library of Aurelia, or of another teacher, from this computer, as if it were published. `change`: {file: what is there instead}"
-        assert (site / "library.json").is_file(), (
-            f"{site} is not there: python library.py build"
-        )
+        assert (site / "library.json").is_file(), f"{site} is not there: python library.py build"
 
         def answer(r):
             f = r.request.url[len(url) :].split("?")[0]
@@ -229,12 +222,7 @@ def finish(a):
     time.sleep(0.8)
     a.shot("finish1")
     ss = a.db("sessions")
-    assert (
-        len(ss) == 1
-        and ss[0]["completed"]
-        and ss[0]["rate"] == 1.3
-        and 28 < ss[0]["seconds"] < 40
-    ), ss
+    assert len(ss) == 1 and ss[0]["completed"] and ss[0]["rate"] == 1.3 and 28 < ss[0]["seconds"] < 40, ss
     a.g.click("text=Limpia")
     time.sleep(0.4)
     a.shot("finish2")
@@ -304,9 +292,7 @@ def everything(a):
     a.enter()
     idx = spanish()
     if os.environ.get("ONLY"):  # some pieces: the beginnings of their ids
-        idx = [
-            p for p in idx if p["id"].startswith(tuple(os.environ["ONLY"].split(",")))
-        ]
+        idx = [p for p in idx if p["id"].startswith(tuple(os.environ["ONLY"].split(",")))]
     bad = []
     slow = 0
     k, n = map(int, os.environ.get("PART", "1/1").split("/"))
@@ -395,20 +381,14 @@ def catalogue(a):
 
     def now():
         "the first rows come at once and the rest right after"
-        a.wait(
-            "document.querySelectorAll('.it').length == +document.querySelector('.sum b')?.textContent"
-        )
+        a.wait("document.querySelectorAll('.it').length == +document.querySelector('.sum b')?.textContent")
         return sorted(g.evaluate(shown))
 
     num = lambda: int(g.inner_text(".sum b"))
     panel = lambda t: g.click(f'dialog .o:has-text("{t}")')
     assert num() == len(P)
     g.click('.lvs button:has-text("Fácil")')
-    assert (
-        g.evaluate(heads) == ["Fácil"]
-        and now() == ask(lambda p: p["level"] == 2)
-        and num() == len(now())
-    )
+    assert g.evaluate(heads) == ["Fácil"] and now() == ask(lambda p: p["level"] == 2) and num() == len(now())
     a.shot("cat-level")
     g.click('aside .o:has-text("Hasta 2 minutos")')
     assert now() == ask(lambda p: p["level"] == 2 and p["duration"] < 120)
@@ -448,9 +428,7 @@ def catalogue(a):
     bar("Bach")
     assert now() == ask(bach) and g.evaluate(heads) == ["Bach, Johann Sebastian"]
     by("Duración")
-    assert now() == ask(bach) and g.locator(".marks .chip").all_inner_texts() == [
-        "Bach, Johann Sebastian"
-    ]
+    assert now() == ask(bach) and g.locator(".marks .chip").all_inner_texts() == ["Bach, Johann Sebastian"]
     bar("Hasta 2")
     assert now() == ask(lambda p: bach(p) and short(p))
     a.shot("cat-kept")  # the filter follows the order, and what was chosen stays
@@ -467,7 +445,8 @@ def catalogue(a):
     by("Nivel")
     g.click('.two button:has-text("Para ti")')
     g.wait_for_selector(".hero")
-    g.click("h2.hd button >> nth=0")
+    # Of a collection, and not of the games
+    g.click("section:not(:has(.gc)) > h2.hd button >> nth=0")
     assert g.locator(".marks .chip").count() == 1 and now() == ask(
         lambda p: said(p["collection"]) == g.inner_text(".marks .chip")
     )
@@ -580,9 +559,7 @@ def alone(a):
     g.click(".acts .main")
     a.ready()
     a.shot("alone2")
-    band = (
-        "(() => [__stand.e.hasBand, __stand.e.hasSolo, __stand.parsed().bars.length])()"
-    )
+    band = "(() => [__stand.e.hasBand, __stand.e.hasSolo, __stand.parsed().bars.length])()"
     assert g.evaluate(band)[:2] == [False, False]
 
     def hears():
@@ -612,9 +589,7 @@ def alone(a):
     g.go_back()
     g.wait_for_selector(".chips")
     g.click('[aria-label="Añadir la mía"]')
-    g.locator("input[type=file]").nth(0).set_input_files(
-        str(CONTENT / "estrellita/score.musicxml")
-    )
+    g.locator("input[type=file]").nth(0).set_input_files(str(CONTENT / "estrellita/score.musicxml"))
     g.click('text="Seguir"')
     g.wait_for_selector("text=¿A qué tempo?")
     g.fill('[aria-label="Pulsos por minuto"]', "96")
@@ -701,9 +676,7 @@ def ticking(a):
     a.wait("__stand.s.phase === 'playing'", 10)
     for _ in range(4):
         time.sleep(1)
-        a.g.evaluate(
-            "{ const t = performance.now(); while (performance.now() - t < 1500); }"
-        )
+        a.g.evaluate("{ const t = performance.now(); while (performance.now() - t < 1500); }")
     lost, late = a.g.evaluate(
         """(() => { const p = __app.passes[0], now = __app.ctx.currentTime,
         want = p.clicks.map((c) => p.play + (c.at - p.from) / p.pace).filter((t) => t < now);
@@ -721,9 +694,7 @@ def renews(a):
 
     here = Path(tempfile.mkdtemp())
     dist = Path(__file__).resolve().parent.parent / "dist"
-    shutil.copytree(
-        dist, here, dirs_exist_ok=True, ignore=shutil.ignore_patterns("content")
-    )
+    shutil.copytree(dist, here, dirs_exist_ok=True, ignore=shutil.ignore_patterns("content"))
     (here / "content").mkdir()
     shutil.copy(dist / "content/index.json", here / "content")
     web = Site(here, 4197)
@@ -731,14 +702,10 @@ def renews(a):
     def publish(n):
         page, sw = here / "index.html", here / "sw.js"
         page.write_text(
-            re.sub(
-                r"<body( data-v=.\d+.)?", f'<body data-v="{n}"', page.read_text("utf-8")
-            ),
+            re.sub(r"<body( data-v=.\d+.)?", f'<body data-v="{n}"', page.read_text("utf-8")),
             "utf-8",
         )
-        new, k = re.subn(
-            r'(url:"index.html",revision:")\w*', rf"\g<1>test{n}", sw.read_text("utf-8")
-        )
+        new, k = re.subn(r'(url:"index.html",revision:")\w*', rf"\g<1>test{n}", sw.read_text("utf-8"))
         assert k == 1
         sw.write_text(new, "utf-8")
 
@@ -822,10 +789,7 @@ def kids(a):
     a.g.wait_for_selector(".k")
     g = a.g
     assert (
-        g.evaluate(
-            "[...document.querySelectorAll('img')].every(i => i.getAttribute('src'))"
-        )
-        and not a.errors
+        g.evaluate("[...document.querySelectorAll('img')].every(i => i.getAttribute('src'))") and not a.errors
     )
     on = lambda: g.evaluate("document.documentElement.classList.contains('kids')")
     g.click("nav >> text=Ajustes")
@@ -881,9 +845,9 @@ def name(a):
         "(() => { const p = __stand.parsed(); return Object.fromEntries(Object.keys(p.names).map(k => [k, p.names[k] + (p.signs[k] ?? '')])) })()"
     )
     do = dict(zip("CDEFGAB", ("Do", "Re", "Mi", "Fa", "Sol", "La", "Si"), strict=True))
-    assert all(
-        x["name"] == do[want[k][0]] + want[k][1:] for k, x in seen.items()
-    ) and any("♯" in v for v in want.values())
+    assert all(x["name"] == do[want[k][0]] + want[k][1:] for k, x in seen.items()) and any(
+        "♯" in v for v in want.values()
+    )
     a.shot("name")
 
 
@@ -984,9 +948,7 @@ def smooth(a):
         time.sleep(0.4)
         m = sorted(d)[len(d) // 2]
         late = sum(x > m * 1.6 for x in d) / len(d)
-        print(
-            f"   {name}, CPU/{k}: {1000 / m:.0f} fps, late frames {late:.1%}, worst {max(d):.0f} ms, {q}"
-        )
+        print(f"   {name}, CPU/{k}: {1000 / m:.0f} fps, late frames {late:.1%}, worst {max(d):.0f} ms, {q}")
         assert q["on"] or effect == "Ninguno"
         assert m < 18 and late < 0.05
 
@@ -1019,9 +981,7 @@ def ear(a):
         a.g.evaluate(js, arg)
 
     def verdicts():
-        return a.g.evaluate(
-            "__stand.told().map(t => [t.h.v, t.h.midi ?? null, t.h.off ?? null])"
-        )
+        return a.g.evaluate("__stand.told().map(t => [t.h.v, t.h.midi ?? null, t.h.off ?? null])")
 
     solo = "new Promise(ok => { const e = __stand.e, a = e.ctx.createAnalyser(), b = new Float32Array(2048); let m = 0, n = 0; e.soloGain.connect(a); const f = () => { a.getFloatTimeDomainData(b); for (const x of b) m = Math.max(m, Math.abs(x)); if (++n < 60) setTimeout(f, 40); else { e.soloGain.disconnect(a); ok(m) } }; setTimeout(f, 300) })"
     a.g.evaluate("__stand.play(9)")
@@ -1084,8 +1044,7 @@ def ear(a):
     assert facts["told"] == "faults" and not facts["sounding"]["guide"], facts
     assert 0 < facts["notes"][0]["t0"] < facts["notes"][-1]["t1"] < size
     left, right = (
-        max(abs(x) for x in struct.unpack(f"<{(len(data) - 8) // 2}h", data[8:])[k::2])
-        for k in (0, 1)
+        max(abs(x) for x in struct.unpack(f"<{(len(data) - 8) // 2}h", data[8:])[k::2]) for k in (0, 1)
     )
     assert left > 300 and right > 300, (left, right)
     a.g.keyboard.press("Escape")
@@ -1136,17 +1095,11 @@ def ear(a):
     midi = a.g.evaluate("__stand.info().solo.map(n => n[2])")
     print(
         "   whole:",
-        {
-            k: (round(x, 3) if isinstance(x, float) else x)
-            for k, x in r.items()
-            if k != "notes"
-        },
+        {k: (round(x, 3) if isinstance(x, float) else x) for k, x in r.items() if k != "notes"},
     )
     assert r["leak"] and abs(r["delay"] - 0.15) < 0.08
     for i, x in bad.items():
-        assert v[i][0] == ("missing" if x is None else "wrong") and (
-            x is None or v[i][1] == midi[i] + x
-        ), (
+        assert v[i][0] == ("missing" if x is None else "wrong") and (x is None or v[i][1] == midi[i] + x), (
             i,
             x,
             v[i],
@@ -1209,9 +1162,7 @@ def follow(a):
     g.click('.solo >> text="Sígueme"')
     a.wait("__stand.ear.on")
     a.shot("follow1")
-    assert (
-        g.locator(".ctl button").count() == 2 and g.locator(".solo button").count() == 2
-    )
+    assert g.locator(".ctl button").count() == 2 and g.locator(".solo button").count() == 2
     g.click(".go")
     g.wait_for_selector('.live >> text="Toca cuando quieras"')
     time.sleep(1.2)
@@ -1232,9 +1183,7 @@ def follow(a):
     a.wait("__app.ctx.currentTime > __truth[14][0]")
     a.shot("follow2")
     a.wait("__app.ctx.currentTime > __over + .3", 60)
-    truth, seen, loud = g.evaluate(
-        "(clearInterval(__watch), [__truth, __seen, __loud])"
-    )
+    truth, seen, loud = g.evaluate("(clearInterval(__watch), [__truth, __seen, __loud])")
     at = lambda l, t: max((x for x in l if x[0] <= t), default=l[0])[1]
     good = late = 0
     look = [(t, q) for t, q in seen if truth[0][0] < t < truth[-1][0]]
@@ -1245,11 +1194,7 @@ def follow(a):
         good += abs(note - i) <= 1
         late += abs(note - i) > 1 and back < t < back + 4
     stop = next(t for (t, i), (u, j) in zip(truth, truth[1:]) if u - t > 3)
-    held = {
-        max(k for k, x in enumerate(N) if x <= q + 1e-3)
-        for t, q in seen
-        if stop + 1 < t < stop + 3
-    }
+    held = {max(k for k, x in enumerate(N) if x <= q + 1e-3) for t, q in seen if stop + 1 < t < stop + 3}
     print(
         f"   {good} of {len(look)} looks at the note or beside it, {late} of the others after going back; loudest {loud}"
     )
@@ -1261,9 +1206,7 @@ def follow(a):
         g.evaluate(
             "(() => { const r = document.getElementById(__stand.parsed().bars[2].id).querySelector('g.staff>path').getBoundingClientRect(); return [r.left + r.width / 2, Math.max(r.top + 12, 130)] })()"
         )
-        if g.evaluate(
-            "document.getElementById(__stand.parsed().bars[2].id).getBoundingClientRect().top > 60"
-        )
+        if g.evaluate("document.getElementById(__stand.parsed().bars[2].id).getBoundingClientRect().top > 60")
         else (None, None)
     )
     if x:
@@ -1306,9 +1249,7 @@ def touch(a):
     g.set_viewport_size({"width": 390, "height": 844})
     cdp = a.c.new_cdp_session(g)
     cdp.send("Emulation.setEmitTouchEventsForMouse", {"enabled": False})
-    cdp.send(
-        "Emulation.setTouchEmulationEnabled", {"enabled": True, "maxTouchPoints": 5}
-    )
+    cdp.send("Emulation.setTouchEmulationEnabled", {"enabled": True, "maxTouchPoints": 5})
     tiny = {}
 
     def fingers(kind, *pts):
@@ -1316,9 +1257,7 @@ def touch(a):
             "Input.dispatchTouchEvent",
             {
                 "type": kind,
-                "touchPoints": [
-                    {"x": x, "y": y, "id": i} for i, (x, y) in enumerate(pts)
-                ],
+                "touchPoints": [{"x": x, "y": y, "id": i} for i, (x, y) in enumerate(pts)],
             },
         )
 
@@ -1338,9 +1277,7 @@ def touch(a):
         ),
     )
     side("Para ti")
-    g.evaluate(
-        "document.querySelectorAll('section:has(.hs)')[1].scrollIntoView({ block: 'center' })"
-    )
+    g.evaluate("document.querySelectorAll('section:has(.hs)')[1].scrollIntoView({ block: 'center' })")
     time.sleep(0.4)
     y = g.locator("section:has(.hs) h2").nth(1).bounding_box()["y"] + 12
     g.evaluate("window.__row = [...document.querySelectorAll('section .hs')][1]")
@@ -1354,10 +1291,7 @@ def touch(a):
     fingers("touchEnd")
     time.sleep(0.3)
     fingers("touchStart", (300, y + 110))
-    [
-        (fingers("touchMove", (300 - 25 * k, y + 110)), time.sleep(0.02))
-        for k in range(1, 10)
-    ]
+    [(fingers("touchMove", (300 - 25 * k, y + 110)), time.sleep(0.02)) for k in range(1, 10)]
     fingers("touchEnd")
     time.sleep(0.5)
     assert at()[1] > 60 and at()[0] == 0, ("the row must move", at())
@@ -1428,8 +1362,7 @@ def touch(a):
     fingers("touchEnd")
     time.sleep(1.4)
     assert (
-        g.evaluate("document.querySelector('.view').scrollTop") > top + 100
-        and a.st()["phase"] == "ready"
+        g.evaluate("document.querySelector('.view').scrollTop") > top + 100 and a.st()["phase"] == "ready"
     ), "one finger must scroll"
     n = g.evaluate(
         "__stand.parsed().bars.findIndex(b => { if (b.i < 9) return false; const r = document.getElementById(b.id).querySelector('g.staff>path').getBoundingClientRect(); return r.top > 250 && r.left > 10 })"
@@ -1442,18 +1375,14 @@ def touch(a):
     a.wait('__stand.s.phase=="playing"')
     time.sleep(2.5)
     q = a.st()["q"]
-    b = g.evaluate(
-        "i => { const b = __stand.parsed().bars[i]; return [b.q, b.end] }", n
-    )
+    b = g.evaluate("i => { const b = __stand.parsed().bars[i]; return [b.q, b.end] }", n)
     assert b[0] - 3.1 <= q <= b[1] + 6, (n, b, q)
     a.shot("touch6")
     fingers("touchStart", (200, 500))
     fingers("touchEnd")
     time.sleep(0.5)
     assert a.st()["phase"] == "ready", "a tap must pause"
-    assert not a.db("marks") and not g.locator(".jot").count(), (
-        "nobody asked for a mark"
-    )
+    assert not a.db("marks") and not g.locator(".jot").count(), "nobody asked for a mark"
     print("   smaller than 40 px:", tiny or "nothing")
 
 
@@ -1502,9 +1431,7 @@ def looks(a):
         "(() => { const m = {}; for (const [id, n] of Object.entries(__stand.parsed().names)) { const e = document.getElementById(id)?.querySelector('.notehead'); if (e) (m[n] ??= new Set()).add(getComputedStyle(e).color) } return Object.fromEntries(Object.entries(m).map(([k, v]) => [k, [...v]])) })()"
     )
     assert (
-        len(c) >= 6
-        and all(len(v) == 1 for v in c.values())
-        and len({v[0] for v in c.values()}) == len(c)
+        len(c) >= 6 and all(len(v) == 1 for v in c.values()) and len({v[0] for v in c.values()}) == len(c)
     ), c
     g.click("dialog .exp")
     g.click('dialog .fx >> text="Humo"')
@@ -1513,12 +1440,7 @@ def looks(a):
     g.keyboard.press("Escape")
     time.sleep(0.4)
     k = g.evaluate(KV)
-    assert (
-        k["paper"] == "paper"
-        and k["hue"] == "names"
-        and k["late"] == 1
-        and k["volBand"] == 0.5
-    ), k
+    assert k["paper"] == "paper" and k["hue"] == "names" and k["late"] == 1 and k["volBand"] == 0.5, k
     gone = "(() => { const s = __stand.s, ids = __stand.parsed().events.filter(e => !e.rest).map(e => ({ q: e.q, off: document.getElementById(e.ids[0]).classList.contains('ash') })); return { q: s.q, off: Math.max(...ids.filter(i => i.off).map(i => i.q), -1), next: Math.min(...ids.filter(i => !i.off && i.q >= 12).map(i => i.q)), n: ids.filter(i => i.off).length } })()"
     g.evaluate("__stand.play(12)")
     a.wait('__stand.s.where&&__stand.s.q>18.5&&__stand.s.where.state=="play"', 30)
@@ -1683,9 +1605,7 @@ def phrasing(a):
     low = lambda: g.evaluate("Math.min(...__stand.parsed().notes.map(n => n[2]))")
     who = g.locator(".body .w")
     assert (
-        who.inner_text().startswith(
-            "Obra para flauta travesera, de la biblioteca de Aurelia"
-        )
+        who.inner_text().startswith("Obra para flauta travesera, de la biblioteca de Aurelia")
         and not who.locator("small").count()
     )
     a.shot("phrasing-page")
@@ -1749,10 +1669,7 @@ def phrasing(a):
     a.shot("phrasing-bruno")
     g.click(".acts .main")
     a.ready()
-    assert (
-        low() == 62
-        and g.evaluate("Math.min(...__stand.info().solo.map(n => n[2]))") == 74
-    )
+    assert low() == 62 and g.evaluate("Math.min(...__stand.info().solo.map(n => n[2]))") == 74
     # In the library, what cannot be played is left out, and it says how much and for whom
     g.goto(URL)
     g.click("nav >> text=Biblioteca")
@@ -1796,9 +1713,7 @@ def listening(a):
     a.wait('window.__stand&&__stand.s.where&&__stand.s.where.state=="play"', 60)
     s = a.st()
     assert (s["rate"], s["loop"]) == (1, None) and s["q"] < 4, s
-    assert g.evaluate("__stand.e.hasSolo") and "Estás escuchando" in g.inner_text(
-        ".live"
-    )
+    assert g.evaluate("__stand.e.hasSolo") and "Estás escuchando" in g.inner_text(".live")
     a.wait("__stand.s.q>8")  # it begins with four bars of rest
     assert g.evaluate(LEVEL) > 0.01, "the guide does not sound"
     a.shot("listening-1")
@@ -1937,9 +1852,7 @@ def work(a):
     a.enter()
     g.fill("input[type=search]", "spirituoso")
     a.wait('document.querySelectorAll(".it b").length==3')
-    assert {"Fantasía n.º 6", "Fantasía n.º 8"} < set(
-        g.locator(".it b").all_text_contents()
-    )
+    assert {"Fantasía n.º 6", "Fantasía n.º 8"} < set(g.locator(".it b").all_text_contents())
     g.fill("input[type=search]", "")
     a.open("Fantasía n.º 6", False)
     g.wait_for_selector(".mv")
@@ -1989,9 +1902,7 @@ def work(a):
     time.sleep(0.3)
     g.go_back()
     g.wait_for_selector(".it,.c")
-    assert [s["piece"] for s in a.db("sessions") if s["completed"]] == [
-        "btmusicbooks:telemann-fantasia-6-1"
-    ]
+    assert [s["piece"] for s in a.db("sessions") if s["completed"]] == ["btmusicbooks:telemann-fantasia-6-1"]
 
 
 def taste(a):
@@ -2006,9 +1917,7 @@ def taste(a):
     assert b.inner_text() == "Oír una muestra"
     b.click()
     a.wait("window.__snd&&__snd.currentTime>.5")
-    assert (
-        b.inner_text() == "Parar la muestra" and 15 < g.evaluate("__snd.duration") < 24
-    )
+    assert b.inner_text() == "Parar la muestra" and 15 < g.evaluate("__snd.duration") < 24
     a.shot("taste")
     b.click()
     assert g.evaluate("__snd.paused") and b.inner_text() == "Oír una muestra"
@@ -2165,10 +2074,7 @@ def english(a):
     time.sleep(0.6)
     g.reload()
     g.wait_for_selector(".hero")
-    assert (
-        "Biblioteca" in g.inner_text("nav")
-        and g.evaluate("document.documentElement.lang") == "es"
-    )
+    assert "Biblioteca" in g.inner_text("nav") and g.evaluate("document.documentElement.lang") == "es"
     a.open("Las mañanitas", False)
     assert not left, left
 
@@ -2236,9 +2142,7 @@ def paper(a):
     ASK = "text=Imprimir o guardar en PDF"
 
     def made():
-        g.wait_for_selector(
-            '.acts button:has-text("Guardar el PDF"):not([disabled])', timeout=20000
-        )
+        g.wait_for_selector('.acts button:has-text("Guardar el PDF"):not([disabled])', timeout=20000)
         time.sleep(0.2)
         assert not g.locator("dialog [role=alert]").count()
         return g.locator(".pp img").count()
@@ -2346,11 +2250,7 @@ def marks(a):
         "how many marks are in the database"
         time.sleep(0.15)
         l = sorted(a.db("marks"), key=lambda s: s["profile"])
-        return (
-            len([m for m in l[person]["marks"] if "gone" not in m]) == n
-            if l
-            else n == 0
-        )
+        return len([m for m in l[person]["marks"] if "gone" not in m]) == n if l else n == 0
 
     def placed(where):
         time.sleep(0.2)
@@ -2368,18 +2268,12 @@ def marks(a):
     a.open("Greensleeves")
     put(4)
     time.sleep(0.6)
-    assert not a.db("marks") and not g.locator(".jot").count(), (
-        "outside the mode a tap writes nothing"
-    )
+    assert not a.db("marks") and not g.locator(".jot").count(), "outside the mode a tap writes nothing"
     gap = "(() => { const s = document.querySelectorAll('.sys'); return s[1].getBoundingClientRect().top - s[0].getBoundingClientRect().bottom })()"
     was = g.evaluate(gap)
     g.click(pen)
     time.sleep(0.4)
-    assert (
-        g.locator(".tray").count() == 1
-        and g.locator(".ctl").count() == 0
-        and g.evaluate(gap) > was + 20
-    )
+    assert g.locator(".tray").count() == 1 and g.locator(".ctl").count() == 0 and g.evaluate(gap) > was + 20
     put(4)
     tray("Ojo")
     put(8)
@@ -2489,9 +2383,7 @@ def marks(a):
     time.sleep(0.3)
     l = a.db("marks")
     one, two = l if len(l[0]["marks"]) > 1 else l[::-1]
-    assert len(two["marks"]) == 1 and one["basis"] == two["basis"], (
-        "a mark hangs from what sounds"
-    )
+    assert len(two["marks"]) == 1 and one["basis"] == two["basis"], "a mark hangs from what sounds"
     # a copy on another device; and on this one, it does not bring back what was deleted since
     home()
     a.g.locator("input[type=file]").set_input_files(
@@ -2536,9 +2428,7 @@ def marks(a):
         a.alone()
     a.open("Greensleeves")
     g.wait_for_selector("text=revisa una de tus marcas")
-    assert {m["id"]: m["q"] for m in g.evaluate(MARKS)} == ids and g.locator(
-        ".jot .check"
-    ).count() == 1
+    assert {m["id"]: m["q"] for m in g.evaluate(MARKS)} == ids and g.locator(".jot .check").count() == 1
     a.shot("marks3")
     # with fingers, on a phone: nothing too small, and scrolling or pinching leaves no marks
     g.set_viewport_size({"width": 360, "height": 740})
@@ -2561,9 +2451,7 @@ def marks(a):
             "Input.dispatchTouchEvent",
             {
                 "type": kind,
-                "touchPoints": [
-                    {"x": x, "y": y, "id": i} for i, (x, y) in enumerate(pts)
-                ],
+                "touchPoints": [{"x": x, "y": y, "id": i} for i, (x, y) in enumerate(pts)],
             },
         )
 
@@ -2572,15 +2460,10 @@ def marks(a):
     [(fingers("touchMove", (200, 420 - 25 * k)), time.sleep(0.02)) for k in range(1, 9)]
     fingers("touchEnd")
     time.sleep(0.6)
-    assert g.evaluate("document.querySelector('.view').scrollTop") > top + 80, (
-        "one finger must scroll"
-    )
+    assert g.evaluate("document.querySelector('.view').scrollTop") > top + 80, "one finger must scroll"
     fingers("touchStart", (150, 300))
     fingers("touchStart", (150, 300), (240, 300))
-    [
-        (fingers("touchMove", (150 - 5 * k, 300), (240 + 5 * k, 300)), time.sleep(0.03))
-        for k in range(1, 9)
-    ]
+    [(fingers("touchMove", (150 - 5 * k, 300), (240 + 5 * k, 300)), time.sleep(0.03)) for k in range(1, 9)]
     fingers("touchEnd")
     time.sleep(1.2)
     assert len(g.evaluate(MARKS)) <= 7, "pinching has written something"
@@ -2588,15 +2471,11 @@ def marks(a):
     time.sleep(0.6)
     fingers("touchEnd")
     time.sleep(0.2)
-    assert a.st()["loop"] is None and len(g.evaluate(MARKS)) <= 8, (
-        "a slow finger writes one mark, or none"
-    )
+    assert a.st()["loop"] is None and len(g.evaluate(MARKS)) <= 8, "a slow finger writes one mark, or none"
     placed("after pinching")
     g.go_back()
     g.wait_for_selector(".ctl")
-    assert g.locator(".tray").count() == 0, (
-        "the back button leaves the mode and not the stand"
-    )
+    assert g.locator(".tray").count() == 0, "the back button leaves the mode and not the stand"
 
 
 def pencils(a):
@@ -2662,12 +2541,7 @@ def upgrade(a):
         and any(x["piece"] == "btmusicbooks:ave-maria" for x in a.db("sessions"))
     ), s
     s = s["greensleeves"]
-    assert (
-        a.db("profiles")[0]["name"] == "Eva"
-        and s["plays"] == 7
-        and s["fav"]
-        and s["heat"] == {"4": 2}
-    ), s
+    assert a.db("profiles")[0]["name"] == "Eva" and s["plays"] == 7 and s["fav"] and s["heat"] == {"4": 2}, s
     assert len(a.db("sessions")) == 6 and a.st()["rate"] == 0.8
     assert "#cdad82" in g.get_attribute(".stand", "style"), "the settings too"
     assert g.evaluate(
@@ -2716,9 +2590,7 @@ class Site:
         class Server(http.server.ThreadingHTTPServer):
             allow_reuse_address = False  # Windows would let two runs share the port, and answer from either
 
-        s.server = Server(
-            ("127.0.0.1", port), lambda *x: Handler(*x, directory=str(folder))
-        )
+        s.server = Server(("127.0.0.1", port), lambda *x: Handler(*x, directory=str(folder)))
         threading.Thread(target=s.server.serve_forever, daemon=True).start()
 
     def since(s, n):
@@ -2891,9 +2763,7 @@ def second(a):
     g.wait_for_selector(row + " " + has)
     time.sleep(0.4)
     a.shot("second-added")
-    assert g.locator(
-        row
-    ).count() == 1 and "tutti-academy.github.io" not in g.inner_text(row)
+    assert g.locator(row).count() == 1 and "tutti-academy.github.io" not in g.inner_text(row)
     g.click(row + " .round")
     g.click("dialog >> text=Quitar esta biblioteca")
     g.click("dialog .main")
@@ -2951,9 +2821,7 @@ def libraries(a):
     g.wait_for_selector("dialog >> text=Añadir esta biblioteca")
     time.sleep(0.5)
     a.shot("lib-found")
-    assert "example-library" not in g.inner_text(
-        "dialog"
-    ) and "2 piezas" in g.inner_text("dialog")
+    assert "example-library" not in g.inner_text("dialog") and "2 piezas" in g.inner_text("dialog")
     assert g.locator(row).count() == 0, "nothing is added before saying yes"
     g.click("dialog .main")
     g.wait_for_selector(row)
@@ -2974,10 +2842,7 @@ def libraries(a):
     g.click("text=Oír una muestra")
     g.wait_for_selector("text=Parar la muestra")
     time.sleep(1)
-    assert (
-        any("sample.mp3" in x for x in site.since(n))
-        and g.locator("text=Parar la muestra").count() == 1
-    )
+    assert any("sample.mp3" in x for x in site.since(n)) and g.locator("text=Parar la muestra").count() == 1
     g.go_back()
     g.wait_for_selector(".hero")
     play(9)  # less than eight seconds is not practising
@@ -3118,9 +2983,7 @@ def hostile(a):
     tries("onerror")
     tries("Painted", "No se entiende la partitura")
     tries("Endless", "tarda demasiado", 30)
-    g.locator(
-        '.c:has-text("Cumpleaños")'
-    ).first.click()  # and the engraver is ready for the next one
+    g.locator('.c:has-text("Cumpleaños")').first.click()  # and the engraver is ready for the next one
     g.click(".acts .main")
     a.ready()
     assert g.evaluate("window.__hit") is None
@@ -3226,9 +3089,7 @@ def past(a, days, pieces):
                 "completed": len(w),
                 "seconds": sum(s["seconds"] for s in l),
                 "best": max(s["rate"] for s in w),
-                "clean": max(
-                    (s["rate"] for s in w if s["rating"] == "clean"), default=0
-                ),
+                "clean": max((s["rate"] for s in w if s["rating"] == "clean"), default=0),
                 "stars": 2,
                 "last": l[-1]["at"],
                 "fav": False,
@@ -3287,9 +3148,7 @@ def teacher(a):
     g.click("text=De momento no")
     g.click(".btn:has-text('Empezamos')")
     g.wait_for_selector(".plan")
-    seats = lambda: [
-        x.inner_text().split("\n")[1] for x in g.locator(".seats .st").all()
-    ]
+    seats = lambda: [x.inner_text().split("\n")[1] for x in g.locator(".seats .st").all()]
     assert seats() == ["Curso 2", "Curso 3"], seats()
     # Another course, from the syllabus
     g.click(".seats .st >> nth=0")
@@ -3511,9 +3370,7 @@ def leads(a):
     ticks = g.evaluate(
         "(() => { const c = __stand.e.passes[0].clicks, b = __stand.parsed().bars[1]; return c.filter(x => x.at >= __stand.sec(b.q) - .001 && x.at < __stand.sec(b.end) - .001).map(x => [x.strong, !!x.soft]) })()"
     )
-    assert len(ticks) == n and ticks[0] == [True, False] and any(x[1] for x in ticks), (
-        ticks
-    )
+    assert len(ticks) == n and ticks[0] == [True, False] and any(x[1] for x in ticks), ticks
     a.wait(
         "__stand.s.q >= __stand.parsed().bars[Math.min(8, __stand.parsed().bars.length - 2)].q",
         60,
@@ -3656,18 +3513,13 @@ def remind(a):
         g.click("dialog >> text=A mi calendario")
     s = Path(d.value.path()).read_text("utf-8")
     assert "T171500" in s and "BYDAY=MO,WE,FR,SU" in s and "Aurelia" in s, s
-    assert a.db("profiles")[0].get("tutor", {}).get("remind", {"at": "17:15"}) == {
-        "at": "17:15"
-    }
+    assert a.db("profiles")[0].get("tutor", {}).get("remind", {"at": "17:15"}) == {"at": "17:15"}
     # The worker that would wake up: today, once; and nothing on a day without a class
     a.wait("navigator.serviceWorker.ready.then(() => true)", 60)
     w = a.c.service_workers[0]
     plan = "(d) => caches.open('tutti-remind').then(c => c.put('remind-plan', new Response(JSON.stringify({ title: 'Hoy', body: '', days: [d] }))))"
     told = "caches.open('tutti-remind').then(c => c.match('remind-plan')).then(r => r.json()).then(p => p.told ?? null)"
-    now = int(
-        (time.time() - time.timezone + (3600 if time.localtime().tm_isdst else 0))
-        // 86400
-    )
+    now = int((time.time() - time.timezone + (3600 if time.localtime().tm_isdst else 0)) // 86400)
     g.goto("about:blank")
     w.evaluate("Date.prototype.getHours = () => 12")
     w.evaluate(plan, now + 1)
@@ -3676,12 +3528,7 @@ def remind(a):
     w.evaluate(plan, now)
     w.evaluate("remind()")
     assert w.evaluate(told) == now
-    assert (
-        len(
-            w.evaluate("registration.getNotifications().then(l => l.map(x => x.title))")
-        )
-        == 1
-    )
+    assert len(w.evaluate("registration.getNotifications().then(l => l.map(x => x.title))")) == 1
     assert not a.errors, a.errors
 
 
@@ -3788,9 +3635,7 @@ def memory(a):
 
     def lap(wrong):
         g.evaluate("__stand.play()")
-        a.wait(
-            "__stand.s.phase == 'playing' && __app.log[0]?.play > __app.ctx.currentTime - .4"
-        )
+        a.wait("__stand.s.phase == 'playing' && __app.log[0]?.play > __app.ctx.currentTime - .4")
         g.evaluate("x => __flute(x)", wrong)
         g.wait_for_selector(".live:has-text('Vuelta 2')", timeout=60000)
         time.sleep(0.8)
@@ -3901,9 +3746,7 @@ def nursery(a):
     g.wait_for_selector(".do")
     g.click(".do")
     g.wait_for_selector(".kq")
-    by = {
-        n: m for p in course["instrument"]["positions"] for n in p["notes"] for m in [p]
-    }
+    by = {n: m for p in course["instrument"]["positions"] for n in p["notes"] for m in [p]}
     names = {71: "Si", 69: "La", 67: "Sol"}
     fits(a, "nursery-quiz")
     for k in range(5):
@@ -3980,10 +3823,7 @@ def recorder():
         "You will play a whole tune.": "Tocarás una melodía entera.",
         "Good morning. Shall we play?": "Buenos días. ¿Tocamos?",
     }
-    out = {
-        f"teacher/{k}": json.dumps(x).encode()
-        for k, x in {"teacher.json": own, "es.json": es}.items()
-    }
+    out = {f"teacher/{k}": json.dumps(x).encode() for k, x in {"teacher.json": own, "es.json": es}.items()}
     drawn = ("face", "a", "e", "o", "lids", "hold", "hold2")
     for f in drawn:
         out[f"teacher/{f}.webp"] = (FLUTE / f"teacher/{f}.webp").read_bytes()
@@ -4048,29 +3888,21 @@ def lesson(a):
     # A lesson without notes: what she says, and the end. One goes to the next from there, or goes out
     g.click(".tea .go")
     for i, s in enumerate(first[0]["steps"]):
-        a.wait(
-            f"document.querySelector('.pg .te p')?.innerText == {json.dumps(es[s['says']])}"
-        )
+        a.wait(f"document.querySelector('.pg .te p')?.innerText == {json.dumps(es[s['says']])}")
         if not i:
             fits(a, "lesson-step")
         # What may go wrong has its button there, and she answers
         for h in s.get("help", ()):
             fits(a, "lesson-help")
             g.click(f".pg .help >> text={es[h['if']]}")
-            a.wait(
-                f"document.querySelector('.pg .te p')?.innerText == {json.dumps(es[h['do']])}"
-            )
+            a.wait(f"document.querySelector('.pg .te p')?.innerText == {json.dumps(es[h['do']])}")
         g.click(ahead)
     fits(a, "lesson-end")
     g.click("footer .main")
-    a.wait(
-        f"document.querySelector('h1').innerText == {json.dumps(es[first[1]['title']])}"
-    )
+    a.wait(f"document.querySelector('h1').innerText == {json.dumps(es[first[1]['title']])}")
     g.click("header .btn")
     g.wait_for_selector(".plan li.lesson")
-    assert title() == es[first[1]["title"]], (
-        "the first one is done, the second one was left half way"
-    )
+    assert title() == es[first[1]["title"]], "the first one is done, the second one was left half way"
     # What one knows already is not told
     while "notes" not in (now := next(x for x in first if es[x["title"]] == title())):
         known(g)
@@ -4082,9 +3914,7 @@ def lesson(a):
     names = ["Si", "La", "Sol"]
     for k, n in enumerate(names):
         a.wait(f"document.querySelector('.nc h2')?.innerText == '{n}'")
-        assert g.locator(".nc svg").count() >= 2 and "Mano izquierda" in g.inner_text(
-            ".nc"
-        )
+        assert g.locator(".nc svg").count() >= 2 and "Mano izquierda" in g.inner_text(".nc")
         if not k:
             fits(a, "lesson-note")
             g.click("text=Oírla")
@@ -4093,9 +3923,7 @@ def lesson(a):
             time.sleep(2.4)  # while it sounds, it is not listening
         g.evaluate(f"__play({now['notes'][k] + (2 if not k else 0)})")
         if not k:
-            a.wait(
-                "document.querySelector('.hear').innerText.includes('Do')"
-            )  # another one
+            a.wait("document.querySelector('.hear').innerText.includes('Do')")  # another one
             assert not g.locator(".hear.got").count()
             g.evaluate(f"__play({now['notes'][k] + 12})")
             a.wait("document.querySelector('.hear').innerText.includes('octava')")
@@ -4138,9 +3966,7 @@ def lesson(a):
         g.click("text=Verlo en 3D")
         g.wait_for_selector(".cv.here", timeout=20000)
         # Two hands hold it, if one wants them
-        a.wait(
-            "performance.getEntriesByType('resource').some((x) => /hand-.*glb/.test(x.name))"
-        )
+        a.wait("performance.getEntriesByType('resource').some((x) => /hand-.*glb/.test(x.name))")
         time.sleep(1)
         fits(a, "lesson-solid")
         held = g.locator(".cv canvas").screenshot()
@@ -4154,10 +3980,7 @@ def lesson(a):
         g.click("text=Desde arriba")
         g.click(".zoom")
         time.sleep(0.8)
-        x, y, w, h = (
-            g.locator(".cv canvas").bounding_box()[k]
-            for k in ("x", "y", "width", "height")
-        )
+        x, y, w, h = (g.locator(".cv canvas").bounding_box()[k] for k in ("x", "y", "width", "height"))
         said = "document.querySelector('.ex .nt').innerText"
         was = g.evaluate(said)
         for k in range(12):  # along the tube, until a key answers
@@ -4218,9 +4041,7 @@ def byear(a):
     g.wait_for_selector(".be")
     fits(a, "echo-ready")
     turn = lambda: g.wait_for_selector(".hear:has-text('Te toca')", timeout=15000)
-    said = lambda x: a.wait(
-        f"document.querySelector('.be .te p').innerText.includes({json.dumps(x)})", 8
-    )
+    said = lambda x: a.wait(f"document.querySelector('.be .te p').innerText.includes({json.dumps(x)})", 8)
 
     # Without a microphone: it plays, it can be shown, and one says that it came out
     g.click(".be .main")
@@ -4238,9 +4059,7 @@ def byear(a):
     # With it: what comes back is painted; what does not is only higher or lower, and in another octave it counts
     g.click("text=Escúchame")
     step = {"Do": 0, "Re": 2, "Mi": 4, "Fa": 5, "Sol": 7, "La": 9, "Si": 11}
-    height = lambda n: (
-        60 + step[n[:-1] if n[-1] in "♯♭" else n] + (n[-1] == "♯") - (n[-1] == "♭")
-    )
+    height = lambda n: 60 + step[n[:-1] if n[-1] in "♯♭" else n] + (n[-1] == "♯") - (n[-1] == "♭")
 
     def play(l, off=0):
         for i, n in enumerate(l):
@@ -4343,9 +4162,7 @@ def theory(a):
         k.press("Enter")
 
     def on():
-        a.wait(
-            "document.querySelector('footer .btn:last-child').innerText == 'Siguiente'"
-        )
+        a.wait("document.querySelector('footer .btn:last-child').innerText == 'Siguiente'")
         g.click("footer .btn >> nth=-1")
 
     says("Busca el Do.")
@@ -4465,9 +4282,7 @@ def training(a):
         """All the notes of the score, as whoever knows how to read, but for some at the beginning"""
         score(a)
         for i, n in enumerate(
-            g.evaluate(
-                "[...new Map(__stand.info().solo.map(n => [n[0], n[2]])).values()]"
-            )
+            g.evaluate("[...new Map(__stand.info().solo.map(n => [n[0], n[2]])).values()]")
         ):
             if i < slips:
                 key(g, n + 1)
@@ -4511,9 +4326,7 @@ def training(a):
         key(g, n)
     g.wait_for_selector("text=Una página limpia")
     kept = a.db("profiles")[0]["academy"]["climbs"]["reading"]
-    assert (kept["at"], kept["clean"], kept["days"], kept["today"]) == (1, 2, 1, 2), (
-        kept
-    )
+    assert (kept["at"], kept["clean"], kept["days"], kept["today"]) == (1, 2, 1, 2), kept
     first = g.evaluate("__stand.info().id")
     g.click(".td .btn:has-text('Otra partitura')")
     a.wait(f"window.__stand && __stand.info() && __stand.info().id !== '{first}'")
@@ -4718,9 +4531,7 @@ def drumming(a):
     score(a)
     fits(a, "training-drum")
     tap(a, 3)
-    g.wait_for_selector(
-        ".td", timeout=200000
-    )  # which score it is changes with the day, and some are long
+    g.wait_for_selector(".td", timeout=200000)  # which score it is changes with the day, and some are long
     r = g.evaluate("__stand.result()")
     assert abs(r["ok"] / r["of"] - 2 / 3) < 0.08 and not r["extra"], r
     kept = a.db("profiles")[0]["academy"]["climbs"]["rhythm"]
@@ -4789,9 +4600,7 @@ def doing(a):
         {"says": "Questions.", "drill": {"subject": "theory", "grade": 1, "long": 2}},
     ]
     first = script["course"][0]["lessons"][0]
-    next(x for x in script["lessons"] if x["id"] == first).update(
-        steps=steps, hands=hand
-    )
+    next(x for x in script["lessons"] if x["id"] == first).update(steps=steps, hands=hand)
     body = json.dumps(script).encode()
     lib = json.loads((site / "library.json").read_text("utf-8"))
     lib["teacher"]["files"]["teacher.json"] = len(body)
@@ -4826,19 +4635,13 @@ def doing(a):
         g.locator(f".touch [data-part={id}]").first.press("Enter")
 
     def page(k, left=True):
-        a.wait(
-            f"document.querySelector('.pg .te p')?.innerText == {json.dumps(steps[k]['says'])}"
-        )
-        assert g.inner_text("footer .btn >> nth=-1") == (
-            "Saltar" if left else "Siguiente"
-        )
+        a.wait(f"document.querySelector('.pg .te p')?.innerText == {json.dumps(steps[k]['says'])}")
+        assert g.inner_text("footer .btn >> nth=-1") == ("Saltar" if left else "Siguiente")
         time.sleep(0.4)
         fits(a, f"doing-{k}")
 
     def done():
-        a.wait(
-            "document.querySelector('footer .btn:last-child').innerText == 'Siguiente'"
-        )
+        a.wait("document.querySelector('footer .btn:last-child').innerText == 'Siguiente'")
         g.click("footer .btn >> nth=-1")
 
     page(0, False)
@@ -4926,9 +4729,7 @@ def doing(a):
     for _ in range(2):
         g.click("[aria-label='Un sitio más abajo']")
     g.click("text=Aquí")
-    a.wait(
-        "document.querySelectorAll('.ct .on').length == 1 && !document.querySelector('.nt.won')"
-    )
+    a.wait("document.querySelectorAll('.ct .on').length == 1 && !document.querySelector('.nt.won')")
     for _ in range(2):
         g.click("[aria-label='Un sitio más arriba']")
     g.click("text=Aquí")
@@ -4948,9 +4749,7 @@ def school(a):
     "the recorder and the melodica of school: each with their teacher, their fingers and their octave, and the tunes of the app"
     g = a.g
     away = "https://tutti-academy.github.io/tutti-"
-    beside = {
-        n: FLUTE.parent.parent / f"tutti-{n}/site" for n in ("recorder", "melodica")
-    }
+    beside = {n: FLUTE.parent.parent / f"tutti-{n}/site" for n in ("recorder", "melodica")}
     a.flute()
     for n, site in beside.items():
         a.flute(f"{away}{n}/", site=site)
@@ -4978,9 +4777,7 @@ def school(a):
     assert "Las tres primeras notas" in unit_of(g)
 
     # The first time with notes, which recorder one has. The F is not the same in the two of them
-    course = json.loads(
-        (beside["recorder"] / "teacher/teacher.json").read_text("utf-8")
-    )
+    course = json.loads((beside["recorder"] / "teacher/teacher.json").read_text("utf-8"))
     own = {x["id"]: x for x in course["lessons"]}
     before = [bool(own[i].get("notes")) for i in course["course"][0]["lessons"]]
     only_hers(a)
@@ -5206,10 +5003,7 @@ def stats(a):
     time.sleep(0.4)
     assert "por fin" in g.locator(".sr").first.inner_text()
     now = state()
-    assert (
-        now["seconds"] == was["seconds"] - old[-1]["seconds"] + 3000
-        and now["heat"] == was["heat"]
-    ), (
+    assert now["seconds"] == was["seconds"] - old[-1]["seconds"] + 3000 and now["heat"] == was["heat"], (
         was,
         now,
     )
@@ -5231,11 +5025,7 @@ def stats(a):
         g.evaluate("navigator.canShare = undefined")
         g.click("[aria-label='Guardar como hoja de cálculo']")
     t = Path(d.value.path()).read_bytes().decode("utf-8-sig")
-    assert (
-        t.startswith("Día;Hora;Minutos;Obra")
-        and t.count("\r\n") == 72
-        and "por fin" in t
-    ), t[:200]
+    assert t.startswith("Día;Hora;Minutos;Obra") and t.count("\r\n") == 72 and "por fin" in t, t[:200]
     # A copy, over what is already here
     g.click("nav >> text=Ajustes")
     with g.expect_download() as d:
@@ -5317,9 +5107,7 @@ def drills(a):
     a.enter()
     n = len(gathered(True))
     shelf(a)
-    done, every = zip(
-        *(map(int, x.split(" de ")) for x in g.locator(".fa small").all_inner_texts())
-    )
+    done, every = zip(*(map(int, x.split(" de ")) for x in g.locator(".fa small").all_inner_texts()))
     print("   in the path:", dict(zip(g.locator(".fa b").all_inner_texts(), every)))
     assert sum(done) == 0 and sum(every) >= 80 and len(every) == 5
     for w, h in ((360, 740), (820, 1180), (1180, 820)):
@@ -5385,13 +5173,9 @@ def drills(a):
     g.click("text=Limpia")
     time.sleep(0.5)
     a.shot("drills-result")
-    assert g.locator('.res button:has-text("Siguiente")').count(), (
-        "there is a next step"
-    )
+    assert g.locator('.res button:has-text("Siguiente")').count(), "there is a next step"
     st = a.db("states")[0]
-    assert (
-        st["piece"].startswith("x.") and st["completed"] == 1 and st["clean"] == 1.3
-    ), st
+    assert st["piece"].startswith("x.") and st["completed"] == 1 and st["clean"] == 1.3, st
     assert sum(x["seconds"] for x in a.db("sessions")) > 25
     g.locator('.res button:has-text("Siguiente")').click()
     g.wait_for_selector(".pc h1")
@@ -5399,9 +5183,7 @@ def drills(a):
     assert second != first
     g.click('[aria-label="Volver"]')
     g.wait_for_selector(".ex .st.press")
-    assert (
-        g.inner_text(".ex .hero strong") == second and g.locator("li.done").count() == 1
-    )
+    assert g.inner_text(".ex .hero strong") == second and g.locator("li.done").count() == 1
     # Neither the works nor their counts know about it, and the time counts
     shelf(a, 1)
     assert g.inner_text(".two button >> nth=1").split()[-1] == str(n)
@@ -5415,9 +5197,7 @@ def drills(a):
     g.wait_for_selector("h1")
     time.sleep(0.5)
     a.shot("drills-progress")
-    assert re.search(r"\b1\s*min", g.inner_text(".screen")), g.inner_text(".screen")[
-        :300
-    ]
+    assert re.search(r"\b1\s*min", g.inner_text(".screen")), g.inner_text(".screen")[:300]
     g.click(".seg.top >> text=Obras")
     g.wait_for_selector("text=Tus obras")
     assert first not in g.inner_text(".screen")
@@ -5450,8 +5230,7 @@ def bench(a):
     a.ready()
     s = a.st()
     assert (
-        abs(s["rate"] - 0.8) < 1e-6
-        and g.evaluate("__stand.info().id") == "x.sixths.Fs.harmonic.2.slur2"
+        abs(s["rate"] - 0.8) < 1e-6 and g.evaluate("__stand.info().id") == "x.sixths.Fs.harmonic.2.slur2"
     ), s
     assert g.evaluate("Object.values(__stand.parsed().signs).includes('♯')")
     g.go_back()
@@ -5494,9 +5273,7 @@ def tuning(a):
     def peak():
         "the loudest pitch of the drone, in Hz, and how much music goes by in each second"
         g.evaluate("__stand.play(0)")
-        a.wait(
-            '__stand.s.where && __stand.s.where.state == "play" && __stand.s.where.media > 1.2'
-        )
+        a.wait('__stand.s.where && __stand.s.where.state == "play" && __stand.s.where.media > 1.2')
         hz, pace = (
             g.evaluate("""new Promise(ok => { const e = __stand.e, n = e.ctx.createAnalyser(); n.fftSize = 32768; n.smoothingTimeConstant = 0; e.bandGain.connect(n)
           const w = e.where().media, t = e.ctx.currentTime
@@ -5595,9 +5372,7 @@ def exam(a):
                 fits(a, "exam-question")
             if answers:
                 want = answers[g.inner_text(".qu h2")]
-                g.locator(".op").filter(
-                    has_text=re.compile(f"^\\s*{re.escape(want)}\\s*$")
-                ).first.click()
+                g.locator(".op").filter(has_text=re.compile(f"^\\s*{re.escape(want)}\\s*$")).first.click()
             g.click("footer .btn:visible >> nth=-1")
         g.wait_for_selector(".mark")
 
@@ -5607,9 +5382,7 @@ def exam(a):
     assert g.inner_text(".mark strong").replace("\n", "") == "0/10"
     fits(a, "exam-failed")
     right = {
-        q.query_selector("h2").inner_text(): q.query_selector(".op.ok")
-        .inner_text()
-        .strip()
+        q.query_selector("h2").inner_text(): q.query_selector(".op.ok").inner_text().strip()
         for q in g.query_selector_all(".qu")
     }
     take(right)
@@ -5668,9 +5441,7 @@ def exam(a):
                     break
                 g.wait_for_selector("footer .lead")
                 g.click("footer .main")
-                a.wait(
-                    f"document.querySelector('.qu h2').innerText != '' || {json.dumps(q)}"
-                )
+                a.wait(f"document.querySelector('.qu h2').innerText != '' || {json.dumps(q)}")
             g.click("header .btn")
             g.click("header .btn")
 
@@ -5736,6 +5507,11 @@ def games(a):
     print("   the ring, from the note:", round(off, 2), "px")
     assert off < 1.5
     assert g.locator(".roll .note.ok").count() > 3
+    # The row and its multiplication, and each note on the stave under the keys, where the score has it
+    assert int(g.inner_text(".ta .co b")) > 1 and "×1" in g.inner_text(".ta .co")
+    assert g.locator(".ta .wo").count() and g.evaluate(
+        "document.querySelector('.stage').innerText.includes('¡Clavada!')"
+    )
     # The pause: it goes on from there, and what was hit stays hit
     g.click(".hud .btn")
     g.wait_for_selector(".box")
@@ -5745,8 +5521,19 @@ def games(a):
     assert g.evaluate("__run.hits") == hits
     g.click(".box .main")
     a.wait(f"__run.hits > {hits + 3}", 20)
-    g.wait_for_selector(".box .pt", timeout=70000)
+    # The end: the points are counted, a star with each chord, and only then the buttons
+    g.wait_for_selector(".fin", timeout=70000)
+    t0 = time.time()
+    first = g.inner_text(".fin .pt")
+    assert g.locator(".fin .bt[inert]").count()
+    a.wait("document.querySelectorAll('.fin .st .on').length == 2", 10)
+    print("   the second star, after", round(time.time() - t0, 2), "s; it began at", first)
+    g.wait_for_selector(".fin .bt.open")
     fits(a, "hero-end")
+    lines = [int(x.replace("+", "")) for x in g.locator(".fin li > b").all_inner_texts()]
+    assert sum(lines) == int(g.inner_text(".fin .pt").split()[0]) == g.evaluate("Math.round(__run.score)"), (
+        lines
+    )
     n, gone, all_ = g.evaluate("[__run.hits, __run.gone, __run.gems.length]")
     print("  ", n, "hit,", gone, "gone, of", all_)
     assert n + gone == all_ and 0.8 < n / all_ < 0.9 and gone <= all_ / 8 + 2
@@ -5765,13 +5552,14 @@ def games(a):
     assert seen == [True, False, True, False], seen
     g.go_back()  # first it stops
     g.wait_for_selector(".box")
+    assert not g.locator(".toast").count()
     g.click(".box .quiet")  # and then it leaves, to where it was chosen
     g.wait_for_selector(".sr")
     assert not g.evaluate("__app.playing")
     # Without the theatre nor the score, only the road
     g.click(".ls .row")
-    g.click(".op [role=switch] >> nth=0")
-    g.click(".op [role=switch] >> nth=1")
+    g.click(".op [role=switch]:has-text('La partitura, arriba')")
+    g.click(".op [role=switch]:has-text('El teatro')")
     g.click(".go")
     g.wait_for_selector(".road:not(.dim)", timeout=40000)
     assert not g.locator(".roll").count() and g.locator(".sky").count()
@@ -5829,9 +5617,7 @@ def games_alone(a):
     g = a.g
     a.flute()
     a.enter()
-    level = lambda what: g.evaluate(
-        LEVEL.replace("soloGain", what).replace("__stand.e", "__app")
-    )
+    level = lambda what: g.evaluate(LEVEL.replace("soloGain", what).replace("__stand.e", "__app"))
     a.open("Dos voces enamoradas", False)
     a.shot("solo-games")
     g.click("text=Jugar con ella")
@@ -5886,13 +5672,7 @@ def wind(a):
         while not g.locator(".after").count():
             assert time.time() < end, "it never ends"
             s = g.evaluate(ASK)
-            if (
-                not s
-                or s["is"] != "coming"
-                or s["k"] in seen
-                or s["since"] < 0.6
-                or s["left"] < 0.5
-            ):
+            if not s or s["is"] != "coming" or s["k"] in seen or s["since"] < 0.6 or s["left"] < 0.5:
                 time.sleep(0.06)
                 continue
             if stop and len(seen) >= stop[0]:

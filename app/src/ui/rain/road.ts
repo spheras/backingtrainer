@@ -1,24 +1,34 @@
 import { colours, PAPERS } from '../../fx/looks';
-import type { Run } from '../../core/hero';
+import type { Gem, Run } from '../../core/hero';
 
 /** The road down which the notes come (screens/Hero.vue): in the theatre (hall.ts), or drawn on a flat canvas (flat.ts) if there is no graphics card or nobody wants it. */
 export interface Look {
   lanes: number;
   /** of the work */ palette: [string, string, string];
-  /** the name of a note, or nothing if its figure is drawn */ name?: (midi: number) => string;
+  /** the name of a note, or nothing if its figure is drawn */ name?: (g: Gem) => string;
   /** the letters of the keyboard, under the lanes */ keys?: string[];
   calm: boolean;
+}
+export interface Spot {
+  x: number;
+  y: number;
+  r: number;
 }
 export interface Road {
   /** In pixels of the page; `top`: what is covered from above, by the score and the points */
   size(w: number, h: number, top: number): void;
   /** Which lane is under a finger */ lane(x: number): number;
-  /** Where a lane is tapped */ spot(lane: number): { x: number; y: number };
+  /** Where a lane is tapped, and half of what its ring is wide */ spot(lane: number): Spot;
+  /** What is free under the rings, in pixels */ under(): { top: number; left: number; wide: number };
   press(lane: number): void;
   release(lane: number): void;
-  burst(lane: number, midi: number, exact: boolean): void;
+  /** A note is hit */ burst(lane: number, gem: Gem, exact: boolean): void;
+  /** One that was long has been held to its end: what it was charged with goes away along the road */
+  whole(lane: number, gem: Gem): void;
+  /** Something to celebrate, with the whole road */ cheer(): void;
   /** `now`, in seconds of the recording; `dt`, since the last picture */
   draw(run: Run, now: number, beats: number[], dt: number): void;
+  /** It is over: towards the stage, with as much light as stars there are */ bow(stars: number): void;
   end(): void;
 }
 /** Seconds that are seen ahead */

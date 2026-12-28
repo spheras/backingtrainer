@@ -5,7 +5,7 @@ Built on 2026-12-27, asked for by the owner: rhythm games in which every note is
 ## What was agreed
 
 - **With the real works**, whole, and their band if they have one: whoever plays with *Greensleeves* ends up knowing it. Nothing has to be prepared for each piece; the notes are the ones of its melody.
-- **What is tapped is what is written.** The notes that come down have the shape of their figure, and higher is further to the right.
+- **What is tapped is what is written.** The notes that come down have their name or their figure, and higher is further to the right.
 - **What is missed is not heard.** The melody goes down when a note gets away and comes back with the next one that is hit. There is no other punishment: a work always gets to its end.
 - **Nothing flashes.** What is hit fades; with the system set to less movement, there are no sparks either.
 
@@ -30,7 +30,12 @@ They were behind three doors, and nobody found them. `ui/GameCards.vue` has the 
 - **The theatre** (`ui/rain/hall.ts`). The road is the neck of an instrument, with a string for each lane and a fret on each beat; it goes through an opera house towards the stage, where whoever wrote the work is, with other composers in the boxes. The lamps go up with the streak, slowly: nothing flashes.
   - `tools/blender/theatre.py` makes one bay, the chandelier and the stage from nothing, and works out their light, which is kept in the corners of the mesh, a channel for each kind of lamp. There is no lamp in the scene, and so it is cheap: 60 frames a second with 400 000 triangles, counting the reflection of the floor, which is the hall drawn again upside down.
   - If the device cannot keep up, it draws fewer pixels first, and then no reflection. Without a graphics card, or with the theatre put away, the road is drawn flat (`ui/rain/flat.ts`). If the card is taken away in the middle, the game stops, and goes on with a new one.
-- **Points.** 100 for an exact note and 60 for a near one, times up to four with a streak; a long note gives more while it is held. Stars: half of the notes, 80 % and 95 %.
+- **To crush them has to feel good.** The rings are holes, with depth (`crush.ts`). What is hit is flattened against its ring, breaks into its own enamel and is swallowed. A long note charges while it is held (`energy.ts`): the light goes up its tube, and an arc closes around the ring. It makes no noise of its own: it was tried, and what one wants to hear is the music.
+- **Nothing covers what comes.** What each note was (“Spot on!”, “A little late”) is said for less than a second over its ring, or at the sides if there is only one lane (`Tally.vue`).
+- **What is hit falls on a stave** under the keys (`Stave.vue`), where the score has it, with its colour and the name that it has there, D sharp and not E flat: one learns to read without noticing. It is not there if there is no room for it.
+- **With one lane, the figure is on the coin**, as the name is in the others. Stems standing on it looked like sticks.
+- **Points.** 100 for an exact note and 60 for a near one, times up to four with a streak; a long note gives more while it is held, and 50 if it gets to its end; four bars without a gap, 500, and a gold star on the score. Stars: half of the notes, 80 % and 95 %.
+- **The end** (`Finale.vue`) says where the points come from, a line after another, over a roll; then a chord for each star, and the hall claps as much as it was. Without stars the lamps go down, and a trombone gives up. Meanwhile one goes along the road until the stage. `python -m bt.ending` makes the four recordings, from VSCO 2 and two applauses, all CC0, and their moments are those of `TIMES`. A tap goes straight to the stars, and the music can be turned off. What the app has to say waits until the game is left (`hush`).
 - **On stopping** it goes on from the beat before, after a count, and what was hit stays hit.
 - A work for one flute has no band: a soft click keeps the time, because what is missed is not heard, and then there would be nothing. In a duet, the other voice is the band (`audio/bring.ts`).
 - Works with several movements are not here yet: each movement is.

@@ -379,6 +379,9 @@ export const CLASS: Record<string, string> = {
   'With hands': 'Con manos',
   'Light of the theatre:': 'Luz del teatro:',
   '“Theater 01”, at Poly Haven (CC0).': '«Theater 01», en Poly Haven (CC0).',
+  'Applause:': 'Aplausos:',
+  '“clapping then leaving”, by mrrap4food, and “applause-2”, by sandermotions, at Wikimedia Commons (CC0).':
+    '«clapping then leaving», de mrrap4food, y «applause-2», de sandermotions, en Wikimedia Commons (CC0).',
   'Hands in three dimensions:': 'Manos en tres dimensiones:',
   'by SparrowHawk, at Blend Swap (CC0), with changes of ours.':
     'de SparrowHawk, en Blend Swap (CC0), con cambios nuestros.',

@@ -3,7 +3,7 @@
  * See docs/design/games.md.
  */
 export interface Way {
-  id: 'beat' | 'easy' | 'normal' | 'hard';
+  id: 'beat' | 'easy' | 'normal' | 'hard' | 'play';
   name: string;
   says: string;
   /** one is the whole screen: only the rhythm counts */ lanes: 1 | 3 | 4 | 5;
@@ -31,6 +31,15 @@ export const WAYS: Way[] = [
   },
   { id: 'hard', name: 'Hard', says: 'Five lanes, and every note', lanes: 5, gap: 0.12, near: 0.12 },
 ];
+/** Nothing is tapped: each note is played, and the microphone listens (`audio/catch.ts`) */
+export const PLAY: Way = {
+  id: 'play',
+  name: 'With your instrument',
+  says: 'You play each note on it, along with the band, and the microphone listens',
+  lanes: 5,
+  gap: 0.1,
+  near: 0.22,
+};
 export interface Gem {
   /** seconds of the recording */ at: number;
   /** until when it is held; the same as `at` if it is not */ end: number;
@@ -106,8 +115,13 @@ export function chart(
 const EXACT = 100,
   FINE = 60,
   HOLD = 60,
+  /** a long note that is held to its end, and a phrase without a gap */ WHOLE = 50,
+  PHRASED = 500,
   /** each so many in a row, one more is multiplied */ STEP = 10,
   MOST = 4;
+export const TOP = MOST;
+/** How much there is of the next multiplication, from 0 to 1 */
+export const towards = (streak: number) => (times(streak) === MOST ? 1 : (streak % STEP) / STEP);
 export const times = (streak: number) => Math.min(MOST, 1 + Math.floor(streak / STEP));
 export interface Best {
   score: number;
@@ -135,6 +149,19 @@ export function together(a: Scores = {}, b: Scores = {}): Scores {
   return out;
 }
 
+/** How a tap was: the ones that are only just in time say to which side they went, which is what helps to get the next one */
+export type How = 'perfect' | 'good' | 'early' | 'late';
+/** What deserves to be told, besides each tap */
+export type News =
+  | { is: 'whole'; gem: Gem; points: number }
+  | { is: 'times'; times: number; row: number }
+  | { is: 'phrase'; n: number; points: number };
+interface Phrase {
+  from: number;
+  all: number;
+  hit: number;
+  won: boolean;
+}
 /** One time through a work */
 export class Run {
   score = 0;
@@ -144,14 +171,44 @@ export class Run {
   gone = 0;
   /** the note that is being held in each lane */ readonly down = new Map<number, Gem>();
   /** how late the taps come as a rule: loudspeakers and fingers have their own delay */ late = 0;
+  /** where the points come from: `row` is what the multiplications add */ readonly won = {
+    notes: 0,
+    row: 0,
+    held: 0,
+    phrases: 0,
+  };
+  /** long notes that were held to their end */ ends = 0;
+  readonly said: Record<How, number> = { perfect: 0, good: 0, early: 0, late: 0 };
+  readonly phrases: Phrase[];
+  private news: News[] = [];
   private first = 0;
   constructor(
     readonly gems: Gem[],
     readonly near: number,
     /** seconds of the recording in a second */ readonly rate = 1,
-  ) {}
-  /** A tap at a moment of the recording. -> the note it hits, and whether it was exact; null, if there was none there */
-  tap(lane: number, at: number): { gem: Gem; exact: boolean } | null {
+    /** when each phrase begins, in seconds of the recording */ cuts: number[] = [],
+    /** seconds that the news of a note may take to come: a microphone needs to hear some of it */ private readonly wait = 0,
+  ) {
+    this.phrases = cuts.map((from) => ({ from, all: 0, hit: 0, won: false }));
+    for (const g of gems) {
+      const p = this.phraseOf(g);
+      if (p) p.all++;
+    }
+  }
+  private phraseOf(g: Gem) {
+    return this.phrases.findLast((p) => p.from <= g.at + 0.02);
+  }
+  private win(what: 'notes' | 'held' | 'phrases', points: number, many = 1) {
+    this.score += points * many;
+    this.won[what] += points;
+    this.won.row += points * (many - 1);
+  }
+  /** What has happened since the last time that it was asked */
+  told(): News[] {
+    return this.news.splice(0);
+  }
+  /** A tap at a moment of the recording. -> the note it hits, and how; null, if there was none there */
+  tap(lane: number, at: number): { gem: Gem; exact: boolean; how: How; points: number } | null {
     let best: Gem | null = null,
       off = Infinity;
     for (let i = this.first; i < this.gems.length; i++) {
@@ -161,36 +218,72 @@ export class Run {
       if (g.is !== 'coming' || g.lane !== lane || Math.abs(d) > this.near) continue;
       if (Math.abs(d) < Math.abs(off)) [best, off] = [g, d];
     }
-    if (!best) return null;
+    return best && this.hit(best, off);
+  }
+  /** This very note has sounded, at a moment of the recording */
+  strike(g: Gem, at: number) {
+    return g.is === 'coming' ? this.hit(g, (at - g.at) / this.rate - this.late) : null;
+  }
+  private hit(best: Gem, off: number) {
     best.is = 'hit';
     this.late = Math.max(-0.06, Math.min(0.2, this.late + off * 0.12));
     this.hits++;
     this.streak++;
     this.longest = Math.max(this.longest, this.streak);
     const exact = Math.abs(off) < this.near * 0.45;
-    this.score += (exact ? EXACT : FINE) * times(this.streak);
-    if (best.end > best.at) this.down.set(lane, best);
-    return { gem: best, exact };
+    const how: How = exact
+        ? 'perfect'
+        : Math.abs(off) < this.near * 0.75
+          ? 'good'
+          : off < 0
+            ? 'early'
+            : 'late',
+      many = times(this.streak),
+      points = (exact ? EXACT : FINE) * many;
+    this.said[how]++;
+    this.win('notes', exact ? EXACT : FINE, many);
+    if (many > times(this.streak - 1)) this.news.push({ is: 'times', times: many, row: this.streak });
+    const p = this.phraseOf(best);
+    if (p && ++p.hit === p.all && p.all > 2) {
+      p.won = true;
+      this.win('phrases', PHRASED);
+      this.news.push({ is: 'phrase', n: this.phrases.indexOf(p), points: PHRASED });
+    }
+    if (best.end > best.at) this.down.set(best.lane, best);
+    return { gem: best, exact, how, points };
   }
   /** The finger is lifted */
   lift(lane: number) {
+    const g = this.down.get(lane);
+    if (!g) return;
     this.down.delete(lane);
+    // Nobody lets go at the very end
+    if (g.held > (g.end - g.at) * 0.9) this.whole(g);
+  }
+  private whole(gem: Gem) {
+    const points = WHOLE * times(this.streak);
+    this.win('held', WHOLE, times(this.streak));
+    this.ends++;
+    this.news.push({ is: 'whole', gem, points });
   }
   /** Time goes by. -> the notes that got away since the last time */
   pass(at: number): Gem[] {
     for (const [lane, g] of this.down) {
       const to = Math.min(at, g.end) - g.at;
       if (to > g.held) {
-        this.score += ((to - g.held) / this.rate) * HOLD * times(this.streak);
+        this.win('held', ((to - g.held) / this.rate) * HOLD, times(this.streak));
         g.held = to;
       }
-      if (at >= g.end) this.down.delete(lane);
+      if (at >= g.end) {
+        this.down.delete(lane);
+        this.whole(g);
+      }
     }
     const lost: Gem[] = [];
     while (this.first < this.gems.length) {
       const g = this.gems[this.first];
       if (g.is === 'coming') {
-        if ((at - g.at) / this.rate - this.late <= this.near) break;
+        if ((at - g.at) / this.rate - this.late <= this.near + this.wait) break;
         g.is = 'missed';
         this.gone++;
         this.streak = 0;

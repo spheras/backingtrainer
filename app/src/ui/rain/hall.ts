@@ -1,6 +1,5 @@
 import {
   AdditiveBlending,
-  BoxGeometry,
   BufferAttribute,
   BufferGeometry,
   CanvasTexture,
@@ -42,11 +41,14 @@ import {
   WebGLRenderer,
 } from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import type { Gem, Run } from '../../core/hero';
+import { times, TOP, type Gem, type Run } from '../../core/hero';
 import { bring } from '../wind/stuff';
 import wood from '../../assets/floor.webp';
 import env from '../../assets/rain/env.webp';
 import theatre from '../../assets/rain/theatre.glb?url';
+import { hole, Shards } from './crush';
+import { beam, dial, lying, plume, trail, TUBE } from './energy';
+import { figure } from './figure';
 import { tint, written, type Look, type Road } from './road';
 
 /**
@@ -205,10 +207,53 @@ class Dust {
     }
     for (const x of [p, w, c, b]) x.needsUpdate = true;
   }
+  /** One that goes with the energy, along the lane and up */
+  rise(x: number, z: number, tone: Color, now: number) {
+    const [p, w, c, b] = ['position', 'way', 'tone', 'born'].map(
+        (k) => this.g.getAttribute(k) as BufferAttribute,
+      ),
+      i = this.i++ % this.many,
+      t = Math.random() < 0.4 ? WARM : tone;
+    p.setXYZ(i, x + (Math.random() - 0.5) * 0.5, 0.15 + Math.random() * 0.2, z);
+    w.setXYZ(i, (Math.random() - 0.5) * 0.7, 1.5 + Math.random() * 1.6, -2.5 - Math.random() * 5);
+    c.setXYZ(i, t.r, t.g, t.b);
+    b.setXYZ(i, now, 0.7 + Math.random() * 0.6, 0.04 + Math.random() * 0.08);
+    for (const k of [p, w, c, b]) k.needsUpdate = true;
+  }
+}
+/** The letter at the bottom of a hole, if it is played with letters */
+function letter(x: string | undefined): Texture {
+  const [el, c] = canvas(128);
+  if (x?.trim()) {
+    c.translate(64, 64);
+    c.scale(1, 1.3);
+    c.font = "800 74px 'Gabarito Variable', sans-serif";
+    c.textAlign = 'center';
+    c.textBaseline = 'middle';
+    c.fillStyle = '#fff';
+    c.fillText(x, 0, 4);
+  }
+  return new CanvasTexture(el);
+}
+interface Cup {
+  is: Group;
+  well: MeshBasicMaterial;
+  on: number;
+  held: boolean;
+  hole: ShaderMaterial;
+  /** the ring goes down on a spring: where it is, and how fast it goes */ y: number;
+  v: number;
+  /** the ring opens a little when it catches something */ wide: number;
+  fast: number;
+  tone: Color;
+  dial: ShaderMaterial;
+  plume: ShaderMaterial;
+  beam: ShaderMaterial;
+  /** how much it is charged, which comes and goes slowly */ charge: number;
 }
 
 /** The enamel of a note: engraved like the back of a good watch, under its colour */
-function enamel(colour: string, name: string | undefined, hollow: boolean): Texture {
+function enamel(colour: string, name: string | [base: number, dot: boolean]): Texture {
   const N = 256,
     [el, c] = canvas(N),
     m = N / 2,
@@ -235,16 +280,10 @@ function enamel(colour: string, name: string | undefined, hollow: boolean): Text
     c.lineWidth = 2;
     c.stroke();
   }
-  if (hollow) {
-    c.beginPath();
-    c.ellipse(0, 0, m * 0.56, m * 0.5, 0, 0, 7);
-    c.fillStyle = '#0a0705';
-    c.fill();
-    c.lineWidth = 7;
-    c.strokeStyle = '#e9c069';
-    c.stroke();
-  }
-  if (name) {
+  if (typeof name === 'object') {
+    c.scale(1, 1.2);
+    figure(c, ...name, 150, '#fffaf0', css(-0.82));
+  } else if (name) {
     // Seen from low, letters lose half of their height
     c.scale(name.length > 2 ? 0.8 : 1, 1.28);
     c.font = `800 ${name.length > 1 ? 104 : 132}px 'Gabarito Variable', sans-serif`;
@@ -287,10 +326,7 @@ interface Coin {
   tilt: Group;
   gold: Mesh[];
   top: Mesh;
-  stem: Mesh;
-  flags: Mesh[];
-  dot: Mesh;
-  bar: Mesh;
+  bar: Mesh<BufferGeometry, ShaderMaterial>;
 }
 
 export class Hall implements Road {
@@ -314,7 +350,18 @@ export class Hall implements Road {
   /** metres from one lane to the next */ private each: number;
   private wide: number;
   private strings: { is: Mesh; swing: U<Vector3> }[] = [];
-  private cups: { is: Group; well: MeshBasicMaterial; on: number; held: boolean }[] = [];
+  private cups: Cup[] = [];
+  /** when each note was hit: it is squashed on its key before it goes */ private struck = new Map<
+    Gem,
+    { at: number; broken: boolean }
+  >();
+  private holding: (Gem | undefined)[] = [];
+  private shards = new Shards(150);
+  private tide = 0;
+  /** of what is held in each lane: metres that are full, and share of it */ private full: [
+    number,
+    number,
+  ][] = [];
   private coins: Coin[] = [];
   private pops: { is: Group; age: number; tone: Color; ring: ShaderMaterial }[] = [];
   private enamels = new Map<string, MeshStandardMaterial>();
@@ -404,8 +451,9 @@ export class Hall implements Road {
     });
     this.halos = glow(this.u, 2.4);
     this.globes = new MeshBasicMaterial({ color: HOT });
-    this.dust = new Dust(look.calm ? 1 : 420, this.u);
+    this.dust = new Dust(look.calm ? 1 : 760, this.u);
     this.world.add(this.dust.points);
+    this.scene.add(this.shards.is);
     this.ground(floor, b);
     const fret = new CylinderGeometry(0.018, 0.018, this.wide, 7, 1);
     fret.rotateZ(Math.PI / 2);
@@ -503,9 +551,11 @@ export class Hall implements Road {
   /** A string and a ring for each lane */
   private lanes() {
     const n = this.look.lanes,
-      long = new CylinderGeometry(1, 1, END, 6, 90, true);
+      // From the edge of the holes to the stage
+      begins = NEAR + this.head * 0.92,
+      long = new CylinderGeometry(1, 1, END - begins, 6, 90, true);
     long.rotateX(Math.PI / 2);
-    long.translate(0, 0, -END / 2 + 1.5);
+    long.translate(0, 0, -(END + begins) / 2);
     const cup = new LatheGeometry(
       [
         [0.8, 0],
@@ -519,6 +569,10 @@ export class Hall implements Road {
         .map(([x, y]) => new Vector2(x, y)),
       56,
     );
+    const // What is lit along the lane, from a little before the ring
+      floor = new PlaneGeometry(this.each, END - NEAR + 1)
+        .rotateX(-Math.PI / 2)
+        .translate(0, 0, -(END - NEAR + 1) / 2 + 1);
     const well = new PlaneGeometry(2, 2).rotateX(-Math.PI / 2);
     const [el, c] = canvas(128),
       g = c.createRadialGradient(64, 64, 8, 64, 64, 64);
@@ -569,10 +623,38 @@ export class Hall implements Road {
       b.scale.set(r * 1.0, 1, r * 0.84);
       b.position.y = 0.02;
       b.renderOrder = 3;
-      is.add(a, b);
+      const c2 = hole(letter(this.look.keys?.[i]), r * 0.84, r * 0.72),
+        d = dial(),
+        pl = plume(this.u),
+        be = beam(this.u),
+        ar = lying(d, 4),
+        up = new Mesh(new PlaneGeometry(2.3 * r, 1.9).translate(0, 0.95, 0), pl),
+        on = new Mesh(floor, be);
+      ar.scale.set(r * 1.42, 1, r * 1.2);
+      ar.position.y = 0.06;
+      up.renderOrder = 6;
+      on.renderOrder = 3;
+      on.position.set(this.x(i), 0.03, -NEAR);
+      on.frustumCulled = false;
+      is.add(a, b, c2, ar, up);
       is.position.set(this.x(i), 0, -NEAR);
-      this.scene.add(is);
-      this.cups.push({ is, well: w, on: 0, held: false });
+      this.scene.add(is, on);
+      this.cups.push({
+        is,
+        well: w,
+        on: 0,
+        held: false,
+        hole: c2.material,
+        y: 0,
+        v: 0,
+        wide: 0,
+        fast: 0,
+        tone: WARM.clone(),
+        dial: d,
+        plume: pl,
+        beam: be,
+        charge: 0,
+      });
     }
     // What opens when a note is hit
     const flat = new PlaneGeometry(2, 2).rotateX(-Math.PI / 2);
@@ -817,21 +899,39 @@ export class Hall implements Road {
       // Never so low that the road is seen from its side
       road = Math.min(w * (n === 1 ? 0.66 : 0.95), n === 1 ? 400 : 160 * n, (deep * this.wide) / 1.9);
     this.metre = road / this.wide;
+    this.tall = deep / this.metre;
+    this.lens();
+    this.pixels();
+  }
+  /** how high the eye is */ private tall = 3;
+  /** since when it is over, and with how many stars */ private over?: { at: number; stars: number };
+  bow(stars: number) {
+    this.over = { at: this.time, stars };
+  }
+  /** Where the eye is, and where it has the horizon. When it is over it goes along the road, until the stage is all there is */
+  private lens() {
     const f = this.metre * NEAR,
-      eye = this.eye,
       near = 0.5,
-      k = near / f;
-    eye.position.set(0, deep / this.metre, 0);
+      k = near / f,
+      { W: w, H: h, eye } = this,
+      low = h < 520 && w > h,
+      part = this.over ? (this.look.calm ? 1 : Math.min(1, (this.time - this.over.at) / 3.6)) : 0,
+      go = part * part * (3 - 2 * part),
+      // The stage is some nine metres wide, and seven high
+      left = Math.max((9 * f) / (w * (low ? 0.5 : 0.94)), (7 * f) / (h * (low ? 0.8 : 0.44))),
+      far = this.far + ((low ? 0.52 : 0.36) * h - this.far) * go;
+    eye.position.set(0, this.tall + (3.6 - this.tall) * go, -Math.max(0, END + 2.6 - left) * go);
+    // Lying down, the points are at the right
+    const aside = low ? w * 0.22 * go : 0;
     eye.projectionMatrix.makePerspective(
-      (-w / 2) * k,
-      (w / 2) * k,
-      this.far * k,
-      -(h - this.far) * k,
+      (-w / 2 + aside) * k,
+      (w / 2 + aside) * k,
+      far * k,
+      -(h - far) * k,
       near,
       90,
     );
     eye.projectionMatrixInverse.copy(eye.projectionMatrix).invert();
-    this.pixels(f);
   }
   private pixels(f = this.metre * NEAR) {
     this.gl.setPixelRatio(this.ratio);
@@ -846,35 +946,85 @@ export class Hall implements Road {
     );
   }
   spot(lane: number) {
-    return { x: this.W / 2 + this.x(lane) * this.metre, y: this.line };
+    return { x: this.W / 2 + this.x(lane) * this.metre, y: this.line, r: this.head * 1.12 * this.metre };
+  }
+  under() {
+    const deep = this.line - this.far,
+      // The edge of the rings that is nearest to the eye
+      top = this.far + (deep * NEAR) / (NEAR - this.head * 1.12 * 0.86),
+      wide = Math.min(this.W - 16, this.wide * this.metre * 1.12);
+    return { top, left: (this.W - wide) / 2, wide };
   }
   press(lane: number) {
-    this.cups[lane].held = true;
-    this.cups[lane].on = 1;
+    const c = this.cups[lane];
+    c.held = true;
+    c.on = 1;
+    c.v -= 3.2;
+    // Until it is known whether there was something there, it is only a key that goes down
+    c.tone.copy(WARM).multiplyScalar(0.55);
   }
   release(lane: number) {
     this.cups[lane].held = false;
   }
-  burst(lane: number, midi: number, exact: boolean) {
-    const tone = new Tone(tint(midi)),
+  burst(lane: number, gem: Gem, exact: boolean) {
+    const tone = new Tone(tint(gem.midi)),
       p = this.pops.reduce((a, b) => (b.age > a.age ? b : a)),
-      at = new Vector3(this.x(lane), 0.2, -NEAR);
+      at = new Vector3(this.x(lane), 0.2, -NEAR),
+      c = this.cups[lane];
     p.age = 0;
     p.tone = tone;
     p.is.position.set(at.x, 0, at.z);
+    c.tone.copy(tone);
+    c.fast += exact ? 5 : 2.6;
+    if (gem.end > gem.at) this.holding[lane] = gem;
+    else this.crush(lane, gem, tone, exact ? 13 : 6);
+    this.pulse(lane, tone, exact ? 1 : 0.6);
     this.strings[lane].swing.value.x = exact ? 0.13 : 0.08;
-    if (!this.look.calm) this.dust.throw(at, tone, exact ? 34 : 14, this.time, exact ? 1.15 : 0.8);
+    if (!this.look.calm) this.dust.throw(at, tone, exact ? 40 : 16, this.time, exact ? 1.2 : 0.8);
+  }
+  whole(lane: number, gem: Gem) {
+    const tone = new Tone(tint(gem.midi));
+    this.pulse(lane, tone, 1.7);
+    this.cups[lane].fast += 6;
+    this.holding[lane] = undefined;
+    this.crush(lane, gem, tone, 18);
+    this.strings[lane].swing.value.x = 0.16;
+    if (!this.look.calm) {
+      this.dust.throw(new Vector3(this.x(lane), 0.3, -NEAR), tone, 46, this.time, 1.5);
+      for (let i = 0; i < 26; i++) this.dust.rise(this.x(lane), -NEAR - Math.random() * 9, tone, this.time);
+    }
+  }
+  cheer() {
+    for (let i = 0; i < this.cups.length; i++) this.pulse(i, WARM, 1.5);
+    if (this.look.calm) return;
+    for (const k of [-1, 1])
+      for (let i = 0; i < 40; i++)
+        this.dust.rise((k * this.wide) / 2, -NEAR - Math.random() * 14, WARM, this.time);
+  }
+  /** It breaks, and goes down its hole */
+  private crush(lane: number, gem: Gem, tone: Color, n: number) {
+    const calm = this.look.calm;
+    this.struck.set(gem, { at: this.time, broken: n > 9 && !calm });
+    if (!calm) this.shards.break(new Vector3(this.x(lane), 0, -NEAR), tone, this.head, n, 0.75 + n / 40);
+  }
+  /** Light that goes away along a lane */
+  private pulse(lane: number, tone: Color, strength: number) {
+    const b = this.cups[lane].beam.uniforms;
+    b.uAt.value = 0;
+    b.uPulse.value = strength;
+    (b.uTone.value as Color).copy(tone);
   }
 
   /* ── The notes ── */
-  private skin(m: Gem, lost: boolean, hollow: boolean) {
-    const name = this.look.name?.(m.midi),
+  /** With its name on it, or its figure where only the rhythm counts */
+  private skin(m: Gem, lost: boolean) {
+    const name = this.look.name ? this.look.name(m) : written(m.d),
       colour = lost ? '#4a5358' : tint(m.midi),
-      k = `${colour}/${name}/${hollow}`;
+      k = `${colour}/${name}`;
     let x = this.enamels.get(k);
     if (!x) {
       x = new MeshStandardMaterial({
-        map: enamel(colour, name, hollow),
+        map: enamel(colour, name),
         roughness: lost ? 0.7 : 0.16,
         metalness: 0.1,
         envMapIntensity: lost ? 0.4 : 1.5,
@@ -889,35 +1039,17 @@ export class Hall implements Road {
   private shapes?: {
     dome: BufferGeometry;
     rim: BufferGeometry;
-    stem: BufferGeometry;
-    flag: BufferGeometry;
-    dot: BufferGeometry;
     bar: BufferGeometry;
   };
-  private bars3 = new Map<string, MeshStandardMaterial>();
   private coin(i: number): Coin {
     const had = this.coins[i];
     if (had) return had;
     if (!this.shapes) {
-      const dome = flatUv(new SphereGeometry(1, 40, 10, 0, Math.PI * 2, 0, Math.PI / 2)),
-        flag = new Shape();
-      flag.moveTo(0, 0);
-      flag.bezierCurveTo(0.08, -0.4, 0.75, -0.5, 0.52, -1.25);
-      flag.bezierCurveTo(0.56, -0.8, 0.2, -0.62, 0, -0.55);
+      const dome = flatUv(new SphereGeometry(1, 40, 10, 0, Math.PI * 2, 0, Math.PI / 2));
       this.shapes = {
         dome,
         rim: new TorusGeometry(1, 0.1, 10, 44).rotateX(Math.PI / 2),
-        stem: new CylinderGeometry(0.055, 0.055, 1, 8).translate(0, 0.5, 0),
-        flag: new ExtrudeGeometry(flag, {
-          depth: 0.07,
-          bevelEnabled: true,
-          bevelSize: 0.02,
-          bevelThickness: 0.02,
-          bevelSegments: 1,
-          curveSegments: 9,
-        }),
-        dot: new SphereGeometry(0.13, 14, 10),
-        bar: new BoxGeometry(1, 0.07, 1).translate(0, 0, -0.5),
+        bar: TUBE(),
       };
     }
     const s = this.shapes,
@@ -927,22 +1059,18 @@ export class Hall implements Road {
       top = new Mesh(s.dome, this.gold),
       rim = new Mesh(s.rim, this.gold),
       foot = new Mesh(s.dome, this.gold),
-      stem = new Mesh(s.stem, this.gold),
-      flags = [0, 1, 2].map(() => new Mesh(s.flag, this.gold)),
-      dot = new Mesh(s.dot, this.gold),
-      bar = new Mesh(s.bar, this.gold);
+      bar = new Mesh(s.bar, trail(this.u));
     foot.scale.set(1, -0.22, 1);
     top.scale.set(0.97, 0.34, 0.97);
     lying.add(top, rim, foot);
     lying.scale.set(1.12, 1, 0.84);
-    tilt.add(lying, stem, ...flags, dot);
+    tilt.add(lying);
     is.add(tilt, bar);
     this.world.add(is);
-    return (this.coins[i] = { is, tilt, gold: [rim, foot, stem, ...flags, dot], top, stem, flags, dot, bar });
+    return (this.coins[i] = { is, tilt, gold: [rim, foot], top, bar });
   }
   private notes(run: Run, now: number) {
     const r = this.head,
-      whole = !this.look.name,
       z = (t: number) => -NEAR - ((t - now) / run.rate) * SPEED,
       last = -END + 1;
     let n = 0;
@@ -953,12 +1081,18 @@ export class Hall implements Road {
       if (till > -0.8) continue;
       if (at < last) break;
       const held = g.is === 'hit' && long && run.down.get(g.lane) === g;
-      if (g.is === 'hit' && !held) continue;
+      // What is hit is squashed on its key, and is gone
+      if (g.is === 'hit' && !held && this.holding[g.lane] === g) {
+        // It was let go before its end
+        this.holding[g.lane] = undefined;
+        this.struck.set(g, { at: this.time, broken: false });
+      }
+      const old = g.is === 'hit' && !held ? (this.time - (this.struck.get(g)?.at ?? -9)) / 0.17 : 0;
+      if (old >= 1) continue;
       const lost = g.is === 'missed',
-        [base, dot] = written(g.d),
         c = this.coin(n++),
-        skin = this.skin(g, lost, whole && base >= 2),
-        near = held ? -NEAR : at,
+        skin = this.skin(g, lost),
+        near = g.is === 'hit' ? -NEAR : at,
         // They rise from the road far away, rather than coming out of nothing
         up = Math.min(1, (at - last) / 5);
       c.is.visible = true;
@@ -966,41 +1100,33 @@ export class Hall implements Road {
       c.tilt.scale.setScalar(r * (0.35 + 0.65 * up));
       c.tilt.rotation.x = 0.34;
       c.tilt.position.y = lost ? 0.02 : r * 0.36;
+      if (g.is === 'hit') {
+        // First it is flattened against the ring, and then it falls in
+        const flat = Math.min(1, old / 0.3),
+          fall = Math.max(0, (old - 0.3) / 0.7) ** 1.6,
+          part = held ? Math.min(1, Math.max(0, (now - g.at) / (g.end - g.at))) : 0,
+          beat = held && !this.look.calm ? 1 + 0.03 * Math.sin(this.time * 26) : 1,
+          wide = r * (held ? 0.92 - 0.1 * part : 0.92 + 0.2 * flat * (1 - fall) - 0.62 * fall) * beat;
+        c.tilt.scale.set(wide, r * (held ? 0.85 - 0.45 * part : 1 - 0.7 * flat), wide);
+        c.tilt.rotation.x = held ? 0.24 * (1 - part) : 0.2 * (1 - flat);
+        c.tilt.position.y = r * (held ? 0.14 - 0.18 * part : 0.3 - 0.24 * flat - 0.2 * fall);
+        c.top.visible = !(old && this.struck.get(g)?.broken);
+      } else c.top.visible = true;
       c.top.material = skin;
       for (const m of c.gold) m.material = lost ? skin : this.gold;
-      c.stem.visible = whole && base < 4;
-      const tall = 3.3;
-      if (c.stem.visible) {
-        c.stem.position.set(1.06, 0, 0);
-        c.stem.scale.set(1, tall, 1);
-      }
-      c.flags.forEach((f, i) => {
-        f.visible = whole && base <= 0.5 / 2 ** i;
-        if (f.visible) f.position.set(1.06, tall - i * 0.62, -0.03);
-      });
-      c.dot.visible = whole && dot;
-      if (dot) c.dot.position.set(1.62, 0.12, 0);
-      c.bar.visible = long;
-      if (long) {
-        const k = lost ? 'lost' : `${tint(g.midi)}${held ? '!' : ''}`;
-        let m = this.bars3.get(k);
-        if (!m) {
-          const t = lost ? '#3a4247' : tint(g.midi);
-          m = new MeshStandardMaterial({
-            color: t,
-            emissive: t,
-            emissiveIntensity: lost ? 0.05 : held ? 0.95 : 0.34,
-            roughness: 0.12,
-            metalness: 0.15,
-            transparent: true,
-            opacity: lost ? 0.35 : held ? 0.95 : 0.74,
-            envMapIntensity: 1.8,
-          });
-          this.bars3.set(k, m);
-        }
-        c.bar.material = m;
-        c.bar.scale.set(r * 0.62, 1, Math.max(0.05, near - Math.max(last, till)));
-        c.bar.position.y = -0.02;
+      c.bar.visible = long && !old;
+      if (c.bar.visible) {
+        const u = c.bar.material.uniforms,
+          far = near - Math.max(last, till),
+          part = held ? Math.min(1, Math.max(0, (now - g.at) / (g.end - g.at))) : 0;
+        c.bar.scale.set(r * 0.36, r * 0.3, Math.max(0.05, far));
+        c.bar.position.y = -0.04;
+        u.uLong.value = far;
+        u.uFull.value = far * (1 - (1 - part) ** 2.4);
+        u.uOn.value = held ? 1 : 0;
+        u.uLost.value = lost ? 1 : 0;
+        (u.uTone.value as Color).set(tint(g.midi));
+        if (held) this.full[g.lane] = [u.uFull.value, part];
       }
     }
     for (let i = n; i < this.coins.length; i++) this.coins[i].is.visible = false;
@@ -1013,8 +1139,10 @@ export class Hall implements Road {
     this.time += dt;
     u.uTime.value = this.time;
     /* The hall is lit by whoever plays: it wakes up as the notes are hit one after another */
-    const want = 0.4 + 0.6 * Math.min(1, run.streak / 30);
-    this.level += (want - this.level) * (1 - Math.exp(-dt * (want > this.level ? 0.9 : 0.5)));
+    const end = this.over,
+      want = end ? [0.08, 0.6, 0.85, 1][end.stars] : 0.4 + 0.6 * Math.min(1, run.streak / 30);
+    this.level += (want - this.level) * (1 - Math.exp(-dt * (end ? 1.3 : want > this.level ? 0.9 : 0.5)));
+    if (end) this.lens();
     const l = this.level,
       breath = calm ? 1 : 1 + 0.02 * Math.sin(this.time * 7.3) * Math.sin(this.time * 3.1);
     u.uLight.value.set(0.75 + 0.35 * l, (0.3 + 0.85 * l) * breath, 0.1 + 0.8 * l * l);
@@ -1063,6 +1191,7 @@ export class Hall implements Road {
     this.frets.instanceMatrix.needsUpdate = this.pearls.instanceMatrix.needsUpdate = true;
 
     this.notes(run, now);
+    this.tide += ((times(run.streak) === TOP && !calm ? 1 : 0) - this.tide) * (1 - Math.exp(-dt * 1.6));
     for (const [i, s] of this.strings.entries()) {
       const v = s.swing.value,
         held = run.down.has(i);
@@ -1072,10 +1201,38 @@ export class Hall implements Road {
       const c = this.cups[i],
         g = held ? run.down.get(i)! : null;
       if (!c.held) c.on = Math.max(0, c.on - dt * 5);
-      c.well.color.copy(g ? new Tone(tint(g.midi)) : WARM).multiplyScalar(0.1 + 0.6 * c.on);
-      c.is.position.y = -0.03 * c.on;
-      if (g && !calm && Math.random() < dt * 26)
-        this.dust.throw(new Vector3(this.x(i), 0.15, -NEAR), new Tone(tint(g.midi)), 1, this.time, 0.7);
+      if (g) c.tone.set(tint(g.midi));
+      // The key and the ring go on their springs, in steps that never get out of hand
+      for (let k = 0; k < 4; k++) {
+        const h = Math.min(dt, 0.04) / 4;
+        c.v += (-1500 * (c.y - (c.held ? -0.15 : 0)) - 46 * c.v) * h;
+        c.y += c.v * h;
+        c.fast += (-520 * c.wide - 20 * c.fast) * h;
+        c.wide += c.fast * h;
+      }
+      const wide = calm ? 1 : 1 + Math.max(-0.06, Math.min(0.2, c.wide));
+      c.is.scale.set(wide, 1, wide);
+      c.is.position.y = this.head * Math.max(-0.1, c.y * 0.6);
+      c.hole.uniforms.uOn.value = Math.max(c.on, c.charge);
+      (c.hole.uniforms.uTone.value as Color).copy(c.tone);
+      c.well.color.copy(c.on ? c.tone : WARM).multiplyScalar(0.35 * c.on);
+      c.charge += ((g ? 1 : 0) - c.charge) * (1 - Math.exp(-dt * (g ? 9 : 5)));
+      const [far, part] = this.full[i] ?? [0, 0],
+        b = c.beam.uniforms;
+      for (const m of [c.dial, c.plume]) {
+        m.uniforms.uOn.value = c.charge;
+        (m.uniforms.uTone.value as Color).copy(c.tone);
+      }
+      c.dial.uniforms.uPart.value = part;
+      if (g && b.uAt.value > 6) (b.uTone.value as Color).copy(c.tone);
+      b.uAt.value += dt * 34;
+      if (b.uAt.value > 36) b.uPulse.value = 0;
+      b.uFull.value = far;
+      b.uOn.value = c.charge;
+      b.uTide.value = this.tide;
+      if (g && !calm)
+        for (let k = dt * (30 + 50 * part); k > Math.random(); k--)
+          this.dust.rise(this.x(i), -NEAR - Math.random() * far, c.tone, this.time);
     }
     for (const p of this.pops) {
       p.age = Math.min(1, p.age + dt / 0.55);
@@ -1085,6 +1242,7 @@ export class Hall implements Road {
       p.ring.uniforms.uAge.value = p.age;
       p.ring.uniforms.uTone.value.copy(p.tone).multiplyScalar(0.9);
     }
+    this.shards.move(dt);
     this.render();
     this.pace(dt);
   }

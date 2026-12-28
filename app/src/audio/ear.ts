@@ -2,8 +2,9 @@ import tapUrl from './tap.worklet.js?url&no-inline';
 import type { Expected, Report } from './judge';
 import type { Take } from './ear.worker';
 import type { Place, Written } from './follow';
+import type { Awaited, Caught } from './catch';
 export type { Expected, Heard, Report, Verdict } from './judge';
-export type { Place, Take, Written };
+export type { Awaited, Caught, Place, Take, Written };
 
 /** Opens the microphone for as long as somebody is at the stand, and asks for a verdict when they stop */
 export class Ear {
@@ -14,6 +15,7 @@ export class Ear {
   private n = 0;
   private out: AudioNode | null = null;
   private tell: ((p: Place) => void) | null = null;
+  private caught: ((l: Caught[], note: number) => void) | null = null;
   private wait = new Map<
     number,
     { ok: (r: any) => void; no: (e: Error) => void; step?: (p: number) => void }
@@ -61,6 +63,7 @@ export class Ear {
       this.w = new Worker(new URL('./ear.worker.ts', import.meta.url), { type: 'module' });
       this.w.onmessage = ({ data: d }) => {
         if (d.place) return this.tell?.(d.place);
+        if (d.caught) return this.caught?.(d.caught, d.note);
         const p = this.wait.get(d.id);
         if (d.progress !== undefined) return p?.step?.(d.progress);
         this.wait.delete(d.id);
@@ -132,10 +135,17 @@ export class Ear {
   go(to: number) {
     this.w?.postMessage({ go: to });
   }
+  /** Says which of these notes sound, with the band sounding too, as soon as each one is known. `note`: what is heard in each moment, or 0 */
+  expect(notes: Awaited[], tuning: number, tell: (l: Caught[], note: number) => void) {
+    this.caught = tell;
+    this.node?.port.postMessage({ size: 1024 });
+    this.w?.postMessage({ await: notes, tuning });
+  }
   leave() {
-    this.tell = null;
+    this.tell = this.caught = null;
     this.node?.port.postMessage({ size: 4096 });
     this.w?.postMessage({ follow: null });
+    this.w?.postMessage({ await: null });
   }
   private ask<T>(m: object, step?: (p: number) => void): Promise<T> {
     const w = this.w;
