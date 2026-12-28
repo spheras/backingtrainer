@@ -7,7 +7,9 @@ import Levels from './Levels.vue';
 /** The filter at hand: the one that goes with the order in use */
 const p = defineProps<{ id: FacetId; name: string; options: Option[] }>();
 const emit = defineEmits<{ toggle: [string] }>();
-const some = computed(() => p.options.some((o) => o.on));
+const some = computed(() => p.options.some((o) => o.on)),
+  /** Those that would leave nothing, because of what is chosen in the other filters, are not offered */
+  there = computed(() => p.options.filter((o) => o.n || o.on));
 /** “Bach, Johann Sebastian” -> “Bach” */
 const last = (s: string) => s.split(', ')[0];
 </script>
@@ -23,10 +25,10 @@ const last = (s: string) => s.split(', ')[0];
   >
     <template v-if="id === 'author'"
       ><button
-        v-for="o in options"
+        v-for="o in there"
         :key="o.value"
         class="p"
-        :class="{ off: some && !o.on, zero: !o.n }"
+        :class="{ off: some && !o.on }"
         :aria-pressed="o.on"
         :aria-label="`${t(o.label)}: ${o.n}`"
         @click="emit('toggle', o.value)"
@@ -37,10 +39,9 @@ const last = (s: string) => s.split(', ')[0];
     >
     <template v-else
       ><button
-        v-for="o in options"
+        v-for="o in there"
         :key="o.value"
         class="chip o"
-        :class="{ zero: !o.n }"
         :aria-pressed="o.on"
         @click="emit('toggle', o.value)"
       >
@@ -74,9 +75,6 @@ const last = (s: string) => s.split(', ')[0];
 .o[aria-pressed='true'] .num {
   color: inherit;
   opacity: 0.65;
-}
-.zero:not([aria-pressed='true']) {
-  opacity: 0.4;
 }
 .who {
   gap: 6px;
