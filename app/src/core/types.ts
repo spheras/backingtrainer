@@ -278,6 +278,7 @@ export interface Profile {
 }
 export interface Settings {
   /** 'auto': the one of the browser */ lang: 'auto' | 'es' | 'en';
+  /** other instruments whose works are shown too, if they can be played on the one at hand */ beyond: string[];
   /** the library shows the whole catalogue, in this order (core/catalog.ts) */ whole: boolean;
   /** the library shows the exercises; the one that was last on the bench */ drills: boolean;
   bench: string;
@@ -315,6 +316,9 @@ export interface Settings {
   /** and these of its buttons */ told: string[];
   /** whoever teaches children says it aloud too */ tell: boolean;
   /** and how the score follows the player */ led: boolean;
+  /** the guide plays slurs, tongue and accents as the score says, and with vibrato */ phrasing: boolean;
+  vibrato: boolean;
+  /** of all that the app plays */ volAll: number;
   volBand: number;
   volSolo: number;
   volClick: number;

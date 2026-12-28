@@ -4,6 +4,7 @@ import { onBeforeUnmount, ref } from 'vue';
 import { engine } from '../audio/engine';
 import { useBusy } from '../core/awake';
 import { hark } from '../audio/hark';
+import { out } from '../audio/out';
 import { NOTES, toHz, toNote } from '../audio/pitch';
 import { profile, settings } from '../core/state';
 import ConcertA from '../ui/ConcertA.vue';
@@ -108,7 +109,7 @@ function hold(m: number) {
   gain = c.createGain();
   gain.gain.setValueAtTime(0, c.currentTime);
   gain.gain.linearRampToValueAtTime(0.2, c.currentTime + 0.08);
-  gain.connect(c.destination);
+  gain.connect(out(c));
   voices = [1, 2, 3].map((k, i) => {
     const o = c.createOscillator(),
       g = c.createGain();

@@ -7,7 +7,7 @@ import { plural, t, tone } from '../core/i18n';
 import { computed, nextTick, onBeforeUnmount, onMounted, reactive, ref, shallowRef, watch } from 'vue';
 import type { Bar, PieceCard, PieceInfo, Rating, Session, Take } from '../core/types';
 import { TimeMap, barAt, clamp, clicksOf, countIn, clickable } from '../core/time';
-import { download, pieceFiles, pieceInfo } from '../core/content';
+import { download, phrasedBy, pieceFiles, pieceInfo } from '../core/content';
 import { moveName } from '../core/works';
 import { following as nextDrill, ground } from '../core/exercises';
 import {
@@ -61,7 +61,7 @@ import {
 } from '../core/teacher';
 import { phrase } from '../core/teachers';
 import { hardest, nextRate } from '../core/practice';
-import { FLUTE, instrument } from '../core/teachers';
+import { FLUTE, instrument, phrases } from '../core/teachers';
 import { fingers } from '../core/touch';
 import { back, guards, route, swap } from '../core/nav';
 import Beat from '../ui/Beat.vue';
@@ -158,6 +158,19 @@ function setClick(x: number) {
 /** The scores of other people have this long to be drawn */
 const patience = props.card.library ? 20_000 : 0;
 /* ── Loading ─────────────────────────────────────────── */
+/** Of a duet, the voice that one does not play */
+async function accompany() {
+  const i = info.value!,
+    l = i.played?.[1] ?? i.second;
+  if (!l) return;
+  const other = await voice(
+    await phrasedBy(props.card, l, part.value === 2 ? 1 : 2),
+    (q) => map.sec(q),
+    e.ctx,
+    i.duration,
+  );
+  if (alive) await e.join(other, 'backing');
+}
 async function open() {
   try {
     let i = await pieceInfo(props.card);
@@ -175,11 +188,9 @@ async function open() {
       e.load(f.backing, f.solo, i.duration),
     ]);
     if (!alive) return;
-    if (i.second) {
-      const other = await voice(i.played?.[1] ?? i.second, (q) => map.sec(q), e.ctx, i.duration);
-      if (!alive) return;
-      await e.join(other, 'backing');
-    }
+    given = !!f.solo;
+    await accompany();
+    if (!alive) return;
     if (props.card.made && settings.drone) await hum();
     progress.value = 0.95;
     parsed.value = p;
@@ -867,6 +878,8 @@ const wanted = ref(false),
   sings = computed(() => !!info.value?.solo.length),
   solo = computed(() => wanted.value && settings.volSolo > 0.02);
 let unwanted = false,
+  /** the guide came recorded, and is not made here */ given = false,
+  /** it was made to be played in another way */ stale = false,
   resume = false,
   /** the guide has sounded in this take */ clouded = false;
 /** Not that long: the player goes on without it */
@@ -889,17 +902,17 @@ watch(solo, (on) => {
   if (on && phase.value === 'playing') clouded = true;
 });
 async function conjure() {
-  if (e.hasSolo || making.value || led.value) return;
+  if ((e.hasSolo && !stale) || making.value || led.value) return;
   // The music waits for it, and goes on from the same bar
   resume = phase.value === 'playing';
   if (resume) halt();
   making.value = true;
   made.value = 0;
-  unwanted = false;
+  unwanted = stale = false;
   try {
     const i = info.value!,
       x = await voice(
-        i.played?.[0] ?? i.solo,
+        await phrasedBy(props.card, i.played?.[0] ?? i.solo, part.value),
         (q) => map.sec(q),
         e.ctx,
         i.duration,
@@ -918,6 +931,22 @@ async function conjure() {
   }
   if (resume && alive && !unwanted && phase.value === 'ready') void play();
 }
+/** The guide, and the other voice of a duet, are made again */
+watch(
+  () => [settings.phrasing, settings.vibrato],
+  async () => {
+    if (given || !info.value) return;
+    stale = true;
+    if (info.value.second) {
+      const go = phase.value === 'playing';
+      if (go) halt();
+      await accompany();
+      if (rate.value !== 1) await e.prepare();
+      if (go && alive && !wanted.value && phase.value === 'ready') void play();
+    }
+    if (wanted.value && alive) void conjure();
+  },
+);
 let micAt = 0,
   judged = 0;
 async function open_ear(): Promise<boolean> {
@@ -2865,6 +2894,15 @@ const rated = (r: Rating) => {
       <p class="dim small">{{ t('The tempo changes, the pitch does not.') }}</p>
     </Sheet>
     <Sheet v-if="sheet === 'mix'" :title="t('Volumes')" @close="sheet = ''">
+      <label class="vol"
+        >{{ t('Overall')
+        }}<Slider
+          :label="t('Overall volume')"
+          :min="0"
+          :max="100"
+          :model-value="Math.round(settings.volAll * 100)"
+          @update:model-value="settings.volAll = $event / 100"
+      /></label>
       <template v-if="card.made"
         ><Toggle
           :model-value="settings.drone"
@@ -2905,6 +2943,15 @@ const rated = (r: Rating) => {
           :model-value="Math.round(settings.volSolo * 100)"
           @update:model-value="settings.volSolo = $event / 100"
       /></label>
+      <template v-if="!kids && phrases() && (sings || card.duo)"
+        ><Toggle
+          v-model="settings.phrasing"
+          :label="t('Phrase as the score says')"
+          :note="t('Slurs, tongue, accents and ends of phrases. Without it, the guide of before.')" /><Toggle
+          v-if="settings.phrasing"
+          v-model="settings.vibrato"
+          :label="t('Vibrato')"
+      /></template>
       <Toggle v-model="settings.click" :label="t('Metronome')" /><label v-if="settings.click" class="vol"
         >{{ t('Metronome')
         }}<Slider

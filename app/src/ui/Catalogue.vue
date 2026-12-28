@@ -4,12 +4,14 @@ import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
 import type { PieceCard } from '../core/types';
 import { arrange, BAR, folk, SORTS, type Sort } from '../core/catalog';
 import { pulses, type FacetId, type Option } from '../core/filter';
+import { foreign, moved, possible } from '../core/instruments';
 import { mmss } from '../core/time';
 import { settings, standing } from '../core/state';
 import Bar from './Bar.vue';
 import Cover from './Cover.vue';
 import Icon from './Icon.vue';
 import Level from './Level.vue';
+import Theirs from './Theirs.vue';
 const p = defineProps<{
   pieces: PieceCard[];
   opened: string | null;
@@ -53,6 +55,17 @@ const total = computed(() => {
   const m = Math.round(p.pieces.reduce((a, c) => a + c.duration, 0) / 60);
   return m < 60 ? `${m} min` : `${Math.floor(m / 60)} h ${m % 60} min`;
 });
+/** For which other instrument it is, and whether it had to be moved to fit in the one at hand */
+const whose = (c: PieceCard) => {
+  const x = foreign(c),
+    { page } = moved(c);
+  return [
+    x && t('For {0}', x.instrument.title.toLowerCase()),
+    page > 0 ? t('adapted: an octave higher') : page < 0 ? t('adapted: an octave lower') : x && t('as it is'),
+  ]
+    .filter(Boolean)
+    .join(' · ');
+};
 const under = (c: PieceCard) =>
   [
     c.subtitle && (sort.value === 'author' || c.subtitle.includes(c.composer) || folk(c))
@@ -105,8 +118,11 @@ const under = (c: PieceCard) =>
         /></span>
         <span class="tx"
           ><b>{{ c.title }}</b
-          ><span>{{ under(c) }}</span></span
+          ><span>{{ under(c) }}</span
+          ><span v-if="!possible(c)" class="never">{{ t('Impossible on your instrument') }}</span
+          ><span v-else-if="whose(c)" class="whose">{{ whose(c) }}</span></span
         >
+        <Theirs :card="c" />
         <Icon v-if="standing[c.id]?.fav" name="heart" fill :size="18" class="fav" />
         <span class="end"
           ><Level :n="c.level" /><span class="num">{{
@@ -118,6 +134,13 @@ const under = (c: PieceCard) =>
   </section>
 </template>
 <style scoped>
+.tx .whose {
+  color: var(--gold);
+}
+.tx .never {
+  color: var(--flame);
+  font-weight: 600;
+}
 .sum {
   margin-top: 16px;
   color: var(--dim);

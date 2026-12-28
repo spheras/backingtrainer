@@ -441,6 +441,52 @@
           },
           "maxItems": 40,
           "minItems": 1
+        },
+        "line": {
+          "type": "object",
+          "required": ["tones", "vibrato"],
+          "properties": {
+            "tones": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["midi", "at", "cycle", "cycles"],
+                "properties": {
+                  "midi": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 127
+                  },
+                  "at": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 60
+                  },
+                  "cycle": {
+                    "type": "integer",
+                    "minimum": 4,
+                    "maximum": 4000
+                  },
+                  "cycles": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 100000
+                  }
+                }
+              },
+              "maxItems": 40,
+              "minItems": 1
+            },
+            "vibrato": {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "minimum": -10,
+                "maximum": 10
+              },
+              "maxItems": 2000
+            }
+          }
         }
       }
     },

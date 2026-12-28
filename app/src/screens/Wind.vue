@@ -6,7 +6,7 @@ import cloth from '../assets/cloth.webp';
 import wood from '../assets/floor.webp';
 import { useBusy } from '../core/awake';
 import { folk } from '../core/catalog';
-import { pieceFiles, pieceInfo, pieceScore } from '../core/content';
+import { phrasedBy, pieceFiles, pieceInfo, pieceScore } from '../core/content';
 import { keepGame, playable, scoreOf } from '../core/games';
 import { starsOf, type Best } from '../core/hero';
 import { t } from '../core/i18n';
@@ -150,7 +150,7 @@ async function load() {
     if (!alive) return;
     if (!f.solo) {
       const x = await voice(
-        info.played?.[0] ?? info.solo,
+        await phrasedBy(c, info.played?.[0] ?? info.solo),
         (q) => map.sec(q),
         e.ctx,
         info.duration,

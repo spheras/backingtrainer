@@ -1,6 +1,7 @@
 import { computed, onBeforeUnmount, ref } from 'vue';
 import { engine } from '../audio/engine';
 import { hark } from '../audio/hark';
+import { out } from '../audio/out';
 import { toHz, toNote } from '../audio/pitch';
 import { voice, type Sung } from '../audio/voice';
 import { useBusy } from '../core/awake';
@@ -98,7 +99,7 @@ export function hearing() {
       src.buffer = b;
       // As far from concert pitch as the A one tunes to
       src.playbackRate.value = settings.a4 / 440;
-      src.connect(c.destination);
+      src.connect(out(c));
       src.start();
       const from = performance.now() + 1000 * (c.outputLatency || c.baseLatency || 0);
       deaf = from + end * 1000 + ECHOES;

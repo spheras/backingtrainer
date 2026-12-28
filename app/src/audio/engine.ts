@@ -1,6 +1,7 @@
 import createStretch, { type StretchNode } from 'signalsmith-stretch';
 import stretchUrl from '../../node_modules/signalsmith-stretch/SignalsmithStretch.mjs?url';
 import { SmoothClock } from '../core/time';
+import { out } from './out';
 
 createStretch.moduleUrl = new URL(stretchUrl, document.baseURI).href;
 
@@ -185,7 +186,7 @@ export class Engine {
     this.ctx = new AudioContext({ latencyHint: 'playback' });
     const c = this.ctx;
     this.out = c.createGain();
-    this.out.connect(c.destination);
+    this.out.connect(out(c));
     this.bandGain = c.createGain();
     this.soloGain = c.createGain();
     this.clickGain = c.createGain();
@@ -225,6 +226,7 @@ export class Engine {
   }
   /** A track made on the spot, in samples at the rate of `ctx`. If there is music sounding it joins in where it is. */
   async join(track: Float32Array<ArrayBuffer>, as: 'solo' | 'backing' = 'solo') {
+    if (this[as]) (as === 'solo' ? this.soloSlow : this.bandSlow).free(); // it had a copy of the one before
     const gen = this.gen,
       b = this.ctx.createBuffer(1, track.length, this.ctx.sampleRate),
       slow = as === 'solo' ? this.soloSlow : this.bandSlow;

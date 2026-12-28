@@ -88,7 +88,8 @@
         { "notes": [83], "press": ["t", "1"], "says": "The easiest one." },
         { "notes": [84], "press": ["1"], "half": ["t"], "name": "Easy", "kind": "German" }
       ],
-      "tones": [{ "midi": 72, "at": 0, "loop": [0.5, 1.5], "atk": 0.05 }]
+      "tones": [{ "midi": 72, "at": 0, "loop": [0.5, 1.5], "atk": 0.05 }],
+      "line": { "tones": [{ "midi": 72, "at": 0.2, "cycle": 84, "cycles": 900 }], "vibrato": [0, 1, 0, -1] }
     },
     "places": { "a": [20, 40, 50], "hold.head": [24, -0.5, 51] },
     "course": [

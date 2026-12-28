@@ -6,7 +6,6 @@ import { THEMES } from '../core/themes';
 import {
   childish,
   enter,
-  follow,
   kids,
   offline,
   pieces,
@@ -31,13 +30,13 @@ import { canStore, download } from '../core/content';
 import { keepAll } from '../core/libraries';
 import { home, tab } from '../core/nav';
 import { enrolled } from '../core/teacher';
-import { teacher, teachers, type Teacher } from '../core/teachers';
+import { teacher, teachers } from '../core/teachers';
 import { DRAWN, IMAGINED, PAINTERS } from '../core/portraits';
 import { built, canCheck, check, newer, renew, standalone } from '../core/pwa';
-import Face from '../ui/Face.vue';
 import Icon from '../ui/Icon.vue';
 import Install from '../ui/Install.vue';
 import Sheet from '../ui/Sheet.vue';
+import Instruments from '../ui/Instruments.vue';
 import Toggle from '../ui/Toggle.vue';
 import Slider from '../ui/Slider.vue';
 import ProfileForm from '../ui/ProfileForm.vue';
@@ -68,12 +67,6 @@ async function change(p: Profile) {
   await enter(p);
   await nextTick(); // the first page is another one for children, and for whoever goes without a teacher
   tab(home.value);
-}
-/** Whoever has no class also chooses an instrument: the one that the guide plays, and that the scores are written for */
-async function choose(x: Teacher) {
-  const { off } = tutorPrefs.value;
-  await follow(x);
-  await saveTutor({ off });
 }
 async function getAll() {
   stopIt.value = false;
@@ -202,25 +195,23 @@ async function full() {
         />
         <template v-if="(kids || tutorPrefs.off) && teachers.length > +!!teacher"
           ><h3>{{ t('Your instrument') }}</h3>
-          <div class="tt">
-            <button
-              v-for="x in teachers"
-              :key="x.id"
-              class="press"
-              :aria-pressed="x === teacher"
-              @click="choose(x)"
-            >
-              <Face :who="x.id" :size="76" /><b>{{ x.instrument.title }}</b
-              ><small>{{ x.name }}</small>
-            </button>
-          </div></template
-        >
+          <Instruments
+        /></template>
         <p v-else-if="!kids && !teacher" class="dim">
           {{ t('Each teacher comes with their library. You can add one below, in Libraries.') }}
         </p>
       </section>
       <section class="panel">
         <h2>{{ t('Sound') }}</h2>
+        <label class="vol"
+          >{{ t('Overall volume')
+          }}<Slider
+            :label="t('Overall volume')"
+            :min="0"
+            :max="100"
+            :model-value="Math.round(settings.volAll * 100)"
+            @update:model-value="settings.volAll = $event / 100"
+        /></label>
         <button class="it" @click="sheet = 'speaker'">
           <Icon name="speaker" /><span class="grow"
             ><b>{{ t('Speaker: {0}', t(speaker.name)) }}</b
@@ -507,32 +498,6 @@ section {
 h3 {
   font-size: 18px;
   margin: 16px 0 10px;
-}
-.tt {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-.tt button {
-  display: grid;
-  justify-items: center;
-  gap: 2px;
-  min-width: 128px;
-  padding: 14px 16px;
-  border-radius: 22px;
-  background: var(--card2);
-  border: 3px solid #0000;
-}
-.tt [aria-pressed='true'] {
-  border-color: var(--amber);
-}
-.tt b {
-  margin-top: 6px;
-  font: 700 19px/1.15 var(--display);
-}
-.tt small {
-  color: var(--dim);
-  font-size: 15px;
 }
 .ps {
   display: flex;

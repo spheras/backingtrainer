@@ -26,7 +26,7 @@ import { FACES, portrait, SCENES } from '../src/core/portraits';
 import { style } from '../src/core/eras';
 import { person } from '../src/core/people';
 import { altered, chosen, nothing, options, pulses, pick, signature, written } from '../src/core/filter';
-import { fits, interval, lift } from '../src/core/instruments';
+import { fits, interval, lift, nearest, possible } from '../src/core/instruments';
 import { checkBackup } from '../src/core/db';
 import type { Bar, PieceCard, Session } from '../src/core/types';
 
@@ -468,6 +468,26 @@ describe('filters of the catalogue', () => {
     expect(lift({ range: [72, 84] }, recorder)).toBe(0);
     expect(lift({ range: [90, 98] }, recorder)).toBe(-12);
     expect(lift({ range: [60, 90] }, recorder)).toBe(null);
+    expect(
+      [
+        [62, 79],
+        [72, 84],
+        [90, 98],
+        [62, 86],
+        [60, 90],
+      ].map((r) => nearest({ range: r as [number, number] }, recorder)),
+    ).toEqual([12, 0, -12, 12, 12]);
+  });
+  it('a piece is possible if it only goes a little higher than what is easy, and never lower than the instrument', () => {
+    const flute = { low: 60, high: 93 };
+    expect(
+      [
+        [60, 94],
+        [62, 96],
+        [59, 93],
+        [60, 97],
+      ].map((r) => possible({ range: r as [number, number] }, flute)),
+    ).toEqual([true, true, false, false]);
   });
   it('how far a score is written from what sounds, as an interval', () => {
     expect([0, 2, 9, -3, 12, 14, 21, -12, 24, -24].map(interval)).toEqual(

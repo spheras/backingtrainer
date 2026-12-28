@@ -1,7 +1,10 @@
-import { voiceNotes, voiceOf } from '../core/teachers';
+import type { How } from '../core/phrasing';
+import { lineNotes, voiceNotes, voiceOf } from '../core/teachers';
+import type { Phrased } from './line';
+import type { Order } from './line.worker';
 
-/** quarter, length in quarters, midi and, if it was measured from a performance, how strongly it is played */
-export type Sung = [q: number, d: number, midi: number, v?: number];
+/** quarter, length in quarters, midi; if it was measured from a performance, how strongly it is played; and if the score is known, how */
+export type Sung = [q: number, d: number, midi: number, v?: number, how?: How];
 export interface Tone {
   midi: number;
   /** seconds in the file */ at: number;
@@ -19,6 +22,8 @@ const MARK = 0.1,
   OUT = 0.22,
   LAST = 1.5,
   WET = 0.22;
+/** A little stronger on the beat, if nobody measured it */
+const usual = (q: number) => 0.75 + (q % 1 < 0.01 ? 0.06 : 0);
 const rest = () => new Promise<void>((ok) => setTimeout(ok));
 
 /** Dry notes over silence. Gives way now and then, so that the page keeps moving. */
@@ -38,7 +43,7 @@ export async function mix(
     busy = performance.now();
   for (let i = 0; i < 0.4 * rate; i++) if (Math.abs(x[i]) > Math.abs(x[mark])) mark = i;
   for (let k = 0; k < N.length; k++) {
-    const [q, d, midi, v = 0.75 + (q % 1 < 0.01 ? 0.06 : 0)] = N[k],
+    const [q, d, midi, v = usual(q)] = N[k],
       nx = N[k + 1];
     let a = sec(q),
       b = sec(q + d);
@@ -87,8 +92,7 @@ async function samples(ctx: BaseAudioContext) {
   const v = await voiceNotes();
   if (!v) return null;
   const id = `${v.id}/${ctx.sampleRate}`;
-  if (pack?.id !== id)
-    pack = { id, tones: v.tones, x: (await ctx.decodeAudioData(v.data)).getChannelData(0) };
+  if (pack?.id !== id) pack = { id, tones: v.says, x: (await ctx.decodeAudioData(v.data)).getChannelData(0) };
   return pack;
 }
 /** The same, to be played as they are, without making anything. `zero`: what is added to the `at` of each note, in seconds */
@@ -151,6 +155,39 @@ export function tongued(
   return out;
 }
 
+let breath: { id: string; left: Float32Array; right: Float32Array } | null = null;
+/** One line of breath (./line.ts), away from the page. null if it is not to be: without its notes, without knowing how to play them, or with
+ *  several at a time */
+async function line(
+  notes: Sung[],
+  sec: (q: number) => number,
+  ctx: BaseAudioContext,
+  seconds: number,
+  tell: (f: number) => void,
+): Promise<Float32Array<ArrayBuffer> | null> {
+  if (!notes.some((n) => n[4] !== undefined)) return null;
+  const N = notes.filter((n) => n[1] > 0).sort((a, b) => a[0] - b[0]);
+  if (N.some((n, i) => i && n[0] - N[i - 1][0] < 0.01)) return null;
+  const l = await lineNotes();
+  if (!l) return null;
+  const id = `${l.id}/${ctx.sampleRate}`;
+  if (breath?.id !== id) {
+    const b = await ctx.decodeAudioData(l.data);
+    breath = { id, left: b.getChannelData(0), right: b.getChannelData(1) };
+  }
+  const { left, right } = breath,
+    order: Order = {
+      notes: N.map(([q, d, m, v = usual(q), how = '']): Phrased => [sec(q), sec(q + d), m, v, how, q]),
+      seconds,
+      rate: ctx.sampleRate,
+      left,
+      right,
+      says: { tones: l.says.tones.map((t) => ({ ...t })), vibrato: [...l.says.vibrato] },
+      wet: WET,
+    };
+  return away(new Worker(new URL('./line.worker.ts', import.meta.url), { type: 'module' }), order, tell);
+}
+
 /** Mono, at the rate of the player. `tell`: how much is done, from 0 to 1 */
 export async function voice(
   notes: Sung[],
@@ -159,6 +196,8 @@ export async function voice(
   seconds: number,
   tell: (f: number) => void = () => {},
 ): Promise<Float32Array<ArrayBuffer>> {
+  const sung = await line(notes, sec, ctx, seconds, tell).catch(() => null);
+  if (sung) return sung;
   let dry: Float32Array<ArrayBuffer>;
   try {
     const s = await samples(ctx);
@@ -175,9 +214,15 @@ export async function voice(
 }
 
 /** Puts the notes in the hall, in a thread of its own. The browser can do it too, but it took five seconds for a long duet. */
-function roomy(x: Float32Array<ArrayBuffer>, rate: number, tell: (f: number) => void) {
+const roomy = (x: Float32Array<ArrayBuffer>, rate: number, tell: (f: number) => void) =>
+  // A copy: if it goes wrong, the dry notes are still here
+  away(
+    new Worker(new URL('./hall.worker.ts', import.meta.url), { type: 'module' }),
+    { x, rate, wet: WET },
+    tell,
+  );
+function away(w: Worker, order: unknown, tell: (f: number) => void) {
   return new Promise<Float32Array<ArrayBuffer>>((ok, no) => {
-    const w = new Worker(new URL('./hall.worker.ts', import.meta.url), { type: 'module' });
     w.onmessage = ({ data: d }) => {
       if (d.progress !== undefined) return tell(d.progress);
       w.terminate();
@@ -187,7 +232,7 @@ function roomy(x: Float32Array<ArrayBuffer>, rate: number, tell: (f: number) => 
       w.terminate();
       no(new Error(e.message));
     };
-    w.postMessage({ x, rate, wet: WET }); // a copy: if it goes wrong, the dry notes are still here
+    w.postMessage(order);
   });
 }
 

@@ -1,3 +1,4 @@
+import type { Sung } from '../audio/voice';
 import type { PieceCard, PieceInfo } from './types';
 import { db } from './db';
 import { pull, Trouble } from './door';
@@ -6,6 +7,9 @@ import { drawer, libraryOf } from './libraries';
 import { drillInfo, drillScore } from './exercises';
 import { lifted } from './instruments';
 import { pieceNow } from './once';
+import { phrased } from './phrasing';
+import { settings } from './state';
+import { phrases } from './teachers';
 import type { Traits } from './skills';
 
 const ROOT = new URL('./content/', document.baseURI).href;
@@ -211,6 +215,16 @@ export async function pieceScore(card: PieceCard, part = 1): Promise<ArrayBuffer
   if (card.made) return drillScore(card.id);
   if (card.imported) return (await (await db()).get('pieces', card.id))!.score.arrayBuffer();
   return get(card, card.duo && part === 2 ? 'score2.musicxml' : 'score.musicxml');
+}
+/** The notes of a part, each with the way of playing it that its score asks for. If the score cannot be had, as they were. */
+export async function phrasedBy(card: PieceCard, notes: Sung[], part = 1): Promise<Sung[]> {
+  if (!settings.phrasing || !phrases()) return notes;
+  try {
+    const l = phrased(new TextDecoder().decode(await pieceScore(card, part)), notes);
+    return settings.vibrato || l === notes ? l : l.map(([q, d, m, v, how]) => [q, d, m, v, `${how}n`]);
+  } catch {
+    return notes;
+  }
 }
 export async function pieceFiles(
   card: PieceCard,

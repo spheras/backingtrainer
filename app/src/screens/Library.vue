@@ -38,6 +38,8 @@ import {
   works,
 } from '../core/state';
 import { go, tab } from '../core/nav';
+import { foreign, possible } from '../core/instruments';
+import { teacherId } from '../core/teachers';
 import Catalogue from '../ui/Catalogue.vue';
 import Cover from '../ui/Cover.vue';
 import KidCover from '../ui/KidCover.vue';
@@ -45,10 +47,13 @@ import Filters from '../ui/Filters.vue';
 import Icon from '../ui/Icon.vue';
 import Install from '../ui/Install.vue';
 import Level from '../ui/Level.vue';
+import Others from '../ui/Others.vue';
 import Sheet from '../ui/Sheet.vue';
 import Shelves from '../ui/Shelves.vue';
 import Stars from '../ui/Stars.vue';
+import Theirs from '../ui/Theirs.vue';
 import Exercises from './Exercises.vue';
+import ForWhom from '../ui/ForWhom.vue';
 import Friends from '../ui/Friends.vue';
 defineProps<{ opened: string | null }>();
 const el = ref<HTMLElement>(),
@@ -86,7 +91,17 @@ const flat = (s: string) =>
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
     .toLowerCase();
-const all = computed(() => works.value.filter((p) => !kids.value || p.kids || p.imported));
+const suited = computed(() => works.value.filter((p) => !kids.value || p.kids || p.imported)),
+  /** Each instrument has its own works, and those of the others that were chosen. What cannot be played is never shown, but for what one has brought or has played already */
+  apt = computed(() =>
+    suited.value.filter((p) => {
+      const x = foreign(p)?.instrument.id;
+      if (p.imported || standing.value[p.id]?.last) return true;
+      return x ? settings.beyond.includes(x) && possible(p) : p.library === teacherId.value || possible(p);
+    }),
+  ),
+  /** Looked for by its name, it is always found */
+  all = computed(() => (text.value.trim() ? suited.value : apt.value));
 /** “Contrapunto canon”, so that they are also found by typing it */
 const sorts = (p: PieceCard) => {
   const l = voices(p);
@@ -230,6 +245,8 @@ const cover = (p: PieceCard, o: string | null) => (o === p.id ? { viewTransition
             settings.whole = $event;
           "
         />
+        <ForWhom />
+        <Others :pieces="suited" />
         <Install v-if="!whole" />
         <button v-if="hero && !whole" class="hero press" @click="openPiece(hero)">
           <Cover :card="hero" wide /><span class="ov"
@@ -295,7 +312,8 @@ const cover = (p: PieceCard, o: string | null) => (o === p.id ? { viewTransition
             <h2>{{ t('Picked for you') }}</h2>
             <div class="hs">
               <button v-for="(p, i) in ideas" :key="p.id" class="c press" @click="openPiece(p)">
-                <span class="art"><Cover :card="p" :now="i < 6" /></span><b>{{ p.title }}</b
+                <span class="art"><Cover :card="p" :now="i < 6" /><Theirs :card="p" /></span
+                ><b>{{ p.title }}</b
                 ><span class="m"><Level :n="p.level" />{{ mmss(p.duration) }}</span>
               </button>
             </div>
@@ -308,7 +326,8 @@ const cover = (p: PieceCard, o: string | null) => (o === p.id ? { viewTransition
             </h2>
             <div class="hs">
               <button v-for="p in list.slice(0, SOME)" :key="p.id" class="c press" @click="openPiece(p)">
-                <span class="art" :style="cover(p, opened)"><Cover :card="p" :now="p.id === opened" /></span
+                <span class="art" :style="cover(p, opened)"
+                  ><Cover :card="p" :now="p.id === opened" /><Theirs :card="p" /></span
                 ><b>{{ p.title }}</b
                 ><span class="m"><Level :n="p.level" />{{ t(p.composer) }}</span>
               </button>
@@ -471,7 +490,13 @@ h2 {
   text-align: left;
   display: block;
 }
+.art .theirs {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+}
 .art {
+  position: relative;
   display: block;
   aspect-ratio: 1;
   border-radius: var(--r);

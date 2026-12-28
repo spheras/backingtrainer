@@ -253,7 +253,7 @@ with tempfile.TemporaryDirectory() as tmp:
     T = t / "a/teacher"
     T.mkdir()
     ana = json.loads(json.dumps(DATA["teacher"]))
-    del ana["instrument"]["tones"]
+    del ana["instrument"]["tones"], ana["instrument"]["line"]
     ana["course"][0]["works"] = ["my-waltz"]
     ana["notes"] = {}
 

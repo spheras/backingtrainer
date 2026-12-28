@@ -7,7 +7,7 @@ import { didIf } from '../core/nursery';
 import { NOTES } from '../audio/pitch';
 import { voice } from '../audio/voice';
 import { engine } from '../audio/engine';
-import { pieceFiles, pieceInfo } from '../core/content';
+import { phrasedBy, pieceFiles, pieceInfo } from '../core/content';
 import { useBusy } from '../core/awake';
 import { t, tone } from '../core/i18n';
 import { signed } from '../core/catalog';
@@ -87,7 +87,7 @@ async function begin() {
     if (!alive) return;
     if (!f.solo) {
       const x = await voice(
-        info.played?.[0] ?? info.solo,
+        await phrasedBy(card.value!, info.played?.[0] ?? info.solo),
         (q) => map.sec(q),
         e.ctx,
         info.duration,

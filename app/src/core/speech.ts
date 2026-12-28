@@ -83,6 +83,8 @@ const voice = (who?: Speaker['who']) =>
 /** Whether this device can speak the language in use */
 export const speaks = () => !!voice();
 
+/** The volume of the app, which is known elsewhere */
+export const loud = ref(1);
 let turn = 0;
 /** Says it. Without a voice, only the mouth moves, and not for long: the text is there to be read. */
 export function say(text: string, aloud = false, by: Speaker = {}) {
@@ -97,6 +99,7 @@ export function say(text: string, aloud = false, by: Speaker = {}) {
   u.voice = v;
   u.lang = v.lang;
   u.rate = by.rate ?? 1.02;
+  u.volume = loud.value;
   // Where there is no man's voice, at least a deeper one
   u.pitch = by.who === 'man' && !HIS.test(v.name) ? 0.7 : (by.pitch ?? 1);
   // Browsers do not let a page speak before it is touched, and they do not say so

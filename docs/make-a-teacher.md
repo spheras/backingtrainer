@@ -30,6 +30,7 @@ teacher/
    model.glb         the same in three dimensions, to be turned with a finger (optional)
    ….webp            more drawings (optional)
    voice.mp3         a few notes of the instrument (optional)
+   line.mp3          the same notes, prepared to phrase with them (optional)
 ```
 
 One library has one teacher at the most. Whoever adds your library to the app finds your teacher at the desk of Maestro Tutti, who enrols people, beside all the others. One can be enrolled with as many teachers as one likes: each keeps the course, the level and the homework of their own class.
@@ -262,8 +263,11 @@ The easiest way is to draw each one whole, all alike, and cut out what changes w
 | `transpose` | Semitones from what sounds to what is written: `2` for a clarinet in B flat, `9` for an alto saxophone, `-12` for a soprano recorder, which is written an octave lower |
 | `fingerings` | For notes with more than one: `[{"notes": [70, 82], "names": ["1 + 1", "with the lever"]}]`. They are offered by the pencil when one writes on the score |
 | `tones` | The notes in `voice.mp3` |
+| `line` | The notes in `line.mp3` |
 
 With `voice.mp3` the guide plays with the sound of your instrument: a few notes held for two seconds, some four or five semitones apart, one after another with a silence in between (a minute at the most, 1 MB). It begins with a click at 0.1 seconds, because each browser adds a silence of its own. `tones` says where each one is, counting from 0.1 seconds before the click: `{"midi": 72, "at": 0.2, "loop": [0.8, 1.9], "atk": 0.04}`; between the two points of `loop` it goes round for as long as the note lasts, and `atk` is how long it takes to speak. Without it, the guide is a plain sound.
+
+With `line.mp3` as well, the guide phrases: it slurs, tongues, shortens and ends each phrase as the score asks, and its vibrato can be turned off. It is for instruments of breath, which play one note at a time. The file is in stereo and begins with the same click. On the left are the harmonics of each note from the second on, without the fundamental, which the app adds (as if it were of amplitude 1, at half its size); on the right, only the noise of the air (four times larger). Each note has to be exactly in tune and even, last a whole number of cycles, repeat for ever without a seam, and have a little of itself before and after. `line` says where they are: `{"tones": [{"midi": 74, "at": 6.4, "cycle": 75, "cycles": 1466}], "vibrato": [0, 0.9, …]}`, from the lowest to the highest, with `cycle` in samples at 44 100 a second; `vibrato` is the pitch of a real one, a hundred values a second, that begins and ends at the same point. `tools/bt/line.py`, in the project of the app, is how the ones of the flute were made.
 
 ## 7. Fingers and lessons
 

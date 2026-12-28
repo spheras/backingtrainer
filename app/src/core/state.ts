@@ -32,6 +32,7 @@ import { home, route, tab } from './nav';
 const DEFAULTS: Settings = {
   lang: 'auto',
   whole: false,
+  beyond: [],
   drills: false,
   bench: 'x.scale.G.major.1.legato',
   drone: true,
@@ -67,6 +68,9 @@ const DEFAULTS: Settings = {
   told: [],
   tell: true,
   led: false,
+  phrasing: true,
+  vibrato: true,
+  volAll: 1,
   volBand: 0.9,
   volSolo: 0.7,
   volClick: 0.7,

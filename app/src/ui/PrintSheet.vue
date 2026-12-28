@@ -3,7 +3,7 @@ import { nextTick, onBeforeUnmount, onMounted, ref, shallowRef, watch } from 'vu
 import type { PieceCard, PieceInfo } from '../core/types';
 import { pieceInfo, pieceScore } from '../core/content';
 import { interval } from '../core/instruments';
-import { saveFile } from '../core/save';
+import { download, shareable, shareFile } from '../core/save';
 import { profile, settings } from '../core/state';
 import { t, tone } from '../core/i18n';
 import { layoutScore, loadScore, type Parsed } from '../score/client';
@@ -50,6 +50,7 @@ let info: PieceInfo | undefined,
   icon: Ink | null | undefined,
   of = 0,
   pages: Page[] = [],
+  made: Promise<File> | undefined,
   turn = 0;
 /** The scores of other people have this long to be drawn */
 const patience = p.card.library ? 20_000 : 0;
@@ -178,6 +179,9 @@ async function make() {
       ...(names.value ? under(said.filter((n) => n.sys === i)) : []),
     ]);
     pages = compose(music);
+    // Made before it is asked for: the share panel only opens right after the touch
+    made = file();
+    made.catch(() => {});
     clear();
     shown.value = pages.map((g) =>
       URL.createObjectURL(new Blob([picture(g.ops, g.wide, g.high)], { type: 'image/svg+xml' })),
@@ -265,16 +269,26 @@ onBeforeUnmount(() => {
   turn++;
   clear();
 });
-async function save() {
+const PDF = 'application/pdf',
+  shares = shareable('score.pdf', PDF);
+async function file() {
   const name = [title(), author()].filter(Boolean).join(' - ');
-  await saveFile(
+  return new File(
+    [await pdf(pages, { title: title(), author: author() })],
     `${name
       .replace(/[\\/:*?"<>|·]+/g, ' ')
       .replace(/ {2,}/g, ' ')
       .trim()}.pdf`,
-    await pdf(pages, { title: title(), author: author() }),
-    'application/pdf',
+    { type: PDF },
   );
+}
+async function save() {
+  const f = await made!;
+  download(f.name, f);
+}
+async function send() {
+  const f = await made!;
+  if (!(await shareFile(f))) download(f.name, f);
 }
 async function print() {
   const f = document.createElement('iframe');
@@ -324,6 +338,8 @@ async function print() {
     <div class="acts">
       <button class="btn main" :disabled="busy" @click="save">
         <Icon name="download" />{{ t('Save the PDF') }}</button
+      ><button v-if="shares" class="btn soft" :disabled="busy" @click="send">
+        <Icon name="share" />{{ t('Share the PDF') }}</button
       ><button class="btn soft" :disabled="busy" @click="print">
         <Icon name="file" />{{ t('Print it') }}
       </button>
@@ -396,7 +412,7 @@ async function print() {
   gap: 10px;
 }
 .acts .btn {
-  flex: 1 1 180px;
+  flex: 1 1 170px;
 }
 .opt {
   display: grid;

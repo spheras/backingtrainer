@@ -1,5 +1,6 @@
 import { onBeforeUnmount } from 'vue';
 import { engine } from '../audio/engine';
+import { out } from '../audio/out';
 import { crisp, voice } from '../audio/voice';
 import type { Heard } from '../core/exam';
 
@@ -54,7 +55,7 @@ export function player() {
     b.copyToChannel(x as Float32Array<ArrayBuffer>, 0);
     src = c.createBufferSource();
     src.buffer = b;
-    src.connect(c.destination);
+    src.connect(out(c));
     src.start();
     const now = performance.now() + 1000 * (c.outputLatency || c.baseLatency || 0);
     return { count: now + 60, from: now + before * 1000, to: now + (before + long) * 1000 };

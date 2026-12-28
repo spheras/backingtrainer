@@ -350,6 +350,40 @@ export const ES: Record<string, string> = {
   'Let it play': 'Que suene',
   'Guide flute': 'Flauta guía',
   'Metronome volume': 'Volumen del metrónomo',
+  'It has notes that are impossible on your instrument.': 'Tiene notas imposibles para tu instrumento.',
+  'It has very high notes for your instrument.': 'Tiene notas muy agudas para tu instrumento.',
+  'Impossible on your instrument': 'Imposible en tu instrumento',
+  'For {0}': 'Para {0}',
+  'It is a work for {0}, from the library of {1}.': 'Es una obra para {0}, de la biblioteca de {1}.',
+  'as it is': 'tal como está',
+  'adapted: an octave higher': 'adaptada: una octava más arriba',
+  'adapted: an octave lower': 'adaptada: una octava más abajo',
+  'Works for other instruments': 'Obras para otros instrumentos',
+  'They are not shown': 'No se enseñan',
+  'Each instrument has its own works. Of the others, only those that can be played on yours are shown, each with the picture of its instrument.':
+    'Cada instrumento tiene sus obras. De los demás solo se enseñan las que se pueden tocar con el tuyo, cada una con el dibujo de su instrumento.',
+  '1 work that you can play': '1 obra que puedes tocar',
+  '{0} works that you can play': '{0} obras que puedes tocar',
+  Change: 'Cambiar',
+  'For {0}, with {1}': 'Para {0}, con {1}',
+  'The page is written in another key, so that on your instrument it sounds in its own.':
+    'La página está escrita en otra tonalidad, para que en tu instrumento suene en la suya.',
+  'The page is written an octave higher than the original, in the same key.':
+    'La página está escrita una octava más arriba que el original, en la misma tonalidad.',
+  'The page is written an octave lower than the original, in the same key.':
+    'La página está escrita una octava más abajo que el original, en la misma tonalidad.',
+  'The page is the original, and on your instrument it sounds an octave higher.':
+    'La página es la original, y en tu instrumento suena una octava más arriba.',
+  'The page is the original, and on your instrument it sounds an octave lower.':
+    'La página es la original, y en tu instrumento suena una octava más abajo.',
+  'Each instrument reaches some notes. If a piece does not fit in yours it is moved a whole octave, and its tune and its key stay the same.':
+    'Cada instrumento llega a unas notas. Si una obra no cabe en el tuyo se mueve una octava entera, y su melodía y su tonalidad siguen siendo las mismas.',
+  Overall: 'General',
+  'Overall volume': 'Volumen general',
+  'Phrase as the score says': 'Frasear como dice la partitura',
+  'Slurs, tongue, accents and ends of phrases. Without it, the guide of before.':
+    'Ligaduras, picados, acentos y finales de frase. Sin esto, la guía de antes.',
+  Vibrato: 'Vibrato',
   'Before starting': 'Antes de empezar',
   'No count-in': 'Sin claqueta',
   'One bar': 'Un compás',
@@ -375,6 +409,7 @@ export const ES: Record<string, string> = {
   'One page': 'Una página',
   '{0} pages': '{0} páginas',
   'Save the PDF': 'Guardar el PDF',
+  'Share the PDF': 'Compartir el PDF',
   'Which part': 'Qué voz',
   Small: 'Pequeñas',
   Large: 'Grandes',

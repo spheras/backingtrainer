@@ -27,6 +27,7 @@ import { back, go, tab } from '../core/nav';
 import { NAME, takeUp, teaching, today } from '../core/teacher';
 import { within } from '../core/coach';
 import { known as taught, taughtIn } from '../core/notes';
+import { fits } from '../core/instruments';
 import type { Ladder } from '../core/ladder';
 import { toRead } from '../core/reads';
 import { openBook } from '../core/theory';
@@ -37,9 +38,11 @@ import { Ear } from '../audio/ear';
 import WorkMark from '../ui/WorkMark.vue';
 import { warmUp } from '../score/client';
 import { engine } from '../audio/engine';
+import { out } from '../audio/out';
 import Asks from '../ui/Asks.vue';
 import Beat from '../ui/Beat.vue';
 import Cover from '../ui/Cover.vue';
+import ForWhom from '../ui/ForWhom.vue';
 import DrillCover from '../ui/DrillCover.vue';
 import KidCover from '../ui/KidCover.vue';
 import Icon from '../ui/Icon.vue';
@@ -52,10 +55,11 @@ const p = defineProps<{ card: PieceCard }>();
 const info = shallowRef<PieceInfo>(),
   asking = shallowRef(false),
   st = computed(() => stateOf(p.card.id));
-onMounted(async () => {
+const read = async () => (info.value = await pieceInfo(p.card).catch(() => undefined));
+onMounted(() => {
   warmUp();
   if (profile.value?.academy) void openBook().catch(() => {});
-  info.value = await pieceInfo(p.card).catch(() => undefined);
+  void read();
 });
 const hard = computed(() => (info.value ? hardest(st.value.heat, info.value.bars) : null));
 /** What makes it easy or hard besides the notes: how fast they come */
@@ -72,7 +76,7 @@ const stand = (x: { loop?: [number, number] | null; rate?: number; hand?: Ladder
 };
 /** The first note of it that one has not been taught, and where it is */
 const beyond = computed(() => {
-  if (!teaching.value || p.card.made || within(p.card)) return null;
+  if (!teaching.value || p.card.made || !fits(p.card) || within(p.card)) return null;
   const n = (info.value?.solo ?? []).map((s) => s[2]).find((m) => !taught.value.has(m) && taughtIn(m));
   return { lesson: n === undefined ? undefined : taughtIn(n) };
 });
@@ -127,7 +131,7 @@ async function hear() {
     if (sound !== mine) return;
     const n = e.ctx.createBufferSource();
     n.buffer = b;
-    n.connect(e.ctx.destination);
+    n.connect(out(e.ctx));
     n.onended = () => {
       if (sound === mine) hush();
     };
@@ -217,6 +221,7 @@ async function remove() {
             }}
           </button>
         </div>
+        <ForWhom v-if="!card.made" :card="card" @changed="read" />
         <p v-for="u in toRead(card.id)" :key="u.id" class="dim by">
           {{ t('To read it one needs to know: {0}.', u.title) }}
           <button class="lk" @click="go({ theory: `@${u.id}` })">{{ t('See it with Maestro Tutti') }}</button>

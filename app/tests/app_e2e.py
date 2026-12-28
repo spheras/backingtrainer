@@ -437,7 +437,7 @@ def catalogue(a):
     bar = lambda t: g.click(f'.bar button:has-text("{t}")')
     by = lambda t: g.click(f'.chips .chip:has-text("{t}")')
     short = lambda p: p["duration"] < 120
-    bach = lambda p: "Bach" in p["composer"]
+    bach = lambda p: p["composer"].endswith(("Sebastian Bach", "J. S. Bach"))
     by("Autor")
     a.wait(
         "document.querySelectorAll('.who img[src*=bach]').length && document.querySelectorAll('.who img').length > 25"
@@ -1667,6 +1667,114 @@ def solo(a):
     assert b.inner_text() == "Con flauta"
 
 
+def phrasing(a):
+    "the guide phrases as the score says: with and without its vibrato, and as before; a volume for everything; and in the page of a piece, for which instrument it is, and how far that is from its original"
+    g = a.g
+    away = "https://tutti-academy.github.io/tutti-recorder/"
+    a.flute()
+    a.flute(away, site=FLUTE.parent.parent / "tutti-recorder/site")
+    a.enter()
+    assert "con Aurelia" in g.inner_text(".w")
+    a.open("Dos voces enamoradas", False)
+    low = lambda: g.evaluate("Math.min(...__stand.parsed().notes.map(n => n[2]))")
+    who = g.locator(".body .w")
+    assert "con Aurelia" in who.inner_text() and not who.locator("small").count()
+    a.shot("phrasing-page")
+    g.click(".acts .main")
+    a.ready()
+    assert low() == 62
+    # What sounds, in short: its strength in each fifth of a second
+    HEARD = """(() => { const x = __stand.e.solo.getChannelData(0), n = __stand.e.ctx.sampleRate / 5 | 0, l = [];
+      for (let i = 0; i + n < x.length; i += n) { let s = 0; for (let k = i; k < i + n; k++) s += x[k] * x[k]; l.push(Math.sqrt(s / n)) } return l })()"""
+    apart = lambda x, y: sum(abs(p - q) for p, q in zip(x, y)) / sum(x)
+    t = time.time()
+    g.locator(".solo button >> nth=0").click()
+    a.wait("__stand.e.hasSolo")
+    print(f"   ready in {time.time() - t:.1f} s")
+    new = g.evaluate(HEARD)
+    assert max(new) > 0.05
+    a.wait('!document.querySelector(".mk")')
+
+    def switch(name):
+        g.evaluate("window.__was = __stand.e.solo")
+        g.click('[aria-label="Volúmenes y metrónomo"]')
+        g.click(f'dialog [role=switch]:has-text("{name}")')
+        a.wait("__stand.e.solo !== __was")
+        a.shot("phrasing-volumes")
+        g.keyboard.press("Escape")
+        a.wait('!document.querySelector(".mk")')
+        return g.evaluate(HEARD)
+
+    still, old = switch("Vibrato"), switch("Frasear")
+    print(
+        "   how different: without vibrato, as before:",
+        apart(new, still),
+        apart(new, old),
+    )
+    assert 0.001 < apart(new, still) < apart(new, old)
+    switch("Frasear")
+    assert apart(still, g.evaluate(HEARD)) < 1e-6, "it always sounds alike"
+    # At another speed what sounds is the one that was made last
+    g.evaluate("__stand.setRate(.7)")
+    g.evaluate("__stand.play(0)")
+    a.wait('__stand.s.where&&__stand.s.where.state=="play"')
+    assert g.evaluate(LEVEL) > 0.02
+    g.evaluate("__stand.pause()")
+    # Everything has a volume of its own, that reaches what is heard
+    g.click('[aria-label="Volúmenes y metrónomo"]')
+    g.locator('dialog input[aria-label="Volumen general"]').fill("0")
+    time.sleep(0.6)
+    assert any(x.get("volAll") == 0 for x in a.db("kv"))
+    g.locator('dialog input[aria-label="Volumen general"]').fill("100")
+    g.keyboard.press("Escape")
+    g.go_back()
+    # With another instrument it goes beyond, and the page stays where it was written
+    who.click()
+    fits(a, "phrasing-who")
+    g.click("dialog button:has-text('Bruno')")
+    a.wait("document.querySelector('.body .w small')")
+    says = who.inner_text()
+    print("  ", says.replace("\n", " | "))
+    assert "con Bruno" in says and "imposibles" in says
+    a.shot("phrasing-bruno")
+    g.click(".acts .main")
+    a.ready()
+    assert (
+        low() == 62
+        and g.evaluate("Math.min(...__stand.info().solo.map(n => n[2]))") == 74
+    )
+    # In the library, what cannot be played is left out, and it says how much and for whom
+    g.goto(URL)
+    g.click("nav >> text=Biblioteca")
+    g.wait_for_selector(".w")
+    assert "con Bruno" in g.inner_text(".w")
+    g.click(".two button >> nth=1")
+    g.wait_for_selector(".sum b")
+    n = lambda: int(g.inner_text(".sum b"))
+    few = n()
+    assert few > 100 and not g.locator(".theirs").count()
+    fits(a, "phrasing-library")
+    others = lambda: (
+        g.click("text=Obras para otros instrumentos"),
+        fits(a, "phrasing-instruments"),
+        g.click("dialog [role=switch]:has-text('Flauta travesera')"),
+        g.keyboard.press("Escape"),
+        g.wait_for_selector("dialog", state="detached"),
+    )
+    others()
+    g.wait_for_selector(".it .theirs img")
+    print("   for a recorder, and with those for others:", few, n())
+    assert n() > few + 50 and not g.locator(".tx .never").count()
+    fits(a, "phrasing-others")
+    others()
+    a.wait("!document.querySelector('.it .theirs')")
+    assert n() == few
+    # By its name everything is found, and says so
+    g.fill("input[type=search]", "Dos voces enamoradas")
+    g.wait_for_selector(".tx .never")
+    a.shot("phrasing-found")
+
+
 def duet(a):
     "two flutes: one voice is for the player and the other one sounds; they can be swapped, and the choice is remembered"
     g = a.g
@@ -2025,7 +2133,6 @@ def paper(a):
         return g.locator(".pp img").count()
 
     def saved(name):
-        g.evaluate("navigator.canShare = undefined")
         with g.expect_download() as d:
             g.click("text=Guardar el PDF")
         b = Path(d.value.path()).read_bytes()
@@ -2042,9 +2149,25 @@ def paper(a):
     a.flute()
     a.enter()
     a.open("Vals del adiós", stand=False)
+    # Where files cannot be shared the button is not there
+    g.evaluate("navigator.canShare = undefined")
     g.click(ASK)
     n = made()
-    assert n > 1 and saved("Vals del adiós - Frédéric Chopin.pdf")[0] == n
+    assert not g.locator("text=Compartir el PDF").count()
+    g.keyboard.press("Escape")
+    g.wait_for_selector("dialog", state="detached")
+    g.evaluate("""() => {
+        navigator.canShare = () => true;
+        navigator.share = async ({files: [f]}) => { window.sent = [f.name, f.type, f.size, navigator.userActivation.isActive]; };
+    }""")
+    g.click(ASK)
+    n = made()
+    name = "Vals del adiós - Frédéric Chopin.pdf"
+    pages, size = saved(name)
+    assert n > 1 and pages == n
+    g.click("text=Compartir el PDF")
+    a.wait("window.sent")
+    assert g.evaluate("sent") == [name, "application/pdf", size, True]
     fits(a, "paper")
     g.click("dialog >> text=Grandes")
     time.sleep(0.1)
@@ -5741,6 +5864,7 @@ ALL = [
     solo,
     taste,
     duet,
+    phrasing,
     work,
     looks,
     name,

@@ -1,4 +1,5 @@
 import { computed, reactive, shallowRef } from 'vue';
+import type { Line as Breath } from '../audio/line';
 import type { Tone } from '../audio/voice';
 import { OURS } from './homes';
 import { drawer, libraries, shelves, type Library } from './libraries';
@@ -179,6 +180,7 @@ export interface Instrument {
   }[];
   positions?: Position[];
   tones?: Tone[];
+  line?: Breath;
 }
 /** teacher.json, as it is checked by core/guard.ts */
 export interface Script {
@@ -440,8 +442,31 @@ async function clear(id: string, revision: string) {
 }
 /** Addresses of the drawings of each one, once they are here */
 const looks = reactive<Record<string, Record<string, string>>>({}),
-  dressing = new Map<string, Promise<void>>();
+  dressing = new Map<string, Promise<void>>(),
+  seen = new Set<string>();
 export const look = (id: string, picture: string): string | undefined => looks[id]?.[picture];
+async function drawing(id: string, f: string) {
+  const b = await file(id, f),
+    [w, h] = webpSize(b);
+  if (Math.max(w, h) > TUTOR.wide) throw new Refused(`${f}: too big`);
+  const url = URL.createObjectURL(new Blob([b], { type: 'image/webp' })),
+    i = new Image();
+  i.src = url;
+  await i.decode().catch(() => {});
+  return [f.slice(0, -5), url] as const;
+}
+/** Brings only the picture of their instrument, for a list: whoever has no class with them does not need the rest */
+export async function show(id: string): Promise<void> {
+  if (seen.has(id) || dressing.has(id) || !kept.value[id]?.files['instrument.webp']) return;
+  seen.add(id);
+  try {
+    const [k, url] = await drawing(id, 'instrument.webp');
+    if (looks[id]?.[k]) URL.revokeObjectURL(url);
+    else looks[id] = { ...looks[id], [k]: url };
+  } catch {
+    seen.delete(id); // without a connection it will be another time
+  }
+}
 /** Brings all of their drawings, decoded: a mouth that had to be fetched would come late */
 export function dress(id: string): Promise<void> {
   const k = kept.value[id];
@@ -449,16 +474,7 @@ export function dress(id: string): Promise<void> {
   let p = dressing.get(id);
   if (!p) {
     const all = Object.keys(k.files).filter((f) => f.endsWith('.webp')),
-      one = async (f: string) => {
-        const b = await file(id, f),
-          [w, h] = webpSize(b);
-        if (Math.max(w, h) > TUTOR.wide) throw new Refused(`${f}: too big`);
-        const url = URL.createObjectURL(new Blob([b], { type: 'image/webp' })),
-          i = new Image();
-        i.src = url;
-        await i.decode().catch(() => {});
-        return [f.slice(0, -5), url] as const;
-      };
+      one = (f: string) => drawing(id, f);
     p = (async () => {
       // The face and the instrument first, which are what is seen of somebody one does not know yet
       const first = all.filter((f) => /^(face|instrument)\./.test(f));
@@ -475,26 +491,30 @@ function undress(id: string) {
   for (const url of Object.values(looks[id] ?? {})) URL.revokeObjectURL(url);
   delete looks[id];
   dressing.delete(id);
+  seen.delete(id);
 }
-/** The notes with which the guide plays, in the instrument at hand; null if it has none, or if they cannot be brought now */
-/** Whose notes they would be, without opening them */
+/** Whose notes the guide would play with, without opening them */
 export const voiceOf = () => {
   const x = teacher.value;
   return x?.instrument.tones ? `${x.id}/${kept.value[x.id]?.revision}` : null;
 };
-export async function voiceNotes(): Promise<{ id: string; tones: Tone[]; data: ArrayBuffer } | null> {
-  const x = teacher.value;
-  if (!x?.instrument.tones) return null;
+/** The notes with which the guide plays, in the instrument at hand, or those with which it phrases; null if it has none, or if they cannot be
+ *  brought now */
+async function brought<T>(says: T | undefined, f: 'voice.mp3' | 'line.mp3') {
+  const id = teacher.value?.id;
+  if (!id || !says) return null;
   try {
-    const data = await file(x.id, 'voice.mp3'),
+    const data = await file(id, f),
       s = mp3Seconds(data);
-    return s && s <= 61
-      ? { id: `${x.id}/${kept.value[x.id].revision}`, tones: x.instrument.tones, data }
-      : null;
+    return s && s <= 61 ? { id: `${id}/${kept.value[id].revision}`, says, data } : null;
   } catch {
     return null;
   }
 }
+export const voiceNotes = () => brought(teacher.value?.instrument.tones, 'voice.mp3');
+export const lineNotes = () => brought(teacher.value?.instrument.line, 'line.mp3');
+/** Whether the guide of the one at hand can phrase */
+export const phrases = () => !!teacher.value?.instrument.line;
 /** Whether a library says that somebody teaches with it, and they are not here as they are now. Ours has somebody since the end of 2026: if it
  *  does not say so, what is here is from before. */
 export const lacking = (l: Library) =>

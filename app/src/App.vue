@@ -6,7 +6,7 @@ import { wear } from './core/themes';
 import { home, route, tab, type Tab } from './core/nav';
 import { drillCard } from './core/exercises';
 import { hired, stranger, teaching } from './core/teacher';
-import { hush } from './core/speech';
+import { hush, loud } from './core/speech';
 import { advised } from './core/pwa';
 import { award } from './core/honours';
 import { plan } from './core/agenda';
@@ -22,6 +22,11 @@ import Icon from './ui/Icon.vue';
 import Maestro from './ui/Maestro.vue';
 import Meadow from './ui/Meadow.vue';
 import { pic } from './core/friends';
+watch(
+  () => settings.volAll,
+  (v) => (loud.value = v ** 2),
+  { immediate: true },
+);
 const Progress = defineAsyncComponent(() => import('./screens/Progress.vue')),
   Tuner = defineAsyncComponent(() => import('./screens/Tuner.vue')),
   Settings = defineAsyncComponent(() => import('./screens/Settings.vue')),

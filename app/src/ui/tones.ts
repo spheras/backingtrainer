@@ -1,4 +1,5 @@
 import { onBeforeUnmount } from 'vue';
+import { out } from '../audio/out';
 import { plain, sampled } from '../audio/voice';
 import { settings } from '../core/state';
 
@@ -74,7 +75,7 @@ export function tones() {
     env.gain.linearRampToValueAtTime(loud, at + RISE);
     env.gain.setTargetAtTime(loud * 0.7, at + RISE, 0.06);
     env.gain.setTargetAtTime(0, at + long, FALL / 3);
-    src.connect(env).connect(cut).connect(c.destination);
+    src.connect(env).connect(cut).connect(out(c));
     src.start(0, from);
     src.stop(at + long + FALL * 2);
     now.push({ src, cut });
