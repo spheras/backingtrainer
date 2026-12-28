@@ -239,6 +239,10 @@ export async function pieceFiles(
   return { score, backing, solo };
 }
 
+/** Only its score, for whoever needs a few of its bars and not its music */
+export const pieceScore = async (card: PieceCard): Promise<ArrayBuffer> =>
+  card.imported || card.made ? (await pieceFiles(card)).score : get(card, 'score.musicxml');
+
 export async function stored(cards: PieceCard[]): Promise<Set<string>> {
   const out = new Set(cards.filter((x) => x.imported).map((x) => x.id)),
     keys = new Set<string>();

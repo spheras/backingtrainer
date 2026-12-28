@@ -16,7 +16,7 @@ Research and proposals written before the code. They say what was considered and
 | [notes.md](notes.md) | The instrument itself: lessons about holding it and playing each note, with the fingers drawn | Built |
 | [by-ear.md](by-ear.md) | Playing without a score: the echo, and question and answer | Built |
 | [exams.md](exams.md) | Exams of the academy and of each teacher, marks for the works, medals and certificates | Built |
-| [games.md](games.md) | Rhythm games: the rain of notes, with the real works, and the machine of rhythms | Built |
+| [games.md](games.md) | Games: the rain of notes, with the real works, and the machine of rhythms; and the score in the wind, a torn page that is put together by ear | Built |
 | [exercises.md](exercises.md) | Exercises of every kind written by the app itself | Step 1 built (path, bench, drone); steps 2 to 4 not started |
 | [live-ear.md](live-ear.md) | Lighting up the right notes while playing | Proposed; after the repair of the ear |
 | [annotations.md](annotations.md) | Writing on the score | Step 1 (stamps) built; the rest, not started |

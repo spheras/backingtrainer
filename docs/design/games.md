@@ -27,6 +27,27 @@ Built on 2026-12-27, asked for by the owner: rhythm games in which every note is
 - Works with several movements are not here yet, nor those without a band.
 - With keys too: the space bar, or `D F J K`.
 
+## The score in the wind
+
+Built on 2026-12-28: `screens/Wind.vue`, with the rules in `core/wind.ts` and the room in `ui/wind/`. A real work sounds and never stops. The wind has torn its page, and its pieces are on the floor: one listens, and touches the one that is sounding. What is learnt is to follow a score by ear without getting lost, and it asks for no speed and hardly any reading to begin with.
+
+| Way | On the floor | Pieces |
+|---|---|---|
+| Breeze | 3, as unlike as there are | Two bars or more, 5 s at least |
+| Wind | 4 | Two bars or more, 4 s |
+| Gale | 5, two of them from another work | Two bars or more, 4 s, the most alike |
+| Storm | 5, one of them from another work | One bar if it lasts 2.4 s, the most alike |
+
+- **How it is torn.** So many bars as it takes to last that, by fours rather than by threes; the notes before the first bar go with it; and as many as it takes for nearly every piece to have three notes. A piece with fewer than three notes is on the page from the beginning: nobody could recognise it.
+- **What sounds the same is the same.** Of two pieces with the same notes at the same moments, either is right, and they change places if they have to.
+- **The next two are always on the floor.** When the work has no more pieces to put there, some come from another one, of the same key and beat: the last piece would be found without listening.
+- **There is time.** A piece can still be placed for a good part of the following one, and then the wind takes it. There are no lives, and the work always gets to its end. A wrong touch only takes a little from the stars.
+- **The first time, the first piece goes by itself**, with its notes in red as they sound; the second one ends up stirring if it is not found. In the breeze, all of them do.
+- **The tune is heard**, with the voice of the guide and as loud as the band: without it nobody could know which piece it is.
+- **When it is over**, the page, with its gaps. It sounds from wherever it is touched, and the gaps can be tried again, from the piece before each one. The best result is how much of the page was put together (`<piece>:wind-<way>` in `profile.games`); the stars are those of the first try.
+- **What moves is optional**, here and on pausing: the wind and the light, and the noise of paper. With the system set to less movement, the pieces go straight to their place.
+- With keys, the numbers of the pieces.
+
 ## The machine of rhythms
 
 `screens/Beats.vue`, over `core/rhythm.ts`, the one of the exams. A bar comes, it is read, and it is tapped after the count. Each one right counts, they get harder, and there are three lives.

@@ -4,6 +4,57 @@ export const GAMES: Record<string, string> = {
   'Rain of notes': 'Lluvia de notas',
   'Tap the melody of a real work, with its band':
     'Pulsa la melodía de una obra de verdad, con su acompañamiento',
+  'The score in the wind': 'La partitura al viento',
+  'Follow a work by ear, and put its torn page together': 'Sigue una obra de oído y recompón su página rota',
+  Breeze: 'Brisa',
+  'Three pieces on the floor, very different from each other':
+    'Tres trozos en el suelo, muy distintos entre sí',
+  Wind: 'Viento',
+  'Four pieces, and some of them look alike': 'Cuatro trozos, y algunos se parecen',
+  Gale: 'Vendaval',
+  'Five pieces, and some have blown in from another work':
+    'Cinco trozos, y alguno ha llegado volando de otra obra',
+  Storm: 'Tormenta',
+  'The page is torn smaller, bar by bar if the music is slow':
+    'La página se rompe más pequeña: compás a compás, si la música es lenta',
+  'Put its torn page together': 'Recomponer su página rota',
+  'A work sounds and never stops. Its page is on the floor, in pieces: listen, and touch the one that is sounding.':
+    'Suena una obra y no se detiene. Su página está en el suelo, en trozos: escucha y toca el que está sonando.',
+  'Show me how it goes first': 'Enséñame antes cómo va',
+  'You have already put this page together, whole': 'Ya has recompuesto esta página entera',
+  'Your best page: {0}% of it': 'Tu mejor página: el {0} %',
+  'Wind and light that move': 'Viento y luz en movimiento',
+  'Noise of paper': 'Ruido de papel',
+  'Looking for the page…': 'Buscando la página…',
+  'Piece {0}': 'Trozo {0}',
+  'The wind has torn the page. The music will not wait for it.':
+    'El viento ha roto la página. La música no la va a esperar.',
+  'The beginning is already in its place. Listen.': 'El principio ya está en su sitio. Escucha.',
+  'Listen: this is the piece that is sounding': 'Escucha: este es el trozo que está sonando',
+  'Now you: which piece is sounding?': 'Ahora tú: ¿qué trozo está sonando?',
+  'That was the one. Now, on your own.': 'Era ese. Ahora, sin ayuda.',
+  'Not that one. Keep listening.': 'Ese no es. Sigue escuchando.',
+  'That one is from another work: {0}': 'Ese es de otra obra: {0}',
+  'Its moment has not come yet': 'A ese todavía no le toca',
+  'The wind has taken it. Listen to the next one.': 'Se lo ha llevado el viento. Escucha el siguiente.',
+  'The page': 'La página',
+  'Listen from the piece {0}': 'Escuchar desde el trozo {0}',
+  'Listen from the gap {0}': 'Escuchar desde el hueco {0}',
+  '{0} of {1} pieces in their place': '{0} de {1} trozos en su sitio',
+  'The page is whole': 'La página está entera',
+  'It took another try, and there are no gaps left.': 'Con otro intento, ya no queda ningún hueco.',
+  'Every piece in time, and without touching a wrong one.':
+    'Todos los trozos a tiempo, y sin tocar ninguno equivocado.',
+  'Every piece in time. Once you touched another one.': 'Todos los trozos a tiempo. Una vez tocaste otro.',
+  'Every piece in time. {0} times you touched another one.':
+    'Todos los trozos a tiempo. {0} veces tocaste otro.',
+  'The wind was quicker this time. Listen to the page from any gap, and try again.':
+    'Esta vez el viento fue más rápido. Escucha la página desde cualquier hueco y vuelve a probar.',
+  'The wind took the others. Touch a gap to hear what was there.':
+    'Los demás se los llevó el viento. Toca un hueco para oír lo que había.',
+  'Another work': 'Otra obra',
+  'Try the gap again': 'Volver a probar el hueco',
+  'Try the gaps again': 'Volver a probar los huecos',
   'The machine of rhythms': 'La máquina de ritmos',
   'Read them and tap them, with three lives': 'Léelos y púlsalos, con tres vidas',
   'Only the rhythm': 'Solo el ritmo',

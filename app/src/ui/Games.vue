@@ -13,6 +13,12 @@ defineProps<{ answer?: boolean }>();
       ><small>{{ t('Tap the melody of a real work, with its band') }}</small></span
     ><Icon name="next" :size="20" />
   </button>
+  <button class="row" @click="go({ wind: '' })">
+    <Icon name="wind" :size="22" /><span class="grow"
+      ><b>{{ t('The score in the wind') }}</b
+      ><small>{{ t('Follow a work by ear, and put its torn page together') }}</small></span
+    ><Icon name="next" :size="20" />
+  </button>
   <button class="row" @click="go({ game: 'beat' })">
     <Icon name="metronome" :size="22" /><span class="grow"
       ><b>{{ t('The machine of rhythms') }}</b

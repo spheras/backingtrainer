@@ -5476,10 +5476,134 @@ def games(a):
     assert not a.errors, a.errors
 
 
+def wind(a):
+    "the score in the wind: with fingers on a phone, a whole page; on a tablet, some pieces lost, a wrong one, a pause, the screen turned, and the gaps tried again"
+    g = a.g
+    # Which piece sounds is asked to the audio, not to the game
+    ASK = """() => { const w = window.__wind, m = window.__app?.where()?.media; if (!w || !w.room || m == null || !document.querySelector('.hand')) return null;
+      let k = -1; w.scraps.forEach((s, i) => { if (m >= s.at) k = i }); const s = w.scraps[k]; if (!s) return null;
+      const all = [...document.querySelectorAll('.hand')].map((e) => { const b = e.getBoundingClientRect(), x = w.scraps[+e.dataset.i];
+        return { i: e.dataset.i, x: b.x + b.width / 2, y: b.y + b.height / 2, w: Math.min(b.width, b.height), right: !!x && w.same(x, s) } })
+      return { k, is: w.round.is[k], since: m - s.at, left: s.until - m, all, glued: w.round.glued, wrong: w.round.wrong } }"""
+
+    def door(title):
+        g.click(".row:has-text('La partitura al viento')")
+        g.wait_for_selector(".ls .row")
+        fits(a, "wind-choose")
+        g.fill(".sr input", title)
+        a.wait("document.querySelectorAll('.ls .row').length == 1")
+        g.click(".ls .row")
+        g.wait_for_selector(".ways")
+        fits(a, "wind-door")
+
+    def play(lose=0, stop=None):
+        "touches the piece that sounds as soon as it is there, but for one of every `lose`"
+        found, seen, end = 0, set(), time.time() + 110
+        while not g.locator(".after").count():
+            assert time.time() < end, "it never ends"
+            s = g.evaluate(ASK)
+            if (
+                not s
+                or s["is"] != "coming"
+                or s["k"] in seen
+                or s["since"] < 0.6
+                or s["left"] < 0.5
+            ):
+                time.sleep(0.06)
+                continue
+            if stop and len(seen) >= stop[0]:
+                stop[1](s)
+                stop = None
+                continue
+            good = [x for x in s["all"] if x["right"]]
+            assert good, f"the piece that sounds is not on the floor: {s}"
+            assert all(x["w"] >= 40 for x in s["all"]), s
+            seen.add(s["k"])
+            if lose and len(seen) % lose == 0:
+                continue
+            g.touchscreen.tap(good[0]["x"], good[0]["y"])
+            is_ = g.evaluate("(k) => __wind.round.is[k]", s["k"])
+            assert is_ == "glued", (is_, s)
+            found += 1
+        return found, len(seen)
+
+    g.set_viewport_size({"width": 360, "height": 740})
+    a.enter(kids=False)
+    a.alone()
+    g.click("nav >> text=Biblioteca")
+    g.click("text=Ejercicios")
+    door("suenan las campanas")
+    g.click(".go")
+    g.wait_for_selector(".ps", timeout=40000)
+    # The first time, the first one goes by itself
+    a.wait("document.querySelector('.fg')", 25)
+    a.shot("wind-example")
+    n, seen = play()
+    print("  ", n, "pieces found, of", seen)
+    fits(a, "wind-end")
+    r = g.evaluate("({ is: __wind.round.is, wrong: __wind.round.wrong })")
+    assert n == seen >= 4 and set(r["is"]) == {"given", "glued"} and not r["wrong"], r
+    assert "La página está entera" in g.inner_text(".after")
+    (key, best), *_ = a.db("profiles")[0]["games"].items()
+    assert key == "bells-do-ring:wind-breeze", key
+    assert best["score"] == 100 and best["stars"] == 3, best
+    # And now it is heard from where it is touched
+    g.click(".pg button >> nth=2")
+    a.wait("document.querySelector('.pg .on') && __app.playing")
+    s = g.evaluate("[__app.where().media, __wind.scraps[2].at]")
+    assert abs(s[0] - s[1]) < 1.5, s
+    g.click(".hear")
+    assert not g.evaluate("__app.playing")
+    g.click("text='Otra obra'")
+    g.wait_for_selector(".ls .row")
+    g.click("header .btn")
+
+    # A tablet, with one of every three lost
+    g.set_viewport_size({"width": 1180, "height": 820})
+    door("Duerme, niñito")
+
+    def between(s):
+        bad = next(x for x in s["all"] if not x["right"])
+        g.touchscreen.tap(bad["x"], bad["y"])
+        now = g.evaluate("({ wrong: __wind.round.wrong, glued: __wind.round.glued })")
+        assert now == {"wrong": s["wrong"] + 1, "glued": s["glued"]}, now
+        g.click(".ps")
+        g.wait_for_selector(".box")
+        fits(a, "wind-pause")
+        was = g.evaluate("__app.playing")
+        assert not was
+        g.set_viewport_size({"width": 820, "height": 1180})
+        g.click(".box .main")
+        g.wait_for_selector(".ps")
+        a.wait("__app.where()?.state === 'play'")
+        a.shot("wind-turned")
+
+    g.click(".go")
+    g.wait_for_selector(".ps", timeout=40000)
+    n, seen = play(lose=3, stop=(2, between))
+    lost = g.evaluate("__wind.round.gaps.length")
+    print("  ", n, "found and", lost, "lost, of", seen)
+    fits(a, "wind-gaps")
+    assert lost == seen - n > 0 and g.locator(".pg .gap").count() == lost
+    assert g.evaluate("__wind.round.wrong") == 1
+    all_ = g.evaluate("__wind.scraps.length")
+    assert f"{all_ - lost} de {all_}" in g.inner_text(".after h2")
+    # Only the gaps, and with them the page is whole
+    g.click(".bt .main")
+    g.wait_for_selector(".ps", timeout=20000)
+    n, seen = play()
+    assert n == lost == seen, (n, seen, lost)
+    g.wait_for_selector("text=ya no queda ningún hueco")
+    best = a.db("profiles")[0]["games"]["schlaf-kindlein:wind-breeze"]
+    assert best["score"] == 100 and best["stars"] < 3, best
+    assert not a.errors, a.errors
+
+
 ALL = [
     awake,
     exam,
     games,
+    wind,
     english,
     panels,
     upgrade,

@@ -193,9 +193,13 @@ const cover = (p: PieceCard, o: string | null) => (o === p.id ? { viewTransition
 
       <template v-if="kids"
         ><Friends v-if="tutoring" @open="openPiece" />
-        <button class="btn soft big rain" @click="go({ hero: '' })">
-          <Icon name="spark" />{{ t('Rain of notes') }}
-        </button>
+        <div class="gms">
+          <button class="btn soft big rain" @click="go({ hero: '' })">
+            <Icon name="spark" />{{ t('Rain of notes') }}</button
+          ><button class="btn soft big" @click="go({ wind: '' })">
+            <Icon name="wind" />{{ t('The score in the wind') }}
+          </button>
+        </div>
         <div class="grid big">
           <button
             v-for="(p, i) in all"
@@ -576,8 +580,10 @@ h2 {
     display: none;
   }
 }
-.rain {
-  width: 100%;
+.gms {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 12px;
   margin-bottom: 18px;
 }
 </style>

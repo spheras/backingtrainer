@@ -301,6 +301,8 @@ export interface Settings {
   /** the ones that glide leave a tail */ tail: boolean;
   /** its colour, in fx/looks.ts */ tone: string;
   /** the note that sounds takes that colour */ lit: boolean;
+  /** in the score in the wind: what moves by itself, and the noise of the paper */ breeze: boolean;
+  rustle: boolean;
   fps: boolean;
   /** which defaults these settings have known, to bring the looks up to date once */ look: number;
   /** judge the playing with the microphone */ ear: boolean;

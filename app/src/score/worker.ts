@@ -27,6 +27,8 @@ export interface Parsed {
 export interface LayoutRequest {
   width: number;
   zoom: number;
+  /** each system is what the score says, and not what fits (score/torn.ts); `loose`: with its natural width */ written?:
+    'full' | 'loose';
 }
 export interface Laid {
   systems: string[];
@@ -39,10 +41,11 @@ const ready = createVerovioModule().then((m: any) => {
 let loaded = false,
   transpose = '';
 
-function setup(width: number, zoom: number) {
+function setup(width: number, zoom: number, written?: 'full' | 'loose') {
   // Every system is its own page: turning a note on repaints one line of music, not the whole piece
   kit.setOptions({
-    breaks: 'auto',
+    breaks: written ? 'encoded' : 'auto',
+    noJustification: written === 'loose',
     scale: Math.round(zoom * 40),
     pageWidth: Math.max(600, Math.round((width * 100) / (zoom * 40))),
     pageHeight: 100,
@@ -217,7 +220,7 @@ function read(req: LoadRequest): Parsed {
 
 function lay(r: LayoutRequest): Laid {
   if (!loaded) throw new Error('The score is missing');
-  setup(r.width, r.zoom);
+  setup(r.width, r.zoom, r.written);
   kit.redoLayout();
   const systems = Array.from({ length: kit.getPageCount() }, (_, i) => kit.renderToSVG(i + 1) as string);
   if (!systems.every(harmless))
