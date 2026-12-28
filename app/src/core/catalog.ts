@@ -3,7 +3,8 @@ import { LEVELS } from './practice';
 import { style, STYLES } from './eras';
 import { kindOf, length, letter, pace, pulses, type FacetId } from './filter';
 import { called, person } from './people';
-export { byline } from './people';
+import { byline } from './people';
+export { byline };
 
 /** Ways of going through the whole catalogue: each one sorts it and splits it under headings */
 export const SORTS = {
@@ -42,6 +43,8 @@ const words = new Intl.Collator('es', { numeric: true, sensitivity: 'base', igno
 /** “Basque folk song” already says that nobody signs it */
 export const folk = (c: PieceCard) =>
   /^traditional/i.test(c.composer) && /popular|tradicional|traditional|folk/i.test(c.subtitle);
+/** Whose it is, in few words, to be translated */
+export const signed = (c: PieceCard) => (folk(c) ? c.subtitle : byline(c.composer));
 
 const NOTES = 'CDEFGAB';
 const pitch = (k: string) => {

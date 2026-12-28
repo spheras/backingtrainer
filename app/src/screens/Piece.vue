@@ -199,6 +199,9 @@ async function remove() {
         </div>
         <button v-if="playable(card)" class="btn soft hard" @click="go({ hero: card.id })">
           <Icon name="spark" />{{ t('Tap it as a game') }}
+        </button>
+        <button v-if="playable(card)" class="btn soft hard" @click="go({ wind: card.id })">
+          <Icon name="wind" />{{ t('Put its torn page together') }}
         </button></template
       >
       <template v-else>
@@ -231,6 +234,9 @@ async function remove() {
         </button>
         <button v-if="playable(card)" class="btn soft hard" @click="go({ hero: card.id })">
           <Icon name="spark" />{{ t('Tap it as a game') }}
+        </button>
+        <button v-if="playable(card)" class="btn soft hard" @click="go({ wind: card.id })">
+          <Icon name="wind" />{{ t('Put its torn page together') }}
         </button>
         <div v-if="!card.moves && info?.solo.length" class="rd">
           <p class="dim">{{ t('First you read it, and then you play it') }}</p>

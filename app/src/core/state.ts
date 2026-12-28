@@ -57,6 +57,8 @@ const DEFAULTS: Settings = {
   fps: false,
   ear: false,
   lab: false,
+  breeze: true,
+  rustle: true,
   fingersSound: true,
   fingersNames: true,
   solid: false,

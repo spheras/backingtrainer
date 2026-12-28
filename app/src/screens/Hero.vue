@@ -10,16 +10,15 @@ import { engine } from '../audio/engine';
 import { pieceFiles, pieceInfo } from '../core/content';
 import { useBusy } from '../core/awake';
 import { t, tone } from '../core/i18n';
-import { byline } from '../core/people';
-import { folk } from '../core/catalog';
+import { signed } from '../core/catalog';
 import { back, go, guards, route } from '../core/nav';
-import { kids, pieces, settings, speaker, states } from '../core/state';
+import { kids, pieces, settings, speaker } from '../core/state';
 import { instrument } from '../core/teachers';
 import { mmss, TimeMap } from '../core/time';
 import type { PieceCard, PieceInfo } from '../core/types';
 import Cover from '../ui/Cover.vue';
 import Icon from '../ui/Icon.vue';
-import Level from '../ui/Level.vue';
+import Pick from '../ui/Pick.vue';
 import Stars from '../ui/Stars.vue';
 /** The melody of a work comes down the road, and is tapped as it arrives, with the band playing. What gets away is not heard. */
 type Is = 'choose' | 'door' | 'loading' | 'playing' | 'paused' | 'end' | 'failed';
@@ -43,25 +42,7 @@ const rate = computed(() => (slow.value ? 0.75 : 1)),
   e = engine();
 
 /* ── Choosing ── */
-const FEW = 24,
-  search = ref(''),
-  plain = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase(),
-  /** What one has played goes first, and then what is easy and short */
-  all = computed(() =>
-    pieces.value
-      .filter((c) => playable(c) && (!kids.value || c.kids))
-      .map((c) => ({ c, n: (states[c.id]?.plays ? 0 : 10) + c.level + (c.kids ? 0 : 1) + c.duration / 240 }))
-      .sort((a, b) => a.n - b.n)
-      .map((x) => x.c),
-  ),
-  list = computed(() => {
-    const q = plain(search.value.trim());
-    return (q ? all.value.filter((c) => plain(`${c.title} ${t(c.composer)}`).includes(q)) : all.value).slice(
-      0,
-      FEW,
-    );
-  }),
-  won = (c: PieceCard) => Math.max(0, ...WAYS.map((w) => scoreOf(c.id, w.id)?.stars ?? 0));
+const won = (c: PieceCard) => Math.max(0, ...WAYS.map((w) => scoreOf(c.id, w.id)?.stars ?? 0));
 function choose(c: PieceCard) {
   void go({ hero: c.id });
 }
@@ -308,7 +289,6 @@ const praise = computed(() =>
     ? ''
     : [t('It is a matter of practice'), t('Well done!'), t('Great!'), t('Bravo!')][result.value.stars],
 );
-const sub = (c: PieceCard) => (folk(c) ? c.subtitle : t(byline(c.composer)));
 </script>
 <template>
   <div v-if="is === 'choose' || is === 'door'" class="screen">
@@ -321,24 +301,10 @@ const sub = (c: PieceCard) => (folk(c) ? c.subtitle : t(byline(c.composer)));
         <p class="dim">
           {{ t('The melody comes down the road, with the band playing. Tap each note when it arrives.') }}
         </p>
-        <label class="sr"
-          ><Icon name="search" /><input v-model="search" type="search" :placeholder="t('Search')"
-        /></label>
-        <div class="panel ls">
-          <button v-for="c in list" :key="c.id" class="row" @click="choose(c)">
-            <i
-              class="dot"
-              :style="{ background: `linear-gradient(135deg, ${c.palette[0]}, ${c.palette[2]})` }"
-            /><span class="grow"
-              ><b>{{ c.title }}</b
-              ><small>{{ [sub(c), mmss(c.duration)].filter(Boolean).join(' · ') }}</small></span
-            ><Stars v-if="won(c)" :n="won(c)" :size="18" /><Level v-else :n="c.level" />
-          </button>
-          <p v-if="!list.length" class="dim">{{ t('There is nothing with that name') }}</p>
-        </div>
+        <Pick :won="won" @choose="choose" />
       </template>
       <template v-else>
-        <p class="dim">{{ [sub(card), mmss(card.duration)].filter(Boolean).join(' · ') }}</p>
+        <p class="dim">{{ [t(signed(card)), mmss(card.duration)].filter(Boolean).join(' · ') }}</p>
         <div class="ways" role="group" :aria-label="t('How')">
           <button
             v-for="w in WAYS"
@@ -456,41 +422,6 @@ h1 {
 .panel {
   margin: 0;
 }
-.sr {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 0 16px;
-  min-height: 52px;
-  border-radius: 18px;
-  background: var(--card);
-}
-.sr input {
-  flex: 1;
-  min-width: 0;
-  min-height: 50px;
-  background: none;
-  border: 0;
-  outline: 0;
-  color: inherit;
-  font: inherit;
-}
-.ls {
-  padding: 6px 14px;
-}
-.dot {
-  flex: none;
-  width: 42px;
-  height: 42px;
-  border-radius: 13px;
-}
-.ls .row {
-  width: 100%;
-  min-height: 60px;
-  text-align: left;
-}
-.row b,
-.row small,
 .ways b,
 .ways small {
   display: block;

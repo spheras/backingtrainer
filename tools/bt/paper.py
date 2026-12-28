@@ -129,6 +129,79 @@ def walnut():
     )
 
 
+def floor():
+    """Old oak boards, worn, for the room of the game of the wind (app/src/screens/Wind.vue)"""
+    ROWS, H = 6, N / 6
+    out = np.zeros((N, N, 3))
+    ys = np.arange(N)
+    grain = gaussian_filter(r.standard_normal((N, N)), (0.7, 60), mode="wrap")
+    fine = gaussian_filter(r.standard_normal((N, N)), (0.6, 14), mode="wrap")
+    pore = soft(gaussian_filter(r.standard_normal((N, N)), (0.6, 7), mode="wrap") * 7, 1.5, 3)
+    grain, fine = grain / grain.std(), fine / fine.std()
+    warp = gaussian_filter(r.standard_normal((N, N)), (16, 130), mode="wrap")
+    warp /= warp.std()
+    tones = [(150, 101, 60), (166, 115, 70), (139, 91, 53), (158, 110, 71), (173, 122, 76), (145, 98, 62)]
+    for k in range(ROWS):
+        a, b = round(k * H), round((k + 1) * H)
+        y = (ys[a:b] - a)[:, None] / (b - a)
+        joints = sorted(r.uniform(0, N, 2))
+        if joints[1] - joints[0] < 300 or joints[1] - joints[0] > N - 300:
+            joints[1] = (joints[0] + 480) % N
+            joints.sort()
+        for j, x0 in enumerate(joints):
+            w = int((joints[(j + 1) % 2] - x0) % N)
+            xs = (np.arange(w) + int(x0)) % N
+            u = np.arange(w)[None, :]
+            tone = np.array(tones[(k * 2 + j * 3 + 1) % 6], float) * r.uniform(0.93, 1.05)
+            # Each board is cut from its own tree: the rings are ellipses along it, more or less open, seen from the side
+            heart, spread = r.uniform(-0.4, 1.4), r.uniform(0.05, 0.16)
+            cx = r.uniform(0.2, 0.8) * w
+            ring = np.abs(y - heart) * r.uniform(5, 9) + ((u - cx) / w) ** 2 * spread * 22
+            ring = ring + 0.34 * warp[a:b][:, xs]
+            dark = (0.5 + 0.5 * np.cos(2 * np.pi * ring)) ** 3
+            v = 1 - 0.2 * dark + 0.05 * grain[a:b][:, xs] + 0.035 * fine[a:b][:, xs] - 0.17 * pore[a:b][:, xs]
+            if r.random() < 0.6:  # a knot, and the grain that goes round it
+                kx, ky, R = r.uniform(0.15, 0.85) * w, r.uniform(0.25, 0.75), r.uniform(5, 10)
+                d = np.hypot((u - kx) / 1.7, (y - ky) * (b - a))
+                v = v * (
+                    1 - 0.5 * np.exp(-((d / R) ** 2)) - 0.12 * np.exp(-(((d - 2.1 * R) / (0.6 * R)) ** 2))
+                )
+            # Worn in the middle, and with its edges rounded: they catch the light above and lose it below
+            e = np.minimum(y, 1 - y) * (b - a)
+            v = v * (1 + 0.05 * np.sin(np.pi * y)) + 0.13 * np.exp(-(((y * (b - a) - 3.5) / 1.6) ** 2))
+            v = v * (1 - 0.72 * np.exp(-((e / 1.7) ** 2)))
+            ends = np.minimum(u, w - 1 - u)
+            v = v * (1 - 0.66 * np.exp(-((ends / 1.6) ** 2)))
+            for nx in (13, w - 14):
+                for ny in (0.2, 0.8):
+                    d = np.hypot(u - nx, (y - ny) * (b - a))
+                    v = v * (1 - 0.72 * np.exp(-((d / 2.4) ** 4))) + 0.1 * np.exp(
+                        -((np.hypot(u - nx + 1.5, (y - ny) * (b - a) + 2.4) / 1.8) ** 2)
+                    )
+            c = tone * v[..., None]
+            c[..., 2] *= 1 - 0.07 * dark  # the late wood is redder
+            out[a:b][:, xs] = c
+    dust = 1 + 0.02 * cloud(60) + 0.012 * cloud(18) + 0.008 * cloud(1)
+    scratch = fibres(26, 30, 130, 1)
+    return mix(out * dust[..., None], (214, 178, 134), 0.16 * scratch)
+
+
+def cloth():
+    """The cloth of an old folder: threads over and under, some thicker than others"""
+    n = 256  # threads
+    p = N // n
+    i, j = np.indices((N, N))
+    over = ((i // p + j // p) % 2).astype(float)
+    thick = 1 + 0.12 * np.repeat(r.standard_normal(n), p)
+    weft = np.sin(np.pi * ((i % p) + 0.5) / p) * thick[:, None]
+    warp = np.sin(np.pi * ((j % p) + 0.5) / p) * thick[None, ::-1]
+    v = gaussian_filter(over * weft + (1 - over) * warp, 0.7, mode="wrap")
+    slub = gaussian_filter(r.standard_normal((N, N)), (0.8, 22), mode="wrap")
+    v = 0.8 + 0.26 * v + 0.035 * slub / slub.std() + 0.03 * cloud(40) + 0.02 * cloud(4)
+    worn = soft(cloud(90) + 0.4 * cloud(3), 0.8, 3.6)
+    return mix(np.array([47, 82, 92]) * v[..., None], (104, 134, 136), 0.3 * worn)
+
+
 ALL = dict(
     paper=paper,
     white=white,
@@ -137,6 +210,8 @@ ALL = dict(
     watercolour=watercolour,
     slate=slate,
     walnut=walnut,
+    floor=floor,
+    cloth=cloth,
 )
 
 

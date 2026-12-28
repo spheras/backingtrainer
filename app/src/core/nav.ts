@@ -15,6 +15,7 @@ export interface Route {
   /** the training of reading and rhythm: “rhythm.7”, a rung; '', both ladders */ train: string | null;
   /** playing by ear with the teacher, or the machine of rhythms */ game: Game | 'beat' | null;
   /** the rain of notes, with this work; '', to choose one */ hero: string | null;
+  /** the score in the wind, with this work; '', to choose one */ wind: string | null;
   /** an exam, “rhythm.2”; '', all of them */ exam: string | null;
   /** the medals and the certificates */ prizes: boolean;
   loop: [number, number] | null;
@@ -34,6 +35,7 @@ const HOME: Route = {
   train: null,
   game: null,
   hero: null,
+  wind: null,
   exam: null,
   prizes: false,
   loop: null,
