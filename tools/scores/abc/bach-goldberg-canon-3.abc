@@ -1,0 +1,14 @@
+X:1
+T:bach-goldberg-canon-3
+M:4/4
+L:1/8
+K:G
+V:1
+!mp!(BA) (Bc) dA (dc) | (Bd) g3(a/2g/2) f2!,! | !<(!(gf) (ga) bf (ba) | g(a/2b/2) !<)!c'3!,!(b/2a/2) bB | % 1
+(^cB) (c^d) eB (e=d) | c(d/2e/2) =f3!,!(e/2d/2) (e/2^f/2)!mp!g- | g!,! f2e (fg) (ag) | f2 e2 d4!,! | % 5
+!p!(BA) (Bc) dA (dc) | (Bd) g3(a/2g/2) f2!,! | !<(!(gf) (ga) bf (ba) | g(a/2b/2) !<)!c'3!,!(b/2a/2) bB | % 9
+(^cB) (c^d) eB (e=d) | c(d/2e/2) =f3!,!(e/2d/2) (e/2^f/2)g- | g!,! !p!f2e (fg) (ag) | f2 e2 d4!,! | % 13
+!mf!(fd) (ef) gd (ga) | be a3(g/2f/2) g z | z !mp!e2(d/2c/2) (B/2A/2G/2F/2) (G/2A/2B/2)G/2 | !p!E3/2F/2 ^D2 E z B2- | % 17
+B!,! A2^G A!<(!(c/2B/2) c/2(e/2d/2c/2) | B2 ^c2 d4- | d!,!g (fe) d(g/2f/2) (g/2a/2)!<)!b | ea Tf3/2g/2 g4!,! | % 21
+!mp!(fd) (ef) gd (ga) | be a3(g/2f/2) g z | z !mp!e2(d/2c/2) (B/2A/2G/2F/2) (G/2A/2B/2)G/2 | !p!E3/2F/2 ^D2 E z B2- | % 25
+B!,! A2^G A!<(!(c/2B/2) c/2(e/2d/2c/2) | B2 ^c2 d4- | d!,!g (fe) d!<)!(g/2f/2) (g/2a/2)!f!b | ea Tf3/2g/2 Hg4 |] % 32

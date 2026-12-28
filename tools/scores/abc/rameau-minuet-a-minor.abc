@@ -1,0 +1,19 @@
+X:1
+T:Menuet
+C:Jean-Philippe Rameau
+M:3/4
+L:1/8
+K:Am
+!mf!(ed) .c.e .B.e | .c.e .B.e .A.e | (fe) (dc) (BA) | !mp!M^G2 (^FG) ME2!,! | % 4
+!mp!(AG) .^F.A .B.^G | !<(!(cB) .A.c .d.B | (cd) !<)!{e}d3 (c/2d/2) | !f!e6!,! || % 8
+!p!(ed) .c.e .B.e | .c.e .B.e .A.e | (fe) (dc) (BA) | M^G2 (^FG) ME2!,! | % 12
+!p!(AG) .^F.A .B.^G | !<(!(cB) .A.c .d.B | (cd) !<)!{e}d3 (c/2d/2) | !mf!e6!,! || % 16
+!mp!(gf) .e.g .d.g | .^c.g .B.g (AB) | (^cd) (ef) .g.e | {e}f3 .e Md2!,! | % 20
+!p!(fe) .d.f .c.f | .B.f .A.f (GA) | !<(!(Bc) (de) .f.d | !<)!{d}e3!mp! .d Mc2!,! || % 24
+!mf!(gf) .e.g .d.g | .^c.g .B.g (AB) | (^cd) (ef) .g.e | {e}f3 .e Md2!,! | % 28
+!mp!(fe) .d.f .c.f | .B.f .A.f (GA) | !<(!(Bc) (de) .f.d | !<)!{d}e3!mf! .d Mc2!,! || % 32
+!p!(ed) .c.e .B.e | .c.e .B.e .A.e | (fe) (dc) (BA) | M^G2 (^FG) ME2!,! | % 36
+!p!(AG) .^F.A .B.^G | !<(!(cB) .A.c .d.B | (cd) !<)!{e}d3 (c/2d/2) | !mf!e6!,! | % 40
+!mf!(gf) .e.g .d.g | .^c.g .B.g (AB) | !<(!(^cd) (ef) .g.e | !<)!{e}f3!f! .e Md2!,! | % 44
+!mp!(fe) .d.f .c.f | .B.f .A.f (GA) | !<(!(Bc) (de) .f.d | !<)!{d}e3!mf! .d Mc2!,! | % 48
+!f!(ed) .c.e .B.e | !>(!.c.e .^G.e .A.e | (dc) {c}B3 .A | !>)!A6 |] % 52

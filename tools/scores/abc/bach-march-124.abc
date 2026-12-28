@@ -1,0 +1,17 @@
+X:1
+T:bach-march-124
+M:2/2
+L:1/8
+K:G
+V:1
+!f!L.d.G.G.G G(fge) | L.d.G.G.G G(dec) | .B z .B.d .g.d g(a/2b/2) | !>(!(ag) (fe) d2 c2!>)!!,! | % 1
+!mf!L.B.G.G.g L.g.G.G.g | L.g.^c.c.g L.g.A.A.g | !<(!f2 (ed) T^c3d!<)!!,! | !f!.d.A.A.F .F.A.A.F | % 5
+D8!,! | !mf!L.d.G.G.G G(fge) | L.d.G.G.G G(dec) | .B z .B.d .g.d g(a/2b/2) | % 9
+!>(!(ag) (fe) d2 c2!>)!!,! | !mf!L.B.G.G.g L.g.G.G.g | L.g.^c.c.g L.g.A.A.g | !<(!f2 (ed) T^c3d!<)!!,! | % 13
+!f!.d.A.A.F .F.A.A.F | D8!,! | !mp!L.d.A.A.A .d.F.F.F | .d.D.D.D (DEFG) | % 17
+!<(!(AG) (AB) (cB) (cd) | {c}B2 (AB)!<)! G(def)!,! | !f!L.g.d.d.d .g.B.B.B | .g.G.G.G G(ABc) | % 21
+!<(!(dc) (de) (=fe) (fg) | {=f}e2 (de)!<)! !f!(cB) (cd)!,! | !mf!L.e.c.c.A A.f(fg) | L.d.B.B.G G.f(fg) | % 25
+c2 (BA) TA3G!,! | !f!.g.d.d.B .B.d.d.B | G8!,! | !p!L.d.A.A.A .d.F.F.F | % 29
+.d.D.D.D (DEFG) | !<(!(AG) (AB) (cB) (cd) | {c}B2 (AB)!<)! G(def)!,! | !mf!L.g.d.d.d .g.B.B.B | % 33
+.g.G.G.G G(ABc) | !<(!(dc) (de) (=fe) (fg) | {=f}e2 (de)!<)! !f!(cB) (cd)!,! | !mf!L.e.c.c.A A.f(fg) | % 37
+L.d.B.B.G G.f(fg) | c2 (BA) TA3G!,! | !f!.g.d.d.B .B.d.d.B | G8 |] % 41

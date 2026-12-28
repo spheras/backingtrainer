@@ -1,0 +1,26 @@
+{
+  "title": "A New Minuet",
+  "subtitle": "In D minor · for three voices",
+  "composer": "attributed to Henry Purcell",
+  "forms": [
+    "counterpoint"
+  ],
+  "key": "d",
+  "bpm": 120,
+  "beat": 1,
+  "palette": [
+    "#2d2a45",
+    "#8e86b5",
+    "#f3e4cf"
+  ],
+  "ambience": "stars",
+  "about": "Three voices and hardly any notes: ideal to hear what each one does. You come down three steps, F, E, D, and the clarinet comes down with you a little below; the bassoon holds the floor. When you stop on a long note the clarinet moves by itself, and in the second part it answers you with your own turn of five notes two bars later. Play the crotchets light and separate and the quavers joined, and breathe every four bars.",
+  "rights": "Work in the public domain. Arranged for flute, clarinet and bassoon for this app from a transcription of the MuseScore community in the PDMX dataset, marked as in the public domain; the bass of bars 3, 11, 23 and 35 is ours.",
+  "es": {
+    "title": "Un nuevo minueto",
+    "subtitle": "En re menor · para tres voces",
+    "about": "Tres voces y muy pocas notas: ideal para oír qué hace cada una. Tú bajas tres pasos, fa, mi, re, y el clarinete baja contigo un poco por debajo; el fagot sostiene el suelo. Cuando te paras en una nota larga, el clarinete se mueve solo, y en la segunda parte te responde dos compases después con tu mismo giro de cinco notas. Toca las negras ligeras y separadas y las corcheas ligadas, y respira cada cuatro compases."
+  },
+  "collection": "Counterpoint",
+  "pedal": false
+}

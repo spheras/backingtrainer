@@ -1,0 +1,23 @@
+M:4/4
+L:1/8
+K:Dm
+V:vn svn
+z8 | z2 La2 Md3 (e/2 f/2) | (e/2 d/2 ^c/2 =B/2) (A G) (F E) (E/4 D/4 E/4 D/4 E/4 D/4 ^C/4 D/4) | E4- E (G F E) | % 1
+.E (e d ^c) .c (b a g) | a4- a (^c d) .B | .A (f g) .e .f (a b) .g | a3 .^c .d !<)!.d' .e .^c' | % 5
+.d' .D (F A) d2 z2 | z2 La2 Md3 (e/2 f/2) | (e/2 d/2 ^c/2 =B/2) (A G) (F E) (E/4 D/4 E/4 D/4 E/4 D/4 ^C/4 D/4) | E4- E (G F E) | % 9
+.E (e d ^c) .c (b a g) | a4- a (^c d) .B | .A (f g) .e .f (a b) .g | a3 .^c .d .d' .e .^c' | % 13
+.d' .D (F A) d2 z2 | z2 La2 Md3 (e/2 f/2) | (e/2 d/2 ^c/2 =B/2) (A G) (F E) (E/4 D/4 E/4 D/4 E/4 D/4 ^C/4 D/4) | E4- E (G F E) | % 17
+.E (e d ^c) .c (b a g) | a4- a (^c d) .B | .A (f g) .e .f (a b) .g | !<)!a3 .^c .d .d' .e .^c' | % 21
+.d' .D (F A) d2 z2 | z2 La2 Md3 (e/2 f/2) | (e/2 d/2 ^c/2 =B/2) (A G) (F E) (E/4 D/4 E/4 D/4 E/4 D/4 ^C/4 D/4) | E4- E (G F E) | % 25
+.E (e d ^c) .c (b a g) | a4- a (^c d) .B | .A (f g) .e .f (a b) .g | a3 .^c .d !<)!.d' !to:.94!.e .^c' | % 29
+.d' .D !end:.8!(F A) !>)!Hd2 z2 |] % 33
+V:vc vc clef=bass
+!mp!MD,4 MF,4 | MA,4 MB,4 | M^C,4 z2 A,2 | M^G,4 M=G,4 | % 1
+M^F,4 M=F,4- | F,2 (E,2 _E,2 D,2) | !<(!^C,2 A,,2 D,2 MG,2- | G,2 MF,4 E,2 | % 5
+!p!MD,4 MF,4 | MA,4 MB,4 | M^C,4 z2 A,2 | M^G,4 M=G,4 | % 9
+M^F,4 M=F,4- | F,2 (E,2 _E,2 D,2) | ^C,2 A,,2 D,2 MG,2- | G,2 MF,4 E,2 | % 13
+!p!MD,4 MF,4 | MA,4 MB,4 | M^C,4 z2 A,2 | M^G,4 M=G,4 | % 17
+!<(!M^F,4 M=F,4- | F,2 (E,2 _E,2 D,2) | ^C,2 A,,2 D,2 MG,2- | G,2 MF,4 E,2 | % 21
+!mf!MD,4 MF,4 | MA,4 MB,4 | M^C,4 z2 A,2 | M^G,4 M=G,4 | % 25
+M^F,4 M=F,4- | F,2 (E,2 _E,2 D,2) | !<(!^C,2 A,,2 D,2 MG,2- | G,2 MF,4 E,2 | % 29
+!>(!HMD,6 z2 |] % 33

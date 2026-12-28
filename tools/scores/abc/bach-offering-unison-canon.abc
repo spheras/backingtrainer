@@ -1,0 +1,15 @@
+X:1
+T:bach-offering-unison-canon
+M:4/4
+L:1/8
+K:Dm
+V:1
+z2 !mf!a2 d3(e/2f/2) | (e/2d/2^c/2=B/2) (AG) (FE) T(D3/2^C/4D/4) | E4- E!,!(G FE) | .E(e d^c) .c(b ag) | % 1
+a4- a!,!(^c d).B | !<(!.A(f g).e .f(a b).g | a3!,!.^c .d!<)!.d' .e.^c' | .d'.D (FA) d2 z2 | % 5
+z2 !p!a2 d3(e/2f/2) | (e/2d/2^c/2=B/2) (AG) (FE) T(D3/2^C/4D/4) | E4- E!,!(G FE) | .E(e d^c) .c(b ag) | % 9
+a4- a!,!(^c d).B | .A(f g).e .f(a b).g | a3!,!.^c .d.d' .e.^c' | .d'.D (FA) d2 z2 | % 13
+z2 !mp!a2 d3(e/2f/2) | (e/2d/2^c/2=B/2) (AG) (FE) T(D3/2^C/4D/4) | E4- E!,!(G FE) | .E(e d^c) .c(b ag) | % 17
+!<(!a4- a!,!(^c d).B | .A(f g).e .f(a b).g | a3!,!.^c .d!<)!.d' .e.^c' | .d'.D (FA) d2 z2 | % 21
+z2 !f!a2 d3(e/2f/2) | (e/2d/2^c/2=B/2) (AG) (FE) T(D3/2^C/4D/4) | E4- E!,!(G FE) | .E(e d^c) .c!mf!(b ag) | % 25
+a4- a!,!(^c d).B | !<(!.A(f g).e .f(a b).g | a3!,!.^c .d!<)!.d' .e.^c' | .d'!mf!.D (FA) d2 z2 | % 29
+z8 |] % 33

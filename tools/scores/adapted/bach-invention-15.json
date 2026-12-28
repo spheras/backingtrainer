@@ -1,0 +1,27 @@
+{
+ "title": "Invention no. 15 in D minor",
+ "subtitle": "BWV 786 · originally for harpsichord, in B minor",
+ "composer": "Johann Sebastian Bach",
+ "collection": "Counterpoint",
+ "forms": [
+  "two voices"
+ ],
+ "key": "d",
+ "bpm": 58,
+ "beat": 1,
+ "level": 4,
+ "palette": [
+  "#2d2320",
+  "#8c6a4a",
+  "#e9dcc0"
+ ],
+ "ambience": "fireflies",
+ "pedal": false,
+ "about": "It begins like a small fugue. You have the idea first, over a bassoon that only marks the beat: a quick turn round the high D and then quavers that leap down and come back up. Two bars later the bassoon has the same idea, an octave and a fourth lower, while you answer it with running semiquavers. From then on it passes from one to the other: you have it again in the middle of bar 5, the bassoon in bar 12, now in a major key, and again in bar 18. Tongue the leaps short and slur the turns. When the bassoon has the idea, your semiquavers go underneath, even if they are higher.",
+ "rights": "Work in the public domain. Arranged for flute and bassoon for this app from transcriptions of the MuseScore community in the PDMX dataset, given to the public domain (CC0).",
+ "es": {
+  "title": "Invención n.º 15 en re menor",
+  "subtitle": "BWV 786 · original para clave, en si menor",
+  "about": "Empieza como una fuga pequeña. Tú llevas primero la idea, sobre un fagot que solo marca el pulso: un giro rápido alrededor del re agudo y después corcheas que saltan hacia abajo y vuelven a subir. Dos compases más tarde el fagot tiene la misma idea, una octava y una cuarta más abajo, mientras tú le contestas con semicorcheas seguidas. Desde ahí pasa de uno a otro: vuelves a tenerla en mitad del compás 5, el fagot en el compás 12, ahora en modo mayor, y otra vez en el 18. Los saltos, cortos y con la lengua; los giros, ligados. Cuando el fagot lleva la idea, tus semicorcheas van por debajo, aunque suenen más agudas."
+ }
+}

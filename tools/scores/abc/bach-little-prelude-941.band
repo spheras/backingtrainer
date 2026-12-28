@@ -1,0 +1,17 @@
+M:3/4
+L:1/8
+K:G
+V:vla vla! clef=alto
+!p!MG,6 | MA,4 ^F,2 | B,z z2 !<(!G2 | MF4 A2- | % 1
+A2 G2 B2- | B2 A2 c2!<)! | !mf!MB6- | B2 (cB) c2- | % 5
+c2 (BA) (GF) | !>(!G2 F4!>)! | !p!z6 | z6 | % 9
+z6 | z6 | z6 | z6 | % 13
+z6 | z6 | z2 z2 !mp!MA2- | A2 G3G | % 17
+(FE) E2 ^D2 | !p!z(B, ^G,4) | % 21
+V:vc vc! clef=bass
+!p!ME,6- | E,6 | .E,.E, !<(!(G,B, EB,) | (CA,) (F,A,) (^D,B,) | % 1
+(G,E) (B,G,) (E,G,) | (A,B,) (CA,) (F,D,)!<)! | !mf!.G,.G,, (B,,D,) (G,D,) | (E,G,) (C,E,) (A,,C,) | % 5
+(F,,D,,) (G,,B,,) (E,,G,,) | !>(!.C,,.C, (D,C,) .D,.D,,!>)! | !mp!G,,2 z(B, G,E,) | M^C2 A,2 C2 | % 9
+(DA,) (F,D,) D2 | !<(!z(B, ^G,B,) (E,D) | C2!<)! !mf!z(C A,F,) | M^D2 B,2 D2 | % 13
+E2 z(A, CE) | !>(!D2 z(G, B,D)!>)! | !mp!(CA,) (F,A,) (^D,F,) | !<(!(G,,E,,) (G,,B,,) (E,B,,)!<)! | % 17
+!mf!!to:.85!(C,A,,) (B,,A,,) B,,2 | !end:.8!!p!E,,3B,, E,2 | % 21

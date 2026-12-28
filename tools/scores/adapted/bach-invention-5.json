@@ -1,0 +1,27 @@
+{
+ "title": "Invention no. 5 in F major",
+ "subtitle": "BWV 776 · originally for harpsichord, in E flat major",
+ "composer": "Johann Sebastian Bach",
+ "collection": "Counterpoint",
+ "forms": [
+  "two voices"
+ ],
+ "key": "F",
+ "bpm": 58,
+ "beat": 1,
+ "level": 4,
+ "palette": [
+  "#24405a",
+  "#d9a441",
+  "#fdf3d6"
+ ],
+ "ambience": "bubbles",
+ "pedal": false,
+ "about": "Two ideas that are heard together from the first bar and then change places. Yours is calm: a small turn and four notes that go up by step, the last two long. The harpsichord has the other one, semiquavers that never stop. After four bars you swap: the harpsichord takes the calm idea and you run. That exchange, each time in another key, is the whole piece, and in bar 27 you have the beginning again. When you have the long notes, sing; when you have the semiquavers, play them softly and even, because the tune is below. Most breaths come just before a bar begins, and some right after its first quaver, so prepare them.",
+ "rights": "Work in the public domain. Arranged for flute and harpsichord for this app from transcriptions of the MuseScore community in the PDMX dataset, given to the public domain (CC0).",
+ "es": {
+  "title": "Invención n.º 5 en fa mayor",
+  "subtitle": "BWV 776 · original para clave, en mi bemol mayor",
+  "about": "Dos ideas que suenan juntas desde el primer compás y luego se cambian el sitio. La tuya es tranquila: un giro pequeño y cuatro notas que suben de grado en grado, las dos últimas largas. El clave lleva la otra, semicorcheas que no paran nunca. A los cuatro compases os cambiáis: el clave toma la idea tranquila y corres tú. Ese intercambio, cada vez en otra tonalidad, es toda la pieza, y en el compás 27 vuelves a tener el principio. Cuando te toquen las notas largas, canta; cuando te toquen las semicorcheas, tócalas suaves e iguales, porque la melodía está debajo. Casi todas las respiraciones llegan justo antes de empezar un compás, y algunas justo después de su primera corchea: prepáralas."
+ }
+}

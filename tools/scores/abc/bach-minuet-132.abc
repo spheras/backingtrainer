@@ -1,0 +1,14 @@
+X:1
+T:bach-minuet-132
+M:3/4
+L:1/8
+K:G
+V:1
+!mf!B2 (gf) (e^d) | e2 B2 c2 | (^DF) (Ac) (BA) | G2 (FG) E2!,! | % 1
+!<(!G2 (cB) (ed) | !mordent!g2 (fe) (dc)!<)! | !mf!B(c/2d/2) .G2 .F2 | G6!,! | % 5
+!p!B2 (gf) (e^d) | e2 B2 c2 | (^DF) (Ac) (BA) | G2 (FG) E2!,! | % 9
+!<(!G2 (cB) (ed) | !mordent!g2 (fe) (dc)!<)! | !mf!B(c/2d/2) .G2 .F2 | G6!,! | % 13
+!f!b2 .G.b (ag) | (f/2g/2a) d4!,! | !mf!g2 .E.g (fe) | (^d/2e/2f) B4!,! | % 17
+!mp!!<(!(B^c ^de fg) | (af ^dc') (ba)!<)! | !f!(g/2f/2e) .f2 .^d2 | e6!,! | % 21
+!mf!b2 .G.b (ag) | (f/2g/2a) d4!,! | !mf!g2 .E.g (fe) | (^d/2e/2f) B4!,! | % 25
+!mp!!<(!(B^c ^de fg) | (af ^dc') (ba)!<)! | !f!(g/2f/2e) .f2 .^d2 | e6 |] % 29

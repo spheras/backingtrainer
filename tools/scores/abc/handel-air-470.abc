@@ -1,0 +1,21 @@
+X:1
+T:Air à deux claviers
+C:George Frideric Handel
+M:4/4
+L:1/8
+K:Bb
+!mf!.B.F (B/2c/2d) .c.F (c/2d/2e) | !mp!Md2!,! b4 Ma2 | !mf!.b.f .g.e .f.d .e.c | .d.B z2 z4 | % 4
+!mp!.b.f .g.e .f.d .e.c | !mf!.d!,!.f .g.B .c.e .f.A | .B.d .e.G .A.F MB2 | !p!z !<(!.G Mc2 z .A Md2 | % 8
+z .B Me2 z .c (de) | !<)!c3!mf! .B MB2 z2 | !p!z4 z .b (ba) | (ag) (gf)!,! (fg) (gf) | % 12
+!<(!(fe) (ed)!,! .d.f f3/2(e/4f/4) | (g!<)!f) (e!mf!d) (gf) (ed) | (gf) (ed) .c!,!.F (f/2g/2a) | !<(!.g.c (g/2a/2b) Ma2 !<)!f2- | % 16
+!f!f2 M=e2 .f!,!.c .d.B | !mp!.c.A .B.G .A.F z2 | !p!z4 .f.c .d.B | !<(!.c.A .B.G!,! (A/2B/2c) (B/2c/2d) | % 20
+(c/2d/2=e) (d/2e/2f) .e.g .a.e | .f!,!!<)!.a !f!Mb2 .b.g (ab) | g3 .f .f!,!.F (GA) | !mp!B4 z .G (AB) | % 24
+!mf!c4 z .c (de) | !<(!f4 z .d (ef) | !<)!g3 !f!.f (ed) .c.b | .a!,!.d' (c'd') .b.d (g/2a/2b) | % 28
+.a.d (a/2b/2c') .b.g z2 | !p!z4 .g.d .e.c | .d.B .c.A MB2!,! !<(!g2- | g.^f (f/2g/2a) Md2!,! b2- | % 32
+b.a !<)!(a/2b/2!f!c') .^f!,!.d' (c'b) | .a.c' b3/2a/2 .b.b (ag) | .^f.a g3/2f/2 .g!,!.d' (c'b) | !>(!.a.c' b3/2a/2 .b.^f (ga) | % 36
+^f3!,! .f !>)!(g/2=f/2e) (f/2e/2d) | !p!Me2 z2 (f/2e/2d) (e/2d/2c) | Md2 z2 (b/2a/2g) (a/2g/2f) | !mp!(g/2f/2=e) (fg) e3 .d | % 40
+Md2 z2 z .f .d.=B | G4 z !f!.c' .a.f | .d.f .d.B .G!,!.g .e.c | .A.a .f.d .B!,!!>(!.b .a.d | % 44
+.g.c .f.B .e.A .B.d | .c!,!Mf2 .=e !>)!(f/2_e/2d) (e/2d/2c) | !mf!.d!,!.F (B/2c/2d) .c.F (c/2d/2e) | Md2!,! !mp!b4 Ma2 | % 48
+!mp!.b.f .g.e .f.d .e.c | .d.B z2 z4 | !p!.b.f .g.e .f.d .e.c | .d.f!,! !<(!(FG/2_A/2) .G.g (G=A/2B/2) | % 52
+.A.c Me2 z .f Mc'2 | !<)!z !f!.f .b.d .g.B e2- | e.c (de) c3 .B | !>(!.B!,!.d .f._A .G.B .e.E | % 56
+!>)!MA2!,! B4 {GA}MA2 | !mf!B8 |]

@@ -1,0 +1,26 @@
+{
+ "title": "Musette in G major",
+ "subtitle": "From the notebook for Anna Magdalena Bach, BWV Anh. 126 · originally for harpsichord, in D major",
+ "composer": "Anonymous (Bach’s circle)",
+ "collection": "Counterpoint",
+ "forms": [
+  "two voices"
+ ],
+ "key": "G",
+ "bpm": 76,
+ "beat": 1,
+ "palette": [
+  "#4b3b1f",
+  "#c9a24a",
+  "#fdf3d3"
+ ],
+ "ambience": "fireflies",
+ "pedal": false,
+ "about": "A musette is a small bagpipe, and also the dance that imitates it. Bach’s family kept this one in a notebook of music for the house, and nobody knows who wrote it. The bassoon is the drone, always the same low note and its octave, and you are the pipe that sings above it. Every four bars both say the same thing at once, one octave apart: there you have to be exactly together. In the middle the drone moves to other notes, and you have a figure in which one note comes early and is held over the beat: lean on it and let the next one come softly. Everything is short except what has a slur.",
+ "rights": "Work in the public domain. Arranged for flute and bassoon for this app from transcriptions of the MuseScore community in the PDMX dataset, given to the public domain (CC0) or marked as in the public domain.",
+ "es": {
+  "title": "Musette en sol mayor",
+  "subtitle": "Del cuaderno de Anna Magdalena Bach, BWV Anh. 126 · original para clave, en re mayor",
+  "about": "Una musette es una gaita pequeña, y también la danza que la imita. La familia Bach guardaba esta en un cuaderno de música para la casa, y nadie sabe quién la escribió. El fagot es el bordón, siempre la misma nota grave y su octava, y tú eres el caramillo que canta por encima. Cada cuatro compases los dos decís lo mismo a la vez, a una octava de distancia: ahí hay que ir exactamente juntos. En el centro el bordón pasa a otras notas y tú tienes una figura en la que una nota llega antes de tiempo y se queda sobre el pulso: apóyate en ella y deja caer la siguiente con suavidad. Todo es corto menos lo que lleva ligadura."
+ }
+}

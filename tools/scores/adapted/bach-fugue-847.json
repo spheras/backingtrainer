@@ -1,0 +1,26 @@
+{
+  "collection": "Counterpoint",
+  "forms": [
+    "fugue"
+  ],
+  "title": "Fugue in D minor",
+  "subtitle": "BWV 847, The Well-Tempered Clavier · originally for keyboard, in C minor",
+  "composer": "Johann Sebastian Bach",
+  "key": "d",
+  "bpm": 66,
+  "beat": 1,
+  "pedal": false,
+  "palette": [
+    "#2a1a22",
+    "#a0566a",
+    "#f3d9b8"
+  ],
+  "ambience": "sparks",
+  "about": "Perhaps the best known of all of Bach’s fugues, for three voices: yours, and one in each hand of the harpsichord. The right hand begins alone with the subject, two bars that hop and turn round the same note; you answer in bar 3, a fifth higher, and the left hand comes in at bar 7. The hop is what makes it easy to recognise: two quick notes and three short ones. You have it four times, in bars 3, 11, 20 and 29, and the last one comes over a long low note, broad, like somebody who has the last word. In between, small pieces of it go from one voice to another. Keep the short notes light and all alike, and do not hurry the scales of bars 13 and 14: they lead to your highest note.",
+  "rights": "Work in the public domain. Arranged for flute and harpsichord for this app from transcriptions of the MuseScore community in the PDMX dataset, given to the public domain (CC0).",
+  "es": {
+    "title": "Fuga en re menor",
+    "subtitle": "BWV 847, El clave bien temperado · original para teclado, en do menor",
+    "about": "Quizá la más conocida de todas las fugas de Bach, a tres voces: la tuya y una en cada mano del clave. La mano derecha empieza sola con el tema, dos compases que saltan y dan vueltas alrededor de la misma nota; tú respondes en el compás 3, una quinta más arriba, y la mano izquierda entra en el 7. El saltito es lo que hace que se reconozca enseguida: dos notas rápidas y tres cortas. Lo tienes cuatro veces, en los compases 3, 11, 20 y 29, y la última suena sobre una nota grave y larga, con calma, como quien dice la última palabra. Entre medias, trocitos del tema van pasando de una voz a otra. Que las notas cortas sean ligeras y todas iguales, y no corras en las escalas de los compases 13 y 14: llevan a tu nota más aguda."
+  }
+}

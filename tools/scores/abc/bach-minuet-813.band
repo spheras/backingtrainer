@@ -2,19 +2,19 @@ M:3/4
 L:1/8
 K:G
 V:lh vc clef=bass
-!t:126!!mf!E,2 F,2 G,2 | A, A G F E ^D | E2 C2 A,2 | B,2 ^C2 ^D2 | % 1
-E2 x2 E,2 | F,2 x2 F2 | G2 C2 D2 | G, B, A, G, F, G, | % 5
-!p!E,2 F,2 G,2 | A, A G F E ^D | E2 C2 A,2 | B,2 ^C2 ^D2 | % 9
-E2 x2 E,2 | F,2 x2 F2 | G2 C2 D2 | G, B, A, G, F, G, | % 13
-!mf!G,2 A,2 B,2 | F,2 x4 | G,2 E,2 C,2 | D, D C B, A, B, | % 17
-^G,2 x4 | E,2 F,2 ^G,2 | A,2 E2 E,2 | A, =F E D C E | % 21
-!mp!A,2 C2 A,2 | F,2 D,2 F,2 | G,2 B,2 G,2 | E,2 C,2 E,2 | % 25
-!mf!F,2 A,2 F,2 | ^D,2 B,,2 D,2 | E,2 C2 A,2 | B,2 B,,2 x2 | % 29
-!f!F, C B, A, ^G, A, | E, C B, A, ^G, A, | ^D,2 E,2 F,2 | B,,2 ^C,2 ^D,2 | % 33
-!mp!E,4 x2 | F,4 x2 | G,2 A,2 B,2 | E,6 | % 37
-!p!G,2 A,2 B,2 | F,2 x4 | G,2 E,2 C,2 | D, D C B, A, B, | % 41
-^G,2 x4 | E,2 F,2 ^G,2 | A,2 E2 E,2 | A, =F E D C E | % 45
-!mp!A,2 C2 A,2 | F,2 D,2 F,2 | G,2 B,2 G,2 | E,2 C,2 E,2 | % 49
-!mf!F,2 A,2 F,2 | ^D,2 B,,2 D,2 | E,2 C2 A,2 | B,2 B,,2 x2 | % 53
-!f!F, C B, A, ^G, A, | E, C B, A, ^G, A, | ^D,2 E,2 F,2 | B,,2 ^C,2 ^D,2 | % 57
-E,4 x2 | F,4 x2 | !end:.82!!mp!G,2 A,2 B,2 | E,6 | % 61
+!t:126!!mf!E,2 F,2 G,2 | .A,.A (GF) (E^D) | .E2 .C2 .A,2 | B,2 ^C2 ^D2 | % 1
+.E2 x2 .E,2 | .F,2 x2 .F2 | .G2 .C2 .D2 | .G,.B, (A,G,) (F,G,) | % 5
+!p!E,2 F,2 G,2 | .A,.A (GF) (E^D) | .E2 .C2 .A,2 | B,2 ^C2 ^D2 | % 9
+.E2 x2 .E,2 | .F,2 x2 .F2 | .G2 .C2 .D2 | .G,.B, (A,G,) (F,G,) | % 13
+!mf!G,2 A,2 B,2 | F,2 x4 | .G,2 .E,2 .C,2 | .D,.D (CB,) (A,B,) | % 17
+^G,2 x4 | E,2 F,2 ^G,2 | .A,2 .E2 .E,2 | .A,.=F (ED) .C.E | % 21
+!mp!.A,2 .C2 .A,2 | .F,2 .D,2 .F,2 | .G,2 .B,2 .G,2 | .E,2 .C,2 .E,2 | % 25
+!mf!.F,2 .A,2 .F,2 | .^D,2 .B,,2 .D,2 | .E,2 .C2 .A,2 | .B,2 .B,,2 x2 | % 29
+!f!.F,.C (B,A,) (^G,A,) | .E,.C (B,A,) (^G,A,) | ^D,2 E,2 F,2 | B,,2 ^C,2 ^D,2 | % 33
+!mp!ME,4 x2 | MF,4 x2 | G,2 A,2 B,2 | ME,6 | % 37
+!p!G,2 A,2 B,2 | F,2 x4 | .G,2 .E,2 .C,2 | .D,.D (CB,) (A,B,) | % 41
+^G,2 x4 | E,2 F,2 ^G,2 | .A,2 .E2 .E,2 | .A,.=F (ED) .C.E | % 45
+.A,2 .C2 .A,2 | .F,2 .D,2 .F,2 | .G,2 .B,2 .G,2 | .E,2 .C,2 .E,2 | % 49
+!mp!.F,2 .A,2 .F,2 | .^D,2 .B,,2 .D,2 | .E,2 .C2 .A,2 | .B,2 .B,,2 x2 | % 53
+!mf!.F,.C (B,A,) (^G,A,) | .E,.C (B,A,) (^G,A,) | ^D,2 E,2 F,2 | B,,2 ^C,2 ^D,2 | % 57
+ME,4 x2 | MF,4 x2 | !end:.82!!mp!G,2 A,2 B,2 | ME,6 | % 61

@@ -1,0 +1,27 @@
+{
+ "title": "Invention no. 3 in F major",
+ "subtitle": "BWV 774 · originally for harpsichord, in D major",
+ "composer": "Johann Sebastian Bach",
+ "collection": "Counterpoint",
+ "forms": [
+  "two voices"
+ ],
+ "key": "F",
+ "bpm": 63,
+ "beat": 0.5,
+ "level": 4,
+ "palette": [
+  "#1f4b43",
+  "#e0b060",
+  "#fff4d8"
+ ],
+ "ambience": "petals",
+ "pedal": false,
+ "about": "A light dance of three quavers in a bar. You begin alone with a line of semiquavers that sways, two notes down and four more that fall from a little higher, and two bars later the harp repeats it an octave lower. Then you go up and down in small turns while the harp only marks the time. In the middle you hold a high note for two whole bars, twice, and the harp has the idea underneath: let the note stay calm and listen. The beginning comes back near the end, and when everything seems to be finishing the music slips away and needs one phrase more. Feel one wide beat in each bar.",
+ "rights": "Work in the public domain. Arranged for flute and harp for this app from transcriptions of the MuseScore community in the PDMX dataset, given to the public domain (CC0) or marked as in the public domain.",
+ "es": {
+  "title": "Invención n.º 3 en fa mayor",
+  "subtitle": "BWV 774 · original para clave, en re mayor",
+  "about": "Una danza ligera de tres corcheas por compás. Empiezas sin compañía con una línea de semicorcheas que se balancea, dos notas hacia abajo y cuatro más que caen desde un poco más arriba, y dos compases después el arpa la repite una octava más abajo. Luego subes y bajas en giros pequeños mientras el arpa solo marca el tiempo. En el centro aguantas dos veces una nota aguda durante dos compases enteros, y el arpa lleva la idea por debajo: que la nota esté tranquila, y escucha. El principio vuelve cerca del final y, cuando todo parece terminar, la música se escapa y necesita una frase más. Siente un solo pulso ancho en cada compás."
+ }
+}

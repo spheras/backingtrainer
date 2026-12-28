@@ -1,0 +1,27 @@
+{
+ "title": "Invention no. 7 in E minor",
+ "subtitle": "BWV 778 · originally for harpsichord",
+ "composer": "Johann Sebastian Bach",
+ "collection": "Counterpoint",
+ "forms": [
+  "two voices"
+ ],
+ "key": "e",
+ "bpm": 56,
+ "beat": 1,
+ "level": 4,
+ "palette": [
+  "#22303a",
+  "#6f8f86",
+  "#efe6d2"
+ ],
+ "ambience": "petals",
+ "pedal": false,
+ "about": "A quiet conversation in E minor. The idea is very short: two notes that go down, a small turn and a leap up. You say it, and two beats later the cello says it an octave lower, bar after bar at the beginning. In bar 7 you reach a long trill, almost two bars, while the cello goes on with the idea: take a good breath before it. In bar 15 it is the other way round, the cello stays on a low B and you run over it. Do not hurry the dotted notes, and let each short idea have its own small rise and fall.",
+ "rights": "Work in the public domain. Arranged for flute and cello for this app from transcriptions of the MuseScore community in the PDMX dataset, given to the public domain (CC0).",
+ "es": {
+  "title": "Invención n.º 7 en mi menor",
+  "subtitle": "BWV 778 · original para clave",
+  "about": "Una conversación tranquila en mi menor. La idea es muy corta: dos notas que bajan, un giro pequeño y un salto hacia arriba. La dices tú y dos pulsos después la dice el violonchelo una octava más abajo, compás tras compás al principio. En el compás 7 llegas a un trino largo, de casi dos compases, mientras el violonchelo sigue con la idea: respira bien antes. En el 15 es al revés, el violonchelo se queda en un si grave y tú corres por encima. No apresures las notas con puntillo y deja que cada idea corta suba y baje un poco por su cuenta."
+ }
+}

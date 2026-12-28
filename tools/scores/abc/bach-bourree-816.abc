@@ -1,0 +1,22 @@
+X:1
+T:bach-bourree-816
+M:2/2
+L:1/8
+K:G
+V:1
+!f!(Bd) | L!mordent!g3a Ta3(g/2a/2) | b2 (ab) g2 .d.B | e2 .c.A F2 .d.A | % 1
+(cB) (AB) (GA) .B.d!,! | L!mordent!g3a Ta3(g/2a/2) | b2 (ab) g2 .a.c'!,! | !mp!b2 .e.g a2 .B.d | % 5
+!<(!g2 .^c.e f2 .d.f!<)! | !f!b2 a2 (gf) .g.e | d6!,! !mf!(Bd) | L!mordent!g3a Ta3(g/2a/2) | % 9
+b2 (ab) g2 .d.B | e2 .c.A F2 .d.A | (cB) (AB) (GA) .B.d!,! | L!mordent!g3a Ta3(g/2a/2) | % 13
+b2 (ab) g2 .a.c'!,! | !mp!b2 .e.g a2 .B.d | !<(!g2 .^c.e f2 .d.f!<)! | !f!b2 a2 (gf) .g.e | % 17
+d6!,! !mf!(af) | d3(e/2f/2) Tf3(e/2f/2) | g6!,! (dg) | c'2 .^d.f b2 .e.g | % 21
+!>(!(fe) (^d^c) B2!>)!!,! !p!(af) | B2 (ge) ^A2 (ge) | !<(!A2 (f^d) ^G2 (=f^d) | e2 f2 B2 ^d2!<)! | % 25
+!mf!e6!,! (ge) | !p!B3c Tc3(B/2c/2) | d2 .B.d g2 .b.g!,! | !<(!e2 .A.c d2 .^G.B | % 29
+c2 (Bc) A2 .d.A!<)! | !mp!B2 .G.B e2 .g.B!,! | !<(!c2 .A.c f2 .a.c | d2 .B.d g2 .b.g!<)!!,! | % 33
+!f!(ag) (fe) d2 .g.d | !mf!e2 .A.c d2 .E.G!,! | c2 .F.A B2 .G.B | .d.B g2 !prall!B2 (AG) | % 37
+G6 !,!!mp!(af) | d3(e/2f/2) Tf3(e/2f/2) | g6!,! (dg) | c'2 .^d.f b2 .e.g | % 41
+!>(!(fe) (^d^c) B2!>)!!,! !p!(af) | B2 (ge) ^A2 (ge) | !<(!A2 (f^d) ^G2 (=f^d) | e2 f2 B2 ^d2!<)! | % 45
+!mp!e6!,! (ge) | !p!B3c Tc3(B/2c/2) | d2 .B.d g2 .b.g!,! | !<(!e2 .A.c d2 .^G.B | % 49
+c2 (Bc) A2 .d.A!<)! | !mf!B2 .G.B e2 .g.B!,! | !<(!c2 .A.c f2 .a.c | d2 .B.d g2 .b.g!<)!!,! | % 53
+!f!(ag) (fe) d2 .g.d | e2 .A.c d2 .E.G!,! | c2 .F.A B2 .G.B | .d.B g2 !prall!B2 (AG) | % 57
+G6 z2 |] % 61

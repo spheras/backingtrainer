@@ -1,0 +1,26 @@
+{
+ "title": "Minuet in E minor",
+ "subtitle": "From the notebook for Anna Magdalena Bach, BWV Anh. 121 · originally for harpsichord, in C minor",
+ "composer": "Anonymous (Bach’s circle)",
+ "collection": "Counterpoint",
+ "forms": [
+  "two voices"
+ ],
+ "key": "Em",
+ "bpm": 108,
+ "beat": 1,
+ "palette": [
+  "#22262b",
+  "#8f9aa8",
+  "#f1f4f8"
+ ],
+ "ambience": "stars",
+ "pedal": false,
+ "about": "A minuet that climbs by knocking twice at each door: two equal notes and one step up, again and again. The cello knocks with you. When you reach the top it begins to come down by half steps, slowly, and you follow it with small sighs of two notes: lean on the first and let the second go. In the second part it is you who climb by half steps, bar after bar, while the cello walks slowly down. Do not spend your sound too soon, because the strongest place is at the very end of that staircase.",
+ "rights": "Work in the public domain. Arranged for flute and cello for this app from transcriptions of the MuseScore community in the PDMX dataset, given to the public domain (CC0) or marked as in the public domain.",
+ "es": {
+  "title": "Minueto en mi menor",
+  "subtitle": "Del cuaderno de Anna Magdalena Bach, BWV Anh. 121 · original para clave, en do menor",
+  "about": "Un minueto que sube llamando dos veces a cada puerta: dos notas iguales y un escalón hacia arriba, una y otra vez. El violonchelo llama contigo. Cuando llegas arriba empieza a bajar por semitonos, despacio, y tú lo sigues con pequeños suspiros de dos notas: apóyate en la primera y deja ir la segunda. En la segunda parte eres tú quien sube por semitonos, compás tras compás, mientras el violonchelo camina despacio hacia abajo. No gastes el sonido demasiado pronto, porque el sitio más fuerte está al final de esa escalera."
+ }
+}

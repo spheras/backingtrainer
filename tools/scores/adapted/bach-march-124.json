@@ -1,0 +1,27 @@
+{
+ "title": "March in G major",
+ "subtitle": "From the notebook for Anna Magdalena Bach, BWV Anh. 124 · originally for harpsichord",
+ "composer": "Carl Philipp Emanuel Bach",
+ "collection": "Counterpoint",
+ "forms": [
+  "two voices"
+ ],
+ "key": "G",
+ "bpm": 120,
+ "beat": 2,
+ "palette": [
+  "#4a1f1a",
+  "#e0a03c",
+  "#fff4dc"
+ ],
+ "ambience": "sparks",
+ "pedal": false,
+ "about": "A march for a very small army, by one of Bach’s sons. The rhythm is one call and three knocks on the same note: the tongue does all the work, light and close to the sound. The harpsichord begins with three knocks of its own and then climbs three steps, while you turn round one note: two different figures that have to arrive together. In the second part the knocks start very low and quiet, as if the soldiers were still far away; each phrase brings them closer. Keep the pulse of two in a bar as steady as steps, also when you play softly.",
+ "rights": "Work in the public domain. Arranged for flute and harpsichord for this app from transcriptions of the MuseScore community in the PDMX dataset, given to the public domain (CC0) or marked as in the public domain.",
+ "level": 4,
+ "es": {
+  "title": "Marcha en sol mayor",
+  "subtitle": "Del cuaderno de Anna Magdalena Bach, BWV Anh. 124 · original para clave",
+  "about": "Una marcha para un ejército muy pequeño, de uno de los hijos de Bach. El ritmo es una llamada y tres golpes en la misma nota: la lengua hace todo el trabajo, ligera y pegada al sonido. El clave empieza con sus propios tres golpes y luego sube tres escalones, mientras tú das la vuelta alrededor de una nota: dos figuras distintas que tienen que llegar juntas. En la segunda parte los golpes empiezan muy graves y suaves, como si los soldados estuvieran todavía lejos; cada frase los acerca. Lleva los dos pulsos de cada compás firmes como pasos, también cuando tocas suave."
+ }
+}

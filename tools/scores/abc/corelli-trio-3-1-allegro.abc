@@ -1,0 +1,16 @@
+X:1
+T:Allegro
+C:Arcangelo Corelli
+M:4/4
+L:1/8
+K:F
+!mf!MF4 c3 .c | .d.d .d(c/2B/2) .c!,!.F Mf2- | !mp!f2 Me2 z !mf!.a b2- | b(a/2g/2) .a!,!(b/2a/2) g3 (a/2g/2) | % 4
+f3 (e/2d/2) .e.c z !mp!.c' | b3 (c'/2b/2) a3!,! !mf!.a | .g.c .e.c f3 (g/2f/2) | (e/2f/2e/2f/2) .g!,!.g .g.c f2- | % 8
+!mp!f(g/2f/2) .e!,!.g (a/2g/2f/2e/2) d3/2d/2 | Me2 Mc2!,! !<(!f3 .f | .b.b .b(a/2g/2) a3 !<)!(b/2a/2) | !f!Mg2 g3!,! .c .f(f/2e/2) | % 12
+!>(!d3 (c/2B/2) c3!,! .F | (B/2A/2B/2c/2) B/2(d/2c/2B/2) !>)!A3!,! !mf!.a | (g/2f/2g/2a/2) g/2(b/2a/2g/2) .f!,!.A B2- | !p!B(A/2G/2) A3!,! .D G2- | % 16
+!<(!G.c f3!,! .d g2- | g.e a3!,! .f Mb2- | !<)!b2 Ma2 !f!Mg4 | !>(!f3!,! .c .d.c .B.A | % 20
+MG4 !>)!MF4!,! | !mp!f/2(a/2g/2f/2) (e/2d/2c/2B/2) A/2(f/2e/2d/2) (c/2B/2A/2G/2) | MF4!,! !mf!Lc3 .c | .d.d .d(c/2B/2) .c!,!.F f2- | % 24
+f(g/2f/2) .e!,!(a/2g/2) .fMd2 .g | .eMc2!,! !f!.c' (b/2a/2b/2c'/2) b/2(d'/2c'/2b/2) | .c'Ma2 (b/2a/2) .g(f/2e/2) .d(e/2d/2) | !>(!.^c!,!Ma2 Mg2 .f Me2 | % 28
+d/2(f/2e/2d/2) (c/2B/2A/2G/2) !>)!F/2!,!(a/2g/2f/2) (e/2d/2c/2B/2) | !p!A/2(c'/2b/2a/2) (g/2f/2e/2d/2) c3!,! !mf!.c | .d.d .d(c/2d/2) .e!,!(d/2e/2) f2- | !mp!f.e .d!,!Mg2 .f .eMa- | % 32
+!p!a.g .c!,!Mf2 .e .AMd- | d.c .F!,!!<(!MB2 .A .c(B/2A/2) | .G.C c3 .F!,! MB2- | !<)!B2 MA2 !f!MG4 | % 36
+F8 |]

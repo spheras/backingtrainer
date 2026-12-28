@@ -1,0 +1,26 @@
+{
+ "title": "Minuet in F major",
+ "subtitle": "From the notebook for Anna Magdalena Bach, BWV Anh. 113 · originally for harpsichord",
+ "composer": "Anonymous (Bach’s circle)",
+ "collection": "Counterpoint",
+ "forms": [
+  "two voices"
+ ],
+ "key": "F",
+ "bpm": 92,
+ "beat": 1,
+ "palette": [
+  "#40331c",
+  "#d9b45a",
+  "#fff6dc"
+ ],
+ "ambience": "fireflies",
+ "pedal": false,
+ "about": "A minuet with two lively people in it. You begin with a quick little climb and a chain of triplets, always in slurs of three, light and even. The bassoon answers below with leaps, and in the middle it takes a little figure of quavers that you had just played: listen to it when you repeat the same note three times. Near the end the bassoon only gives you one note in each bar, like a step of a stair, and you climb on it to the highest note. Now and then two notes under a slur begin on a note that is not in the chord: it falls on the beat and takes the weight, and the long one after it is softer.",
+ "rights": "Work in the public domain. Arranged for flute and bassoon for this app from transcriptions of the MuseScore community in the PDMX dataset, given to the public domain (CC0) or marked as in the public domain.",
+ "es": {
+  "title": "Minueto en fa mayor",
+  "subtitle": "Del cuaderno de Anna Magdalena Bach, BWV Anh. 113 · original para clave",
+  "about": "Un minueto con dos personajes muy vivos. Empiezas con una subida pequeña y rápida y una cadena de tresillos, siempre en ligaduras de tres, ligeros e iguales. El fagot contesta abajo con saltos, y en el centro toma una pequeña figura de corcheas que tú acabas de tocar: escúchalo cuando repites tres veces la misma nota. Cerca del final el fagot solo te da una nota en cada compás, como el peldaño de una escalera, y tú subes por ahí hasta la nota más aguda. De vez en cuando dos notas ligadas empiezan por una que no es del acorde: cae en el pulso y se lleva el peso, y la larga que viene después es más suave."
+ }
+}

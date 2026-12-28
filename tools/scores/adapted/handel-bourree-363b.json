@@ -1,0 +1,26 @@
+{
+  "title": "Bourrée in G major",
+  "subtitle": "From the flute sonata HWV 363b · for flute and bass",
+  "composer": "George Frideric Handel",
+  "forms": [
+    "two voices"
+  ],
+  "key": "G",
+  "bpm": 132,
+  "beat": 1,
+  "palette": [
+    "#27402f",
+    "#8fae7a",
+    "#f7efcf"
+  ],
+  "ambience": "petals",
+  "about": "A country dance with two tunes at once. Yours begins on the last beat of the bar, light, and runs down four quavers to jump up again; the bassoon walks underneath, one crotchet after another, and never stops to wait for you. When you hold a long note it goes on: listen to it there, because it says where the tune is going. In the second part a small run of quavers climbs from bar to bar up to the high C, and right after that the last steps are repeated an octave lower, like an echo. Keep the crotchets short and take your breath where the comma is, without hurrying the next note.",
+  "rights": "Work in the public domain. Arranged for flute and bassoon for this app from two transcriptions of the MuseScore community in the PDMX dataset, given to the public domain (CC0).",
+  "es": {
+    "title": "Bourrée en sol mayor",
+    "subtitle": "De la sonata para flauta HWV 363b · para flauta y bajo",
+    "about": "Un baile de campo con dos melodías a la vez. La tuya empieza en el último pulso del compás, ligera, y baja corriendo cuatro corcheas para saltar otra vez hacia arriba; el fagot camina por debajo, una negra tras otra, y nunca se para a esperarte. Cuando sostienes una nota larga, él sigue: escúchalo ahí, porque dice hacia dónde va la melodía. En la segunda parte una carrera pequeña de corcheas sube de compás en compás hasta el do agudo, y justo después los últimos pasos se repiten una octava más abajo, como un eco. Haz cortas las negras y respira donde está la coma, sin adelantar la nota siguiente."
+  },
+  "collection": "Counterpoint",
+  "pedal": false
+}

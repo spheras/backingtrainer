@@ -1,0 +1,26 @@
+{
+  "collection": "Counterpoint",
+  "forms": [
+    "canon"
+  ],
+  "title": "Canon at the sixth from the Goldberg Variations",
+  "subtitle": "BWV 988, variation 18 · originally for harpsichord",
+  "composer": "Johann Sebastian Bach",
+  "key": "G",
+  "bpm": 116,
+  "beat": 2,
+  "pedal": false,
+  "palette": [
+    "#2b3a55",
+    "#8aa0bf",
+    "#f7e7c8"
+  ],
+  "ambience": "bubbles",
+  "about": "In a canon one voice says everything and the other repeats it a little later. Here the clarinet begins, and you follow half a bar behind with the same tune, a sixth higher: when it moves you are holding a long note, and when it holds, you move. Below, the harpsichord walks alone and carries both. Each half is played twice, the second time softer. It never fails, right up to the end of each half: whatever you hear in the clarinet, you are about to play. Long notes are what matters: hold them full until the clarinet has moved, then take your step. Take the air after them, never before.",
+  "rights": "Work in the public domain. Arranged for flute, clarinet and harpsichord for this app from a transcription of the MuseScore community in the PDMX dataset, given to the public domain (CC0).",
+  "es": {
+    "title": "Canon a la sexta de las Variaciones Goldberg",
+    "subtitle": "BWV 988, variación 18 · original para clave",
+    "about": "En un canon una voz lo dice todo y la otra lo repite un poco después. Aquí empieza el clarinete, y tú lo sigues medio compás por detrás con la misma melodía, una sexta más arriba: cuando él se mueve, tú mantienes una nota larga, y cuando él se queda quieto, te mueves tú. Por debajo, el clave camina solo y sostiene a los dos. Cada mitad se toca dos veces, la segunda más suave. No falla nunca, hasta el final de cada mitad: lo que oyes en el clarinete es lo que vas a tocar. Lo importante son las notas largas: aguántalas enteras hasta que el clarinete se haya movido y da entonces tu paso. Toma el aire después de ellas, nunca antes."
+  }
+}

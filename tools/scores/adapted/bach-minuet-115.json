@@ -1,0 +1,26 @@
+{
+ "title": "Minuet in G minor",
+ "subtitle": "From the notebook for Anna Magdalena Bach, BWV Anh. 115 · originally for harpsichord",
+ "composer": "Christian Petzold",
+ "collection": "Counterpoint",
+ "forms": [
+  "two voices"
+ ],
+ "key": "Gm",
+ "bpm": 108,
+ "beat": 1,
+ "palette": [
+  "#2a2f45",
+  "#8fa3d6",
+  "#eef2ff"
+ ],
+ "ambience": "fireflies",
+ "pedal": false,
+ "about": "The sad sister of the most famous minuet of all, the one in G major: both were written by Christian Petzold, an organist in Dresden, and for a long time people believed that they were by Bach. The harp comes down one step in each bar, slowly, and you fall from the top over it. Join the first two notes, and let the third go. In the second part the music finds a major key and opens; the loudest place is the high one at the fourth bar. Then the darkness comes back, very softly, with a figure of four notes that you play twice, the second time one step higher.",
+ "rights": "Work in the public domain. Arranged for flute and harp for this app from transcriptions of the MuseScore community in the PDMX dataset, given to the public domain (CC0) or marked as in the public domain.",
+ "es": {
+  "title": "Minueto en sol menor",
+  "subtitle": "Del cuaderno de Anna Magdalena Bach, BWV Anh. 115 · original para clave",
+  "about": "El hermano triste del minueto más famoso de todos, el de sol mayor: los dos son de Christian Petzold, un organista de Dresde, y durante mucho tiempo se creyó que eran de Bach. El arpa baja un escalón en cada compás, despacio, y tú caes desde lo alto por encima. Une las dos primeras notas y deja ir la tercera. En la segunda parte la música encuentra una tonalidad mayor y se abre; el sitio más fuerte es el agudo del cuarto compás. Después vuelve la oscuridad, muy suave, con una figura de cuatro notas que tocas dos veces, la segunda un escalón más arriba."
+ }
+}

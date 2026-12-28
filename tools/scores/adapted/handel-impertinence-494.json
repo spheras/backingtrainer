@@ -1,0 +1,26 @@
+{
+  "title": "Impertinence",
+  "subtitle": "Bourrée in G minor HWV 494 · originally for harpsichord",
+  "composer": "George Frideric Handel",
+  "forms": [
+    "two voices"
+  ],
+  "key": "g",
+  "bpm": 132,
+  "beat": 2,
+  "palette": [
+    "#4a2c2a",
+    "#c08457",
+    "#f6e6cc"
+  ],
+  "ambience": "sparks",
+  "about": "Two people who will not let each other finish. You say something, and as soon as you rest on a long note the bassoon answers, moving in the holes that you leave; when he rests, it is your turn again. It is a bourrée: it begins on the last beat of the bar, light and short, and has two big beats in each bar. Keep the crotchets short and the pairs of quavers joined, the same each time, and hold the long notes to their end without pushing them: there you are the one who listens. The trill at the end of the first part is an ornament: learn the piece without it, and put it in when the rest goes by itself.",
+  "rights": "Work in the public domain. Arranged for flute and bassoon for this app from a transcription of the MuseScore community in the PDMX dataset, marked as in the public domain.",
+  "es": {
+    "title": "Impertinence",
+    "subtitle": "Bourrée en sol menor HWV 494 · original para clave",
+    "about": "Dos que no se dejan terminar. Tú dices algo y, en cuanto descansas en una nota larga, el fagot contesta y se mueve en los huecos que le dejas; cuando descansa él, vuelve a ser tu turno. Es una bourrée: empieza en el último pulso del compás, ligera y corta, y cada compás tiene dos pulsos grandes. Haz cortas las negras y ligadas las parejas de corcheas, siempre igual, y aguanta las notas largas hasta el final sin empujarlas: ahí eres tú quien escucha. El trino del final de la primera parte es un adorno: aprende la pieza sin él y ponlo cuando lo demás salga con soltura."
+  },
+  "collection": "Counterpoint",
+  "pedal": false
+}

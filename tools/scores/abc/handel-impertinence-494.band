@@ -1,0 +1,18 @@
+M:2/2
+L:1/8
+K:Gm
+V:lh fag clef=bass
+!mp!z2 | z4 z2 LD,2 | .G,2 .A,2 .B,2 (A,G,) | M^F,4 MD,4 | 
+!mf!.G,2 (G,,A,,) .B,,2 .C,2 | !p!.D,2 .B,,2 .A,,2 .G,,2 | .F,,2 .F,2 .E,2 .D,2 | !mf!MC,4 ME,4 | 
+D,6 | 
+!p!z2 | z4 z2 LD,2 | !mp!.G,2 .A,2 .B,2 (A,G,) | M^F,4 MD,4 | 
+.G,2 (G,,A,,) .B,,2 .C,2 | !p!.D,2 .B,,2 .A,,2 .G,,2 | .F,,2 !mp!.F,2 .E,2 .D,2 | !mf!MC,4 ME,4 | 
+D,6 | 
+!mf!z2 | z4 z2 LB,2 | .C2 .D2 .E2 .C2 | !p!MA,4 MF,4 | 
+!mf!.B,2 .C2 .D2 .B,2 | !p!MG,4 ME4 | M^F,4 MD4 | !mf!G,4 E,4 | 
+D,2 (C,D,) B,,2 G,,2 | .E,2 .C,2 .D,2 .D2 | !f!E2 (DC) B,2 G,2 | C2 A,2 D2 D,2 | 
+G,6 | 
+!mf!z2 | z4 z2 LB,2 | .C2 .D2 .E2 .C2 | !p!MA,4 MF,4 | 
+!mp!.B,2 .C2 .D2 .B,2 | !<(!MG,4 ME4 | M^F,4 MD4 | G,4 !<)!E,4 | 
+!mf!D,2 (C,D,) B,,2 G,,2 | .E,2 .C,2 .D,2 .D2 | !mf!E2 (DC) B,2 G,2 | C2 A,2 !end:.85!D2 D,2 | 
+G,6 |

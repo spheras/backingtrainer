@@ -1,0 +1,29 @@
+{
+  "title": "La Torello",
+  "subtitle": "First Booke of Canzonets to Two Voyces, 1595 · for two voices, a fourth lower",
+  "composer": "Thomas Morley",
+  "forms": [
+    "two voices"
+  ],
+  "key": "d",
+  "bpm": 72,
+  "excused": {
+    "key": "It is in the Dorian mode on D: no flat in the signature, as in the time of Morley."
+  },
+  "beat": 1,
+  "palette": [
+    "#3b2b20",
+    "#a9793f",
+    "#f4e2bd"
+  ],
+  "ambience": "sparks",
+  "about": "A conversation without words, for two people who are equals. You begin with four notes that climb by small steps; the clarinet waits a bar and says the same thing five notes lower. From there on almost everything that one says the other repeats soon after, sometimes so close that you step on each other: the calls of two notes in the middle, the runs at the end. When you hear in the clarinet what you have just played, let it be heard. The last page is played twice, so what you learn once serves you for both.",
+  "rights": "Work in the public domain. Arranged for flute and clarinet for this app from a transcription of the MuseScore community in the PDMX dataset, given to the public domain (CC0).",
+  "es": {
+    "title": "La Torello",
+    "subtitle": "First Booke of Canzonets to Two Voyces, 1595 · a dos voces, una cuarta más grave",
+    "about": "Una conversación sin palabras entre dos que son iguales. Empiezas tú con cuatro notas que suben a pasos pequeños; el clarinete espera un compás y dice lo mismo cinco notas más abajo. Desde ahí, casi todo lo que dice uno lo repite el otro poco después, a veces tan cerca que os pisáis: las llamadas de dos notas de la mitad, las carreras del final. Cuando oigas en el clarinete lo que acabas de tocar, deja que se oiga. Lo último se toca dos veces, así que lo que aprendas una vez te sirve para las dos."
+  },
+  "collection": "Counterpoint",
+  "pedal": false
+}

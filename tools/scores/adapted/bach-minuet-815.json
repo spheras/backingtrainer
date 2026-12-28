@@ -1,0 +1,26 @@
+{
+ "title": "Minuet in E flat major",
+ "subtitle": "From the French Suite no. 4, BWV 815 · originally for harpsichord",
+ "composer": "Johann Sebastian Bach",
+ "collection": "Counterpoint",
+ "forms": [
+  "two voices"
+ ],
+ "key": "Eb",
+ "bpm": 104,
+ "beat": 1,
+ "palette": [
+  "#3a2440",
+  "#c88fd1",
+  "#fdeffd"
+ ],
+ "ambience": "petals",
+ "pedal": false,
+ "about": "A short and tender minuet: two halves of eight bars, each played twice. You go up by leaps and come down by steps, and nearly every step down is a slur of two notes, like a small bow. The harpsichord plays with its lute stop, soft and dry, and walks in crotchets, and when you hold a trill it goes on alone and tells you when to leave it. Begin each trill from the note above, without hurry. The most beautiful place is in the second half, where a flat that was not in the key makes everything lean towards the high note.",
+ "rights": "Work in the public domain. Arranged for flute and harpsichord for this app from transcriptions of the MuseScore community in the PDMX dataset, given to the public domain (CC0).",
+ "es": {
+  "title": "Minueto en mi bemol mayor",
+  "subtitle": "De la Suite francesa n.º 4, BWV 815 · original para clave",
+  "about": "Un minueto corto y tierno: dos mitades de ocho compases, cada una dos veces. Subes por saltos y bajas por grados, y casi cada bajada es una ligadura de dos notas, como una pequeña reverencia. El clave toca con su registro de laúd, suave y seco, y camina en negras, y cuando tú sostienes un trino sigue solo y te dice cuándo dejarlo. Empieza cada trino desde la nota de arriba, sin prisa. El sitio más hermoso está en la segunda mitad, donde un bemol que no era de la tonalidad hace que todo se incline hacia la nota aguda."
+ }
+}

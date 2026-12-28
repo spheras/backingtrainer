@@ -1,0 +1,29 @@
+{
+  "title": "O Maria, clausus hortus",
+  "subtitle": "Motet for three voices · for flute and organ",
+  "composer": "Orlando di Lasso",
+  "forms": [
+    "counterpoint"
+  ],
+  "key": "d",
+  "excused": {
+    "key": "It is in the Dorian mode on D: no flat in the signature, as in the time of Lasso."
+  },
+  "bpm": 120,
+  "beat": 2,
+  "palette": [
+    "#243447",
+    "#7d9bb0",
+    "#f5ead0"
+  ],
+  "ambience": "snow",
+  "about": "Music to be sung in church by three voices, with nobody in front. The low voice of the organ begins alone, the other one comes in a bar later with the same idea, on another note, and you are the third: in bar 4 it is your turn, a fifth higher than the second voice. Every line is a phrase of the text, so begin each one gently, let it grow towards its highest note and leave it before you breathe. In the middle the bar changes from two to three and everybody sings the same rhythm at once, almost a dance; then each voice goes its own way again.",
+  "rights": "Work in the public domain. Arranged for flute and organ for this app from a transcription of the MuseScore community in the PDMX dataset, marked as in the public domain.",
+  "es": {
+    "title": "O Maria, clausus hortus",
+    "subtitle": "Motete a tres voces · para flauta y órgano",
+    "about": "Música para que la canten tres voces en una iglesia, sin que ninguna vaya delante. Empieza sola la voz grave del órgano, la otra entra un compás después con la misma idea, en otra nota, y tú vas en tercer lugar: en el compás 4 te toca, una quinta más arriba que la segunda voz. Cada línea es una frase del texto, así que empiézala con suavidad, deja que crezca hacia su nota más alta y suéltala antes de respirar. En la mitad el compás pasa de dos a tres y todos cantan el mismo ritmo a la vez, casi un baile; luego cada voz vuelve a ir por su camino."
+  },
+  "collection": "Counterpoint",
+  "pedal": false
+}

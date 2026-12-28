@@ -1,0 +1,26 @@
+{
+ "title": "Air in C minor",
+ "subtitle": "From the French Suite no. 2, BWV 813 · originally for harpsichord",
+ "composer": "Johann Sebastian Bach",
+ "collection": "Counterpoint",
+ "forms": [
+  "two voices"
+ ],
+ "key": "Cm",
+ "bpm": 54,
+ "beat": 1,
+ "palette": [
+  "#20242e",
+  "#7f8fb8",
+  "#eef1fb"
+ ],
+ "ambience": "stars",
+ "pedal": false,
+ "about": "An air is a piece to be sung, even when it has no words. In this one two voices are never still at the same time: while you run the cello walks, and when you stop on a note it runs. Take it slowly, so that every semiquaver can still sing. The slurs join four notes by step; the quavers between them are short and calm. In the middle the same figure comes down four times, each time lower: let it fade as it falls. From there you climb back to the highest note, and that is where the piece is going.",
+ "rights": "Work in the public domain. Arranged for flute and cello for this app from transcriptions of the MuseScore community in the PDMX dataset, given to the public domain (CC0).",
+ "es": {
+  "title": "Aire en do menor",
+  "subtitle": "De la Suite francesa n.º 2, BWV 813 · original para clave",
+  "about": "Un aire es una pieza para ser cantada, aunque no tenga palabras. En este las dos voces nunca están quietas a la vez: mientras tú corres el violonchelo camina, y cuando te paras en una nota corre él. Tócalo despacio, para que cada semicorchea todavía pueda cantar. Las ligaduras unen cuatro notas por grados; las corcheas que hay entre ellas son cortas y tranquilas. En el centro la misma figura baja cuatro veces, cada vez más abajo: deja que se apague mientras cae. Desde ahí vuelves a subir hasta la nota más aguda, y hacia ella va toda la pieza."
+ }
+}

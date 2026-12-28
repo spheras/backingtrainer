@@ -1,0 +1,26 @@
+{
+  "collection": "Counterpoint",
+  "forms": [
+    "canon"
+  ],
+  "title": "Perpetual canon from the Musical Offering",
+  "subtitle": "BWV 1079 · originally for flute, violin and bass",
+  "composer": "Johann Sebastian Bach",
+  "key": "c",
+  "bpm": 84,
+  "beat": 1,
+  "pedal": false,
+  "palette": [
+    "#13263a",
+    "#5f8aa6",
+    "#f0dcb8"
+  ],
+  "ambience": "stars",
+  "about": "A canon in a mirror. You begin, and two bars later the violin answers with your own tune upside down: where you climb, it goes down by as many steps, and with the same rhythm. In bar 18 you begin another tune and the violin turns that one over too. In bar 31 everything is back at the beginning, because this canon has no end: here it goes round once and a half, and stops where the violin finishes its phrase on a bright chord of C major. The cello walks underneath and does not take part in the game. Bars 3 and 4 are the place to hear it: your three notes come down by the smallest steps there are, and two bars later the violin climbs by the same ones. Give the long tied notes their full length, and move on together with the cello.",
+  "rights": "Work in the public domain. Arranged for flute, violin and cello for this app from a transcription of the MuseScore community in the PDMX dataset, given to the public domain (CC0).",
+  "es": {
+    "title": "Canon perpetuo de la Ofrenda musical",
+    "subtitle": "BWV 1079 · original para flauta, violín y bajo",
+    "about": "Un canon en un espejo. Empiezas tú, y dos compases después el violín contesta con tu misma melodía puesta del revés: donde tú subes, él baja otros tantos grados, y con el mismo ritmo. En el compás 18 empiezas otra melodía y el violín también le da la vuelta. En el compás 31 todo está otra vez en el principio, porque este canon no tiene final: aquí da una vuelta y media, y se detiene donde el violín termina su frase, en un acorde luminoso de do mayor. El violonchelo camina por debajo y no entra en el juego. Donde mejor se oye es en los compases 3 y 4: tus tres notas bajan por los pasos más pequeños que hay, y dos compases después el violín sube por esos mismos pasos. Da a las notas largas ligadas todo su valor, y sigue adelante a la vez que el violonchelo."
+  }
+}

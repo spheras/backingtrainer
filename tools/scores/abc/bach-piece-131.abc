@@ -1,0 +1,14 @@
+X:1
+T:bach-piece-131
+M:2/2
+L:1/8
+K:F
+V:1
+!f!c2 | Mf4 Te4 | f2 .A2 .B2 .c2 | A4 G2!,! c2 | % 1
+!mp!MA4 Md4 | !<(!=B2 (AG) .g2 .f2 | e2 (dc) d2 (c=B)!<)! | !f!c6!,! !mf!c2 | % 5
+Mf4 Te4 | f2 .A2 .B2 .c2 | A4 G2!,! c2 | !mp!MA4 Md4 | % 9
+!<(!=B2 (AG) .g2 .f2 | e2 (dc) d2 (c=B)!<)! | !f!c6!,! !mp!(EF) | MG6 A2 | % 13
+MB6 c2 | !<(!A2 (GF) d2 (BA)!<)! | !mf!G6!,! c2 | !<(!Md4 Me4 | % 17
+f2 (ed) c2 B2!<)! | !f!A4 TG4 | F6 !,!!p!(EF) | MG6 A2 | % 21
+MB6 c2 | !<(!A2 (GF) d2 (BA)!<)! | !mf!G6!,! c2 | !<(!Md4 Me4 | % 25
+f2 (ed) c2 B2!<)! | !mf!A4 TG4 | F6 z2 |] % 29

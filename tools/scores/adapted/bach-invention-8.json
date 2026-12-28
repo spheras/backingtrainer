@@ -1,0 +1,28 @@
+{
+ "title": "Invention no. 8 in F major",
+ "subtitle": "BWV 779 · originally for harpsichord",
+ "composer": "Johann Sebastian Bach",
+ "collection": "Counterpoint",
+ "forms": [
+  "two voices",
+  "canon"
+ ],
+ "key": "F",
+ "bpm": 66,
+ "beat": 1,
+ "level": 4,
+ "palette": [
+  "#7a3b1e",
+  "#eaa03f",
+  "#fff2c9"
+ ],
+ "ambience": "confetti",
+ "pedal": false,
+ "about": "It begins as a canon: whatever you play, the harpsichord repeats one bar later, first an octave lower and then one step lower still, for ten bars. The idea is in two halves that are easy to recognise: quavers that leap higher and higher, short and cheerful, and then a slide of semiquavers downwards. In bar 12 the roles change and the harpsichord begins. From bar 26 the music of bars 4 to 12 returns in another key, and the last six bars are played an octave higher than Bach wrote them, because the flute does not go so low. Keep the leaps light and let the semiquavers be all the same.",
+ "rights": "Work in the public domain. Arranged for flute and harpsichord for this app from transcriptions of the MuseScore community in the PDMX dataset, given to the public domain (CC0).",
+ "es": {
+  "title": "Invención n.º 8 en fa mayor",
+  "subtitle": "BWV 779 · original para clave",
+  "about": "Empieza como un canon: todo lo que tocas lo repite el clave un compás después, primero una octava más abajo y luego un grado más abajo todavía, durante diez compases. La idea tiene dos mitades fáciles de reconocer: corcheas que saltan cada vez más arriba, cortas y alegres, y después un tobogán de semicorcheas hacia abajo. En el compás 12 se cambian los papeles y empieza el clave. Desde el compás 26 vuelve en otra tonalidad la música de los compases 4 a 12, y los seis últimos se tocan una octava más arriba de como los escribió Bach, porque la flauta no baja tanto. Que los saltos sean ligeros y las semicorcheas, todas iguales."
+ }
+}

@@ -1,0 +1,26 @@
+{
+  "collection": "Counterpoint",
+  "forms": [
+    "canon"
+  ],
+  "title": "Canon at the third from the Goldberg Variations",
+  "subtitle": "BWV 988, variation 9 · originally for harpsichord",
+  "composer": "Johann Sebastian Bach",
+  "key": "G",
+  "bpm": 60,
+  "beat": 1,
+  "pedal": false,
+  "palette": [
+    "#24332f",
+    "#7fa08c",
+    "#f4e6c6"
+  ],
+  "ambience": "petals",
+  "about": "A canon that sings instead of running. You begin, and a bar later the violin repeats your tune, two notes lower: what you play in one bar is what you will hear in the next one, right to the end of each half. In bars 5 and 13 the two of you cross, and again in 19 and 20 and in 27 and 28, and for a moment the violin is above you: that is how it should be, so do not cover it. Underneath, the harpsichord walks with the soft, dry sound of its lute stop, which is made with a strip of felt on the strings. There are two halves, and each one is played twice. When you hold a long note, listen to the violin, which is moving just then; when you have the short ones, it is the violin that waits for you.",
+  "rights": "Work in the public domain. Arranged for flute, violin and harpsichord for this app from a transcription of the MuseScore community in the PDMX dataset, given to the public domain (CC0).",
+  "es": {
+    "title": "Canon a la tercera de las Variaciones Goldberg",
+    "subtitle": "BWV 988, variación 9 · original para clave",
+    "about": "Un canon que canta en vez de correr. Empiezas tú, y un compás después el violín repite tu melodía dos notas más abajo: lo que tocas en un compás es lo que vas a oír en el siguiente, hasta el final de cada mitad. En los compases 5 y 13 os cruzáis, y otra vez en el 19 y el 20 y en el 27 y el 28, y por un momento el violín queda por encima de ti: así tiene que ser, no lo tapes. Por debajo, el clave camina con el sonido suave y seco de su registro de laúd, que se hace con una tira de fieltro sobre las cuerdas. Hay dos mitades, y cada una se toca dos veces. Cuando mantengas una nota larga, escucha al violín, que se mueve justo entonces; cuando las notas cortas son tuyas, es él quien te espera."
+  }
+}

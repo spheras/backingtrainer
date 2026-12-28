@@ -1,0 +1,26 @@
+{
+  "title": "Menuet in D major",
+  "subtitle": "From a version for three bassoons, a tone higher",
+  "composer": "attributed to François Couperin",
+  "forms": [
+    "counterpoint"
+  ],
+  "key": "D",
+  "bpm": 120,
+  "beat": 1,
+  "palette": [
+    "#3a2338",
+    "#c99b6d",
+    "#f8ead7"
+  ],
+  "ambience": "petals",
+  "about": "A courtly dance for three, very good to begin with. Your tune goes down and up again to the same note, and waits there; and while you wait, the lowest bassoon walks down in quavers to fetch the next bar. Notice that: each time you hold a note, somebody moves underneath. The other bassoon stays in the middle and says little. The first eight bars come back several times, so there is not much to learn; in the middle part you go up to the highest notes. Play the first two crotchets of the bar short and light.",
+  "rights": "Work in the public domain. Arranged for flute and two bassoons for this app from a transcription of the MuseScore community in the PDMX dataset, given to the public domain (CC0).",
+  "es": {
+    "title": "Minueto en re mayor",
+    "subtitle": "De una versión para tres fagotes, un tono más agudo",
+    "about": "Un baile de corte para tres, muy bueno para empezar. Tu melodía baja y vuelve a subir a la misma nota, y allí espera; y mientras esperas, el fagot más grave baja en corcheas a buscar el compás siguiente. Fíjate en eso: cada vez que sostienes una nota, alguien se mueve por debajo. El otro fagot se queda en medio y habla poco. Los ocho primeros compases vuelven varias veces, así que no hay mucho que aprender; en la parte central subes a las notas más agudas. Toca cortas y ligeras las dos primeras negras del compás."
+  },
+  "collection": "Counterpoint",
+  "pedal": false
+}

@@ -1,0 +1,19 @@
+M:4/4
+L:1/8
+K:Bb
+V:lh harpsichord
+!mp!z8 | !mf!.LB.F (B/2c/2d) .c.F (c/2d/2e) | !mp!Md2 z2 z4 | !mf!.Lb.f .g.e .f.d .e.c | % 4
+!p!.d.B .e.c .d.B .c.A | !mp!.B.d .e.G .A.c .d.F | .G.B .c.E (FE) .D.B, | !p!ME2 z !<(!.C MF2 z .D | % 8
+MG2 z !<)!.c MA2 (Bc) | !mf!A3 .B .B.b (ba) | !p!(ag) (gf) (fg) (gf) | (fe) (ed) (de) (ed) | % 12
+!<(!(dc) (cB) .B.d d3/2(c/4d/4) | (e!<)!d) (g!mf!f) (ed) (gf) | (ed) (cB) MA2 z2 | !mp!z4 z .C (F/2G/2A) | % 16
+!mp!.G.C (G/2A/2B) MA2 z2 | !mf!z4 .Lf.c .d.B | !p!.c.A .B.G .A.F .B.G | !<(!.A.F .G.=E (F/2G/2A) (G/2A/2B) | % 20
+(A/2B/2c) (B/2c/2d) Mc2 z .c | !<)!Md2 z !mf!.d M=e2 .f.d | =e3 .f MA2 z2 | !mp!z .B, (CD) E4 | % 24
+!mf!z .C (DE) F4 | !<(!z .F (GA) B4 | !<)!z .G (A!mf!B) (cB) (AG) | .^F.D (=EF) MG2 g2- | % 28
+!p!g2 M^f2 .g.d .e.c | .d.B .c.A .B.G z2 | !p!z4 .G.D (G/2A/2B) | !<(!.A.D (A/2B/2c) .B.G (B/2c/2d) | % 32
+!<)!Mc2 z !mf!.e Md2 z2 | z4 z .d (cB) | .A.c B3/2A/2 .B.B (AG) | !>(!.^F.A G3/2F/2 (GA) (Bc) | % 36
+!>)!.A.d (cd) M=B2 z .B | !p!(c/2B/2A) (B/2A/2G) MA2 z2 | (B/2A/2G) (A/2G/2^F) .G.=e .=F.d | !mp!.=E.^c (d=e) c3 .d | % 40
+.D.A .F.D =B,4 | !mf!z .g .e.c A4 | z .d .B.G .E.e .c.A | .F.f .d.B MG2!>(! MF2 | % 44
+ME2 MD2 MC2 MB,2 | (F/2G/2A) !>)!(G/2A/2B) .A.F (GA) | !mp!MB2 b4 Ma2 | !mf!.Lb.f (B/2c/2d) .c.F (c/2d/2e) | % 48
+.d.B z2 z4 | !mf!.Lb.f .g.e .f.d .e.c | !p!.d.B .e.c .d.B .c.A | .B.d !<(!(DE/2F/2) .E.e (EF/2G/2) | % 52
+MF2 z .c Ma2!<)! z .e | !mf!Md2 z .B .e.G .c.E | .F.A .B.G A3 .B | !>(!MB,2 z .D .E.G .c.C | % 56
+!>)!MF2 MD2 !end:.75!C4 | !mp!B,8 |

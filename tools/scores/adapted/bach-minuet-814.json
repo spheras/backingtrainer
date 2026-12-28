@@ -1,0 +1,26 @@
+{
+ "title": "Minuet in A minor",
+ "subtitle": "From the French Suite no. 3, BWV 814 · originally for harpsichord, in B minor",
+ "composer": "Johann Sebastian Bach",
+ "collection": "Counterpoint",
+ "forms": [
+  "two voices"
+ ],
+ "key": "Am",
+ "bpm": 112,
+ "beat": 1,
+ "palette": [
+  "#2f2a26",
+  "#b89a7a",
+  "#fbf1e6"
+ ],
+ "ambience": "petals",
+ "pedal": false,
+ "about": "There are no chords in this minuet, and still you hear them all: your line jumps from one note of the harmony to another, two by two, as if two people were speaking through one flute. Slur each pair and lean a little on the first note. The bassoon walks in crotchets and never hurries. In the second part it is the bassoon that has the broken quavers, and you have steps and longer notes: sing them. In the suite this minuet has a trio, and comes back after it; here you have the minuet alone, with its repeats.",
+ "rights": "Work in the public domain. Arranged for flute and bassoon for this app from transcriptions of the MuseScore community in the PDMX dataset, given to the public domain (CC0).",
+ "es": {
+  "title": "Minueto en la menor",
+  "subtitle": "De la Suite francesa n.º 3, BWV 814 · original para clave, en si menor",
+  "about": "En este minueto no hay acordes, y aun así los oyes todos: tu línea salta de una nota de la armonía a otra, de dos en dos, como si dos personas hablaran por una sola flauta. Liga cada pareja y apóyate un poco en la primera nota. El fagot camina en negras y nunca tiene prisa. En la segunda parte es el fagot quien lleva las corcheas partidas, y tú tienes grados seguidos y notas más largas: cántalas. En la suite este minueto tiene un trío, y vuelve después de él; aquí está el minueto solo, con sus repeticiones."
+ }
+}

@@ -1,0 +1,26 @@
+{
+ "title": "Minuet in G major",
+ "subtitle": "From the notebook for Anna Magdalena Bach, BWV Anh. 116 · originally for harpsichord",
+ "composer": "Anonymous (Bach’s circle)",
+ "collection": "Counterpoint",
+ "forms": [
+  "two voices"
+ ],
+ "key": "G",
+ "bpm": 120,
+ "beat": 1,
+ "palette": [
+  "#1f3b2e",
+  "#7fc8a0",
+  "#f2fbe9"
+ ],
+ "ambience": "fireflies",
+ "pedal": false,
+ "about": "This is another of the minuets that Bach’s family kept in a notebook for the house, and nobody knows who wrote it. The first two bars go up like a question; the same two come back softly, like an echo. The cellos pluck the strings: when you hold a note they fill it with quavers, and when you move they only mark the steps of the dance. In the second part the music turns to a darker key and grows until the triplet; then the beginning comes back whole. Keep the repeated crotchets light, and let the third beat lead to the next bar.",
+ "rights": "Work in the public domain. Arranged for flute and cello for this app from transcriptions of the MuseScore community in the PDMX dataset, given to the public domain (CC0) or marked as in the public domain.",
+ "es": {
+  "title": "Minueto en sol mayor",
+  "subtitle": "Del cuaderno de Anna Magdalena Bach, BWV Anh. 116 · original para clave",
+  "about": "Este es otro de los minuetos que la familia Bach guardaba en un cuaderno para la casa, y nadie sabe quién lo escribió. Los dos primeros compases suben como una pregunta; los mismos vuelven muy suaves, como un eco. Los violonchelos pellizcan las cuerdas: cuando tú tienes una nota larga la llenan de corcheas, y cuando tú te mueves solo marcan los pasos del baile. En la segunda parte la música pasa a una tonalidad más oscura y crece hasta el tresillo; después vuelve entero el principio. Toca ligeras las negras repetidas y deja que el tercer tiempo lleve al compás siguiente."
+ }
+}

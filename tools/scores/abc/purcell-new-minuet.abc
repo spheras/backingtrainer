@@ -1,0 +1,16 @@
+X:1
+T:A New Minuet
+C:Henry Purcell
+M:3/4
+L:1/8
+K:Dm
+!mf!.f2 .e2 d2 | .^c2 .d2 e2 | f2 (gf ef) | (d^c de) d2!,! | 
+!mp!.f2 .e2 d2 | !<(!.^c2 .d2 e2 | f2 (gf !<)!ef) | !f!d6!,! || 
+!p!.f2 .e2 d2 | .^c2 .d2 e2 | f2 (gf ef) | (d^c de) d2!,! | 
+!mp!.f2 .e2 d2 | !<(!.^c2 .d2 e2 | f2 (gf !<)!ef) | !mf!d6!,! || 
+!p!.f2 .e2 d2 | (ed ef) e2 | .f2 .e2 d2 | e6!,! | 
+!mp!.f2 .e2 d2 | .^c2 .d2 e2 | !<(!f2 (gf ef) | (d^c de) !<)!d2!,! | 
+!f!.f2 .e2 d2 | .^c2 .d2 e2 | f2 (gf ef) | d6 || 
+!mf!.f2 .e2 d2 | (ed ef) e2 | .f2 .e2 d2 | e6!,! | 
+!p!.f2 .e2 d2 | .^c2 .d2 e2 | !<(!f2 (gf ef) | (d^c de) !<)!d2!,! | 
+!f!.f2 .e2 d2 | !<(!.^c2 .d2 e2 | !<)!f2 (gf ef) | d6 |]

@@ -1,0 +1,26 @@
+{
+  "title": "Allegro from a trio sonata",
+  "subtitle": "Op. 3 no. 1 · originally for two violins, bass and organ",
+  "composer": "Arcangelo Corelli",
+  "forms": [
+    "fugue"
+  ],
+  "key": "F",
+  "bpm": 72,
+  "beat": 1,
+  "palette": [
+    "#1d3a36",
+    "#d1a24b",
+    "#f6ecd2"
+  ],
+  "ambience": "confetti",
+  "about": "A small fugue for three. You begin alone with the subject: a long note, a leap up, and then three equal notes, one after another, that knock at the door. A bar and a half later the second flute comes in with the same thing at the same height, and after it the organ, an octave lower. Those three repeated notes are what you have to listen for: whoever plays them is speaking, and the others make room. The runs of semiquavers in the middle go by step, so they fall under the fingers; keep them even and count the crotchets inside. The subject comes back at bar 23, and the end is wide and calm.",
+  "rights": "Work in the public domain. Arranged for two flutes and organ for this app from the edition of the trio sonatas of Corelli by CCARH and the Digital and Cognitive Musicology Lab (DCML), published by Wolfgang Drescher and Craig Sapp, under CC BY-NC-SA 4.0, not to be sold; the arrangement has the same licence.",
+  "es": {
+    "title": "Allegro de una sonata en trío",
+    "subtitle": "Op. 3 n.º 1 · original para dos violines, bajo y órgano",
+    "about": "Una fuga pequeña para tres. Empiezas tú sin nadie más con el sujeto: una nota larga, un salto hacia arriba y luego tres notas iguales seguidas, que llaman a la puerta. Un compás y medio después entra la segunda flauta con lo mismo y a la misma altura, y tras ella el órgano, una octava más abajo. Esas tres notas repetidas son lo que tienes que buscar con el oído: quien las toca está hablando, y los demás hacen sitio. Las carreras de semicorcheas de la mitad van por grados, así que caen bajo los dedos; hazlas iguales y cuenta las negras por dentro. El sujeto vuelve en el compás 23, y el final es ancho y tranquilo."
+  },
+  "collection": "Counterpoint",
+  "pedal": false
+}

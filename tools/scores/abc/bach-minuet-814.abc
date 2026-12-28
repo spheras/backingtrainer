@@ -1,0 +1,24 @@
+X:1
+T:bach-minuet-814
+M:3/4
+L:1/8
+K:C
+V:1
+!mf!(ce) (ae) (Be) | (ce) (Ae) (^Ge) | (Ae) (ae) (Be) | (ce) (Ae) (^Ge)!,! | % 1
+!<(!(ce) (cA) (fd) | (Bd) (BG) (ec)!<)! | !mf!(Ae) (dc) (BA) | (^GE) (GB) (ed)!,! | % 5
+!f!(ce) (ae) (Be) | (ce) (Ae) (^Ge) | (Ae) (ae) (Be) | (ce) (Ae) (^Ge)!,! | % 9
+!<(!(ce) (cA) (fd) | (Bd) (BG) (gd)!<)! | !f!(eg) (ec) (GB) | c6!,! | % 13
+!mp!(ce) (ae) (Be) | (ce) (Ae) (^Ge) | (Ae) (ae) (Be) | (ce) (Ae) (^Ge)!,! | % 17
+!<(!(ce) (cA) (fd) | (Bd) (BG) (ec)!<)! | !mf!(Ae) (dc) (BA) | (^GE) (GB) (ed)!,! | % 21
+!p!(ce) (ae) (Be) | (ce) (Ae) (^Ge) | (Ae) (ae) (Be) | (ce) (Ae) (^Ge)!,! | % 25
+!<(!(ce) (cA) (fd) | (Bd) (BG) (gd)!<)! | !f!(eg) (ec) (GB) | c6!,! | % 29
+!mf!(gf) (ed) (cB) | (cd) (ec) (df) | (ef) .g2 .B2 | (cd) .e2 .d2!,! | % 33
+!<(!e2 a2 ^f2 | (AB) c2 B2!<)! | !mf!(AG) (^FE) (F^D) | E6!,! | % 37
+!p!G3(A/2_B/2) A2 | (GF) (GE) (FD)!,! | !<(!A3(B/2c/2) B2 | (A^G) (A^F) (GE)!<)!!,! | % 41
+!mp!.B.^G .E.G .B.d | !<(!.f.B .e.B .d.B | (cB) .A.c .e.a!<)! | !f!.e.A .d.A .c.A!,! | % 45
+!mf!.B.A .c.A .d.A | .e.A .f.A .d.A | e2 (dc) (Bc) | A6!,! | % 49
+!mp!(gf) (ed) (cB) | (cd) (ec) (df) | (ef) .g2 .B2 | (cd) .e2 .d2!,! | % 53
+!<(!e2 a2 ^f2 | (AB) c2 B2!<)! | !mf!(AG) (^FE) (F^D) | E6!,! | % 57
+!p!G3(A/2_B/2) A2 | (GF) (GE) (FD)!,! | !<(!A3(B/2c/2) B2 | (A^G) (A^F) (GE)!<)!!,! | % 61
+!mf!.B.^G .E.G .B.d | !<(!.f.B .e.B .d.B | (cB) .A.c .e.a!<)! | !f!.e.A .d.A .c.A!,! | % 65
+.B.A .c.A .d.A | .e.A .f.A .d.A | e2 (dc) (Bc) | A6 |] % 69

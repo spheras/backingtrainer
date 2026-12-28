@@ -1,0 +1,28 @@
+{
+ "title": "Invention no. 2 in D minor",
+ "subtitle": "BWV 773 · originally for harpsichord, in C minor",
+ "composer": "Johann Sebastian Bach",
+ "collection": "Counterpoint",
+ "forms": [
+  "two voices",
+  "canon"
+ ],
+ "key": "d",
+ "bpm": 56,
+ "beat": 1,
+ "level": 4,
+ "palette": [
+  "#1c2f45",
+  "#6d8fb0",
+  "#efe3cf"
+ ],
+ "ambience": "snow",
+ "pedal": false,
+ "about": "Two voices that follow each other almost from beginning to end. You sing two bars alone, a line that turns round its first note, and when you go on, the cello begins the same line an octave lower: it will repeat your first eight bars whole, always two bars behind you. In bar 11 it is the cello that goes first and you who follow. In bar 23 the beginning comes back. Do not play it as an exercise: it is a long, serious song. Lean on the notes held over the beat, and when you hear your own line in the other voice, play yours a little softer.",
+ "rights": "Work in the public domain. Arranged for flute and cello for this app from transcriptions of the MuseScore community in the PDMX dataset, given to the public domain (CC0) or marked as in the public domain.",
+ "es": {
+  "title": "Invención n.º 2 en re menor",
+  "subtitle": "BWV 773 · original para clave, en do menor",
+  "about": "Dos voces que se siguen casi de principio a fin. Cantas dos compases sin compañía, una línea que da vueltas alrededor de su primera nota, y cuando continúas, el violonchelo empieza la misma línea una octava más abajo: repetirá enteros tus ocho primeros compases, siempre dos por detrás de ti. En el compás 11 es el violonchelo quien va delante y tú quien lo sigue. En el 23 vuelve el principio. No la toques como un ejercicio: es una canción larga y seria. Apóyate en las notas que se quedan sonando sobre el pulso y, cuando oigas tu propia línea en la otra voz, toca la tuya un poco más suave."
+ }
+}

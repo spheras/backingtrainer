@@ -1,0 +1,26 @@
+{
+  "title": "Slow movement of a duet",
+  "subtitle": "Originally for two flutes · in A minor",
+  "composer": "Georg Philipp Telemann",
+  "forms": [
+    "two voices"
+  ],
+  "key": "a",
+  "bpm": 48,
+  "beat": 0.5,
+  "palette": [
+    "#23303a",
+    "#7f9aa3",
+    "#eee3cf"
+  ],
+  "ambience": "petals",
+  "about": "A slow conversation in which nobody is the accompaniment. You begin with a turn of four notes that falls, and the violin answers a bar later. In the middle comes the other idea, one note repeated five times that then goes down: first the violin has it while you hold long notes above, and afterwards you change places. Near the end the beginning comes back with the roles exchanged: the violin says what was yours and you say what was the answer. Count in quavers, join the notes two by two, and let the long notes sing: there the other one is speaking. The last chord stays open, because another movement followed.",
+  "rights": "Work in the public domain. Arranged for flute and violin for this app from a transcription of the MuseScore community in the PDMX dataset, marked as in the public domain.",
+  "es": {
+    "title": "Movimiento lento de un dúo",
+    "subtitle": "Original para dos flautas · en la menor",
+    "about": "Una conversación lenta en la que nadie acompaña a nadie. Empiezas tú con un giro de cuatro notas que cae, y el violín contesta un compás después. En medio llega la otra idea, una nota repetida cinco veces que luego baja: primero la tiene el violín mientras tú sostienes notas largas por encima, y después os cambiáis el sitio. Cerca del final vuelve el principio con los papeles cambiados: el violín dice lo que era tuyo y tú dices lo que era la respuesta. Cuenta en corcheas, une las notas de dos en dos y deja cantar las largas: ahí está hablando el otro. El último acorde queda abierto, porque detrás venía otro movimiento."
+  },
+  "collection": "Counterpoint",
+  "pedal": false
+}

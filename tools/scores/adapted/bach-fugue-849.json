@@ -1,0 +1,26 @@
+{
+  "collection": "Counterpoint",
+  "forms": [
+    "fugue"
+  ],
+  "title": "Fugue in five voices in D minor",
+  "subtitle": "BWV 849, The Well-Tempered Clavier · originally in C sharp minor",
+  "composer": "Johann Sebastian Bach",
+  "key": "d",
+  "bpm": 120,
+  "beat": 2,
+  "pedal": false,
+  "palette": [
+    "#171a2b",
+    "#626b94",
+    "#e9dcc3"
+  ],
+  "ambience": "stars",
+  "about": "One of the greatest fugues that Bach wrote, and your part is made of long, calm notes. Its subject has only four notes and moves very slowly: a small step down, a leap up, a small step down. The organ begins it alone, deep down; every few bars another voice takes it, higher each time, and yours is the fifth and the highest, in bar 14. In bar 36 you bring something new, a line of quavers that turns and falls, and in bar 49 a third tune joins them in the organ: one short note, a leap of a fourth, and the note above struck three times. You have it in bars 52, 62, 92 and 99, and those three notes ask for three clear strokes of the tongue. From there on the three are heard one on top of another, and in bars 92 to 99 the voices do not even wait for each other to finish. When you have the slow subject, in bars 14, 54, 59, 66, 76, 89, 94, 96 and 107, give it all the sound of a bell. In bar 105 the bass stays on one note: begin quietly there, and grow with everybody up to the end.",
+  "rights": "Work in the public domain. Arranged for flute and organ for this app from transcriptions of the MuseScore community in the PDMX dataset, given to the public domain (CC0).",
+  "es": {
+    "title": "Fuga a cinco voces en re menor",
+    "subtitle": "BWV 849, El clave bien temperado · original en do sostenido menor",
+    "about": "Una de las fugas más grandes que escribió Bach, y tu parte está hecha de notas largas y tranquilas. Su tema tiene solo cuatro notas y se mueve muy despacio: un paso pequeño hacia abajo, un salto hacia arriba y otro paso pequeño hacia abajo. Lo empieza el órgano solo, en lo más grave; cada pocos compases lo toma otra voz, cada vez más arriba, y la tuya es la quinta y la más aguda, en el compás 14. En el compás 36 traes algo nuevo, una línea de corcheas que da vueltas y va bajando, y en el compás 49 se les une en el órgano una tercera melodía: una nota corta, un salto de cuarta y la nota de arriba repetida tres veces. Tú la tienes en los compases 52, 62, 92 y 99, y esas tres notas piden tres golpes de lengua claros. Desde ahí suenan unas encima de otras, y en los compases 92 a 99 las voces ni siquiera esperan a que las demás terminen. Cuando te toque el tema lento, en los compases 14, 54, 59, 66, 76, 89, 94, 96 y 107, dale un sonido lleno, como de campana. En el compás 105 el bajo se queda en una sola nota: empieza ahí en voz baja y crece con todos hasta el final."
+  }
+}

@@ -1,0 +1,66 @@
+M:2/2
+L:1/8
+K:Em
+V:cl clar
+!mp!LE4 MB4 | MG4 ME4 | M^D4 (E2 F2) | (G4- G A G F) | % 1
+E2 F2 G2 A2 | B2 (B, ^C) (D B,) G2- | G .^C F2- F (G F E) | F2 ^G2 (A4- | % 5
+A2 G2) F4 | E3 F G3 E | A3 A (G F E ^D) | E2 A2- A2 D2 | % 9
+G3 F G3 .^A, | (F6 E D) | (E G F E) D2 z2 | z8 | % 13
+z8 | z8 | z8 | z8 | % 17
+z8 | z8 | LE4 !mp!MB4 | MG4 ME4 | % 21
+M^D4 (E2 F2) | (G4- G A G F) | E2 A2- A F G2 | F2 B2- B ^G A2 | % 25
+^G3 Me !mp!^A4 | B2 z B, D2 B,2 | E2 G2 F2 E2 | D2 B2- B2 E2 | % 29
+F2 B2- B (A G F) | E8- | E E A2- A .A D2- | D B, C2 B,4- | % 33
+B, G, A,2 D4- | D B, ^C2 F4- | F ^D E2 (A4- | A B) c2 B4- | % 37
+B4- B G A2 | B3 c B2 A2- | A2 (G E) B3 A | (^G E) !>(!A2- A F =G2- | % 41
+G E A2- A F B2- | B G c2- c A B2- | B G A2- A2 (G E) | B4 (e4- | % 45
+e ^d ^c d) e .B f2- | f .B e2 z G c2- | c .F B2- B (A G F) | .E .B (e ^c) (A F) d2- | % 49
+d2 c2 B4 | A3 G (F4- | F2 E ^D) E2 (A2- | A3 G) F3 F | % 53
+(B6 A c) | (B4- B A G F) | (E6 F2) | !mp!B,2 z2 z2 =F2 | % 57
+E4 z2 ^G2 | (A ^G) A2 z2 c2- | c !mf!.B (g e) ^c2 (f ^d) | B2 e B c3 A | % 61
+B3 G F3 A | (^G E) A2- A F =G2- | G Me d2- d3 d | (c B) ^A2 B3 F | % 65
+B2 !<(!A2- A3 d | B2 A2- A2 z2 | z4 !p!B2 z2 | z4 ^c4 | % 69
+(B4- B3 A) | !mp!(^G A) B2- B A d2- | d (^G A c) =F4 | !<(!E2 B,2 C2 D2 | % 73
+E2 !<)!!to:.93!A,2- A, !mf!(c B) A- | A !end:.8!(^G F A) HG4 |] % 78
+V:va vla clef=alto
+z8 | z8 | z8 | z8 | % 1
+z8 | z8 | z8 | z8 | % 5
+z8 | z8 | z8 | z8 | % 9
+LB,4 ME4 | MD4 MB,4 | M^A,4 (B,2 ^C2) | (D4- D E D C) | % 13
+!mp!B,4- B, G, A,2 | !<(!D4- D B, ^C2 | F4- F ^D E2 | !<)!A4- A F G2 | % 17
+F3 .B E3 F | !p!^D2 E B, ^C3 D | E2 B,2- B,4- | B,4 C4 | % 21
+z F, B,2- B, (C B, A,) | B,2 ^C2 D4- | D B, C2 B,2 E2- | E ^C D2 C2 F2- | % 25
+F .B, E2- E (E D ^C) | (D E) F2- F (F E D) | ^C4 D2 ^A,2 | (B, A, ^G, F,) !mf!G,2 A,2- | % 29
+A, (A, G, F,) (G, F, E, ^D,) | E,2 z2 z4 | z8 | z8 | % 33
+z8 | z8 | z8 | !<)!!mf!LF,4 MB,4 | % 37
+MG,4 ME,4 | M^D,4 (E,2 F,2) | (G,4- G, A, G, F,) | E,6 (B, G,) | % 41
+C3 A, D3 B, | !>)!E2 A,2 !p!D2 G,2 | C2 F,2 B,4 | F,2 B,2- B, (^A, ^G, A,) | % 45
+!mf!B,3 A, (G, F, E, ^D,) | E,2 (G, E,) C2 (A, F,) | B,3 .G ^C2 ^D2 | E2 (^C A,) D2 (B, G,) | % 49
+(C E) A2- A F G2- | G (G F E) ^D4 | (E D C B,) (A, B, C D) | !mf!E B, E2- E ^C ^D2- | % 53
+^D .F (B, D) E2 (C A,) | F,4 G,2 A,2 | B,4 ^C2 ^D2 | E2 z2 z2 ^G,2 | % 57
+(A, B,) C2 z2 D2 | E4 z A,2 G, | !<)!F,2 z2 z4 | z2 (G, E,) A,3 .^D, | % 61
+G,3 .E, B,4 | E,2 E2- E2 (B, G,) | C4- C ^A, B,2 | E4- E ^C D2 | % 65
+G4- G E =F2 | E4 !<)!F2 z2 | z4 G2 z2 | z4 (G4- | % 69
+G2 F E) F2 z2 | LB,4 ME4 | MC4 MA,4 | M^G,4 (A,2 B,2) | % 73
+C4- C (E D C) | HB,8 |] % 78
+V:vc vc clef=bass
+z8 | z8 | z8 | z8 | % 1
+z8 | z8 | z8 | z8 | % 5
+!mf!LE,4 MB,4 | MG,4 ME,4 | M^D,4 (E,2 F,2) | (G,4- G, A, G, F,) | % 9
+E,4 z4 | z2 (B,, ^C,) (D, B,,) G,2- | G, .^C, F,2- F, (G, F, E,) | (F, A, ^G, B,) A,4 | % 13
+(E,6 F, E,) | F,2 (G, F,) ^G,2 (A, G,) | ^A,2 (B, A,) B,2 (C B,) | ^C2 (D C) ^D2 .E .^A, | % 17
+B,4- B, G, A,2- | A, F, G,2- G, E, F,2 | E,4- E, ^C, ^D,2 | E,3 D, C,4 | % 21
+B,,3 A,, (G,, A,, G,, F,,) | (E,, G,, F,, E,,) B,,3 G,, | C,3 .A,, E,3 G, | B,3 .B,, F,,2 z2 | % 25
+z4 F,4 | B,4 G,4- | G, (G, F, E,) (D, E, D, ^C,) | B,,4 LE,4 | % 29
+M^D,4 MB,,4 | M^G,,4 MA,,2 B,,2 | (C,4- C, D, C, B,,) | !mp!A,,4- A,, F,, G,,2 | % 33
+!<(!C,4- C, A,, B,,2 | E,4- E, ^C, D,2 | G,4- G, E, F,2 | B,,3 .A, (G, F, E, ^D,) | % 37
+E,3 .G,, C,4 | (B,,8- | B,,3 C,) (B,, A,,) B,,2 | C,3 .A,, (E,4- | % 41
+E,2 F,2- F,2) G,2- | G,3 E, F,3 ^D, | E,3 ^C, (^D, B,,) E,2- | E, (D, ^C, B,,) C,4 | % 45
+B,,2 z2 z4 | z8 | z8 | z8 | % 49
+z8 | z8 | z8 | LE,4 MB,4 | % 53
+MG,4 ME,4 | M^D,4 (E,2 F,2) | (G,4- G, A, G, F,) | (E,4- E, =F, E, D,) | % 57
+(C,4- C, !<(!D, C, B,,) | A,,6 A,,2 | B,,8- | B,,8- | % 61
+B,,6 B,,2 | C,3 .A,, E,4- | E, C, D,2 !mp!G,4- | G, E, F,2 B,4- | % 65
+B, G, A,2 D4- | D B, C2- C2 z2 | z4 B,2 z2 | z4 ^A,4 | % 69
+B,6 B,,2 | E,8- | E,8- | E,8- | % 73
+E,8- | HE,8 |] % 78

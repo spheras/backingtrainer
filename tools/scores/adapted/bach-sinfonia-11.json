@@ -1,0 +1,27 @@
+{
+  "collection": "Counterpoint",
+  "forms": [
+    "counterpoint"
+  ],
+  "title": "Sinfonia no. 11 in B minor",
+  "subtitle": "BWV 797 · originally for harpsichord, in G minor",
+  "composer": "Johann Sebastian Bach",
+  "key": "b",
+  "bpm": 58,
+  "beat": 1.5,
+  "pedal": false,
+  "palette": [
+    "#2b1d2e",
+    "#9a6f86",
+    "#f2dcc4"
+  ],
+  "ambience": "snow",
+  "level": 4,
+  "about": "A slow conversation for three. You begin, with a broken chord that falls and then leaps up to a long, sighing note; one bar later the right hand of the organ does the same, and two bars after that comes the left hand. That fall and that leap are all the material there is: whenever you hear them, somebody has begun to speak. Your notes are easy, but many of them hold on while another voice moves, and there lies the beauty of the piece: the held note becomes harsh, and it calms down when it goes one step lower. Twice the organ stays on one note (bars 24 and 58) and you wind above it. At the end the first eight bars return. Count in threes and leave the long notes room to breathe.",
+  "rights": "Work in the public domain. Arranged for flute and organ for this app from transcriptions of the MuseScore community in the PDMX dataset, given to the public domain (CC0).",
+  "es": {
+    "title": "Sinfonía n.º 11 en si menor",
+    "subtitle": "BWV 797 · original para clave, en sol menor",
+    "about": "Una conversación lenta entre tres. Empiezas tú, con un acorde roto que cae y luego salta hasta una nota larga, como un suspiro; un compás después la mano derecha del órgano hace lo mismo, y dos compases más tarde llega la izquierda. Con esa caída y ese salto está hecha toda la pieza: cada vez que los oigas, alguien ha empezado a hablar. Tus notas son fáciles, pero muchas se quedan quietas mientras otra voz se mueve, y ahí está la belleza de la pieza: la nota mantenida se vuelve áspera, y se calma cuando baja un paso. Dos veces el órgano se queda en una sola nota (compases 24 y 58) y tú das vueltas por encima. Al final vuelven los ocho primeros compases. Cuenta en tres y deja que las notas largas respiren."
+  }
+}

@@ -1,0 +1,22 @@
+X:1
+T:bach-goldberg-canon-6
+M:2/2
+L:1/8
+K:G
+V:1
+z4 !mf!g4- | g4 f4- | f2(gf) e4- | e2(d^c) d4 | % 1
+z4 e4- | e2(de) !<(!f4- | f2(ag) !<)!(a4- | ag)af g4 | % 5
+z4 e4- | e4 d4- | d2(ef) (g4- | gf)ge !mp!f4- | % 9
+f2!,! f2 e4- | e2 e2 d4- | d2 g2 (^cd) e2- | e4 d4 | % 13
+z4 !p!g4- | g4 f4- | f2(gf) e4- | e2(d^c) d4 | % 17
+z4 e4- | e2(de) !<(!f4- | f2(ag) !<)!(a4- | ag)af g4 | % 21
+z4 e4- | e4 d4- | d2(ef) (g4- | gf)ge !p!f4- | % 25
+f2!,! f2 e4- | e2 e2 d4- | d2 g2 (^cd) e2- | e4 d4 | % 29
+z4 !mf!a4- | a4 !<(!g4- | g2(ab) !<)!(c'4- | c'b) c'2 b4 | % 33
+z4 !mp!e4- | e4 ^d2 e2 | f6(ef) | (g4- gf)(ed) | % 37
+c2 z2 !mf!a4- | a4 g4- | g2!<(!(ab) (c'4- | c'b)c'a !<)!b4- | % 41
+b2!,! b2 a4- | a2 a2 !mp!g4- | g2 c'2 (fg) a2- | a4 g4 | % 45
+z4 !p!a4- | a4 g4- | g2(ab) (c'4- | c'b) c'2 b4 | % 49
+z4 e4- | e4 ^d2 e2 | !<(!f6(ef) | (g4- gf)(ed) | % 53
+c2 z2 !<)!!mf!a4- | a4 g4- | g2!<(!(ab) (c'4- | c'b)c'a !<)!!f!b4- | % 57
+b2!,! b2 a4- | a2 a2 g4- | g2 c'2 (fg) a2- | a4 Hg4 |] % 64

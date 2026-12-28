@@ -1,0 +1,16 @@
+X:1
+T:Menuet
+C:François Couperin
+M:3/4
+L:1/8
+K:D
+!mf!.d2 .A2 d2 | Md4 z2 | !mp!.e2 .A2 e2 | Me4 z2 | % 4
+!<(!f2 (gf ed) | c2 (Bc) A2 | !<)!B2 !mf!(=cB AG) | F2 (EF) D2!,! || % 8
+!p!.d2 .A2 d2 | Md4 z2 | !pp!.e2 .A2 e2 | Me4 z2 | % 12
+!<(!f2 (gf ed) | c2 (Bc) A2 | MB4!<)! !mf!c2 | d6!,! || % 16
+!mf!.a2 .d2 a2 | a6!,! | !mp!(ba gf ge) | f2 (ef) d2!,! | % 20
+!p!.a2 .d2 a2 | !<(!a6!,! | (ba gf !<)!ed) | !f!e6!,! || % 24
+!mp!.d2 .A2 d2 | Md4 z2 | .e2 .A2 e2 | Me4 z2 | % 28
+!<(!f2 (gf ed) | !<)!c2 (Bc) !mf!A2 | B2 !>(!(=cB AG) | !>)!F2 (EF) D2!,! || % 32
+!p!.d2 .A2 d2 | Md4 z2 | .e2 .A2 e2 | Me4 z2 | % 36
+!<(!f2 (gf ed) | c2 (Bc) A2 | MB4!<)! !f!c2 | d6 |] % 40

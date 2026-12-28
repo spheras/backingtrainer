@@ -1,0 +1,26 @@
+{
+ "title": "March in D major",
+ "subtitle": "From the notebook for Anna Magdalena Bach, BWV Anh. 122 · originally for harpsichord",
+ "composer": "Carl Philipp Emanuel Bach",
+ "collection": "Counterpoint",
+ "forms": [
+  "two voices"
+ ],
+ "key": "D",
+ "bpm": 132,
+ "beat": 2,
+ "palette": [
+  "#1d2c4a",
+  "#e0b34c",
+  "#fff7df"
+ ],
+ "ambience": "sparks",
+ "pedal": false,
+ "about": "Carl Philipp Emanuel, one of Bach’s sons, was still very young when this march was copied into the notebook of the house, and he became one of the most admired musicians of his time. Two beats in a bar, like left and right. The bassoon marches underneath, and you call above it like a trumpet: the long A has to sound as firm at its end as at its beginning. In the second part you climb with small steps, and each bar begins higher than the one before. The last high D is not hit, it is arrived at.",
+ "rights": "Work in the public domain. Arranged for flute and bassoon for this app from transcriptions of the MuseScore community in the PDMX dataset, given to the public domain (CC0) or marked as in the public domain.",
+ "es": {
+  "title": "Marcha en re mayor",
+  "subtitle": "Del cuaderno de Anna Magdalena Bach, BWV Anh. 122 · original para clave",
+  "about": "Carl Philipp Emanuel, uno de los hijos de Bach, era todavía muy joven cuando esta marcha se copió en el cuaderno de la casa, y llegó a ser uno de los músicos más admirados de su tiempo. Dos pulsos en cada compás, como izquierda y derecha. El fagot marcha por debajo y tú llamas por encima como una trompeta: el la largo tiene que sonar tan firme al final como al principio. En la segunda parte subes con pasos pequeños, y cada compás empieza más arriba que el anterior. Al último re agudo no se le da un golpe: se llega."
+ }
+}

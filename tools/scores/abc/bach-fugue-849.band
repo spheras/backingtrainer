@@ -1,0 +1,123 @@
+M:2/2
+L:1/8
+K:Dm
+V:r1 organ
+z8 | z8 | z8 | z8 | % 1
+z8 | z8 | z8 | z8 | % 5
+z8 | z8 | z8 | z4 A4 | % 9
+^F4 B4 | A4 !mp!G4- | G4 d4- | d4 c4- | % 13
+c4 B4 | A4 B4- | B2 A2 (G2 F2) | =B4 A4- | % 17
+A4 ^G4 | !<(!A4 C4 | D6 D2 | !<)!(E2 D2) (E2 ^F2) | % 21
+G4 B4 | A4 z (c B A) | G2 B2 (A2 G2) | ^F4 G4- | % 25
+G2 F2- F4- | F4 E4 | F8- | F2 E2 F2 (G A) | % 29
+G4 c4- | c2 d2 (c2 B2) | A4 z4 | z8 | % 33
+z8 | z8 | z8 | z8 | % 37
+z8 | z8 | z8 | z4 Ld4 | % 41
+M^c4 Mf4 | !<(!Me8- | e4 d4- | d4 ^c2 =c2- | % 45
+c (c d _e) (d c B d) | !mp!(c B c d) (c B A c) | B4- B (d c B) | A4 z4 | % 49
+z8 | z4 LB4 | !>(!MA4 Md4 | Mc8- | % 53
+c2 LF2 .B2 .B2 | B2 (A G) !>)!A4- | A2 (D E) (F2 G2) | (A G A B) (A G F A) | % 57
+(G F G A) (G F E G) | (F E F G) (F E D F) | (E D E F) (_E D C E) | (D C D _E) (D F =E D) | % 61
+^C4 D4 | !mp!E2 E2 (A =B) c2- | c2 L=B2 .e2 .e2 | e2 (d ^c) d4- | % 65
+d4 c4 | =B4 _B4- | B2 E2 A2 A2- | A2 (G ^F) G4- | % 69
+G4 F4 | E4 D4 | E8 | z8 | % 73
+z2 LA2 .d2 .d2 | d2 (^c =B) (c d e c) | (A G A B) (A G F A) | (G F G A) (G F E G) | % 77
+(F A B c) (d e ^c d) | !mf!e2 z2 z4 | z8 | z8 | % 81
+z2 LG2 .c2 .c2 | c2 (B A) B4 | A8- | A (A G ^F) G4 | % 85
+!mp!A4- A (A G F) | E (B A G) (F A) (d c) | (B A B G) A4- | A2 (d ^c) d4- | % 89
+d2 L=B2 .e2 .e2 | !<)!e2 (d c) d4 | !mf!c4 Lc4 | M=B4 M_e4 | % 93
+Md8 | z2 LA2 .d2 .d2 | d2 (^c =B) (c d) e2- | e2 (d ^c) d4 | % 97
+G4 !mp!A4- | A4 G4- | G2 z2 z4 | z2 LD2 .G2 .G2 | % 101
+!p!G2 (F E) F4- | F2 (G A) !<(!B2 A2- | A2 LF2 .B2 .B2 | B2 (A G) A2 (=B ^c) | % 105
+d4 =B4 | A4 A4- | A8- | A4 LG4 | % 109
+!>(!!end:.8!M^F4 MB4 | MA8- | HA8 |] % 115
+V:r2 organ
+z8 | z8 | z8 | z8 | % 1
+z8 | z8 | z4 LD4 | M^C4 MF4 | % 5
+ME8 | D4 G4- | G2 F2 (E2 D2) | D4 C4 | % 9
+D4 G4- | G2 F2 (E2 D2) | E4 A4 | z2 B2 (A2 G2) | % 13
+^F2 D2 G4 | F8- | F4 A4 | E4 z4 | % 17
+z8 | z8 | z8 | z8 | % 21
+z4 LD4 | M^C4 !mp!MF4 | ME8 | D8- | % 25
+D8 | (G,2 A,2) (=B,2 C2) | D8 | z4 LF4 | % 29
+ME4 MA4 | MG8 | F4 z4 | z8 | % 33
+z8 | z4 LA4 | M^G4 Mc4 | M=B8- | % 37
+=B2 E2 A4- | A2 (G F) G4- | G2 (F G) A4- | A8- | % 41
+A8 | z8 | z8 | z8 | % 45
+z2 LD2 .G2 .G2 | G2 (^F E) F4 | G2 (G, A,) (B,2 C2) | (D C D _E) (D C B, D) | % 49
+(C B, C D) (C B, A, C) | (B, A, B, C) (B, C D _E) | (F _E F G) (F E D F) | (_E D E F) (E D C E) | % 53
+(D C D _E) (D C B, D) | C8 | !p!(B, A, G, F,) (E, D, ^C, D,) | E,4 z4 | % 57
+z8 | z8 | z8 | z2 LD,2 .G,2 .G,2 | % 61
+G,2 (F, E,) F,4 | ^G,4 A,4 | z8 | z8 | % 65
+z2 LE,2 .A,2 .A,2 | A,2 (G, F,) G,4- | G, (B, A, G,) (^F, E, F, D,) | (G, ^F, G, A,) (B, A, B, C) | % 69
+!>)!(D ^C D E) (F E F G) | (A G A B) (A G F A) | (G F G A) (G F E G) | !mp!(F E F G) (F E D F) | % 73
+E4 z4 | z8 | z8 | z8 | % 77
+z8 | z2 LA,2 .D2 .D2 | D2 (^C =B,) C4 | !>(!D8 | % 81
+C6 G2 | ^F4 G4 | C4 !>)!D4- | D4- D (D C B,) | % 85
+A,8 | z8 | z8 | z8 | % 89
+z8 | z8 | z2 LC2 .F2 .F2 | F2 (_E D) C2 z2 | % 93
+z2 LD2 .G2 .G2 | G2 (F E) F4 | G4- G3 A | B2 (A G) A2 (G F) | % 97
+E4 F4- | F4 (E2 D2) | E2 (^F G) A2 A2 | A2 (G F) (E2 D2) | % 101
+^C4 D4- | D4 E4 | D2 LD2 .G2 .G2 | G2 (F E) F2 (G A) | % 105
+=B4 E4- | E4 F4 | !<)!!to:.92!E6 (F G) | !mf!^F2 D2- D4- | % 109
+D2 LD2 .G2 .G2 | G4 !>)!(^F2 E2) | !p!H^F8 |] % 115
+V:l1 organ clef=bass
+z8 | z8 | z8 | LA,8 | % 1
+M^G,4 MC4 | M=B,8 | A,4 B,4- | B,2 (A, G,) A,2 D2 | % 5
+G,2 (A, B,) C4- | C2 B,2 (A,2 G,2) | A,4 (G,2 F,2) | E,6 _E,2 | % 9
+D,8- | D,8 | z8 | z8 | % 13
+z8 | z8 | z4 LA,4 | M^G,4 MC4 | % 17
+M=B,8 | (A,2 B,2) (A,2 G,2) | ^F,4 B,4 | A,8 | % 21
+G,8- | G,2 (A, G,) F,2 (G, A,) | B,2 G,2 A,4 | D,8- | % 25
+D,8- | D,4 G,4 | (F,2 E,2) (F,2 G,2) | (A,2 G,2) (A,2 B,2) | % 29
+C8- | C8- | C4 LD4 | !p!M^C4 MF4 | % 33
+ME8 | D8- | D2 C2 =B,2 A,2- | A,2 (^G, ^F,) G,4 | % 37
+(A, =B, A, ^G,) (A, B, C A,) | (B, C B, A,) (=B, C D B,) | (C D C =B,) (^C D E C) | D8 | % 41
+z8 | z8 | z8 | z8 | % 45
+z8 | z8 | z4 LG,4 | M^F,4 MB,4 | % 49
+MA,8 | G,8 | z8 | z8 | % 53
+z8 | z8 | z8 | z2 LA,2 .D2 .D2 | % 57
+D2 (^C =B,) C4 | D4 B,4 | G,4 A,4 | ^F,4 G,4 | % 61
+A,8 | E,8 | ^F,2 z2 z4 | z8 | % 65
+z8 | z8 | z8 | z8 | % 69
+z8 | z2 LA,,2 .D,2 .D,2 | D,2 (^C, =B,,) C,4 | D,4 z4 | % 73
+z8 | z8 | z8 | z8 | % 77
+LD,8 | M^C,4 MF,4 | ME,8 | D,2 LF,2 .B,2 .B,2 | % 81
+B,2 (A, G,) A,4- | A,4 G,4 | A,8 | !p!B,4 G,4- | % 85
+G, (G, F, E,) F,2 D,2 | A,8 | G,4 E,4 | !<(!(F, E, F, G,) (F, E, D, F,) | % 89
+(E, D, E, F,) (E, D, ^C, E,) | D,2 LF,2 .B,2 .B,2 | B,2 (_A, G,) F,4 | z2 LG,2 .C2 .C2 | % 93
+C2 (B, A,) (B, A, G, F,) | E,4 z2 A,2 | E2 E2 E2 (D ^C) | D8 | % 97
+^C4 F4 | z2 LD,2 .G,2 .G,2 | G,2 (^F, E,) D,4- | D,4 E,4- | % 101
+E,2 LE,2 .A,2 .A,2 | A,2 (G, F,) G,2 G,2 | G,2 (F, E,) F,2 (E, D,) | E,2 LA,,2 .D,2 .D,2 | % 105
+D,2 (C, =B,,) E,4- | E, F, G,2- G, (F, E, D,) | A,8 | B,6 (A, B,) | % 109
+(C2 B,2) (A,2 G,2) | D2 (C B,) (A,2 G,2) | HA,8 |] % 115
+V:l2 organ clef=bass
+!p!LD,8 | M^C,4 MF,4 | ME,8 | (D,2 E,2) F,4- | % 1
+F,2 (E, D,) E,2 A,2 | D,2 (E, F,) G,4- | G,2 F,2 (E,2 D,2) | E,4 D,4- | % 5
+D,2 C,2 (B,,2 A,,2) | B,,4 =B,,4 | ^C,4 D,4 | (A,,2 B,,2) C,4- | % 9
+C,2 B,,2 (A,,2 G,,2) | D,4 B,,4- | B,,2 A,,2 (G,,2 F,,2) | G,,4 A,,4 | % 13
+(B,,2 A,,2) (B,,2 C,2) | (D,2 C,2) (D,2 E,2) | F,4 D,4- | D,2 C,2 (=B,,2 A,,2) | % 17
+D,4 E,4 | A,,4 z4 | z8 | z8 | % 21
+z8 | z8 | z8 | z8 | % 25
+z4 !p!LC,4 | M=B,,4 ME,4 | MD,8 | C,8- | % 29
+C,2 A,2 (G,2 F,2) | C4 C,4 | F,4 B,4 | A,4 D4- | % 33
+D4 ^C4 | D4 z4 | z8 | z8 | % 37
+z8 | z8 | z8 | z2 (D, E,) (F,2 G,2) | % 41
+(A, G, A, B,) (A, G, F, A,) | (G, F, G, A,) (G, F, E, G,) | (F, E, F, G,) F, (B, A, B,) | (E, D, E, F,) E, (A, G, A,) | % 45
+!<)!D,4 z4 | z8 | z8 | z8 | % 49
+z8 | z8 | z2 LF,2 .B,2 .B,2 | B,2 (A, G,) A,4 | % 53
+B,4 G,4 | C,4 F,4 | B,,8 | A,,4 z4 | % 57
+z8 | z8 | z8 | z8 | % 61
+z2 LA,,2 .D,2 .D,2 | D,2 (C, =B,,) (C, B,, A,, C,) | (=B,, A,, B,, C,) (B,, A,, G,, B,,) | (A,, G,, A,, =B,,) (A,, C, B,, A,,) | % 65
+^G,,4 A,,4 | =B,,4 E,4 | !>(!A,,4 z4 | z8 | % 69
+LD,,8 | M^C,,4 MF,,4 | ME,,8 | D,,2 (D,, E,,) (F,,2 G,,2) | % 73
+(A,, G,, A,, B,,) (A,, G,, F,, A,,) | (G,, F,, G,, A,,) (G,, F,, E,, G,,) | F,,2 LF,2 .B,2 .B,2 | B,2 (A, G,) A,2 A,,2 | % 77
+(D,2 C,2) B,,4 | A,,2 z2 z4 | z8 | z8 | % 81
+z8 | z2 LD,2 .G,2 .G,2 | G,2 (^F, E,) F,4 | G,4 z4 | % 85
+z8 | z2 LA,,2 .D,2 .D,2 | D,2 (^C, =B,,) (C, D, E, C,) | F,,4 z2 B,,2 | % 89
+E,,4 z2 A,,2 | D,,2 z2 z4 | z8 | z8 | % 93
+z4 LD,4 | M^C,4 MF,4 | ME,8 | D,2 LF,2 .B,2 .B,2 | % 97
+B,2 (A, G,) (F, E, D, C,) | =B,,4 _B,,4- | B,,2 (A,, G,,) ^F,,4 | G,,8 | % 101
+A,,8- | A,,8- | A,,8- | A,,8 | % 105
+^G,,8 | A,,8- | A,,8 | D,8- | % 109
+D,8- | D,8- | HD,8 |] % 115

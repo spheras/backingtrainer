@@ -1,0 +1,12 @@
+M:3/4
+L:1/8
+K:Eb
+V:lh lute clef=bass
+!mp!(E,F,) G,2 E,2 | (A,2 G,2) F,2 | L.E,.B, (E_D) (DC) | .C.E .B,.E .A,.F | % 1
+!<(!.G,.B, E2 D2 | (C=A,) F,2 B,2!<)! | !mf!E,2 F,2 F,,2 | .B,,.F, (B,A,) (G,F,) | % 5
+!p!(E,F,) G,2 E,2 | (A,2 G,2) F,2 | L.E,.B, (E_D) (DC) | .C.E .B,.E .A,.F | % 9
+!<(!.G,.B, E2 D2 | (C=A,) F,2 B,2!<)! | !mf!E,2 F,2 F,,2 | .B,,.F, B,4 | % 13
+!mp!(B,,C,) D,2 E,2 | .D,.A, .C,.A, .B,,.A, | !<(!.G,.B, _D2 F,2 | (=E,G,) (B,A,) (A,G,)!<)! | % 17
+!mf!LF,2 F2 E2 | D2 B,2 E2 | (G,C) (B,G,) (A,B,) | .E,.A, (G,E,) (F,G,) | % 21
+!p!(B,,C,) D,2 E,2 | .D,.A, .C,.A, .B,,.A, | !<(!.G,.B, _D2 F,2 | (=E,G,) (B,A,) (A,G,)!<)! | % 25
+!mf!LF,2 F2 E2 | D2 B,2 E2 | !to:.85!(G,C) (B,G,) (A,B,) | E,6 | % 29

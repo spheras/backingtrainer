@@ -1,0 +1,12 @@
+M:3/4
+L:1/8
+K:F
+V:vla vla clef=alto
+!mf!.D2 .D2 .D2 | .D2 (^C=B,) (CA,) | .D2 .D,2 .G,2 | MA,2 .D.D, .F,.A, | % 1
+!p!.D2 .D2 .D2 | .D2 (^C=B,) (CA,) | .D2 .D,2 .G,2 | MA,2 .D.D, .F,.A, | % 5
+!mp!LD3/2(E/2 F2) E2 | .F2 C2 (CB,) | !mf!LA,2 D2 B,2 | !mp!LG,2 C2 A,2 | % 9
+!>(!F,2 D2 B,2 | (CB,) (A,B,) (A,G,)!>)! | !p!(F,2 G,2) B,2 | .A,2 .A,2 .G,2 | % 13
+!mp!(F,2 G,2) B,2 | !<(!A,4 G,2!<)! | !mf!LF,2 .D,2 .F,2 | MA,2 MD,4 | % 17
+!p!LD3/2(E/2 F2) E2 | .F2 C2 (CB,) | !mf!LA,2 D2 B,2 | !mp!LG,2 C2 A,2 | % 21
+!>(!F,2 D2 B,2 | (CB,) (A,B,) (A,G,)!>)! | !p!(F,2 G,2) B,2 | .A,2 .A,2 .G,2 | % 25
+!mp!(F,2 G,2) B,2 | !<(!A,4 G,2!<)! | !mf!LF,2 .D,2 .F,2 | !to:.88!MA,2 MD,4 | % 29

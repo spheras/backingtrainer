@@ -1,0 +1,27 @@
+{
+ "title": "Invention no. 10 in C major",
+ "subtitle": "BWV 781 · originally for harpsichord, in G major",
+ "composer": "Johann Sebastian Bach",
+ "collection": "Counterpoint",
+ "forms": [
+  "two voices"
+ ],
+ "key": "C",
+ "bpm": 108,
+ "beat": 1.5,
+ "level": 4,
+ "palette": [
+  "#24482f",
+  "#93b96a",
+  "#fbf1cf"
+ ],
+ "ambience": "fireflies",
+ "pedal": false,
+ "about": "A little gigue, always in groups of three quavers. You open it with a chord that bounces, two notes joined and one short, and a bar later the bassoon answers with the same bounce in another chord. Then the two of you come down together step by step. In the middle there are two long trills: breathe before each of them and let the bassoon hop underneath. After them the beginning returns, now with both playing at once. Three wide beats in a bar, light, and the third note of each group always short.",
+ "rights": "Work in the public domain. Arranged for flute and bassoon for this app from transcriptions of the MuseScore community in the PDMX dataset, given to the public domain (CC0).",
+ "es": {
+  "title": "Invención n.º 10 en do mayor",
+  "subtitle": "BWV 781 · original para clave, en sol mayor",
+  "about": "Una pequeña giga, siempre en grupos de tres corcheas. La abres con un acorde que rebota, dos notas ligadas y una corta, y un compás después el fagot contesta con el mismo rebote en otro acorde. Luego bajáis juntos peldaño a peldaño. En el centro hay dos trinos largos: respira antes de cada uno y deja que el fagot salte por debajo. Tras ellos vuelve el comienzo, ahora con los dos a la vez. Tres pulsos anchos por compás, con ligereza, y la tercera nota de cada grupo siempre corta."
+ }
+}

@@ -1,0 +1,26 @@
+{
+ "title": "Little Prelude in E minor (BWV 941)",
+ "subtitle": "Originally for harpsichord",
+ "composer": "Johann Sebastian Bach",
+ "collection": "Counterpoint",
+ "forms": [
+  "counterpoint"
+ ],
+ "key": "Em",
+ "bpm": 80,
+ "beat": 1,
+ "palette": [
+  "#2a2233",
+  "#9d86bf",
+  "#f5effd"
+ ],
+ "ambience": "stars",
+ "pedal": false,
+ "about": "One minute of music for three voices, and each one gets an instrument here: you, a viola and a cello. You begin to move over the long, low notes of the other two. Then your notes arrive early and are held over the bar line, and the viola does the same just below you; only the cello keeps moving. Do not push again on the first beat, let the harmony change under you. You climb like that, one step in every bar, to the highest note. After it the viola falls silent and the cello talks to you in short answers; when it comes back, the three of you go home together, more and more slowly.",
+ "rights": "Work in the public domain. Arranged for flute, viola and cello for this app from transcriptions of the MuseScore community in the PDMX dataset, given to the public domain (CC0) or marked as in the public domain.",
+ "es": {
+  "title": "Pequeño preludio en mi menor (BWV 941)",
+  "subtitle": "Original para clave",
+  "about": "Un minuto de música para tres voces, y aquí cada una tiene su instrumento: tú, una viola y un violonchelo. Empiezas a moverte sobre las notas largas y graves de los otros dos instrumentos. Después tus notas entran antes de tiempo y se quedan sobre la barra de compás, y la viola hace lo mismo justo debajo de ti; solo el violonchelo sigue moviéndose. No empujes otra vez en el primer tiempo, deja que la armonía cambie por debajo. Así subes, un escalón en cada compás, hasta la nota más aguda. Después la viola calla y el violonchelo te contesta con frases cortas; cuando ella vuelve, vais a casa las tres voces juntas, cada vez más despacio."
+ }
+}

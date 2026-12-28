@@ -1,0 +1,31 @@
+X:1
+T:Duet: Presto
+C:Georg Philipp Telemann
+M:2/2
+L:1/8
+K:Bb
+!mf!f4 b4 | a4 z2 .g2 | .f2.d2 e3.f | d4 c4!,! | % 4
+!mf!.B2.d2 .c2.e2 | d3(e/2f/2) .c2.F2 | .B2.d2 .c2.e2 | d4 c4!,! | % 8
+!mp!.B2.c2 .d2.B2 | .f2.F2 .f2.e2 | .d2.B2 .c2.A2 | .B2.F2 .A2.F2!,! | % 12
+!mf!.e2(dc) d4 | .g2.B2 .f2.B2 | .e2(dc) d4 | .g2.B2 .f2.B2!,! | % 16
+!<(!e4 e4 | e6(dc) | .d2.B2 .F2!<)!.f2 | !f!.B2!,!(fe) .d2.c2 | % 20
+!p!(BABc) .B(dcB) | .A(FGA) (BcBA) | !<(!.B(ede) .A(dcd) | .G(g^fg) .d(gfg)!,! | % 24
+.c(ABc) .d(dcd) | (BcBA) (BA!<)!GA) | !mf!(=BcBA) .B(GAB) | (c=Bcd) .=e(cde)!,! | % 28
+!mp!.f2.c2 .A2.c2 | f6.g.=e | .f2.c2 .A2.c2 | f6.g2!,! | % 32
+!<(!.a2.b2 c'4 | .g2.a2 b4 | .a2.b2 .c'2.b2 | a4 !<)!g4!,! | % 36
+!f!c'4 f4 | b6.g2 | !>(!a3.b g4 | .f2(FG) .A(F!>)!GA)!,! | % 40
+!p!.B2.c2 .d2.B2 | .f2.F2 .f2.e2 | .d2.B2 .c2.A2 | .B2.F2 .A2.F2!,! | % 44
+!mp!z4 A3(B/2c/2) | B4 A4 | z4 A3(B/2c/2) | .B2.F2 .A2.F2!,! | % 48
+!mf!f4 b4 | a4 z2 .g2 | .f2.d2 e3.f | d4 c4!,! | % 52
+!mp!.g2.B2 .f2.B2 | .e2(dc) d4 | .g2.B2 .f2.B2 | .e2(dc) d4!,! | % 56
+!<(!.c2.e2 .g2.B2 | .A2.c2 .F2.A2 | .B2.d2 .c2!<)!.a2 | !f!.b2!,!(BA) .B2.c2 | % 60
+!p!.d(fef) .d(fed) | .e(gfg) .e(gfe) | !mp!.d(fef) .d(fed) | .e(gfg) .e(gfg)!,! | % 64
+!f!._a.c.c.c .a.c.c.c | !mp!.d(fef) .d(fef) | !f!.g.B.B.B .g.B.B.B | !mp!.c(ede) .c(ede)!,! | % 68
+!<(!.f.d.d.d .f.d.d.d | (=Bcde) !<)!(fg)._a2 | !f!z2 (gf) .e2.d2 | !p!(cdef) .g(efg) | % 72
+c4 z4 | !mp!(gf).e2 z4 | (ed).c2 z4 | !p!(gf).e2 (ed).c2!,! | % 76
+!<(!(cB).A2 (AG).F2 | (cB).A2 (ed).c2!,! | (dcde) .d(fed) | !<)!(cBAG) F4!,! | % 80
+!mf!f4 b4 | a4 z2 .g2 | .f2.d2 e3.f | d4 c4!,! | % 84
+.B2.d2 .c2.e2 | d3(e/2f/2) .c2.F2 | .B2.d2 .c2.e2 | d4 c4!,! | % 88
+!mp!.B2.c2 .d2.B2 | .f2.F2 .f2.e2 | .d2.B2 .c2.A2 | .B2.F2 .A2.F2!,! | % 92
+!mf!.e2(dc) d4 | .g2.B2 .f2.B2 | .e2(dc) d4 | .g2.B2 .f2.B2!,! | % 96
+!<(!e4 e4 | e6(dc) | .d2.B2 .F2!<)!.f2 | !f!B4 z4 |] % 100

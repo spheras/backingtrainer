@@ -1,0 +1,14 @@
+X:1
+T:bach-minuet-815
+M:3/4
+L:1/8
+K:Eb
+V:1
+!mf!.G.B (e_d) (dc) | .c.e .B.e .A.f | TG4 (GA/2B/2) | TA2 G2 c2!,! | % 1
+!<(!.B.e (gf) (fe) | .=A.c (ed) (dc)!<)! | !f!.c.b .d.b .e.=a | b2 B4!,! | % 5
+!mp!.G.B (e_d) (dc) | .c.e .B.e .A.f | TG4 (GA/2B/2) | TA2 G2 c2!,! | % 9
+!<(!.B.e (gf) (fe) | .=A.c (ed) (dc)!<)! | !f!.c.b .d.b .e.=a | b2 B4!,! | % 13
+!mf!d(e/2f/2) (AG) (GA) | .A.f Td4!,! | !<(!e(f/2g/2) (Bc) (c_d) | ._d.b Tg4!<)!!,! | % 17
+!f!.a.f (de) (ef) | !mf!.f.A (AG) .G.B | .e.G !prall!A2 TF2 | E6!,! | % 21
+!p!d(e/2f/2) (AG) (GA) | .A.f Td4!,! | !<(!e(f/2g/2) (Bc) (c_d) | ._d.b Tg4!<)!!,! | % 25
+!f!.a.f (de) (ef) | !mf!.f.A (AG) .G.B | !mf!.e.G !prall!A2 TF2 | E6 |] % 29

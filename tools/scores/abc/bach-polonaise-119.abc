@@ -1,0 +1,14 @@
+X:1
+T:bach-polonaise-119
+M:3/4
+L:1/8
+K:F
+V:1
+!f!Ld3/2(e/2 f2) g2 | .e(e/2f/2) g4 | .f(f/2g/2) .a.d' .g.d' | .f(e/2f/2) d4!,! | % 1
+!p!Ld3/2(e/2 f2) g2 | .e(e/2f/2) g4 | .f(f/2g/2) .a.d' .g.d' | .f(e/2f/2) d4!,! | % 5
+!mf!Lf3/2(g/2 a2) c'2 | .a(g/2f/2) (e/2f/2g/2e/2) c2!,! | !f!.c'.a .f.c' (d'/2c'/2b/2a/2) | !mf!.b.g .e.b (c'/2b/2a/2g/2) | % 9
+!>(!.a(g/2a/2) (ba) (gf) | (e/2f/2g/2e/2)!>)! !mp!f2 F2!,! | !p!Ma2 Mb2 Md2 | .^c(c/2d/2) .e.A .c.e | % 13
+!mf!Ma2 Mb2 Md2 | !<(!.^c(c/2d/2) .e.A .c.e!<)!!,! | !f!.a(a/2b/2) .a(a/2b/2) .a.d' | .f(e/2f/2) d2 D2!,! | % 17
+!mp!Lf3/2(g/2 a2) c'2 | .a(g/2f/2) (e/2f/2g/2e/2) c2!,! | !f!.c'.a .f.c' (d'/2c'/2b/2a/2) | !mf!.b.g .e.b (c'/2b/2a/2g/2) | % 21
+!>(!.a(g/2a/2) (ba) (gf) | (e/2f/2g/2e/2)!>)! !mp!f2 F2!,! | !p!Ma2 Mb2 Md2 | .^c(c/2d/2) .e.A .c.e | % 25
+!mf!Ma2 Mb2 Md2 | !<(!.^c(c/2d/2) .e.A .c.e!<)!!,! | !f!.a(a/2b/2) .a(a/2b/2) .a.d' | .f(e/2f/2) d2 D2 |] % 29

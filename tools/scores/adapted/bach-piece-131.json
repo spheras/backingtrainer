@@ -1,0 +1,26 @@
+{
+ "title": "Piece in F major",
+ "subtitle": "From the notebook for Anna Magdalena Bach, BWV Anh. 131 · originally for harpsichord",
+ "composer": "Anonymous (Bach’s circle)",
+ "collection": "Counterpoint",
+ "forms": [
+  "two voices"
+ ],
+ "key": "F",
+ "bpm": 138,
+ "beat": 2,
+ "palette": [
+  "#4a2f1a",
+  "#e2a35b",
+  "#fff3e2"
+ ],
+ "ambience": "petals",
+ "pedal": false,
+ "about": "In the notebook this page has no title and no name, only the music. It walks like a gavotte: two beats in each bar, and it begins before the first one. Your first long notes stand still and the cello comes up from below to answer them; then you both walk together. In the second part your melody rests on one long note after another while the cello only marks two steps, and it grows by itself until the trill. Give the long notes their whole length, and take care that the crotchets after them stay light.",
+ "rights": "Work in the public domain. Arranged for flute and cello for this app from transcriptions of the MuseScore community in the PDMX dataset, given to the public domain (CC0) or marked as in the public domain.",
+ "es": {
+  "title": "Pieza en fa mayor",
+  "subtitle": "Del cuaderno de Anna Magdalena Bach, BWV Anh. 131 · original para clave",
+  "about": "En el cuaderno esta página no tiene título ni nombre, solo la música. Camina como una gavota: dos pulsos en cada compás, y empieza antes del primero. Tus primeras notas largas se quedan quietas y el violonchelo sube desde abajo a contestarlas; luego camináis juntos. En la segunda parte tu melodía descansa en una nota larga tras otra mientras el violonchelo solo marca dos pasos, y crece sola hasta el trino. Da a las notas largas todo su valor y cuida que las negras de después sigan ligeras."
+ }
+}

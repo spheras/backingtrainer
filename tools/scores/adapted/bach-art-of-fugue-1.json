@@ -1,0 +1,26 @@
+{
+  "collection": "Counterpoint",
+  "forms": [
+    "fugue"
+  ],
+  "title": "Contrapunctus 1 from The Art of Fugue",
+  "subtitle": "BWV 1080 · original in D minor",
+  "composer": "Johann Sebastian Bach",
+  "key": "e",
+  "bpm": 104,
+  "beat": 2,
+  "pedal": false,
+  "palette": [
+    "#1d2a3a",
+    "#6d8299",
+    "#f1e3c6"
+  ],
+  "ambience": "stars",
+  "about": "A fugue for four: a tune begins alone and the others come in with it one by one, each at its own height. The clarinet starts; you answer four bars later, then the cello and then the viola. The tune is easy to know again: five long notes that open like a door and close again, two steps up and a small turn of quavers. You have it three times, in bars 5, 29 and 49, the last one high and loud; the rest of the time you weave around the others, so play softer and listen to who has it. Many of your notes are tied over the beat: hold them for their whole value and let the change come from the others. Near the end everybody stops twice: count those rests as if they were notes.",
+  "rights": "Work in the public domain. Arranged for flute, clarinet, viola and cello for this app from transcriptions of the MuseScore community in the PDMX dataset, given to the public domain (CC0).",
+  "es": {
+    "title": "Contrapunctus 1 de El arte de la fuga",
+    "subtitle": "BWV 1080 · original en re menor",
+    "about": "Una fuga a cuatro: una melodía empieza sola y los demás van entrando con ella de uno en uno, cada cual a su altura. Empieza el clarinete; cuatro compases después respondes tú, luego el violonchelo y luego la viola. La melodía se reconoce enseguida: cinco notas largas que se abren como una puerta y se vuelven a cerrar, dos pasos hacia arriba y un pequeño giro de corcheas. La tienes tres veces, en los compases 5, 29 y 49, la última aguda y fuerte; el resto del tiempo tejes alrededor de los demás, así que toca más suave y escucha quién la lleva. Muchas de tus notas van ligadas por encima del pulso: aguántalas enteras y deja que el cambio lo hagan los otros. Cerca del final todos se callan dos veces: cuenta esos silencios como si fueran notas."
+  }
+}

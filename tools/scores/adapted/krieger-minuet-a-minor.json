@@ -1,0 +1,26 @@
+{
+  "title": "Minuet in A minor",
+  "subtitle": "Sechs musicalische Partien, 1697 · originally for harpsichord",
+  "composer": "Johann Krieger",
+  "forms": [
+    "two voices"
+  ],
+  "key": "a",
+  "bpm": 112,
+  "beat": 1,
+  "palette": [
+    "#3a2f28",
+    "#b08d63",
+    "#f7ebd0"
+  ],
+  "ambience": "fireflies",
+  "about": "A little dance in two voices, and a good first one: you have the tune and the harpsichord, with its soft, dry stop, a bass that is a tune too. Play it once listening only to that bass: when you hold a long note it walks, one step in each beat, and when it stops it is you who move. The first two bars are an idea that comes back one step lower in the next two, like an echo. In the second part the idea is turned round, now going up, and at the end the beginning returns.",
+  "rights": "Work in the public domain. Arranged for flute and harpsichord for this app from a transcription of the MuseScore community in the PDMX dataset, given to the public domain (CC0).",
+  "es": {
+    "title": "Minueto en la menor",
+    "subtitle": "Sechs musicalische Partien, 1697 · original para clave",
+    "about": "Un baile pequeño a dos voces, y muy bueno para empezar: tú llevas la melodía y el clave, con su registro suave y seco, un bajo que también es una melodía. Tócalo una vez escuchando solo ese bajo: cuando tú sostienes una nota larga, él camina, un paso en cada pulso, y cuando él se para eres tú quien se mueve. Los dos primeros compases son una idea que vuelve un grado más abajo en los dos siguientes, como un eco. En la segunda parte la idea se da la vuelta y sube, y al final regresa el principio."
+  },
+  "collection": "Counterpoint",
+  "pedal": false
+}

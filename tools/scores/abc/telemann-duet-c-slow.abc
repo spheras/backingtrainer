@@ -1,0 +1,25 @@
+X:1
+T:Duet in C major: slow movement
+C:Georg Philipp Telemann
+M:3/8
+L:1/16
+K:Am
+!mp!z2 (cd)(ed) | Mc2MB2A2- | A2MB2M^G2 | A4 z2 | % 4
+!<(!z4 (fe) | (d^c)(df)(ed) | (cB)MA2Me2!,! | !<)!Mf2!mf!MG2f2- | % 8
+f.d(ec)(df) | Me2MF2!,!e2- | !>(!e.c(dB)(ce) | Md2ME2d2- | % 12
+d.B(cA)(Bd) | (cd)d3.e | !>)!e6!,! | Z | % 16
+!p!d6- | d2Mc2!mp! z2 | f6- | f2Me2!,!!mf! z2 | % 20
+!<(!a6-!<)! | !f!a2(g^f)g2- | !>(!g2(fe)Mf2!,! | z2 MB2e2- | % 24
+e2(dc)Md2!,! | z2 MG2c2- | c2(_BA)B2- | _B.A(GF)(E!>)!D) | % 28
+!p!MC2!,!(_BA)MB2 | !<(!e3.f(ge) | Mc2(_ba)(bg) | !<)!(a_b)g3.f | % 32
+!mf!.f!,!.A.A.A.A.A | (AG)(GF)(ED) | !mf!.C!,!.c.c.c.c.c | (c_B)(BA)(GF) | % 36
+!f!.E!,!.e.e.e.e.e | (ed)(dc)(BA) | !>(!G3.F(GE) | .F!,!.c(BA)(GF) | % 40
+E3.D(EC) | .D.A(GF)(ED) | MC2!,!(ed)e2- | e.e(dc)(BA) | % 44
+G3.A(B^c) | !>)!Md2MG2MA2 | !mp!.D!,!.f.f.f.f.f | (fe)(ed)(cB) | % 48
+!mf!.A!,!.a.a.a.a.a | (ag)(gf)(ed) | !>(!.^c!,!.=c.c.c.c.c | (cB)(BA)(^G^F) | % 52
+E3!,!.f!>)!(ed) | !p!.e.aB3.A | (dc)(BA)(^G^F) | !<(!ME2!,!(d^c)d2- | % 56
+d.c(BA)(^G^F) | ME2!,!(d^c)Md2!<)! | !f!^g3.a(bg) | Me2!,!!>(!(dc)(dB) | % 60
+(cd)B3!>)!.A | !mp!A4 z2 | z4 (fe) | (d^c)(df)(ed) | % 64
+(cA)!,!!p!(cd)(ed) | Mc2MB2A2- | A2!<(!MB2M^G2 | A3!,!.B(cA) | % 68
+(dc)!<)!(Bd)(GB) | !mf!c3!,!.A(BG) | !>(!(cB)(Ac)(FA) | B3!,!.^G(A^F) | % 72
+(BA)(^GB)(EG) | A3!,!.^F(^GE) | (AG)F3!>)!.E | !p!E6 |] % 76

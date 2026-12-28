@@ -1,0 +1,26 @@
+X:1
+T:bach-art-of-fugue-1
+M:2/2
+L:1/8
+K:Em
+V:1
+z8 | z8 | z8 | z8 | % 1
+!mf!B4 e4 | d4 B4!,! | ^A4 (B2 ^c2) | (d4- dedc) | % 5
+BE e2- e2 ^d2!,! | eB d2- dB c2- | cF B2- B4- | B d2^c !mp!d4- | % 9
+d!,!E d2- dB ^c2- | ^c2(B^A) B4!,! | ^c4 d2 e2 | (Ac) B2- B(cB)A- | % 13
+A(FGE) !<(!c4- | c!,!A B2 e4- | e^c d2 g4- | g!,!!<)!e f2 B2 e2- | % 17
+e^c d2 G2 =c2 | !p!B4!,! E2 A2- | A(FG)e (F4- | FE) B2- B2 A2 | % 21
+B4 z4 | z8 | z8 | z8 | % 25
+!mf!B4 f4 | d4 B4!,! | ^A4 (B2 ^c2) | (d4- dedc) | % 29
+B2 z2 z2 B2- | B!mp!(dcB) (cBA^G) | A3c F3^G | A3F !<(!^D3!,!B | % 33
+E3G F3d | G3B A3f | B3d ^c3a | !<)!!f!^d4!,! e2 f2- | % 37
+f^d (e2- e3f) | (gf) a2- a(gfe) | (^dB) !>(!e2- e!,!^c =d2- | d2 c2 !>)!B2 z2 | % 41
+z8 | z8 | z8 | z8 | % 45
+!f!f4 b4 | g4 e4!,! | ^d4 (e2 f2) | (g4- gagf) | % 49
+e3f ^d2(eg) | c4- c!,!(cBA) | !mf!G4 c4 | B6!,! f2- | % 53
+f(^def) (ge) a2- | af(ba) (gfe^d) | (edcB) !mp!A4- | A!,!(FGE) B4- | % 57
+B(^GAc) !<(!d4- | d!,!(Bce) =f2 e2 | ^d2 !<)!!f!b2- be a2- | a!,!^d g2- ge f2- | % 61
+f^d e2- e^c =d2- | d2 c2 B3B!,! | (egfa) !mf!(gf) e2- | e g2f (ge) f2- | % 65
+f!<(!(ed^c) d3b | (a^gac') !<)!^d2 z2 | z4 !p!e2 z2 | z4 e4- | % 69
+e4- e^c !mp!^d2 | e3d c3B | E4 z (AB)d- | d!<(!(cd)=f- f(e^g)b- | % 73
+b(a/2b/2!<)!c')^d !f!e4- | He8 |] % 78

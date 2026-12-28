@@ -1,0 +1,27 @@
+{
+  "collection": "Counterpoint",
+  "forms": [
+    "canon"
+  ],
+  "title": "Canon in unison from the Musical Offering",
+  "subtitle": "BWV 1079 · originally for two violins and bass, in C minor",
+  "composer": "Johann Sebastian Bach",
+  "key": "d",
+  "bpm": 69,
+  "beat": 1,
+  "pedal": false,
+  "palette": [
+    "#2a2140",
+    "#8c7bb0",
+    "#f3dfc1"
+  ],
+  "ambience": "stars",
+  "level": 4,
+  "about": "The simplest canon there is, and one that never ends: the violin plays exactly what you play, the same notes at the same height, one bar later. After eight bars the tune bites its own tail and begins again; here it goes round four times. Underneath, the cello repeats in long notes the theme that King Frederick the Great gave to Bach. Your tune is like a ball: throw it well, with its slurs, its short notes and its trill, because a bar later you will hear it come back. When you hold a long note, listen to the violin finishing what you have just said. The second time round is an echo and the last one is the loudest.",
+  "rights": "Work in the public domain. Arranged for flute, violin and cello for this app from a transcription of the MuseScore community in the PDMX dataset, given to the public domain (CC0).",
+  "es": {
+    "title": "Canon al unísono de la Ofrenda musical",
+    "subtitle": "BWV 1079 · original para dos violines y bajo, en do menor",
+    "about": "El canon más sencillo que existe, y uno que no se acaba nunca: el violín toca exactamente lo que tocas tú, las mismas notas a la misma altura, un compás después. A los ocho compases la melodía se muerde la cola y vuelve a empezar; aquí da cuatro vueltas. Por debajo, el violonchelo repite en notas largas el tema que el rey Federico el Grande le dio a Bach. Tu melodía es como una pelota: lánzala bien, con sus ligaduras, sus notas cortas y su trino, porque un compás más tarde la oirás volver. Cuando mantengas una nota larga, escucha al violín, que está terminando lo que acabas de decir. La segunda vuelta es un eco y la última es la más fuerte."
+  }
+}

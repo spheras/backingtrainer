@@ -1,0 +1,37 @@
+M:2/2
+L:1/8
+K:G
+V:cl clar
+!mf!LB8 | MA6 (B A) | G6 (F E) | F4 z4 | % 1
+LG6 (F G) | !<(!A6 (c B) | !<)!(c4- c B) c A | B4 z4 | % 5
+LG8 | MF6 (G A) | (B4- B A) B G | !mp!A6 A2 | % 9
+G6 G2 | F6 B2 | (E F) G2- G4 | F8 | % 13
+!p!LB8 | MA6 (B A) | G6 (F E) | F4 z4 | % 17
+LG6 (F G) | !<(!A6 (c B) | !<)!(c4- c B) c A | B4 z4 | % 21
+LG8 | MF6 (G A) | (B4- B A) B G | !p!A6 A2 | % 25
+G6 G2 | F6 B2 | (E F) G2- G4 | F8 | % 29
+!mf!Lc8 | !<(!MB6 (c d) | !<)!(e4- e ^d) e2 | ^d4 z4 | % 33
+!mp!LG8 | MF2 G2 A4- | A2 (G A) (B4- | B A) (G F) E2 z2 | % 37
+!mf!Lc8 | MB6 (c d) | (e4- e d) e c | d6 d2 | % 41
+c6 c2 | !mp!B6 e2 | (A B) c2- c4 | B8 | % 45
+!p!Lc8 | MB6 (c d) | (e4- e ^d) e2 | ^d4 z4 | % 49
+LG8 | MF2 G2 !<(!A4- | A2 (G A) (B4- | B A) (G F) E2 z2 | % 53
+!<)!!mp!Lc8 | MB6 (c d) | !<(!(e4- e d) e c | !<)!d6 d2 | % 57
+c6 c2 | B6 e2 | (A B) c2- c4 | HB8 |] % 64
+V:hc harpsichord clef=bass
+z2 (G, A,) B,2 C2 | .D2 .D,2 D4 | z2 (E D) .^C2 .A,2 | .D2 .D,2 .D2 C2 | % 1
+B,2 (A, B,) .C2 .C,2 | .C2 (B, C) .D2 .A,2 | .D,2 (F, E,) .F,2 .D,2 | .G,2 .D,2 .G,,2 (G, A,) | % 5
+B,2 (A, B,) ^C2 (B, C) | D2 ^C2 B,2 A,2 | G,2 F,2 E,2 D,2 | ^C,2 (B,, C,) D,2 (C, D,) | % 9
+.B,,2 (A,, B,,) ^C,2 (B,, C,) | .^A,,2 (^G,, A,,) (B,, =A,,) (=G,, F,,) | .G,,2 .E,,2 .A,,2 .A,,,2 | .D,,2 .A,,2 D,4 | % 13
+z2 (G, A,) B,2 C2 | .D2 .D,2 D4 | z2 (E D) .^C2 .A,2 | .D2 .D,2 .D2 C2 | % 17
+B,2 (A, B,) .C2 .C,2 | .C2 (B, C) .D2 .A,2 | .D,2 (F, E,) .F,2 .D,2 | .G,2 .D,2 .G,,2 (G, A,) | % 21
+B,2 (A, B,) ^C2 (B, C) | D2 ^C2 B,2 A,2 | G,2 F,2 E,2 D,2 | ^C,2 (B,, C,) D,2 (C, D,) | % 25
+.B,,2 (A,, B,,) ^C,2 (B,, C,) | .^A,,2 (^G,, A,,) (B,, =A,,) (=G,, F,,) | .G,,2 .E,,2 .A,,2 .A,,,2 | .D,,2 .A,,2 D,4 | % 29
+z2 (D, E,) .F,2 .D,2 | .G,2 .G,,2 .G,2 (A, B,) | C2 B,2 A,2 (G, A,) | (B,3 A,) (G, F,) (E, ^D,) | % 33
+.E,2 (E D) C2 B,2 | A,2 (B, C) .F,2 (G, A,) | .^D,2 (E, F,) .B,,2 (^C, D,) | .E,2 (E ^D) E2 (F G) | % 37
+A2 (G A) .F2 (E F) | G2 F2 E2 D2 | C2 B,2 A,2 G,2 | F,2 (E, F,) G,2 (F, G,) | % 41
+.E,2 (D, E,) F,2 (E, F,) | .^D,2 (^C, D,) (E, =D,) (=C, B,,) | .C,2 .A,,2 .D,2 .D,,2 | .G,,2 .D,2 G,4 | % 45
+z2 (D, E,) .F,2 .D,2 | .G,2 .G,,2 .G,2 (A, B,) | C2 B,2 A,2 (G, A,) | (B,3 A,) (G, F,) (E, ^D,) | % 49
+.E,2 (E D) C2 B,2 | A,2 (B, C) .F,2 (G, A,) | .^D,2 (E, F,) .B,,2 (^C, D,) | .E,2 (E ^D) E2 (F G) | % 53
+A2 (G A) .F2 (E F) | G2 F2 E2 D2 | C2 B,2 A,2 G,2 | F,2 (E, F,) !mf!G,2 (F, G,) | % 57
+.E,2 (D, E,) F,2 (E, F,) | .^D,2 (^C, D,) (E, =D,) (=C, B,,) | !to:.93!.C,2 .A,,2 .D,2 .D,,2 | !end:.8!.G,,2 .D,2 HG,4 |] % 64

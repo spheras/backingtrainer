@@ -1,0 +1,27 @@
+{
+ "title": "Little Prelude in E minor (BWV 935)",
+ "subtitle": "Originally for harpsichord, in D minor",
+ "composer": "Johann Sebastian Bach",
+ "collection": "Counterpoint",
+ "forms": [
+  "two voices"
+ ],
+ "key": "Em",
+ "bpm": 60,
+ "beat": 0.5,
+ "palette": [
+  "#1b2a33",
+  "#6fb7a8",
+  "#e9fff9"
+ ],
+ "ambience": "stars",
+ "pedal": false,
+ "about": "Bach wrote little preludes like this one for his pupils, so that both hands would learn to speak. Here you are one hand and the harpsichord is the other. You begin with three notes that turn round and stop; the harpsichord puts one single note into your silence, and you go on. In the third bar it takes the same turn from you. From then on the three notes go up and down between the two, and whoever has them has the word: play them clear and slurred, and make room when they are not yours. In the second part look for the long notes held over the bar line: there it is the harpsichord that runs.",
+ "rights": "Work in the public domain. Arranged for flute and harpsichord for this app from transcriptions of the MuseScore community in the PDMX dataset, given to the public domain (CC0) or marked as in the public domain.",
+ "level": 4,
+ "es": {
+  "title": "Pequeño preludio en mi menor (BWV 935)",
+  "subtitle": "Original para clave, en re menor",
+  "about": "Bach escribió pequeños preludios como este para quienes estudiaban con él, para que las dos manos aprendieran a hablar. Aquí tú eres una mano y el clave es la otra. Empiezas con tres notas que dan una vuelta y se paran; el clave pone una sola nota en tu silencio, y tú sigues. En el tercer compás te quita esa misma vuelta. Desde ahí las tres notas suben y bajan entre los dos, y quien las tiene tiene la palabra: tócalas claras y ligadas, y deja sitio cuando no son tuyas. En la segunda parte busca las notas largas que pasan sobre la barra de compás: ahí es el clave quien corre."
+ }
+}

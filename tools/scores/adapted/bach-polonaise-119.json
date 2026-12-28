@@ -1,0 +1,26 @@
+{
+ "title": "Polonaise in D minor",
+ "subtitle": "From the notebook for Anna Magdalena Bach, BWV Anh. 119 · originally for harpsichord, in G minor",
+ "composer": "Anonymous (Bach’s circle)",
+ "collection": "Counterpoint",
+ "forms": [
+  "two voices"
+ ],
+ "key": "Dm",
+ "bpm": 76,
+ "beat": 1,
+ "palette": [
+  "#3d1f26",
+  "#c9697a",
+  "#ffeef0"
+ ],
+ "ambience": "sparks",
+ "pedal": false,
+ "about": "A polonaise is a proud dance from Poland, with three slow beats and a firm step. The rhythm that makes it is one quaver and two semiquavers: you will find it in almost every bar. Keep the two quick notes clear and close to the next beat, never lazy. A viola goes with you, near in height and equal in weight, and in the second part it moves against you in crotchets while you run. In the middle the same phrase is said twice, first as a secret and then aloud.",
+ "rights": "Work in the public domain. Arranged for flute and viola for this app from transcriptions of the MuseScore community in the PDMX dataset, given to the public domain (CC0) or marked as in the public domain.",
+ "es": {
+  "title": "Polonesa en re menor",
+  "subtitle": "Del cuaderno de Anna Magdalena Bach, BWV Anh. 119 · original para clave, en sol menor",
+  "about": "Una polonesa es una danza orgullosa de Polonia, con tres tiempos lentos y paso firme. El ritmo que la hace es una corchea y dos semicorcheas: lo encontrarás en casi todos los compases. Toca las dos notas rápidas claras y pegadas al tiempo siguiente, nunca perezosas. Te acompaña una viola, cercana en altura y con el mismo peso, y en la segunda parte camina en negras contra ti mientras tú corres. En el centro la misma frase se dice dos veces, primero como un secreto y luego en voz alta."
+ }
+}

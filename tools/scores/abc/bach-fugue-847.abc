@@ -1,0 +1,14 @@
+X:1
+T:bach-fugue-847
+M:4/4
+L:1/8
+K:Dm
+V:1
+z8 | z8 | z !mf!(a/2^g/2) .a.d .f(a/2g/2) .a.=b | .e(a/2^g/2) .a.=b (d/2e/2) f2(e/2d/2) | % 1
+.c!,!(f/2e/2) .f.A .B(g/2f/2) .g.=B!,! | .c(a/2g/2) .a.^c d(e/2f/2) g2- | g!,!(f/2e/2) (d/2c/2B/2A/2) .G.b ag | fe f.g!,! .^cd ec | % 5
+.d!mp!(a/2^g/2) .a.e f2 z ^f | g(g/2^f/2) .g.d e2 z e | f!mf!(f/2e/2) .f.c .d(f/2e/2) .f.g | .c(f/2e/2) .f.g (B/2c/2) d2(c/2B/2) | % 9
+!<(!A/2!,!(F/2G/2A/2) (B/2c/2d/2e/2) (f/2e/2d/2e/2) (f/2g/2a/2=b/2)!,! | .c'/2(G/2A/2B/2) (c/2d/2e/2^f/2) (g/2=f/2e/2f/2) (g/2a/2=b/2^c'/2) | !<)!!f!d'(^c'/2=b/2) (a/2g/2f/2e/2) df ed!,! | !mf!c=B c.d .^GA BG | % 13
+.A!mp!(e/2d/2) e z z (^f/2e/2) f z | z (^g/2^f/2) g z z (A/2G/2) A z | z (=B/2A/2) B z z (^c/2B/2) c z | z !mf!(d/2^c/2) .d.A .B(d/2c/2) .d.e | % 17
+.A(d/2^c/2) .d.e (G/2A/2) B2(A/2G/2) | .F!,!!mp!(d/2^c/2) .d.A B2 z =B | c(c/2=B/2) .c.G A2 z A- | A!<(!(B/2c/2) (d/2^c/2d/2)B/2 G4- | % 21
+G!,!(e/2d/2) .e.G .F(f/2e/2) .f.A | .G!<)!(g/2f/2) .g.B!,! !f!.A/2(g/2f/2e/2) (d/2^c/2=B/2A/2) | .d.g fe z B AG | !mf!A(G/2F/2) G.E .BA z =B | % 25
+^c.d (G/2F/2E/2D/2) .D!,!!f!(d/2c/2) .d.A | .B(d/2^c/2) .d.e!,! .A(d/2c/2) .d.e | (G/2A/2) B2(A/2G/2) H^F4 |] % 31

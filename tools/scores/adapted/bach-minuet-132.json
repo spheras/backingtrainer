@@ -1,0 +1,26 @@
+{
+ "title": "Minuet in E minor",
+ "subtitle": "From the notebook for Anna Magdalena Bach, BWV Anh. 132 · originally for harpsichord, in D minor",
+ "composer": "Anonymous (Bach’s circle)",
+ "collection": "Counterpoint",
+ "forms": [
+  "two voices"
+ ],
+ "key": "Em",
+ "bpm": 100,
+ "beat": 1,
+ "palette": [
+  "#2b2436",
+  "#a58ac0",
+  "#f6ecff"
+ ],
+ "ambience": "stars",
+ "pedal": false,
+ "about": "A very small minuet, and a serious one: sixteen bars, each half played twice. The cello does not only keep the time, it has a line of its own that walks against yours: when you go down it goes up. In the second half you begin high up and come down in two steps, and then a long scale climbs back, first in the cello and at once in you. That is the place to grow. The second time everything is a little softer, as if you were telling it to yourself.",
+ "rights": "Work in the public domain. Arranged for flute and cello for this app from transcriptions of the MuseScore community in the PDMX dataset, given to the public domain (CC0) or marked as in the public domain.",
+ "es": {
+  "title": "Minueto en mi menor",
+  "subtitle": "Del cuaderno de Anna Magdalena Bach, BWV Anh. 132 · original para clave, en re menor",
+  "about": "Un minueto muy pequeño, y serio: dieciséis compases, cada mitad dos veces. El violonchelo no solo lleva el compás, tiene una línea propia que camina al revés que la tuya: cuando tú bajas, sube. En la segunda mitad empiezas muy arriba y bajas en dos escalones, y luego una escala larga vuelve a subir, primero en el violonchelo y enseguida en ti. Ese es el sitio para crecer. La segunda vez todo va un poco más suave, como si te lo contaras a ti."
+ }
+}

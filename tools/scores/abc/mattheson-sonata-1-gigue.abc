@@ -1,0 +1,28 @@
+X:1
+T:Gigue
+C:Johann Mattheson
+M:6/8
+L:1/8
+K:Dm
+!mf!.A.d.f .e(ag) | !mp!Mf3 M^c3!,! | !mf!.A.d.f .e(ag) | !<(!(fga) (bab) | 
+(efg) (aga)!,! | (def) (gag) | (gfe) (fg!<)!f) | !f!(efe) (fed) | 
+!mf!Me2 z Mf2 z | !mp!Me2 z Mf2 z | e6!,! || 
+!p!.A.d.f .e(ag) | Mf3 M^c3!,! | !p!.A.d.f .e(ag) | !<(!(fga) (bab) | 
+(efg) (aga)!,! | (def) (gag) | (gfe) (fg!<)!f) | !mf!(efe) (fed) | 
+!p!Me2 z Mf2 z | Me2 z Mf2 z | e6!,! || 
+!p!z6 | !mp!.e.a.e .f.a.d | !p!M^c3 Md3!,! | !<(!.e.a.e .f.b.f | 
+.g.c'.g .a.c'.f | Me3 !<)!Mf3!,! | !mf!.g.c'.g .a.c'.f | !>(!Mb2.a Mg2.f!,! | 
+Me2.d !>)!Mc2.B | !p!MA3 MB3 | !<(!Mc3 Md3!,! | Me3 (fga) | 
+!<)!(efg) !mf!Me3!,! | !mp!Mf2.f (ef).d | .c.f.c (def)!,! | !<(!.e.a.e (fga) | 
+.g.c'.g (abc') | !<)!(gab) !f!Mg3!,! | !mf!Mf3 Ma2.g | !>(!(fed) Mg2.f | 
+(ed^c) Mg2!>)!.f | !mp!Me3!,! .a(fg) | .a.f.d .g(ef) | .g.e.^c .d.A.d!,! | 
+!<(!.e.A.e .f.d.f | .g.e.g .a(fg) | !<)!.a(de) !f!Me3!,! | !mf!Md2 z Me2 z | 
+Mf2 z Me2 z | d6 || 
+!p!z6 | !mf!.e.a.e .f.a.d | !mp!M^c3 Md3!,! | !<(!.e.a.e .f.b.f | 
+.g.c'.g .a.c'.f | Me3 !<)!Mf3!,! | !f!.g.c'.g .a.c'.f | !>(!Mb2.a Mg2.f!,! | 
+Me2.d !>)!Mc2.B | !mp!MA3 MB3 | !<(!Mc3 Md3!,! | Me3 (fga) | 
+!<)!(efg) !f!Me3!,! | !mf!Mf2.f (ef).d | .c.f.c (def)!,! | !<(!.e.a.e (fga) | 
+.g.c'.g (abc') | !<)!(gab) !f!Mg3!,! | Mf3 Ma2.g | !>(!(fed) Mg2.f | 
+(ed^c) Mg2!>)!.f | !p!Me3!,! .a(fg) | .a.f.d .g(ef) | .g.e.^c .d.A.d!,! | 
+!<(!.e.A.e .f.d.f | .g.e.g .a(fg) | !<)!.a(de) !f!Me3!,! | Md2 z Me2 z | 
+!f!Mf2 z Me2 z | d6 |]

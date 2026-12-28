@@ -1,0 +1,26 @@
+{
+ "title": "Minuet in A minor",
+ "subtitle": "From the notebook for Anna Magdalena Bach, BWV Anh. 120 · originally for harpsichord",
+ "composer": "Anonymous (Bach’s circle)",
+ "collection": "Counterpoint",
+ "forms": [
+  "two voices"
+ ],
+ "key": "Am",
+ "bpm": 116,
+ "beat": 1,
+ "palette": [
+  "#1f2f3a",
+  "#7db3c9",
+  "#eaf8ff"
+ ],
+ "ambience": "stars",
+ "pedal": false,
+ "about": "A minuet made almost only of crotchets, and yet nothing in it is simple to say. You begin alone, on the last beat of a bar, and one bar later a small organ says the same thing an octave lower: it follows you like a shadow. Then come long notes that arrive early and are held over the bar line. Do not push them again on the first beat: let the organ walk under you while your note waits, and only then step down, softly. Each time it happens one step lower, or one step higher, and that is what makes the music grow and rest.",
+ "rights": "Work in the public domain. Arranged for flute and organ for this app from transcriptions of the MuseScore community in the PDMX dataset, given to the public domain (CC0) or marked as in the public domain.",
+ "es": {
+  "title": "Minueto en la menor",
+  "subtitle": "Del cuaderno de Anna Magdalena Bach, BWV Anh. 120 · original para clave",
+  "about": "Un minueto hecho casi solo de negras, y sin embargo nada en él se dice sin pensar. Empiezas a solas, en el último tiempo de un compás, y un compás después un órgano pequeño dice lo mismo una octava más abajo: te sigue como una sombra. Luego llegan notas largas que entran antes de tiempo y se quedan sobre la barra de compás. No las empujes otra vez en el primer tiempo: deja que el órgano camine debajo mientras tu nota espera, y solo entonces baja un escalón, con suavidad. Cada vez pasa un escalón más abajo, o uno más arriba, y eso es lo que hace crecer y descansar la música."
+ }
+}

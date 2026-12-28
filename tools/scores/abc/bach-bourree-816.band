@@ -1,0 +1,20 @@
+M:2/2
+L:1/8
+K:G
+V:fag fag clef=bass
+!mf!z2 | !mf!z.D (B,G,) .F,(CA,)F, | .G,.B, (G,D,) .B,,.D, (B,,G,,) | .C,.G,, .E,.C, .D,.A,, .F,.D, | % 1
+.G,2 .D,2 .B,,2 .D,2 | .G,,.D (B,G,) .F,(CA,)F, | .G,.B, (G,D,) .B,,.G, (D,B,,) | !mp!(G,,B,,) (^C,E,) (F,,A,,) D,2 | % 5
+!<(!(E,,G,,) (A,,^C,) (D,E,) (F,D,)!<)! | !mf!(G,E,) (F,D,) A,2 A,,2 | L.D,.A,, (F,,A,,) D,,2 z2 | !mp!z.D (B,G,) .F,(CA,)F, | % 9
+.G,.B, (G,D,) .B,,.D, (B,,G,,) | .C,.G,, .E,.C, .D,.A,, .F,.D, | .G,2 .D,2 .B,,2 .D,2 | .G,,.D (B,G,) .F,(CA,)F, | % 13
+.G,.B, (G,D,) .B,,.G, (D,B,,) | !mp!(G,,B,,) (^C,E,) (F,,A,,) D,2 | !<(!(E,,G,,) (A,,^C,) (D,E,) (F,D,)!<)! | !mf!(G,E,) (F,D,) A,2 A,,2 | % 17
+L.D,.A,, (F,,A,,) D,,2 z2 | !mp!z(D A,F,) (D,A,) (F,D,) | .B,,.B, (G,D,) .B,,.D, (B,,G,,) | (A,,C, A,,F,,) (G,,B,, G,,E,,) | % 21
+!>(!B,,2 ^C,2 (^D,F,) (B,D,)!>)! | !p!(E,G, B,D,) (^C,E, B,C,) | !<(!(^D,F, A,C) (B,E, ^G,B,) | (CE CA,) B,2 B,,2!<)! | % 25
+!mp!.E,.B,, (G,,B,,) E,,2 z2 | !p!z(E B,G,) (E,G,) (C,E,) | .B,,.B, (G,D,) .B,,.D, (G,,B,,) | !<(!(C,E,) =F,2 (B,,D,) E,2 | % 29
+(A,,C, E,G,) (F,A, F,D,)!<)! | !p!(G,D, B,,D,) (G,,B,, E,G,) | !<(!(A,E, C,E,) (A,,C, F,A,) | (B,G, D,G,) (B,,D, G,B,)!<)! | % 33
+!mf!(DE) (DC) .B,(D B,G,) | !mp!(C,E, F,A,) (B,,D,) G,2 | (A,,C, D,F,) (G,D, B,,D,) | (G,D, B,,G,,) D,2 D,,2 | % 37
+G,,2 (B,,D,) G,2 z2 | !mp!z(D A,F,) (D,A,) (F,D,) | .B,,.B, (G,D,) .B,,.D, (B,,G,,) | (A,,C, A,,F,,) (G,,B,, G,,E,,) | % 41
+!>(!B,,2 ^C,2 (^D,F,) (B,D,)!>)! | !p!(E,G, B,D,) (^C,E, B,C,) | !<(!(^D,F, A,C) (B,E, ^G,B,) | (CE CA,) B,2 B,,2!<)! | % 45
+!mp!.E,.B,, (G,,B,,) E,,2 z2 | !p!z(E B,G,) (E,G,) (C,E,) | .B,,.B, (G,D,) .B,,.D, (G,,B,,) | !<(!(C,E,) =F,2 (B,,D,) E,2 | % 49
+(A,,C, E,G,) (F,A, F,D,)!<)! | !mp!(G,D, B,,D,) (G,,B,, E,G,) | !<(!(A,E, C,E,) (A,,C, F,A,) | (B,G, D,G,) (B,,D, G,B,)!<)! | % 53
+!mf!(DE) (DC) .B,(D B,G,) | (C,E, F,A,) (B,,D,) G,2 | (A,,C, D,F,) (G,D, B,,D,) | !to:.9!(G,D, B,,G,,) D,2 D,,2 | % 57
+G,,6 z2 | % 61

@@ -1,0 +1,26 @@
+{
+  "title": "Adagio from a sonata for two flutes",
+  "subtitle": "Sonata no. 1 in D minor · originally for two recorders or flutes",
+  "composer": "Johann Mattheson",
+  "forms": [
+    "two voices"
+  ],
+  "key": "F",
+  "bpm": 120,
+  "beat": 2,
+  "palette": [
+    "#2c2f45",
+    "#c7a26a",
+    "#f4ead6"
+  ],
+  "ambience": "stars",
+  "about": "Two voices, very few notes, and each one with its weight. It is made of frictions: one of you holds a note while the other moves until the two are very close and rub, and then the one that was holding comes down a step and all is calm again. When you have the long note that crosses the bar line, keep it full until the oboe moves, lean on it, and let go softly on the next one. In the middle you both climb together, side by side, to the highest note: that is the summit. Count three slow beats, and breathe where the phrase ends.",
+  "rights": "Work in the public domain. Arranged for flute and oboe for this app from a transcription of the MuseScore community in the PDMX dataset, given to the public domain (CC0).",
+  "es": {
+    "title": "Adagio de una sonata para dos flautas",
+    "subtitle": "Sonata n.º 1 en re menor · original para dos flautas de pico o traveseras",
+    "about": "Dos voces, muy pocas notas, y cada una con su peso. Está hecho de roces: uno de los dos sostiene una nota mientras el otro se mueve hasta que quedan muy juntas y chocan, y entonces quien sostenía baja un paso y todo se calma otra vez. Cuando tengas la nota larga que cruza la barra de compás, mantenla llena hasta que se mueva el oboe, apóyate en ella y suelta con suavidad en la siguiente. En la mitad subís los dos juntos, uno al lado del otro, hasta la nota más aguda: esa es la cima. Cuenta tres pulsos lentos y respira donde termina la frase."
+  },
+  "collection": "Counterpoint",
+  "pedal": false
+}

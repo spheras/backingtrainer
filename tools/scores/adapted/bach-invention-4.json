@@ -1,0 +1,27 @@
+{
+ "title": "Invention no. 4 in E minor",
+ "subtitle": "BWV 775 · originally for harpsichord, in D minor",
+ "composer": "Johann Sebastian Bach",
+ "collection": "Counterpoint",
+ "forms": [
+  "two voices"
+ ],
+ "key": "e",
+ "bpm": 66,
+ "beat": 0.5,
+ "level": 4,
+ "palette": [
+  "#2b2438",
+  "#a5688a",
+  "#f6dcc8"
+ ],
+ "ambience": "stars",
+ "pedal": false,
+ "about": "You begin alone, with a scale that climbs six steps, falls suddenly to a low note and comes down from the top again. Two bars later the cello says the same an octave lower while you mark three steps with quavers, and from there the idea goes from one to the other. Listen for that sudden fall, which is what makes it recognisable. In the middle each of you has a very long note while the other runs: yours is a trill, let it glow and give way to the cello. The leap comes with the tongue and the scale with the air.",
+ "rights": "Work in the public domain. Arranged for flute and cello for this app from transcriptions of the MuseScore community in the PDMX dataset, given to the public domain (CC0) or marked as in the public domain.",
+ "es": {
+  "title": "Invención n.º 4 en mi menor",
+  "subtitle": "BWV 775 · original para clave, en re menor",
+  "about": "Empiezas sin compañía, con una escala que sube seis peldaños, cae de golpe a una nota grave y vuelve a bajar desde arriba. Dos compases después el violonchelo dice lo mismo una octava más abajo mientras tú marcas tres pasos con corcheas, y a partir de ahí la idea va de uno a otro. Escucha esa caída repentina, que es lo que la hace reconocible. En el centro cada uno tiene una nota larguísima mientras el otro corre: la tuya es un trino, déjalo brillar y cede el paso al violonchelo. El salto se hace con la lengua y la escala con el aire."
+ }
+}

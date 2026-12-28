@@ -1,0 +1,29 @@
+M:2/2
+L:1/8
+K:Bb
+V:lh flute
+!p!.B2.c2 .d2.B2 | .f2.F2 .f2.e2 | .d2.B2 .c2.A2 | .B2.F2 .A2.F2 | % 4
+!mp!z4 A3(B/2c/2) | B4 A4 | z4 A3(B/2c/2) | .B2.F2 .A2.F2 | % 8
+!mf!Lf4 b4 | a4 z2 .g2 | .f2.d2 e3.f | d4 c4 | % 12
+!mf!.g2.B2 .f2.B2 | .e2(dc) d4 | .g2.B2 .f2.B2 | .e2(dc) d4 | % 16
+!<(!.c2.e2 .g2.B2 | .A2.c2 .F2.A2 | .B2.d2 .c2!<)!.a2 | !f!b4 z4 | % 20
+!mf!Ld4 =e4 | f4 z2 .d2 | !<(!g4 a4 | b4 z2 .a2 | % 24
+a4 .g2.^f2 | g4 .a2!<)!b3/2a/2 | !f!g6.f2 | =e3.d .c2.B2 | % 28
+!p!.A(cBc) .f(cBc) | .A(cBc) .F(cBc) | .A(cBc) .f(cBc) | .A(cBc) .F(cBc) | % 32
+!<(!.f.c.g.c .a.c.a.c | .e.c.f.c .g.c.g.c | .f.c.g.c .a.c.g.c | .f.c.f.c .=e.c.e!<)!.c | % 36
+!mf!.A(ABc) .d(dcd) | .G(GAB) .c(cd=e) | !>(!(f=ef).d .B2.c2 | !>)!F4 z4 | % 40
+!mf!Lf4 b4 | a4 z2 .g2 | .f2.d2 e3.f | d4 c4 | % 44
+.B2.d2 .c2.e2 | d3(e/2f/2) .c2.F2 | .B2.d2 .c2.e2 | d4 c4 | % 48
+!p!.B2.c2 .d2.B2 | .f2.F2 .f2.e2 | .d2.B2 .c2.A2 | .B2.F2 .A2.F2 | % 52
+!mp!.e2(dc) d4 | .g2.B2 .f2.B2 | .e2(dc) d4 | .g2.B2 .f2.B2 | % 56
+!<(!e4 e4 | e6(dc) | .d2.B2 .F2!<)!.f2 | !f!B4 z4 | % 60
+!p!.=B(dcd) .B(dcB) | .c(ede) .c(edc) | !mp!.=B(dcd) .B(dcB) | .c(ede) .c(ede) | % 64
+!mf!.f._a.a.a .f.a.a.a | !p!.B(dcd) .B(dcd) | !mf!.e.g.g.g .e.g.g.g | !p!.A(cBc) .A(cBc) | % 68
+!<(!.d.f.f.f .d.f.f.f | (GA=Bc) !<)!(de).f2 | !mf!z2 (ed) .c2.=B2 | !p!c4 z4 | % 72
+!mp!(Lcdef) .g(efg) | c4 (gf).e2 | z4 (ed).c2 | !p!z4 (gf).e2 | % 76
+!<(!(ed).c2 (cB).A2 | (AG).F2 (cB).A2 | (BABc) .B(dcB) | !<)!(ABcB) .A(FGA) | % 80
+!p!.B2.c2 .d2.B2 | .f2.F2 .f2.e2 | .d2.B2 .c2.A2 | .B2.F2 .A2.F2 | % 84
+!mp!z4 A3(B/2c/2) | B4 A4 | z4 A3(B/2c/2) | .B2.F2 .A2.F2 | % 88
+!mf!Lf4 b4 | a4 z2 .g2 | .f2.d2 e3.f | d4 c4 | % 92
+.g2.B2 .f2.B2 | .e2(dc) d4 | .g2.B2 .f2.B2 | .e2(dc) d4 | % 96
+!<(!.c2.e2 .g2.B2 | .A2.c2 .F2.A2 | !<)!.B2.d2 .c2!end:.85!.a2 | !f!b4 z4 | % 100

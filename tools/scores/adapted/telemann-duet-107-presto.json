@@ -1,0 +1,26 @@
+{
+  "title": "Presto from a duet",
+  "subtitle": "TWV 40:107 · for two flutes or recorders",
+  "composer": "Georg Philipp Telemann",
+  "forms": [
+    "two voices"
+  ],
+  "key": "Bb",
+  "bpm": 144,
+  "beat": 2,
+  "palette": [
+    "#1f3b4d",
+    "#e0a458",
+    "#fdf3df"
+  ],
+  "ambience": "confetti",
+  "about": "A game between two flutes that are equal in everything. You begin with the tune, in long notes that go up, while the other flute walks in crotchets underneath; eight bars later you exchange the parts note for note, and so it goes on, again and again. That beginning comes three times; between them there are two passages of running quavers, the second one darker, in which you copy each other. It is not a race: feel two beats in each bar, keep the crotchets short, and play your walking crotchets softly, because in that moment the tune is not yours.",
+  "rights": "Work in the public domain. Arranged for two flutes for this app from a transcription of the MuseScore community in the PDMX dataset, given to the public domain (CC0).",
+  "es": {
+    "title": "Presto de un dúo",
+    "subtitle": "TWV 40:107 · para dos flautas traveseras o de pico",
+    "about": "Un juego entre dos flautas que son iguales en todo. Empiezas tú con la melodía, en notas largas que suben, mientras la otra flauta camina en negras por debajo; ocho compases después os cambiáis las partes nota por nota, y así una y otra vez. Ese principio suena tres veces; entre medias hay dos pasajes de corcheas que corren, el segundo más oscuro, en los que os copiáis. No es una carrera: siente dos pulsos en cada compás, haz cortas las negras y toca suave cuando te toque caminar, porque en ese momento la melodía no es tuya."
+  },
+  "collection": "Counterpoint",
+  "pedal": false
+}

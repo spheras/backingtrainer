@@ -1,0 +1,26 @@
+{
+  "title": "Air for two keyboards",
+  "subtitle": "HWV 470 · originally for a harpsichord with two keyboards",
+  "composer": "George Frideric Handel",
+  "forms": [
+    "two voices"
+  ],
+  "key": "Bb",
+  "bpm": 72,
+  "beat": 1,
+  "palette": [
+    "#2b2140",
+    "#c98f6b",
+    "#f5e8d3"
+  ],
+  "ambience": "fireflies",
+  "about": "Handel wrote it for one harpsichord with two keyboards, one hand on each: two voices that share the same space and echo each other. You say a small tune of one bar and the harpsichord repeats it at once, at the same height; then you throw it the notes that come down in zigzag, and it sends them back. Listen for that echo all through the piece: at bar 47 the beginning comes back, and the harpsichord answers you in the next one. The pulse is calm. Leave the quavers that leap a little apart, join the ones that move by step, and do not hurry the pairs of semiquavers.",
+  "rights": "Work in the public domain. Arranged for flute and harpsichord for this app from a transcription of the MuseScore community in the PDMX dataset, given to the public domain (CC0).",
+  "es": {
+    "title": "Aire para dos teclados",
+    "subtitle": "HWV 470 · original para un clave de dos teclados",
+    "about": "Händel lo escribió para un solo clave con dos teclados, una mano en cada uno: dos voces que comparten el mismo sitio y se hacen eco. Tú dices una melodía pequeña de un compás y el clave la repite enseguida, a la misma altura; luego le lanzas las notas que bajan en zigzag y te las devuelve. Busca ese eco durante toda la pieza: en el compás 47 vuelve el principio, y el clave te contesta en el siguiente. El pulso es tranquilo. Deja un poco separadas las corcheas que saltan, une las que van por grados y no corras en las parejas de semicorcheas."
+  },
+  "collection": "Counterpoint",
+  "pedal": false
+}

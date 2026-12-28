@@ -1,0 +1,25 @@
+M:3/4
+L:1/8
+K:Dm
+V:rh clar
+!mp!.A2 .G2 F2 | .E2 .D2 ^C2 | D2 E2 ^C2 | !mf!D3 (G FE) | 
+!mp!.A2 .G2 F2 | .E2 .F2 G2 | !mf!A6 | D6 | 
+!p!.A2 .G2 F2 | .E2 .D2 ^C2 | D2 E2 ^C2 | !mp!D3 (G FE) | 
+.A2 .G2 F2 | .E2 .F2 G2 | !mp!A6 | D6 | 
+!p!.D2 .^C2 =B,2 | (^C=B, CD) C2 | D6 | !mf!(LAG AB) A2 | 
+!mp!.A2 .G2 F2 | .E2 .D2 ^C2 | D2 E2 ^C2 | D3 (G FE) | 
+!mf!.A2 .G2 F2 | .E2 .F2 G2 | A6 | D6 | 
+!mp!.D2 .^C2 =B,2 | (^C=B, CD) C2 | D6 | !mf!(LAG AB) A2 | 
+!p!.A2 .G2 F2 | .E2 .D2 ^C2 | !<(!D2 E2 ^C2 | D3 (G !<)!FE) | 
+!mf!.A2 .G2 F2 | .E2 .F2 G2 | A6 | !end:.85!D6 |
+V:lh fag clef=bass
+MD,6 | MA,,6 | B,,4 .A,,2 | D,6 | 
+MD,6 | MA,,6 | .A,2 A,,4 | D,2 D,,4 | 
+MD,6 | MA,,6 | B,,4 .A,,2 | D,6 | 
+MD,6 | MA,,6 | .A,2 A,,4 | D,2 D,,4 | 
+MD,6 | MA,6 | D,6 | D,,6 | 
+MD,6 | MA,,6 | B,,4 .A,,2 | D,6 | 
+MD,,6 | MA,,6 | .A,2 A,,4 | D,2 D,,4 | 
+MD,6 | MA,6 | D,6 | D,,6 | 
+MD,6 | MA,,6 | B,,4 .A,,2 | D,6 | 
+MD,,6 | MA,,6 | .A,2 A,,4 | D,2 D,,4 |

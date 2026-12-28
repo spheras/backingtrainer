@@ -1,0 +1,26 @@
+{
+ "title": "Bourrée in G major",
+ "subtitle": "From the French Suite no. 5, BWV 816 · originally for harpsichord",
+ "composer": "Johann Sebastian Bach",
+ "collection": "Counterpoint",
+ "forms": [
+  "two voices"
+ ],
+ "key": "G",
+ "bpm": 144,
+ "beat": 2,
+ "palette": [
+  "#23391f",
+  "#a6cf5a",
+  "#f8ffe6"
+ ],
+ "ambience": "confetti",
+ "pedal": false,
+ "about": "A bourrée is a quick and cheerful French dance that begins with two short notes before the beat. Count it in two, not in four. You have the tune, with a long note that shakes at the end of each step; the bassoon runs in quavers underneath from beginning to end, and it is the motor of the piece: listen to it during your long notes, and you will always know where you are. Learn it slowly first. The trills are part of the rhythm, so better a short one in its place than a long one that arrives late.",
+ "rights": "Work in the public domain. Arranged for flute and bassoon for this app from transcriptions of the MuseScore community in the PDMX dataset, given to the public domain (CC0).",
+ "es": {
+  "title": "Bourrée en sol mayor",
+  "subtitle": "De la Suite francesa n.º 5, BWV 816 · original para clave",
+  "about": "Una bourrée es una danza francesa rápida y alegre que empieza con dos notas cortas antes del pulso. Cuéntala a dos, no a cuatro. Tú tienes la melodía, con una nota larga que tiembla al final de cada paso; el fagot corre en corcheas por debajo de principio a fin, y es el motor de la pieza: escúchalo durante tus notas largas y siempre sabrás dónde estás. Apréndela primero despacio. Los trinos son parte del ritmo: mejor uno corto en su sitio que uno largo que llega tarde."
+ }
+}

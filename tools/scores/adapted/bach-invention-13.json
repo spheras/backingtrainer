@@ -1,0 +1,27 @@
+{
+ "title": "Invention no. 13 in A minor",
+ "subtitle": "BWV 784 · originally for harpsichord",
+ "composer": "Johann Sebastian Bach",
+ "collection": "Counterpoint",
+ "forms": [
+  "two voices"
+ ],
+ "key": "a",
+ "bpm": 63,
+ "beat": 1,
+ "level": 4,
+ "palette": [
+  "#3a1f2b",
+  "#c07a4f",
+  "#fbe3bd"
+ ],
+ "ambience": "sparks",
+ "pedal": false,
+ "about": "One of the best loved of the fifteen. The idea is a chord broken in quick notes, played in pairs, that ends in four quavers with wide steps; half a bar later the harpsichord, with its soft lute stop, takes it up while your quavers go on. Then come staircases of chords that go down, in the two voices by turns, and in the seventh bar the idea returns in a major key and everything brightens. The fingers will want to run: think of each pair as down and up, and the leaps will be easy. Bars 19 to 22 were too low for the flute, so here they sound an octave higher, as does the last note.",
+ "rights": "Work in the public domain. Arranged for flute and harpsichord for this app from transcriptions of the MuseScore community in the PDMX dataset, given to the public domain (CC0).",
+ "es": {
+  "title": "Invención n.º 13 en la menor",
+  "subtitle": "BWV 784 · original para clave",
+  "about": "Una de las más queridas de las quince. La idea es un acorde roto en notas rápidas, de dos en dos, que acaba en cuatro corcheas de pasos anchos; medio compás después la recoge el clave, con su registro suave de laúd, mientras tus corcheas siguen. Luego vienen escaleras de acordes que bajan, por turnos en las dos voces, y en el séptimo compás la idea vuelve en modo mayor y todo se ilumina. Los dedos querrán correr: piensa cada pareja como abajo y arriba, y los saltos saldrán fáciles. Los compases 19 a 22 eran demasiado graves para la flauta, así que aquí suenan una octava más arriba, igual que la última nota."
+ }
+}

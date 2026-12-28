@@ -1,0 +1,26 @@
+{
+  "title": "Minuet in A minor",
+  "subtitle": "Premier livre de pièces de clavecin, 1706 · originally for harpsichord",
+  "composer": "Jean-Philippe Rameau",
+  "forms": [
+    "two voices"
+  ],
+  "key": "a",
+  "bpm": 108,
+  "beat": 1,
+  "palette": [
+    "#22313f",
+    "#b08d57",
+    "#f1e7d6"
+  ],
+  "ambience": "petals",
+  "about": "A French minuet whose tune hides two voices in one. In the first bars your quavers go back again and again to the same high E while the other notes come down step by step, C, B, A: that descent is the tune, and the E is only its echo, short and light. Below you the left hand of the harpsichord sings a line of its own, which often goes up when you come down. The first page comes back near the middle and leads to a new ending. The little notes before the long ones lean on the beat, and then let go. Count three, with the weight on the first one.",
+  "rights": "Work in the public domain. Arranged for flute and harpsichord for this app from a transcription of the MuseScore community in the PDMX dataset, given to the public domain (CC0).",
+  "es": {
+    "title": "Minueto en la menor",
+    "subtitle": "Premier livre de pièces de clavecin, 1706 · original para clave",
+    "about": "Un minueto francés cuya melodía esconde dos voces en una. En los primeros compases tus corcheas vuelven una y otra vez al mismo mi agudo mientras las demás notas bajan paso a paso, do, si, la: esa bajada es la melodía, y el mi es solo su eco, corto y ligero. Debajo, la mano izquierda del clave canta su propia línea, que a menudo sube cuando tú bajas. La primera página vuelve hacia la mitad y lleva a un final nuevo. Las notitas que hay antes de las largas se apoyan en el pulso y luego se sueltan. Cuenta tres, con el peso en el primero."
+  },
+  "collection": "Counterpoint",
+  "pedal": false
+}

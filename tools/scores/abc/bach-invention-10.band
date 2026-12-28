@@ -1,0 +1,12 @@
+M:9/8
+L:1/8
+K:C
+V:lh fag clef=bass
+x6 x3 | !mf!(LG,B,).D (B,G,).D (B,G,).F | ME2C (GE).C (GE).C | !mp!(FA).F (DF).D (B,CD) | % 1
+(EG).E (CE).C (A,B,C) | (DF).D (B,D).B, (G,A,B,) | MC3- C(B,A,) (G,A,)^F, | MB,3- B,(A,G,) (^F,G,)E, | % 5
+!mf!(A,B,C) (DA,).^F (DA,).F | MG3- G!mp!(G,A,) (B,A,G,) | MC3- C(A,B,) (CB,A,) | MD3- D(CB,) (A,G,^F,) | % 9
+(G,A,B,) (CDE) MD2!mf!D, | (LG,B,).D (B,G,).D (B,G,).G | M^F3 MD3 x3 | (LG,B,).D (B,G,).D (B,G,).F | % 13
+ME3 MC3 x3 | !mp!MF,3- F,(G,A,) (B,,C,D,) | ME,3- E,(F,G,) (A,,B,,C,) | !mf!(LD,F,).A, (DA,).F, (D,E,F,) | % 17
+(G,B,).D (GD).B, (G,A,B,) | (CE).G (cG).E (CDE) | (A,C).E (AE).C (A,B,C) | !mp!MF,6- F,3- | % 21
+F,6- F,3- | F,G,B, (DB,).G, (F,E,D,) | !mf!(E,C,).E, (G,E,).C, (G,E,).C, | (B,,G,,).B,, (D,B,,).G,, (D,B,,).G,, | % 25
+(C,D,E,) (D,E,F,) (E,F,G,) | MA,,4-A,,A, (B,A,G,) | MC2E, (A,G,F,) !end:.85!MG,2G,, | MC,3- C,E,G, MC3 | % 29

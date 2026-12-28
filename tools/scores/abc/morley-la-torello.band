@@ -1,0 +1,13 @@
+M:4/4
+L:1/8
+K:Am
+V:lh clar
+!p!z8 | LD4 MF2 M^F2 | G4 MD2 d2- | d2 M^c2 Md2 d2- | % 4
+!<(!d.c (cB/2A/2) B4 | MA2 MA2 c3!<)! ._B | !mf!(GA) M_B2 MA2 (GF) | (ED) ME2 MD2 !mp!d2- | % 8
+d.^c .d.B (cd) !p!.e.c | d3/2c/2 (A_B) MA2 z MA- | A.G .A.F (GA) M_B2 | .A.D (GF) .E.^C (D/2E/2F/2G/2) | % 12
+!<(!(A/2B/2c) MB2 MA2 A3/2A/2 | _B3/2G/2 c3/2A/2 !<)!d3/2c/2 (=B/2A/2G) | !mf!(A/2B/2c) .BMA2 .^G .AA- | !mp!A/2G/2F3/2 E/2MD2 G3/2 F/2ME- | % 16
+!<(!Ec3/2 (B/2A) (^GA) .EF- | !<)!F/2(E/2D) !mf!(^CD) .A,A3/2 (B/2c) | .BMA2 .^G MA2 z MA- | !p!A.E (FE) z .A (_BA) | % 20
+z .A (BA) (G^F) .G.D | !<(!z .d (ed) .^cMd2 .c | d4 z Md2!<)! .A | !mf!c3/2d/2 .e.^c .d.D (GA) | % 24
+MF2 .E.^C MD2 .A,.A | !<(!(cd) MB2 .A.A !<)!c3/2B/2 | !f!(G/2A/2B/2c/2) .d(D/2E/2) (F/2G/2A/2B/2) (c_B) | A3/2G/2 (E/2F/2)G3/2 F/2(D/2E/2) (F/2G/2A/2B/2) | % 28
+!mp!^c/2A/2Md2 .c d4 | z Md2 .A c3/2d/2 .e.^c | .d.D (GA) !<(!MF2 .E.^C | MD2 .A,.A !<)!(cd) B2- | % 32
+!f!B.B c3/2B/2 (G/2A/2B/2c/2) .d(D/2E/2) | (F/2G/2A/2B/2) (c_B) A3/2G/2 (E/2F/2)G- | !>(!G/2F/2(D/2E/2) (F/2G/2A/2B/2) !to:.86!^c/2A/2Md2!>)! .c | !mf!d8 | % 36

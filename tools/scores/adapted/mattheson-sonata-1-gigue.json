@@ -1,0 +1,26 @@
+{
+  "title": "Gigue from a sonata for two flutes",
+  "subtitle": "Sonata no. 1 in D minor · originally for two recorders or flutes",
+  "composer": "Johann Mattheson",
+  "forms": [
+    "two voices"
+  ],
+  "key": "d",
+  "bpm": 108,
+  "beat": 1.5,
+  "palette": [
+    "#2c2f45",
+    "#c7a26a",
+    "#f4ead6"
+  ],
+  "ambience": "confetti",
+  "about": "A dance in which one runs after the other. You play a bar of six quavers that leap, and the oboe says exactly the same a bar later, while you wait on two long notes; then you begin again, and at last you run side by side, a third apart. In the second part it is the oboe that begins and you that follow. Each bar has two beats of three quavers: feel the first of each three and let the others bounce. When you have the long notes, listen: the tune is in the other voice.",
+  "rights": "Work in the public domain. Arranged for flute and oboe for this app from a transcription of the MuseScore community in the PDMX dataset, given to the public domain (CC0).",
+  "es": {
+    "title": "Giga de una sonata para dos flautas",
+    "subtitle": "Sonata n.º 1 en re menor · original para dos flautas de pico o traveseras",
+    "about": "Un baile en el que uno corre detrás del otro. Tú tocas un compás de seis corcheas que saltan, y el oboe dice exactamente lo mismo un compás después, mientras tú esperas en dos notas largas; luego vuelves a empezar, y al final corréis juntos, a distancia de tercera. En la segunda parte es el oboe quien empieza y tú quien sigue. Cada compás tiene dos pulsos de tres corcheas: siente la primera de cada tres y deja que las otras reboten. Cuando te toquen las notas largas, escucha: la melodía está en la otra voz."
+  },
+  "collection": "Counterpoint",
+  "pedal": false
+}

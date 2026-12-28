@@ -1,0 +1,25 @@
+M:4/4
+L:1/8
+K:F
+V:rh flute
+Z | !mf!z4 MLF4 | c3 .c .d.d .d(c/2B/2) | !mp!.c.F Mf4 Me2 | % 4
+!mf!z .a b3 (a/2g/2) .a(b/2a/2) | Mg4 !mp!.c.f .a.f | !mf!.c'.G Mc4 M=B2 | !mp!c3 .g a3 .a | % 8
+.=B.G Mc4 MB2 | Mc2 z !p!.c' .a.g .a.f | !<(!Mg2 g3 (f/2e/2) Mf2- | f2 Me2 !<)!Ma2 a2- | % 12
+!mf!a.d g3 .c f2- | !>(!f(g/2f/2) e3 .A Md2- | !>)!d2 M^c2 d3 .d | !mf!(c/2B/2c/2d/2) (c/2d/2c/2d/2) (B/2A/2B/2c/2) B/2(d/2c/2B/2) | % 16
+!<(!A3 .c d3 .d | e3 .e f3 .g | !<)!.e.c Mf4 Me2 | !mp!f3 .A .D.E MF2- | % 20
+F2 ME2 MF4 | !p!z8 | !mf!f/2(a/2g/2f/2) (e/2d/2c/2B/2) A/2(f/2e/2d/2) (c/2B/2A/2G/2) | !mp!.F(G/2A/2) B3 (A/2G/2) .A(G/2F/2) | % 24
+!<(!.G.C c3 .F B2- | B(A/2G/2) .A!<)!.a !mf!(g/2f/2g/2a/2) g/2(b/2a/2g/2) | (f/2e/2f/2g/2) f/2(a/2g/2f/2) .eMa2 Mg- | !>(!g(f/2e/2) .d(e/2d/2) .^cMd2 .c | % 28
+!>)!Md2 z2 z/2 !mp!(f/2e/2d/2) (c/2B/2A/2G/2) | F/2(a/2g/2f/2) (e/2d/2c/2B/2) .A.B c2- | !mf!c.F B3 (c/2B/2) .A(B/2A/2) | !mp!.GMc2 .B .AMd2 .c | % 32
+!p!.BMb2 .a Mg2 Mf2 | !<(!Me2 Md2 .c.F .A(G/2F/2) | ME2 z !<)!.a !mf!.fMd2 .g | !f!.e.c Mf4 Me2 | % 36
+f8 |
+V:lh organ clef=bass
+Z | Z | Z | !mf!MF,4 LC3 .C | % 4
+.D.D .D(C/2B,/2) .C.F, MF2- | !mp!F2 ME2 F3 .F | !<(!E3 .E .D.C .D.G, | .C.D .E.E, .F,.G, .A,.F, | % 8
+.G,.G, .A,.E, .F,.D, !<)!.G,.G,, | !mf!MC,2 z2 z4 | Z | !mp!MC,4 F,3 .F, | % 12
+!mf!.B,.B, .B,(A,/2G,/2) A,3 .D | MG,2 MC2 F,3 .B, | !>(!ME,2 MA,2 MD,2 z2 | !>)!F,3!p! (F,/2E,/2) .D,.D, .E,.C, | % 16
+!<(!.F,(F,/2G,/2) .A,.A,, B,,3 .G,, | C,3 .A,, D,3 .B,, | !<)!.C,.C .D.A, .B,.G, .C.C, | !mp!.F,.G, .A,.A,, .B,,.C, .D,.A,, | % 20
+.B,,.G,, .C,.C,, MF,,4 | !p!z8 | Z | !mf!z4 MLF,4 | % 24
+C3 .C .D.D .D(C/2B,/2) | .C.F, F3 (E/2D/2) E2- | !mf!E.A, D3 .C MB,2 | !>(!.A,.D, .G,.G,, .A,,.B,, .G,,.A,, | % 28
+!>)!MD,,2 z2 z4 | !mp!z4 z/2 (F/2E/2D/2) (C/2B,/2A,/2G,/2) | F,/2(C/2B,/2A,/2) (G,/2F,/2E,/2D,/2) !mf!(C,/2D,/2E,/2)C,/2 (F,/2G,/2A,/2)F,/2 | MC2 MG,2 MD2 MA,2 | % 32
+!p!.D,.E, .F,.F,, MC,2 MD,2 | !<(!MA,,2 MB,,2 MF,4 | !<)!C3 .C .D.D !mf!.D(C/2B,/2) | !end:.75!MC4 MC,4 | % 36
+F,,8 |

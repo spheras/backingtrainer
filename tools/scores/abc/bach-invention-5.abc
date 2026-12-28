@@ -1,0 +1,15 @@
+X:1
+T:Invention no. 5
+C:Johann Sebastian Bach
+M:4/4
+L:1/8
+K:F
+V:1
+z!mf!(F/2E/2) FG !mordent!A2 B2 | z(G/2F/2) GA !mordent!B2 c2!,! | !<(!.Ad !prall!cB (A/2B/2c/2B/2) AG | .F.A .c!<)!!f!f- f/2(d/2e/2f/2) gf!,! | % 1
+!mp!(e/2f/2e/2d/2) (e/2f/2)(d/2e/2) c/2(c'/2=b/2c'/2) (a/2b/2)(g/2a/2) | f/2(a/2g/2a/2) (f/2g/2)(e/2f/2) d/2(c'/2=b/2a/2) (b/2c'/2)(a/2b/2)!,! | c/2(c'/2=b/2a/2) (b/2c'/2)(a/2b/2) g/2(c'/2_b/2a/2) (g/2a/2)(f/2g/2) | !<(!e/2(a/2g/2f/2) (e/2f/2)(d/2e/2) G/2(f/2e/2d/2) (e/2f/2)(d/2e/2) | % 5
+.f!,!!<)!!mf!(c/2B/2) cd !mordent!_e2 f2 | z(d/2c/2) de !mordent!f2 g2 | z!<(!(e/2d/2) ef !mordent!g2 a2!,! | !<)!!f!(f/2g/2f/2e/2) (f/2g/2)(e/2f/2) d/2(d'/2c'/2d'/2) (b/2c'/2)(a/2b/2) | % 9
+!>(!g/2(b/2a/2b/2) (g/2a/2)(f/2g/2) e/2(d'/2^c'/2=b/2) (c'/2d'/2)(b/2c'/2)!,! | !>)!!mp!d/2(d'/2c'/2b/2) (c'/2d'/2)(b/2c'/2) a/2(d'/2c'/2b/2) (a/2b/2)(g/2a/2) | ^f/2(b/2a/2g/2) (f/2g/2)(e/2f/2) A/2(g/2f/2e/2) (f/2g/2)(e/2f/2) | .g!,!!mf!(G/2^F/2) GA !mordent!B2 c2 | % 13
+z(A/2G/2) AB !mordent!c2 d2!,! | !>(!.B_e !prall!dc (=B/2c/2d/2c/2) BA | .G.=B .df- f/2(d/2_e/2f/2) gf!,! | !>)!!p!(_e/2f/2e/2d/2) (e/2f/2)(d/2e/2) c/2(b/2a/2g/2) (a/2b/2)(g/2a/2) | % 17
+!<(!b/2(_e/2d/2c/2) (d/2e/2)(c/2d/2) B/2(a/2g/2^f/2) (g/2a/2)(f/2g/2)!,! | a/2(d/2c/2B/2) (c/2d/2)(B/2c/2) A/2(g/2^f/2e/2) (f/2g/2)(e/2f/2) | .g!,!!<)!!mf!(B/2A/2) Bc !mordent!d2 _e2 | z(c/2B/2) cd !mordent!_e2 f2!,! | % 21
+!mp!d/2(b/2a/2b/2) (g/2a/2)(f/2g/2) _e/2(c'/2b/2c'/2) (d/2e/2)(c/2d/2) | B/2(d/2c/2d/2) (B/2c/2)(A/2B/2) G/2(f/2e/2d/2) (e/2f/2)(d/2e/2) | .f!,!!mf!(F/2E/2) FG !mordent!A2 B2 | z(G/2F/2) GA !mordent!B2 c2!,! | % 25
+.Ad !prall!cB (A/2B/2c/2B/2) AG | !<(!.Fg !prall!f_e (d/2e/2f/2e/2) dc!,! | .B.d .f!<)!!f!b- b/2(g/2a/2b/2) c'b | a3/2(g/4f/4) Tg2 f4 |] % 29
