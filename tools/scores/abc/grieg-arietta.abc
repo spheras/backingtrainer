@@ -1,0 +1,14 @@
+% The upper voice of the piano; bars 13-16 an octave higher
+X:1
+T:Arietta
+C:Edvard Grieg
+M:2/4
+L:1/8
+K:Eb
+V:1
+"^Poco andante e sostenuto"!p!(MgMg !<(!Mg!<)!Mg | !>(!g!>)!=e f2)!,! | (MfMf !<(!Mf!<)!Mf | !>(!f!>)!d e2)!,! |
+.e(e d)&(d | c)c B2 | .e(e d)B/2(d/2 | c)c B2!,! |
+(=AB/2c/2 !<(!d/2!<)!!>(!f!>)!e/2 | ^F2 G2)!,! | (FG/2A/2 !<(!=B/2!<)!!>(!d!>)!c/2 | E4)!,! |
+!pp!{eg}(Mg'Mg' !<(!Mg'!<)!Mg' | !>(!g'!>)!=e' f'2)!,! | (Mf'Mf' !<(!Mf'!<)!Mf' | !>(!f'!>)!d' e'2)!,! |
+!p!B(B =A)F/2(A/2 | A)A G2!,! | (FG/2A/2 !<(!=B/2!<)!!>(!d!>)!c/2 | D2 E2)!,! |
+(FG/2A/2 !<(!=B/2!<)!!>(!d!>)!c/2 | E4)!,! | "^ritard."!pp!{EG}.gMg !>(!Mg!>)!Hg |]

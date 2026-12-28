@@ -1,0 +1,24 @@
+% The upper voice of the piano; bars 45-48 an octave higher; in the calls of the bird, bar 19 ends an octave lower and bars 56-60 are an octave lower, because the flute has no E7
+X:1
+T:Notturno
+C:Edvard Grieg
+M:9/8
+L:1/8
+K:C
+V:1
+"^Andante"z9 | !p!{A}(La3 e6) | z9 | {A}(La3/2a/2^g e6- |
+e3/2)!,! (A3/2 ^G3/2!<(!A3/2 B3/2!<)!c3/2 | !>(!{^c}c3 d6- | !>)!d3/2)!,! (G3/2 ^F3/2!<(!G3/2 A3/2!<)!_B3/2 | !>(!{B}B3 !>)!c6)!,! |
+!p!(B3/2A3/2 !<(!^G3/2A3/2 B3/2!<)!c3/2 | !>(!_e6 !>)!_A3)!,! | !cresc!(B3/2A3/2 ^G3/2A3/2 B3/2c3/2 | !f!Le3- e3/2B3/2 d3/2c3/2)!,! |
+(B3/2A3/2 ^G3/2A3/2 B3/2^F3/2 | "^poco rit."!>(!LA3 !>)!G6)!,! | "^a tempo"!p!(d'2-d'/2a/2 d'/2a/2d'/2a/2d'/2a/2 !<(!(3d'/2a/2d'/2(3a/2d'/2a/2(3d'/2a/2!<)!d'/2 | !>(!LTd'6{>^c'd'} !>)!.a')z2 |
+z9 | !p!(f'2-f'/2c'/2 f'/2c'/2f'/2c'/2f'/2c'/2 !<(!(3f'/2c'/2f'/2(3c'/2f'/2c'/2(3f'/2c'/2!<)!f'/2 | !>(!LTf'6{>e'f'} !>)!.c')z2 | z9 |
+[M:6/8]"^Più mosso"!pp!(^f3/2e/2d/2e/2 f2B | ^f3/2e/2d/2e/2 f3)!,! | (a3/2^g/2^f/2g/2 a2d | a3/2^g/2^f/2g/2 a3)!,! |
+"^poco a poco cresc."!p!(_b3/2_a/2_g/2a/2 b2_e | _b3/2_a/2_g/2a/2 b3)!,! | !mf!(e'3/2d'/2c'/2d'/2 e'3/2d'/2c'/2d'/2 | !<(!e'3/2d'/2c'/2d'/2 e'3/2d'/2c'/2!<)!d'/2)!,! |
+!ff!(Le'/2d'/2c'/2d'/2e'/2d'/2 c'/2d'/2e'/2d'/2c'/2d'/2 | Le'/2d'/2c'/2d'/2e'/2d'/2 c'/2!<(!d'/2e'/2d'/2c'/2!<)!d'/2 | Me'Md'Mc') z3 | "^poco rit."!p!(ed!>(!c) z3 |
+[M:3/8]!>)!z3 | [M:9/8]"^a tempo"z9 | !p!{A}(La3 e6) | z9 |
+{A}(La3/2a/2^g e6- | e3/2)!,! (A3/2 ^G3/2!<(!A3/2 B3/2!<)!c3/2 | !>(!{^c}c3 d6- | !>)!d3/2)!,! (G3/2 ^F3/2!<(!G3/2 A3/2!<)!_B3/2 |
+!>(!{B}B3 !>)!c6)!,! | !p!(B3/2A3/2 !cresc!^G3/2A3/2 B3/2c3/2 | e3/2d3/2 ^c3/2d3/2 e3/2f3/2 | !f!L_a6 !>(!_d3)!,! |
+!>)!!f!(e'3/2d'3/2 !<(!^c'3/2d'3/2 e'3/2!<)!f'3/2 | !ff!La'3- a'3/2e'3/2 g'3/2f'3/2)!,! | (e'3/2d'3/2 ^c'3/2d'3/2 e'3/2b3/2 | !>(!Ld'3 !>)!c'6)!,! |
+!f!(d3/2c3/2 B3/2c3/2 d3/2A3/2 | !>(!Lc3 _B4)!>)!z2 | !mf!(c3/2_B3/2 !dim!A3/2B3/2 c3/2^F3/2 | _B3/2_A3/2 G3/2A3/2 B3/2E3/2)!,! |
+!p!(^G3/2^F3/2 _A3/2D3/2 ^F3/2E3/2 | "^poco rit."!>(!_G3/2C3/2 E3/2!>)!D3/2) z3 | "^a tempo"z9 | z3 !p!{a}(La2-a/2e/2 (3a/2e/2a/2(3e/2a/2e/2(3a/2e/2a/2 |
+!>(!LTa6{>^ga} !>)!.e')z2 | [M:3/8]z3 | [M:9/8]z3 !pp!{_a}(L_a2-a/2_e/2 (3a/2"^morendo"e/2a/2(3e/2a/2e/2(3a/2e/2a/2 | !>(!LT_a6{>ga} !>)!._e')z2 |
+[M:3/8]"^Adagio"z3 | [M:9/8]z9 | z9 |]

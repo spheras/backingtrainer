@@ -1,0 +1,19 @@
+{
+  "title": "Arietta",
+  "subtitle": "Lyric Pieces op. 12 no. 1 · originally for piano",
+  "composer": "Edvard Grieg",
+  "key": "Eb",
+  "bpm": 46,
+  "beat": 1,
+  "palette": ["#3a3550", "#b0a3c9", "#f9ead6"],
+  "ambience": "fireflies",
+  "trim": {"flute": 0.5},
+  "level": 3,
+  "about": "The first of the sixty-six Lyric Pieces, published in 1867; thirty-four years later, Grieg closed the last one with the same tune turned into a waltz. It is a single page: the four equal notes of the beginning go forward by themselves, with the softest tongue. The second time you sing them an octave higher, like a memory. The end is a question that nobody answers.",
+  "rights": "Work in the public domain. Arranged for flute and piano for this app from the edition of the Digital and Cognitive Musicology Lab (DCML), under CC BY-NC-SA 4.0, not to be sold; the arrangement has the same licence.",
+  "es": {
+    "title": "Arietta",
+    "subtitle": "Piezas líricas, op. 12 n.º 1 · original para piano",
+    "about": "Es la primera de las sesenta y seis Piezas líricas, publicada en 1867; treinta y cuatro años después, Grieg cerró la última con la misma melodía, convertida en vals. Es una sola página: las cuatro notas iguales del principio tienen que ir hacia delante, con el golpe de lengua más suave. La segunda vez las cantas una octava más arriba, como un recuerdo. El final es una pregunta que nadie contesta."
+  }
+}

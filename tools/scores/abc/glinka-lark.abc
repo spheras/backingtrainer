@@ -1,0 +1,32 @@
+X:1
+T:The Lark
+C:Mikhail Glinka / Mily Balakirev
+M:4/4
+L:1/8
+K:C
+V:1
+"^Andante quasi recitativo"!p!!<(!(E2 !<)!A2 !>(!G2 F2) | (E3C/2D/2 !>)!HE4)!,! | !pp!z(c {Bc}B/2A/2)a z(c' {bc'}b/2a/2f) | z(e' {d'e'}d'/2c'/2a'/2g'/2 e')z3 |
+!mf!(G2 {AG}FE) (A3A | D3E HF4)!,! | !pp!z(f {ef}e/2d/2)d' z(f' {e'f'}e'/2d'/2_b) | z(a' {g'a'}g'/2f'/2d'/2c'/2 f')z3 |
+!mp!!>(!(a3g/2e/2) (a3f/2d/2) | (B3c !>)!Hd4)!,! | !pp!z(f {ef}e/2d/2)B z(d' {c'd'}c'/2b/2)d' | z(b {fg}f/2e/2c'/2b/2 e')z3 ||
+"^Andantino"z8 | !p!(e2 a2 g2 f2 | e3c/2d/2 e4)!,! | (d3c/2B/2 e3)e |
+(A3B c4)!,! | (e2 a2 g2 f2 | e3!<(!c/2d/2 e4)!,! | (g3e/2c/2) (g3f/2d/2) |
+!<)!!mp!!>(!(c3d !>)!e4)!,! | (e2 a2 g2 e2) | (c2 g2 f4)!,! | !<(!(e2 _b2 !<)!!mf!a3e) |
+!>(!(g4 !>)!f4)!,! | !p!(e2 a2 g2 f2 | e3d c4)!,! | (B3c/2d/2 c2 A2) |
+(Le4 A4)!,! | (e2 a2 g2 f2 | e3d c4)!,! | !<(!(B3/2B/2 df !<)!!f!e4- |
+[M:21/8 free]e4- He4)!,! !p!(^d3/4e3/4 g/4f/4=d/4f/4d/4B/4G/4F/4 D/4F/4G/4B/4d/4f/4g/4b/4 d'/4f'/4g'/4f'/4d'/4b/4g/4f/4 d/4B/4d/4f/4g/4b/4d'/4f'/4) !pp!(g'/4f'/4d'/4b/4g/4f/4d/4B/4 d/4f/4g/4b/4d'/4f'/4)!,! | [M:13/8 free](g'/4f'/4d'/4b/4g/4f/4d/4B/4 !<(!d/4f/4g/4b/4d'/4f'/4g'/4a'/4 (6_b'/4a'/4^g'/4=g'/4^f'/4=f'/4) !<)!!f!!>(!(L^g'3/4f'/4 e'/4d'/4c'/4b/4 a/4^g/4f/4e/4 d/4c/4B/4A/4 ^G/4F/4E/2- E) !>)!z2 | [M:16/8 free]z8 !pp!(3.e'"^ritard.".d'.b (3.^g.f.e (H^d3f) ||
+[M:4/4]"^brillante, la melodia ben marcata"!mf!Me2 Ma2 Mg2 Mf2 | Me2!,! (e/2a/2e'/2c'/2 b/2a/2e/2c/2 B/2A/2E/2e/2)!,! |
+(d/4F/4G/4A/4B/4c/4d/4e/4 f/4g/4a/4b/4c'/4d'/4e'/4f'/4 ^g'/4f'/4e'/4d'/4e'/4f'/4g'/4a'/4 g'/4f'/4e'/4f'/4e'/4d'/4c'/4b/4 | a/4b/4c'/4d'/4e'/4^f'/4^g'/4a'/4 e'/4g'/4a'/4e'/4c'/4e'/4^d'/4g'/4 e'/4a'/4b/4d'/4c'/4e'/4^g/4b/4 a/4c'/4^d/4g/4e/4a/4B/4d/4)!,! |
+Me2 Ma2 Mg2 Mf2 | Me2!,! (e/2a/2e'/2c'/2 b/2a/2e/2c/2 B/2A/2E/2e/2)!,! |
+(g/4B/4c/4d/4e/4f/4g/4a/4 b/4c'/4d'/4e'/4f'/4g'/4a'/4g'/4 f'/4g'/4a'/4g'/4f'/4e'/4f'/4g'/4 f'/4e'/4d'/4c'/4b/4a/4g/4f/4 | e/4f/4g/4a/4g/4a/4b/4c'/4 b/4c'/4d'/4e'/4b/4^d'/4c'/4e'/4 ^f/4b/4g/4c'/4^d/4f/4e/4g/4 B/4d/4c/4e/4^F/4B/4G/4c/4)!,! |
+Me2 Ma2 Mg2 Me2!,! | Me2 Mg2 Mf2!,! (A/2a/2f/2A/2) |
+!<(!Me2 M_b2 Ma2 Me2!,! | Mg2 (g/2g'/2d'/2g/2) Mf2 (A/2a/2f/2A/2)!,! | !<)!!f!Me2 Ma2 Mg2 Mf2 |
+Me2!,! !>(!(e/2^g/2e'/2c'/2 b/2a/2e/2c/2 B/2A/2E/2!>)!e/2)!,! | !p!(B/4c/4d/4e/4f/4g/4a/4b/4 c'/4d'/4e'/4f'/4g'/4f'/4g'/4^g'/4 a'/4e'/4c'/4e'/4a'/4g'/4a'/4=g'/4 f'/4e'/4d'/4c'/4b/4a/4g/4f/4 | e/4f/4^g/4a/4b/4c'/4e'/4c'/4 b/4a/4g/4f/4e/4d/4c/4B/4)!,! !<(!(A/4^G/4A/4c/4B/4c/4e/4^d/4 e/4a/4g/4a/4c'/4b/4c'/4=d'/4)!,! |
+!<)!!ff!Me'2 Ma'2 Mg'2 Mf'2!,! | Me'2 Md'2 Mc'2 MbMa!,! |
+Mb2 Md'Mf' .e'/2z3/2 .e/2z3/2 | .E/2z3/2 z6 |
+z8 | z8 | [M:6/4 free]z2 !pp!!<(!(Te'8 !<)!!>(!e'/4f'/4d'/4_d'/4c'/4b/4=d'/4_b/4 | [M:5/4 free]a/4^g/4b/4=g/4^f/4=f/4^g/4e/4 _e/4d/4f/4_d/4!>)!c/4B/4=d/4_B/4)!,! "^poco a poco ritard."(a/4^g/4b/4=g/4b/4^f/4b/4=f/4) (.=e.e .e.e) ||
+[M:4/4]"^Poco meno mosso"!p!"^espressivo"(e2 a2 g2 f2 | e3c/2d/2 e4)!,! | (d3c/2B/2 e3)e |
+(A3!<(!B c2 !<)!d2)!,! | [M:5/4 free]z2 !f!Me'2 Ma'2 Mg'2 Mf'2 | [M:4/4](e'3!>(!c'/2d'/2 e'3!>)!e')!,! |
+"^poco accelerando"!pp!(d'3c'/2b/2 e'3)e!,! | (d3!<(!c/2B/2 e3)e'!,! | !<)!!mp!!>(!d'8 !>)!!,! |
+!p!(d'/4^c'/4e'/4d'/4f/4e/4g/4f/4 a/4^g/4b/4a/4=c'/4b/4d'/4^c'/4 e'/4d'/4b/4a/4f/4d/4B/4A/4 b/4a/4f/4e/4d'/4b/4a/4f/4 | [M:6/4 free]e'/4d'/4b/4a/4f/4d/4B/4A/4 b/4a/4f/4e/4d/4B/4A/4F/4)!,! z4 "^ritard."(ed A3/2B/2) ||
+[M:4/4]"^poco a poco morendo"!pp!z(^c {Bc}B/2A/2)a z(^c' {b^c'}b/2a/2)f | z(^c' {b^c'}b/2a/2)a' z(^c' {b^c'}b/2a/2)f' |
+z(^c' {b^c'}b/2a/2)^c' z(^c' {b^c'}b/2a/2)^c' | z(^c' {b^c'}b/2a/2)&(^c' {b^c'}b/2a/2)&(^c' {b^c'}b/2a/2)^c' | z4 !ppp!.a2 z2 | .A2 z2 z4 |]

@@ -1,0 +1,27 @@
+{
+  "title": "Barcarolle, June",
+  "subtitle": "The Seasons op. 37a no. 6 · originally for piano",
+  "composer": "Pyotr Ilyich Tchaikovsky",
+  "key": "g",
+  "bpm": 76,
+  "beat": 1,
+  "palette": [
+    "#1b3a52",
+    "#7fa8b8",
+    "#f6e3c0"
+  ],
+  "ambience": "bubbles",
+  "trim": {
+    "flute": 1
+  },
+  "about": "In 1876 a magazine of Saint Petersburg gave its readers a piano piece by Tchaikovsky every month, and June was a song in a boat under the stars. The flute sings the tune in the original key, with its warm low notes; when the tune comes back after the storm in the middle, it does so an octave higher. Take air in the quaver rests without cutting the note before them short, and in the last page play the pairs of notes as if they were sighs.",
+  "rights": "Work in the public domain. Arranged for flute and piano for this app from the edition of the Digital and Cognitive Musicology Lab (DCML), under CC BY-NC-SA 4.0, not to be sold; the arrangement has the same licence.",
+  "es": {
+    "title": "Barcarola, junio",
+    "subtitle": "Las estaciones, op. 37a n.º 6 · original para piano",
+    "about": "En 1876 una revista de San Petersburgo regalaba cada mes a sus lectores una pieza para piano de Chaikovski, y la de junio era una canción en barca bajo las estrellas. La flauta canta la melodía en el tono original, con sus notas graves y cálidas; cuando vuelve, después de la tormenta del centro, lo hace una octava más arriba. Respira en los silencios de corchea sin acortar la nota de antes, y en la última página toca las notas de dos en dos, como suspiros."
+  },
+  "excused": {
+    "unbeamed": "the first quaver of the pair in bar 53 is held by a fermata, and the tune begins on the second"
+  }
+}

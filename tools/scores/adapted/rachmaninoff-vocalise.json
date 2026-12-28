@@ -1,0 +1,28 @@
+{
+  "title": "Vocalise",
+  "subtitle": "Op. 34 no. 14 · originally for voice and piano, in C♯ minor",
+  "composer": "Sergei Rachmaninoff",
+  "key": "e",
+  "bpm": 53,
+  "beat": 1,
+  "level": 4,
+  "palette": [
+    "#2a2440",
+    "#9385b5",
+    "#f4dfc8"
+  ],
+  "ambience": "snow",
+  "trim": {
+    "flute": 1
+  },
+  "about": "The last of the fourteen songs op. 34 has no words: whoever sings it chooses one vowel, so it could not be closer to the flute. Here it is a minor third higher than for the voice, with both repeats written out, and the piano is the one of the original. The phrases seem to have no end: use the breaths that are marked, sip quickly, and come back in at the same loudness you left. On the last page the piano sings the tune and you float above it.",
+  "rights": "Work in the public domain. Arranged for flute and piano for this app from a transcription of the MuseScore community in the PDMX dataset, given to the public domain (CC0).",
+  "es": {
+    "title": "Vocalise",
+    "subtitle": "Op. 34 n.º 14 · original para voz y piano, en do♯ menor",
+    "about": "La última de las catorce canciones op. 34 no tiene letra: quien la canta elige una vocal, así que no puede estar más cerca de la flauta. Aquí suena una tercera menor más alta que en la voz, con las dos repeticiones escritas, y el piano es el del original. Las frases parecen no acabar nunca: usa las respiraciones marcadas, toma el aire deprisa y vuelve con la misma intensidad con la que te fuiste. En la última página la melodía es del piano y tú flotas por encima."
+  },
+  "excused": {
+    "unbeamed": "the breath parts two quavers of the same beat in bar 54"
+  }
+}

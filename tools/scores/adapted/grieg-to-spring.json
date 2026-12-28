@@ -1,0 +1,27 @@
+{
+  "title": "To the Spring",
+  "subtitle": "Lyric Pieces op. 43 no. 6 · originally for piano, in F♯ major",
+  "composer": "Edvard Grieg",
+  "key": "G",
+  "bpm": 196,
+  "beat": 3,
+  "palette": [
+    "#2f5d3a",
+    "#9cc58a",
+    "#fdf3cf"
+  ],
+  "ambience": "petals",
+  "trim": {
+    "flute": 1.5
+  },
+  "about": "Chords like drops of thaw fall from the top of the piano, and below them comes the song that the left hand has in the original. Here it is yours, a semitone higher so that it is easier to read. Feel two wide beats in each bar and sing in arches of four. After the storm the tune returns in the high register, sweet and not loud: if you have saved air for the long notes, spring will sound easy.",
+  "rights": "Work in the public domain. Arranged for flute and piano for this app from the edition of the Digital and Cognitive Musicology Lab (DCML), under CC BY-NC-SA 4.0, not to be sold; the arrangement has the same licence.",
+  "es": {
+    "title": "A la primavera",
+    "subtitle": "Piezas líricas, op. 43 n.º 6 · original para piano, en fa♯ mayor",
+    "about": "De lo alto del piano caen acordes como gotas de deshielo, y por debajo llega la canción que en el original tiene la mano izquierda. Aquí es tuya, un semitono más arriba para que se lea mejor. Siente dos pulsos anchos en cada compás y canta en arcos de cuatro. Después de la tormenta la melodía vuelve en el registro agudo, dulce y sin fuerza: si has guardado aire para las notas largas, la primavera sonará fácil."
+  },
+  "excused": {
+    "beat": "it is felt in two wide beats of three crotchets, as the edition marks it"
+  }
+}

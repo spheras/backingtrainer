@@ -1,0 +1,26 @@
+% The voice; the flute also plays the unaccompanied tune of the beginning and the end. Bars 42-50, 58-70 and 74-77 an octave higher than the voice. The source has two bars more in the second refrain, which are not of Grieg: the refrain is the same both times
+X:1
+T:Solveig's Song
+C:Edvard Grieg
+M:4/4
+L:1/8
+K:C
+V:1
+"^Andante"!mp!(E4 CE AB | {BA}G6) z2 | (G4 EG !<(!c!<)!d | B2 !>(!e4- !>)!e)z |
+z8 | z8 | z8 | z8 |
+z6 "^cantabile"!mp!(E2 | A2 Bc d2 ef | fe ec A2)!,! (Ac | cB B^G ^G/2E3/2 E2- |
+E2) z4 (E2 | A)&(A Bc d2 ef | fe ec A2)!,! (Ac | cB BG G/2E3/2 E2- |
+E2) z4 z!p!ME | (E^G Bc A2 e^d | B2 d^c A3)!,! (A | cB BA !<(!e3!<)!)!,! E |
+(E^G Bc A)&(e e^d | B)&(B !<(!d^c A3)!,! !<)!(A | !mf!c3B !>(!{Bc}B3A | {AB}A4- A)!>)!z z2 | !p!e8!,! ||
+[K:A][M:3/4]"^Allegretto con moto"(e3/2f/2 e3/2d/2 c3/2d/2 | e2) Me4!,! | (e3/2f/2 e3/2d/2 c3/2d/2 | e6- |
+e)z !<(!(f4- | !<)!fe {f}ec A2)!,! | (cB {c}BG EG | Ac e4)!,! | !mf!(e2 g3f |
+fe {f}ec A2)!,! | !p!(cB {c}BG EG | BE GB (3EGB | A4)!,! !pp!(a2- | a6- |
+Ha4) z2 || [K:C][M:4/4]"^Tempo I"z8 | z6 !p!(e2 | a2 bc' d'2 e'f' | f'e' e'c' a2)!,! (ac' |
+c'b b^g ^g/2e3/2 e2- | e2) z4 (e2 | a)&(a bc' d'2 e'f' | f'e' e'c' a2)!,! (ac' |
+c'b bg g/2e3/2 e2- | e2) z4 z!mp!ME | (E^G Bc A2 e^d | B2 d^c A3)!,! (A |
+cB BA !<(!e3!<)!)!,! E | (E^G Bc A)&(e e^d | B)&(B !<(!d^c A3)!,! !<)!(A | !mf!c3B !>(!{Bc}B3A |
+{AB}A4- A)!>)!z z2 | !p!e'8!,! || [K:A][M:3/4]"^Allegretto con moto"(e'3/2f'/2 e'3/2d'/2 c'3/2d'/2 | e'2) Me'4!,! | (e'3/2f'/2 e'3/2d'/2 c'3/2d'/2 | e'6- |
+e')z !<(!(f'4- | !<)!f'e' {f'}e'c' a2)!,! | (c'b {c'}bg eg | ac' e'4)!,! | !mf!(e'2 g'3f' |
+f'e' {f'}e'c' a2)!,! | !p!(c'b {c'}bg eg | be gb (3egb |
+a4)!,! !pp!(a2- | a6- | Ha4) z2 || [K:C][M:4/4]"^Andante"!pp!(e4 ce ab | {ba}g6) z2 |
+(c4 Ac fg | e2 !>(!a4- !>)!a)z | z8 | z8 | z8 |]

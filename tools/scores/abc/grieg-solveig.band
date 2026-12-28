@@ -1,0 +1,46 @@
+% The two staves of the piano in the source, without the tune where they double it; in the second refrain, the lower voice of the source is kept (it is not of Grieg) in bars 65, 67 and 68
+M:4/4
+L:1/8
+K:C
+V:rh piano
+!t:69!!p!z8 | z8 | z8 | z8 | % 1
+z2 E4- E z | z8 | !to:.8!H[EBe^gbe']4 z4 | !at!!p!z2 [CEA]2 z2 [CEA]2 | % 5
+z2 [CEA]2 z2 [CE]2 | z2 [CEA]2 z2 [E^G]2 | z2 [CEA]2 z2 [CE]2 | z2 [E^G]2 z2 [CEA]2 | % 9
+[cea]4 z4 | z2 [CEA]2 z2 [DGB]2 | x2 [EGc]2 x2 [CF]2 & C4 x4 | z2 F2 !to:.93!E4 | % 13
+!at![egc']4 z4 | !mp!x2 [E^G]2 x2 [EA]2 & D4 C4 | [^DA]2 [=D^G]2 ^C2 =G2 | [D^F]2 [D=F]2 E3 z | % 17
+x2 E2 E2 [EA]2 | [^DA]2 [=DA]2 [^CE]2 [=CE]2 | [DF]4 !to:.85![DE]2 D2 | !at!z8 | % 21
+z8 | [K:A][M:3/4]!t:108!!p![EG]4 [DGd]2 | [EA]4 [CAc]2 | [EG]4 [DGd]2 | % 25
+[EA]4 [CAc]2 | [EG]4 [DGd]2 | [EA]4 [CAc]2 | [EG]4 [DEd]2 | % 29
+[EA]4 [CAc]2 | [EG]4 [DGd]2 | [EA]4 [CAc]2 | !pp![DGd]4 [Dd]2 | % 33
+!to:.7![Dd]6 | !at![Cc]2 [Dd]2 [Ec]2 | !to:.8![Fd]2 [Aeac']4- | H[Aeac']6 | % 37
+[K:C][M:4/4]!t:69!!p!z2 [CEA]2 z2 [CEA]2 | z2 [CEA]2 z2 [CE]2 | z2 [CEA]2 z2 [E^G]2 | z2 [CEA]2 z2 [CE]2 | % 41
+z2 [E^G]2 z2 [CEA]2 | [cea]4 z4 | z2 [CEA]2 z2 [DGB]2 | x2 [EGc]2 x2 [CF]2 & C4 x4 | % 45
+z2 F2 !to:.93!E4 | !at![egc']4 z4 | !mp!x2 [E^G]2 x2 [EA]2 & D4 C4 | [^DA]2 [=D^G]2 ^C2 =G2 | % 49
+[D^F]2 [D=F]2 E3 z | x2 E2 E2 [EA]2 | [^DA]2 [=DA]2 [^CE]2 [=CE]2 | [DF]4 !to:.85![DE]2 D2 | % 53
+!at!z8 | z8 | [K:A][M:3/4]!t:108!!p![EG]4 [DGd]2 | [EA]4 [CAc]2 | % 57
+[EG]4 [DGd]2 | [EA]4 [CAc]2 | [EG]4 [DGd]2 | [EA]4 [CAc]2 | % 61
+[EG]4 [DE]2 & ed dB GB | [EA]4 [CAc]2 | [EG]4 [DG]2 & B2 e3 d | [EA]4 [CA]2 & dc cA A2 | % 65
+!pp![DGd]4 [Dd]2 | !to:.7![Dd]6 | !at![Cc]2 [Dd]2 [Ec]2 | !to:.8![Fd]2 [Aeac']4- | % 69
+H[Aeac']6 | [K:C][M:4/4]!t:69!z8 | z8 | z8 | % 73
+z8 | !pp!z8 | !to:.8!z8 | !at!H[Acea]8 | % 77
+V:lh piano clef=bass
+z8 | z8 | z8 | z8 | % 1
+B,2 z6 | [B,,,B,,]2 [E,,E,]4- [E,,E,] z | z8 | [A,,E,]4 [A,,E,]4 | % 5
+[A,,E,]4 [A,,E,]2 E,2 | [A,,E,]4 [A,,E,]4 & x6 B,2 | [A,,E,]4 C,4 | E,4 [A,,E,]4 & x2 B,2 x4 | % 9
+A,4 z4 | A,4 G,4 | z4 F,2 D,2 | G,4 [C,G,]4- & x2 B,2 x4 | % 13
+[C,G,]4 z4 | z8 | B,2 _B,2 A,2 ^D,2 | [D,A,]4 [^G,B,]3 z | % 17
+[D,,D,]4 [C,,C,]4 & x2 ^G,2 A,2 x2 | [F,,F,]4 [E,,E,]4 | [E,,A,]4 E,,4 & x4 ^G,2 ^F,2 | [A,,,A,,E,]4 [A,,E,] z z2 | % 21
+z8 | [K:A][M:3/4][A,,E,]4 E,2 | [A,,E,]4 E,2 | [A,,E,]4 E,2 | % 25
+[A,,E,]4 E,2 | [A,,E,]4 E,2 | [A,,E,]4 E,2 | [A,,E,]4 E,2 | % 29
+[A,,E,]4 E,2 | [A,,E,]4 E,2 | [A,,E,]4 E,2 | [A,,E,]4 [A,,E,]2 | % 33
+[A,,E,]6 | A,,4 x2 & E,2 F,2 A,2- | A,2 z4 | z6 | % 37
+[K:C][M:4/4][A,,E,]4 [A,,E,]4 | [A,,E,]4 [A,,E,]2 E,2 | [A,,E,]4 [A,,E,]4 & x6 B,2 | [A,,E,]4 C,4 | % 41
+E,4 [A,,E,]4 & x2 B,2 x4 | A,4 z4 | A,4 G,4 | z4 F,2 D,2 | % 45
+G,4 [C,G,]4- & x2 B,2 x4 | [C,G,]4 z4 | z8 | B,2 _B,2 A,2 ^D,2 | % 49
+[D,A,]4 [^G,B,]3 z | [D,,D,]4 [C,,C,]4 & x2 ^G,2 A,2 x2 | [F,,F,]4 [E,,E,]4 | [E,,A,]4 E,,4 & x4 ^G,2 ^F,2 | % 53
+[A,,,A,,E,]4 [A,,E,] z z2 | z8 | [K:A][M:3/4][A,,E,]4 E,2 | [A,,E,]4 E,2 | % 57
+[A,,E,]4 E,2 | [A,,E,]4 E,2 | [A,,E,]4 E,2 | [A,,E,]4 E,2 | % 61
+[A,,E,]4 E,2 | [A,,E,]4 E,2 | [A,,E,]4 E,2 | [A,,E,]4 E,2 | % 65
+[A,,E,]4 [A,,E,]2 | [A,,E,]6 | A,,4 x2 & E,2 F,2 A,2- | A,2 z4 | % 69
+z6 | [K:C][M:4/4]z8 | z8 | z8 | % 73
+z8 | E,2 A,4- A, z | [E,,,E,,]2 [A,,,A,,]4- [A,,,A,,] z | z8 | % 77

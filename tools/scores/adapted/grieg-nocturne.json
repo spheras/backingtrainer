@@ -1,0 +1,27 @@
+{
+  "title": "Notturno",
+  "subtitle": "Lyric Pieces op. 54 no. 4 · originally for piano",
+  "composer": "Edvard Grieg",
+  "key": "C",
+  "bpm": 72,
+  "beat": 1.5,
+  "palette": [
+    "#141d3a",
+    "#6d7fb8",
+    "#f3e6c4"
+  ],
+  "ambience": "stars",
+  "trim": {
+    "flute": 1
+  },
+  "about": "One of the Lyric Pieces that Grieg published in 1891: a night in the north. The piano rocks three notes in each beat, and over them you often have two: do not force them, let them float. Then a bird calls, and on the flute it is truly a bird: begin the swinging between two notes slowly and let it turn into the trill by itself. After the great wave in the middle the song comes back, climbs to its highest point and dies away little by little.",
+  "rights": "Work in the public domain. Arranged for flute and piano for this app from the edition of the Digital and Cognitive Musicology Lab (DCML), under CC BY-NC-SA 4.0, not to be sold; the arrangement has the same licence.",
+  "es": {
+    "title": "Notturno",
+    "subtitle": "Piezas líricas, op. 54 n.º 4 · original para piano",
+    "about": "Una de las Piezas líricas que Grieg publicó en 1891: una noche del norte. El piano mece tres notas en cada pulso, y encima tú tienes a menudo dos: no las fuerces, deja que floten. Luego llama un pájaro, y en la flauta es un pájaro de verdad: empieza despacio el vaivén entre las dos notas y deja que se convierta solo en trino. Después de la gran ola del centro vuelve la canción, sube a su punto más alto y se va apagando poco a poco."
+  },
+  "excused": {
+    "key": "it is the harmony of Grieg: C major with much chromatic colour, and no other key signature would fit it better"
+  }
+}

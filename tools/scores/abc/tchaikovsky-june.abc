@@ -1,0 +1,33 @@
+% From the score of the DCML: the flute sings the upper line; bars 40-49 and 53-62 an octave higher, bar 50 an octave lower
+X:1
+T:Barcarolle, June
+C:Pyotr Ilyich Tchaikovsky
+M:4/4
+L:1/8
+K:Bb
+V:1
+"^Andante cantabile"z8 | z4 z!mp!(D =E^F | GA Bc dg ^fg | d4) z(d Ac |
+B) z4 (B ^FA | G4) z(D =E^F | !<(!GA Bc dg f!<)!g | d4) z(f ef |
+!>(!c4) z(e d!>)!e | B2) z2 z!p!(d cd | cB AG) (B3A | G2) z2 z!mf!"^poco più"(G AB |
+!f!McMd MeMf MgMa MbMc' | !>(!Mf4) !>)!z(f gb | e4) z(e fa | d4) z!<(!(G A!<)!B |
+!f!McMd MeMf MgMa MbMc' | !>(!Md4) !>)!z(d =e^f | g4) z(d cB | !dim!^f4) z(c BA |
+g)&(d {ed}^cd ed BG | d) z !>(!d2- d!>)!!mp!(D =E^F | GA Bc dg ^fg | d4) z(d Ac |
+B) z4 (B ^FA | G4) z(D =E^F | !<(!GA Bc dg f!<)!g | d4) z(f ef |
+!>(!c4) z(e d!>)!e | B2) z2 z!p!(d cd | cB AG) (B3A || [K:G]"^Poco più mosso"G) z !mp!(d2 B2 d2) |
+(e2 AB c2 e2) | (d2 g2) (f2 e2) | (d2 AB c2 ^c2 | d) z !cresc!(d2 B2 d2) |
+(e2 AB c2 e2) | (d2 g2) (f2 e2) | (d2 AB c2 e2)!,! || [M:3/4]"^Allegro giocoso"!f!.d'.d' (Lg'3e') |
+.f'.b (Le'3c') | .d'.g (d'3^c') | (c'2 b).=f' (e'a) | .d' z2 (b ab) |
+.g.d' (Lg'3e') | .f'.b (Le'3c') | .d'.g !cresc!(d'3^c') | (e'3^d' f'2- |
+f')=f' (_a'3g') | "^poco riten."!ff!z(^c eg _b^c') | e'2 Lg'2 z2 || [K:Bb][M:4/4]"^Energico"z8 |
+z2 !mf!d2- Hd "^Tempo I"!p!(d =e^f | ga bc' d'g' ^f'g' | d'4) z(d' ac' | b) z4 (b ^fa |
+g4) z(d =e^f | !<(!ga bc' d'g' f'!<)!g' | d'4) z(f' e'f' | !>(!c'4) z(e' d'!>)!e' |
+b2) z2 z!p!(d' c'd' | c'b ag) (b3a | g2) z2 z!mf!"^più"(G !<(!A!<)!B | !f!McMd MeMf MgMa MbMc' |
+!>(!Mf4) !>)!z(f gb | e4) z(e fa | d4) z!<(!(G A!<)!B | !f!McMd MeMf MgMa MbMc' |
+!>(!Md4) !>)!z(d =e^f | g4) z(d cB | !dim!^f4) z(c BA | g)&(d {ed}^cd ed BG |
+d) z !>(!d2- d!>)!!mp!(D =E^F | GA Bc dg ^fg | d4) z(d Ac | B) z4 (B ^FA |
+G4) z(D =E^F | !<(!GA Bc dg f!<)!g | d4) z(f ef | !>(!c4) z(e d!>)!e |
+B2) z2 z!p!(d cd | cB AG) (B3A | G2) z2 z!p!(b g')&(a | ^f')&(g e')&(^f d')&(e c')&(d |
+b)&(c a)&(B g) z !>(!d2- | d!>)! z (^GA) z2 D2- | D2 MD2 z!pp!(B g)&(A | ^f)&(G e)&(^F d)&(E c)&(D |
+B)&(C A)&(D G) z !>(!D2- | D2 !>)!z2 z4 | z8 | z8 |
+z8 | !pp!"^un poco cresc."(D2 !<(!^F2 G2 A2 | B2 d2 g2 d2)!,! | (g2 d2 g2 !<)!d'2 |
+!>(!g'2 d'2)!,! g4- | g8- | !>)!g4 Hz4 |]

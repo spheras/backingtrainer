@@ -1,0 +1,22 @@
+% From the score of the DCML: bars 34-41 and 50-56 are an octave higher than in the piano
+X:1
+T:Autumn Song, October
+C:Pyotr Ilyich Tchaikovsky
+M:4/4
+L:1/8
+K:F
+V:1
+"^Andante doloroso e molto cantabile"!mp!z2 (f4 e2- | ed ^GA d3c | B2)!,! (LB4 ^F2- | ^FG ed d2 ^c2) |
+(3z"^poco cresc."MAM=B (3M^cMdMe La4- | (3a!,! MAM=B (3M^cMdMe (La3d) | (3!>(!(gfe) (3{de}(d^c!>)!d)!,! (Lf2- (3fed- | (3d!dim!L^c=c- (3cL=B_B- (3BLAF- (3:2:2F2{EF}E |
+!p!D)"^marcato"z2!mp!(A- A=B2^c- | ^cd2c- c=c BA | G)!,! (D2d2B2A- | AG- G^G- GA- AE) |
+(3z!<(!"^poco più"McMd (3MeMf!<)!Mg !f!Mc4 | (3zMAM=B (3M^cMdMe MA4 | (3z!dim!.E.F (3.G.A(B- (3BLBA- (3AL^G=G- | (3GL^F=F- (3FL^DE- (3:2:2E2^C) (3:2:2(C2=D) ||
+(3!p!z(GA (3B=Bc) (3:2:2(f2e) (3:2:2(e2d) | (d2 c2- (3cc=B) (3:2:2(d2c) | (3z(GA (3B=Bc) (3:2:2(f2e) (3:2:2(e2d) | !cresc!(d2 ^c2- (3cdc) (3:2:2(e2d)!,! |
+(f2 e2- (3efe) (3:2:2(Hb2a) | (3!mf!z(a^g) (3(b-ba) (3(a=g^f) (3:2:2(a2g) | (3z(g^f) (3(a-ag) (3(g=fe) (3:2:2(g2f) | (3z(fe) (3(g-gf) (3(Lfed) (3(Lfed) |
+(3!>(!z(GA) (3(Bfe) (3(d^c!>)!^B) (3:2:2(c2A) | (3!mf!z(a^g) (3(b-ba) (3(a=g^f) (3:2:2(a2g) | (3z(g^f) (3(a-ag) (3(g=fe) (3:2:2(g2f) | (3z(fe) (3(g-gf) (3(Lfed) (3(Lfed) |
+(3!>(!z(GA) (3(Bfe) (3(d^c!>)!^B) (3:2:2(c2A) | (3!p!z(G^F) (3:2:2(A2G) Gz z2 | (3!pp!z(G^F) (3:2:2(A2G) Gz z2 | "^rit."z8 |
+z8 || "^a tempo"!p!z2 (f'4 e'2- | e'd' ^ga d'3c' | b2)!,! (Lb4 ^f2- |
+^fg e'd' d'2 ^c'2) | (3z!cresc!MaM=b (3M^c'Md'Me' La'4- | (3a'!,! MaM=b (3M^c'Md'Me' (La'3d') | (3!>(!(g'f'e') (3{d'e'}(d'^c'!>)!d')!,! (Lf'2- (3f'e'd'- |
+(3d'!dim!L^c'=c'- (3c'L=b_b- (3bLaf- (3:2:2f2{ef}e | !p!d2) "^marcato"z!mp!(A- A=B2^c- | ^cd2c- c=c BA | G)!,! (D2d2B2A- |
+AG- G^G- GA2E) | (3z!<(!"^poco più"McMd (3MeMf!<)!Mg !f!Mc4 | (3zMAM=B (3M^cMdMe MA4 | (3z!dim!.E.F (3.G.A(B- (3BLBA- (3AL^G=G- |
+(3GL^F=F- (3FL^DE- (3:2:2E2^C) (3:2:2(C2=D) | (3!pp!z(e^d (3efe-) (3:2:2(e2^c) (3:2:2(c2=d) | (3z(ga b2- (3bfg a2) | (3z(e^d (3efe-) (3:2:2(e2^c) (3:2:2(c2=d) |
+(3z(GA B2- (3BFG A2) | (3z(GA B2- (3B"^morendo"FG !>(!A2- | (3:2:2A2B) (3:2:2(B2A) (3:2:2(B2A)!,! (3:2:2(B2A) | (Lc2- (3:2:2c2B !>)!HA4) |]

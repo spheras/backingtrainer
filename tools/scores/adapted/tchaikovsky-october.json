@@ -1,0 +1,18 @@
+{
+  "title": "Autumn Song, October",
+  "subtitle": "The Seasons op. 37a no. 10 · originally for piano",
+  "composer": "Pyotr Ilyich Tchaikovsky",
+  "key": "d",
+  "bpm": 58,
+  "beat": 1,
+  "palette": ["#4a2c22", "#c08a4f", "#f5e2bd"],
+  "ambience": "petals",
+  "trim": {"flute": 1},
+  "about": "The saddest month of The Seasons was printed under some lines by Alexei Tolstoy about yellow leaves flying in the wind. The flute sings in the original key, and the left hand of the piano answers it like a cello: when both move at once, listen to the other one. The tune comes back an octave higher, as soft as you can. Count the triplets evenly, above all those that begin with a rest, and let the pairs of notes fall like the leaves.",
+  "rights": "Work in the public domain. Arranged for flute and piano for this app from the edition of the Digital and Cognitive Musicology Lab (DCML), under CC BY-NC-SA 4.0, not to be sold; the arrangement has the same licence.",
+  "es": {
+    "title": "Canción de otoño, octubre",
+    "subtitle": "Las estaciones, op. 37a n.º 10 · original para piano",
+    "about": "El mes más triste de Las estaciones se publicó con unos versos de Alekséi Tolstói sobre las hojas amarillas que vuelan con el viento. La flauta canta en el tono original, y la mano izquierda del piano le contesta como un violonchelo: cuando os movéis a la vez, escucha a la otra voz. La melodía vuelve una octava más arriba, lo más suave que puedas. Cuenta los tresillos muy iguales, sobre todo los que empiezan con silencio, y deja caer las notas de dos en dos, como las hojas."
+  }
+}

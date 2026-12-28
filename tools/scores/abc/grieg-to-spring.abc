@@ -1,0 +1,26 @@
+% The tune, which in the piano goes from the left hand to the right; bars 23-28 an octave higher; bars 64-69 an octave lower, with the piano where it was
+X:1
+T:To the Spring
+C:Edvard Grieg
+M:6/4
+L:1/8
+K:G
+V:1
+"^Allegro appassionato"z12 | z12 |: "^cantabile"!mp!(d6- !<(!d3 !<)!e3 | !>(!e6 !>)!d3 B3 |
+G6 A6 | B12)!,! | (d6 !<(!f2e2!<)!d2 | Me3 Md3 MB3 MG3 |
+G6 B2A2G2 | B6- B4)z2 | (B6- !<(!B3 !<)!B3 | !>(!B6 !>)!E6)!,! |
+(B6- !<(!B2c2!<)!d2 | B12)!,! | "^rit. molto"!mf!(LB6- !>(!B3 !>)!_B3 | "^a tempo"!p!_B6 A6)!,! |
+!cresc!(A6 B3 ^c3 | A6 Mf2Md2M_d2)!,! | !mf!(Lc6- c2B2_B2 | _B6 A4B2)!,! |
+!<(!(B6 "^poco ritard."Md2M^c2!<)!MB2 | !f!Md12)!,! :| "^a tempo"!p!(d6- !<(!d4!<)!_e2 | !>(!_e6 !>)!d6 |
+_e6 g2e2=f2 | d12)!,! | "^stretto poco a poco"(f6- !<(!f4!<)!g2 | !>(!g6 !>)!f6 |
+g6 _b2g2a2 | f12)!,! | "^cresc."!mp!(L_B2G2A2 F6) | (L_B2G2A2 F6)!,! |
+!mf!(Ld2_B2c2 A6) | (Ld2_B2c2 A6)!,! | !<(!(L=f2d2)&(_e2 c2)&(L=f2d2) | (_e2c2)&(L=f2 d2)&(_e2!<)!c2)!,! |
+"^agitato"!f!Lf12- | f6- f2z3f | Lg12- | g6- g2z3g |
+"^più"L_b12- | _b6- b2z3b | "^ritard."!<(!(Lc'12 | !<)!!ff!L^c'6- c'4Ld'2)!,! |
+"^Tempo I e dolce"!p!{d}(d'6- !<(!d'4{e}!<)!e'2 | !>(!e'6 !>)!d'4b2 | {G}g6 a6 | {B}b12)!,! |
+{d}(d'6 !<(!Mf'2Me'2!<)!Md'2 | {e}!>(!e'4d'2 !>)!b4g2 | {G}g6 Mb2Ma2Mg2 | {B}b12)!,! |
+"^animato"{B}(b6- b4b2 | {B}Lb6 e6)!,! | {B}(b6- "^poco rit."!<(!b2Mc'2!<)!Md'2 | "^a tempo"{B}b12)!,! |
+!mf!{e}(Le'6- "^poco rit."e'4_e'2 | "^a tempo"{_e}!>(!_e'6 !>)!d'6)!,! | {d}(d'6 !<(!e'4!<)!f'2 | !cresc!{d}d'6)!,! Lb2Lg'2Lf'2 |
+!f!{=f}(=f'6- "^sostenuto"f'2Le'2L_e'2 | {_e}_e'6 d'4^d'2)!,! | "^ritard."!<(!{e}(e'6 !<)!!ff!Lg'2)Lf'2Le'2 | "^a tempo"!p!(g12 |
+"^dim. e rit. poco a poco"_a12)!,! | (a12 | _b12)!,! | "^a tempo"!pp!b12- |
+b6 z6 | z12 | "^più rit."!pp!(g12 | "^Lento"!ppp!HG12) |]
