@@ -155,6 +155,7 @@ export interface Mark {
   s: number;
   rest: boolean;
   /** left, right, top and bottom of its heads */ box: [number, number, number, number];
+  /** from its sharp or flat to its dot */ sides: [number, number];
 }
 /** A rectangle around the note that sounds. It leaves just before the next one, so that it lands with the sound and not after it.
  * It is as tall as its line of music needs: if it followed each note, its edges would tremble in every fast passage. */
@@ -180,8 +181,12 @@ export class Frame {
   private place(m: Mark, r: Row): [number, number, number, number] {
     const [a, b] = m.box,
       w = Math.max((r.b - r.t) * 0.62, (b - a) * 1.9),
-      [y, z] = this.tall[m.s];
-    return [(a + b - w) / 2, y, w, z - y];
+      [y, z] = this.tall[m.s],
+      // Its edge never falls on what is written beside the note
+      air = (r.b - r.t) * 0.14,
+      left = Math.min((a + b - w) / 2, m.sides[0] - air),
+      right = Math.max((a + b + w) / 2, m.sides[1] + air);
+    return [left, y, right - left, z - y];
   }
   /** `next`: where it goes afterwards, if it goes anywhere. `speed`: quarters per second, 0 when nothing moves. `hue`: the colour of the note, if it has one */
   draw(now: Mark, next: Mark | null, rows: Row[], q: number, speed: number, hue = '') {

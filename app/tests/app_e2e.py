@@ -1546,7 +1546,7 @@ def cursor(a):
     a.enter()
     a.open("Greensleeves")
     look = """(() => { const f = document.querySelector('.fr').getBoundingClientRect(), n = document.querySelector('g.note.on'); if (!n) return null; const h = n.querySelector('.notehead'), b = h.getBoundingClientRect(), s = __stand.parsed().events.filter(e => !e.rest && e.q <= __stand.s.q + 1e-6).pop(), next = __stand.parsed().events.find(e => e.q > s.q), left = next ? next.q - __stand.s.q : 9
-      return { left, since: __stand.s.q - s.q, right: s.ids.includes(n.id), in: f.left < b.left && f.right > b.right && f.top < b.top && f.bottom > b.bottom, col: getComputedStyle(h).color, pen: getComputedStyle(document.querySelector('.stand')).color, many: document.querySelectorAll('g.note.on').length } })()"""
+      return { left, since: __stand.s.q - s.q, right: s.ids.includes(n.id), in: f.left < b.left && f.right > b.right && f.top < b.top && f.bottom > b.bottom, clear: [...n.querySelectorAll('g.accid, g.dots ellipse')].map(e => e.getBoundingClientRect()).filter(r => r.width).every(r => r.left > f.left + 2.5 && r.right < f.right - 2.5), dot: !!n.querySelector('g.dots ellipse'), col: getComputedStyle(h).color, pen: getComputedStyle(document.querySelector('.stand')).color, many: document.querySelectorAll('g.note.on').length } })()"""
     g.evaluate("__stand.play(8)")
     a.wait('__stand.s.where&&__stand.s.where.state=="play"')
     seen = []
@@ -1559,8 +1559,9 @@ def cursor(a):
     still = [r for r in seen if r["left"] > 0.12 and r["since"] > 0.08]
     print(f"   {len(still)} looks, {seen[0]['col']}")
     assert len(still) > 25 and all(
-        r["in"] and r["right"] and r["col"] != r["pen"] for r in still
-    ), [r for r in still if not (r["in"] and r["right"])][:3]
+        r["in"] and r["right"] and r["clear"] and r["col"] != r["pen"] for r in still
+    ), [r for r in still if not (r["in"] and r["right"] and r["clear"])][:3]
+    assert any(r["dot"] for r in still)  # the edge of the frame hid it
     g.evaluate("__stand.pause()")
     time.sleep(0.3)
     assert g.locator("g.note.on").count() == 0
@@ -4127,11 +4128,17 @@ def training(a):
         ):
             if i < slips:
                 key(g, n + 1)
+                g.wait_for_selector(".ok button.no .x")
                 key(g, n + 1)
                 g.wait_for_selector(".ok .lit")
             key(g, n)
             if not i:
                 a.wait("__stand.s.phase === 'playing'")
+            if i < slips:
+                # Put right: green on the keyboard, and on the page
+                g.wait_for_selector(".ok button.yes")
+                assert not g.locator(".stand g.h-no").count()
+                assert g.locator(".stand g.h-good").count(), i
         g.wait_for_selector(".td")
 
     # What is new, and then a whole score, that waits for each note and does not say its name

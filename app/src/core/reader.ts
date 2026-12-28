@@ -22,7 +22,7 @@ export const nearOf = (l: Sign[]) => {
       .map((x, i) => x.at - l[i].at)
       .sort((a, b) => a - b),
     tight = gaps[Math.floor(gaps.length * 0.2)] ?? 1;
-  return Math.max(0.085, Math.min(0.14, tight * 0.5));
+  return Math.max(0.09, Math.min(0.18, tight * 0.5));
 };
 
 /** In time: the music does not wait. `keys`: which key it was counts too. */
@@ -70,12 +70,16 @@ export class InTime {
       each = x.each.map((ok, i) => ok && !this.wrong.has(i)),
       how = this.signs.map((_, i): How => {
         const was = this.live.how[i];
-        return i >= l.length ? '' : each[i] ? (was === 'exact' ? was : 'good') : 'no';
+        if (i >= l.length) return '';
+        if (each[i]) return was === 'exact' ? was : 'good';
+        return x.astray[i] >= 0 && !this.wrong.has(i) ? 'off' : 'no';
       });
     return {
       ok: each.filter(Boolean).length,
       of: l.length,
       extra: x.extra,
+      rushed: x.rushed,
+      dragged: x.dragged,
       late: x.ok > x.of / 2 ? x.late : 0,
       bad: l.flatMap((n, i) => (each[i] ? [] : [n.q])),
       how,

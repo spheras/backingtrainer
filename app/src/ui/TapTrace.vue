@@ -33,6 +33,7 @@ const at = (s: number) => `${(100 * Math.max(0, s)) / p.long}%`,
     <p>
       <span class="exact">{{ t('Spot on') }}</span><span class="good">{{ t('In its place') }}</span
       ><span v-if="of.got.some((g) => g.kept === false)" class="cut">{{ t('Not its length') }}</span
+      ><span v-if="of.got.some((g) => g.how === 'off')" class="off">{{ t('Too early or too late') }}</span
       ><span v-if="of.got.some((g) => g.how === 'no')" class="no">{{ t('Not there') }}</span>
     </p>
   </div>
@@ -77,6 +78,10 @@ i.exact,
 i.good,
 .good::before {
   background-color: var(--teal);
+}
+i.off,
+.off::before {
+  background-color: #a48ff0;
 }
 i.no,
 .no::before {

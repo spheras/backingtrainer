@@ -75,7 +75,8 @@ export function rungsOf({
   meter,
   beat,
   keyName,
-}: Pick<PieceInfo, 'solo' | 'meter' | 'beat' | 'keyName'>): Rungs {
+  /** a figure that is not in the tables only because its last note is held over is read as a tie, and not as anything at all */ held = false,
+}: Pick<PieceInfo, 'solo' | 'meter' | 'beat' | 'keyName'> & { held?: boolean }): Rungs {
   const three = near(beat, 1.5),
     lame = !three && !near(beat % 1, 0) && meter[1] === 8 && meter[0] !== 3,
     pulse = three ? 1.5 : 1,
@@ -112,7 +113,15 @@ export function rungsOf({
     else {
       // A rest may be as long as it likes: it is read all the same
       const l = g.l.map((x) => (x < -4 ? -4 : x));
-      see(near(g.from, 0) && l.length === 1 && l[0] < 0 && near(l[0] % 1, 0) ? 3 : inBeat(g.from, l, three));
+      let rung =
+        near(g.from, 0) && l.length === 1 && l[0] < 0 && near(l[0] % 1, 0) ? 3 : inBeat(g.from, l, three);
+      if (held && rung >= (three ? QUICK : ANY)) {
+        const over = inside[inside.length - 1] - pulse,
+          last = l[l.length - 1];
+        if (over > 0.02 && last - over > 0.02)
+          rung = Math.min(rung, Math.max(TIES, inBeat(g.from, [...l.slice(0, -1), last - over], three)));
+      }
+      see(rung);
     }
   }
   const few = Math.max(2, beats.size * 0.03),

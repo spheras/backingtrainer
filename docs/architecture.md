@@ -109,7 +109,7 @@ They are written on the device from a rule, and nothing is stored: `core/drills.
 
 ## Reading with a finger
 
-Any score can be read on the stand without playing it (`docs/design/training.md`): `hand` in the route is `rhythm`, a drum in time with the music, or `reading`, a small keyboard, and then the score waits. `core/reader.ts` judges, pure; `ui/reading.ts` holds the state, and the stand gives it the page and the sound.
+Any score can be read on the stand without playing it (`docs/design/training.md`): `hand` in the route is `rhythm`, a drum in time with the music, or `reading`, a small keyboard, and then the score waits. `core/reader.ts` judges, pure; `ui/reading.ts` holds the state, and the stand gives it the page and the sound. What the keyboard shows of each touch (`ui/OctaveKeys.vue`: green, a cross, how many in a row) it is told with `right` and `wrong`, and it decides nothing; a note that was put right is green on the page until the end, when the ones that resisted are told.
 
 - The key of the stand in `App.vue` has the `hand` in it: with only the id of the piece, going from reading a work to playing it kept the old one.
 - The moment of a tap is the `timeStamp` of its event, as in the games (`engine.when`).

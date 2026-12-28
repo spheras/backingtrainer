@@ -37,6 +37,12 @@ const says = computed(() => {
     <p class="how">
       <b class="num">{{ of.ok }}/{{ of.of }}</b
       ><span>{{ rhythm ? t('in their place') : t('at the first touch') }}</span
+      ><template v-if="of.rushed"
+        ><b class="num">{{ of.rushed }}</b
+        ><span>{{ t('too early') }}</span></template
+      ><template v-if="of.dragged"
+        ><b class="num">{{ of.dragged }}</b
+        ><span>{{ t('too late') }}</span></template
       ><template v-if="of.extra"
         ><b class="num">{{ of.extra }}</b
         ><span>{{ t('where there was nothing') }}</span></template

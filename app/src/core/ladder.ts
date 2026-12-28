@@ -349,6 +349,8 @@ export interface Outcome {
   ok: number;
   of: number;
   /** taps where there was nothing */ extra?: number;
+  /** notes that were tapped, but too soon, and too late */ rushed?: number;
+  dragged?: number;
   /** notes a minute */ pace?: number;
 }
 export const right = (o: Outcome, share = 0.9) => o.ok / o.of >= share && (o.extra ?? 0) <= o.of * 0.1;

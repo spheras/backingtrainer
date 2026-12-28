@@ -107,6 +107,43 @@ export const asks = (r: Traits, rate = 1): Asks => ({
   stamina: along(ANCHORS.stamina, r.span / rate),
 });
 
+/** The rung of the training where its hardest figure is learnt (core/figures.ts), on the scale of the levels */
+const FIGURE: Anchors = [
+  [1, 1],
+  [4, 1.8],
+  [9, 3],
+  [12, 3.4],
+  [14, 3.9],
+  [15, 4.5],
+];
+/** What the notes of a work weigh for being short and many: what tools/bt/level.py adds for it, on the scale of the levels that its works have */
+const RUSH: Anchors = [
+  [0, 1],
+  [1, 2],
+  [2.5, 3],
+  [4.2, 4],
+  [6.2, 5],
+];
+export const rush = (long: number[], seconds: number) => {
+  const part = (x: number) => long.filter((l) => l < x).length / long.length,
+    many = long.length / Math.max(1, seconds);
+  return (
+    1.5 * part(0.45) +
+    2.5 * part(0.27) +
+    3 * part(0.18) +
+    (many < 1.6 ? 0 : many < 2.4 ? 0.5 : many < 3.6 ? 1 : 2)
+  );
+};
+/** The same for people to read, in whole levels: the rhythm goes by its hardest figure, which can be named, and not by how many there are; and the
+ *  fast notes, by how many there are, and not only by the fastest */
+export const shown = (r: Traits, quick: number): [Skill, number][] => {
+  const a = asks(r),
+    own = { rhythm: r.rhythm && along(FIGURE, r.rhythm), fingers: along(RUSH, quick) } as Partial<
+      Record<Skill, number>
+    >;
+  return SKILLS.map((s) => [s, Math.max(1, Math.min(5, Math.floor((own[s] || a[s]) + 0.15)))]);
+};
+
 export type Tune = Pick<PieceInfo, 'solo' | 'map' | 'beat' | 'keyName'> & Partial<Pick<PieceInfo, 'meter'>>;
 /** The value that leaves this share of the list below it */
 const cut = (l: number[], share: number) => {

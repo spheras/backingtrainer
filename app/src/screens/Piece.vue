@@ -37,6 +37,7 @@ import { Ear } from '../audio/ear';
 import WorkMark from '../ui/WorkMark.vue';
 import { warmUp } from '../score/client';
 import { engine } from '../audio/engine';
+import Asks from '../ui/Asks.vue';
 import Beat from '../ui/Beat.vue';
 import Cover from '../ui/Cover.vue';
 import DrillCover from '../ui/DrillCover.vue';
@@ -258,7 +259,7 @@ async function remove() {
             <dt>{{ t('Speed') }}</dt>
             <dd><Beat :of="card" /> {{ t(pace(pulses(card))).split(',')[0] }}</dd>
           </div>
-          <div v-if="rush">
+          <div v-if="rush && card.made">
             <dt>{{ t('Fast notes') }}</dt>
             <dd>{{ t('up to {0} a second', rush) }}</dd>
           </div>
@@ -288,9 +289,7 @@ async function remove() {
         </dl>
         <template v-if="info"
           ><p v-if="card.about ?? info.about" class="about">{{ card.about ?? info.about }}</p>
-          <p v-if="info.reasons?.length" class="dim">
-            {{ t('Why this level: {0}.', info.reasons.map((x) => t(x)).join(', ')) }}
-          </p>
+          <Asks v-if="info.solo?.length && !card.made" :of="info" :up="profile?.transpose ?? 0" />
           <p v-if="card.alone && !card.made" class="dim">
             {{ t('A score to play on your own: no accompaniment, and a metronome if you want it.') }}
           </p>

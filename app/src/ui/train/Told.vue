@@ -84,6 +84,12 @@ const look = (x: string) => (main.value === x ? 'main first' : 'soft');
           >{{ t('notes a minute')
           }}<template v-if="slow"> · {{ t('from {0} on, it counts', PACE) }}</template></span
         ></template
+      ><template v-if="of.rushed"
+        ><b class="num">{{ of.rushed }}</b
+        ><span>{{ t('too early') }}</span></template
+      ><template v-if="of.dragged"
+        ><b class="num">{{ of.dragged }}</b
+        ><span>{{ t('too late') }}</span></template
       ><template v-if="of.extra"
         ><b class="num">{{ of.extra }}</b
         ><span>{{ t('where there was nothing') }}</span></template

@@ -12,6 +12,7 @@ import { InTime, Waiting, type Read, type Sign } from '../core/reader';
 import type { Lead } from '../core/trail';
 import type { How } from '../core/rhythm';
 import type Drum from './Drum.vue';
+import type OctaveKeys from './OctaveKeys.vue';
 import { tones } from './tones';
 
 /** How late the touches come on this device: what has been learnt of it goes on to the next score */
@@ -50,11 +51,12 @@ export function reading(hand: Ladder | null, desk: Desk) {
       /** only a passage, the one that resisted */ part: false,
       counted: false,
       up: false,
-      /** the key that was not it, and the one that is */ wrong: undefined as number | undefined,
-      lit: undefined as number | undefined,
+      /** how much has been read, from 0 to 1 */ read: 0,
+      /** the key that it is, when it has to be told */ lit: undefined as number | undefined,
       clue: '',
     }),
     drum = ref<InstanceType<typeof Drum>>(),
+    board = ref<InstanceType<typeof OctaveKeys>>(),
     sounds = hand === 'reading' ? tones() : null;
   let beats: InTime | null = null,
     spelt: Waiting | null = null,
@@ -62,21 +64,26 @@ export function reading(hand: Ladder | null, desk: Desk) {
     /** the laps of a passage that came out, one after another, and the last one */ well = 0,
     lap: Read | null = null,
     /** how fast it goes, against what is written */ speed = 1,
-    timer = 0;
+    /** notes one after another that came out at the first touch */ row = 0;
   const key = (midi: number) => (((midi + desk.up()) % 12) + 12) % 12,
     paint = (signs: Sign[], l: How[]) => {
       how = new Map(signs.flatMap((x, i) => (l[i] ? [[x.q, l[i]] as const] : [])));
       desk.stain(how);
-    };
+      r.read = how.size / Math.max(1, signs.length);
+    },
+    /** what the note that is written there is called */ called = (q: number) =>
+      tone(desk.named(q)?.name ?? '');
   function clear() {
     r.result = null;
     r.clue = '';
-    r.wrong = r.lit = undefined;
+    r.lit = undefined;
+    row = 0;
     paint([], []);
   }
   return {
     r,
     drum,
+    board,
     /** the music goes on, whatever happens */ timed: () => hand === 'rhythm' || r.strict,
     clear,
     repaint: () => desk.stain(how),
@@ -112,6 +119,7 @@ export function reading(hand: Ladder | null, desk: Desk) {
       const at = beats && desk.when(stamp);
       if (at === null || !beats!.pass(at)) return;
       drum.value?.missed();
+      board.value?.missed();
       paint(beats!.signs, beats!.live.how);
     },
     /** On the drum */
@@ -129,16 +137,12 @@ export function reading(hand: Ladder | null, desk: Desk) {
     },
     /** On the keyboard. The note that was read, if it was that one: only when the score waits */
     key(pc: number, stamp: number): number | null {
-      const flash = (x: number) => {
-        r.wrong = x;
-        clearTimeout(timer);
-        timer = window.setTimeout(() => (r.wrong = undefined), 450);
-      };
       if (beats) {
         const at = desk.when(stamp);
         if (at === null || at < -0.3) return null;
         const x = beats.down(at, pc);
-        if (!x) flash(pc);
+        if (x) board.value?.right(pc, called(beats.signs[x.i].q), beats.live.streak, x.far);
+        else board.value?.wrong(pc);
         paint(beats.signs, beats.live.how);
         return null;
       }
@@ -149,14 +153,21 @@ export function reading(hand: Ladder | null, desk: Desk) {
         /** in the octave that is written */ off = ((pc - x.pc + 18) % 12) - 6;
       sounds?.touch(want + off);
       if (spelt.down(stamp / 1000, pc)) {
-        r.lit = r.wrong = undefined;
+        r.lit = undefined;
         r.clue = '';
-        paint(spelt.signs, spelt.how);
+        row = spelt.how[n] === 'exact' ? row + 1 : 0;
+        board.value?.right(pc, called(x.q), row);
+        // One that was put right is green too; which ones resisted is told at the end
+        paint(
+          spelt.signs,
+          spelt.how.map((h) => (h === 'no' ? 'good' : h)),
+        );
         return n;
       }
-      flash(pc);
+      board.value?.wrong(pc);
+      row = 0;
       const w = desk.named(x.q),
-        name = w ? tone(w.name) : '';
+        name = called(x.q);
       // First, where to look; and then, which one it is
       if (spelt.tries > 1) {
         r.lit = x.pc;
@@ -204,11 +215,12 @@ export function reading(hand: Ladder | null, desk: Desk) {
         }
       } else if (spelt) {
         x = spelt.end();
+        paint(spelt.signs, spelt.how);
         all = spelt.whole;
       }
       beats = spelt = lap = null;
       well = 0;
-      r.lit = r.wrong = undefined;
+      r.lit = undefined;
       r.clue = '';
       if (!x || x.of < 3) return;
       if (r.trial && trial?.part) {

@@ -1,13 +1,12 @@
 <script setup lang="ts">
 import { computed } from 'vue';
-import { t, tone } from '../core/i18n';
+import { t } from '../core/i18n';
 import { cardOf, dated, past, reason, speedOf } from '../core/coach';
 import { asked, profile, sessions } from '../core/state';
-import { signature } from '../core/filter';
 import { trail } from '../core/stats';
 import { usual, type Proposal } from '../core/tutor';
 import type { Skill } from '../core/skills';
-import { NOTES } from '../audio/pitch';
+import { facts, SIDES } from './sides';
 import Sheet from './Sheet.vue';
 import Track from './charts/Track.vue';
 import Trail from './charts/Trail.vue';
@@ -21,27 +20,18 @@ const card = computed(() => cardOf(p.offer.piece)!),
 const rows = computed(() => {
   const m = asked.value[p.offer.piece],
     a = p.offer.gap.asks,
-    top = m.hi + (profile.value?.transpose ?? 0),
-    n = signature(card.value.keyName) ?? 0,
-    signs = !n
-      ? t('no sharps or flats')
-      : Math.abs(n) === 1
-        ? t(n > 0 ? 'one sharp' : 'one flat')
-        : t(n > 0 ? '{0} sharps' : '{0} flats', Math.abs(n));
-  const side = (s: Skill, name: string, said: string) => ({
+    says = facts(m, card.value.keyName, speedOf(p.offer), profile.value?.transpose ?? 0);
+  const side = (s: Skill) => ({
     s,
-    name,
-    said,
+    name: t(SIDES[s]),
+    said: says[s],
     at: a[s],
     tick: usual(me.value, s),
   });
   return [
     { s: 'whole', name: t('As a whole'), said: '', at: a.whole, tick: me.value },
-    side('high', t('High notes'), t('up to {0}', tone(NOTES[top % 12]) + (Math.floor(top / 12) - 1))),
-    side('keys', t('Key'), m.foreign > 0.05 ? t('{0}, and accidentals', signs) : signs),
-    side('fingers', t('Fast notes'), t('up to {0} a second', Math.round(m.nps * speedOf(p.offer)))),
-    side('leaps', t('Leaps'), t('{0}% of the notes', Math.round(m.leap * 100))),
-    side('stamina', t('Breath'), t('{0} s without a rest', Math.round(m.span / speedOf(p.offer)))),
+    // Rhythm and low notes are measured too roughly to be set against what one plays
+    ...(['high', 'keys', 'fingers', 'leaps', 'stamina'] as const).map(side),
   ];
 });
 </script>

@@ -40,7 +40,7 @@ watch(
 );
 defineExpose({
   /** How a touch went: null, there was no note. `long`: seconds that it lasts; `row`: how many in a row */
-  hit(r: { off: number; exact: boolean; long: number } | null, row: number) {
+  hit(r: { off: number; exact: boolean; far: boolean; long: number } | null, row: number) {
     if (p.quiet) return burst('#ffffff', 0);
     streak.value = row;
     if (!r) {
@@ -48,10 +48,20 @@ defineExpose({
       say(t('There was none here'), 'no');
       return burst('#ff8a6b', 0);
     }
-    const how = r.exact ? 'exact' : 'good';
+    const how = r.exact ? 'exact' : r.far ? 'off' : 'good';
     fill.value = { k: ++k, ms: r.long * 1000, how };
-    say(r.exact ? t('Spot on!') : r.off < 0 ? t('A little early') : t('A little late'), how);
-    burst(r.exact ? '#ffc247' : '#5fe0c0', r.exact ? 16 + Math.min(20, row * 2) : 6);
+    say(
+      r.exact
+        ? t('Spot on!')
+        : r.far
+          ? t(r.off < 0 ? 'Too early' : 'Too late')
+          : t(r.off < 0 ? 'A little early' : 'A little late'),
+      how,
+    );
+    burst(
+      r.exact ? '#ffc247' : r.far ? '#c4b0ff' : '#5fe0c0',
+      r.exact ? 16 + Math.min(20, row * 2) : r.far ? 0 : 6,
+    );
   },
   /** The finger went up: whether the note had its length; null if it is too short for that */
   freed(r: { well: boolean; short: boolean } | null) {
@@ -185,6 +195,9 @@ small {
 .fill.exact {
   background: linear-gradient(90deg, #c67a0b, #f7a824);
 }
+.fill.off {
+  background: linear-gradient(90deg, #5a4793, #8d78cf);
+}
 @keyframes ebb {
   to {
     opacity: 0;
@@ -202,6 +215,9 @@ small {
 }
 .wd.exact {
   color: #ffe3a6;
+}
+.wd.off {
+  color: #d9cdff;
 }
 .wd.no {
   color: #ffb39c;

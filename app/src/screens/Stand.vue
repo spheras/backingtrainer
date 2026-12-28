@@ -229,6 +229,7 @@ interface Point {
   els: SVGElement[];
   all: SVGElement[];
   box: [number, number, number, number];
+  sides: [number, number];
   y: number;
   hue: number;
   /** of the note, with its sharp or flat */ name: string;
@@ -325,7 +326,12 @@ function measure() {
       r = R(heads[0]),
       s = where(els[0]),
       top = Math.min(...heads.map((h) => R(h).top)),
-      bot = Math.max(...heads.map((h) => R(h).bottom));
+      bot = Math.max(...heads.map((h) => R(h).bottom)),
+      // The dots of a chord hang from it, and not from its notes
+      beside = els
+        .flatMap((g) => [...(g.closest('g.chord') ?? g).querySelectorAll('g.accid, g.dots ellipse')])
+        .map(R)
+        .filter((x) => x.width);
     // The beam goes with its last note, and the short lines above or below the staff with the note that sits on them
     const beams = els
       .map((g) => g.closest('g.beam'))
@@ -350,6 +356,10 @@ function measure() {
       els,
       all: [...new Set([...els, ...beams, ...short])],
       box: [r.left - P.left, r.right - P.left, top - P.top, bot - P.top],
+      sides: [
+        Math.min(r.left, ...beside.map((x) => x.left)) - P.left,
+        Math.max(r.right, ...beside.map((x) => x.right)) - P.left,
+      ],
       y: r.top + r.height / 2 - P.top,
       hue: 0,
       name: ev.rest || !p.names[ev.ids[0]] ? '' : p.names[ev.ids[0]] + (p.signs[ev.ids[0]] ?? ''),
@@ -1947,7 +1957,8 @@ const finger = reading(hand, {
         // With each touch only one changes, and a long work has thousands
         if ((stained.get(p) ?? '') === h) continue;
         stained.set(p, h);
-        for (const x of ['exact', 'good', 'no']) for (const g of p.els) g.classList.toggle(`h-${x}`, x === h);
+        for (const x of ['exact', 'good', 'off', 'no'])
+          for (const g of p.els) g.classList.toggle(`h-${x}`, x === h);
       }
     },
   }),
@@ -2760,7 +2771,13 @@ const rated = (r: Rating) => {
                 : t('Look at all of it first. Then, count and do not stop'))
           }}
         </p>
-        <OctaveKeys v-if="blind" :no="f.wrong" :lit="f.lit" @tap="press" /><Drum
+        <OctaveKeys
+          v-if="blind"
+          :ref="(x: any) => (finger.board.value = x)"
+          :lit="f.lit"
+          :done="phase === 'playing' ? f.read : undefined"
+          @tap="press"
+        /><Drum
           :is="phase !== 'playing' ? 'ready' : counting ? 'count' : 'on'"
           v-else
           :ref="(x: any) => (finger.drum.value = x)"
@@ -3255,6 +3272,11 @@ const rated = (r: Rating) => {
   fill: var(--ok);
   stroke: var(--ok);
 }
+.score :deep(g.h-off) {
+  color: var(--off);
+  fill: var(--off);
+  stroke: var(--off);
+}
 .score :deep(g.h-no) {
   color: var(--mk);
   fill: var(--mk);
@@ -3262,10 +3284,12 @@ const rated = (r: Rating) => {
 }
 .stand {
   --ok: #14805e;
+  --off: #7446c9;
   --desk: calc(clamp(118px, 22vh, 190px) + var(--sb) + 48px);
 }
 .stand.night {
   --ok: #7fe0b4;
+  --off: #c4b0ff;
 }
 .handy .view {
   bottom: var(--desk);

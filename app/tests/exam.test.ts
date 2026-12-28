@@ -340,6 +340,22 @@ describe('a rhythm that is held', () => {
     expect(keptWell(x)).toBe(false);
     expect(x.got[1].kept).toBeUndefined();
   });
+  it('is told when a tap comes too soon or too late, and it is not taken for one too many', () => {
+    const l = new Live(want, 0.12);
+    expect(l.down(0.75 - 0.25)).toMatchObject({ i: 1, far: true, exact: false });
+    expect(l.how[1]).toBe('off');
+    expect(l.streak).toBe(0);
+    // And if it is touched again when it comes, that is what counts
+    expect(l.down(0.75)).toMatchObject({ i: 1, far: false });
+    // One that went by a moment ago can still be touched
+    expect(l.pass(1.5 + 0.15)).toEqual([0, 2]);
+    expect(l.down(1.5 + 0.16)).toMatchObject({ i: 3, far: true });
+    // Far from everything there is nothing
+    expect(l.down(3)).toBeNull();
+    const x = judge([0, 1, 2, 3, 4], [0, 0.75, 2, 3.3, 4, 4.6], 0.12);
+    expect(x).toMatchObject({ ok: 3, of: 5, rushed: 1, dragged: 1, extra: 1 });
+    expect(x.astray).toEqual([-1, 1, -1, 3, -1]);
+  });
   it('is told while it goes on', () => {
     const l = new Live(want, 0.12);
     expect(l.down(0.02)).toMatchObject({ i: 0, exact: true });

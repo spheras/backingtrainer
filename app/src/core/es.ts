@@ -1,3 +1,4 @@
+import { ARRANGED } from './es-arranged';
 import { CLASS } from './es-class';
 import { EXAM } from './es-exam';
 import { GAMES } from './es-games';
@@ -203,7 +204,6 @@ export const ES: Record<string, string> = {
   clean: 'limpia',
   'You have practised': 'Has practicado',
   '{0} min': '{0} min',
-  'Why this level: {0}.': 'Por qué este nivel: {0}.',
   'A score to play on your own: no accompaniment, and a metronome if you want it.':
     'Partitura para tocar a solas: sin acompañamiento, con metrónomo si lo quieres.',
   'Playing with you: {0}.': 'Te acompañan: {0}.',
@@ -1141,8 +1141,15 @@ export const ES: Record<string, string> = {
   Leaps: 'Saltos',
   'up to {0}': 'hasta el {0}',
   'up to {0} a second': 'hasta {0} por segundo',
-  '{0}% of the notes': '{0} % de las notas',
-  '{0} s without a rest': '{0} s sin silencios',
+  'Low notes': 'Graves',
+  'down to {0}': 'hasta el {0}',
+  'the hardest: {0}': 'lo más difícil: {0}',
+  'figures of every kind': 'figuras de todo tipo',
+  'hardly any': 'casi ninguno',
+  'one in every {0} notes': 'uno cada {0} notas',
+  'Each thing by itself, at its written speed. The level is that of the whole.':
+    'Cada cosa por separado, a su velocidad escrita. El nivel es el del conjunto.',
+  '{0} s without a rest': '{0} s seguidos, sin descanso',
   'no sharps or flats': 'sin alteraciones',
   'one sharp': 'un sostenido',
   'one flat': 'un bemol',
@@ -1322,6 +1329,11 @@ export const PATTERNS: [RegExp, string | ((all: string, ...x: string[]) => strin
   [/^goes down to (.+)$/, (_, n) => `baja hasta el ${NOTE(n)}`],
   [/^(\d) sharps in the key signature$/, '$1 sostenidos en la armadura'],
   [/^(\d) flats in the key signature$/, '$1 bemoles en la armadura'],
+  [
+    /^Work in the public domain\. Arranged for flute and piano for this app from (.+)$/,
+    (_, from) =>
+      `Obra en dominio público. Adaptada para flauta y piano para esta aplicación a partir de ${ARRANGED[from] ?? from}`,
+  ],
   [
     /^Work in the public domain\. Score from the OpenScore Lieder Corpus \(CC0\), no\. (\d+)\. The voice goes to the solo instrument; the piano is the original one\.$/,
     'Obra en dominio público. Partitura de OpenScore Lieder Corpus (CC0), n.º $1. La voz pasa al instrumento solista; el piano es el original.',

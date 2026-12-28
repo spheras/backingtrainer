@@ -11,6 +11,13 @@ describe('a score that is read with a finger', () => {
     expect([r.ok, r.of, r.extra, r.bad]).toEqual([7, 8, 0, [3]]);
     expect(r.late).toBeCloseTo(0.11, 1);
   });
+  it('says which came too soon or too late: they are not right, but neither are they one too many', () => {
+    const x = new InTime(page(8, 1), false);
+    for (let i = 0; i < 8; i++) x.down(i + (i === 2 ? -0.3 : i === 5 ? 0.34 : 0));
+    const r = x.end();
+    expect(r).toMatchObject({ ok: 6, of: 8, extra: 0, rushed: 1, dragged: 1, bad: [2, 5] });
+    expect([r.how[2], r.how[5]]).toEqual(['off', 'off']);
+  });
   it('only counts what was reached', () => {
     const x = new InTime(page(8), false);
     for (let i = 0; i < 4; i++) x.down(i * 0.5);

@@ -210,13 +210,24 @@ export const drawn = (r: Rhythm, on = 'E4'): Snippet => ({
 
 /** What a tap may be away from its note, in seconds, by grade */
 export const NEAR = [0, 0.15, 0.14, 0.12, 0.11, 0.1];
+/** Further than that, a tap may still be for a note: it came too soon or too late, but it was that one. Up to half the way to the notes beside it. */
+const FAR = 0.35;
+export const reaches = (want: number[], near: number): [before: number, after: number][] =>
+  want.map((w, i) => {
+    const half = (x: number | undefined) =>
+      Math.max(near, Math.min(FAR, x === undefined ? FAR : Math.abs(w - x) / 2));
+    return [half(want[i - 1]), half(want[i + 1])];
+  });
 export interface Tapped {
   /** of those there were */ ok: number;
   of: number;
-  extra: number;
+  /** taps where there was nothing */ extra: number;
+  /** notes that were tapped, but too soon, and too late */ rushed: number;
+  dragged: number;
   /** how late all of them came, taken off before judging: loudspeakers and fingers have their own delay */ late: number;
   /** for each note, whether it was there */ each: boolean[];
   /** and which of the taps it was, or -1 */ by: number[];
+  /** the same for those that came too soon or too late */ astray: number[];
 }
 /** `want`, `got`: seconds. The usual delay of all the taps does not count, and that of each one does. */
 export function judge(want: number[], got: number[], near: number): Tapped {
@@ -241,7 +252,25 @@ export function judge(want: number[], got: number[], near: number): Tapped {
   }
   // Many delays may do: that of this person is in the middle of what each tap was late
   const off = best.by.flatMap((g, i) => (g < 0 ? [] : [got[g] - want[i]])).sort((a, b) => a - b);
-  return { ...best, late: off.length ? off[off.length >> 1] : best.late, of: want.length };
+  const late = off.length ? off[off.length >> 1] : best.late;
+  // And they are judged from there: moving all of them to save one that was late is not fair with what was said while they went by
+  best = { ...guess(late), late };
+  const reach = reaches(want, near),
+    left = new Set(got.map((_, i) => i).filter((i) => !best.by.includes(i))),
+    from = (i: number, k: number) => got[i] - late - want[k];
+  let rushed = 0,
+    dragged = 0;
+  const astray = want.map((_, k) => {
+    if (best.by[k] >= 0) return -1;
+    const l = [...left].filter((i) => from(i, k) >= -reach[k][0] && from(i, k) <= reach[k][1]),
+      i = l.sort((a, b) => Math.abs(from(a, k)) - Math.abs(from(b, k)))[0] ?? -1;
+    if (i < 0) return -1;
+    left.delete(i);
+    if (from(i, k) < 0) rushed++;
+    else dragged++;
+    return i;
+  });
+  return { ...best, extra: left.size, astray, rushed, dragged, late, of: want.length };
 }
 export const tappedWell = (x: Tapped) =>
   x.ok >= Math.ceil(x.of * 0.85) && x.extra <= Math.max(1, x.of * 0.15);
@@ -254,27 +283,35 @@ const /** of its length, what is enough */ ENOUGH = 0.6,
 /** `long`: what the note lasts; `held`: what the finger stayed. In seconds. */
 export const heldWell = (long: number, held: number) => held >= long * ENOUGH && held <= long + OVER;
 
-export type How = 'exact' | 'good' | 'no' | '';
+/** `off`: too soon or too late */
+export type How = 'exact' | 'good' | 'off' | 'no' | '';
 /** What is said while it is being tapped. It does not decide anything: that is for `judge`, which hears all of it before it speaks. */
 export class Live {
   /** for each note */ readonly how: How[];
   /** notes in a row, without a mistake between them */ streak = 0;
   private open: { i: number; at: number } | null = null;
+  private reach: [before: number, after: number][];
   constructor(
     /** seconds */ readonly want: [at: number, long: number][],
     readonly near: number,
     /** how late the taps of this person come, on this device */ public shift = 0,
   ) {
     this.how = want.map(() => '');
+    this.reach = reaches(
+      want.map((w) => w[0]),
+      near,
+    );
   }
   /** Which note it was, and how early (−) or late (+); null if there was none to be tapped */
-  down(at: number): { i: number; off: number; exact: boolean; long: number } | null {
+  down(at: number): { i: number; off: number; exact: boolean; far: boolean; long: number } | null {
     const x = at - this.shift;
     let i = -1;
     this.want.forEach(([w], k) => {
       if (
-        !this.how[k] &&
-        Math.abs(x - w) <= this.near &&
+        // One that was touched too soon may still be touched in its place
+        (!this.how[k] || (this.how[k] === 'off' && Math.abs(x - w) <= this.near)) &&
+        x - w >= -this.reach[k][0] &&
+        x - w <= this.reach[k][1] &&
         (i < 0 || Math.abs(x - w) < Math.abs(x - this.want[i][0]))
       )
         i = k;
@@ -285,12 +322,13 @@ export class Live {
       return null;
     }
     const off = x - this.want[i][0],
-      exact = Math.abs(off) <= this.near * 0.4;
-    this.how[i] = exact ? 'exact' : 'good';
-    this.streak++;
+      exact = Math.abs(off) <= Math.min(0.056, this.near * 0.4),
+      far = Math.abs(off) > this.near;
+    this.how[i] = exact ? 'exact' : far ? 'off' : 'good';
+    if (!far) this.streak++;
     this.open = { i, at };
     this.shift = Math.max(-0.08, Math.min(0.32, this.shift + off * 0.25));
-    return { i, off, exact, long: this.want[i][1] };
+    return { i, off, exact, far, long: this.want[i][1] };
   }
   /** The finger goes up: whether the note had its length; null if it is too short for that */
   up(at: number): { i: number; well: boolean; short: boolean } | null {
@@ -306,7 +344,7 @@ export class Live {
   pass(at: number): number[] {
     const out: number[] = [];
     this.want.forEach(([w], k) => {
-      if (!this.how[k] && at - this.shift > w + this.near) {
+      if (!this.how[k] && at - this.shift > w + this.reach[k][1]) {
         this.how[k] = 'no';
         this.streak = 0;
         out.push(k);
@@ -336,10 +374,11 @@ export function trace(
   near: number,
 ): Trace {
   const of = new Map(x.by.map((g, i) => [g, i])),
+    astray = new Set(x.astray),
     l = got.map(([a, b], g): Trace['got'][number] => {
       const i = of.get(g) ?? -1,
         at = a - x.late;
-      if (g < 0 || i < 0) return { at, long: b - a, how: 'no' };
+      if (i < 0) return { at, long: b - a, how: astray.has(g) ? 'off' : 'no' };
       const [w, long] = want[i];
       return {
         at,
