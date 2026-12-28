@@ -1,3 +1,5 @@
+import { speaker } from '../core/state';
+
 /**
  * A Bluetooth speaker falls asleep when nothing at all comes to it, and wakes up with a crackle, or late: a knock on its own is eaten, and in the
  * count before a piece there is a noise around each one. So there is always something: a tone too low to be heard. No air: however faint, it is heard
@@ -20,5 +22,5 @@ export function breath(c: AudioContext): () => void {
     low.stop(t + 0.4);
   };
 }
-/** Seconds from which a speaker is one of those: the ones of the devices are always awake */
-export const SLEEPS = 0.1;
+/** Whether the speaker is one of those: they take their time, by what was set for it or by what the browser says. The ones of the devices are always awake. */
+export const sleepy = (c: AudioContext) => Math.max(speaker.value.delay ?? 0, c.outputLatency || 0) >= 0.1;

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
 import { Ear } from '../../audio/ear';
-import { drawnLine, lineNames, soundLine, systems } from '../../core/doing';
+import { countedLine, drawnLine, lineNames, systems } from '../../core/doing';
 import { Echo, Notes } from '../../core/echo';
 import { single } from '../../core/fingers';
 import { t, tone } from '../../core/i18n';
@@ -26,7 +26,7 @@ const tool = useTool(),
   keys = computed(() => single(tool.value.positions)),
   /** without a drawing, or with a drawing that asks for many fingers at once, only heard and played */ ways =
     computed<Way[]>(() => p.of.ways ?? (keys.value ? ['listen', 'touch', 'play'] : ['listen', 'play'])),
-  heard = computed(() => soundLine(p.of, up.value)),
+  heard = computed(() => countedLine(p.of, up.value)),
   notes = computed(() => heard.value.notes.map((n) => n[2])),
   /** on a phone, two bars at a time, that can be read */ sheets = computed(() => {
     const all = drawnLine(p.of);

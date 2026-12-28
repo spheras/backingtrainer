@@ -72,6 +72,7 @@ import Beat from '../ui/Beat.vue';
 import Icon from '../ui/Icon.vue';
 import Sheet from '../ui/Sheet.vue';
 import ConcertA from '../ui/ConcertA.vue';
+import Overall from '../ui/Overall.vue';
 import Slider from '../ui/Slider.vue';
 import Toggle from '../ui/Toggle.vue';
 import SpeakerSheet from '../ui/SpeakerSheet.vue';
@@ -3066,15 +3067,7 @@ const rated = (r: Rating) => {
       <p class="dim small">{{ t('The tempo changes, the pitch does not.') }}</p>
     </Sheet>
     <Sheet v-if="sheet === 'mix'" :title="t('Volumes')" @close="sheet = ''">
-      <label class="vol"
-        >{{ t('Overall')
-        }}<Slider
-          :label="t('Overall volume')"
-          :min="0"
-          :max="100"
-          :model-value="Math.round(settings.volAll * 100)"
-          @update:model-value="settings.volAll = $event / 100"
-      /></label>
+      <Overall />
       <template v-if="card.made"
         ><Toggle
           :model-value="settings.drone"

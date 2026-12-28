@@ -1,8 +1,7 @@
 import createStretch, { type StretchNode } from 'signalsmith-stretch';
 import stretchUrl from '../../node_modules/signalsmith-stretch/SignalsmithStretch.mjs?url';
 import { SmoothClock } from '../core/time';
-import { speaker } from '../core/state';
-import { breath, SLEEPS } from './breath';
+import { breath, sleepy } from './breath';
 import { out } from './out';
 
 createStretch.moduleUrl = new URL(stretchUrl, document.baseURI).href;
@@ -232,7 +231,7 @@ export class Engine {
       this.backing = b;
       this.solo = s;
       this.length = (b ?? s)?.duration ?? seconds;
-      if ((speaker.value.delay ?? 0) >= SLEEPS) this.quiet ??= breath(this.ctx);
+      if (sleepy(this.ctx)) this.quiet ??= breath(this.ctx);
     }
     return (b ?? s)?.duration ?? seconds;
   }

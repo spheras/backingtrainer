@@ -1,5 +1,14 @@
 import { describe, expect, it } from 'vitest';
-import { Breath, doingOf, DOING, lineNames, rhythmLine, Search, soundLine } from '../src/core/doing';
+import {
+  Breath,
+  countedLine,
+  doingOf,
+  DOING,
+  lineNames,
+  rhythmLine,
+  Search,
+  soundLine,
+} from '../src/core/doing';
 import { hands, open } from '../src/core/hands';
 import { KEYBOARD } from '../src/core/keyboard';
 import SCHEMA from '../src/core/schemas/teacher.json';
@@ -154,5 +163,25 @@ describe('the hands', () => {
   it('lie open on the table, each with its thumb inside', () => {
     expect(tipOf(open('right').fingers[0])[0]).toBeLessThan(tipOf(open('right').fingers[1])[0]);
     expect(tipOf(open('left').fingers[0])[0]).toBeGreaterThan(tipOf(open('left').fingers[1])[0]);
+  });
+});
+
+describe('the metronome under a tune', () => {
+  const of = (music: string, meter?: [number, number]) => {
+    const { ticks, bar, count } = countedLine({ music, meter, bpm: 60 });
+    return [ticks, bar, count];
+  };
+  it('goes by the beats that are felt, after a bar of it alone', () => {
+    expect(of('C5 C5 C5 C5 | C5:4')).toEqual([1, 4, 4]);
+    expect(of('C5 C5:0.5 C5 C5:0.5 | C5:3', [6, 8])).toEqual([1.5, 2, 2]);
+    expect(of('C5 C5 C5 | C5:3', [3, 4])).toEqual([1, 3, 3]);
+  });
+  it('counts what a pick-up lacks, so that the strong one falls on the bar', () => {
+    expect(of('G4 | C5 C5 C5 C5 | C5:3')).toEqual([1, 4, 7]);
+    expect(of('G4 | C5 C5 C5 | C5:2', [3, 4])).toEqual([1, 3, 5]);
+  });
+  it('is not there where it would go wrong', () => {
+    expect(of('G4:0.5 | C5:3 | C5:3', [6, 8])).toEqual([undefined, undefined, undefined]);
+    expect(of('C5 C5 | C5 C5 C5 C5 C5 | C5')).toEqual([undefined, undefined, undefined]);
   });
 });

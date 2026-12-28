@@ -187,6 +187,8 @@ export const aloud = computed({
 export const speaker = computed<Speaker>(
   () => settings.speakers.find((s) => s.id === settings.speaker) ?? settings.speakers[0],
 );
+/** The least that the overall volume may be */
+export const SOFTEST = 0.2;
 export const COLORS = ['#ff7a59', '#ffb454', '#5fd0b8', '#7fb2ff', '#c79bff', '#ff8fb1'];
 export const loadError = ref('');
 
@@ -256,6 +258,8 @@ export async function boot() {
   } // until then the notes went up in smoke and the cursor glided: now both are a choice
   known.value = (await getKV<Record<string, Known>>('known')) ?? {};
   if (kept.speakers) kept.speakers = kept.speakers.map(speakerNow);
+  // It could be taken to nothing with a finger that was only passing by, and then nothing was heard and nobody knew why
+  if ((kept.volAll ?? 1) < SOFTEST) kept.volAll = 1;
   Object.assign(settings, kept);
   speak(settings.lang);
   watch(

@@ -391,8 +391,10 @@ export const ES: Record<string, string> = {
     'La página es la original, y en tu instrumento suena una octava más abajo.',
   'Each instrument reaches some notes. If a piece does not fit in yours it is moved a whole octave, and its tune and its key stay the same.':
     'Cada instrumento llega a unas notas. Si una obra no cabe en el tuyo se mueve una octava entera, y su melodía y su tonalidad siguen siendo las mismas.',
-  Overall: 'General',
   'Overall volume': 'Volumen general',
+  'The overall volume of the app is at {0} %: the music will hardly be heard.':
+    'El volumen general de la app está al {0} %: la música apenas se oirá.',
+  'Turn it up': 'Subirlo',
   'Phrase as the score says': 'Frasear como dice la partitura',
   'Slurs, tongue, accents and ends of phrases. Without it, the guide of before.':
     'Ligaduras, picados, acentos y finales de frase. Sin esto, la guía de antes.',

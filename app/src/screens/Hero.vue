@@ -25,7 +25,9 @@ import type { PieceCard, PieceInfo } from '../core/types';
 import Cover from '../ui/Cover.vue';
 import Finale from '../ui/rain/Finale.vue';
 import Hearts from '../ui/rain/Hearts.vue';
+import Faint from '../ui/Faint.vue';
 import Icon from '../ui/Icon.vue';
+import Overall from '../ui/Overall.vue';
 import Pick from '../ui/Pick.vue';
 import Roll from '../ui/rain/Roll.vue';
 import Stars from '../ui/Stars.vue';
@@ -788,6 +790,7 @@ const praise = computed(() =>
         <button class="btn soft" @click="fitting = true">
           <Icon name="speaker" />{{ t('Speaker') }}: {{ t(speaker.name) }}
         </button>
+        <Faint />
         <button class="btn main big go" @click="start"><Icon name="play" :size="28" />{{ t('Play') }}</button>
         <p v-if="best" class="dim ct">
           {{
@@ -900,8 +903,12 @@ const praise = computed(() =>
         ><h2>{{ t('Paused') }}</h2>
         <button class="btn main big" @click="resume"><Icon name="play" />{{ t('Go on') }}</button
         ><button v-if="level" class="btn soft" @click="end">{{ t('Finish here') }}</button
-        ><button class="btn soft" @click="start">{{ t('From the beginning') }}</button
-        ><button class="btn quiet" @click="back()">{{ t('Leave') }}</button></template
+        ><button class="btn soft" @click="start">{{ t('From the beginning') }}</button><Overall /><button
+          class="btn quiet"
+          @click="back()"
+        >
+          {{ t('Leave') }}
+        </button></template
       >
     </div>
   </div>

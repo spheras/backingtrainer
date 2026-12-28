@@ -71,6 +71,18 @@ export function soundLine(l: Line, up = 0): Heard {
   const s = sung(bars(l.music), l.bpm ?? 80);
   return { ...s, notes: s.notes.map(([q, d, m]) => [q, d, m - up]) };
 }
+/** The same, with the metronome: a bar of it alone, and then under the tune. Without it, if the bars do not say where it goes. */
+export function countedLine(l: Line, up = 0): Heard {
+  const { meter, beat, bars } = rhythmLine(l),
+    full = (meter[0] * 4) / meter[1],
+    long = bars.map((b) => b.reduce((s, x) => s + x.d, 0)),
+    // A first bar that is short is a pick-up: the ones that are missing are counted too
+    lacks = long.length > 1 ? Math.max(0, full - long[0]) : 0,
+    odd = (x: number, y: number) => Math.abs(x - y) > 1e-6;
+  if (long.slice(lacks ? 1 : 0, -1).some((x) => odd(x, full)) || odd(lacks / beat, Math.round(lacks / beat)))
+    return soundLine(l, up);
+  return { ...soundLine(l, up), ticks: beat, bar: full / beat, count: (full + lacks) / beat };
+}
 /** Only when it is played */
 export function rhythmLine(l: Line): Rhythm {
   const meter = l.meter ?? [4, 4],

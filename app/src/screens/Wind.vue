@@ -27,7 +27,9 @@ import {
   type Scrap,
   type Way,
 } from '../core/wind';
+import Faint from '../ui/Faint.vue';
 import Icon from '../ui/Icon.vue';
+import Overall from '../ui/Overall.vue';
 import Pick from '../ui/Pick.vue';
 import Stars from '../ui/Stars.vue';
 import Toggle from '../ui/Toggle.vue';
@@ -684,6 +686,7 @@ const choose = (c: PieceCard) => void go({ wind: c.id });
             ><Stars v-if="scoreOf(card.id, id(w))" :n="scoreOf(card.id, id(w))!.stars" :size="20" />
           </button>
         </div>
+        <Faint />
         <button class="btn main big go" @click="start()">
           <Icon name="play" :size="28" />{{ t('Play') }}
         </button>
@@ -820,6 +823,7 @@ const choose = (c: PieceCard) => void go({ wind: c.id });
           v-model="settings.rustle"
           :label="t('Noise of paper')"
         />
+        <Overall />
         <button class="btn quiet" @click="back()">{{ t('Leave') }}</button></template
       >
     </div>

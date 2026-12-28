@@ -38,6 +38,7 @@ import Install from '../ui/Install.vue';
 import Sheet from '../ui/Sheet.vue';
 import Instruments from '../ui/Instruments.vue';
 import Toggle from '../ui/Toggle.vue';
+import Overall from '../ui/Overall.vue';
 import Slider from '../ui/Slider.vue';
 import ProfileForm from '../ui/ProfileForm.vue';
 import Graphics from '../ui/Graphics.vue';
@@ -203,15 +204,7 @@ async function full() {
       </section>
       <section class="panel">
         <h2>{{ t('Sound') }}</h2>
-        <label class="vol"
-          >{{ t('Overall volume')
-          }}<Slider
-            :label="t('Overall volume')"
-            :min="0"
-            :max="100"
-            :model-value="Math.round(settings.volAll * 100)"
-            @update:model-value="settings.volAll = $event / 100"
-        /></label>
+        <Overall />
         <button class="it" @click="sheet = 'speaker'">
           <Icon name="speaker" /><span class="grow"
             ><b>{{ t('Speaker: {0}', t(speaker.name)) }}</b

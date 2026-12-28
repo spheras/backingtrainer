@@ -47,6 +47,7 @@ import Unsure from '../ui/Unsure.vue';
 import DrillCover from '../ui/DrillCover.vue';
 import KidCover from '../ui/KidCover.vue';
 import GameCards from '../ui/GameCards.vue';
+import Faint from '../ui/Faint.vue';
 import Icon from '../ui/Icon.vue';
 import KeySignature from '../ui/KeySignature.vue';
 import Level from '../ui/Level.vue';
@@ -115,6 +116,8 @@ function listen() {
   }
   if (p.card.library) return void hear();
   const a = new Audio(taste!);
+  // As loud as the work will be
+  a.volume = settings.volAll ** 2;
   sound = a;
   tasting.value = true;
   a.onended = () => {
@@ -203,6 +206,7 @@ async function remove() {
     <div class="body mid">
       <h1>{{ card.title }}</h1>
       <p class="sub">{{ [folk(card) ? '' : t(card.composer), card.subtitle].filter(Boolean).join(' · ') }}</p>
+      <Faint />
       <template v-if="kids"
         ><Stars :n="st.stars" :size="54" class="st" />
         <div class="acts">

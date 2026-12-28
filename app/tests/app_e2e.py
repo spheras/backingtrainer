@@ -1330,6 +1330,39 @@ def touch(a):
             tiny.setdefault(where, []).append(t)
 
     a.enter()
+    # A finger that goes down the page over a slider leaves it as it was; sideways, or lifted at once, it moves it
+    to_settings(g)
+    bar = g.locator('input[aria-label="Volumen general"]')
+    bar.scroll_into_view_if_needed()
+    loud = lambda: int(bar.input_value())
+    for ends in ((0, -14, -60, -120), (0, 10, 30, 50)):
+        r = bar.bounding_box()
+        x, y = r["x"] + r["width"] * 0.3, r["y"] + r["height"] / 2
+        fingers("touchStart", (x, y))
+        for d in ends:
+            fingers("touchMove", (x + 1, y + d))
+            time.sleep(0.03)
+        fingers("touchEnd")
+        time.sleep(0.4)
+        assert loud() == 100, (ends, loud())
+    bar.scroll_into_view_if_needed()
+    r = bar.bounding_box()
+    x, y = r["x"] + r["width"] * 0.3, r["y"] + r["height"] / 2
+    fingers("touchStart", (x, y))
+    fingers("touchEnd")
+    time.sleep(0.2)
+    assert 38 < loud() < 50, loud()
+    fingers("touchStart", (x, y))
+    for d in (5, 15, 40, 90):
+        fingers("touchMove", (x + d, y + 2))
+        time.sleep(0.03)
+    fingers("touchEnd")
+    time.sleep(0.2)
+    assert 55 < loud() < 80, loud()
+    time.sleep(0.5)
+    assert any(x.get("volAll") == loud() / 100 for x in a.db("kv"))
+    bar.fill("100")
+    g.click("nav >> text=Biblioteca")
     audit("library")
     wide = {}
     side = lambda n: wide.setdefault(
@@ -1732,9 +1765,9 @@ def phrasing(a):
     g.evaluate("__stand.pause()")
     # Everything has a volume of its own, that reaches what is heard
     g.click('[aria-label="Volúmenes y metrónomo"]')
-    g.locator('dialog input[aria-label="Volumen general"]').fill("0")
+    g.locator('dialog input[aria-label="Volumen general"]').fill("20")
     time.sleep(0.6)
-    assert any(x.get("volAll") == 0 for x in a.db("kv"))
+    assert any(x.get("volAll") == 0.2 for x in a.db("kv"))
     g.locator('dialog input[aria-label="Volumen general"]').fill("100")
     g.keyboard.press("Escape")
     g.go_back()
@@ -5895,8 +5928,16 @@ def survive(a):
     "the rain without an end: the tune goes round, what gets away takes lives, and without any it is over; a pause may end it too, and the level is kept"
     g = a.g
     a.enter()
+    to_settings(g)
+    g.locator('input[aria-label="Volumen general"]').fill("20")
+    g.click("nav >> text=Biblioteca")
     a.open("Suenan las campanas", False)
     g.click("text=Jugar con ella")
+    # The volume of the app itself, at almost nothing: it is said, and put right from here
+    assert "20 %" in g.inner_text(".fa")
+    a.shot("faint")
+    g.click(".fa >> text=Subirlo")
+    assert not g.locator(".fa").count()
     g.click(".ways button:has-text('Supervivencia')")
     g.click(".go")
     a.wait(
