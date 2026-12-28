@@ -1,0 +1,28 @@
+% The rest of the sixths, the chords and the basses of Brahms. In the last eight bars the flute has the upper note of each sixth and the piano the lower one
+M:3/4
+L:1/8
+K:Ab
+V:rh piano w=1.0
+!p!(E3C) (CE) | (E3C) (CE) | [FA]2[EA]2[DA]2 | [EA]3z zc | % 1
+([Ac]3A) Az & x2 .[CF]2 .C2 | ([Ac]3A) Az & x2 .[CF]2 .C2 | !mp![Gc]2[Gc]2[=B,F=B]2 | ([Gc]3E) Ez | % 5
+!p!(E3C) (CE) | (E3C) (CE) | [FA]2[EA]2[DA]2 | [EA]3z zc | % 9
+([Ac]3A) Az & x2 .[CF]2 .C2 | ([Ac]3A) Az & x2 .[CF]2 .C2 | !mp![Gc]2[Gc]2[=B,F=B]2 | ([Gc]3[EG]) [EG]z | % 13
+!p!([GBd]3[EG]) ([EG]d) | ([EAc]3A) Az | !mp!([Ace_g]3[Ac]) ([Ac]_g) | ([Adf]3[Ad]) [Ad]z | % 17
+([AB=df]3[Bd]) [Bd]z | !to:.93![Bd]2[Ad]2[Gd]2 | !at!!p!(E3C) (CE) | (E3C) (CE) | % 21
+[FA]2[EA]2[DA]2 | [EA]3z zc | ([Ac]3A) Az & x2 .[CF]2 .C2 | ([Ac]3A) Az & x2 .[CF]2 .C2 | % 25
+!mp!A2G2[DE]2 | !p![CE]2z[EA] [EA]z | ([GBd]3[EG]) ([EG]d) | ([EAc]3A) Az | % 29
+!mp!([Ace_g]3[Ac]) ([Ac]_g) | ([Adf]3[Ad]) [Ad]z | ([AB=df]3[Bd]) [Bd]z | !to:.9![Bd]2[Ad]2[Gd]2 | % 33
+!at!!p!e2 (3z(CE (3cec) | e2 (3z(CE (3cec) | [fa]2[ea]2[da]2 | [ea]2 (3z(CE (3cef) | % 37
+!mp![fac']2 (3z(CE (3cef) | [fac']2 (3z(CE (3cea) | !to:.8![ac']2[dg]2[Bd]2 | [Ac]2 z4 | % 41
+V:lh piano clef=bass w=1.0
+A,,2.[E,A,C]2.[C,E,A,]2 | A,,,2.[E,A,C]2.[C,E,A,]2 | A,,2.[D,F,D]2.[F,A,]2 | A,,,2.[E,A,C]2.[C,E,A,]2 | % 1
+F,,2.[F,A,]2.[A,,E,]2 | F,,2.[F,A,]2.[A,,E,]2 | E,,2.[E,G,C]2.[G,,F,]2 | C,,2.[E,G,C]2.[C,E,]2 | % 5
+A,,2.[E,A,C]2.[C,E,A,]2 | A,,,2.[E,A,C]2.[C,E,A,]2 | A,,2.[D,F,D]2.[F,A,]2 | A,,,2.[E,A,C]2.[C,E,A,]2 | % 9
+F,,2.[F,A,]2.[A,,E,]2 | F,,2.[F,A,]2.[A,,E,]2 | E,,2.[E,G,C]2.[G,,F,]2 | C,,2.[E,G,C]2.[C,E,G,]2 | % 13
+E,,2.[E,G,D]2.[E,G,]2 | A,,2.[E,A,C]2.[E,A,]2 | A,,,2.[A,C_G]2.[A,C]2 | D,,2.[A,DF]2.[A,D]2 | % 17
+[B,,,B,,]2.[A,B,=DF]2.[F,B,D]2 | E,,2.[E,B,D]2.[E,B,E]2 | A,,2.[E,A,C]2.[C,E,A,]2 | A,,,2.[E,A,C]2.[C,E,A,]2 | % 21
+A,,2.[D,F,D]2.[F,A,]2 | A,,,2.[E,A,C]2.[C,E,A,]2 | F,,2.[F,A,]2.[A,,E,]2 | F,,2.[F,A,]2.[A,,E,]2 | % 25
+C,,2 E,,2.[E,G,]2 | A,,2.[E,A,]2.[E,A,C]2 | E,,2.[E,G,D]2.[E,G,]2 | A,,2.[E,A,C]2.[E,A,]2 | % 29
+A,,,2.[A,C_G]2.[A,C]2 | D,,2.[A,DF]2.[A,D]2 | [B,,,B,,]2.[A,B,=DF]2.[F,B,D]2 | E,,2.[E,B,D]2.[E,B,E]2 | % 33
+A,,,2.[E,A,C]2.[C,E,A,]2 | A,,,2.[E,A,C]2.[C,E,A,]2 | D,,2.[D,A,]2.[F,A,]2 | A,,,2.[E,A,C]2.[C,E,A,]2 | % 37
+F,,2.[F,A,C]2.[A,,E,A,]2 | F,,2.[F,A,C]2.[A,,E,A,]2 | C,,2 E,,2.[E,G,D]2 | A,,,2 [E,A,C]4 | % 41

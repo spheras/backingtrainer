@@ -1,0 +1,20 @@
+{
+  "title": "Turkish March",
+  "subtitle": "Rondo alla turca · Sonata K. 331 · originally for piano",
+  "composer": "Wolfgang Amadeus Mozart",
+  "key": "a",
+  "bpm": 116,
+  "beat": 1,
+  "palette": ["#5a1f2b", "#d08a3c", "#fdeecb"],
+  "ambience": "confetti",
+  "pedal": false,
+  "trim": {"flute": 0.5},
+  "about": "In the Vienna of the 1780s everybody was fond of the bands of the Turkish janissaries, and here Mozart puts their drums and cymbals in the left hand of the piano. Flute and piano take turns: in five of the repeats the piano has the tune, as Mozart wrote it, and you rest and listen. Everything is in the original key and with all its repeats. Keep the first notes light and small, and hold back at the beginning: the runs in F sharp minor are the ones that decide how fast you can go. The drums of the A major part are the moment to play out.",
+  "rights": "Work in the public domain. Arranged for flute and piano for this app from two transcriptions of the MuseScore community in the PDMX dataset, one given to the public domain (CC0) and the other marked as in the public domain.",
+  "es": {
+    "title": "Marcha turca",
+    "subtitle": "Rondó alla turca · Sonata K. 331 · original para piano",
+    "about": "En la Viena de la década de 1780 gustaban mucho las bandas de los jenízaros turcos, y aquí Mozart pone sus tambores y sus platillos en la mano izquierda del piano. La flauta y el piano se turnan: en cinco de las repeticiones la melodía es del piano, tal como la escribió Mozart, y tú descansas y escuchas. Todo está en el tono original y con todas sus repeticiones. Toca ligeras y pequeñas las primeras notas y no corras al principio: los pasajes rápidos en fa sostenido menor son los que deciden a qué velocidad puedes ir. Los tambores de la parte en la mayor son el momento de lucirse."
+  },
+  "excused": {}
+}

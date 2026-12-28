@@ -1,0 +1,26 @@
+% Hoffstetter, Andante cantabile of the quartet op. 3 no. 5 once attributed to Haydn: the flute has the first violin, the only one that is bowed
+X:1
+T:Serenade
+C:Roman Hoffstetter
+M:4/4
+L:1/8
+K:C
+V:1
+"^Andante cantabile"!p!(e3/f/ | "_dolce"ge c4) (ge | af c4) (fa) | (ag)(fe) (ed)(cB) | (Bc G4)!,! .g3/.g/ | % 1
+(ga/g/ fe) (ed)(cB) | c4 z2 (e3/f/ | ge c4) (ge | af c4) (fa) | % 5
+(ag)(fe) (ed)(cB) | (d/c/B/c/ G4)!,! .g3/.g/ | (ga/g/ fe) (ed)(cB) | (B2 c2) z2 !mp!(c3/d/) | % 9
+(ec)(ge) d4!,! | (dc)(ec) A3 c | .B.d' d'4 (c'b) | (ba a4)!,! (bg) | % 13
+!mf!{d}d'4 (c'_b)(ag) | !p!{^f}d'3 a (c'_b)(ag) | (g2 ^f2) z2 !mf!d2 | {d}d'2 .d'3/.d'/ (e'd')(c'b) | % 17
+{b}c'2 .c'3/.c'/ c'4!,! | b2 (ab) (c'b)(ag) | {^f}a2 .d3/.d/ d2!,! !p!(b3/c'/) | d'2 .d'3/.d'/ (e'd')(c'b) | % 21
+{b}c'2 .c'3/.c'/ c'4!,! | b2 (ab) (c'a)(g^f) | (^f2 g2) z2 !p!(B3/c/) | d2 (cB) (dc)(BA) | % 25
+(Bg g4)!,! (Bc) | !<(!(ed)(cB) (cA)(G^F)!<)! | !mp!G3!,! B (dc)(A^F) | G3 (B/d/) (cA)(G^F) | % 29
+(^F2 G2) z2 !mp!(B3/c/) | (dB G4) (dB | ec G4) (ec) | (gf)(ed) (fe)(dc) | % 33
+(dB G2) z2 !mf!(g3/a/) | (bg G4) (bg | c'g G4) (c'g) | !p!{g}(fd) zf {f}(ec) ze | % 37
+!dim!{e}(dc)(BA) G2!,! !p!(e3/f/ | ge c4) (ge | af c4) (c'a) | (ag)(fe) (ed)(cB) | % 41
+(d/c/B/c/ G4)!,! .g3/.g/ | (ga/g/ fe) (ed)(cB) | c4 z2 !mp!.g3/.g/ | !mf!(g3 a/_b/ ba)(ag) | % 45
+(gf)(fe) f2!,! .f3/.f/ | (f3 g/a/ ag)(gf) | (fe)(ed) e2!,! (c'3/g/) | (g2 f2 e2)!,! !p!(c'3/g/) | % 49
+(gf)(fd) (fe)(ec) | g4!,! !mf!(d2 _ec) | g4!,! !p!(d2 _ec) | !<(!.g2 .g2 .g2!<)! !mf!(_e3/c/) | % 53
+G4 z2 !mp!G2 | {G}g2 .g3/.g/ (ag)(fe) | {e}f2 .f3/.f/ f4!,! | {f}e2 (de) (fe)(dc) | % 57
+{B}d2 .G3/.G/ G2!,! !p!(e3/f/) | g2 .g3/.g/ (ag)(fe) | {e}f2 .f3/.f/ f4!,! | {f}e2 (de) (fd)(cB) | % 61
+c4 z2 !<(!(e3/f/) | (ag)(fe) (gf)(ed)!<)! | !mf!(ec' c'4)!,! (ef) | (ag)(fe) (fd)(cB) | % 65
+c3!,! !p!e (gf)(dB) | c3!,! e/g/ (fd)(cB) | !dim!(B4 c2) z2 |] % 69

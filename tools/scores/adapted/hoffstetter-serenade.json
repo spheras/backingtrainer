@@ -1,0 +1,20 @@
+{
+  "title": "Serenade",
+  "subtitle": "Quartet op. 3 no. 5, once attributed to Haydn · originally for string quartet",
+  "composer": "Roman Hoffstetter",
+  "key": "C",
+  "bpm": 80,
+  "beat": 1,
+  "palette": ["#23405a", "#d9a66b", "#fdf3df"],
+  "ambience": "fireflies",
+  "pedal": false,
+  "trim": {"flute": 0.5},
+  "about": "For almost two hundred years everybody believed that this was by Haydn. Now it is thought to be by Roman Hoffstetter, a monk who admired him so much that he wrote like him. In the quartet the first violin sings with a mute while the other three pluck their strings like a guitar under a window. Here you are that violin, at its own height, and the piano plucks. The accompaniment never stops nor waits, so all the grace has to come from you: light pairs of slurred notes, the first a little heavier than the second, and long notes that do not push.",
+  "rights": "Work in the public domain. Arranged for flute and piano for this app from a transcription of the MuseScore community in the PDMX dataset, given to the public domain (CC0), with some basses taken from two other transcriptions of the same kind.",
+  "es": {
+    "title": "Serenata",
+    "subtitle": "Cuarteto op. 3 n.º 5, atribuido antes a Haydn · original para cuarteto de cuerda",
+    "about": "Durante casi doscientos años todo el mundo creyó que esto era de Haydn. Hoy se piensa que es de Roman Hoffstetter, un monje que lo admiraba tanto que escribía como él. En el cuarteto, el primer violín canta con sordina mientras los otros tres pellizcan las cuerdas, como una guitarra debajo de una ventana. Aquí tú eres ese violín, a su misma altura, y el piano pellizca. El acompañamiento no se para ni espera, así que toda la gracia depende de ti: parejas de notas ligadas y ligeras, la primera con un poco más de peso que la segunda, y notas largas que no empujan."
+  },
+  "excused": {}
+}

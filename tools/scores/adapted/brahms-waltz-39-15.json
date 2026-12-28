@@ -1,0 +1,19 @@
+{
+  "title": "Waltz in A flat",
+  "subtitle": "Op. 39 no. 15 · originally for piano",
+  "composer": "Johannes Brahms",
+  "key": "Ab",
+  "bpm": 104,
+  "beat": 1,
+  "palette": ["#4a2f4d", "#d79aa0", "#fdeee2"],
+  "ambience": "petals",
+  "trim": {"flute": 0.5},
+  "about": "Brahms, a serious man from Hamburg, moved to Vienna and wrote sixteen waltzes; the critic Hanslick, the friend to whom he dedicated them, was the first to be surprised. This one is almost a lullaby. On the piano the tune goes in sixths: here you have the upper note and the piano keeps the lower one, so listen to it and go together. In the last eight bars the tune rises an octave and both of you run up in triplets; there is an A flat above the staff, which comes softly if the air is already moving before it. Everything is in the original key, with its repeat.",
+  "rights": "Work in the public domain. Arranged for flute and piano for this app from a transcription of the MuseScore community in the PDMX dataset, given to the public domain (CC0).",
+  "es": {
+    "title": "Vals en la bemol",
+    "subtitle": "Op. 39 n.º 15 · original para piano",
+    "about": "Brahms, un hombre serio de Hamburgo, se fue a vivir a Viena y escribió dieciséis valses; el crítico Hanslick, el amigo a quien se los dedicó, fue el primer sorprendido. Este es casi una canción de cuna. En el piano la melodía va en sextas: aquí tú llevas la nota de arriba y el piano se queda con la de abajo, así que escúchalo e id a la vez. En los últimos ocho compases la melodía sube una octava y los dos corréis hacia arriba en tresillos; hay un la bemol muy agudo que sale suave si el aire ya se está moviendo antes de llegar. Todo está en el tono original y con su repetición."
+  },
+  "excused": {}
+}

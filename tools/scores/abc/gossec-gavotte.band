@@ -1,0 +1,42 @@
+% The left hand of the source and its middle voices, set as basses and plucked chords like the guitar of the other copy
+M:4/4
+L:1/8
+K:D
+V:rh piano w=1.0
+!p!z2 .[A,DF]2 z2 .[A,CG]2 | z2 .[A,DF]2 z2 .[A,DF]2 | z2 .[A,CG]2 z2 .[A,DF]2 | z2 .[A,CE]2 z2 .[A,CE]2 | % 1
+z2 .[A,DF]2 z2 .[A,CG]2 | z2 .[A,DF]2 z2 .[A,DF]2 | z2 .[B,DF]2 z2 .[B,D^G]2 | z2 .[A,CE]2 z2 .[A,CG]2 | % 5
+!p!z2 .[A,DF]2 z2 .[A,CG]2 | z2 .[A,DF]2 z.D.F.D | z2 .[A,CG]2 z2 .[A,DF]2 | z2 .[A,CE]2 z2 .[A,CE]2 | % 9
+z2 .[A,DF]2 z2 .[A,CG]2 | z2 .[A,DF]2 z.D.F.D | z2 .[B,DF]2 z2 .[B,D^G]2 | z2 .[A,CE]2 z2 .[A,CG]2 | % 13
+!p!z2 .[A,EG]2 z2 .[A,CG]2 | z2 .[A,EG]2 z2 .[A,CG]2 | !mp!z2 .[A,DF]2 z2 .[A,DF]2 | z2 .[A,DF]2 z2 .[A,DF]2 | % 17
+z2 .[G,B,E]2 z2 .[G,B,E]2 | !to:.88!z2 .[G,B,E]2 z2 .[G,B,E]2 | !p!z2 .[A,DF]2 z2 .[A,CG]2 | z2 .[A,DF]2 .[A,DF]2 z2 | % 21
+!at!!mp!.[A,DF]2 .[A,DF]2 .[A,CG]2 .[A,CG]2 | [A,D]2 .F.D .F.D .F.D | .[FA]2 .[FA]2 .[Ac]2 .[Ac]2 | .[DF]2 .[DF]2 .[CE]2 z2 | % 25
+z.[DG] z.[DG] z.[DG] z.[DG] | z.[DF] z.[DF] z.[DF] z.[DF] | z2 .[A,EG]2 z2 .[A,DF]2 | .[Ac]2 .[CE]2 .[Ac]2 z2 | % 29
+!p!.[A,DF]2 .[A,DF]2 .[A,CG]2 .[A,CG]2 | [A,D]2 .F.D .F.D .F.D | .[FA]2 .[FA]2 .[Ac]2 .[Ac]2 | .[DF]2 .[DF]2 .[CE]2 z2 | % 33
+!mp!z.[DG] z.[DG] z.[DG] z.[DG] | z.[DF] z.[DF] z.[DF] z.[DF] | z2 .[A,EG]2 z2 .[A,DF]2 | .[Ac]2 .[CE]2 .[Ac]2 z2 | % 37
+!p!z2 .Cz .[EG]z .[EG]z | z2 .[DF]z .[DF]z .[DF]z | z2 .[CE]z .[EG]z .[EG]z | z2 .[DF]z .[DF]z .[DF]z | % 41
+!mp!z.[DG] z.[DG] z.[DG] z.[DG] | z.D z.D z.D z.D | z2 .[EG]2 z2 .[EG]2 | .[DF]2 .[DF]2 z4 | % 45
+!p!z2 .Cz .[EG]z .[EG]z | z2 .[DF]z .[DF]z .[DF]z | z2 .[CE]z .[EG]z .[EG]z | z2 .[DF]z .[DF]z .[DF]z | % 49
+!mp!z.[DG] z.[DG] z.[DG] z.[DG] | z.D z.D z.D z.D | z2 .[EG]2 z2 .[EG]2 | .[DF]2 .[DF]2 z4 | % 53
+!p!z2 .[A,DF]2 z2 .[A,CG]2 | z2 .[A,DF]2 z.D.F.D | z2 .[A,CG]2 z2 .[A,DF]2 | z2 .[A,CE]2 z2 .[A,CE]2 | % 57
+z2 .[A,DF]2 z2 .[A,CG]2 | z2 .[A,DF]2 z.D.F.D | z2 .[B,DF]2 z2 .[B,D^G]2 | z2 .[A,CE]2 z2 .[A,CG]2 | % 61
+z2 .[A,EG]2 z2 .[A,CG]2 | z2 .[A,EG]2 z2 .[A,CG]2 | !mp!z2 .[A,DF]2 z2 .[A,DF]2 | z2 .[A,DF]2 z2 .[A,DF]2 | % 65
+z2 .[G,B,E]2 z2 .[G,B,E]2 | !to:.88!z2 .[G,B,E]2 z2 .[G,B,E]2 | !p!z2 .[A,DF]2 z2 .[A,CG]2 | z2 .[A,DF]2 [A,DF]4 | % 69
+V:lh piano clef=bass w=1.0
+.D,2 z2 .A,,2 z2 | .D,2 z2 .D,2 z2 | .C,2 z2 .D,2 z2 | .A,,2 z2 .A,,2 z2 | % 1
+.D,2 z2 .A,,2 z2 | .D,2 z2 .D,2 z2 | .D,2 z2 .E,2 z2 | .A,,2 z2 .A,,2 z2 | % 5
+.D,2 z2 .A,,2 z2 | .D,2 z2 .D,2 z2 | .C,2 z2 .D,2 z2 | .A,,2 z2 .A,,2 z2 | % 9
+.D,2 z2 .A,,2 z2 | .D,2 z2 .D,2 z2 | .D,2 z2 .E,2 z2 | .A,,2 z2 .A,,2 z2 | % 13
+.C,2 z2 .E,2 z2 | .C,2 z2 .A,,2 z2 | .D,2 z2 .A,,2 z2 | .D,2 z2 .A,,2 z2 | % 17
+.G,,2 z2 .B,,2 z2 | .E,2 z2 .G,,2 z2 | .A,,2 z2 .A,,2 z2 | .D,2 z2 .D,2 z2 | % 21
+.D,2 .D,2 .E,2 .E,2 | .F,2 z2 .F,2 z2 | .[D,A,]2 .[D,A,]2 .[A,,A,]2 .[A,,A,]2 | .[D,A,]2 .[D,A,]2 .[A,,A,]2 z2 | % 25
+.G,z .B,z .G,z .B,z | .F,z .A,z .F,z .A,z | .C,2 z2 .D,2 z2 | .[A,,A,]2 .A,2 .[A,,A,]2 z2 | % 29
+.D,2 .D,2 .E,2 .E,2 | .F,2 z2 .F,2 z2 | .[D,A,]2 .[D,A,]2 .[A,,A,]2 .[A,,A,]2 | .[D,A,]2 .[D,A,]2 .[A,,A,]2 z2 | % 33
+.G,z .B,z .G,z .B,z | .F,z .A,z .F,z .A,z | .C,2 z2 .D,2 z2 | .[A,,A,]2 .A,2 .[A,,A,]2 z2 | % 37
+.A,,.A, z.A, z.A, z.A, | .D,.A, z.A, z.A, z.A, | .A,,.A, z.A, z.A, z.A, | .D,.A, z.A, z.A, z.A, | % 41
+.G,z .B,z .G,z .B,z | .D,z .[F,A,]z .D,z .[F,A,]z | .G,2 .B,2 .A,2 .A,,2 | .[D,A,]2 .D,2 .[D,,D,]2 z2 | % 45
+.A,,.A, z.A, z.A, z.A, | .D,.A, z.A, z.A, z.A, | .A,,.A, z.A, z.A, z.A, | .D,.A, z.A, z.A, z.A, | % 49
+.G,z .B,z .G,z .B,z | .D,z .[F,A,]z .D,z .[F,A,]z | .G,2 .B,2 .A,2 .A,,2 | .[D,A,]2 .D,2 .[D,,D,]2 z2 | % 53
+.D,2 z2 .A,,2 z2 | .D,2 z2 .D,2 z2 | .C,2 z2 .D,2 z2 | .A,,2 z2 .A,,2 z2 | % 57
+.D,2 z2 .A,,2 z2 | .D,2 z2 .D,2 z2 | .D,2 z2 .E,2 z2 | .A,,2 z2 .A,,2 z2 | % 61
+.C,2 z2 .E,2 z2 | .C,2 z2 .A,,2 z2 | .D,2 z2 .A,,2 z2 | .D,2 z2 .A,,2 z2 | % 65
+.G,,2 z2 .B,,2 z2 | .E,2 z2 .G,,2 z2 | .A,,2 z2 .A,,2 z2 | .D,2 z2 [D,,D,]4 | % 69

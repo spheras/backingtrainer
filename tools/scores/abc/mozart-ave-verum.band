@@ -1,0 +1,30 @@
+% The strings of Mozart for two hands (rh, violins; lh, viola and bass); where they only double the sopranos, rh has altos and tenors
+M:4/4
+L:1/8
+K:D
+V:rh piano w=1.0
+!p![A,D]2 A,2 [A,D]2 [CE]2 | [DF]2 [A,D]2 [DF]2 [EG]2 | [FA]2 F2 [Fd]2 F2 | [B,E]4 [B,E]4 | % 1
+E2 G2 F2 E2 & A,4 A,4 | E2 D2 F2 A2 & A,4 D4 | A2 E2 E2 [EA]2 & C6 C2 | [DFA]2 [Fd]2 [Ge]2 [EG]2 | % 5
+[EG]4 [DF]4 | [A,CE]2 [A,C]2 [A,C]2 [CE]2 | [CE]2 [Ee]2 [Ec]2 [CA]2 | [CE]2 [DE]2 [DE^G]2 [DE]2 | % 9
+[B,E]2 [Ee]2 [Ed]2 [D^GB]2 | [D^G]2 [CA]2 [CA]2 [CA]2 | !<(!d2 d4 [^Gd]2 | [EA]4!<)! [DF]2 [CF]2 | % 13
+[B,E]2 [EA]2 [DE]2 [D^G]2 | [A,CE]2 [EA]2 !mp![Ee-]4 | e2 d2 e2 f2 & A2 A4 A2 | A4 {c}B3 A & C2 E2 D2 E2 | % 17
+!dim![CA]2 [CE]2 [A,C]2 [CE]2 | !p![EA]2 E2 [CE]2 [CE]2 | [CE]4 [CE]2 [=CE]2 | [=CE]2 [_B,E]2 [A,E]2 [G,E]2 | % 21
+[G,E]2 [A,=F]2 [A,F]4 | [B,D]2 [B,D]2 [DG]2 [B,DG]2 | [CE]2 [D=F]2 [EA]2 [CE]2 | [CE]4 [D=F][CE] [B,DF]2 | % 25
+[CE]2 [A,C]2 [B,D]2 [CE]2 | [A,D]4 [A,D]4 | D2 C2 D2 E2 | E6 [CE]2 | % 29
+E2 D2 C2 F2 | F6 [DF]2 | !<(![DF]2 [DG]2 [DF]2 [DE]2!<)! | [A,D]4 [A,C]4 | % 33
+G2 G4 G2 & D4 x4 | !<(!d2 d4 [Fd]2 & x4 F2 x2 | [DG]4 [=CF]4!<)! | !mf![B,E]2 [DE]2 [CE]2 [B,E]2 | % 37
+[A,E]2 [A,D][A,C] [A,D]2 [G,D]2 | !dim![A,D]4 !to:.9![G,C]4 | !at!!p!D2 F2 [FA]4- | [FA]2 [B,D]2 [EG]2 [B,E-G]2 | % 41
+!to:.8!F4 E3 D/E/ & E2 D4 C2 | [A,D]8 |] % 45
+V:lh piano clef=bass w=1.05
+[D,F,]6 [D,A,]2 | [D,A,]2 [D,F,]2 [D,A,]2 [D,A,]2 | [D,A,]4 [D,A,]4 | D,4 D,4 | % 1
+C,4 C,4 | [D,A,]4 D,4 | [A,,A,]6 A,,2 | [D,A,]2 [D,A,]2 [C,A,]2 [C,A,]2 | % 5
+D,2 D,2 F,2 D,2 & A,8 | A,,2 A,2 E,2 C,2 | [A,,A,]4 A,4 | A,2 B,2 B,4 | % 9
+^G,4 E,4 | [^E,B,]2 [F,A,]2 [F,A,]4 | z2 A,2 [B,,^G,]2 [B,,B,]2 | C,4 D,2 D,2 | % 13
+[E,B,]8 | [A,,A,]6 C,2 | [F,C]2 [F,D]2 [E,C]2 [^D,B,]2 | E,4 [E,^G,]4 | % 17
+A,,4 [A,,E,]2 [A,,A,]2 | A,,4 A,4 | A,2 G,2 G,4 | =C,8 | % 21
+=C,2 =F,2 F,4 | =F,8 | E,2 [D,_B,]2 C,2 A,,2 | _B,,4 A,,2 ^G,,2 | % 25
+[A,,E,]2 A,4 G,E, | D,8 | [G,B,]6 [G,B,]2 | [G,B,]2 [F,A,]2 [E,G,]2 A,2 | % 29
+[A,C]6 [A,C]2 | [A,C]2 [G,B,]2 [F,A,]2 B,2 | B,4 A,2 ^G,2 | A,4 A,,4 | % 33
+[B,,G,]4 z4 | z2 B,2 [A,=C]4 | _B,4 A,4 | ^G,8 | % 37
+G,4 F,2 B,,2 | A,,8 | [D,F,A,]4 z2 F,,2 | B,,6 G,,2 | % 41
+[A,,A,]4 [A,,G,]4 | [D,,D,F,]8 |] % 45

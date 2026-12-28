@@ -1,0 +1,36 @@
+% Mozart, Sonata K. 331, third movement, with its repeats written out. The flute has the upper line; the piano has it in five of the repeats, and then the flute rests
+X:1
+T:Turkish March
+C:Wolfgang Amadeus Mozart
+M:2/4
+L:1/8
+K:C
+V:1
+"^Allegretto"!p!(B/A/^G/A/ | c)z (d/c/B/c/ | e)z (f/e/^d/e/ | b/a/^g/a/ b/a/g/a/) | c'2!,! .a.c' | {ga}Lb.a .g.a | {ga}Lb.a .g.a | {ga}Lb.a .g.^f | % 1
+e2 !p!(B/A/^G/A/ | c)z (d/c/B/c/ | e)z (f/e/^d/e/ | b/a/^g/a/ b/a/g/a/) | c'2!,! .a.c' | {ga}Lb.a .g.a | {ga}Lb.a .g.a | {ga}Lb.a .g.^f | % 9
+e2 !mf!.e.f | .g.g (a/g/f/e/) | d.G .e.f | .g.g (a/g/f/e/) | d2!,! .c.d | .e.e (f/e/d/c/) | B.E .c.d | .e.e (f/e/d/c/) | % 17
+B2 !p!(B/A/^G/A/ | c)z (d/c/B/c/ | e)z (f/e/^d/e/ | b/a/^g/a/ b/a/g/a/) | c'2!,! .a.b | .c'.b .a.^g | .a.e .f.d | c2 (TB3/2A//B// | % 25
+A2) z2 | z4 | z4 | z4 | z4 | z4 | z4 | z4 | % 33
+z2 !p!(B/A/^G/A/ | c)z (d/c/B/c/ | e)z (f/e/^d/e/ | b/a/^g/a/ b/a/g/a/) | c'2!,! .a.b | .c'.b .a.^g | .a.e .f.d | c2 (TB3/2A//B// | % 41
+A2) !f!ab | [K:A]Lc'2 ab | c'b ag | fg ab | ge!,! ab | Lc'2 ab | c'b ag | fb ge | % 49
+a2 !f!ab | Lc'2 ab | c'b ag | fg ab | ge!,! ab | Lc'2 ab | c'b ag | fb ge | % 57
+a2 !p!(c'/d'/c'/b/) | (a/b/a/g/) (f/a/g/f/) | (^e/f/g/e/) (c/^d/e/c/) | (f/^e/f/g/) (a/g/a/b/) | (c'/^b/c'/b/) (c'/d'/c'/=b/) | (a/b/a/g/) (f/a/g/f/) | (e/f/g/e/) (c/^d/e/c/) | (^d/e/f/d/) (^B/c/d/B/) | % 65
+c2 z2 | z4 | z4 | z4 | z4 | z4 | z4 | z4 | % 73
+z2 !mf!(e/d/c/B/) | (A/B/c/d/ e/f/g/a/) | (a/g/f/e/) (e/d/c/B/) | (A/B/c/d/ e/f/g/a/) | (^a.b)!,! (e/d/c/B/) | (A/B/c/d/ e/f/g/a/) | (a/g/f/e/) (e/d/c/B/) | (c/e/A/c/) (B/d/G/B/) | % 81
+A2 !p!(c'/d'/c'/b/) | (a/b/a/g/) (f/a/g/f/) | (^e/f/g/e/) (c/^d/e/c/) | (f/^e/f/g/) (a/g/a/b/) | (c'/^b/c'/b/ c'/b/c'/^a/) | (d'/c'/d'/c'/ d'/c'/d'/c'/) | (d'/c'/b/a/) (g/a/b/g/) | (a/b/c'/f/) (^e/f/g/e/) | % 89
+f2 z2 | z4 | z4 | z4 | z4 | z4 | z4 | z4 | % 97
+z2 !p!(c'/d'/c'/b/) | (a/b/a/g/) (f/a/g/f/) | (^e/f/g/e/) (c/^d/e/c/) | (f/^e/f/g/) (a/g/a/b/) | (c'/^b/c'/b/ c'/b/c'/^a/) | (d'/c'/d'/c'/ d'/c'/d'/c'/) | (d'/c'/b/a/) (g/a/b/g/) | (a/b/c'/f/) (^e/f/g/e/) | % 105
+f2 !f!ab | Lc'2 ab | c'b ag | fg ab | ge!,! ab | Lc'2 ab | c'b ag | fb ge | % 113
+a2 !f!ab | Lc'2 ab | c'b ag | fg ab | ge!,! ab | Lc'2 ab | c'b ag | fb ge | % 121
+a2 !p!(B/A/^G/A/ | [K:C]c)z (d/c/B/c/ | e)z (f/e/^d/e/ | b/a/^g/a/ b/a/g/a/) | c'2!,! .a.c' | {ga}Lb.a .g.a | {ga}Lb.a .g.a | {ga}Lb.a .g.^f | % 129
+e2 z2 | z4 | z4 | z4 | z4 | z4 | z4 | z4 | % 137
+z2 !mf!.e.f | .g.g (a/g/f/e/) | d.G .e.f | .g.g (a/g/f/e/) | d2!,! .c.d | .e.e (f/e/d/c/) | B.E .c.d | .e.e (f/e/d/c/) | % 145
+B2 !p!(B/A/^G/A/ | c)z (d/c/B/c/ | e)z (f/e/^d/e/ | b/a/^g/a/ b/a/g/a/) | c'2!,! .a.b | .c'.b .a.^g | .a.e .f.d | c2 (TB3/2A//B// | % 153
+A2) z2 | z4 | z4 | z4 | z4 | z4 | z4 | z4 | % 161
+z2 !p!(B/A/^G/A/ | c)z (d/c/B/c/ | e)z (f/e/^d/e/ | b/a/^g/a/ b/a/g/a/) | c'2!,! .a.b | .c'.b .a.^g | .a.e .f.d | c2 (TB3/2A//B// | % 169
+A2) !f!ab | [K:A]Lc'2 ab | c'b ag | fg ab | ge!,! ab | Lc'2 ab | c'b ag | fb ge | % 177
+a2 !f!ab | Lc'2 ab | c'b ag | fg ab | ge!,! ab | Lc'2 ab | c'b ag | fb ge | % 185
+a2 !f!Lc'3/2c'/ | {cea}Lc'4 | {cea}Lc'4!,! | (d'/c'/b/c'/) (d'/c'/b/c'/) | {fa}Ld'4 | {d'}.c'{d'}.c' {d'}.c'{d'}.c' | Lb3!,! .e' | {cea}Lc'4 | % 193
+{cea}Lc'4!,! | (d'/c'/b/c'/) (d'/c'/b/c'/) | {fa}Ld'4 | {d'}Lc'4 | {c'}.b{c'}.b {c'}.b{c'}.b | a2!,! !p!.c'3/2.c'/ | {cea}Lc'4 | {cea}Lc'4!,! | % 201
+(d'/c'/b/c'/) (d'/c'/b/c'/) | {fa}Ld'4 | {d'}.c'{d'}.c' {d'}.c'{d'}.c' | Lb3!,! .e' | !f!{cea}Lc'4 | {cea}Lc'4!,! | (d'/c'/b/c'/) (d'/c'/b/c'/) | {fa}Ld'4 | % 209
+{d'}Lc'4 | {c'}.b{c'}.b {c'}.b{c'}.b | La3!,! c' | La3 e' | La3!,! c' | !ff!.a.c' .a.e' | La2 La2 | La2 z2 | % 217

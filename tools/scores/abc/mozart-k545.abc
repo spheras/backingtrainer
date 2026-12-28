@@ -1,0 +1,27 @@
+% Mozart, Sonata facile K. 545, first movement, with its two repeats. The flute has the right hand; in the chain of scales it takes turns with the piano
+X:1
+T:Sonata facile
+C:Wolfgang Amadeus Mozart
+M:4/4
+L:1/8
+K:C
+V:1
+|: "^Allegro"!p!(c4 e2 g2 | B3 c/d/ c2) z2 | (a4 g2 c'2 | g2 Tfe/f/ e2) z2 | % 1
+!mf!A(B/c/ d/e/f/g/) (a/g/f/e/ d/c/B/A/) | G z z2 z4 | F(G/A/ B/c/d/e/) (f/e/d/c/ B/A/G/F/) | E z z2 z4 | % 5
+D(E/F/ G/A/B/^c/) (d/A/B/c/ d/e/f/g/) | !<(!(a/b/c'/b/ a/g/f/e/) (f/g/a/g/ f/e/d/c/)!<)! | !f!.B.g .e.c .d.g .e.c | .d2 .g2 .G2 z2 | % 9
+z8 | !p!(d'b g3)(a/b/ a).g | {a}(g3/2^f/ f2) z4 | (d'b g3)(a/b/ a).g | % 13
+{a}(g3/2^f/ f2) z4 | !mf!d'2 z/(d'/b/g/) e2 z/(e/g/e/) | c'2 z/(c'/a/^f/) d2 z/(d/f/d/) | b2 z/(b/g/e/) c2 z/(c/e/c/) | % 17
+a2 z/(a/^f/d/) B2 z/(g/d/B/) | !p!(A4 {B}c2 {^d}e2 | {^g}a3) (b//a//^g//a// .c').a .c'.a!,! | !<(!(bg)d'4(c'/b/a/g/)!<)! | % 21
+!f!Ta8{ga} | g2 (g/d/g/b/ d'/b/g/b/) (c'/a/^f/a/) | g2 z2 z4 | z2 b2 g2 z2 :|: | % 25
+z2 !f!(g/d/g/_b/ d'/b/g/b/) (c'/a/^f/a/) | g2 z2 z4 | z4 z/!p!(g/_b/a/ g/f/e/d/) | ^c2 z2 z/(^c'/e'/d'/ c'/_b/a/g/) | % 29
+f2 !f!(d/A/d/f/ a/f/d/f/) (g/e/^c/e/) | d2 z2 z4 | z/!mf!(D/E/F/ G/A/B/^c/) d2 z2 | z/(B/c/d/ e/^f/^g/a/) b2 z2 | % 33
+z/(a/e'/d'/ c'/b/a/g/) f2 z2 | z/(g/d'/c'/ b/a/g/f/) e2 z2 | z/(f/c'/b/ a/g/f/e/) d2 z2 | z/!dim!(e/b/a/ ^g/f/e/d/) c2 z2 | % 37
+z/!p!(_B/d/c/ B/A/G/F/) !<(!(E/F/G/A/ B/c/d/e/!<)! | !mf!f4) (a2 c'2 | e3 f/g/ f2) z2 | (d'4 c'2 f'2 | % 41
+c'2 T_ba/b/ a2) z2 | d(e/f/ g/a/_b/c'/) (d'/c'/b/a/ g/f/e/d/) | c z z2 z4 | _B(c/d/ e/f/g/a/) (_b/a/g/f/ e/d/c/B/) | % 45
+A z z2 z4 | !f!a2 z4 a2 | g2 z4 g2 | f2 z4 f2 | % 49
+e2 z4 e2 | !mf!d/(D/E/F/ G/A/B/^c/) (d/A/B/c/ d/e/f/g/) | !<(!(a/b/c'/b/ a/g/f/e/) (f/g/a/g/ f/e/d/c/)!<)! | !f!.B.g .e.c .d.g .e.c | % 53
+.d2 .g2 .G2 z2 | z8 | !p!(ge c3)(d/e/ d).c | {d}(c3/2B/ B2) z4 | % 57
+(ge c3)(d/e/ d).c | {d}(c3/2B/ B2) z4 | !mf!g2 z/(g/e/c/) A2 z/(A/c/A/) | f2 z/(f/d/B/) G2 z/(g/b/g/) | % 61
+e'2 z/(e'/c'/a/) f2 z/(f/a/f/) | d'2 z/(d'/b/g/) e2 z/(c'/g/e/) | !p!(d4 {^c}d2 {^c}d2) | !<(!(a4 {^g}a2 {^g}a2)!,! | % 65
+g(a/b/ c'/d'/e'/d'/) (c'/b/a/g/ f/e/d/c/)!<)! | !f!Td8{cd} | c2 (c/G/c/e/ g/e/c/e/) (f/d/B/d/) | c2 z2 z4 | % 69
+z2 c'2 c2 z2 :| % 73

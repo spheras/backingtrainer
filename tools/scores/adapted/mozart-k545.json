@@ -1,0 +1,19 @@
+{
+  "title": "Sonata facile",
+  "subtitle": "K. 545 · first movement · originally for piano",
+  "composer": "Wolfgang Amadeus Mozart",
+  "key": "C",
+  "bpm": 124,
+  "beat": 1,
+  "palette": ["#24506b", "#7fb6c9", "#fff3cf"],
+  "ambience": "bubbles",
+  "pedal": false,
+  "about": "Mozart entered it in his catalogue in June 1788 as “a little sonata for beginners”, the same day as his great symphony in E flat. Nobody has ever found it that easy: everything is so clear that everything can be heard. The flute has the right hand, in its key and at its height, and in the scales you and the piano take turns, so that you can breathe. The left hand is Mozart's, with some soft basses added below. Play the scales with even fingers and a steady stream of air, always going towards the note where they land.",
+  "rights": "Work in the public domain. Arranged for flute and piano for this app from two transcriptions of the MuseScore community in the PDMX dataset, given to the public domain (CC0).",
+  "es": {
+    "title": "Sonata fácil",
+    "subtitle": "K. 545 · primer movimiento · original para piano",
+    "about": "Mozart la apuntó en su catálogo en junio de 1788 como «una pequeña sonata para principiantes», el mismo día que su gran sinfonía en mi bemol. A nadie le ha parecido nunca tan fácil: todo es tan claro que se oye todo. La flauta lleva la mano derecha, en su tono y a su altura, y en las escalas el piano y tú os turnáis para que puedas respirar. La mano izquierda es la de Mozart, con algunos bajos suaves añadidos por debajo. Toca las escalas con los dedos iguales y el aire constante, siempre hacia la nota en la que terminan."
+  },
+  "excused": {}
+}

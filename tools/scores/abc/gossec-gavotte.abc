@@ -1,0 +1,26 @@
+% Gossec, Gavotte in D: the flute has the tune, whole; the piano the basses, the plucked chords and the pedal
+X:1
+T:Gavotte in D
+C:François-Joseph Gossec
+M:4/4
+L:1/8
+K:D
+V:1
+"^Allegretto"!p!(ab).a.f (ga).g.e | .d2 {c'}.d'2 .d2 z2 | (ga).g.e (fg).f.d | .e2 {^g}.a2 .A2 z2 | % 1
+(ab).a.f (ga).g.e | .d2 {c'}.d'2 .d2 z2 | (f2 dB) (d2 B^G) | .A2 {^g}.a2 .A2 z2 | % 5
+!mp!(ab).a.f (ga).g.e | .d2 {c'}.d'2 .d2 z2 | (ga).g.e (fg).f.d | .e2 {^g}.a2 .A2 z2 | % 9
+(ab).a.f (ga).g.e | .d2 {c'}.d'2 .d2 z2 | (f/g/fdB) (d/e/dB^G) | .A2 {^g}.a2 .A2 z2 | % 13
+!p!(eg)(fa) (gf)(ed) | .c2 .e2 .g2 z2 | !mp!(fa)(gb) (ag)(fe) | .d2 .f2 .a2 z2 | % 17
+!mf!(ba)(ag) (gf)(fe) | "^rit.".e2 .g2 .b2 z2 | !p!(af)(cd) (ge)(Bc) | .d2 {c'}.d'2 .d2 z2 | % 21
+"^a tempo"!mf!.f2 .f2 .g2 .g2 | (ad'c'd' a2) z2 | .d2 .d2 .e2 .e2 | (f/a/^g/a/ b/a/=g/f/) (eA)(cA)!,! | % 25
+(B2 dB) (b2 B2) | (A2 dA) (a2 A2) | (g2 A2) (f2 A2) | e2 (e/f/g/f/) e2 z2 | % 29
+!p!.f2 .f2 .g2 .g2 | (ad'c'd' a2) z2 | .d2 .d2 .e2 .e2 | (f/a/^g/a/ b/a/=g/f/) (eA)(cA)!,! | % 33
+!<(!(B2 dB) (b2 B2) | (A2 dA) (a2 A2)!<)! | !mf!(g2 A2) (f2 A2) | e2 (e/f/g/f/) e2 z2 | % 37
+"_delicato"!p!g2 (g/f/e/d/) .cz .c'z | .d'z .Az d2 z2 | g2 (g/f/e/d/) .cz .c'z | .d'z .dz f2 z2 | % 41
+!mp!B2 (d/c/B/A/) .Gz .bz | A2 (A/B/A/G/) .Fz .az | !mf!g2 (b/a/g/f/) .ez .c'z | .d'2 .d2 .D2 z2 | % 45
+!p!g2 (g/f/e/d/) .cz .c'z | .d'z .Az d2 z2 | g2 (g/f/e/d/) .cz .c'z | .d'z .dz f2 z2 | % 49
+!mp!B2 (d/c/B/A/) .Gz .bz | A2 (A/B/A/G/) .Fz .az | !mf!g2 (b/a/g/f/) .ez .c'z | .d'2 .d2 .D2 z2 | % 53
+"_con grazia"!p!(ab).a.f (ga).g.e | .d2 {c'}.d'2 .d2 z2 | (ga).g.e (fg).f.d | .e2 {^g}.a2 .A2 z2 | % 57
+(ab).a.f (ga).g.e | .d2 {c'}.d'2 .d2 z2 | (f/g/fdB) (d/e/dB^G) | .A2 {^g}.a2 .A2 z2 | % 61
+(eg)(fa) (gf)(ed) | .c2 .e2 .g2 z2 | !mp!(fa)(gb) (ag)(fe) | .d2 .f2 .a2 z2 | % 65
+!mf!(ba)(ag) (gf)(fe) | "^rit.".e2 .g2 .b2 z2 | !p!(af)(cd) (ge)(Bc) | .d2 {c'}.d'2 d4 |] % 69

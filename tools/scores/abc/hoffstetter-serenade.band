@@ -1,0 +1,42 @@
+% The three lower strings, plucked: the quavers of the second violin and the viola above, the cello below. The harp part of the source, with its basses mended
+M:4/4
+L:1/8
+K:C
+V:rh piano w=1.0
+z2 | !p!.[CE].[EG].E.[EG] .[CE].[EG].E.[EG] | .[CF].[FA].F.[FA] .[CF].[FA].F.[FA] | .[CE].[EG].C.[EG] .D.[DF].D.[DF] | % 1
+.E.[EG].E.[EG] .[DF].G.[DF].D | .[CE].[EG].E.[EG] .D.[DF].D.[DF] | .[CE].[EG].E.[EG] .[CE].[EG].E.[EG] | .[CE].[EG].E.[EG] .[CE].[EG].E.[EG] | % 5
+.[CF].[FA].F.[FA] .[CF].[FA].F.[FA] | .[CE].[EG].C.[EG] .D.[DF].D.[DF] | .E.[EG].E.[EG] .[DF].G.[DF].D | .[CE].[EG].E.[EG] .D.[DF].D.[DF] | % 9
+.[CE].[EG].E.[EG] .[CE].[EG].E.[EG] | !mp!.C.[EG].C.[EG] .D.[DG].D.[DG] | .C.[EG].C.[EG] .D.^F.D.F | .D.[DG].D.[DG] .D.[DG].D.[DG] | % 13
+.[CE].[EG].E.[EG] .[EG].A.[EG].A | !mp!.[D^F].A.[DF].A .[_EG].^c.[EG].c | !p!.[D^F].A.[DF].A .[_EG].^c.[EG].c | .^F.A.F.A .F.A.F.A | % 17
+!mp!.D.[GB].[DG].[GB] .D.[GB].[DG].[GB] | .[D^F].[FA].[DF].[FA] .[DF].[FA].[DF].[FA] | .D.[GB].[DG].[GB] .D.[GB].[DG].[GB] | .[D^F].A.[DF].A .F.A.F.A | % 21
+!p!.D.[GB].[DG].[GB] .D.[GB].[DG].[GB] | .[D^F].[FA].[DF].[FA] .[DF].[FA].[DF].[FA] | .D.[GB].[DG].[GB] .[CD].[^FA].[CD].[FA] | .[B,D].G.[B,D].G .[B,D].G.[B,D].G | % 25
+.B,.[DG].B,.[DG] .C.[D^F].C.[DF] | .B,.[DG].B,.[DG] .B,.[DG].B,.[DG] | .B,.[DG].B,.[DG] .C.[D^F].C.[DF] | .B,.[DG].B,.[DG] .C.[D^F].C.[DF] | % 29
+.B,.[DG].B,.[DG] .C.[D^F].C.[DF] | .B,.D.B,.D .[B,D]2z2 | !mp!.B,.[DG].B,.[DG] .B,.[DG].B,.[DG] | .C.[EG].C.[EG] .C.[EG].C.[EG] | % 33
+.B,.[DG].B,.[DG] .C.[EG].C.[EG] | .B,.[DG].B,.[DG] .[B,DG].G.[CA].^F | .B,.[DG].B,.[DG] .B,.[DG].B,.[DG] | .C.[EG].C.[EG] .C.[EG].C.[EG] | % 37
+!p!.B,.[DG].B,.[DG] .C.[EG].C.[EG] | .B,.[DG].B,.[DG] .G.F.E.D | .[CE].[EG].E.[EG] .[CE].[EG].E.[EG] | .[CF].[FA].F.[FA] .[CF].[FA].F.[FA] | % 41
+.[CE].[EG].C.[EG] .D.[DF].D.[DF] | .E.[EG].E.[EG] .[DF].G.[DF].D | .[CE].[EG].E.[EG] .D.[DF].D.[DF] | .[CE].[EG].E.[EG] .[CE].[EG].E.[EG] | % 45
+!mp!.[^CE].A.[CE].A .[CE].A.[CE].A | .[DF].A.[DF].A .[DF].A.[DF].A | .[DF].G.[DF].G .[DF].G.[DF].G | .[CE].G.[CE].G .[CE].G.[CE].G | % 49
+!p!.[B,D].G.[B,D].G .[CE].G.[CE].G | .[B,D].G.[B,D].G .[CE].G.[CE].G | .B,.[DG].B,.[DG] .D.[DG].[C_E].[E^F] | !p!.B,.[DG].B,.[DG] .D.[DG].[C_E].[E^F] | % 53
+!mp!.B,.[DG].[DF].G .[C_E].G.[CE].^F | !p!.B,.[DG].B,.[DG] .[B,DG].G.F.D | !mp!.[CE].[EG].E.[EG] .[CE].[EG].E.[EG] | .[DF].G.[DF].G .[DF].G.[DF].G | % 57
+.[CE].[EG].E.[EG] .[CE].[EG].E.[EG] | .[B,D].G.[B,D].G .G.F.E.D | !p!.[CE].[EG].E.[EG] .[CE].[EG].E.[EG] | .[DF].G.[DF].G .[DF].G.[DF].G | % 61
+.[CE].[EG].E.[EG] .[DF].G.[DF].G | .[CE].[EG].E.[EG] .[CE].[EG].E.[EG] | .[CE].[EG].C.[EG] .[DF].G.[DF].G | !mp!.[CE].[EG].E.[EG] .[CE].[EG].E.[EG] | % 65
+.[CE].[EG].C.[EG] .[DF].G.[DF].G | !p!.[CE].G.[CE].G .[DF].G.[DF].G | .[CE].G.[CE].G .[DF].G.[DF].G | !pp!.[B,DFG].[DFG].[DF].D .[CE]2z2 | % 69
+V:lh piano clef=bass w=1.0
+z2 | .[C,E,]2z2 .[C,E,]2z2 | .[C,F,]2z2 .[C,F,]2z2 | .[C,E,]2z2 .[G,,D,]2z2 | % 1
+.[C,E,]2z2 .[B,,D,]2z2 | .[C,E,]2z2 .[G,,D,]2z2 | .[C,E,]2z2 .[C,E,]2z2 | .[C,E,]2z2 .[C,E,]2z2 | % 5
+.[C,F,]2z2 .[C,F,]2z2 | .[C,E,]2z2 .[G,,D,]2z2 | .[C,E,]2z2 .[B,,D,]2z2 | .[C,E,]2z2 .[G,,D,]2z2 | % 9
+.[C,E,]2z2 .[C,E,]2z2 | .[C,E,]2z2 .[B,,D,]2z2 | .[A,,E,]2z2 .[D,A,]2.[^F,A,]2 | .[G,B,]2z2 .[B,,D,]2z2 | % 13
+.[C,G,]2z2 .[^C,A,]2z2 | .[D,A,]2z2 ._E,2z2 | .[D,A,]2z2 ._E,2z2 | .[D,A,]2.^F,.A, .D2z2 | % 17
+.[G,B,]2z2 .[G,,D,]2z2 | .[D,A,]2z2 .[D,A,]2.D,2 | .[G,B,]2z2 .[G,,D,]2z2 | .[D,A,]2z2 .D.C.B,.A, | % 21
+.[G,B,]2z2 .[G,,D,]2z2 | .[D,A,]2z2 .[D,A,]2.D,2 | .[G,B,]2z2 .[D,A,]2.D,2 | .G,2.D,2 .G,,2z2 | % 25
+.[G,,D,]2z2 .[D,A,]2z2 | .[G,,D,]2z2 .[G,,D,]2z2 | .[G,,D,]2z2 .[D,A,]2.D,2 | .[G,,D,]2z2 .[D,A,]2.D,2 | % 29
+.[G,,D,]2z2 .[D,A,]2.D,2 | .G,2.D,2 .G,,2z2 | .G,2z2 .G,,2z2 | .G,2z2 .G,,2z2 | % 33
+.B,,2z2 .C,2.E,2 | .G,2z2 .G,,2z2 | .G,2z2 .G,,2z2 | .G,2z2 .G,,2z2 | % 37
+.B,,2.G,,2 .C,2z2 | .[G,,D,]2z2 .G,.D.C.B, | .[C,E,]2z2 .[C,E,]2z2 | .[C,F,]2z2 .[C,F,]2z2 | % 41
+.[C,E,]2z2 .[G,,D,]2z2 | .[C,E,]2z2 .[B,,D,]2z2 | .[C,E,]2z2 .[G,,D,]2z2 | .[C,E,]2z2 .[C,E,]2z2 | % 45
+.[^C,A,]2z2 .[A,,E,]2z2 | .[D,A,]2z2 .[D,A,]2.C,2 | .[B,,G,]2z2 .[G,,D,]2z2 | .[C,G,]2z2 .[C,G,]2.E,2 | % 49
+.[G,,D,]2z2 .[C,G,]2z2 | .[G,,D,]2z2 .[G,,E,]2z2 | .[G,,D,]2z2 .B,,2.C,2 | .B,,2.G,,2 .B,,2.C,2 | % 53
+.[G,,D,]2z2 .[C,G,]2.[_A,,_E,]2 | .[G,,D,]2z2 .[G,,D,]2z2 | .[C,E,]2z2 .[C,E,]2z2 | .[B,,G,]2z2 .[G,,D,]2z2 | % 57
+.[C,E,]2z2 .E,2.C,2 | .[G,,D,]2z2 .G,.D.C.B, | .[C,E,]2z2 .[C,E,]2z2 | .[B,,G,]2z2 .[G,,D,]2z2 | % 61
+.[C,E,]2z2 .[G,,D,]2z2 | .[C,E,]2z2 .[C,E,]2z2 | .[C,E,]2z2 .[G,,D,]2z2 | .[C,E,]2z2 .[C,E,]2z2 | % 65
+.[C,E,]2z2 .[G,,D,]2z2 | .[C,G,]2z2 .[G,,D,]2z2 | .[C,G,]2z2 .[G,,D,]2z2 | .G,,2.[G,B,]2 .[C,G,]2z2 | % 69

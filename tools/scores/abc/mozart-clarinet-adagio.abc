@@ -1,0 +1,33 @@
+% Mozart, Clarinet Concerto K. 622, second movement. The flute has the clarinet part, in its key; the notes under C4 go up an octave with their phrase, and in the last bars of the two tuttis (26-32, 77-82) it plays what Mozart gave to the first flute
+X:1
+T:Adagio from the Clarinet Concerto
+C:Wolfgang Amadeus Mozart
+M:3/4
+L:1/8
+K:D
+V:1
+"^Adagio"!p!(A2 d3f) | (fe d2) z2 | (A3d fa) | (ag f2) z2 | % 1
+(e3a fa)!,! | (e3a Bf) | A4 {c}(B3/2A/) | A2 z4 | % 5
+z6 | z6 | z6 | z6 | % 9
+z6 | z6 | z6 | z6 | % 13
+!mp!(f3e dc) | B2 z4 | (g3f ed) | c2 z4 | % 17
+!<(!(a3g fe | d)!<)!g !mf!(g3f) | (f/e/g/e/ d2) {f}(e3/2d/) | d2 z4 | % 21
+z6 | !f!(b3a gf) | e2 z4 | (c'3b a^g) | % 25
+f2 z4 | z2 (g3f) | (e/b/g/e/ d2) {f}(e3/2d/) | d2 z4 | % 29
+!p!(f3/2d/ a3) (f/d/) | c2 e2 z2 | !<(!(d'//b//^g//e//d//B//^G//E// D)&!<)!(f ed) | (B3/2^B/ c2) z2 | % 33
+(e3 a/^g/) (f/e/d/c/) | (c/d/^A/B/ B2) z2 | (!turn!c3/2d/) (!turn!e3/2f/) (gc) | (e2 d2) z2 | % 37
+!mp!E2 b2 (b/^g/e/d/) | (^B/c/d/^d/ e/f/^g/a/) (^e/f/=d/=B/)!,! | (A3^A Be) | (d3/2e//d// c2) z2 | % 41
+!mf!E2 (E/F//^G//A/G/ F/E/)(d/c/) | (^A2 B2) z2 | ((3c/B/A/(3B/c/d/ (3e/d/c/(3d/e/f/) (g/a/b/c/) | (e2 d2) z2 | % 45
+d2 (d//e//f//e//d//c//B//A//) ((3^G/F/E/(3d/c/B/) | A z !mp!!<(!e4 | B z f4!<)! | !mp!!<(!((3E/^E/F/(3G/^G/A/ (3^A/B/^B/(3c/d/^d/ (3e/=f/^f/(3g/^g/a/!<)!) | % 49
+!f!TB6{AB} | A2 z4 | !p!A2 (A//C//E//A//C//E//A//c//) (A//B//c//d//e//f//^g//a//) | !f!^g2 z4 | % 53
+!p!B2 (B//D//E//^G//D//E//G//B//) (G//A//B//c//d//e//f//^g//) | !f!=g2 z4 | !mf!Hg6!,! | !p!(A2 d3f) | % 57
+(fe d2) z2 | (A3d fa) | (ag f2) z2 | (e3a fa)!,! | % 61
+(e3a Bf) | A4 {c}(B3/2A/) | A2 z4 | !mp!(f3e dc) | % 65
+B2 z4 | (g3f ed) | c2 z4 | !<(!(a3g fe | % 69
+d2)!<)! !mf!(g3f) | (f/e/g/e/ d2) {f}(e3/2d/) | d2 z4 | z6 | % 73
+!f!(b3a gf) | e2 z4 | (c'3b a^g) | f2 z4 | % 77
+z2 (g3f) | (e/b/g/e/ d2) {f}(e3/2d/) | d2 z2 !p!(A/c/d/f/ | a2) (a/^g/=g/e/) (g/f/)(f/d/)!,! | % 81
+!pp!a2 (a/^g/=g/e/) (g/f/)(f/d/)!,! | !p!(B//^d//e//g//^a//b//g//e// =d2) {f}(e3/2d/) | d2 z2 ((3D/F/A/(3d/f/a/ | a2) (a/^g/=g/e/) (g/f/)(f/d/)!,! | % 85
+!pp!A2 (A/^G/=G/E/) (G/F/)(F/D/)!,! | !mp!E(b ag fe) | !<(!((3d/A/B/(3=c/^c/d/ (3^d/e/^e/(3f/g/^g/ a/)(g/=g/f/)!<)! | !mf!Te6{de} | % 89
+d2 z2 !p!(d/c/(3e/d/B/) | (A4 ^G=G) | F2 z2 ((3E/G/F/(3E/G/B/) | A3 (A Bc) | % 93
+!pp!Md2 Md2 Md2 | d4 z2 |] % 97

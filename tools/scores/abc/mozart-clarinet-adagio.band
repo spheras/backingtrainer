@@ -1,0 +1,56 @@
+% Reduced for two hands from the full score: rh, the violins (and the wind in the tuttis); lh, violas, cellos and basses
+M:3/4
+L:1/8
+K:D
+V:rh piano w=1.0
+!p![DF][A,A] [DF][A,A] [DF][A,A] | [CG][A,A] [DF][A,A] [DF][A,A] | [DF][A,A] [DF][A,A] [DF][A,A] | [CE][A,A] [DF][A,A] [DF][A,A] | % 1
+[CE][A,A] [CE][A,A] [DF][A,A] | [CE][A,A] [CE][A,A] [B,D][DF] | [A,C][CE] [A,C][CE] [^G,D][B,E] | ([A,C][GB] [FA][EG] [DF][CE]) | % 5
+!f!A2 d3f & F2 FA FA | fe d2 z2 & GA FA FA | A3d fa & F2 FA FA | ag f2 z2 & EA FA FA | % 9
+e3a fa & EA EA FA | e3a Bf & EA EA DF | A4 {c}B3/2A/ & CE CE DE | !dim!([CA][GB] [FA][EG] [DF][CE]) | % 13
+!p![DF][A,D] [DF][A,D] [DF][A,D] | ([B,D][GB]2[FA] [EG][A,^DF]) | [EG][B,E] [EG][B,E] [EG][B,E] | ([CE][Ac]2[^GB] [FA][B,^E^G]) | % 17
+!cresc![FA][A,C] B,[B,E] [A,C][B,G] | [DF]D E[EA] A[FA] | [B,E][EG] [DF][FA] [A,C][CE] | !<(!([A,D][GB] [FA][EG] [DF][CE])!<)! | % 21
+!f!f3e dc & FD [Fd][Ec] [DB][CA] | ([DB][GB]2[FA] [EG][A,^DF]) | g3f ed & [GB]E [GB][FA] [EG][DF] | ([Ec][Ac]2[^GB] [FA][B,^E^G]) | % 25
+a3g fe & [Ac]F [Ac][GB] [FA][EG] | d3/2g/ x4 & [DF]D [A,E][EA] [A,D][DA] | [B,E][EGB] [DF][FA] [A,CG][CEG] | !dim!([FAd][GB] [FA][EG] [DF][CE]) | % 29
+!p!z.[A,DF] .[A,DF].[A,DF] .[A,DF].[A,DF] | z.[A,CE] .[A,CE].[A,CE] .[A,CE].[A,CE] | z[^G,B,D]2 [^G,DF][^G,CE][^G,B,D] | [^G,B,]3/2[G,^B,]/ [A,C]2 z2 | % 33
+z[EA] [CE][EA] [CE][EA] | z[DF] [B,D][DF] [B,D][DF] | z[A,G] [CE][A,G] [CE][A,G] | z[FA] [DF][FA] [DF][FA] | % 37
+z[DB] [B,D][DB] [B,D][EB] | .[A,C]z .[EA]z .[DF]z | z[CE] [A,C][CE] [B,D][^G,B,] | [D^G]2 [CA][A,C]2[B,D] | % 41
+[CE]A .eA .a[EA] | zF .fB .b[FB] | zG .gc .c'[Gc] | zA .ad .d'[Ad] | % 45
+zE .dB .b[Ed] | !<(!z([A,C] [CE][EG] [Ac][ce])!<)! | !<(!z([B,D] [DF][FB] [Bd][df])!<)! | !p!!<(!z.[E,A,C] .[E,A,C].[E,A,C] .[E,A,C].[E,A,C]!<)! | % 49
+!mf![E,A,B,]2 [E,^G,B,]2 [D,^G,B,]2 | !f![A,C][CEA]2[EAc]2[Ace] | [Aca]!p!.[A,C] .[A,C].[A,C] .[A,C].[A,C] | !f![^G,B,D][B,D^G]2[D^GB]2[^GBd] | % 53
+[Bd^g]!p!.[^G,D] .[G,D].[G,D] .[G,D].[G,D] | !f![G,CE][CEG]2[EGc]2[Gce] | !to:.9![ceg]2 z4 | !at!!pp![DF][A,A] [DF][A,A] [DF][A,A] | % 57
+[CG][A,A] [DF][A,A] [DF][A,A] | [DF][A,A] [DF][A,A] [DF][A,A] | [CE][A,A] [DF][A,A] [DF][A,A] | [CE][A,A] [CE][A,A] [DF][A,A] | % 61
+[CE][A,A] [CE][A,A] [B,D][DF] | [A,C][CE] [A,C][CE] [^G,D][B,E] | ([A,C][GB] [FA][EG] [DF][CE]) | !p![DF][A,D] [DF][A,D] [DF][A,D] | % 65
+([B,D][GB]2[FA] [EG][A,^DF]) | [EG][B,E] [EG][B,E] [EG][B,E] | ([CE][Ac]2[^GB] [FA][B,^E^G]) | !cresc![FA][A,C] B,[B,E] [A,C][B,G] | % 69
+[DF]D E[EA] A[FA] | [B,E][EG] [DF][FA] [A,C][CE] | !<(!([A,D][GB] [FA][EG] [DF][CE])!<)! | !f!f3e dc & [FA][FA]2[FA] [FB]F | % 73
+([DGB][GB]2[FA] [EG][A,^DF]) | g3f ed & [GB][GB]2[GB] [Gc]^G | ([Ec][Ac]2[^GB] [FA][B,^E^G]) | a3g fe & [Ac][Ac]2[Ac] [Ad]A | % 77
+d3/2g/ [_Bd]2 [=c^d]2 & [FA]G DG ^DA | [B,E][EGB] [DF][FA] [A,CG][CEG] | [FAd]!dim!.[DFA] .[DFA].[DFA] .[DFA].[DFA] | !p!z[EGA] [EGA][EGA] [FA][FA] | % 81
+!pp!z[EGA] [EGA][EGA] [FA][FA] | !p!z[B,EG] [A,DF][A,DF] [G,A,C][G,A,C] | [F,A,D][F,A,D] [F,A,D][F,A,D] [F,A,D][F,A,D] | z[G,A,E] [G,A,E][G,A,E] [F,A,D][F,A,D] | % 85
+!pp!z[Aeg] [Aeg][Aeg] [Adf][Adf] | !p![GBe]2 z([EG] [FA][GB]) | !<(!z.[A,DF] .[A,DF].[A,DF] .[A,DF].[A,DF]!<)! | !mp![A,DE]/[A,DE]/[A,DE]/[A,DE]/ [A,CE]2 [G,CE]2 | % 89
+!p![F,D]2 z2 ([G,B,]3/2G/) | ([A,F]4 [A,=F][^A,E]) | [B,D]2 z2 !pp!.[gb]z | .[dfa]z .[Adf]z !to:.85!.[Ge]z | % 93
+[fad']6- | [fad']2 z4 | % 97
+V:lh piano clef=bass w=1.05
+[D,A,]6 | [A,,A,]2 [D,A,]2 z2 | [D,A,]6 | [A,,A,]2 [D,A,]2 z2 | % 1
+[A,,A,]6 | [A,,A,]4 [D,F,]2 | E,2 E,2 E,2 | [A,,E,]2 z4 | % 5
+D,,A, DA, D,,A, | A,,[A,C] D,,A, DA, | D,,A, DA, D,,A, | A,,[A,C] D,,A, DA, | % 9
+A,,A, CA, DA, | A,,A, CA, D,,[F,B,] | E,,[A,C] E,[A,C] E,[^G,B,] | [A,,,A,,]2 z4 | % 13
+[D,F,]6 | G,2 [A,=C]2 B,2 | [E,G,]6 | A,2 [B,D]2 C2 | % 17
+[F,A,]2 G,2 A,2 | B,2 C2 D2 | G,2 A,2 [A,,G,]2 | [D,F,]2 z4 | % 21
+[D,,D,]3[E,,E,] [F,,F,]2 | [G,,G,]2 [A,=C]2 B,2 | E,2 [E,,E,][F,,F,] [G,,G,][^G,,^G,] | [A,,A,]2 [B,D]2 C2 | % 25
+[F,,F,]3[G,,G,] [A,,A,][^A,,^A,] | [B,,,B,,]2 [C,,C,]2 [D,,D,]2 | [G,,G,]2 [A,,A,]2 A,,2 | [D,,D,]2 z4 | % 29
+[D,,D,]2 z4 | [A,,,A,,]2 z4 | [E,,E,]6 | [E,,E,]2 A,,(A, E,D,) | % 33
+A,6 & C,2 x4 | A,6 & D,2 x4 | A,6 & E,2 x4 | A,6 & F,2 x4 | % 37
+[^G,,E,]6 | .[A,,E,]z .[C,A,]z .[D,B,]z | [E,,E,]6 | ([^E,B,]2 [F,A,])([F,A,] [=E,^G,][D,F,]) | % 41
+C,A, CA, CA, | D,B, DB, DB, | E,A, CA, CA, | F,A, DA, DA, | % 45
+^G,,E, B,E, B,E, | [A,,,A,,]2 z4 | [D,,D,]2 z4 | [E,,E,]2 z4 | % 49
+E,,2 E,,2 E,,2 | [A,,A,]2 [E,,E,]2 [C,,C,]2 | [A,,,A,,]2 z4 | [A,,A,]2 [A,,,A,,]2 [A,,A,]2 | % 53
+[A,,,A,,]2 z4 | [A,,A,]2 [E,,E,]2 [C,,C,]2 | [A,,,A,,]2 z4 | [D,A,]6 | % 57
+[A,,A,]2 [D,A,]2 z2 | [D,A,]6 | [A,,A,]2 [D,A,]2 z2 | [A,,A,]6 | % 61
+[A,,A,]4 [D,F,]2 | E,2 E,2 E,2 | [A,,E,]2 z4 | [D,F,]6 | % 65
+G,2 [A,=C]2 B,2 | [E,G,]6 | A,2 [B,D]2 C2 | [F,A,]2 G,2 A,2 | % 69
+B,2 C2 D2 | G,2 A,2 [A,,G,]2 | [D,F,]2 z4 | [D,,D,]3[C,,C,] [B,,,B,,][A,,,A,,] | % 73
+[G,,G,]2 [A,=C]2 B,2 | [E,,E,]3[D,,D,] [C,,C,][B,,,B,,] | [A,,A,]2 [B,D]2 C2 | [F,,F,]3[E,,E,] [D,,D,][C,,C,] | % 77
+[B,,,B,,]2 [_B,,,_B,,]2 [A,,,A,,]2 | [G,,G,]2 [A,,A,]2 A,,2 | [D,,D,]2 z4 | C4 D2 | % 81
+C4 D2 | [G,,G,]2 [A,,A,]2 A,,2 | D,2 z4 | C,4 D,2 | % 85
+C,4 D,2 | G,,2 z4 | A,,2 z4 | A,,2 A,,2 A,,2 | % 89
+B,,2 z4 | z6 | z4 .[G,,E,]z | [A,,,A,,]6 | % 93
+.[D,F,]z .[A,,F,]z .[F,,F,]z | [D,,D,]2 z4 | % 97

@@ -1,0 +1,19 @@
+% Brahms, Waltz op. 39 no. 15 in the version for one piano: the flute has the upper note of the sixths, and the piano all the rest. Its repeat is written out
+X:1
+T:Waltz in A flat
+C:Johannes Brahms
+M:3/4
+L:1/8
+K:Ab
+V:1
+"_dolce"!p!(c3A) (Ac) | (c3A) (Ac) | (de/d/ c2 B2) | (c3A)!,! (Ae) | % 1
+!<(!(f3c) (ce) | (f3c) (ce)!<)! | !mp!(gf e2 =d2) | !>(!(e3G)!>)!!,! (Gc) | % 5
+!p!(c3A) (Ac) | (c3A) (Ac) | (de/d/ c2 B2) | (c3A)!,! (Ae) | % 9
+!<(!(f3c) (ce) | (f3c) (ce)!<)! | !mp!(gf e2 =d2) | (e3c)!,! (ce) | % 13
+!mp!(e3B) (Be) | (e3c)!,! (ce) | !<(!(a3e) (ea) | (a3f)!,! (fa) | % 17
+(b3f) (fa)!<)! | !mf!(ag f2 e2)!,! | !p!(c3A) (Ac) | (c3A) (Ac) | % 21
+(de/d/ c2 B2) | (c3A)!,! (Ae) | !<(!(f3c) (ce) | (f3c) (ce)!<)! | % 25
+!mp!(ae d2 B2) | A2 z(c ce) | !mp!(e3B) (Be) | (e3c)!,! (ce) | % 29
+!<(!(a3e) (ea) | (a3f)!,! (fa) | (b3f) (fa)!<)! | !mf!(ag f2 e2)!,! | % 33
+"_leggiero"!p!c'2 (3z(Ac (3ac'a) | c'2 (3z(Ac (3ac'a) | (d'e'/d'/ c'2 b2) | c'2 (3z(Ac (3ac')c' | % 37
+!<(!f'2 (3z(Ac (3ac')c' | f'2 (3z(Ac (3ac')c'!<)! | !mf!(a'e' d'2 !dim!b2 | a4) z2 |] % 41

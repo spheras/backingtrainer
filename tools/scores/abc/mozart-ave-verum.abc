@@ -1,0 +1,20 @@
+% Mozart, Ave verum corpus K. 618 (1791): the flute has the sopranos, an octave higher; the piano has the strings and the other voices
+X:1
+T:Ave verum corpus
+C:Wolfgang Amadeus Mozart
+M:4/4
+L:1/8
+K:D
+V:1
+"^Adagio"z8 | z8 | "_sotto voce"!p!(a4 d'2 f2 | a2 ^g2 =g4)!,! | % 1
+(g2 b2 a2 g2 | g2 f2 f4)!,! | (e6 e2 | f2)!,! (f2 g2 g2) | % 5
+(g4 f2) f2 | e8!,! | !mp!(e6 a2 | a2 ^g2 g4)!,! | % 9
+(e2 ^g4 b2 | b2 a2 a2)!,! a2 | !<(!(d'8- | d'2!<)! !mf!c'2 b2 a2)!,! | % 13
+(a4 ^g2) g2 | a4 z4 | z8 | z8 | % 17
+z8 | !p!(a6 a2 | a2 _b2 b4)!,! | (_b2 d'2 =c'2 b2 | % 21
+_b2 a2 a4)!,! | (g6 g2 | g2 _b2 a2 g2 | g4 =fe f2) | % 25
+e4 z4 | !p!(f6 f2 | f2 e2 d2)!,! (g2 | g6 g2 | % 29
+g2 f2 e2)!,! !<(!(a2 | a8- | a2 g2 a2!<)! !mf!b2)!,! | (f4 e3 f | % 33
+g4) !mp!g4!,! | !<(!(d'8- | d'4 ^d'4 | !<)!!f!e'2 b2 c'2 d'2)!,! | % 37
+(c'2 ba d'2 g2) | !dim!(f4 e3) e | !p!d8 | z8 | % 41
+z8 | z8 |] % 45

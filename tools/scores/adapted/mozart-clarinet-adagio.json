@@ -1,0 +1,19 @@
+{
+  "title": "Adagio from the Clarinet Concerto",
+  "subtitle": "K. 622 · second movement · originally for clarinet and orchestra",
+  "composer": "Wolfgang Amadeus Mozart",
+  "key": "D",
+  "bpm": 50,
+  "beat": 1,
+  "palette": ["#2b3555", "#93a4cf", "#fbe9cf"],
+  "ambience": "stars",
+  "trim": {"flute": 1},
+  "about": "Mozart finished this concerto in October 1791, two months before he died, for his friend the clarinettist Anton Stadler. You play the part of the clarinet in its own key; what goes too low for the flute sounds an octave higher. The piano has the strings, and when the orchestra answers you, you have what Mozart gave to the first flute. The tune is very simple: each phrase is one long breath that grows towards its middle and rests on its last note, without an accent on it. In the central part, let the quick notes be as calm as the slow ones.",
+  "rights": "Work in the public domain. Arranged for flute and piano for this app from a transcription of the full score by the MuseScore community in the PDMX dataset, given to the public domain (CC0); the reduction of the orchestra for the piano is ours.",
+  "es": {
+    "title": "Adagio del Concierto para clarinete",
+    "subtitle": "K. 622 · segundo movimiento · original para clarinete y orquesta",
+    "about": "Mozart terminó este concierto en octubre de 1791, dos meses antes de morir, para su amigo el clarinetista Anton Stadler. Tocas la parte del clarinete en su mismo tono; lo que es demasiado grave para la flauta suena una octava más arriba. El piano hace de cuerda y, cuando la orquesta te contesta, tocas lo que Mozart escribió para la primera flauta. La melodía es muy sencilla: cada frase es una sola respiración larga que crece hacia el centro y descansa en la última nota, sin acentuarla. En la parte central, deja que las notas rápidas sean tan tranquilas como las lentas."
+  },
+  "excused": {}
+}
