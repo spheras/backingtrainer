@@ -6003,6 +6003,21 @@ def fit(a):
     mic, speakers = g.evaluate(kept)
     print("   the microphone takes", mic, speakers)
     assert mic is not None and 0.09 < mic < 0.17 and speakers[0]["byEar"]
+    # The speaker is set and the microphone is known: from now on nothing is corrected, with the instrument nor with fingers
+    set_ = speakers[0]["delay"]
+    g.wait_for_selector(".fin .bt.open")
+    for way in ("Con tu instrumento", "Solo el ritmo"):
+        g.goto(URL)
+        g.click("nav >> text=Biblioteca")
+        a.open("Suenan las campanas", False)
+        g.click("text=Jugar con ella")
+        g.click(f".ways button:has-text('{way}')")
+        g.click(".go")
+        a.wait("window.__run && __app.playing && __app.log[0]", 40)
+        assert g.evaluate("[__run.learns, __run.late, __app.lag]") == [False, 0, set_]
+        g.go_back()
+        g.click(".box .quiet")
+        g.wait_for_selector(".stage", state="detached")
     assert not a.errors, a.errors
 
 

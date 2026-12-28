@@ -77,7 +77,9 @@ export class Catcher {
   /** what is heard now, for whoever wants to show it: a semitone, or 0 */ note = 0;
   private notes: Awaited[];
   private sr: number;
-  constructor(notes: Awaited[], sr: number, tuning = 0) {
+  /** the delay is not known for certain: if all goes late, it is found out */ private seeks: boolean;
+  constructor(notes: Awaited[], sr: number, tuning = 0, seeks = true) {
+    this.seeks = seeks;
     this.notes = notes;
     this.sr = sr;
     this.tune = tuning;
@@ -221,7 +223,7 @@ export class Catcher {
    */
   private seek(out: Caught[]) {
     const { last, notes } = this;
-    if (last.length < C.sure) return;
+    if (!this.seeks || last.length < C.sure) return;
     const at = (d: number, near: number) =>
         last.map((s) => notes.findIndex((n) => n.midi === s.midi && Math.abs(s.from - n.t0 - d) < near)),
       many = (l: number[]) => new Set(l.filter((i) => i >= 0)).size,

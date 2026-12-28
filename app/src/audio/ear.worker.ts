@@ -124,7 +124,8 @@ self.onmessage = (e: MessageEvent) => {
   else if (d.follow !== undefined) {
     follower = d.follow && new Follower(d.follow as Written[], sr / by);
     follower?.go(d.from);
-  } else if (d.await !== undefined) catcher = d.await && new Catcher(d.await as Awaited[], sr / by, d.tuning);
+  } else if (d.await !== undefined)
+    catcher = d.await && new Catcher(d.await as Awaited[], sr / by, d.tuning, d.seeks);
   else if (d.go !== undefined) follower?.go(d.go);
   else if (d.loop) {
     const last = parts.slice(-Math.ceil((14 * sr) / (parts[0]?.mic.length * by || 1))),

@@ -170,7 +170,7 @@ export class Run {
   hits = 0;
   gone = 0;
   /** the note that is being held in each lane */ readonly down = new Map<number, Gem>();
-  /** how late the taps come as a rule: loudspeakers and fingers have their own delay */ late = 0;
+  /** how late the taps come as a rule: loudspeakers and fingers have their own delay. Whoever has said what the speaker takes is believed, and it stays at 0 */ late = 0;
   /** where the points come from: `row` is what the multiplications add */ readonly won = {
     notes: 0,
     row: 0,
@@ -188,6 +188,7 @@ export class Run {
     /** seconds of the recording in a second */ readonly rate = 1,
     /** when each phrase begins, in seconds of the recording */ cuts: number[] = [],
     /** seconds that the news of a note may take to come: a microphone needs to hear some of it */ public wait = 0,
+    /** it gets used to the delay of the taps */ private learns = true,
   ) {
     this.phrases = cuts.map((from) => ({ from, all: 0, hit: 0, won: false }));
     for (const g of gems) {
@@ -235,7 +236,7 @@ export class Run {
   }
   private hit(best: Gem, off: number) {
     best.is = 'hit';
-    this.late = Math.max(-0.06, Math.min(0.2, this.late + off * 0.12));
+    if (this.learns) this.late = Math.max(-0.06, Math.min(0.2, this.late + off * 0.12));
     this.hits++;
     this.streak++;
     this.longest = Math.max(this.longest, this.streak);

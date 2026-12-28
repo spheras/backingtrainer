@@ -145,11 +145,11 @@ export class Ear {
   go(to: number) {
     this.w?.postMessage({ go: to });
   }
-  /** Says which of these notes sound, with the band sounding too, as soon as each one is known. */
-  expect(notes: Awaited[], tuning: number, tell: Listener) {
+  /** Says which of these notes sound, with the band sounding too, as soon as each one is known. `seeks`: the delay is not known for certain, and may be found out */
+  expect(notes: Awaited[], tuning: number, seeks: boolean, tell: Listener) {
     this.caught = tell;
     this.node?.port.postMessage({ size: 1024 });
-    this.w?.postMessage({ await: notes, tuning });
+    this.w?.postMessage({ await: notes, tuning, seeks });
   }
   leave() {
     this.tell = this.caught = null;

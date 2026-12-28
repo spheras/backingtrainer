@@ -154,6 +154,7 @@ async function begin() {
       rate.value,
       phrases(),
       played.value ? WAIT : 0,
+      !settled(),
     );
     written = line.value ? heights(line.value, run.gems, (q) => map.sec(q)) : new Map();
     game.value = run;
@@ -226,6 +227,8 @@ async function play(at: number) {
   raf = requestAnimationFrame(tick);
 }
 let count = { beat: 0.5, n: 4 };
+/** Whoever has set the speaker is believed, and nothing here corrects it: only what the microphone takes is still found out, the first time that it is used */
+const settled = () => speaker.value.delay !== null && (!played.value || settings.micTakes !== null);
 
 /* ── With the instrument ── */
 const ear = new Ear(),
@@ -270,6 +273,7 @@ function listen(at: number) {
   ear.expect(
     of.map(({ t0, t1, midi }) => ({ t0, t1, midi })),
     12 * Math.log2(settings.a4 / 440),
+    !settled(),
     seen,
   );
 }
@@ -331,7 +335,7 @@ async function end() {
     const lag = e.lag;
     void ear
       .loop()
-      .then((x) => x.clear && timeSpeaker(x.delay, lag, ear.latency))
+      .then((x) => x.clear && timeSpeaker(x.delay, lag, ear.latency, speaker.value.delay !== null))
       .catch(() => {});
   }
   result.value = r;

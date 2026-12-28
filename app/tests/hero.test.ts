@@ -155,6 +155,12 @@ describe('a time through a work', () => {
     // From then on, those that come even a little later still are in time
     expect(new Run([gem(5)], 0.12).tap(0, 5.18)).toBeNull();
   });
+  it('believes whoever has set the speaker, and corrects nothing', () => {
+    const l = Array.from({ length: 30 }, (_, i) => gem(i)),
+      r = new Run(l, 0.12, 1, [], 0, false);
+    for (const g of l) r.tap(0, g.at + 0.1);
+    expect([r.hits, r.late, r.said.late]).toEqual([30, 0, 30]);
+  });
   it('gives more for a row, and for a long note that is held', () => {
     expect([0, 9, 10, 35, 99].map(times)).toEqual([1, 1, 2, 4, 4]);
     const r = new Run([gem(0, 0, 2)], 0.12);

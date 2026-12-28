@@ -204,12 +204,13 @@ export function toast(text: string, action?: string, run?: () => void) {
 }
 /** Whether the page to set the speaker by ear is open */
 export const fitting = ref(false);
-/** The speaker has been heard by the microphone. `loop`: seconds that both take; `lag`: what the speaker was counted to take; `said`: what the browser says of the microphone */
-export function timeSpeaker(loop: number, lag: number, said: number) {
+/** The speaker has been heard by the microphone. `loop`: seconds that both take; `lag`: what the speaker was counted to take; `said`: what the browser says of the microphone; `quiet`: nothing is said of the speaker, only the microphone is learnt */
+export function timeSpeaker(loop: number, lag: number, said: number, quiet = false) {
   const s = speaker.value,
     x = weigh({ loop, lag, said, byEar: !!s.byEar, mic: settings.micTakes });
   if (x.is === 'learnt') settings.micTakes = x.mic;
-  else if (x.is === 'late') lateSpeaker(x.real, lag);
+  if (quiet) return;
+  if (x.is === 'late') lateSpeaker(x.real, lag);
   else if (x.is === 'doubt' && !s.doubted) {
     s.doubted = true;
     toast(
