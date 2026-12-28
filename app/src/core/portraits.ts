@@ -1,6 +1,7 @@
 import { person } from './people';
 /** Composers whose face is known: the files in assets/people, by the key of `person` (`tools/bt/bust.py` cuts them out, in grey, all of the same size) */
 const WHO: Record<string, string> = {
+  'Amuedo/J': 'amuedo',
   'Andersen/J': 'andersen',
   'Bach/JS': 'bach',
   'Barre/ML': 'barre',
@@ -88,6 +89,6 @@ export const PAINTERS =
   'E. G. Haussmann (Bach), J. K. Stieler (Beethoven), É. Carjat (Bizet), J.-S. Duplessis (Gluck), G. Lindstrøm (Nielsen), C. Brasch (Brahms), É. Reutlinger (Tchaikovsky), L.-A. Bisson (Chopin), J.-L. David (attr., Devienne), F. Hanfstaengl (Clara Schumann, Wagner), Bayard & Bertall (Gounod), S. Stief (Gruber), B. Denner (Handel), M. D. Oppenheim (Hensel), V. Roscioni (Marcello), E. Pirou (Massenet), J. N. della Croce (Mozart), J. F. Gerhard (Quantz), H. Manuel (Satie), W. A. Rieder (Schubert), J. Kriehuber (Schumann), C. F. Doerr (Silcher), Ellis & Walery (Sullivan), V. D. Preisler (Telemann), C. Bardua (Weber), Atelier Nadar (Debussy), F. Coghetti (Donizetti), K. Bryullov (attr., Glinka), A. Vestier (Gossec), H. Biow (Liszt), Gavo Studio (Mascagni), E. Magnus (Mendelssohn), Kubey-Rembrandt (Rachmaninoff), J. Aved (attr., Rameau), V. Serov (Rimsky-Korsakov), C. Reutlinger (Saint-Saëns), C.-L. Klary (Scriabin); the painters and photographers of Bellini, Joplin, MacDowell, Ravel, Tárrega and Vivaldi are not known';
 /** Engravings made for the app with an image generator (`tools/bt/drawn.py`) */
 export const DRAWN =
-  'Boismortier, La Barre, Fauré, Gariboldi, Gaubert, Gonzaga, Haydn, Köhler, Liliʻuokalani, Purcell, Silva, Tegnér, Valentine, Work';
+  'Amuedo, Boismortier, La Barre, Fauré, Gariboldi, Gaubert, Gonzaga, Haydn, Köhler, Liliʻuokalani, Purcell, Silva, Tegnér, Valentine, Work';
 /** Those of them with an imagined face, which the credits say */
 export const IMAGINED = 'Boismortier, La Barre, Gariboldi, Gaubert, Silva, Valentine';
