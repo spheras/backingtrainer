@@ -36,6 +36,7 @@ import { BarLight, Cursor, Frame } from '../fx/cursor';
 import { voice } from '../audio/voice';
 import { drone } from '../audio/drone';
 import type { Facts, Raw } from '../core/recording';
+import PrintSheet from '../ui/PrintSheet.vue';
 import RecordingSheet from '../ui/RecordingSheet.vue';
 import { Ear, type Expected, type Heard, type Place, type Report } from '../audio/ear';
 import { along, lead, returns, type Step } from '../core/trail';
@@ -103,7 +104,7 @@ const phase = ref<'loading' | 'ready' | 'playing' | 'failed'>('loading'),
   error = ref(''),
   count = ref(0),
   counting = ref(false),
-  sheet = ref<'' | 'speed' | 'mix' | 'view' | 'speaker' | 'loop' | 'ear' | 'taken'>('');
+  sheet = ref<'' | 'speed' | 'mix' | 'view' | 'speaker' | 'loop' | 'ear' | 'taken' | 'print'>('');
 const info = shallowRef<PieceInfo>(),
   parsed = shallowRef<Parsed>(),
   done = shallowRef<Session | null>(null);
@@ -3017,6 +3018,9 @@ const rated = (r: Rating) => {
           @update:model-value="settings.zoom = $event / 100"
       /></label>
       <button class="btn soft wr" @click="jots"><Icon name="pencil" />{{ t('Write on the score') }}</button>
+      <button v-if="!hand" class="btn soft pr" @click="sheet = 'print'">
+        <Icon name="file" />{{ t('Print it or save it as a PDF') }}
+      </button>
       <template v-if="jot.marks.length">
         <Toggle v-model="settings.marks" :label="t('My marks')" />
         <button class="btn soft" @click="wipe"><Icon name="trash" />{{ t('Delete all my marks') }}</button>
@@ -3068,6 +3072,7 @@ const rated = (r: Rating) => {
         }}
       </p>
     </Sheet>
+    <PrintSheet v-if="sheet === 'print'" :card="card" :part="part" :parsed="parsed" @close="sheet = ''" />
     <SpeakerSheet v-if="sheet === 'speaker'" @close="sheet = ''" />
     <RecordingSheet
       v-if="sheet === 'taken' && taken"
@@ -3185,6 +3190,10 @@ const rated = (r: Rating) => {
 /* While writing there is no cursor: its frame would look like something chosen */
 .jotting .curs {
   display: none;
+}
+button.pr {
+  width: 100%;
+  margin: 4px 0 8px;
 }
 /* On a phone there is no room for it in the bar: it is in the panel of the score */
 .wr {

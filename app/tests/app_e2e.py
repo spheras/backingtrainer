@@ -2011,6 +2011,95 @@ def head(a, i):
     )
 
 
+def paper(a):
+    "a score on paper: as a PDF and to the printer, from its page and from the stand, with the marks and the names of the notes if they are wanted"
+    g = a.g
+    ASK = "text=Imprimir o guardar en PDF"
+
+    def made():
+        g.wait_for_selector(
+            '.acts button:has-text("Guardar el PDF"):not([disabled])', timeout=20000
+        )
+        time.sleep(0.2)
+        assert not g.locator("dialog [role=alert]").count()
+        return g.locator(".pp img").count()
+
+    def saved(name):
+        g.evaluate("navigator.canShare = undefined")
+        with g.expect_download() as d:
+            g.click("text=Guardar el PDF")
+        b = Path(d.value.path()).read_bytes()
+        assert d.value.suggested_filename == name, d.value.suggested_filename
+        at = int(b.rsplit(b"startxref", 1)[1].split()[0])
+        assert b.startswith(b"%PDF-1.4") and b[at : at + 4] == b"xref"
+        # each object is where the table says
+        rows = b[at:].split(b"\n")
+        for i, r in enumerate(rows[3 : 2 + int(rows[1].split()[1])], 1):
+            assert b[int(r[:10]) :].startswith(b"%d 0 obj" % i), (i, r)
+        assert b"RGB" not in b, "black and white, for any printer"
+        return b.count(b"/Type/Page/"), len(b)
+
+    a.flute()
+    a.enter()
+    a.open("Vals del adiós", stand=False)
+    g.click(ASK)
+    n = made()
+    assert n > 1 and saved("Vals del adiós - Frédéric Chopin.pdf")[0] == n
+    fits(a, "paper")
+    g.click("dialog >> text=Grandes")
+    time.sleep(0.1)
+    more = made()
+    assert more > n, (n, more)
+    g.click("dialog >> text=Pequeñas")
+    time.sleep(0.1)
+    assert made() < more
+    # to the printer: a page for each sheet, of its size, and nothing else
+    g.evaluate("""() => {
+        window.printed = [];
+        const was = document.body.append.bind(document.body);
+        document.body.append = (f) => { was(f); if (f.localName === 'iframe') f.contentWindow.print = () => printed.push([...f.contentDocument.images].map((i) => [i.naturalWidth > 0, i.getBoundingClientRect().height])) };
+    }""")
+    n = g.locator(".pp img").count()
+    g.click("dialog >> text=Imprimirlo")
+    g.wait_for_function("printed.length")
+    l = g.evaluate("printed[0]")
+    assert len(l) == n and all(ok and 1120 < h < 1123 for ok, h in l), l
+    g.keyboard.press("Escape")
+    time.sleep(0.4)
+    g.click('.pc [aria-label="Volver"]')
+    # From the stand, with what the player wrote; and the score that is open goes on being the same
+    a.open("Greensleeves")
+    g.click('.top [aria-label="Escribir en la partitura"]')
+    time.sleep(0.4)
+    g.mouse.click(*head(a, 4)[:2])
+    time.sleep(0.2)
+    g.click('.tray [aria-label="Ojo"]')
+    time.sleep(0.2)
+    g.click('.top [aria-label="Escribir en la partitura"]')
+    time.sleep(0.3)
+    ids = "__stand.parsed().events.map((e) => !!document.getElementById(e.ids[0])).every(Boolean)"
+    assert g.evaluate(ids)
+    g.click('[aria-label="Partitura y efectos"]')
+    g.click("dialog >> " + ASK)
+    ink = "() => document.querySelectorAll('.proof .jot .m').length"
+    assert made() == 1 and g.evaluate(ink) == 1, g.evaluate(ink)
+    whole = saved("Greensleeves - Tradicional inglesa.pdf")[1]
+    g.click("dialog >> text=Mis marcas")
+    time.sleep(0.1)
+    made()
+    assert g.evaluate(ink) == 0
+    bare = saved("Greensleeves - Tradicional inglesa.pdf")[1]
+    assert bare < whole, (bare, whole)
+    g.click("dialog >> text=Nombres de las notas")
+    time.sleep(0.1)
+    made()
+    assert saved("Greensleeves - Tradicional inglesa.pdf")[1] > bare + 2000
+    g.keyboard.press("Escape")
+    time.sleep(0.4)
+    assert g.evaluate(ids), "the stand lost its notes"
+    assert not g.locator(".proof").count()
+
+
 def marks(a):
     "writes on the score: marks stay on their notes when it is laid out again, are kept, undone, hidden, copied, and belong to one person"
     g = a.g
@@ -5484,6 +5573,7 @@ ALL = [
     panels,
     upgrade,
     marks,
+    paper,
     pencils,
     private,
     libraries,

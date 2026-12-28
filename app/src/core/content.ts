@@ -206,6 +206,12 @@ export interface PieceFiles {
   /** null: a piece for one */ backing: ArrayBuffer | null;
   /** only in one's own pieces and in those of some libraries: the rest is played on the spot */ solo: ArrayBuffer | null;
 }
+/** Only what is read, to print it: the recordings are not brought */
+export async function pieceScore(card: PieceCard, part = 1): Promise<ArrayBuffer> {
+  if (card.made) return drillScore(card.id);
+  if (card.imported) return (await (await db()).get('pieces', card.id))!.score.arrayBuffer();
+  return get(card, card.duo && part === 2 ? 'score2.musicxml' : 'score.musicxml');
+}
 export async function pieceFiles(
   card: PieceCard,
   progress: (f: number) => void = () => {},

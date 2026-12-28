@@ -45,6 +45,7 @@ import KidCover from '../ui/KidCover.vue';
 import Icon from '../ui/Icon.vue';
 import KeySignature from '../ui/KeySignature.vue';
 import Level from '../ui/Level.vue';
+import PrintSheet from '../ui/PrintSheet.vue';
 import Stars from '../ui/Stars.vue';
 import Sheet from '../ui/Sheet.vue';
 const p = defineProps<{ card: PieceCard }>();
@@ -78,7 +79,8 @@ const beyond = computed(() => {
 /** As in an exam: the ear on, the guide off, and at its speed */
 const examinable = computed(() => Ear.possible && !p.card.made && !!info.value?.solo?.length),
   mark = computed(() => markOfWork(p.card.id)),
-  open = ref(false);
+  open = ref(false),
+  printing = ref(false);
 function perform() {
   settings.ear = true;
   stand({ rate: 1 });
@@ -246,6 +248,9 @@ async function remove() {
             t('Practise bars {0}–{1}, the ones you repeat most', hard[0] + 1, hard[1] + 1)
           }}
         </button>
+        <button class="btn soft hard" @click="printing = true">
+          <Icon name="file" />{{ t('Print it or save it as a PDF') }}
+        </button>
         <dl>
           <div>
             <dt>{{ t('Level') }}</dt>
@@ -328,6 +333,7 @@ async function remove() {
         </aside>
       </template>
     </div>
+    <PrintSheet v-if="printing" :card="card" @close="printing = false" />
     <WorkMark v-if="open && mark" :of="mark" @close="open = false" />
     <Sheet v-if="asking" :title="t('Delete this piece?')" @close="asking = false"
       ><p>

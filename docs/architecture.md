@@ -46,6 +46,13 @@ It is not recorded: `audio/voice.ts` plays it on the spot from the real notes th
 - What is deleted leaves `{ id, when, gone }`, so that an old copy does not bring it back. A mark that may no longer be true after a correction gets a dashed frame until somebody touches it. Nothing is deleted silently.
 - The names of the fingerings are in `FINGERINGS` (`core/marks.ts`) and `es.ts`.
 
+## The score on paper
+
+- `ui/PrintSheet.vue` lays the piece out again for a sheet, out of sight and always 720 px wide, with the marks of the player drawn by another `jotter`. The stand hands over its own `parsed`: reading the score again would change the ids of the notes that are on the page.
+- `score/flat.ts` takes the drawing out of the page as lines and curves (`Op`), `score/paper.ts` shares the lines of music out among pages, and `score/pdf.ts` writes the file. No library: Verovio only uses paths, and a PDF of paths is a short text.
+- Words are painted as ink at 600 dots an inch, because a font inside a PDF would weigh more than the score. What is seen in the panel, what is printed and what is saved are the same `Op`.
+- All of it in black and white, for any printer: `flat.ts` keeps greys, not colours.
+
 ## The database
 
 `core/db.ts`, version 2. A new store is one more `if (old < n)` in `upgrade`: creating one that exists throws, the app goes on in memory, and everything would seem lost (scenario `upgrade`). For the same reason an app older than the database cannot read it.

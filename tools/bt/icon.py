@@ -59,7 +59,14 @@ def badge(n: int = 96) -> Image.Image:
     return im.resize((n, n), Image.Resampling.LANCZOS)
 
 
+def printed(high: int = 360) -> Image.Image:
+    """The icon in black and white, without a background, for the scores on paper (docs/icon-print.webp, drawn apart)"""
+    im = Image.open(ROOT / "docs/icon-print.webp").convert("LA")
+    return im.resize((round(im.width * high / im.height), high), Image.Resampling.LANCZOS)
+
+
 def main():
+    printed().save(OUT / "print.png", optimize=True)
     badge().save(OUT / "badge.png", optimize=True)
     im = together(1000)
     im = im.crop(im.getchannel("A").point(lambda v: 255 * (v > 20)).getbbox())

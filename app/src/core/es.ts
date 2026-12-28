@@ -367,6 +367,18 @@ export const ES: Record<string, string> = {
   'Play it all': 'Tocar entera',
   Score: 'Partitura',
   'Size of the notes': 'Tamaño de las notas',
+  'Print it or save it as a PDF': 'Imprimir o guardar en PDF',
+  'The score on paper': 'La partitura en papel',
+  'How it looks': 'Cómo queda',
+  'Page {0} of {1}': 'Página {0} de {1}',
+  'Preparing the pages…': 'Preparando las páginas…',
+  'One page': 'Una página',
+  '{0} pages': '{0} páginas',
+  'Save the PDF': 'Guardar el PDF',
+  'Which part': 'Qué voz',
+  Small: 'Pequeñas',
+  Large: 'Grandes',
+  Letter: 'Carta',
   Size: 'Tamaño',
   'Note names': 'Nombres de las notas',
   'Name of the note that sounds': 'Nombre de la nota que suena',
@@ -1337,6 +1349,7 @@ const WITH: Record<string, string> = {
   two: 'dos',
   flute: 'flauta',
   flutes: 'flautas',
+  bassoons: 'fagotes',
   viola: 'viola',
 };
 const NOTES: Record<string, string> = { C: 'Do', D: 'Re', E: 'Mi', F: 'Fa', G: 'Sol', A: 'La', B: 'Si' };
@@ -1350,7 +1363,7 @@ export const PATTERNS: [RegExp, string | ((all: string, ...x: string[]) => strin
   [/^(\d) sharps in the key signature$/, '$1 sostenidos en la armadura'],
   [/^(\d) flats in the key signature$/, '$1 bemoles en la armadura'],
   [
-    /^Work in the public domain\. Arranged for (two flutes|flute(?:, [a-z]+)* and [a-z]+) for this app from (.+)$/,
+    /^Work in the public domain\. Arranged for (two flutes(?: and [a-z]+)?|flute(?:, [a-z]+)* and (?:two )?[a-z]+) for this app from (.+)$/,
     (_, who: string, from) =>
       `Obra en dominio público. Adaptada para ${who.replace(/[a-z]+/g, (x) => WITH[x] ?? (ES[x[0].toUpperCase() + x.slice(1)] ?? x).toLowerCase())} para esta aplicación a partir de ${ARRANGED[from] ?? from}`,
   ],

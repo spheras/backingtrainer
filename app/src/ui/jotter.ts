@@ -64,7 +64,11 @@ const FINGER = 22,
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
 
 /** The player's pencil. It keeps the marks, puts them on their notes and draws them; the stand only says where the notes are. */
-export function jotter(show: (s: Spot) => void, who: () => Profile | null) {
+export function jotter(
+  show: (s: Spot) => void,
+  who: () => Profile | null,
+  /** on paper they are asked for apart */ always = false,
+) {
   const sheet = shallowRef<MarkSheet | null>(null),
     on = ref(false),
     tool = ref<MarkKind>('breath'),
@@ -85,7 +89,7 @@ export function jotter(show: (s: Spot) => void, who: () => Profile | null) {
     /** marks are kept on the notes of the page; this is how far from them they sound */ up = 0;
 
   const marks = computed(() => (sheet.value?.marks ?? []).filter(live)),
-    seen = computed(() => on.value || (settings.marks && marks.value.length > 0)),
+    seen = computed(() => on.value || ((always || settings.marks) && marks.value.length > 0)),
     mark = computed(() => marks.value.find((m) => m.id === chosen.value) ?? null),
     /** fingerings to choose from for the note that is lit */ offers = computed(() =>
       at.value ? fingerings(at.value.midi + up) : [],
