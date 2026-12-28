@@ -3,7 +3,7 @@ import { computed, ref, watch } from 'vue';
 import { t } from '../core/i18n';
 import { foreign, possible } from '../core/instruments';
 import { settings } from '../core/state';
-import { show } from '../core/teachers';
+import { instrument, show, teachers } from '../core/teachers';
 import type { PieceCard } from '../core/types';
 import Icon from './Icon.vue';
 import { drawn } from './instruments';
@@ -12,20 +12,35 @@ import Toggle from './Toggle.vue';
 /** Each instrument has its own works. Here one chooses of which others they are shown too, if they can be played on the one at hand. */
 const p = defineProps<{ pieces: PieceCard[] }>(),
   open = ref(false),
+  /** All those that somebody teaches, with or without a class with them, and also without works yet: a list that left some out seemed broken */
   all = computed(() => {
-    const m = new Map<string, { id: string; by: string; title: string; pic?: string; n: number }>();
+    const m = new Map<
+      string,
+      { id: string; by: string; title: string; pic?: string; n: number; own: number }
+    >();
+    for (const { id: by, instrument: i } of teachers.value)
+      if (i.id !== instrument.value.id && !m.has(i.id))
+        m.set(i.id, { id: i.id, by, title: i.title, pic: drawn(i.id, by), n: 0, own: 0 });
     for (const c of p.pieces) {
-      const x = foreign(c);
-      if (!x || !possible(c)) continue;
-      const { id, title } = x.instrument,
-        y = m.get(id) ?? { id, by: x.id, title, pic: drawn(id, x.id), n: 0 };
-      y.n++;
-      m.set(id, y);
+      const y = m.get(foreign(c)?.instrument.id ?? '');
+      if (!y) continue;
+      y.own++;
+      if (possible(c)) y.n++;
     }
-    return [...m.values()];
+    return [...m.values()].sort((a, b) => b.n - a.n);
   }),
   on = computed(() => all.value.filter((x) => settings.beyond.includes(x.id)));
 watch(all, (l) => l.forEach((x) => void show(x.by)), { immediate: true });
+const says = ({ n, own }: { n: number; own: number }) =>
+  n === 1
+    ? t('1 work that you can play')
+    : n
+      ? t('{0} works that you can play', n)
+      : own
+        ? t('None of its works can be played on yours')
+        : t(
+            'It has no works of its own yet: it plays the ones that are for everybody, which you already see',
+          );
 const set = (id: string, yes: boolean) =>
   (settings.beyond = [...settings.beyond.filter((x) => x !== id), ...(yes ? [id] : [])]);
 </script>
@@ -45,7 +60,7 @@ const set = (id: string, yes: boolean) =>
     <p class="dim">
       {{
         t(
-          'Each instrument has its own works. Of the others, only those that can be played on yours are shown, each with the picture of its instrument.',
+          'Each instrument has its own works. Tick the others that you want to see too, even without a class in them: only what can be played on yours will come, each work with the picture of its instrument.',
         )
       }}
     </p>
@@ -54,7 +69,7 @@ const set = (id: string, yes: boolean) =>
       ><Toggle
         :model-value="settings.beyond.includes(x.id)"
         :label="x.title"
-        :note="x.n === 1 ? t('1 work that you can play') : t('{0} works that you can play', x.n)"
+        :note="says(x)"
         @update:model-value="set(x.id, $event)"
       />
     </div>

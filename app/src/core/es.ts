@@ -360,8 +360,11 @@ export const ES: Record<string, string> = {
   'adapted: an octave lower': 'adaptada: una octava más abajo',
   'Works for other instruments': 'Obras para otros instrumentos',
   'They are not shown': 'No se enseñan',
-  'Each instrument has its own works. Of the others, only those that can be played on yours are shown, each with the picture of its instrument.':
-    'Cada instrumento tiene sus obras. De los demás solo se enseñan las que se pueden tocar con el tuyo, cada una con el dibujo de su instrumento.',
+  'Each instrument has its own works. Tick the others that you want to see too, even without a class in them: only what can be played on yours will come, each work with the picture of its instrument.':
+    'Cada instrumento tiene sus obras. Marca los demás que quieras ver también, aunque no des clase de ellos: solo saldrá lo que se pueda tocar con el tuyo, cada obra con el dibujo de su instrumento.',
+  'None of its works can be played on yours': 'Ninguna de sus obras se puede tocar con el tuyo',
+  'It has no works of its own yet: it plays the ones that are for everybody, which you already see':
+    'Aún no tiene obras propias: toca las que son para todos, que ya ves',
   '1 work that you can play': '1 obra que puedes tocar',
   '{0} works that you can play': '{0} obras que puedes tocar',
   Change: 'Cambiar',
@@ -451,6 +454,7 @@ export const ES: Record<string, string> = {
   Listen: 'Escuchar',
   'Your take': 'Tu toma',
   'Follow me': 'Sígueme',
+  'At a set speed': 'A velocidad fija',
   /* What each button does */
   'And the next one': 'Y el siguiente',
   'What each button does': 'Qué hace cada botón',
@@ -516,8 +520,27 @@ export const ES: Record<string, string> = {
   'The microphone could not be opened': 'No se ha podido abrir el micrófono',
   'The audio could not be started: ': 'No se ha podido arrancar el audio: ',
   'I have not heard you play': 'No te he oído tocar',
-  'I have not heard you play. If you did, get closer to the microphone and turn down what sounds.':
-    'No te he oído tocar. Si has tocado, acércate más al micrófono y baja lo que suena.',
+  'Just listen to it': 'Escucharla entera',
+  'Just listen': 'Solo escuchar',
+  'The whole piece with your part, at its speed, while you follow it on the page. It is not written down as played.':
+    'La obra entera con tu parte, a su velocidad, mientras la sigues en la partitura. No se apunta como tocada.',
+  'You are listening': 'Estás escuchando',
+  'Listen again': 'Oírla otra vez',
+  'Now I play it': 'Ahora la toco yo',
+  'And now, do you play it?': '¿La tocas tú ahora?',
+  'What you listen to is not written down as played.': 'Lo que escuchas no se apunta como tocado.',
+  'It is not written down as played': 'No se apunta como tocada',
+  'I have not heard you play, so I do not write it down.': 'No te he oído tocar, así que no la apunto.',
+  'I did play it': 'Sí que la he tocado',
+  'I was only listening': 'Solo estaba escuchando',
+  'not confirmed': 'sin confirmar',
+  'It sounded to the end. Did you play it?': 'Ha sonado entera. ¿La has tocado tú?',
+  '{0}: it sounded to the end. Did you play it?': '{0}: ha sonado entero. ¿Lo has tocado tú?',
+  'Until you say so it does not count.': 'Hasta que lo digas no cuenta.',
+  'I do not know whether you played it or only listened: until you say so it does not count':
+    'No sé si la tocaste o solo la escuchabas: hasta que lo digas no cuenta',
+  'For next time: get closer to the microphone and turn down what sounds.':
+    'Para la próxima: acércate más al micrófono y baja lo que suena.',
   'I could not hear you well this time. Try headphones, or get closer to the microphone':
     'Esta vez no te he oído bien. Prueba con auriculares o acércate al micrófono',
   'The sound output has changed': 'Ha cambiado la salida de sonido',

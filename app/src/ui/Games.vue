@@ -10,7 +10,7 @@ defineProps<{ answer?: boolean }>();
   <button class="row" @click="go({ hero: '' })">
     <Icon name="spark" :size="22" /><span class="grow"
       ><b>{{ t('Rain of notes') }}</b
-      ><small>{{ t('Tap the melody of a real work, with its band') }}</small></span
+      ><small>{{ t('Tap the melody of a real work as it sounds') }}</small></span
     ><Icon name="next" :size="20" />
   </button>
   <button class="row" @click="go({ wind: '' })">

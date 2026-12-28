@@ -1,12 +1,12 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, shallowRef, watch } from 'vue';
 import { engine } from '../audio/engine';
-import { voice } from '../audio/voice';
+import { bring } from '../audio/bring';
 import cloth from '../assets/cloth.webp';
 import wood from '../assets/floor.webp';
 import { useBusy } from '../core/awake';
 import { folk } from '../core/catalog';
-import { phrasedBy, pieceFiles, pieceInfo, pieceScore } from '../core/content';
+import { pieceFiles, pieceInfo, pieceScore } from '../core/content';
 import { keepGame, playable, scoreOf } from '../core/games';
 import { starsOf, type Best } from '../core/hero';
 import { t } from '../core/i18n';
@@ -146,19 +146,16 @@ async function load() {
   scraps = tear(opened.parsed.bars, info.solo, (q) => map.sec(q), way.value);
   if (!alive) return;
   if (ready?.card !== c.id) {
-    await e.load(f.backing, f.solo, info.duration);
-    if (!alive) return;
-    if (!f.solo) {
-      const x = await voice(
-        await phrasedBy(c, info.played?.[0] ?? info.solo),
-        (q) => map.sec(q),
-        e.ctx,
-        info.duration,
-        (p) => (progress.value = 0.5 + p * 0.4),
-      );
-      if (!alive) return;
-      await e.join(x);
-    }
+    const all = await bring(
+      e,
+      c,
+      info,
+      map,
+      f,
+      () => alive,
+      (p) => (progress.value = 0.5 + p * 0.4),
+    );
+    if (!all) return;
   }
   progress.value = 0.92;
   await strange();

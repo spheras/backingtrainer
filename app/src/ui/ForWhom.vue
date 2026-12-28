@@ -10,7 +10,7 @@ import Instruments from './Instruments.vue';
 import Sheet from './Sheet.vue';
 import Theirs from './Theirs.vue';
 /** For which instrument the pieces are being shown, and a way to change it; and of one of them, how far that takes it from its original */
-const p = defineProps<{ card?: PieceCard }>(),
+const p = defineProps<{ card?: PieceCard; /** of a duet, the voice that is played */ part?: 1 | 2 }>(),
   emit = defineEmits<{ changed: [] }>(),
   open = ref(false),
   never = computed(() => !!p.card && !possible(p.card)),
@@ -24,7 +24,7 @@ const p = defineProps<{ card?: PieceCard }>(),
   ),
   notes = computed(() => {
     if (!p.card) return [];
-    const { page, sound } = moved(p.card),
+    const { page, sound } = moved(p.card, p.part),
       l = other.value ? [t('Your instrument now: {0}, with {1}.', ...mine.value)] : [];
     if (never.value) return [...l, t('It has notes that are impossible on your instrument.')];
     if (page % 12)
@@ -35,7 +35,7 @@ const p = defineProps<{ card?: PieceCard }>(),
       l.push(t('The page is the original, and on your instrument it sounds an octave higher.'));
     else if (sound < 0)
       l.push(t('The page is the original, and on your instrument it sounds an octave lower.'));
-    if (!fits(p.card)) l.push(t('It has very high notes for your instrument.'));
+    if (!fits(p.card, undefined, p.part)) l.push(t('It has very high notes for your instrument.'));
     return l;
   });
 </script>
@@ -46,7 +46,7 @@ const p = defineProps<{ card?: PieceCard }>(),
     :class="{ never }"
     @click="open = true"
   >
-    <Theirs v-if="card && other" :card="card" /><Face v-else :size="48" /><span class="grow"
+    <Theirs v-if="card && other" :card="card" :part="part" /><Face v-else :size="48" /><span class="grow"
       ><b>{{
         of
           ? t('Work for {0}, from the library of {1}', of.instrument.title.toLowerCase(), of.name)

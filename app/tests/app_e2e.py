@@ -1210,7 +1210,7 @@ def follow(a):
     a.wait("__stand.ear.on")
     a.shot("follow1")
     assert (
-        g.locator(".ctl button").count() == 2 and g.locator(".solo button").count() == 1
+        g.locator(".ctl button").count() == 2 and g.locator(".solo button").count() == 2
     )
     g.click(".go")
     g.wait_for_selector('.live >> text="Toca cuando quieras"')
@@ -1673,6 +1673,10 @@ def phrasing(a):
     away = "https://tutti-academy.github.io/tutti-recorder/"
     a.flute()
     a.flute(away, site=FLUTE.parent.parent / "tutti-recorder/site")
+    a.flute(
+        away.replace("recorder", "melodica"),
+        site=FLUTE.parent.parent / "tutti-melodica/site",
+    )
     a.enter()
     assert "con Aurelia" in g.inner_text(".w")
     a.open("Dos voces enamoradas", False)
@@ -1763,6 +1767,7 @@ def phrasing(a):
     others = lambda: (
         g.click("text=Obras para otros instrumentos"),
         fits(a, "phrasing-instruments"),
+        a.wait("document.querySelectorAll('dialog [role=switch]').length==2"),
         g.click("dialog [role=switch]:has-text('Flauta travesera')"),
         g.keyboard.press("Escape"),
         g.wait_for_selector("dialog", state="detached"),
@@ -1781,6 +1786,101 @@ def phrasing(a):
     a.shot("phrasing-found")
 
 
+def listening(a):
+    "only listening: the guide and the band at their speed, the page moving, and nothing written down; and of what sounds to the end, the player says whether they played it"
+    g = a.g
+    a.enter()
+    a.open("Bailemos la capuchina", stand=False)
+    fits(a, "listening-page")
+    g.click("text=Escucharla entera")
+    a.wait('window.__stand&&__stand.s.where&&__stand.s.where.state=="play"', 60)
+    s = a.st()
+    assert (s["rate"], s["loop"]) == (1, None) and s["q"] < 4, s
+    assert g.evaluate("__stand.e.hasSolo") and "Estás escuchando" in g.inner_text(
+        ".live"
+    )
+    a.wait("__stand.s.q>8")  # it begins with four bars of rest
+    assert g.evaluate(LEVEL) > 0.01, "the guide does not sound"
+    a.shot("listening-1")
+    # It stops, goes on, and at the end it offers the turn
+    g.keyboard.press("Space")
+    g.wait_for_selector(".ctl >> text=Ahora la toco yo")
+    fits(a, "listening-stopped")
+    g.evaluate("__stand.play(__stand.info().end - 5)")
+    g.wait_for_selector("text=¿La tocas tú ahora?", timeout=20000)
+    fits(a, "listening-end")
+    assert not a.db("sessions") and not any(x["plays"] for x in a.db("states"))
+    # Their turn: everything as it was, without the guide
+    g.click("text=Ahora la toco yo")
+    g.wait_for_selector(".ctl .go")
+    assert "Sin" in g.inner_text(".solo .gd")
+    # And again from here, coming back to the speed that was chosen
+    g.evaluate("__stand.setRate(1.3)")
+    g.click(".solo .hk")
+    a.wait('__stand.s.where&&__stand.s.where.state=="play"')
+    assert a.st()["rate"] == 1
+    g.keyboard.press("Space")
+    g.click("text=Ahora la toco yo")
+    assert a.st()["rate"] == 1.3
+    a.shot("listening-stand")
+
+    def whole():
+        g.evaluate("__stand.play(0)")
+        g.wait_for_selector(".res", timeout=60000)
+
+    whole()
+    fits(a, "listening-asked")
+    assert a.db("sessions")[0]["unsure"]
+    g.click(".res >> text=Solo estaba escuchando")
+    g.wait_for_selector(".res", state="detached")
+    time.sleep(0.3)
+    assert not a.db("sessions")
+    # Without an answer it waits in the diary, and counts for nothing
+    whole()
+    g.click(".res >> text=Salir")
+    g.wait_for_selector(".pc h1")
+    st = lambda: next(x for x in a.db("states") if x["piece"] == "capucine")
+    assert a.db("sessions")[0]["unsure"] and not st()["completed"]
+    fits(a, "listening-unsure")
+    g.goto(URL)
+    g.click("nav >> text=Progreso")
+    g.click("text=Historial")
+    g.click(".sr:has-text('sin confirmar')")
+    fits(a, "listening-diary")
+    g.click("dialog [role=switch]:has-text('Sí que la he tocado')")
+    g.click("dialog >> text=Guardar")
+    g.wait_for_selector("dialog", state="detached")
+    assert not a.db("sessions")[0].get("unsure") and st()["completed"] == 1
+
+
+def narrow(a):
+    "on every size of phone, all that can be done before playing is within the screen; and from the mode that follows the player one sees how to come back"
+    g = a.g
+    a.flute()
+    a.c.add_init_script("addEventListener('DOMContentLoaded', () => { " + MIC + " })")
+    a.enter()
+    outside = """[...document.querySelectorAll('.solo button, footer button')].filter(e => { const r = e.getBoundingClientRect(); return r.width && (r.left < 0 || r.right > innerWidth) }).map(e => e.innerText || e.ariaLabel)"""
+    sizes = ((390, 780), (360, 640), (780, 360), (820, 1180))
+    for title in ("Dos voces enamoradas", "Greensleeves", "Mazurca"):
+        a.open(title, False)
+        g.click(".acts .main")
+        a.ready()
+        for led in (False, True):
+            if led:
+                g.click(".solo .lead")
+                g.wait_for_selector("text=A velocidad fija")
+                assert not g.locator(".sp1").count()
+            for w, h in sizes:
+                g.set_viewport_size({"width": w, "height": h})
+                time.sleep(0.4)
+                a.shot(f"narrow-{title[:4]}-{int(led)}-{w}")
+                assert not g.evaluate(outside), (title, led, w, g.evaluate(outside))
+        g.click("text=A velocidad fija")
+        g.wait_for_selector(".sp1")
+        g.goto(URL)
+        g.click("nav >> text=Biblioteca")
+
+
 def duet(a):
     "two flutes: one voice is for the player and the other one sounds; they can be swapped, and the choice is remembered"
     g = a.g
@@ -1792,7 +1892,7 @@ def duet(a):
     g.click(".acts .main")
     a.ready()
     other = LEVEL.replace("soloGain", "bandGain")
-    b = g.locator(".solo button >> nth=1")
+    b = g.locator(".solo button:has-text('Voz')")
     first = lambda: g.evaluate("__stand.info().solo.slice(0, 40).map(n => n[2])")
 
     def level(js):
@@ -1871,6 +1971,11 @@ def work(a):
     g.go_back()
     g.wait_for_selector(".mv")
     time.sleep(0.4)
+    # Nobody has said that the first one was played, and it is asked here
+    assert not g.locator(".n.ok").count()
+    fits(a, "work-asked")
+    g.click("text=Sí que la he tocado")
+    g.wait_for_selector(".n.ok")
     assert "1 de 3" in g.inner_text("h2") and g.locator(".n.ok").count() == 1
     g.click(".mv >> nth=2")
     g.wait_for_selector("dl")
@@ -1897,7 +2002,7 @@ def taste(a):
     )
     a.enter()
     a.open("Greensleeves", False)
-    b = g.locator(".acts button >> nth=1")
+    b = g.locator(".acts button >> nth=2")
     assert b.inner_text() == "Oír una muestra"
     b.click()
     a.wait("window.__snd&&__snd.currentTime>.5")
@@ -2039,7 +2144,7 @@ def english(a):
     g.click(".go")
     a.wait('document.querySelector(".res")', 60)
     see("result")
-    g.click(".res .quiet")
+    g.click(".res .quiet >> nth=-1")
     g.wait_for_selector(".pc")
     g.click("[aria-label=Back]")
     g.wait_for_selector("nav")
@@ -5694,6 +5799,42 @@ def games(a):
     assert not a.errors, a.errors
 
 
+def games_alone(a):
+    "the games with a work for one flute, that clicks so that nobody gets lost, and with a duet, where the other voice is heard"
+    g = a.g
+    a.flute()
+    a.enter()
+    level = lambda what: g.evaluate(
+        LEVEL.replace("soloGain", what).replace("__stand.e", "__app")
+    )
+    a.open("Dos voces enamoradas", False)
+    a.shot("solo-games")
+    g.click("text=Jugar con ella")
+    g.wait_for_selector(".ways")
+    fits(a, "solo-rain")
+    g.click(".go")
+    a.wait("window.__app?.where()?.state === 'play'", 40)
+    # Nobody taps: the melody goes down, and the click stays
+    a.wait("__run.gone > 2", 20)
+    a.shot("solo-rain-playing")
+    l = [level("clickGain"), level("bandGain"), level("soloGain")]
+    print("   nobody taps: the click, the band and the melody:", l)
+    assert l[0] > 0.02 and not l[1] and l[2] < 0.1
+    for title, band in (("Dos voces enamoradas", 0), ("Mazurca", 0.05)):
+        g.goto(URL)
+        g.click("nav >> text=Biblioteca")
+        a.open(title, False)
+        g.click("text=Recomponer su página rota")
+        g.wait_for_selector(".ways")
+        g.click(".go")
+        a.wait("window.__app?.where()?.state === 'play'", 40)
+        a.shot("solo-wind-" + title[:4])
+        l = [level("bandGain"), level("soloGain")]
+        print("  ", title, "the band and the melody:", l)
+        assert l[1] > 0.05 and (l[0] > band if band else not l[0])
+        assert g.evaluate("__wind.round.asked") > 5
+
+
 def wind(a):
     "the score in the wind: with fingers on a phone, a whole page; on a tablet, some pieces lost, a wrong one, a pause, the screen turned, and the gaps tried again"
     g = a.g
@@ -5822,6 +5963,7 @@ ALL = [
     exam,
     games,
     wind,
+    games_alone,
     english,
     panels,
     upgrade,
@@ -5871,6 +6013,8 @@ ALL = [
     taste,
     duet,
     phrasing,
+    listening,
+    narrow,
     work,
     looks,
     name,

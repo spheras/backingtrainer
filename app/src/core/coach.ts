@@ -20,7 +20,7 @@ import { isDrill } from './drills';
 import { drillCard } from './exercises';
 import { known as taught } from './notes';
 import type { PieceCard } from './types';
-import { fits, foreign, nearest } from './instruments';
+import { fits, foreign, nearest, span } from './instruments';
 import { instrument, OURS_ID, teacherId } from './teachers';
 import {
   C,
@@ -112,10 +112,11 @@ const now = computed<Now>(() => {
   };
 });
 /** Nobody is given a note that their teacher has not taught them. Without lessons about notes, nothing is known of it. */
-export const within = (c: Pick<PieceCard, 'range'>) => {
+export const within = (c: Pick<PieceCard, 'range' | 'voices'>) => {
   const l = [...taught.value],
-    up = nearest(c);
-  return l.length < 3 || (c.range[0] + up >= Math.min(...l) && c.range[1] + up <= Math.max(...l));
+    up = nearest(c),
+    [a, b] = span(c);
+  return l.length < 3 || (a + up >= Math.min(...l) && b + up <= Math.max(...l));
 };
 const candidates = computed<Candidate[]>(() => {
   return pieces.value.flatMap((card) => {

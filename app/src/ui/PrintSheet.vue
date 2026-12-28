@@ -56,8 +56,8 @@ let info: PieceInfo | undefined,
 const patience = p.card.library ? 20_000 : 0;
 
 async function open() {
-  info ??= await pieceInfo(p.card);
   if (read && of === voice.value) return;
+  info = await pieceInfo(p.card, voice.value);
   const tr = (profile.value?.transpose ?? 0) + (info.up ?? 0);
   read =
     p.parsed ??

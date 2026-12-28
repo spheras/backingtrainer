@@ -4,7 +4,7 @@ Built on 2026-12-27, asked for by the owner: rhythm games in which every note is
 
 ## What was agreed
 
-- **With the real works**, whole, and their band: whoever plays with *Greensleeves* ends up knowing it. Nothing has to be prepared for each piece; the notes are the ones of its melody.
+- **With the real works**, whole, and their band if they have one: whoever plays with *Greensleeves* ends up knowing it. Nothing has to be prepared for each piece; the notes are the ones of its melody.
 - **What is tapped is what is written.** The notes that come down have the shape of their figure, and higher is further to the right.
 - **What is missed is not heard.** The melody goes down when a note gets away and comes back with the next one that is hit. There is no other punishment: a work always gets to its end.
 - **Nothing flashes.** What is hit fades; with the system set to less movement, there are no sparks either.
@@ -24,7 +24,8 @@ Built on 2026-12-27, asked for by the owner: rhythm games in which every note is
 - **When.** The moment of a touch is that of its event, and not that of the frame after it. `Run` learns how late the taps come as a rule (loudspeakers, fingers) and takes it off, so nobody has to calibrate anything. The delay of a Bluetooth speaker comes from the settings, as in the stand.
 - **Points.** 100 for an exact note and 60 for a near one, times up to four with a streak; a long note gives more while it is held. Stars: half of the notes, 80 % and 95 %.
 - **On stopping** it goes on from the beat before, after a count, and what was hit stays hit.
-- Works with several movements are not here yet, nor those without a band.
+- A work for one flute has no band: a soft click keeps the time, because what is missed is not heard, and then there would be nothing. In a duet, the other voice is the band (`audio/bring.ts`).
+- Works with several movements are not here yet: each movement is.
 - With keys too: the space bar, or `D F J K`.
 
 ## The score in the wind

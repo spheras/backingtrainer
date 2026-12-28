@@ -405,6 +405,7 @@ with tempfile.TemporaryDirectory() as tmp:
     site = quiet(L.build, Path(tmp) / "e")
     cards = {c["id"]: c for c in json.loads((site / "index.json").read_text("utf-8"))["pieces"]}
     assert cards["twinkle"]["kids"] and cards["koehler-andante"]["duo"] and len(cards) == 2
+    assert cards["koehler-andante"]["voices"] == [[72, 88], [62, 79]] and "voices" not in cards["twinkle"]
     if verovio:
         for c in cards:
             p = json.loads((site / c / "piece.json").read_text("utf-8"))

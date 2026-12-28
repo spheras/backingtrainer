@@ -31,6 +31,7 @@ export function starsFor(s: Pick<Session, 'completed' | 'rate' | 'solo'>): numbe
 }
 
 export function applySession(st: PieceState, s: Session): PieceState {
+  if (s.unsure) return st;
   const n = { ...st, heat: { ...st.heat } };
   n.plays++;
   n.seconds += s.seconds;

@@ -257,6 +257,7 @@ SCHEMAS = {
         ambience={"enum": MOODS},
         instrument=like("^[A-Z][A-Za-z ♭♯'-]{1,39}$"),
         range=many(PITCH, 2, 2),
+        voices=many(many(PITCH, 2, 2), 2, 2),  # of a duet, the range of each voice
         contour=many(PITCH, 64),
         size=number(0, 60 * MB, "integer"),
         rev=like("^[A-Za-z0-9]{1,40}$"),
@@ -1361,6 +1362,7 @@ class Piece:
                 raise Fault(f"form: {odd[0]}? It is one or several of these, with commas: {', '.join(FORMS)}")
         if two:
             card["duo"] = True
+            card["voices"] = [[min(n[2] for n in v.notes), max(n[2] for n in v.notes)] for v in (s, two)]
         elif "backing.mp3" not in self.files:
             card["alone"] = True
         if "traits" in more:

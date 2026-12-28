@@ -160,7 +160,9 @@ export const standing = computed<Record<string, PieceState | undefined>>(() => (
     works.value.filter((w) => w.moves).map((w) => [w.id, together(w.id, w.moves!, states)]),
   ),
 }));
-export const sessions = shallowRef<Session[]>([]);
+/** Everything that is written down, and what counts: a time through that may only have been listened to waits for a word from the player */
+export const diary = shallowRef<Session[]>([]),
+  sessions = computed(() => diary.value.filter((s) => !s.unsure));
 export const NO_PREFS: TutorPrefs = { off: false, no: [], later: {}, nudges: [] };
 export const tutorPrefs = ref<TutorPrefs>({ ...NO_PREFS });
 export const offline = ref<Set<string>>(new Set());
@@ -305,7 +307,7 @@ function own(c: PieceCard): Traits {
 function remember() {
   const n = { ...known.value };
   let more = false;
-  for (const id of new Set(sessions.value.map((s) => s.piece))) {
+  for (const id of new Set(diary.value.map((s) => s.piece))) {
     if (n[id]) continue;
     const c = (id.includes(':') ? linked : raw).value.find((p) => p.id === id);
     if (!c) continue;
@@ -327,14 +329,14 @@ function remember() {
   known.value = n;
   void setKV('known', n).catch(() => {});
 }
-watch([sessions, raw, linked], remember);
+watch([diary, raw, linked], remember);
 
 export async function enter(p: Profile) {
   const d = await db();
   tutorPrefs.value = { ...NO_PREFS, ...(await getKV<TutorPrefs>(tutorKey(p.id))) };
   for (const k of Object.keys(states)) delete states[k];
   for (const s of await d.getAllFromIndex('states', 'profile', p.id)) states[s.piece] = s;
-  sessions.value = await d.getAllFromIndex('sessions', 'profile', p.id);
+  diary.value = await d.getAllFromIndex('sessions', 'profile', p.id);
   profile.value = p;
   await setKV('profile', p.id);
 }
@@ -430,13 +432,17 @@ export async function record(x: Session): Promise<Session> {
     };
   const id = await (await db()).add('sessions', plain(s));
   const done = { ...s, id: id as number };
-  sessions.value = [...sessions.value, done];
+  diary.value = [...diary.value, done];
   await saveState(applySession(stateOf(s.piece), done));
   return done;
 }
-export async function rate(s: Session) {
+/** How it went; and so it was played, if that was not known */
+export async function rate(x: Session) {
+  const { unsure, ...s } = x;
   await (await db()).put('sessions', plain(s));
-  sessions.value = sessions.value.map((x) => (x.id === s.id ? s : x));
+  const waited = unsure ?? diary.value.find((y) => y.id === s.id)?.unsure;
+  diary.value = diary.value.map((y) => (y.id === s.id ? s : y));
+  if (waited) return saveState(applySession(stateOf(s.piece), s));
   const st = { ...stateOf(s.piece) };
   if (!s.completed) return;
   if (s.rating === 'clean') st.clean = Math.max(st.clean, s.rate);
@@ -446,8 +452,8 @@ export async function rate(s: Session) {
 
 /* ── Changing the past ─ everything that hangs from it is made again, and what the player chose stays ── */
 async function rewrite(touched: string[], after: Session[]) {
-  const before = sessions.value;
-  sessions.value = after;
+  const before = diary.value;
+  diary.value = after;
   for (const piece of new Set(touched)) if (piece) await saveState(rebuild(stateOf(piece), before, after));
 }
 async function gone(change: (l: string[]) => string[]) {
@@ -455,13 +461,13 @@ async function gone(change: (l: string[]) => string[]) {
   await setKV(k, change((await getKV<string[]>(k)) ?? []));
 }
 export async function editSession(s: Session) {
-  const old = sessions.value.find((x) => x.id === s.id);
+  const old = diary.value.find((x) => x.id === s.id);
   if (!old) return;
   const n: Session = { ...s, uid: uidOf(old), edited: Date.now() };
   await (await db()).put('sessions', plain(n));
   await rewrite(
     [old.piece, n.piece],
-    sessions.value.map((x) => (x.id === n.id ? n : x)),
+    diary.value.map((x) => (x.id === n.id ? n : x)),
   );
 }
 export async function dropSession(s: Session) {
@@ -469,7 +475,7 @@ export async function dropSession(s: Session) {
   await (await db()).delete('sessions', s.id!);
   await rewrite(
     [s.piece],
-    sessions.value.filter((x) => x.id !== s.id),
+    diary.value.filter((x) => x.id !== s.id),
   );
 }
 /** Puts back one that was deleted, or writes one down by hand */
@@ -478,5 +484,5 @@ export async function addSession(s: Session) {
   delete n.id;
   await gone((l) => l.filter((u) => u !== n.uid));
   const id = (await (await db()).add('sessions', plain(n))) as number;
-  await rewrite([n.piece], [...sessions.value, { ...n, id }]);
+  await rewrite([n.piece], [...diary.value, { ...n, id }]);
 }

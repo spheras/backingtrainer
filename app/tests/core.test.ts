@@ -26,9 +26,9 @@ import { FACES, portrait, SCENES } from '../src/core/portraits';
 import { style } from '../src/core/eras';
 import { person } from '../src/core/people';
 import { altered, chosen, nothing, options, pulses, pick, signature, written } from '../src/core/filter';
-import { fits, interval, lift, nearest, possible } from '../src/core/instruments';
+import { fits, interval, lift, lifted, nearest, possible } from '../src/core/instruments';
 import { checkBackup } from '../src/core/db';
-import type { Bar, PieceCard, Session } from '../src/core/types';
+import type { Bar, PieceCard, PieceInfo, Session } from '../src/core/types';
 
 const bar = (i: number, q: number, end: number, beat = 1, first = false): Bar => ({
   i,
@@ -436,19 +436,21 @@ describe('filters of the catalogue', () => {
     expect([...new Set(l.filter((p) => !style(p)).map((p) => person(p.composer)))]).toEqual([]);
   });
   it('every portrait is somebody in the catalogue, and has its picture', () => {
-    // Some of them only wrote what is in the library of the flute, which may be on this computer or not
-    const flute = ['../.tools/tutti-flute', '../../tutti-flute']
-        .map((d) => `${d}/site/index.json`)
-        .find((f) => existsSync(f)),
+    // Some of them only wrote what is in the library of a teacher, which may be on this computer or not
+    const theirs = ['flute', 'recorder', 'melodica'].map((x) =>
+        [`../.tools/tutti-${x}`, `../../tutti-${x}`]
+          .map((d) => `${d}/site/index.json`)
+          .find((f) => existsSync(f)),
+      ),
       who = new Set(
-        ['public/content/index.json', ...(flute ? [flute] : [])].flatMap((f) =>
+        ['public/content/index.json', ...theirs.filter((f) => f !== undefined)].flatMap((f) =>
           (JSON.parse(readFileSync(f, 'utf8')).pieces as { composer: string }[]).map((p) =>
             person(p.composer),
           ),
         ),
       );
     for (const k of Object.keys(FACES)) {
-      if (flute) expect(who, k).toContain(k);
+      if (theirs.every(Boolean)) expect(who, k).toContain(k);
       expect(portrait(k), k).toBeTruthy();
     }
   });
@@ -488,6 +490,40 @@ describe('filters of the catalogue', () => {
         [60, 97],
       ].map((r) => possible({ range: r as [number, number] }, flute)),
     ).toEqual([true, true, false, false]);
+  });
+  it('of a duet only the voice that is played has to fit, and the other one goes with it', () => {
+    const duet = {
+        range: [55, 74] as [number, number],
+        voices: [
+          [67, 74],
+          [55, 62],
+        ] as [number, number][],
+      },
+      flute = { low: 60, high: 93 };
+    expect([lift(duet, flute), lift(duet, flute, 2), nearest(duet, flute)]).toEqual([0, 12, 0]);
+    const info = {
+      ...duet,
+      solo: [
+        [0, 1, 67],
+        [1, 1, 74],
+      ],
+      second: [
+        [0, 1, 55],
+        [1, 1, 62],
+      ],
+    } as unknown as PieceInfo;
+    expect(lifted(info).up).toBe(undefined);
+    expect(lifted(info, 2)).toMatchObject({
+      up: 12,
+      solo: [
+        [0, 1, 79],
+        [1, 1, 86],
+      ],
+      second: [
+        [0, 1, 67],
+        [1, 1, 74],
+      ],
+    });
   });
   it('how far a score is written from what sounds, as an interval', () => {
     expect([0, 2, 9, -3, 12, 14, 21, -12, 24, -24].map(interval)).toEqual(

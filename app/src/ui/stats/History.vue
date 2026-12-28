@@ -4,7 +4,7 @@ import { lang, t } from '../../core/i18n';
 import type { Session } from '../../core/types';
 import { day } from '../../core/practice';
 import { cardOf, hm } from '../../core/coach';
-import { sessions } from '../../core/state';
+import { diary } from '../../core/state';
 import { csv, minutes } from '../../core/stats';
 import { saveFile } from '../../core/save';
 import Icon from '../Icon.vue';
@@ -14,14 +14,14 @@ const emit = defineEmits<{ session: [Session]; add: [] }>();
 const PAGE = 14,
   piece = ref(''),
   shown = ref(PAGE);
-const title = (id: string) => cardOf(id)?.title ?? sessions.value.find((s) => s.piece === id)?.title;
+const title = (id: string) => cardOf(id)?.title ?? diary.value.find((s) => s.piece === id)?.title;
 const played = computed(() =>
-  [...new Set(sessions.value.map((s) => s.piece))]
+  [...new Set(diary.value.map((s) => s.piece))]
     .filter(Boolean)
     .map((id) => ({ id, title: title(id) || id }))
     .sort((a, b) => a.title.localeCompare(b.title, lang.value)),
 );
-const list = computed(() => sessions.value.filter((s) => !piece.value || s.piece === piece.value));
+const list = computed(() => diary.value.filter((s) => !piece.value || s.piece === piece.value));
 const days = computed(() => {
   const m = new Map<string, Session[]>();
   for (const s of [...list.value].sort((a, b) => b.at - a.at)) {
@@ -46,7 +46,13 @@ const table = () =>
   saveFile(
     `tutti-${day(Date.now())}.csv`,
     // The mark at the beginning tells Excel that the accents are UTF-8
-    '\ufeff' + csv(list.value, cardOf, t, lang.value === 'es'),
+    '\ufeff' +
+      csv(
+        list.value.filter((s) => !s.unsure),
+        cardOf,
+        t,
+        lang.value === 'es',
+      ),
     'text/csv',
   );
 </script>
@@ -65,7 +71,7 @@ const table = () =>
     <section v-for="d in days.slice(0, shown)" :key="d.key" class="panel">
       <h2>
         <span class="grow">{{ name(d.at) }}</span><span v-if="d.list.length > 1" class="num dim">{{
-          hm(minutes(d.list))
+          hm(minutes(d.list.filter((s) => !s.unsure)))
         }}</span>
       </h2>
       <SessionRow v-for="s in d.list" :key="s.id" :session="s" @open="emit('session', s)" />

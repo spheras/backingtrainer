@@ -32,6 +32,8 @@ const p = defineProps<{
 }>();
 const emit = defineEmits<{
   rated: [r: Rating];
+  /** it was played, although it was not heard */ played: [];
+  /** it was only listened to */ listened: [];
   again: [rate?: number, passage?: [number, number]];
   leave: [];
   look: [];
@@ -40,7 +42,11 @@ const emit = defineEmits<{
 }>();
 const pct = computed(() => Math.round(p.session.rate * 100)),
   stars = computed(() => starsFor(p.session)),
-  mine = ref<Rating | null>(p.session.rating ?? null);
+  mine = ref<Rating | null>(p.session.rating ?? null),
+  yes = ref(false),
+  /** the microphone was on, and nothing says that anybody played */ silent = computed(
+    () => !!p.report?.nobody && !yes.value && !mine.value,
+  );
 const hard = computed(() => hardest(stateOf(p.info.id).heat, p.info.bars)),
   after = computed(() => (mine.value ? nextRate(p.session.rate, mine.value) : p.session.rate));
 /** To a child in class: something good, whatever happened */
@@ -191,13 +197,26 @@ function follow() {
           <i />
           <p>{{ t('Going over what you played…') }}</p>
         </div>
+        <template v-else-if="silent"
+          ><p>{{ t('I have not heard you play, so I do not write it down.') }}</p>
+          <div class="acts">
+            <button
+              class="btn soft"
+              @click="
+                yes = true;
+                emit('played');
+              "
+            >
+              {{ t('I did play it') }}</button><button class="btn soft" @click="emit('listened')">
+              {{ t('I was only listening') }}
+            </button>
+          </div></template
+        >
         <template v-else-if="!mine"
           ><p v-if="report?.deaf" class="dim">
             {{
               report.nobody
-                ? t(
-                    'I have not heard you play. If you did, get closer to the microphone and turn down what sounds.',
-                  )
+                ? t('For next time: get closer to the microphone and turn down what sounds.')
                 : t(
                     'I could not hear you well this time. Try headphones, or get closer to the microphone and turn the band down.',
                   )
@@ -212,7 +231,10 @@ function follow() {
             <button v-for="(name, r) in RATINGS" :key="r" class="btn soft" @click="choose(r as Rating)">
               {{ t(name) }}
             </button>
-          </div></template
+          </div>
+          <button v-if="!yes" class="btn quiet" @click="emit('listened')">
+            {{ t('I was only listening') }}
+          </button></template
         >
         <template v-else
           ><div v-if="teaching" class="tch">

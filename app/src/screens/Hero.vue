@@ -5,9 +5,9 @@ import { chart, Run, times, WAYS, type Best, type Way } from '../core/hero';
 import { keepGame, playable, scoreOf } from '../core/games';
 import { didIf } from '../core/nursery';
 import { NOTES } from '../audio/pitch';
-import { voice } from '../audio/voice';
+import { bring } from '../audio/bring';
 import { engine } from '../audio/engine';
-import { phrasedBy, pieceFiles, pieceInfo } from '../core/content';
+import { pieceFiles, pieceInfo } from '../core/content';
 import { useBusy } from '../core/awake';
 import { t, tone } from '../core/i18n';
 import { signed } from '../core/catalog';
@@ -83,19 +83,16 @@ async function begin() {
     const f = await pieceFiles(card.value!, (p) => (progress.value = p * 0.6));
     if (!alive) return;
     map = new TimeMap(info.map.q, info.map.t);
-    await e.load(f.backing, f.solo, info.duration);
-    if (!alive) return;
-    if (!f.solo) {
-      const x = await voice(
-        await phrasedBy(card.value!, info.played?.[0] ?? info.solo),
-        (q) => map.sec(q),
-        e.ctx,
-        info.duration,
-        (p) => (progress.value = 0.6 + p * 0.35),
-      );
-      if (!alive) return;
-      await e.join(x);
-    }
+    const all = await bring(
+      e,
+      card.value!,
+      info,
+      map,
+      f,
+      () => alive,
+      (p) => (progress.value = 0.6 + p * 0.35),
+    );
+    if (!all) return;
     if (slow.value) await e.prepare();
     if (!alive) return;
     run = new Run(
@@ -137,7 +134,10 @@ async function play(at: number) {
             accents: n,
             countLength: n * beat,
             tail: Math.max(0.3, (e.duration - map.sec(info.end)) / rate.value - 0.05),
-            clicks: [],
+            // With nobody else, what gets away would leave nothing to go by
+            clicks: card.value?.alone
+              ? beats.filter((b) => b >= at - 1e-3).map((b) => ({ at: b, strong: false, soft: true }))
+              : [],
           },
     slow.value,
   );
@@ -299,7 +299,9 @@ const praise = computed(() =>
       </header>
       <template v-if="!card">
         <p class="dim">
-          {{ t('The melody comes down the road, with the band playing. Tap each note when it arrives.') }}
+          {{
+            t('The melody comes down the road, with the band if it has one. Tap each note when it arrives.')
+          }}
         </p>
         <Pick :won="won" @choose="choose" />
       </template>
@@ -372,7 +374,7 @@ const praise = computed(() =>
     </p>
     <div v-if="is !== 'playing'" class="box" role="dialog" aria-modal="true">
       <template v-if="is === 'loading'"
-        ><h2>{{ t('Getting the band ready…') }}</h2>
+        ><h2>{{ t('Getting the music ready…') }}</h2>
         <p class="ld"><i :style="{ transform: `scaleX(${progress})` }" /></p
       ></template>
       <template v-else-if="is === 'failed'"

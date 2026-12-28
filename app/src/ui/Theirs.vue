@@ -7,10 +7,10 @@ import type { PieceCard } from '../core/types';
 import Icon from './Icon.vue';
 import { drawn } from './instruments';
 /** On a piece that was made for another instrument, the picture of it, and in its corner whether the page is as it was or moved to fit in this one, or cannot be played on it */
-const p = defineProps<{ card: PieceCard }>(),
+const p = defineProps<{ card: PieceCard; part?: 1 | 2 }>(),
   whose = computed(() => foreign(p.card)),
   never = computed(() => !possible(p.card)),
-  page = computed(() => moved(p.card).page),
+  page = computed(() => moved(p.card, p.part).page),
   title = computed(() => t('For {0}', whose.value?.instrument.title.toLowerCase() ?? ''));
 watch(whose, (x) => x && void show(x.id), { immediate: true });
 </script>

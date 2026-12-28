@@ -23,7 +23,7 @@ const f = reactive({
   piece: s?.piece ?? '',
   rating: s?.rating as Rating | undefined,
   note: s?.note ?? '',
-  count: !s?.skip,
+  count: !s?.skip && !s?.unsure,
 });
 const mine = computed(() => {
   const ids = [...new Set(sessions.value.map((x) => x.piece))].filter((id) => cardOf(id));
@@ -43,7 +43,9 @@ async function save() {
     at: when,
     seconds,
     note: f.note.trim() || undefined,
-    skip: f.count ? undefined : true,
+    skip: f.count || s?.unsure ? undefined : true,
+    // Saying how it went is saying that it was played
+    unsure: (s?.unsure && !f.count && !f.rating) || undefined,
     rating: f.rating,
   };
   if (s) await editSession({ ...s, ...x });
@@ -152,8 +154,12 @@ const step = (d: number) => {
       <Toggle
         v-if="s && !s.manual"
         v-model="f.count"
-        :label="t('Count it to know my level')"
-        :note="t('Turn it off if somebody else was playing')"
+        :label="s.unsure ? t('I did play it') : t('Count it to know my level')"
+        :note="
+          s.unsure
+            ? t('I do not know whether you played it or only listened: until you say so it does not count')
+            : t('Turn it off if somebody else was playing')
+        "
       />
       <div class="row end">
         <button v-if="s" type="button" class="btn soft" @click="drop">

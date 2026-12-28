@@ -21,6 +21,7 @@ export interface Route {
   loop: [number, number] | null;
   /** playing a whole work, one movement after another; `flowing`: this one starts by itself */ suite: boolean;
   flowing: boolean;
+  /** only to be listened to: nothing is written down */ listen: boolean;
   /** part of the class of today: on finishing, what comes next in it */ lesson: boolean;
 }
 const HOME: Route = {
@@ -41,6 +42,7 @@ const HOME: Route = {
   loop: null,
   suite: false,
   flowing: false,
+  listen: false,
   lesson: false,
 };
 /** The first page: the class, for whoever has a teacher */
@@ -104,6 +106,7 @@ export function perform(piece: string) {
       loop: null,
       suite: false,
       flowing: false,
+      listen: false,
       lesson: false,
     }),
   );

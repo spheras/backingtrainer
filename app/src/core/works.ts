@@ -6,6 +6,10 @@ export const moveName = (m: PieceCard) => m.subtitle.split(' · ').at(-1)!;
 const NTH = / · (\d+)$/,
   nth = (p: PieceCard) => +(NTH.exec(p.title)?.[1] ?? 0);
 
+const around = (l: [number, number][]): [number, number] => [
+  Math.min(...l.map((r) => r[0])),
+  Math.max(...l.map((r) => r[1])),
+];
 /** The movements of a work (“bach-partita-1”, “Partita in A minor · 1”) become one card, that keeps them in `moves` and stands where the first of them stood */
 export function gather(cards: PieceCard[], about: Record<string, string> = {}): PieceCard[] {
   const of = new Map<string, PieceCard[]>(),
@@ -35,7 +39,10 @@ export function gather(cards: PieceCard[], about: Record<string, string> = {}): 
         duration: sum((m) => m.duration),
         size: sum((m) => m.size),
         level: moves.map((m) => m.level).sort()[moves.length >> 1],
-        range: [Math.min(...moves.map((m) => m.range[0])), Math.max(...moves.map((m) => m.range[1]))],
+        range: around(moves.map((m) => m.range)),
+        ...(moves.every((m) => m.voices) && {
+          voices: [0, 1].map((k) => around(moves.map((m) => m.voices![k]))),
+        }),
         moves,
         about: about[w],
         ...(a.en ? { en: moves.map((m) => m.en).join(' ') } : {}),

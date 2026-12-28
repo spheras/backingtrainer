@@ -105,6 +105,21 @@
             "maxItems": 2,
             "minItems": 2
           },
+          "voices": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 127
+              },
+              "maxItems": 2,
+              "minItems": 2
+            },
+            "maxItems": 2,
+            "minItems": 2
+          },
           "contour": {
             "type": "array",
             "items": {

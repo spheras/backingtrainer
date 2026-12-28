@@ -2,8 +2,7 @@
 export const GAMES: Record<string, string> = {
   Games: 'Juegos',
   'Rain of notes': 'Lluvia de notas',
-  'Tap the melody of a real work, with its band':
-    'Pulsa la melodía de una obra de verdad, con su acompañamiento',
+  'Tap the melody of a real work as it sounds': 'Pulsa la melodía de una obra de verdad mientras suena',
   'The score in the wind': 'La partitura al viento',
   'Follow a work by ear, and put its torn page together': 'Sigue una obra de oído y recompón su página rota',
   Breeze: 'Brisa',
@@ -65,8 +64,9 @@ export const GAMES: Record<string, string> = {
   Hard: 'Difícil',
   'Five lanes, and every note': 'Cinco carriles, y todas las notas',
   'It is a matter of practice': 'Es cuestión de práctica',
-  'The melody comes down the road, with the band playing. Tap each note when it arrives.':
-    'La melodía baja por el camino, con el acompañamiento sonando. Pulsa cada nota cuando llegue.',
+  'The melody comes down the road, with the band if it has one. Tap each note when it arrives.':
+    'La melodía baja por el camino, con su acompañamiento si lo tiene. Pulsa cada nota cuando llegue.',
+  'Getting the music ready…': 'Preparando la música…',
   'There is nothing with that name': 'No hay nada con ese nombre',
   How: 'Cómo',
   'At its speed': 'A su velocidad',

@@ -23,6 +23,7 @@ const s = computed(() => p.session),
         : s.value.rating && t(RATINGS[s.value.rating]).toLowerCase(),
       s.value.manual && s.value.piece && t('without the app'),
       s.value.skip && t('does not count'),
+      s.value.unsure && t('not confirmed'),
     ]
       .filter(Boolean)
       .join(' · '),

@@ -2,7 +2,7 @@
 import { ref } from 'vue';
 import { t } from '../core/i18n';
 import type { Session } from '../core/types';
-import { kids, sessions } from '../core/state';
+import { diary, kids, sessions } from '../core/state';
 import { go, tab } from '../core/nav';
 import Icon from '../ui/Icon.vue';
 import SessionSheet from '../ui/SessionSheet.vue';
@@ -14,7 +14,7 @@ import Notebook from '../ui/Notebook.vue';
 import Summary from '../ui/stats/Summary.vue';
 import Works from '../ui/stats/Works.vue';
 const VIEWS = { Summary, Works, Memory: Notebook, History, Prizes: Awards },
-  view = ref<keyof typeof VIEWS>('Summary'),
+  view = ref<keyof typeof VIEWS>(sessions.value.length ? 'Summary' : 'History'),
   /** The session on view: null to write down a new one */ session = ref<Session | null>(),
   work = ref('');
 </script>
@@ -22,7 +22,7 @@ const VIEWS = { Summary, Works, Memory: Notebook, History, Prizes: Awards },
   <div class="screen">
     <div class="wide">
       <h1>{{ kids ? t('My prizes') : t('Your progress') }}</h1>
-      <div v-if="!sessions.length" class="panel empty">
+      <div v-if="!(kids ? sessions : diary).length" class="panel empty">
         <Icon name="music" :size="44" />
         <h2>{{ t('What you play will show up here') }}</h2>
         <p class="dim">{{ t('Minutes, speed and the bars that put up a fight.') }}</p>

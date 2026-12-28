@@ -62,6 +62,12 @@ describe('changing the past', () => {
       clean: 1.1,
     });
   });
+  it('one that may only have been listened to counts for nothing until somebody says that it was played', () => {
+    const x = s(7, { unsure: true, rate: 1 }),
+      sure = { ...x, unsure: undefined, rating: 'clean' as const };
+    expect(told([...l, x])).toEqual(told(l));
+    expect(rebuild(told(l), [...l, x], [...l, sure])).toMatchObject({ plays: 4, completed: 3, clean: 1 });
+  });
   it('the sessions of another profile are not mine', () =>
     expect(rebuild(told(l), l, [...l, s(9, { profile: 'b' })])).toEqual(told(l)));
 });

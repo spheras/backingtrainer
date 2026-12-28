@@ -22,6 +22,10 @@ export interface PieceCard {
   ambience: Ambience;
   instrument: string;
   range: [number, number];
+  /** of a duet, the range of each voice: only the one being played has to fit in the instrument */ voices?: [
+    number,
+    number,
+  ][];
   contour: number[];
   size: number;
   /** mark of the recording and the score */ rev: string;
@@ -145,6 +149,7 @@ export interface Session {
   note?: string;
   /** written by hand: music without the app */ manual?: boolean;
   /** somebody else was playing: not for the tutor */ skip?: boolean;
+  /** nobody has said that it was played, and not only listened to: it counts for nothing until then */ unsure?: boolean;
   /** when it was last changed by hand */ edited?: number;
   /** whose student one was, if it was not the first teacher there was (core/teachers.ts) */ teacher?: string;
 }

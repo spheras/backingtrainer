@@ -3,7 +3,13 @@ defineProps<{ modelValue: boolean; label: string; note?: string }>();
 defineEmits<{ 'update:modelValue': [v: boolean] }>();
 </script>
 <template>
-  <button class="t" role="switch" :aria-checked="modelValue" @click="$emit('update:modelValue', !modelValue)">
+  <button
+    type="button"
+    class="t"
+    role="switch"
+    :aria-checked="modelValue"
+    @click="$emit('update:modelValue', !modelValue)"
+  >
     <span class="grow"
       ><b>{{ label }}</b
       ><small v-if="note">{{ note }}</small></span

@@ -12,15 +12,16 @@ import Beat from '../ui/Beat.vue';
 import Cover from '../ui/Cover.vue';
 import Icon from '../ui/Icon.vue';
 import Level from '../ui/Level.vue';
+import Unsure from '../ui/Unsure.vue';
 /** A work in several movements: played from beginning to end, or one of them to study it */
 const p = defineProps<{ card: PieceCard }>();
 const moves = computed(() => p.card.moves!),
   fav = computed(() => stateOf(p.card.id).fav),
   done = computed(() => moves.value.filter((m) => stateOf(m.id).completed).length);
 warmUp();
-function whole() {
+function whole(listen = false) {
   void engine().unlock();
-  void go({ piece: moves.value[0].id, stand: true, suite: true, flowing: false, loop: null });
+  void go({ piece: moves.value[0].id, stand: true, suite: true, flowing: false, listen, loop: null });
 }
 </script>
 <template>
@@ -40,10 +41,14 @@ function whole() {
     <div class="body mid">
       <h1>{{ card.title }}</h1>
       <p class="sub">{{ t(card.composer) }} · {{ card.subtitle }}</p>
-      <button class="btn main big all" @click="whole">
+      <button class="btn main big all" @click="whole()">
         <Icon name="play" :size="30" />{{ t('Play the whole work')
         }}<span class="at num">{{ mmss(card.duration) }}</span>
       </button>
+      <button class="btn soft big all hk" @click="whole(true)">
+        <Icon name="ear" />{{ t('Just listen to it') }}
+      </button>
+      <Unsure :of="moves" />
       <p v-if="card.about" class="about">{{ card.about }}</p>
       <h2>
         {{ t('Movements')
@@ -96,6 +101,9 @@ h1 {
 .all {
   width: 100%;
   margin: 24px 0 20px;
+}
+.hk {
+  margin: -10px 0 20px;
 }
 .at {
   font: 600 17px var(--body);

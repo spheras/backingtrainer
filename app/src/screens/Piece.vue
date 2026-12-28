@@ -43,6 +43,7 @@ import Asks from '../ui/Asks.vue';
 import Beat from '../ui/Beat.vue';
 import Cover from '../ui/Cover.vue';
 import ForWhom from '../ui/ForWhom.vue';
+import Unsure from '../ui/Unsure.vue';
 import DrillCover from '../ui/DrillCover.vue';
 import KidCover from '../ui/KidCover.vue';
 import Icon from '../ui/Icon.vue';
@@ -68,11 +69,20 @@ const mine = computed(() => sessions.value.filter((s) => s.piece === p.card.id))
 /** The one of the score that will be read, which some instruments have transposed */
 const keyName = computed(() => written(p.card.keyName, profile.value?.transpose ?? 0));
 const fifths = computed(() => signature(keyName.value));
-const stand = (x: { loop?: [number, number] | null; rate?: number; hand?: Ladder } = {}) => {
+const stand = (
+  x: { loop?: [number, number] | null; rate?: number; hand?: Ladder; listen?: boolean } = {},
+) => {
   hush();
   void engine().unlock();
   if (x.rate) void patchState(p.card.id, { rate: x.rate });
-  void go({ stand: true, hand: x.hand ?? null, loop: x.loop ?? null, suite: false, flowing: false });
+  void go({
+    stand: true,
+    hand: x.hand ?? null,
+    loop: x.loop ?? null,
+    listen: !!x.listen,
+    suite: false,
+    flowing: false,
+  });
 };
 /** The first note of it that one has not been taught, and where it is */
 const beyond = computed(() => {
@@ -197,8 +207,10 @@ async function remove() {
         <div class="acts">
           <button class="btn main big" @click="stand({ rate: st.stars ? 1 : 0.7 })">
             <Icon name="play" :size="30" />{{ t('Play') }}</button
+          ><button v-if="!info || info.solo.length" class="btn big soft hk" @click="stand({ listen: true })">
+            <Icon name="ear" />{{ t('Just listen to it') }}</button
           ><button v-if="taste" class="btn big soft" :aria-pressed="tasting" @click="listen">
-            <Icon :name="tasting ? 'pause' : 'ear'" />{{ tasting ? t('Stop') : t('Hear a bit') }}
+            <Icon :name="tasting ? 'pause' : 'speaker'" />{{ tasting ? t('Stop') : t('Hear a bit') }}
           </button>
         </div>
         <button v-if="playable(card)" class="btn soft hard" @click="go({ hero: card.id })">
@@ -215,13 +227,20 @@ async function remove() {
             }}<span v-if="st.plays && st.rate !== 1" class="at num"
               >{{ Math.round(st.rate * 100) }} %</span
             ></button
+          ><button
+            v-if="!card.made && (!info || info.solo.length)"
+            class="btn big soft hk"
+            @click="stand({ listen: true })"
+          >
+            <Icon name="ear" />{{ t('Just listen to it') }}</button
           ><button v-if="taste" class="btn big soft" :aria-pressed="tasting" @click="listen">
-            <Icon :name="tasting ? 'pause' : 'ear'" />{{
+            <Icon :name="tasting ? 'pause' : 'speaker'" />{{
               tasting ? t('Stop the sample') : t('Hear a sample')
             }}
           </button>
         </div>
-        <ForWhom v-if="!card.made" :card="card" @changed="read" />
+        <Unsure :of="[card]" />
+        <ForWhom v-if="!card.made" :card="card" :part="card.duo ? st.part : undefined" @changed="read" />
         <p v-for="u in toRead(card.id)" :key="u.id" class="dim by">
           {{ t('To read it one needs to know: {0}.', u.title) }}
           <button class="lk" @click="go({ theory: `@${u.id}` })">{{ t('See it with Maestro Tutti') }}</button>
