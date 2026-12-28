@@ -3,7 +3,7 @@
     {
       "id": "pulse",
       "grade": 1,
-      "title": "The heart of the music",
+      "title": "The beat",
       "aim": "You will feel the beat that goes under every tune, quick or slow, and tap with it.",
       "needs": [],
       "lessons": ["the-beat", "quick-and-slow"],
@@ -15,7 +15,7 @@
     {
       "id": "high-and-low",
       "grade": 1,
-      "title": "High and low",
+      "title": "High and low sounds",
       "aim": "You will hear whether a tune goes up or down, and find your way on a keyboard.",
       "needs": [],
       "lessons": ["up-and-down", "find-the-c"],
@@ -27,7 +27,7 @@
     {
       "id": "long-and-short",
       "grade": 1,
-      "title": "Long and short",
+      "title": "Note values and rests",
       "aim": "You will read and tap crotchets, quavers, minims, semibreves and their rests.",
       "needs": ["pulse"],
       "lessons": ["walk-and-run", "notes-that-wait", "sound-and-silence"],
@@ -39,7 +39,7 @@
     {
       "id": "the-stave",
       "grade": 1,
-      "title": "A ladder with five lines",
+      "title": "The stave and the treble clef",
       "aim": "You will know the stave and its clef, and read three notes: G, A and B.",
       "needs": ["high-and-low"],
       "lessons": ["lines-and-spaces", "g-a-b"],
@@ -51,7 +51,7 @@
     {
       "id": "up-to-d",
       "grade": 1,
-      "title": "Two more steps",
+      "title": "Reading from G to D",
       "aim": "You will read five notes, from G to D, and play a real tune with them.",
       "needs": ["the-stave"],
       "lessons": ["up-to-high-d", "joy-with-five-notes"],
@@ -63,7 +63,7 @@
     {
       "id": "bars-and-meters",
       "grade": 1,
-      "title": "The strong beat",
+      "title": "Bars and time signatures",
       "aim": "You will hear where each bar begins, and count in two, in three and in four.",
       "needs": ["long-and-short"],
       "lessons": ["the-strong-beat", "two-three-four"],
@@ -75,7 +75,7 @@
     {
       "id": "whole-stave",
       "grade": 1,
-      "title": "The whole house",
+      "title": "All the notes of the stave",
       "aim": "You will read all the notes of the stave, from low D to high F, by steps and by leaps.",
       "needs": ["up-to-d"],
       "lessons": ["the-spaces", "lines-e-g-b-d-f", "steps-and-skips"],
@@ -116,7 +116,7 @@
     {
       "id": "home",
       "grade": 1,
-      "title": "The note where one rests",
+      "title": "How a tune ends: the resting note",
       "aim": "You will hear when a tune asks and when it answers, and invent the end of one.",
       "needs": ["up-to-d"],
       "lessons": ["question-and-answer"],
@@ -128,7 +128,7 @@
     {
       "id": "first-signs",
       "grade": 1,
-      "title": "Signs on the road",
+      "title": "First signs of a score",
       "aim": "You will know the first signs of a score: loud and soft, repeat, breathe, sharp and flat.",
       "needs": ["whole-stave", "bars-and-meters"],
       "lessons": ["loud-and-soft", "repeat-and-end", "black-keys"],
@@ -140,7 +140,7 @@
     {
       "id": "first-tunes",
       "grade": 1,
-      "title": "You can read",
+      "title": "Reading a whole tune",
       "aim": "You will read whole tunes, and find out how they go before you play them.",
       "needs": ["whole-stave", "bars-and-meters", "first-signs"],
       "lessons": ["read-the-stars", "the-detective"],
@@ -152,7 +152,7 @@
     {
       "id": "ledger-lines",
       "grade": 2,
-      "title": "Little lines of their own",
+      "title": "Ledger lines",
       "aim": "You will read the notes that do not fit on the stave: middle C below, and high G, A, B and C above.",
       "needs": ["whole-stave"],
       "lessons": ["middle-c", "over-the-roof"],
@@ -164,7 +164,7 @@
     {
       "id": "clefs",
       "grade": 2,
-      "title": "The clef",
+      "title": "What the clef is for",
       "aim": "You will know what a clef says, and read any note of the stave from three landmarks, without counting them all.",
       "needs": ["whole-stave", "ledger-lines"],
       "lessons": ["what-a-clef-says", "three-landmarks"],
@@ -246,7 +246,7 @@
     {
       "id": "sharps-and-flats",
       "grade": 2,
-      "title": "The smallest step",
+      "title": "Tones, semitones, sharps and flats",
       "aim": "You will tell tones from semitones, and read sharps, flats and naturals, and know how long they last.",
       "needs": ["whole-stave", "first-signs"],
       "lessons": ["tone-and-semitone", "two-names", "how-long-it-lasts"],
@@ -501,7 +501,7 @@
     {
       "id": "upbeat",
       "grade": 2,
-      "title": "Before the first beat",
+      "title": "The upbeat",
       "aim": "You will recognise an upbeat, and hear where a phrase begins, where it ends and where it breathes.",
       "needs": ["bars-and-meters"],
       "lessons": ["the-upbeat"],
@@ -513,7 +513,7 @@
     {
       "id": "the-road",
       "grade": 2,
-      "title": "The road of a score",
+      "title": "Repeats, endings and Da Capo",
       "aim": "You will find your way through repeats, first and second endings, and Da Capo.",
       "needs": ["first-signs"],
       "lessons": ["repeats-and-endings", "the-sign-and-the-coda"],
@@ -525,7 +525,7 @@
     {
       "id": "speed-and-force",
       "grade": 2,
-      "title": "How fast, how loud, how",
+      "title": "Speed, dynamics and articulation",
       "aim": "You will understand the words and signs that say how music is to be played.",
       "needs": ["first-signs"],
       "lessons": ["how-fast", "how-loud", "how-to-say-it", "more-words"],
@@ -537,7 +537,7 @@
     {
       "id": "leaps",
       "grade": 2,
-      "title": "Measuring leaps",
+      "title": "Intervals and their numbers",
       "aim": "You will call each distance by its number, from the second to the octave, and find it by ear in songs you know.",
       "needs": ["whole-stave"],
       "lessons": ["count-the-names", "leaps-in-songs"],
@@ -549,7 +549,7 @@
     {
       "id": "reading-in-a-key",
       "grade": 2,
-      "title": "Reading with a signature",
+      "title": "Reading in G major and in F major",
       "aim": "You will read whole tunes in G and in F major, without forgetting what the signature changes.",
       "needs": ["key-signature"],
       "lessons": ["a-minuet", "flat-country"],
@@ -561,7 +561,7 @@
     {
       "id": "semiquavers",
       "grade": 3,
-      "title": "Four in a beat",
+      "title": "Semiquavers",
       "aim": "You will read and tap semiquavers, their mixtures with quavers, and the dotted quaver.",
       "needs": ["dot-and-tie"],
       "lessons": ["four-in-a-beat", "horses", "dotted-quaver"],
@@ -573,7 +573,7 @@
     {
       "id": "compound-time",
       "grade": 3,
-      "title": "Beats of three",
+      "title": "Compound time: 6/8, 9/8 and 12/8",
       "aim": "You will feel beats that divide in three, and read in 6/8, 9/8 and 12/8.",
       "needs": ["dot-and-tie"],
       "lessons": ["rocking", "six-eight-or-three-four", "morning-in-the-north"],
@@ -585,7 +585,7 @@
     {
       "id": "syncopation",
       "grade": 3,
-      "title": "Against the beat",
+      "title": "Off-beats and syncopation",
       "aim": "You will play between the beats and across them, without losing them.",
       "needs": ["dot-and-tie"],
       "lessons": ["between-the-beats", "ragtime"],
@@ -597,7 +597,7 @@
     {
       "id": "triplets",
       "grade": 3,
-      "title": "Three against two",
+      "title": "Triplets and duplets",
       "aim": "You will put three notes where two fit, and two where three fit, and hear a hemiola.",
       "needs": ["compound-time"],
       "lessons": ["the-triplet", "two-in-three"],
@@ -609,7 +609,7 @@
     {
       "id": "interval-quality",
       "grade": 3,
-      "title": "Large and small",
+      "title": "Major, minor and perfect intervals",
       "aim": "You will tell major, minor and perfect intervals, by counting semitones and by ear.",
       "needs": ["sharps-and-flats", "leaps"],
       "lessons": ["seconds-and-thirds", "the-perfect-ones", "sixths-and-sevenths"],
@@ -621,7 +621,7 @@
     {
       "id": "minor-keys",
       "grade": 3,
-      "title": "The other light",
+      "title": "The minor key and its relative major",
       "aim": "You will tell major from minor, and know the natural minor scale and its relative major.",
       "needs": ["major-scales", "key-signature"],
       "lessons": ["sun-and-shade", "the-relative"],
@@ -633,7 +633,7 @@
     {
       "id": "signatures",
       "grade": 3,
-      "title": "The order of the sharps",
+      "title": "Key signatures up to three sharps or flats",
       "aim": "You will recognise the major and minor keys up to three sharps and three flats.",
       "needs": ["key-signature"],
       "lessons": ["order-of-sharps"],
@@ -645,7 +645,7 @@
     {
       "id": "degrees",
       "grade": 3,
-      "title": "Everybody has a job",
+      "title": "The degrees of the scale",
       "aim": "You will know the names of the degrees of a scale, and hear which ones pull and which ones rest.",
       "needs": ["major-scales"],
       "lessons": ["tonic-and-dominant", "the-seven-names"],
@@ -657,7 +657,7 @@
     {
       "id": "phrases",
       "grade": 3,
-      "title": "Music has commas",
+      "title": "Motifs and phrases",
       "aim": "You will find motifs and phrases, and hear how a question is answered.",
       "needs": ["upbeat", "home"],
       "lessons": ["motifs-and-phrases"],
@@ -669,7 +669,7 @@
     {
       "id": "minor-tunes",
       "grade": 3,
-      "title": "Reading by candlelight",
+      "title": "Reading in minor keys",
       "aim": "You will read whole tunes in minor keys, with their signature, their accidentals and their meter.",
       "needs": ["reading-in-a-key", "compound-time", "minor-keys"],
       "lessons": ["greensleeves", "trolls-and-pedlars"],
@@ -693,7 +693,7 @@
     {
       "id": "minor-scales",
       "grade": 4,
-      "title": "Three dresses for a minor scale",
+      "title": "The three minor scales",
       "aim": "You will build and recognise the natural, harmonic and melodic minor scales.",
       "needs": ["interval-quality", "minor-keys"],
       "lessons": ["harmonic-minor", "melodic-minor"],
@@ -705,7 +705,7 @@
     {
       "id": "triads",
       "grade": 4,
-      "title": "Three notes that are friends",
+      "title": "Triads: chords of three notes",
       "aim": "You will build triads of four kinds, and recognise them played one note after another.",
       "needs": ["interval-quality", "degrees"],
       "lessons": ["two-thirds", "four-kinds", "three-pillars"],
@@ -717,7 +717,7 @@
     {
       "id": "cadences",
       "grade": 4,
-      "title": "How a phrase ends",
+      "title": "Cadences: how a phrase ends",
       "aim": "You will tell by ear the four ways in which a phrase comes to rest.",
       "needs": ["degrees", "phrases"],
       "lessons": ["comma-and-full-stop", "amen-and-surprise"],
@@ -729,7 +729,7 @@
     {
       "id": "articulation",
       "grade": 4,
-      "title": "The consonants of music",
+      "title": "Articulation and words of character",
       "aim": "You will understand how notes begin and end: joined, separated, leaned on or bitten.",
       "needs": ["speed-and-force"],
       "lessons": ["beginnings-and-ends", "words-with-character"],
@@ -741,7 +741,7 @@
     {
       "id": "ornaments",
       "grade": 4,
-      "title": "The lace of the melody",
+      "title": "Ornaments",
       "aim": "You will hear and play trills, mordents, turns and appoggiaturas, and know what they are for.",
       "needs": ["semiquavers", "sharps-and-flats"],
       "lessons": ["trill-and-mordent", "turn-and-appoggiatura"],
@@ -753,7 +753,7 @@
     {
       "id": "transposing",
       "grade": 4,
-      "title": "Moving house",
+      "title": "Transposing",
       "aim": "You will move a tune to another key, or an octave away, so that it suits your instrument or your voice.",
       "needs": ["interval-quality", "signatures"],
       "lessons": ["moving-a-tune", "too-low-too-high"],
@@ -765,7 +765,7 @@
     {
       "id": "irregular-meters",
       "grade": 5,
-      "title": "Uneven steps",
+      "title": "Bars of five and of seven",
       "aim": "You will count bars of five and of seven, by adding twos and threes.",
       "needs": ["compound-time"],
       "lessons": ["bars-of-five", "bars-of-seven"],
@@ -777,7 +777,7 @@
     {
       "id": "modes",
       "grade": 5,
-      "title": "Old colours",
+      "title": "The old modes",
       "aim": "You will recognise the Dorian, Phrygian, Lydian and Mixolydian modes, by ear and by their notes.",
       "needs": ["minor-scales"],
       "lessons": ["dorian-and-phrygian", "lydian-and-mixolydian"],
@@ -789,7 +789,7 @@
     {
       "id": "other-scales",
       "grade": 5,
-      "title": "Other staircases",
+      "title": "Pentatonic, chromatic and whole-tone scales",
       "aim": "You will hear and play scales of five, six and twelve notes.",
       "needs": ["interval-quality"],
       "lessons": ["five-notes", "equal-steps"],
@@ -801,7 +801,7 @@
     {
       "id": "double-accidentals",
       "grade": 5,
-      "title": "Twice up, twice down",
+      "title": "Double accidentals and very high notes",
       "aim": "You will read double sharps and double flats, and notes far from the stave.",
       "needs": ["ledger-lines", "signatures"],
       "lessons": ["double-sharps", "far-from-the-stave"],
@@ -813,7 +813,7 @@
     {
       "id": "seventh-chords",
       "grade": 5,
-      "title": "The fourth note",
+      "title": "Seventh chords",
       "aim": "You will recognise the seventh chords as arpeggios, and hear how the dominant seventh resolves.",
       "needs": ["triads"],
       "lessons": ["the-dominant-seventh", "other-sevenths"],
@@ -825,7 +825,7 @@
     {
       "id": "modulation",
       "grade": 5,
-      "title": "Changing home",
+      "title": "Modulation: changing key",
       "aim": "You will hear when music changes key, and find the note that gives it away.",
       "needs": ["degrees", "circle-of-fifths"],
       "lessons": ["the-note-that-opens", "a-round-trip"],
@@ -837,7 +837,7 @@
     {
       "id": "forms",
       "grade": 5,
-      "title": "How music is built",
+      "title": "Musical forms",
       "aim": "You will recognise binary, ternary, rondo, variations and canon by listening to them.",
       "needs": ["phrases"],
       "lessons": ["two-and-three-parts", "rondo-and-variations"],
@@ -849,7 +849,7 @@
     {
       "id": "sonata",
       "grade": 5,
-      "title": "A story with two characters",
+      "title": "Sonata form",
       "aim": "You will follow the plot of a sonata form, and know what a cadenza is.",
       "needs": ["modulation", "forms"],
       "lessons": ["sonata-form"],
@@ -861,7 +861,7 @@
     {
       "id": "styles",
       "grade": 5,
-      "title": "Each music, its way",
+      "title": "How each style is played",
       "aim": "You will know how to play what the score does not say: in a Baroque dance, in a Classical phrase and in a Romantic melody.",
       "needs": ["forms"],
       "lessons": ["baroque-and-classical", "romantic-and-after"],
@@ -873,7 +873,7 @@
     {
       "id": "the-whole-score",
       "grade": 5,
-      "title": "The conductor’s chair",
+      "title": "Reading an unknown score",
       "aim": "You will read an unknown score as a musician does: with everything you have learnt at once.",
       "needs": ["minor-tunes", "circle-of-fifths", "articulation", "ornaments"],
       "lessons": ["the-last-rehearsal"],
@@ -886,7 +886,7 @@
   "lessons": [
     {
       "id": "the-beat",
-      "title": "The beat",
+      "title": "What the beat is",
       "steps": [
         {
           "says": "Come in, come in! I am Maestro Tutti. Here you need no instrument: only two ears, a voice and one finger."
@@ -952,7 +952,7 @@
     },
     {
       "id": "quick-and-slow",
-      "title": "Quick and slow",
+      "title": "Quick beats and slow beats",
       "steps": [
         {
           "says": "A mouse has a quick heart, and an elephant a very slow one. Music can have either of them."
@@ -1043,7 +1043,7 @@
     },
     {
       "id": "up-and-down",
-      "title": "Up and down",
+      "title": "Hearing whether a tune goes up or down",
       "steps": [
         {
           "says": "Close your eyes and listen to two notes. Is the second one higher, like a bird, or lower, like a bear?",
@@ -1131,7 +1131,7 @@
     },
     {
       "id": "find-the-c",
-      "title": "The road of the keys",
+      "title": "The names of the notes on a keyboard",
       "steps": [
         {
           "says": "Look at the black keys: they go in twos and in threes. Touch every group of two, all four keys.",
@@ -1223,7 +1223,7 @@
     },
     {
       "id": "walk-and-run",
-      "title": "Walking and running",
+      "title": "Crotchets and quavers",
       "steps": [
         {
           "says": "This is how walking is written. Each note is one beat, and it is called a crotchet. Tap it.",
@@ -1306,7 +1306,7 @@
     },
     {
       "id": "notes-that-wait",
-      "title": "Notes that wait",
+      "title": "Minims and semibreves",
       "steps": [
         {
           "says": "Some notes do not walk: they stay. Listen to the last one.",
@@ -1403,7 +1403,7 @@
     },
     {
       "id": "sound-and-silence",
-      "title": "Silence is music too",
+      "title": "The rests",
       "steps": [
         {
           "says": "I am going to play four beats, but one of them is secret. Which one is silent?",
@@ -1510,7 +1510,7 @@
     },
     {
       "id": "lines-and-spaces",
-      "title": "Lines and spaces",
+      "title": "The stave: lines and spaces",
       "steps": [
         {
           "says": "Remember: some tunes climb and some come down. This one?",
@@ -1594,7 +1594,7 @@
     },
     {
       "id": "g-a-b",
-      "title": "G, A and B",
+      "title": "Reading G, A and B",
       "steps": [
         {
           "says": "Three keys side by side: G, A and B. Touch them, up and down.",
@@ -1676,7 +1676,7 @@
     },
     {
       "id": "up-to-high-d",
-      "title": "C and D join in",
+      "title": "Reading C and D",
       "steps": [
         {
           "says": "Are G, A and B still at home? Let us see.",
@@ -1751,7 +1751,7 @@
     },
     {
       "id": "joy-with-five-notes",
-      "title": "Joy with five notes",
+      "title": "A tune with five notes: Ode to Joy",
       "steps": [
         {
           "says": "When Beethoven wrote this tune he could no longer hear. Listen: only five notes, all of them yours.",
@@ -1833,7 +1833,7 @@
     },
     {
       "id": "the-strong-beat",
-      "title": "Strong and weak",
+      "title": "The strong beat and the bar line",
       "steps": [
         {
           "says": "An old clock: TICK tock, TICK tock. Listen to it, and tap with it. One is strong, and the next one is weak.",
@@ -1919,7 +1919,7 @@
     },
     {
       "id": "two-three-four",
-      "title": "The two numbers",
+      "title": "Time signatures: 2/4, 3/4 and 4/4",
       "steps": [
         {
           "says": "After the clef there are two numbers. The upper one says how many beats fit in each bar.",
@@ -2020,7 +2020,7 @@
     },
     {
       "id": "the-spaces",
-      "title": "Down to low D",
+      "title": "From low D to F, and the spaces",
       "steps": [
         {
           "says": "Below G there are neighbours too. How many steps does this tune go down from G?",
@@ -2107,7 +2107,7 @@
     },
     {
       "id": "lines-e-g-b-d-f",
-      "title": "The five lines",
+      "title": "The notes on the five lines",
       "steps": [
         {
           "says": "Two notes are left, up in the attic: E in the fourth space, F on the fifth line.",
@@ -2189,7 +2189,7 @@
     },
     {
       "id": "steps-and-skips",
-      "title": "Steps and leaps",
+      "title": "Reading by steps and by leaps",
       "steps": [
         {
           "says": "Here is a secret of good readers: they do not name each note. They see whether it goes one step, or leaps."
@@ -2272,7 +2272,7 @@
     },
     {
       "id": "question-and-answer",
-      "title": "It asks, it answers",
+      "title": "Question and answer: has the tune ended?",
       "steps": [
         {
           "says": "Music speaks. Listen to this: is it finished, or does it want to go on?",
@@ -2362,7 +2362,7 @@
     },
     {
       "id": "loud-and-soft",
-      "title": "Loud and soft",
+      "title": "Loud and soft: f and p",
       "steps": [
         {
           "says": "In a score, soft is written with a p, for piano. Loud is an f, for forte. Italian again!",
@@ -2437,7 +2437,7 @@
     },
     {
       "id": "repeat-and-end",
-      "title": "Again, and the end",
+      "title": "Repeat signs and the final bar line",
       "steps": [
         {
           "says": "Composers do not like writing twice. How many times do you hear the little tune?",
@@ -2525,7 +2525,7 @@
     },
     {
       "id": "black-keys",
-      "title": "And the black keys?",
+      "title": "Sharp, flat and natural",
       "steps": [
         {
           "says": "Listen: a very small step. Is the second note higher or lower?",
@@ -2613,7 +2613,7 @@
     },
     {
       "id": "read-the-stars",
-      "title": "The stars, whole",
+      "title": "Reading a whole song, part by part",
       "steps": [
         {
           "says": "I open a score, and I do not say which one it is. First I look at the numbers. How do we count?",
@@ -2698,7 +2698,7 @@
     },
     {
       "id": "the-detective",
-      "title": "The tune detective",
+      "title": "Looking at a tune before playing it",
       "steps": [
         {
           "says": "Detectives, attention! Whoever looks at a tune before playing it finds half of the work done. Look for the clues, and then listen to check them."
@@ -2887,7 +2887,7 @@
     },
     {
       "id": "over-the-roof",
-      "title": "Over the roof",
+      "title": "The high notes, from G to C",
       "steps": [
         {
           "says": "Up to the attic! These two you know.",
@@ -2962,7 +2962,7 @@
     },
     {
       "id": "the-dot",
-      "title": "A dot worth half",
+      "title": "The dotted note",
       "steps": [
         {
           "says": "Do you remember Beethoven’s tune? Listen to its end. Are these three notes equal?",
@@ -3055,7 +3055,7 @@
     },
     {
       "id": "the-tie",
-      "title": "Two notes, one sound",
+      "title": "The tie",
       "steps": [
         {
           "says": "I play four notes. Which one is the longest?",
@@ -3218,7 +3218,7 @@
     },
     {
       "id": "two-names",
-      "title": "One key, two names",
+      "title": "One sound with two names: enharmonics",
       "steps": [
         {
           "says": "A sharp takes the key on the right. Touch F, F sharp; G, G sharp; C, C sharp.",
@@ -3279,7 +3279,7 @@
     },
     {
       "id": "how-long-it-lasts",
-      "title": "Until the bar line",
+      "title": "How long an accidental lasts",
       "steps": [
         {
           "says": "A sharp or a flat that appears along the way is an accidental. The question is: how long does it rule?"
@@ -3366,7 +3366,7 @@
     },
     {
       "id": "the-pattern",
-      "title": "Eight steps",
+      "title": "How a major scale is made",
       "steps": [
         {
           "says": "Listen to the most famous staircase in music.",
@@ -3457,7 +3457,7 @@
     },
     {
       "id": "the-same-from-g",
-      "title": "The same staircase, from G",
+      "title": "The scales of G and F major",
       "steps": [
         {
           "says": "I climb from G, only on white keys. Listen near the top.",
@@ -3528,7 +3528,7 @@
     },
     {
       "id": "the-upbeat",
-      "title": "Taking a run",
+      "title": "Notes before the first bar",
       "steps": [
         {
           "says": "Say “po-TA-to” aloud. One of its three parts is stronger than the others.",
@@ -3619,7 +3619,7 @@
     },
     {
       "id": "repeats-and-endings",
-      "title": "Going round again",
+      "title": "Repeats, first and second endings, Da Capo",
       "steps": [
         {
           "says": "A tune is played twice, but its end changes. Which end sounds finished?",
@@ -3710,7 +3710,7 @@
     },
     {
       "id": "the-sign-and-the-coda",
-      "title": "The sign and the coda",
+      "title": "Dal Segno and coda",
       "steps": [
         {
           "says": "Two dots after a thick line open a repeat, and two dots before a thick line close it.",
@@ -3790,7 +3790,7 @@
     },
     {
       "id": "how-fast",
-      "title": "From snail to rocket",
+      "title": "Words for the speed: from Largo to Presto",
       "steps": [
         {
           "says": "The beat need not stay still. Listen to the end of this one.",
@@ -3880,7 +3880,7 @@
     },
     {
       "id": "how-loud",
-      "title": "From a whisper to thunder",
+      "title": "Dynamics, crescendo and diminuendo",
       "steps": [
         {
           "says": "Mezzo means half. So there are steps in between: mp, mezzo piano, and mf, mezzo forte.",
@@ -3960,7 +3960,7 @@
     },
     {
       "id": "how-to-say-it",
-      "title": "Short, joined, stressed",
+      "title": "Staccato, slur, accent and fermata",
       "steps": [
         {
           "says": "The same notes can jump or flow. How are these?",
@@ -4042,7 +4042,7 @@
     },
     {
       "id": "more-words",
-      "title": "A few words more",
+      "title": "Più, meno, sforzando and abbreviations",
       "steps": [
         {
           "says": "Three new speeds, among those you know: Grave, Allegretto and Vivace. From the slowest to the quickest.",
@@ -4108,7 +4108,7 @@
     },
     {
       "id": "count-the-names",
-      "title": "Count the names",
+      "title": "Counting an interval",
       "steps": [
         {
           "says": "Which of the two leaps is the bigger?",
@@ -4198,7 +4198,7 @@
     },
     {
       "id": "leaps-in-songs",
-      "title": "The leaps in the songs",
+      "title": "Intervals by ear, in songs",
       "steps": [
         {
           "says": "Each song opens the door with an interval. The stars: which one is this first leap?",
@@ -4284,7 +4284,7 @@
     },
     {
       "id": "a-minuet",
-      "title": "A minuet in G",
+      "title": "Reading in G major: a minuet",
       "steps": [
         {
           "says": "Anna Magdalena Bach copied this minuet in her notebook. For a long time people thought that her husband wrote it.",
@@ -4374,7 +4374,7 @@
     },
     {
       "id": "flat-country",
-      "title": "A bridge in F",
+      "title": "Reading in F major: London Bridge",
       "steps": [
         {
           "says": "One flat at the beginning.",
@@ -4462,7 +4462,7 @@
     },
     {
       "id": "four-in-a-beat",
-      "title": "Little fast feet",
+      "title": "Four semiquavers in a beat",
       "steps": [
         {
           "says": "This you know already: one sound in each beat, and then two. Listen, and tap it.",
@@ -4543,7 +4543,7 @@
     },
     {
       "id": "horses",
-      "title": "Horses",
+      "title": "Quavers and semiquavers together",
       "steps": [
         {
           "says": "A horse at a gallop: one long and two short ones. Say “ti, ti-ka”.",
@@ -4637,7 +4637,7 @@
     },
     {
       "id": "dotted-quaver",
-      "title": "The limp",
+      "title": "Dotted quaver and semiquaver",
       "steps": [
         {
           "says": "Two ways of dividing a beat in two. What is the second one like?",
@@ -4717,7 +4717,7 @@
     },
     {
       "id": "rocking",
-      "title": "The boat that rocks",
+      "title": "Feeling 6/8: two beats of three",
       "steps": [
         {
           "says": "Rock yourself from side to side. Counting the low one, how many notes are there in each swing?",
@@ -4803,7 +4803,7 @@
     },
     {
       "id": "six-eight-or-three-four",
-      "title": "Six is not always six",
+      "title": "Telling 6/8 from 3/4",
       "steps": [
         {
           "says": "A bar with six quavers can be two groups of three, or three groups of two. The same sum, two different dances!"
@@ -4889,7 +4889,7 @@
     },
     {
       "id": "morning-in-the-north",
-      "title": "Morning in the north",
+      "title": "Rhythms of 6/8 and 9/8",
       "steps": [
         {
           "says": "Grieg painted the sunrise in 6/8. Two slow breaths in each bar.",
@@ -4984,7 +4984,7 @@
     },
     {
       "id": "between-the-beats",
-      "title": "In the gaps",
+      "title": "Off-beat and syncopation",
       "steps": [
         {
           "says": "On the beat, your foot. In the gap, your finger. Listen to it first: the notes come when the metronome is silent.",
@@ -5074,7 +5074,7 @@
     },
     {
       "id": "ragtime",
-      "title": "Ragged time",
+      "title": "Syncopation in ragtime",
       "steps": [
         {
           "says": "Around 1900, in the United States, pianists played marches full of syncopations: ragtime, “ragged time”.",
@@ -5174,7 +5174,7 @@
     },
     {
       "id": "seconds-and-thirds",
-      "title": "Seconds and thirds",
+      "title": "Seconds and thirds: major and minor",
       "steps": [
         {
           "says": "Two thirds from the same note. Listen to how far each one goes.",
@@ -5258,7 +5258,7 @@
     },
     {
       "id": "the-perfect-ones",
-      "title": "The perfect ones",
+      "title": "Perfect fourth, fifth and octave",
       "steps": [
         {
           "says": "Some intervals are neither major nor minor. Listen to these two, one note after the other.",
@@ -5352,7 +5352,7 @@
     },
     {
       "id": "sixths-and-sevenths",
-      "title": "The wide ones",
+      "title": "Sixths and sevenths",
       "steps": [
         {
           "says": "From C up to A, and from C up to A flat. Which is wider?",
@@ -5437,7 +5437,7 @@
     },
     {
       "id": "sun-and-shade",
-      "title": "Sun and shade",
+      "title": "Hearing major and minor",
       "steps": [
         {
           "says": "The song of the stars, disguised. What has happened to it?",
@@ -5533,7 +5533,7 @@
     },
     {
       "id": "the-relative",
-      "title": "Relatives",
+      "title": "The natural minor scale and relative keys",
       "steps": [
         {
           "says": "Only white keys, but from A to A. Climb, and listen.",
@@ -5610,7 +5610,7 @@
     },
     {
       "id": "order-of-sharps",
-      "title": "Always in the same order",
+      "title": "The order of sharps and flats",
       "steps": [
         {
           "says": "The sharps always arrive in the same order: F, C, G, D, A, E, B. If there is one, it is F; if there are two, F and C."
@@ -5712,7 +5712,7 @@
     },
     {
       "id": "tonic-and-dominant",
-      "title": "The queen and her minister",
+      "title": "Tonic, dominant and subdominant",
       "steps": [
         {
           "says": "It begins on the tonic, C. Listen to where it stops.",
@@ -5785,7 +5785,7 @@
     },
     {
       "id": "the-seven-names",
-      "title": "The seven names",
+      "title": "The leading note and the other degrees",
       "steps": [
         {
           "says": "Listen to this scale. Can you bear it?",
@@ -5875,7 +5875,7 @@
     },
     {
       "id": "motifs-and-phrases",
-      "title": "Four notes are enough",
+      "title": "Motif, phrase and answer",
       "steps": [
         {
           "says": "Beethoven built a whole movement of a symphony with one tiny idea. How many notes does it have?",
@@ -5985,7 +5985,7 @@
     },
     {
       "id": "greensleeves",
-      "title": "The green sleeves",
+      "title": "Reading in A minor: Greensleeves",
       "steps": [
         {
           "says": "England, more than four hundred years ago: a lady with green sleeves. Close your eyes the first time.",
@@ -6076,7 +6076,7 @@
     },
     {
       "id": "trolls-and-pedlars",
-      "title": "Trolls and pedlars",
+      "title": "Reading in minor: Korobeiniki and Grieg",
       "steps": [
         {
           "says": "Look at this, without playing it. Where does it rest?",
@@ -6166,7 +6166,7 @@
     },
     {
       "id": "the-triplet",
-      "title": "Three in the place of two",
+      "title": "The triplet",
       "steps": [
         {
           "says": "The beat does not change. How many notes are there in the third beat?",
@@ -6268,7 +6268,7 @@
     },
     {
       "id": "two-in-three",
-      "title": "And the other way round",
+      "title": "The duplet and the hemiola",
       "steps": [
         {
           "says": "Now we live in 6/8, where a beat divides in three. What happens in the second bar?",
@@ -6357,7 +6357,7 @@
     },
     {
       "id": "round-the-clock",
-      "title": "A clock of twelve keys",
+      "title": "The twelve keys in a circle",
       "steps": [
         {
           "says": "From C, a fifth up is G. And from there, another fifth?",
@@ -6454,7 +6454,7 @@
     },
     {
       "id": "neighbours",
-      "title": "Good neighbours",
+      "title": "Neighbouring keys",
       "steps": [
         {
           "says": "Two keys side by side on the circle share nearly all their notes.",
@@ -6545,7 +6545,7 @@
     },
     {
       "id": "harmonic-minor",
-      "title": "Harmonic",
+      "title": "The harmonic minor scale",
       "steps": [
         {
           "says": "A minor, natural, with its seven white keys. Listen to the end: does it pull towards home?",
@@ -6631,7 +6631,7 @@
     },
     {
       "id": "melodic-minor",
-      "title": "Melodic",
+      "title": "The melodic minor scale",
       "steps": [
         {
           "says": "Singers found that wide step uncomfortable. So, on the way up, they raised the sixth degree as well."
@@ -6711,7 +6711,7 @@
     },
     {
       "id": "two-thirds",
-      "title": "A tower of thirds",
+      "title": "How a triad is made",
       "steps": [
         {
           "says": "Three notes, one after the other. Do they go by step, or by leap?",
@@ -6794,7 +6794,7 @@
     },
     {
       "id": "four-kinds",
-      "title": "Four characters",
+      "title": "Major, minor, diminished and augmented triads",
       "steps": [
         {
           "says": "The fifth can also shrink, or stretch. Listen to how far this one goes.",
@@ -6890,7 +6890,7 @@
     },
     {
       "id": "three-pillars",
-      "title": "The three pillars",
+      "title": "The triads I, IV and V",
       "steps": [
         {
           "says": "In a key there is a triad on each degree. Three hold up the roof: those of the tonic, the subdominant and the dominant."
@@ -6971,7 +6971,7 @@
     },
     {
       "id": "comma-and-full-stop",
-      "title": "Comma and full stop",
+      "title": "Perfect cadence and half cadence",
       "steps": [
         {
           "says": "A cadence is the end of a phrase. Some close it like a full stop, and others leave it open like a comma.",
@@ -7069,7 +7069,7 @@
     },
     {
       "id": "amen-and-surprise",
-      "title": "Amen, and a surprise",
+      "title": "Plagal cadence and deceptive cadence",
       "steps": [
         {
           "says": "Another way of resting, gentler. It goes home to C, but from where?",
@@ -7162,7 +7162,7 @@
     },
     {
       "id": "beginnings-and-ends",
-      "title": "How a note begins",
+      "title": "Tenuto, staccato and slurs of two notes",
       "steps": [
         {
           "says": "Notes can be joined, like “la-la-la”, or detached, like “ta, ta, ta”. I play the same four in both ways. In what order?",
@@ -7252,7 +7252,7 @@
     },
     {
       "id": "words-with-character",
-      "title": "Words with character",
+      "title": "Words of character: dolce, con brio…",
       "steps": [
         {
           "says": "Notes say what. Signs say how. And words say with what face! Nearly all of them are Italian."
@@ -7515,7 +7515,7 @@
     },
     {
       "id": "moving-a-tune",
-      "title": "The same tune, higher",
+      "title": "Transposing by intervals and by degrees",
       "steps": [
         {
           "says": "I play the buns twice. What changes?",
@@ -7603,7 +7603,7 @@
     },
     {
       "id": "too-low-too-high",
-      "title": "Too low, too high",
+      "title": "Changing octave or key",
       "steps": [
         {
           "says": "A song goes lower than your instrument can.",
@@ -7672,7 +7672,7 @@
     },
     {
       "id": "bars-of-five",
-      "title": "Five",
+      "title": "Bars of five",
       "steps": [
         {
           "says": "Follow the low note. How many beats are there from one to the next?",
@@ -7771,7 +7771,7 @@
     },
     {
       "id": "bars-of-seven",
-      "title": "Seven, and company",
+      "title": "Bars of seven, and changing bars",
       "steps": [
         {
           "says": "In Bulgaria people dance to this without looking at their feet. How long is each turn?",
@@ -7866,7 +7866,7 @@
     },
     {
       "id": "dorian-and-phrygian",
-      "title": "Dorian and Phrygian",
+      "title": "The Dorian and Phrygian modes",
       "steps": [
         {
           "says": "Do you remember a scale on white keys that began on D? It was not major. Listen to where it takes us.",
@@ -7963,7 +7963,7 @@
     },
     {
       "id": "lydian-and-mixolydian",
-      "title": "Lydian and Mixolydian",
+      "title": "The Lydian and Mixolydian modes",
       "steps": [
         {
           "says": "Two scales that are nearly major. This is the first one.",
@@ -8066,7 +8066,7 @@
     },
     {
       "id": "five-notes",
-      "title": "Five notes for the whole world",
+      "title": "The pentatonic scale and the blues",
       "steps": [
         {
           "says": "Touch only black keys, whichever you like, all ten. It is impossible to play out of tune!",
@@ -8155,7 +8155,7 @@
     },
     {
       "id": "equal-steps",
-      "title": "All the steps equal",
+      "title": "The chromatic and whole-tone scales",
       "steps": [
         {
           "says": "The chromatic scale: every key, black and white, one after another. A long corridor.",
@@ -8254,7 +8254,7 @@
     },
     {
       "id": "double-sharps",
-      "title": "Doubles",
+      "title": "Double sharps and double flats",
       "steps": [
         {
           "says": "There is a sign like a small cross: the double sharp. It raises the note two semitones.",
@@ -8325,7 +8325,7 @@
     },
     {
       "id": "far-from-the-stave",
-      "title": "Far from home",
+      "title": "Reading far from the stave, and 8va",
       "steps": [
         {
           "says": "Many instruments live up there. After high C, with two little lines: D, E, F and G. Touch them.",
@@ -8406,7 +8406,7 @@
     },
     {
       "id": "the-dominant-seventh",
-      "title": "The one that cannot stand still",
+      "title": "The dominant seventh",
       "steps": [
         {
           "says": "To the triad of the dominant, G, B, D, we add one more third: F. Does it rest?",
@@ -8495,7 +8495,7 @@
     },
     {
       "id": "other-sevenths",
-      "title": "Sisters of the seventh",
+      "title": "Other seventh chords",
       "steps": [
         {
           "says": "If all the thirds are minor, 3 and 3 and 3, this comes out.",
@@ -8599,7 +8599,7 @@
     },
     {
       "id": "the-note-that-opens",
-      "title": "The note that opens the door",
+      "title": "The note that announces the new key",
       "steps": [
         {
           "says": "We begin in C major. Listen to where the tune rests at the end.",
@@ -8696,7 +8696,7 @@
     },
     {
       "id": "a-round-trip",
-      "title": "A round trip",
+      "title": "Modulating to a neighbour and coming back",
       "steps": [
         {
           "says": "A great many pieces make the same journey. Put it in order.",
@@ -8773,7 +8773,7 @@
     },
     {
       "id": "two-and-three-parts",
-      "title": "Two rooms, or three",
+      "title": "Binary and ternary form",
       "steps": [
         {
           "says": "I call each idea by a letter. Listen: how is this made?",
@@ -8871,7 +8871,7 @@
     },
     {
       "id": "rondo-and-variations",
-      "title": "Refrains and disguises",
+      "title": "Rondo, variations and canon",
       "steps": [
         {
           "says": "Raise your hand each time you hear the first idea. How many times does it come?",
@@ -8972,7 +8972,7 @@
     },
     {
       "id": "sonata-form",
-      "title": "Exposition, development, return",
+      "title": "Exposition, development and recapitulation",
       "steps": [
         {
           "says": "First character: strong, and in the home key. Mozart introduces one like this in his little night music.",
@@ -9070,7 +9070,7 @@
     },
     {
       "id": "baroque-and-classical",
-      "title": "Dances and conversations",
+      "title": "Playing Baroque and Classical music",
       "steps": [
         {
           "says": "A Baroque score has hardly any signs: whoever played it knew what to do. Listen: quavers that never stop.",
@@ -9137,7 +9137,7 @@
     },
     {
       "id": "romantic-and-after",
-      "title": "The long line",
+      "title": "Playing Romantic, modern and jazz music",
       "steps": [
         {
           "says": "The Romantic melody sings without hurry: long phrases, and wide leaps that one prepares with the air before getting there.",
@@ -9215,7 +9215,7 @@
     },
     {
       "id": "the-last-rehearsal",
-      "title": "The last rehearsal",
+      "title": "Reading a piece with all that is learnt",
       "steps": [
         {
           "says": "I am going to sit down there, in the stalls. Today, you are in charge. On the music stand there is a tune that nobody knows."
@@ -9380,7 +9380,7 @@
     },
     {
       "id": "three-landmarks",
-      "title": "Three landmarks",
+      "title": "Reading without counting: three notes to remember",
       "steps": [
         {
           "says": "Counting from G each time is slow. Whoever reads well knows a few notes by sight, and jumps to the others from the nearest one.",
@@ -9473,7 +9473,7 @@
     },
     {
       "id": "something-sounds-wrong",
-      "title": "Something sounds wrong",
+      "title": "What the key signature is for",
       "steps": [
         {
           "says": "You know this tune. I play what is written here, and something sounds wrong. Touch the notes that are out of place, and they will be mended.",
@@ -9611,7 +9611,7 @@
     },
     {
       "id": "how-far-it-reaches",
-      "title": "How far it reaches",
+      "title": "Which notes the key signature affects",
       "steps": [
         {
           "says": "The sharp of the signature is drawn on one line. Does it only rule there? Look at this tune.",
@@ -9748,7 +9748,7 @@
     },
     {
       "id": "with-flats",
-      "title": "And with flats?",
+      "title": "Key signatures with flats",
       "steps": [
         {
           "says": "The same tune, a step lower, so that a deeper voice can sing it. Again, something sounds wrong. Listen and mend it.",
@@ -9875,7 +9875,7 @@
     },
     {
       "id": "look-before-playing",
-      "title": "Three looks before playing",
+      "title": "What to look at before reading a page",
       "steps": [
         {
           "says": "Whoever reads well does not begin with the first note. First they look three times at the page. It takes five seconds, and saves many stumbles.",
@@ -9936,7 +9936,7 @@
     },
     {
       "id": "two-whole-pages",
-      "title": "Two whole pages",
+      "title": "Reading two pages with a key signature",
       "steps": [
         {
           "says": "Two scores that you have not read yet. Do the three looks. What does this signature say?",

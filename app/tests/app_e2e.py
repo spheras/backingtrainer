@@ -4576,7 +4576,7 @@ def school(a):
     g.click(".btn:has-text('Empezamos')")
     g.wait_for_selector(".plan li.lesson")
     fits(a, "school-class")
-    assert "Tres notas" in unit_of(g)
+    assert "Las tres primeras notas" in unit_of(g)
 
     # The first time with notes, which recorder one has. The F is not the same in the two of them
     course = json.loads(

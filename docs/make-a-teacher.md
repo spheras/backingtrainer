@@ -72,7 +72,7 @@ This is a whole teacher:
 |---|---|
 | `id` | Small letters and hyphens. **For ever**: what people have done hangs from it |
 | `level` | 1 to 5, the same scale as the pieces, and the same course of theory: see below. It cannot go down along the course |
-| `title` | The theme, in a few words |
+| `title` | What is learnt, in a few words, and in the words of the trade: “The dotted note”, not “The one that limps”. Whoever reads the syllabus has to know what each lesson is about without opening it. The stories and the games go inside |
 | `aim` | What one will be able to do at the end, said to whoever is studying |
 | `listen` | What to listen to while practising (optional) |
 | `sound` | One or two exercises of sound |
