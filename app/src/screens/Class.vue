@@ -64,6 +64,7 @@ import {
   over,
   rest,
   resting,
+  seat,
   setDays,
   setMinutes,
   settle,
@@ -103,6 +104,7 @@ import WeekStave from '../ui/WeekStave.vue';
 import Why from '../ui/Why.vue';
 import Face from '../ui/Face.vue';
 import Hall from '../ui/Hall.vue';
+import Seats from '../ui/Seats.vue';
 import Backdrop from '../ui/Backdrop.vue';
 import { Ear } from '../audio/ear';
 /** The place of the teacher. She says what the week is for and what today is, and one button goes through all of it; the rest waits behind two
@@ -298,6 +300,7 @@ async function tell(by: 1 | -1) {
           </button>
         </div></Teacher
       >
+      <Seats @road="sheet = 'road'" />
       <section v-if="onDay" class="plan" :aria-label="t('Today’s class')">
         <h2>
           {{ finished ? t('What we did today') : t('What we will do today')
@@ -631,7 +634,18 @@ async function tell(by: 1 | -1) {
         {{ t('Or open any piece in the library and touch “Study it in class”.') }}
       </p>
     </Sheet>
-    <Sheet v-if="sheet === 'road'" :title="t('The road')" @close="sheet = ''"><Road @pick="look" /></Sheet>
+    <Sheet v-if="sheet === 'road'" :title="t('The road')" @close="sheet = ''">
+      <p v-if="seat" class="dim">
+        {{
+          t(
+            'You are in course {0}: {1}. If it is not yours, touch the unit where you want to go on.',
+            seat.n,
+            seat.title,
+          )
+        }}
+      </p>
+      <Road @pick="look"
+    /></Sheet>
     <Sheet v-if="sheet === 'unit' && about" :title="about.title" @close="sheet = 'road'">
       <p>{{ about.aim }}</p>
       <template v-if="about.needs?.length">

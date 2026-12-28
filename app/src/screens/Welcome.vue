@@ -27,14 +27,28 @@ import { summon, type Bearing } from '../ui/Maestro.vue';
 import Teacher from '../ui/Teacher.vue';
 import Backdrop from '../ui/Backdrop.vue';
 import Demo from '../ui/Demo.vue';
+import Placed from '../ui/Placed.vue';
+import { beginAt, openBook, READS } from '../core/theory';
+import type { Grade } from '../core/exam';
 import { drawn as pic } from '../ui/instruments';
 /** The first day. The head of the academy receives and enrols, one chooses an instrument and a teacher, and the teacher goes on from there.
  *  Whoever prefers a form has it one touch away. The teachers come from their libraries, which are being brought meanwhile. */
-const f = reactive({ name: '', kids: false, minutes: 0, instrument: '', alone: false, level: 0 }),
+const f = reactive({ name: '', kids: false, minutes: 0, instrument: '', alone: false, reading: 0, level: 0 }),
   form = ref(false),
   field = ref<HTMLInputElement>();
 type Page =
-  'about' | 'name' | 'how' | 'minutes' | 'instrument' | 'teacher' | 'meet' | 'level' | 'ear' | 'begin';
+  | 'about'
+  | 'name'
+  | 'how'
+  | 'minutes'
+  | 'instrument'
+  | 'teacher'
+  | 'reading'
+  | 'meet'
+  | 'level'
+  | 'place'
+  | 'ear'
+  | 'begin';
 /** Children go straight to their songs, and whoever goes alone is not introduced to anybody */
 const pages = computed<Page[]>(() => [
   'about',
@@ -44,7 +58,11 @@ const pages = computed<Page[]>(() => [
   'instrument',
   ...(f.kids
     ? []
-    : ([...(mates.value.length ? ['teacher'] : []), ...(f.alone ? [] : ['meet']), 'level', 'ear'] as Page[])),
+    : ([
+        ...(mates.value.length ? ['teacher'] : []),
+        ...(f.alone ? ['level'] : ['reading', 'meet', 'level', 'place']),
+        'ear',
+      ] as Page[])),
   ...(f.kids || f.alone ? [] : (['begin'] as const)),
 ]);
 const at = ref<Page>('about'),
@@ -76,6 +94,11 @@ const says = computed(
           ? t('One moment: I am calling the teachers.')
           : t('I cannot reach the teachers. Is there a connection?'),
       teacher: t('Here is who can teach you. Who will it be?'),
+      reading: t('And to give you your place in my class, {0}: how do you read music?', who.value),
+      place: t(
+        'You have your place now, {0}. This is your course, and what is learned in it. If it is not yours, change it: nobody is examined here.',
+        who.value,
+      ),
       meet: t(
         'It is done, {0}: you are one of us. I leave you with {1}, in very good hands.',
         who.value,
@@ -93,9 +116,10 @@ const BEARING: Partial<Record<Page, Bearing>> = {
   minutes: 'book',
   instrument: 'baton',
   teacher: 'show',
+  reading: 'book',
   level: 'book',
 };
-const POSE: Partial<Record<Page, Pose>> = { level: 'hold', ear: 'cross', begin: 'mind' };
+const POSE: Partial<Record<Page, Pose>> = { level: 'hold', place: 'mind', ear: 'cross', begin: 'mind' };
 watch(teachers, (l) => l.forEach((x) => void dress(x.id)), { immediate: true });
 /** An instrument, and until its teacher is chosen, the first of those who teach it. null: on one's own, with what there is */
 function pick(x: (typeof taught.value)[number] | null) {
@@ -145,6 +169,12 @@ async function make() {
     await saveProfile(x);
     await enter(x);
     if (!kids) await saveTutor({ minutes: f.minutes, off: f.alone });
+    // Without its book, theory asks again on going in
+    if (!kids && !f.alone && f.reading)
+      await openBook().then(
+        () => beginAt(f.reading as Grade),
+        () => {},
+      );
     void navigator.storage?.persist?.().catch(() => {});
     await nextTick();
     tab(home.value);
@@ -185,7 +215,11 @@ function listen(yes: boolean) {
         <button class="btn main big" @click="on">{{ t('Start') }}</button>
       </div>
     </div>
-    <div v-else class="in" :class="{ low: ['level', 'teacher', 'instrument'].includes(at) }">
+    <div
+      v-else
+      class="in"
+      :class="{ low: ['level', 'teacher', 'instrument', 'reading', 'place'].includes(at) }"
+    >
       <Teacher class="tea" :text="says" :pose="POSE[at]" :head="head" stage />
       <form v-if="at === 'name'" class="a" @submit.prevent="on">
         <input
@@ -266,6 +300,23 @@ function listen(yes: boolean) {
       </div>
       <div v-else-if="at === 'meet'" class="a">
         <button class="btn main big" @click="on">{{ t('Meet {0}', NAME) }}</button>
+      </div>
+      <div v-else-if="at === 'reading'" class="a">
+        <button
+          v-for="(what, n) in READS"
+          :key="n"
+          class="btn soft op"
+          @click="
+            f.reading = n + 1;
+            on();
+          "
+        >
+          {{ t(what) }}
+        </button>
+      </div>
+      <div v-else-if="at === 'place'" class="a">
+        <Placed v-model:theory="f.reading" v-model:level="f.level" />
+        <button class="btn main big" @click="on">{{ t('This is my place') }}</button>
       </div>
       <div v-else-if="at === 'level'" class="a">
         <button

@@ -21,6 +21,7 @@ import {
   missing,
   nextLesson,
   openBook,
+  READS,
   over,
   settled,
   studied,
@@ -43,18 +44,15 @@ const bring = () =>
     () => (failed.value = true),
   );
 onMounted(bring);
-const STARTS = [
-  'I cannot read music yet',
-  'I know the notes, but I read them slowly',
-  'I read easy pieces',
-  'I read well, and I want to understand what I play',
-  'I know quite a lot: let us see the most difficult',
-];
 /** the course that is being looked at, before saying “here” */ const picked = ref<Grade>();
-const asking = computed(() => !begun.value && chapters.value.length > 0),
+/** it is not one's course, and another one is wanted */ const moving = ref(false);
+const asking = computed(() => (!begun.value || moving.value) && chapters.value.length > 0),
   fresh = computed(() => !chapters.value.some(doneIn));
+const at = computed(() => chapter.value?.grade ?? 5);
 const says = computed(() => {
   const n = profile.value?.name ?? '';
+  if (moving.value)
+    return t('You are in course {0}, {1}. Which one is yours? What you have done is kept.', at.value, n);
   if (asking.value)
     return t(
       'Welcome to my class, {0}. Here nothing is played: one learns to read music and to understand it. Where shall we begin?',
@@ -93,6 +91,9 @@ const onward = (u: Chapter) =>
 const drill = (u: Chapter) => void go({ exam: `${u.drill!.subject}.${u.drill!.grade}` });
 async function start(g: Grade) {
   await beginAt(g);
+  moving.value = false;
+  picked.value = undefined;
+  seen.value = g;
 }
 </script>
 <template>
@@ -118,7 +119,7 @@ async function start(g: Grade) {
           :stage="asking || kids"
         />
         <div v-if="asking" class="ask">
-          <template v-for="(x, i) in STARTS" :key="i">
+          <template v-for="(x, i) in READS" :key="i">
             <button
               class="btn soft op"
               :aria-expanded="picked === i + 1"
@@ -140,7 +141,7 @@ async function start(g: Grade) {
                 }}
               </p>
               <button class="btn main big" @click="start(picked!)">{{ t('This is my course') }}</button>
-              <button v-if="i" class="btn soft" @click="go({ exam: `course.${i}` })">
+              <button v-if="i && !accredited(i)" class="btn soft" @click="go({ exam: `course.${i}` })">
                 <Icon name="pencil" :size="20" />{{ t('I would rather prove it: the exam of course {0}', i) }}
               </button>
             </section>
@@ -234,6 +235,9 @@ async function start(g: Grade) {
               </button>
             </div>
             <template v-if="course">
+              <button v-if="!kids && chapter" class="btn soft mv" @click="moving = true">
+                {{ t('You are in course {0}. Is it not yours? Change it', at) }}
+              </button>
               <h3><Level :n="course.g" />{{ t('Course {0}', course.g) }} · {{ t(LEVELS[course.g]) }}</h3>
               <button
                 v-for="u in course.units"
@@ -340,6 +344,13 @@ h3 {
   padding-block: 10px;
   white-space: normal;
   text-align: left;
+}
+.mv {
+  width: 100%;
+  height: auto;
+  margin-top: 12px;
+  padding-block: 10px;
+  white-space: normal;
 }
 .pk {
   display: grid;

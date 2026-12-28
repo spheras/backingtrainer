@@ -2868,20 +2868,45 @@ def teacher(a):
     fits(a, "card")
     g.click(".prof")
     assert "Ana" in g.inner_text(".te p")
+    fits(a, "how-read")
+    g.click("text=Conozco las notas")
     g.click("text=Conocer a Aurelia")
     fits(a, "how-far")
     g.click("text=Piezas enteras")
+    # In which course one is, of each thing, and it can be another one
+    courses = lambda: [x.split("\n")[-1] for x in g.locator(".pl h2").all_inner_texts()]
+    a.wait("document.querySelectorAll('.pl').length === 2")
+    assert courses() == ["Curso 2 de 5", "Curso 3 de 5"], courses()
+    fits(a, "place")
+    g.click("[aria-label='Teoría: un curso menos']")
+    assert courses() == ["Curso 1 de 5", "Curso 3 de 5"], courses()
+    g.click("[aria-label='Teoría: un curso más']")
+    g.click("text=Este es mi sitio")
     g.click("text=De momento no")
     fits(a, "ready")
     # One can go back to any question, and what was said is kept
-    for _ in range(3):
+    for _ in range(4):
         g.click(".hello footer >> text=Volver")
     assert g.locator("text=Conocer a Aurelia").count()
     g.click("text=Conocer a Aurelia")
     g.click("text=Piezas enteras")
+    g.click("text=Este es mi sitio")
     g.click("text=De momento no")
     g.click(".btn:has-text('Empezamos')")
     g.wait_for_selector(".plan")
+    seats = lambda: [
+        x.inner_text().split("\n")[1] for x in g.locator(".seats .st").all()
+    ]
+    assert seats() == ["Curso 2", "Curso 3"], seats()
+    # Another course, from the syllabus
+    g.click(".seats .st >> nth=0")
+    g.click("text=Estás en el curso 2")
+    g.click(".ask .op >> nth=2")
+    g.click("text=Este es mi curso")
+    g.wait_for_selector(".now .kick:has-text('Curso 3')")
+    fits(a, "syllabus")
+    g.go_back()
+    a.wait("document.querySelector('.seats .st b')?.innerText === 'Curso 3'")
     assert "20 min" in g.text_content(".tea .now")
     # A third of it is for the head of the academy, and the rest, for the instrument
     assert "Maestro Tutti" in g.inner_text(".plan li.theory .it")
@@ -3000,7 +3025,7 @@ def teacher(a):
     talk(g, "Darme de baja con Aurelia")
     g.click("text=Sí, darme de baja")
     # The head of the academy is always there
-    g.wait_for_selector(".te:has-text('Bienvenid'), .ask")
+    g.wait_for_selector(".th .te:has-text('Ana'), .ask")
     g.click("nav >> text=Biblioteca")
     g.reload()
     g.wait_for_selector(".hero")
@@ -3610,8 +3635,10 @@ def lesson(a):
     g.click("text=20 min")
     g.click(".card1")
     g.click(".prof")
+    g.click("text=Todavía no sé leer")
     g.click("text=Conocer a Aurelia")
     g.click("text=Estoy empezando")
+    g.click("text=Este es mi sitio")
     g.click("text=De momento no")
     g.click(".btn:has-text('Empezamos')")
     g.wait_for_selector(".plan li.lesson")
@@ -4227,9 +4254,12 @@ def course(a):
     g.wait_for_selector("text=Llevas 6 de 7 partes")
 
     def questions(answers=None):
-        g.evaluate("__dice(7)")
-        g.click(f".acts .btn:has-text('{'Repetirlo' if answers else 'Empezar'}')")
-        g.evaluate("__dice(0)")
+        # In one go, or whatever moves on the page would throw the dice in between
+        g.evaluate(
+            """x => { const b = [...document.querySelectorAll('.acts .btn')].find(b => b.innerText.includes(x));
+            __dice(7); b.click(); __dice(0) }""",
+            "Repetirlo" if answers else "Empezar",
+        )
         i = 0
         while not g.locator(".mark").count():
             i += 1
@@ -4382,8 +4412,10 @@ def doing(a):
     g.click("text=20 min")
     g.click(".card1:has-text('Melódica')")
     g.click(".prof")
+    g.click("text=Todavía no sé leer")
     g.click("text=Conocer a Lía")
     g.click("text=Estoy empezando")
+    g.click("text=Este es mi sitio")
     g.click("text=De momento no")
     g.click(".btn:has-text('Empezamos')")
     g.wait_for_selector(".plan li.lesson")
@@ -4535,8 +4567,10 @@ def school(a):
     g.click(".card1:has-text('Flauta dulce')")
     fits(a, "school-card")
     g.click(".prof")
+    g.click("text=Todavía no sé leer")
     g.click("text=Conocer a Bruno")
     g.click("text=Estoy empezando")
+    g.click("text=Este es mi sitio")
     g.click("text=De momento no")
     fits(a, "school-ready")
     g.click(".btn:has-text('Empezamos')")

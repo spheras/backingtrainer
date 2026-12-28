@@ -62,6 +62,25 @@ export const CLASS: Record<string, string> = {
     'O abre cualquier pieza de la biblioteca y toca «Estudiarla en clase».',
   'The road': 'El camino',
   'You are here': 'Estás aquí',
+  'Your courses': 'Tus cursos',
+  'All of it done': 'Todo hecho',
+  'Without a course yet': 'Aún sin curso',
+  'Whenever you like, go over it': 'Repásalo cuando quieras',
+  'Tell me how you read': 'Dime cómo lees',
+  '{0}, with {1}': '{0}, con {1}',
+  'Course {0} of {1}': 'Curso {0} de {1}',
+  '{0}: one course less': '{0}: un curso menos',
+  '{0}: one course more': '{0}: un curso más',
+  'This is my place': 'Este es mi sitio',
+  'And to give you your place in my class, {0}: how do you read music?':
+    'Y para darte sitio en mi clase, {0}: ¿cómo lees música?',
+  'You have your place now, {0}. This is your course, and what is learned in it. If it is not yours, change it: nobody is examined here.':
+    'Ya tienes tu sitio, {0}. Este es tu curso, y lo que se aprende en él. Si no es el tuyo, cámbialo: aquí nadie te examina.',
+  'You are in course {0}, {1}. Which one is yours? What you have done is kept.':
+    'Estás en el curso {0}, {1}. ¿Cuál es el tuyo? Lo que has hecho se conserva.',
+  'You are in course {0}. Is it not yours? Change it': 'Estás en el curso {0}. ¿No es el tuyo? Cámbialo',
+  'You are in course {0}: {1}. If it is not yours, touch the unit where you want to go on.':
+    'Estás en el curso {0}: {1}. Si no es el tuyo, toca la unidad por la que quieras seguir.',
   'Works to choose from': 'Obras para elegir',
   'Go over it again': 'Volver a repasarla',
   'Go to this unit': 'Ir a esta unidad',
@@ -296,7 +315,6 @@ export const CLASS: Record<string, string> = {
     'Un aviso los días de clase, si aún no he venido. El momento lo elige Android, y alguno se le puede pasar.',
   'Notifications are blocked: they are allowed in the settings of the telephone':
     'Los avisos están bloqueados: se permiten en los ajustes del teléfono',
-  '{0}, with {1}': '{0}, con {1}',
   'Today you have a class with {0}': 'Hoy tienes clase con {0}',
   '{0} minutes. Whenever you like.': '{0} minutos. Cuando quieras.',
   Background: 'Fondo',

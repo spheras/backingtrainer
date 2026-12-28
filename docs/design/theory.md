@@ -43,6 +43,10 @@ In the class. Whoever has a teacher finds him in the plan of the day, with his p
 
 `app/src/core/academy/course.json`, with the lessons in the format of the teachers, and `es.json`, their Spanish. It is data in the app, checked by the same rules (`python -m bt.academy`); `python tests/theory_shots.py` photographs them. What is done is kept as the lessons of any teacher are, under `academy`, in the student and not in what each teacher knows of them. Ids are for ever.
 
+## In which course one is
+
+It is said, and it stays in sight. On enrolling, Maestro Tutti asks how one reads and the teacher how far one has got; then comes a page with the two courses that come of it, what is learned in each, and a button to go one down or one up (`ui/Placed.vue`). From then on they are at the top of the class (`ui/Seats.vue`), with the topic of today: a touch opens the syllabus, where one's place is marked and can be changed. Theory and the instrument need not be in the same course: whoever plays by ear reads less than they play.
+
 ## Proving a course
 
 Whoever knows a course already can say so and be believed, or prove it: each course has an exam that gives it whole, without its lessons, together with those before it. It is long, it is about doing things and not about choosing among three answers, and its parts are kept from one day to another. It is offered where one says where to begin, at the end of each course in the syllabus, and in the class when all the topics of a course are over. It is described in [exams.md](exams.md#the-exam-of-a-course).

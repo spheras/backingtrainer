@@ -173,6 +173,19 @@ export const over = (u: Unit) =>
 export const unit = computed(() =>
   course.value.length ? current(course.value, log.value.from, over) : null,
 );
+/** In which course one is with this teacher, and how far into it */
+export const seat = computed(() => {
+  const u = unit.value,
+    mates = course.value.filter((x) => x.level === u?.level);
+  return (
+    u && {
+      n: u.level,
+      title: u.title,
+      i: mates.findIndex((x) => x.id === u.id) + 1,
+      of: mates.length,
+    }
+  );
+});
 export const following = computed(() => {
   const i = course.value.findIndex((u) => u.id === unit.value?.id);
   return i < 0 ? null : (course.value.slice(i + 1).find((u) => !over(u)) ?? null);

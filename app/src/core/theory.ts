@@ -116,6 +116,14 @@ export const missing = (u: Chapter): Chapter[] =>
   (u.needs ?? []).flatMap((id) => topic(id) ?? []).filter((y) => !over(y));
 /** What is built on it */
 export const opens = (u: Chapter): Chapter[] => chapters.value.filter((y) => y.needs?.includes(u.id));
+/** What one says of how one reads, on arriving: a course each */
+export const READS = [
+  'I cannot read music yet',
+  'I know the notes, but I read them slowly',
+  'I read easy pieces',
+  'I read well, and I want to understand what I play',
+  'I know quite a lot: let us see the most difficult',
+];
 /** Whether it has been said where to begin. A child begins at the beginning, and is not asked. */
 export const begun = computed(() => kids.value || !!mine.value.from || mine.value.lessons.length > 0);
 /** The first unit left, from the one where one began on */
