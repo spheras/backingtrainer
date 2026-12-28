@@ -1,0 +1,74 @@
+barre-suite-4-1|two voices
+barre-suite-4-2|two voices
+barre-suite-4-3|two voices
+barre-suite-4-4|two voices, fugue
+barre-suite-5-1|two voices, canon
+barre-suite-5-2|two voices
+barre-suite-5-4|two voices, fugue
+barre-suite-7-1|two voices
+barre-suite-7-2|two voices
+barre-suite-7-3|two voices, fugue
+boismortier-op11-1-1|two voices, fugue
+boismortier-op11-1-4|two voices, canon
+boismortier-op11-2-1|two voices
+boismortier-op11-2-6|two voices, canon
+boismortier-op11-6-1|two voices
+boismortier-op11-6-3|two voices
+boismortier-op11-6-8|two voices
+boismortier-op17-1-1|two voices
+boismortier-op17-1-4|two voices
+boismortier-op17-3-5|two voices, canon
+boismortier-op17-3-6|two voices, canon
+boismortier-op17-6-1|two voices
+boismortier-op17-6-2|two voices
+boismortier-op17-6-6|two voices, canon
+canon-cuerda|canon
+canon-pachelbel|canon
+clock-round|canon
+concierto-sol-1|two voices
+concierto-sol-2|two voices
+concierto-sol-3|two voices
+dos-voces-enamoradas|two voices
+fuga-fa-sostenido|fugue
+fuga-mi-menor|fugue
+fuga-sol-menor|fugue
+gallo-muerto|canon
+hejo|canon
+koehler-moderato|two voices, canon
+martinillo|canon
+minueto-duo|two voices
+philidor-re-2|fugue
+philidor-re-5|fugue
+round-five-notes|canon
+round-merry-lay|canon
+round-three-notes|canon
+sonata-la-1|counterpoint
+sonata-la-2|counterpoint
+sonata-la-3|canon
+sonata-la-4|fugue
+telemann-canon-1-1|two voices, canon
+telemann-canon-1-2|two voices, canon
+telemann-canon-1-3|two voices, canon
+telemann-canon-2-1|two voices, canon
+telemann-canon-2-2|two voices, canon
+telemann-canon-2-3|two voices, canon
+telemann-canon-3-1|two voices, canon
+telemann-canon-3-2|two voices, canon
+telemann-canon-3-3|two voices, canon
+telemann-canon-4-1|two voices, canon
+telemann-canon-4-2|two voices, canon
+telemann-canon-4-3|two voices, canon
+telemann-canon-5-1|two voices, canon
+telemann-canon-5-2|two voices, canon
+telemann-canon-5-3|two voices, canon
+telemann-canon-6-1|two voices, canon
+telemann-canon-6-2|two voices, canon
+telemann-canon-6-3|two voices, canon
+telemann-fantasia-11-2|fugue
+telemann-fantasia-2-1|two voices
+telemann-fantasia-3-1|two voices
+telemann-fantasia-4-2|two voices
+telemann-fantasia-6-2|fugue
+telemann-fantasia-7-1|fugue
+telemann-fantasia-8-1|two voices
+telemann-fantasia-9-2|fugue

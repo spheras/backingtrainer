@@ -16,7 +16,7 @@ from . import build as factory
 from .library import ABOUT_LIBRARY, Fault, build, notes_of
 
 APP = Path(__file__).resolve().parents[2]
-ORDER = "title subtitle composer collection about rights licence credits level children bpm beat key colours mood with instrument".split()
+ORDER = "title subtitle composer collection form about rights licence credits level children bpm beat key colours mood with instrument".split()
 FILES = {
     "score.musicxml": ".musicxml",
     "score2.musicxml": ".2.musicxml",
@@ -39,7 +39,7 @@ def licence(rights):
     return "LicenseRef-Public-Domain" if "n the public domain" in rights else ""
 
 
-def page(p, es, instrument="Flute"):
+def page(p, es, instrument="Flute", forms=()):
     """The page of a piece, as in docs/make-a-library.md. In the library of another instrument the guide is not our flute."""
     if instrument != "Flute":
         p = {**p, "credits": re.sub(r"(?:Sounds: |, )Cams Flute \(Campbell Barton\)\.?", "", p["credits"])}
@@ -49,6 +49,7 @@ def page(p, es, instrument="Flute"):
         "subtitle": p["subtitle"],
         "composer": p["composer"],
         "collection": p["collection"],
+        "form": ", ".join(forms),
         "about": p["about"],
         "rights": p["rights"],
         "licence": licence(p["rights"]),
@@ -103,8 +104,13 @@ def main(args):
     for guide in ("make-a-library", "make-a-teacher"):
         shutil.copy(APP / f"docs/{guide}.md", to / "docs")
     es = json.loads((source / "es.json").read_text("utf-8"))
-    # The arrangements are hers alone, and the index of the app does not know them
-    es |= {k: dict(zip(("title", "subtitle", "about"), v, strict=True)) for k, *v in adapted.texts()}
+    # What is hers alone, the index of the app does not know
+    es |= {
+        k: dict(zip(("title", "subtitle", "about"), v))
+        for k, *v in [*factory.lines("es.txt"), *adapted.texts()]
+        if len(v) == 3
+    }
+    counted = factory.forms()
     works = json.loads((source / "index.json").read_text("utf-8"))["works"]
     said = notes_of(to / "library.txt", ABOUT_LIBRARY)
     for want in ids or hers(source, to):
@@ -118,7 +124,9 @@ def main(args):
                 if (d / a).exists():
                     shutil.copy(d / a, f"{at}{b}")
             Path(f"{at}.txt").write_text(
-                page(p, es.get(d.name, {}), said.get("instrument", "Flute")), "utf-8", newline="\n"
+                page(p, es.get(d.name, {}), said.get("instrument", "Flute"), counted.get(d.name, ())),
+                "utf-8",
+                newline="\n",
             )
             if not p.get("played") and len(p["solo"][0]) > 3:
                 # the ornaments and the strength of each note, measured in the performance: the score does not say them

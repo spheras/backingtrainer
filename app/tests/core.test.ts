@@ -370,6 +370,24 @@ describe('filters of the catalogue', () => {
     );
     expect(ids(pick(l, { ...nothing(), kind: ['My own'] }, {}))).toBe('d');
   });
+  it('counterpoint is found as a whole and by its kinds, and a work has those of its movements', () => {
+    const m = [
+      P('a', {}),
+      P('b', { forms: ['two voices', 'canon'] }),
+      P('c', { forms: ['fugue'] }),
+      P('d', { moves: [P('d-1', {}), P('d-2', { forms: ['canon'] })] }),
+    ];
+    const form = (x: string) => ids(pick(m, { ...nothing(), form: [x] }, {}));
+    expect(form('counterpoint')).toBe('bcd');
+    expect(form('canon')).toBe('bd');
+    expect(form('fugue')).toBe('c');
+    expect(options(m, nothing(), {}).form.map((o) => [o.value, o.n])).toEqual([
+      ['counterpoint', 3],
+      ['two voices', 1],
+      ['canon', 2],
+      ['fugue', 1],
+    ]);
+  });
   it('the number beside each option is what choosing it would show', () => {
     for (const c of [
       nothing(),

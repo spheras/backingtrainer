@@ -5,7 +5,18 @@ import { called, person } from './people';
 
 /** Ways of narrowing the catalogue. A piece may hold several values of a facet (one for each of its movements); choosing two values of one facet widens it, choosing in two facets narrows. */
 export type FacetId =
-  'level' | 'mark' | 'band' | 'time' | 'pace' | 'style' | 'signs' | 'kind' | 'author' | 'key' | 'letter';
+  | 'level'
+  | 'mark'
+  | 'band'
+  | 'form'
+  | 'time'
+  | 'pace'
+  | 'style'
+  | 'signs'
+  | 'kind'
+  | 'author'
+  | 'key'
+  | 'letter';
 export type Choice = Record<FacetId, string[]>;
 export interface Option {
   value: string;
@@ -68,6 +79,19 @@ export function written(key: string, semitones: number): string {
   return `${letter}${i < 0 ? '♭' : i > 6 ? '♯' : ''} ${minor ? 'minor' : 'major'}`;
 }
 
+/** Several tunes at once. Any of these is in the first one as well */
+export const FORMS: Record<string, string> = {
+  counterpoint: 'All the counterpoint',
+  'two voices': 'In two voices',
+  canon: 'Canons',
+  fugue: 'Fugues',
+};
+/** Those of a piece, or of all the movements of a work */
+export const voices = (p: PieceCard): string[] => {
+  const l = (p.moves ?? [p]).flatMap((m) => m.forms ?? []);
+  return l.length ? [...new Set(['counterpoint', ...l])] : [];
+};
+
 export const FACETS: Record<FacetId, Facet> = {
   level: {
     name: 'Level',
@@ -84,6 +108,7 @@ export const FACETS: Record<FacetId, Facet> = {
     of: (p) => [p.duo ? 'duo' : p.alone ? 'alone' : 'band'],
     labels: { band: 'With a band', duo: 'Duet', alone: 'No band' },
   },
+  form: { name: 'Counterpoint', of: (p) => voices(p), labels: FORMS },
   time: {
     name: 'Length',
     of: (p) => [length(p.duration)],
@@ -117,6 +142,7 @@ export const nothing = (): Choice => ({
   level: [],
   mark: [],
   band: [],
+  form: [],
   time: [],
   pace: [],
   style: [],

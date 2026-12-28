@@ -161,6 +161,11 @@ export const ES: Record<string, string> = {
   'Ireland and Scotland': 'Irlanda y Escocia',
   Repertoire: 'Repertorio',
   Arrangements: 'Adaptaciones',
+  Counterpoint: 'Contrapunto',
+  'All the counterpoint': 'Todo el contrapunto',
+  'In two voices': 'A dos voces',
+  Canons: 'Cánones',
+  Fugues: 'Fugas',
   Dances: 'Bailes',
   'Early music': 'Música antigua',
   'Great melodies': 'Grandes melodías',
@@ -685,6 +690,7 @@ export const ES: Record<string, string> = {
     'De azul, la más grave de la pieza, a rojo, la más aguda',
   Cursor: 'Cursor',
   Rectangle: 'Rectángulo',
+  'Whole bar': 'Compás entero',
   Stripe: 'Franja',
   Light: 'Luz',
   Line: 'Línea',
@@ -1319,6 +1325,13 @@ const TONGUES: Record<string, string> = {
   Spanish: 'español',
   Swedish: 'sueco',
 };
+const WITH: Record<string, string> = {
+  and: 'y',
+  two: 'dos',
+  flute: 'flauta',
+  flutes: 'flautas',
+  viola: 'viola',
+};
 const NOTES: Record<string, string> = { C: 'Do', D: 'Re', E: 'Mi', F: 'Fa', G: 'Sol', A: 'La', B: 'Si' };
 /** “B♭6” or “B♭”, as they are called here */
 export const NOTE = (s: string) => (NOTES[s[0]] ?? s[0]) + s.slice(1);
@@ -1330,9 +1343,9 @@ export const PATTERNS: [RegExp, string | ((all: string, ...x: string[]) => strin
   [/^(\d) sharps in the key signature$/, '$1 sostenidos en la armadura'],
   [/^(\d) flats in the key signature$/, '$1 bemoles en la armadura'],
   [
-    /^Work in the public domain\. Arranged for flute and piano for this app from (.+)$/,
-    (_, from) =>
-      `Obra en dominio público. Adaptada para flauta y piano para esta aplicación a partir de ${ARRANGED[from] ?? from}`,
+    /^Work in the public domain\. Arranged for (two flutes|flute(?:, [a-z]+)* and [a-z]+) for this app from (.+)$/,
+    (_, who: string, from) =>
+      `Obra en dominio público. Adaptada para ${who.replace(/[a-z]+/g, (x) => WITH[x] ?? (ES[x[0].toUpperCase() + x.slice(1)] ?? x).toLowerCase())} para esta aplicación a partir de ${ARRANGED[from] ?? from}`,
   ],
   [
     /^Work in the public domain\. Score from the OpenScore Lieder Corpus \(CC0\), no\. (\d+)\. The voice goes to the solo instrument; the piano is the original one\.$/,

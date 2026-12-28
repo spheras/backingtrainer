@@ -283,6 +283,7 @@ canon-cuerda|Canon de Pachelbel|En Re, completo y con cuerda|El canon entero: ca
 concierto-sol-2|Concierto en Sol · 2|BWV 986 · Adagio|El movimiento lento, muy breve: tiempo para cantar cada nota.
 lago-cisnes|El lago de los cisnes|Escena, acto II|El tema del oboe que abre el acto de los cisnes, sobre los arpegios del arpa.
 rosalina|El observatorio de Rosalina|Super Mario Galaxy|El vals del observatorio, con el arpa en el papel de la segunda flauta.
+dos-voces-enamoradas|Dos voces enamoradas|En el murmullo de la noche|Una flauta sola que hace de dos personas: una habla abajo, la otra le contesta una octava más arriba, y al final lo dicen juntas. Dale a cada una su color. Después de la nota larga se inquieta, con notas cortas que suben un escalón cada vez; luego todo se para y la melodía vuelve muy bajito. Deja un silencio de verdad antes de las dos últimas notas.
 flauta-para-hugo|Flauta para Hugo|Vals|Un vals escrito para flauta sola. Al final cambia a cuatro por cuatro: que no te pille.
 fuga-fa-sostenido|Fuga en fa sostenido menor|BWV 859|Del primer libro del Clave bien temperado, a cuatro voces. La flauta entra la última: cuenta bien los compases de espera.
 fuga-mi-menor|Fuga en mi menor|BWV 962|A tres voces: tú llevas una y el piano, las otras dos. Cuando entra el tema en otra voz, déjale sitio.

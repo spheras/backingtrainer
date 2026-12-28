@@ -154,6 +154,7 @@ export const leadStyle = (p: Paper) => Object.fromEntries(LEADS.map(([id]) => ['
 export const toneOf = (id: string) => (TONES.find((t) => t[0] === id) ?? TONES[0])[2];
 export const CURSORS = [
   ['frame', 'Rectangle'],
+  ['measure', 'Whole bar'],
   ['block', 'Stripe'],
   ['glow', 'Light'],
   ['line', 'Line'],

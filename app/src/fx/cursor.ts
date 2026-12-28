@@ -214,3 +214,26 @@ export class Frame {
     }
   }
 }
+
+/** The whole bar that sounds, lit between its two lines. It tells where the music is and leaves the notes to the player. */
+export class BarLight {
+  private el = document.createElement('div');
+  private at = '';
+  constructor(host: HTMLElement) {
+    this.el.className = 'br';
+    host.append(this.el);
+  }
+  draw(r?: { x: number; y: number; w: number; h: number }) {
+    const at = r?.w
+      ? `translate(${r.x.toFixed(1)}px,${r.y.toFixed(1)}px)/${r.w.toFixed(1)}/${r.h.toFixed(1)}`
+      : '';
+    if (at === this.at) return;
+    this.at = at;
+    const s = this.el.style;
+    s.opacity = r?.w ? '1' : '0';
+    if (!r?.w) return;
+    s.transform = at.split('/')[0];
+    s.width = r.w.toFixed(1) + 'px';
+    s.height = r.h.toFixed(1) + 'px';
+  }
+}

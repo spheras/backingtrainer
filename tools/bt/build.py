@@ -29,7 +29,16 @@ WHO = {
     "licence": "GPL-3.0-only",
 }
 # What only a flute would play goes with its teacher, to https://github.com/tutti-academy/tutti-flute (bt/shelf.py). The app keeps what any instrument can.
-THEIRS = {"Repertoire", "Arrangements", "Sonatas", "Solo flute", "Studies", "Flute duets", "With the teacher"}
+THEIRS = {
+    "Repertoire",
+    "Arrangements",
+    "Counterpoint",
+    "Sonatas",
+    "Solo flute",
+    "Studies",
+    "Flute duets",
+    "With the teacher",
+}
 CREDITS = "Sounds: Piano in 162 (Ivy Audio), Cams Flute (Campbell Barton) and VSCO 2 Community Edition (Versilian Studios, CC0)."
 
 
@@ -162,12 +171,13 @@ def index():
         "Studies",
         "Solo flute",
         "Flute duets",
+        "Counterpoint",
         "With the teacher",
         "Early music",
         "Repertoire",
         "Arrangements",
     ]
-    L = []
+    L, counted = [], forms()
     for f in OUT.glob("*/piece.json"):
         m = json.loads(f.read_text(encoding="utf-8"))
         if m["collection"] in THEIRS and not m.get("private"):
@@ -202,6 +212,7 @@ def index():
                 "words": digest(f),
             }
             | {x: True for x in ("alone", "duo") if m.get(x)}
+            | ({"forms": counted[m["id"]]} if m["id"] in counted else {})
         )
     L.sort(
         key=lambda m: (
@@ -233,6 +244,11 @@ def index():
     lack = sorted(known - T.keys())
     if lack:
         print("WITHOUT SPANISH (tools/texts/es.txt):", *lack)
+
+
+def forms():
+    """Those of counterpoint, and how their voices go together: id|two voices, canon"""
+    return {k: v.split(", ") for k, v in lines("forms.txt")} | adapted.forms()
 
 
 def lines(name):

@@ -60,6 +60,7 @@ TUTOR, PICTURE, SOUND = (
 TRIANGLES = 80_000  # of the model of an instrument
 WIDEST = 1600  # pixels of a drawing: once decoded, it takes four bytes for each one
 LONGEST = 1200  # seconds: half an hour of music, once decoded, does not fit in a phone
+FORMS = ["two voices", "canon", "fugue", "counterpoint"]  # how the voices of a piece go together
 MOODS = ["fireflies", "stars", "snow", "petals", "bubbles", "confetti", "sparks", "none"]
 FINGERS = ("thumb", "index", "middle", "ring", "little")
 PART, PIC = "^[a-z0-9][a-z0-9-]{0,15}$", "^lesson-[a-z0-9-]{1,23}$"
@@ -245,6 +246,7 @@ SCHEMAS = {
         subtitle=SAID["subtitle"],
         composer=text(100),
         collection=text(60),
+        forms=many({"enum": FORMS}, len(FORMS)),
         kids=YES,
         level=number(1, 5, "integer"),
         duration=number(1, LONGEST),
@@ -1060,7 +1062,7 @@ def grade(notes, sec, fifths, scale):
 # ── What the maker writes ───────────────────────────────────────────────────────────────────────
 
 ABOUT_LIBRARY = "id name about by contact language licence rights credits instrument moved withdrawn".split()
-ABOUT_PIECE = "title subtitle composer collection about licence rights credits source level children bpm beat starts key colours mood with instrument".split()
+ABOUT_PIECE = "title subtitle composer collection form about licence rights credits source level children bpm beat starts key colours mood with instrument".split()
 MORE = (
     "map",
     "played",
@@ -1337,6 +1339,11 @@ class Piece:
             "range": [min(tune), max(tune)],
             "contour": [n[2] for n in s.notes[::k]][:32],
         }
+        if "form" in said:
+            card["forms"] = list(dict.fromkeys(filter(None, map(str.strip, said["form"].lower().split(",")))))
+            odd = [x for x in card["forms"] if x not in FORMS]
+            if odd:
+                raise Fault(f"form: {odd[0]}? It is one or several of these, with commas: {', '.join(FORMS)}")
         if two:
             card["duo"] = True
         elif "backing.mp3" not in self.files:

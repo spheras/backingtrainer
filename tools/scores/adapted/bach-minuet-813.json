@@ -1,0 +1,27 @@
+{
+ "title": "Minuet from the French Suite no. 2",
+ "subtitle": "BWV 813 · originally for harpsichord, in C minor",
+ "composer": "Johann Sebastian Bach",
+ "collection": "Counterpoint",
+ "forms": [
+  "two voices"
+ ],
+ "key": "e",
+ "bpm": 126,
+ "level": 4,
+ "beat": 1,
+ "palette": [
+  "#3b2438",
+  "#a9748c",
+  "#f7e2cf"
+ ],
+ "ambience": "petals",
+ "pedal": false,
+ "about": "Two voices and nothing else: you have the quavers, and the cello walks below in crotchets, as if it were dancing with you. When you stop, it is the cello that moves: listen to it in the bars where you hold a long note. Slur the notes that go by step and touch the leaps with the tongue, light on the third beat. Both halves are played twice; here the second time is softer, like an echo.",
+ "rights": "Work in the public domain. Arranged for flute and cello for this app from transcriptions of the MuseScore community in the PDMX dataset, given to the public domain (CC0).",
+ "es": {
+  "title": "Minueto de la Suite francesa n.º 2",
+  "subtitle": "BWV 813 · original para clave, en do menor",
+  "about": "Dos voces y nada más: tú llevas las corcheas, y el violonchelo camina por debajo en negras, como si bailara contigo. Cuando tú te paras, se mueve él: escúchalo en los compases en los que mantienes una nota larga. Liga las notas que van por grados seguidos y separa los saltos con la lengua, con ligereza en el tercer pulso. Las dos mitades se tocan dos veces; aquí la segunda vez va más suave, como un eco."
+ }
+}

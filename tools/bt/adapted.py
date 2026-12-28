@@ -2,7 +2,7 @@
 python -m bt.adapted [id ...]     records them (with BT_CONTENT=FOLDER, somewhere else than the catalogue)
 python -m bt.adapted --list       which there are
 
-Each has a file of its own, scores/adapted/ID.json, so that several people can work at once: the fields of LIST in bt/recital.py, with its Spanish texts in `es` (title, subtitle, about) and the rules of bt.check that it breaks on purpose in `excused` (rule: why). The notes are in scores/abc, ID.abc and ID.band, drafted by bt.adapt and corrected by hand; `python -m bt.recital --draw ID FOLDER` draws them."""
+Each has a file of its own, scores/adapted/ID.json, so that several people can work at once: the fields of LIST in bt/recital.py, with its Spanish texts in `es` (title, subtitle, about) and how its voices go together in `forms` (a list: two voices, canon, fugue, counterpoint) and the rules of bt.check that it breaks on purpose in `excused` (rule: why). The notes are in scores/abc, ID.abc and ID.band, drafted by bt.adapt and corrected by hand; `python -m bt.recital --draw ID FOLDER` draws them."""
 
 import json
 import sys
@@ -31,6 +31,11 @@ def texts():
     ]
 
 
+def forms():
+    """How the voices of each one go together, as in texts/forms.txt"""
+    return {k: c["forms"] for k, c in cards().items() if "forms" in c}
+
+
 def excused():
     return {(k, rule): why for k, c in cards().items() for rule, why in c.get("excused", {}).items()}
 
@@ -39,7 +44,7 @@ def recipe(id):
     c = cards()[id]
     lack = FIELDS - c.keys()
     assert not lack, f"{id}.json has no {', '.join(sorted(lack))}"
-    c = {k: v for k, v in c.items() if k not in ("es", "excused")}
+    c = {k: v for k, v in c.items() if k not in ("es", "excused", "forms")}
     return {"collection": NAME, **c, "id": id, "abc": id}
 
 

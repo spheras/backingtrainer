@@ -23,7 +23,7 @@ import type { PieceCard } from '../core/types';
 import { christmas } from '../core/practice';
 import { CAROLS } from '../core/tutor';
 import { reach, tutoring } from '../core/coach';
-import { chosen, kindOf, options, pick, type FacetId } from '../core/filter';
+import { chosen, FORMS, kindOf, options, pick, voices, type FacetId } from '../core/filter';
 import { mmss } from '../core/time';
 import {
   kids,
@@ -87,12 +87,17 @@ const flat = (s: string) =>
     .replace(/[\u0300-\u036f]/g, '')
     .toLowerCase();
 const all = computed(() => works.value.filter((p) => !kids.value || p.kids || p.imported));
+/** “Contrapunto canon”, so that they are also found by typing it */
+const sorts = (p: PieceCard) => {
+  const l = voices(p);
+  return l.length ? [t('Counterpoint'), ...l.map((x) => t(FORMS[x] ?? x))].join(' ') : '';
+};
 const looked = computed(() => {
   const q = flat(text.value.trim()).split(/\s+/).filter(Boolean);
   return q.length
     ? all.value.filter((p) => {
         const w = flat(
-          `${p.title} ${p.subtitle} ${p.composer} ${t(p.composer)} ${t(p.collection)} ${p.from ?? ''} ${p.en ?? ''} ${p.moves?.map((m) => m.subtitle).join(' ') ?? ''}`,
+          `${p.title} ${p.subtitle} ${p.composer} ${t(p.composer)} ${t(p.collection)} ${sorts(p)} ${p.from ?? ''} ${p.en ?? ''} ${p.moves?.map((m) => m.subtitle).join(' ') ?? ''}`,
         );
         return q.every((x) => w.includes(x));
       })

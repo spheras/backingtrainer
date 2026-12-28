@@ -1,0 +1,23 @@
+X:1
+T:Minuet from the French Suite no. 2
+C:Johann Sebastian Bach
+M:3/4
+L:1/8
+K:G
+V:1
+!mf!Bg (fe) (^de) | c'2 b2 a2 | (gf) (ag) (fe) | (^d^c) (ed) (cB!,!) | % 1
+(gf) eg (cB) | Aa (gf) (ed) | b2 g2 !trill!g2 | g6!,! | % 5
+!p!Bg (fe) (^de) | c'2 b2 a2 | (gf) (ag) (fe) | (^d^c) (ed) (cB!,!) | % 9
+(gf) eg (cB) | Aa (gf) (ed) | b2 g2 !trill!g2 | g6!,! | % 13
+!mf!db (ag) (fg) | dc' (ba) (ga) | dd' (c'b) (ab) | (gf) (ef) d2!,! | % 17
+(ba) ^gb (=fe) | !>(!db (a^g) (fe) | c'2 (ba) b^g | !>)!a6!,! | % 21
+!mp!!<(!(c'b) ac' (fe) | df ac' (ba!,!) | (ba) gb (ed) | ce gb (ag!,!) | % 25
+!<)!!f!(ag) fa (^d^c) | B^d fa (gf) | ge Ag (fe) | (^d^c) (ed) (cB!,!) | % 29
+!mf!!trill!a6- | !trill!a6- | ac' (ba) (^ga) | ^d'c' (ba) (gf!,!) | % 33
+!mp!(gf) eg (cB) | Ag (fe) ^dc' | b2 (ag) (fg) | e6!,! | % 37
+!p!db (ag) (fg) | dc' (ba) (ga) | dd' (c'b) (ab) | (gf) (ef) d2!,! | % 41
+(ba) ^gb (=fe) | db (a^g) (fe) | c'2 (ba) b^g | a6!,! | % 45
+!mp!!<(!(c'b) ac' (fe) | df ac' (ba!,!) | (ba) gb (ed) | ce gb (ag!,!) | % 49
+!<)!!mf!(ag) fa (^d^c) | B^d fa (gf) | ge Ag (fe) | (^d^c) (ed) (cB!,!) | % 53
+!f!!trill!a6- | !trill!a6- | ac' (ba) (^ga) | ^d'c' (ba) (gf!,!) | % 57
+(gf) eg (cB) | Ag (fe) ^dc' | !>(!b2 (ag) (fg) | !>)!e6 |] % 61

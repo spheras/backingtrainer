@@ -45,6 +45,13 @@
             "type": "string",
             "maxLength": 60
           },
+          "forms": {
+            "type": "array",
+            "items": {
+              "enum": ["two voices", "canon", "fugue", "counterpoint"]
+            },
+            "maxItems": 4
+          },
           "kids": {
             "type": "boolean"
           },

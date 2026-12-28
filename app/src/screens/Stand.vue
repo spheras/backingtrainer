@@ -32,7 +32,7 @@ import { layoutScore, loadScore, type Parsed } from '../score/client';
 import { Director } from '../fx/director';
 import { rgb, type Staff } from '../fx';
 import { SCALE, channels, colours, leadStyle, pageStyle, paperOf, inkOf, toneOf } from '../fx/looks';
-import { Cursor, Frame } from '../fx/cursor';
+import { BarLight, Cursor, Frame } from '../fx/cursor';
 import { voice } from '../audio/voice';
 import { drone } from '../audio/drone';
 import type { Facts, Raw } from '../core/recording';
@@ -140,6 +140,7 @@ let map: TimeMap,
   stage: Director | null = null,
   cursor: Cursor | null = null,
   frame: Frame | null = null,
+  barLight: BarLight | null = null,
   alive = true,
   raf = 0,
   fullBar = 4;
@@ -620,6 +621,9 @@ function draw(jump = false, dt = 0) {
       free ? 0 : speed,
       hue.value !== 'none' && a.hue >= 0 ? cols.value[a.hue] : '',
     );
+  } else if (settings.cursor === 'measure') {
+    const i = parsed.value!.bars.findIndex((k) => q < k.end - 1e-6);
+    barLight!.draw(rects.value.at(i));
   } else if (free) {
     // It is told where it is at each note, and gets there without a jerk
     const by = q - smooth;
@@ -2259,6 +2263,7 @@ onMounted(() => {
   unhand = fingers(view.value!, touch);
   cursor = new Cursor(marks.value!);
   frame = new Frame(marks.value!);
+  barLight = new BarLight(marks.value!);
   theatre();
   void open();
 });
@@ -3348,7 +3353,9 @@ const rated = (r: Rating) => {
 }
 .curs.none,
 .curs.frame :deep(.cur),
-.curs:not(.frame) :deep(.fr) {
+.curs.measure :deep(.cur),
+.curs:not(.frame) :deep(.fr),
+.curs:not(.measure) :deep(.br) {
   display: none;
 }
 .curs :deep(.fr) {
@@ -3360,6 +3367,14 @@ const rated = (r: Rating) => {
   box-shadow:
     inset 0 0 0 2.5px rgb(var(--tone-rgb) / 88%),
     inset 0 0 0 2.5px var(--pen);
+  will-change: transform;
+}
+/* The colour stays inside the staff, so that slurs and words above and below are read as always */
+.curs :deep(.br) {
+  position: absolute;
+  left: 0;
+  top: 0;
+  background: rgb(var(--tone-rgb) / 30%);
   will-change: transform;
 }
 /* It lands on each note when it is heard: a short step reads better than a leap */

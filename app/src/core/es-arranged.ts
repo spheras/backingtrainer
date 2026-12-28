@@ -5,7 +5,7 @@ const PDMX = 'de la comunidad de MuseScore en la colección PDMX',
   TWO = `dos transcripciones ${PDMX}`,
   SAME = 'la adaptación tiene la misma licencia',
   ASAP = `la partitura de la colección ASAP (Foscarin y otros, 2020), con licencia CC BY-NC-SA 4.0, que no permite venderla; ${SAME}.`;
-/** Where each work of the arrangements comes from: what follows “Arranged for flute and piano for this app from”, as it is in tools/scores/adapted */
+/** Where each work of the arrangements comes from: what follows “Arranged for … for this app from”, as it is in tools/scores/adapted */
 export const ARRANGED: Record<string, string> = {
   'a piano reduction of the MuseScore community in the PDMX dataset, given to the public domain (CC0).': `una reducción para piano ${PDMX}, ${GIVEN}.`,
   'a transcription for string quartet of the MuseScore community in the PDMX dataset, given to the public domain (CC0).': `una transcripción para cuarteto de cuerda ${PDMX}, ${GIVEN}.`,
@@ -37,6 +37,8 @@ export const ARRANGED: Record<string, string> = {
   'transcriptions of the MuseScore community in the PDMX dataset, given to the public domain (CC0) or marked as in it.': `transcripciones ${PDMX}, ${MANY} o marcadas como tal.`,
   'two transcriptions of the MuseScore community in the PDMX dataset, given to the public domain (CC0), and corrected with the edition of Knute Snortum in Mutopia, under CC BY-SA 4.0; the arrangement has the same licence.': `${TWO}, ${MANY} y corregidas con la edición de Knute Snortum en Mutopia, con licencia CC BY-SA 4.0; ${SAME}.`,
   'two transcriptions of the MuseScore community in the PDMX dataset, given to the public domain (CC0), whose left hand was out of step and has been put back together from both; the chords of the right hand are ours.': `${TWO}, ${MANY}, cuya mano izquierda estaba descolocada y se ha recompuesto a partir de las dos; los acordes de la mano derecha son nuestros.`,
+  'transcriptions of the MuseScore community in the PDMX dataset, given to the public domain (CC0).': `transcripciones ${PDMX}, ${MANY}.`,
+  'transcriptions of the MuseScore community in the PDMX dataset, given to the public domain (CC0) or marked as in the public domain.': `transcripciones ${PDMX}, ${MANY} o marcadas como tal.`,
   'two transcriptions of the MuseScore community in the PDMX dataset, given to the public domain (CC0).': `${TWO}, ${MANY}.`,
   'two transcriptions of the MuseScore community in the PDMX dataset, one given to the public domain (CC0) and the other marked as in the public domain.': `${TWO}, una ${GIVEN} y la otra marcada como de dominio público.`,
   'two transcriptions of the MuseScore community in the PDMX dataset, one given to the public domain (CC0) and the other marked as in the public domain; the reduction for the piano is ours.': `${TWO}, una ${GIVEN} y la otra marcada como de dominio público; la reducción para piano es nuestra.`,

@@ -18,7 +18,7 @@ const NOTES = [0, 1, 2, 3, 4, 5, 6].map((i) => ({ x: 46 + i * 44, y: 62 - i * 5,
     }"
     aria-hidden="true"
   >
-    <div v-if="settings.cursor !== 'none' && settings.cursor !== 'frame'" class="cu" :class="settings.cursor">
+    <div v-if="!['none', 'frame', 'measure'].includes(settings.cursor)" class="cu" :class="settings.cursor">
       <i v-if="settings.tail" />
     </div>
     <svg
@@ -27,6 +27,11 @@ const NOTES = [0, 1, 2, 3, 4, 5, 6].map((i) => ({ x: 46 + i * 44, y: 62 - i * 5,
       :class="{ lit: settings.lit && settings.hue === 'none' }"
     >
       <rect v-if="settings.cursor === 'frame'" class="fr" x="32" y="4" width="28" height="68" rx="6" />
+      <g v-if="settings.cursor === 'measure'" class="br">
+        <rect x="8" y="12" width="168" height="40" />
+        <rect x="176" y="12" width="172" height="40" />
+      </g>
+      <path v-if="settings.cursor === 'measure'" d="M176 12V52M348 12V52" stroke="currentColor" />
       <path v-for="y in [12, 22, 32, 42, 52]" :key="y" :d="`M8 ${y}H348`" stroke="currentColor" />
       <g
         v-for="(n, i) in NOTES"
@@ -129,12 +134,25 @@ svg {
   stroke-width: 1.6;
   animation: fr 5.6s steps(7) infinite;
 }
+.br rect {
+  fill: rgb(var(--tone-rgb) / 30%);
+  animation: br 5.6s step-end infinite;
+}
+.br rect + rect {
+  animation-delay: -2.8s;
+}
 .lit .n {
   animation: lit 5.6s step-end infinite;
 }
 @keyframes fr {
   to {
     transform: translateX(308px);
+  }
+}
+@keyframes br {
+  50%,
+  to {
+    opacity: 0;
   }
 }
 @keyframes lit {

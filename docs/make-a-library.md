@@ -246,6 +246,7 @@ If you do not find it here, [ask us](https://github.com/tutti-academy/tutti-acad
 | `title`, `subtitle`, `composer` | Without them, those of the score are used |
 | `about` | Two or three sentences for whoever is going to play |
 | `collection` | To put together pieces of the library: `Easy duets` |
+| `form` | If it is counterpoint, how its voices go together: `two voices`, `canon`, `fugue` or, for the rest, `counterpoint`. Several, with commas |
 | `rights` | Where the music comes from and why it may be published. **Compulsory**, here or in `library.txt` |
 | `licence`, `credits`, `source` | The licence, who else took part, and the page it comes from (`https://…`) |
 | `level` | 1 to 5. Without it, it is worked out |

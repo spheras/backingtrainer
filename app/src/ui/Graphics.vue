@@ -88,7 +88,10 @@ const cols = computed(() => colours('names', paperOf(settings.paper)));
         <i :style="{ background: c }" />
       </button>
     </div>
-    <Toggle v-if="settings.cursor !== 'frame'" v-model="settings.tail" :label="t('Leave a trail behind')"
+    <Toggle
+      v-if="settings.cursor !== 'frame' && settings.cursor !== 'measure'"
+      v-model="settings.tail"
+      :label="t('Leave a trail behind')"
   /></template>
   <Toggle v-model="settings.lit" :label="t('Paint the note that sounds')" />
   <button class="exp" :aria-expanded="trying" @click="trying = !trying">

@@ -1562,6 +1562,26 @@ def cursor(a):
         r["in"] and r["right"] and r["clear"] and r["col"] != r["pen"] for r in still
     ), [r for r in still if not (r["in"] and r["right"] and r["clear"])][:3]
     assert any(r["dot"] for r in still)  # the edge of the frame hid it
+    # The other way: the whole bar that sounds, with the note inside
+    g.evaluate("__stand.pause()")
+    g.click('[aria-label="Partitura y efectos"]')
+    g.click('dialog >> text="Compás entero"')
+    a.shot("cursor-choice")
+    g.keyboard.press("Escape")
+    time.sleep(0.4)
+    g.evaluate("__stand.play(8)")
+    a.wait('__stand.s.where&&__stand.s.where.state=="play"')
+    seen, t = [], time.time()
+    while time.time() - t < 6:
+        r = g.evaluate("""(() => { const f = document.querySelector('.br').getBoundingClientRect(), n = document.querySelector('g.note.on'); if (!n) return null; const m = n.closest('g.measure').querySelector('g.staff>path').getBoundingClientRect(), b = n.querySelector('.notehead').getBoundingClientRect(), s = __stand.parsed().events.filter(e => !e.rest && e.q <= __stand.s.q + 1e-6).pop(), next = __stand.parsed().events.find(e => e.q > s.q)
+          return { q: __stand.s.q, left: next ? next.q - __stand.s.q : 9, since: __stand.s.q - s.q, in: f.left < b.left && f.right > b.right, bar: Math.abs(f.left - m.left) < 2 && Math.abs(f.right - m.right) < 2, frame: getComputedStyle(document.querySelector('.fr')).display, shown: (() => { let e = document.querySelector('.br'), o = 1; for (; e; e = e.parentElement) o *= +getComputedStyle(e).opacity; return o })() } })()""")
+        r and seen.append(r)
+        time.sleep(0.02)
+    a.shot("cursor-bar")
+    still = [r for r in seen if r["left"] > 0.12 and r["since"] > 0.08]
+    assert len(still) > 20 and all(
+        r["in"] and r["bar"] and r["shown"] == 1 and r["frame"] == "none" for r in still
+    ), [r for r in still if not (r["in"] and r["bar"])][:3]
     g.evaluate("__stand.pause()")
     time.sleep(0.3)
     assert g.locator("g.note.on").count() == 0

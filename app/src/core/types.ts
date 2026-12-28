@@ -11,6 +11,7 @@ export interface PieceCard {
   subtitle: string;
   composer: string;
   collection: string;
+  /** of counterpoint: how its voices go together (`FORMS` in core/filter.ts) */ forms?: string[];
   kids: boolean;
   level: number;
   duration: number;
@@ -296,7 +297,7 @@ export interface Settings {
   quality: 'auto' | 'low' | 'mid' | 'high';
   /** what automatic quality ended up with on this device */ detail: number;
   /** bars a note waits before the effect takes it */ late: number;
-  cursor: 'frame' | 'block' | 'glow' | 'line' | 'none';
+  cursor: 'frame' | 'measure' | 'block' | 'glow' | 'line' | 'none';
   /** the ones that glide leave a tail */ tail: boolean;
   /** its colour, in fx/looks.ts */ tone: string;
   /** the note that sounds takes that colour */ lit: boolean;

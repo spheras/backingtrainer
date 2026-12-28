@@ -1,0 +1,26 @@
+{
+ "title": "Invention no. 1 in D major",
+ "subtitle": "BWV 772 · originally for harpsichord, in C major",
+ "composer": "Johann Sebastian Bach",
+ "collection": "Counterpoint",
+ "forms": [
+  "two voices"
+ ],
+ "key": "D",
+ "bpm": 63, "level": 4,
+ "beat": 1,
+ "palette": [
+  "#1f3b4d",
+  "#6f9fae",
+  "#f8e6bd"
+ ],
+ "ambience": "fireflies",
+ "pedal": false,
+ "about": "The first of the fifteen inventions that Bach wrote so that his pupils would learn to play two voices as if they were two people. You say an idea of seven quick notes, three steps up and a turn, and half a bar later the harp says the same an octave lower. From there everything comes out of those seven notes: listen for them going up, going down as in a mirror, in your part and in hers. When the harp has the idea, make room for it; in the long notes near the end she is the one who speaks. Learn it slowly, with every group of four the same.",
+ "rights": "Work in the public domain. Arranged for flute and harp for this app from transcriptions of the MuseScore community in the PDMX dataset, given to the public domain (CC0) or marked as in it.",
+ "es": {
+  "title": "Invención n.º 1 en re mayor",
+  "subtitle": "BWV 772 · original para clave, en do mayor",
+  "about": "La primera de las quince invenciones que Bach escribió para que sus alumnos aprendieran a tocar dos voces como si fueran dos personas. Tú dices una idea de siete notas rápidas, tres pasos hacia arriba y un giro, y medio compás después el arpa dice lo mismo una octava más abajo. A partir de ahí todo sale de esas siete notas: búscalas subiendo, bajando como en un espejo, en tu parte y en la suya. Cuando la idea la tiene el arpa, déjale sitio; en las notas largas, cerca del final, es ella quien habla. Apréndela despacio, con todos los grupos de cuatro iguales."
+ }
+}
