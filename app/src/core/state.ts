@@ -62,6 +62,8 @@ const DEFAULTS: Settings = {
   breeze: true,
   rustle: true,
   theatre: true,
+  hall: 'auto',
+  rung: 0,
   stave: true,
   buzz: true,
   applause: true,

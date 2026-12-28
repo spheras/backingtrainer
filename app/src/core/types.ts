@@ -312,6 +312,8 @@ export interface Settings {
   /** in the score in the wind: what moves by itself, and the noise of the paper */ breeze: boolean;
   rustle: boolean;
   /** in the rain of notes: the theatre around the road, and the score over it */ theatre: boolean;
+  /** the theatre goes by, or stands still, which is much less work */ hall: 'auto' | 'moving' | 'still';
+  /** the step on which it had to stay on this device (ui/rain/hall.ts) */ rung: number;
   /** and each note that is hit, on a stave under the keys */ stave: boolean;
   /** the phone shakes a little with each note that is hit */ buzz: boolean;
   /** the music and the hall when a game is over */ applause: boolean;

@@ -5891,6 +5891,78 @@ def halves(a):
     assert g.evaluate("__app.duration") == long
 
 
+def rungs(a):
+    "the theatre of the rain: still if it is asked for, and lighter by itself if the pictures take too long, also in the middle of a game"
+    g = a.g
+    a.enter()
+    a.open("Suenan las campanas", False)
+    g.click("text=Jugar con ella")
+    ready = "document.querySelector('.road:not(.dim)') && window.__app.where().state === 'play'"
+    looks = "[__road.rung, __road.backdrop?.visible, __road.house?.visible]"
+
+    def leave():
+        g.go_back()
+        g.click(".box .quiet")
+        g.wait_for_selector(".stage", state="detached")
+        g.goto(URL)
+        g.click("nav >> text=Biblioteca")
+        a.open("Suenan las campanas", False)
+        g.click("text=Jugar con ella")
+
+    g.click(".hl .chip >> text=Quieto")
+    g.click(".go")
+    a.wait(ready, 60)
+    rung, photo, house = g.evaluate(looks)
+    assert rung >= 3 and photo and not house, (rung, photo, house)
+    # Another size: other photographs
+    g.set_viewport_size({"width": 900, "height": 412})
+    time.sleep(0.6)
+    assert g.evaluate(
+        "__road.photos[1].image.width === document.querySelector('canvas').width"
+    )
+    a.shot("rungs-still")
+    leave()
+    # It goes by, and nothing stops it but its own steps
+    g.click(".hl .chip >> text=En movimiento")
+    g.click(".go")
+    a.wait(ready, 60)
+    rung, photo, house = g.evaluate(looks)
+    assert rung < 3 and house and not photo, (rung, photo, house)
+    # Pictures of 100 ms: the hall stays still, and it is remembered
+    g.evaluate(
+        "__road.pace = 'auto'; __road.step(0); window.__was = __road.draw; __road.draw = function (...x) { const t = performance.now() + (this.rung < 3 ? 100 : 0); __was.apply(this, x); while (performance.now() < t); }; 0"
+    )
+    a.wait("__road.rung >= 3", 15)
+    rung, photo, house = g.evaluate(looks)
+    assert photo and not house and not a.errors, (rung, photo, house, a.errors)
+    a.shot("rungs-fall")
+    # And it is remembered, once it is seen that it was of use
+    for _ in range(20):
+        if any(x.get("rung", 0) >= 3 for x in a.db("kv") if isinstance(x, dict)):
+            break
+        time.sleep(0.5)
+    else:
+        raise AssertionError(g.evaluate("[__road.rung, __road.before]"))
+    leave()
+    # A device that cannot even with that one has the road alone
+    g.click(".hl .chip >> text=Automático")
+    g.click(".op [role=switch]:has-text('El teatro')")
+    assert not g.locator(".hl").count()
+    g.click(".op [role=switch]:has-text('El teatro')")
+    cdp = a.c.new_cdp_session(g)
+    cdp.send("Emulation.setCPUThrottlingRate", {"rate": 20})
+    g.click(".go")
+    a.wait("window.__app.playing", 90)
+    cdp.send("Emulation.setCPUThrottlingRate", {"rate": 1})
+    a.wait(ready, 30)
+    print(
+        "   twenty times slower:",
+        g.evaluate("__road.rung ?? 'flat'"),
+        g.evaluate("JSON.stringify(__road.tried ?? 0)"),
+    )
+    assert g.evaluate("__road.rung ?? 9") >= 3
+
+
 def fit(a):
     "the speaker is set by ear, with a ball and a knock that no speaker sleeps through; then it is known what the microphone takes, and when the speaker is another one"
     g = a.g
@@ -6177,6 +6249,7 @@ ALL = [
     games_alone,
     games_played,
     halves,
+    rungs,
     fit,
     english,
     panels,

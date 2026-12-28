@@ -15,6 +15,8 @@ export interface Spot {
   r: number;
 }
 export interface Road {
+  /** Gets everything ready, before the music and once it has its size. -> false if this device cannot do with it */
+  warm(run: Run, beats: number[]): Promise<boolean>;
   /** In pixels of the page; `top`: what is covered from above, by the score and the points */
   size(w: number, h: number, top: number): void;
   /** Which lane is under a finger */ lane(x: number): number;

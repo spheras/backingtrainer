@@ -40,6 +40,7 @@ export interface Where {
   /** seconds of the recording in each second */ rate: number;
   /** the speed asked for */ speed: number;
   beat: number;
+  /** while it is counted in: seconds until the first note */ ahead?: number;
 }
 
 const EDGE = 0.07; // sampled notes start sounding a little before their beat
@@ -432,7 +433,8 @@ export class Engine {
 
   /** What is being heard right now. Smooth enough to draw with. */
   where(): Where {
-    const t = this.clock.read(this.ctx.currentTime, performance.now() / 1000) - this.lag;
+    // What the browser says of the speaker also comes and goes, and is smoothed with the rest
+    const t = this.clock.read(this.ctx.currentTime - this.lag, performance.now() / 1000);
     let p = this.passes[0];
     if (!p) return { state: 'done', media: 0, pass: 0, rate: 1, speed: 1, beat: -1 };
     for (const x of this.passes) if (x.start <= t) p = x;
@@ -441,7 +443,15 @@ export class Engine {
       p.count.forEach((c, i) => {
         if (p.start + c <= t) b = i;
       });
-      return { state: 'count', media: p.from, pass: p.n, rate: p.pace, speed: p.rate, beat: b };
+      return {
+        state: 'count',
+        media: p.from,
+        pass: p.n,
+        rate: p.pace,
+        speed: p.rate,
+        beat: b,
+        ahead: p.play - t,
+      };
     }
     const media = p.from + (t - p.play) * p.pace;
     // The last bar is not the end of the sound: what still rings is part of the piece
@@ -452,7 +462,7 @@ export class Engine {
   /** Which pass was being heard at a moment of the page (`event.timeStamp`), and how many seconds after its first note: less than 0 while it is counted in */
   when(stamp: number): { pass: number; at: number } | null {
     const now = performance.now(),
-      t = this.clock.read(this.ctx.currentTime, now / 1000) - this.lag + (stamp - now) / 1000;
+      t = this.clock.read(this.ctx.currentTime - this.lag, now / 1000) + (stamp - now) / 1000;
     let p = this.passes[0];
     // Where a passage begins again at once, a touch a little before its first note is already for that one
     for (const x of this.passes) if (x.start - 0.1 <= t) p = x;

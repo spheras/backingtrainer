@@ -76,24 +76,33 @@ defineExpose({ hit });
       <g :transform="`translate(0 ${first}) scale(${k})`">
         <path v-for="n in 5" :key="n" class="ln" :d="`M0 ${(n - 1) * 180}H${wide / k}`" />
         <path class="cf" :d="CLEF" transform="translate(110 540) scale(.72 -.72)" />
-        <g
-          v-for="m in marks"
-          :key="m.id"
-          class="nt"
-          :style="{ color: m.tone, animationDuration: `${1.5 + m.long}s` }"
-          @animationend.self="gone(m.id)"
-        >
-          <g :transform="`translate(${m.x / k} 0)`">
-            <path v-for="l in m.ledgers" :key="l" class="ln lg" :d="`M-210 ${l}H210`" />
-            <path v-if="m.sign" class="sg" :d="m.sign" :transform="`translate(-370 ${m.y}) scale(.8 -.8)`" />
-            <g :transform="`translate(0 ${m.y})`">
-              <g class="dr"><ellipse cx="0" cy="0" rx="150" ry="100" transform="rotate(-20)" /></g>
-            </g>
-            <text x="230" :y="m.y + 78">{{ m.name }}</text>
-          </g>
-        </g>
       </g>
     </svg>
+    <!-- Each one is a page of its own: what fades inside a drawing is painted again in each picture, with all the rest -->
+    <div
+      v-for="m in marks"
+      :key="m.id"
+      class="nt"
+      :style="{ left: `${m.x}px`, color: m.tone, animationDuration: `${1.5 + m.long}s` }"
+      @animationend.self="gone(m.id)"
+    >
+      <svg width="1" height="1">
+        <g :transform="`translate(0 ${first}) scale(${k})`">
+          <path v-for="l in m.ledgers" :key="l" class="ln lg" :d="`M-210 ${l}H210`" />
+          <path v-if="m.sign" class="sg" :d="m.sign" :transform="`translate(-370 ${m.y}) scale(.8 -.8)`" />
+          <text x="230" :y="m.y + 78">{{ m.name }}</text>
+        </g>
+      </svg>
+      <svg
+        class="dr"
+        :width="360 * k"
+        :height="280 * k"
+        viewBox="-180 -140 360 280"
+        :style="{ left: `${-180 * k}px`, top: `${first + (m.y - 140) * k}px`, '--from': `${-900 * k}px` }"
+      >
+        <ellipse cx="0" cy="0" rx="150" ry="100" transform="rotate(-20)" />
+      </svg>
+    </div>
   </div>
 </template>
 <style scoped>
@@ -118,7 +127,10 @@ svg {
   fill: #e8c078;
 }
 .nt {
+  position: absolute;
+  top: 0;
   fill: currentColor;
+  will-change: opacity;
   animation: write 1.5s forwards;
 }
 ellipse {
@@ -127,11 +139,12 @@ ellipse {
 }
 /* It falls from the hole */
 .dr {
+  position: absolute;
   animation: drop 0.24s cubic-bezier(0.5, 0, 0.8, 1.2) backwards;
 }
 @keyframes drop {
   from {
-    transform: translateY(-900px) scale(2.6);
+    transform: translateY(var(--from)) scale(2.6);
   }
 }
 text {

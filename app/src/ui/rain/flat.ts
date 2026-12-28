@@ -42,6 +42,9 @@ export class Flat implements Road {
     this.el.width = Math.round(w * this.k);
     this.el.height = Math.round(h * this.k);
   }
+  async warm() {
+    return true;
+  }
   /** How deep the road is. With one lane all the notes come by the same place, and need room: it is flatter. */
   private get deep() {
     return this.look.lanes === 1 ? 1.1 : 2.7;

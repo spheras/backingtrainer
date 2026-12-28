@@ -158,6 +158,32 @@ describe('smooth clock', () => {
     expect(c.read(50, 110)).toBeCloseTo(50);
     expect(c.jumps).toBe(1);
   });
+  it('does not tremble with a wireless speaker, whose clock goes in long steps', () => {
+    for (const step of [0.085, 0.17]) {
+      const c = new SmoothClock();
+      let was = 0,
+        worst = 0;
+      for (let i = 0; i < 900; i++) {
+        // Asked more than once in a picture, as the screens do
+        const t = i / 60,
+          a = Math.floor(t / step) * step,
+          v = c.read(a, 100 + t);
+        expect(c.read(a, 100 + t)).toBe(v);
+        if (i > 180) worst = Math.max(worst, Math.abs(v - was - 1 / 60));
+        was = v;
+      }
+      // Each picture moves on by what it lasts
+      expect(worst).toBeLessThan(0.0045);
+      expect(c.jumps).toBe(0);
+    }
+  });
+  it('goes after the sound if it falls behind for good', () => {
+    const c = new SmoothClock();
+    let v = 0;
+    for (let i = 0; i < 300; i++) v = c.read(i / 60 - (i > 120 ? 0.2 : 0), i / 60);
+    expect(v).toBeCloseTo(299 / 60 - 0.2, 2);
+    expect(c.jumps).toBe(1);
+  });
 });
 describe('practice', () => {
   it('stars', () => {

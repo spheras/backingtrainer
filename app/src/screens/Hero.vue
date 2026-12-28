@@ -39,10 +39,11 @@ const card = shallowRef<PieceCard | null>(
   way = shallowRef<Way>(WAYS[kids.value ? 1 : 0]),
   slow = ref(false),
   progress = ref(0),
-  score = ref(0),
+  /** the points and how far it is: they are written by hand, because they change in each picture and the page is not made again for that */ sum =
+    ref<HTMLElement>(),
+  bar = ref<HTMLElement>(),
   streak = ref(0),
   /** the stars that are already won */ stars = ref(0),
-  along = ref(0),
   /** beats that are left of the count */ left = ref(0),
   result = shallowRef<Best>(),
   record = ref(false),
@@ -95,7 +96,6 @@ let info: PieceInfo,
   raf = 0,
   prev = 0,
   alive = true,
-  /** moment of the page when `from` sounds */ starts = 0,
   from = 0,
   silent = false;
 const LOUD = 0.75;
@@ -157,10 +157,12 @@ async function begin() {
     );
     written = line.value ? heights(line.value, run.gems, (q) => map.sec(q)) : new Map();
     game.value = run;
+    beats = Array.from({ length: Math.floor(info.end / info.beat) + 1 }, (_, i) => map.sec(i * info.beat));
     if (!(await stage())) return;
     /* for the automatic checks */ Object.assign(window, { __run: run, __road: road });
-    beats = Array.from({ length: Math.floor(info.end / info.beat) + 1 }, (_, i) => map.sec(i * info.beat));
-    score.value = streak.value = along.value = stars.value = shown = 0;
+    streak.value = stars.value = shown = 0;
+    told = '';
+    tell(0, 0);
     await play(0);
   } catch {
     if (alive) is.value = 'failed';
@@ -173,7 +175,16 @@ function phrases(): number[] {
   return all.filter((_, i) => i % 4 === 0).map((q) => map.sec(q));
 }
 /** the points that are seen, which go after the ones there are */
-let shown = 0;
+let shown = 0,
+  told = '';
+function tell(points: number, along: number) {
+  const s = String(Math.round(points));
+  if (sum.value && told !== s) sum.value.textContent = told = s;
+  if (bar.value) bar.value.style.transform = `scaleX(${along.toFixed(3)})`;
+}
+/** They are always the same functions: with others in each picture, the score would be made again each time */
+const sec = (q: number) => map.sec(q),
+  laneAt = (lane: number) => road!.spot(lane).x;
 /** `at`: seconds of the recording */
 async function play(at: number) {
   const next = beats.findIndex((b) => b >= at - 1e-3),
@@ -208,7 +219,6 @@ async function play(at: number) {
     slow.value,
   );
   if (!alive || !e.log[0]) return;
-  starts = performance.now() + (e.log[0].play - e.ctx.currentTime + e.lag) * 1000;
   count = { beat, n };
   if (played.value) listen(at);
   prev = 0;
@@ -276,15 +286,15 @@ const heardName = computed(() =>
 );
 /** Second of the recording that is heard at a moment of the page */
 function heard(ms: number): number {
-  const w = e.where();
-  return w.state === 'count'
-    ? from - ((starts - ms) / 1000) * rate.value
-    : w.media - ((performance.now() - ms) / 1000) * w.rate;
+  const w = e.where(),
+    ago = (performance.now() - ms) / 1000;
+  return w.state === 'count' ? from - ((w.ahead ?? 0) + ago) * w.rate : w.media - ago * w.rate;
 }
 function tick(ms: number) {
   if (is.value !== 'playing') return;
   raf = requestAnimationFrame(tick);
-  const now = heard(performance.now()),
+  // The moment of the picture, and not the one in which its turn has come: that one trembles
+  const now = heard(ms),
     dt = Math.min(0.05, prev ? (ms - prev) / 1000 : 0),
     w = e.where();
   prev = ms;
@@ -296,7 +306,7 @@ function tick(ms: number) {
   }
   shown =
     Math.abs(run.score - shown) < 1 ? run.score : shown + (run.score - shown) * (1 - Math.exp(-dt * 11));
-  score.value = Math.round(shown);
+  tell(shown, Math.min(1, Math.max(0, now / map.sec(info.end))));
   streak.value = run.streak;
   stars.value = starsOf(run.share);
   for (const n of run.told()) {
@@ -307,7 +317,6 @@ function tick(ms: number) {
     } else road!.cheer();
   }
   tally.value?.move();
-  along.value = Math.min(1, Math.max(0, now / map.sec(info.end)));
   road!.draw(run, now, beats, dt);
   roll.value?.move(now);
   if (w.state === 'done') void end();
@@ -418,6 +427,12 @@ function size() {
   if (is.value === 'paused') road.draw(run, stopped, beats, 0);
 }
 const ro = new ResizeObserver(size);
+function fit() {
+  ro.disconnect();
+  ro.observe(wide.value!);
+  if (hud.value) ro.observe(hud.value);
+  size();
+}
 /** Who is there: on the stage, whoever wrote it, and in the boxes, others */
 function cast(): Cast {
   const c = card.value!,
@@ -453,6 +468,12 @@ async function stage(): Promise<boolean> {
     calm,
   };
   deep.value = false;
+  const flat = async () => {
+    road?.end();
+    road = null;
+    again.value++;
+    await nextTick();
+  };
   if (settings.theatre && !(window as unknown as { __flat?: boolean }).__flat)
     try {
       const { Hall } = await import('../ui/rain/hall');
@@ -461,24 +482,32 @@ async function stage(): Promise<boolean> {
         look,
         cast(),
         (line.value?.bars ?? []).map((q) => map.sec(q)),
-        settings.quality === 'low',
+        settings.hall,
+        // Who asked for few details in everything does not begin with all of them
+        settings.quality === 'low' ? Math.max(2, settings.rung) : settings.rung,
+        (r) => (settings.rung = r),
         lost,
       );
       deep.value = true;
+      if (alive) {
+        fit();
+        if (!(await road.warm(run, beats)) && alive) {
+          console.warn('The theatre is too much for this device');
+          deep.value = false;
+          await flat();
+        }
+      }
     } catch (x) {
       console.warn('The road is drawn flat:', x);
-      again.value++;
-      await nextTick();
+      deep.value = false;
+      await flat();
     }
   if (!alive) {
     road?.end();
     return false;
   }
   road ??= new (await import('../ui/rain/flat')).Flat(canvas.value!, look);
-  ro.disconnect();
-  ro.observe(wide.value!);
-  if (hud.value) ro.observe(hud.value);
-  size();
+  fit();
   return true;
 }
 /** The graphics card may be taken away at any moment. One goes on from the pause, on a new road. */
@@ -492,6 +521,12 @@ async function start() {
   await nextTick();
   await begin();
 }
+/** How the theatre is drawn */
+const HALLS = [
+  ['auto', 'Automatic', 'It is tried on this device, and has as much detail as it goes smoothly with'],
+  ['moving', 'It goes by', 'The hall goes by as you play: for a device with a good graphics card'],
+  ['still', 'It stands still', 'Only the notes move: the lightest one, for tablets and old phones'],
+] as const;
 const guard = () => pause(),
   canBuzz = !fine && 'vibrate' in navigator;
 onMounted(() => {
@@ -594,8 +629,24 @@ const praise = computed(() =>
           /><Toggle
             v-model="settings.theatre"
             :label="t('The theatre')"
-            :note="t('Without it, only the road is drawn: for a device that cannot keep up')"
-          /><Toggle v-model="settings.applause" :label="t('Music and applause at the end')" /><Toggle
+            :note="t('Without it, only the road is drawn')"
+          />
+          <div v-if="settings.theatre" class="hl" role="group" :aria-label="t('The theatre')">
+            <button
+              v-for="[k, n] in HALLS"
+              :key="k"
+              class="chip"
+              :aria-pressed="settings.hall === k"
+              @click="
+                settings.hall = k;
+                settings.rung = 0;
+              "
+            >
+              {{ t(n) }}
+            </button>
+            <small>{{ t(HALLS.find((h) => h[0] === settings.hall)![2]) }}</small>
+          </div>
+          <Toggle v-model="settings.applause" :label="t('Music and applause at the end')" /><Toggle
             v-if="canBuzz"
             v-model="settings.buzz"
             :label="t('Vibration')"
@@ -640,11 +691,9 @@ const praise = computed(() =>
         <b v-if="played"
           ><Icon name="mic" :size="20" />{{ heardName ? t('I hear {0}', heardName) : t('I am listening') }}</b
         ><b v-else>{{ card!.title }}</b
-        ><i><i :style="{ transform: `scaleX(${along})` }" /></i>
+        ><i><i ref="bar" style="transform: scaleX(0)" /></i>
       </div>
-      <div class="sc num" aria-hidden="true">
-        <b>{{ score }}</b><Stars :n="stars" :size="19" />
-      </div>
+      <div class="sc num" aria-hidden="true"><b ref="sum">0</b><Stars :n="stars" :size="19" /></div>
       <Roll
         v-if="settings.roll && line && game"
         ref="roll"
@@ -652,7 +701,7 @@ const praise = computed(() =>
         class="rl"
         :line="line"
         :run="game"
-        :sec="(q) => map.sec(q)"
+        :sec="sec"
       />
     </div>
     <p v-if="is === 'playing' && left" class="cd num" aria-hidden="true">{{ left <= 4 ? left : '' }}</p>
@@ -664,8 +713,8 @@ const praise = computed(() =>
       v-bind="under"
       :line="line"
       :run="game"
-      :sec="(q) => map.sec(q)"
-      :at="(lane) => road!.spot(lane).x"
+      :sec="sec"
+      :at="laneAt"
       :name="named"
     />
     <Tally v-if="is === 'playing'" ref="tally" :streak="streak" :top="top" :single="way.lanes === 1" />
@@ -853,6 +902,15 @@ canvas {
 .op {
   padding: 4px 18px;
 }
+.hl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 2px 0 12px;
+}
+.hl small {
+  flex: 1 0 100%;
+}
 .hud .btn {
   pointer-events: auto;
   background: #07161cb3 !important;
@@ -891,6 +949,7 @@ canvas {
   height: 100%;
   background: var(--amber);
   transform-origin: left;
+  will-change: transform;
 }
 .sc {
   text-align: right;

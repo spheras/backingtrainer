@@ -143,8 +143,15 @@ export const GAMES: Record<string, string> = {
   'The score, above': 'La partitura, arriba',
   'The score': 'La partitura',
   'The theatre': 'El teatro',
-  'Without it, only the road is drawn: for a device that cannot keep up':
-    'Sin él solo se dibuja el camino: para un aparato que no pueda con todo',
+  'Without it, only the road is drawn': 'Sin él solo se dibuja el camino',
+  'It goes by': 'En movimiento',
+  'It stands still': 'Quieto',
+  'It is tried on this device, and has as much detail as it goes smoothly with':
+    'Se prueba en este aparato, y lleva todo el detalle con el que vaya fluido',
+  'The hall goes by as you play: for a device with a good graphics card':
+    'La sala va pasando mientras tocas: para un aparato con buena gráfica',
+  'Only the notes move: the lightest one, for tablets and old phones':
+    'Solo se mueven las notas: el más ligero, para tabletas y móviles antiguos',
   'Good fingers': 'Buenos dedos',
   'star in the games': 'estrella en los juegos',
   'stars in the games': 'estrellas en los juegos',

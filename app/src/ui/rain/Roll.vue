@@ -181,7 +181,9 @@ const at = (c: Line['stretches'][number]) => ({
 .roll {
   position: relative;
   display: flex;
-  filter: drop-shadow(0 10px 14px #0009);
+  border-radius: 5px;
+  /* not a filter: it would be worked out again in each picture */
+  box-shadow: 0 10px 14px #0009;
 }
 .win {
   position: relative;
@@ -263,6 +265,7 @@ const at = (c: Line['stretches'][number]) => ({
   position: absolute;
   left: 0;
   top: 0;
+  will-change: transform;
   border-radius: 50%;
   background: radial-gradient(#ff9d1c00 52%, #ff9d1c 58%, #ff9d1c 66%, #ff9d1c00 72%);
 }

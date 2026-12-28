@@ -12,7 +12,9 @@ import {
   ExtrudeGeometry,
   FloatType,
   Fog,
+  FramebufferTexture,
   Group,
+  InstancedBufferAttribute,
   InstancedMesh,
   LatheGeometry,
   LinearFilter,
@@ -23,6 +25,7 @@ import {
   MeshBasicMaterial,
   MeshStandardMaterial,
   NeutralToneMapping,
+  type Object3D,
   PerspectiveCamera,
   PlaneGeometry,
   PMREMGenerator,
@@ -46,6 +49,7 @@ import { bring } from '../wind/stuff';
 import wood from '../../assets/floor.webp';
 import env from '../../assets/rain/env.webp';
 import theatre from '../../assets/rain/theatre.glb?url';
+import theatreLight from '../../assets/rain/theatre-light.glb?url';
 import { hole, Shards } from './crush';
 import { beam, dial, lying, plume, trail, TUBE } from './energy';
 import { figure } from './figure';
@@ -57,12 +61,34 @@ import { tint, written, type Look, type Road } from './road';
  * already worked out: there are no lamps in the scene, only how much there is of each light. What shines on the floor is the whole hall drawn again,
  * upside down, under boards that let it through.
  *
+ * It is a lot for a tablet, so there are steps (`RUNGS`), and each device is on the one that it can go up to: it is tried before the music (`warm`), and if
+ * even so it cannot keep up, it goes down. In the last ones the hall stands still: it is photographed twice, dark and lit, and only the road is drawn.
+ *
  * Metres. The eye is at x = 0 and looks straight ahead, towards −z, and the picture is moved up and down as in the cameras of architects: columns stay upright.
  */
 export interface Cast {
   /** in the boxes */ people: string[];
   /** on the stage: whoever wrote it, or the picture of the work */ star?: string;
 }
+/** What the user wants: that the app chooses, or the hall always moving or always still */
+export type Pace = 'auto' | 'moving' | 'still';
+interface Rung {
+  /** pixels of the canvas for each one of the page, at the most */ dots: number;
+  /** the mesh of few triangles; the reflection always has it */ light?: boolean;
+  mirror?: boolean;
+  still?: boolean;
+}
+const RUNGS: Rung[] = [
+    { dots: 2, mirror: true },
+    { dots: 1.5, mirror: true, light: true },
+    { dots: 1.25, light: true },
+    { dots: 1.5, still: true },
+    { dots: 1, still: true },
+  ],
+  STILL = 3,
+  /** milliseconds that a picture may take when it is tried, one at a time: a phone gets hot, and then it is slower */ LIMIT =
+    matchMedia('(pointer: coarse)').matches ? 11 : 13,
+  /** over this, not even the still one: the road is drawn flat */ TOO_MUCH = 34;
 const /** length of a bay */ BAY = 7,
   /** from the middle to the walls */ SIDE = 5.7,
   /** the stage */ END = 37,
@@ -77,6 +103,8 @@ const /** length of a bay */ BAY = 7,
     [-3.5, 4.44, 0.94],
     [-3.14, 4.28, 0.8],
   ],
+  /** the faces are in one picture, in rows of */ ROW = 4,
+  /** the light of the photograph of the hall in the dark */ DARK = 0.1,
   WARM = new Tone('#ffb45c'),
   HOT = new Tone('#ffe3b0');
 
@@ -138,6 +166,32 @@ function lit(m: MeshStandardMaterial, u: Shared, shine = 1) {
       );
   };
   m.customProgramCacheKey = () => `lit${shine}`;
+  return m;
+}
+
+/** The hall that stands still: between its two photographs, and at the end towards the one of the stage */
+function photograph() {
+  const m = new Mesh(
+    new PlaneGeometry(2, 2),
+    new ShaderMaterial({
+      uniforms: {
+        uDark: { value: null as Texture | null },
+        uFull: { value: null as Texture | null },
+        uEnd: { value: null as Texture | null },
+        /** how much light there is */ uLit: { value: 0 },
+        uNear: { value: 0 },
+      },
+      depthTest: false,
+      depthWrite: false,
+      vertexShader: `varying vec2 vP; void main(){ vP = uv; gl_Position = vec4(position.xy, 0., 1.); }`,
+      fragmentShader: `varying vec2 vP; uniform sampler2D uDark; uniform sampler2D uFull; uniform sampler2D uEnd; uniform float uLit; uniform float uNear;
+        void main(){ vec3 c = mix(texture2D(uDark, vP).rgb, texture2D(uFull, vP).rgb, uLit);
+          if (uNear > 0.) c = mix(c, texture2D(uEnd, vP).rgb, uNear);
+          gl_FragColor = vec4(c, 1.); }`,
+    }),
+  );
+  m.frustumCulled = false;
+  m.renderOrder = -1;
   return m;
 }
 
@@ -334,6 +388,13 @@ export class Hall implements Road {
   private scene = new Scene();
   private eye = new PerspectiveCamera();
   /** all that is reflected */ private world = new Group();
+  /** and of that, what does not change while one plays: it can be a photograph */ private house =
+    new Group();
+  /** what there is of each thing with all its triangles, and with few */ private shape: {
+    is: Mesh;
+    full: BufferGeometry;
+    light: BufferGeometry;
+  }[] = [];
   private bays = new Group();
   private u: Shared = {
     uLight: { value: new Vector3() },
@@ -344,6 +405,7 @@ export class Hall implements Road {
   };
   private W = 1;
   private H = 1;
+  private top = -1;
   /** where the horizon is, and the line where notes are tapped, in pixels */ private far = 1;
   private line = 1;
   /** pixels of a metre at the line */ private metre = 1;
@@ -369,15 +431,19 @@ export class Hall implements Road {
   private pearls: InstancedMesh;
   private gold: MeshStandardMaterial;
   private dust: Dust;
-  private seats: { is: Mesh; bay: number }[] = [];
-  private faces: Texture[] = [];
+  /** in the boxes: who is in each one, of the faces in a single picture */ private seats?: InstancedMesh;
+  private people = 0;
   private seated = NaN;
   private level = 0.1;
   private time = 0;
   private slow = 0;
   private many = 0;
-  private ratio = 1;
-  private mirror = true;
+  private last = 0;
+  /** what a picture took on the step before, if it has just gone down */ private before = 0;
+  /** in RUNGS */ private rung = 0;
+  /** the hall in the dark, lit, and at the end */ private photos: FramebufferTexture[] = [];
+  private taken = false;
+  private backdrop = photograph();
   private gone = false;
   private halos: ShaderMaterial;
   private globes: MeshBasicMaterial;
@@ -388,21 +454,26 @@ export class Hall implements Road {
     look: Look,
     cast: Cast,
     /** the first beat of each bar, in seconds */ bars: number[],
-    low: boolean,
+    pace: Pace,
+    /** the step on which this device had to stay, and how it is told */ rung: number,
+    settle: (rung: number) => void,
     lost: () => void,
   ) {
-    const [glb, floor] = await Promise.all([
+    const [glb, light, floor] = await Promise.all([
       new GLTFLoader().loadAsync(theatre),
+      new GLTFLoader().loadAsync(theatreLight),
       bring(wood),
       document.fonts?.load("800 100px 'Gabarito Variable'").catch(() => {}),
     ]);
-    const h = new Hall(el, look, bars, low, lost, floor);
+    const h = new Hall(el, look, bars, pace, settle, lost, floor);
+    h.rung =
+      pace === 'still'
+        ? Math.max(STILL, rung)
+        : Math.min(pace === 'moving' ? STILL - 1 : RUNGS.length - 1, rung);
     try {
       h.scene.environment = (await surroundings(h.gl)).texture;
-      h.build(glb.scene);
+      h.build(glb.scene, light.scene);
       await h.seat(cast);
-      // Everything is prepared before the music, and not when it is first seen
-      h.gl.compile(h.scene, h.eye);
     } catch (x) {
       h.end();
       throw x;
@@ -413,7 +484,8 @@ export class Hall implements Road {
     readonly el: HTMLCanvasElement,
     private look: Look,
     bars: number[],
-    low: boolean,
+    private pace: Pace,
+    private settle: (rung: number) => void,
     lost: () => void,
     floor: HTMLImageElement,
   ) {
@@ -430,8 +502,6 @@ export class Hall implements Road {
       e.preventDefault();
       if (!this.gone) lost();
     });
-    this.ratio = Math.min(low ? 1 : 2, devicePixelRatio || 1);
-    this.mirror = !low;
     this.bars = new Set(bars.map((b) => b.toFixed(3)));
     const [a, b] = look.palette;
     const haze = mixed(a, '#05070d', 0.62);
@@ -440,7 +510,10 @@ export class Hall implements Road {
     this.scene.background = haze;
     this.scene.environmentIntensity = 0.9;
     this.scene.add(this.world);
-    this.world.add(this.bays);
+    this.world.add(this.house);
+    this.house.add(this.bays);
+    this.backdrop.visible = false;
+    this.scene.add(this.backdrop);
     this.each = look.lanes === 1 ? 2.3 : look.lanes === 3 ? 1.3 : 1.12;
     this.wide = this.each * look.lanes + (look.lanes === 1 ? 0.3 : 0.25);
     this.gold = new MeshStandardMaterial({
@@ -543,7 +616,7 @@ export class Hall implements Road {
         r.rotation.y = Math.PI;
         r.position.z = 1;
       }
-      this.world.add(r);
+      this.house.add(r);
     }
   }
   private floor!: Mesh<BufferGeometry, ShaderMaterial>;
@@ -678,7 +751,7 @@ export class Hall implements Road {
     return (lane - (this.look.lanes - 1) / 2) * this.each;
   }
 
-  private build(model: Group) {
+  private build(model: Group, light: Group) {
     const [a, b, c] = this.look.palette,
       u = this.u,
       plain = (color: Color | string, roughness: number, more = {}, shine = 1) =>
@@ -696,20 +769,30 @@ export class Hall implements Road {
         ceiling: this.stars(plain(mixed(a, b, 0.3), 0.8, {}, 0.2)),
       };
     void c;
-    model.updateMatrixWorld(true);
-    const parts: Record<string, Mesh[]> = { bay: [], chandelier: [], stage: [] };
-    model.traverse((o) => {
-      if (!(o instanceof Mesh)) return;
-      const of = Object.keys(parts).find((k) => o.name.startsWith(k) || o.parent?.name.startsWith(k));
-      if (!of) return;
-      const g = o.geometry as BufferGeometry,
-        baked = g.getAttribute('color');
-      g.setAttribute('baked', baked);
-      g.deleteAttribute('color');
-      o.material = paint[(o.material as Material).name] ?? paint.ivory;
-      parts[of].push(o);
-    });
-    const n = Math.ceil((END + 4) / BAY) + 2,
+    type Part = { geometry: BufferGeometry; light: BufferGeometry; material: Material };
+    const parts: Record<string, Part[]> = { bay: [], chandelier: [], stage: [] },
+      each = (from: Group, f: (of: string, kind: string, g: BufferGeometry) => void) =>
+        from.traverse((o) => {
+          if (!(o instanceof Mesh)) return;
+          const of = Object.keys(parts).find((k) => o.name.startsWith(k) || o.parent?.name.startsWith(k)),
+            g = o.geometry as BufferGeometry;
+          if (!of) return;
+          g.setAttribute('baked', g.getAttribute('color'));
+          g.deleteAttribute('color');
+          f(of, (o.material as Material).name, g);
+        }),
+      few = new Map<string, BufferGeometry>();
+    each(light, (of, kind, g) => few.set(of + kind, g));
+    each(model, (of, kind, g) =>
+      parts[of].push({ geometry: g, light: few.get(of + kind) ?? g, material: paint[kind] ?? paint.ivory }),
+    );
+    const add = (to: Group, is: Mesh, { geometry: full, light }: Part) => {
+      this.shape.push({ is, full, light });
+      to.add(is);
+      return is;
+    };
+    // From the one that is beside the eye, which goes by, to the one behind the stage
+    const n = Math.ceil((END + 4) / BAY) + 1,
       m = new Matrix4(),
       q = new Matrix4();
     const glows: number[] = [],
@@ -719,16 +802,16 @@ export class Hall implements Road {
       x.frustumCulled = false;
       for (let i = 0; i < n; i++)
         for (const k of [0, 1]) {
-          m.makeTranslation(k ? SIDE : -SIDE, 0, (1 - i) * BAY);
+          m.makeTranslation(k ? SIDE : -SIDE, 0, -i * BAY);
           m.multiply(q.makeRotationY(k ? -Math.PI / 2 : Math.PI / 2));
           x.setMatrixAt(i * 2 + k, m);
         }
-      this.bays.add(x);
+      add(this.bays, x, o);
     }
     const p = new Vector3();
     for (let i = 0; i < n; i++)
       for (const k of [0, 1]) {
-        m.makeTranslation(k ? SIDE : -SIDE, 0, (1 - i) * BAY);
+        m.makeTranslation(k ? SIDE : -SIDE, 0, -i * BAY);
         m.multiply(q.makeRotationY(k ? -Math.PI / 2 : Math.PI / 2));
         for (const [x, y, z] of GLOBES) {
           p.set(x, y, z).applyMatrix4(m);
@@ -741,13 +824,12 @@ export class Hall implements Road {
       const x = new InstancedMesh(o.geometry, o.material, n * 2);
       x.frustumCulled = false;
       for (let i = 0; i < n; i++)
-        for (const k of [0, 1])
-          x.setMatrixAt(i * 2 + k, m.makeTranslation(k ? 3.1 : -3.1, 6.5, (1 - i) * BAY));
-      this.bays.add(x);
+        for (const k of [0, 1]) x.setMatrixAt(i * 2 + k, m.makeTranslation(k ? 3.1 : -3.1, 6.5, -i * BAY));
+      add(this.bays, x, o);
     }
     for (let i = 0; i < n; i++)
       for (const k of [-1, 1]) {
-        glows.push(3.1 * k, 6.75, (1 - i) * BAY);
+        glows.push(3.1 * k, 6.75, -i * BAY);
         sizes.push(4.6);
       }
     const g = new BufferGeometry();
@@ -767,27 +849,35 @@ export class Hall implements Road {
     for (const o of parts.stage) {
       const x = new Mesh(o.geometry, o.material);
       x.position.set(0, 0, -END);
-      this.world.add(x);
+      add(this.house, x, o);
     }
     // Somebody in each box
-    const face = new PlaneGeometry(1.75, 1.75);
+    const face = new PlaneGeometry(1.75, 1.75),
+      as = new MeshBasicMaterial({ transparent: true, alphaTest: 0.35, color: '#000' });
+    face.setAttribute('who', new InstancedBufferAttribute(new Float32Array(n * 4), 1));
+    as.onBeforeCompile = (s) =>
+      (s.vertexShader = s.vertexShader
+        .replace('#include <common>', '#include <common>\nattribute float who;')
+        .replace(
+          '#include <uv_vertex>',
+          `#include <uv_vertex>\nvMapUv = (vMapUv + vec2(mod(who, ${ROW}.), floor(who / ${ROW}.))) / ${ROW}.;`,
+        ));
+    const seats = (this.seats = new InstancedMesh(face, as, n * 4));
+    seats.frustumCulled = false;
+    seats.visible = false;
     for (let i = 0; i < n; i++)
       for (const k of [0, 1])
         for (const [j, [y, d]] of SEATS.entries()) {
-          const w = new Mesh(
-            face,
-            new MeshBasicMaterial({ transparent: true, alphaTest: 0.35, color: '#000' }),
-          );
-          w.position.set(
+          // Turned to whoever comes
+          m.makeRotationY((k ? -1 : 1) * 0.95);
+          m.setPosition(
             (k ? 1 : -1) * (SIDE + d - 0.2),
             y + 0.86,
-            (1 - i) * BAY + (j ? 0.5 : -0.4) * (k ? 1 : -1),
+            -i * BAY + (j ? 0.5 : -0.4) * (k ? 1 : -1),
           );
-          // Turned to whoever comes
-          w.rotation.y = (k ? -1 : 1) * 0.95;
-          this.bays.add(w);
-          this.seats.push({ is: w, bay: i * 4 + k * 2 + j });
+          seats.setMatrixAt(i * 4 + k * 2 + j, m);
         }
+    this.bays.add(seats);
   }
   /** The vault is painted as a night, with stars of gold leaf */
   private stars(m: MeshStandardMaterial) {
@@ -842,13 +932,15 @@ export class Hall implements Road {
         return '#' + mixed(l[i], l[i + 1], f - i).getHexString();
       };
     const warm = through(['#1a0d08', '#7b4a2a', '#e2b581', '#fff0d2']);
-    this.faces = await Promise.all(
-      people.map(async (p) => {
-        const t = new CanvasTexture(await load(p, warm));
-        t.colorSpace = SRGBColorSpace;
-        return t;
-      }),
-    );
+    // All of them in one picture: changing who is in a box is only a number
+    const [all, f] = canvas(ROW * 256),
+      faces = await Promise.all(people.slice(0, ROW * ROW).map((p) => load(p, warm)));
+    faces.forEach((i, k) => f.drawImage(i, (k % ROW) * 256, (ROW - 1 - Math.floor(k / ROW)) * 256));
+    const seen = new CanvasTexture(all);
+    seen.colorSpace = SRGBColorSpace;
+    (this.seats!.material as MeshBasicMaterial).map = seen;
+    this.people = faces.length;
+    this.seats!.visible = !!faces.length;
     // The scenery
     const [el, x] = canvas(1024, 1024),
       sky = x.createLinearGradient(0, 0, 0, 1024);
@@ -883,14 +975,16 @@ export class Hall implements Road {
     t.colorSpace = SRGBColorSpace;
     const back = new Mesh(new PlaneGeometry(8.6, 8.6), new MeshBasicMaterial({ map: t, fog: false }));
     back.position.set(0, 3.7, -END - 2.6);
-    this.world.add(back);
+    this.house.add(back);
     this.scenery = back.material;
   }
   private scenery?: MeshBasicMaterial;
 
   size(w: number, h: number, top: number) {
+    if (w === this.W && h === this.H && top === this.top) return;
     this.W = w;
     this.H = h;
+    this.top = top;
     const n = this.look.lanes,
       low = h < 460;
     this.line = h * (low ? 0.8 : 0.83);
@@ -907,15 +1001,21 @@ export class Hall implements Road {
   /** since when it is over, and with how many stars */ private over?: { at: number; stars: number };
   bow(stars: number) {
     this.over = { at: this.time, stars };
+    this.taken = false;
   }
   /** Where the eye is, and where it has the horizon. When it is over it goes along the road, until the stage is all there is */
-  private lens() {
+  private lens(end = !!this.over) {
     const f = this.metre * NEAR,
       near = 0.5,
       k = near / f,
       { W: w, H: h, eye } = this,
       low = h < 520 && w > h,
-      part = this.over ? (this.look.calm ? 1 : Math.min(1, (this.time - this.over.at) / 3.6)) : 0,
+      part =
+        end && this.over
+          ? this.look.calm || RUNGS[this.rung].still
+            ? 1
+            : Math.min(1, (this.time - this.over.at) / 3.6)
+          : 0,
       go = part * part * (3 - 2 * part),
       // The stage is some nine metres wide, and seven high
       left = Math.max((9 * f) / (w * (low ? 0.5 : 0.94)), (7 * f) / (h * (low ? 0.8 : 0.44))),
@@ -934,9 +1034,11 @@ export class Hall implements Road {
     eye.projectionMatrixInverse.copy(eye.projectionMatrix).invert();
   }
   private pixels(f = this.metre * NEAR) {
-    this.gl.setPixelRatio(this.ratio);
+    const ratio = Math.min(RUNGS[this.rung].dots, devicePixelRatio || 1);
+    this.gl.setPixelRatio(ratio);
     this.gl.setSize(this.W, this.H, false);
-    this.u.uPixels.value = f * this.ratio;
+    this.u.uPixels.value = f * ratio;
+    this.taken = false;
   }
   lane(x: number) {
     const n = this.look.lanes;
@@ -1142,32 +1244,20 @@ export class Hall implements Road {
     const end = this.over,
       want = end ? [0.08, 0.6, 0.85, 1][end.stars] : 0.4 + 0.6 * Math.min(1, run.streak / 30);
     this.level += (want - this.level) * (1 - Math.exp(-dt * (end ? 1.3 : want > this.level ? 0.9 : 0.5)));
-    if (end) this.lens();
-    const l = this.level,
-      breath = calm ? 1 : 1 + 0.02 * Math.sin(this.time * 7.3) * Math.sin(this.time * 3.1);
-    u.uLight.value.set(0.75 + 0.35 * l, (0.3 + 0.85 * l) * breath, 0.1 + 0.8 * l * l);
-    this.halos.uniforms.uAll.value = (0.3 + 0.8 * l) * breath;
-    this.globes.color.copy(HOT).multiplyScalar(0.55 + 1.3 * l);
-    this.scenery?.color.setScalar(0.62 + 0.42 * l);
-    this.scene.environmentIntensity = 0.55 + 0.5 * l;
-
-    const travel = calm ? 0 : (now / run.rate) * SPEED,
-      off = ((travel % BAY) + BAY) % BAY,
-      first = Math.round((travel - off) / BAY);
-    this.bays.position.z = off + (off > 3 ? 0 : 0);
-    u.uTravel.value = off;
-    if (first !== this.seated && this.faces.length) {
-      this.seated = first;
-      for (const s of this.seats) {
-        const m = s.is.material as MeshBasicMaterial,
-          n = ((((s.bay + first * 4) * 7) % this.faces.length) + this.faces.length) % this.faces.length;
-        if (m.map !== this.faces[n]) {
-          m.map = this.faces[n];
-          m.needsUpdate = true;
-        }
-      }
+    const still = !!RUNGS[this.rung].still;
+    if (end && !still) this.lens();
+    if (still && !this.taken) this.develop();
+    this.lamps(
+      this.level,
+      calm || still ? 1 : 1 + 0.02 * Math.sin(this.time * 7.3) * Math.sin(this.time * 3.1),
+    );
+    this.stroll(calm || still ? 0 : (now / run.rate) * SPEED);
+    if (still) {
+      const v = this.backdrop.material.uniforms,
+        k = Math.max(0, (this.level - DARK) / (1 - DARK));
+      if (end) v.uNear.value = Math.min(1, v.uNear.value + dt / (calm ? 0.01 : 1.4));
+      else v.uLit.value = k * (0.6 + 0.4 * k);
     }
-    for (const s of this.seats) (s.is.material as MeshBasicMaterial).color.setScalar(0.22 + 0.72 * l);
 
     /* Frets and pearls */
     const m = new Matrix4();
@@ -1244,42 +1334,230 @@ export class Hall implements Road {
     }
     this.shards.move(dt);
     this.render();
-    this.pace(dt);
+    if (dt) this.watch();
+  }
+  /** `l`: how much light there is, up to 1 */
+  private lamps(l: number, breath = 1) {
+    this.u.uLight.value.set(0.75 + 0.35 * l, (0.3 + 0.85 * l) * breath, 0.1 + 0.8 * l * l);
+    this.halos.uniforms.uAll.value = (0.3 + 0.8 * l) * breath;
+    this.globes.color.copy(HOT).multiplyScalar(0.55 + 1.3 * l);
+    this.scenery?.color.setScalar(0.62 + 0.42 * l);
+    this.scene.environmentIntensity = 0.55 + 0.5 * l;
+    if (this.seats) (this.seats.material as MeshBasicMaterial).color.setScalar(0.22 + 0.72 * l);
+  }
+  /** The bays go by, and with each one there are others in the boxes. Metres. */
+  private stroll(travel: number) {
+    const off = ((travel % BAY) + BAY) % BAY,
+      first = Math.round((travel - off) / BAY),
+      n = this.people;
+    // The one beside the eye was a bay further on
+    this.bays.position.z = off;
+    this.u.uTravel.value = off;
+    if (first === this.seated || !n) return;
+    this.seated = first;
+    const who = this.seats!.geometry.getAttribute('who') as BufferAttribute;
+    for (let i = 0; i < who.count; i++) who.setX(i, ((((i + 4 + first * 4) * 7) % n) + n) % n);
+    who.needsUpdate = true;
   }
   private render() {
     const gl = this.gl,
-      w = this.world;
+      { mirror, light, still } = RUNGS[this.rung];
     gl.clear();
-    this.floor.material.uniforms.uMirror.value = this.mirror ? 1 : 0;
-    if (this.mirror) {
-      const over = this.scene.children.filter((x) => x !== w);
-      for (const x of over) x.layers.enable(0);
-      const seen = over.map((x) => x.visible);
-      over.forEach((x) => (x.visible = false));
-      w.scale.y = -1;
-      w.updateMatrixWorld(true);
-      gl.render(this.scene, this.eye);
-      w.scale.y = 1;
-      over.forEach((x, i) => (x.visible = seen[i]));
-      const b = this.scene.background;
-      this.scene.background = null;
-      gl.render(this.scene, this.eye);
-      this.scene.background = b;
-    } else gl.render(this.scene, this.eye);
+    this.floor.material.uniforms.uMirror.value = mirror ? 1 : 0;
+    if (mirror && !still) this.upside();
+    this.carve(!!light);
+    // What is under the floor is already there
+    const b = this.scene.background;
+    if (mirror && !still) this.scene.background = null;
+    gl.render(this.scene, this.eye);
+    this.scene.background = b;
   }
-  /** If the device cannot keep up, first there are fewer pixels, and then nothing shines on the floor */
-  private pace(dt: number) {
-    if (dt <= 0 || dt >= 0.05 || (globalThis as { __still?: boolean }).__still) return;
-    this.slow += dt;
-    if (++this.many < 90) return;
-    const mean = this.slow / this.many;
-    this.slow = this.many = 0;
-    if (mean < 0.0215) return;
-    if (this.ratio > 1) this.ratio = Math.max(1, this.ratio - 0.5);
-    else if (this.mirror) this.mirror = false;
-    else if (this.ratio > 0.75) this.ratio = 0.75;
-    else return;
+  /** The hall upside down, which is what the floor lets through */
+  private upside() {
+    const w = this.world,
+      over = this.scene.children.filter((x) => x !== w),
+      seen = over.map((x) => x.visible);
+    this.carve(true);
+    over.forEach((x) => (x.visible = false));
+    w.scale.y = -1;
+    w.updateMatrixWorld(true);
+    this.gl.render(this.scene, this.eye);
+    w.scale.y = 1;
+    over.forEach((x, i) => (x.visible = seen[i]));
+  }
+  private carve(light: boolean) {
+    for (const s of this.shape) s.is.geometry = light ? s.light : s.full;
+  }
+
+  /* ── The hall in a photograph ── */
+  /** What is in front of the eye, as it is drawn */
+  private shoot(i: number) {
+    const { width, height } = this.gl.domElement,
+      had = this.photos[i]?.image as { width: number; height: number } | undefined;
+    if (had?.width !== width || had.height !== height) {
+      this.photos[i]?.dispose();
+      this.photos[i] = new FramebufferTexture(width, height);
+    }
+    this.gl.copyFramebufferToTexture(this.photos[i]);
+  }
+  /** What moves while one plays */
+  private get alive(): Object3D[] {
+    return [
+      ...this.scene.children.filter((x) => x !== this.world && x !== this.floor && x !== this.backdrop),
+      ...this.world.children.filter((x) => x !== this.house),
+    ];
+  }
+  /** The hall alone, with all that it has, however long it takes */
+  private pose(i: number, light: number) {
+    const out = this.alive.filter((x) => x.visible),
+      gl = this.gl;
+    for (const x of out) x.visible = false;
+    this.house.visible = this.floor.visible = true;
+    this.backdrop.visible = false;
+    this.lamps(light);
+    this.stroll(0);
+    this.floor.material.uniforms.uMirror.value = 1;
+    gl.clear();
+    this.upside();
+    this.carve(false);
+    const b = this.scene.background;
+    this.scene.background = null;
+    gl.render(this.scene, this.eye);
+    this.scene.background = b;
+    this.shoot(i);
+    for (const x of out) x.visible = true;
+  }
+  /** The photographs are taken again: there are none, or the page has another size */
+  private develop() {
+    const u = this.backdrop.material.uniforms,
+      end = this.over;
+    this.taken = true;
+    if (end) {
+      // From what is seen, to the stage from near
+      if (this.backdrop.visible && this.photos.length === 2) {
+        this.render();
+        this.shoot(0);
+        u.uLit.value = 0;
+      }
+      this.lens(true);
+      this.pose(2, [0.08, 0.6, 0.85, 1][end.stars]);
+      for (const x of this.alive) x.visible = x === this.dust.points;
+      u.uEnd.value = this.photos[2];
+    } else {
+      this.lens();
+      this.pose(0, DARK);
+      this.pose(1, 1);
+      u.uNear.value = 0;
+    }
+    u.uDark.value = this.photos[0];
+    u.uFull.value = this.photos[1];
+    this.house.visible = this.floor.visible = false;
+    this.backdrop.visible = true;
+  }
+
+  /* ── What the device can do ── */
+  private step(rung: number) {
+    if (RUNGS[this.rung].still && !RUNGS[rung].still) {
+      this.house.visible = this.floor.visible = true;
+      this.backdrop.visible = false;
+    }
+    this.rung = rung;
     this.pixels();
+  }
+  /**
+   * Everything is prepared before the music, and not when it is first seen: a picture that is painted or a program that is made on the way is a jump. And
+   * the step is found on which this device goes easily. -> false if there is none
+   */
+  async warm(run: Run, beats: number[]): Promise<boolean> {
+    const gl = this.gl,
+      at = run.gems[0]?.at ?? 0,
+      c = gl.getContext(),
+      dot = new Uint8Array(4),
+      breathe = () => new Promise((ok) => setTimeout(ok)),
+      drawn = () => {
+        const t = performance.now();
+        this.draw(run, at - 1, beats, 0);
+        // It does not answer until all is drawn
+        c.readPixels(0, 0, 1, 1, c.RGBA, c.UNSIGNED_BYTE, dot);
+        return performance.now() - t;
+      };
+    // As many notes as can be seen at once
+    let most = 1;
+    for (let i = 0, j = 0; i < run.gems.length; i++) {
+      while (run.gems[i].at - run.gems[j].at > ((END + 1) / SPEED) * run.rate) j++;
+      most = Math.max(most, i - j + 2);
+    }
+    for (let i = 0; i < Math.min(60, most); i++) this.coin(i);
+    const skins = new Set(run.gems.flatMap((g) => [this.skin(g, false), this.skin(g, true)])),
+      trial = new Group(),
+      plate = new PlaneGeometry(0.01, 0.01);
+    let k = 0;
+    for (const m of skins) {
+      gl.initTexture(m.map!);
+      trial.add(new Mesh(plate, m));
+      if (++k % 8 === 0) await breathe();
+    }
+    if (this.gone) return true;
+    trial.position.z = -3;
+    this.scene.add(trial);
+    const hidden: Object3D[] = [];
+    this.notes(run, at - 1);
+    this.scene.traverse((x) => {
+      if (!x.visible && x !== this.backdrop) hidden.push(x);
+    });
+    for (const x of hidden) x.visible = true;
+    this.lamps(this.level);
+    this.render();
+    for (const x of hidden) x.visible = false;
+    this.scene.remove(trial);
+    plate.dispose();
+    drawn();
+    if ((globalThis as { __still?: boolean }).__still) return true;
+    for (;;) {
+      const l: number[] = [];
+      for (let i = 0; i < 6 && !(l.length > 1 && l[l.length - 1] > 4 * LIMIT); i++) {
+        l.push(drawn());
+        await breathe();
+        if (this.gone) return true;
+      }
+      // The first ones wake it up
+      const took = Math.min(...l.slice(1)),
+        next = this.lower(took > 3 * LIMIT);
+      this.tried.push([this.rung, Math.round(took * 10) / 10]);
+      if (took < LIMIT || next === this.rung)
+        return this.pace !== 'auto' || this.rung < RUNGS.length - 1 || took < TOO_MUCH;
+      this.step(next);
+    }
+  }
+  /** What each step took, for whoever wants to know */ readonly tried: [rung: number, ms: number][] = [];
+  /** The next step down. `far`: it is so slow that there is no use in trying them one by one */
+  private lower(far: boolean) {
+    const last = this.pace === 'moving' ? STILL - 1 : RUNGS.length - 1,
+      next = Math.min(last, this.rung + 1);
+    return far ? Math.min(last, Math.max(STILL, next)) : next;
+  }
+  /** If even so it cannot keep up with the music, it goes down a step, and stays there also the next time */
+  private watch() {
+    const now = performance.now(),
+      took = (now - this.last) / 1000;
+    this.last = now;
+    // It was put aside for a while
+    if (took > 0.5 || (globalThis as { __still?: boolean }).__still) return;
+    this.slow += took;
+    this.many++;
+    if (this.slow < 1.6 || this.many < 12) return;
+    const mean = this.slow / this.many,
+      { before } = this;
+    this.slow = this.many = this.before = 0;
+    // Where going down was of no use, it is the screen that is slow (some save the battery like that)
+    if (before && mean < before * 0.9) this.settle(this.rung);
+    if (mean < 0.0215 || (before && mean > before * 0.93)) return;
+    const next = this.lower(mean > 0.045);
+    if (next === this.rung || this.over) return;
+    this.before = mean;
+    this.step(next);
+    // What it takes to change does not count
+    this.last = -1e9;
   }
   end() {
     if (this.gone) return;
@@ -1292,7 +1570,7 @@ export class Hall implements Road {
         x.dispose();
       }
     });
-    for (const t of this.faces) t.dispose();
+    for (const t of this.photos) t.dispose();
     this.scene.environment?.dispose();
     this.gl.dispose();
     this.gl.forceContextLoss();

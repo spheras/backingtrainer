@@ -125,20 +125,41 @@ export function countIn(
 export const clamp = (x: number, a: number, b: number) => Math.min(b, Math.max(a, x));
 export const mmss = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 
+/** What is averaged of the clock of the audio (s). With a wireless speaker it advances in steps of almost a tenth: with less, what moves on the screen trembles. */
+const CALM = 0.6;
 /** Follows a clock that advances in steps (audio) with another that is smooth (screen), so that the cursor glides. */
 export class SmoothClock {
   private off: number | null = null;
+  private since = 0;
+  private last = 0;
+  /** when it began to be far from what was believed */ private far: number | null = null;
   jumps = 0;
   reset() {
-    this.off = null;
+    this.off = this.far = null;
   }
   read(audio: number, screen: number) {
     const o = audio - screen;
-    if (this.off === null) this.off = o;
-    else if (Math.abs(o - this.off) > 0.12) {
+    if (this.off === null) {
       this.off = o;
-      this.jumps++;
-    } else this.off += (o - this.off) * 0.04;
+      this.since = this.last = screen;
+    }
+    const by = Math.abs(o - this.off);
+    if (by > 0.12) {
+      // One long step is not a jump, if the next one comes back
+      this.far ??= screen;
+      if (by > 0.4 || screen - this.far > 0.25) {
+        this.off = o;
+        this.far = null;
+        this.since = screen;
+        this.jumps++;
+      }
+    } else {
+      this.far = null;
+      // At first, the mean of all that has been seen
+      const over = Math.min(CALM, Math.max(0.05, screen - this.since));
+      this.off += (o - this.off) * (1 - Math.exp(-Math.max(0, screen - this.last) / over));
+    }
+    this.last = screen;
     return screen + this.off;
   }
 }
