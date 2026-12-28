@@ -1,0 +1,29 @@
+% Op. 67 no. 4, a fourth above the original (A minor)
+X:1
+T:Mazurka in D minor
+C:Frédéric Chopin
+M:3/4
+L:1/8
+K:F
+V:1
+"^Moderato animato"!mf!(La2- | a3 b !prall!a^g | ae f2 g2) | !mp!(f3 g !prall!fe | % 1
+f^c d2 e2) !,! | !mf!(d3 e f^c | !>(!d^G A2 c!>)!B) | "^ritenuto"!mp!(MAMG ME2 MF2 | % 5
+D2) z2 !p!A2 | "^a tempo"!mf!(a3 d' c'b | ae f2 g2) | !mp!(f3 b ag | % 9
+f^c d2 e2) !,! | !p!(d3 e f^c) | (ed ^GA c=B) | !>(!(_BA ^G=G E!>)!F | % 13
+D2) z2 !p!A2 |: !p!(=B3 ^c de | (3fgf e2 a2) | !<(!(e3 f ga | % 17
+(3bc'b a2 !<)!d'2) !,! | !mf!!>(!(d'3 c' c'b | ba ae e!>)!f) !,! | "^delicatissimo"!p!!>(!(Lc'3 b ba | % 21
+ag gd f!>)!e) !,! | !p!(=B3 ^c de | (3fgf e2 a2) !,! | !<(!(e3 f ga | % 25
+(3bc'b a2 !<)!Lf'2- | !f!!>(!f'e' _e'f d'^c' | ^c'=c' =bd _b!>)!a) !,! | !p!!>(!(a^g =gA f!>)!e) |[1 % 29
+(ef d4) :|[2 (ef d2) z2 |: [K:D]!p!(f4 g2 | !<(!f^d eg b!<)!a) !,! | % 33
+!mp!(e4 f2 | !<(!ec de f!<)!A) !,! | !mf!(a4 b2 | !<(!a^^f ^gb d'!<)!c') !,! | % 37
+!mf!!>(!(^g4 a2 | "^ritenuto"^gf {f}ba ^g!>)!=g) !,! | "^a tempo"!p!(f4 g2 | !<(!f^d eg c'!<)!b) !,! | % 41
+!mp!(e4 f2 | !>(!ec de f!>)!A) !,! | !p!!<(!(Bc de fg | ^gb a!<)!c' !f!d'f'/2) Hz/2 | % 45
+!p!!>(!(b{c'}b ac f!>)!A) |[1 (Ad d4) :|[2 (Ad d2) !,!!mf!(La2- || [K:F]a3 b !prall!a^g | % 49
+ae f2 g2) | !mp!(f3 g !prall!fe | f^c d2 e2) !,! | !mf!(d3 e f^c | % 53
+!>(!d^G A2 c!>)!B) | "^ritenuto"!mp!(MAMG ME2 MF2 | D2) z2 !p!A2 | "^a tempo"!mf!(a3 d' c'b | % 57
+ae f2 g2) | !mp!(f3 b ag | f^c d2 e2) !,! | !p!(d3 e f^c) | % 61
+(ed ^GA c=B) | !>(!(_BA ^G=G E!>)!F | D2) z2 !p!A2 | !p!(=B3 ^c de | % 65
+(3fgf e2 a2) | !<(!(e3 f ga | (3bc'b a2 !<)!d'2) !,! | !mf!!>(!(d'3 c' c'b | % 69
+ba ae e!>)!f) !,! | "^delicatissimo"!p!!>(!(Lc'3 b ba | ag gd f!>)!e) !,! | !p!(=B3 ^c de | % 73
+(3fgf e2 a2) !,! | !<(!(e3 f ga | (3bc'b a2 !<)!Lf'2- | !f!!>(!f'e' _e'f d'^c' | % 77
+^c'=c' =bd _b!>)!a) !,! | !p!!>(!(a^g =gA f!>)!e) | (ef d2) z2 |] % 81

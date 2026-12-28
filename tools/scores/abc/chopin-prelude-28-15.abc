@@ -1,0 +1,31 @@
+% Op. 28 no. 15, a semitone higher than the original (D flat major, C sharp minor)
+X:1
+T:Raindrop
+C:Frédéric Chopin
+M:4/4
+L:1/8
+K:D
+V:1
+"^Sostenuto"!p!(f3/2d/2 A4 B2 | c6 d2) !,! | !<(!(e3/2f/2 !<)!g4 f2 | !>(!f3e !>)!d2) !,!({e}(6f/2e/2^d/2e/2f/2g/2 | % 1
+f3/2d/2 A4 B2 | c6 d2) !,! | !<(!(e3/2f/2 !<)!g4 f2 | !>(!f3e !>)!d2) !,!(cd | % 5
+!mp!e2) (e4 f2 | !>(!gf ed !>)!f4) !,! | (e=c BA B2) {AB=c}(B3/2=c/2 | A2) (e2 d2 =f2 | % 9
+e2) !,!!<(!(e4 f2 | gf ed !<)!f4- | !mf!fd cB c2) !,!{Bcd}(cd | B2 f2 e2 g2 | % 13
+fd cB c2) !,!{Bcd}(c3/2d/2 | !>(!B2 e2 f2 e2 | !>)!f6) !,!!p!(e2 | f3/2d/2 A4 B2 | % 17
+c6 d2) !,! | !<(!(e3/2f/2 !<)!g4 f2 | !>(!f3e !>)!d2) !,!({^d}(6e/2^e/2f/2a/2^g/2=g/2 | f3/2d/2 A4 B2 | % 21
+c6 d2) !,! | !>(!(e3/2f/2 g4 !>)!c2 | !pp!He4) z4 | [K:F]"^sotto voce"!p!MA2 MA2 (d2 ^c2) | % 25
+MA2 MA2 (e2 d2) !,! | (d2 e2 f2 e2 | e6) z2 | (e2 f2 e2 d2 | % 29
+e2 d2 ^c2 d2) !,! | (^c2 d2 e2 f2 | e6) z2 | !mp!!<(!MA2 MA2 (d2 ^c2) | % 33
+MA2 MA2 (e2 d2) !,! | (d2 e2 f2 e2 | !<)!e6) z2 | !ff!Lc'4 Lc'4 | % 37
+Lc'4 Lc'3 c' | Lc'4 Lc'4 | Lc'2 z6 | z8 | % 41
+z8 | z8 | z8 | !p!(e2 f2 e2 d2 | % 45
+e2 d2 ^c2 d2) !,! | (^c2 d2 e2 f2 | e6) z2 | !mp!!<(!Ma2 Ma2 (d'2 ^c'2) | % 49
+Ma2 Ma2 (e'2 d'2) !,! | (d'2 e'2 f'2 e'2 | !<)!e'6) z2 | !ff!Mc'Mc'Mc'Mc' Mc'Mc'Mc'Mc' | % 53
+Mc'Mc'Mc'Mc' Mc'Mc'Mc'Mc' !,! | Mc'Mc'Mc'Mc' Mc'Mc'Mc'Mc' | Lc'2 z6 | !p!!<(!(^c4 d4 | % 57
+!<)!e8) !,! | !>(!(f4 e4 | !>)!d8) !,! | !mp!(e4 f2 d2 | % 61
+e2 f2 d2 f2) !,! | !<(!(f2 e2 !<)!g2 !>(!f2 | !>)!e6) z2 | !mp!!<(!(^c4 d4 | % 65
+e8) !,! | (f4 !<)!e4 | !f!d8) !,! | !>(!(A6 =B2) | % 69
+(=B4 A2 =B2) !,! | (=B4 A2 =B2) | (=B2 !>)!A2) z4 | [K:D]!p!(f3/2d/2 A4 B2 | % 73
+c6 d2) !,! | !<(!(e3/2f/2 !<)!g4 f2) !,! | !>(!(f3e "^smorzando"d3/2^d/2 e/4f/4e/4^d/4(6e/4^e/4f/4a/4^g/4=g/4 | "^slentando"f3/2d/2 A4 !>)!B2 | % 77
+c2) z4 !f!(Lb2- | b2 !>(!a2 g2 c2 | f2 e2 d2 !>)!B2) !,! | !pp!(B4 c4 | % 81
+d4) z !<(!(d !<)!e3/2d/2 | !>(!d2 c2 B2 !>)!c2) !,! | "^rit."!pp!!>(!(c8 | d8- | % 85
+!>)!d4) z4 |] % 89

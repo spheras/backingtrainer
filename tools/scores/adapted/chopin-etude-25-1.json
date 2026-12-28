@@ -1,0 +1,18 @@
+{
+  "title": "Étude “Aeolian Harp”",
+  "subtitle": "Op. 25 no. 1 · originally for piano",
+  "composer": "Frédéric Chopin",
+  "key": "Ab",
+  "bpm": 100,
+  "beat": 1,
+  "palette": ["#20474a", "#8fc4b7", "#f3efd9"],
+  "ambience": "petals",
+  "about": "An aeolian harp is one that nobody plays: the wind does it. It is the name that people gave to this étude for the piano, because the tune comes out of a cloud of quick, soft notes. Here the piano keeps the whole cloud and you have the tune alone, in the key of the original. There are few notes and they look easy: the work is in the breath. Many of them are repeated; touch them again with the softest tongue, without cutting the sound, and always lead them towards the next note that changes. Follow the waves of loud and soft, keep the greatest one for the top G flat, and when the piano flies up alone at the end, wait and come back for the last two notes.",
+  "rights": "Work in the public domain. Arranged for flute and piano for this app from the score of the ASAP dataset (Foscarin and others, 2020), under CC BY-NC-SA 4.0, not to be sold; the arrangement has the same licence.",
+  "es": {
+    "title": "Estudio «Arpa eólica»",
+    "subtitle": "Op. 25 n.º 1 · original para piano",
+    "about": "Un arpa eólica es la que no toca nadie: la hace sonar el viento. Así llamó la gente a este estudio para piano, porque la melodía sale de una nube de notas rápidas y suaves. Aquí el piano se queda con la nube entera y tú tienes la melodía sola, en la tonalidad del original. Son pocas notas y parecen fáciles: el trabajo está en el aire. Muchas se repiten; vuelve a tocarlas con la lengua más suave que tengas, sin cortar el sonido, y llévalas siempre hacia la siguiente nota que cambia. Sigue las olas de fuerte y piano, guarda la más grande para el sol bemol agudo y, cuando al final el piano suba solo, espera y vuelve para las dos últimas notas."
+  },
+  "excused": {}
+}

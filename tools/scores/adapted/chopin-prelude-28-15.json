@@ -1,0 +1,18 @@
+{
+  "title": "Raindrop Prelude",
+  "subtitle": "Op. 28 no. 15 · originally for piano, in D flat major",
+  "composer": "Frédéric Chopin",
+  "key": "D",
+  "bpm": 69,
+  "beat": 1,
+  "palette": ["#2b3f4f", "#86a6b5", "#eef0dc"],
+  "ambience": "none",
+  "about": "One note falls almost without stopping from the first bar to the last: listen to it in the piano, because it is your clock. The name is not Chopin's; it comes from a story that George Sand told about a stormy night in Mallorca. It was written for the piano in D flat major; here it goes a semitone higher, in D major. The flute has the tune at the beginning and at the end. In the dark middle part, the left hand of the piano keeps its tune, down in the bass, and you sing it with it, two octaves higher, almost without colour; when the storm comes, you are the drop. In the groups of small notes, begin without hurry and let them run by themselves.",
+  "rights": "Work in the public domain. Arranged for flute and piano for this app from a transcription of the MuseScore community in the PDMX dataset, given to the public domain (CC0).",
+  "es": {
+    "title": "Preludio de la gota de agua",
+    "subtitle": "Op. 28 n.º 15 · original para piano, en re bemol mayor",
+    "about": "Una nota cae casi sin parar desde el primer compás hasta el último: escúchala en el piano, porque es tu reloj. El nombre no es de Chopin; viene de algo que contó George Sand sobre una noche de tormenta en Mallorca. Se escribió para el piano en re bemol mayor; aquí va un semitono más arriba, en re mayor. La flauta lleva la melodía al principio y al final. En la parte central, más oscura, la mano izquierda del piano conserva su melodía, abajo en los graves, y tú la cantas con ella dos octavas más arriba, casi sin color; cuando llega la tormenta, la gota eres tú. En los grupos de notas pequeñas, empieza sin prisa y deja que corran solas."
+  },
+  "excused": {}
+}

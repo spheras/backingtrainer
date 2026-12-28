@@ -1,0 +1,41 @@
+% Op. 17 no. 4, in the key of the original. From bar 69 to 84, and at the climax, the tune of the middle part is an octave higher
+X:1
+T:Mazurka in A minor
+C:Frédéric Chopin
+M:3/4
+L:1/8
+K:C
+V:1
+z6 | z6 | z6 | !pp!((3DED) z4 || % 1
+"^espressivo"!p!(B3/2c/2 d2 A2 | {A}c4) (Bc | !<(!de f2 !<)!g3/2)&(d/2 | !mp!Le6) !,! | % 5
+!p!(^f2 ^d4) | (=f2 =d4) !,! | !>(!(e/2B3/2-!>)!B4) | !>(!(c/2^G3/2-!>)!G4) !,! | % 9
+!p!((3BcB (3ABc (3:2:3e3/2d/2A | {A}Lc4) (Bc) | "^delicatissimo"!<(!(d/2e/2(3d/2^c/2d/2 ^d/2e/2(3f/2^f/2g/2 !<)!^g/2b/2(3a/2=g/2=f/2 | !mp!Le6) !,! | % 13
+z2 !p!{^f}^d4 | !pp!((6e/2f/2_a/2g/2^f/2=f/2 d4) !,! | !mp!{^g}c' z/2 (!prall!b/2 ^g) z !p!(^G2 | A6) !,! | % 17
+!p!(B3/2c/2 d2 A2 | {A}c4) (Bc | !<(!{de}d^c (3.d.e!<)!.f g) z/2 (d/2 | !mp!Le6) !,! | % 21
+!p!(^f2 ^d4) | (=f2 =d4) !,! | !>(!(e/2LB3/2-!>)!B4) | !>(!(c/2L^G3/2-!>)!G7/2) !,!(B/2 | % 25
+!p!Bc/2B/2 (3ABc (3edA | {A}c4) (Bc) | !<(!(d/2e/2(3d/2^c/2d/2 b/2f/2(3a/2e/2!<)!g/2 d/2f/2(3A/2G/2d/2 | !mp!Le6) !,! | % 29
+z2 !p!{^f}^d4 | !pp!((6e/2f/2_a/2g/2^f/2=f/2 d4) !,! | !mp!{^g}c' z/2 (!prall!b/2 ^g) z !p!(^G2 | A4) !,!!mp!(LE2 | % 33
+e) z (^dB =dB | (3ded c) z/2 (a/2 LA2) | ((3efe ^d) z/2 (B/2 =dB | (3ded ^c) z/2 (=c/2 L^D2) !,! | % 37
+!mf!{E}Me2 (L^d/2B) z/2 (L=d/2B) z/2 | ((3ded c) z/2 (c'/2 LA2) !,! | !mp!!>(!((3_Bed .=B2 !>)!.B2) !,! | !p!!>(!((3_Bed !>)!=B4) !,! | % 41
+!p!(B3/2c/2 d3 A | {A}c4) (Bc) | !<(!(d3/2^c/2 (3.d.e!<)!.f g) z/2 (d/2 | !mp!e6) !,! | % 45
+!p!(^f2 ^d4) | (=f2 =d4) !,! | !>(!(e/2B3/2-!>)!B4) | !>(!(c/2^G3/2-!>)!G7/2) !,!(B/2 | % 49
+!p!Bc/2B/2 (3ABc (3:2:3e3/2d/2A | {A}c4) ((3Bc^c) | !<(!(d/2e/2(3d/2^c/2d/2 ^d/2e/2(3f/2^f/2g/2 !<)!^g/2b/2(3a/2=g/2=f/2 | !mp!Le6) !,! | % 53
+z2 !p!{^f}^d4 | !pp!((6e/2f/2_a/2g/2^f/2=f/2 Ld4) !,! | !mp!{^g}c' z/2 (!prall!b/2 ^g) z !p!(^G2 | A6) !,! || % 57
+[K:A]!p!(cB A2 F2 | {GF}E6) | (cB A2 F2 | {GF}E6) !,! | % 61
+!<(!(EF G2 A2 | Bc d2 !<)!^d2 | !mf!!>(!e=d B2 !>)!c2 | !mp!Ac LB4) !,! | % 65
+!mp!(c'b a2 f2 | {gf}e6) | (c'b a2 f2 | {gf}e6) !,! | % 69
+!<(!(ef g2 a2 | b!<)!^b !mf!Lc'3 f' | e'=b Lc'3 f' | !>(!e'^d' L=d'3 !>)!^b) | % 73
+!mp!(c'b a2 f2 | {gf}e6) !,! | (c'b a2 f2 | {gf}e6) !,! | % 77
+!<(!(ef g2 a2 | bc' d'2 !<)!^d'2 | !mf!!>(!e'=d' b2 !>)!c'b | !mp!ac' Lb4) !,! | % 81
+"^sotto voce"!p!(cB A2 F2 | {GF}E6) | (cB A2 F2 | {GF}E6) !,! | % 85
+!<(!(ef g2 a2 | bc' d'2 e'2 | !<)!=f') z/2 (e'/2 !f!{=g'}=f'3 e' | !>(!{=g'}=f'3/2e'/2 =f3 !>)!B- || % 89
+[K:C]!p!B3/2c/2 d2 A2 | {A}c4) (Bc | !<(!{de}d^c (3.d.e!<)!.f g) z/2 (d/2 | !mp!Le6) !,! | % 93
+!p!(^f2 ^d4) | (=f2 =d4) !,! | !>(!(e/2LB3/2-!>)!B4) | !>(!(c/2L^G3/2-!>)!G7/2) !,!(B/2 | % 97
+!p!(3BcB (3ABc (3:2:3{c}e3/2d/2A | {A}c4) ((3Bc^c) | !<(!((3dc'!<)!b !>(!(3=cBa (3gA!>)!G | !mp!Le6) !,! | % 101
+z2 !p!{^f}^d4 | !pp!((6e/2f/2_a/2g/2^f/2=f/2 Ld4) !,! | !mp!{^g}c' z/2 (!prall!b/2 ^g) z !p!(^G2 | A4) !,!!mp!(Le2- | % 105
+e) z/2 (^d/2 A) z !p!(^D2 | !>(!L^d6- | !>)!^d) z/2 (=d/2 ^G) z (D2 | !>(!d6- | % 109
+!>)!d) z/2 (^c/2 G) z (^C2 | Lc6) !,! | !<(!(Bc !<)!d2 A2 | !mp!c4) !,!!p!(Le2- | % 113
+"^sotto voce"e) z/2 (^d/2 A) z !pp!(^D2 | !>(!L^d6- | !>)!^d) z/2 (=d/2 ^G) z (D2 | !>(!d6- | % 117
+!>)!d) z/2 (^c/2 G) z (^C2 | Lc6) !,! | "^sempre più piano"!p!(Bc d2 A2 | c6) !,! | % 121
+z4 (A2 | c4) z2 | "^calando"z4 !pp!(c2 | !>(!A6- | % 125
+A6- | !>)!A6) | z6 | "^perdendosi"!pp!((3DED) z2 Hz2 |] % 129

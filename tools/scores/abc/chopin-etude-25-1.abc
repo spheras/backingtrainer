@@ -1,0 +1,21 @@
+% Op. 25 no. 1, in the key of the original. The large notes of the tune
+X:1
+T:Étude in A flat major
+C:Frédéric Chopin
+M:4/4
+L:1/8
+K:Ab
+V:1
+!p!!<(!(Me2 | Me2 Me2 Me2 !<)!Me2 | !>(!f2 Me2 !>)!Me2) !,!(e2 | !<(!Me2 !<)!Me2 !>(!f2 !>)!e2 | % 1
+b2 a2 Ma2) !,!(a2 | !<(!Ma2 Ma2 Ma2 !<)!b2 | !mf!!>(!c'2 b2 !>)!a2) !,!(f2 | !<(!Mf2 g2 !<)!a2) !,!!mp!(B2 | % 5
+!mf!MB2 c2 !>(!d2) !>)!!,!!p!(E2 | !<(!e2 Me2 Me2 !<)!Me2 | !>(!f2 Me2 !>)!Me2) !,!(e2 | !<(!e2 b2 !<)!c'2 g2 | % 9
+!>(!b2 !>)!a2 Ma2) !,!(a2 | !<(!Ma2 Ma2 Ma2 !<)!b2 | !mf!!>(!c'2 g2 !>)!Mg2) !,!(g2 | !mp!Mg2 !<(!Mg2 !<)!Mg2 g2 | % 13
+!>(!L=d2 c2 !>)!Mc2) !,!!p!(c2 | !<(!Mc2 !<)!Mc2 !>(!d2 !>)!c2 | !<(!Mc2 =d2 =e2 !<)!f2) !,! | !p!(e2 !<(!Me2 !<)!f2 e2 | % 17
+!<(!Me2 f2 g2 !<)!a2) !,! | !mp!(g2 !<(!Mg2 !<)!a2 f2 | !>(!=e2 =d2 f2 !>)!e2) !,! | !p!(=e2 !<(!=d2 !<)!f2 e2 | % 21
+"^ritenuto"!<(!=e2 =d2 !<)!^f2 e2 | !<(!=e2) !,!"^a tempo"(=a2 =b2 !<)!c'2 | !f!Mc'2 b2 !>(!d'2) (!>)!f2 | !mf!b2 a2 c'2) !,!(e2 | % 25
+!mp!Me2 !<(!=e2 !<)!f2 _e2 | !>(!d2 c2 !>)!Mc2) !,!!mf!(c'2 | !<(!Mc'2 b2 !<)!d'2) (_f2 | !>(!b2 a2 !>)!c'2) !,!!p!(e2 | % 29
+Me2 !<(!f2 _g2 !<)!f2) !,! | !mp!(f2 !<(!g2 a2 !<)!g2 | !mf!!<(!Mg2 a2 !<)!=a2) !,!"^appassionato"!f!(_g'2 | "^ritenuto"!>(!f'2 b2 d'2 !>)!g2 | % 33
+"^a tempo"!mf!a2) !,!!p!(e2 !<(!Me2 !<)!Me2 | !mp!!>(!f2 e2 c'2 !>)!g2 | a2) !,!!p!(e2 !<(!Me2 !<)!Me2 | !>(!f2 !>)!e2 !pp!f'2 g2 | % 37
+a2) !,!(e2 !<(!f2 !<)!e2 | !>(!d2 c2 d2 !>)!c2) !,! | "^smorzando"!pp!(B2 A2 B2 A2 | !>(!B2 A2 B2 A2- | % 41
+!>)!A4) z4 | z8 | z8 | z8 | % 45
+z6 !pp!(c2 | A8) |] % 49

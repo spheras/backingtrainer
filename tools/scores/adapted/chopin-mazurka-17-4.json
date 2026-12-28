@@ -1,0 +1,18 @@
+{
+  "title": "Mazurka in A minor",
+  "subtitle": "Op. 17 no. 4 · originally for piano",
+  "composer": "Frédéric Chopin",
+  "key": "a",
+  "bpm": 126,
+  "beat": 1,
+  "palette": ["#3a2f3f", "#a98f9f", "#efe4d6"],
+  "ambience": "snow",
+  "about": "A mazurka is a dance from Poland, in three, that leans on the second or the third beat. This one hardly dances: it remembers. It begins with a question in the piano that ends in the air, and it ends with the same question, without an answer. It was written for the piano and keeps its key; the flute has the whole tune. In the middle part, in A major, over a bass like a bagpipe, the tune goes an octave higher the second and third times. The groups of many small notes are not a race: play them lightly and arrive with the piano at the next long note. Keep the sound soft and thin when the tune comes down step by step near the end.",
+  "rights": "Work in the public domain. Arranged for flute and piano for this app from the edition of the Digital and Cognitive Musicology Lab (DCML), under CC BY-NC-SA 4.0, not to be sold; the arrangement has the same licence.",
+  "es": {
+    "title": "Mazurca en la menor",
+    "subtitle": "Op. 17 n.º 4 · original para piano",
+    "about": "La mazurca es un baile de Polonia, a tres, que se apoya en el segundo tiempo o en el tercero. Esta apenas baila: recuerda. Empieza con una pregunta del piano que se queda en el aire y termina con la misma pregunta, sin respuesta. Se escribió para piano y conserva su tonalidad; la flauta lleva toda la melodía. En la parte central, en la mayor, sobre un bajo que parece una gaita, la melodía va una octava más arriba la segunda y la tercera vez. Los grupos de muchas notas pequeñas no son una carrera: tócalos con ligereza y llega con el piano a la siguiente nota larga. Mantén el sonido suave y fino cuando la melodía baja paso a paso cerca del final."
+  },
+  "excused": {}
+}

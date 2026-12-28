@@ -1,0 +1,18 @@
+{
+  "title": "Waltz in D minor",
+  "subtitle": "Op. 64 no. 2 · originally for piano, in C sharp minor",
+  "composer": "Frédéric Chopin",
+  "key": "d",
+  "bpm": 132,
+  "beat": 1,
+  "palette": ["#2c2f4a", "#8d86b0", "#f4dfc8"],
+  "ambience": "petals",
+  "about": "The most melancholy of the three waltzes that Chopin published together in 1847, two years before he died. It was written for the piano in C sharp minor; here it goes a semitone higher, with one flat instead of four sharps, and the flute has the whole tune. There are three ideas: a sigh that comes down by half steps, a wheel of quavers that turns faster, and a slow song in D major. In the first one, join the quavers two by two and touch the repeated notes very gently with the tongue. In the wheel, lean a little on the first note of each bar and let the other five fall; when it comes back softly, it is only the echo.",
+  "rights": "Work in the public domain. Arranged for flute and piano for this app from two transcriptions of the MuseScore community in the PDMX dataset, given to the public domain (CC0).",
+  "es": {
+    "title": "Vals en re menor",
+    "subtitle": "Op. 64 n.º 2 · original para piano, en do sostenido menor",
+    "about": "El más melancólico de los tres valses que Chopin publicó juntos en 1847, dos años antes de morir. Se escribió para el piano en do sostenido menor; aquí va un semitono más arriba, con un bemol en vez de cuatro sostenidos, y la flauta lleva toda la melodía. Hay tres ideas: un suspiro que baja por semitonos, una rueda de corcheas que gira más deprisa y una canción lenta en re mayor. En la primera, une las corcheas de dos en dos y toca con la lengua, muy suave, las notas repetidas. En la rueda, apóyate un poco en la primera nota de cada compás y deja caer las otras cinco; cuando vuelve más suave, es solo el eco."
+  },
+  "excused": {}
+}

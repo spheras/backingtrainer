@@ -1,0 +1,18 @@
+{
+  "title": "Mazurka in D minor",
+  "subtitle": "Op. 67 no. 4 · originally for piano, in A minor",
+  "composer": "Frédéric Chopin",
+  "key": "d",
+  "bpm": 132,
+  "beat": 1,
+  "palette": ["#4a2c3a", "#c08a86", "#f4e5cf"],
+  "ambience": "none",
+  "about": "One of the last mazurkas of Chopin, small and sad, printed after his death. It was written for the piano in A minor; here it goes a fourth higher, in D minor, because the tune went down below the lowest notes of the flute. Nothing in the tune has been changed. It is a dance: feel three beats in each bar and lean a little on the second or the third, where Chopin puts the long note. The tune goes down by half steps all the time; make each of those steps a small sigh, with the first note a little fuller than the second. In the middle it turns to D major, and there you may smile until the high F sharp.",
+  "rights": "Work in the public domain. Arranged for flute and piano for this app from the edition of the Digital and Cognitive Musicology Lab (DCML), under CC BY-NC-SA 4.0, not to be sold; the arrangement has the same licence.",
+  "es": {
+    "title": "Mazurca en re menor",
+    "subtitle": "Op. 67 n.º 4 · original para piano, en la menor",
+    "about": "Una de las últimas mazurcas de Chopin, pequeña y triste, impresa después de su muerte. Se escribió para piano en la menor; aquí va una cuarta más arriba, en re menor, porque la melodía bajaba más allá de las notas más graves de la flauta. En la melodía no se ha cambiado nada. Es un baile: siente tres tiempos en cada compás y apóyate un poco en el segundo o en el tercero, donde Chopin pone la nota larga. La melodía baja por semitonos todo el rato; haz de cada uno de esos pasos un pequeño suspiro, con la primera nota un poco más llena que la segunda. En el centro pasa a re mayor, y ahí puedes sonreír hasta el fa sostenido agudo."
+  },
+  "excused": {}
+}

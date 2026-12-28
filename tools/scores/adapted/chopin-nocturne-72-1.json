@@ -1,0 +1,18 @@
+{
+  "title": "Nocturne in E minor",
+  "subtitle": "Op. 72 no. 1 · originally for piano",
+  "composer": "Frédéric Chopin",
+  "key": "e",
+  "bpm": 58,
+  "beat": 1,
+  "palette": ["#1f2a44", "#7f8fb8", "#e6e2f0"],
+  "ambience": "stars",
+  "about": "Chopin was about seventeen when he wrote this nocturne, and it was printed only after his death. It was written for the piano and keeps its key. The left hand goes up and down in triplets from beginning to end, like waves, and the tune is laid over it as if somebody sang: that tune is yours, and the piano keeps the second voice that goes with it. Look after the long notes, that must grow or fade but never stand still, and after the two quavers of the tune against the three of the piano: do not chase them. When the tune comes back it is full of small notes; begin them calmly and arrive with the bass. At the end everything turns to E major: let the sound become lighter.",
+  "rights": "Work in the public domain. Arranged for flute and piano for this app from two transcriptions of the MuseScore community in the PDMX dataset, given to the public domain (CC0).",
+  "es": {
+    "title": "Nocturno en mi menor",
+    "subtitle": "Op. 72 n.º 1 · original para piano",
+    "about": "Chopin tenía unos diecisiete años cuando escribió este nocturno, que no se imprimió hasta después de su muerte. Es una obra para piano y conserva su tonalidad. La mano izquierda sube y baja en tresillos de principio a fin, como las olas, y encima va la melodía, como si alguien cantara: esa melodía es tuya, y el piano se queda con la segunda voz que la acompaña. Cuida las notas largas, que tienen que crecer o apagarse pero nunca quedarse quietas, y las dos corcheas de la melodía contra las tres del piano: no las persigas. Cuando la melodía vuelve, viene llena de notas pequeñas; empiézalas con calma y llega a la vez que el bajo. Al final todo pasa a mi mayor: deja que el sonido se vuelva más ligero."
+  },
+  "excused": {}
+}

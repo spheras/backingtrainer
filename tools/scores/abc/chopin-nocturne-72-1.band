@@ -1,0 +1,36 @@
+% The left hand of the original, whole, and what the right one had under the tune
+M:4/4
+L:1/8
+K:G
+V:rh piano
+!t:58!!p!z8 | z8 | z8 | z4 AGFE | % 1
+!to:.93!^D2 E2 D2 z2 | !at!D2 ^E2 F2 ^A2 | B4 B4 | !to:.88!B4 ^A4 | % 5
+z8 | !at!!mp!G6 FE | ^D4 (3^DEF (3FGA | !mf!B3A (3A^G=G (3GFE | % 9
+!to:.92!!dim!^D2 (3EGG F4 | !at!!p!F2 G=F E4 | =F4 E4 | !<(![EG]4 =F4 | % 13
+!<)![FA]4 G2 [GB]2 | !mp![FB]4 B2 ^A2 | A4 G4 | !dim!G2 FE D4 | % 17
+!to:.88!^C6 E2 | ^D4 z4 | !at!!p!B4 A4 | ^G6 A2 | % 21
+^A3B ^c^d ee & x4 ^A2 x2 | !mp!e2 ^d6 & B4 x4 | [^DB]4 [^DA]3[EA] | !to:.95!!p![E^G]4 [EG]4 | % 25
+[EG]3[^DF] [EG][DF] [EG][EG] | !to:.82!F6 z2 & E2 ^D4 x2 | !at!!p!z8 | z8 | % 29
+!<(!z8 | !<)!!to:.8!!mf!z4 ^D2 z2 | !at!!p!z8 | !mp!z8 | % 33
+!to:.72!!mf!b4 ^a4 | !p!!at!B2 z6 | !mf!G6 FE | ^D4 (3^DEF (3FGA | % 37
+!f!(3BBB (3BzA (3A^G=G (3GFE | !to:.92!!dim!^D2 (3EGG F4 | !at!!p![FA]4 [FA]4 | [EG]4 [EG]4 | % 41
+!mp![GB]4 [FAB]4 | !to:.9!!dim![^GB]6 z2 | [K:E]!at!!pp!e4 =d4 | c6 =d2 | % 45
+d3e fg aa & x4 d2 x2 | !p!a2 g4 z2 & e4 x4 | !to:.95!!pp!e2 (3eee =d2 (3ddd & x2 G2 G2 G2 | [Ac]4 z4 | % 49
+!at!!pp![A=c]3[GB] [Ac][GB] [Ac][Ac] | [GB]6 z2 | !to:.62![DF]6 [DF]2 | E2 z6 | % 53
+[G,E]8 |] % 57
+V:lh piano clef=bass
+(3E,,B,,G, (3E,CB, (3E,,B,,G, (3E,CB, | (3E,,B,,G, (3E,CB, (3E,,B,,G, (3E,CB, | (3F,,B,,A, (3F,CB, (3G,,B,,G, (3E,CB, | (3^D,,B,,A, (3F,CB, (3E,,B,,G, (3E,CB, | % 1
+(3B,,,B,,B, (3^A,G,^A,, (3B,,B,,,B,, (3^D,F,B, | (3G,,D,B, (3G,ED (3F,,F,^C (3ECF, | (3B,,F,D (3B,GF (3^EDB, (3^G,^E,^E,, | (3F,,F,^C (3EGF (3EC^A, (3F,F,,F,,, | % 5
+(3B,,,B,,F, (3A,CB, (3G,CB, (3F,CB, | (3E,,B,,G, (3E,CB, (3E,,B,,G, (3E,CB, | (3F,,B,,A, (3F,CB, (3G,,B,,G, (3E,CB, | (3^D,,B,,A, (3F,CB, (3E,,B,,G, (3E,CB, | % 9
+(3B,,,B,,B, (3^A,B,,B,,, (3B,,B,,,B,, (3^D,F,B, | (3B,,B,,,B,, (3D,G,B, (3CB,C (3G,E,C, | (3G,,D,G, (3B,ED (3CC,E, (3G,CE | (3^C^C,E, (3A,=FE (3D,,D,=F, (3A,ED | % 13
+(3^D,,^D,F, (3B,GF (3E,,E,G, (3B,FE | (3F,,F,D (3B,GF (3F,,F,D (3^CGF | (3B,,,B,,F, (3B,GF (3E,,B,,G, (3B,FE | (3F,,^C,E, (3^A,D^C (3F,,D,F, (3B,A,B, | % 17
+(3F,,^C,^E, (3F,A,G, (3F,,C,E, (3F,E,F, | (3B,,,F,,F, (3^D,^C,B,, (3B,,,F,,F, (3D,C,B,, | (3B,,,F,,F, (3^D,^C,B,, (3B,,,F,,F, (3D,C,B,, | (3B,,,B,,^G, (3E,^C,B,, (3B,,,B,,G, (3E,C,B,, | % 21
+(3B,,,B,,G, (3E,^C,B,, (3B,,,B,,G, (3E,C,B,, | (3B,,,F,,F, (3^D,^C,B,, (3B,,,F,,F, (3D,C,B,, | (3B,,,F,,F, (3^D,^C,B,, (3B,,,F,,F, (3D,C,B,, | (3B,,,B,,^G, (3E,^C,B,, (3B,,,B,,G, (3E,C,B,, | % 25
+(3B,,,B,,G, (3E,^C,B,, (3B,,,B,,G, (3E,C,B,, | (3B,,,B,,F, (3A,CB, (3A,F,^D, (3C,B,,B,,, | (3E,,B,,G, (3E,CB, (3E,,B,,G, (3E,CB, | (3F,,B,,A, (3F,CB, (3G,,B,,G, (3E,CB, | % 29
+(3^D,,B,,A, (3F,CB, (3E,,B,,G, (3E,CB, | (3B,,,B,,F, (3G,B,,^A, (3B,B,,^A,, (3B,,^D,F, | (3G,,D,B, (3G,ED (3F,,F,D (3E^CF, | (3B,,F,D (3B,GF (3^EDB, (3^E,D,^E,, | % 33
+(3F,,F,^C (3EGF (3EC^A, (3F,F,,F,,, | (3B,,,B,,F, (3A,CB, (3G,CB, (3F,CB, | (3E,,B,,G, (3E,CB, (3E,,B,,G, (3E,CB, | (3F,,B,,A, (3F,CB, (3E,,B,,G, (3E,CB, | % 37
+(3^D,,B,,B, (3F,CB, (3E,,B,,G, (3E,CB, | (3B,,,B,,B, (3^A,B,,B,,, (3B,,B,,,B,, (3^D,F,B, | (3CC,B,, (3C,D,C, (3B,,B,,,B,, (3F,CB, | (3B,,B,,,B,, (3E,CB, (3^A,G,E, (3^A,,G,,^A,,, | % 41
+(3B,,,B,,E, (3G,CB, (3B,,^A,,B,, (3B,,,^A,,,B,,, | (3E,,B,,B, (3^G,F,E, (3E,,B,,B, (3G,F,E, | [K:E](3E,,B,,B, (3G,F,E, (3E,,B,,B, (3G,F,E, | (3E,,E,C (3A,F,E, (3E,,E,C (3A,F,E, | % 45
+(3E,,E,=C (3A,F,E, (3E,,E,C (3A,F,E, | (3E,,B,,B, (3G,F,E, (3E,,B,,B, (3G,F,E, | (3E,,B,,B, (3G,F,E, (3E,,B,,B, (3G,F,E, | (3E,,E,C (3A,F,E, (3E,,E,C (3A,F,E, | % 49
+(3E,,E,=C (3A,F,E, (3E,,E,C (3A,F,E, | (3E,,B,,B, (3G,F,E, (3E,,B,,B, (3G,F,E, | (3E,,E,=C (3A,F,E, (3E,,E,C (3A,F,E, | (3E,,B,,B, (3G,F,E, (3E,,B,,B, (3G,F,E, | % 53
+[E,,E,]8 |] % 57

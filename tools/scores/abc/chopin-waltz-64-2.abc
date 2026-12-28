@@ -1,0 +1,57 @@
+% Op. 64 no. 2, a semitone higher than the original (C sharp minor)
+X:1
+T:Waltz in D minor
+C:Frédéric Chopin
+M:3/4
+L:1/8
+K:F
+V:1
+"^Tempo giusto"!p!(A2 | !<(!f6 | !>(!e6) | !>)!z (A {c}B3/2A/2 e2) | % 1
+z (A {c}B3/2A/2 d2) | !mp!!>(!(d6 | ^c6) | !>)!z !p!(F {A}G3/2F/2 =c2) | % 5
+z (F {A}G3/2F/2 B2 | B4 A2- | A)!<(!A (AB) (B=B) | !mp!d4 c2- | % 9
+!<)!c!,!!<(!c (cd) (d^d) | (^de) (ea) (a!<)!^g) | !mf!!>(!(^g=g) (g^f) (^f=f) | (fe) (e^d) (^d=d) | % 13
+(d^c) (^c=c) (c!>)!B) !,! | !p!!<(!(f6 | !>(!e6) | !>)!z !pp!(A {c}B3/2A/2 e2) | % 17
+z (A {c}B3/2A/2 d2) | !mp!!>(!(d6 | ^c6) | !>)!z !p!(F {A}G3/2F/2 =c2) | % 21
+z (F {A}G3/2F/2 B2 | B4 A2- | !<(!A=B) (=Bc) (c!<)!^c) | !mf!(e4 d2- | % 25
+d)!,!!mp!G (GA) (AB) | !>(!(d4 c2- | cB AG FG | ^GA DF) (F!>)!E | % 29
+!p!D2) z4 | "^Più mosso"!mp!(abageA) | (gagfdA) | (fgfe^cG) | % 33
+(efedBF) | (dedBEd) | (dedADA | A) z (EA BA) | % 37
+(^GA^cdfg) | (abageA) | (gagfdA) | (fgfe^cG) | % 41
+(efedBF) | !<(!(Bcd_efg) | (_a=abc'd'_e') | (=e'f'^f'g'^g'!<)!a') | % 45
+!f!.d'2 z4 | !pp!(abageA) | (gagfdA) | (fgfe^cG) | % 49
+(efedBF) | (dedBEd) | (dedADA | A) z (EA BA) | % 53
+(^GA^cdfg) | (abageA) | (gagfdA) | (fgfe^cG) | % 57
+(efedBF) | !<(!(Bcd_efg) | (_a=abc'd'_e') | (=e'f'^f'g'^g'!<)!a') | % 61
+!mf!.d'2 z2 !mp!(^F2 | [K:D]"^Più lento"!<(!f6 | f4 !>(!e2- | e4 d2 | % 65
+c2 B2 !>)!F2 | G4) z2 | !mp!!<(!(g4 !<)!f2- | f2 !>(!e3d | % 69
+cd fe cB | !>)!A4) !,!!mf!!<(!(a2- | a2 g2 f2 | f2 !<)!e2) !,!!f!(d'2- | % 73
+d'4 d'2- | d'2 !>(!c'3b | c'2 b2 _b2 | a2 ^g2 =g2 | % 77
+fc dc d!>)!B | !mp!A4) !,!!p!!<(!(f2- | f4 !>(!e2- | e2 d2 ^A2 | % 81
+cB ^EF G/F/B/^A/ | (3A^G=G !<(!g4- | !<)!g4) !,!!mp!!>(!(f2- | f2 e2 d2 | % 85
+{cde}d2 ce Bc | !>)!A4) !,!!mf!!<(!(a2- | a2 !<)!g3f | f2 e2) !,!!f!(d'2- | % 89
+d'4 d'2- | d'2 !>(!c'2 b2 | a2 ^g2 =g2 | =f2 e2 !>)!d2) !,! | % 93
+!p!"^poco rit."!<(!(cd ed =f!<)!^G | [K:F]"^Più mosso"!mp!A)(bageA) | (gagfdA) | (fgfe^cG) | % 97
+(efedBF) | (dedBEd) | (dedADA | A) z (EA BA) | % 101
+(^GA^cdfg) | (abageA) | (gagfdA) | (fgfe^cG) | % 105
+(efedBF) | !<(!(Bcd_efg) | (_a=abc'd'_e') | (=e'f'^f'g'^g'!<)!a') | % 109
+!f!.d'2 z4 | !pp!(abageA) | (gagfdA) | (fgfe^cG) | % 113
+(efedBF) | (dedBEd) | (dedADA | A) z (EA BA) | % 117
+(^GA^cdfg) | (abageA) | (gagfdA) | (fgfe^cG) | % 121
+(efedBF) | !<(!(Bcd_efg) | (_a=abc'd'_e') | (=e'f'^f'g'^g'!<)!a') | % 125
+!mf!.d'2 z2 !p!(A2 | "^Tempo I"!<(!f6 | !>(!e6) | !>)!z (A {c}B3/2A/2 e2) | % 129
+z (A {c}B3/2A/2 d2) | !mp!!>(!(d6 | ^c6) | !>)!z !p!(F {A}G3/2F/2 =c2) | % 133
+z (F {A}G3/2F/2 B2 | B4 A2- | A)!<(!A (AB) (B=B) | !mp!d4 c2- | % 137
+!<)!c!,!!<(!c (cd) (d^d) | (^de) (ea) (a!<)!^g) | !mf!!>(!(^g=g) (g^f) (^f=f) | (fe) (e^d) (^d=d) | % 141
+(d^c) (^c=c) (c!>)!B) !,! | !p!!<(!(f6 | !>(!e6) | !>)!z !pp!(A {c}B3/2A/2 e2) | % 145
+z (A {c}B3/2A/2 d2) | !mp!!>(!(d6 | ^c6) | !>)!z !p!(F {A}G3/2F/2 =c2) | % 149
+z (F {A}G3/2F/2 B2 | B4 A2- | !<(!A=B) (=Bc) (c!<)!^c) | !mf!(e4 d2- | % 153
+d)!,!!mp!G (GA) (AB) | !>(!(d4 c2- | cB AG FG | ^GA DF) (F!>)!E | % 157
+!p!D2) z4 | "^Più mosso"!mp!(abageA) | (gagfdA) | (fgfe^cG) | % 161
+(efedBF) | (dedBEd) | (dedADA | A) z (EA BA) | % 165
+(^GA^cdfg) | (abageA) | (gagfdA) | (fgfe^cG) | % 169
+(efedBF) | !<(!(Bcd_efg) | (_a=abc'd'_e') | (=e'f'^f'g'^g'!<)!a') | % 173
+!f!.d'2 z4 | !pp!(abageA) | (gagfdA) | (fgfe^cG) | % 177
+(efedBF) | (dedBEd) | (dedADA | A) z (EA BA) | % 181
+(^GA^cdfg) | (abageA) | (gagfdA) | (fgfe^cG) | % 185
+(efedBF) | !<(!(Bcd_efg) | (_a=abc'd'_e') | (=e'f'^f'g'^g'!<)!a') | % 189
+!mf!.d'2 z4 |] % 193
