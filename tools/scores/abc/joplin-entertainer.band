@@ -33,11 +33,11 @@ f/z/ f f [fa] | [fbd']4 & x D/^C/ D/E/F | d/z/ d d [df] | [dgb]4 | % 109
 z4 | z2 [_A=B]3/ z/ | [Ac]/z B z/ B/z/ | A z [fac'] z | % 113
 [K:C]!mf!z4 | z4 | ^F F =F/F E/- | E2 [ceg] z | % 117
 !mp!D ^C/D C/D | z F/z/ z2 | E ^D/E D/E | z G/z/ z2 | % 121
-B ^A/B A/B | z B/z/ z2 | c/c/[Ec]2 [Ec] | c .[EG]/.[EG]/ .[EG] .[EG] | % 125
+B ^A/B A/B | z B/z/ z2 | c/c/[^Fc]2 [^Fc] | c .[EG]/.[EG]/ .[EG] .[EG] | % 125
 D ^C/D C/D | z F/z/ z2 | E ^D/E D/E | z G/z/ z2 | % 129
 !cresc!z3/ A A A/ | z4 | !f!^F F [=FB]/[FB] [EG]/- | [EG] .[EG]/.[EG]/ .[EG] .[EG] | % 133
 !mf![DF] [^CE]/[DF] [CE]/[DF] | z [Fd]/A/ c/d/c/A/ | [EG] [^D^F]/[EG] [DF]/[EG] | z [Ge]/c/ d/e/d/c/ | % 137
-B ^A/B A/B | z B/z/ z2 | c/c/[Ec]2 [Ec] | c .[EG]/.[EG]/ .[EG] .[EG] | % 141
+B ^A/B A/B | z B/z/ z2 | c/c/[^Fc]2 [^Fc] | c .[EG]/.[EG]/ .[EG] .[EG] | % 141
 !p!z4 | z4 | z4 | z4 | % 145
 !cresc!z3/ A A A/ | z4 | !f!^F F [=FB]/[FB] [EG]/- | [EG]2 L[ceg] z |] % 149
 V:lh piano clef=bass
