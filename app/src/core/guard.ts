@@ -301,6 +301,14 @@ export function mp3Seconds(data: ArrayBuffer): number | null {
   return n && n >= 0.9 * (b.length - first) ? t : null;
 }
 
+/** Whether a file of ours has come whole. What is cut in the middle may still open, and then the band would stop halfway. `seconds`: what its music lasts */
+export function whole(f: string, data: ArrayBuffer, seconds: number): boolean {
+  if (f === 'backing.mp3') return (mp3Seconds(data) ?? 0) > seconds - 1;
+  if (f === 'sample.mp3') return mp3Seconds(data) !== null;
+  const end = new TextDecoder().decode(data.slice(-60)).trimEnd();
+  return f.endsWith('.json') ? end.endsWith('}') : /<\/score-(partwise|timewise)>$/.test(end);
+}
+
 const NEAR = /^(localhost|127(\.\d+){3}|\[::1\])$/;
 /** “name/library”, a page of GitHub or the address itself -> the folder where library.json is. null if it cannot be one. */
 export function addressOf(typed: string): string | null {

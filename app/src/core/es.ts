@@ -260,6 +260,10 @@ export const ES: Record<string, string> = {
   'Getting the score ready…': 'Preparando la partitura…',
   'Getting the band ready…': 'Preparando la banda…',
   'It could not be opened': 'No se ha podido abrir',
+  'The music has not come whole. Try again; if it goes on, look at the connection.':
+    'La música no ha llegado entera. Vuelve a intentarlo; si sigue igual, mira la conexión.',
+  'This device could not open its music. Close other pages or apps, and try again.':
+    'Este aparato no ha podido abrir su música. Cierra otras páginas o aplicaciones y vuelve a intentarlo.',
   With: 'Con',
   No: 'Sin',
   guide: 'guía',

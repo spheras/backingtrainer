@@ -2,7 +2,7 @@ import type { Sung } from '../audio/voice';
 import type { PieceCard, PieceInfo } from './types';
 import { db } from './db';
 import { pull, Trouble } from './door';
-import { infoOf, LIMITS, LONGEST, mp3Seconds, Refused, type Texts } from './guard';
+import { infoOf, LIMITS, LONGEST, mp3Seconds, Refused, whole, type Texts } from './guard';
 import { drawer, libraryOf } from './libraries';
 import { drillInfo, drillScore } from './exercises';
 import { lifted } from './instruments';
@@ -22,17 +22,20 @@ const store = async (library?: string) => {
   }
 };
 
+const HALF = 'The music has not come whole. Try again; if it goes on, look at the connection.';
 /** Pieces are kept after the first use, so they work without a connection. `rev` changes when a piece is recorded again, `words` when its page is written again. */
 async function get(card: PieceCard, f: string, onBytes?: (f: number) => void): Promise<ArrayBuffer> {
   if (card.library) return theirs(card, f, onBytes);
   const url = file(card, f),
     c = await store(),
-    hit = await c?.match(url);
-  if (hit) {
+    hit = await c?.match(url).then((r) => r?.arrayBuffer());
+  if (hit && whole(f, hit, card.duration)) {
     onBytes?.(1);
-    return hit.arrayBuffer();
+    return hit;
   }
-  const r = await fetch(url);
+  // What was kept in halves would be found broken for ever: it is thrown away, also from the cache of the browser
+  if (hit) await c!.delete(url);
+  const r = await fetch(url, hit && { cache: 'reload' });
   if (!r.ok) throw new Error(`It could not be downloaded (${r.status})`);
   const total = +(r.headers.get('content-length') ?? 0);
   let buf: ArrayBuffer;
@@ -55,6 +58,7 @@ async function get(card: PieceCard, f: string, onBytes?: (f: number) => void): P
     }
     buf = all.buffer;
   } else buf = await r.arrayBuffer();
+  if (!whole(f, buf, card.duration)) throw new Error(HALF);
   if (c)
     try {
       await c.put(
@@ -76,10 +80,10 @@ async function theirs(card: PieceCard, f: string, onBytes?: (f: number) => void)
   const l = libraryOf(card.library),
     key = file(card, f),
     c = await store(card.library),
-    hit = await c?.match(key);
-  if (hit) {
+    hit = await c?.match(key).then((r) => r?.arrayBuffer());
+  if (hit?.byteLength && hit.byteLength === (card.files?.[f] ?? hit.byteLength)) {
     onBytes?.(1);
-    return hit.arrayBuffer();
+    return hit;
   }
   if (!l) throw new Error('Its library is not here any more');
   const b = await pull(`${l.url}${local(card.id)}/${f}?${new URL(key).searchParams}`, LIMITS.files[f], {

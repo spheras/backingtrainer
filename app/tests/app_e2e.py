@@ -5848,6 +5848,49 @@ def games(a):
     assert not a.errors, a.errors
 
 
+def halves(a):
+    "a recording that was kept in halves, or empty, is not found broken for ever: it is downloaded again; and one that comes cut says so, and can be tried again"
+    g = a.g
+    a.enter()
+    a.open("Los tres Reyes")
+    a.wait("__stand.s.phase === 'ready'", 40)
+    long = g.evaluate("__app.duration")
+    keep = """async (n) => { const c = await caches.open('bt-content-v1'), k = (await c.keys()).find((r) => r.url.includes('/tres-reyes/backing.mp3')), b = await (await c.match(k)).arrayBuffer();
+        await c.put(k, new Response(b.slice(0, b.byteLength * n))); return b.byteLength }"""
+    size = "caches.open('bt-content-v1').then(async (c) => (await (await c.match((await c.keys()).find((r) => r.url.includes('/tres-reyes/backing.mp3')))).arrayBuffer()).byteLength)"
+    for part in (0.5, 0):
+        whole = g.evaluate(keep, part)
+        g.goto(URL)
+        g.click("nav >> text=Biblioteca")
+        a.open("Los tres Reyes", False)
+        g.click(".acts .main")
+        a.wait("window.__stand?.s.phase === 'ready'", 40)
+        assert (
+            abs(g.evaluate("__app.duration") - long) < 0.01
+            and g.evaluate(size) == whole
+        ), part
+    # It comes cut: nothing is kept, and the button gets it
+    g.evaluate("caches.delete('bt-content-v1')")
+    cut = [True]
+
+    def half(r):
+        if not cut[0]:
+            return r.continue_()
+        r.fulfill(status=200, content_type="audio/mpeg", body=r.fetch().body()[:90000])
+
+    a.c.route("**/tres-reyes/backing.mp3*", half)
+    g.goto(URL)
+    g.click("nav >> text=Biblioteca")
+    a.open("Los tres Reyes", False)
+    g.click(".acts .main")
+    g.wait_for_selector(".wait >> text=La música no ha llegado entera", timeout=40000)
+    a.shot("halves")
+    cut[0] = False
+    g.click(".wait .main")
+    a.wait("window.__stand?.s.phase === 'ready'", 40)
+    assert g.evaluate("__app.duration") == long
+
+
 def games_played(a):
     "the rain of notes with the instrument: the microphone hears the band and somebody who plays, who skips a note, and plays another one that is not; nothing is tapped; and without leave for the microphone, it says so"
     g = a.g
@@ -6091,6 +6134,7 @@ ALL = [
     wind,
     games_alone,
     games_played,
+    halves,
     english,
     panels,
     upgrade,

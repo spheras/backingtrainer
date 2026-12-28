@@ -178,6 +178,11 @@ async function accompany() {
   );
   if (alive) await e.join(other, 'backing');
 }
+function retry() {
+  phase.value = 'loading';
+  progress.value = 0;
+  void open();
+}
 async function open() {
   try {
     let i = await pieceInfo(props.card, part.value);
@@ -231,9 +236,11 @@ async function open() {
       error.value =
         navigator.onLine === false
           ? t('There is no connection, and this piece has not been downloaded yet.')
-          : x instanceof Error
-            ? x.message
-            : String(x);
+          : (x as Error)?.name === 'EncodingError'
+            ? t('This device could not open its music. Close other pages or apps, and try again.')
+            : x instanceof Error
+              ? x.message
+              : String(x);
     }
   }
 }
@@ -2638,7 +2645,12 @@ const rated = (r: Rating) => {
       ><template v-else
         ><h2>{{ t('It could not be opened') }}</h2>
         <p>{{ t(error) }}</p>
-        <button class="btn main" @click="back()">{{ t('Back') }}</button></template
+        <button class="btn main" @click="retry">{{ t('Try again') }}</button><button
+          class="btn soft"
+          @click="back()"
+        >
+          {{ t('Back') }}
+        </button></template
       >
     </div>
     <Transition name="pop"
