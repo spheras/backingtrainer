@@ -1,0 +1,20 @@
+{
+  "title": "Pathétique Sonata",
+  "subtitle": "Op. 13, Adagio cantabile · originally for piano, in A flat major",
+  "composer": "Ludwig van Beethoven",
+  "key": "F",
+  "bpm": 32,
+  "beat": 0.5,
+  "palette": ["#3a2740", "#c79a8b", "#fbe9d4"],
+  "ambience": "petals",
+  "about": "The slow movement of the sonata that Beethoven published in 1799, and one of the melodies that he is most loved for. The flute has the upper voice, a third lower than the original key so that it lies comfortably, and the piano keeps the murmur of the middle voices and the bass. The tune comes back again and again: give each time its own colour, and go up to the high octave without pushing. Count in quavers, and in the middle part let the triplets of the piano move you on.",
+  "rights": "Work in the public domain. Arranged for flute and piano for this app from the score of the ASAP dataset (Foscarin and others, 2020), under CC BY-NC-SA 4.0, not to be sold; the arrangement has the same licence.",
+  "es": {
+    "title": "Sonata «Patética»",
+    "subtitle": "Op. 13, Adagio cantabile · original para piano, en la bemol mayor",
+    "about": "Es el movimiento lento de la sonata que Beethoven publicó en 1799, y una de sus melodías más queridas. La flauta tiene la voz de arriba, una tercera más grave que en el original para que quede cómoda, y el piano conserva el murmullo de las voces centrales y el bajo. El tema vuelve una y otra vez: dale cada vez su propio color, y sube a la octava aguda sin empujar. Cuenta en corcheas, y en la parte central deja que los tresillos del piano te lleven hacia delante."
+  },
+  "excused": {
+    "beat": "a slow Adagio cantabile in 2/4, counted in quavers so that the semiquavers of the piano have a pulse to lean on"
+  }
+}

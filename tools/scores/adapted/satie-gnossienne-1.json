@@ -1,0 +1,18 @@
+{
+  "title": "Gnossienne no. 1",
+  "subtitle": "Lent · originally for piano",
+  "composer": "Erik Satie",
+  "key": "f",
+  "bpm": 84,
+  "beat": 1,
+  "palette": ["#2b2030", "#b5653f", "#f0dcb4"],
+  "ambience": "sparks",
+  "trim": {"flute": 1},
+  "about": "Nobody knows for certain what a gnossienne is: Satie made up the word, around 1890, and wrote the music without time signature or barlines. The barlines here are ours, so that you can read it; play as if they were not there. The piano keeps every bass and every chord, always the same rocking, and you have the whole tune at its own pitch, except in bars 55 to 62, where it goes up an octave for a change of light. The little notes are quick and lean on the one that follows. Instead of ordinary directions Satie wrote “Very shiny”, “Ask”, “On the tongue”: they are there, in his French, for you to decide how that sounds.",
+  "rights": "Work in the public domain. Arranged for flute and piano for this app from two transcriptions of the MuseScore community in the PDMX dataset, given to the public domain (CC0), and corrected with the edition of Knute Snortum in Mutopia, under CC BY-SA 4.0; the arrangement has the same licence.",
+  "es": {
+    "title": "Gnossienne n.º 1",
+    "subtitle": "Lent · original para piano",
+    "about": "Nadie sabe con certeza qué es una gnossienne: la palabra se la inventó Satie, hacia 1890, y escribió la música sin compás ni barras. Las barras de aquí son nuestras, para que se pueda leer; toca como si no estuvieran. El piano conserva todos los bajos y todos los acordes, siempre con el mismo balanceo, y tú tienes la melodía entera a su altura, menos en los compases 55 a 62, donde sube una octava para cambiar de luz. Las notas pequeñas son rápidas y se apoyan en la que viene después. En lugar de las indicaciones de siempre, Satie escribió «Muy reluciente», «Pregunta», «En la lengua»: ahí las tienes, en su francés, para que decidas cómo suena eso."
+  }
+}

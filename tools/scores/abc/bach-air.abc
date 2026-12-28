@@ -1,0 +1,17 @@
+% The tune of the first violins; the piano has the second violins and the violas in the right hand, and the bass. Both repeats, written out
+X:1
+T:Air
+C:Johann Sebastian Bach
+M:4/4
+L:1/8
+K:D
+V:1
+"^Air"!p!(f8- | fb/2g/2) ({f}e/2d/2c/2d/2) (c2 {B1}A2)!,! | !<(!(a4-a/2f/2=c/2B/2) (e/2^d/2a/2g/2)!,! | !<)!(g4-g/2e/2B/2A/2) (d/2c/2g/2f/2) | % 1
+!mf!f3!,! (^g/2a/2) (dd/4e/4f/2) (f/2e/2)(e/2d/2) | !>(!(c/2B/2)(B/4c/4d/2) (dc/2B/2) !>)!A4!,! | !pp!(f8- | fb/2g/2) ({f}e/2d/2c/2d/2) (c2 {B1}A2)!,! | % 5
+!<(!(a4-a/2f/2=c/2B/2) (e/2^d/2a/2g/2)!,! | !<)!(g4-g/2e/2B/2A/2) (d/2c/2g/2f/2) | !mp!f3!,! (^g/2a/2) (dd/4e/4f/2) (f/2e/2)(e/2d/2) | !>(!(c/2B/2)(B/4c/4d/2) (dc/2B/2) !>)!A4!,! | % 9
+!mp!(c2-c/2d/4c/4B/4c/4A/2) a3!,! (=c | Bb-) !<(!(b/2a/2g/2f/2) (g2-g/4f/4e/4d/4c/2B/2 | !<)!^A/2B/2c)!,! (c/2d/2e) (e/2f/2g) (gf) | !>(!(e/2d/2c/2B/2) (c/2d/4e/4d) !>)!B4!,! | % 13
+!mf!(d2-d/2f/2e/2d/2) (b2-ba/2^g/2) | ({f}e/2a/2A)!,! !>(!(B3/2c/4d/4) (c3/2B/2 !>)!A2)!,! | !mp!(d3f/2e/2) !<(!(e3g/2f/2) | (f3a/2g/2) !<)!g4!,! | % 17
+!mf!(A2-A/2c/2e/2g/2) !<(!(g/2e/2f-f3/2g/4a/4)!,! | !<)!!f!(d2-d/2f/2a/2=c'/2) b3!,! !>(!d | (c/2e/2g2B) !>)!(Ae/2f/4g/4) (g/2fe/2) | !>(!(d/4c/4Bc/2) (dc/2d/2) !>)!d4!,! | % 21
+!p!(c2-c/2d/4c/4B/4c/4A/2) a3!,! (=c | Bb-) !<(!(b/2a/2g/2f/2) (g2-g/4f/4e/4d/4c/2B/2 | !<)!^A/2B/2c)!,! (c/2d/2e) (e/2f/2g) (gf) | !>(!(e/2d/2c/2B/2) (c/2d/4e/4d) !>)!B4!,! | % 25
+!mp!(d2-d/2f/2e/2d/2) (b2-ba/2^g/2) | ({f}e/2a/2A)!,! !>(!(B3/2c/4d/4) (c3/2B/2 !>)!A2)!,! | !p!(d3f/2e/2) !<(!(e3g/2f/2) | (f3a/2g/2) !<)!g4!,! | % 29
+!mp!(A2-A/2c/2e/2g/2) !<(!(g/2e/2f-f3/2g/4a/4)!,! | !<)!!mf!(d2-d/2f/2a/2=c'/2) b3!,! !>(!d | (c/2e/2g2B) !>)!(Ae/2f/4g/4) (g/2fe/2) | !>(!(d/4c/4Bc/2) (dc/2d/2) !>)!!p!Hd4 |] % 33

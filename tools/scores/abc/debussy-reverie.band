@@ -1,0 +1,58 @@
+% PDMX: the text of the piano, with its left hand put back in its place
+M:4/4
+L:1/8
+K:F
+V:rh piano
+!pp!B,C DG GD CB, | B,C DG GD CB, | !,!B,C DG GD CB, | B,C DG GD CB, | % 1
+B,C DG GD CB, | B,C DG GD CB, | A,B, CF FC B,A, | G,A, B,E EB, A,G, | % 5
+z8 | z8 | !,!!pp!z8 | z8 | % 9
+z8 | z8 | z8 | z8 | % 13
+!to:.94!z2 C2 z2 A,2 | z8 | !at!!,!!pp!_e8- & c4 G4- | _e4 _e4 & G2 AB c2 AG | % 17
+_e4 _e4- & (3A2F2A2 G4- | _e4 [_Ec]2 z2 & G4 z2 G2 | !cresc!d4 d4- & A2 B2 F4- | d4 d4 & F4 A2 B2 | % 21
+d4 d4- & c2 z2 A4- | d4 d4 & A4 B2 z2 | !mp![f^c']4 ^c4 | z2 A6 | % 25
+[f^c']4 ^c4 | z2 A6 | !pp!A2 z2 z4 | z8 | % 29
+=B,2 z2 z4 | !to:.94!z8 | !at!!,!!p!_ecGc ecGc & [_EG]2 z2 [EG]2 z2 | _ecGc ecGc & [_EG]2 z2 [EG]2 z2 | % 33
+a^fdf afdf & [^FAd]8 | a^fdf dA^FA & [Ad]4 z4 | !,!!pp!_ecGc ecGc & [_EG]2 z2 [EG]2 z2 | _ecGc g_ece & [_EG]2 z2 [Gc]2 z2 | % 37
+!<(!^gece gece & [^Gc]8 | !<)!^gece gcge & [^Gc]8 | !mp!acAc acAc | acAc acAc | % 41
+=bf=Bf c'_bfb | c'bfb c'beb | !dim!!to:.9!c'acg d'adb | dADB [A,A]2 [G,G]2 | % 45
+!pp!F4 F4- | F4 A4 | !t:76!!,!!p![DAd]2 [E^G=B]2 [E^G=B]2 [DAd]2 | [DAd]2 [E^G=B]2 [E^G=B]4 | % 49
+!p![DF]2 [=B,E]2 [B,E]2 (3[DF]AF | [=B,E]2 [_B,D]2 [A,C]4 | !,!!pp![DAd]2 [E^G=B]2 [E^G=B]2 [DAd]2 | [DAd]2 [E^G=B]2 [E^G=B]4 | % 53
+!dim![^G,=B,E]2 [A,^C]2 [^A,C]2 [G,B,E]2 | !to:.92![A,C^F]2 [=B,^D^G]2 [^G,B,E]4 | [K:E]!t:88!!,!!p![Ac]2 [Bd]2 [GB]2 [eg]2 | [Ac]2 [Bd]2 [GB]2 [EG]2 | % 57
+[DE]2 [CE]2 [B,E]2 C2 | [DF]4 [DA]4 | !<(![Ac]2 [Bd]2 [GB]2 [Be]2 | !<)![Ac]2 [Bd]2 [GB]2 [GBe]2 | % 61
+!mp![Be]4 [Bf]4 | [B=g]4 [Bf]4 | !dim![Be]4 [Bf]4 | !to:.92![B=g]4 [Bf]4 | % 65
+[K:C]!t:80!!,!!pp!(3g'gg' (3gg'g (3g'gg' (3gg'g & f'4 e'4 | (3g'gg' (3gg'g (3g'gg' (3gg'g & d'4 c'4 | !p![A,D]2 [B,E]2 C2 A2 | [A,D]2 (3EDE [_B,C]4 | % 69
+!,!!pp!A2 B2 [_Bc]4 | !to:.8!z8 | [M:3/4]z6 | [K:F][M:4/4]!t:84!!,!!pp!z4 g'd' c'b | % 73
+z4 g'd' c'b | z4 g'd' c'b | z4 g'd' c'b | z4 f'c' ba | % 77
+z4 e'b ag | z8 | z8 | !,!!p!z8 | % 81
+z8 | z8 | z8 | !mp!z8 | % 85
+z8 | !p!z8 | !to:.88!!dim!z4 [CG]2 ^F2 | !t:76!!,!!pp![DGB]2 [^CEA]2 [^CEA]2 [DGB]2 | % 89
+[DGB]2 [^CEA]2 [^CEA]4 | [DG]2 [^CE]2 [CE]2 [DG]2 | [^CE]4 [DF]2 A2- | !,!!pp![dg]2 [^ce]2 [ce]2 [dg]2 & A8 | % 93
+[dg]2 [^ce]2 [ce]4 & G6 F2 | !to:.72!!dim![dg]2 [^ce]2 [ce]2 [dg]2 & E6 D2 | [Be]8 | !ppp![f'a']8 | % 97
+[Ac]8 |] % 101
+V:lh piano clef=bass
+z8 & !P!x8 | z8 & !P!x8 | z8 & !P!x8 | z8 & !P!x8 | % 1
+z8 & !P!x8 | z8 & !P!x8 | z8 & !P!x8 | z8 & !P!x8 | % 5
+F,,C, A,F DA, CF & !P!x8 | F,,C, A,F DA, CF & !P!x8 | D,,A,, D,F, A,C EC & !P!x8 | A,F, A,C G,,D, G,B, & !P!x4 !P!x4 | % 9
+D,,A,, D,F, A,C EC & !P!x8 | A,F, A,C G,,D, G,B, & !P!x4 !P!x4 | C,,G,, E,G, B,D ED & !P!x8 | B,D B,G, F,,C, F,A, & !P!x4 !P!x4 | % 13
+A,,E, A,E, D,A, F,D, & !P!x4 !P!x4 | G,,F, G,[G,B,] C,,G,, E,[G,B,] & !P!x4 !P!x4 | F,,,F,, C,_E, G,A, C_E & !P!x8 | G_E CA, G,_E, C,F,, & !P!x8 | % 17
+F,,,F,, C,_E, G,A, C_E & !P!x8 | G_E CA, G,_E, C,F,, & !P!x8 | B,,,F,, B,,D, F,B, DF & !P!x8 | DB, F,D, B,,F,, B,,,F,, & !P!x8 | % 21
+B,,,F,, B,,D, F,B, DF & !P!x8 | DB, F,D, B,,F,, B,,,F,, & !P!x8 | G,,,G,, ^C,F, A,^C FA & !P!x8 | G,,D, F,A, DA, F,D, & !P!x8 | % 25
+G,,,G,, ^C,F, A,^C FA & !P!x8 | G,,D, F,A, DA, F,D, & !P!x8 | G,,D, F,A, DA, F,D, & !P!x8 | G,,D, F,A, =B,A, G,F, & !P!x8 | % 29
+C,,G,, C,E, G,C EG & !P!x8 | z8 | C2 B,A, G,4- & !P!x8 | G,2 A,B, C2 C_E & !P!x8 | % 33
+D2 A,2 D,2 A,,2 & !P!x8 | D,,4 D,,,4 & !P!x8 | C2 B,A, G,4- & !P!x8 | G,2 A,B, C2 C_E & !P!x8 | % 37
+E8- & !P!x8 | E4 ^D2 E2 & !P!x8 | [A,C]8- & !P!x8 | [A,C]8 & !P!x8 | % 41
+[^G,=B,]4 [=G,_B,]4- & !P!x4 !P!x4 | [G,B,]8 & !P!x8 | [F,A,]4 [G,,D,]4- & !P!x4 !P!x4 | [G,,D,B,]4 C,,C, B,E & !P!x4 !P!x4 | % 45
+F,,,F,, C,A,- A,4 & !P!x8 | z8 & !P!x8 | z8 & !P!x2 !P!x2 !P!x2 !P!x2 | z8 & !P!x2 !P!x2 !P!x2 !P!x2 | % 49
+[D,A,]2 [E,^G,]2 [E,G,]2 [D,A,]2 & !P!x2 !P!x2 !P!x2 !P!x2 | [G,,F,]2 [C,,E,]2 [F,,F,]2 F,,,2 & !P!x4 !P!x4 | z8 & !P!x2 !P!x2 !P!x2 !P!x2 | z8 & !P!x2 !P!x2 !P!x2 !P!x2 | % 53
+=B,,8- & z2 ^F,2 ^^F,2 z2 & !P!x2 !P!x2 !P!x2 !P!x2 | =B,,6 E,,2 & !P!x2 !P!x2 !P!x2 !P!x2 | [K:E]B,,,2 B,,4 B,2 & !P!x8 | B,2 B,,4 B,2 & !P!x8 | % 57
+B,2 B,,4 [G,B,]2 & !P!x8 | A,4 z4 & B,2 B,,4 F,2 & !P!x8 | B,8 & !P!x8 | B,6 z2 & !P!x8 | % 61
+=G4 F4 & !P!x4 !P!x4 | E4 D4 & !P!x4 !P!x4 | =G2 (3AGA F4 & !P!x4 !P!x4 | E2 (3FEF D4 & !P!x4 !P!x4 | % 65
+[K:C][DFB]4 [CEc]4 & !P!x4 !P!x4 | [DFB]4 [CEc]4 & !P!x4 !P!x4 | G,,8- & (3F,G,F, (3G,F,G, (3E,G,E, (3G,E,G, & !P!x8 | G,,4 z4 & (3F,G,F, (3G,F,G, (3C,,G,,E, (3G,_B,C & !P!x4 !P!x4 | % 69
+(3FGF (3GFG (3C,G,C (3EG_B & !P!x4 !P!x4 | z8 | [M:3/4]z4 C_B, | [K:F][M:4/4]B,C DG z4 & !P!x8 | % 73
+B,C DG z4 & !P!x8 | B,C DG z4 & !P!x8 | B,C DG z4 & !P!x8 | A,B, CF z4 & !P!x8 | % 77
+G,A, B,E z4 & !P!x8 | F,,C, A,F DA, CF & !P!x8 | F,,C, A,F DA, CF & !P!x8 | D,,A,, D,F, A,C EC & !P!x8 | % 81
+A,F, A,C G,,D, G,B, & !P!x4 !P!x4 | D,,A,, D,F, A,C EC & !P!x8 | A,F, A,C G,,D, G,B, & !P!x4 !P!x4 | _E,,B,, _E,G, B,_E G_E & !P!x8 | % 85
+B,G, _E,B,, _E,,C, F,A, & !P!x4 !P!x4 | _E,,B,, _E,G, B,_E G_E & !P!x8 | B,G, _E,B,, A,,E, A,,D,, & !P!x4 !P!x4 | [G,,,G,,]8 & !P!x2 !P!x2 !P!x2 !P!x2 | % 89
+[G,,,G,,]8 & !P!x2 !P!x2 !P!x2 !P!x2 | G,8 & !P!x2 !P!x2 !P!x2 !P!x2 | A,4 [D,A,]4 & !P!x4 !P!x4 | z8 & !P!x2 !P!x2 !P!x2 !P!x2 | % 93
+z8 & !P!x2 !P!x2 !P!x2 !P!x2 | z8 & !P!x2 !P!x2 !P!x2 !P!x2 | C8 & !P!x8 | F,,,F,, C,F, (3A,2C2F2- & !P!x8 | % 97
+F8 |] % 101

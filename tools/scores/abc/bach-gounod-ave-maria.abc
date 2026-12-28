@@ -1,0 +1,18 @@
+% Gounod's melody over the first prelude of The Well-Tempered Clavier, with the bar that Schwencke added (27) and Gounod kept
+X:1
+T:Ave Maria
+C:J. S. Bach / Charles Gounod
+M:4/4
+L:1/8
+K:C
+V:1
+"^Adagio"z8 | z8 | z8 | z8 | % 1
+!p!e8 | f6!,! f2 | (g6 d2 | e6) z2 | % 5
+!mp!a4 (aA Bc | d3e d4)!,! | g4 (gG AB | c3d c3) z | % 9
+!<(!c'4 (c'c de | !<)!^f3e) (d2 A2 | !>(!B6)!,! d2 | !>)!e4 (Me!<(!Me fg) | % 13
+a4 !<)!A4!,! | d4 (Md!<(!Md ef) | g4 !<)!G4!,! | c4 !cresc!(McMc de) | % 17
+f4 (MfMf ga) | !mf!(b3a g2 d2) | !>(!e6 !>)!z2 | !p!(g4 e3)!,!e | % 21
+(a4 !<(!A3) !<)!z | !mp!(a4 c3)!,!a | (c'4 _e3)!,!c' | !>(!(c'4 !>)!d4)!,! | % 25
+!p!d4 (MdMd cB) | (g3e c4)!,! | !mp!f4 !<(!(MfMf ed) | !<)!!mf!(d'3b g4)!,! | % 29
+a4 !cresc!(MaMa bc') | !f!e'4 (e'c' ge)!,! | !>(!d4 (da ba | !>)!!mp!gd' bg fd BG) | % 33
+!p!c8- | c6 z2 | !pp!g8- | Hg8 |] % 37

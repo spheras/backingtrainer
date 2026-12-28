@@ -1,0 +1,27 @@
+{
+  "title": "Prelude in E minor",
+  "subtitle": "Op. 28 no. 4 · originally for piano",
+  "composer": "Frédéric Chopin",
+  "key": "e",
+  "bpm": 58,
+  "beat": 1,
+  "palette": [
+    "#26324f",
+    "#8fa3c4",
+    "#fbeed3"
+  ],
+  "ambience": "stars",
+  "trim": {
+    "flute": 1
+  },
+  "about": "One of the twenty-four preludes that Chopin finished in Majorca in the winter of 1838–39; it was played at his funeral. The tune hardly moves, and it is the chords of the piano, all there as he wrote them, that sink little by little underneath. The first half is an octave higher than on the piano; the second is where Chopin wrote it, so that the lament ends in the lowest notes of the flute. Give each long note a colour of its own, breathe only at the commas, and keep the air moving in the last E's, which must not die before the piano does.",
+  "rights": "Work in the public domain. Arranged for flute and piano for this app from a transcription of the MuseScore community in the PDMX dataset, given to the public domain (CC0).",
+  "es": {
+    "title": "Preludio en mi menor",
+    "subtitle": "Op. 28 n.º 4 · original para piano",
+    "about": "Uno de los veinticuatro preludios que Chopin terminó en Mallorca en el invierno de 1838 a 1839; se tocó en su funeral. La melodía apenas se mueve: son los acordes del piano, que están todos tal como los escribió, los que se van hundiendo poco a poco debajo. La primera mitad suena una octava más aguda que en el piano; la segunda está donde la escribió Chopin, y así el lamento acaba en las notas más graves de la flauta. Dale a cada nota larga un color propio, respira solo en las comas y no dejes de mover el aire en los últimos mi, que no deben apagarse antes que el piano."
+  },
+  "excused": {
+    "beat": "a Largo in 2/2 whose chords never stop: it is counted in crotchets"
+  }
+}

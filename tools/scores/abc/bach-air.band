@@ -1,0 +1,23 @@
+M:4/4
+L:1/8
+K:D
+V:rh piano
+!p!d8 & A4 B4 | d2 B2 A4 & B,2 E2 E4 | !<(!A =c/2 B/2 c a/2 c/2 B z3 & E ^D2 E F x3 | !<)!B e/2 d/2 e/2 f/2 g/2 e/2 A z3 & E B,2 E E x3 | % 1
+!mp!A4 A ^G/2 A/2 B G & D3 E F D B, E | !>(!A A2 ^G E4 & E F B, E C4 | !,!!pp!d8 & A4 B4 | d2 B2 A4 & B,2 E2 E4 | % 5
+!<(!A =c/2 B/2 c a/2 c/2 B z3 & E ^D2 E F x3 | !<)!B e/2 d/2 e/2 f/2 g/2 e/2 A z3 & E B,2 E E x3 | !p!A4 A ^G/2 A/2 B G & D3 E F D B, E | !>(!A A2 ^G E4 & E F B, E C4 | % 9
+!,!!at!!p!A4 A/2 B/2 =c c/2 B/2 A/2 G/2 & E4 E ^D/2 E/2 F2 | !<(!F3 ^d e4 & F/2 G/2 A/2 F/2 ^D B B2 B,2 | !<)!e4 e/2 d/2 c/2 B/2 ^A/2 B/2 c & C/2 D/2 E/2 F/2 G/2 F/2 G/2 E/2 F E/2 D/2 C F | !>(!B B B ^A F4 & F E/2 D/2 G F/2 E/2 D4 | % 13
+!,!!mp!E2 F2 B, E/2 F/2 ^G/2 A/2 B & B, B A/2 ^G/2 A G3/2 F/2 E2 | !>(!B A2 ^G A4 & E E F E E3/2 D/2 C/2 D/2 E/2 C/2 | !,!!p!!<(!A B/2 =c/2 B/2 ^c/2 d d c/2 B/2 c/2 ^d/2 e & A, D2 B, B, E2 C | e ^d/2 c/2 d/2 e/2 f f/2 d/2 e/2 B/2 E2 & C F2 ^D B,2 B,/2 B/2 G/2 E/2 | % 17
+!,!!mp!!<(!E/2 C/2 E/2 A/2 c A A c/2 d/2 D2 & A G F E D2 A2 | !mf!D E F2 G4 & A G A2 D4 | !>(!G B e2 e/2 d/2 c/2 B/2 A B & E/2 B,/2 E/2 G/2 B/2 A/2 G/2 F/2 E A2 G | !p!A2 G/2 F/2 G F4 & F2 E A, A,4 | % 21
+!,!!at!!p!A4 A/2 B/2 =c c/2 B/2 A/2 G/2 & E4 E ^D/2 E/2 F2 | !<(!F3 ^d e4 & F/2 G/2 A/2 F/2 ^D B B2 B,2 | !<)!e4 e/2 d/2 c/2 B/2 ^A/2 B/2 c & C/2 D/2 E/2 F/2 G/2 F/2 G/2 E/2 F E/2 D/2 C F | !>(!B B B ^A F4 & F E/2 D/2 G F/2 E/2 D4 | % 25
+!,!!p!E2 F2 B, E/2 F/2 ^G/2 A/2 B & B, B A/2 ^G/2 A G3/2 F/2 E2 | B A2 ^G A4 & E E F E E3/2 D/2 C/2 D/2 E/2 C/2 | !,!!pp!!<(!A B/2 =c/2 B/2 ^c/2 d d c/2 B/2 c/2 ^d/2 e & A, D2 B, B, E2 C | e ^d/2 c/2 d/2 e/2 f f/2 d/2 e/2 B/2 E2 & C F2 ^D B,2 B,/2 B/2 G/2 E/2 | % 29
+!,!!p!!<(!E/2 C/2 E/2 A/2 c A A c/2 d/2 D2 & A G F E D2 A2 | !mp!D E F2 G4 & A G A2 D4 | !>(!G B e2 e/2 d/2 c/2 B/2 A B & E/2 B,/2 E/2 G/2 B/2 A/2 G/2 F/2 E A2 G | !p!A2 G/2 F/2 G HF4 & F2 E A, A,4 |] % 33
+V:lh piano clef=bass w=1.05
+D, D C C, B,, B, A, A,, | G,, G, ^G, ^G,, A,, A, =G, =G,, | F,, F, E, E,, ^D,, ^D, B,, B, | E,, E, D, D,, C,, C, A,, A, | % 1
+D, D C C, B,, B, ^G, E, | A, D, E, E,, A,,/2 B,,/2 C,/2 D,/2 E,/2 G,/2 F,/2 E,/2 | D, D C C, B,, B, A, A,, | G,, G, ^G, ^G,, A,, A, =G, =G,, | % 5
+F,, F, E, E,, ^D,, ^D, B,, B, | E,, E, D, D,, C,, C, A,, A, | D, D C C, B,, B, ^G, E, | A, D, !to:.93!E, E,, A,,4 | % 9
+A,, A, G, G,, F,, F, E, E,, | ^D,, ^D, F, B,, E, E D =D, | C, C B, B,, ^A,, B,, C, A,, | B,, G, E, F, B,, B, A, A,, | % 13
+^G,, ^G, F, F,, E,, E, D, D,, | C,, C, D, E, A,, A, G, G,, | F,, F, G, G,, ^G,, ^G, A, A,, | ^A,, ^A, B, B,, E, E D D, | % 17
+C, C A, C D D, =C, =C | B, B,, A,, A, G, G,, F,, F, | E, E,, D,, D, C, A,, D, G, | A, !to:.93!G, A, A,, D,,4 | % 21
+A,, A, G, G,, F,, F, E, E,, | ^D,, ^D, F, B,, E, E D =D, | C, C B, B,, ^A,, B,, C, A,, | B,, G, E, F, B,, B, A, A,, | % 25
+^G,, ^G, F, F,, E,, E, D, D,, | C,, C, D, E, A,, A, G, G,, | F,, F, G, G,, ^G,, ^G, A, A,, | ^A,, ^A, B, B,, E, E D D, | % 29
+C, C A, C D D, =C, =C | B, B,, A,, A, G, G,, F,, F, | E, E,, D,, D, C, A,, D, G, | !to:.78!A, G, A, A,, D,,4 |] % 33

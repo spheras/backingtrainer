@@ -1,0 +1,29 @@
+% B. 150, in the key of the original and where the piano has the tune
+X:1
+T:Waltz in A minor
+C:Frédéric Chopin
+M:3/4
+L:1/8
+K:C
+V:1
+"^Allegretto"!p!(E2 | AB c4) | (de f4) | !<(!(Bc d!<)!!>(!a g!>)!f | % 1
+!prall!e^d e4) !,!| (AB c4) | (de f4) | !<(!(Bc d!<)!!>(!a g!>)!B | % 5
+c2) z2 (E2 | AB c4) | (de f4) | !<(!(Bc d!<)!!>(!a g!>)!f | % 9
+!prall!e^d e4) !,!| (cd e4) | (fg a4) | (g2 ^fg d'=f | % 13
+e6) !,!| !mf!!<(!(e^f ^ga b!<)!c' | !prall!ba eb) a2 | (!prall!a^g ef) e2 | % 17
+(!prall!ec AB) A2 !,!| !<(!((3E^GB e/2^g/2b/2e'/2 !<)!b3/2c'/2 | !prall!ba eb) a2 | (!prall!a^g ee') !>(!(e'2 | % 21
+!>)!a4) z2 | !mf!!<(!(e^f ^ga b!<)!c' | !prall!ba eb) a2 | (!prall!a^g ef) e2 | % 25
+(!prall!ec AB) A2 !,!| !<(!((3E^GB e/2^g/2b/2e'/2 !<)!b3/2c'/2 | !prall!ba eb) a2 | (!prall!a^g ee') !>(!(e'2 | % 29
+!>)!a4) z2 | !p!(AB c4) | (de f4) | !<(!(Bc d!<)!!>(!a g!>)!f | % 33
+!prall!e^d e4) !,!| !<(!(cd e4) | (fg a4) | (^de ^f4) | % 37
+(^ga b4!<)!) !,!| [K:A]!mp!(bc' d'f' e'd' | c'b c'g af) | (!prall!ed Gf) .e2 | % 41
+(!prall!ec Af) .e2 !,!| !p!!<(!(bc' d'!<)!!>(!f' e'!>)!d' | c'b c'g af) | (!prall!ed Gf eG | % 45
+A2) z2 (E2 | [K:C]!p!AB c4) | (de f4) | !<(!(Bc d!<)!!>(!a g!>)!f | % 49
+!prall!e^d e4) !,!| !<(!(cd e4) | (fg a4) | (^de ^f4) | % 53
+(^ga b4!<)!) !,!| [K:A]!mf!(bc' d'f' e'd' | c'b c'g af) | (!prall!ed Gf) .e2 | % 57
+(!prall!ec Af) .e2 !,!| !p!!<(!(bc' d'!<)!!>(!f' e'!>)!d' | c'b c'g af) | (!prall!ed Gf eG | % 61
+A2) z2 (E2 | [K:C]!pp!AB c4) | (de f4) | !<(!(Bc d!<)!!>(!a g!>)!f | % 65
+!prall!e^d e4) !,!| (AB c4) | (de f4) | !<(!(Bc d!<)!!>(!a g!>)!B | % 69
+c2) z2 (E2 | !mp!AB c4) | (de f4) | z!<(!(e ^de b!<)!=d | % 73
+c4) z2 | !mf!z(c' ba gf | "^rit."!dim!ed ^cd ef | e2 ^de f^G | % 77
+!p!A4) z2 |] % 81

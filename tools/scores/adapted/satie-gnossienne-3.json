@@ -1,0 +1,18 @@
+{
+  "title": "Gnossienne no. 3",
+  "subtitle": "Lent · originally for piano",
+  "composer": "Erik Satie",
+  "key": "a",
+  "bpm": 66,
+  "beat": 1,
+  "palette": ["#1f2a3c", "#7c8fb5", "#ecd9a8"],
+  "ambience": "stars",
+  "trim": {"flute": 1},
+  "about": "The strangest of the three that Satie published first, written in 1890 without time signature or barlines; the ones here are ours, so that you can read it. The tune moves by D sharp and F sharp over a plain chord of A minor, and that rub is the whole charm: do not hide it. The notes that repeat in pairs under a slur are tongued very softly, without cutting the air. The piano keeps every bass and every chord. The tune is at its own pitch, except in bars 30 to 34, marked “Very lost”, where the wandering scale comes back an octave higher. Satie also asks you to “open your head” and, at the end, to “bury the sound”: go out little by little.",
+  "rights": "Work in the public domain. Arranged for flute and piano for this app from a transcription of the MuseScore community in the PDMX dataset, given to the public domain (CC0), and corrected with the edition of Frédéric Duperray in Mutopia, under CC BY-SA 4.0; the arrangement has the same licence.",
+  "es": {
+    "title": "Gnossienne n.º 3",
+    "subtitle": "Lent · original para piano",
+    "about": "La más extraña de las tres que Satie publicó primero, escrita en 1890 sin compás ni barras; las de aquí son nuestras, para que se pueda leer. La melodía se mueve por re sostenido y fa sostenido sobre un simple acorde de la menor, y en ese roce está toda la gracia: no lo escondas. Las notas que se repiten de dos en dos bajo una ligadura se pican muy suave, sin cortar el aire. El piano conserva todos los bajos y todos los acordes. La melodía va a su altura, menos en los compases 30 a 34, donde pone «Muy perdido» y la escala errante vuelve una octava más arriba. Satie te pide también que «abras la cabeza» y, al final, que «entierres el sonido»: apágate poco a poco."
+  }
+}

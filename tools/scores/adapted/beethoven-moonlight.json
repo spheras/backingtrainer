@@ -1,0 +1,18 @@
+{
+  "title": "Moonlight Sonata",
+  "subtitle": "Op. 27 no. 2, first movement · originally for piano, in C sharp minor",
+  "composer": "Ludwig van Beethoven",
+  "key": "e",
+  "bpm": 54,
+  "beat": 1,
+  "palette": ["#171f3a", "#7f92bd", "#eef0f6"],
+  "ambience": "stars",
+  "about": "Beethoven published it in 1802 as a “sonata almost like a fantasy”; the moonlight is a name that a poet gave it later. The flute sings the slow voice above the triplets, a minor third higher than on the piano, and in the middle it takes the great wave of the arpeggios while the piano holds the harmony; when the tune returns, it is an octave higher. Everything is very soft: keep the air moving through the long notes, and place the short note of each dotted figure late, just before the next one.",
+  "rights": "Work in the public domain. Arranged for flute and piano for this app from a transcription of the MuseScore community in the PDMX dataset, given to the public domain (CC0), itself an arrangement for flute and piano, corrected here after the original.",
+  "es": {
+    "title": "Sonata «Claro de luna»",
+    "subtitle": "Op. 27 n.º 2, primer movimiento · original para piano, en do sostenido menor",
+    "about": "Beethoven la publicó en 1802 como «sonata casi una fantasía»; lo del claro de luna se lo puso un poeta años después. La flauta canta la voz lenta por encima de los tresillos, una tercera menor más aguda que en el piano, y en el centro toma la gran ola de los arpegios mientras el piano sostiene la armonía; cuando vuelve la melodía, suena una octava más arriba. Todo es muy suave: no dejes que el aire se pare en las notas largas, y coloca tarde la nota corta de cada puntillo, justo antes de la siguiente."
+  },
+  "excused": {"beat": "Beethoven writes alla breve, but it goes so slowly that everybody counts the four beats of the triplets"}
+}

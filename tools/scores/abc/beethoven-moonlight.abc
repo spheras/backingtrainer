@@ -1,0 +1,26 @@
+% The tune, and in bars 33-37 and 62-63 the arpeggios that Beethoven leaves alone; a minor third higher than the original
+X:1
+T:Moonlight Sonata, first movement
+C:Ludwig van Beethoven
+M:2/2
+L:1/8
+K:G
+V:1
+z8 | z8 | z8 | z8 | % 1
+"^Adagio sostenuto"z6 !pp!MB3/2MB/2 | MB6!,! MB3/2MB/2 | (B4 !<(!c4 | !<)!B4)!,! !>(!(A2 d2 | % 5
+G4) !>)!z4 | z6 M_B3/2M_B/2 | M_B6!,! M_B3/2M_B/2 | (M_B6 A2 | % 9
+A4 _B2 G2)!,! | (MA4 MA4 | D4) z2 !p!Md2 | !<(!(_e6 !<)!^c2) | % 13
+!>(!d6 !>)!!,!Md2 | !<(!(_e6 !<)!^c2) | !>(!d4!,! !>)!(d4 | d4 c4) | % 17
+!pp!(_B4 =A4 | E4)!,! (ME2 ME2) | A4 z2 Me3/2Me/2 | Me6!,! Me3/2Me/2 | % 21
+!cresc!(e4 ^d2 e2 | f6)!,! f2 | (g4 f2 e2) | !p!(^d2 B2 c2 A2) | % 25
+z8 | z2 !pp!(e2 g2 e2) | z8 | z8 | % 29
+z2 !<(!(3(GEB (3GeB (3geb) | (3(E^AG (3^cAe (3cge (3^ag!<)!^c')!,! | !mp!(3(A^dc (3fda (3fc'a (3^d'c'f' | !>(!(3^d'ac' (3fa^d (3fc^d (3AcF | % 33
+!>)!(3A^DF (3CD)z !pp!(F2 E2 | ^D4)!,! (f2 e2 | ^d4)!,! (=f2 e2 | ^d4) (e4- | % 37
+e4 ^d4 | e4) z2 !pp!Mb3/2Mb/2 | Mb6!,! Mb3/2Mb/2 | (b4 !<(!c'4 | % 41
+!<)!b4)!,! !>(!(a2 d'2 | g4) !>)!z2 Md3/2Md/2 | Md6!,! Md2 | !<(!(d4 ^d2 e2 | % 45
+f4 !<)!g4)!,! | !>(!(=f4 ^d4 | !>)!!pp!e6)!,! e2 | (=f6 ^d2 | % 49
+e6)!,! e2 | (=f6 ^d2 | e4)!,! (Me4 | =d6)!,! !cresc!(d2 | % 53
+c2 c2 B2 B2) | (A4 B2 c2)!,! | !>(!(B4 B4 | !>)!!p!E6) z2 | % 57
+z8 | z2 !pp!!<(!(3(BGe (3Bge (3bg!<)!e | !>(!(3^dfc (3dAc (3FAC ^D2)!>)! | z8 | % 61
+z8 | z8 | z8 | z4 "^sempre pp"!ppp!G4 | % 65
+HE8 |] % 69

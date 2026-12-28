@@ -1,0 +1,18 @@
+{
+  "title": "Air on the G string",
+  "subtitle": "Orchestral Suite no. 3, BWV 1068 · originally for strings",
+  "composer": "Johann Sebastian Bach",
+  "key": "D",
+  "bpm": 44,
+  "beat": 1,
+  "palette": ["#2c3550", "#b89f6b", "#f7ecd2"],
+  "ambience": "none",
+  "pedal": false,
+  "about": "It is the second movement of a suite for orchestra; the name “on the G string” comes from an arrangement for violin made in the 19th century. You play the part of the first violins, in its key and at its pitch, and the piano has the other three voices just as Bach wrote them. The bass walks in quavers and never stops: listen to it and let it carry the long notes, which begin from nothing and grow. Each half is played twice; make the second time softer.",
+  "rights": "Work in the public domain. Arranged for flute and piano for this app from a transcription of the MuseScore community in the PDMX dataset, marked as in the public domain.",
+  "es": {
+    "title": "Aria de la suite en re",
+    "subtitle": "Suite orquestal n.º 3, BWV 1068 · original para cuerda",
+    "about": "Es el segundo movimiento de una suite para orquesta; el apodo «en la cuerda de sol» viene de un arreglo para violín del siglo XIX. Tocas la parte de los primeros violines, en su tono y a su altura, y el piano lleva las otras tres voces tal como las escribió Bach. El bajo camina en corcheas y no se para nunca: escúchalo y deja que sostenga las notas largas, que nacen de la nada y crecen. Cada mitad se toca dos veces; haz la segunda más suave."
+  }
+}

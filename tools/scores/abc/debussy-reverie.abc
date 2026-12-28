@@ -1,0 +1,34 @@
+% PDMX: the piano copy, whose bars 23-24, 53, 55, 94 and 98 are broken, mended with the one for flute, violin and cello. In the original key; the tune of the left hand goes two octaves higher in bars 39-48, and one in bars 69-70
+X:1
+T:Rêverie
+C:Claude Debussy
+M:4/4
+L:1/8
+K:F
+V:1
+"^Andantino"z8 | z8 | !p!(g4 d4- | d2 ef g2 ed)!,! | % 1
+((3e2c2e2 d4- | d4 B2 d2)!,! | (e2 f2 c4- | c4 G4)!,! | % 5
+!>(!A8- | !>)!A6 z2 | !p!(a4 e4- | e2 ce d2 BG)!,! | % 9
+(a4 e4- | e2 ce d2 BG)!,! | (g4 d4- | d2 Bd c2 AG)!,! | % 13
+!>(!(A2 EA F2 DF | D4 !>)!C3) z | !p!(c'4 g4- | g2 ab c'2 ag)!,! | % 17
+((3a2f2a2 g4- | g4 _e2 g2)!,! | !cresc!(a2 b2 f4- | f4 a2 b2)!,! | % 21
+(c'2 d'2 a4- | a4 b2 d'2)!,! | !mf!(f'4 !>(!^c'3) !>)!z | z2 !p!(!<(!de f2) (f!<)!a) | % 25
+!mf!(f'4 !>(!^c'3) !>)!z | z2 !p!(de f2) (fa | f2)!,! !>(!(DE F2 FA | F4 D4- | % 29
+!>)!D2 C2)!,! !p!(c4 | ce gc' ge cG) | z8 | z8 | % 33
+z8 | z8 | "^expressif"!p!(c'2 ba g4- | g2 ab c'2 c'_e')!,! | % 37
+!<(!(=e'8- | e'4 ^d'2 !<)!e'2)!,! | !mf!(g'2 f'e' d'4- | d'4 e'2 f'2)!,! | % 41
+(f'2 e'd' c'4- | c'4 d'2 e'2)!,! | !dim!(e'2 d'c' b4- | b4 a2 g2 | % 45
+!p!f6) z2 | z8 | !p!(f2 e2) (e2 f2) | (f2 e2) Me4 | % 49
+z8 | z8 | !pp!(f2 e2) (e2 (3fga | (3faf e2) Me4 | % 53
+z8 | z8 || [K:E]"^Un peu plus vite"!mp!(f2 g2 e2 c'2 | f2 (3gfg e2 B2)!,! | % 57
+(G2 B2 G2 E2 | F4 c4)!,! | !mp!!<(!(f2 g2 e2 c'2 | f2 (3gfg e2 !<)!b2)!,! | % 61
+!mf!(c'2 e'2 d'2 b2 | c'2 e'2 f'2 b2)!,! | !dim!(c'2 e'2 d'2 b2 | c'2 e'2 f'2 b2)!,! || % 65
+[K:C]!p!(d2 e2 c2 a2 | d2 (3ede c3) z | z8 | z8 | % 69
+!pp!(d2 (3ede c4)!,! | "^a piacere"!<(!((3ceg (3_bc'!<)!e' !>(!(3g'e'c' (3_bge | [M:3/4]c_B !>)!GE) z2 | [K:F][M:4/4]"^Tempo I"!p!(g4 d4- | % 73
+d2 ef g2 ed)!,! | ((3e2c2e2 d4- | d4 B2 d2)!,! | (e2 f2 c4- | % 77
+c4 G4)!,! | !>(!A8- | !>)!A6 z2 | !mp!(a4 e4- | % 81
+e2 ce d2 BG)!,! | (a4 e4- | e2 ce d2 BG)!,! | !mf!(g4 d4- | % 85
+d2 Bd c2 AF)!,! | !mp!(g4 d4- | !dim!d2 Bd c2 d2)!,! | z8 | % 89
+z8 | !p!(B2 A2) (A2 (3BdB | A2 G2 F3) z | !pp!(b2 a2) (a2 b2) | % 93
+(b2 a2) Ma4!,! | (b2 a2) "^rall. e perdendosi"(a2 (3bd'b | a4 g4)!,! | !ppp!a8- | % 97
+a8 |] % 101

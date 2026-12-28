@@ -1,0 +1,35 @@
+% PDMX: every bass and every chord of the original, put back in time by hand (in the copy the accompaniment was stretched).
+% The pedal changes with the bass, which is ours
+M:4/4
+L:1/8
+K:Am
+V:rh piano w=0.95
+!pp!z2 [CEA]4 [CEA]2 | z2 [CEA]4 [CEA]2 | z2 [G,B,E]4 [G,B,E]2 | z2 [G,B,E]4 [G,B,E]2 | % 1
+!ppp!!,!z2 [CEA]4 [CEA]2 | z2 [CEA]4 [CEA]2 | z2 [G,B,E]4 [G,B,E]2 | !p!!,!z2 [A,DF]4 [A,DF]2 | % 5
+z2 [^G,B,E]4 [^G,B,E]2 | !pp!!,!z2 [A,DF]4 [A,DF]2 | z2 [A,DF]4 [A,DF]2 | !,!z2 [A,DF]4 [A,DF]2 | % 9
+z2 [A,DF]4 [A,DF]2 | !pp!z2 [A,CE]4 [A,CE]2 | !to:.94!z2 [A,CE]4 [A,CE]2 | !at!!p!!,!z2 [G,B,E]4 [G,B,E]2 | % 13
+z2 [G,B,E]4 [G,B,E]2 | z2 [^F,B,D]4 [^F,B,D]2 | z2 [^F,B,D]4 [^F,B,D]2 | !pp!!,!z2 [G,B,E]4 [G,B,E]2 | % 17
+z2 [G,B,E]4 [G,B,E]2 | z2 [^F,B,D]4 [^F,B,D]2 | !to:.93!!ppp!!,!z2 [A,^C^F]4 [A,^C^F]2 | !at!!pp!!,!z2 [G,B,E]4 [G,B,E]2 | % 21
+z2 [G,B,E]4 [G,B,E]2 | z2 [G,B,E]4 [G,B,E]2 | !,!z2 [G,B,E]4 [G,B,E]2 | !pp!z2 [^F,B,D]4 [^F,B,D]2 | % 25
+!to:.94!z2 [^F,B,D]4 [^F,B,D]2 | !at!!ppp!!,!z2 [G,B,E]4 [G,B,E]2 | z2 [G,B,E]4 [G,B,E]2 | z2 [G,B,E]4 [G,B,E]2 | % 29
+!,!z2 [G,B,E]4 [G,B,E]2 | z2 [^F,B,D]4 [^F,B,D]2 | !pp!!,!z2 [A,CE]4 [A,CE]2 | z2 [A,CE]4 [A,CE]2 | % 33
+!ppp!!,!z2 [_A,CF]4 [_A,CF]2 | z2 [_A,CF]4 [_A,CF]2 | !p!!,!z2 [_A,CF]4 [_A,CF]2 | z2 [_A,CF]4 [_A,CF]2 | % 37
+!pp!!,!z2 [A,DF]4 [A,DF]2 | z2 [A,DF]4 [A,DF]2 | !pp!!,!z2 [_A,CF]4 [_A,CF]2 | z2 [_A,CF]4 [_A,CF]2 | % 41
+!to:.92!!ppp!!,!z2 [A,DF]4 [A,DF]2 | !at!!pp!!,!z2 [CEA]4 [CEA]2 | z2 [CEA]4 [CEA]2 | z2 [G,B,E]4 [G,B,E]2 | % 45
+z2 [G,B,E]4 [G,B,E]2 | !ppp!!,!z2 [CEA]4 [CEA]2 | z2 [CEA]4 [CEA]2 | z2 [G,B,E]4 [G,B,E]2 | % 49
+!to:.88!!ppp!!,!z2 [A,CE]4 [A,CE]2 | !to:.72!z2 [A,CE]4 [A,CE]2 |] % 53
+V:lh piano clef=bass w=1.05
+!P!A,,8 | !P!A,,8 | !P!E,,8 | !P!E,,8 | % 1
+!P!A,,8 | !P!A,,8 | !P!E,,8 | !P!D,8 | % 5
+!P!E,,8 | !P!D,,8 | !P!D,,8 | !P!D,,8 | % 9
+!P!D,,8 | !P!A,,,8 | !P!A,,8 | !P!E,,8 | % 13
+!P!E,,8 | !P!B,,,8 | !P!B,,,8 | !P!E,,8 | % 17
+!P!E,,8 | !P!B,,,8 | !P!^F,,,8 | !P!E,,8 | % 21
+!P!E,,8 | !P!E,,8 | !P!E,,8 | !P!B,,,8 | % 25
+!P!B,,,8 | !P!E,,8 | !P!E,,8 | !P!E,,8 | % 29
+!P!E,,8 | !P!B,,,8 | !P!A,,,8 | !P!A,,8 | % 33
+!P!F,,8 | !P!F,,8 | !P!F,,8 | !P!F,,8 | % 37
+!P!D,,8 | !P!D,,8 | !P!F,,8 | !P!F,,8 | % 41
+!P!D,,8 | !P!A,,8 | !P!A,,8 | !P!E,,8 | % 45
+!P!E,,8 | !P!A,,8 | !P!A,,8 | !P!E,,8 | % 49
+!P!A,,,8 | !P!A,,8 |] % 53

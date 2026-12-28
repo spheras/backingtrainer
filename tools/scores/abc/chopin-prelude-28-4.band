@@ -1,0 +1,19 @@
+M:2/2
+L:1/8
+K:G
+V:rh piano
+!t:58!!p!z2 | E E E E E E E E | E E E E _E E E E | _E E E E D D D D | % 1
+D D D D D D ^C C | C C C C C C C C | C C C C C C C C | C C C C C C C C | % 5
+C C C C z4 | z8 | !to:.95!z8 | !at!z8 | % 9
+!to:.88!z8 | !at!!p!E E E E E E E E | E E E E !cresc!_E E E E | !to:1.13!_E E D D D D D D | % 13
+D D ^C C z4 | !at!!f!z [CFA] [CFA] [CFA] [^DF] E E E | !to:.88!!dim![CE] [CE] z C z4 | !at!!p!z8 | % 17
+z8 | !to:.92!!dim!z8 | z8 | z4 Hz4 | % 21
+!at!!to:.8!!pp!z8 | z8 |] % 25
+V:lh piano clef=bass
+z2 | [G,B,] [G,B,] [G,B,] [G,B,] [G,B,] [G,B,] [G,B,] [G,B,] | [F,A,] [F,A,] [F,A,] [F,A,] [F,A,] [F,A,] [F,A,] [F,A,] | [=F,A,] [F,A,] [F,A,] [F,A,] [F,A,] [F,A,] [F,^G,] [F,G,] | % 1
+[E,^G,] [E,G,] [E,G,] [E,G,] [E,=G,] [E,G,] [E,G,] [E,G,] | [E,G,] [E,G,] [E,G,] [E,G,] [E,F,] [E,F,] [E,F,] [E,F,] | [E,F,] [E,F,] [E,F,] [E,F,] [^D,F,] [D,F,] [D,F,] [D,F,] | [D,F,] [D,F,] [D,F,] [D,F,] [D,F,] [D,F,] [D,F,] [D,F,] | % 5
+[D,=F,] [D,F,] [D,F,] [D,F,] [D,F,B,] [D,F,B,] [D,F,B,] [D,F,B,] | [C,E,B,] [C,E,B,] [C,E,A,] [C,E,A,] [C,E,A,] [C,E,A,] [C,E,A,] [C,E,A,] | [B,,E,A,] [B,,E,A,] [B,,^D,A,] [B,,D,A,] [C,E,A,] [C,E,A,] [C,E,A,] [C,E,A,] | [B,,^D,A,] [B,,D,A,] [B,,D,A,] [B,,D,A,] [C,E,A,] [C,E,A,] [C,E,A,] [C,E,A,] | % 9
+[B,,^D,A,]2 z2 z4 | [G,B,] [G,B,] [G,B,] [G,B,] [G,B,] [G,B,] [G,B,] [G,B,] | [F,A,] [F,A,] [F,A,] [F,A,] [=F,A,] [F,A,] [F,A,] [F,A,] | [=F,_A,] [F,A,] [F,A,] [F,A,] [E,^G,] [E,G,] [E,G,] [E,G,] | % 13
+[E,G,] [E,G,] [E,G,] [E,G,] [^C,E,^A,] [C,E,A,] [=C,E,=A,] [C,E,A,] | [B,,,B,,] A, A, A, [G,B,] [G,B,] [G,B,] [G,B,] | A, A, A,, [E,F,] [B,,E,B,] [B,,E,B,] [C,E,A,] [C,E,A,] | [B,,E,B,] [B,,E,B,] [B,,E,B,] [B,,E,B,] [C,E,A,] [C,E,A,] [C,E,A,] [C,E,A,] | % 17
+[B,,E,B,] [B,,E,B,] [B,,E,B,] [B,,E,B,] [B,,^D,B,] [B,,D,B,] [B,,D,A,] [B,,D,A,] | [C,G,] [C,G,] [C,G,] [C,G,] [C,_B,] [C,B,] [C,E,A,] [C,E,A,] | [B,,E,A,] [B,,E,A,] [B,,E,^G,] [B,,E,G,] [B,,E,=G,] [B,,E,G,] [B,,E,G,] [B,,E,G,] | [_B,,C,G,]4 Hz4 | % 21
+[B,,,B,,E,F,B,]4 [B,,,F,,B,,^D,F,B,]4 | H[E,,,E,,E,G,B,]8 |] % 25

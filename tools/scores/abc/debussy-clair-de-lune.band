@@ -1,0 +1,78 @@
+% DCML: everything that the flute does not play. The marks of tempo and pedal are in a voice of their own, under the left hand
+M:9/8
+L:1/8
+K:D
+V:rh piano
+x2 f- f3 d3- | d c d c6- | % 1
+c B c x6 & x3 B6- | B A B A6 | % 3
+G6 G3 | E6 E3 | % 5
+D6- D3 | B,6 A,3 | % 7
+x3 f3 d3- | d x8 & x [GB]2- [GB]6 | % 9
+x D E A3 F3 & x A2 d3 d3 | x [GB]2- [GB]6 | % 11
+x D E B3/2 A3/2- A3/2 F3/2 & x A2 f6 | x [FB]2- [FB]6 | % 13
+x3/2 M[fb]3/2- [fb] M[eb] M[eb] M[eb] M[db] M[db] | M[db] M[cgb] M[cgb] M[cgb]3/2 M[db]3/2 M[Bg]3 | % 15
+x3/2 M[fb]3/2- [fb] [gb] [fb] [eb] [fb] [eb] | [db] [eb] [db] [cb]3/2 [db]3/2 [Bg]3- | % 17
+[Bg]3/2 G3/2 [Ae]3/2 c3/2 [Bg]3/2 G3/2 | x M[Gce] M[Gce] M[Gce] M[Gce] M[Ace] M[Gce]3 | % 19
+x3/2 G3/2 A3/2 d3/2 B3/2 G3/2 & x3/2 d9/2 g3 | x M[GBe] M[GBe] M[GBe] M[GBe] M[Acf] M[GBe]3 | % 21
+x3/2 G3/2 A3/2 e3/2 d3/2 B3/2 & x3/2 [Bd]9/2 [gb]3 | x [Bg] [Bg] [Bg] [Bg] [ca] [Bg] [db] [eb] | % 23
+MR[ad']6 MR[ad']3 | MR[ad']6 R[Ae]3 | % 25
+F6 x3 & x6 A3 | F6 A2 x | % 27
+F2 A d3 F2 d | e d B B3 x3 & x3 ^G F D D3/2 B,3/2 | % 29
+x8 A/2 F/2 & x8 f | x8 A/2 F/2 | % 31
+x7/2 G/2 B/2 x/2 G/2 B/2 x/2 G/2 B/2 x/2 G/2 B/2 | z9 | % 33
+f6 a2 x | f6 a2 x | % 35
+[K:F]x3/2 d/2 x/2 f/2 x3/2 f/2 x/2 a/2 x3/2 a/2 x/2 c'/2 | z9 | % 37
+x8 d'' | z9 | % 39
+d' c' b a3/2 g3/2- g f e | d c B A G F- F E D & x6 B,3 | % 41
+[K:D]D6 E2 [EG] & G,2 A, B,2 D C3 | D6 E2 [EG-] & G,2 A, B,2 D C3 | % 43
+[DG] [Ac] [GB] G3 G3 & x3 D B, D B, C E | [DG] [Ac] [GB] G3 G3 & x3 D B, D B, C E | % 45
+x/2 E/2 G/2 B/2 G/2 E/2 x/2 E/2 G/2 B/2 G/2 E/2 C/2 E/2 G/2 B/2 c/2 e/2 | x/2 E/2 G/2 B/2 G/2 E/2 x/2 E/2 G/2 B/2 G/2 E/2 C/2 E/2 G/2 B/2 c/2 e/2 | % 47
+z9 | z9 | % 49
+x3 f'3 x3 | x c' d' c'6- | % 51
+c' b c' b3/2 d'3/2- d'3/2 b3/2- | b/2 x/2 a b a6 | % 53
+x g a x6 & x3 g3 f3- | f e f e3 ^A3 | % 55
+x d e x6 & x3 d3 d3 | x B c B3 A3 | % 57
+x3 f3 d3- | d x8 & x [GB]2- [GB]6 | % 59
+x D E [Af]3 [Fd]3 & x A2 x6 | x [FB]2- [FB]6 | % 61
+x3 [DF]3 [A,D]3 & x A,2 x6 | x3 [GB]3 [DG]3 & x [B,D]2 x6 | % 63
+x3 [Aca]3 [CG]3 & x [CG]2 x6 | z9 | % 65
+x3 A3 =F3 | z9 | % 67
+x3 a6 | a6- a3 | % 69
+[f'a']6- [f'a']3 | R[d'f'a']6 x3 |] % 71
+V:lh piano clef=bass
+x [FA]- [FA]- [FA]6 & !pp!!P!x9 | [G^A]6- [GA]3 & !P!x9 | % 1
+[FA]6- [FA]3 & !P!x9 | [EG]6- [EG]3 & !P!x9 | % 3
+E6 E3 & D6 C3 & !P!x6 !P!x3 | D6 C3 & B,6 ^A,3 & !P!x6 !P!x3 | % 5
+B,6- B,3 & A,6 G,3 & !P!x6 !P!x3 | A,6 G,3 & F,6 E,3/2 A,,3/2- & !P!x6 !P!x3/2 !P!x3/2 | % 7
+[D,,A,,] [F,A,] [FA]- [FA]6 & !,!!P!x9 | x [D,G,B,D]2- [D,G,B,D]6 & [G,,D,]6 x3 & !P!x9 | % 9
+x [F,A,]2 [DF]3 [A,D]3 & [F,,D,]6 x3 & !p!!P!x9 | x [D,G,B,D]2- [D,G,B,D]6 & [G,,D,]6 x3 & !P!x9 | % 11
+x [F,=C]2 [CDF]3- [CDF] x2 & A,,6- A,,3 & !<(!!P!x6 !<)!x3 | x E2- E3/2 D3/2- D3 & x [F,B,]2- [F,B,]6 & B,,6 x3 & !P!x3 !to:.94!x6 | % 13
+x3/2 M[FGB]3/2- [FGB] M[EGB] M[EGB] M[EGB] M[DGB] M[DGB] & [E,,,E,,]6 x3 & !at!!,!!pp!!P!x9 | M[DGB] M[CGB] M[CGB] M[CGB]3/2 M[DGB]3/2 M[B,DG]3 & !P!x9 | % 15
+x3/2 M[FGB]3/2- [FGB] [GBe] [FGB] [EGB] [FGB] [EGB] & [E,,,E,,B,,]6 x3 & !P!x9 | [DGB] [EGB] [DGB] [CGB]3/2 [DGB]3/2 [B,EG]3 & !P!x6 !P!x3 | % 17
+x3 [CE]3 [EG]3 & [A,,,A,,]9 & x3/2 G,3/2 A,3/2 C3/2 B,3/2 G,3/2 & !p!!cresc!!to:1.15!!P!x9 | x M[G,CE] M[G,CE] M[G,CE] M[G,CE] M[A,CE] M[G,CE]3 & [^A,,,^A,,]6 x3 & !P!x9 | % 19
+x3/2 [B,D]9/2 [DG]3 & [B,,,B,,]9 & x3/2 G,3/2 A,3/2 D3/2 B,3/2 G,3/2 & !P!x9 | x M[G,B,E] M[G,B,E] M[G,B,E] M[G,B,E] M[A,CF] M[G,B,E]3 & [C,,C,]9 & !P!x9 | % 21
+x3/2 [B,D]9/2 [GB]3 & [D,,D,]9 & x3/2 G,3/2 A,3/2 E3/2 D3/2 B,3/2 & !mp!!P!x9 | x [B,DG] [B,DG] [B,DG] [B,DG] [CEA] [B,DG] [DGB] [EGB] & [E,,E,]6 x3 & !cresc!!P!x9 | % 23
+MR[FAdf]6 MR[=FABd=f]3 & !at!!,!!mf!!to:.88!!P!x6 !P!x3 | MR[EGAde]6 R[A,EGc]3 & !dim!!P!x6 !P!x3 | % 25
+D,,/2 A,,/2 D,/2 F,/2 A,/2 D/2 F,,/2 C,/2 F,/2 A,/2 C/2 F/2 A,,/2 =F,/2 A,/2 =C/2 =F/2 A/2 & D,,3 F,,3 A,,3 & !t:82!!,!!pp!!P!x3 !P!x3 !P!x3 | D,,/2 A,,/2 D,/2 F,/2 A,/2 D/2 F,,/2 C,/2 F,/2 A,/2 C/2 F/2 A,,/2 =F,/2 A,/2 =C/2 x/2 =F/2 & D,,3 F,,3 A,,3 & !P!x3 !P!x3 !P!x3 | % 27
+D,,/2 A,,/2 D,/2 F,/2 A,/2 D/2 F/2 A/2 F/2 D/2 A,/2 F,/2 A,/2 F,/2 D,/2 A,,/2 D,/2 A,,/2 & !<(!!P!x6 !P!x3 | E,,/2 B,,/2 E,/2 ^G,/2 B,/2 E/2 ^G/2 E/2 B,/2 G,/2 E,/2 B,,/2 E,,/2 B,,/2 E,/2 G,/2 E,/2 B,,/2 & !<)!!P!x6 !P!x3 | % 29
+A,,/2 E,/2 G,/2 B,/2 C/2 G/2 G,,/2 D,/2 G,/2 B,/2 D/2 G/2 F,,/2 C,/2 F,/2 A,/2 C & A,,3 G,,3 F,,3 & !,!!pp!!P!x3 !P!x3 !P!x3 | A,,/2 E,/2 G,/2 B,/2 C/2 G/2 G,,/2 D,/2 G,/2 B,/2 D/2 G/2 F,,/2 C,/2 F,/2 A,/2 C & A,,3 G,,3 F,,3 & !P!x3 !P!x3 !P!x3 | % 31
+E,,/2 B,,/2 E,/2 G,/2 B,/2 E/2 G3/2 F3/2 ^D3/2 E3/2 & E,,3 x6 & !p!!P!x9 | ^D/2 G/2 B/2 B/2 g/2 b/2 E/2 G/2 B/2 B/2 g/2 b/2 C/2 ^E/2 A/2 c/2 ^e/2 a/2 & ^D3 E3 A,3 & !P!x3 !P!x3 !P!x3 | % 33
+D,/2 A,/2 D/2 F/2 A/2 d/2 A,/2 C/2 F/2 A/2 c/2 f/2 =C/2 =F/2 A/2 =c/2 =f/2 a/2 & D,3 F,3 A,3 & !,!!cresc!!P!x3 !P!x3 !P!x3 | D,/2 A,/2 D/2 F/2 A/2 d/2 A,/2 C/2 F/2 A/2 c/2 f/2 =C/2 =F/2 A/2 =c/2 x/2 =f/2 & D,3 F,3 A,3 & !P!x3 !P!x3 !P!x3 | % 35
+[K:F]D/2 F/2 A/2 c3/2 F/2 A/2 c/2 d3/2 A/2 c/2 d/2 f3/2 & C3 D3 F3 & !t:88!!mp!!P!x3 !P!x3 !P!x3 | A/2 B/2 d/2 a/2 d'/2 b/2 G/2 B/2 d/2 g/2 d'/2 b/2 G/2 B/2 d/2 g/2 d'/2 b/2 & A3 G3 ^F3 & !cresc!!P!x3 !P!x3 !P!x3 | % 37
+G/2 B/2 d/2 g/2 d'/2 b/2 G/2 B/2 d/2 g/2 d'/2 b/2 F/2 B/2 d/2 f/2 d''/2 d'/2 & F3 E3 D3 & !P!x3 !P!x3 !P!x3 | C/2 E/2 G/2 G/2 d/2 B/2 B,/2 D/2 F/2 G/2 d/2 B/2 A,/2 D/2 F/2 B/2 f/2 b/2 & C3 B,3 A,3 & !,!!P!x3 !P!x3 !P!x3 | % 39
+G,/2 D/2 F/2 G/2 B/2 d/2 f/2 g/2 f/2 d/2 B/2 G/2 F/2 G/2 F/2 D/2 B,/2 G,/2 & G,6- G,3 & !mf!!to:.86!!P!x3 !P!x3 !P!x3 | G,,/2 D,/2 F,/2 G,/2 B,/2 D/2 F/2 D/2 B,/2 G,/2 F,/2 D,/2 G,,/2 D,/2 G,,/2 D,/2 G,,/2 D,/2 & !dim!!P!x3 !P!x3 !P!x3 | % 41
+[K:D]A,,/2 E,/2 A,,/2 E,/2 A,,/2 E,/2 A,,/2 E,/2 A,,/2 E,/2 A,,/2 E,/2 A,,/2 E,/2 A,,/2 E,/2 A,,/2 E,/2 & !t:76!!,!!pp!!P!x3 !P!x3 !P!x3 | A,,/2 E,/2 A,,/2 E,/2 A,,/2 E,/2 A,,/2 E,/2 A,,/2 E,/2 A,,/2 E,/2 A,,/2 E,/2 A,,/2 E,/2 A,,/2 E,/2 & !P!x3 !P!x3 !P!x3 | % 43
+A,,/2 E,,/2 A,,/2 E,/2 A,,/2 E,/2 A,/2 E,/2 A,/2 E/2 A,/2 E,/2 A,/2 E,/2 A,,/2 E,/2 A,,/2 E,,/2 & !P!x3 !P!x3 !P!x3 | A,,/2 E,,/2 A,,/2 E,/2 A,,/2 E,/2 A,/2 E,/2 A,/2 E/2 A,/2 E,/2 A,/2 E,/2 A,/2 E,/2 A,/2 E,/2 & !P!x3 !P!x3 !P!x3 | % 45
+D6 x3 & G,2 A, B,2 D C3 & !,!!P!x3 !P!x3 !P!x3 | D6 x3 & G,2 A, B,2 D C3 & !P!x3 !P!x3 !P!x3 | % 47
+G/2 B/2 d/2 e/2 g/2 b/2 G/2 B/2 d/2 e/2 g/2 c'/2 G/2 B/2 d/2 e/2 g/2 b/2 & G6- G3 & !p!!P!x3 !P!x3 !P!x3 | G/2 ^A/2 d/2 e/2 g/2 ^a/2 G/2 A/2 d/2 e/2 g/2 =c'/2 G/2 A/2 d/2 e/2 g/2 a/2 & G6 G3 & !dim!!to:.88!!P!x3 !P!x3 !P!x3 | % 49
+F/2 A/2 c/2 f/2 a/2 c'/2 x6 & MF6 MF3 & !t:70!!,!!ppp!!P!x9 | F/2 ^A/2 c/2 e/2 f/2 ^a/2 x6 & MF6 MF3 & !P!x9 | % 51
+F/2 A/2 B/2 d/2 f/2 a/2 x6 & MF6 MF3 & !P!x9 | E/2 G/2 A/2 c/2 e/2 g/2 x6 & ME6 ME3 & !P!x9 | % 53
+D/2 E/2 G/2 B/2 d/2 e/2 x3 R[EFAc]3 & MD6 C3 & !P!x6 !P!x3 | C,/2 G,/2 B,/2 C/2 E/2 G/2 B3 [CE]3 & C,6 F,3 & !P!x6 !P!x3 | % 55
+A,/2 B,/2 D/2 F/2 A/2 B/2 x3 R[B,DE]3 & A,6 G,3 & !P!x6 !P!x3 | F,/2 A,/2 B,/2 D/2 F/2 A/2 x3 [G,C]3 & F,6 E,3/2 A,,3/2- & !to:.92!!P!x6 !P!x3/2 !P!x3/2 | % 57
+[D,,A,,] [F,A,] [FA]- [FA]6 & x3 L=C6 & [D,,A,,]6 x3 & !at!!,!!pp!!P!x9 | x [D,G,B,D]2- [D,G,B,D]6 & [G,,D,]6 x3 & !P!x9 | % 59
+x [F,A,]2 [DF]3 D3 & x3 =C3- C3 & A,,6 x3 & !P!x9 | x E2- E3 D3 & x [F,B,]2- [F,B,]6 & B,,6 x3 & !P!x9 | % 61
+F,,6- F,,3 & !P!x9 | x3 E,3 E3 & E,,6 x3 & !P!x9 | % 63
+A,,3/2 E,3/2 x3 A,3 & A,,6 x3 & !P!x6 !P!x3 | D,,/2 A,,/2 D,/2 F,/2 A,/2 D/2 F,,/2 C,/2 F,/2 A,/2 C/2 F/2 D,,/2 A,,/2 D,/2 F,/2 A,/2 D/2 & D,,3 F,,3 D,,3 & !t:68!!,!!pp!!dim!!P!x3 !P!x3 !P!x3 | % 65
+F,,/2 C,/2 F,/2 A,/2 C/2 F/2 A,,/2 =F,/2 A,/2 =C/2 =F/2 G/2 A3 & F,,3 A,,6 & !P!x3 !P!x6 | D,/2 A,/2 D/2 F/2 A/2 d/2 F,/2 C/2 F/2 A/2 c/2 f/2 D,/2 A,/2 D/2 F/2 A/2 d/2 & D,3 F,3 D,3 & !P!x3 !P!x3 !P!x3 | % 67
+F,/2 C/2 F/2 A/2 c/2 f/2 A,/2 =C/2 =F/2 A/2 =c/2 =f/2- f3 & F,3 A,6 & !ppp!!to:.76!!P!x3 !P!x6 | A,/2 =C/2 =F/2 A/2 =c/2 =f/2- f3 A,,3 & A,6 A,,3 & !P!x6 !P!x3 | % 69
+D,,/2 A,,/2 D,/2 F,/2 A,/2 D/2 F A d f a d' & D,,6 x3 & !P!x9 | R[DAdf]6 x3 & !ppp!x9 |] % 71

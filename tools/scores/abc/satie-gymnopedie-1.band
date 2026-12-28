@@ -1,0 +1,46 @@
+% PDMX: every chord of the original; what the flute plays has been taken out of it. The pedal changes with the bass, which is ours
+M:3/4
+L:1/8
+K:D
+V:rh piano w=0.95
+!pp!z2 [B,DF]4 | z2 [A,CF]4 | z2 [B,DF]4 | z2 [A,CF]4 | % 1
+!,!z2 [B,DF]4 | z2 [A,CF]4 | z2 [B,DF]4 | z2 [A,CF]4 | % 5
+!ppp!z2 [B,DF]4 | z2 [A,CF]4 | z2 [B,DF]4 | z2 [A,CF]4 | % 9
+!pp!!,!z2 [B,DF]4 | z2 [A,CF]4 | z2 [B,DF]4 | !to:.95!z2 [A,CF]4 | % 13
+!at!!p!!,!z2 [A,CF]4 | z2 [B,DF]4 | !pp!z2 [G,B,]4 | z2 [B,DG]4 | % 17
+!to:.93!z2 [=F,A,D]4 | !at!!,!!pp!z2 [A,=CE]4 | z2 [G,B,E]4 | z2 [D,G,B,E]4 | % 21
+z2 [=C,E,A,D]4 | !,!!cresc!z2 [=C,F,A,D]4 | z2 [A,=C=F]4 | !p!z2 [A,=CE]4 | % 25
+!dim!z2 [D,G,B,E]4 | !pp!!,!z2 [=C,E,A,D]4 | z2 [=C,F,A,D]4 | !<(!z2 [B,EG]4 | % 29
+!<)!!p!z2 [A,CF]4 | !,!z2 [B,DF]4 | z2 [CEA]4 | !,!z2 [A,CFA]4 | % 33
+!dim!F6 & z2 [B,,A,D]2 [E,B,D]2 | !to:.88![G,=CEA]6 | !pp![D,DFA]6 | !at!!,!!pp!z2 [B,DF]4 | % 37
+z2 [A,CF]4 | z2 [B,DF]4 | z2 [A,CF]4 | !,!z2 [B,DF]4 | % 41
+z2 [A,CF]4 | z2 [B,DF]4 | z2 [A,CF]4 | !ppp!z2 [B,DF]4 | % 45
+z2 [A,CF]4 | z2 [B,DF]4 | z2 [A,CF]4 | !pp!!,!z2 [B,DF]4 | % 49
+z2 [A,CF]4 | z2 [B,DF]4 | !to:.95!z2 [A,CF]4 | !at!!p!!,!z2 [A,CF]4 | % 53
+z2 [B,DF]4 | !pp!z2 [G,B,]4 | z2 [B,DG]4 | !to:.93!z2 [=F,A,D]4 | % 57
+!at!!,!!pp!z2 [A,=CE]4 | z2 [G,B,E]4 | z2 [D,G,B,E]4 | z2 [=C,E,A,D]4 | % 61
+!,!!cresc!z2 [=C,F,A,D]4 | z2 [A,=C=F]4 | !p!z2 [A,=CE]4 | !dim!z2 [D,G,B,E]4 | % 65
+!pp!!,!z2 [=C,E,A,D]4 | z2 [=C,F,A,D]4 | !<(!z2 [B,EG]4 | !<)!!p!z2 [A,D=FA]4 | % 69
+!,!!pp!z2 [A,=C=F]4 | z2 [=CEA]4 | !,!!ppp!!to:.9!z2 [A,=C=FA]4 | =F6 & z2 [B,,A,D]2 [E,B,D]2 | % 73
+!to:.72![G,=CEA]6 | [D,D=FA]6 |] % 77
+V:lh piano clef=bass w=1.05
+!P!G,,6 | !P!D,,6 | !P!G,,6 | !P!D,,6 | % 1
+!P!G,,6 | !P!D,,6 | !P!G,,6 | !P!D,,6 | % 5
+!P!G,,6 | !P!D,,6 | !P!G,,6 | !P!D,,6 | % 9
+!P!G,,6 | !P!D,,6 | !P!G,,6 | !P!D,,6 | % 13
+!P!F,,6 | !P!B,,,6 | !P!E,,6 | !P!E,,6 | % 17
+!P!D,,6 | !P!A,,,6 | !P!D,,6 | !P!D,,6 | % 21
+!P!D,,6 | !P!D,,6 | !P!D,,6 | !P!D,,6 | % 25
+!P!D,,6 | !P!D,,6 | !P!D,,6 | !P!E,,6 | % 29
+!P!F,,6 | !P!B,,,6 | !P!E,,6 | !P!E,,6 | % 33
+!P!E,,6 | !P!A,,6 | !P![D,,A,,]6 | !P!G,,6 | % 37
+!P!D,,6 | !P!G,,6 | !P!D,,6 | !P!G,,6 | % 41
+!P!D,,6 | !P!G,,6 | !P!D,,6 | !P!G,,6 | % 45
+!P!D,,6 | !P!G,,6 | !P!D,,6 | !P!G,,6 | % 49
+!P!D,,6 | !P!G,,6 | !P!D,,6 | !P!F,,6 | % 53
+!P!B,,,6 | !P!E,,6 | !P!E,,6 | !P!D,,6 | % 57
+!P!A,,,6 | !P!D,,6 | !P!D,,6 | !P!D,,6 | % 61
+!P!D,,6 | !P!D,,6 | !P!D,,6 | !P!D,,6 | % 65
+!P!D,,6 | !P!D,,6 | !P!E,,6 | !P!E,,6 | % 69
+!P!E,,6 | !P!E,,6 | !P!E,,6 | !P!E,,6 | % 73
+!P!A,,6 | !P![D,,A,,]6 |] % 77

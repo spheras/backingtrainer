@@ -1,0 +1,15 @@
+% Op. 28 no. 4, in the key of the original. The first half is an octave higher than the piano has it, and the change of octave is made in the run of bar 13, where the line leaps anyway
+X:1
+T:Prelude in E minor
+C:Frédéric Chopin
+M:2/2
+L:1/8
+K:G
+V:1
+"^Largo"!p!(B3/2b/2 | "^espressivo"b6 c'2 | b6) !,!(c'2 | b6 c'2 | % 1
+b6) !,!(_b2 | a6 b2 | a6) !,!(b2 | a6 b3/2a/2 | % 5
+a6) !,!(^g2- | ^g2 !<(!ab !<)!d'!>(!c' ea | f6) !>)!!,!(a2 | f6) !,!({b}a2 | % 9
+!<(!gf cB ^df !<)!(3=dcB | !p!B6 c2 | B6) !,!"^stretto"!cresc!(c2 | B6 c2 | % 13
+B3/2^A/2) (AB/4A/4^^G/4A/4 g2 f3/2e/2) | !f!(e^d c'd) !,!(de gB | !dim!dc (3eEA F3) !,!A | !p!(F6 {B}A2 | % 17
+F6) !,!(F3/2E/2 | "^smorzando"!dim!E6 F2 | E6) !,!(F2 | E4) Hz4 | % 21
+!pp!(E4 ^D4 | HE8) |] % 25

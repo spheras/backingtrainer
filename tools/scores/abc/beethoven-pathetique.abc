@@ -1,0 +1,27 @@
+% The upper voice; the second and the last statements an octave higher, as in the original. In F, a minor third under it
+X:1
+T:Pathétique Sonata, Adagio cantabile
+C:Ludwig van Beethoven
+M:2/4
+L:1/8
+K:F
+V:1
+"^Adagio cantabile"!p!(A2 G2 | c3)!,! (B | Ac !<(!fg | c3) !<)!(^c | % 1
+!>(!d2) (G3/2A/4B/4 | c2 ^F2 | !>)!B2)!,! (A/2G/2F/2E/2) | (G2 (3F/2)C/2F/2(3A/2c/2f/2 | % 5
+!p!(a2 g2 | c'3)!,! (b | ac' !<(!f'g' | c'3) !<)!(^c' | % 9
+!>(!d'2) (g3/2a/4b/4 | c'2 ^f2 | !>)!b2)!,! (a/2g/2f/2e/2) | (g2 f)z/2!mp!A/2- | % 13
+(A2 A/2f/2e/2d/2) | !<(!(a2- a/2f/2e/2d/2)!,! | (a2- a/2f'/2e'/2d'/2) | !<)!!mf!(c'=b-) (!turn!bd'3/4c'/4) | % 17
+!>(!c'2!,! (!turn!d3/2f/4a/4) | ({^ga=b}a/4=g/4e'/2-e'/2d'/4c'/4) (b/4a/4g/4^f/4a/4g/4=f/4d/4) | !>)!!p!cz/2(G/2 E/2G/2E/2C/2) | (MFMF MFMF) | % 21
+Ez2(G3/4c/4) | (c/2=B/2)(B/2A/2) (A/2_A/2)(A/2G/2) | !pp!G4- | G3z | % 25
+!p!(A2 G2 | c3)!,! (B | Ac !<(!fg | c3) !<)!(^c | % 29
+!>(!d2) (G3/2A/4B/4 | c2 ^F2 | !>)!B2)!,! (A/2G/2F/2E/2) | (G2 F)!,!!pp!.c | % 33
+[K:Ab](fa gf | =eb) z .c | (fa gf | f=e) z .c | % 37
+(fa !<(!gf | !<)!!sf!e-)(3(e/2c/2A/2) !sf!a-(3(a/2f/2d/2) | !sf!d'-(3(d'/2b/2g/2) .a.c | !p!d2 z2 | % 41
+!pp!(df ed | c_g3)!,! | (df dc | _c3)!,! (_c | % 45
+_c3 _c | !>(!B3)!,! !>)!B | [K:F]!p!(A2 G2 | c3)!,! (B | % 49
+Ac !<(!fg | c3) !<)!(^c | !>(!d2) (G3/2A/4B/4 | c2 ^F2 | % 53
+!>)!B2)!,! (3(B/2A/2G/2)(3(G/2F/2E/2) | (G2 (3F/2)C/2F/2(3A/2c/2f/2 | !mp!(a2 g2 | c'3)!,! (b | % 57
+ac' !<(!f'g' | c'3) !<)!(^c' | !>(!d'2) (g3/2a/4b/4 | c'2 ^f2 | % 61
+!>)!b2)!,! (3(b/2a/2g/2)(3(g/2f/2e/2) | !p!fz2 (c3/4^c/4 | !<(!d-(3d/2c/2B/2) !<)!!>(!(3(A/2G/2F/2) (E/4B/4G/4E/4) | !>)!(!turn!F3/4A/4c) z (c'3/4^c'/4 | % 65
+!<(!d'-(3d'/2c'/2b/2) !<)!!>(!(3(a/2g/2f/2)(3(e/2b/2e/2 | !>)!f') z (3({c'}b/2a/2b/2)(3(d'/2c'/2b/2) | !pp!a z (3({a}g/2^f/2g/2)(3(b/2a/2g/2) | f z (3({A}G/2^F/2G/2)(3(B/2A/2G/2) | % 69
+F/2z/2F/2z/2 HF2 |] % 73

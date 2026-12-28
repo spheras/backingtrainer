@@ -1,0 +1,16 @@
+% The oboe of the Sinfonia, a fourth higher; the piano plays the plucked strings: the bass, and the chords after the beat
+X:1
+T:Arioso
+C:Johann Sebastian Bach
+M:4/4
+L:1/8
+K:Bb
+V:1
+z8 | z8 | "^Adagio"!mp!d2 (d/2e/2f/2g/2) c2 (c/2d/2e/2f/2) | B!,!(b/2g/2) e2 (e/2c'/2a/2f/2) (ed/2e/2) | % 1
+(dc/2B/2) B z !<(!b2 (b/2g/2a/2!<)!b/2) | !mf!c2 (c/2=e/2g/2b/2)!,! !>(!a2 (a/2f/2d/2c/2) | !>)!!mp!B2 (B/2d/2f/2a/2)!,! g2 (g/2=e/2c/2B/2) | (A/2c/2=e/2f/2) !<(!f2 (f/2g/2b/2!<)!d'/2) !>(!(e3/2f/2) | % 5
+[M:2/4]!>)!f2 z2 | [M:4/4]!p!(d/4c/4d3/2) (d/2e/2f/2g/2) (d3/4c/4c) (c/2d/2e/2f/2) | B!,!(b/2g/2) (ee/4f/4e/4d/4) (e/2c'/2a/2f/2) (f/2ed/4e/4) | ({e/2}dc/2B/2) z2 !<(!b2 (b/2a/4g/4a/2!<)!b/2) | % 9
+!mp!c2 (c/2=e/2g/2b/2)!,! !>(!(b3/4a/4) a3/4a/4 (a/4g/4f/4e/4d/2c/2) | !>)!B(B/4c/4B/4A/4) (B/2d/2f/2a/2)!,! g2 (g/4f/4=e/4f/4g/4e/4c/4B/4) | (A/2c/2=e/2f/2) !<(!f2 (f/2g/4a/4b/4a/4b/4!<)!d'/4) !>(!(f/2ef/2) | !>)!f2 z2 !mf!_a2 (a/2g/4f/4e/4d/4c/2) | % 13
+(c=B) !<(!(B/2c/2d/2e/2) (f/2g/2_a/2!<)!=b/2) !>(!(d'/2f/2) (f/4g/4_a/4g/4) | (f/2e/2(3d/4e/4d/4!>)!c/2)!,! !f!e'2 (e'/2d'/2c'/2d'/4=b/4) c'2- | (c'/2b/2_a/2g/2) (f/2e/2d/2=b/2) (c'/2(3d'/4c'/4b/4c'/2d'/2) !>(!({e'/2}d'3/2c'/2) | c'2-!>)!c'!,!z !p!e2 (e/4f/4e/4d/4e/2c'/2) | % 17
+{e/2}d2 (d/2B/2c/2d/2) !<(!(e/4f/4e/4d/4e/4f/4g/4!<)!_a/4) !>(!(b/2_a/4g/4a/4d/4a/2-) | (_a!>)!g) z/2!p!(c/2d/2e/2) !<(!(3(A/2G/2A/2)(3(B/2A/2B/2) (3(c/2B/2c/2)(3(d/2c/2d/2) | (3(e/2d/2e/2) !<)!c'!,! !mf!(c'/4d/4e/4f/4e/4d/4c/2) (d/2f/2b/2g/2) !>(!(f/2e/2a/2b/2) | (d!>)!c) z2 !mp!d2 (d/4c/4e/4d/4f/4e/4g/2) | % 21
+(g/2c/2) c (c/4B/4d/4c/4e/4d/4f/2) (f/2B/2)!,!!<(!(b/2g/2) (f/2e/2)!<)!e | !mf!(e/2c'/2a/2f/2) (ed/2e/2) !>(!(e/4d/4e/4f/4e/4d/4c/4B/4) (B(3_A/4B/4A/4G/4!>)!A/4)!,! | !p!G2 (G/2A/2A/2B/2) (B/4c/4B/4A/4B/4e/4c/2) ({B/2}A3/2B/2) | B2!,! !<(!(B/2d/2(3g/2=e/2!<)!f/2) !mp!(f/2b/2_e/2d/2) !>(!({Bcd}c3/2B/2) | % 25
+!>)!!p!HB8 |] % 29

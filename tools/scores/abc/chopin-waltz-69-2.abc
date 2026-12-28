@@ -1,0 +1,53 @@
+% Op. 69 no. 2, in the key of the original. The second time, the first phrase of the second part is an octave higher
+X:1
+T:Waltz in B minor
+C:Frédéric Chopin
+M:3/4
+L:1/8
+K:D
+V:1
+"^Tempo di valse"!p!(Lf2- | fg fc dB | ^A4) (Lf2- | fg fc ed | % 1
+B4) !,!(Lf2- | !<(!fg ^ef b!<)!d' | !mf!d'2 ^e2) (Ld'2- | d'2 =e2) !,!(Lc'2- | % 5
+!>(!c'b ^ag f!>)!c | !p!dg fc dB | ^A4) (Lf2- | fg fc ed | % 9
+B4) !,!(f2 | !<(!ff' c'd' ^a!<)!b | !mf!ag Bc de | !>(!gf Bd c!>)!F | % 13
+B^E F^A Bc) | !p!(dg fc dB | ^A4) (Lf2- | fg fc ed | % 17
+B4) !,!(Lf2- | !<(!fg ^ef b!<)!d' | !mf!d'2 ^e2) (Ld'2- | d'2 =e2) !,!(Lc'2- | % 21
+!>(!c'b ^ag f!>)!c | !p!dg fc dB | ^A4) (Lf2- | fg fc ed | % 25
+B4) !,!(f2 | !<(!ff' c'd' ^a!<)!b | !mf!ag Bc de | !>(!gf Bd c!>)!F | % 29
+!p!B2) z!mp!(F B_B) | (_B3A c!<(!e | !<)!!mf!g3f cd) | (f3e Bc | % 33
+!>(!e3d c!>)!B) !,! | !mp!(B3A c!<(!e | !<)!!mf!g3f cd) !,! | (f3e Bc | % 37
+!>(!^A3c G!>)!c | !p!F3) !,!(^A ce | !mf!g3f cd) !,! | (f3e Bc | % 41
+!>(!e3d c!>)!B) !,! | !mp!(B3A c!<(!e | g3f c!<)!d) !,! | !f!(f3e f'e' | % 45
+!>(!d'c' =c'b _b!>)!a | ^g=g fc dB | !p!^A2) z2 (La2 | ^g=g fc ed | % 49
+B2) z2 (La2 | !<(!^g=g ^ef b!<)!d' | !mf!d'2 ^e2) (Ld'2- | d'2 =e2) !,!(Lc'2 | % 53
+!>(!=c'b ^a=a ^g=g | f=f ed c!>)!B | !p!^A4) (Lg2 | fg fc ed | % 57
+B4) !,!!mf!(Lf2 | f'c' d'^a bf | ag Bc eg | !>(!gf Bd c!>)!F | % 61
+!p!B2) z!mf!(f b_b) | (_b3a c'!<(!e' | !<)!!f!g'3f' c'd') !,! | (f'3e' bc' | % 65
+!>(!e'3d' c'!>)!b) !,! | !mf!(b3a c'!<(!e' | !<)!!f!g'3f' c'd') !,! | (f'3e' bc' | % 69
+!>(!^a3c' g!>)!c' | !p!f3) !,!(^A ce | !mf!g3f cd) !,! | (f3e Bc | % 73
+!>(!e3d c!>)!B) !,! | !mp!(B3A c!<(!e | g3f c!<)!d) !,! | !f!(f3e f'e' | % 77
+!>(!d'c' =c'b _b!>)!a | ^g=g fc dB | !p!^A2) z2 (La2 | ^g=g fc ed | % 81
+B2) z2 (La2 | !<(!^g=g ^ef b!<)!d' | !mf!d'2 ^e2) (Ld'2- | d'2 =e2) !,!(Lc'2 | % 85
+!>(!=c'b ^a=a ^g=g | f=f ed c!>)!B | !p!^A4) (Lg2 | fg fc ed | % 89
+B4) !,!!mf!(Lf2 | f'c' d'^a bf | ag Bc eg | !>(!gf Bd c!>)!F | % 93
+!p!B2) z2 !mf!(F2 | [K:B]!mf!de dc de | g4) .f2 !,! | (de dc de | % 97
+g4) .f2 !,! | !f!(f2 d'3/2)d'/2 Ld'2 | (c'2 e3/2)e/2 Le2 | (d2 b3/2)b/2 Lb2 | % 101
+(a2 c3/2)c/2 Le2 !,! | !mp!(de dc de | g4) .f2 !,! | (de dc de | % 105
+g4) .f2 !,! | !mf!(d2 b3/2)b/2 Lb2 | (a2 c3/2)c/2 Lc2 | (B2 g3/2)g/2 Lg2 | % 109
+(f2 A3/2)A/2 Le2 !,! | !mf!(de dc de | g4) .f2 !,! | (de dc de | % 113
+g4) .f2 !,! | !f!(f2 d'3/2)d'/2 Ld'2 | (c'2 e3/2)e/2 Le2 | (d2 b3/2)b/2 Lb2 | % 117
+(a2 c3/2)c/2 Le2 !,! | !p!"^sotto voce"(=de dc de | =g4) .f2 !,! | (=de dc de | % 121
+=g4) .f2 !,! | (f2 e3/2)e/2 M=d2 | "^rit."!>(!(=d2 c3/2)c/2 !>)!MB2 | (A2 c4) | % 125
+c2 F2 !,!(Lf2- | [K:D]!p!fg fc dB | ^A4) (Lf2- | fg fc ed | % 129
+B4) !,!(Lf2- | !<(!fg ^ef b!<)!d' | !mf!d'2 ^e2) (Ld'2- | d'2 =e2) !,!(Lc'2- | % 133
+!>(!c'b ^ag f!>)!c | !p!dg fc dB | ^A4) (Lf2- | fg fc ed | % 137
+B4) !,!(f2 | !<(!ff' c'd' ^a!<)!b | !mf!ag Bc de | !>(!gf Bd c!>)!F | % 141
+!p!B2) z!mp!(F B_B) | (_B3A c!<(!e | !<)!!mf!g3f cd) | (f3e Bc | % 145
+!>(!e3d c!>)!B) !,! | !mp!(B3A c!<(!e | !<)!!mf!g3f cd) !,! | (f3e Bc | % 149
+!>(!^A3c G!>)!c | !p!F3) !,!(^A ce | !mf!g3f cd) !,! | (f3e Bc | % 153
+!>(!e3d c!>)!B) !,! | !mp!(B3A c!<(!e | g3f c!<)!d) !,! | !f!(f3e f'e' | % 157
+!>(!d'c' =c'b _b!>)!a | ^g=g fc dB | !p!^A2) z2 (La2 | ^g=g fc ed | % 161
+B2) z2 (La2 | !<(!^g=g ^ef b!<)!d' | !mf!d'2 ^e2) (Ld'2- | d'2 =e2) !,!(Lc'2 | % 165
+!>(!=c'b ^a=a ^g=g | f=f ed c!>)!B | !p!^A4) (Lg2 | fg fc ed | % 169
+B4) !,!!mf!(Lf2 | f'c' d'^a bf | ag Bc eg | "^rit."!>(!gf Bd c!>)!F | % 173
+!p!B4) |] % 177

@@ -1,0 +1,26 @@
+% DCML, the Debussy corpus. A semitone up, and the middle part in F. The high D of bar 39 is left to the piano, and the last note is an octave lower
+X:1
+T:Clair de lune
+C:Claude Debussy
+M:9/8
+L:1/8
+K:D
+V:1
+"^Andante très expressif"!p!z2(a- a3 f3- | fef e3- e2)z | (ede d3/2f3/2- f3/2d3/2- | dcd c3- c2)z | % 1
+(cBc BeB ABA- | AGA G3)!,! (F3- | FFG FBF EFE- | EDE D3 C3) | % 5
+!pp!z3 (a3 f3- | fef e3- e2)z | !p!(ede a3 f3- | fef e3)!,! (d3- | % 9
+!<(!dde b3/2!<)!a3/2- a3/2f3/2- | fef !>(!e3/2d3/2- d3/2!>)!B3/2) | "^Tempo rubato"!p!z3/2(Mf'3/2- f'Me'Me' Me'Md'Md' | Md'Mc'Mc' Mc'3/2Md'3/2 Mb3) | % 13
+z3/2(f'3/2- f'g'f' e'f'e' | d'e'd' c'3/2{e'}d'3/2)!,! (b3- | "^peu à peu cresc. et animé"!mp!!cresc!b3/2g3/2 a3/2c'3/2 b3/2g3/2) | z(MgMg MgMgMa Mg3) | % 17
+z3/2(g3/2 a3/2d'3/2 b3/2g3/2) | z(MgMg MgMgMa Mg3) | !mf!z3/2(g3/2 a3/2e'3/2 d'3/2b3/2) | !cresc!z(bb bbc' bd'e')!,! | % 21
+!f!Ma'6 Ma'3 | "^dim. molto"!>(!Ma'6 !>)!Ma3!,! | "^Un poco mosso"!p!(A6 =c2d | A6 =c2A)!,! | % 25
+!<(!(d2e f3 d2!<)!f | !mp!^gfd) Md3 z3 | !p!!<(!(B6 !<)!c3)!,! | !p!(B6 !<(!c2!<)!f | % 29
+!mp!g3- g3/2f3/2 ^d3/2e3/2)!,! | (b6 a3) | !cresc!(a6 =c'2d' | a6 =c'2a)!,! || % 33
+[K:F]"^En animant"!mf!(d'2a f'2d' a'2f' | !cresc!a'3 g'6)!,! | (g'6 b'3)!,! | (g6 b2d' | % 37
+!f!f'e'd' c'3/2b3/2- bag)!,! | !dim!(fed cBA- AGF)!,! || [K:D]"^Calmato"!p!(E6 G2B | E6)!,! (G2B- | % 41
+Bfe B3 A3)!,! | (Bfe B3 A3)!,! | !<(!(e6 g2!<)!b) | !<(!(e6 g2!<)!b)!,! | % 45
+!mp!(e'6- e'3- | !>(!e'3 d'3 !>)!e'3) | "^Tempo I"!pp!z3 (a'3 f'3- | f'e'f' e'3- e'2)z | % 49
+(e'd'e' d'3/2f'3/2- f'3/2d'3/2- | d'c'd' c'6) | z(bc' be'b aba- | aga g3)!,! (f3- | % 53
+ffg fbf efe- | ede d3 c3) | !pp!z3 (a3 f3- | fef e3- e2)z | % 57
+!p!(ede a3 f3- | fef e3 d3) | z(!<(!DE B3 !<)!F3) | z(!<(!GA d3 !<)!B3) | % 61
+z(!<(!Bc f3 !<)!A3) | "^morendo jusqu'à la fin"z9 | !pp!z3 (=c3 d3) | z9 | % 65
+!pp!z3 (=c'3 d'3) | (=c'3 d'3 =f'3)!,! | !ppp!a6- a3- | a6 z3 |] % 69

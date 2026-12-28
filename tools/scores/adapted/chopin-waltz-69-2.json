@@ -1,0 +1,18 @@
+{
+  "title": "Waltz in B minor",
+  "subtitle": "Op. 69 no. 2 · originally for piano",
+  "composer": "Frédéric Chopin",
+  "key": "b",
+  "bpm": 144,
+  "beat": 1,
+  "palette": ["#33304f", "#a58fb5", "#f8e4d0"],
+  "ambience": "petals",
+  "about": "Chopin wrote it at nineteen and never let it be printed; a friend did so after his death. The flute has the whole tune in the original key and octave, except one phrase: when the second part is repeated, it begins an octave higher. The right hand of the piano keeps its chords, and in the middle part, in B major, it sings under you in thirds and sixths. The accented notes hang over the bar line: lean on them, and then let the quavers fall without pushing. The breaths are short, so take them in time.",
+  "rights": "Work in the public domain. Arranged for flute and piano for this app from two transcriptions of the MuseScore community in the PDMX dataset, given to the public domain (CC0).",
+  "es": {
+    "title": "Vals en si menor",
+    "subtitle": "Op. 69 n.º 2 · original para piano",
+    "about": "Chopin lo escribió con diecinueve años y nunca dejó que se imprimiera; lo hizo un amigo después de su muerte. La flauta lleva toda la melodía en el tono y la octava originales, salvo una frase: cuando se repite la segunda parte, empieza una octava más arriba. La mano derecha del piano conserva sus acordes y, en la parte central, en si mayor, canta debajo de ti en terceras y sextas. Las notas con acento quedan suspendidas sobre la barra de compás: apóyate en ellas y luego deja caer las corcheas sin empujarlas. Las respiraciones son cortas, así que tómalas a tiempo."
+  },
+  "excused": {}
+}

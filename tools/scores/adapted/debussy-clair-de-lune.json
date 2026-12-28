@@ -1,0 +1,18 @@
+{
+  "title": "Clair de lune",
+  "subtitle": "Suite bergamasque no. 3 · originally for piano, in D♭ major",
+  "composer": "Claude Debussy",
+  "key": "D",
+  "bpm": 72,
+  "beat": 1.5,
+  "palette": ["#1d2b4a", "#8ea6cf", "#f3eddc"],
+  "ambience": "stars",
+  "trim": {"flute": 1},
+  "about": "Moonlight, the best known page that Debussy wrote for the piano, a semitone higher so that the flute reads two sharps instead of five flats. You sing the tune from the first bar to the last, and the piano keeps the rest of the original. Count in quavers at the beginning, because the tune falls between the beats, and then forget that you are counting. When it comes back very high, let the air be fast and the sound small; the highest note of the climax stays with the piano. The breaths between the slurs are short: take them without hurrying what comes after.",
+  "rights": "Work in the public domain. Arranged for flute and piano for this app from the edition of the Digital and Cognitive Musicology Lab (DCML), under CC BY-NC-SA 4.0, not to be sold; the arrangement has the same licence.",
+  "es": {
+    "title": "Claro de luna",
+    "subtitle": "Suite bergamasque n.º 3 · original para piano, en re♭ mayor",
+    "about": "La página más conocida que Debussy escribió para el piano, un semitono más arriba para que la flauta lea dos sostenidos en lugar de cinco bemoles. Cantas la melodía del primer compás al último y el piano conserva el resto del original. Al principio cuenta en corcheas, porque la melodía cae entre los pulsos, y después olvida que estás contando. Cuando vuelve en lo más agudo, aire rápido y sonido pequeño; la nota más alta del clímax se queda en el piano. Las respiraciones entre las ligaduras son cortas: tómalas sin precipitar lo que viene después."
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "title": "La fille aux cheveux de lin",
+  "subtitle": "Preludes, book 1 no. 8 · originally for piano, in G♭ major",
+  "composer": "Claude Debussy",
+  "key": "G",
+  "bpm": 66,
+  "beat": 1,
+  "palette": ["#5a4a2f", "#d9b872", "#fbf2d9"],
+  "ambience": "petals",
+  "trim": {"flute": 1},
+  "about": "“The girl with the flaxen hair”, a prelude of 1910 after a poem by Leconte de Lisle about a girl who sings in a field in the morning. It begins with the tune alone, so here the flute begins with nobody else: no hurry, and let the semiquavers fall like a curl of hair. It is a semitone higher than in the original, with one sharp instead of six flats. Take care of the low notes, which are the heart of the piece, and near the end let the climb to the high G lose weight as it goes up.",
+  "rights": "Work in the public domain. Arranged for flute and piano for this app from several transcriptions of the MuseScore community in the PDMX dataset, among them an arrangement for clarinet and piano by Olivér Nagy, another one for small orchestra and another one for four clarinets, given to the public domain (CC0). The tune and the harmony have been put back together as in the original for piano.",
+  "es": {
+    "title": "La niña de los cabellos de lino",
+    "subtitle": "Preludios, libro 1 n.º 8 · original para piano, en sol♭ mayor",
+    "about": "Un preludio de 1910 inspirado en un poema de Leconte de Lisle sobre una muchacha que canta en el campo por la mañana. Empieza con la melodía sola, así que aquí la flauta empieza sin nadie más: sin prisa, y que las semicorcheas caigan como un rizo. Está un semitono más arriba que el original, con un sostenido en lugar de seis bemoles. Cuida las notas graves, que son el corazón de la pieza, y cerca del final deja que la subida hasta el sol agudo pierda peso según asciende."
+  }
+}

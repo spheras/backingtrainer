@@ -1,0 +1,28 @@
+% PDMX (two copies compared, note by note): in the original key and octave. Slurs, breaths and hairpins are ours
+X:1
+T:Gymnopédie no. 1
+C:Erik Satie
+M:3/4
+L:1/8
+K:D
+V:1
+"^Lent et douloureux"z6 | z6 | z6 | z6 | % 1
+!p!z2 !<(!(f2 !<)!a2 | !>(!g2 f2 !>)!c2 | B2 c2 d2 | A6)!,! | % 5
+!pp!F6- | F6- | F6- | F4 z2 | % 9
+!p!z2 !<(!(f2 !<)!a2 | !>(!g2 f2 !>)!c2 | B2 c2 d2 | A6)!,! | % 13
+!mp!!<(!(c6 | !<)!f6)!,! | !p!!>(!E6- | E6- | % 17
+!>)!E4 z2 | !p!(A2 B2 =c2 | e2 d2 B2 | d2 =c2 B2 | % 21
+d6- | d4)!,! !cresc!(d2 | e2 =f2 g2 | !mf!a2 =c2 d2 | % 25
+!>(!e2 d2 !>)!B2)!,! | !mp!(d6- | d4 d2 | !<(!g6 | % 29
+!<)!!mf!f6)!,! | !mp!(B2 A2 B2 | !<(!c2 d2 !<)!e2)!,! | !mf!(c2 d2 e2) | % 33
+!dim!(F4 G2 | =c6)!,! | !p!d6 | z6 | % 37
+z6 | z6 | z6 | !p!z2 !<(!(f2 !<)!a2 | % 41
+!>(!g2 f2 !>)!c2 | B2 c2 d2 | A6)!,! | !pp!F6- | % 45
+F6- | F6- | F4 z2 | !p!z2 !<(!(f2 !<)!a2 | % 49
+!>(!g2 f2 !>)!c2 | B2 c2 d2 | A6)!,! | !mp!!<(!(c6 | % 53
+!<)!f6)!,! | !p!!>(!E6- | E6- | !>)!E4 z2 | % 57
+!p!(A2 B2 =c2 | e2 d2 B2 | d2 =c2 B2 | d6- | % 61
+d4)!,! !cresc!(d2 | e2 =f2 g2 | !mf!a2 =c2 d2 | !>(!e2 d2 !>)!B2)!,! | % 65
+!mp!(d6- | d4 d2 | !<(!g6 | !<)!!mf!=f6)!,! | % 69
+!p!(B2 =c2 =f2 | e2 d2 =c2)!,! | !pp!(e2 d2 =c2) | (=F4 G2 | % 73
+=c6)!,! | d6 |] % 77

@@ -1,0 +1,36 @@
+% PDMX: every bass and every chord of the original. The pedal changes with the bass, which is ours
+M:3/4
+L:1/8
+K:Am
+V:rh piano w=0.95
+!p!z2 [CEA]4 | z2 [B,EG]4 | z2 [CEA]4 | z2 [B,EG]4 | % 1
+!,!z2 [CEA]4 | z2 [CEA]4 | !,!z2 [_B,DG]4 | z2 [A,DF]4 | % 5
+z2 [A,CE]4 | !,!z2 [G,B,E]4 | z2 [D,G,B,FA]4 | z2 [A,CF]4 | % 9
+!,!z2 [D,G,B,FA]4 | z2 [A,CF]4 | !,!!mp!z2 [B,EG]4 | z2 [A,CF]4 | % 13
+!,!!p!z2 [A,CE]4 | z2 [A,CF]4 | !,!!pp!z2 [A,CF]4 | !to:.93!z2 [B,EG]4 | % 17
+!at!!,!!pp!z2 [CEA]4 | z2 [B,EG]4 | z2 [CEA]4 | z2 [B,EG]4 | % 21
+!,!z2 [CEA]4 | z2 [B,EG]4 | z2 [A,CF]4 | !,!!ppp!z2 [B,EG]4 | % 25
+z2 [CEA]4 | z2 [B,EG]4 | !,!!p!z2 [CEA]4 | z2 [CEA]4 | % 29
+!,!z2 [_B,DG]4 | z2 [A,DF]4 | z2 [A,CE]4 | !,!z2 [G,B,E]4 | % 33
+z2 [A,CF]4 | z2 [G,B,E]4 | !,!z2 [A,CF]4 | z2 [CEA]4 | % 37
+!dim!z2 [A,CE]4 | z2 [A,CF]4 | !,!!mp!z2 [B,EG]4 | z2 [A,CF]4 | % 41
+!,!!p!z2 [A,CE]4 | z2 [A,CF]4 | !,!!pp!z2 [A,CF]4 | !to:.93!z2 [B,EG]4 | % 45
+!at!!,!!pp!z2 [CEA]4 | z2 [B,EG]4 | z2 [CEA]4 | z2 [B,EG]4 | % 49
+!,!z2 [CEA]4 | z2 [B,EG]4 | z2 [A,CF]4 | !,!!ppp!z2 [B,EG]4 | % 53
+!to:.92!z2 [CEA]4 | !to:.8!z2 [B,EG]4 | !to:.7!!ppp![CEA]6- | [CEA]6 |] % 57
+V:lh piano clef=bass w=1.05
+!P!A,,6 | !P!D,,6 | !P!A,,6 | !P!D,,6 | % 1
+!P!A,,6 | !P!C,6 | !P!G,,6 | !P!D,,6 | % 5
+!P!A,,6 | !P!E,,6 | !P!G,,6 | !P!D,,6 | % 9
+!P!G,,6 | !P!D,,6 | !P!G,,,6 | !P!G,,,6 | % 13
+!P!G,,,6 | !P!D,,6 | !P!G,,,6 | !P!G,,,6 | % 17
+!P!C,,6 | !P!E,,6 | !P!C,,6 | !P!E,,6 | % 21
+!P!C,,6 | !P!E,,6 | !P!A,,6 | !P!D,,6 | % 25
+!P!A,,6 | !P!D,,6 | !P!A,,6 | !P!C,6 | % 29
+!P!G,,6 | !P!D,,6 | !P!A,,6 | !P!E,,6 | % 33
+!P!E,,6 | !P!E,,6 | !P!D,,6 | !P!D,,6 | % 37
+!P!D,,6 | !P!D,,6 | !P!G,,,6 | !P!G,,,6 | % 41
+!P!G,,,6 | !P!D,,6 | !P!G,,,6 | !P!G,,,6 | % 45
+!P!C,,6 | !P!E,,6 | !P!C,,6 | !P!E,,6 | % 49
+!P!C,,6 | !P!E,,6 | !P!A,,6 | !P!D,,6 | % 53
+!P!A,,6 | !P!D,,6 | !P![A,,,E,,A,,]6- | [A,,,E,,A,,]6 |] % 57

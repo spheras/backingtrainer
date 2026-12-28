@@ -1,0 +1,28 @@
+% Op. 10 no. 3, in the key of the original, an octave higher; from bar 21 to bar 29 where the piano has it, and from there on as the hand allows
+X:1
+T:Étude “Tristesse”
+C:Frédéric Chopin
+M:2/4
+L:1/16
+K:E
+V:1
+"^Lento, ma non troppo"!p!(B2 | e2de f4- | fggf) !,!(g4- | gaag c'3b | % 1
+agde) !,!(Lf4- | fggf Le4) !,!| !<(!(gafg ab!<)!ga | c'2) !,!"^stretto"!mf!(Lf4 {^a}Lgf- | % 5
+f2 "^riten."{^a}gf Mb4) !,!| "^a tempo"!p!(g2de f4- | fggf) !,!(Lg4- | gaag c'3b | % 9
+agde) !,!(Lf4- | fggf Le4) !,!| !mp!!<(!(bc')(c'b) (abg!<)!a) | "^stretto"!mf!!<(!(d'e')(e'd') (c'd'^b!<)!c') !,!| % 13
+!f!!<(!(.e'.f'"^ritenuto".d'.e' .f'.g'.e'!<)!.f') !,!| "^a tempo"!ff!M(g'4- g'f'e'c' | Md'4) !,!!dim!(e'd'c'g | Mb4) !,!(c'bae | % 17
+"^rall."!pp!g7 g/f/ | e4) !,!"^poco più animato"!p!(LedeB | dcdG B^Ac2) | ({^A}GF)({A}GF) !,!(edeB | % 21
+dcdG B^Ac2) | ({^A}GF)({A}GF) !,!!<(!(fef!<)!c | ede^A c^Bd2) | !mp!({B}AG)({B}AG) !,!!<(!(fef!<)!c | % 25
+ede^A c^Bd2) | !>(!({B}AG)({B}AG) ({B}AGA!>)!B) !,!| !f!Mc'3.c' Mb3.b | !p!M=c'3.=c' Mb3z | % 29
+!f!.c !p!!<(!(eB)(c =g)(be)(g | c')(e'b)(c' !<)!!f!L=g') !>(!(.=g.f!>)!.e) !,!| !f!Md'3.d' Mc'3.c' | !p!M=d'3.=d' Mc'3z | % 33
+!f!.d !p!!<(!(fc)(d a)(c'f)(a | d')(f'c')(d' !<)!!f!La') !>(!(.a.g!>)!.f) !,!| .^e !p!!<(!(=dcf e^a=a!<)!=d' | !mf!.c') !,!!<(!(c=c=f eag!<)!c' | % 37
+!f!.=c') !,!!mf!!<(!(=cBe dg=g=c' | be'd'g' =g=c'b!<)!e' | !ff!.d')zz(b fB.F)z | z!<(!(ab=c' bab!<)!=c' | % 41
+!ff!.b)zz(d' ad.B)z | z!<(!(ab=c' bab!<)!f' | "^con bravura"!f!.f') !,!(b=f)(=d g)(a^d)(=c | f)(ad)(=d g)(=gc)(=c | % 45
+.f)z.d(=c f)(g=d)(B | =f)(g=d)(c =g)(^f=c)(B | .=f)zg(B f)(^f=c)(A | .d) !,!"^cresc. e stretto"!<(!(f'=c')(b =f')(e'^a)(=a | % 49
+d')(=d'g)(=g c')(g!<)!c')(g | "^riten."!f!!>(!=c')(fc')(f c')(fc')(!>)!f | b)z !p!"^a tempo"(bg baLf2- | f2) (bg baLf2- | % 53
+f2) !,!(gf feLc2) | !<(!(ed!<)!Lgf feLc2) !,!| !>(!(eLd2c)(eLd2!>)!c) | !pp!(eLd2c)(eLd2c) !,!| % 57
+"^smorzando e rallent."(eded eded | eded edcd) !,!| "^Tempo I"!p!(e2de f4- | fggf) !,!(g4- | % 61
+!<(!gaa!<)!g !>(!Lc'3!>)!b | agde) !,!(Lf4- | fggf Le4) !,!| !mp!!<(!(bc')(c'b) (abg!<)!a) | % 65
+"^cresc. e stretto"!mf!!<(!(d'e')(e'd') (c'd'^b!<)!c') !,!| !<(!(.e'.f'"^ritenuto".d'.e' .f'.g'.e'!<)!.f') !,!| "^a tempo"!f!M(g'4- !>(!g'f'e'!>)!c' | Md'4) !,!!dim!(e'd'c'g | % 69
+Mb4) !,!(c'bae | !pp!g4- g)!,!(fe=c | g4- g)!,!(fe=c | "^ritenuto"g8- | % 73
+"^smorz."!>(!g4- g)!,!(.f.e.!>)!B | !pp!He8) |] % 77

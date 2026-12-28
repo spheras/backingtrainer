@@ -1,0 +1,19 @@
+{
+  "title": "Waltz in A minor",
+  "subtitle": "B. 150 · originally for piano",
+  "composer": "Frédéric Chopin",
+  "key": "a",
+  "bpm": 132,
+  "beat": 1,
+  "level": 4,
+  "palette": ["#4a3440", "#c49a8a", "#fbecd6"],
+  "ambience": "petals",
+  "about": "A page from an album that nobody printed until the 1950s, more than a hundred years after Chopin's death, and that now everybody plays. The flute has the tune in the original key and octave, and the piano keeps its waltz whole. Only two things change: some notes that the pianist strikes twice are held here, and the great arpeggio has a note less. The wavy signs are a single quick touch of the note above, on the beat. Breathe after the long notes, and each time the tune comes back tell it a little softer.",
+  "rights": "Work in the public domain. Arranged for flute and piano for this app from a transcription of the MuseScore community in the PDMX dataset, given to the public domain (CC0).",
+  "es": {
+    "title": "Vals en la menor",
+    "subtitle": "B. 150 · original para piano",
+    "about": "Una hoja de álbum que nadie publicó hasta los años cincuenta del siglo XX, más de cien años después de la muerte de Chopin, y que ahora toca todo el mundo. La flauta lleva la melodía en el tono y la octava originales, y el piano conserva su vals completo. Solo cambian dos cosas: algunas notas que el pianista repite aquí se mantienen, y el gran arpegio tiene una nota menos. Los signos ondulados son un solo toque rápido de la nota de arriba, sobre el pulso. Respira después de las notas largas y, cada vez que vuelva la melodía, cuéntala un poco más bajito."
+  },
+  "excused": {}
+}

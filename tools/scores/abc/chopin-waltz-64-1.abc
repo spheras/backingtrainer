@@ -1,0 +1,43 @@
+% Op. 64 no. 1, a semitone higher than the original. In four bars the piano plays the first two quavers of the run, for the flute to breathe
+X:1
+T:Waltz in D major
+C:Frédéric Chopin
+M:3/4
+L:1/8
+K:D
+V:1
+"^Molto vivace, leggiero"!mp!(A2 ^GA cB | ^GA BA cB) | (^GA cB GA | cB ^GA cB) | % 1
+!mp!(^GA cB GA | cB ^GA cB) | (^GA cB GA | !<(!Bc de f!<)!g | % 5
+!mf!Lb3a gf | fe) (e^d e2) !,! | (Lb3a gf | fe ^de fB) | % 9
+!mp!(^GA cB GA | cB ^GA cB) | (^GA cB GA | !<(!Bc de f!<)!g | % 13
+!mf!Lb3a gf | fe) (e^d e2) !,! | !mp!(Lb3a gf | ef e^d e^e) | % 17
+!mf!((3fgf ^ef ag | fg f^e fb) | ((3aba ^ga c'b | !<(!ab a^g a!<)!d' | % 21
+!f!!>(!c'b ag fe | dc BA GF | ED CE B!>)!A) | z2 !mp!(Bc de) | % 25
+((3fgf ^ef ag | fg f^e fb) | ((3aba ^ga c'b | !<(!ab a^g a!<)!f' | % 29
+!f!!>(!e'd' c'b ag | fe dc BA | ^Ac BF G!>)!C | !p!D2) z2 !mf!(f2 | % 33
+(3fgf ^ef ag | fg f^e fb) | ((3aba ^ga c'b | !<(!ab a^g a!<)!d' | % 37
+!f!!>(!c'b ag fe | dc BA GF | ED CE B!>)!A) | z2 !mp!(Bc de) | % 41
+((3fgf ^ef ag | fg f^e fb) | ((3aba ^ga c'b | !<(!ab a^g a!<)!f' | % 45
+!f!!>(!e'd' c'b ag | fe dc BA | ^Ac BF G!>)!C | !p!D2) z2 !mf!"^sostenuto"(A2- | % 49
+A4 E2 | A4 ^E2 | !<(!A4 !<)!F2 | f4) !,!(f2- | % 53
+!f!f4 B2 | f4 c2 | !>(!e4 d2 | c3/2e3/2d3/2!>)!B3/2) !,! | % 57
+!mp!(A4 E2 | A4 ^E2 | !<(!A4 !<)!F2 | f6) !,! | % 61
+!f!(!prall!c2 ^B2 c2 | a2 B2 ^g2 | !>(!^A2 g2 =A2 | f2 F2 !>)!B2) !,! | % 65
+!p!(A4 E2 | {a}A4 ^E2 | {a}A4 F2 | {a}f4) !,!(f2 | % 69
+!mp!{a}f4 B2 | {a}f4 c2 | {a}e2 d2 c2 | {a}e2 d3B) !,! | % 73
+!p!({a}A4 E2 | {a}A4 ^E2 | !<(!{a}A4 !<)!F2 | f6) !,! | % 77
+!mf!(f4 B2 | "^poco rit."e4 !>(!_B2 | e2 A2 ^d2 | f2 e2 !>)!a2) | % 81
+"^a tempo"!p!TA6- | A6- | !<(!A6- | !<)!A4 z2 | % 85
+!mp!(A2 ^GA cB | ^GA BA cB) | (^GA cB GA | cB ^GA cB) | % 89
+(^GA cB GA | cB ^GA cB) | (^GA cB GA | !<(!Bc de f!<)!g | % 93
+!mf!Lb3a gf | fe) (e^d e2) !,! | (Lb3a gf | fe ^de fB) | % 97
+!mp!(^GA cB GA | cB ^GA cB) | (^GA cB GA | !<(!Bc de f!<)!g | % 101
+!mf!Lb3a gf | fe) (e^d e2) !,! | !mp!(Lb3a gf | ef e^d e^e) | % 105
+!mf!((3fgf ^ef ag | fg f^e fb) | ((3aba ^ga c'b | !<(!ab a^g a!<)!d' | % 109
+!f!!>(!c'b ag fe | dc BA GF | ED CE B!>)!A) | z2 !mp!(Bc de) | % 113
+((3fgf ^ef ag | fg f^e fb) | ((3aba ^ga c'b | !<(!ab a^g a!<)!f' | % 117
+!f!!>(!e'd' c'b ag | fe dc BA | ^Ac BF G!>)!C | !p!D2) z2 !mf!(f2 | % 121
+(3fgf ^ef ag | fg f^e fb) | ((3aba ^ga c'b | !<(!ab a^g a!<)!d' | % 125
+!f!!>(!c'b ag fe | dc BA GF | ED CE B!>)!A) | z2 !mp!(Bc de) | % 129
+((3fgf ^ef ag | fg f^e fb) | ((3aba ^ga c'b | !<(!ab a^g a!<)!f' | % 133
+!f!L(3e'd'c' (3bag (3fed' | (3c'ba (3gfe (3dcB | !>(!^Ac BF G!>)!C | D4) z2 |] % 137

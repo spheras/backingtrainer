@@ -1,0 +1,19 @@
+{
+  "title": "Étude “Tristesse”",
+  "subtitle": "Op. 10 no. 3 · originally for piano",
+  "composer": "Frédéric Chopin",
+  "key": "E",
+  "bpm": 40,
+  "beat": 0.5,
+  "palette": ["#3b2a4a", "#b58aa5", "#fbe5cf"],
+  "ambience": "petals",
+  "trim": {"flute": 1},
+  "about": "A study in singing: Chopin is said to have told a pupil that he had never found so beautiful a tune again. The name “Tristesse” is not his. The flute has the song an octave higher than the piano, so the great climax is a high G sharp: get there with fast air and a relaxed throat. The stormy middle is here whole; where it leaves the range of the flute the line is an octave lower, and the piano has the notes that are missing in the little rests. Practise it slowly, in pairs, and stay calm: the first note of each pair does the work.",
+  "rights": "Work in the public domain. Arranged for flute and piano for this app from the score of the ASAP dataset (Foscarin and others, 2020), under CC BY-NC-SA 4.0, not to be sold; the arrangement has the same licence.",
+  "es": {
+    "title": "Estudio «Tristesse»",
+    "subtitle": "Op. 10 n.º 3 · original para piano",
+    "about": "Un estudio para aprender a cantar: cuentan que Chopin dijo a un alumno que nunca había vuelto a encontrar una melodía tan hermosa. El nombre «Tristesse» (tristeza) no es suyo. La flauta lleva el canto una octava más arriba que el piano, y por eso la gran cumbre es un sol sostenido agudo: llega a él con aire rápido y la garganta relajada. La parte central, tormentosa, está entera; donde se sale de la extensión de la flauta, la línea va una octava más abajo, y el piano toca las notas que faltan en los pequeños silencios. Estúdiala despacio, de dos en dos notas y con calma: la primera de cada pareja es la que trabaja."
+  },
+  "excused": {"beat": "a slow 2/4 full of semiquavers: it is counted in quavers"}
+}

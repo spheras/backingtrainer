@@ -1,0 +1,18 @@
+{
+  "title": "Minute Waltz",
+  "subtitle": "Op. 64 no. 1 · originally for piano, in D flat major",
+  "composer": "Frédéric Chopin",
+  "key": "D",
+  "bpm": 192,
+  "beat": 1,
+  "palette": ["#2f4a5a", "#7fb0b8", "#fdf0cf"],
+  "ambience": "bubbles",
+  "about": "They say that it is a little dog that turns round after its own tail. It takes more than a minute, and nobody should try to do it in less: light and even is worth more than fast. It was written for the piano in D flat major, with five flats; here it goes a semitone higher, in D major. The flute has the whole tune, except the first two quavers of the bars 28, 44, 116 and 132, which the piano plays so that you can breathe. Learn the runs slowly, two bars at a time, with your fingers close to the keys. In the slower middle part, the small high notes are an octave jump, quick and light, before the beat.",
+  "rights": "Work in the public domain. Arranged for flute and piano for this app from two transcriptions of the MuseScore community in the PDMX dataset, given to the public domain (CC0).",
+  "es": {
+    "title": "Vals del minuto",
+    "subtitle": "Op. 64 n.º 1 · original para piano, en re bemol mayor",
+    "about": "Dicen que es un perrito que da vueltas detrás de su propia cola. Dura más de un minuto y nadie debería intentar tocarlo en menos: ligero e igual vale más que rápido. Se escribió para el piano en re bemol mayor, con cinco bemoles; aquí va un semitono más arriba, en re mayor. La flauta lleva toda la melodía, salvo las dos primeras corcheas de los compases 28, 44, 116 y 132, que toca el piano para que puedas respirar. Aprende las carreras despacio, de dos en dos compases, con los dedos cerca de las llaves. En la parte central, más lenta, las notas pequeñas agudas son un salto de octava, rápido y ligero, antes del pulso."
+  },
+  "excused": {}
+}

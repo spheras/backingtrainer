@@ -1,0 +1,19 @@
+{
+  "title": "Mazurka in A minor",
+  "subtitle": "Op. 68 no. 2 · originally for piano",
+  "composer": "Frédéric Chopin",
+  "key": "a",
+  "bpm": 116,
+  "beat": 1,
+  "level": 4,
+  "palette": ["#3b3a33", "#a3966f", "#f3e6c4"],
+  "ambience": "fireflies",
+  "about": "A slow dance from the Polish country, written at seventeen and published after Chopin's death. The flute has the tune in the original key: the outer parts in their octave, dark and soft, and the bright middle part, in A major, an octave higher, over the notes that the pianist's right hand had under it. Lean on the third beat, where the trills are: that is what makes it a mazurka and not a waltz. Each trill ends with two small notes that lead to the next bar. The sharp fourth of the scale, D sharp, is a flavour of the folk music: enjoy it. The little note before a high one is an octave jump, quick and light.",
+  "rights": "Work in the public domain. Arranged for flute and piano for this app from the edition of the Digital and Cognitive Musicology Lab (DCML), under CC BY-NC-SA 4.0, not to be sold; the arrangement has the same licence.",
+  "es": {
+    "title": "Mazurca en la menor",
+    "subtitle": "Op. 68 n.º 2 · original para piano",
+    "about": "Una danza lenta del campo polaco, escrita a los diecisiete años y publicada después de la muerte de Chopin. La flauta lleva la melodía en el tono original: las partes de fuera en su octava, oscuras y suaves, y la parte central, luminosa, en la mayor, una octava más arriba, sobre las notas que la mano derecha del pianista tenía debajo. Apóyate en el tercer tiempo, donde están los trinos: eso es lo que la hace mazurca y no vals. Cada trino acaba con dos notas pequeñas que llevan al compás siguiente. El cuarto grado subido, el re sostenido, es un sabor de la música popular: disfrútalo. La notita que va antes de una aguda es un salto de octava, rápido y ligero."
+  },
+  "excused": {}
+}

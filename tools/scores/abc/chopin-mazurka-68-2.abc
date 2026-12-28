@@ -1,0 +1,25 @@
+% Op. 68 no. 2, in the key of the original; the middle part, in A major, an octave higher
+X:1
+T:Mazurka in A minor
+C:Frédéric Chopin
+M:3/4
+L:1/8
+K:C
+V:1
+"^Lento"!mp!(E/2A3/2c/2 | {E}e3/2)&(e/2 c2) LT^d2{^^c^d} | (e3/2e/2 A2 c2 | B3/2)&(B/2 ^F2) T^G2{^F^G} | % 1
+(!<(!.Az/2E/2 .A)z/2(E/2 .A)z/2!<)!(c/2 | .e)z/2(e/2 c2) LT^d2{^^c^d} | (e3/2e/2 A2 c2 | B3/2)&(B/2 ^F2) T^G2{^F^G} | % 5
+{A}La2 z3/2(E/2 A3/2c/2 | !mp!{E}e3/2)&(e/2 c2) LT^d2{^^c^d} | (e3/2e/2 A2 c2 | B3/2)&(B/2 ^F2) T^G2{^F^G} | % 9
+(!<(!.Az/2E/2 .A)z/2(E/2 .A)z/2!<)!(c/2 | .e)z/2(e/2 c2) LT^d2{^^c^d} | (e3/2e/2 A2 c2 | B3/2)&(B/2 ^F2) T^G2{^F^G} | % 13
+{A}La2 z3/2!mf!(G/2 c3/2e/2 |: g3/2)&(g/2 e2) LT^f2{^e^f} | (g3/2g/2 e2) LT^f2{^e^f} | (gz/2g/2 !>(!c2 !>)!Ld2) !,! | % 17
+"^rit."{cd}e6 | "^a tempo"!p!{E}(e3/2e/2 c2) LT^d2{^^c^d} | (e3/2e/2 A2 c2 | B3/2)&(B/2 ^F2) T^G2{^F^G} | % 21
+(!<(!.Az/2E/2 .A)z/2(E/2 .A)z/2!<)!(c/2 | .e)z/2(e/2 c2) LT^d2{^^c^d} | (e3/2e/2 A2 c2 | B3/2)&(B/2 ^F2) T^G2{^F^G} | % 25
+[1 {A}La2 z3/2!mf!(G/2 c3/2e/2 :| [2 {A}La2 z3/2!mf!(E/2 E3/2E/2) |: [K:A]"^Poco più mosso"!mf!(c'3/2c'/2 e2 a2) | (c'3/2c'/2 e2 a2) | % 29
+!f!(e'3/2^d'/2 f'3e') !,! | !p!{^b^d'f'}(e'3/2^d'/2 f'3e') !,! | !p!(c'3/2c'/2 e2 a2) | !<(!(c'3/2c'/2 e2 !<)!a2) | % 33
+!mf!(c'3/2^b/2 {=b}L^d'3!>(!!>)!c') | !p!(c'3/2^b/2 L^d'2 c'2) !,! :| "^legatissimo"!mp!(d'3/2d'/2 b2 e'2 | c'3/2c'/2 e2 a2) !,! | % 37
+!<(!(b3/2Mb/2 Mb2 Mb2 | c'3/2c'/2 !<)!e2 a2) !,! | !>(!(d'3/2d'/2 b2 e'2 | "^poco a poco riten."c'3/2c'/2 e2 a2) !,! | % 41
+(b3/2Mb/2 Mb2 !>)!Mb2 | !p!c'3/2c'/2) z4 || [K:C]"^Tempo I"!mp!{E}(e3/2e/2 c2) LT^d2{^^c^d} | (e3/2e/2 A2 c2 | % 45
+B3/2)&(B/2 ^F2) T^G2{^F^G} | (!<(!.Az/2E/2 .A)z/2(E/2 .A)z/2!<)!(c/2 | .e)z/2(e/2 c2) LT^d2{^^c^d} | (e3/2e/2 A2 c2 | % 49
+B3/2)&(B/2 ^F2) T^G2{^F^G} | {A}La2 z3/2!mf!(G/2 c3/2e/2 | g3/2)&(g/2 e2) LT^f2{^e^f} | (g3/2g/2 e2) LT^f2{^e^f} | % 53
+(G2 !<(!c2 !<)!d2) !,! | "^rit."{cd}e6 | "^a tempo"!p!{E}(e3/2e/2 c2) LT^d2{^^c^d} | (e3/2e/2 A2 c2 | % 57
+B3/2)&(B/2 ^F2) T^G2{^F^G} | (!<(!.Az/2E/2 .A)z/2(E/2 .A)z/2!<)!(c/2 | .e)z/2(e/2 c2) LT^d2{^^c^d} | (e3/2e/2 A2 c2 | % 61
+"^rit."B3/2)&(B/2 ^F2) T^G2{^F^G} | {A}La2 z4 |] % 65

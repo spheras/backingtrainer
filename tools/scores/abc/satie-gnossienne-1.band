@@ -1,0 +1,48 @@
+% PDMX: every bass and every chord of the original. The pedal changes with the bass, which is ours
+M:4/4
+L:1/8
+K:Fm
+V:rh piano w=0.95
+!pp!z2 [A,CF]4 [A,CF]2 | z2 [A,CF]4 [A,CF]2 | !,!z2 [A,CF]4 [A,CF]2 | z2 [A,CF]4 [A,CF]2 | % 1
+!,!z2 [A,CF]4 [A,CF]2 | z2 [A,CF]4 [A,CF]2 | z2 [E,G,C]4 [E,G,C]2 | !p!!,!z2 [A,CF]4 [A,CF]2 | % 5
+z2 [A,CF]4 [A,CF]2 | !ppp!!,!z2 [A,CF]4 [A,CF]2 | z2 [A,CF]4 [A,CF]2 | !,!z2 [A,CF]4 [A,CF]2 | % 9
+z2 [A,CF]4 [A,CF]2 | !,!z2 [A,CF]4 [A,CF]2 | z2 [A,CF]4 [A,CF]2 | z2 [E,G,C]4 [E,G,C]2 | % 13
+!p!!,!z2 [A,CF]4 [A,CF]2 | !to:.93!z2 [A,CF]4 [A,CF]2 | !at!!mf!!,!z2 [F,B,D]4 [F,B,D]2 | z2 [F,B,D]4 [F,B,D]2 | % 17
+!p!z2 [A,CF]4 [A,CF]2 | z2 [A,CF]4 [A,CF]2 | !mf!!,!z2 [F,B,D]4 [F,B,D]2 | z2 [F,B,D]4 [F,B,D]2 | % 21
+!p!z2 [A,CF]4 [A,CF]2 | z2 [A,CF]4 [A,CF]2 | !p!!,!z2 [A,CF]4 [A,CF]2 | z2 [A,CF]4 [A,CF]2 | % 25
+!p!!,!z2 [A,CF]4 [A,CF]2 | z2 [A,CF]4 [A,CF]2 | !pp!!,!z2 [A,CF]4 [A,CF]2 | z2 [A,CF]4 [A,CF]2 | % 29
+!pp!!,!z2 [A,CF]4 [A,CF]2 | z2 [A,CF]4 [A,CF]2 | !,!z2 [A,CF]4 [A,CF]2 | z2 [A,CF]4 [A,CF]2 | % 33
+!ppp!!,!z2 [A,CF]4 [A,CF]2 | z2 [A,CF]4 [A,CF]2 | !mf!!,!z2 [F,B,D]4 [F,B,D]2 | z2 [F,B,D]4 [F,B,D]2 | % 37
+!p!z2 [A,CF]4 [A,CF]2 | z2 [A,CF]4 [A,CF]2 | !p!!,!z2 [F,B,D]4 [F,B,D]2 | z2 [F,B,D]4 [F,B,D]2 | % 41
+!pp!z2 [A,CF]4 [A,CF]2 | !to:.94!z2 [A,CF]4 [A,CF]2 | !at!!pp!!,!z2 [A,CF]4 [A,CF]2 | z2 [A,CF]4 [A,CF]2 | % 45
+!,!z2 [A,CF]4 [A,CF]2 | z2 [A,CF]4 [A,CF]2 | !ppp!!,!z2 [A,CF]4 [A,CF]2 | z2 [A,CF]4 [A,CF]2 | % 49
+!,!z2 [A,CF]4 [A,CF]2 | !to:.94!z2 [A,CF]4 [A,CF]2 | !at!!p!!,!z2 [F,B,D]4 [F,B,D]2 | z2 [F,B,D]4 [F,B,D]2 | % 53
+!p!z2 [A,CF]4 [A,CF]2 | z2 [A,CF]4 [A,CF]2 | !pp!!,!z2 [F,B,D]4 [F,B,D]2 | z2 [F,B,D]4 [F,B,D]2 | % 57
+z2 [A,CF]4 [A,CF]2 | z2 [A,CF]4 [A,CF]2 | !p!!,!z2 [A,CF]4 [A,CF]2 | z2 [A,CF]4 [A,CF]2 | % 61
+!p!!,!z2 [A,CF]4 [A,CF]2 | z2 [A,CF]4 [A,CF]2 | !pp!!,!z2 [A,CF]4 [A,CF]2 | z2 [A,CF]4 [A,CF]2 | % 65
+!pp!!,!z2 [A,CF]4 [A,CF]2 | z2 [A,CF]4 [A,CF]2 | !ppp!!,!z2 [A,CF]4 [A,CF]2 | z2 [A,CF]4 [A,CF]2 | % 69
+!,!z2 [A,CF]4 [A,CF]2 | !to:.94!z2 [A,CF]4 [A,CF]2 | !at!!mf!!,!z2 [F,B,D]4 [F,B,D]2 | z2 [F,B,D]4 [F,B,D]2 | % 73
+!p!z2 [A,CF]4 [A,CF]2 | z2 [A,CF]4 [A,CF]2 | !pp!!,!z2 [F,B,D]4 [F,B,D]2 | z2 [F,B,D]4 [F,B,D]2 | % 77
+!to:.88!!ppp!z2 [A,CF]4 [A,CF]2 | !to:.7!z2 [A,CF]4 [A,CF]2 |] % 81
+V:lh piano clef=bass w=1.05
+!P!F,,8 | !P!F,,8 | !P!F,,8 | !P!F,,8 | % 1
+!P!F,,8 | !P!F,,8 | !P!C,8 | !P!F,,8 | % 5
+!P!F,,8 | !P!F,,8 | !P!F,,8 | !P!F,,8 | % 9
+!P!F,,8 | !P!F,,8 | !P!F,,8 | !P!C,8 | % 13
+!P!F,,8 | !P!F,,8 | !P!B,,,8 | !P!B,,,8 | % 17
+!P!F,,8 | !P!F,,8 | !P!B,,,8 | !P!B,,,8 | % 21
+!P!F,,8 | !P!F,,8 | !P!F,,8 | !P!F,,8 | % 25
+!P!F,,8 | !P!F,,8 | !P!F,,8 | !P!F,,8 | % 29
+!P!F,,8 | !P!F,,8 | !P!F,,8 | !P!F,,8 | % 33
+!P!F,,8 | !P!F,,8 | !P!B,,,8 | !P!B,,,8 | % 37
+!P!F,,8 | !P!F,,8 | !P!B,,,8 | !P!B,,,8 | % 41
+!P!F,,8 | !P!F,,8 | !P!F,,8 | !P!F,,8 | % 45
+!P!F,,8 | !P!F,,8 | !P!F,,8 | !P!F,,8 | % 49
+!P!F,,8 | !P!F,,8 | !P!B,,,8 | !P!B,,,8 | % 53
+!P!F,,8 | !P!F,,8 | !P!B,,,8 | !P!B,,,8 | % 57
+!P!F,,8 | !P!F,,8 | !P!F,,8 | !P!F,,8 | % 61
+!P!F,,8 | !P!F,,8 | !P!F,,8 | !P!F,,8 | % 65
+!P!F,,8 | !P!F,,8 | !P!F,,8 | !P!F,,8 | % 69
+!P!F,,8 | !P!F,,8 | !P!B,,,8 | !P!B,,,8 | % 73
+!P!F,,8 | !P!F,,8 | !P!B,,,8 | !P!B,,,8 | % 77
+!P!F,,8 | !P!F,,8 |] % 81

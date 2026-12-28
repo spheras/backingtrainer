@@ -1,0 +1,23 @@
+% PDMX, in the original key. Satie wrote no barlines: these are the four crotchets that the piano marks.
+% The quavers repeated under a slur are his: tongue them softly. Breaths and most of the dynamics are ours; bars 30-34 are an octave higher than written
+X:1
+T:Gnossienne no. 3
+C:Erik Satie
+M:4/4
+L:1/8
+K:Am
+V:1
+"^Lent"!p!(MaMa M^dM^d M^fM^f-^f2) | z2 (MeMe M^dM^d McMc | MBMB-B2)!,! z4 | z8 | % 1
+!pp!(MaMa M^dM^d M^fM^f-^f2) | "^Conseillez-vous soigneusement"z2 (MeMe M^dM^d McMc | MBMB-B2)!,! z4 | !mp!({B}d2 MBMB McMc-c2 | % 5
+MBMB-B2)!,! z4 | !p!({B}d8- | "^Munissez-vous de clairvoyance"d2 MBMB MdMd MBMB)!,! | !<(!(^GA Bd BA ^GA | % 9
+Bd B!<)!A !>(!^GA B!>)!d | !p!MfMf MAMA-A2) z2 | z8 | "^Seul, pendant un instant"!mp!(MeMe M^AM^A M^cM^c-^c2) | % 13
+z2 (MBMB M^AM^A MGMG | M^FM^F-^F2)!,! z4 | z8 | !p!(MeMe M^AM^A M^cM^c-^c2) | % 17
+z2 (MBMB M^AM^A MGMG | M^FM^F-^F2)!,! z4 | !pp!{^F}A8!,! | "^De manière à obtenir un creux"!p!(E^F G^A B^c e^c | % 21
+!<(!B^A G^F) (E^F G^A | B^c e!<)!^c !>(!B^A G!>)!^F)!,! | (E^F G^A B^c e^c | !p!MdMd-d2)!,! z4 | % 25
+z8 | "^Très perdu"!pp!(e^f g^a b^c' e'^c' | !<(!b^a g^f) (e^f g^a | b^c' e'!<)!^c' !>(!b^a g!>)!^f)!,! | % 29
+(e^f g^a b^c' e'^c' | Md'Md'-d'2)!,! z4 | "^Portez cela plus loin"!p!{^F}A8- | A4!,! z4 | % 33
+!pp!{c}_A8- | _A4!,! z4 | "^Ouvrez la tête"!mp!!<(!(_AB c!<)!_e !>(!dc B!>)!_A | McMc-c2)!,! z4 | % 37
+!p!{B}d8- | d4!,! z4 | !p!!<(!(_AB c!<)!_e !>(!dc B!>)!_A | McMc-c2)!,! z4 | % 41
+!pp!{B}d8!,! | !p!(MaMa M^dM^d M^fM^f-^f2) | z2 (MeMe M^dM^d McMc | MBMB-B2)!,! z4 | % 45
+z8 | "^Enfouissez le son"!pp!(MaMa M^dM^d M^fM^f-^f2) | z2 (MeMe M^dM^d McMc | MBMB-B2)!,! z2 (MBMB | % 49
+!ppp!MeMe-e2) z4 | z8 |] % 53

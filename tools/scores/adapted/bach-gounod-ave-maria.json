@@ -1,0 +1,17 @@
+{
+  "title": "Ave Maria",
+  "subtitle": "On the first prelude of The Well-Tempered Clavier · originally for violin, piano and organ",
+  "composer": "Charles Gounod",
+  "key": "C",
+  "bpm": 72,
+  "beat": 1,
+  "palette": ["#2a3a5e", "#a9bfe0", "#fdf3dc"],
+  "ambience": "fireflies",
+  "about": "Bach wrote the prelude in 1722; more than a century later Gounod improvised a melody on top of it, first as a meditation for instruments and then with the words of the Ave Maria. The flute has that melody, in the key of the prelude, and the piano plays Bach note by note. Begin the first long note almost without sound and let it grow, sing the repeated notes on a single thread of air, and keep something for the high E near the end, which is the top of the whole piece.",
+  "rights": "Work in the public domain. Arranged for flute and piano for this app from a transcription of the MuseScore community in the PDMX dataset, given to the public domain (CC0), corrected with the text of Bach's prelude.",
+  "es": {
+    "title": "Ave María",
+    "subtitle": "Sobre el primer preludio de El clave bien temperado · original para violín, piano y órgano",
+    "about": "Bach escribió el preludio en 1722; más de un siglo después Gounod improvisó una melodía encima, primero como meditación para instrumentos y luego con la letra del avemaría. La flauta lleva esa melodía, en el tono del preludio, y el piano toca a Bach nota por nota. Empieza la primera nota larga casi sin sonido y deja que crezca, canta las notas repetidas sobre un solo hilo de aire y guarda algo para el mi agudo del final, que es la cumbre de toda la pieza."
+  }
+}

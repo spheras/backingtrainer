@@ -1,0 +1,30 @@
+% PDMX (two copies compared, note by note), in the original key. Satie wrote no barlines: these are the four crotchets that the piano marks.
+% Slurs, breaths and most of the dynamics are ours; bars 55-62 are an octave higher than written
+X:1
+T:Gnossienne no. 1
+C:Erik Satie
+M:4/4
+L:1/8
+K:Fm
+V:1
+"^Lent"!p!z2 (ce =d2 c2 | {c}=B4 {c}=B4)!,! | z2 (ce =d2 c2 | {=e}f4 {=e}f4)!,! | % 1
+z2 (ce =d2 c2 | !>(!{c}=B4 {A}G4 | {F}G2 !>)!{F}G4-G)z | !mf!({A}G2 {G}F2-F4- | % 5
+F8)!,! | !pp!z2 (ce =d2 c2 | {c}=B4 {c}=B4)!,! | z2 (ce =d2 c2 | % 9
+{=e}f4 {=e}f4)!,! | z2 (ce =d2 c2 | !>(!{c}=B4 {A}G4 | {F}G2 !>)!{F}G4-G)z | % 13
+!mp!({A}G2 {G}F2-F4- | F8)!,! | "^Très luisant"!f!({A}B4 {A}G4 | {A}B4 {A}G4)!,! | % 17
+!mf!({A}G2 {G}F2-F4- | F8)!,! | !f!({A}B4 {A}G4 | {A}B4 {A}G4)!,! | % 21
+!mp!({A}G2 {G}F2-F4- | F8)!,! | "^Questionnez"!mf!z!<(!(c =d=e fg =b!<)!g | f2 {g}f2-f4)!,! | % 25
+!mp!({g}f4 {f}=e4 | {d}c4 {c}=B4)!,! | !p!({A}G2 {G}F2-F4- | F8)!,! | % 29
+!p!z!<(!(c =d=e fg =b!<)!g | f2 {g}f2-f4)!,! | ({g}f4 {f}=e4 | {d}c4 {c}=B4)!,! | % 33
+!pp!({A}G2 {G}F2-F4- | F8)!,! | !f!({A}B4 {A}G4 | {A}B4 {A}G4)!,! | % 37
+!mf!({A}G2 {G}F2-F4- | F8)!,! | !mp!({A}B4 {A}G4 | {A}B4 {A}G4)!,! | % 41
+!p!({A}G2 {G}F2-F4- | F8)!,! | "^Du bout de la pensée"!p!z2 (ce =d2 c2 | {c}=B8)!,! | % 45
+z2 (ce =d2 c2 | {=e}f8)!,! | !pp!z2 (ce =d2 c2 | {c}=B8)!,! | % 49
+z2 (ce =d2 c2 | {=e}f8)!,! | !mf!({a}b4 {a}g4 | {a}b4 {a}g4)!,! | % 53
+!mp!({a}g2 {g}f2-f4- | f8)!,! | !p!({a}b4 {a}g4 | {a}b4 {a}g4)!,! | % 57
+({a}g2 {g}f2-f4- | f8)!,! | "^Postulez en vous-même"!mf!z!<(!(c =d=e fg =b!<)!g | f2 {g}f2-f4)!,! | % 61
+!mp!({g}f4 {f}=e4 | {d}c4 {c}=B4)!,! | !p!({A}G2 {G}F2-F4- | F8)!,! | % 65
+"^Pas à pas"!p!z!<(!(c =d=e fg =b!<)!g | f2 {g}f2-f4)!,! | !pp!({g}f4 {f}=e4 | {d}c4 {c}=B4)!,! | % 69
+({A}G2 {G}F2-F4- | F8)!,! | !f!({A}B4 {A}G4 | {A}B4 {A}G4)!,! | % 73
+!mf!({A}G2 {G}F2-F4- | F8)!,! | "^Sur la langue"!p!({A}B4 {A}G4 | {A}B4 {A}G4)!,! | % 77
+!pp!({A}G2 {G}F2-F4- | F8) |] % 81

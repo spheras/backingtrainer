@@ -1,0 +1,18 @@
+{
+  "title": "Gymnopédie no. 3",
+  "subtitle": "Lent et grave · originally for piano",
+  "composer": "Erik Satie",
+  "key": "a",
+  "bpm": 66,
+  "beat": 1,
+  "palette": ["#26343a", "#8fa79a", "#e9dcc3"],
+  "ambience": "snow",
+  "trim": {"flute": 1},
+  "about": "The third of the three Gymnopédies of 1888, and one of the two that Debussy liked so much that he orchestrated them. It is the first one seen from another side: the same slow rocking, now in minor and with a tune that comes down by steps. The piano keeps every bass and every chord, and you have the whole tune at its own pitch; only the last time that it comes back to the high E (bars 49 to 55) do we take it up an octave, and there the danger is to push: more air speed, not more volume. In bar 24, and in 52, the long note is cut short so that you can breathe.",
+  "rights": "Work in the public domain. Arranged for flute and piano for this app from a transcription of the MuseScore community in the PDMX dataset, given to the public domain (CC0).",
+  "es": {
+    "title": "Gymnopédie n.º 3",
+    "subtitle": "Lent et grave · original para piano",
+    "about": "La tercera de las tres Gymnopédies de 1888, y una de las dos que a Debussy le gustaron tanto que las orquestó. Es la primera vista desde otro lado: el mismo balanceo lento, ahora en menor y con una melodía que baja por grados. El piano conserva todos los bajos y todos los acordes, y tú tienes la melodía entera a su altura; solo la última vez que vuelve al mi agudo (compases 49 a 55) la subimos una octava, y ahí el peligro es empujar: más velocidad de aire, no más volumen. En el compás 24, y en el 52, la nota larga se corta para que puedas respirar."
+  }
+}

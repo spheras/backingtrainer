@@ -1,0 +1,18 @@
+{
+  "title": "Winter: Largo",
+  "subtitle": "The Four Seasons, RV 297 · originally for violin and strings",
+  "composer": "Antonio Vivaldi",
+  "key": "Eb",
+  "bpm": 38,
+  "beat": 1,
+  "palette": ["#3b4a5a", "#c2875a", "#f6ead6"],
+  "ambience": "snow",
+  "pedal": false,
+  "about": "It is raining outside, and somebody sits quietly by the fire: that is what the sonnet printed with this concerto, in 1725, says about this movement. The flute has the violin solo just as it is, and the piano plays the drops that the other violins pluck. Do not let the drops hurry you: the tune is wide and calm, in one long line, although the notes come in twos and threes. When a bar says the same as the one before, make it an echo.",
+  "rights": "Work in the public domain. Arranged for flute and piano for this app from a transcription of the MuseScore community in the PDMX dataset, given to the public domain (CC0).",
+  "es": {
+    "title": "El invierno: Largo",
+    "subtitle": "Las cuatro estaciones, RV 297 · original para violín y cuerda",
+    "about": "Fuera llueve, y alguien descansa tranquilo junto al fuego: eso cuenta de este movimiento el soneto que se imprimió con el concierto en 1725. La flauta tiene el solo de violín tal cual, y el piano toca las gotas que los otros violines pellizcan. Que las gotas no te metan prisa: la melodía es ancha y tranquila, de una sola línea larga, aunque las notas vengan de dos en dos y de tres en tres. Cuando un compás repite lo que dijo el anterior, haz un eco."
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "title": "Arioso",
+  "subtitle": "Sinfonia of the cantata BWV 156 · originally for oboe and strings, in F major",
+  "composer": "Johann Sebastian Bach",
+  "key": "Bb",
+  "bpm": 46,
+  "beat": 1,
+  "palette": ["#2b3352", "#b9a27c", "#f6ecd6"],
+  "ambience": "stars",
+  "pedal": false,
+  "about": "Bach wrote this song without words in 1729 for an oboe, to open a cantata about the last hour of life, and used it again as the slow movement of a concerto for harpsichord. The flute plays the oboe’s part a fourth higher, and the piano the strings. This version adds two bars of introduction, repeats the first half with ornaments, as players did in Bach’s time, and closes in the home key, while the original stays open. Keep the long notes alive and let the small ones follow without hurry: first learn the plain song, and the ornaments will find their place.",
+  "rights": "Work in the public domain. Arranged for flute and piano for this app from a transcription of the MuseScore community in the PDMX dataset, given to the public domain (CC0).",
+  "es": {
+    "title": "Arioso",
+    "subtitle": "Sinfonía de la cantata BWV 156 · original para oboe y cuerdas, en fa mayor",
+    "about": "Bach escribió esta canción sin palabras en 1729 para un oboe, como comienzo de una cantata sobre la última hora de la vida, y volvió a usarla como movimiento lento de un concierto para clave. La flauta toca la parte del oboe una cuarta más aguda, y el piano la de las cuerdas. Esta versión añade dos compases de introducción, repite la primera mitad con adornos, como se hacía en tiempos de Bach, y termina en el tono principal, mientras que el original queda abierto. Mantén vivas las notas largas y deja que las pequeñas las sigan sin prisa: aprende primero la melodía sencilla y los adornos encontrarán su sitio."
+  }
+}

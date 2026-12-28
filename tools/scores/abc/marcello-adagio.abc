@@ -1,0 +1,19 @@
+% The oboe at its own pitch, with Bach's ornaments; the piano has the strings as Bach wrote them for the harpsichord. The last three bars of the flute are the upper voice of the close
+X:1
+T:Adagio
+C:Alessandro Marcello
+M:3/4
+L:1/8
+K:F
+V:1
+z6 | z6 | z6 | "^Adagio"!mp!(df) (fa) (ac'/2b/2) | % 1
+b4 z2 | c(e/2d/2) e(g/2f/2) g(b/2a/2) | a4 z2 | !<(!(B/2c/4A/4B/2d/4^c/4) (d/2e/4c/4d/2f/4e/4) (f/2g/4e/4f/2a/4!<)!g/4) | % 5
+!mf!g4 z2 | !<(!(A/4^G/4A/4=B/4A/4B/4^c/4B/4) (c/4d/4c/4d/4e/4d/4e/4f/4) (e/4f/4g/4f/4g/4f/4!<)!g/4e/4) | f2 z/2(f/2b/2a/2) !>(!(b/2g/2) (g/4f/4e/4f/4) | !>)!!mp!e2 z/2(e/2f/2a/4g/4) (a/4f/2g/4) (e3/4f/4) | % 9
+{e/2}d2 z/4(d/4e/4f/4g/4f/4e/4f/4) !>(!(g/2f/4e/4f/2g/2) | !>)!!p!^c4 z2 | !mf!(^fa) (af) (c/2a/2f/2c/2) | !>(!(c2 =B2)!>)! z2 | % 13
+!mf!(^g/2=b/2g/2a/2) (b/2g/2e/2b/2) (g/2e/2d/2b/2) | !>(!(d!>)!c)!,! !mp!(fe) (ef-) | (fg/2f/2) (ef/2d/2) e2- | (e/2g/2f/2e/2) (d/2^c/2e/2d/2) d2!,! | % 17
+!p!(d/2c/2=B/2c/2) (d/2e/2f/2e/2) (dc-) | !<(!(c/2B/2c/2A/2) (B/2c/2d/2e/2) (f/2g/2a/2!<)!b/2)!,! | !mp!e2 (e/4d/4c/4d/4e/4d/4f/4e/4) f2- | (f3/4g/4f/4e/4f/4g/4) g2!,! !>(!(g/2f/2g/4e/4f/4d/8_e/8) | % 21
+!>)!!p!_e2!,! !<(!(eg) (b/2g/2f/2!<)!e/2) | _e2!,! !mp!!<(!(e/2g/2a/2!<)!b/2) !>(!(c'/2a/2f/2e/2) | !>)!_e2!,! !<(!(d3/2=e/4^f/4) (g/4a/4b/4a/4g/4=f/4e/4g/8!<)!f/8) | !mf!(fg2a) (g/2f) (g/4e/4) | % 25
+(f3/4g/4f/4e/4f/4g/4)!,! !>(!(dd/4^c/4=B/4c/4) (c3/4d/4c/2d/4_B/4) | !>)!!p!{A}G6- | (G/2F/2E/2F/2) !<(!(G/2A/2B/2!<)!A/2)!,! !mf!(g/2e/2f/2^c/2) | (d3/4e/4d/4^c/4d/4e/4) e2!,! !<(!(e/2d/2=B/4d/4f/4a/4) | % 29
+!<)!!f!^g(g/4a/4g/4^f/4) (e/4f/4g/4f/4g/4a/4g/4f/8g/8) (a/4b/4a/4=g/4=f/2g/4e/4) | !>(!(f/4g/4a/4g/4f/4e/4f/4d/4)!,! (d3/4^c/4d/4=B/4c/2) (Tc3/2d/2) | !>)!!p!d4 z2 | z6 | % 33
+z6 | z6 | !pp!(G3A FE | FG E4 | % 37
+HD6) |] % 41

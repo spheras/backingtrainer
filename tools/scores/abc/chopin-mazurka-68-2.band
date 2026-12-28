@@ -1,0 +1,40 @@
+% The left hand of the original, whole, and in the middle part the notes that the right one had under the tune
+M:3/4
+L:1/8
+K:C
+V:rh piano
+!t:116!!p!z5/2 | z6 | z6 | z6 | % 1
+z6 | z6 | z6 | z6 | % 5
+z6 | z6 | z6 | z6 | % 9
+z6 | z6 | z6 | z6 | % 13
+!mp!z6 |: z6 | z6 | z6 | % 17
+!to:.8!z6 | !at!!pp!z6 | z6 | z6 | % 21
+z6 | z6 | z6 | z6 | % 25
+[1 z6 :| [2 !p!z6 |: [K:A]!t:132!!mp![CE]2 C2 C2 | [CE]2 C2 C2 | % 29
+!mf!c3/2^B/2 d3c | !pp!c3/2^B/2 d3c | !p![CE]2 C2 C2 | [CE]2 C2 C2 | % 33
+!mp!E3/2 ^D/2 {=D}F3 E | !pp!E3/2^D/2 F2 E2 :| !p![DF]2 [DG]2 [DG]2 | [CE]2 C2 C2 | % 37
+!<(![^DF]2 [=D=F]2 [DE]2 | !<)![CE]2 C2 C2 | !to:.72!!p!!dim![DA]2 [DA]2 [DG]2 | [CE]2 C2 [CE]2 | % 41
+[^DF]2 [=D=F]2 [DE]2 | !pp![CE]2 [CE]2 [CA]2 || [K:C]!t:116!!p!z6 | z6 | % 45
+z6 | z6 | z6 | z6 | % 49
+z6 | !mp!z6 | z6 | z6 | % 53
+z6 | !to:.8!z6 | !at!!pp!z6 | z6 | % 57
+z6 | z6 | z6 | z6 | % 61
+!to:.75!z6 | z6 |] % 65
+V:lh piano clef=bass
+z5/2 | A,,,2 [E,C]2 L[E,B,]2 | A,,2 [E,C]2 [E,C]2 | A,,2 [E,D]2 [E,D]2 | % 1
+A,,2 [E,C]2 [E,C]2 | A,,2 [E,C]2 L[E,B,]2 | A,,2 [E,C]2 [E,C]2 | A,,2 [E,D]2 [E,D]2 | % 5
+A,,2 [E,C]2 z2 | A,,,2 [E,C]2 L[E,B,]2 | A,,2 [E,C]2 [E,C]2 | A,,2 [E,D]2 [E,D]2 | % 9
+A,,2 [E,C]2 [E,C]2 | A,,2 [E,C]2 L[E,B,]2 | A,,2 [E,C]2 [E,C]2 | A,,2 [E,D]2 [E,D]2 | % 13
+[A,C]2 z4 |: C,2 [G,E]2 L[G,^D]2 | C,2 [G,E]2 L[G,^D]2 | C,2 [G,E]2 L[G,F]2 | % 17
+C,2 [G,E]2 [E,^G,D]2 | A,,,2 [E,C]2 L[E,B,]2 | A,,2 [E,C]2 [E,C]2 | A,,2 [E,D]2 [E,D]2 | % 21
+A,,2 [E,C]2 [E,C]2 | A,,2 [E,C]2 [E,B,]2 | A,,2 [E,C]2 [E,C]2 | A,,2 [E,D]2 [E,D]2 | % 25
+[1 A,,2 [E,C] z3 :| [2 A,,2 [E,C]2 z2 |: [K:A][A,,E,]2 [A,,E,]2 [A,,E,]2 | [A,,E,]2 [A,,E,]2 [A,,E,]2 | % 29
+[CE]3/2 [^B,^D]/2 [=DF]3 [CE] & A,6 | [CE]3/2 [^B,^D]/2 [=DF]3 [CE] & A,6 | [A,,E,]2 [A,,E,]2 [A,,E,]2 | [A,,E,]2 [A,,E,]2 [A,,E,]2 | % 33
+G,3/2 G,/2 G,4 & G,,2- G,,2 C,2 | G,3/2 G,/2 G,4 & G,,2- G,,2 C,2 :| [B,,B,]2 [E,B,]2 [E,B,]2 | [A,,E,A,]2 [A,,E,]2 [A,,E,]2 | % 37
+[A,,F,]2 [A,,G,]2 [A,,G,]2 | [A,,A,]2 [A,,E,]2 [A,,E,]2 | [A,,F,]2 [A,,=F,]2 [A,,E,]2 | [A,,E,]2 [A,,E,]2 [A,,E,]2 | % 41
+[A,,F,]2 [A,,G,]2 [A,,G,]2 | [A,,A,]2 [A,,E,]2 [A,,E,]2 || [K:C]A,,,2 [E,C]2 [E,B,]2 | A,,2 [E,C]2 [E,C]2 | % 45
+A,,2 [E,D]2 [E,D]2 | A,,2 [E,C]2 [E,C]2 | A,,2 [E,C]2 [E,B,]2 | A,,2 [E,C]2 [E,C]2 | % 49
+A,,2 [E,D]2 [E,D]2 | [A,C]2 z4 | C,2 [G,E]2 L[G,^D]2 | C,2 [G,E]2 L[G,^D]2 | % 53
+C,2 [G,E]2 L[G,F]2 | C,2 [G,E]2 [E,^G,D]2 | A,,,2 [E,C]2 [E,B,]2 | A,,2 [E,C]2 [E,C]2 | % 57
+A,,2 [E,D]2 [E,D]2 | A,,2 [E,C]2 [E,C]2 | A,,2 [E,C]2 [E,B,]2 | A,,2 [E,C]2 [E,C]2 | % 61
+A,,2 [E,D]2 [E,D]2 | A,,2 [E,C]2 z2 |] % 65

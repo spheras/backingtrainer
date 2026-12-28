@@ -1,0 +1,24 @@
+% PDMX, looked over note by note: in the original key. Slurs and hairpins follow the known ones, cut where one breathes
+% (bars 24 and 52 are held to their end in the original); bars 49-55 are an octave higher than written
+X:1
+T:Gymnopédie no. 3
+C:Erik Satie
+M:3/4
+L:1/8
+K:Am
+V:1
+"^Lent et grave"z6 | z6 | z6 | z6 | % 1
+!p!!<(!(a6 | g2 f2 e2)!,! | (d2 e2 !<)!f2 | !>(!e2 !>)!d2 c2 | % 5
+e6)!,! | !mp!!<(!(g4 !<)!Mg2 | !>(!d6- | !>)!d6)!,! | % 9
+!p!d6 | z2 !<(!(c2 f2 | g4 !<)!a2 | !mf!d2 e2 f2)!,! | % 13
+!>(!(B2 A2 G2 | !>)!A6)!,! | !p!D6- | D4 z2 | % 17
+!pp!(e6 | !<(!f2 g2 !<)!f2 | !>(!e2 !>)!d2 e2- | e4) z2 | % 21
+!<(!(e2 d2 c2 | !<)!B2 !>(!c2 B2 | !>)!A6) | z6 | % 25
+z6 | z6 | !p!(a6 | !<(!g2 f2 e2)!,! | % 29
+(d2 e2 !<)!f2 | !>(!e2 !>)!d2 c2 | e6)!,! | !mp!(g4 Mg2 | % 33
+!<(!c2 B2 A2 | B4 c2)!,! | !<)!(d6 | !mf!e6) | % 37
+z6 | z6 | !mf!!<(!(g4 !<)!a2 | d2 e2 f2)!,! | % 41
+!>(!(B2 A2 G2 | !>)!A6)!,! | !p!D6- | D4 z2 | % 45
+!p!(e'6 | !<(!f'2 g'2 !<)!f'2 | !>(!e'2 !>)!d'2 e'2- | e'4) z2 | % 49
+!<(!(e'2 d'2 c'2 | !<)!b2 !>(!c'2 b2 | !>)!a6) | z6 | % 53
+z6 | z6 | !pp!c6- | c6 |] % 57

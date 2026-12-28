@@ -1,0 +1,32 @@
+% PDMX: the harmony of the prelude, chord by chord, out of the two arrangements, and compared with one for four clarinets and two copies for piano
+M:3/4
+L:1/8
+K:G
+V:rh piano
+!p!z6 | !pp!z4 z [G,C] | [G,B,]6- | % 1
+[G,B,]4 z2 | !<(![A,DF]3 [B,DF] [B,EG] [B,DG] | !<)!!p![A,DF]2 [B,^DF]2 [^G,B,E]2- | % 4
+!to:.92![^G,B,E]2 z4 | !at!!pp![=F,G,B,D]4 [G,A,^CE]2 | [=F,G,B,D]2 [G,A,^CE]2 [B,DG] [A,=C] | % 7
+!to:.88![G,B,]6 & x4 D/2C/2B,/2A,/2 | !dim![B,D]4 z B,/2z/2 & G,F,/2E,/2 D,2 D,/2C,/2B,,/2A,,/2 | !at!!,!!pp!!<(![A,CD]6 | % 10
+!<)!!p![DGB]4 z2 | !pp![G,CE]3/2[A,DF]/2 [G,CE]3/2[F,B,D]/2 [E,A,C]3/2[D,G,B,]/2 | !cresc![C,=F,A,]6 | % 13
+!mp!!to:.93![Gce]6 | !at!!,!!dim![EGc]2 [CF]4 | !p!!to:.9![E,G,C]2 [F,A,B,]4 | % 16
+!t:76!!pp![^G,B,]4 [A,B,^C]2 & B,,B,,/2^C,/2 E,/2F,/2^G,/2B,/2 F,2 | !cresc![^G,B,E]4 [^CFA]2 & z B,/2^C/2 x4 | !mp![E^GB]4 [cegc']2- & z B,/2^C/2 E/2F/2^G/2B/2 [=CE=G]2- | % 19
+!mf!!dim![cegc'] [dfa] [egb] [A^ce]3 & [CEG] [DFA] [EGB] E3 | !to:.82![EG] [FA] [EG] [^CE]2 =C/2F/2 | !t:66!!,!!p![B,E]3/2[G,D]/2 [E,B,] [G,D] [B,E] [DG] | % 22
+[B,E] [G,D] [E,B,]2 [G,C]2 | !,!!<(![B,E]3/2[G,D]/2 [B,E] [DG] [EB] [Gd] | !<)!!mp!!to:.88![Be] [Gd] [G,C]2 A,2 | % 25
+!at!!,!!pp![G,CEG]6- | [G,CEG]6 | [G,CE]6 & G4 A2 | % 28
+!,![G,B,EGB]6 | [B,DG]6 | !,!!pp!!to:.86![G,CE]3/2[A,DF]/2 [G,CE]3/2[F,B,D]/2 [E,A,C]3/2[D,G,B,]/2 | % 31
+[C,F,A,]3/2[D,G,B,]/2 [E,A,C]3/2[D,G,B,]/2 [C,F,A,]3/2[D,G,B,]/2 | [A,C]6 & C/2D/2E/2G/2 A/2c/2d/2e/2 (3gac' | !ppp!!to:.72![gbd']6- | % 34
+[gbd']6 | [gbd'g']6- | H[gbd'g']6 |] % 37
+V:lh piano clef=bass
+z6 | z4 z [C,E,] | [G,,D,]6- | % 1
+[G,,D,]4 z2 | !P!D,3 !P![B,,F,] !P!E, !P!G, | !P!D,2 !P![B,,F,]2 !P![E,,B,,]2- | % 4
+[E,,B,,]2 z4 | !P!z4 !P!z2 | !P!z2 !P!z2 !P!E, !P!D,, | % 7
+!P![G,,D,]6- | !P![G,,D,]6 | !P![G,,,D,,G,,D,]6 | % 10
+!P![G,,,D,G,B,]4 !P!G,,,2 | !P!z3/2 !P!z/2 !P!z3/2 !P!z/2 !P!z3/2 !P!z/2 | !P!z2 G,,,4 | % 13
+!P![C,,G,CE]6 | !P!A,2 !P![D,A,]4 | !P!A,,2 !P![B,,,B,,]4 | % 16
+!P!E,,6 | !P!E,,4 [E,B,]2 & B,,B,,/2^C,/2 E,/2F,/2^G,/2B,/2 x2 | !P![E,B,]4 !P![C,G,]2- | % 19
+[C,G,] !P![D,A,] !P![E,B,] !P![E,A,^C]3 & x4 A,,,2 | !P![C,G,C] !P![D,A,D] !P![E,B,] !P!A,2 !P!D, | !P![G,,D,]3/2!P![E,,B,,]/2 !P![D,,G,,] !P![E,,B,,] !P![G,,D,] !P![B,,E,] | % 22
+!P![G,,D,] !P![E,,B,,] !P![C,,G,,]2 !P![D,,A,,]2 | !P![G,,D,]3/2!P![B,,E,]/2 !P![D,G,] !P![E,B,] !P![G,D] !P![B,E] | !P![DG] !P![B,E] !P![A,,E,]2 !P![D,F,]2 | % 25
+!P![C,,G,,C,]6- | [C,,G,,C,]6 | !P![C,,G,,C,]6 | % 28
+!P![E,,B,,]6 | !P![G,,D,]6 | !P!z3/2 !P!z/2 !P!z3/2 !P!z/2 !P!z3/2 !P!z/2 | % 31
+!P!z3/2 !P!z/2 !P!z3/2 !P!z/2 !P!z3/2 !P!z/2 | !P!E,6 | !P![G,DGB]6- | % 34
+[G,DGB]6 | !P![G,DB]6- | H[G,DB]6 |] % 37

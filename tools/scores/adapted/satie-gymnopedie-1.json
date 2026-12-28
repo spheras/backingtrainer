@@ -1,0 +1,18 @@
+{
+  "title": "Gymnopédie no. 1",
+  "subtitle": "Lent et douloureux · originally for piano",
+  "composer": "Erik Satie",
+  "key": "D",
+  "bpm": 69,
+  "beat": 1,
+  "palette": ["#2f3b4c", "#9db0bd", "#f4ead6"],
+  "ambience": "petals",
+  "trim": {"flute": 1},
+  "about": "Satie was twenty-one when he wrote it for the piano, in 1888: a tune that hardly moves, over two chords that rock and go nowhere. Here you have the whole tune, at the pitch where he wrote it, and the piano keeps every one of his chords. There are few notes, so everything is in the sound: no hurry, no pushing, and let each long note fade by itself down to the low F sharp. At the end the F becomes natural and the light goes out; change the colour there, not the tempo.",
+  "rights": "Work in the public domain. Arranged for flute and piano for this app from a transcription of the MuseScore community in the PDMX dataset, given to the public domain (CC0).",
+  "es": {
+    "title": "Gymnopédie n.º 1",
+    "subtitle": "Lent et douloureux · original para piano",
+    "about": "Satie tenía veintiún años cuando la escribió para piano, en 1888: una melodía que apenas se mueve sobre dos acordes que se mecen sin ir a ninguna parte. Aquí tienes la melodía entera, a la altura en que él la escribió, y el piano conserva todos sus acordes. Hay pocas notas, así que todo está en el sonido: sin prisa, sin empujar, y deja que cada nota larga se apague sola hasta el fa sostenido grave. Al final el fa se vuelve natural y se va la luz; cambia ahí el color, no el tempo."
+  }
+}

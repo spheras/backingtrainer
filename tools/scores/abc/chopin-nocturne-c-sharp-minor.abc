@@ -1,0 +1,25 @@
+% B. 49, in the key of the original. Bars 25-29 are an octave higher than on the piano; in bar 46 the piano has the high G sharp; the runs of the end have the number of notes that Chopin gave them, 18, 35, 11 and 13, and the longest one turns back where it would leave the range of the flute
+X:1
+T:Nocturne in C♯ minor
+C:Frédéric Chopin
+M:4/4
+L:1/8
+K:C#m
+V:1
+"^Lento con gran espressione"z8 | z8 | !pp!(c3 B A3 G | !>(!^^F2 !>)!G4) z2 | % 1
+!p!(g4 Tf4{=ef} | g4 c4) !,!| !<(!(c'4 c'3/2b/2 (3c'b!<)!a | !>(!a6) !>)!z2 | % 5
+!mp!(g4 d4 | e4 !<(!f2 !<)!c2) !,!| ({cd}!>(!Td6 dc | !>)!d4) z2 !p!(G2 | % 9
+g4 Tf4{=efga} | g4 c2 !<(!c'2) !,!| !mf!((3c'=d'b (3agf !<)!^e'/2=d'/2(3c'/2b/2a/2 !>(!(6g/2f/2^e/2=d/2c/2B/2 | A4 !>)!A2) z2 | % 13
+!mp!!<(!(=D4 =d3 !<)!c | ^B2) (^B^B/4c/4^^c/4d/4 e2 d^c) !,!| !p!(G2 A4 G2 | C4) z4 | % 17
+!pp!"^sotto voce"(E2 F/2G/2A/2B/2 (3c=dc B2 | e=d/2c/2 BA (3c=dc B2) !,!| !mp!!<(!(Me2 .e3/2.e/2 Me2 !<)!c'2 | !>(!{c'}b3/2a/2 b3/2c'/2 !>)!a4) !,!| % 21
+!p!(cd/2^e/2 fg (3aba g2) | (c'b/2a/2 gc (3aba f2) !,!| !<(!(Mg2 .g3/2.g/2 Mg2 !<)!e'2 | !>(!{e'}d'3/2c'/2 d'3/2e'/2 !>)!c'4) !,!| % 25
+!f!(c'2 ^bc' !>(!e'3 !>)!d') !,!| !pp!(D3/2c/2 .c.c !<(!^B !<)!d3) !,!| !>(!((3G^AG ^^F^E !>)!D3) D | [M:2/4]!<(!(D3/2c/2 ^E3/2!<)!^^F/2 | % 29
+[M:3/4]"^animato"!mp!G3/2)&(g/2 !<(!^B3 !<)!c | d6- | !>(!d2) !>)!z4 | z4 !p!(c2 | % 33
+d6- | !>(!d2) !>)!z4 | z6 | z4 !pp!(C2 | % 37
+D6- | D2) z4 | z6 | z6 | % 41
+[M:4/4]"^Adagio"z4 !p!!<(!((3^BG^B (3dg!<)!^b | !>(!Hd'4) !>)!z2 !pp!(G2 | "^Tempo I"!p!g4 Tf4{=efga} | g4 c2 !<(!c'2) !,!| % 45
+!f!((3c'=d'b (3agf !<)!^e'/2=d'/2(3c'/2b/2a/2 !>(!(6g/2f/2^e/2=d/2c/2B/2 | !>)!!p!A4) !,!!<(!(a4 | !<)!!mp!g4 d4 | e4 {de}f2 c2) !,!| % 49
+!<(!((3ded (3^^cde (3f/2g/2a/2^a/2b/2 (6^b/2c'/2^^c'/2d'/2e'/2f'/2 | !<)!!f!e'4) !,!(d'2 c'2 | !dim!^b2 a2) !,!(g2 d2 | e2 fg f2 c2) !,!| % 53
+!p!Td8{cd} | c4 !,!!pp!((9d/4e/4f/4g/4a/4b/4c'/4d'/4c'/4 (9b/4a/4g/4f/4e/4d/4c/4B/4A/4 | G4) !,!((9A/8B/8c/8d/8e/8f/8g/8a/8B/8 (9c/8d/8e/8f/8g/8a/8b/8c'/8d'/8 (9c'/8b/8a/8g/8f/8e/8d/8c/8B/8 a/8g/8f/8e/8d/8c/8B/8A/8 | G4) !,!((3A/2B/2c/2(3d/2e/2f/2 (3e/2d/2c/2B/2A/2 | % 57
+G4) !,!"^delicatissimo"(A/4B/4c/4d/4(3e/2f/2g/2 (6f/2e/2d/2c/2B/2A/2 | "^rall."G8- | !>(!G4) !>)!z4 | !ppp!(G3 c ^eg c'2- | % 61
+Hc'8) |] % 65

@@ -1,0 +1,13 @@
+% The solo violin at its own pitch; the piano has the rain of the violins (an octave lower, but for the end), the long notes of the viola and the bass
+X:1
+T:Winter, Largo
+C:Antonio Vivaldi
+M:4/4
+L:1/8
+K:Eb
+V:1
+"^Largo"!mf!e(b/2a/2) g(f/2e/2) (fB) z B | (a/2g/2f/2e/2) (da) (ag) z g | !mp!f(g/2a/2) !<(!b(c'/2!<)!d'/2) !>(!e(f/2g/2) a(b/2c'/2)!,! | !>)!d(e/2f/2) g(a/2b/2) c(d/2e/2) f(g/2e/2)!,! | % 1
+!p!(d2-d/2B/2=A/2B/2) !<(!(f2-f/2B/2A/2B/2)!,! | (g2-g/2B/2=A/2B/2) (=a2-a/2f/2e/2f/2 | !<)!!mf!bB) z b (b/2=a/2g/2f/2) (e/2d/2c/2B/2) | !>(!(Tc3B) !>)!B2 z2 | % 5
+!p!B(f/2e/2) d(c/2B/2) (cF) z F | (e/2d/2c/2B/2) (=Ae) (ed) z B | !mp!(a/2g/2f/2e/2) (da) (ag) z g | c(d/2e/2) !<(!f(g/2a/2) d(e/2f/2) g(a/2b/2)!,! | % 9
+!<)!!mf!e(f/2g/2) a(b/2c'/2) d2 z(d/2e/2) | !f!(f/2d/2c/2B/2) (g/2a/2b/2g/2) (fB) z!p!(d/2e/2) | (f/2d/2c/2B/2) (g/2a/2b/2g/2) (fB) z!mf!(f/2b/2) | (gf/2e/2) (Td3/2e/2) !>(!e4- | % 13
+!>)!!p!e6 z2 | !pp!He8 |] % 17

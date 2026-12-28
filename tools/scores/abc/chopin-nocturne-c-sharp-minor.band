@@ -1,0 +1,40 @@
+% The left hand is the one of the original; the source had its two hands out of step, and they are put together again here, and its lost accidentals are taken from three other copies
+M:4/4
+L:1/8
+K:C#m
+V:rh piano
+!t:56!!p![EGc]3 [CGB] [CFA]3 [CEG] | !to:.9![CE^^F]2 [^B,DG]4 z2 | !at!!pp![EG]3 [CG] [CF]3 [CE] | !to:.85![CE]2 [^B,D]4 z2 | % 1
+!at!!p!z8 | z8 | z8 | !to:.95!z8 | % 5
+!at!z8 | z8 | z8 | !to:.9!z8 | % 9
+!at!z8 | z8 | z8 | !to:.93!z8 | % 13
+!at!!mp!z8 | z8 | !to:.85!!p!z8 | z8 | % 17
+!t:68!!pp!z8 | z8 | !mp!=d2 =d3/2=d/2 c2 e2 | !to:.94!=d3/2c/2 =d3/2e/2 c4 | % 21
+!at!!p!z8 | z8 | !mp!f2 f3/2f/2 e2 g2 | !to:.94!f3/2e/2 f3/2g/2 e4 | % 25
+!at!!mf!z8 | !pp!z8 | !to:.8!z8 | [M:2/4]z4 | % 29
+!t:100!!mp![M:3/4]z6 | z6 | z6 | z6 | % 33
+!p!z6 | z6 | z6 | z6 | % 37
+!pp!z6 | z6 | !to:.75!z6 | z6 | % 41
+!t:56![M:4/4](3zD,^B, (3G,^B,D z4 | !to:.9!Hg'4 z4 | !t:56!!p!z8 | z8 | % 45
+!mf!z8 | !p!z8 | z8 | !to:.94!z8 | % 49
+!at!!mp!z8 | !mf!z8 | !dim!z8 | z8 | % 53
+!to:.85!!p!z8 | !t:54!z8 | !t:52!z8 | !t:50!z8 | % 57
+!t:48!z8 | !to:.8!!pp!z8 | z8 | !t:50!!to:.85!!pp!z6 c'^e' | % 61
+Hc''8 |] % 65
+V:lh piano clef=bass
+C,,3 C, F,3 C, | A,,2 G,,4 z2 | C,,3 C, F,3 C, | A,,2 G,,4 z2 | % 1
+C,G,EC C,A,DC | C,G,EC C,G,EC | C,G,^EC C,G,^EC | D,A,FC D,A,FC | % 5
+^B,,G,FD D,G,FD | C,G,EC A,,D,CF, | G,,D,CD, G,,D,^B,^A, | G,,D,^B,G, G,,D,^B,G, | % 9
+C,G,EC C,F,DC | C,G,EC C,G,EC | C,G,^EB, C,G,^EB, | F,A,FC A,F,A,C, | % 13
+F,,=D,A,F, F,,=D,A,F, | F,,^D,A,F, ^^F,,E,CA, | G,,E,CG, G,,D,^B,F, | C,G,E,D, C,E,C,B,, | % 17
+A,,E,CA, A,,E,=DG, | A,,E,CA, A,,E,=DG, | A,,E,EG, A,,E,EA, | A,,E,EG, A,,E,CA, | % 21
+F,,C,A,F, F,,C,B,^E, | F,,C,B,^E, F,,C,A,F, | G,,D,^B,G, C,E,CG, | G,,D,^B,G, C,E,CG, | % 25
+A,,D,C^^F, G,,D,^B,G, | A,,D,D^^F, G,,D,^B,G, | ^^C,^E,B,G, D,G,^B,^^G, | [M:2/4]D,^A,CD | % 29
+[M:3/4](3G,,D,G, ^B,3 G, | A,,2 (3D,^^F,D C2 | (3G,,D,G, ^B,3 G, | D,,2 (3D,^^F,^B, ^A,2 | % 33
+(3G,,D,G, ^B,3 G, | A,,2 (3D,^^F,D C2 | (3G,,D,G, ^B,3 G, | D,,2 (3D,^^F,^B, ^A,2 | % 37
+(3G,,D,G, ^B,3 G, | D,,2 (3D,^^F,^B, ^A,2 | (3G,,D,G, ^B,3 G, | D,,2 (3D,^^F,^B, ^A,2 | % 41
+[M:4/4]G,,,8 | z8 | C,G,EC C,A,DC | C,G,EC C,G,EC | % 45
+C,G,^EB, C,G,^EB, | F,,C,A,F, F,,C,A,F, | ^B,,F,DG, ^B,,F,DG, | C,E,CG, A,,D,CF, | % 49
+G,,D,CF, G,,D,^B,G, | ^^F,,E,C^A, ^^F,,D,CA, | G,,D,^B,F, ^B,,F,DG, | C,E,CG, A,,D,CF, | % 53
+G,,D,CF, G,,D,^B,F, | C,G,EC !t:40!C,F,DC | C,G,EC !t:28!C,F,DC | C,G,EC !t:38!C,F,DC | % 57
+C,G,EC !t:38!C,F,DC | C,G,EC C,F,DC | C,G,EC C,F,DC | C,G,^EC G,^E,C,G,, | % 61
+HC,,8 |] % 65

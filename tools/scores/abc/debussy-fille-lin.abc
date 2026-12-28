@@ -1,0 +1,18 @@
+% PDMX: the tune put back together from an arrangement for clarinet and piano and from another one for small orchestra, both of the whole prelude. A semitone up, from G flat to G. The B of the upbeat to bar 12 is left to the piano
+X:1
+T:La fille aux cheveux de lin
+C:Claude Debussy
+M:3/4
+L:1/8
+K:G
+V:1
+"^Très calme et doucement expressif"!p!(d3B/2G/2 EG/2B/2 | dB/2G/2 EG/2B/2 G-G/2E/2 | GF/2E/2 D4- | D4)!,! (EG | % 1
+!<(!A3d BG/2B/2 | Ad !<)!B2 !>(!e2- | !>)!e2)!,! !p!(B3c | d3B/2G/2 EG/2B/2)!,! | % 5
+(dB/2G/2 EG/2B/2 G-G/2E/2 | !>(!GF/2E/2 D4- | !>)!D4) zz/2(!<(!D/2 | EG/2A/2 cd e!<)!g- | % 9
+!mp!gf/2e/2 d2)!,! !p!(d/2c/2B/2A/2 | G/2A/2B B/2A/2G G/2F/2E- | E/2D/2C)!,! !cresc!(C/2D/2=F/2A/2 c/2d/2=f/2a/2 | !mf!c'b/2a/2 g4)!,! | % 13
+!>(!(ba/2g/2 e3d/2c/2 | BA/2G/2 !>)!E2)!,! !p!(EE/2^C/2 | "^Un peu animé"E4) z(E/2^C/2 | E)z !cresc!(E/2F/2^G/2B/2 ^ce/2^c/2)!,! | % 17
+(eB/2^c/2 e/2f/2^g/2b/2 !f!e'2- | e'(3d'/2e'/2d'/2 !>(!ba- a/2g/2f/2e/2)!,! | (e(3d/2e/2d/2 B!>)!A2)(G/2A/2 | "^Mouvt"!p!B3/2G/2 EG Bd | % 21
+BG E2 G2)!,! | !<(!(B3/2G/2 Bd e!<)!g | !>(!bg B2 !>)!D2)!,! | z4 !pp!(d'2- | % 25
+"^très doux"d'3b/2g/2 eg/2b/2 | d'b/2g/2 eg/2b/2 g-g/2e/2)!,! | (g2 f2 e2 | d3c BA)!,! | % 29
+"^Murmuré"!pp!(G/2A/2B B/2A/2G G/2F/2E- | E/2D/2E E/2D/2E E/2D/2E)!,! | !<(!(E/2G/2A/2c/2 d/2e/2g/2a/2 (3c'd'!<)!e' | g'6- | % 33
+g'4) z2 | !ppp!g6- | g4 z2 |] % 37

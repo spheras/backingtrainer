@@ -1,0 +1,18 @@
+{
+  "title": "Adagio",
+  "subtitle": "From the oboe concerto in D minor, with Bach’s ornaments (BWV 974)",
+  "composer": "Alessandro Marcello",
+  "key": "Dm",
+  "bpm": 40,
+  "beat": 1,
+  "palette": ["#26354a", "#9fb4c0", "#f1e6d2"],
+  "ambience": "snow",
+  "pedal": false,
+  "about": "The slow movement of a Venetian oboe concerto from about 1715. Bach liked it so much that he copied it for the harpsichord and wrote down the ornaments that an oboist would have made up, and that is the version you play. The flute has the oboe’s part, at the same pitch, and the piano the soft repeated chords of the strings; in the last three bars the flute joins the upper voice of the close, where the oboe was silent. Find the simple tune under the small notes and let them flow without counting aloud. The steady quavers of the piano hold you up: breathe with them, and let each long note grow a little.",
+  "rights": "Work in the public domain. Arranged for flute and piano for this app from a transcription of the MuseScore community in the PDMX dataset, given to the public domain (CC0).",
+  "es": {
+    "title": "Adagio",
+    "subtitle": "Del concierto para oboe en re menor, con los adornos de Bach (BWV 974)",
+    "about": "Es el movimiento lento de un concierto veneciano para oboe, de hacia 1715. A Bach le gustó tanto que lo pasó al clave y dejó escritos los adornos que un oboísta habría improvisado, y esa es la versión que tocas. La flauta lleva la parte del oboe, a la misma altura, y el piano los acordes suaves y repetidos de la cuerda; en los tres últimos compases la flauta se une a la voz de arriba del final, donde el oboe callaba. Busca la melodía sencilla que hay debajo de las notas pequeñas y deja que fluyan. Las corcheas constantes del piano te sostienen: respira con ellas y haz crecer un poco cada nota larga."
+  }
+}
