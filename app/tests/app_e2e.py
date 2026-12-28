@@ -5915,7 +5915,7 @@ def fit(a):
     print(
         f"   {knocks} knocks in 3.5 s, up to {max(loud):.2f}, and between them {min(loud):.4f}"
     )
-    assert 2 <= knocks <= 4 and min(loud) > 0.001
+    assert 2 <= knocks <= 4 and min(loud) > 0.003
     # The bluetooth speaker of this test takes nothing, and the microphone 150 ms
     for _ in range(2):
         g.click("[aria-label='Subir 10 milisegundos']")

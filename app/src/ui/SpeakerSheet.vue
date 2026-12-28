@@ -4,6 +4,7 @@ import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
 import Sheet from './Sheet.vue';
 import Icon from './Icon.vue';
 import Slider from './Slider.vue';
+import { breath } from '../audio/breath';
 import { engine } from '../audio/engine';
 import { settings, speaker } from '../core/state';
 /** The ball crosses the line exactly when the tick should be heard. With a Bluetooth speaker the sound arrives later: this measures how much. */
@@ -47,22 +48,8 @@ function tick(at: number) {
     o.stop(at + long + 0.02);
   }
 }
-/** A breath of air all the time. A Bluetooth speaker falls asleep between two knocks, and takes longer to wake up than the knock lasts: nothing was heard */
-let air: AudioBufferSourceNode | null = null;
-function breathe() {
-  const c = e.ctx,
-    b = c.createBuffer(1, 3 * c.sampleRate, c.sampleRate),
-    x = b.getChannelData(0),
-    g = c.createGain();
-  let v = 0;
-  for (let i = 0; i < x.length; i++) x[i] = v += (Math.random() * 2 - 1 - v) * 0.12;
-  air = c.createBufferSource();
-  air.buffer = b;
-  air.loop = true;
-  g.gain.value = 0.05;
-  air.connect(g).connect(c.destination);
-  air.start();
-}
+/** Until it is closed */
+let hush: (() => void) | null = null;
 function draw() {
   raf = requestAnimationFrame(draw);
   const c = e.ctx;
@@ -85,13 +72,13 @@ onMounted(async () => {
   c0 = next = e.ctx.currentTime + 0.5;
   off = -1e9;
   ready.value = true;
-  breathe();
+  hush = breath(e.ctx);
   draw();
 });
 onBeforeUnmount(() => {
   gone = true;
   cancelAnimationFrame(raf);
-  air?.stop();
+  hush?.();
 });
 function add() {
   const n = name.value.trim();

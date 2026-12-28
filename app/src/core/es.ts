@@ -273,6 +273,8 @@ export const ES: Record<string, string> = {
   'You play part {0}. Change parts': 'Tocas la voz {0}. Cambiar de voz',
   'Part {0}': 'Voz {0}',
   Metronome: 'Metrónomo',
+  'It marks the beat along with the music, also in the middle of the piece. How loud it is and how often it knocks, in the volumes.':
+    'Marca el pulso con la música, también a mitad de la obra. Cuánto suena y cada cuánto golpea, en los volúmenes.',
   'Listen to me play': 'Escucharme al tocar',
   Speaker: 'Altavoz',
   'Score and effects': 'Partitura y efectos',

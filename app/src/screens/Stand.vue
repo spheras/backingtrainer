@@ -1829,6 +1829,12 @@ const STOPS: Stop[] = [
     says: 'The whole piece with your part, at its speed, while you follow it on the page. It is not written down as played.',
   },
   {
+    id: 'click',
+    at: '.solo .mt',
+    name: 'Metronome',
+    says: 'It marks the beat along with the music, also in the middle of the piece. How loud it is and how often it knocks, in the volumes.',
+  },
+  {
     id: 'ear',
     at: '.top .mic',
     name: 'Listen to me play',
@@ -2584,7 +2590,7 @@ const rated = (r: Rating) => {
         (phase === 'ready' || phase === 'playing')
       "
       class="solo"
-      :class="{ made: card.made, many: card.duo || ((card.made || card.alone) && !led) }"
+      :class="{ made: card.made, many: card.duo || !led, five: card.duo && !led }"
     >
       <button v-if="!led" class="btn gd" :aria-pressed="solo" :aria-busy="making" @click="setSolo()">
         <Icon :name="solo ? 'music' : 'nomusic'" :class="{ wait1: making }" />{{ solo ? t('With') : t('No') }}
@@ -2604,8 +2610,8 @@ const rated = (r: Rating) => {
       >
         <Icon name="swap" />{{ t('Part {0}', part) }}</button
       ><button
-        v-if="card.alone && !led"
-        class="btn round"
+        v-if="!led"
+        class="btn round mt"
         :aria-label="t('Metronome')"
         :aria-pressed="settings.click"
         @click="settings.click = !settings.click"
@@ -4302,6 +4308,13 @@ h3 {
   }
   .solo:not(.many) .lead {
     padding: 0 14px 0 12px;
+  }
+  /* Five of them, in a duet: the ones with words do without their drawing */
+  .solo.five .btn:not(.round, .lead, .hk) {
+    padding: 0 12px;
+  }
+  .solo.five .btn:not(.round, .lead, .hk) svg {
+    display: none;
   }
   /* Four of them, on the narrowest phone */
   .stand:not(.kids) .solo.many {

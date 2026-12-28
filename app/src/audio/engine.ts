@@ -1,6 +1,7 @@
 import createStretch, { type StretchNode } from 'signalsmith-stretch';
 import stretchUrl from '../../node_modules/signalsmith-stretch/SignalsmithStretch.mjs?url';
 import { SmoothClock } from '../core/time';
+import { breath } from './breath';
 import { out } from './out';
 
 createStretch.moduleUrl = new URL(stretchUrl, document.baseURI).href;
@@ -180,6 +181,7 @@ export class Engine {
   tuning = 1;
   playing = false;
   delay: number | null = null;
+  /** while there is a piece, the speaker is kept awake */ private quiet: (() => void) | null = null;
   onInterrupt: () => void = () => {};
 
   constructor() {
@@ -221,6 +223,7 @@ export class Engine {
       this.backing = b;
       this.solo = s;
       this.length = (b ?? s)?.duration ?? seconds;
+      this.quiet ??= breath(this.ctx);
     }
     return (b ?? s)?.duration ?? seconds;
   }
@@ -239,6 +242,8 @@ export class Engine {
   /** Gives the memory back as soon as a piece is left */
   unload() {
     this.stop();
+    this.quiet?.();
+    this.quiet = null;
     this.gen++;
     this.bandSlow.free();
     this.soloSlow.free();
