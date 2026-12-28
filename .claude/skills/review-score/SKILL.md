@@ -47,6 +47,8 @@ Where the sources are: `.tools/scans` (scanned editions), `.tools/mutopia` and `
 
 For a copy made by hand, `python -m bt.copied file.abc [reading.mxl]`.
 
+For an arrangement (`scores/adapted/<id>.json`; what is asked of it, in the `create-piece` skill, `adapting.md`), draw flute and piano together with `python -m bt.recital --draw <id> <folder>` and look at every page: that the tune is all there and is the one people know, that the piano has kept the rest of the original with its harmony complete, that neither goes over the other, that there is time to breathe, that octaves change between phrases, and that the tempo comes back (`!at!`) after each `!to:…!`.
+
 ## 4. A teacher’s ear
 
 - Is the level on the card the one a teacher would give? (`bt/level.py` works it out; `level=` overrides it.)

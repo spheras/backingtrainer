@@ -12,7 +12,7 @@ import numpy as np
 import soundfile as sf
 from scipy.signal import resample_poly
 
-from . import level, library, render, score, tidy, voice
+from . import adapted, level, library, render, score, tidy, voice
 from .arrange import arrange
 from .recipe import fingerprint
 
@@ -29,7 +29,7 @@ WHO = {
     "licence": "GPL-3.0-only",
 }
 # What only a flute would play goes with its teacher, to https://github.com/tutti-academy/tutti-flute (bt/shelf.py). The app keeps what any instrument can.
-THEIRS = {"Repertoire", "Sonatas", "Solo flute", "Studies", "Flute duets", "With the teacher"}
+THEIRS = {"Repertoire", "Arrangements", "Sonatas", "Solo flute", "Studies", "Flute duets", "With the teacher"}
 CREDITS = "Sounds: Piano in 162 (Ivy Audio), Cams Flute (Campbell Barton) and VSCO 2 Community Edition (Versilian Studios, CC0)."
 
 
@@ -165,6 +165,7 @@ def index():
         "With the teacher",
         "Early music",
         "Repertoire",
+        "Arrangements",
     ]
     L = []
     for f in OUT.glob("*/piece.json"):
@@ -215,7 +216,10 @@ def index():
         encoding="utf-8",
     )
     print(len(L), "pieces in the index")
-    rows = lines("es.txt")  # id|title|subtitle|about, also for the works, which only have the last
+    rows = [
+        *lines("es.txt"),
+        *adapted.texts(),
+    ]  # id|title|subtitle|about, also for the works, which only have the last
     T = {r[0]: {k: v for k, v in zip(("title", "subtitle", "about"), r[1:], strict=True) if v} for r in rows}
     assert len(T) == len(rows), "repeated in es.txt"
     known = {m["id"] for m in L} | works.keys()

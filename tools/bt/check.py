@@ -13,7 +13,7 @@ from concurrent.futures import ProcessPoolExecutor
 from fractions import Fraction as F
 from pathlib import Path
 
-from . import library
+from . import adapted, library
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = Path(
@@ -619,12 +619,13 @@ def audio(m, d, say):
 
 def one(job):
     id, quick, texts = job
+    excused = adapted.excused()
     d = OUT / id
     out = []
     m = json.loads((d / "piece.json").read_text(encoding="utf-8"))
 
     def say(kind, rule, bar, what):
-        if (id, rule) not in EXCUSED:
+        if (id, rule) not in EXCUSED and (id, rule) not in excused:
             out.append((kind, rule, bar, what))
 
     try:
@@ -649,6 +650,7 @@ def main(args):
     quick, every = "--quick" in args, "--all" in args
     ids = [a for a in args if a[:2] != "--"] or sorted(p.parent.name for p in OUT.glob("*/piece.json"))
     texts = {x.split("|")[0] for x in (ROOT / "texts/es.txt").read_text(encoding="utf-8").splitlines()}
+    texts |= {x[0] for x in adapted.texts()}
     total = Counter()
     pieces = defaultdict(set)
     bad = 0
