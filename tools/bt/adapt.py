@@ -174,7 +174,7 @@ def from_xml(path):
                     x = e.find("ending")
                     if x is not None and x.get("type") == "start":
                         b.ending = int(re.match(r"\d", x.get("number") or "1")[0])
-            for v, g in small.items():
+            for g in small.values():
                 b.dirs.append((at, "warning", f"small notes at the end of the bar: {' '.join(map(say, g))}"))
         below += staves
     return out
@@ -329,7 +329,7 @@ def ranges(text):
 
 def tune(bars, pick, floor, voices):
     """-> for each bar, the notes of the flute: [(event, key)]"""
-    out, high = [], []  # high: what is still sounding of a tune taken as the highest
+    out = []
     for i, b in enumerate(bars):
         w = pick.get(
             i, "s1v" + min((e.voice for e in b.evs if e.staff == 1), default="1") if voices else "top"
@@ -654,7 +654,7 @@ def words(dirs, upto, b, was):
 # ------------------------------------------------------------------
 
 
-def look(path, split):
+def look(path, split, pick, floor):
     bars = load(path, split)
     print(
         f"{len(bars)} bars, {sum(len(b.evs) for b in bars)} chords and notes, staves {sorted({e.staff for b in bars for e in b.evs})}"
@@ -686,11 +686,11 @@ def look(path, split):
             print(
                 f"  s{s}v{v}: {len(L)} notes, the highest of each chord from {say(spell(min(L), 0))} to {say(spell(max(L), 0))}"
             )
-    own = tune(bars, {}, 0, not str(path).endswith(".json"))
+    own = tune(bars, pick, floor, not str(path).endswith(".json"))
     ms = [midi(k) for x in own for _, k in x]
     f = bars[0].fifths
     print(
-        "the tune as it would be taken without --pick, moved: semitones, key signature, from, to, notes under C4, notes over A6"
+        "the tune as it would be taken (also with --pick and --floor), moved: semitones, key signature, from, to, notes under C4, notes over A6"
     )
     for up in range(-12, 20):
         lo, hi = min(ms) + up, max(ms) + up
@@ -720,7 +720,7 @@ def main(a):
     rest, o = options(a)
     split = int(o.get("split", 60))
     if o.get("look"):
-        return look(rest[0], split)
+        return look(rest[0], split, ranges(o.get("pick")), int(o.get("floor", 0)))
     path, name = rest
     bars = load(path, split)
     if "bars" in o:
