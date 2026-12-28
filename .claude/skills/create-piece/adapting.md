@@ -30,6 +30,8 @@ Everything runs in `tools/`, with `.venv/Scripts/python` and `PYTHONIOENCODING=u
 - **Pedal**: without marks it changes with the harmony, which is usually right. If the source has them, `!P!` in every bar; in music without pedal (baroque, staccato basses), `"pedal": false` in the card.
 - **Dynamics** in both: those of the source, one level more for the flute in the low register. A piece without any is not finished. They tell its form: where it is born, where it grows, which is the summit, how it ends; one level from beginning to end is a fault, and so is a change in every bar.
 - **The accompanying instrument is chosen, not taken by habit**: by its character, its range and how it goes with the flute. `harpsichord`, `lute` (its soft, dry stop) and `organ` for old music; harp for running notes; cello or bassoon for a bass that sings; clarinet or viola for a voice of like weight; piano where the piece is a pianist's. A subject is articulated alike in every voice, with slurs and dots also in the `.band`.
+- **What copies lose most are ties and trills**, and more than pitches: a trill written out from its upper note was taken for the tune of a famous bourrée, and ties that were guessed joined the three repeated notes of a subject. Pitches, ties and ornaments are compared by program with an edition (kern, LilyPond, DCML), voice by voice, before anything is recorded.
+- `T` in a `.band` is neither heard nor drawn: a trill of the accompaniment is written out. On the organ, a tenuto takes away the air before a repeated note: use dots.
 - Titles or words that are not Spanish, French, Italian or English of the score, comments of the uploader and fingerings: out.
 
 ## The card
