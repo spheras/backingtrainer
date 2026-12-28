@@ -1,6 +1,10 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, shallowRef } from 'vue';
-import { AHEAD, Highway } from '../ui/highway';
+import { AHEAD, type Look, type Road } from '../ui/rain/road';
+import type { Cast } from '../ui/rain/hall';
+import { engrave, type Line } from '../ui/rain/line';
+import { FACES, figure, portrait } from '../core/portraits';
+import { person } from '../core/people';
 import { chart, Run, times, WAYS, type Best, type Way } from '../core/hero';
 import { keepGame, playable, scoreOf } from '../core/games';
 import { didIf } from '../core/nursery';
@@ -19,8 +23,10 @@ import type { PieceCard, PieceInfo } from '../core/types';
 import Cover from '../ui/Cover.vue';
 import Icon from '../ui/Icon.vue';
 import Pick from '../ui/Pick.vue';
+import Roll from '../ui/rain/Roll.vue';
 import Stars from '../ui/Stars.vue';
-/** The melody of a work comes down the road, and is tapped as it arrives, with the band playing. What gets away is not heard. */
+import Toggle from '../ui/Toggle.vue';
+/** The melody of a work comes down the road, through a theatre, and is tapped as it arrives, with the band playing and the score above. What gets away is not heard. See docs/design/games.md. */
 type Is = 'choose' | 'door' | 'loading' | 'playing' | 'paused' | 'end' | 'failed';
 const card = shallowRef<PieceCard | null>(
     pieces.value.find((c) => c.id === route.hero && playable(c)) ?? null,
@@ -36,7 +42,14 @@ const card = shallowRef<PieceCard | null>(
   result = shallowRef<Best>(),
   record = ref(false),
   wide = ref<HTMLElement>(),
-  canvas = ref<HTMLCanvasElement>();
+  canvas = ref<HTMLCanvasElement>(),
+  /** another canvas each time: one that was used for one thing does not serve for the other */ again =
+    ref(0),
+  line = shallowRef<Line>(),
+  game = shallowRef<Run>(),
+  roll = ref<InstanceType<typeof Roll>>(),
+  hud = ref<HTMLElement>(),
+  /** there is a theatre around the road */ deep = ref(false);
 const rate = computed(() => (slow.value ? 0.75 : 1)),
   best = computed(() => (card.value ? scoreOf(card.value.id, way.value.id) : undefined)),
   e = engine();
@@ -59,7 +72,8 @@ const fine = matchMedia('(hover: hover) and (pointer: fine)').matches,
 let info: PieceInfo,
   map: TimeMap,
   run: Run,
-  road: Highway | null = null,
+  road: Road | null = null,
+  opened = '',
   beats: number[] = [],
   raf = 0,
   prev = 0,
@@ -83,6 +97,13 @@ async function begin() {
     const f = await pieceFiles(card.value!, (p) => (progress.value = p * 0.6));
     if (!alive) return;
     map = new TimeMap(info.map.q, info.map.t);
+    // The game can be played without its score, if somebody's cannot be engraved
+    if (opened !== card.value!.id)
+      line.value = f.score
+        ? await engrave(card.value!, f.score.slice(0), info.beat).catch((x) => void console.warn(x))
+        : undefined;
+    opened = card.value!.id;
+    if (!alive) return;
     const all = await bring(
       e,
       card.value!,
@@ -100,7 +121,9 @@ async function begin() {
       way.value.near,
       rate.value,
     );
-    /* for the automatic checks */ (window as unknown as { __run: Run }).__run = run;
+    game.value = run;
+    if (!(await stage())) return;
+    /* for the automatic checks */ Object.assign(window, { __run: run, __road: road });
     beats = Array.from({ length: Math.floor(info.end / info.beat) + 1 }, (_, i) => map.sec(i * info.beat));
     score.value = streak.value = along.value = 0;
     await play(0);
@@ -169,6 +192,7 @@ function tick(ms: number) {
   streak.value = run.streak;
   along.value = Math.min(1, Math.max(0, now / map.sec(info.end)));
   road!.draw(run, now, beats, dt);
+  roll.value?.move(now);
   if (w.state === 'done') void end();
 }
 async function end() {
@@ -192,7 +216,16 @@ function pause() {
   is.value = 'paused';
   return true;
 }
-const resume = () => play(beats.findLast((b) => b <= stopped + 1e-3) ?? 0);
+async function resume() {
+  void e.unlock();
+  if (gone.value) {
+    gone.value = false;
+    is.value = 'loading';
+    if (!(await stage())) return;
+    Object.assign(window, { __road: road });
+  }
+  await play(beats.findLast((b) => b <= stopped + 1e-3) ?? 0);
+}
 
 /* ── Fingers ── */
 const held = new Map<number | string, number>();
@@ -231,15 +264,37 @@ const keyUp = (x: KeyboardEvent) => up(x.code),
   hidden = () => document.hidden && pause();
 
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+/** pixels from above that are covered by the points and the score */
+const top = ref(0);
 function size() {
   if (!wide.value || !road) return;
-  road.size(wide.value.clientWidth, wide.value.clientHeight);
+  const h = hud.value;
+  top.value = h ? h.offsetTop + h.offsetHeight : 0;
+  road.size(wide.value.clientWidth, wide.value.clientHeight, top.value);
   if (is.value === 'paused') road.draw(run, stopped, beats, 0);
 }
 const ro = new ResizeObserver(size);
-function stage() {
-  road = new Highway(canvas.value!);
-  road.look = {
+/** Who is there: on the stage, whoever wrote it, and in the boxes, others */
+function cast(): Cast {
+  const c = card.value!,
+    me = person(c.composer);
+  return {
+    people: Object.keys(FACES)
+      .filter((k) => k !== me && k !== 'Traditional/')
+      .sort(() => Math.random() - 0.5)
+      .slice(0, 12)
+      .flatMap((k) => portrait(k) ?? []),
+    star: figure(c),
+  };
+}
+/** The road, in its theatre if there is a graphics card and it is wanted. -> false if nobody is there any more */
+async function stage(): Promise<boolean> {
+  road?.end();
+  road = null;
+  again.value++;
+  await nextTick();
+  if (!alive) return false;
+  const look: Look = {
     lanes: way.value.lanes,
     palette: card.value!.palette,
     name:
@@ -249,14 +304,44 @@ function stage() {
     keys: fine && way.value.lanes > 1 ? keys.value.map((k) => k.toUpperCase()) : undefined,
     calm,
   };
+  deep.value = false;
+  if (settings.theatre && !(window as unknown as { __flat?: boolean }).__flat)
+    try {
+      const { Hall } = await import('../ui/rain/hall');
+      road = await Hall.open(
+        canvas.value!,
+        look,
+        cast(),
+        (line.value?.bars ?? []).map((q) => map.sec(q)),
+        settings.quality === 'low',
+        lost,
+      );
+      deep.value = true;
+    } catch (x) {
+      console.warn('The road is drawn flat:', x);
+      again.value++;
+      await nextTick();
+    }
+  if (!alive) {
+    road?.end();
+    return false;
+  }
+  road ??= new (await import('../ui/rain/flat')).Flat(canvas.value!, look);
   ro.disconnect();
   ro.observe(wide.value!);
+  if (hud.value) ro.observe(hud.value);
   size();
+  return true;
+}
+/** The graphics card may be taken away at any moment. One goes on from the pause, on a new road. */
+const gone = ref(false);
+function lost() {
+  gone.value = true;
+  pause();
 }
 async function start() {
   is.value = 'loading';
   await nextTick();
-  stage();
   await begin();
 }
 const guard = () => pause();
@@ -269,6 +354,7 @@ onMounted(() => {
 });
 onBeforeUnmount(() => {
   alive = false;
+  road?.end();
   guards.delete(guard);
   ro.disconnect();
   cancelAnimationFrame(raf);
@@ -331,6 +417,13 @@ const praise = computed(() =>
             {{ t('At its speed') }}
           </button>
         </div>
+        <div class="panel op">
+          <Toggle v-model="settings.roll" :label="t('The score, above')" /><Toggle
+            v-model="settings.theatre"
+            :label="t('The theatre')"
+            :note="t('Without it, only the road is drawn: for a device that cannot keep up')"
+          />
+        </div>
         <button class="btn main big go" @click="start"><Icon name="play" :size="28" />{{ t('Play') }}</button>
         <p v-if="best" class="dim ct">
           {{ t('Your record: {0} points, {1}% of the notes', best.score, Math.round(best.hit * 100)) }}
@@ -339,9 +432,11 @@ const praise = computed(() =>
     </div>
   </div>
   <div v-else class="stage">
-    <div class="sky" aria-hidden="true"><Cover :card="card!" wide /></div>
+    <div v-if="!deep" class="sky" aria-hidden="true"><Cover :card="card!" wide /></div>
     <div ref="wide" class="road" :class="{ dim: is !== 'playing' }">
       <canvas
+        v-show="!gone"
+        :key="again"
         ref="canvas"
         :aria-label="t('Tap here')"
         role="img"
@@ -352,7 +447,7 @@ const praise = computed(() =>
         @contextmenu.prevent
       />
     </div>
-    <div class="hud">
+    <div ref="hud" class="hud" :class="{ dim: is !== 'playing', scored: settings.roll && line }">
       <button class="btn round soft" :aria-label="t('Pause')" @click="pause() || back()">
         <Icon :name="is === 'playing' ? 'pause' : 'back'" />
       </button>
@@ -362,12 +457,22 @@ const praise = computed(() =>
       <div class="sc num" aria-hidden="true">
         <b>{{ score }}</b><small :class="{ up: times(streak) > 1 }">×{{ times(streak) }}</small>
       </div>
+      <Roll
+        v-if="settings.roll && line && game"
+        ref="roll"
+        :key="`${card!.id} ${again}`"
+        class="rl"
+        :line="line"
+        :run="game"
+        :sec="(q) => map.sec(q)"
+      />
     </div>
     <p v-if="is === 'playing' && left" class="cd num" aria-hidden="true">{{ left <= 4 ? left : '' }}</p>
     <p
       v-else-if="is === 'playing' && streak >= 10"
       :key="Math.floor(streak / 10)"
       class="st num"
+      :style="{ top: `${top + 12}px` }"
       aria-hidden="true"
     >
       {{ t('{0} in a row', streak) }}
@@ -464,7 +569,8 @@ small {
   gap: 10px;
 }
 .sp [aria-pressed='true'] {
-  box-shadow: inset 0 0 0 3px var(--amber);
+  outline: 3px solid var(--amber);
+  outline-offset: -3px;
 }
 .go {
   width: 100%;
@@ -478,11 +584,13 @@ small {
   z-index: 5;
   overflow: hidden;
   background: #061820;
+  /* the same in the children’s mode, whose texts are dark */
+  color: var(--snow);
 }
 .sky {
   position: absolute;
   inset: 0 0 auto;
-  height: 52%;
+  height: 62%;
   opacity: 0.75;
   mask: linear-gradient(#0005, #000 30%, #0000);
 }
@@ -505,14 +613,52 @@ canvas {
   position: absolute;
   inset: calc(10px + var(--st)) calc(14px + var(--sr)) auto calc(14px + var(--sl));
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 14px;
+  gap: 10px 14px;
   pointer-events: none;
+}
+/* The points are read over any theatre */
+.hud::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -30px -40px auto;
+  height: 150px;
+  background: linear-gradient(#040a10d9, #040a1099 45%, #040a1000);
+}
+.rl {
+  order: 1;
+  margin-top: 4px;
+  flex: 1 0 100%;
+  height: clamp(84px, 13vh, 124px);
+  transition: opacity 0.3s;
+}
+.hud.dim .rl {
+  opacity: 0.25;
+}
+/* Lying down there is no height to spare: the score goes in the place of the title */
+@media (max-height: 460px) {
+  .hud {
+    flex-wrap: nowrap;
+  }
+  .rl {
+    order: 0;
+    flex: 1;
+    height: 70px;
+  }
+  .hud.scored .ti {
+    display: none;
+  }
+}
+.op {
+  padding: 4px 18px;
 }
 .hud .btn {
   pointer-events: auto;
-  background: #07161c99;
-  color: var(--snow);
+  background: #07161cb3 !important;
+  color: var(--snow) !important;
+  box-shadow: none !important;
 }
 .ti {
   flex: 1;
@@ -558,13 +704,14 @@ canvas {
   position: absolute;
   left: 0;
   right: 0;
-  top: 30%;
+  top: 42%;
+  text-shadow: 0 4px 24px #000c;
   text-align: center;
   pointer-events: none;
   font: 800 92px/1 var(--display);
 }
 .st {
-  top: calc(76px + var(--st));
+  text-shadow: 0 2px 8px #000c;
   font-size: 22px;
   color: var(--gold);
   animation: in 0.4s var(--ease);
@@ -588,6 +735,7 @@ canvas {
   padding: 28px 24px;
   border-radius: 30px;
   background: var(--bg2);
+  color: var(--ink);
   text-align: center;
 }
 .box .btn {

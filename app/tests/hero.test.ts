@@ -3,6 +3,7 @@ import {
   better,
   chart,
   lanes,
+  played,
   Run,
   starsOf,
   times,
@@ -12,7 +13,7 @@ import {
   type Gem,
 } from '../src/core/hero';
 import { ES } from '../src/core/es';
-import { written } from '../src/ui/highway';
+import { written } from '../src/ui/rain/road';
 
 const sec = (q: number) => q / 2,
   // Two quarters, four semiquavers, and a long one
@@ -147,4 +148,22 @@ describe('what is kept', () => {
   });
   it('and its words are in Spanish too', () =>
     expect(WAYS.flatMap((w) => [w.name, w.says]).filter((x) => !(x in ES))).toEqual([]));
+});
+describe('what has been played', () => {
+  const b = (stars: number, at: number) => ({ score: 1, hit: 1, streak: 1, stars, at });
+  it('is each work with each game, the last one first, with its best stars', () => {
+    expect(
+      played({
+        beat: b(3, 99),
+        'greensleeves:easy': b(3, 1),
+        'greensleeves:hard': b(1, 5),
+        'greensleeves:wind-gale': b(2, 9),
+        'flute:canon:beat': b(0, 7),
+      }).map((x) => [x.piece, x.game, x.stars, x.at]),
+    ).toEqual([
+      ['greensleeves', 'wind', 2, 9],
+      ['flute:canon', 'rain', 0, 7],
+      ['greensleeves', 'rain', 3, 5],
+    ]);
+  });
 });

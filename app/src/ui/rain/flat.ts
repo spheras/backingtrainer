@@ -1,22 +1,7 @@
-import { colours, PAPERS } from '../fx/looks';
-import type { Gem, Run } from '../core/hero';
+import type { Run } from '../../core/hero';
+import { AHEAD, tint, written, type Look, type Road } from './road';
 
-/** The road of the game (screens/Hero.vue): the lines of a staff that come from far away with the notes on them. Only drawing. */
-export interface Look {
-  lanes: number;
-  /** of the work */ palette: [string, string, string];
-  /** the name of a note, or nothing if its figure is drawn */ name?: (midi: number) => string;
-  /** the letters of the keyboard, under the lanes */ keys?: string[];
-  calm: boolean;
-}
-/** Seconds that are seen ahead */
-export const AHEAD = 2.2;
-const TINTS = colours(
-    'names',
-    PAPERS.find((p) => p.night)!,
-  ),
-  STEP = [0, 0, 1, 1, 2, 3, 3, 4, 4, 5, 5, 6];
-export const tint = (midi: number) => TINTS[STEP[((midi % 12) + 12) % 12]];
+/** The road drawn on a flat canvas: for whoever has no graphics card, or wants no theatre around it */
 interface Spark {
   x: number;
   y: number;
@@ -33,7 +18,7 @@ interface Ring {
   colour: string;
   exact: boolean;
 }
-export class Highway {
+export class Flat implements Road {
   private c: CanvasRenderingContext2D;
   private W = 0;
   private H = 0;
@@ -41,11 +26,15 @@ export class Highway {
   private sparks: Spark[] = [];
   private rings: Ring[] = [];
   private pressed = new Map<number, number>();
-  look: Look = { lanes: 1, palette: ['#123', '#234', '#345'], calm: false };
-  constructor(readonly el: HTMLCanvasElement) {
+  private top = 0;
+  constructor(
+    readonly el: HTMLCanvasElement,
+    readonly look: Look,
+  ) {
     this.c = el.getContext('2d')!;
   }
-  size(w: number, h: number) {
+  size(w: number, h: number, top: number) {
+    this.top = top;
     this.k = Math.min(2, devicePixelRatio || 1);
     this.W = w;
     this.H = h;
@@ -61,7 +50,7 @@ export class Highway {
     return this.H * (this.H < 460 ? 0.76 : 0.82);
   }
   private get far() {
-    return this.H * (this.H < 460 ? 0.2 : 0.19);
+    return Math.max(this.H * 0.19, this.top + 14);
   }
   private get wide() {
     return Math.min(this.W * (this.look.lanes === 1 ? 0.7 : 0.94), this.look.lanes === 1 ? 420 : 660);
@@ -81,6 +70,9 @@ export class Highway {
   lane(x: number) {
     const n = this.look.lanes;
     return Math.max(0, Math.min(n - 1, Math.round((x - this.W / 2) / this.each + (n - 1) / 2)));
+  }
+  spot(lane: number) {
+    return { x: this.x(lane, 1), y: this.line };
   }
   press(lane: number) {
     this.pressed.set(lane, 1);
@@ -308,14 +300,5 @@ export class Highway {
     }
     c.globalAlpha = 1;
   }
+  end() {}
 }
-/** The figure of a length, in quarters, and whether it has a dot; three in the time of two are written as the longer one */
-export function written(d: number): [base: number, dot: boolean] {
-  for (const b of [4, 2, 1, 0.5, 0.25, 0.125]) {
-    if (d >= b * 1.45) return [b, true];
-    if (d >= b * 0.97) return [b, false];
-    if (d >= b * 0.6 && Math.abs(d - b * 0.75) > 0.02 * b) return [b, false];
-  }
-  return [0.125, false];
-}
-export type { Gem };

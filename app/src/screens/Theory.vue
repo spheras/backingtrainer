@@ -209,6 +209,11 @@ async function start(g: Grade) {
                 ><b>{{ kids ? t('Questions') : t('Questions of this unit') }}</b
                 ><small>{{ t('Never the same ones, and with the reason of each answer') }}</small></span
               ><Icon name="next" :size="20" /></button
+            ><button class="row" @click="go({ games: true })">
+              <Icon name="spark" :size="22" /><span class="grow"
+                ><b>{{ t('Games with real works') }}</b
+                ><small>{{ t('The rain of notes, and the score in the wind') }}</small></span
+              ><Icon name="next" :size="20" /></button
             ><button class="row" @click="go({ game: 'beat' })">
               <Icon name="metronome" :size="22" /><span class="grow"
                 ><b>{{ t('The machine of rhythms') }}</b

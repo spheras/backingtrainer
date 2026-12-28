@@ -46,6 +46,7 @@ import ForWhom from '../ui/ForWhom.vue';
 import Unsure from '../ui/Unsure.vue';
 import DrillCover from '../ui/DrillCover.vue';
 import KidCover from '../ui/KidCover.vue';
+import GameCards from '../ui/GameCards.vue';
 import Icon from '../ui/Icon.vue';
 import KeySignature from '../ui/KeySignature.vue';
 import Level from '../ui/Level.vue';
@@ -213,13 +214,8 @@ async function remove() {
             <Icon :name="tasting ? 'pause' : 'speaker'" />{{ tasting ? t('Stop') : t('Hear a bit') }}
           </button>
         </div>
-        <button v-if="playable(card)" class="btn soft hard" @click="go({ hero: card.id })">
-          <Icon name="spark" />{{ t('Tap it as a game') }}
-        </button>
-        <button v-if="playable(card)" class="btn soft hard" @click="go({ wind: card.id })">
-          <Icon name="wind" />{{ t('Put its torn page together') }}
-        </button></template
-      >
+        <GameCards v-if="playable(card)" class="gms" :card="card"
+      /></template>
       <template v-else>
         <div class="acts">
           <button class="btn main big" @click="stand()">
@@ -256,12 +252,7 @@ async function remove() {
             chosen ? t('It is the work of your class') : t('Study it in class')
           }}
         </button>
-        <button v-if="playable(card)" class="btn soft hard" @click="go({ hero: card.id })">
-          <Icon name="spark" />{{ t('Tap it as a game') }}
-        </button>
-        <button v-if="playable(card)" class="btn soft hard" @click="go({ wind: card.id })">
-          <Icon name="wind" />{{ t('Put its torn page together') }}
-        </button>
+        <GameCards v-if="playable(card)" class="gms" :card="card" />
         <div v-if="!card.moves && info?.solo.length" class="rd">
           <p class="dim">{{ t('First you read it, and then you play it') }}</p>
           <button class="btn soft" @click="stand({ hand: 'rhythm' })">
@@ -437,6 +428,9 @@ h1 {
   flex: 1 1 auto;
   padding-block: 10px;
   white-space: normal;
+}
+.gms {
+  margin: 18px 0;
 }
 .hard + .hard {
   margin-top: 10px;

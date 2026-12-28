@@ -9,9 +9,13 @@ Built on 2026-12-27, asked for by the owner: rhythm games in which every note is
 - **What is missed is not heard.** The melody goes down when a note gets away and comes back with the next one that is hit. There is no other punishment: a work always gets to its end.
 - **Nothing flashes.** What is hit fades; with the system set to less movement, there are no sparks either.
 
+## Where they are
+
+They were behind three doors, and nobody found them. `ui/GameCards.vue` has the two that are played with real works, each with a picture of itself (`assets/games`): in the first page of the library, in the class, in the page of each work, with that work, and among the songs of the children. `screens/Games.vue` (`route.games`) has all of them together, and the last ones that were played.
+
 ## The rain of notes
 
-`screens/Hero.vue`, with the rules in `core/hero.ts` and the drawing in `ui/highway.ts`.
+`screens/Hero.vue`, with the rules in `core/hero.ts` and the drawing in `ui/rain/`.
 
 | Way | Lanes | Notes |
 |---|---|---|
@@ -22,6 +26,10 @@ Built on 2026-12-27, asked for by the owner: rhythm games in which every note is
 
 - **Lanes.** Each note goes where it is between the lowest and the highest of the nine around it, but it always moves as the melody does: up is to the right, a repeated note stays.
 - **When.** The moment of a touch is that of its event, and not that of the frame after it. `Run` learns how late the taps come as a rule (loudspeakers, fingers) and takes it off, so nobody has to calibrate anything. The delay of a Bluetooth speaker comes from the settings, as in the stand.
+- **The score, above.** A roll of paper goes from one wooden roller to the other with the whole work on one line (`ui/rain/line.ts` engraves it, `ui/rain/Roll.vue` moves it). What sounds is under the needle, in a ring, and each note has the colour that it has on the road, so that one learns to read while tapping. It can be put away.
+- **The theatre** (`ui/rain/hall.ts`). The road is the neck of an instrument, with a string for each lane and a fret on each beat; it goes through an opera house towards the stage, where whoever wrote the work is, with other composers in the boxes. The lamps go up with the streak, slowly: nothing flashes.
+  - `tools/blender/theatre.py` makes one bay, the chandelier and the stage from nothing, and works out their light, which is kept in the corners of the mesh, a channel for each kind of lamp. There is no lamp in the scene, and so it is cheap: 60 frames a second with 400 000 triangles, counting the reflection of the floor, which is the hall drawn again upside down.
+  - If the device cannot keep up, it draws fewer pixels first, and then no reflection. Without a graphics card, or with the theatre put away, the road is drawn flat (`ui/rain/flat.ts`). If the card is taken away in the middle, the game stops, and goes on with a new one.
 - **Points.** 100 for an exact note and 60 for a near one, times up to four with a streak; a long note gives more while it is held. Stars: half of the notes, 80 % and 95 %.
 - **On stopping** it goes on from the beat before, after a count, and what was hit stays hit.
 - A work for one flute has no band: a soft click keeps the time, because what is missed is not heard, and then there would be nothing. In a duet, the other voice is the band (`audio/bring.ts`).

@@ -44,6 +44,7 @@ import Catalogue from '../ui/Catalogue.vue';
 import Cover from '../ui/Cover.vue';
 import KidCover from '../ui/KidCover.vue';
 import Filters from '../ui/Filters.vue';
+import GameCards from '../ui/GameCards.vue';
 import Icon from '../ui/Icon.vue';
 import Install from '../ui/Install.vue';
 import Level from '../ui/Level.vue';
@@ -208,13 +209,14 @@ const cover = (p: PieceCard, o: string | null) => (o === p.id ? { viewTransition
 
       <template v-if="kids"
         ><Friends v-if="tutoring" @open="openPiece" />
-        <div class="gms">
-          <button class="btn soft big rain" @click="go({ hero: '' })">
-            <Icon name="spark" />{{ t('Rain of notes') }}</button
-          ><button class="btn soft big" @click="go({ wind: '' })">
-            <Icon name="wind" />{{ t('The score in the wind') }}
-          </button>
-        </div>
+        <section class="gms">
+          <h2 class="hd">
+            <span>{{ t('Games') }}</span><button @click="go({ games: true })">
+              {{ t('All of them') }}<Icon name="next" :size="18" />
+            </button>
+          </h2>
+          <GameCards />
+        </section>
         <div class="grid big">
           <button
             v-for="(p, i) in all"
@@ -308,6 +310,14 @@ const cover = (p: PieceCard, o: string | null) => (o === p.id ? { viewTransition
           </div>
         </div>
         <template v-else>
+          <section>
+            <h2 class="hd">
+              <span>{{ t('Games') }}</span><button @click="go({ games: true })">
+                {{ t('All of them') }}<Icon name="next" :size="18" />
+              </button>
+            </h2>
+            <GameCards class="gcs" />
+          </section>
           <section v-if="ideas.length">
             <h2>{{ t('Picked for you') }}</h2>
             <div class="hs">
@@ -606,9 +616,6 @@ h2 {
   }
 }
 .gms {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-  gap: 12px;
-  margin-bottom: 18px;
+  margin: 0 0 22px;
 }
 </style>

@@ -377,6 +377,8 @@ export const CLASS: Record<string, string> = {
   'All the pieces, in the library': 'Todas las piezas, en la biblioteca',
   'As a drawing': 'Dibujo',
   'With hands': 'Con manos',
+  'Light of the theatre:': 'Luz del teatro:',
+  '“Theater 01”, at Poly Haven (CC0).': '«Theater 01», en Poly Haven (CC0).',
   'Hands in three dimensions:': 'Manos en tres dimensiones:',
   'by SparrowHawk, at Blend Swap (CC0), with changes of ours.':
     'de SparrowHawk, en Blend Swap (CC0), con cambios nuestros.',

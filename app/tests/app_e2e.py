@@ -3138,7 +3138,7 @@ def fits(a, where):
         """() => { const top = document.querySelector('dialog[open]') ?? document.querySelector('main, .stand'), box = top.querySelector('.screen') ?? top;
       const small = [...top.querySelectorAll('button,input,select,textarea,[role=slider],[role=switch]')].filter(e => e.type !== 'file' && e.checkVisibility()).map(e => [e, e.getBoundingClientRect()])
         .filter(([, b]) => b.width && Math.min(b.width, b.height) < 39.5).map(([e, b]) => `${e.className} ${e.textContent.trim().slice(0, 20)} ${Math.round(b.width)}x${Math.round(b.height)}`);
-      const out = [...top.querySelectorAll('*')].filter(e => !e.closest('.hs,svg') && e.checkVisibility() && e.getBoundingClientRect().right > innerWidth + 1).map(e => e.className || e.tagName);
+      const out = [...top.querySelectorAll('*')].filter(e => !e.closest('.hs,.roll,svg') && e.checkVisibility() && e.getBoundingClientRect().right > innerWidth + 1).map(e => e.className || e.tagName);
       return { small, out: out.slice(0, 5), wide: box.scrollWidth > box.clientWidth + 1 } }"""
     )
     assert not r["small"] and not r["out"] and not r["wide"], (where, r)
@@ -5705,8 +5705,12 @@ def games(a):
     a.enter(kids=False)
     a.alone()
     g.click("nav >> text=Biblioteca")
-    g.click("text=Ejercicios")
-    g.click(".row:has-text('Lluvia de notas')")
+    # The first page shows them, and leads to the page of all of them
+    g.wait_for_selector(".gc")
+    g.click("section:has(.gc) .hd button")
+    g.wait_for_selector(".gs .gc")
+    fits(a, "games")
+    g.click(".gc:has-text('Lluvia de notas')")
     g.wait_for_selector(".he .row")
     fits(a, "hero-choose")
     g.fill(".sr input", "suenan las campanas")
@@ -5724,6 +5728,14 @@ def games(a):
     g.evaluate(robot, 8)
     a.wait("__run.hits > 5", 30)
     a.shot("hero-beat")
+    # What sounds is under the ring of the score, over the road
+    off = g.evaluate(
+        """() => { const mid = (e) => { const b = e.getBoundingClientRect(); return [b.x + b.width / 2, b.y + b.height / 2] }, [x, y] = mid(document.querySelector('.roll .mk'));
+          return Math.min(...[...document.querySelectorAll('.roll .st .notehead')].filter((n) => n.getBoundingClientRect().width).map((n) => { const [u, v] = mid(n); return Math.hypot(u - x, v - y) })) }"""
+    )
+    print("   the ring, from the note:", round(off, 2), "px")
+    assert off < 1.5
+    assert g.locator(".roll .note.ok").count() > 3
     # The pause: it goes on from there, and what was hit stays hit
     g.click(".hud .btn")
     g.wait_for_selector(".box")
@@ -5746,8 +5758,8 @@ def games(a):
     g.wait_for_selector(".road:not(.dim)", timeout=40000)
     a.wait("__run.gems.some((x) => x.lane > 0) && __app.playing", 40)
     seen = g.evaluate(
-        """new Promise((ok) => { const c = document.querySelector('canvas'), r = c.getBoundingClientRect(), wide = Math.min(r.width * 0.94, 660), tap = (lane) => {
-          const o = { clientX: r.left + r.width / 2 + (lane - 1) * wide / 3, clientY: r.top + r.height * 0.8, pointerId: 5, bubbles: true }; c.dispatchEvent(new PointerEvent('pointerdown', o)); c.dispatchEvent(new PointerEvent('pointerup', o)) }
+        """new Promise((ok) => { const c = document.querySelector('canvas'), r = c.getBoundingClientRect(), tap = (lane) => {
+          const o = { clientX: r.left + __road.spot(lane).x, clientY: r.top + __road.spot(lane).y, pointerId: 5, bubbles: true }; c.dispatchEvent(new PointerEvent('pointerdown', o)); c.dispatchEvent(new PointerEvent('pointerup', o)) }
         let k = 0; const f = () => { const w = __app.where(), x = __run.gems[k]; if (w.state === 'play' && w.media >= x.at) { tap(k % 2 ? (x.lane + 1) % 3 : x.lane); if (++k === 4) return ok(__run.gems.slice(0, 4).map((x) => x.is === 'hit')) } setTimeout(f, 5) }; f() })"""
     )
     assert seen == [True, False, True, False], seen
@@ -5756,7 +5768,20 @@ def games(a):
     g.click(".box .quiet")  # and then it leaves, to where it was chosen
     g.wait_for_selector(".sr")
     assert not g.evaluate("__app.playing")
+    # Without the theatre nor the score, only the road
+    g.click(".ls .row")
+    g.click(".op [role=switch] >> nth=0")
+    g.click(".op [role=switch] >> nth=1")
+    g.click(".go")
+    g.wait_for_selector(".road:not(.dim)", timeout=40000)
+    assert not g.locator(".roll").count() and g.locator(".sky").count()
+    a.shot("hero-flat")
+    g.go_back()
+    g.click(".box .quiet")
+    g.wait_for_selector(".sr")
     g.click("header .btn")
+    # Among the last games there is the one that was played
+    assert "Suenan las campanas" in g.inner_text(".gs .panel")
 
     g.click(".row:has-text('La máquina de ritmos')")
     g.wait_for_selector(".pad")
@@ -5846,7 +5871,7 @@ def wind(a):
       return { k, is: w.round.is[k], since: m - s.at, left: s.until - m, all, glued: w.round.glued, wrong: w.round.wrong } }"""
 
     def door(title):
-        g.click(".row:has-text('La partitura al viento')")
+        g.click(".gc:has-text('La partitura al viento')")
         g.wait_for_selector(".ls .row")
         fits(a, "wind-choose")
         g.fill(".sr input", title)

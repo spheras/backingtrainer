@@ -1,6 +1,10 @@
 /** The games */
 export const GAMES: Record<string, string> = {
   Games: 'Juegos',
+  'All of them': 'Todos',
+  'Games with real works': 'Juegos con obras de verdad',
+  'The rain of notes, and the score in the wind': 'La lluvia de notas y la partitura al viento',
+  'Your last games': 'Tus últimas partidas',
   'Rain of notes': 'Lluvia de notas',
   'Tap the melody of a real work as it sounds': 'Pulsa la melodía de una obra de verdad mientras suena',
   'The score in the wind': 'La partitura al viento',
@@ -115,6 +119,11 @@ export const GAMES: Record<string, string> = {
   'The beginnings were right. Now hold each note until it ends.':
     'Has entrado bien en todas. Ahora aguanta cada nota hasta que acabe.',
   'Tap it as a game': 'Jugar con ella',
+  'The score, above': 'La partitura, arriba',
+  'The score': 'La partitura',
+  'The theatre': 'El teatro',
+  'Without it, only the road is drawn: for a device that cannot keep up':
+    'Sin él solo se dibuja el camino: para un aparato que no pueda con todo',
   'Good fingers': 'Buenos dedos',
   'star in the games': 'estrella en los juegos',
   'stars in the games': 'estrellas en los juegos',

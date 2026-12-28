@@ -452,6 +452,9 @@ async function full() {
           {{ t('by SparrowHawk, at Blend Swap (CC0), with changes of ours.') }}
         </p>
         <p>
+          <b>{{ t('Light of the theatre:') }}</b> {{ t('“Theater 01”, at Poly Haven (CC0).') }}
+        </p>
+        <p>
           <b>{{ t('Children’s illustrations:') }}</b> {{ t('Fluent Emoji, by Microsoft (MIT).') }}
         </p>
         <p>

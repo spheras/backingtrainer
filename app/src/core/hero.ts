@@ -213,3 +213,23 @@ export class Run {
     };
   }
 }
+/** The rain of notes keeps the way as it is, and the score in the wind says so first: “greensleeves:wind-gale” */
+const gameOf = (way: string): 'rain' | 'wind' => (way.startsWith('wind-') ? 'wind' : 'rain');
+/** Each work with which one has played, and with which game: the last ones first, with the most stars that it has */
+export function played(s: Scores = {}) {
+  const o = new Map<string, { piece: string; game: 'rain' | 'wind'; stars: number; at: number }>();
+  for (const [k, x] of Object.entries(s)) {
+    const i = k.lastIndexOf(':');
+    if (i < 0) continue; // the machine of rhythms
+    const piece = k.slice(0, i),
+      game = gameOf(k.slice(i + 1)),
+      was = o.get(piece + game);
+    o.set(piece + game, {
+      piece,
+      game,
+      stars: Math.max(x.stars, was?.stars ?? 0),
+      at: Math.max(x.at, was?.at ?? 0),
+    });
+  }
+  return [...o.values()].sort((a, b) => b.at - a.at);
+}

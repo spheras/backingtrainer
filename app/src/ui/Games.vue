@@ -2,23 +2,13 @@
 import { t } from '../core/i18n';
 import { go } from '../core/nav';
 import { lessons } from '../core/notes';
+import GameCards from './GameCards.vue';
 import Icon from './Icon.vue';
 /** The way into the games, wherever they are offered. The ones by ear need the notes that a teacher has taught. */
-defineProps<{ answer?: boolean }>();
+defineProps<{ answer?: boolean; big?: boolean }>();
 </script>
 <template>
-  <button class="row" @click="go({ hero: '' })">
-    <Icon name="spark" :size="22" /><span class="grow"
-      ><b>{{ t('Rain of notes') }}</b
-      ><small>{{ t('Tap the melody of a real work as it sounds') }}</small></span
-    ><Icon name="next" :size="20" />
-  </button>
-  <button class="row" @click="go({ wind: '' })">
-    <Icon name="wind" :size="22" /><span class="grow"
-      ><b>{{ t('The score in the wind') }}</b
-      ><small>{{ t('Follow a work by ear, and put its torn page together') }}</small></span
-    ><Icon name="next" :size="20" />
-  </button>
+  <GameCards class="cards" :big="big" />
   <button class="row" @click="go({ game: 'beat' })">
     <Icon name="metronome" :size="22" /><span class="grow"
       ><b>{{ t('The machine of rhythms') }}</b
@@ -41,8 +31,12 @@ defineProps<{ answer?: boolean }>();
   </template>
 </template>
 <style scoped>
+.cards {
+  margin-bottom: 8px;
+}
 .row {
   width: 100%;
+  min-height: 60px;
   text-align: left;
 }
 b,

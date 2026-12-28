@@ -78,6 +78,37 @@ const WHO: Record<string, string> = {
   'Rosas/J': 'rosas',
   'Strauss I/J': 'strauss1',
   'Strauss II/J': 'strauss2',
+  'Diabelli/A': 'diabelli',
+  'Bartók/B': 'bartok',
+  'Popp/W': 'popp',
+  'Beyer/F': 'beyer',
+  'O’Carolan/T': 'carolan',
+  'Offenbach/J': 'offenbach',
+  'Verdi/G': 'verdi',
+  'Couperin/F': 'couperin',
+  'Mattheson/J': 'mattheson',
+  'Zelter/CF': 'zelter',
+  'Lyte/EO': 'lyte',
+  'Larionov/I': 'larionov',
+  'Foster/S': 'foster',
+  'Werner/H': 'werner',
+  'Ridley/G': 'ridley',
+  'Lisle/CJ': 'rouget',
+  'Bland/JA': 'bland',
+  'Denza/L': 'denza',
+  'Skinner/JS': 'skinner',
+  'Gauntlett/HJ': 'gauntlett',
+  'Pierpont/JL': 'pierpont',
+  'Schulz/JA': 'schulz',
+  'Rossini/G': 'rossini',
+  'Shield/W': 'shield',
+  'Alfonso X/': 'alfonso',
+  'Marcello/A': 'amarcello',
+  'Monti/V': 'monti',
+  'Nazareth/E': 'nazareth',
+  'Lasso/O': 'lasso',
+  'Corelli/A': 'corelli',
+  'Traditional/': 'traditional',
 };
 const PICS = import.meta.glob('../assets/people/*.webp', {
   eager: true,
@@ -97,9 +128,9 @@ export const SCENES = Object.keys(MADE).map((k) => k.split('/').pop()!.replace('
 export const figure = (c: { id: string; composer: string }): string | undefined =>
   MADE[`../assets/scenes/${c.id}.webp`] ?? face(c.composer);
 export const PAINTERS =
-  'E. G. Haussmann (Bach), J. K. Stieler (Beethoven), É. Carjat (Bizet), J.-S. Duplessis (Gluck), G. Lindstrøm (Nielsen), C. Brasch (Brahms), É. Reutlinger (Tchaikovsky), L.-A. Bisson (Chopin), J.-L. David (attr., Devienne), F. Hanfstaengl (Clara Schumann, Wagner), Bayard & Bertall (Gounod), S. Stief (Gruber), B. Denner (Handel), M. D. Oppenheim (Hensel), V. Roscioni (Marcello), E. Pirou (Massenet), J. N. della Croce (Mozart), J. F. Gerhard (Quantz), H. Manuel (Satie), W. A. Rieder (Schubert), J. Kriehuber (Schumann), C. F. Doerr (Silcher), Ellis & Walery (Sullivan), V. D. Preisler (Telemann), C. Bardua (Weber), Atelier Nadar (Debussy), F. Coghetti (Donizetti), K. Bryullov (attr., Glinka), A. Vestier (Gossec), H. Biow (Liszt), Gavo Studio (Mascagni), E. Magnus (Mendelssohn), Kubey-Rembrandt (Rachmaninoff), J. Aved (attr., Rameau), V. Serov (Rimsky-Korsakov), C. Reutlinger (Saint-Saëns), C.-L. Klary (Scriabin), J. P. Bach (after, C. P. E. Bach), E. Biber (Lyra), E. Linde & Co. (Johann Strauss I), F. Luckhardt (Johann Strauss II); the painters and photographers of Abreu, Arbeau, Bellini, Charpentier (a presumed portrait), Cornelius, Joplin, MacDowell, L. W. Mason, Ravel, Reinecke, Rosas, Tárrega and Vivaldi are not known';
+  'E. G. Haussmann (Bach), J. K. Stieler (Beethoven), É. Carjat (Bizet), J.-S. Duplessis (Gluck), G. Lindstrøm (Nielsen), C. Brasch (Brahms), É. Reutlinger (Tchaikovsky), L.-A. Bisson (Chopin), J.-L. David (attr., Devienne), F. Hanfstaengl (Clara Schumann, Wagner), Bayard & Bertall (Gounod), S. Stief (Gruber), B. Denner (Handel), M. D. Oppenheim (Hensel), V. Roscioni (Marcello), E. Pirou (Massenet), J. N. della Croce (Mozart), J. F. Gerhard (Quantz), H. Manuel (Satie), W. A. Rieder (Schubert), J. Kriehuber (Schumann), C. F. Doerr (Silcher), Ellis & Walery (Sullivan), V. D. Preisler (Telemann), C. Bardua (Weber), Atelier Nadar (Debussy), F. Coghetti (Donizetti), K. Bryullov (attr., Glinka), A. Vestier (Gossec), H. Biow (Liszt), Gavo Studio (Mascagni), E. Magnus (Mendelssohn), Kubey-Rembrandt (Rachmaninoff), J. Aved (attr., Rameau), V. Serov (Rimsky-Korsakov), C. Reutlinger (Saint-Saëns), C.-L. Klary (Scriabin), J. P. Bach (after, C. P. E. Bach), E. Biber (Lyra), E. Linde & Co. (Johann Strauss I), F. Luckhardt (Johann Strauss II), J. Kriehuber (Diabelli), after F. Bindon (O’Carolan), Nadar (Offenbach), A. Cairoli (Verdi), J. C. Flipart after A. Bouys (Couperin), J. J. Haid after J. S. Wahl (Mattheson), C. J. Begas (Zelter), P. M. Laws (Ridley), F. Jügel (Schulz), É. Carjat (Rossini), after H. Howard (Corelli); the painters and photographers of Abreu, Alfonso X, Arbeau, Bartók, Bellini, Beyer, Bland, Charpentier (a presumed portrait), Cornelius, Denza, Foster, Gauntlett, Joplin, Larionov, Lasso, Lyte, MacDowell, A. Marcello, L. W. Mason, Monti, Nazareth, Pierpont, Popp, Ravel, Reinecke, Rosas, Rouget de Lisle, Shield, Skinner, Tárrega, Vivaldi and Werner are not known';
 /** Engravings made for the app with an image generator */
 export const DRAWN =
-  'Abreu, Amuedo, Arbeau, C. P. E. Bach, Boismortier, Charpentier, Cornelius, La Barre, Fauré, Gariboldi, Gaubert, Gonzaga, Haydn, Köhler, Liliʻuokalani, Lyra, L. W. Mason, Purcell, Reinecke, Rosas, Silva, Johann Strauss I and II, Tegnér, Valentine, Work';
+  'Abreu, Alfonso X, Amuedo, Arbeau, C. P. E. Bach, Bartók, Beyer, Bland, Boismortier, Charpentier, Corelli, Cornelius, Couperin, Denza, Diabelli, Fauré, Foster, Gariboldi, Gaubert, Gauntlett, Gonzaga, Haydn, Köhler, La Barre, Larionov, Lasso, Liliʻuokalani, Lyra, Lyte, A. Marcello, L. W. Mason, Mattheson, Monti, Nazareth, O’Carolan, Offenbach, Pierpont, Popp, Purcell, Reinecke, Ridley, Rosas, Rossini, Rouget de Lisle, Schulz, Shield, Silva, Skinner, Johann Strauss I and II, Tegnér, Valentine, Verdi, Werner, Work, Zelter and the dance of the traditional works';
 /** Those of them with an imagined face, which the credits say */
-export const IMAGINED = 'Arbeau, Boismortier, La Barre, Gariboldi, Gaubert, Silva, Valentine';
+export const IMAGINED = 'Alfonso X, Arbeau, Boismortier, La Barre, Gariboldi, Gaubert, Silva, Valentine';

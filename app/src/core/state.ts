@@ -60,6 +60,8 @@ const DEFAULTS: Settings = {
   lab: false,
   breeze: true,
   rustle: true,
+  theatre: true,
+  roll: true,
   fingersSound: true,
   fingersNames: true,
   solid: false,

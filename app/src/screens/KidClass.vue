@@ -121,7 +121,8 @@ onMounted(() =>
           @click="tab('progress')"
         >
           {{ t('My stickers') }}</button
-        ><button class="btn soft" @click="go({ theory: '' })">{{ t('With {0}', HEAD) }}</button>
+        ><button class="btn soft" @click="go({ theory: '' })">{{ t('With {0}', HEAD) }}</button
+        ><button class="btn soft" @click="go({ games: true })">{{ t('Games') }}</button>
       </div>
     </div>
   </div>

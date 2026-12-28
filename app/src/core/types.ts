@@ -309,6 +309,8 @@ export interface Settings {
   /** the note that sounds takes that colour */ lit: boolean;
   /** in the score in the wind: what moves by itself, and the noise of the paper */ breeze: boolean;
   rustle: boolean;
+  /** in the rain of notes: the theatre around the road, and the score over it */ theatre: boolean;
+  roll: boolean;
   fps: boolean;
   /** which defaults these settings have known, to bring the looks up to date once */ look: number;
   /** judge the playing with the microphone */ ear: boolean;

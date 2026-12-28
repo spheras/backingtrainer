@@ -1,0 +1,1142 @@
+import {
+  AdditiveBlending,
+  BoxGeometry,
+  BufferAttribute,
+  BufferGeometry,
+  CanvasTexture,
+  type Color,
+  Color as Tone,
+  CylinderGeometry,
+  DataTexture,
+  DoubleSide,
+  EquirectangularReflectionMapping,
+  ExtrudeGeometry,
+  FloatType,
+  Fog,
+  Group,
+  InstancedMesh,
+  LatheGeometry,
+  LinearFilter,
+  LinearSRGBColorSpace,
+  type Material,
+  Matrix4,
+  Mesh,
+  MeshBasicMaterial,
+  MeshStandardMaterial,
+  NeutralToneMapping,
+  PerspectiveCamera,
+  PlaneGeometry,
+  PMREMGenerator,
+  Points,
+  RepeatWrapping,
+  RGBAFormat,
+  Scene,
+  ShaderMaterial,
+  Shape,
+  SphereGeometry,
+  SRGBColorSpace,
+  Texture,
+  TorusGeometry,
+  Vector2,
+  Vector3,
+  WebGLRenderer,
+} from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import type { Gem, Run } from '../../core/hero';
+import { bring } from '../wind/stuff';
+import wood from '../../assets/floor.webp';
+import env from '../../assets/rain/env.webp';
+import theatre from '../../assets/rain/theatre.glb?url';
+import { tint, written, type Look, type Road } from './road';
+
+/**
+ * The theatre of the rain of notes. The road is the neck of an instrument, lacquered, with a string for each lane and a fret on each beat, and it goes
+ * through the hall towards the stage, with the great composers in the boxes. The hall is one bay that is repeated (tools/blender/theatre.py) with its light
+ * already worked out: there are no lamps in the scene, only how much there is of each light. What shines on the floor is the whole hall drawn again,
+ * upside down, under boards that let it through.
+ *
+ * Metres. The eye is at x = 0 and looks straight ahead, towards −z, and the picture is moved up and down as in the cameras of architects: columns stay upright.
+ */
+export interface Cast {
+  /** in the boxes */ people: string[];
+  /** on the stage: whoever wrote it, or the picture of the work */ star?: string;
+}
+const /** length of a bay */ BAY = 7,
+  /** from the middle to the walls */ SIDE = 5.7,
+  /** the stage */ END = 37,
+  /** from the eye to where the notes are tapped */ NEAR = 6.4,
+  /** metres in a second */ SPEED = 6.4,
+  /** in a box */ SEATS = [
+    [1.0, 0.95],
+    [4.5, 0.7],
+  ],
+  /** of each side of a bay: sconces on its column */ GLOBES = [
+    [-3.86, 4.28, 0.8],
+    [-3.5, 4.44, 0.94],
+    [-3.14, 4.28, 0.8],
+  ],
+  WARM = new Tone('#ffb45c'),
+  HOT = new Tone('#ffe3b0');
+
+type U<T> = { value: T };
+/** What all the shaders look at */
+interface Shared {
+  /** how much there is of each light: from everywhere, walls, chandeliers */ uLight: U<Vector3>;
+  uHaze: U<Color>;
+  uTravel: U<number>;
+  uTime: U<number>;
+  uPixels: U<number>;
+}
+
+const canvas = (w: number, h = w) => {
+  const c = document.createElement('canvas');
+  c.width = w;
+  c.height = h;
+  return [c, c.getContext('2d')!] as const;
+};
+const mixed = (a: string, b: string, k: number) => new Tone(a).lerp(new Tone(b), k);
+
+/** The theatre in which everything is reflected: a real one, very small */
+async function surroundings(gl: WebGLRenderer) {
+  const i = await bring(env),
+    [, c] = canvas(i.width, i.height);
+  c.drawImage(i, 0, 0);
+  const d = c.getImageData(0, 0, i.width, i.height).data,
+    f = new Float32Array(d.length);
+  for (let k = 0; k < d.length; k++) f[k] = k % 4 === 3 ? 1 : (d[k] / 255) ** 4 * 16;
+  const t = new DataTexture(f, i.width, i.height, RGBAFormat, FloatType);
+  t.mapping = EquirectangularReflectionMapping;
+  t.colorSpace = LinearSRGBColorSpace;
+  t.minFilter = t.magFilter = LinearFilter;
+  t.flipY = true;
+  t.needsUpdate = true;
+  const p = new PMREMGenerator(gl),
+    out = p.fromEquirectangular(t);
+  p.dispose();
+  t.dispose();
+  return out;
+}
+
+/** A material whose light comes in the corners of the mesh */
+function lit(m: MeshStandardMaterial, u: Shared, shine = 1) {
+  m.onBeforeCompile = (s) => {
+    Object.assign(s.uniforms, u);
+    s.vertexShader = s.vertexShader
+      .replace('#include <common>', '#include <common>\nattribute vec4 baked; varying vec3 vBaked;')
+      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvBaked = baked.rgb * baked.rgb;');
+    s.fragmentShader = s.fragmentShader
+      .replace('#include <common>', '#include <common>\nvarying vec3 vBaked; uniform vec3 uLight;')
+      .replace(
+        '#include <lights_fragment_end>',
+        `#include <lights_fragment_end>
+        vec3 lamps = vBaked.r * uLight.x * vec3(.72, .84, 1.12) + vBaked.g * uLight.y * vec3(1.2, .78, .42) + vBaked.b * uLight.z * vec3(1.14, .93, .68);
+        lamps /= 1. + .42 * dot(lamps, vec3(.33));
+        reflectedLight.indirectDiffuse = diffuseColor.rgb * lamps;
+        reflectedLight.indirectSpecular *= ${shine.toFixed(2)} * (lamps + .02);`,
+      );
+  };
+  m.customProgramCacheKey = () => `lit${shine}`;
+  return m;
+}
+
+const SPRITE = `
+float disc(vec2 p){ return smoothstep(1., 0., length(p)); }`;
+
+/** Lights with a halo, and dust: points of a size in metres */
+function glow(u: Shared, soft: number) {
+  return new ShaderMaterial({
+    uniforms: { ...u, uAll: { value: 1 } },
+    transparent: true,
+    depthWrite: false,
+    blending: AdditiveBlending,
+    vertexShader: `attribute float size; attribute vec3 tone; varying vec3 vTone; uniform float uPixels;
+      void main(){ vec4 p = modelViewMatrix * vec4(position, 1.); gl_Position = projectionMatrix * p;
+        gl_PointSize = min(size * uPixels / max(.6, -p.z), 420.); vTone = tone * smoothstep(1.2, 4., -p.z) * smoothstep(46., 26., -p.z); }`,
+    fragmentShader: `varying vec3 vTone; uniform float uAll; ${SPRITE}
+      void main(){ float d = disc(gl_PointCoord * 2. - 1.); gl_FragColor = vec4(vTone * uAll * (pow(d, ${soft.toFixed(1)}) * .5 + pow(d, 14.)), 1.); }`,
+  });
+}
+
+/** Gold dust, thrown by the graphics card: each grain only knows when and how it left */
+class Dust {
+  readonly points: Points;
+  private i = 0;
+  private g = new BufferGeometry();
+  private m: ShaderMaterial;
+  constructor(
+    private many: number,
+    u: Shared,
+  ) {
+    const g = this.g;
+    g.setAttribute('position', new BufferAttribute(new Float32Array(many * 3), 3));
+    g.setAttribute('way', new BufferAttribute(new Float32Array(many * 3), 3));
+    g.setAttribute('tone', new BufferAttribute(new Float32Array(many * 3), 3));
+    g.setAttribute('born', new BufferAttribute(new Float32Array(many * 3).fill(-99), 3));
+    this.m = new ShaderMaterial({
+      uniforms: { ...u },
+      transparent: true,
+      depthWrite: false,
+      blending: AdditiveBlending,
+      vertexShader: `attribute vec3 way; attribute vec3 tone; attribute vec3 born; varying vec3 vTone; uniform float uTime; uniform float uPixels;
+        void main(){ float t = uTime - born.x, k = t / born.y; vec3 p = position + way * (1. - exp(-2.6 * t)) / 2.6 + vec3(sin(t * 5. + born.x * 90.) * .05, -.55 * t * t, 0.);
+          p.y = abs(p.y);
+          vec4 q = modelViewMatrix * vec4(p, 1.); gl_Position = k > 1. ? vec4(9.) : projectionMatrix * q;
+          gl_PointSize = born.z * uPixels / -q.z * (1. - .5 * k); vTone = tone * (1. - k) * (.65 + .35 * sin(t * 26. + born.x * 300.)); }`,
+      fragmentShader: `varying vec3 vTone; ${SPRITE}
+        void main(){ float d = disc(gl_PointCoord * 2. - 1.); gl_FragColor = vec4(vTone * (d * d + pow(d, 9.)), 1.); }`,
+    });
+    this.points = new Points(g, this.m);
+    this.points.frustumCulled = false;
+  }
+  throw(at: Vector3, tone: Color, n: number, now: number, strength: number) {
+    const [p, w, c, b] = ['position', 'way', 'tone', 'born'].map(
+      (x) => this.g.getAttribute(x) as BufferAttribute,
+    );
+    for (let k = 0; k < n; k++) {
+      const i = this.i++ % this.many,
+        a = Math.random() * 7,
+        out = (0.4 + Math.random()) * strength,
+        gold = Math.random() < 0.55;
+      p.setXYZ(i, at.x + Math.cos(a) * 0.3, at.y, at.z + Math.sin(a) * 0.2);
+      w.setXYZ(i, Math.cos(a) * out, (1.6 + Math.random() * 2.8) * strength, Math.sin(a) * out * 0.7);
+      const t = gold ? WARM : tone;
+      c.setXYZ(i, t.r, t.g, t.b);
+      b.setXYZ(i, now, 0.6 + Math.random() * 0.9, 0.05 + Math.random() * 0.11);
+    }
+    for (const x of [p, w, c, b]) x.needsUpdate = true;
+  }
+}
+
+/** The enamel of a note: engraved like the back of a good watch, under its colour */
+function enamel(colour: string, name: string | undefined, hollow: boolean): Texture {
+  const N = 256,
+    [el, c] = canvas(N),
+    m = N / 2,
+    base = new Tone(colour),
+    css = (k: number) =>
+      '#' +
+      (k < 0
+        ? base.clone().lerp(new Tone('#000'), -k)
+        : base.clone().lerp(new Tone('#fff'), k)
+      ).getHexString();
+  const g = c.createRadialGradient(m, m, 4, m, m, m);
+  g.addColorStop(0, css(0.22));
+  g.addColorStop(0.55, css(0));
+  g.addColorStop(1, css(-0.55));
+  c.fillStyle = g;
+  c.fillRect(0, 0, N, N);
+  c.translate(m, m);
+  for (let i = 0; i < 120; i++) {
+    c.rotate((Math.PI * 2) / 120);
+    c.beginPath();
+    c.moveTo(18, 0);
+    for (let r = 18; r < m; r += 6) c.lineTo(r, Math.sin(r / 7) * 2.2);
+    c.strokeStyle = i % 2 ? '#ffffff1c' : '#0000001a';
+    c.lineWidth = 2;
+    c.stroke();
+  }
+  if (hollow) {
+    c.beginPath();
+    c.ellipse(0, 0, m * 0.56, m * 0.5, 0, 0, 7);
+    c.fillStyle = '#0a0705';
+    c.fill();
+    c.lineWidth = 7;
+    c.strokeStyle = '#e9c069';
+    c.stroke();
+  }
+  if (name) {
+    // Seen from low, letters lose half of their height
+    c.scale(name.length > 2 ? 0.8 : 1, 1.28);
+    c.font = `800 ${name.length > 1 ? 104 : 132}px 'Gabarito Variable', sans-serif`;
+    c.textAlign = 'center';
+    c.textBaseline = 'middle';
+    c.lineJoin = 'round';
+    c.lineWidth = 15;
+    c.strokeStyle = css(-0.82);
+    c.strokeText(name, 0, 6);
+    c.fillStyle = '#fffaf0';
+    c.fillText(name, 0, 6);
+  }
+  const t = new CanvasTexture(el);
+  t.colorSpace = SRGBColorSpace;
+  t.anisotropy = 4;
+  return t;
+}
+/** Looked at from above, in the picture of the enamel */
+function flatUv(g: BufferGeometry) {
+  const p = g.getAttribute('position'),
+    uv = new Float32Array(p.count * 2);
+  for (let i = 0; i < p.count; i++) uv.set([p.getX(i) / 2 + 0.5, -p.getZ(i) / 2 + 0.5], i * 2);
+  g.setAttribute('uv', new BufferAttribute(uv, 2));
+  return g;
+}
+const ring = (inner: number) =>
+  new ShaderMaterial({
+    uniforms: { uTone: { value: new Tone() }, uAge: { value: 1 } },
+    transparent: true,
+    depthWrite: false,
+    blending: AdditiveBlending,
+    vertexShader: `varying vec2 vP; void main(){ vP = uv * 2. - 1.; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }`,
+    fragmentShader: `varying vec2 vP; uniform vec3 uTone; uniform float uAge;
+      void main(){ float r = length(vP), at = ${inner.toFixed(2)} + ${(0.95 - inner).toFixed(2)} * uAge, w = .05 + .1 * uAge;
+        float a = exp(-pow((r - at) / w, 2.)) * (1. - uAge) * (1. - uAge) * step(r, 1.); gl_FragColor = vec4(uTone * a, 1.); }`,
+  });
+
+interface Coin {
+  is: Group;
+  tilt: Group;
+  gold: Mesh[];
+  top: Mesh;
+  stem: Mesh;
+  flags: Mesh[];
+  dot: Mesh;
+  bar: Mesh;
+}
+
+export class Hall implements Road {
+  private gl: WebGLRenderer;
+  private scene = new Scene();
+  private eye = new PerspectiveCamera();
+  /** all that is reflected */ private world = new Group();
+  private bays = new Group();
+  private u: Shared = {
+    uLight: { value: new Vector3() },
+    uHaze: { value: new Tone() },
+    uTravel: { value: 0 },
+    uTime: { value: 0 },
+    uPixels: { value: 1 },
+  };
+  private W = 1;
+  private H = 1;
+  /** where the horizon is, and the line where notes are tapped, in pixels */ private far = 1;
+  private line = 1;
+  /** pixels of a metre at the line */ private metre = 1;
+  /** metres from one lane to the next */ private each: number;
+  private wide: number;
+  private strings: { is: Mesh; swing: U<Vector3> }[] = [];
+  private cups: { is: Group; well: MeshBasicMaterial; on: number; held: boolean }[] = [];
+  private coins: Coin[] = [];
+  private pops: { is: Group; age: number; tone: Color; ring: ShaderMaterial }[] = [];
+  private enamels = new Map<string, MeshStandardMaterial>();
+  private frets: InstancedMesh;
+  private pearls: InstancedMesh;
+  private gold: MeshStandardMaterial;
+  private dust: Dust;
+  private seats: { is: Mesh; bay: number }[] = [];
+  private faces: Texture[] = [];
+  private seated = NaN;
+  private level = 0.1;
+  private time = 0;
+  private slow = 0;
+  private many = 0;
+  private ratio = 1;
+  private mirror = true;
+  private gone = false;
+  private halos: ShaderMaterial;
+  private globes: MeshBasicMaterial;
+
+  /** Throws if there is no way */
+  static async open(
+    el: HTMLCanvasElement,
+    look: Look,
+    cast: Cast,
+    /** the first beat of each bar, in seconds */ bars: number[],
+    low: boolean,
+    lost: () => void,
+  ) {
+    const [glb, floor] = await Promise.all([
+      new GLTFLoader().loadAsync(theatre),
+      bring(wood),
+      document.fonts?.load("800 100px 'Gabarito Variable'").catch(() => {}),
+    ]);
+    const h = new Hall(el, look, bars, low, lost, floor);
+    try {
+      h.scene.environment = (await surroundings(h.gl)).texture;
+      h.build(glb.scene);
+      await h.seat(cast);
+      // Everything is prepared before the music, and not when it is first seen
+      h.gl.compile(h.scene, h.eye);
+    } catch (x) {
+      h.end();
+      throw x;
+    }
+    return h;
+  }
+  private constructor(
+    readonly el: HTMLCanvasElement,
+    private look: Look,
+    bars: number[],
+    low: boolean,
+    lost: () => void,
+    floor: HTMLImageElement,
+  ) {
+    const gl = (this.gl = new WebGLRenderer({
+      canvas: el,
+      antialias: true,
+      alpha: false,
+      powerPreference: 'high-performance',
+    }));
+    gl.toneMapping = NeutralToneMapping;
+    gl.toneMappingExposure = 1;
+    gl.autoClear = false;
+    el.addEventListener('webglcontextlost', (e) => {
+      e.preventDefault();
+      if (!this.gone) lost();
+    });
+    this.ratio = Math.min(low ? 1 : 2, devicePixelRatio || 1);
+    this.mirror = !low;
+    this.bars = new Set(bars.map((b) => b.toFixed(3)));
+    const [a, b] = look.palette;
+    const haze = mixed(a, '#05070d', 0.62);
+    this.u.uHaze.value = haze;
+    this.scene.fog = new Fog(haze, 14, 52);
+    this.scene.background = haze;
+    this.scene.environmentIntensity = 0.9;
+    this.scene.add(this.world);
+    this.world.add(this.bays);
+    this.each = look.lanes === 1 ? 2.3 : look.lanes === 3 ? 1.3 : 1.12;
+    this.wide = this.each * look.lanes + (look.lanes === 1 ? 0.3 : 0.25);
+    this.gold = new MeshStandardMaterial({
+      color: '#f3cc80',
+      metalness: 1,
+      roughness: 0.2,
+      envMapIntensity: 2.4,
+    });
+    this.halos = glow(this.u, 2.4);
+    this.globes = new MeshBasicMaterial({ color: HOT });
+    this.dust = new Dust(look.calm ? 1 : 420, this.u);
+    this.world.add(this.dust.points);
+    this.ground(floor, b);
+    const fret = new CylinderGeometry(0.018, 0.018, this.wide, 7, 1);
+    fret.rotateZ(Math.PI / 2);
+    this.frets = new InstancedMesh(fret, this.gold, 40);
+    const pearl = new CylinderGeometry(1, 1, 0.012, 22);
+    this.pearls = new InstancedMesh(
+      pearl,
+      new MeshStandardMaterial({
+        color: '#dfe9f2',
+        metalness: 0.35,
+        roughness: 0.22,
+        envMapIntensity: 1.6,
+        emissive: '#5d6f86',
+        emissiveIntensity: 0.35,
+      }),
+      40,
+    );
+    for (const m of [this.frets, this.pearls]) {
+      m.frustumCulled = false;
+      this.scene.add(m);
+    }
+    this.lanes();
+  }
+  private bars: Set<string>;
+
+  /** The floor and the road: they are laid over the hall that is seen upside down */
+  private ground(floor: HTMLImageElement, tone: string) {
+    const t = new Texture(floor);
+    t.wrapS = t.wrapT = RepeatWrapping;
+    t.colorSpace = SRGBColorSpace;
+    t.anisotropy = 8;
+    t.needsUpdate = true;
+    const boards = new ShaderMaterial({
+      uniforms: {
+        ...this.u,
+        uWood: { value: t },
+        uWide: { value: this.wide / 2 },
+        uTone: { value: new Tone(tone) },
+        uMirror: { value: 1 },
+      },
+      transparent: true,
+      vertexShader: `varying vec3 vP; varying float vZ; void main(){ vP = position; vec4 p = modelViewMatrix * vec4(position, 1.); vZ = -p.z; gl_Position = projectionMatrix * p; }`,
+      fragmentShader: `precision highp float; varying vec3 vP; varying float vZ;
+        uniform sampler2D uWood; uniform vec3 uLight; uniform vec3 uHaze; uniform vec3 uTone; uniform float uTravel; uniform float uWide; uniform float uMirror;
+        void main(){
+          float z = vP.z - uTravel, x = abs(vP.x), road = smoothstep(.012, -.012, x - uWide), up = cameraPosition.y;
+          vec3 v = normalize(cameraPosition - vP); float f = pow(1. - v.y, 3.);
+          // Boards along the hall; the road is lacquered ebony, with its veins hardly seen
+          vec3 w = texture2D(uWood, vec2(vP.x, z) / 3.1).rgb, e = texture2D(uWood, vec2(z * .16, vP.x * .55)).rgb;
+          w = w * w;
+          float bay = .5 + .5 * cos((z + 3.5) * 6.28318 / 7.), wall = exp(-(${SIDE.toFixed(1)} - x) * .55);
+          vec3 light = uLight.x * .34 * vec3(.75, .86, 1.1) + uLight.y * vec3(1.25, .84, .46) * wall * (.25 + 1.1 * bay) + uLight.z * vec3(1.16, .95, .72) * (.5 + .4 * bay) * .8;
+          vec3 c = w * light * 1.25;
+          // The shade of the rails
+          c *= 1. - .6 * exp(-max(0., x - uWide) * 7.);
+          vec3 r = (e * e * .07 + vec3(.006, .006, .009) + uTone * .012) * (light + .25);
+          c = mix(c, r, road);
+          float a = mix(mix(.86, .5, f), mix(.8, .38, f), road);
+          a = mix(1., a, uMirror);
+          float h = smoothstep(14., 52., vZ);
+          c = mix(c, uHaze, h); a = mix(a, 1., h * h);
+          gl_FragColor = vec4(c, a);
+          #include <tonemapping_fragment>
+          #include <colorspace_fragment>
+        }`,
+    });
+    const m = new Mesh(new PlaneGeometry(2 * SIDE + 1, END + 6), boards);
+    m.geometry.rotateX(-Math.PI / 2);
+    m.position.z = 0;
+    m.geometry.translate(0, 0, -(END + 6) / 2 + 4);
+    m.renderOrder = 1;
+    this.floor = m;
+    this.scene.add(m);
+    // The rails, with their moulding
+    const s = new Shape();
+    s.moveTo(-0.05, 0);
+    s.lineTo(0.11, 0);
+    s.lineTo(0.11, 0.05);
+    s.quadraticCurveTo(0.1, 0.09, 0.05, 0.1);
+    s.quadraticCurveTo(0.02, 0.15, -0.02, 0.13);
+    s.lineTo(-0.05, 0.06);
+    const rail = new ExtrudeGeometry(s, { depth: END + 1, bevelEnabled: false, curveSegments: 5 });
+    for (const k of [-1, 1]) {
+      const r = new Mesh(rail, this.gold);
+      r.position.set((k * this.wide) / 2, 0, -END);
+      if (k < 0) {
+        r.rotation.y = Math.PI;
+        r.position.z = 1;
+      }
+      this.world.add(r);
+    }
+  }
+  private floor!: Mesh<BufferGeometry, ShaderMaterial>;
+
+  /** A string and a ring for each lane */
+  private lanes() {
+    const n = this.look.lanes,
+      long = new CylinderGeometry(1, 1, END, 6, 90, true);
+    long.rotateX(Math.PI / 2);
+    long.translate(0, 0, -END / 2 + 1.5);
+    const cup = new LatheGeometry(
+      [
+        [0.8, 0],
+        [0.83, 0.07],
+        [0.9, 0.11],
+        [1, 0.1],
+        [1.08, 0.05],
+        [1.12, 0],
+      ]
+        .reverse()
+        .map(([x, y]) => new Vector2(x, y)),
+      56,
+    );
+    const well = new PlaneGeometry(2, 2).rotateX(-Math.PI / 2);
+    const [el, c] = canvas(128),
+      g = c.createRadialGradient(64, 64, 8, 64, 64, 64);
+    g.addColorStop(0, '#fff2');
+    g.addColorStop(0.7, '#fff7');
+    g.addColorStop(0.8, '#ffff');
+    g.addColorStop(0.86, '#fff0');
+    c.fillStyle = g;
+    c.fillRect(0, 0, 128, 128);
+    const light = new CanvasTexture(el);
+    for (let i = 0; i < n; i++) {
+      // As in any instrument: the lowest one is the thickest
+      const swing = { value: new Vector3() },
+        m = this.gold.clone(),
+        thick = n === 1 ? 0.03 : 0.036 - (0.018 * i) / (n - 1);
+      m.color.set(i < n / 2 ? '#e8b25a' : '#e9dcc0');
+      m.envMapIntensity = 2;
+      m.onBeforeCompile = (s) => {
+        s.uniforms.uSwing = swing;
+        s.vertexShader = s.vertexShader
+          .replace('#include <common>', '#include <common>\nuniform vec3 uSwing;')
+          .replace(
+            '#include <begin_vertex>',
+            `#include <begin_vertex>
+            float far = clamp((-transformed.z - ${NEAR.toFixed(1)} + 5.) / 26., 0., 1.);
+            transformed.x += uSwing.x * sin(far * 3.14159) * sin(uSwing.y + far * 5.) / ${thick.toFixed(4)};`,
+          );
+      };
+      m.customProgramCacheKey = () => `string${i}/${n}`;
+      const s = new Mesh(long, m);
+      s.scale.set(thick, thick, 1);
+      s.position.set(this.x(i), 0.075, 0);
+      s.frustumCulled = false;
+      this.world.add(s);
+      this.strings.push({ is: s, swing });
+      const r = this.head,
+        is = new Group(),
+        w = new MeshBasicMaterial({
+          map: light,
+          transparent: true,
+          depthWrite: false,
+          blending: AdditiveBlending,
+          color: '#000',
+        });
+      const a = new Mesh(cup, this.gold),
+        b = new Mesh(well, w);
+      a.scale.set(r * 1.02, r * 0.7, r * 0.86);
+      b.scale.set(r * 1.0, 1, r * 0.84);
+      b.position.y = 0.02;
+      b.renderOrder = 3;
+      is.add(a, b);
+      is.position.set(this.x(i), 0, -NEAR);
+      this.scene.add(is);
+      this.cups.push({ is, well: w, on: 0, held: false });
+    }
+    // What opens when a note is hit
+    const flat = new PlaneGeometry(2, 2).rotateX(-Math.PI / 2);
+    for (let i = 0; i < 8; i++) {
+      const is = new Group(),
+        r = ring(0.35),
+        m = new Mesh(flat, r);
+      m.position.y = 0.05;
+      m.renderOrder = 4;
+      is.add(m);
+      is.visible = false;
+      this.scene.add(is);
+      this.pops.push({ is, age: 1, tone: new Tone(), ring: r });
+    }
+  }
+  /** half of how wide the head of a note is */
+  private get head() {
+    return this.look.lanes === 1 ? 0.5 : this.each * 0.43;
+  }
+  private x(lane: number) {
+    return (lane - (this.look.lanes - 1) / 2) * this.each;
+  }
+
+  private build(model: Group) {
+    const [a, b, c] = this.look.palette,
+      u = this.u,
+      plain = (color: Color | string, roughness: number, more = {}, shine = 1) =>
+        lit(new MeshStandardMaterial({ color, roughness, side: DoubleSide, ...more }), u, shine),
+      paint: Record<string, Material> = {
+        gold: plain('#f2b84e', 0.3, { metalness: 1 }, 2),
+        ivory: plain('#efe3cc', 0.62, {}, 0.5),
+        marble: plain(mixed('#d9cbb8', b, 0.18), 0.22, {}, 1.2),
+        wall: plain(mixed(a, b, 0.55).lerp(new Tone('#fff'), 0.06), 0.6, {}, 0.6),
+        paper: plain(mixed(b, '#6e1f16', 0.8), 0.8, {}, 0.3),
+        velvet: plain(mixed(b, '#a80f26', 0.86), 0.85, {}, 0.5),
+        glass: plain('#fff', 0.05, { metalness: 0.6 }, 3),
+        boards: plain('#b98a55', 0.4),
+        lamp: this.globes,
+        ceiling: this.stars(plain(mixed(a, b, 0.3), 0.8, {}, 0.2)),
+      };
+    void c;
+    model.updateMatrixWorld(true);
+    const parts: Record<string, Mesh[]> = { bay: [], chandelier: [], stage: [] };
+    model.traverse((o) => {
+      if (!(o instanceof Mesh)) return;
+      const of = Object.keys(parts).find((k) => o.name.startsWith(k) || o.parent?.name.startsWith(k));
+      if (!of) return;
+      const g = o.geometry as BufferGeometry,
+        baked = g.getAttribute('color');
+      g.setAttribute('baked', baked);
+      g.deleteAttribute('color');
+      o.material = paint[(o.material as Material).name] ?? paint.ivory;
+      parts[of].push(o);
+    });
+    const n = Math.ceil((END + 4) / BAY) + 2,
+      m = new Matrix4(),
+      q = new Matrix4();
+    const glows: number[] = [],
+      sizes: number[] = [];
+    for (const o of parts.bay) {
+      const x = new InstancedMesh(o.geometry, o.material, n * 2);
+      x.frustumCulled = false;
+      for (let i = 0; i < n; i++)
+        for (const k of [0, 1]) {
+          m.makeTranslation(k ? SIDE : -SIDE, 0, (1 - i) * BAY);
+          m.multiply(q.makeRotationY(k ? -Math.PI / 2 : Math.PI / 2));
+          x.setMatrixAt(i * 2 + k, m);
+        }
+      this.bays.add(x);
+    }
+    const p = new Vector3();
+    for (let i = 0; i < n; i++)
+      for (const k of [0, 1]) {
+        m.makeTranslation(k ? SIDE : -SIDE, 0, (1 - i) * BAY);
+        m.multiply(q.makeRotationY(k ? -Math.PI / 2 : Math.PI / 2));
+        for (const [x, y, z] of GLOBES) {
+          p.set(x, y, z).applyMatrix4(m);
+          glows.push(p.x, p.y, p.z);
+          sizes.push(1.5);
+        }
+      }
+    // Chandeliers on both sides, so that the stage is seen between them
+    for (const o of parts.chandelier) {
+      const x = new InstancedMesh(o.geometry, o.material, n * 2);
+      x.frustumCulled = false;
+      for (let i = 0; i < n; i++)
+        for (const k of [0, 1])
+          x.setMatrixAt(i * 2 + k, m.makeTranslation(k ? 3.1 : -3.1, 6.5, (1 - i) * BAY));
+      this.bays.add(x);
+    }
+    for (let i = 0; i < n; i++)
+      for (const k of [-1, 1]) {
+        glows.push(3.1 * k, 6.75, (1 - i) * BAY);
+        sizes.push(4.6);
+      }
+    const g = new BufferGeometry();
+    g.setAttribute('position', new BufferAttribute(new Float32Array(glows), 3));
+    g.setAttribute('size', new BufferAttribute(new Float32Array(sizes), 1));
+    g.setAttribute(
+      'tone',
+      new BufferAttribute(
+        new Float32Array(sizes.flatMap((s) => (s > 2 ? [0.42, 0.3, 0.17] : [0.8, 0.46, 0.18]))),
+        3,
+      ),
+    );
+    const halo = new Points(g, this.halos);
+    halo.frustumCulled = false;
+    halo.renderOrder = 5;
+    this.bays.add(halo);
+    for (const o of parts.stage) {
+      const x = new Mesh(o.geometry, o.material);
+      x.position.set(0, 0, -END);
+      this.world.add(x);
+    }
+    // Somebody in each box
+    const face = new PlaneGeometry(1.75, 1.75);
+    for (let i = 0; i < n; i++)
+      for (const k of [0, 1])
+        for (const [j, [y, d]] of SEATS.entries()) {
+          const w = new Mesh(
+            face,
+            new MeshBasicMaterial({ transparent: true, alphaTest: 0.35, color: '#000' }),
+          );
+          w.position.set(
+            (k ? 1 : -1) * (SIDE + d - 0.2),
+            y + 0.86,
+            (1 - i) * BAY + (j ? 0.5 : -0.4) * (k ? 1 : -1),
+          );
+          // Turned to whoever comes
+          w.rotation.y = (k ? -1 : 1) * 0.95;
+          this.bays.add(w);
+          this.seats.push({ is: w, bay: i * 4 + k * 2 + j });
+        }
+  }
+  /** The vault is painted as a night, with stars of gold leaf */
+  private stars(m: MeshStandardMaterial) {
+    const before = m.onBeforeCompile;
+    m.onBeforeCompile = (s, r) => {
+      before.call(m, s, r);
+      s.vertexShader = s.vertexShader
+        .replace('#include <common>', '#include <common>\nvarying vec2 vSky;')
+        .replace(
+          '#include <begin_vertex>',
+          `#include <begin_vertex>\nvSky = vec2(position.x, atan(max(0., position.y - 8.4), ${SIDE.toFixed(1)} - position.z) * 5.);`,
+        );
+      s.fragmentShader = s.fragmentShader
+        .replace(
+          '#include <common>',
+          `#include <common>
+          varying vec2 vSky;
+          float leaf(vec2 p, float r){ float a = atan(p.x, p.y), k = cos(floor(.5 + a / 1.0472) * 1.0472 - a) * length(p); float s = abs(sin(a * 3.)); return smoothstep(.02, -.01, length(p) - r * mix(1., .42, pow(s, .55))); }`,
+        )
+        .replace(
+          '#include <lights_fragment_end>',
+          `vec2 cell = vSky / .875; float odd = mod(floor(cell.y), 2.); cell.x += odd * .5; vec2 id = floor(cell);
+          float star = leaf((fract(cell) - .5) * .875, .09 + .07 * fract(sin(dot(id, vec2(12.9, 78.2))) * 437.5));
+          diffuseColor.rgb = mix(diffuseColor.rgb, vec3(1.5, 1.05, .45), star);
+          #include <lights_fragment_end>`,
+        );
+    };
+    m.customProgramCacheKey = () => 'stars';
+    return m;
+  }
+  private async seat({ people, star }: Cast) {
+    const load = async (src: string, tone: (g: number) => string) => {
+      const i = await bring(src),
+        [el, c] = canvas(256);
+      c.drawImage(i, 0, 0, 256, 256);
+      // From black to white, through the light of the box
+      const d = c.getImageData(0, 0, 256, 256),
+        map = Array.from({ length: 256 }, (_, g) => new Tone(tone(g / 255)));
+      for (let k = 0; k < d.data.length; k += 4) {
+        const t = map[d.data[k]];
+        d.data[k] = Math.round(255 * t.r ** (1 / 2.2));
+        d.data[k + 1] = Math.round(255 * t.g ** (1 / 2.2));
+        d.data[k + 2] = Math.round(255 * t.b ** (1 / 2.2));
+      }
+      c.putImageData(d, 0, 0);
+      return el;
+    };
+    const [a, b, c] = this.look.palette,
+      through = (l: string[]) => (g: number) => {
+        const f = g * (l.length - 1),
+          i = Math.min(l.length - 2, Math.floor(f));
+        return '#' + mixed(l[i], l[i + 1], f - i).getHexString();
+      };
+    const warm = through(['#1a0d08', '#7b4a2a', '#e2b581', '#fff0d2']);
+    this.faces = await Promise.all(
+      people.map(async (p) => {
+        const t = new CanvasTexture(await load(p, warm));
+        t.colorSpace = SRGBColorSpace;
+        return t;
+      }),
+    );
+    // The scenery
+    const [el, x] = canvas(1024, 1024),
+      sky = x.createLinearGradient(0, 0, 0, 1024);
+    sky.addColorStop(0, a);
+    sky.addColorStop(0.7, b);
+    sky.addColorStop(1, c);
+    x.fillStyle = sky;
+    x.fillRect(0, 0, 1024, 1024);
+    const sun = x.createRadialGradient(512, 520, 60, 512, 520, 620);
+    sun.addColorStop(0, c);
+    sun.addColorStop(0.5, c + 'cc');
+    sun.addColorStop(0.53, c + '66');
+    sun.addColorStop(1, c + '00');
+    x.fillStyle = sun;
+    x.fillRect(0, 0, 1024, 1024);
+    if (star) {
+      const s = await load(
+        star,
+        through([mixed(a, '#000', 0.6).getStyle(), a, b, mixed(c, '#fff', 0.55).getStyle()]),
+      );
+      x.drawImage(s, 152, 200, 720, 720);
+    }
+    x.fillStyle = a;
+    x.beginPath();
+    x.moveTo(0, 1024);
+    x.lineTo(0, 850);
+    x.bezierCurveTo(260, 780, 420, 930, 640, 880);
+    x.bezierCurveTo(820, 840, 900, 800, 1024, 850);
+    x.lineTo(1024, 1024);
+    x.fill();
+    const t = new CanvasTexture(el);
+    t.colorSpace = SRGBColorSpace;
+    const back = new Mesh(new PlaneGeometry(8.6, 8.6), new MeshBasicMaterial({ map: t, fog: false }));
+    back.position.set(0, 3.7, -END - 2.6);
+    this.world.add(back);
+    this.scenery = back.material;
+  }
+  private scenery?: MeshBasicMaterial;
+
+  size(w: number, h: number, top: number) {
+    this.W = w;
+    this.H = h;
+    const n = this.look.lanes,
+      low = h < 460;
+    this.line = h * (low ? 0.8 : 0.83);
+    this.far = top + Math.max(16, (this.line - top) * (low ? 0.27 : 0.2));
+    const deep = this.line - this.far,
+      // Never so low that the road is seen from its side
+      road = Math.min(w * (n === 1 ? 0.66 : 0.95), n === 1 ? 400 : 160 * n, (deep * this.wide) / 1.9);
+    this.metre = road / this.wide;
+    const f = this.metre * NEAR,
+      eye = this.eye,
+      near = 0.5,
+      k = near / f;
+    eye.position.set(0, deep / this.metre, 0);
+    eye.projectionMatrix.makePerspective(
+      (-w / 2) * k,
+      (w / 2) * k,
+      this.far * k,
+      -(h - this.far) * k,
+      near,
+      90,
+    );
+    eye.projectionMatrixInverse.copy(eye.projectionMatrix).invert();
+    this.pixels(f);
+  }
+  private pixels(f = this.metre * NEAR) {
+    this.gl.setPixelRatio(this.ratio);
+    this.gl.setSize(this.W, this.H, false);
+    this.u.uPixels.value = f * this.ratio;
+  }
+  lane(x: number) {
+    const n = this.look.lanes;
+    return Math.max(
+      0,
+      Math.min(n - 1, Math.round((x - this.W / 2) / (this.each * this.metre) + (n - 1) / 2)),
+    );
+  }
+  spot(lane: number) {
+    return { x: this.W / 2 + this.x(lane) * this.metre, y: this.line };
+  }
+  press(lane: number) {
+    this.cups[lane].held = true;
+    this.cups[lane].on = 1;
+  }
+  release(lane: number) {
+    this.cups[lane].held = false;
+  }
+  burst(lane: number, midi: number, exact: boolean) {
+    const tone = new Tone(tint(midi)),
+      p = this.pops.reduce((a, b) => (b.age > a.age ? b : a)),
+      at = new Vector3(this.x(lane), 0.2, -NEAR);
+    p.age = 0;
+    p.tone = tone;
+    p.is.position.set(at.x, 0, at.z);
+    this.strings[lane].swing.value.x = exact ? 0.13 : 0.08;
+    if (!this.look.calm) this.dust.throw(at, tone, exact ? 34 : 14, this.time, exact ? 1.15 : 0.8);
+  }
+
+  /* ── The notes ── */
+  private skin(m: Gem, lost: boolean, hollow: boolean) {
+    const name = this.look.name?.(m.midi),
+      colour = lost ? '#4a5358' : tint(m.midi),
+      k = `${colour}/${name}/${hollow}`;
+    let x = this.enamels.get(k);
+    if (!x) {
+      x = new MeshStandardMaterial({
+        map: enamel(colour, name, hollow),
+        roughness: lost ? 0.7 : 0.16,
+        metalness: 0.1,
+        envMapIntensity: lost ? 0.4 : 1.5,
+        emissive: '#fff',
+        emissiveIntensity: lost ? 0.05 : 0.62,
+      });
+      x.emissiveMap = x.map;
+      this.enamels.set(k, x);
+    }
+    return x;
+  }
+  private shapes?: {
+    dome: BufferGeometry;
+    rim: BufferGeometry;
+    stem: BufferGeometry;
+    flag: BufferGeometry;
+    dot: BufferGeometry;
+    bar: BufferGeometry;
+  };
+  private bars3 = new Map<string, MeshStandardMaterial>();
+  private coin(i: number): Coin {
+    const had = this.coins[i];
+    if (had) return had;
+    if (!this.shapes) {
+      const dome = flatUv(new SphereGeometry(1, 40, 10, 0, Math.PI * 2, 0, Math.PI / 2)),
+        flag = new Shape();
+      flag.moveTo(0, 0);
+      flag.bezierCurveTo(0.08, -0.4, 0.75, -0.5, 0.52, -1.25);
+      flag.bezierCurveTo(0.56, -0.8, 0.2, -0.62, 0, -0.55);
+      this.shapes = {
+        dome,
+        rim: new TorusGeometry(1, 0.1, 10, 44).rotateX(Math.PI / 2),
+        stem: new CylinderGeometry(0.055, 0.055, 1, 8).translate(0, 0.5, 0),
+        flag: new ExtrudeGeometry(flag, {
+          depth: 0.07,
+          bevelEnabled: true,
+          bevelSize: 0.02,
+          bevelThickness: 0.02,
+          bevelSegments: 1,
+          curveSegments: 9,
+        }),
+        dot: new SphereGeometry(0.13, 14, 10),
+        bar: new BoxGeometry(1, 0.07, 1).translate(0, 0, -0.5),
+      };
+    }
+    const s = this.shapes,
+      is = new Group(),
+      tilt = new Group(),
+      lying = new Group(),
+      top = new Mesh(s.dome, this.gold),
+      rim = new Mesh(s.rim, this.gold),
+      foot = new Mesh(s.dome, this.gold),
+      stem = new Mesh(s.stem, this.gold),
+      flags = [0, 1, 2].map(() => new Mesh(s.flag, this.gold)),
+      dot = new Mesh(s.dot, this.gold),
+      bar = new Mesh(s.bar, this.gold);
+    foot.scale.set(1, -0.22, 1);
+    top.scale.set(0.97, 0.34, 0.97);
+    lying.add(top, rim, foot);
+    lying.scale.set(1.12, 1, 0.84);
+    tilt.add(lying, stem, ...flags, dot);
+    is.add(tilt, bar);
+    this.world.add(is);
+    return (this.coins[i] = { is, tilt, gold: [rim, foot, stem, ...flags, dot], top, stem, flags, dot, bar });
+  }
+  private notes(run: Run, now: number) {
+    const r = this.head,
+      whole = !this.look.name,
+      z = (t: number) => -NEAR - ((t - now) / run.rate) * SPEED,
+      last = -END + 1;
+    let n = 0;
+    for (const g of run.gems) {
+      const at = z(g.at),
+        long = g.end > g.at,
+        till = long ? z(g.end) : at;
+      if (till > -0.8) continue;
+      if (at < last) break;
+      const held = g.is === 'hit' && long && run.down.get(g.lane) === g;
+      if (g.is === 'hit' && !held) continue;
+      const lost = g.is === 'missed',
+        [base, dot] = written(g.d),
+        c = this.coin(n++),
+        skin = this.skin(g, lost, whole && base >= 2),
+        near = held ? -NEAR : at,
+        // They rise from the road far away, rather than coming out of nothing
+        up = Math.min(1, (at - last) / 5);
+      c.is.visible = true;
+      c.is.position.set(this.x(g.lane), 0.1, near);
+      c.tilt.scale.setScalar(r * (0.35 + 0.65 * up));
+      c.tilt.rotation.x = 0.34;
+      c.tilt.position.y = lost ? 0.02 : r * 0.36;
+      c.top.material = skin;
+      for (const m of c.gold) m.material = lost ? skin : this.gold;
+      c.stem.visible = whole && base < 4;
+      const tall = 3.3;
+      if (c.stem.visible) {
+        c.stem.position.set(1.06, 0, 0);
+        c.stem.scale.set(1, tall, 1);
+      }
+      c.flags.forEach((f, i) => {
+        f.visible = whole && base <= 0.5 / 2 ** i;
+        if (f.visible) f.position.set(1.06, tall - i * 0.62, -0.03);
+      });
+      c.dot.visible = whole && dot;
+      if (dot) c.dot.position.set(1.62, 0.12, 0);
+      c.bar.visible = long;
+      if (long) {
+        const k = lost ? 'lost' : `${tint(g.midi)}${held ? '!' : ''}`;
+        let m = this.bars3.get(k);
+        if (!m) {
+          const t = lost ? '#3a4247' : tint(g.midi);
+          m = new MeshStandardMaterial({
+            color: t,
+            emissive: t,
+            emissiveIntensity: lost ? 0.05 : held ? 0.95 : 0.34,
+            roughness: 0.12,
+            metalness: 0.15,
+            transparent: true,
+            opacity: lost ? 0.35 : held ? 0.95 : 0.74,
+            envMapIntensity: 1.8,
+          });
+          this.bars3.set(k, m);
+        }
+        c.bar.material = m;
+        c.bar.scale.set(r * 0.62, 1, Math.max(0.05, near - Math.max(last, till)));
+        c.bar.position.y = -0.02;
+      }
+    }
+    for (let i = n; i < this.coins.length; i++) this.coins[i].is.visible = false;
+  }
+
+  draw(run: Run, now: number, beats: number[], dt: number) {
+    if (this.gone) return;
+    const u = this.u,
+      calm = this.look.calm;
+    this.time += dt;
+    u.uTime.value = this.time;
+    /* The hall is lit by whoever plays: it wakes up as the notes are hit one after another */
+    const want = 0.4 + 0.6 * Math.min(1, run.streak / 30);
+    this.level += (want - this.level) * (1 - Math.exp(-dt * (want > this.level ? 0.9 : 0.5)));
+    const l = this.level,
+      breath = calm ? 1 : 1 + 0.02 * Math.sin(this.time * 7.3) * Math.sin(this.time * 3.1);
+    u.uLight.value.set(0.75 + 0.35 * l, (0.3 + 0.85 * l) * breath, 0.1 + 0.8 * l * l);
+    this.halos.uniforms.uAll.value = (0.3 + 0.8 * l) * breath;
+    this.globes.color.copy(HOT).multiplyScalar(0.55 + 1.3 * l);
+    this.scenery?.color.setScalar(0.62 + 0.42 * l);
+    this.scene.environmentIntensity = 0.55 + 0.5 * l;
+
+    const travel = calm ? 0 : (now / run.rate) * SPEED,
+      off = ((travel % BAY) + BAY) % BAY,
+      first = Math.round((travel - off) / BAY);
+    this.bays.position.z = off + (off > 3 ? 0 : 0);
+    u.uTravel.value = off;
+    if (first !== this.seated && this.faces.length) {
+      this.seated = first;
+      for (const s of this.seats) {
+        const m = s.is.material as MeshBasicMaterial,
+          n = ((((s.bay + first * 4) * 7) % this.faces.length) + this.faces.length) % this.faces.length;
+        if (m.map !== this.faces[n]) {
+          m.map = this.faces[n];
+          m.needsUpdate = true;
+        }
+      }
+    }
+    for (const s of this.seats) (s.is.material as MeshBasicMaterial).color.setScalar(0.22 + 0.72 * l);
+
+    /* Frets and pearls */
+    const m = new Matrix4();
+    let nf = 0,
+      np = 0;
+    for (const b of beats) {
+      const z = -NEAR - ((b - now) / run.rate) * SPEED;
+      if (z > 0.5) continue;
+      if (z < -END + 0.5 || nf >= 40) break;
+      const bar = this.bars.has(b.toFixed(3));
+      m.makeScale(1, bar ? 1.7 : 1, bar ? 1.7 : 1).setPosition(0, 0.012, z);
+      this.frets.setMatrixAt(nf++, m);
+      if (bar)
+        for (const k of [-1, 1]) {
+          m.makeScale(0.085, 1, 0.085).setPosition(k * (this.wide / 2 - 0.17), 0.012, z - 0.35);
+          if (np < 40) this.pearls.setMatrixAt(np++, m);
+        }
+    }
+    this.frets.count = nf;
+    this.pearls.count = np;
+    this.frets.instanceMatrix.needsUpdate = this.pearls.instanceMatrix.needsUpdate = true;
+
+    this.notes(run, now);
+    for (const [i, s] of this.strings.entries()) {
+      const v = s.swing.value,
+        held = run.down.has(i);
+      v.x = held ? Math.max(v.x * Math.exp(-dt * 3), 0.05) : v.x * Math.exp(-dt * 4.2);
+      if (calm) v.x = 0;
+      v.y += dt * (95 + i * 14);
+      const c = this.cups[i],
+        g = held ? run.down.get(i)! : null;
+      if (!c.held) c.on = Math.max(0, c.on - dt * 5);
+      c.well.color.copy(g ? new Tone(tint(g.midi)) : WARM).multiplyScalar(0.1 + 0.6 * c.on);
+      c.is.position.y = -0.03 * c.on;
+      if (g && !calm && Math.random() < dt * 26)
+        this.dust.throw(new Vector3(this.x(i), 0.15, -NEAR), new Tone(tint(g.midi)), 1, this.time, 0.7);
+    }
+    for (const p of this.pops) {
+      p.age = Math.min(1, p.age + dt / 0.55);
+      p.is.visible = p.age < 1;
+      if (!p.is.visible) continue;
+      p.is.scale.set(1.7, 1, 1.45);
+      p.ring.uniforms.uAge.value = p.age;
+      p.ring.uniforms.uTone.value.copy(p.tone).multiplyScalar(0.9);
+    }
+    this.render();
+    this.pace(dt);
+  }
+  private render() {
+    const gl = this.gl,
+      w = this.world;
+    gl.clear();
+    this.floor.material.uniforms.uMirror.value = this.mirror ? 1 : 0;
+    if (this.mirror) {
+      const over = this.scene.children.filter((x) => x !== w);
+      for (const x of over) x.layers.enable(0);
+      const seen = over.map((x) => x.visible);
+      over.forEach((x) => (x.visible = false));
+      w.scale.y = -1;
+      w.updateMatrixWorld(true);
+      gl.render(this.scene, this.eye);
+      w.scale.y = 1;
+      over.forEach((x, i) => (x.visible = seen[i]));
+      const b = this.scene.background;
+      this.scene.background = null;
+      gl.render(this.scene, this.eye);
+      this.scene.background = b;
+    } else gl.render(this.scene, this.eye);
+  }
+  /** If the device cannot keep up, first there are fewer pixels, and then nothing shines on the floor */
+  private pace(dt: number) {
+    if (dt <= 0 || dt >= 0.05 || (globalThis as { __still?: boolean }).__still) return;
+    this.slow += dt;
+    if (++this.many < 90) return;
+    const mean = this.slow / this.many;
+    this.slow = this.many = 0;
+    if (mean < 0.0215) return;
+    if (this.ratio > 1) this.ratio = Math.max(1, this.ratio - 0.5);
+    else if (this.mirror) this.mirror = false;
+    else if (this.ratio > 0.75) this.ratio = 0.75;
+    else return;
+    this.pixels();
+  }
+  end() {
+    if (this.gone) return;
+    this.gone = true;
+    this.scene.traverse((o) => {
+      const m = o as Mesh;
+      m.geometry?.dispose();
+      for (const x of [m.material ?? []].flat() as MeshBasicMaterial[]) {
+        x.map?.dispose();
+        x.dispose();
+      }
+    });
+    for (const t of this.faces) t.dispose();
+    this.scene.environment?.dispose();
+    this.gl.dispose();
+    this.gl.forceContextLoss();
+  }
+}

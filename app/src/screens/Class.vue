@@ -90,6 +90,7 @@ import { phrase, teacher, type Unit } from '../core/teachers';
 import { say } from '../core/speech';
 import Cover from '../ui/Cover.vue';
 import DrillCover from '../ui/DrillCover.vue';
+import GameCards from '../ui/GameCards.vue';
 import Games from '../ui/Games.vue';
 import Icon from '../ui/Icon.vue';
 import Level from '../ui/Level.vue';
@@ -269,6 +270,7 @@ async function tell(by: 1 | -1) {
         }}
       </p>
       <button class="btn main big" @click="call()">{{ t('Call {0} now', NAME) }}</button>
+      <GameCards />
     </div>
     <div v-else-if="stranger" class="meet">
       <Backdrop />
@@ -417,6 +419,15 @@ async function tell(by: 1 | -1) {
             {{ t('On my own') }}
           </button>
         </div>
+      </section>
+      <section class="play">
+        <h2>
+          {{ t('Games')
+          }}<button @click="go({ games: true })">
+            {{ t('All of them') }}<Icon name="next" :size="18" />
+          </button>
+        </h2>
+        <GameCards />
       </section>
     </div>
     <Sheet v-if="sheet === 'talk'" :title="t('What would you like to tell me?')" @close="sheet = ''">
