@@ -57,7 +57,6 @@ const WHO: Record<string, string> = {
   'MacDowell/E': 'macdowell',
   'Mascagni/P': 'mascagni',
   'Mendelssohn/F': 'mendelssohn',
-  'Puccini/G': 'puccini',
   'Rachmaninoff/S': 'rachmaninoff',
   'Rameau/J': 'rameau',
   'Ravel/M': 'ravel',
@@ -86,7 +85,7 @@ export const SCENES = Object.keys(MADE).map((k) => k.split('/').pop()!.replace('
 export const figure = (c: { id: string; composer: string }): string | undefined =>
   MADE[`../assets/scenes/${c.id}.webp`] ?? face(c.composer);
 export const PAINTERS =
-  'E. G. Haussmann (Bach), J. K. Stieler (Beethoven), É. Carjat (Bizet), J.-S. Duplessis (Gluck), G. Lindstrøm (Nielsen), C. Brasch (Brahms), É. Reutlinger (Tchaikovsky), L.-A. Bisson (Chopin), J.-L. David (attr., Devienne), F. Hanfstaengl (Clara Schumann, Wagner), Bayard & Bertall (Gounod), S. Stief (Gruber), B. Denner (Handel), M. D. Oppenheim (Hensel), V. Roscioni (Marcello), E. Pirou (Massenet), J. N. della Croce (Mozart), J. F. Gerhard (Quantz), H. Manuel (Satie), W. A. Rieder (Schubert), J. Kriehuber (Schumann), C. F. Doerr (Silcher), Ellis & Walery (Sullivan), V. D. Preisler (Telemann), C. Bardua (Weber), Atelier Nadar (Debussy), F. Coghetti (Donizetti), K. Bryullov (attr., Glinka), A. Vestier (Gossec), H. Biow (Liszt), Gavo Studio (Mascagni), E. Magnus (Mendelssohn), Kubey-Rembrandt (Rachmaninoff), J. Aved (attr., Rameau), V. Serov (Rimsky-Korsakov), C. Reutlinger (Saint-Saëns), C.-L. Klary (Scriabin); the painters and photographers of Bellini, Joplin, MacDowell, Puccini, Ravel, Tárrega and Vivaldi are not known';
+  'E. G. Haussmann (Bach), J. K. Stieler (Beethoven), É. Carjat (Bizet), J.-S. Duplessis (Gluck), G. Lindstrøm (Nielsen), C. Brasch (Brahms), É. Reutlinger (Tchaikovsky), L.-A. Bisson (Chopin), J.-L. David (attr., Devienne), F. Hanfstaengl (Clara Schumann, Wagner), Bayard & Bertall (Gounod), S. Stief (Gruber), B. Denner (Handel), M. D. Oppenheim (Hensel), V. Roscioni (Marcello), E. Pirou (Massenet), J. N. della Croce (Mozart), J. F. Gerhard (Quantz), H. Manuel (Satie), W. A. Rieder (Schubert), J. Kriehuber (Schumann), C. F. Doerr (Silcher), Ellis & Walery (Sullivan), V. D. Preisler (Telemann), C. Bardua (Weber), Atelier Nadar (Debussy), F. Coghetti (Donizetti), K. Bryullov (attr., Glinka), A. Vestier (Gossec), H. Biow (Liszt), Gavo Studio (Mascagni), E. Magnus (Mendelssohn), Kubey-Rembrandt (Rachmaninoff), J. Aved (attr., Rameau), V. Serov (Rimsky-Korsakov), C. Reutlinger (Saint-Saëns), C.-L. Klary (Scriabin); the painters and photographers of Bellini, Joplin, MacDowell, Ravel, Tárrega and Vivaldi are not known';
 /** Engravings made for the app with an image generator (`tools/bt/drawn.py`) */
 export const DRAWN =
   'Boismortier, La Barre, Fauré, Gariboldi, Gaubert, Gonzaga, Haydn, Köhler, Liliʻuokalani, Purcell, Silva, Tegnér, Valentine, Work';
