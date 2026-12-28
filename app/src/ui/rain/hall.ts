@@ -502,7 +502,7 @@ export class Hall implements Road {
       e.preventDefault();
       if (!this.gone) lost();
     });
-    this.bars = new Set(bars.map((b) => b.toFixed(3)));
+    this.lines(bars);
     const [a, b] = look.palette;
     const haze = mixed(a, '#05070d', 0.62);
     this.u.uHaze.value = haze;
@@ -550,7 +550,7 @@ export class Hall implements Road {
     }
     this.lanes();
   }
-  private bars: Set<string>;
+  private bars = new Set<string>();
 
   /** The floor and the road: they are laid over the hall that is seen upside down */
   private ground(floor: HTMLImageElement, tone: string) {
@@ -1056,6 +1056,9 @@ export class Hall implements Road {
       top = this.far + (deep * NEAR) / (NEAR - this.head * 1.12 * 0.86),
       wide = Math.min(this.W - 16, this.wide * this.metre * 1.12);
     return { top, left: (this.W - wide) / 2, wide };
+  }
+  lines(bars: number[]) {
+    this.bars = new Set(bars.map((b) => b.toFixed(3)));
   }
   press(lane: number) {
     const c = this.cups[lane];

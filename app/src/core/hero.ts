@@ -3,13 +3,13 @@
  * See docs/design/games.md.
  */
 export interface Way {
-  id: 'beat' | 'easy' | 'normal' | 'hard' | 'hands' | 'play';
+  id: 'beat' | 'easy' | 'normal' | 'hard' | 'survival' | 'play';
   name: string;
   says: string;
   /** one is the whole screen: only the rhythm counts */ lanes: 1 | 3 | 4 | 5;
   /** seconds between two notes, at least: the ones between are left to the band */ gap: number;
   /** how far from its moment a note may be tapped, in seconds */ near: number;
-  /** there are beats between the notes, and everything is shared between two hands, harder and harder (core/dance.ts) */ dance?: true;
+  /** there are beats between the notes, and everything is shared between two hands, and it goes on while there are lives left (core/survive.ts) */ endless?: true;
 }
 /** With `t` */
 export const WAYS: Way[] = [
@@ -32,13 +32,13 @@ export const WAYS: Way[] = [
   },
   { id: 'hard', name: 'Hard', says: 'Five lanes, and every note', lanes: 5, gap: 0.12, near: 0.12 },
   {
-    id: 'hands',
-    name: 'Two hands',
-    says: 'Between the notes come beats to tap in time, in figures that go from one hand to the other. The better you do, the harder it gets.',
+    id: 'survival',
+    name: 'Survival',
+    says: 'The tune goes round and round, harder and harder, with beats for both hands between the notes. What gets away takes a life, and a whole phrase gives one back. How far will you get?',
     lanes: 4,
     gap: 0.12,
     near: 0.12,
-    dance: true,
+    endless: true,
   },
 ];
 /** Nothing is tapped: each note is played, and the microphone listens (`audio/catch.ts`) */
@@ -59,6 +59,7 @@ export interface Gem {
   is: 'coming' | 'hit' | 'missed';
   /** how far it was held, in seconds of the recording */ held: number;
   /** it is no note of the melody: only something to tap in time */ beat?: true;
+  /** the note of the page that it is, where the page is played more than once */ of?: Gem;
 }
 const /** From this length on, a note is held */ LONG = 0.6,
   /** and it can be let go this much before its end */ AIR = 0.12,
@@ -179,7 +180,7 @@ export type News =
   | { is: 'whole'; gem: Gem; points: number }
   | { is: 'times'; times: number; row: number }
   | { is: 'phrase'; n: number; points: number }
-  | { is: 'level'; level: number; up: boolean };
+  | { is: 'level'; level: number };
 interface Phrase {
   from: number;
   all: number;
@@ -229,16 +230,20 @@ export class Run {
     this.won[what] += points;
     this.won.row += points * (many - 1);
   }
-  /** From a moment that is still to come, other notes. -> what was there is not any more */
-  swap(from: number, next: Gem[]) {
-    const i = this.gems.findIndex((g) => g.at >= from - 1e-3);
-    this.gems.splice(i < 0 ? this.gems.length : i, Infinity, ...next);
-    for (const p of this.phrases) if (p.from >= from - 0.02) p.all = 0;
-    for (const g of next) {
-      const p = this.phraseOf(g);
-      if (p) p.all++;
+  /** A phrase more, from a moment that is still to come: a work that goes round has no end. What went by long ago is forgotten. */
+  extend(from: number, next: Gem[]) {
+    const old = this.gems.findIndex((g, i) => i >= this.first || g.end > from - 12);
+    if (old > 0) {
+      this.gems.splice(0, old);
+      this.first -= old;
     }
+    // What is still held when it begins would be in the way
+    for (const g of this.gems) if (g.end > g.at && g.end > from - 0.15) g.end = Math.max(g.at, from - 0.15);
+    this.gems.push(...next);
+    this.phrases.push({ from, all: next.length, hit: 0, won: false });
+    this.endless = true;
   }
+  private endless = false;
   say(n: News) {
     this.news.push(n);
   }
@@ -274,6 +279,7 @@ export class Run {
   }
   private hit(best: Gem, off: number) {
     best.is = 'hit';
+    if (best.of) best.of.is = 'hit';
     if (this.learns) this.late = Math.max(-0.06, Math.min(0.2, this.late + off * 0.12));
     this.hits++;
     this.streak++;
@@ -333,6 +339,7 @@ export class Run {
       if (g.is === 'coming') {
         if ((at - g.at) / this.rate - this.late <= this.near + this.wait) break;
         g.is = 'missed';
+        if (g.of) g.of.is = 'missed';
         this.gone++;
         this.streak = 0;
         lost.push(g);
@@ -342,7 +349,8 @@ export class Run {
     return lost;
   }
   get share() {
-    return this.gems.length ? this.hits / this.gems.length : 0;
+    const all = this.endless ? this.hits + this.gone : this.gems.length;
+    return all ? this.hits / all : 0;
   }
   result(now = Date.now()): Best {
     return {

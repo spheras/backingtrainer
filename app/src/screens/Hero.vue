@@ -6,7 +6,7 @@ import { engrave, heights, spelt, type Line } from '../ui/rain/line';
 import { FACES, figure, portrait } from '../core/portraits';
 import { person } from '../core/people';
 import { chart, PLAY, Run, starsOf, WAYS, type Best, type Gem, type Way } from '../core/hero';
-import { Climb, LEVELS } from '../core/dance';
+import { LIVES, starsAt, Survival } from '../core/survive';
 import { keepGame, playable, scoreOf } from '../core/games';
 import { didIf } from '../core/nursery';
 import { NOTES } from '../audio/pitch';
@@ -24,6 +24,7 @@ import { mmss, TimeMap } from '../core/time';
 import type { PieceCard, PieceInfo } from '../core/types';
 import Cover from '../ui/Cover.vue';
 import Finale from '../ui/rain/Finale.vue';
+import Hearts from '../ui/rain/Hearts.vue';
 import Icon from '../ui/Icon.vue';
 import Pick from '../ui/Pick.vue';
 import Roll from '../ui/rain/Roll.vue';
@@ -44,11 +45,14 @@ const card = shallowRef<PieceCard | null>(
     ref<HTMLElement>(),
   bar = ref<HTMLElement>(),
   streak = ref(0),
-  /** how hard it is now, in the way that goes up, from 1; or 0 */ level = ref(0),
+  /** how hard it is now, in the way without an end, from 1; or 0 */ level = ref(0),
+  lives = ref(LIVES),
   /** the stars that are already won */ stars = ref(0),
   /** beats that are left of the count */ left = ref(0),
   result = shallowRef<Best>(),
   record = ref(false),
+  /** seconds that one has held out */ lasted = ref(0),
+  /** what the score follows */ page = shallowRef<InstanceType<typeof Survival> | Run>(),
   wide = ref<HTMLElement>(),
   canvas = ref<HTMLCanvasElement>(),
   /** another canvas each time: one that was used for one thing does not serve for the other */ again =
@@ -93,7 +97,8 @@ let info: PieceInfo,
   map: TimeMap,
   run: Run,
   most: Run,
-  climb: Climb | null = null,
+  endless: Survival | null = null,
+  /** the beats of the recording */ pulse: number[] = [],
   road: Road | null = null,
   opened = '',
   beats: number[] = [],
@@ -152,26 +157,29 @@ async function begin() {
     if (!all) return;
     if (slow.value) await e.prepare();
     if (!alive) return;
-    climb = way.value.dance ? new Climb(work()) : null;
-    level.value = climb ? 1 : 0;
+    endless = way.value.endless ? new Survival(work()) : null;
+    level.value = endless ? 1 : 0;
+    lives.value = LIVES;
     run = new Run(
-      climb?.begin() ?? chart(info.solo, sec, way.value, rate.value),
+      endless ? [] : chart(info.solo, sec, way.value, rate.value),
       way.value.near,
-      rate.value,
-      climb?.cuts ?? phrases(),
+      // Without an end, all goes in the time of the player
+      endless ? 1 : rate.value,
+      endless ? [] : phrases(),
       played.value ? WAIT : 0,
       !settled(),
-      climb?.tune,
+      endless?.tune,
     );
     // The theatre gets ready for the hardest that may come
-    most = climb ? new Run(climb.most(), way.value.near, rate.value) : run;
-    written = new Map(
-      line.value ? [...heights(line.value, run.tune, sec), ...heights(line.value, most.tune, sec)] : [],
-    );
+    most = endless ? new Run(endless.most(), way.value.near, rate.value) : run;
+    page.value = endless ?? run;
+    written = new Map(line.value ? heights(line.value, run.tune, sec) : []);
     game.value = run;
-    beats = Array.from({ length: Math.floor(info.end / info.beat) + 1 }, (_, i) => map.sec(i * info.beat));
+    pulse = Array.from({ length: Math.floor(info.end / info.beat) + 1 }, (_, i) => map.sec(i * info.beat));
+    beats = pulse;
     if (!(await stage())) return;
-    /* for the automatic checks */ Object.assign(window, { __run: run, __road: road });
+    if (endless) around(0);
+    /* for the automatic checks */ Object.assign(window, { __run: run, __road: road, __endless: endless, __heard: heard });
     streak.value = stars.value = shown = 0;
     told = '';
     tell(0, 0);
@@ -180,6 +188,39 @@ async function begin() {
     if (alive) is.value = 'failed';
   }
 }
+/** Where the beats and the bars are, from the turn before to the next one */
+function around(now: number) {
+  const s = endless!,
+    n = s.at(now).n,
+    all = [n - 1, n, n + 1].filter((k) => k >= 0 && (k <= n || s.turns[k])),
+    // The end of a turn is the beginning of the next
+    end = map.sec(info.end) - 0.02,
+    put = (l: number[]) => all.flatMap((k) => l.filter((x) => x < end).map((x) => s.time(k, x)));
+  beats = put(pulse);
+  road!.lines(put((line.value?.bars ?? []).map(sec)));
+  round = [n, s.turns.length];
+}
+let round = [0, 0];
+/** What gets harder, and what it costs */
+function survive(now: number, lost: boolean) {
+  const s = endless!;
+  // As far as one can see from here to the stage
+  s.look(run, now, 5);
+  const n = s.at(now).n;
+  if (n !== round[0]) s.clean();
+  if (n !== round[0] || s.turns.length !== round[1]) around(now);
+  if (lost && s.fail(now) && settings.buzz) navigator.vibrate?.([30, 40, 60]);
+  lives.value = s.lives;
+  // The last levels go faster, and that takes a while to get ready
+  if (s.level >= 4 && !s.quick && !readying && e.canStretch) {
+    readying = true;
+    void e
+      .prepare()
+      .then(() => (s.quick = true))
+      .catch((x) => console.warn(x));
+  }
+}
+let readying = false;
 /** What a dance is made over: the melody, and when something else sounds */
 function work() {
   const bars = line.value?.bars ?? [],
@@ -212,13 +253,18 @@ function tell(points: number, along: number) {
 /** They are always the same functions: with others in each picture, the score would be made again each time */
 const sec = (q: number) => map.sec(q),
   laneAt = (lane: number) => road!.spot(lane).x;
-/** `at`: seconds of the recording */
-async function play(at: number) {
-  const next = beats.findIndex((b) => b >= at - 1e-3),
+/** `when`: seconds of the recording; without an end, of the player */
+async function play(when: number) {
+  const turn = endless?.at(when),
+    at = endless ? Math.max(0, endless.sec(when)) : when,
+    speed = turn?.rate ?? rate.value,
+    beats = pulse,
+    next = beats.findIndex((b) => b >= at - 1e-3),
     i = Math.max(0, Math.min(next, beats.length - 2)),
-    beat = Math.min(1.2, Math.max(0.3, (beats[i + 1] - beats[i]) / rate.value)),
+    beat = Math.min(1.2, Math.max(0.3, (beats[i + 1] - beats[i]) / speed)),
     n = Math.max(4, Math.ceil(AHEAD / beat));
-  from = at;
+  from = when;
+  first = turn?.n ?? 0;
   e.delay = speaker.value.delay;
   e.tuning = settings.a4 / 440;
   e.volume('band', Math.max(0.3, settings.volBand));
@@ -229,21 +275,32 @@ async function play(at: number) {
   await e.start(
     (k) =>
       k
-        ? null
+        ? endless && {
+            from: 0,
+            to: map.sec(info.end),
+            rate: endless.turn(first + k).rate,
+            count: [],
+            accents: 1,
+            countLength: 0,
+            tail: Math.min(1, Math.max(0.3, e.duration - map.sec(info.end) - 0.05)),
+            clicks: card.value?.alone ? beats.map((b) => ({ at: b, strong: false, soft: true })) : [],
+          }
         : {
             from: at,
             to: map.sec(info.end),
-            rate: rate.value,
+            rate: speed,
             count: Array.from({ length: n }, (_, j) => j * beat),
             accents: n,
             countLength: n * beat,
-            tail: Math.max(played.value ? 0.9 : 0.3, (e.duration - map.sec(info.end)) / rate.value - 0.05),
+            tail: endless
+              ? Math.min(1, Math.max(0.3, e.duration - map.sec(info.end) - 0.05))
+              : Math.max(played.value ? 0.9 : 0.3, (e.duration - map.sec(info.end)) / rate.value - 0.05),
             // With nobody else, what gets away would leave nothing to go by
             clicks: card.value?.alone
               ? beats.filter((b) => b >= at - 1e-3).map((b) => ({ at: b, strong: false, soft: true }))
               : [],
           },
-    slow.value,
+    speed !== 1,
   );
   if (!alive || !e.log[0]) return;
   count = { beat, n };
@@ -252,7 +309,8 @@ async function play(at: number) {
   cancelAnimationFrame(raf);
   raf = requestAnimationFrame(tick);
 }
-let count = { beat: 0.5, n: 4 };
+let count = { beat: 0.5, n: 4 },
+  /** the turn in which it began to play */ first = 0;
 /** Whoever has set the speaker is believed, and nothing here corrects it: only what the microphone takes is still found out, the first time that it is used */
 const settled = () => speaker.value.delay !== null && (!played.value || settings.micTakes !== null);
 
@@ -314,10 +372,14 @@ function strike(g: Gem, at: number) {
 const heardName = computed(() =>
   hears.value ? tone(NOTES[(((hears.value + (instrument.value.transpose ?? 0)) % 12) + 12) % 12]) : '',
 );
-/** Second of the recording that is heard at a moment of the page */
+/** Second of the recording that is heard at a moment of the page; without an end, of the player */
 function heard(ms: number): number {
   const w = e.where(),
     ago = (performance.now() - ms) / 1000;
+  if (endless)
+    return w.state === 'count'
+      ? from - (w.ahead ?? 0) - ago
+      : endless.time(first + w.pass, w.media) - (w.state === 'done' ? 0 : ago);
   return w.state === 'count' ? from - ((w.ahead ?? 0) + ago) * w.rate : w.media - ago * w.rate;
 }
 function tick(ms: number) {
@@ -330,24 +392,25 @@ function tick(ms: number) {
   prev = ms;
   left.value = w.state === 'count' ? Math.max(0, count.n - Math.max(0, w.beat)) : 0;
   const row = run.streak;
-  climb?.look(run, now, (AHEAD + 0.3) * rate.value);
   const got = run.pass(now);
   if (got.length) {
     // The tune is silent when a note of its own is missed, and not a beat
     if (got.some((g) => !g.beat)) sing(false);
     tally.value?.lost(row);
   }
+  if (endless) survive(now, got.length > 0);
   shown =
     Math.abs(run.score - shown) < 1 ? run.score : shown + (run.score - shown) * (1 - Math.exp(-dt * 11));
-  tell(shown, Math.min(1, Math.max(0, now / map.sec(info.end))));
+  const media = endless ? endless.sec(now) : now;
+  tell(shown, Math.min(1, Math.max(0, media / map.sec(info.end))));
   streak.value = run.streak;
   stars.value = starsOf(run.share);
   for (const n of run.told()) {
     tally.value?.tell(n, (lane) => road!.spot(lane));
     if (n.is === 'level') {
       level.value = n.level;
-      if (!n.up) continue;
     }
+    if (n.is === 'phrase' && endless?.whole(run.phrases[n.n].from)) lives.value = endless.lives;
     if (n.is === 'whole') {
       road!.whole(n.gem.lane, n.gem);
       if (played.value) road!.release(n.gem.lane);
@@ -355,15 +418,17 @@ function tick(ms: number) {
   }
   tally.value?.move();
   road!.draw(run, now, beats, dt);
-  roll.value?.move(now);
-  if (w.state === 'done') void end();
+  roll.value?.move(media);
+  if (w.state === 'done' || (endless && !endless.lives)) void end();
 }
 async function end() {
+  const until = is.value === 'paused' ? stopped : heard(performance.now());
   e.stop();
   cancelAnimationFrame(raf);
-  const r = { ...run.result(), ...(climb && { level: climb.top + 1 }) },
+  const r = { ...run.result(), ...(endless && { level: endless.level, stars: starsAt(endless.level) }) },
     old = best.value;
-  record.value = !!old && r.score > old.score;
+  record.value = !!old && (endless ? r.level! > (old.level ?? 0) : r.score > old.score);
+  lasted.value = endless ? until : 0;
   if (played.value && ear.on) {
     const lag = e.lag;
     void ear
@@ -384,14 +449,14 @@ function after(ms: number) {
   if (is.value !== 'end' || !road) return;
   const dt = Math.min(0.05, prev ? (ms - prev) / 1000 : 0);
   prev = ms;
-  road.draw(run, map.sec(info.end) + 9, [], dt);
+  road.draw(run, (endless ? lasted.value : map.sec(info.end)) + 9, [], dt);
   raf = requestAnimationFrame(after);
 }
 let stopped = 0;
 function pause() {
   if (is.value !== 'playing') return false;
   // It goes on from a little before, so that there is time to get in; what was hit stays hit
-  stopped = Math.max(0, Math.min(heard(performance.now()), map.sec(info.end) - 1));
+  stopped = Math.max(0, Math.min(heard(performance.now()), endless ? Infinity : map.sec(info.end) - 1));
   e.stop();
   cancelAnimationFrame(raf);
   is.value = 'paused';
@@ -489,7 +554,7 @@ function cast(): Cast {
 let written = new Map<Gem, number>();
 const named = (g: Gem) => {
   const m = g.midi + (instrument.value.transpose ?? 0),
-    y = written.get(g);
+    y = written.get(g.of ?? g);
   return tone(y === undefined ? NOTES[((m % 12) + 12) % 12] : spelt(y, m));
 };
 /** The road, in its theatre if there is a graphics card and it is wanted. -> false if nobody is there any more */
@@ -596,7 +661,7 @@ const short = computed(() => {
   const r = result.value,
     n = game.value?.gems.length ?? 0,
     to = r && [0.5, 0.8, 0.95][r.stars];
-  return r && to ? Math.ceil(to * n - 1e-9) - game.value!.hits : 0;
+  return r && to && !r.level ? Math.ceil(to * n - 1e-9) - game.value!.hits : 0;
 });
 const harder = computed(() => (played.value ? undefined : WAYS[WAYS.indexOf(way.value) + 1]));
 function step() {
@@ -606,7 +671,9 @@ function step() {
 const praise = computed(() =>
   !result.value
     ? ''
-    : [t('It is a matter of practice'), t('Well done!'), t('Great!'), t('Bravo!')][result.value.stars],
+    : result.value.level
+      ? t('Level {0}', result.value.level)
+      : [t('It is a matter of practice'), t('Well done!'), t('Great!'), t('Bravo!')][result.value.stars],
 );
 </script>
 <template>
@@ -696,7 +763,11 @@ const praise = computed(() =>
         </button>
         <button class="btn main big go" @click="start"><Icon name="play" :size="28" />{{ t('Play') }}</button>
         <p v-if="best" class="dim ct">
-          {{ t('Your record: {0} points, {1}% of the notes', best.score, Math.round(best.hit * 100)) }}
+          {{
+            best.level
+              ? t('Your record: level {0}, and {1} points', best.level, best.score)
+              : t('Your record: {0} points, {1}% of the notes', best.score, Math.round(best.hit * 100))
+          }}
         </p>
       </template>
     </div>
@@ -732,14 +803,20 @@ const praise = computed(() =>
         ><b v-else>{{ level ? t('Level {0}', level) : card!.title }}</b
         ><i><i ref="bar" style="transform: scaleX(0)" /></i>
       </div>
-      <div class="sc num" aria-hidden="true"><b ref="sum">0</b><Stars :n="stars" :size="19" /></div>
+      <div class="sc num" aria-hidden="true">
+        <b ref="sum">0</b
+        ><span v-if="level" class="lf"
+          ><i>{{ level }}</i
+          ><Hearts :n="lives" :of="LIVES" /></span
+        ><Stars v-else :n="stars" :size="19" />
+      </div>
       <Roll
-        v-if="settings.roll && line && game"
+        v-if="settings.roll && line && page"
         ref="roll"
         :key="`${card!.id} ${again}`"
         class="rl"
         :line="line"
-        :run="game"
+        :run="page"
         :sec="sec"
       />
     </div>
@@ -767,7 +844,7 @@ const praise = computed(() =>
       :calm="calm"
       @star="road?.cheer()"
       ><p v-if="result.level" class="nx">
-        {{ t('You got to level {0} of {1}', result.level, LEVELS.length) }}
+        {{ t('You held out for {0}', mmss(lasted)) }}
       </p>
       <p v-if="short > 0" class="nx">
         {{
@@ -795,6 +872,7 @@ const praise = computed(() =>
       <template v-else-if="is === 'paused'"
         ><h2>{{ t('Paused') }}</h2>
         <button class="btn main big" @click="resume"><Icon name="play" />{{ t('Go on') }}</button
+        ><button v-if="level" class="btn soft" @click="end">{{ t('Finish here') }}</button
         ><button class="btn soft" @click="start">{{ t('From the beginning') }}</button
         ><button class="btn quiet" @click="back()">{{ t('Leave') }}</button></template
       >
@@ -958,6 +1036,21 @@ canvas {
   background: #07161cb3 !important;
   color: var(--snow) !important;
   box-shadow: none !important;
+}
+.lf {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+/* The level is where the title was, but for lying down, where there is no title */
+.lf > i {
+  display: none;
+  font: 800 19px/1 var(--display);
+}
+@media (max-height: 460px) {
+  .lf > i {
+    display: block;
+  }
 }
 .ti {
   flex: 1;

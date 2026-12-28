@@ -22,6 +22,7 @@ export interface Road {
   /** Which lane is under a finger */ lane(x: number): number;
   /** Where a lane is tapped, and half of what its ring is wide */ spot(lane: number): Spot;
   /** What is free under the rings, in pixels */ under(): { top: number; left: number; wide: number };
+  /** the first beat of each bar, in seconds */ lines(bars: number[]): void;
   press(lane: number): void;
   release(lane: number): void;
   /** A note is hit */ burst(lane: number, gem: Gem, exact: boolean): void;

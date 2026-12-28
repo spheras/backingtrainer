@@ -5891,6 +5891,47 @@ def halves(a):
     assert g.evaluate("__app.duration") == long
 
 
+def survive(a):
+    "the rain without an end: the tune goes round, what gets away takes lives, and without any it is over; a pause may end it too, and the level is kept"
+    g = a.g
+    a.enter()
+    a.open("Suenan las campanas", False)
+    g.click("text=Jugar con ella")
+    g.click(".ways button:has-text('Supervivencia')")
+    g.click(".go")
+    a.wait(
+        "document.querySelector('.road:not(.dim)') && window.__app.where().state === 'play'",
+        60,
+    )
+    assert g.locator(".hs .on").count() == 5
+    a.wait("__endless.lives <= 3", 40)
+    assert g.locator(".hs .on").count() <= 3
+    a.shot("survive")
+    g.wait_for_selector(".fin", timeout=40000)
+    assert "Nivel 1" in g.inner_text(".fin"), g.inner_text(".fin")
+    # Somebody who misses nothing: another turn, and higher, with everything in its place
+    g.click(".fin")
+    g.click(".fin .btn.main")
+    a.wait(
+        "window.__app.where().state === 'play' && !document.querySelector('.box') && __endless.lives === 5",
+        60,
+    )
+    g.evaluate(
+        "{ const seen = new WeakSet(); window.__off = 0; setInterval(() => { if (document.querySelector('.box, .fin')) return; const now = __heard(performance.now()), w = __app.where(); __off = Math.max(__off, Math.abs(__endless.time(w.pass, w.media) - now)); for (const x of __run.gems) if (x.is === 'coming' && !seen.has(x) && now >= x.at) { seen.add(x); const key = 'dfjk'[x.lane], code = key; dispatchEvent(new KeyboardEvent('keydown', { key, code })); setTimeout(() => dispatchEvent(new KeyboardEvent('keyup', { key, code })), (x.end - x.at) * 1000 + 40); } }, 8); } 0"
+    )
+    a.wait("__app.where().pass === 1 && __endless.level === 3", 60)
+    assert g.locator(".hs .on").count() == 5 and "Nivel 3" in g.inner_text(".ti")
+    assert g.evaluate("__run.gone") == 0 and g.evaluate("__off") < 0.03, g.evaluate(
+        "[__run.gone, __off]"
+    )
+    g.keyboard.press("Escape")
+    g.click(".box button:has-text('Terminar aquí')")
+    g.wait_for_selector(".fin .bt.open", timeout=20000)
+    assert "Nivel 3" in g.inner_text(".fin")
+    g.click(".fin .btn >> text=Otra >> nth=-1")
+    assert not a.errors, a.errors
+
+
 def rungs(a):
     "the theatre of the rain: still if it is asked for, and lighter by itself if the pictures take too long, also in the middle of a game"
     g = a.g
@@ -6265,6 +6306,7 @@ ALL = [
     games_played,
     halves,
     rungs,
+    survive,
     fit,
     english,
     panels,

@@ -7,7 +7,13 @@ import { t } from '../../core/i18n';
 import type { Line } from './line';
 import { ink } from './road';
 /** The score of what is being tapped, on a roll of paper that goes from one wooden roller to the other, as in a player piano. What sounds is always under the needle, and each note has the colour that it has on the road. */
-const p = defineProps<{ line: Line; run: Run; sec: (q: number) => number }>();
+const p = defineProps<{
+  line: Line;
+  /** the notes of the page, and its phrases */ run: Pick<Run, 'tune'> & {
+    phrases: { from: number; won: boolean }[];
+  };
+  sec: (q: number) => number;
+}>();
 const el = ref<HTMLElement>(),
   belt = ref<HTMLElement>(),
   mark = ref<HTMLElement>(),

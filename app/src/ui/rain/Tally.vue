@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
+import { LEVELS } from '../../core/dance';
 import { times, TOP, towards, type How, type News } from '../../core/hero';
 import { t } from '../../core/i18n';
 import type { Spot } from './road';
@@ -50,10 +51,9 @@ function tell(n: News, at: (lane: number) => Spot) {
     const s = at(n.gem.lane);
     word(p.single ? s : { ...s, y: s.y - 46 }, 'whole', n.points);
   } else if (n.is === 'phrase') say(t('The whole phrase!'), `+${n.points}`);
-  else if (n.is === 'level') {
-    // Going down is not told: it is seen above, and that is enough
-    if (n.up) say(t('Level {0}', n.level), t('It gets harder'));
-  } else
+  else if (n.is === 'level')
+    say(t('Level {0}', n.level), t(n.level > LEVELS.length ? 'Faster and faster' : 'It gets harder'));
+  else
     say(
       `×${n.times}`,
       n.times === TOP ? t('Everything is worth four times as much') : t('{0} in a row', n.row),

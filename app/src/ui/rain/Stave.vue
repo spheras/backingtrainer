@@ -8,7 +8,7 @@ import { tint } from './road';
 /** A stave under the keys, where nothing ever comes: each note that is hit is written on it, under the finger, in its place and with its colour. One learns where they live without looking for it. */
 const p = defineProps<{
   line: Line;
-  run: Run;
+  run: Pick<Run, 'tune' | 'rate'>;
   sec: (q: number) => number;
   /** what is free, in pixels of the page: from the rings to the bottom */ top: number;
   tall: number;
@@ -40,7 +40,7 @@ interface Mark {
 const marks = ref<Mark[]>([]);
 let id = 0;
 function hit(g: Gem) {
-  const y = where.get(g);
+  const y = where.get(g.of ?? g);
   if (y === undefined) return;
   const name = p.name(g),
     ledgers: number[] = [];

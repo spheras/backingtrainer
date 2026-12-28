@@ -4,10 +4,10 @@
  * is shared between two hands in figures that come back: a trill, a stair, a zigzag. What is fun is to see the figure coming, and to get it into the hands.
  *
  * A phrase of four bars has one rhythm and one figure: it is seen, it comes again, it comes the other way round, and then something breaks it.
- * There are six levels, and `Climb` goes from one to the next at the end of a phrase, if what has been tapped deserves it.
+ * There are six levels, and core/survive.ts goes from one to the next.
  * The same work has always the same dance: it is learnt. Pure.
  */
-import { thin, type Gem, type Run } from './hero';
+import { thin, type Gem } from './hero';
 
 export interface Dance {
   /** seconds between two taps, at least */ gap: number;
@@ -372,66 +372,4 @@ function finish(l: Tap[], HAND: number, rate: number, both: (bar: number) => num
       held: 0,
       ...(t.midi === undefined && { beat: true as const }),
     }));
-}
-
-/** What has to be hit to go up a level, two levels, or down one */
-const UP = 0.88,
-  TWO = 0.97,
-  DOWN = 0.6;
-/** One time through a work that gets harder as it is done well: at the end of each phrase, the next one is chosen */
-export class Climb {
-  /** from 0 */ level = 0;
-  top = 0;
-  /** where the phrases begin, in seconds of the recording */ readonly cuts: number[];
-  /** the melody, with the very notes that will be in the run at any level: whoever draws them knows them by themselves */ readonly tune: Gem[];
-  private next = 1;
-  private hits = 0;
-  private gone = 0;
-  private made: Gem[][] = [];
-  private known = new Map<number, Gem>();
-  constructor(private w: Work) {
-    this.cuts = cutsOf(w).map((q) => w.sec(q));
-    // The last level has them all, or nearly
-    for (let i = LEVELS.length - 1; i >= 0; i--)
-      for (const g of this.of(i)) if (!g.beat && !this.known.has(g.at)) this.known.set(g.at, { ...g });
-    this.tune = [...this.known.values()].sort((a, b) => a.at - b.at);
-  }
-  private of(level: number) {
-    return (this.made[level] ??= dance(this.w, level));
-  }
-  /** What comes from one moment to another, at a level */
-  private from(level: number, a: number, b = Infinity): Gem[] {
-    return this.of(level)
-      .filter((g) => g.at >= a - 1e-3 && g.at < b - 1e-3)
-      .map((g) => (g.beat ? { ...g } : Object.assign(this.known.get(g.at)!, { lane: g.lane, end: g.end })));
-  }
-  begin(): Gem[] {
-    return this.from(0, -Infinity);
-  }
-  /** The most that there may be at once, to get it ready */
-  most(): Gem[] {
-    return this.of(LEVELS.length - 1);
-  }
-  /** `now` and `ahead`, in seconds of the recording: what is nearer than that is already seen, and does not change */
-  look(run: Run, now: number, ahead: number) {
-    while (this.next < this.cuts.length && this.cuts[this.next] <= now + ahead) {
-      const at = this.cuts[this.next++],
-        hits = run.hits - this.hits,
-        all = hits + run.gone - this.gone;
-      if (all < 5) continue;
-      [this.hits, this.gone] = [run.hits, run.gone];
-      const share = hits / all,
-        by = share >= TWO ? 2 : share >= UP ? 1 : share < DOWN ? -1 : 0,
-        to = Math.max(0, Math.min(LEVELS.length - 1, this.level + by));
-      if (to === this.level) continue;
-      const up = to > this.level;
-      this.level = to;
-      this.top = Math.max(this.top, to);
-      // What is still held when the phrase begins would be in the way
-      for (const g of run.gems)
-        if (g.at < at && g.end > at - 0.15 * run.rate) g.end = Math.max(g.at, at - 0.15 * run.rate);
-      run.swap(at, this.from(to, at));
-      run.say({ is: 'level', level: to + 1, up });
-    }
-  }
 }

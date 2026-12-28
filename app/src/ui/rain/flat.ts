@@ -88,6 +88,9 @@ export class Flat implements Road {
       wide = Math.min(this.W - 16, this.wide);
     return { top, left: (this.W - wide) / 2, wide };
   }
+  lines() {
+    // All the beats are drawn the same
+  }
   press(lane: number) {
     this.pressed.set(lane, 1);
   }
