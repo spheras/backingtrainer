@@ -1,0 +1,18 @@
+{
+ "title": "Tico-tico no fubá",
+ "subtitle": "Choro · originally for piano",
+ "composer": "Zequinha de Abreu",
+ "key": "a",
+ "bpm": 92,
+ "beat": 1,
+ "palette": ["#1f4d3a", "#e0a63a", "#fff0c9"],
+ "ambience": "confetti",
+ "pedal": false,
+ "about": "A tico-tico is a small Brazilian sparrow, and fubá is the corn meal that it comes to steal: it was first played at a village dance about 1917, and the bird has not stopped jumping since. You have the tune an octave higher than in the piano part, where the flute is light, and the piano keeps the bass and the chords that answer you; in the middle part, in C major, its accompaniment is ours, after a version for guitars. Take the air in the short rests and be back at once. In the part in A major the accent falls just before the beat: learn it slowly, with every tie in its place, and in the repeat, from the ninth bar, it climbs an octave.",
+ "rights": "Work in the public domain. Arranged for flute and piano for this app from several transcriptions of the MuseScore community in the PDMX dataset, in the public domain or given to it (CC0); the accompaniment of the part in C major is ours, after one of them for four guitars.",
+ "es": {
+  "title": "Tico-tico no fubá",
+  "subtitle": "Choro · original para piano",
+  "about": "El tico-tico es un gorrioncillo de Brasil, y el fubá, la harina de maíz que viene a robar: se tocó por primera vez en un baile de pueblo hacia 1917, y el pájaro no ha dejado de saltar desde entonces. Aquí llevas la melodía una octava más arriba, donde la flauta es ligera, y el piano conserva el bajo y los acordes que te contestan; en la parte central, en do mayor, su acompañamiento es nuestro, a partir de una versión para guitarras. Toma el aire en los silencios cortos y vuelve enseguida. En la parte en la mayor el acento cae justo antes del pulso: apréndela despacio, con cada ligadura en su sitio; al repetirla, desde el noveno compás, sube una octava."
+ }
+}

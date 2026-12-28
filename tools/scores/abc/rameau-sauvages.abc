@@ -1,0 +1,28 @@
+% Nouvelles suites de pièces de clavecin, about 1727, from two transcriptions for harpsichord; the chords of the right hand are ours
+X:1
+T:Les Sauvages
+C:Jean-Philippe Rameau
+M:2/2
+L:1/8
+K:Bb
+V:1
+"^Rondeau"!f!!mordent!b4 (dg)(bc' | a2) .d2.^f2.a2 | c'4 (da)(c'd' | b2) .d2.g2.b2!,! | % 1
+d'4 (gb)(d'g') | e'e' d'd' c'c' bb | aa gg (^fg) .g2 | (ag^f=e d2) z2 | % 5
+!mordent!b4 (dg)(bc' | a2) .d2.^f2.a2 | c'4 (da)(c'd' | b2) .d2.g2.b2!,! | % 9
+d'4 (gb)(d'g') | e'e' d'd' c'c' bb | (ad'c'b) (ag)(a^f | g6) z2 | % 13
+!mp!d4 (FB)(de | c2) .F2.A2.c2 | e4 (Ac)(ef | d2) .F2.B2.d2!,! | % 17
+!<(!f4 (Bd)(f!<)!b) | !mf!gg ff ee dd | cc BB (AB) .B2 | !<(!(c'bagfe!<)!dc) | % 21
+!mp!e4 z (ebg) | !cresc!e4 z (ebg) | e4 (cec'e | e4 d4)!,! | % 25
+!mf!g4 (ce)(ga | f4) b4- | b4 (abc'a | b6) z2 | % 29
+!mf!!mordent!b4 (dg)(bc' | a2) .d2.^f2.a2 | c'4 (da)(c'd' | b2) .d2.g2.b2!,! | % 33
+d'4 (gb)(d'g') | e'e' d'd' c'c' bb | aa gg (^fg) .g2 | (ag^f=e d2) z2 | % 37
+!f!!mordent!b4 (dg)(bc' | a2) .d2.^f2.a2 | c'4 (da)(c'd' | b2) .d2.g2.b2!,! | % 41
+d'4 (gb)(d'g') | e'e' d'd' c'c' bb | (ad'c'b) (ag)(a^f | g6) z2 | % 45
+!mf!b4 (dg)(bc' | bagf =edc=B)!,! | g4 (A^c)(=ea | gf=ed ^c=B)(cA) | % 49
+f4 (Ad)(fg | f=edc =BAG^F)!,! | !dim!d4 (EG)(Be | T^c3=B A4) | % 53
+!p!f4 (Ad)(fg | =e=B) L=b6 | !cresc!f4 (Ad)(fg | =e=B) L=b6!,! | % 57
+!mf!=e4 (A^c)(ef | dA) La6- | !f!a2 (gf =ede^c)!,! | (d'c'ba g^f=ed)!,! | % 61
+!f!!mordent!b4 (dg)(bc' | a2) .d2.^f2.a2 | c'4 (da)(c'd' | b2) .d2.g2.b2!,! | % 65
+d'4 (gb)(d'g') | e'e' d'd' c'c' bb | aa gg (^fg) .g2 | (ag^f=e d2) z2 | % 69
+!mordent!b4 (dg)(bc' | a2) .d2.^f2.a2 | c'4 (da)(c'd' | b2) .d2.g2.b2!,! | % 73
+d'4 (gb)(d'g') | e'e' d'd' c'c' bb | (ad'c'b) (ag)(a^f | g8) |] % 77

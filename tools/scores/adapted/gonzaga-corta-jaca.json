@@ -1,0 +1,18 @@
+{
+ "title": "Corta-jaca",
+ "subtitle": "Gaúcho · Brazilian tango, originally for piano",
+ "composer": "Chiquinha Gonzaga",
+ "key": "d",
+ "bpm": 76,
+ "beat": 1,
+ "palette": ["#3a2f14", "#b99a2e", "#f9eec2"],
+ "ambience": "sparks",
+ "pedal": false,
+ "about": "Written for the stage in Rio in 1895 by the first woman who conducted an orchestra in Brazil. In 1914 the wife of the president played it on the guitar in the palace, and half the country was scandalised: it was the music of the street. Here the bass comes from a version for two guitars, and the chords of the right hand, which it did not have, are ours. In the bars that turn round one note, let the low notes be the tune and the repeated A only a rattle. The part in F major is the opposite: long steps upwards, sung, with the accent just after the beat.",
+ "rights": "Work in the public domain. Arranged for flute and piano for this app from an arrangement for two guitars of the MuseScore community in the PDMX dataset, given to the public domain (CC0); the chords of the right hand are ours.",
+ "es": {
+  "title": "Corta-jaca",
+  "subtitle": "Gaúcho · tango brasileño, original para piano",
+  "about": "La escribió para el teatro, en Río y en 1895, la primera mujer que dirigió una orquesta en Brasil. En 1914 la esposa del presidente la tocó a la guitarra en el palacio y medio país se escandalizó: era música de la calle. El bajo viene de una versión para dos guitarras, y los acordes de la mano derecha, que allí no estaban, son nuestros. En los compases que dan vueltas a una sola nota, deja que las graves sean la melodía y que el la repetido sea solo un repiqueteo. La parte en fa mayor es lo contrario: saltos largos hacia arriba, cantados, con el acento justo después del pulso."
+ }
+}

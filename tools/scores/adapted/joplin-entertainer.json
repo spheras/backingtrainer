@@ -1,0 +1,18 @@
+{
+ "title": "The Entertainer",
+ "subtitle": "A ragtime two-step · originally for piano",
+ "composer": "Scott Joplin",
+ "key": "C",
+ "bpm": 76,
+ "beat": 1,
+ "palette": ["#3b2a20", "#c9873f", "#fbe9c6"],
+ "ambience": "confetti",
+ "pedal": false,
+ "about": "Published in 1902 and dedicated to “James Brown and his Mandolin Club”; seventy years later the film The Sting made it famous all over again. All of it is here, in its own key: the left hand of the piano is Joplin's, the right hand keeps the notes that he wrote under the tune, and in the repeats you go up an octave, as he asks in the second part. He prints “Not fast” and means it. Play the semiquavers even, never swung, and let the note that comes before the beat be the one that speaks: the piano marks the beat, you play against it.",
+ "rights": "Work in the public domain. Arranged for flute and piano for this app from a transcription of the MuseScore community in the PDMX dataset, marked as in the public domain.",
+ "es": {
+  "title": "The Entertainer (El animador)",
+  "subtitle": "Ragtime two-step · original para piano",
+  "about": "Se publicó en 1902, dedicado a «James Brown y su club de mandolinas», y setenta años después la película El golpe lo volvió a hacer famoso. Aquí está entero y en su tono: la mano izquierda del piano es la de Joplin, la derecha conserva las notas que él escribió debajo de la melodía, y en las repeticiones subes una octava, como él mismo pide en la segunda parte. En la partitura pone «Not fast», no rápido, y va en serio. Toca las semicorcheas iguales, sin swing, y deja que hable la nota que llega antes del pulso: el piano marca el pulso y tú tocas a la contra."
+ }
+}

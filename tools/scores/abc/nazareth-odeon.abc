@@ -1,0 +1,42 @@
+% Ernesto Nazareth, 1909, from a transcription for four saxophones put back on the piano, with every repeat and the return written out
+X:1
+T:Odeon
+C:Ernesto Nazareth
+M:2/4
+L:1/8
+K:F
+V:1
+!mf!(f/c/f/a/ c'/f'/a/^c'/ | e'/d'/a/c'/ b/e/a/g/) | .fLf' z2 | !mp!z .d z .e | % 1
+z .f z .^f | z .g z .a | z/!mf!(LbB/ d/G/B/d/) | !mp!Mg3/g/ Mf3/f/ | % 5
+Me3/e/ Md3/d/ | M^c3/c/ z/(A/f/c/ | !mf!e/d/)(f/d/ A/) z3/ | !mp!z .d z .e | % 9
+z .f z .^f | z .g z .a | z !mf!.b z .g | z/(BA/) z/(f^c/) | % 13
+z/(ed/) z/(cB/) | z/(BA/) z/(fe/) | d2 z/!mf!(a/_a/g/ | f3/)f/ Me3/e/ | % 17
+Md3/d/ Mc3/c/ | MB3/B/ MA3/A/ | G/(LbB/ d/G/B/d/)!,! | !mp!Mg3/g/ Mf3/f/ | % 21
+Me3/e/ Md3/d/ | M^c3/c/ z/(A/f/c/ | !mf!e/d/)(f/d/ A/)!,!(a/_a/g/ | f3/)f/ Me3/e/ | % 25
+Md3/d/ Mc3/c/ | MB3/B/ MA3/A/ | z !mf!.b z .g | z/(BA/) z/(f^c/) | % 29
+z/(ed/) z/(cB/) | z/(BA/) z/(fe/) | d2 z/!mf!({ce}dc/) | (=B/ag/) (_B/ag/) | % 33
+(A/Lgf/) z2 | (E/dc/) (E/dc/) | (_E/Ldc/) z/(d'c'/) | z/(c'b/) z/(ag/) | % 37
+z/(gf/) z/(ed/) | z/(dc/) z/(G^G/ | A/F)(D/ C/) {ce}(dc/) | !cresc!(=B/ag/) (_B/ag/) | % 41
+!mf!(A/gf/) z/({fa}gf/) | !p!(E/dc/) (E/dc/) | (_E/dc/) z/!<(!(d'c'/) | !<)!z/!mf!(c'b/) z/(ag/) | % 45
+z/(gf/) z/(ed/) | z/(c=B/ _B/)(AG/) | .FLf z/({ce}dc/) | !f!(=B/ag/) (_B/ag/) | % 49
+(A/Lgf/) z/({fa}gf/) | (e/d'c'/) (e/d'c'/) | (_e/Ld'c'/) z/(d'c'/) | z/(c'b/) z/(ag/) | % 53
+z/(gf/) z/(ed/) | z/(dc/) z/(G^G/ | A/F)(D/ C/) {ce}(dc/) | !cresc!(=B/ag/) (_B/ag/) | % 57
+!mf!(A/gf/) z/({fa}gf/) | !p!(e/d'c'/) (e/d'c'/) | (_e/d'c'/) z/!<(!(d'c'/) | !<)!z/!mf!(c'b/) z/(ag/) | % 61
+z/(gf/) z/(ed/) | z/(c=B/ _B/)(AG/) | .FLf z/!f!(a'/_a'/g'/ | f'3/)f'/ Me'3/e'/ | % 65
+Md'3/d'/ Mc'3/c'/ | Mb3/b/ Ma3/a/ | g/(LbB/ d/G/B/d/)!,! | !mp!Mg3/g/ Mf3/f/ | % 69
+Me3/e/ Md3/d/ | M^c3/c/ z/(A/f/c/ | !mf!e/d/)(f/d/ A/)!,!(a'/_a'/g'/ | f'3/)f'/ Me'3/e'/ | % 73
+Md'3/d'/ Mc'3/c'/ | Mb3/b/ Ma3/a/ | z !mf!.b z .g | z/(BA/) z/(f^c/) | % 77
+z/(ed/) z/(cB/) | z/(BA/) z/(fe/) | Ld2 z/!p!.c/.c/.c/ | Lc3/.c/ z/.c/.c/.c/ | % 81
+Lc3/.c/ z/.c/.c/.c/ | z/.e/.e/.e/ z/.d/.d/.d/ | z/.c/.c/.c/ z/.c/.c/.c/ | Lc3/.c/ z/.c/.c/.c/ | % 85
+Lc3/.c/ z/.c/.c/.c/ | !mf!z/.a/.a/.a/ z/.g/.g/.g/ | z/.c/.c/.c/ z/.a/.a/.a/ | !f!z/.b/.b/.b/ z/.a/.a/.a/ | % 89
+z/.a/.a/.a/ z/.g/.g/.g/ | !dim!z/.a/.a/.a/ z/.g/.g/.g/ | z/.g/.g/.g/ z/.f/.f/.f/ | !mp!z/.e/.e/.e/ z/.d/.d/.d/ | % 93
+z/.c/.c/.c/ z/.A/.A/.A/ | z/.A/.A/.A/ z/.G/.G/.G/ | z/.G/.G/Lc/ z/!mf!.c'/.c'/.c'/ | Lc'3/.c'/ z/.c'/.c'/.c'/ | % 97
+Lc'3/.c'/ z/.c'/.c'/.c'/ | z/.e'/.e'/.e'/ z/.d'/.d'/.d'/ | z/.c'/.c'/.c'/ z/.c'/.c'/.c'/ | Lc'3/.c'/ z/.c'/.c'/.c'/ | % 101
+Lc'3/.c'/ z/.c'/.c'/.c'/ | !mf!z/.a/.a/.a/ z/.g/.g/.g/ | z/.c/.c/.c/ z/.a/.a/.a/ | !f!z/.b/.b/.b/ z/.a/.a/.a/ | % 105
+z/.a/.a/.a/ z/.g/.g/.g/ | !dim!z/.a/.a/.a/ z/.g/.g/.g/ | z/.g/.g/.g/ z/.f/.f/.f/ | !mp!z/.e/.e/.e/ z/.d/.d/.d/ | % 109
+z/.c/.c/.c/ z/.A/.A/.A/ | z/.A/.A/.A/ z/.G/.G/.G/ | z/.G/.G/Lc/ z2 | !mf!(f/c/f/a/ c'/f'/a/^c'/ | % 113
+e'/d'/a/c'/ b/e/a/g/) | .fLf' z2 | !mp!z .d z .e | z .f z .^f | % 117
+z .g z .a | z/!mf!(LbB/ d/G/B/d/)!,! | !mp!Mg3/g/ Mf3/f/ | Me3/e/ Md3/d/ | % 121
+M^c3/c/ z/(A/f/c/ | !mf!e/d/)(f/d/ A/)!,!(a'/_a'/g'/ | !f!f'3/)f'/ Me'3/e'/ | Md'3/d'/ Mc'3/c'/ | % 125
+Mb3/b/ Ma3/a/ | z !mf!.b z .g | z/(BA/) z/(f^c/) | z/(ed/) z/(cB/) | % 129
+z/(BA/) z/(fe/) | d2 Ld' z |] % 133

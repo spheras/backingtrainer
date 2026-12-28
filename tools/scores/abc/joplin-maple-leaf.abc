@@ -1,0 +1,45 @@
+% John Stark & Son, Sedalia, 1899, from a transcription for piano, a semitone lower; the repeats are written out, because the flute changes octave in them
+X:1
+T:Maple Leaf Rag
+C:Scott Joplin
+M:2/4
+L:1/8
+K:G
+V:1
+"^Tempo di marcia"!f!z | z/(g/d'/g/ b/)Ld'(f/ | d'/f/a/Ld'/- d'2) | z/(g/d'/g/ b/)Ld'(f/ | % 1
+d'/f/a/Ld'/- d') z/.d'/ | z/(g/_b/L_e'/) z/.d'/z/.d'/ | z/(g/_b/L_e'/) z/.d'/ z | z2 z3/ !<(!G/ | % 5
+z/(G/_B/g/ G/)(g/_b/!<)!g'/) | !ff!Lg'Lg' Lg'.g'/.g'/ | (g'/d'/e'/b/ d'/)Le'(g/ | g/)(a/_b/g/ a/)L=b(g/ | % 9
+b/)(g/a).g z/!mf!.g/ | LgLg Lg.g/.g/ | (g/d/e/B/ d/)Le(G/ | G/)(A/_B/G/ A/)L=B(G/ | % 13
+B/)(G/A).G z | !p!z/(G/d/G/ B/)Ld(F/ | d/F/A/Ld/- d2) | z/(G/d/G/ B/)Ld(F/ | % 17
+d/F/A/Ld/- d) z/.d/ | !cresc!z/(g/_b/L_e'/) z/.d'/z/.d'/ | z/(g/_b/L_e'/) z/.d'/ z | z2 z3/ !<(!G/ | % 21
+z/(G/_B/g/ G/)(g/_b/!<)!g'/) | !ff!Lg'Lg' Lg'.g'/.g'/ | (g'/d'/e'/b/ d'/)Le'(g/ | g/)(a/_b/g/ a/)L=b(g/ | % 25
+b/)(g/a).g z/!mf!.g/ | LgLg Lg.g/.g/ | (g/d/e/B/ d/)Le(G/ | G/)(A/_B/G/ A/)L=B(G/ | % 29
+B/)(G/A).G z | !mf!z/(f/d'/f/ a/)L^c'(f/ | =c'/f/a/Lb/- b/)(d/a/d/) | z/(B/g/B/ d/)Le(B/ | % 33
+g/B/d/Le/- e/)(B/.e)!,! | z/(d/f/A/ c/)Le(d/ | f/A/c/Le/- e/)(c/.e) | z/(B/g/B/ d/)Le(B/ | % 37
+g/B/d/Le/- e/)(B/.e)!,! | z/(f/d'/f/ a/)L^c'(f/ | =c'/f/a/Lb/- b/)(d/a/d/) | z/(B/g/B/ d/)LeB/ | % 41
+!f!LgLg LfL=f!,! | z/(E/^G/B/ e/B/G/E/) | z/(E/A/c/ Le).c | .B z/LB/ z/A(D/ | % 45
+G).d .d.d | !mf!z/(f/d'/f/ a/)L^c'(f/ | =c'/f/a/Lb/- b/)(d/a/d/) | z/(B/g/B/ d/)Le(B/ | % 49
+g/B/d/Le/- e/)(B/.e)!,! | z/(d/f/A/ c/)Le(d/ | f/A/c/Le/- e/)(c/.e) | z/(B/g/B/ d/)Le(B/ | % 53
+g/B/d/Le/- e/)(B/.e)!,! | z/(f/d'/f/ a/)L^c'(f/ | =c'/f/a/Lb/- b/)(d/a/d/) | z/(B/g/B/ d/)LeB/ | % 57
+!f!LgLg LfL=f!,! | z/(e/^g/b/ e'/b/g/e/) | z/(e/a/c'/ Le').c' | .b z/Lb/ z/a(d/ | % 61
+g/)(G/B/d/ Lg) z | !f!z/(g/d'/g/ b/)Ld'(f/ | d'/f/a/Ld'/- d'2) | z/(g/d'/g/ b/)Ld'(f/ | % 65
+d'/f/a/Ld'/- d') z/.d'/ | z/(g/_b/L_e'/) z/.d'/z/.d'/ | z/(g/_b/L_e'/) z/.d'/ z | z2 z3/ !<(!G/ | % 69
+z/(G/_B/g/ G/)(g/_b/!<)!g'/) | !ff!Lg'Lg' Lg'.g'/.g'/ | (g'/d'/e'/b/ d'/)Le'(g/ | g/)(a/_b/g/ a/)L=b(g/ | % 73
+b/)(g/a).g z/!mf!.g/ | LgLg Lg.g/.g/ | (g/d/e/B/ d/)Le(G/ | G/)(A/_B/G/ A/)L=B(G/ | % 77
+B/)(G/A).G z | [K:C]!mf!g3/g/- g/(d/A)!,! | g3/g/- g/(d/A/d/) | (G/c/A/c/) (e/G/c/e/) | % 81
+(A/c/e/G/- G/)(e/A/e/)!,! | g3/g/- g/(d/A)!,! | g3/g/- g/(d/A/d/) | (G/c/A/c/) (e/G/c/e/) | % 85
+(A/c/e/G/- G/)(e/^G/e/)!,! | a3/a/- a/(e/B)!,! | a3/a/- a/(e/B/e/) | z/(d/a/d/ f/)Lb(d/ | % 89
+a/d/f/Lb/- b/)(d/a)!,! | !f!(c'c' ba) | (e/c/d/f/- f/)(A/e) | !mf!(e/c/d/e/- e/)(B/d/c/- | % 93
+c/)Lge/ .g/e/.g/e/ | !f!g'3/g'/- g'/(d'/a)!,! | g'3/g'/- g'/(d'/a/d'/) | (g/c'/a/c'/) (e'/g/c'/e'/) | % 97
+(a/c'/e'/g/- g/)(e'/a/e'/)!,! | g'3/g'/- g'/(d'/a)!,! | g'3/g'/- g'/(d'/a/d'/) | (g/c'/a/c'/) (e'/g/c'/e'/) | % 101
+(a/c'/e'/g/- g/)(e'/^g/e'/)!,! | a3/a/- a/(e/B)!,! | a3/a/- a/(e/B/e/) | z/(d/a/d/ f/)Lb(d/ | % 105
+a/d/f/Lb/- b/)(d/a)!,! | !f!(c'c' ba) | (e/c/d/f/- f/)(A/e) | !mf!(e/c/d/e/- e/)(B/d/c/- | % 109
+c/)(c/e/g/ Lc') z | [K:G]!f!LgLe LgLe | (ga/Lb/- b/)(a/g/e/ | d/)LeB/- B z | % 113
+z/(d/e/B/ d/)Le(B/ | d)(e/A/- A) z | z/(c/e/A/ c/)Le(B/- | B/d/e/B/ d/)Le(B/- | % 117
+B/d/e/B/ d/)Led/!,! | LgLe LgLe | (ga/Lb/- b/)(a/g/e/) | ge d/Lg(B/- | % 121
+B/)!,!(d/e/B/ d/)Le(G/- | G/A/G) LG(A/G/- | G/)(A/B/G/ A/)LB(G/- | G/A/B/G/) z/LA(D/ | % 125
+G).d .d.d | LgLe LgLe | (ga/Lb/- b/)(a/g/e/ | d'/)Le'b/- b z | % 129
+z/(d'/e'/b/ d'/)Le'(b/ | d')(e'/a/- a) z | z/(c'/e'/a/ c'/)Le'(b/- | b/d'/e'/b/ d'/)Le'(b/- | % 133
+b/d'/e'/b/ d'/)Le'd'/!,! | !ff!LgLe LgLe | (ga/Lb/- b/)(a/g/e/) | g'e' d'/Lg'(b/- | % 137
+b/)!,!(d'/e'/b/ d'/)Le'(g/- | g/a/g) Lg(a/g/- | g/)(a/b/g/ a/)Lb(g/- | g/a/b/g/) z/La(d/ | % 141
+g)d' Lg' |] % 145

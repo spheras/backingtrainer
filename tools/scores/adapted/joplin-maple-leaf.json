@@ -1,0 +1,18 @@
+{
+ "title": "Maple Leaf Rag",
+ "subtitle": "Ragtime · originally for piano, in A♭ major",
+ "composer": "Scott Joplin",
+ "key": "G",
+ "bpm": 80,
+ "beat": 1,
+ "palette": ["#4a1f1a", "#d0602f", "#fbe3b4"],
+ "ambience": "petals",
+ "pedal": false,
+ "about": "The rag that made ragtime famous, published in Sedalia, Missouri, in 1899: Joplin was paid one cent for each copy. Every strain and every repeat is here, a semitone lower than in the piano so that your fingers find fewer flats. The left hand is his; the right one keeps the lower notes of the octaves, struck together with your accents. You have the line that a pianist plays with the top of the hand: think of three notes and then one that comes too early, and lean on that one. He asks for the time of a march: steady, never fast, and with no swing.",
+ "rights": "Work in the public domain. Arranged for flute and piano for this app from a transcription of the MuseScore community in the PDMX dataset, given to the public domain (CC0).",
+ "es": {
+  "title": "Maple Leaf Rag",
+  "subtitle": "Ragtime · original para piano, en la bemol mayor",
+  "about": "El rag que hizo famoso el ragtime, publicado en Sedalia (Misuri) en 1899: a Joplin le pagaban un centavo por cada ejemplar. Aquí están todas las partes con todas sus repeticiones, medio tono más bajo que en el piano para que tus dedos encuentren menos bemoles. La mano izquierda es la suya; la derecha conserva las notas graves de las octavas, que suenan a la vez que tus acentos. Tú llevas la línea que el pianista toca con la parte alta de la mano: piensa en tres notas y luego una que llega demasiado pronto, y apóyate en esa. Él pide tiempo de marcha: firme, nunca rápido y sin swing."
+ }
+}

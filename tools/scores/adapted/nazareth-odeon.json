@@ -1,0 +1,18 @@
+{
+ "title": "Odeon",
+ "subtitle": "Tango brasileiro · originally for piano, in C♯ minor",
+ "composer": "Ernesto Nazareth",
+ "key": "d",
+ "bpm": 80,
+ "beat": 1,
+ "palette": ["#40202b", "#c4704f", "#f8e3bf"],
+ "ambience": "sparks",
+ "pedal": false,
+ "about": "Odeon was a cinema in Rio de Janeiro, and Nazareth played the piano in its waiting room: people are said to have come to hear him rather than to see the film. The tune of the first part is in the bass. The first time let the piano sing it, while you drop short, light notes in the gaps; the second time you play it too, two octaves higher, and when it comes back, three. In the second part lean on the note that comes after the beat, and in the third keep the tongue close and quick, tip of the tongue only: three equal notes that never rush.",
+ "rights": "Work in the public domain. Arranged for flute and piano for this app from an arrangement for four saxophones of the MuseScore community in the PDMX dataset, given to the public domain (CC0), put back on the piano here.",
+ "es": {
+  "title": "Odeon",
+  "subtitle": "Tango brasileño · original para piano, en do sostenido menor",
+  "about": "El Odeon era un cine de Río de Janeiro, y Nazareth tocaba el piano en su sala de espera: cuentan que la gente iba más por oírlo a él que por ver la película. La melodía de la primera parte está en el bajo. La primera vez deja que la cante el piano, mientras tú dejas caer notas cortas y ligeras en los huecos; la segunda la tocas también, dos octavas más arriba, y cuando vuelve, tres. En la segunda parte apóyate en la nota que llega después del pulso, y en la tercera ten la lengua cerca y rápida, solo con la punta: tres notas iguales que nunca corren."
+ }
+}

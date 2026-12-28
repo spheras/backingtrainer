@@ -1,0 +1,18 @@
+{
+ "title": "Les Sauvages",
+ "subtitle": "Rondeau · originally for harpsichord",
+ "composer": "Jean-Philippe Rameau",
+ "key": "g",
+ "bpm": 152,
+ "beat": 2,
+ "palette": ["#2f3b2a", "#a9a45c", "#f5ebc9"],
+ "ambience": "fireflies",
+ "pedal": false,
+ "about": "In 1725 Rameau saw two men from Louisiana dance in a theatre in Paris, and drew their dance in this piece for the harpsichord; ten years later he put it in his opera Les Indes galantes. It is a rondeau: the same sixteen bars come three times, with a different episode in between. In them you play an octave higher than the right hand of the harpsichord, and in the episodes mostly at its own pitch. The left hand is Rameau's, put back in its place from two copies in which the hands had come apart; the chords of the right hand of the piano are ours, as somebody would have filled them in. Feel two beats in the bar: a long one, and then feet that jump, with short crotchets and never heavy.",
+ "rights": "Work in the public domain. Arranged for flute and piano for this app from two transcriptions of the MuseScore community in the PDMX dataset, given to the public domain (CC0), whose left hand was out of step and has been put back together from both; the chords of the right hand are ours.",
+ "es": {
+  "title": "Les Sauvages (Los salvajes)",
+  "subtitle": "Rondó · original para clave",
+  "about": "En 1725 Rameau vio bailar a dos hombres de Luisiana en un teatro de París y retrató su danza en esta pieza para clave; diez años después lo llevó a su ópera Las Indias galantes. Es un rondó: los mismos dieciséis compases vienen tres veces, con un episodio distinto entre una y otra. En ellos tocas una octava por encima de la mano derecha del clave, y en los episodios, casi siempre a su altura. La mano izquierda es la de Rameau, recolocada a partir de dos copias en las que las manos iban descuadradas; los acordes de la mano derecha del piano son nuestros, como los habría completado cualquiera entonces. Siente dos pulsos por compás: uno largo y luego pies que saltan, con las negras cortas y nunca pesadas."
+ }
+}

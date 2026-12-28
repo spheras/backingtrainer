@@ -1,0 +1,46 @@
+% John Stark & Son, St. Louis, 1902, from a transcription for piano; the repeats are written out, because the flute changes octave in them
+X:1
+T:The Entertainer
+C:Scott Joplin
+M:2/4
+L:1/8
+K:C
+V:1
+"^Not fast"!f!Ld'/e'/c'/a b/.g | Ld/e/c/A B/.G | z4 | z2 z !mp!(D/^D/ | % 1
+E/)LcE/ LcE/(c/- | c2-c/)(c'/d'/^d'/ | e'/)c'/d'/e' b/.d' | c'2 z (D/^D/ | % 5
+E/)LcE/ LcE/(c/- | c3) (a/g/ | ^f/)a/c'/e' (d'/c'/a/ | d'2) z (D/^D/ | % 9
+E/)LcE/ LcE/(c/- | c2-c/)(c'/d'/^d'/ | e'/)c'/d'/e' b/.d' | c'3!,! (c'/d'/ | % 13
+!cresc!e'/)c'/d'/Le' (c'/d'/)c'/ | e'/c'/d'/Le' (c'/d'/)c'/ | !mf!e'/c'/d'/Le' b/.d' | c'2 z !mf!(d/^d/ | % 17
+e/)Lc'e/ Lc'e/(c'/- | c'2-c'/)(c'/d'/^d'/ | e'/)c'/d'/e' b/.d' | c'2 z (d/^d/ | % 21
+e/)Lc'e/ Lc'e/(c'/- | c'3) (a/g/ | ^f/)a/c'/e' (d'/c'/a/ | d'2) z (d/^d/ | % 25
+e/)Lc'e/ Lc'e/(c'/- | c'2-c'/)(c'/d'/^d'/ | e'/)c'/d'/e' b/.d' | c'3!,! (c'/d'/ | % 29
+!cresc!e'/)c'/d'/Le' (c'/d'/)c'/ | e'/c'/d'/Le' (c'/d'/)c'/ | !f!e'/c'/d'/Le' b/.d' | c'2-c'/!,! !f!(e/f/^f/ | % 33
+g) (a/g) (e/f/^f/ | g) (a/g) (e/c/G/ | A/B/c/d/ e/)d/c/d/ | G/(e/f/g/ a/)g/e/f/ | % 37
+g(a/g)!,! (e/f/^f/ | g) (a/g) (g/a/^a/ | b/)Lbb (a/^f/d/ | g2-)g/!,!(e/f/^f/ | % 41
+g) (a/g) (e/f/^f/ | g) (a/g) (e/c/G/ | A/B/c/d/ e/)d/c/d/ | c2-c/!,!(G/^F/G/ | % 45
+c) (A/c) A/c/A/ | G/(c/e/g e/c/G/) | Ac Le/d(c/- | c2-c/)!,!(e/f/^f/ | % 49
+g) (a/g) (e/f/^f/ | g) (a/g) (e'/c'/g/ | a/b/c'/d'/ e'/)d'/c'/d'/ | g/(e'/f'/g'/ a'/)g'/e/f/ | % 53
+g(a/g)!,! (e/f/^f/ | g) (a/g) (g/a/^a/ | b/)Lbb (a/^f/d/ | g2-)g/!,!(e/f/^f/ | % 57
+g) (a/g) (e/f/^f/ | g) (a/g) (e'/c'/g/ | a/b/c'/d'/ e'/)d'/c'/d'/ | c'2-c'/!,!(g/^f/g/ | % 61
+c') (a/c') a/c'/a/ | g/(c'/e'/g' e'/c'/g/) | ac' Le'/d'(c'/- | c'2) z !mp!(D/^D/ | % 65
+E/)LcE/ LcE/(c/- | c2-c/)(c'/d'/^d'/ | e'/)c'/d'/e' b/.d' | c'2 z (D/^D/ | % 69
+E/)LcE/ LcE/(c/- | c3) (a/g/ | ^f/)a/c'/e' (d'/c'/a/ | d'2) z (d/^d/ | % 73
+e/)Lc'e/ Lc'e/(c'/- | c'2-c'/)(c'/d'/^d'/ | e'/)c'/d'/e' b/.d' | c'3!,! (c'/d'/ | % 77
+!cresc!e'/)c'/d'/Le' (c'/d'/)c'/ | e'/c'/d'/Le' (c'/d'/)c'/ | !mf!e'/c'/d'/Le' b/.d' | c'2 z2 | % 81
+[K:F]!mf!(a/^g/a) .a.c' | d'3 z | (f/e/f) .f.a | (b2-b3/g/ | % 85
+d) (g/d) (g/d)!,! | (c2 f2) | e/^g/=b/e' (d'/b/c'/ | a2) (b2 | % 89
+a/)^g/a .a.d' | d'3 z | (f/e/f) .f.a | (b2-b3/g/ | % 93
+d) (g/d) (g/d)!,! | c2 f3/f/ | a/c' (g c/d/e/ | f)!,! !cresc!(=B/c/ d/e/f/g/ | % 97
+!f!a/)^g/a .a.c' | d' (B/A/ B/c/d) | (f/e/f) .f.a | b (G/^F/ G/A/B) | % 101
+d(g/d) (g/d)!,! | (c2 f2) | e/^g/=b/e' (d'/b/c'/ | a2)!,! (b2 | % 105
+a/)^g/a .a.d' | d' (B/A/ B/c/d) | (f/e/f) .f.a | b (G/^F/ G/A/B) | % 109
+d(g/d) (g/d)!,! | c2 f3/f/ | a/c' (g c/d/e/ | f) z Lf' z | % 113
+[K:C]!mf!c(A/c) A/c/A/ | G/(c/e/g e/c/G/) | Ac Le/d(c/- | c2) Lc' z | % 117
+!mf!f(e/f) (e/f) | z/a/d'/a/ c'/d'/c'/a/ | g(^f/g) (f/g) | z/c'/e'/c'/ d'/e'/d'/c'/ | % 121
+d(^c/d) (c/d) | z/f/a/f/ g/a/g/f/ | c'/c'/Lc'2 a | g2 z2 | % 125
+f(e/f) (e/f) | z/a/d'/a/ c'/d'/c'/a/ | g(^f/g) (f/g) | z/c'/e'/c'/ d'/e'/d'/c'/ | % 129
+!cresc!A/(^G/A/g) fc/ | e/(^d/e/a) (c'/g/e/) | !f!cc Le/dc/- | c z z2 | % 133
+!f!f(e/f) (e/f) | z/a/d'/a/ c'/d'/c'/a/ | g(^f/g) (f/g) | z/c'/e'/c'/ d'/e'/d'/c'/ | % 137
+d(^c/d) (c/d) | z/f/a/f/ g/a/g/f/ | c'/c'/Lc'2 a | g2 z2 | % 141
+!p!F(E/F) (E/F) | z/A/d/A/ c/d/c/A/ | G(^F/G) (F/G) | z/c/e/c/ d/e/d/c/ | % 145
+!cresc!A/(^G/A/g) fc/ | e/(^d/e/a) (c'/g/e/) | !f!cc Le/d(c/- | c2) Lc' z |] % 149

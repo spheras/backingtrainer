@@ -1,0 +1,49 @@
+% Written for the guitar, about 1902, from a transcription of the MuseScore community, mended with another one for two tubas
+X:1
+T:Gran Vals
+C:Francisco Tárrega
+M:3/4
+L:1/8
+K:G
+V:1
+"^Allegro"!mf!{B}d2 | (d6 | e6) | (e6 | % 1
+f6)!,! | (f4 g2) | (g4 f2) | ({f}e6 | % 5
+e2) z4 | !mp!(e6 | f4 g2) | (b6 | % 9
+a6)!,! | !mf!(d'c') .e2 .f2 | (ba) .c2 .d2 | (ag) .B2 .d2 | % 13
+g4!,! !p!{B}d2 | (d6 | e6) | (e6 | % 17
+f6)!,! | !cresc!(f6 | g6) | !f!(d'6 | % 21
+c'6)!,! | (e6 | c'6) | !dim!(b6 | % 25
+d6)!,! | !p!(e6 | a6 | g6- | % 29
+g2) !f!(d'^c'e'd' | [K:D]b2) .a2 .a2 | z(A dfdf | g4) z2 | % 33
+z2 (e'c'd'b | d'2) .c'2 .c'2 | z2 (c'abg | b2) .a2 .a2 | % 37
+z2 (d'c'e'd' | b2) .a2 .a2 | z(DFA d2 | a4) z2 | % 41
+z(EFGAB) | (B2 d2) ({b}d'2 | c'2 b2 c2 | d6- | % 45
+d2) (d'c'e'd' | b2) .a2 .a2 | z(A dfdf | g4) z2 | % 49
+z2 (e'c'd'b | d'2) .c'2 .c'2 | z2 (c'abg | b2) .a2 .a2 | % 53
+z2 (d'c'e'd' | !mp!b2) .a2 .a2 | z(DFA d2 | a4) z2 | % 57
+z(EFGAB) | (B2 d2) ({b}d'2 | c'2 b2 c2 | !dim!d6- | % 61
+d2) z4 | [K:A]!p!(e6 | a6 | g6 | % 65
+b6)!,! | (e6 | a6) | (g2 ^^f2 g2) | % 69
+(d'2 f'2 e'2)!,! | !mf!Mc'6 | Mc'6!,! | (c'6 | % 73
+g'4 f'2)!,! | !dim!(e'2 {d'}a2 d'2 | c'4 b2 | !p!a6- | % 77
+a2) z4 | (e6 | a6 | g6 | % 81
+b6)!,! | (e6 | a6) | (g2 ^^f2 g2) | % 85
+(d'2 f'2 e'2)!,! | !f!Mc'6 | Mc'6!,! | (c'6 | % 89
+g'4 f'2)!,! | !dim!(e'2 {d'}a2 d'2 | c'4 b2 | !p!a6- | % 93
+a2) z2 !mf!{f}a2 | [K:D]Ma6 | Ma6 | Ma6 | % 97
+z2 .c'.d'.^d'.e' | (Ld'c'4) z | z2 (ecdB) | (Ldc4) z | % 101
+z4 !f!{f}a2 | Ma6 | Ma6 | Ma6 | % 105
+z2 .c'.d'.^d'.e' | (Ld'c'4) z | (Lba4) z | (d6- | % 109
+d2) z2 !mf!{f}a2 | Ma6 | Ma6 | Ma6 | % 113
+z2 .c'.d'.^d'.e' | (Ld'c'4) z | z2 (ecdB) | (Ldc4) z | % 117
+z4 !f!{f}a2 | Ma6 | Ma6 | Ma6 | % 121
+z2 .c'.d'.^d'.e' | (Ld'c'4) z | (Lba4) z | (d6- | % 125
+d2) z2 !mf!{B}d2 | [K:G](d6 | e6) | (e6 | % 129
+f6)!,! | (f4 g2) | (g4 f2) | ({f}e6 | % 133
+e2) z4 | !mp!(e6 | f4 g2) | (b6 | % 137
+a6)!,! | !mf!(d'c') .e2 .f2 | (ba) .c2 .d2 | (ag) .B2 .d2 | % 141
+g4!,! !mf!{b}d'2 | (d'6 | e'6) | (e'6 | % 145
+f'6)!,! | !cresc!(f'6 | g'6) | !f!(d'6 | % 149
+c'6)!,! | (e6 | c'6) | !dim!(b6 | % 153
+d6)!,! | !p!(e6 | a6 | g6- | % 157
+g2) z4 |] % 161
