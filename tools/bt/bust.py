@@ -11,12 +11,12 @@ O = pathlib.Path(sys.argv[2])
 O.mkdir(exist_ok=True, parents=True)
 N = 480
 BI = {"andersen", "bach", "beethoven", "clara"}
-IS = {"schumann"}
+IS = {"schumann", "rachmaninoff", "rimsky", "vivaldi", "bellini", "liszt"}
 OVAL = {"gauntlett": (0.5, 0.42, 0.52, 0.46)}
-SKIP = {"shield", "cornelius", "gauntlett", "carolan", "debussy", "vivaldi"}
+SKIP = {"shield", "cornelius", "gauntlett", "carolan"}
 # face: centre x, centre y, height, as fractions of the width, height, height of the picture (when the detector fails)
 ALSO = {"purcell": (0.5, 0.46, 0.47, 0.45), "work": (0.5, 0.62, 0.6, 0.6), "silcher": (0.33, 0.5, 0.26, 1)}
-LOW = {"satie": 0.8, "faure": 0.83}
+LOW = {"satie": 0.8, "faure": 0.83, "puccini": 1.03}
 HAND = {
     "faure": (0.55, 0.37, 0.27),
     "ligorio": (0.53, 0.23, 0.25),
@@ -36,6 +36,14 @@ HAND = {
     "carolan": (0.58, 0.23, 0.24),
     "devienne": (0.68, 0.27, 0.25),
     "purcell": (0.5, 0.27, 0.3),
+    "debussy": (0.57, 0.31, 0.27),
+    "joplin": (0.5, 0.29, 0.38),
+    "bellini": (0.55, 0.29, 0.21),
+    "liszt": (0.5, 0.24, 0.2),
+    "puccini": (0.48, 0.45, 0.46),
+    "rimsky": (0.45, 0.4, 0.42),
+    "tarrega": (0.55, 0.3, 0.36),
+    "vivaldi": (0.48, 0.36, 0.24),
 }
 C = [
     cv2.CascadeClassifier(cv2.data.haarcascades + n)

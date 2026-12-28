@@ -355,7 +355,7 @@ export interface Now {
   /** seconds a new work may last */ room?: number;
 }
 export const CAROLS = 'Christmas';
-const FLUTE = ['Solo flute', 'Studies', 'Sonatas', 'Flute duets'];
+const FLUTE = ['Solo flute', 'Studies', 'Sonatas', 'Flute duets', 'Arrangements'];
 /** Works of equal merit take turns, day by day */
 const turn = (id: string, day: number) => {
   let h = Math.imul(day + 1, 2654435761) >>> 0;

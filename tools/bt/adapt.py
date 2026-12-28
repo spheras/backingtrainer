@@ -316,6 +316,11 @@ def fifths_of(up, was):
     return min((f for f in range(-6, 7) if (f - was) * 7 % 12 == up % 12), key=abs)
 
 
+def near_key(f, df):
+    """How many fifths to add in a bar whose key has `f`: `df`, or its enharmonic if that key would have more than six signs"""
+    return df - 12 if f + df > 6 else df + 12 if f + df < -6 else df
+
+
 def ranges(text):
     """ "1-8:s1v1 9:x", "all:s3" -> {bar: what}, with the bars from 0"""
     out = {}
@@ -454,12 +459,13 @@ def slurs(bars, own):
     return out
 
 
-def flute(bars, own, unit, octs, up, df, notes):
+def flute(bars, own, unit, octs, up, plain, notes):
     """The text of the flute"""
     bows = slurs(bars, own)
     lines, was, meter = [], None, None
     begins = [b.start == "repeat" for b in bars[1:]] + [False]
     for i, (b, mine) in enumerate(zip(bars, own)):
+        df = near_key(b.fifths, plain)
         f = b.fifths + df
         L, q = [], F(0)
         for n, (e, k) in enumerate(mine):
@@ -542,7 +548,7 @@ def flute(bars, own, unit, octs, up, df, notes):
     return lines
 
 
-def piano(bars, gone, unit, up, df, notes):
+def piano(bars, gone, unit, up, plain, notes):
     """The text of each stave: gone, the keys that the flute has taken"""
     staves = sorted({e.staff for b in bars for e in b.evs})
     out, lows = {}, {}
@@ -551,6 +557,7 @@ def piano(bars, gone, unit, up, df, notes):
         lines, meter, f0 = [], None, None
         lows[s] = sorted(midi(k) for b in bars for e in b.evs if e.staff == s for k in e.keys)
         for i, b in enumerate(bars):
+            df = near_key(b.fifths, plain)
             f = b.fifths + df
             text = ""
             if f0 is not None and f != f0:
@@ -729,6 +736,7 @@ def main(a):
     up = int(o.get("up", 0))
     f = bars[0].fifths
     df = (int(o["fifths"]) if "fifths" in o else fifths_of(up, f)) - f
+    df = near_key(f, df)
     assert df * 7 % 12 == up % 12, f"{up} semitones do not lead to that key signature"
     pick, octs, double = ranges(o.get("pick")), ranges(o.get("oct")), ranges(o.get("double"))
     own = tune(bars, pick, int(o.get("floor", 0)), not str(path).endswith(".json"))
