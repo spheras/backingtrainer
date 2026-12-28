@@ -188,7 +188,7 @@ Before adding it, the app shows who makes it, under which licence and how many p
 
 ## 8. Change it later
 
-Put the new pieces in, or correct the old ones, build, and upload what is inside `site` again: GitHub replaces what has changed. The app looks for news once a day.
+Put the new pieces in, or correct the old ones, build, and upload what is inside `site` again: GitHub replaces what has changed. The app looks for news once a day, and whoever cannot wait has **Look for new pieces** in Settings, Libraries.
 
 - **Take a piece away.** Delete its files from `pieces`, and build. It is no longer offered, and what people had practised with it is kept.
 - **Take it away from everybody**, because it should not have been published. Do the same and write in `library.txt`: `withdrawn: minuet`. The app deletes it from the devices when it next looks.

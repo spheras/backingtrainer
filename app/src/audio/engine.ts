@@ -41,6 +41,9 @@ export interface Where {
 }
 
 const EDGE = 0.07; // sampled notes start sounding a little before their beat
+/** The ticks are ordered this long before they sound (s): while a slow device is busy drawing, or the app is not in sight, nobody orders any, and
+ *  one that is ordered late is lost or falls out of time. All of them at once would be hundreds of nodes in a long work. */
+const AHEAD = 4;
 
 /** One track through a time-stretcher. There is one for the whole session, and what it is asked to do goes in a queue. */
 class Slow {
@@ -388,8 +391,8 @@ export class Engine {
       while (p.next < p.clicks.length) {
         const c = p.clicks[p.next],
           t = p.play + (c.at - p.from) / p.pace;
-        if (t > now + 0.5) break;
-        if (t > now) this.tick(t, c.strong, c.soft ? 0.45 : 1, this.clickGain);
+        if (t > now + AHEAD) break;
+        if (t > now + 0.02) this.tick(t, c.strong, c.soft ? 0.45 : 1, this.clickGain);
         p.next++;
       }
     }

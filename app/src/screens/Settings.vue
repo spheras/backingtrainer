@@ -13,6 +13,7 @@ import {
   profile,
   profiles,
   removeProfile,
+  restock,
   saveProfile,
   saveTutor,
   settings,
@@ -89,6 +90,7 @@ async function getAll() {
       break;
     }
   }
+  await restock(); // there may have been no room for some
   getting.value = '';
 }
 async function save() {

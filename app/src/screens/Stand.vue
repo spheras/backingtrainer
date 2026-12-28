@@ -12,12 +12,12 @@ import { moveName } from '../core/works';
 import { following as nextDrill, ground } from '../core/exercises';
 import {
   kids,
-  offline,
   patchState,
   pieces,
   profile,
   rate as saveRating,
   record,
+  restock,
   saveState,
   settings,
   speaker,
@@ -187,7 +187,8 @@ async function open() {
     if (hand === 'rhythm' && e.canStretch)
       rate.value = live.value = Math.max(paceOf(i, i.beat), finger.r.trial ? SPEED[finger.r.trial.grade] : 0);
     ticks.value = clickable(fullBar);
-    if (!props.card.made) offline.value = new Set([...offline.value, props.card.id]);
+    // Looked at, and not taken for granted: there may be no room left, or an older piece may have gone to make it
+    if (!props.card.made) void restock();
     if (route.loop)
       loop.value = [clamp(route.loop[0], 0, p.bars.length - 1), clamp(route.loop[1], 0, p.bars.length - 1)];
     pos.value = loop.value ? p.bars[loop.value[0]].q : 0;
@@ -1921,6 +1922,8 @@ async function saveTrail() {
 }
 
 /* ── Read with a finger (ui/reading.ts): the rhythm in time with the music; the notes, and then the score waits for each one ── */
+/** How each note is painted now. A new layout brings new ones, still clean */
+const stained = new WeakMap<object, string>();
 const finger = reading(hand, {
     id: props.card.id,
     tune,
@@ -1940,7 +1943,10 @@ const finger = reading(hand, {
     stain: (how) => {
       const at = new Map([...how].map(([q, h]) => [Math.round(q * 100), h]));
       for (const p of pts) {
-        const h = p.rest ? '' : at.get(Math.round(p.q * 100));
+        const h = (!p.rest && at.get(Math.round(p.q * 100))) || '';
+        // With each touch only one changes, and a long work has thousands
+        if ((stained.get(p) ?? '') === h) continue;
+        stained.set(p, h);
         for (const x of ['exact', 'good', 'no']) for (const g of p.els) g.classList.toggle(`h-${x}`, x === h);
       }
     },

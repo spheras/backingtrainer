@@ -188,6 +188,18 @@ describe('libraries of other people', () => {
     await L.turn(ID, false);
     expect(L.due(false, later).length).toBe(0);
   });
+  it('those of our teachers are asked on opening and on coming back, the others once a day', async () => {
+    publish(A);
+    await L.add(await L.look(A));
+    publish(OURS.url, OURS.id);
+    await L.add(await L.look(OURS.url));
+    const who = (minutes: number, soon?: number) =>
+      L.due(false, Date.now() + minutes * 6e4, undefined, soon).map((l) => l.id);
+    expect(who(1)).toEqual([]);
+    expect(who(1, 0)).toEqual([OURS.id]);
+    expect(who(11)).toEqual([OURS.id]);
+    expect(who(25 * 60)).toEqual([ID, OURS.id]);
+  });
   it('those of our teachers come by themselves, once, when they can', async () => {
     const mine = () => L.libraries.value.some((l) => l.id === OURS.id),
       rest = HOMES.splice(1);

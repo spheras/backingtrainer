@@ -209,10 +209,19 @@ export async function refresh(id: string, ready: () => Promise<void> = async () 
     return false;
   }
 }
-/** Once a day, those that are on. In the children’s mode, only those that are allowed there: the others are not even asked. */
-export const due = (kids: boolean, now = Date.now(), lacks: (l: Library) => boolean = () => false) =>
+/** Those that are on: the ones of our teachers after `soon`, so that what is published is seen on opening the app, and those of other people once a
+ *  day. In the children’s mode, only those that are allowed there: the others are not even asked. */
+export const due = (
+  kids: boolean,
+  now = Date.now(),
+  lacks: (l: Library) => boolean = () => false,
+  soon = 6e5,
+) =>
   libraries.value.filter(
-    (l) => l.on && (!kids || l.children) && (now - l.checked > DAY || !shelves.value[l.id] || lacks(l)),
+    (l) =>
+      l.on &&
+      (!kids || l.children) &&
+      (now - l.checked >= (ours(l) ? soon : DAY) || !shelves.value[l.id] || lacks(l)),
   );
 
 /** “CC-BY-SA-4.0” -> “CC BY-SA 4.0” */

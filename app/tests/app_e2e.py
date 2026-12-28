@@ -642,7 +642,7 @@ def offline(a):
     a.enter()
     a.open("Martinillo")
     a.g.go_back()
-    a.g.wait_for_selector(".pc")
+    a.g.wait_for_selector(".pc >> text=Guardada para tocar sin conexión")
     a.g.evaluate("navigator.serviceWorker.ready.then(() => 1)")
     time.sleep(4)
     a.c.set_offline(True)
@@ -663,6 +663,54 @@ def offline(a):
     a.g.wait_for_selector("text=No hay conexión")
     a.shot("offline")
     a.errors.clear()
+
+
+def novelties(a):
+    "what a teacher publishes is there the next time the app is opened, without waiting for a day"
+    index = json.loads((FLUTE / "index.json").read_text("utf-8"))
+    head = json.loads((FLUTE / "library.json").read_text("utf-8"))
+    few = [p for p in index["pieces"] if p["collection"] != "Arrangements"]
+    assert len(few) < len(index["pieces"])
+    before = {
+        "index.json": json.dumps({**index, "pieces": few}).encode(),
+        "library.json": json.dumps({**head, "revision": "before"}).encode(),
+    }
+    a.flute(change=before)
+    a.enter()
+    shelf = a.g.locator("section h2:has-text('Adaptaciones')")
+    a.g.wait_for_selector("section h2:has-text('Flauta sola')")
+    assert not shelf.count()
+    before.clear()  # it is published
+    a.g.reload()
+    a.g.click("nav >> text=Biblioteca")
+    shelf.wait_for(timeout=20000)
+    assert str(len(index["pieces"]) - len(few)) in shelf.inner_text()
+
+
+def ticking(a):
+    "a device that stops to think for more than a second does not lose a tick of the metronome, nor sound it late"
+    a.c.add_init_script(
+        """{ const start = OscillatorNode.prototype.start; window.__ticks = [];
+        OscillatorNode.prototype.start = function (at) { __ticks.push([at, at - this.context.currentTime]); return start.call(this, at) } }"""
+    )
+    a.enter()
+    a.open("Minueto", False)
+    a.g.click("text=Su ritmo, en el tambor")
+    a.ready()
+    a.g.keyboard.press("Space")  # as the first touch of the drum
+    a.wait("__stand.s.phase === 'playing'", 10)
+    for _ in range(4):
+        time.sleep(1)
+        a.g.evaluate(
+            "{ const t = performance.now(); while (performance.now() - t < 1500); }"
+        )
+    lost, late = a.g.evaluate(
+        """(() => { const p = __app.passes[0], now = __app.ctx.currentTime,
+        want = p.clicks.map((c) => p.play + (c.at - p.from) / p.pace).filter((t) => t < now);
+        if (want.length < 8) throw Error('too few: ' + want.length);
+        return [want.filter((t) => !__ticks.some((x) => Math.abs(x[0] - t) < 1e-3)).length, __ticks.filter((x) => x[1] < 0.02).length] })()"""
+    )
+    assert not lost and not late, (lost, late)
 
 
 def renews(a):
@@ -5436,6 +5484,8 @@ ALL = [
     catalogue,
     bring,
     offline,
+    novelties,
+    ticking,
     renews,
     turn,
     kids,

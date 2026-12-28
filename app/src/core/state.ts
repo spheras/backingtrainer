@@ -222,6 +222,10 @@ export async function boot() {
   await openTeachers().catch(() => {});
   await refreshPieces();
   void seek();
+  // On a tablet an app is hardly ever opened: one comes back to it
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && !seeking.value) void refreshLibraries();
+  });
 }
 export async function refreshPieces() {
   try {
@@ -264,9 +268,9 @@ export async function renew(id: string) {
   await restock();
 }
 /** The library never waits for this: what they brought last time is already there */
-export const refreshLibraries = async () => {
+export const refreshLibraries = async (soon?: number) => {
   if (await settle(free).catch(() => false)) await restock();
-  await Promise.all(due(kids.value, Date.now(), lacking).map((l) => renew(l.id)));
+  await Promise.all(due(kids.value, Date.now(), lacking, soon).map((l) => renew(l.id)));
 };
 /** Whoever is enrolling needs a teacher now: whether they are on their way, and how to ask again */
 export const seeking = ref(false);
@@ -275,7 +279,7 @@ export async function seek(again = false) {
   seeking.value = true;
   try {
     if (again && (await settle(free, true).catch(() => false))) await restock();
-    await refreshLibraries();
+    await refreshLibraries(0);
   } finally {
     seeking.value = false;
   }
