@@ -1,0 +1,21 @@
+{
+  "title": "El Marne",
+  "subtitle": "Tango · originally for piano, in F minor",
+  "composer": "Eduardo Arolas",
+  "collection": "With the teacher",
+  "key": "g",
+  "bpm": 120,
+  "beat": 1,
+  "level": 4,
+  "pedal": false,
+  "palette": ["#14202b", "#8f3b3b", "#e9d9bf"],
+  "ambience": "none",
+  "trim": {"vn": -2, "cb": -1},
+  "about": "A tango with the name of a river in France, where a great battle of the First World War was fought. It is proud and dark. In the first part the tune comes in after the bass and goes on climbing; the chromatic scale that comes down in bar 5 is easier if you say the names of the keys first. In the second part, six equal notes knock at the door: keep them light, and put the weight on the note before them. The trio, in G major, opens the window.",
+  "rights": "Work in the public domain, by Eduardo Arolas (1892–1924). The notes come from a transcription for piano of the MuseScore community (in the public domain), as gathered in the PDMX collection of public domain music. Changed for this app: a tone higher and in notes twice as long, with the tune for the melodica and both hands of the piano under it; the first part is written again at the end, as the trio asks for it; the slurs and the dynamics are ours, as is the violin, and the double bass doubles the piano.",
+  "es": {
+    "title": "El Marne",
+    "subtitle": "Tango · original para piano, en fa menor",
+    "about": "Un tango con el nombre de un río de Francia, donde se libró una gran batalla de la Primera Guerra Mundial. Es orgulloso y oscuro. En la primera parte la melodía entra después del bajo y va subiendo; la escala cromática que baja en el compás 5 sale mejor si antes dices el nombre de las teclas. En la segunda, seis notas iguales llaman a la puerta: tócalas ligeras y pon el peso en la nota de antes. El trío, en sol mayor, abre la ventana."
+  }
+}

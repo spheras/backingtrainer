@@ -1,0 +1,95 @@
+M:4/4
+L:1/4
+K:F
+V:dulcian fag clef=bass w=0.95
+!t:88!!f!F2 F F | F2 G2 | F2 C2 | F,4 |
+B,2 B, B, | B,2 F2 | G2 F2 | B, B, F, G, |
+D !p!B, F, G, | D !f!F C D | A, !p!F, C D | A,4 |
+!f!D4 | C4 | G,4 | D C B, A, |
+G,2 F,2 | C4 | F,4 | [M:3/4] !t:126!!mf!F F B, |
+F3/2 G/2 F | C B, F | B,3 | B, F, G, |
+D3/2 _E/2 D | G D D | G,3 | C C A, |
+G,3/2 F,/2 G, | F, C C | [M:4/4] !t:88!F,3 !f!F | E F G3/2 F/2 |
+G A B _E | F4 | B, B/2 A/2 G2 | D2 !p!G,2 |
+G2 D2 | G,2 !f!C2 | G,2 !p!C2 | C2 G,2 |
+C2 !f!F2 | C2 !p!F,2 | F2 C2 | F, F F F |
+!mf!D B,/2 C/2 D B, | C C/2 D/2 E C | D D/2 E/2 F D | C4 |
+!f!F D/2 E/2 F D | E E/2 F/2 G E | F F/2 G/2 A F | G G/2 A/2 B G |
+A3/2 G/2 F3/2 E/2 | D3/2 C/2 B, C | D E F G | A3/2 G/2 F/2 G/2 A/2 F/2 |
+G4 | C2 C2 | F D/2 C/2 B, A,/2 G,/2 | F,4 |
+!mf!B,4 | F4 | ^C2 ^D2 | E4 |
+A,4 | !f!B,4 | ^F,2 ^G,2 | A,4 |
+D4 | !mf!G, G, G, G, | C4 | F F F F |
+!f!B,4 | F,4 | C4 | F,4 |
+[M:3/4] !t:126!!mf!F F B, | F3/2 G/2 F | C B, F | B,3 |
+!f!B, F, G, | D3/2 _E/2 D | G D D | G,3 |
+C C A, | !to:.75!G,3/2 F,/2 G, | F, C C | F,3 |]
+V:right organ w=0.75
+[Ac]4 | [Ac]2 [Bdg]2 | [Ac]2 [Ec]2 | [CFA]4 |
+[DFB]4 | [DFB]2 [Ac]2 | [Bdg]2 [Ac]2 | [DFB]2 [A,FA] [B,DG] |
+[FA] [DFB] [A,FA] [DB] | [FAd] [Ac] [Ec] [FA] | [CEA] [CFA] [Ec] [FA] | [^CEA] [DEA]2 [CEA] |
+[FA]4 | [Ec]4 | [DGB]4 | [FA] [Ec] [DFd] [CA] |
+[DGB]2 [FAc]2 | [Ec]4 | [FAc]4 | [M:3/4] [Ac]2 [DFB] |
+[Ac]3 | [_EGc] [FBd] [Ac] | [DFB]3 | [DFB] [A,FA] [DB] |
+[FAd]3 | [Bd] [^FAd]2 | [GBd]3 | [EG]2 [CFA] |
+[DGB]3 | [FAc] [Ec]2 | [M:4/4] [CAc]4 | [Gc] [Ac] [Bdg]2 |
+[Bdg] [cf] [df] [GBg] | [Af]4 | [FBd]2 [Bd]2 | [^FAd]2 [GBd]2 |
+[Bd]2 [^FAd]2 | [GB]2 [EGc]2 | [DG=B]2 [EGc]2 | [EGc]2 [DG=B]2 |
+[EGc]2 [Ac]2 | [EGc]2 [FAc]2 | [Ac]2 [EGc]2 | [FAc]4 |
+[FB]4 | [EG]4 | [FAd]4 | [Gce]4 |
+[Ad]4 | [ce]2 [Bce]2 | [Ac]4 | [Bdg]4 |
+[cf]4 | [FAd]2 [FBd] [EGc] | [Adf] [Gc] [Ac] [Bdg] | [cf]4 |
+[=Bd] [cd]2 [Bd] | [EGc]3 [EBc] | [Ac] [FAd] [FBd] [Fc] | [CFA] [B,DB] [CFA]2 |
+[DFB]4 | [Ac]4 | [EA^c]2 [^F=B]2 | [_A=B] [=AB]2 [_AB] |
+[CEc]4 | [DB]4 | [A,DA]2 [=B,E]2 | [^CEA] [DEA]2 [CEA] |
+[FA]4 | [DG=B]4 | [EGc]4 | [Ac]4 |
+[DFB]4 | [DFB] [CFA]3 | [EGc]4 | [FAc]4 |
+[M:3/4] [Ac]2 [DFB] | [Ac]3 | [_EGc] [FBd] [Ac] | [DFB]3 |
+[DFB] [A,FA] [DB] | [FAd]3 | [Bd] [^FAd]2 | [GBd]3 |
+[EG]2 [CFA] | [DGB]3 | [FAc] [Ec]2 | [FAc]3 |]
+V:left organ clef=bass w=0.7
+F2 F F | F2 G2 | F2 C2 | F,4 |
+B,2 B, B, | B,2 F2 | G2 F2 | B, B, F, G, |
+D B, F, G, | D F C D | A, F, C D | A,4 |
+D4 | C4 | G,4 | D C B, A, |
+G,2 F,2 | C4 | F,4 | [M:3/4] F F B, |
+F3/2 G/2 F | C B, F | B,3 | B, F, G, |
+D3/2 _E/2 D | G D D | G,3 | C C A, |
+G,3/2 F,/2 G, | F, C C | [M:4/4] F,3 F | E F G3/2 F/2 |
+G A B _E | F4 | B, B/2 A/2 G2 | D2 G,2 |
+G2 D2 | G,2 C2 | G,2 C2 | C2 G,2 |
+C2 F2 | C2 F,2 | F2 C2 | F, F F F |
+D B,/2 C/2 D B, | C C/2 D/2 E C | D D/2 E/2 F D | C4 |
+F D/2 E/2 F D | E E/2 F/2 G E | F F/2 G/2 A F | G G/2 A/2 B G |
+A3/2 G/2 F3/2 E/2 | D3/2 C/2 B, C | D E F G | A3/2 G/2 F/2 G/2 A/2 F/2 |
+G4 | C2 C2 | F D/2 C/2 B, A,/2 G,/2 | F,4 |
+B,4 | F4 | ^C2 ^D2 | E4 |
+A,4 | B,4 | ^F,2 ^G,2 | A,4 |
+D4 | G, G, G, G, | C4 | F F F F |
+B,4 | F,4 | C4 | F,4 |
+[M:3/4] F F B, | F3/2 G/2 F | C B, F | B,3 |
+B, F, G, | D3/2 _E/2 D | G D D | G,3 |
+C C A, | G,3/2 F,/2 G, | F, C C | F,3 |]
+V:lute lute w=0.8
+z4 | z4 | z4 | z4 |
+z4 | z4 | z4 | z4 |
+z4 | z4 | z4 | z4 |
+z4 | z4 | z4 | z4 |
+z4 | z4 | z4 | [M:3/4] R[Ac]2 [DFB] |
+R[Ac]3 | R[_EGc] [FBd] [Ac] | R[DFB]3 | R[DFB] [A,FA] [DB] |
+R[FAd]3 | R[Bd] [^FAd]2 | R[GBd]3 | R[EG]2 [CFA] |
+R[DGB]3 | R[FAc] [Ec]2 | [M:4/4] z4 | z4 |
+z4 | z4 | z4 | z4 |
+z4 | z4 | z4 | z4 |
+z4 | z4 | z4 | z4 |
+z4 | z4 | z4 | z4 |
+z4 | z4 | z4 | z4 |
+z4 | z4 | z4 | z4 |
+z4 | z4 | z4 | z4 |
+z4 | z4 | z4 | z4 |
+z4 | z4 | z4 | z4 |
+z4 | z4 | z4 | z4 |
+z4 | z4 | z4 | z4 |
+[M:3/4] R[Ac]2 [DFB] | R[Ac]3 | R[_EGc] [FBd] [Ac] | R[DFB]3 |
+R[DFB] [A,FA] [DB] | R[FAd]3 | R[Bd] [^FAd]2 | R[GBd]3 |
+R[EG]2 [CFA] | R[DGB]3 | R[FAc] [Ec]2 | R[FAc]3 |]

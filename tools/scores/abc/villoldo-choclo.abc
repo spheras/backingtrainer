@@ -1,0 +1,22 @@
+% Angel G. Villoldo, El choclo, tango
+% Copied from the piano edition "Le vrai tango argentin" (Les plus jolis tangos argentins no. 1, E. Wende & Cie, Warsaw, plate E 978 W, about 1913), Jagiellonian Library, in the Internet Archive (jbc.bj.uj.edu.pl.NDIGMUZ035222).
+% A fifth lower (print: D minor) and in values twice as long (print: 2/4). The D.C. is written out.
+X:1
+T:El choclo
+C:Angel G. Villoldo
+M:4/4
+L:1/8
+K:Gm
+V:1
+"^Tempo di tango"!mf!D(DE) |
+(ED)(DG) (GB)(Be) | (3(efe) d2 z d(dg) | (gd)(dB) (Bc)(cB) | (3(BcB) A2 z D(DE) |
+(ED)(D^F) (FA)(Ae) | (3(efe) d2 z d(^cd) | (a^f)(fd) (dc)(cB) | (3(ABA) G2 z D(DE) |
+(ED)(DG) (GB)(Be) | (3(efe) d2 z d(dg) | (gd)(d=B) (Bd)(df) | (3(fgf) e2 z E(Ee) |
+(ed)(dc) (cB)(BA) | (3(ABA) GG GBAG | (3(GAG) ^FA AcBA | G2 z2 z !f!(F=EF) |:
+Lee2e fed^c | Led2A cBAG | LBA2E AGF=E | LG2 LF2 z !p!(D^CD) | cc2c dcBA | c2 B4 !cresc!(3(BcB) | AG^FG ABc^c |[1 !f!d2 z2 z (F=EF) :|[2 d2 z2 z !mp!Dd=B ||
+[K:G]GD zB GDGB | (3(cdc) A2 z DcA | FD zF DFAc | (3(BcB) G2 z DBA | ^GE^DE FGAB | (3(ded) c2 z (A^GA) | (3(B^cB) A2 z (GAG) | (3(GAG) F2 z !mf!DdB |
+(GD) zd GDGB | (3(cdc) A2 z DcA | (FD) zF DFAc | (3(BcB) G2 z DBA | !<(!^GE^DE FGA!<)!B | !f!(3(ded) c2 z EcB | {Bc}BA ^GA E=GFA | G2 z2 z !p!D(D_E) ||
+[K:Bb](ED)(DG) (GB)(Be) | (3(efe) d2 z d(dg) | (gd)(dB) (Bc)(cB) | (3(BcB) A2 z D(DE) |
+(ED)(D^F) (FA)(Ae) | (3(efe) d2 z d(^cd) | (a^f)(fd) (dc)(cB) | (3(ABA) G2 z D(DE) |
+(ED)(DG) (GB)(Be) | (3(efe) d2 z d(dg) | !mf!(gd)(d=B) (Bd)(df) | (3(fgf) e2 z E(Ee) |
+!f!(ed)(dc) (cB)(BA) | (3(ABA) GG GBAG | (3(GAG) ^FA AcBA | LG2 z2 z4 |]

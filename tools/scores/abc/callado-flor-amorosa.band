@@ -1,0 +1,101 @@
+% lh is the bass of the guitar of the transcription, note by note, on the piano (it stops, as there, in the bars where the tune is left alone). The chords of the small guitar, on the lute stop, are ours, from that bass and the tune; so is the tambourine, and the double bass doubles.
+M:4/4
+L:1/8
+K:C
+V:lh piano clef=bass
+z3 |
+!mf!G,,4 G,,B,,D,F, | E,4 E,2 _E,2 | D,4 D,2 ^D,2 | E,4 C,2 _B,,2 |
+A,,4 _A,,4 | G,,4 G,,4 | ^F,,4 =F,,4 | E,,2 z6 |
+G,,4 G,,B,,D,F, | E,4 E,2 _E,2 | D,4 D,2 ^D,2 | E,4 C,2 _B,,2 |
+A,,4 _A,,4 | G,,4 G,,4 | ^F,,4 =F,,4 | E,,2 z6 |
+!p!G,,4 G,,B,,D,F, | E,4 E,2 _E,2 | D,4 D,2 ^D,2 | E,4 C,2 _B,,2 |
+A,,4 _A,,4 | G,,4 G,,4 | ^F,,4 =F,,4 | E,,2 z6 |
+G,,4 G,,B,,D,F, | E,4 E,2 _E,2 | D,4 D,2 ^D,2 | E,4 C,2 _B,,2 |
+A,,4 _A,,4 | G,,4 G,,4 | ^F,,4 =F,,4 | E,,2 z6 |
+!mp!E,,4 E,,F,,^F,,^G,, | A,,3 B,, C,3 A,, | D,3 C, B,,3 A,, | ^G,,3 A,, B,,3 C, |
+B,,3 A,, E,,4 | A,,3 B,, C,3 A,, | D,3 C, B,,3 A,, | ^G,,3 A,, B,,3 C, |
+A,,4 E,,F,,^F,,^G,, | A,,3 B,, C,3 A,, | D,3 C, B,,3 A,, | ^G,,3 A,, B,,3 C, |
+B,,3 A,, E,,4 | A,,3 B,, C,3 A,, | D,3 C, B,,3 A,, | ^G,,3 A,, B,,3 C, |
+!to:.9!A,,2 z6 |
+!at!!mf!G,,4 G,,B,,D,F, | E,4 E,2 _E,2 | D,4 D,2 ^D,2 | E,4 C,2 _B,,2 |
+A,,4 _A,,4 | G,,4 G,,4 | ^F,,4 =F,,4 | E,,2 z6 |
+G,,4 G,,B,,D,F, | E,4 E,2 _E,2 | D,4 D,2 ^D,2 | E,4 C,2 _B,,2 |
+A,,4 _A,,4 | G,,4 G,,4 | ^F,,4 =F,,4 | E,,2 z6 |
+[K:F]!mf!F,,4 F,,E,,F,,^F,, | G,,4 G,,A,,_B,,=B,, | C,4 C,D,_E,=E, | F,E,D,C, B,,A,,G,,^F,, |
+F,,4 E,,F,,^F,,^G,, | A,,4 A,,C,=B,,A,, | ^G,,4 =B,,D,C,B,, | A,,2 A,,2 C,_B,,A,,G,, |
+F,,4 F,,E,,F,,^F,, | G,,4 G,,A,,_B,,=B,, | C,4 C,D,_E,=E, | F,E,D,C, B,,A,,G,,^F,, |
+F,,4 F,,^F,,G,,A,, | B,,4 =B,,4 | C,D,C,=B,, _B,,A,,G,,^F,, | F,,4 C,_B,,A,,G,, |
+!p!F,,4 F,,E,,F,,^F,, | G,,4 G,,A,,_B,,=B,, | C,4 C,D,_E,=E, | F,E,D,C, B,,A,,G,,^F,, |
+F,,4 E,,F,,^F,,^G,, | A,,4 A,,C,=B,,A,, | ^G,,4 =B,,D,C,B,, | A,,2 A,,2 C,_B,,A,,G,, |
+F,,4 F,,E,,F,,^F,, | G,,4 G,,A,,_B,,=B,, | C,4 C,D,_E,=E, | F,E,D,C, B,,A,,G,,^F,, |
+F,,4 F,,^F,,G,,A,, | B,,4 =B,,4 | C,D,C,=B,, _B,,A,,G,,^F,, | F,,4 C,_B,,A,,G,, |
+!to:.9!F,,2 z6 |
+[K:C]!at!!f!G,,4 G,,B,,D,F, | E,4 E,2 _E,2 | D,4 D,2 ^D,2 | E,4 C,2 _B,,2 |
+A,,4 _A,,4 | G,,4 G,,4 | ^F,,4 =F,,4 | E,,2 z6 |
+G,,4 G,,B,,D,F, | E,4 E,2 _E,2 | D,4 D,2 ^D,2 | E,4 C,2 _B,,2 |
+A,,4 _A,,4 | G,,4 G,,4 | ^F,,4 =F,,4 | E,,2 z2 C,2 z2 |]
+V:ch lute w=0.75
+z3 |
+!mf!z [F,B,D]2 [F,B,D] z [F,B,D]2 [F,B,D] | z [G,CE]2 [G,CE] z [G,CE] z [A,C] | z [F,B,D]2 [F,B,D] z [F,B,D] z [F,B,] | z [G,CE]2 [G,CE] z [G,_B,E]2 [G,_B,E] |
+z [A,CF]2 [A,CF] z [_A,CF]2 [_A,CF] | z [G,B,D]2 [G,CE] z [G,CE]2 [G,CE] | z [A,CD]2 [A,CD] z [G,B,D]2 [G,B,D] | [G,CE]2 z6 |
+z [F,B,D]2 [F,B,D] z [F,B,D]2 [F,B,D] | z [G,CE]2 [G,CE] z [G,CE] z [A,C] | z [F,B,D]2 [F,B,D] z [F,B,D] z [F,B,] | z [G,CE]2 [G,CE] z [G,_B,E]2 [G,_B,E] |
+z [A,CF]2 [A,CF] z [_A,CF]2 [_A,CF] | z [G,B,D]2 [G,CE] z [G,CE]2 [G,CE] | z [A,CD]2 [A,CD] z [G,B,D]2 [G,B,D] | [G,CE]2 z6 |
+!p!z [F,B,D]2 [F,B,D] z [F,B,D]2 [F,B,D] | z [G,CE]2 [G,CE] z [G,CE] z [A,C] | z [F,B,D]2 [F,B,D] z [F,B,D] z [F,B,] | z [G,CE]2 [G,CE] z [G,_B,E]2 [G,_B,E] |
+z [A,CF]2 [A,CF] z [_A,CF]2 [_A,CF] | z [G,B,D]2 [G,CE] z [G,CE]2 [G,CE] | z [A,CD]2 [A,CD] z [G,B,D]2 [G,B,D] | [G,CE]2 z6 |
+z [F,B,D]2 [F,B,D] z [F,B,D]2 [F,B,D] | z [G,CE]2 [G,CE] z [G,CE] z [A,C] | z [F,B,D]2 [F,B,D] z [F,B,D] z [F,B,] | z [G,CE]2 [G,CE] z [G,_B,E]2 [G,_B,E] |
+z [A,CF]2 [A,CF] z [_A,CF]2 [_A,CF] | z [G,B,D]2 [G,CE] z [G,CE]2 [G,CE] | z [A,CD]2 [A,CD] z [G,B,D]2 [G,B,D] | [G,CE]2 z6 |
+!mp!z [G,CE]2 [G,CE] z4 | z [A,CE]2 [A,CE] z [A,CE]2 [A,CE] | z [A,DF]2 [A,DF] z [A,DF]2 [A,DF] | z [^G,DE]2 [^G,DE] z [^G,DE]2 [^G,DE] |
+z [^G,DE]2 [^G,DE] z [^G,DE]2 [^G,DE] | z [A,CE]2 [A,CE] z [A,CE]2 [A,CE] | z [A,DF]2 [A,DF] z [A,DF]2 [A,DF] | z [^G,DE]2 [^G,DE] z [^G,DE]2 [^G,DE] |
+z [A,CE]2 [A,CE] z4 | z [A,CE]2 [A,CE] z [A,CE]2 [A,CE] | z [A,DF]2 [A,DF] z [A,DF]2 [A,DF] | z [^G,DE]2 [^G,DE] z [^G,DE]2 [^G,DE] |
+z [^G,DE]2 [^G,DE] z [^G,DE]2 [^G,DE] | z [A,CE]2 [A,CE] z [A,CE]2 [A,CE] | z [A,DF]2 [A,DF] z [A,DF]2 [A,DF] | z [^G,DE]2 [^G,DE] z [^G,DE]2 [^G,DE] |
+[A,CE]2 z6 |
+!mf!z [F,B,D]2 [F,B,D] z [F,B,D]2 [F,B,D] | z [G,CE]2 [G,CE] z [G,CE] z [A,C] | z [F,B,D]2 [F,B,D] z [F,B,D] z [F,B,] | z [G,CE]2 [G,CE] z [G,_B,E]2 [G,_B,E] |
+z [A,CF]2 [A,CF] z [_A,CF]2 [_A,CF] | z [G,B,D]2 [G,CE] z [G,CE]2 [G,CE] | z [A,CD]2 [A,CD] z [G,B,D]2 [G,B,D] | [G,CE]2 z6 |
+z [F,B,D]2 [F,B,D] z [F,B,D]2 [F,B,D] | z [G,CE]2 [G,CE] z [G,CE] z [A,C] | z [F,B,D]2 [F,B,D] z [F,B,D] z [F,B,] | z [G,CE]2 [G,CE] z [G,_B,E]2 [G,_B,E] |
+z [A,CF]2 [A,CF] z [_A,CF]2 [_A,CF] | z [G,B,D]2 [G,CE] z [G,CE]2 [G,CE] | z [A,CD]2 [A,CD] z [G,B,D]2 [G,B,D] | [G,CE]2 z6 |
+[K:F]!mf!z [A,CF]2 [A,CF] z [A,CF]2 [A,CF] | z [G,_B,E]2 [G,_B,E] z [G,_B,E]2 [G,_B,E] | z [G,_B,E]2 [G,_B,E] z [G,_B,E]2 [G,_B,E] | z [A,CF]2 [A,CF] z [A,CF]2 [A,CF] |
+z [A,CF]2 [A,CF] z [A,CF]2 [A,CF] | z [A,CE]2 [A,CE] z [A,CE]2 [A,CE] | z [^G,DE]2 [^G,DE] z [^G,DE]2 [^G,DE] | z [A,CE]2 [A,CE] z [G,_B,E]2 [G,_B,E] |
+z [A,CF]2 [A,CF] z [A,CF]2 [A,CF] | z [G,_B,E]2 [G,_B,E] z [G,_B,E]2 [G,_B,E] | z [G,_B,E]2 [G,_B,E] z [G,_B,E]2 [G,_B,E] | z [A,CF]2 [A,CF] z [A,CF]2 [A,CF] |
+z [A,CF]2 [A,CF] z [A,_EF]2 [A,_EF] | z [B,DF]2 [B,DF] z [_A,DF]2 [_A,DF] | z [A,CF]2 [A,CF] z [G,_B,E]2 [G,_B,E] | z [A,CF]2 [A,CF] z [A,CF]2 [A,CF] |
+!p!z [A,CF]2 [A,CF] z [A,CF]2 [A,CF] | z [G,_B,E]2 [G,_B,E] z [G,_B,E]2 [G,_B,E] | z [G,_B,E]2 [G,_B,E] z [G,_B,E]2 [G,_B,E] | z [A,CF]2 [A,CF] z [A,CF]2 [A,CF] |
+z [A,CF]2 [A,CF] z [A,CF]2 [A,CF] | z [A,CE]2 [A,CE] z [A,CE]2 [A,CE] | z [^G,DE]2 [^G,DE] z [^G,DE]2 [^G,DE] | z [A,CE]2 [A,CE] z [G,_B,E]2 [G,_B,E] |
+z [A,CF]2 [A,CF] z [A,CF]2 [A,CF] | z [G,_B,E]2 [G,_B,E] z [G,_B,E]2 [G,_B,E] | z [G,_B,E]2 [G,_B,E] z [G,_B,E]2 [G,_B,E] | z [A,CF]2 [A,CF] z [A,CF]2 [A,CF] |
+z [A,CF]2 [A,CF] z [A,_EF]2 [A,_EF] | z [B,DF]2 [B,DF] z [_A,DF]2 [_A,DF] | z [A,CF]2 [A,CF] z [G,_B,E]2 [G,_B,E] | z [A,CF]2 [A,CF] z [A,CF]2 [A,CF] |
+[A,CF]2 z6 |
+[K:C]!f!z [F,B,D]2 [F,B,D] z [F,B,D]2 [F,B,D] | z [G,CE]2 [G,CE] z [G,CE] z [A,C] | z [F,B,D]2 [F,B,D] z [F,B,D] z [F,B,] | z [G,CE]2 [G,CE] z [G,_B,E]2 [G,_B,E] |
+z [A,CF]2 [A,CF] z [_A,CF]2 [_A,CF] | z [G,B,D]2 [G,CE] z [G,CE]2 [G,CE] | z [A,CD]2 [A,CD] z [G,B,D]2 [G,B,D] | [G,CE]2 z6 |
+z [F,B,D]2 [F,B,D] z [F,B,D]2 [F,B,D] | z [G,CE]2 [G,CE] z [G,CE] z [A,C] | z [F,B,D]2 [F,B,D] z [F,B,D] z [F,B,] | z [G,CE]2 [G,CE] z [G,_B,E]2 [G,_B,E] |
+z [A,CF]2 [A,CF] z [_A,CF]2 [_A,CF] | z [G,B,D]2 [G,CE] z [G,CE]2 [G,CE] | z [A,CD]2 [A,CD] z [G,B,D]2 [G,B,D] | [G,CE]2 z2 [G,CE]2 z2 |]
+V:cb pcb w=0.8 =lh
+V:pd perc w=0.35
+z3 |
+z8 | z8 | z8 | z8 |
+z8 | z8 | z8 | z8 |
+z8 | z8 | z8 | z8 |
+z8 | z8 | z8 | z8 |
+!p!^F,z^F,^F, ^F,z^F,^F, | ^F,z^F,^F, ^F,z^F,^F, | ^F,z^F,^F, ^F,z^F,^F, | ^F,z^F,^F, ^F,z^F,^F, |
+^F,z^F,^F, ^F,z^F,^F, | ^F,z^F,^F, ^F,z^F,^F, | ^F,z^F,^F, ^F,z^F,^F, | ^F,2 z6 |
+^F,z^F,^F, ^F,z^F,^F, | ^F,z^F,^F, ^F,z^F,^F, | ^F,z^F,^F, ^F,z^F,^F, | ^F,z^F,^F, ^F,z^F,^F, |
+^F,z^F,^F, ^F,z^F,^F, | ^F,z^F,^F, ^F,z^F,^F, | ^F,z^F,^F, ^F,z^F,^F, | ^F,2 z6 |
+z8 | z8 | z8 | z8 |
+z8 | z8 | z8 | z8 |
+z8 | z8 | z8 | z8 |
+z8 | z8 | z8 | z8 |
+z8 |
+!p!^F,z^F,^F, ^F,z^F,^F, | ^F,z^F,^F, ^F,z^F,^F, | ^F,z^F,^F, ^F,z^F,^F, | ^F,z^F,^F, ^F,z^F,^F, |
+^F,z^F,^F, ^F,z^F,^F, | ^F,z^F,^F, ^F,z^F,^F, | ^F,z^F,^F, ^F,z^F,^F, | ^F,2 z6 |
+^F,z^F,^F, ^F,z^F,^F, | ^F,z^F,^F, ^F,z^F,^F, | ^F,z^F,^F, ^F,z^F,^F, | ^F,z^F,^F, ^F,z^F,^F, |
+^F,z^F,^F, ^F,z^F,^F, | ^F,z^F,^F, ^F,z^F,^F, | ^F,z^F,^F, ^F,z^F,^F, | ^F,2 z6 |
+[K:F]z8 | z8 | z8 | z8 |
+z8 | z8 | z8 | z8 |
+z8 | z8 | z8 | z8 |
+z8 | z8 | z8 | z8 |
+!p!^F,z^F,^F, ^F,z^F,^F, | ^F,z^F,^F, ^F,z^F,^F, | ^F,z^F,^F, ^F,z^F,^F, | ^F,z^F,^F, ^F,z^F,^F, |
+^F,z^F,^F, ^F,z^F,^F, | ^F,z^F,^F, ^F,z^F,^F, | ^F,z^F,^F, ^F,z^F,^F, | ^F,z^F,^F, ^F,z^F,^F, |
+^F,z^F,^F, ^F,z^F,^F, | ^F,z^F,^F, ^F,z^F,^F, | ^F,z^F,^F, ^F,z^F,^F, | ^F,z^F,^F, ^F,z^F,^F, |
+^F,z^F,^F, ^F,z^F,^F, | ^F,z^F,^F, ^F,z^F,^F, | ^F,z^F,^F, ^F,z^F,^F, | ^F,z^F,^F, ^F,z^F,^F, |
+z8 |
+[K:C]!mf!^F,z^F,^F, ^F,z^F,^F, | ^F,z^F,^F, ^F,z^F,^F, | ^F,z^F,^F, ^F,z^F,^F, | ^F,z^F,^F, ^F,z^F,^F, |
+^F,z^F,^F, ^F,z^F,^F, | ^F,z^F,^F, ^F,z^F,^F, | ^F,z^F,^F, ^F,z^F,^F, | ^F,2 z6 |
+^F,z^F,^F, ^F,z^F,^F, | ^F,z^F,^F, ^F,z^F,^F, | ^F,z^F,^F, ^F,z^F,^F, | ^F,z^F,^F, ^F,z^F,^F, |
+^F,z^F,^F, ^F,z^F,^F, | ^F,z^F,^F, ^F,z^F,^F, | ^F,z^F,^F, ^F,z^F,^F, | ^F,2 z2 ^F,2 z2 |]

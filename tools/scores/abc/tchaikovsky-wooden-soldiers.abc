@@ -1,0 +1,16 @@
+% Tchaikovsky, March of the wooden soldiers, Album for the young op. 39 no. 5
+% The upper voice of the piano, checked note by note against an old edition (A. Ruthardt, G. Schirmer, New York 1904), Internet Archive (albumforyoungtwe00tcha). The notes from PDMX QmYCud6XX.
+X:1
+T:March of the wooden soldiers
+C:P. I. Tchaikovsky
+M:2/4
+L:1/8
+K:D
+V:1
+"^Tempo di marcia"
+!pp!.d z .d z | L(B3/2^A/2 B) z/ (c/ | d) z .d z | L(B3/2^A/2 B) z/ (c/ | d) z .e z | .f z .f z | g z/ (f/ e) z/ (d/ | e) z z2 | 
+.d z .d z | L(B3/2^A/2 B) z/ (c/ | d) z .d z | L(B3/2^A/2 B) z/ (c/ | d) z .e z | .f z .f z | e z/ (d/ c) z/ (B/ | A) z z2 | 
+!p!.A z .A z | L(_B3/2A/2 B) z/ (^G/ | A) z .A z | L(_B3/2A/2 B) z/ (^G/ | !<(!A) z .=B z | .c z !<)!.c z | !>(!d z/ (c/ B) z/ !>)!(A/ | ^G) z z2 | 
+!mf!.A z .A z | L(_B3/2A/2 B) z/ (^G/ | A) z .A z | L(_B3/2A/2 B) z/ (^G/ | !<(!A) z .=B z | .c z !<)!.c z | !>(!d z/ (c/ B) z/ !>)!(c/ | A) z z2 | 
+!p!.d z .d z | L(B3/2^A/2 B) z/ (c/ | d) z .d z | L(B3/2^A/2 B) z/ (c/ | d) z .e z | .f z .f z | g z/ (f/ e) z/ (d/ | e) z z2 | 
+!pp!.d z .d z | L(B3/2^A/2 B) z/ (c/ | d) z .d z | L(B3/2^A/2 B) z/ (c/ | d) z .e z | .f z .f z | e z/ (^d/ e) z/ (f/ | =d) z Hz2 |]

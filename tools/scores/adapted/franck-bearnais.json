@@ -1,0 +1,24 @@
+{
+  "title": "Song from the Béarn",
+  "subtitle": "Chant béarnais · originally for harmonium",
+  "composer": "César Franck",
+  "collection": "With the teacher",
+  "key": "G",
+  "bpm": 96,
+  "beat": 1,
+  "level": 3,
+  "pedal": false,
+  "palette": [
+    "#22384a",
+    "#a9c7d8",
+    "#f7ecd0"
+  ],
+  "ambience": "petals",
+  "about": "The Béarn is at the foot of the Pyrenees, and this is a song from there, which goes up and comes down like its paths. The harmonium walks underneath almost all the time: listen to its quavers and you will not hurry. In the middle the song grows strong, and at once it is said again very softly, in a darker colour: make the two really different. At the very end it climbs to the top of the keyboard, very quiet, as if from far away.",
+  "rights": "Work in the public domain, by César Franck (1822–1890), on a song of the people. The notes were typed one by one from a scan of a printed edition of his pieces for harmonium. Changed for this app: the upper voice is for the melodica, and the harmonium plays all the rest as he wrote it.",
+  "es": {
+    "title": "Canto del Bearn",
+    "subtitle": "Chant béarnais · original para armonio",
+    "about": "El Bearn está al pie de los Pirineos, y esta canción de allí sube y baja como sus caminos. El armonio anda por debajo casi todo el tiempo: escucha sus corcheas y no correrás. En el centro la canción se hace fuerte, y enseguida se repite muy suave y con un color más oscuro: que las dos veces sean de verdad distintas. Al final sube a lo más alto del teclado, muy bajito, como desde lejos."
+  }
+}

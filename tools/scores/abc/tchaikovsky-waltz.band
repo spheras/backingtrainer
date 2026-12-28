@@ -1,0 +1,52 @@
+% lh is the whole of Tchaikovsky's left hand, and rh the notes that his right hand has under the tune, both on the piano, a tone higher. The double bass, which doubles the lowest notes, and the triangle of the middle part are ours.
+M:3/4
+L:1/8
+K:F
+V:lh piano clef=bass
+!p!F,2 [A,CF]2 [A,CF]2 | F,2 [A,CF]2 [A,CF]2 | F,2 [A,CF]2 [A,CF]2 | F,2 [^G,=B,F]2 [G,B,F]2 | F,2 [A,CF]2 [A,CF]2 | D,2 [A,D^F]2 [A,DF]2 | G,2 [B,DG]2 [B,DG]2 | C,2 [G,CE]2 [G,CE]2 |
+F,2 [A,CF]2 [A,CF]2 | F,2 [A,CF]2 [A,CF]2 | F,2 [A,CF]2 [A,CF]2 | F,2 [^G,=B,F]2 [G,B,F]2 | F,2 [A,CF]2 [A,CF]2 | F,2 [A,C^D]2 [A,CD]2 | E,2 [=B,DE]2 [B,DE]2 | E,2 [=B,DE]2 [B,DE]2 |
+A,2 [CE]2 [CE]2 | !mf![CE]2 z4 | G,6 & z2 [B,C]2 [B,C]2 | F,6 & z2 [A,C]2 [A,C]2 | C,6 & z2 [B,C]2 [B,C]2 | F,6 & z2 [A,C]2 [A,C]2 | G,6 & z2 [B,C]2 [B,C]2 | .[F,A,C] z z4 |
+!<(!.[G,DF] z z2 z2 | !f!!<)!.[CE] z z4 | G,6 & z2 [B,C]2 [B,C]2 | F,6 & z2 [A,C]2 [A,C]2 | C,6 & z2 [B,C]2 [B,C]2 | F,6 & z2 [A,C]2 [A,C]2 | G,6 & z2 [B,C]2 [B,C]2 | .[F,A,C] z z4 |
+.[B,,D,G,] z z2 .[C,G,B,] z | !f!.[F,A,C] z [D,A,]2 [D,A,]2 | [D,A,]2 [D,A,]2 [D,A,]2 | [D,A,]2 [D,A,]2 [D,A,]2 | [D,A,]2 [D,A,]2 [D,A,]2 | [D,A,]2 [D,A,]2 [D,A,]2 | [D,A,]2 [D,A,]2 [D,A,]2 | [D,A,]2 [D,A,]2 [D,A,]2 |
+[D,A,]2 [D,A,]2 [D,A,]2 | [D,A,]2 [D,A,]2 [D,A,]2 | [D,A,]2 [D,A,]2 [D,A,]2 | [D,A,]2 [D,A,]2 [D,A,]2 | [D,A,]2 [D,A,]2 [D,A,]2 | [D,A,]2 [D,A,]2 [D,A,]2 | [D,A,]2 [D,A,]2 [D,A,]2 | [D,A,]2 [D,A,]2 [D,A,]2 |
+[D,A,]2 [D,A,]2 [D,A,]2 | !dim!.[D,A,] z z2 ([A,E]2 | .[DF]) z z2 ([A,E]2 | .[DF]) z z2 ([A,E]2 | !p!.[DF]) z z4 | F,2 [A,CF]2 [A,CF]2 | F,2 [^G,=B,F]2 [G,B,F]2 | F,2 [A,CF]2 [A,CF]2 |
+D,2 [A,D^F]2 [A,DF]2 | G,2 [B,DG]2 [B,DG]2 | C,2 [G,CE]2 [G,CE]2 | F,2 [A,CF]2 [A,CF]2 | F,2 [A,CF]2 [A,CF]2 | F,2 [A,CF]2 [A,CF]2 | F,2 [^G,=B,F]2 [G,B,F]2 | F,2 [A,CF]2 [A,CF]2 |
+F,2 [A,C^D]2 [A,CD]2 | E,2 [=B,DE]2 [B,DE]2 | E,2 [=B,DE]2 [B,DE]2 | A,2 [CE]2 [CE]2 | !mf![CE]2 z4 | G,6 & z2 [B,C]2 [B,C]2 | F,6 & z2 [A,C]2 [A,C]2 | C,6 & z2 [B,C]2 [B,C]2 |
+F,6 & z2 [A,C]2 [A,C]2 | G,6 & z2 [B,C]2 [B,C]2 | !<(!.[F,A,C] z z4 | .[G,DF] z z4 | !f!!<)!.[CE] z z4 | G,6 & z2 [B,C]2 [B,C]2 | F,6 & z2 [A,C]2 [A,C]2 | C,6 & z2 [B,C]2 [B,C]2 |
+F,6 & z2 [A,C]2 [A,C]2 | G,6 & z2 [B,C]2 [B,C]2 | .[F,A,C] z z4 | .[B,,D,G,] z z2 .[C,G,B,] z | .[F,A,C] z z2 Hz2 |]
+V:rh piano w=0.8
+!p!z6 | z6 | z6 | z6 | z6 | z6 | z6 | z6 |
+z6 | z6 | z6 | z6 | z6 | z6 | z6 | z6 |
+z6 | !mf!z6 | z6 | z6 | z6 | z6 | z6 | z6 |
+z6 | !f!z6 | z6 | z6 | z6 | z6 | z6 | z6 |
+z6 | !f!z6 | z2 d4 | (^c4 B2- | B2) G4 | F z z4 | z2 d4 | (^c4 B2- |
+B2) (A3G | F) z z4 | z2 d4 | (^c4 B2- | B2) G4 | F z z4 | z2 d4 | (^c4 B2- |
+B2) (A3G | F) z z4 | z6 | z6 | !p!z6 | z6 | z6 | z6 |
+z6 | z6 | z6 | z6 | z6 | z6 | z6 | z6 |
+z6 | z6 | z6 | z6 | !mf!z6 | z6 | z6 | z6 |
+z6 | z6 | z6 | z6 | !f!z6 | z6 | z6 | z6 |
+z6 | z6 | z6 | z6 | z6 |]
+V:cb pcb clef=bass
+!p!F,,2 z4 | F,,2 z4 | F,,2 z4 | F,,2 z4 | F,,2 z4 | D,,2 z4 | G,,2 z4 | C,,2 z4 |
+F,,2 z4 | F,,2 z4 | F,,2 z4 | F,,2 z4 | F,,2 z4 | F,,2 z4 | E,,2 z4 | E,,2 z4 |
+A,,2 z4 | !mf!C,2 z4 | G,,4 z2 | F,,4 z2 | C,,4 z2 | F,,4 z2 | G,,4 z2 | F,,2 z4 |
+G,,2 z4 | !f!C,2 z4 | G,,4 z2 | F,,4 z2 | C,,4 z2 | F,,4 z2 | G,,4 z2 | F,,2 z4 |
+B,,2 z2 C,,2 | !f!F,,2 D,,2 z2 | D,,2 z4 | z6 | D,,2 z4 | z6 | D,,2 z4 | z6 |
+D,,2 z4 | z6 | D,,2 z4 | z6 | D,,2 z4 | z6 | D,,2 z4 | z6 |
+D,,2 z4 | D,2 z4 | D,2 z4 | D,2 z4 | !p!D,2 z4 | F,,2 z4 | F,,2 z4 | F,,2 z4 |
+D,,2 z4 | G,,2 z4 | C,,2 z4 | F,,2 z4 | F,,2 z4 | F,,2 z4 | F,,2 z4 | F,,2 z4 |
+F,,2 z4 | E,,2 z4 | E,,2 z4 | A,,2 z4 | !mf!C,2 z4 | G,,4 z2 | F,,4 z2 | C,,4 z2 |
+F,,4 z2 | G,,4 z2 | F,,2 z4 | G,,2 z4 | !f!C,2 z4 | G,,4 z2 | F,,4 z2 | C,,4 z2 |
+F,,4 z2 | G,,4 z2 | F,,2 z4 | B,,2 z2 C,,2 | F,,2 z4 |]
+V:tr perc w=0.5
+!p!z6 | z6 | z6 | z6 | z6 | z6 | z6 | z6 |
+z6 | z6 | z6 | z6 | z6 | z6 | z6 | z6 |
+z6 | !mf!z6 | z6 | z6 | z6 | z6 | z6 | z6 |
+z6 | !f!z6 | z6 | z6 | z6 | z6 | z6 | z6 |
+z6 | !f!z6 | a2 z4 | z6 | a2 z4 | z6 | a2 z4 | z6 |
+a2 z4 | z6 | a2 z4 | z6 | a2 z4 | z6 | a2 z4 | z6 |
+a2 z4 | z6 | z6 | z6 | !p!z6 | z6 | z6 | z6 |
+z6 | z6 | z6 | z6 | z6 | z6 | z6 | z6 |
+z6 | z6 | z6 | z6 | !mf!z6 | z6 | z6 | z6 |
+z6 | z6 | z6 | z6 | !f!z6 | z6 | z6 | z6 |
+z6 | z6 | z6 | z6 | z6 |]

@@ -1,0 +1,20 @@
+X:1
+T:Adagio, op. 10 no. 7
+C:Ernst Krähmer
+M:3/4
+L:1/8
+K:Em
+V:1
+!p!b2 | b6 | (b2g'2) (f'e') | ^d'4 (e'f') | e'4!,! b2 | (g2b2) (ag) |
+(f2a2) (gf) | e3 (gfe) | (^df)b z b2 | b6 | (b2g'2) (f'e') |
+d'3 (e'c'd') | b4!,! g'2 | (g'2a2) a2 | (ae'd'c'ba) | g3 (dba) | g2 z2 b2 |
+(b2f'2) .b2 | (b2g'2) (f'e') | ^d'2 (f'd'ba) | g3!,! (egb) | e'2 c'2 b2 | (^a^c'e'g'f'e') |
+^d'3 (f'e'^c') | b4!,! b2 | b6 | (b2g'2) (f'e') | ^d'4 (e'f') |
+e'3!,! .b.g.e | f2 (d'c').a.f | e3 (gfg) | e2 g2 b2 | e'4 |]
+V:2
+z2 | !p!(e2g2f2) | (e2b2) (ag) | f2 (bc'ba) | (gf) e2 z2 | (ef).g(gfe) |
+(^de).f(fed) | (e^d).e(ede) | f2 ^dz z2 | (e2g2f2) | (e2b2) (d'c') |
+b3 (c'ab) | g4!,! b2 | (c'2c2) c2 | (cc'bagf) | (gdbgdf) | g2 z2 z2 |
+(ab^db)(ab) | (gbeb)(ag) | (fb)(^dfgf) | (e^de)!,!(bgf) | e6 | e6!,! |
+f2 b2 f2 | (^d2a2) f2!,! | (e2g2f2) | (e2b2) (ag) | f2 (bc'ba) |
+g3!,! .e.g.b | c'2 c2 c'2 | b4 ^d2 | e2 b2 g2 | e4 |]

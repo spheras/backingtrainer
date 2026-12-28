@@ -1,0 +1,20 @@
+{
+  "title": "Melody (Album for the young)",
+  "subtitle": "Op. 68 no. 1 · originally for piano",
+  "composer": "Robert Schumann",
+  "collection": "With the teacher",
+  "key": "C",
+  "bpm": 100,
+  "beat": 1,
+  "level": 2,
+  "pedal": false,
+  "palette": ["#1d2f4a", "#8fb2d6", "#fdf3df"],
+  "ambience": "stars",
+  "about": "The first page of the album that Schumann wrote for his own daughters. Each slur is one breath and one sentence: begin it with a little weight, let the notes come down hand in hand, and end it softly. The little answers in the middle, three notes and a rest, are like two friends who speak in turn. The left hand never stops underneath: listen to it, and it will carry you.",
+  "rights": "Work in the public domain, by Robert Schumann (1810–1856). The notes come from a transcription of the MuseScore community (CC0), as gathered in the PDMX collection of public domain music, and were compared with an old edition (J. Schuberth & Co., Leipzig, revised by Karl Klauser). Changed for this app: the upper voice is for the melodica and the rest is whole on the piano; the cello, which follows the bass or holds one of its notes, is ours.",
+  "es": {
+    "title": "Melodía (Álbum de la juventud)",
+    "subtitle": "Op. 68 n.º 1 · original para piano",
+    "about": "La primera página del álbum que Schumann escribió para sus propias hijas. Cada ligadura es una respiración y una frase: empiézala con un poco de peso, deja que las notas bajen de la mano y termínala con suavidad. Las respuestas del centro, tres notas y un silencio, son como dos amigos que hablan por turnos. La mano izquierda no se para nunca por debajo: escúchala y te llevará."
+  }
+}

@@ -1,0 +1,12 @@
+M:4/4
+L:1/4
+K:C
+V:right harpsichord w=0.95
+|:[EG] | [EG]2 [B,DG] [CEG] | [CEG]2 [CEG]2 | [EG]2 [B,DG] [CEG] | [CEG]2 [CEG] :|
+|:[EG] | [EG]2 [DG] [CD^F] | [B,DG]2 z2 | [B,DG]2 [B,DG]2 | [CEG]2 [DGB] [EGc] | [EGc]2 [DG] [CD^F] | [B,DG]2 [CEG]2 | [CEG] [DFG] [CEG] [CDA] |[1 R[B,DG]2 [CEG] :|[2 R[B,DG]2 [CEG] |]
+V:left harpsichord clef=bass w=0.9
+|:C | C C, G,/F,/E,/D,/ | C,2- C,/G,/A,/B,/ | C C, G,/F,/E,/D,/ | C,3 :|
+|:C | C C B, A, | G,2 z2 | G,3 B,, | C, C,, G,, C | C C B, A, | G,3/ F,/ E,/F,/E,/D,/ | C, B,, C, F,, |[1 G,,2 C, :|[2 G,,2 C, |]
+V:bassoon fag clef=bass w=0.9
+|:!mf!C | C C, G,/F,/E,/D,/ | !mp!C,2- C,/G,/A,/B,/ | C C, G,/F,/E,/D,/ | C,3 :|
+|:!mp!C | C C B, A, | !<(!G,2 z2 | !<)!!f!G,3 B,, | C, C,, G,, C | C C B, A, | G,3/ F,/ E,/F,/E,/D,/ | C, B,, C, F,, |[1 G,,2 C, :|[2 G,,2 C, |]

@@ -1,0 +1,30 @@
+% Schumann, Sicilianisch, Album für die Jugend op. 68 no. 11
+% The upper voice of the piano, checked note by note against an old edition (K. Klauser, Leipzig, J. Schuberth & Co., plate 4359), Internet Archive (b26976821). The notes from PDMX Qmepg1r1P. The repeats and the return, which goes without them, are written out.
+X:1
+T:Sicilienne
+C:Robert Schumann
+M:6/8
+L:1/8
+K:Am
+V:1
+"^Schalkhaft (roguishly)"!p!(e |
+^G2) G (.G.A.B) | A2 A A2!,! (e | ^G2) G (.G.A.B) | LA3- A2 (=G |
+^F2) F !<(!F^A^c | B2 !<)!B B2 !f!=A | G^F E B2 B, | LE3- E2 !p!(e |
+^G2) G (.G.A.B) | A2 A A2!,! (e | ^G2) G (.G.A.B) | LA3- A2 (=G |
+^F2) F !<(!F^A^c | B2 !<)!B B2 !f!=A | G^F E B2 B, | LE3- E2!,! !p!(g |
+^A2) A (.A.B.^c) | B2 B B2!,! (g | ^A2) A (.A.B.^c) | {B^c}LB3- B2 !,!=A |
+G2 G G^F E | !cresc!c2 c c2 !f!c | BA G d2 D | LG3- G2 !p!(g |
+^A2) A (.A.B.^c) | B2 B B2!,! (g | ^A2) A (.A.B.^c) | {B^c}LB3- B2 !,!=A |
+G2 G G^F E | !cresc!c2 c c2 !f!c | BA G d2 D | G2 !f!^G- HG2!,! !p!(e |
+^G2) G (.G.A.B) | A2 A A2!,! (e | ^G2) G (.G.A.B) | LA3- A2 (=G |
+^F2) F !<(!F^A^c | B2 !<)!B B2 !f!=A | G^F E B2 B, | LE3- E2 z |
+[M:2/4][L:1/16]!p!(Acec) (Lfdec) | (Lfdec) (dB.A2) | (Acec) (Lfdec) | (Lfdec) (dB.A2)!,! |
+!mp!(ABcA) (LecBG) | (LecBG) (^FG.E2) | (ABcA) (LecBG) | (LecBG) (^FG.E2)!,! |
+!p!(Acec) (Lfdec) | (Lfdec) (dB.A2) | (Acec) (Lfdec) | (Lfdec) (dB.A2)!,! |
+[M:3/8][L:1/8]z2 !p!(e |
+[M:6/8]^G2) G (.G.A.B) | A2 A A2!,! (e | ^G2) G (.G.A.B) | LA3- A2 (=G |
+^F2) F !<(!F^A^c | B2 !<)!B B2 !f!=A | G^F E B2 B, | LE3- E2!,! !p!(g |
+^A2) A (.A.B.^c) | B2 B B2!,! (g | ^A2) A (.A.B.^c) | {B^c}LB3- B2 !,!=A |
+G2 G G^F E | !cresc!c2 c c2 !f!c | BA G d2 D | G2 !f!^G- HG2!,! !p!(e |
+^G2) G (.G.A.B) | A2 A A2!,! (e | ^G2) G (.G.A.B) | LA3- A2 (=G |
+^F2) F !<(!F^A^c | B2 !<)!B B2 !f!=A | G^F E B2 B, | LE3- E2 z |]

@@ -38,6 +38,7 @@ THEIRS = {
     "Studies",
     "Flute duets",
     "With the teacher",
+    "For the recorder",
 }
 CREDITS = "Sounds: Piano in 162 (Ivy Audio), Cams Flute (Campbell Barton) and VSCO 2 Community Edition (Versilian Studios, CC0)."
 
@@ -173,6 +174,7 @@ def index():
         "Flute duets",
         "Counterpoint",
         "With the teacher",
+        "For the recorder",
         "Early music",
         "Repertoire",
         "Arrangements",

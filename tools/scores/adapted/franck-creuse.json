@@ -1,0 +1,24 @@
+{
+  "title": "Song from the Creuse",
+  "subtitle": "Chant de la Creuse · originally for harmonium",
+  "composer": "César Franck",
+  "collection": "With the teacher",
+  "key": "Dm",
+  "bpm": 56,
+  "beat": 1,
+  "level": 2,
+  "pedal": false,
+  "palette": [
+    "#1f2a2e",
+    "#9fb7a6",
+    "#f3e9d2"
+  ],
+  "ambience": "snow",
+  "about": "The Creuse is a quiet land of meadows and stone, in the middle of France, and this is one of its old songs. The harmonium is a cousin of the melodica: it also sounds with air and little metal tongues, but the air comes from the feet. At first both of you play the same tune, as if in an empty church; then the harmonium begins to answer. Count with care: some bars have two beats and some have three, because the words asked for it. Rest on the long notes at the end of each verse.",
+  "rights": "Work in the public domain, by César Franck (1822–1890), on a song of the people. The notes were typed one by one from a scan of a printed edition of his pieces for harmonium. Changed for this app: the upper voice is for the melodica, and the harmonium plays all the rest as he wrote it.",
+  "es": {
+    "title": "Canto de la Creuse",
+    "subtitle": "Chant de la Creuse · original para armonio",
+    "about": "La Creuse es una tierra tranquila de prados y piedra, en el centro de Francia, y esta es una de sus canciones antiguas. El armonio es primo de la melódica: también suena con aire y lengüetas de metal, pero el aire se lo dan los pies. Al principio tocáis los dos la misma melodía, como en una iglesia vacía; luego el armonio empieza a contestar. Cuenta con cuidado: unos compases tienen dos tiempos y otros tres, porque así lo pedía la letra. Descansa en las notas largas del final de cada estrofa."
+  }
+}

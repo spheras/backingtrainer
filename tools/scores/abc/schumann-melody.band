@@ -1,0 +1,25 @@
+% The piano is the whole of Schumann's left hand, and the notes that his right hand has under the tune. The cello is ours: it doubles the lowest line of the left hand an octave below, from the repeat on.
+M:4/4
+L:1/8
+K:C
+V:lh piano
+!p!C G F G E G C E | F D G F E F E D | E G D G C G E G | D G C D B, D G,2 |
+!pp!C G F G E G C E | F D G F E F E D | E G D G C G E G | D G C D B, D G,2 |
+!mp!F G E G D G ^F G | D G C G B, G ^F G | !mf!F G E G D G C G | B, G C ^C D2 G2 |
+!p!C G F G E G C E | F D G F E F E C | F c E c D G C G | F A G F E G C E |
+!mp!F G E G D G ^F G | D G C G B, G ^F G | !mf!F G E G D G C G | B, G C ^C D2 G2 |
+!p!C G F G E G C E | F D G F E F E C | F c E c D G C G | F A G F E G C2 |]
+V:rh piano w=0.8
+!p!z8 | z8 | z8 | z2 ^F2 z4 |
+!pp!z8 | z8 | z8 | z2 ^F2 z4 |
+!mp!z8 | z8 | z8 | x4 A c B x |
+c2 z6 | z8 | z4 B2 c2 | z8 |
+z8 | z8 | z8 | x4 A c B x |
+c2 z6 | z8 | z4 B2 c2 | z8 |]
+V:vc vc clef=bass w=0.6
+z8 | z8 | z8 | z8 |
+!pp!(C,2 F,2 E,2 C,2 | F,2 G,2 E,4) | (E,2 D,2 C,2 E,2 | D,2 C,D, B,,2 G,,2) |
+!p!(G,8 | G,8) | (F,2 E,2 D,2 C,2 | B,,2 C,^C, D,2 G,2) |
+!p!(C,2 F,2 E,2 C,2 | F,2 G,2 E,4) | (F,2 E,2 D,2 C,2 | F,2 G,2 C,4) |
+!p!(G,8 | G,8) | (F,2 E,2 D,2 C,2 | B,,2 C,^C, D,2 G,2) |
+!p!(C,2 F,2 E,2 C,2 | F,2 G,2 E,4) | (F,2 E,2 D,2 C,2 | !to:.9!F,2 G,2 C,4) |]

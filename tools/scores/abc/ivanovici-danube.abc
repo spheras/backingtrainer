@@ -1,0 +1,42 @@
+% Iosif Ivanovici, Waves of the Danube (Valurile Dunarii)
+% The upper line of the right hand, copied from an old piano edition (N. M. O. 7380). The last bars of the first and the third waltz take in the upbeat of what follows. The repeats are written out, because the accompaniment changes in them.
+X:1
+T:Waves of the Danube
+C:Iosif Ivanovici
+M:3/4
+L:1/8
+K:C
+V:1
+!p!z4 E2 | (E6- | E2 ^G2 A2) | (B6- | B2 ^G2 E2) | (c6- | !<(!c2 B2 A2) | !<)!e6- |
+e2 z2 e2 | !>(!(f6- | f2 e2 !>)!d2) | (e6- | e2 d2 c2) | (B6- | B2 c2 B2) | !f!A6- |
+A2 z2 !p!E2 | (E6- | E2 ^G2 A2) | (B6- | B2 ^G2 E2) | (c6- | !<(!c2 B2 A2) | !<)!e6- |
+e2 z2 e2 | !>(!(f6- | f2 e2 !>)!d2) | (e6- | e2 d2 c2) | (B6- | B2 c2 B2) | !f!A6 |
+!<(!.B.c.d.e.f!<)!.g | !mf!.az.az.az | .az.az.az | (a2 g3 ^f | g6) | .fz.fz.fz | .fz.fz.fz | (f2 e3 ^d |
+e6) | .dz.dz.dz | .dz.dz.dz | !<(!(d2 c3 !<)!B | !f!A4 a2) | !p!(f2 d2 B2) | {d}(c4 B2) | !f!A6 |
+!p!!<(!.B.c.d.e.f!<)!.g | !mf!.az.az.az | .az.az.az | (a2 g3 ^f | g6) | .fz.fz.fz | .fz.fz.fz | (f2 e3 ^d |
+e6) | .dz.dz.dz | .dz.dz.dz | !<(!(d2 c3 !<)!B | !f!A4 a2) | !p!(f2 d2 B2) | {d}(c4 B2) | !f!A6 |
+"^rit."!p!(A2 ^G2 A2) | [K:F] "^a tempo"!p!.d2 z2 .c2 | .c2 z2 .B2 | LB6 | {c}(B2 A2 B2) | .f2 z2 .e2 | .d2 z2 .c2 | LA6 |
+{B}(A2 ^G2 A2) | !<(!.d2 z2 .c2 | .c2 z2 !<)!.=B2 | !>(!!>)!LE6 | {F}(E2 ^D2 E2 | F2) z2 .E2 | .c2 z2 .=B2 | !f!A6 |
+"^rit."!p!{B}(A2 ^G2 A2) | "^a tempo"!p!.d2 z2 .c2 | .c2 z2 .B2 | LB6 | {c}(B2 A2 B2) | .f2 z2 .e2 | .d2 z2 .c2 | LA6 |
+{B}(A2 ^G2 A2) | !<(!.d2 z2 .c2 | .c2 z2 !<)!.=B2 | !>(!!>)!LE6 | {F}(E2 ^D2 E2 | F2) z2 .E2 | .c2 z2 .=B2 | !f!A6- |
+A2 !p!(=Bcde) | (fA f4- | f2 e2 d2) | (e3 B Ld2) | (e3 B Ld2)!,! | (eG e4- | e2 d2 c2) | (d3 A Lc2) |
+(d3 A Lc2)!,! | (ac a4- | a2 g2 f2) | (e3 B Ld2) | (e3 B Ld2)!,! | !mf!!<(!Lc2 Ld2 Le2 | Lf2 Lg2 !<)!La2 | !f!bc b2 Le2 |
+Lf2!,! !p!(=Bcde) | (fA f4- | f2 e2 d2) | (e3 B Ld2) | (e3 B Ld2)!,! | (eG e4- | e2 d2 c2) | (d3 A Lc2) |
+(d3 A Lc2)!,! | (ac a4- | a2 g2 f2) | (e3 B Ld2) | (e3 B Ld2)!,! | !mf!!<(!Lc2 Ld2 Le2 | Lf2 Lg2 !<)!La2 | !f!bc b2 Le2 |
+Lf2 z2 !p!E2 | [K:C] !<(!(E2 A3 c | !<)!e6) | !mf!(c'2 b3 a | e6)!,! | !p!(g2 f3 d | B6) | (d2 c3 B |
+A6)!,! | !<(!(E2 A3 c | !<)!e6) | !mf!(c'2 b3 a | e6)!,! | !p!(B2 ^A2 B2) | {d}(c4 B2) | !f!A6- |
+A2 z2 !p!E2 | !<(!(E2 A3 c | !<)!e6) | !mf!(c'2 b3 a | e6)!,! | !p!(g2 f3 d | B6) | (d2 c3 B |
+A6)!,! | !<(!(E2 A3 c | !<)!e6) | !mf!(c'2 b3 a | e6)!,! | !p!(B2 ^A2 B2) | {d}(c4 B2) | !f!A6- |
+A2 z2 !p!C2 | [K:F]!p!(A6- | A2 ^G2 A2) | (C6- | C2 F2 G2) | !<(!(A2 ^G2 A2) | (A2 d3 !<)!c) | !>(!(c6 |
+!>)!B2) z4 | (G6- | G2 ^F2 G2) | (C6- | C2 E2 F2) | (G2 ^F2 G2) | !<(!(B2 e3 d) | !<)!c6!,! |
+!mf!!>(!(c2 =B2 !>)!_B2) | !p!(A6- | A2 ^G2 A2) | (C6- | C2 F2 G2) | !<(!(A2 ^G2 A2) | (a2 g3 !<)!f) | !>(!(e6 |
+!>)!d2) z4 | !f!(e2 d2 ^F2 | G2 B2 e2) | (d2 c2 E2 | F2 A2 d2) | (c2 B2 E2) | (A4 G2) | F6- |
+F2 z2 !p!G2 | [K:C] !<(!(G2 c3 e | !<)!g6) | .a.g.f.e.d.c | (c2 .B)z.Bz | !<(!(G2 B3 d | !<)!f6) | .b.a.g.f.e.d |
+(d2 .c)z.cz | !<(!(G2 c3 e | !<)!g6) | .a.g.f.e.d.c | (B2 .A)z.Az | !<(!(A2 d3 f | !<)!a6) | !ff!.b.a.g.f.e.d |
+.c2 z2 !p!G2 | !<(!(G2 c3 e | !<)!g6) | .a.g.f.e.d.c | (c2 .B)z.Bz | !<(!(G2 B3 d | !<)!f6) | .b.a.g.f.e.d |
+(d2 .c)z.cz | !<(!(G2 c3 e | !<)!g6) | .a.g.f.e.d.c | (B2 .A)z.Az | !<(!(A2 d3 f | !<)!a6) | !ff!.b.a.g.f.e.d |
+.c2 z2 !p!C2 | [K:F]!mf!(A6- | A2 ^G2 A2) | (C6- | C2 F2 G2) | !<(!(A2 ^G2 A2) | (A2 d3 !<)!c) | !>(!(c6 |
+!>)!B2) z4 | (G6- | G2 ^F2 G2) | (C6- | C2 E2 F2) | (G2 ^F2 G2) | !<(!(B2 e3 d) | !<)!c6!,! |
+!mf!!>(!(c2 =B2 !>)!_B2) | !p!(A6- | A2 ^G2 A2) | (C6- | C2 F2 G2) | !<(!(A2 ^G2 A2) | (a2 g3 !<)!f) | !>(!(e6 |
+!>)!d2) z4 | !f!(e2 d2 ^F2 | G2 B2 e2) | (d2 c2 E2 | F2 A2 d2) | (c2 B2 E2) | (A4 G2) | "^rit."F6- |
+F2 z4 |]

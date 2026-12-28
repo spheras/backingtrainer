@@ -1,0 +1,21 @@
+{
+  "title": "Waltz (Album for the young)",
+  "subtitle": "Op. 39 no. 8 · originally for piano, in E flat",
+  "composer": "Piotr Ilyich Tchaikovsky",
+  "collection": "With the teacher",
+  "key": "F",
+  "bpm": 160,
+  "beat": 1,
+  "level": 3,
+  "pedal": false,
+  "palette": ["#2a1a3e", "#c9749a", "#fbe8d6"],
+  "ambience": "snow",
+  "trim": {"cb": -1},
+  "about": "A ballroom of dolls. The tune waits for the first beat to pass and leans on the second: listen to the bass, and answer. The long note takes the weight and the short one runs to the next. In the middle a fiddle and a drone play a peasant dance, with accents where nobody expects them, two by two against the three of the waltz. Then the ball comes back.",
+  "rights": "Work in the public domain, by Piotr Ilyich Tchaikovsky (1840–1893). Copied note by note for this app from an old edition (G. Schirmer, New York, 1904), in the Internet Archive, and compared with a transcription in the public domain. Changed for this app: a tone higher, with the upper voice for the melodica and the rest whole on the piano; the double bass, which doubles the piano, and the triangle are ours.",
+  "es": {
+    "title": "Vals (Álbum de la juventud)",
+    "subtitle": "Op. 39 n.º 8 · original para piano, en mi bemol",
+    "about": "Un salón de baile de muñecas. La melodía deja pasar el primer tiempo y se apoya en el segundo: escucha el bajo y contéstale. La nota larga lleva el peso y la corta corre hacia la siguiente. En el centro, un violín y una nota de gaita tocan un baile de pueblo, con acentos donde nadie los espera, de dos en dos contra el tres del vals. Después vuelve el baile."
+  }
+}

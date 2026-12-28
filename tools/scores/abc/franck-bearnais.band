@@ -1,0 +1,22 @@
+% The harmonium has all the rest of what Franck wrote, as it is in the print: the tune alone is the melodica's.
+L:1/8
+K:G
+M:3/4
+V:rh organ w=0.7
+!p!(D6 | G6- | G6- | G6) |
+(G6 | F6 | G6) | (D6 |
+G6- | G6- | G6) | (=F4 E2 |
+^F G E2 F2 | G6) | !f!(E6- | E6 |
+D6) | !pp!(D6 | C2 D2 =E2) | (A, =B, D C B, C |
+!p!B, C ^C D E =C | B, D F G ^G A | ^A B B =A A G | G F F E D E) |
+(=F4 E2 | ^F G E G F2 | G6) | !pp!(d4 ^d2 |
+e4 c2 | B6) |]
+V:lh organ clef=bass
+!p!(B, G, B, G, C G, | D4 E2 & x G, A, G, x G, | B,2 C4 & x G, x G, A, G,- | D G E D B, C) & G,2 z4 |
+(D G, B, G, C2- & x4 x C, | C B, A, B, C D & D,6 | B, A, G, D, B,, A,,) & G,2 z4 | (G,, G, B, G, C G, |
+D4 E2 & x G, A, G, x G, | B,2 C4 & x G, x G, A, G,- | D G E D B, C) & G,2 z4 | (D G, B, G, C2- & x4 x C, |
+C B, A, B, C D & D,6) | (B, A, G, B, G, F, & G,2 z4 | !f!B,2 A,2 G,2) & E,6 | (G,6 & C,4 ^C,2 |
+B,4 A,2) & D,6 | !pp!(G,6- & _B,,2 A,,2 G,,2 | G,6 & _E,2 D,2 ^C,2 | [D,F,]6) |
+!p!(G,4 F,2 & G,2 B,,2 D,2 | G,2 D4- & G,6- | D2 ^C4 & G,6- | D2 =C2 B, C) & G,6 |
+(D G, B, G, C2- & x4 x C, | C B, A, B, C D & D,6) | (B, A, G,4) & G,6 | !pp!!to:.8!(B6- & G6 |
+B ^G A E F2 & C4 D2 | [G,G]6) |]

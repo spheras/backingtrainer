@@ -1,0 +1,21 @@
+% Tchaikovsky, Waltz, Album for the young op. 39 no. 8
+% The upper voice of the piano, copied from an old edition (A. Ruthardt, G. Schirmer, New York 1904), Internet Archive (albumforyoungtwe00tcha), and compared with PDMX QmPYa6XPh. A tone higher (print: E flat).
+X:1
+T:Waltz
+C:P. I. Tchaikovsky
+M:3/4
+L:1/8
+K:F
+V:1
+"^Vivace"!p!z6 | z2 L(A3B | c)z L(d3e | g)z L(f3d | c6) | z2 (d3!<(!!<)!A | !>(!c4 !>)!B2) | z2 (c3!<(!!<)!G |
+!>(!B4 !>)!A2) | z2 L(A3B | c)z L(d3e | g)z L(f3d | c6) | z2 (=B3!<(!!<)!A | !>(!e4 !>)!^G2) | z2 L(^F3^G |
+L^G4 A2) | z2 !mf!L(c3a | b)z L(d3e | f)z (Ad).A.d | .ez (Be).B.e | .cz L(c3a | b)z L(d3e |
+!<(!f)z (fe).d.c | .=Bz (gf).e.!<)!d | .cz !f!L(c3a | _b)z L(d3e | f)z (Ad).A.d | .ez (Be).B.e |
+.cz L(c3a | b)z L(d3e | f)z (ABc^c | .d)z (^cd^de | .f)z !f!(fefg | a)z L(d2 f2) |
+L(^c2 e2) L(B2 | ^c2) L(G2 B2 | A)z (fefg | a)z L(d2 f2) | L(^c2 e2) L(B2 | ^c2) L(c4 | d)z (fefg |
+a)z L(d2 f2) | L(^c2 e2) L(B2 | ^c2) L(G2 B2 | A)z (fefg | .a)z L(d2 f2) | L(^c2 e2) L(B2 | ^c2) L(c4 |
+d)z !dim!(A^GA^c | .d)z (A^GA^c | .d)z (A^GA^c | .d)z !p!L(A3B | c)z L(d3e | g)z L(f3d | c6) |
+z2 (d3!<(!!<)!A | !>(!c4 !>)!B2) | z2 (c3!<(!!<)!G | !>(!B4 !>)!A2) | z2 L(A3B | c)z L(d3e | g)z L(f3d | c6) | z2 (=B3!<(!!<)!A |
+!>(!e4 !>)!^G2) | z2 L(^F3^G | L^G4 A2) | z2 !mf!L(c3a | b)z L(d3e | f)z (Ad).A.d | .ez (Be).B.e |
+.cz L(c3a | b)z L(d3e | !<(!f)z (fe).d.c | .=Bz (gf).e.!<)!d | .cz !f!L(c3a | b)z L(d3e |
+f)z (Ad).A.d | .ez (Be).B.e | .cz L(c3a | b)z L(d3e | f)z (ABc^c | .d)z (^cd^de | .f)z z2 Hz2 |]

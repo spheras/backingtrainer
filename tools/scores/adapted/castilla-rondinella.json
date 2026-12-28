@@ -1,0 +1,21 @@
+{
+  "title": "Rondinella",
+  "subtitle": "Pasillo from Colombia · originally for piano",
+  "composer": "Alberto Castilla",
+  "collection": "With the teacher",
+  "key": "C",
+  "bpm": 138,
+  "beat": 1,
+  "level": 3,
+  "pedal": false,
+  "palette": ["#123a3c", "#e0823d", "#fdeecb"],
+  "ambience": "petals",
+  "trim": {"rh": 2, "cb": -1},
+  "about": "A pasillo, the quick waltz of the Andes in Colombia. Alberto Castilla founded the conservatory of Ibagué, the city of music. “Rondinella” is “swallow” in Italian, and the tune darts about like one. It nearly always comes in after a rest: count that rest, listen to the piano, and answer. It is also your place to breathe. Learn it slowly, with short, light notes.",
+  "rights": "Work in the public domain, by Alberto Castilla (1878–1937). The notes come from a transcription for piano of the MuseScore community (CC0), as gathered in the PDMX collection of public domain music. Changed for this app: the tune is for the melodica, the chords of the right hand are for the guitar and the left hand is whole on the piano, with a double bass that doubles it; a few slips in the bass are put right, and the slurs and the dynamics are ours.",
+  "es": {
+    "title": "Rondinella",
+    "subtitle": "Pasillo de Colombia · original para piano",
+    "about": "Un pasillo, el vals rápido de los Andes de Colombia. Alberto Castilla fundó el conservatorio de Ibagué, la ciudad de la música. «Rondinella» significa «golondrina» en italiano, y la melodía revolotea como una de ellas. Casi siempre entra después de un silencio: cuéntalo, escucha el piano y contéstale. Ese es también tu sitio para respirar. Apréndela despacio, con notas cortas y ligeras."
+  }
+}

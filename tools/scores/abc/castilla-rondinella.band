@@ -1,0 +1,48 @@
+% The accompaniment of the transcription (PDMX QmXHK68rn), whole: its left hand on the piano, and the chords of its right hand on the lute stop, which here is the tiple and the guitar. The double bass doubles.
+% Put right, where the two notes of an octave did not agree with each other nor with the harmony of the same tune elsewhere: the bass of bars 9 to 12, 23, 39, 55, 63, 71 and 79; and in bars 29 and 45 the fourth quaver has E, not F, over F sharp.
+M:3/4
+L:1/8
+K:C
+V:rh lute
+!mf!z6 | z z z C C2 | z z e2 d c & z3 E E2 | e4 [Dd]2 & z3 D z2 |
+z z z z z z | z z z z z2 | z z d2 c B & z3 D D2 | e4 [Ec]2 & z3 E z2 |
+!f!z z z z z z | z z z z z2 | z2 e2 d c | _B4 [DA]2 & z3 D z2 |
+z z z z z z | z z z z z z | z z z z z z | !at!z3 [CEG] [CEG]2 |
+!p!z2 C2 _D2 | F2 F F F2 | z2 [FG]2 [FG]2 | E2 E E E2 |
+z z F2 _G2 | F2 F F F2 | z2 E2 ^D2 | E2 E E E2 |
+!mp!z2 D2 _D2 | F2 F F F2 | z2 [FG]2 [FG]2 | E2 E E E2 |
+z z E2 ^D2 | E F G A G2 | z z z z z z | G2 z G G2 |
+!mf!z2 C2 _D2 | F2 F F F2 | z2 [FG]2 [FG]2 | E2 E E E2 |
+z z F2 _G2 | F2 F F F2 | z2 E2 ^D2 | E2 E E E2 |
+!mp!z2 D2 _D2 | F2 F F F2 | z2 [FG]2 [FG]2 | E2 E E E2 |
+z z E2 ^D2 | E F G A G2 | z z z z z z | G2 z G G2 |
+!f!z2 [Gc]2 [G_B]2 | [FA]2 F F A2 | z2 [GB]2 [GB]2 | [EG]2 E F G2 |
+z2 G2 _G2 | F F F F F2 | z2 z2 ^D2 | E E E E E2 |
+!mf!z2 [Gc]2 [G_B]2 | [FA] [FA] F G A2 | z z [GB]2 [GB]2 | [EG] [EG] E F G2 |
+z2 G2 z2 | z2 C2 z2 | z2 A2 z z | E2 z [CEG] [CEG]2 |
+!f!z2 [Gc]2 [G_B]2 | [FA]2 F F A2 | z2 [GB]2 [GB]2 | [EG]2 E F G2 |
+z2 G2 _G2 | F F F F F2 | z2 z2 ^D2 | E E E E E2 |
+!f!z2 [Gc]2 [G_B]2 | [FA] [FA] F G A2 | z z [GB]2 [GB]2 | [EG] [EG] E F G2 |
+!<(!z2 G2 z2 | z2 C2 z2 | !<)!!to:.9!z2 A2 z z | !ff!E2 z [CEG] [CEG]2 |]
+V:lh piano clef=bass w=0.85
+[G,,G,]6 | [C,,C,] [C,,E,] z [E,G,] [E,G,]2 | ^C, C, z [G,A,] [G,A,]2 | D, D, z [F,A,] [F,A,]2 |
+[A,,G,]3 [F,G,B,] [F,G,B,]2 | D, D, z [G,B,] [G,B,]2 | B,, B,, z G, G,2 | C, C, z G, G,2 |
+[G,,G,] [G,,G,] z [F,,F,] [F,,F,] z | [E,,E,] [E,,E,] z [C,,C,] [C,,C,]2 | [^C,,^C,] [C,,C,] z [A,,,A,,] [A,,,A,,]2 | [D,,D,] [D,,D,] z [F,A,] [F,A,]2 |
+[B,,_A,] [B,,A,] z [F,,F,] [F,,F,]2 | [E,,E,] [E,,E,] z [G,,G,] [G,,G,]2 | [D,,D,] [D,,D,] z [G,,G,] [G,,G,] z | [C,,C,]2 z [C,G,] [C,G,]2 |
+z2 [E,,E,]2 [_E,,_E,_B,]2 | B,2 z [G,,,G,,] [G,,,G,,] z & [D,,D,] [D,,D,] z4 | [D,,D,] [D,,D,] z [G,,,G,,] [G,,,G,,] z | [C,,C,] [C,,C,] z [G,,,G,,] [G,,,G,,] z |
+[E,,E,] [E,,E,] z [_E,,_E,] [E,,E,] z | [D,,D,] [D,,D,] z [G,,G,] [G,,G,]2 | [D,,D,] [D,,D,] z [G,,,G,,] [G,,,G,,]2 | [C,,C,] [C,,C,] z [G,,,G,,] [G,,,G,,]2 |
+[E,,E,]4 [_E,,_E,_B,]2 & z2 B,2 z2 | B,2 z [G,,,G,,] [G,,,G,,] z & [D,,D,] [D,,D,] z4 | [D,,D,] [D,,D,] z [G,,,G,,] [G,,,G,,] z | [C,,C,] [C,,C,] z [G,,,G,,] [G,,,G,,] z |
+A,, G,, ^F,,2 [B,,,B,,]2 | [E,,E,] [E,,E,] z [E,,E,] [E,,E,]2 | [^D,,^D,] [D,,D,] z [B,,,B,,] [B,,,B,,]2 | [E,,E,]2 z [E,,E,] [E,,E,]2 |
+z2 [E,,E,]2 [_E,,_E,_B,]2 | B,2 z [G,,,G,,] [G,,,G,,] z & [D,,D,] [D,,D,] z4 | [D,,D,] [D,,D,] z [G,,,G,,] [G,,,G,,] z | [C,,C,] [C,,C,] z [G,,,G,,] [G,,,G,,] z |
+[E,,E,] [E,,E,] z [_E,,_E,] [E,,E,] z | [D,,D,] [D,,D,] z [G,,G,] [G,,G,]2 | [D,,D,] [D,,D,] z [G,,,G,,] [G,,,G,,]2 | [C,,C,] [C,,C,] z [G,,,G,,] [G,,,G,,]2 |
+[E,,E,]4 [_E,,_E,_B,]2 & z2 B,2 z2 | B,2 z [G,,,G,,] [G,,,G,,] z & [D,,D,] [D,,D,] z4 | [D,,D,] [D,,D,] z [G,,,G,,] [G,,,G,,] z | [C,,C,] [C,,C,] z [G,,,G,,] [G,,,G,,] z |
+A,, G,, ^F,,2 [B,,,B,,]2 | [E,,E,] [E,,E,] z [E,,E,] [E,,E,]2 | [^D,,^D,] [D,,D,] z [B,,,B,,] [B,,,B,,]2 | [E,,E,]2 z [E,,E,] [E,,E,]2 |
+[C,,C,]4 [C,,C,]2 | [D,,D,] [D,,D,] z [A,,A,] [A,,A,] z | [G,,G,] [G,,G,] z [F,,F,] [F,,F,] z | [E,,E,] [E,,E,] z [C,,C,] [C,,C,] z |
+[E,,E,] [E,,E,] z [_E,,_E,] [E,,E,]2 | [D,,D,] [D,,D,] z [G,,G,] [G,,G,]2 | [G,,,G,,]2 [A,,,A,,B,]2 [B,,,B,,]2 | [C,,C,] [C,,C,] z [E,,E,] [E,,E,]2 |
+[C,,C,]4 [^C,,^C,]2 | [D,,D,] [D,,D,] z [A,,A,] [A,,A,] z | [G,,G,] [G,,G,] z [F,,F,] [F,,F,]2 | [E,,E,] [E,,E,] z [G,,G,] [G,,G,] z |
+[C,,C,] [C,,C,] z [E,,E,] [E,,E,]2 | [F,,F,] [F,,F,] z [D,,D,] [D,,D,]2 | [B,,,B,,] [B,,,B,,] z [G,,,G,,] [A,,,A,,] [B,,,B,,] | [C,,C,]2 z [C,G,] [C,G,]2 |
+[C,,C,]4 [C,,C,]2 | [D,,D,] [D,,D,] z [A,,A,] [A,,A,] z | [G,,G,] [G,,G,] z [F,,F,] [F,,F,] z | [E,,E,] [E,,E,] z [C,,C,] [C,,C,] z |
+[E,,E,] [E,,E,] z [_E,,_E,] [E,,E,]2 | [D,,D,] [D,,D,] z [G,,G,] [G,,G,]2 | [G,,,G,,]2 [A,,,A,,B,]2 [B,,,B,,]2 | [C,,C,] [C,,C,] z [E,,E,] [E,,E,]2 |
+[C,,C,]4 [^C,,^C,]2 | [D,,D,] [D,,D,] z [A,,A,] [A,,A,] z | [G,,G,] [G,,G,] z [F,,F,] [F,,F,]2 | [E,,E,] [E,,E,] z [G,,G,] [G,,G,] z |
+[C,,C,] [C,,C,] z [E,,E,] [E,,E,]2 | [F,,F,] [F,,F,] z [D,,D,] [D,,D,]2 | [B,,,B,,] [B,,,B,,] z [G,,,G,,] [A,,,A,,] [B,,,B,,] | [C,,C,]2 z [C,G,] [C,G,]2 |]
+V:cb pcb =lh

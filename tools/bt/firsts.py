@@ -1,5 +1,7 @@
 """Pieces for the first years that were written to be played together, copied from their prints: rounds and duets (DUOS, which duos.py plays) and tunes with the part of
-the teacher or of a small band (WITH, for recital.py). Their scores are in scores/abc. Those of the collection “With the teacher” go to the library of the melodica (bt/shelf.py)."""
+the teacher or of a small band (WITH, for recital.py). Their scores are in scores/abc. Those of the collection “With the teacher” go to the library of the melodica (bt/shelf.py); what is for the recorder is in recorder.py."""
+
+from . import recorder
 
 BEYER = dict(
     composer="Ferdinand Beyer",
@@ -520,5 +522,50 @@ BAND = [
     ),
 ]
 
-DUOS = BARTOKS + FLUTE + ROUNDS
-WITH = PRINTS + DIABELLI + BAND
+MOZART = dict(
+    composer="Wolfgang Amadeus Mozart",
+    collection="With the teacher",
+    palette=("#2c2a52", "#8f8ccb", "#fff0cf"),
+    rights="Work in the public domain, by Wolfgang Amadeus Mozart (1756–1791). Typed for this app from the complete edition of his works (Mozarts Werke, series 15, Breitkopf & Härtel, Leipzig, 1882). Changed for the melodica: it is written a fifth lower, in F, and the notes of the second part that would fall out of the keyboard go up an octave; some of the dynamics and slurs are ours",
+)
+MOZARTS = [  # three of the twelve duos K. 487; the print has only these
+    dict(
+        MOZART,
+        id="mozart-duo-allegro",
+        abc="mozart-duo-allegro",
+        level=4,
+        title="Allegro for two",
+        subtitle="From the twelve duos K. 487 · originally for two horns",
+        bpm=96,
+        ambience="confetti",
+        rights=MOZART["rights"] + ".",
+        about="Two friends who walk in step: when one runs, the other keeps time with short, even notes. In the second part they chase each other, and the long notes hang over the bar line: hold them and count inside. Learn both parts, and then change over.",
+    ),
+    dict(
+        MOZART,
+        id="mozart-duo-andante",
+        abc="mozart-duo-andante",
+        level=5,
+        title="Andante for two",
+        subtitle="From the twelve duos K. 487 · originally for two horns",
+        bpm=58,
+        ambience="stars",
+        rights=MOZART["rights"] + "; the little notes with no time of their own are written out in full.",
+        about="The first voice sings and the second answers with a few notes, as a cello would. The semiquavers go up in little steps of two: think of a staircase, not of a race, and practise them slowly with the same fingers each time. Leave the notes before a rest round, never cut.",
+    ),
+    dict(
+        MOZART,
+        id="mozart-duo-menuetto",
+        abc="mozart-duo-menuetto",
+        level=5,
+        title="Minuet for two",
+        subtitle="From the twelve duos K. 487 · originally for two horns",
+        bpm=88,
+        ambience="petals",
+        rights=MOZART["rights"] + ". After the trio, the minuet is written out again without its repeats.",
+        about="A proud dance in three, with a quiet trio in the middle and the dance once more at the end. The long scales climb right up to the last C of the keyboard: take a good breath before them and let them grow. In the trio play softly and close together; there are groups of three notes in one beat, first in one voice and then in the other.",
+    ),
+]
+
+DUOS = BARTOKS + MOZARTS + FLUTE + ROUNDS + recorder.DUOS
+WITH = PRINTS + DIABELLI + BAND + recorder.WITH

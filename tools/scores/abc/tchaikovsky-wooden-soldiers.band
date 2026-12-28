@@ -1,0 +1,32 @@
+% lh is the whole of Tchaikovsky's left hand, and rh the notes that his right hand has under the tune, both on the piano. The plucked violas, which double the left hand, and the snare drum are ours.
+M:2/4
+L:1/8
+K:D
+V:lh piano
+!pp![DF] z z2 | L([DG]3/2F/2 G) z/ (E/ | [DF]) z z2 | L([DG]3/2F/2 G) z/ (E/ | [DF]) z A z | d z z2 | [DA] z z2 | A A/A/ A A | 
+[DF] z z2 | L([DG]3/2F/2 G) z/ (E/ | [DF]) z z2 | L([DG]3/2F/2 G) z/ (E/ | [DF]) z A z | d z D z | (E4 | A,) A,/A,/ A, A, |
+!p![A,C] z z2 | [A,D=F]4 | [A,CE] z z2 | [A,D=F]4 | !<(![A,CE] z [E^G] z | [C^E] z !<)!F z | [B,F] z z2 | E z/ (D/ C) z/ (B,/ |
+!mf![A,C]) z z2 | [A,D=F]4 | [A,CE] z z2 | [A,D=F]4 | !<(![A,CE] z [E^G] z | [C^E] z !<)!F z | !>(![B,F] z [=E^G] !>)!z | A, z/ (A,/ B,) z/ (C/ |
+!p![DF]) z z2 | L([DG]3/2F/2 G) z/ (E/ | [DF]) z z2 | L([DG]3/2F/2 G) z/ (E/ | [DF]) z A z | d z z2 | [DA] z z2 | A A/A/ A A | 
+!pp![DF] z z2 | L([DG]3/2F/2 G) z/ (E/ | [DF]) z z2 | L([DG]3/2F/2 G) z/ (E/ | [DF]) z A z | d z B z | [GB] z [Ac] z | D z Hz2 |]
+V:rh piano w=0.8
+!pp!A z z2 | z4 | A z z2 | z4 | A z c z | z2 d z | e z/ (d/ c) z/ (B/ | c) z z2 |
+A z z2 | z4 | A z z2 | z4 | A z c z | z2 d z | c z/ (B/ A) z/ ^G/ | z4 |
+!p!E z z2 | z4 | z4 | z4 | z4 | ^G z A z | B z z2 | z4 |
+!mf!E z z2 | z4 | z4 | z4 | z4 | ^G z A z | B z z2 | z4 |
+!p!A z z2 | z4 | A z z2 | z4 | A z c z | z2 d z | e z/ (d/ c) z/ (B/ | c) z z2 |
+!pp!A z z2 | z4 | A z z2 | z4 | A z c z | z2 d z | z4 | z4 |]
+V:va pvla w=0.8
+!pp!D z z2 | D3/2F/2 G z/ E/ | D z z2 | D3/2F/2 G z/ E/ | D z A z | d z z2 | D z z2 | A A/A/ A A | 
+D z z2 | D3/2F/2 G z/ E/ | D z z2 | D3/2F/2 G z/ E/ | D z A z | d z D z | E4 | A, A,/A,/ A, A, |
+!p!A, z z2 | A,4 | A, z z2 | A,4 | !<!A, z E z | C z !<!F z | B, z z2 | E z/ D/ C z/ B,/ |
+!mf!A, z z2 | A,4 | A, z z2 | A,4 | !<!A, z E z | C z !<!F z | !>!B, z =E !>!z | A, z/ A,/ B, z/ C/ |
+!p!D z z2 | D3/2F/2 G z/ E/ | D z z2 | D3/2F/2 G z/ E/ | D z A z | d z z2 | D z z2 | A A/A/ A A | 
+!pp!D z z2 | D3/2F/2 G z/ E/ | D z z2 | D3/2F/2 G z/ E/ | D z A z | d z B z | G z A z | D z Hz2 |]
+V:dr perc w=0.6
+!pp!z4 | z4 | z4 | z4 | z4 | z4 | z4 | D,, D,,/D,,/ D,, D,, |
+z4 | z4 | z4 | z4 | z4 | z4 | z4 | D,, D,,/D,,/ D,, D,, |
+!p!D,, z z2 | z4 | D,, z z2 | z4 | D,, z z2 | z4 | D,, z z2 | D,, D,,/D,,/ D,, z |
+!mf!D,, z z2 | z4 | D,, z z2 | z4 | D,, z z2 | z4 | D,, z z2 | D,, D,,/D,,/ D,, D,, |
+!p!z4 | z4 | z4 | z4 | z4 | z4 | z4 | D,, D,,/D,,/ D,, D,, |
+!pp!D,, z D,, z | D,, D,,/D,,/ D,, z | D,, z D,, z | D,, D,,/D,,/ D,, z | D,, z D,, z | D,, D,,/D,,/ D,, z | D,,/D,,/D,,/D,,/ D,,/D,,/D,,/D,,/ | D,, z Hz2 |]

@@ -1,0 +1,29 @@
+% Leon Jessel, Parade of the Wooden Soldiers (Die Parade der Zinnsoldaten) op. 123
+% Copied from the piano edition of Edw. B. Marks (Jos. W. Stern & Co., New York, 1911; plate 7005), scanned by the Internet Archive (sm_paradeofthewoodensoliders). 134 bars, all of them.
+% Made easier: the rest and two demisemiquavers of the second tune are two semiquavers; the bass tune in A minor comes to the melodica two octaves up; the last chromatic run is the band's.
+X:1
+T:Parade of the Wooden Soldiers
+C:Leon Jessel
+M:2/4
+L:1/8
+K:C
+V:1
+"^Allegretto grazioso"!mf!G/G/ | .G.E .FG/G/ | .G.^C .DG/G/ | !>(!.G.E .F!>)!.^C | .D z z !p!G/G/ | % 0
+.E.G .GG/G/ | .F.G .GG/G/ | !<(!(EG B!<)!A) | .G/.^F/.=F/.E/ .DG/G/ | .E.G .GG/G/ | .D.B .BB/B/ | LA z Ld z | .G z z !mf!g/g/ | % 5
+.e.g .gg/g/ | .f.g .gg/g/ | !<(!(eg b!<)!a) | .g/.^f/.=f/.e/ .dg/g/ | .e.g .gg/g/ | .d.b .bb/b/ | La z Ld z | g2 z "^Più mosso"G/G/ | % 13
+.A.A .A.A | (A/G/F/E/ D/E/F/G/) | A(F/A/ .G)(E/G/ | .F).E .D !<(!F/F/ | .G.G .G.!<)!G | (G/F/E/D/ C/D/E/F/) | G(E/G/ .F)(D/F/ | .E).D .C!,! !mf!G/G/ | % 21
+"^rit."MGME MFG/G/ | MGM^C MDG/G/ | MGME MFM^C | D z z "^Tempo I"!p!G/G/ | % 29
+.E.G .GG/G/ | .F.G .GG/G/ | !<(!(EG B!<)!A) | .G/.^F/.=F/.E/ .DG/G/ | .E.G .GG/G/ | .D.B .BB/B/ | LA z Ld z | .G z z !f!g/g/ | % 33
+.e.g .gg/g/ | .f.g .gg/g/ | !<(!(eg b!<)!a) | .g/.^f/.=f/.e/ .dg/g/ | .e.g .gg/g/ | .f.a .ac/c/ | Le z Ld z | Lc z Lc z || % 41
+[K:F]Z | Z | Z | Z | % 49
+"^con tenerezza"!p!(c/f/.A) .d.c | (c/f/.A) .d.c | .cc/c/ .c.f | (fe) e2!,! | (c/g/.B) .d.c | (c/g/.B) .d.c | .cc/c/ .c.g | (gf) f2!,! | % 53
+(c/f/.A) .d.c | (c/f/.A) .d.c | !<(!.cc/c/ .c!<)!.f | (fe) e2!,! | (E/A/.E) (E/A/.E) | (E/A/.E) (E/A/.E) | .e.e e/d/c/=B/ | A2 LA z | % 61
+!mf!(c/f/.A) .d.c | (c/f/.A) .d.c | .cc/c/ .c.f | (fe) e2!,! | (c/g/.B) .d.c | (c/g/.B) .d.c | .cc/c/ .c.g | (gf) f2!,! | % 69
+(c/f/.A) .d.c | (c/f/.A) .d.c | .cc/c/ .c.f | (fe) e2!,! | !cresc!(e/a/.e) (e/a/.e) | (e/a/.e) (e/a/.e) | .e.e e/d/c/=B/ | .A.A .A z | % 77
+!f!M=B2 .E.B | Mc2 .A.c | .=B.d .c.B | .c.=B .A.A | M=B2 .E.B | Mc2 .A (A/c/ | .e)e/e/ .e.d | !<(!.c.=B .A!<)! z | % 85
+!f!(c/f/.A) .d.c | (c/f/.A) .d.c | .cc/c/ .c.f | (fe) e2!,! | (c/g/.B) .d.c | (c/g/.B) .d.c | .cc/c/ .c.g | (gf) f2!,! | % 93
+(c/f/.A) .d.c | (c/f/.A) .d.c | .cc/c/ .c.a | (ag) g2!,! | .ff/f/ .f.d | .d.c ._B.A | (G/A/B/c/) .d.e | .f z Lf !p!G/G/ || % 101
+[K:C].G.E .FG/G/ | .G.^C .DG/G/ | .G.E .F.^C | .D z z !p!G/G/ | % 109
+.E.G .GG/G/ | .F.G .GG/G/ | !<(!(EG B!<)!A) | .G/.^F/.=F/.E/ .DG/G/ | .E.G .GG/G/ | .D.B .BB/B/ | LA z Ld z | G2 z !f!g/g/ | % 113
+.e.g .gg/g/ | .f.g .gg/g/ | !<(!(eg b!<)!a) | .g/.^f/.=f/.e/ .dg/g/ | .e.g .gg/g/ | .f.a La z | % 121
+"^Allegro"Z | Z | Z | Z | !ff!LG z LB z | Lc z z2 | Me2 z2 | .c/.c/ z z2 |] % 127

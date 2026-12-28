@@ -1,0 +1,20 @@
+% The harmonium has all the rest of what Franck wrote, as it is in the print: the tune alone is the melodica's. In the first eight bars it plays the same tune an octave below.
+L:1/8
+K:F
+M:2/4
+V:rh organ w=0.75
+!p!z4 | z4 | z4 | z4 |
+[M:3/4]z6 | [M:2/4]z4 | z4 | [M:3/4]z6 |
+[M:2/4]!p!(F2 D2 | E2 F2) | (D2 B,2 | C2 D2) |
+[M:3/4](^C2 D2 A,2) | [M:2/4](A,2 =C2 | C2 =B,2) | [M:3/4](^C2 HD4) |
+[M:2/4]!mf!(^F4 | [M:3/4]=F6) | [M:2/4]!p!(E4 | [M:3/4]_E C B,4) |
+[M:2/4]!mf!(D2 _E D | ^C =E F2) | !p!(D2 _E D | ^C =E F2) |
+!pp!(A,2 !to:.8!=C2 | C2 =B,2) | [M:3/4](^C2 HD4) |]
+V:lh organ clef=bass
+!p!(A, A, D D | C2 A,2) | (D, D, E, E, | A, A, G,2) |
+[M:3/4](E, E,/F,/ D,2 A,,2) | [M:2/4](D, D, E, E, | A, A, G,2) | [M:3/4](E, E,/F,/ HD,4) |
+[M:2/4]!p!(D2 F,2 | A,2 D2) | (B,2 G,2 | F,2 B,2) |
+[M:3/4](A, G, F,4) & A,,2 D,4 | [M:2/4]([D,F,]2 [C,G,]2 | [F,,F,]2 [G,,D,]2) | [M:3/4]([A,,G,]2 H[D,F,]4) |
+[M:2/4]!mf!(A,2 C2 & D,4- | [M:3/4]B,2 C4) & D,2 F,4 | [M:2/4]!p!(G,2 B, G, & C,4- | [M:3/4]^F, _E, D,4) & C,2 G,,4 |
+[M:2/4]!mf!([G,B,]4- | [G,B,]2 [D,D]2) | !p!([G,B,]4- | [G,B,]2 [D,D]2) |
+!pp!([D,F,]2 [C,G,]2 | [F,,F,]2 [G,,D,]2) | [M:3/4]([A,,G,]2 H[D,F,]4) |]

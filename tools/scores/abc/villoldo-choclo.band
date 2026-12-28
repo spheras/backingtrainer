@@ -1,0 +1,45 @@
+% lh and ch are the left hand of the print (the basses a fifth lower, the chords a fourth higher), and rh the notes that its right hand has under the tune.
+% In bars 1 and 3 of the second part the print has an A in the chord of C7 (of F7 here), which must be a B flat. The violin is ours, and the double bass doubles.
+M:4/4
+L:1/8
+K:Gm
+V:lh piano clef=bass
+z3 |
+[G,,,G,,]3G,, z2 D,,2 | [G,,,G,,]3G,, z2 D,,2 | [G,,,G,,]3G,, z2 D,,2 | [^F,,,^F,,]3C, z2 D,,2 |
+[^F,,,^F,,]2z2 [A,,,A,,]2z2 | D,,3C, z2 D,,2 | [^F,,,^F,,]3A,, z2 D,,2 | [G,,,G,,]3G,, z2 D,,2 |
+[G,,,G,,]3G,, z2 D,,2 | [G,,,G,,]3G,, z2 [D,,D,]2 | [=B,,,=B,,]2z2 [G,,,G,,]2z2 | [C,,C,]3G,, z2 [G,,,G,,]2 |
+[C,,C,]3G,, z2 [C,,C,]2 | [B,,,B,,]3B,, z2 [D,,D,]2 | [A,,,A,,]3C, z2 [D,,D,]2 | G,,2 z2 z4 |:
+[F,,,F,,]3F,, z2 [F,,,F,,]2 | [B,,,B,,]3F,, z2 [F,,,F,,]2 | [C,,C,]3F,, z2 [F,,,F,,]2 | L[B,,,B,,]2 L[B,,,B,,]2 z4 | [D,,D,]3^F,, z2 D,,2 | G,,3B,, D,2 G,,2 | E,,2 z2 z2 E,,2 |[1 D,,2 z2 z4 :|[2 D,,2 z2 z4 ||
+[K:G]G,,3B,, D,2 D,,2 | A,,3C, D,2 D,,2 | F,,3C, D,2 D,,2 | G,,3B,, D,2 B,,2 | E,,3B,, z2 E,,2 | A,,3C, z2 C,2 | [A,,,A,,]3A,, z2 [A,,,A,,]2 | [D,,D,]3A,, z2 z2 |
+G,,3B,, D,2 D,,2 | A,,3C, D,2 D,,2 | F,,3C, D,2 D,,2 | G,,3B,, D,2 B,,2 | E,,3B,, z2 E,,2 | A,,3C, z2 C,2 | A,,2z2 D,,2z2 | G,,2 z2 z4 ||
+[K:Bb][G,,,G,,]3G,, z2 D,,2 | [G,,,G,,]3G,, z2 D,,2 | [G,,,G,,]3G,, z2 D,,2 | [^F,,,^F,,]3C, z2 D,,2 |
+[^F,,,^F,,]2z2 [A,,,A,,]2z2 | D,,3C, z2 D,,2 | [^F,,,^F,,]3A,, z2 D,,2 | [G,,,G,,]3G,, z2 D,,2 |
+[G,,,G,,]3G,, z2 D,,2 | [G,,,G,,]3G,, z2 [D,,D,]2 | [=B,,,=B,,]2z2 [G,,,G,,]2z2 | [C,,C,]3G,, z2 [G,,,G,,]2 |
+[C,,C,]3G,, z2 [C,,C,]2 | [B,,,B,,]3B,, z2 [D,,D,]2 | [A,,,A,,]3C, z2 [D,,D,]2 | L[G,,,G,,]2 z2 z4 |]
+V:ch piano w=0.8
+!mf!z3 |
+z4 [B,D]2 z2 | z4 [B,D]2 z2 | z4 [B,D]2 z2 | z4 [CD^F]2 z2 |
+z2 [CD^F]2 z2 [CDF]2 | z4 [CD^F]2 z2 | z4 [CD^F]2 z2 | z4 [B,DG]2 z2 |
+z4 [B,DG]2 z2 | z4 [B,DG]2 z2 | z2 [=B,DF]2 z2 [B,DF]2 | z4 [CE]2 z2 |
+z4 [CE]2 z2 | z4 [DG]2 z2 | z4 [CD^F]2 z2 | [DG]2 z2 z4 |:
+!f!z4 [CEF]2 z2 | z4 [B,DF]2 z2 | z4 [CEF]2 z2 | z2 L[B,DF]2 z4 | [A,C]2 z2 [A,CD]2 [^F,A,]2 | z4 z2 [B,D]2 | [G,B,^C]2 z2 z2 [G,B,C]2 |[1 [^F,A,D]2 z2 z4 :|[2 [^F,A,D]2 z2 z4 ||
+[K:G]!mp!z8 | z8 | z8 | z8 | z4 [E^G]2 z2 | z4 [EA]2 z2 | z4 [^CEA]2 z2 | z4 [=CDF]2 z2 |
+z8 | z8 | z8 | z8 | z4 [E^G]2 z2 | z4 [EA]2 z2 | z2 [A,^CG]2 z2 [A,=CDF]2 | [B,DG]2 z2 z4 ||
+[K:Bb]!p!z4 [B,D]2 z2 | z4 [B,D]2 z2 | z4 [B,D]2 z2 | z4 [CD^F]2 z2 |
+z2 [CD^F]2 z2 [CDF]2 | z4 [CD^F]2 z2 | z4 [CD^F]2 z2 | z4 [B,DG]2 z2 |
+z4 [B,DG]2 z2 | z4 [B,DG]2 z2 | z2 [=B,DF]2 z2 [B,DF]2 | z4 [CE]2 z2 |
+z4 [CE]2 z2 | z4 [DG]2 z2 | z4 [CD^F]2 z2 | L[B,DG]2 z2 z4 |]
+V:rh piano w=0.8
+z3 |
+z8 | z8 | z8 | z8 | z8 | z8 | z8 | z8 | z8 | z8 | z8 | z8 | z8 | z8 | z8 | z8 |:
+LA A2 A A z z2 | LB z z2 z4 | z8 | LB2 LA2 z4 | ^F F2 F F z z2 | G2 z2 z4 | z8 |[1 z8 :|[2 z8 ||
+[K:G]z8 | z8 | z8 | z8 | z8 | z8 | z8 | z8 | z8 | z8 | z8 | z8 | z8 | z8 | z8 | z8 ||
+[K:Bb]z8 | z8 | z8 | z8 | z8 | z8 | z8 | z8 | z8 | z8 | z8 | z8 | z8 | z8 | z8 | z8 |]
+V:vn svn w=0.8
+z3 |
+z8 | z8 | z8 | z8 | z8 | z8 | z8 | z8 | z8 | z8 | z8 | z8 | z8 | z8 | z8 | z8 |:
+z8 | z8 | z8 | z8 | z8 | z8 | z8 |[1 z8 :|[2 z8 ||
+[K:G]!mp!B8 | (c4 A4) | A8 | B8 | B8 | (c4 A4) | ^c8 | =c6 z2 |
+(B4 d4) | (e4 c4) | (A4 c4) | B8 | (B4 ^G4) | A8 | (A4 =G2) F2 | G2 z2 z4 ||
+[K:Bb]!p!B8 | (B4 d4) | d8 | (c4 A4) | (A4 c4) | c8 | (A4 c4) | B8 | B8 | (d4 g4) | (f4 d4) | e8 | (e4 c4) | (B4 d4) | (c4 A4) | G2 z2 z4 |]
+V:cb pcb =lh

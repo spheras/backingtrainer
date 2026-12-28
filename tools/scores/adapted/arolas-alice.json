@@ -1,0 +1,21 @@
+{
+  "title": "Alice",
+  "subtitle": "Tango milonga · originally for piano",
+  "composer": "Eduardo Arolas",
+  "collection": "With the teacher",
+  "key": "c",
+  "bpm": 120,
+  "beat": 1,
+  "level": 3,
+  "pedal": false,
+  "palette": ["#26101f", "#b5475d", "#f6dcc0"],
+  "ambience": "sparks",
+  "trim": {"vn": -2, "cb": -1},
+  "about": "Eduardo Arolas was called “the tiger of the bandoneon”, the instrument of the tango that breathes with bellows as the melodica breathes with you. The tune begins low and almost in secret, right after the beat: let the bass fall first and slip in. The second part bursts out, with short bites of tongue. In the trio, in C major, the run climbs from the lowest G: fill it with air from the first note.",
+  "rights": "Work in the public domain, by Eduardo Arolas (1892–1924). Copied note by note for this app from an old piano edition (Breyer Hermanos, Buenos Aires, about 1920), in the Internet Archive. Changed for this app: in notes twice as long, with the tune for the melodica, which takes the lower octave where the print has two and leaves the upper one to a violin; the left hand of the piano is whole, the double bass doubles it, and the slurs and accents are ours. The print goes back to the beginning before the trio and after it; here, only after it. In bar 10 of the trio the B is played flat, as its chord has it, although the print does not write the flat.",
+  "es": {
+    "title": "Alice",
+    "subtitle": "Tango milonga · original para piano",
+    "about": "A Eduardo Arolas lo llamaban «el tigre del bandoneón», el instrumento del tango, que respira con su fuelle como la melódica respira contigo. La melodía empieza grave y casi en secreto, justo después del pulso: deja que caiga primero el bajo y cuélate. La segunda parte estalla, con mordiscos cortos de lengua. En el trío, en do mayor, la escala sube desde el sol más grave: llénala de aire desde la primera nota."
+  }
+}

@@ -1,0 +1,29 @@
+% Alberto Castilla, Rondinella, pasillo
+% The tune of a transcription for piano of the MuseScore community (PDMX QmXHK68rn, CC0), with its repeats written out as it plays them. Slurs, dots, dynamics and accents are ours: it has none.
+X:1
+T:Rondinella
+C:Alberto Castilla
+M:3/4
+L:1/8
+K:C
+V:1
+"^Vivace"!mf!z(G ^FG AG | .E).G (ce g2) | z2 Lg2 (fe | g4 f2) | % 1
+z(G ^FG AG | .F).G (Bd f2) | z2 Lf2 (ed | g4 e2) | % 5
+!f!z(G ^FG AG | .E).G (ce g2) | z2 Lg2 (fe | g4 f2) | % 9
+z(g fe fg | .e)z (e^d ef | .d)z (d^c de | .c2) z.c Lc2 | % 13
+!p!z2 G2 G2 | G2 .G.G LA2 | z2 B2 B2 | A2 .A.c LA2 | % 17
+z2 c2 c2 | B2 .B.d LB2 | z2 B2 B2 | A2 .A.c LA2 | % 21
+!mp!z2 G2 G2 | G2 .G.^G LA2 | z2 B2 B2 | A2 .A.c LA2 | % 25
+z2 c2 c2 | .B.B (Bc B2) | z(B cB ^AB | .e2) z.e Le2 | % 29
+!mf!z2 G2 G2 | G2 .G.G LA2 | z2 B2 B2 | A2 .A.c LA2 | % 33
+z2 c2 c2 | B2 .B.d LB2 | z2 B2 B2 | A2 .A.c LA2 | % 37
+!mp!z2 G2 G2 | G2 .G.^G LA2 | z2 B2 B2 | A2 .A.c LA2 | % 41
+z2 c2 c2 | .B.B (Bc B2) | z(B cB ^AB | .e2) z.e Le2 | % 45
+!f!z2 e2 e2 | (e2 .d).e Lf2 | z2 d2 d2 | (d2 .c).d Le2 | % 49
+z2 c2 c2 | .c.B (dB A2) | z2 A2 A2 | .A.G (cA G2) | % 53
+!mf!z2 e2 e2 | .e.e .d.e Lf2 | z2 d2 d2 | .d.d .c.d Le2 | % 57
+z2 Lc2 z2 | z2 LA2 z2 | z2 Lf2 z2 | .c2 z.c Lc2 | % 61
+!f!z2 e2 e2 | (e2 .d).e Lf2 | z2 d2 d2 | (d2 .c).d Le2 | % 65
+z2 c2 c2 | .c.B (dB A2) | z2 A2 A2 | .A.G (cA G2) | % 69
+!f!z2 e2 e2 | .e.e .d.e Lf2 | z2 d2 d2 | .d.d .c.d Le2 | % 73
+!<(!z2 Lc2 z2 | z2 LA2 z2 | !<)!z2 Lf2 z2 | !ff!.c2 z.c Lc2 |] % 77

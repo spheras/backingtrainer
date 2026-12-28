@@ -56,6 +56,18 @@ EXCUSED = {  # (id, rule): why
         "slur-open",
     ): "two slurs of its old file lack their end: they are not drawn, and nothing hangs",
     ("telemann-canon-3-2", "key"): "A major with two sharps in the key signature, as in the edition of 1738",
+    ("gervaise-bransle-champagne", "key"): "G with one flat in the key signature, as in the print of 1555",
+    (
+        "so-treiben-wir-den-winter-aus",
+        "key",
+    ): "D without a flat in the key signature, as the old songs are written",
+    ("susato-danserye-1", "key"): "G with one flat in the key signature, as in the print",
+    ("susato-danserye-2", "key"): "D without flats in the key signature, as in the print",
+    ("susato-danserye-3", "key"): "G with one flat in the key signature: the old Dorian mode",
+    ("van-eyck-daphne-1", "key"): "Dorian on D, without a flat in the signature, as in the print of 1649",
+    ("van-eyck-daphne-2", "key"): "Dorian on D, without a flat in the signature, as in the print of 1649",
+    ("van-eyck-daphne-3", "key"): "Dorian on D, without a flat in the signature, as in the print of 1649",
+    ("van-eyck-daphne-4", "key"): "Dorian on D, without a flat in the signature, as in the print of 1649",
 }
 
 

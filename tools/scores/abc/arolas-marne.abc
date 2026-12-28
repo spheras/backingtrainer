@@ -1,0 +1,22 @@
+% Eduardo Arolas, El Marne, tango
+% The tune of a transcription for piano of the MuseScore community (PDMX QmQKV7ANp, public domain), a tone higher (there: F minor) and in notes twice as long (there: 2/4). In bars 5, 6, 21, 22, 71 and 72 that file has the two voices of the right hand one after the other: here they sound together, as the left hand and the count of the bars ask for.
+% The trio ends on the dominant and asks for the first part again, which the file leaves out: it is written here at the end. Slurs, dots, accents and dynamics are ours.
+X:1
+T:El Marne
+C:Eduardo Arolas
+M:4/4
+L:1/8
+K:Gm
+V:1
+"^Andante moderato"|:!f!z (de2) (edcB) | (BA2c) Le4 | z (d2^c) (d^f2d) | (e4 d4) | z (d^c=c =B_BA_A) | (G^F2A) Lc4 | z (c^cd) (ed2=c) | (c4 B4) |
+z (de2) (edcB) | (BA2c) Le4 | z (d2^c) (d^f2d) | (e4 d4) | !<(!Lg2 .g2 (gab!<)!a) | (g2 d2) d4!,! | .B.B .B2 (BcBA) | G4 Lg4 :|
+!mf!LG2 .d.d .d.d.d.d | d2 f2 e3!,!e | Lc2 .e.e .e.e.e.e | d2 g2 f3!,!e | Ld2 .B.B .B.B.B.B | B2 f2 e3!,!d | Lc2 .A.A .A.A.A.A | A2 e2 d3!,!c |
+!<(!LB2 .g.g .g.g.g.!<)!g | g2 _a2 g3!,!f | Le2 .g.g .g.g.g.g | g2 g2 f3!,!e | !>(!Ld2 .B.B .B.B.B.!>)!B | B2 f2 e3!,!d | Lc2 .A.A .A.A.A.A | A2 e2 d3!,!^F |
+!p!LG2 .d.d .d.d.d.d | d2 f2 e3!,!e | Lc2 .e.e .e.e.e.e | d2 g2 f3!,!e | Ld2 .B.B .B.B.B.B | B2 f2 e3!,!d | Lc2 .A.A .A.A.A.A | A2 e2 d3!,!c |
+!cresc!LB2 .g.g .g.g.g.g | g2 _a2 g3!,!f | !f!Le2 .g.g .g.g.g.g | g2 g2 f3!,!e | !>(!Ld2 .B.B .B.B.B.!>)!B | B2 f2 e3!,!d | Lc2 .A.A .A.A.A.A | A2 e2 d3!,!^F |
+!mf!LG2 .d.d .d.d.d.d | .G2 z2 L.g2 z2 |
+!f!z (de2) (edcB) | (BA2c) Le4 | z (d2^c) (d^f2d) | (e4 d4) | z (d^c=c =B_BA_A) | (G^F2A) Lc4 | z (c^cd) (ed2=c) | (c4 B4) |
+z (de2) (edcB) | (BA2c) Le4 | z (d2^c) (d^f2d) | (e4 d4) | !<(!Lg2 .g2 (gab!<)!a) | (g2 d2) d4!,! | .B.B .B2 (BcBA) | G4 Lg4!,! |
+[K:G]|:!f!{GA^A}LB.B (AB) Lc.c (Bc) | d2 B2 (BBcd) | e e2 e Lg2 (fe) | (g2 d2) d4!,! | !mf!(BA2d) LA4 | (AG2d) (G2 ^G2) | (BA2^G) (A2 =G2) | (FG2^G) LA4!,! :|
+[K:Gm]!f!z (de2) (edcB) | (BA2c) Le4 | z (d2^c) (d^f2d) | (e4 d4) | z (d^c=c =B_BA_A) | (G^F2A) Lc4 | z (c^cd) (ed2=c) | (c4 B4) |
+z (de2) (edcB) | (BA2c) Le4 | z (d2^c) (d^f2d) | (e4 d4) | !<(!Lg2 .g2 (gab!<)!a) | (g2 d2) d4!,! | .B.B .B2 (BcBA) | G4 Lg4 |]

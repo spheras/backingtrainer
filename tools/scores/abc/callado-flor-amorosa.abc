@@ -1,0 +1,29 @@
+% Joaquim Callado, Flor amorosa, choro
+% The tune of a transcription for melody and guitar of the MuseScore community (PDMX QmTrMV1cX, public domain), in notes twice as long (there: 2/4). The return to the first part is written out: the file only gives its last bar. Slurs, dots, accents and dynamics are ours.
+X:1
+T:Flor amorosa
+C:Joaquim Callado
+M:4/4
+L:1/8
+K:C
+V:1
+"^Choro"!mf!(HBA_A) |
+!mf!(GBA_A) (GB=A_A) | .G{_e}L=e2.G LG4 | .G{e}Lf2.G LG4!,! | (Gg2_B) (Bg) .g.g | (g3f) .f.f .f.f | (f3e) .e.e .e.e | (e3d) (^cdAB) | (LdcBA) (GB2)!,!A/_A/ |
+(GB2A/_A/) (GB2=A/_A/) | .G{_e}L=e2.G LG4 | .G{e}Lf2.G LG4!,! | (Gg2_B) (Bg) .g.g | (g3f) (_Af2)f/f/ | (f3e) (Ge2)e/e/ | (ed2)^G/A/ (cBA=G) | (cAGE) C!,!(BA_A) |
+!p!(GBA_A) (GB=A_A) | .G{_e}L=e2.G LG4 | .G{e}Lf2.G LG4!,! | (Gg2_B) (Bg) .g.g | (g3f) .f.f .f.f | (f3e) .e.e .e.e | (e3d) (^cdAB) | (LdcBA) (GB2)!,!A/_A/ |
+(GB2A/_A/) (GB2=A/_A/) | .G{_e}L=e2.G LG4 | .G{e}Lf2.G LG4!,! | (Gg2_B) (Bg) .g.g | (g3f) (_Af2)f/f/ | (f3e) (Ge2)e/e/ | (ed2)^G/A/ (cBA=G) | (cAGE C2) z2 |
+!mf!Lc4!,! (ce_ed) |
+(^c=cB_B) (A_AG_G) | F4 (FDEF) | (FE)^G,2 (G,^GcG) | (BA)E2!,! (Ee_ed) | (^c=cB_B) (A_AG_G) | F4 (FDEF) | (FE^DE) (c_EB=D) | A2 Le2!,! e(e_ed) |
+(^c=cB_B) (A_AG_G) | F4 (FDEF) | (FE)^G,2 (G,^GcG) | (BA)E2!,! (Ee_ed) | (^c=cB_B) (A_AG_G) | F4 (FDEF) | (FE^DE) (c_EB=D) | "^rit."A2 .B2 !f!(BA2_A) |
+"^a tempo"(GBA_A) (GB=A_A) | .G{_e}L=e2.G LG4 | .G{e}Lf2.G LG4!,! | (Gg2_B) (Bg) .g.g | (g3f) .f.f .f.f | (f3e) .e.e .e.e | (e3d) (^cdAB) | (LdcBA) (GB2)!,!A/_A/ |
+(GB2A/_A/) (GB2=A/_A/) | .G{_e}L=e2.G LG4 | .G{e}Lf2.G LG4!,! | (Gg2_B) (Bg) .g.g | (g3f) (_Af2)f/f/ | (f3e) (Ge2)e/e/ | (ed2)^G/A/ (cBA=G) | (cAGE) C4!,! |
+[K:F]!mf!(LA3c) (BAGF) | (Ed2c) Lc4 | (dc)E2 (dc)E2 | (dcAF) C4!,! |
+(A^GAc) (BA=GF) | (EAcf) Le4!,! | (fe)^G2 (fe)G2 | (AB=Bc) (edc_B) |
+(A^GAc) (BA=GF) | (Ed2c) Lc4 | (dc)E2 (dc)E2 | (dcAF) C4!,! |
+(LA3c) (BAGF) | f4 (fFG^G) | (Adc=B) (_BEAG) | (FC=B,C) (DEFG) |
+!p!(LA3c) (BAGF) | (Ed2c) Lc4 | (dc)E2 (dc)E2 | (dcAF) C4!,! |
+(A^GAc) (BA=GF) | (EAcf) Le4!,! | (fe)^G2 (fe)G2 | (AB=Bc) (edc_B) |
+(A^GAc) (BA=GF) | (Ed2c) Lc4 | (dc)E2 (dc)E2 | (dcAF) C4!,! |
+(LA3c) (BAGF) | f4 (fFG^G) | (Adc=B) (_BEAG) | (FC=B,C) (DEFG) | "^rit."F2 .=B2 !f!(BA2_A) |
+[K:C]"^a tempo"(GBA_A) (GB=A_A) | .G{_e}L=e2.G LG4 | .G{e}Lf2.G LG4!,! | (Gg2_B) (Bg) .g.g | (g3f) .f.f .f.f | (f3e) .e.e .e.e | (e3d) (^cdAB) | (LdcBA) (GB2)!,!A/_A/ |
+(GB2A/_A/) (GB2=A/_A/) | .G{_e}L=e2.G LG4 | .G{e}Lf2.G LG4!,! | (Gg2_B) (Bg) .g.g | (g3f) (_Af2)f/f/ | (f3e) (Ge2)e/e/ | (ed2)^G/A/ (cBA=G) | (cAGE) .C2 L.c'2 |]

@@ -1,0 +1,12 @@
+M:3/4
+L:1/4
+K:C
+V:right harpsichord w=0.95
+|:[EG]2 [DFG] | [EG]2 [CDA] | [B,DG]3 | [CEG]2 [DFG] | [CEG]2 [CA] | [CEG]3 :|
+|:[B,G] [CEG] [B,DG] | [CEG]2 [DFG] | [CEG]3 | [CEG]3 | [B,DG]3 | [B,DG]3 | [EG]2 [DFG] | [EG]2 [B,DG] |[1 R[CEG]3 :|[2 R[CEG]3 |]
+V:left harpsichord clef=bass w=0.9
+|:C2 B, | C2 F, | G,3/ F,/E,/D,/ | C,2 B,, | C,2 F,, | C,,3 :|
+|:G,2 F, | E,/D,/ C, B,, | C,3 | C,,2 C, | G,3 | G,,2 G, | C2 B, | C E, G, |[1 C,3 :|[2 C,3 |]
+V:cello vc clef=bass w=0.9
+|:!mf!C2 B, | C2 F, | G,3/ F,/E,/D,/ | C,2 B,, | C,2 F,, | C,,3 :|
+|:!mp!G,2 F, | E,/D,/ C, B,, | C,3 | C,,2 C, | G,3 | G,,2 G, | !f!C2 B, | C E, G, |[1 C,3 :|[2 C,3 |]

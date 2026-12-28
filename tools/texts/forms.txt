@@ -22,6 +22,8 @@ boismortier-op17-3-6|two voices, canon
 boismortier-op17-6-1|two voices
 boismortier-op17-6-2|two voices
 boismortier-op17-6-6|two voices, canon
+boismortier-recorder-17-1-1|two voices
+boismortier-recorder-17-1-4|two voices
 canon-cuerda|canon
 canon-pachelbel|canon
 clock-round|canon
@@ -39,6 +41,7 @@ martinillo|canon
 minueto-duo|two voices
 philidor-re-2|fugue
 philidor-re-5|fugue
+purcell-two-in-one|two voices, canon
 round-five-notes|canon
 round-merry-lay|canon
 round-three-notes|canon

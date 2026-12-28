@@ -1,0 +1,43 @@
+M:4/4
+L:1/4
+K:Dm
+V:alto vla w=0.9
+!mf!z4 | !mf!G G/2 G/2 G G | G G E F | F F D E |
+D G2 ^F | G G/2 G/2 G G | G G E F | F E G E |
+D2 D D | !p!G G/2 G/2 G G | G G E F | F F D E |
+D G2 ^F | G G/2 G/2 G G | G G E F | F E G E |
+D2 D D | !f!G G G F/2 G/2 | A/2 F/2 G A F | A B A E |
+F D D2 | !mp!G G G F/2 G/2 | A/2 F/2 G A F | !f!A B A E |
+F D D2 |]
+V:tenor clar w=0.7
+z4 | D D/2 _E/2 D D | D D C2 | C C B, C |
+B,2 A,2 | G,/2 A,/2 B,/2 C/2 D D | D D C D | D C D C/2 B,/2 |
+A,/2 G,/2 A, G, G, | D D/2 _E/2 D D | D D C2 | C C B, C |
+B,2 A,2 | G,/2 A,/2 B,/2 C/2 D D | D D C D | D C D C/2 B,/2 |
+A,/2 G,/2 A, G, G, | B,3/2 C/2 D D | C D/2 E/2 F D | E/2 F/2 G/2 F/2 E/2 D/2 C/2 B,/2 |
+A,/2 G,/2 A, G,2 | B,3/2 C/2 D D | C D/2 E/2 F D | E/2 F/2 G/2 F/2 E/2 D/2 C/2 B,/2 |
+A,/2 G,/2 A, G,2 |]
+V:bass fag clef=bass w=0.95
+z4 | G, G,/2 C,/2 G, G, | G, G, A, F, | F, F, G, C, |
+G,2 D, D, | G, G,/2 C,/2 G, G, | G, G, A, D,/2 E,/2 | F,/2 G,/2 A, G, C, |
+D,2 G, G, | G, G,/2 C,/2 G, G, | G, G, A, F, | F, F, G, C, |
+G,2 D, D, | G, G,/2 C,/2 G, G, | G, G, A, D,/2 E,/2 | F,/2 G,/2 A, G, C, |
+D,2 G, G, | G, G, G, D, | A, G, F, B, | A, G, A,2 |
+D,2 G,2 | G, G, G, D, | A, G, F, B, | A, G, A,2 |
+D,2 G,2 |]
+V:lute lute w=0.9
+z4 | z4 | z4 | z4 |
+z4 | z4 | z4 | z4 |
+z4 | R[G,DG] [G,DG] [G,DG] [G,DG] | R[G,DG] [G,DG] [A,CE] [F,CF] | R[F,CF] [F,CF] [G,B,D] [C,CE] |
+R[G,B,D] [G,B,G] [D,A,G] [D,A,^F] | R[G,G] [G,B,G] [G,DG] [G,DG] | R[G,DG] [G,DG] [A,CE] [D,DF] | R[F,DF] [A,CE] [G,DG] [C,CE] |
+R[D,A,D] [D,A,D] [G,D] [G,D] | z4 | z4 | z4 |
+z4 | R[G,B,G] [G,B,G] [G,DG] [D,DF] | R[A,CA] [G,DG] [F,FA] [B,DF] | R[A,EA] [G,GB] [A,EA] [A,CE] |
+R[D,A,F] [D,A,D] [G,D]2 |]
+V:drum perc clef=bass w=0.95
+C,, ^C,,/^C,,/ C,, [C,,^F,] | C,, ^C,,/^C,,/ C,, ^C,, | C,, ^C,,/^C,,/ C,, ^C,, | C,, ^C,,/^C,,/ C,, ^C,, |
+C,, ^C,, C,, ^C,,/^C,,/ | C,, ^C,,/^C,,/ C,, ^C,, | C,, ^C,,/^C,,/ C,, ^C,, | C,, ^C,,/^C,,/ C,, ^C,, |
+C,, ^C,, C,, ^C,,/^C,,/ | C,, ^C,,/^C,,/ C,, ^C,, | C,, ^C,,/^C,,/ C,, ^C,, | C,, ^C,,/^C,,/ C,, ^C,, |
+C,, ^C,, C,, ^C,,/^C,,/ | C,, ^C,,/^C,,/ C,, ^C,, | C,, ^C,,/^C,,/ C,, ^C,, | C,, ^C,,/^C,,/ C,, ^C,, |
+C,, ^C,, C,, ^C,,/^C,,/ | C,, ^C,,/^C,,/ C,, ^C,, | C,, ^C,,/^C,,/ C,, ^C,, | C,, ^C,,/^C,,/ C,, ^C,, |
+C,, ^C,, C,, ^C,,/^C,,/ | C,, ^C,,/^C,,/ C,, ^C,, | C,, ^C,,/^C,,/ C,, ^C,, | C,, ^C,,/^C,,/ C,, ^C,, |
+[C,,^F,]4 |]

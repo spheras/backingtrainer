@@ -1,0 +1,73 @@
+M:3/4
+L:1/4
+K:C
+V:alto vla w=0.9
+!mf!A, | A,2 F | F3/2 E/2 D | F2 G |
+F2 F | E C D | G,2 D | !mp!A,3/2 F,/2 F |
+F2 D | F2 G | F F E | C E C |
+A,2 B, | !f!A,3/2 B,/2 C | D3/2 C/2 A,/2 B,/2 | C A, B, |
+C F, G, | A, B, A, | C2 A, | B, B, C |
+A, A, C | C2 A, | A,2 A, | _B, A,2 |
+A,2 A, | !p!A,2 F | F3/2 E/2 D | F2 G |
+F2 F | E C D | G,2 D | !mf!A,3/2 F,/2 F |
+F2 D | F2 G | F F E | C E C |
+A,2 B, | !p!A,3/2 B,/2 C | D3/2 C/2 A,/2 B,/2 | C A, B, |
+C F, G, | A, B, A, | C2 A, | !<(!B, B, C |
+A, A, C | C2 A, | !<)!!f!A,2 A, | _B, A,2 |
+A,2 |]
+V:tenor vc clef=bass w=0.85
+F, | F,3/2 D,/2 D | C2 B, | A,2 G, |
+C2 D | B, A,3/2 B,/2 | C2 F, | F,3/2 D,/2 D |
+C2 B, | A,2 G, | C3/2 D/2 B, | A, G, A, |
+F,2 G, | F, F, E, | D,3/2 E,/2 F,/2 G,/2 | A,3/2 F,/2 G, |
+A,2 B, | A, G, F, | G,3/2 E,/2 F, | G,3/2 F,/2 E, |
+D, F, G, | A,3/2 G,/2 F, | E,2 F, | G, E,2 |
+D,2 F, | F,3/2 D,/2 D | C2 B, | A,2 G, |
+C2 D | B, A,3/2 B,/2 | C2 F, | F,3/2 D,/2 D |
+C2 B, | A,2 G, | C3/2 D/2 B, | A, G, A, |
+F,2 G, | F, F, E, | D,3/2 E,/2 F,/2 G,/2 | A,3/2 F,/2 G, |
+A,2 B, | A, G, F, | G,3/2 E,/2 F, | G,3/2 F,/2 E, |
+D, F, G, | A,3/2 G,/2 F, | E,2 F, | G, E,2 |
+D,2 |]
+V:bass fag clef=bass w=0.95
+D, | D,2 D, | F,2 G, | A, D, E, |
+F,2 D, | E, F, D, | C,2 D, | D,2 D, |
+F,2 G, | A, D, E, | F,3/2 D,/2 E, | F, E, A,, |
+D,2 G,, | D, D, C, | F,3/2 E,/2 D, | C, D, B,, |
+A,,2 G,, | D, G,, D, | C,2 D, | G,, G,, C, |
+D, D, C, | F, C, D, | A,,2 D, | G,, A,,2 |
+D,2 D, | D,2 D, | F,2 G, | A, D, E, |
+F,2 D, | E, F, D, | C,2 D, | D,2 D, |
+F,2 G, | A, D, E, | F,3/2 D,/2 E, | F, E, A,, |
+D,2 G,, | D, D, C, | F,3/2 E,/2 D, | C, D, B,, |
+A,,2 G,, | D, G,, D, | C,2 D, | G,, G,, C, |
+D, D, C, | F, C, D, | A,,2 D, | G,, A,,2 |
+D,2 |]
+V:lute lute w=0.9
+z | z3 | z3 | z3 |
+z3 | z3 | z3 | z3 |
+z3 | z3 | z3 | z3 |
+z3 | z3 | z3 | z3 |
+z3 | z3 | z3 | z3 |
+z3 | z3 | z3 | z3 |
+z3 | R[D,F,A,]2 [D,DF] | R[F,CF]2 [G,B,D] | R[A,F] [D,A,F] [E,G,G] |
+R[F,CF]2 [D,DF] | R[E,B,E] [F,A,C] [D,A,D] | R[C,G,C]2 [D,F,D] | R[D,F,A,]2 [D,DF] |
+R[F,CF]2 [G,B,D] | R[A,F] [D,A,F] [E,G,G] | R[F,CF] [F,CF] [E,B,E] | R[F,A,C] [E,G,E] [A,,A,C] |
+R[D,F,A,]2 [G,,G,B,] | R[D,F,A,] [D,F,A,] [C,E,C] | R[D,F,D]2 [D,F,A,] | R[C,A,C] [D,A,] [B,,G,B,] |
+R[A,,A,C] [A,,F,A,] [G,,G,B,] | R[D,A,] [G,,G,B,] [D,F,A,] | R[C,G,C]2 [D,F,A,] | R[G,,G,B,] [G,,G,B,] [C,E,C] |
+R[D,A,] [D,F,A,] [C,G,C] | R[F,A,C] [C,A,C] [D,F,A,] | R[A,,E,A,]2 [D,F,A,] | R[G,,G,_B,] [A,,E,A,]2 |
+R[D,A,D]2 |]
+V:drum perc clef=bass w=0.9
+z | C,,2 ^C,, | C,, ^C,, ^C,, | C,,2 ^C,, |
+C,, ^C,, ^C,, | C,,2 ^C,, | C,, ^C,, ^C,, | C,,2 ^C,, |
+C,, ^C,, ^C,, | C,,2 ^C,, | C,, ^C,, ^C,, | C,,2 ^C,, |
+C,, ^C,, ^C,, | C,,2 ^C,, | C,, ^C,, ^C,, | C,,2 ^C,, |
+C,, ^C,, ^C,, | C,,2 ^C,, | C,, ^C,, ^C,, | C,,2 ^C,, |
+C,, ^C,, ^C,, | C,,2 ^C,, | C,, ^C,, ^C,, | C,,2 ^C,, |
+C,, ^C,, ^C,, | C,,2 ^C,, | C,, ^C,, ^C,, | C,,2 ^C,, |
+C,, ^C,, ^C,, | C,,2 ^C,, | C,, ^C,, ^C,, | C,,2 ^C,, |
+C,, ^C,, ^C,, | C,,2 ^C,, | C,, ^C,, ^C,, | C,,2 ^C,, |
+C,, ^C,, ^C,, | C,,2 ^C,, | C,, ^C,, ^C,, | C,,2 ^C,, |
+C,, ^C,, ^C,, | C,,2 ^C,, | C,, ^C,, ^C,, | C,,2 ^C,, |
+C,, ^C,, ^C,, | C,,2 ^C,, | C,, ^C,, ^C,, | C,,2 ^C,, |
+C,,2 |]

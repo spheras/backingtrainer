@@ -1,0 +1,21 @@
+% Eduardo Arolas, Alice, tango milonga
+% Copied from an old piano edition (Breyer Hermanos, Buenos Aires, about 1920), Internet Archive (partitura_Alice), in notes twice as long (print: 2/4). Where the print has octaves, the lower one. Slurs, dots and accents are ours: the print has none.
+% The print sends to the beginning twice, before the trio and after it: only the second is written out here, without repeats. In bar 10 of the trio the print has no flat for the B, against the B flat of its own chord: read as B flat.
+X:1
+T:Alice
+C:Eduardo Arolas
+M:4/4
+L:1/8
+K:Cm
+V:1
+"^Tango milonga"
+|:!p!z .C2 D (E2 DC) | LG3 F .F(FED) | LG3 F .F(FED) | !<(!!<)!(G4 !mf!!>(!!>)!c4) | !p!z .C2 D (E2 DC) | LG3 F .F(FED) | LG3 F .F(FED) | !<(!!<)!(G4 !mf!!>(!!>)!c4) |
+!p!z .G2 A .B(BAG) | Lc3 A .A(AGF) | LB3 G .G(GFG) | !>(!(A4 !>)!c4) | !p!z2 CD .E(EDC) | LG3 E .E(EDC) | LF3 D .D(DC=B,) | .C4 L.c4 :|
+|:!f!Lc3 =B (cBcB) | Lc3 =B (B^A B2) | !>(!z2 .d2 .c2 .=B2 | c4 !>)!G4!,! | !p!z .G2 A (BA2 G) | .F2 .A2 z2 G2 | z .F2 G !<(!(AG2 F) | (=E4 !mf!!<)!G4) |
+!f!Lc3 =B (cBcB) | Lc3 =B (B^A B2) | !>(!z2 .d2 .c2 .=B2 | c4 !>)!G4!,! | !mf!LA3 G (FGAB) | G8 | !>(!LF3 E (DEF!>)!G) | !p!!<(!.C4 !f!!<)!L.c4 :|
+[K:C]|:!f!z2 (G,A, B,CDE) | LF3 E (D^C D2) | z2 .G2 .^F2 .=F2 | .E2 .G2 z (^F G2) | !f!z2 (GA Bcde) | Lf3 e (d^c d2) | z2 .g2 .^f2 .=f2 | .e2 .g2 z (^f g2) |
+z2 (EF GA_Bc) | !>(!Ld3 c (c_B d2) | z2 .c2 .=B2 !>)!._B2 | !mf!.A2 .c2 z (=B c2) | !p!z2 {A^AB}.c.c .c.c.c.c | LB3 A (GF E2) | z2 .G2 .F2 .D2 | .C4 L.c4 :|
+[K:Cm]!p!z .C2 D (E2 DC) | LG3 F .F(FED) | LG3 F .F(FED) | !<(!!<)!(G4 !mf!!>(!!>)!c4) | !p!z .C2 D (E2 DC) | LG3 F .F(FED) | LG3 F .F(FED) | !<(!!<)!(G4 !mf!!>(!!>)!c4) |
+!p!z .G2 A .B(BAG) | Lc3 A .A(AGF) | LB3 G .G(GFG) | !>(!(A4 !>)!c4) | !p!z2 CD .E(EDC) | LG3 E .E(EDC) | LF3 D .D(DC=B,) | .C4 L.c4 |
+!f!Lc3 =B (cBcB) | Lc3 =B (B^A B2) | !>(!z2 .d2 .c2 .=B2 | c4 !>)!G4!,! | !p!z .G2 A (BA2 G) | .F2 .A2 z2 G2 | z .F2 G !<(!(AG2 F) | (=E4 !mf!!<)!G4) |
+!f!Lc3 =B (cBcB) | Lc3 =B (B^A B2) | !>(!z2 .d2 .c2 .=B2 | c4 !>)!G4!,! | !mf!LA3 G (FGAB) | G8 | !>(!LF3 E (DEF!>)!G) | !p!!<(!.C4 !f!!<)!L.c4 |]

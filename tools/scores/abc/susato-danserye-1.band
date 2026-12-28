@@ -1,0 +1,63 @@
+M:4/4
+L:1/4
+K:Dm
+V:alto vla w=0.9
+!mf!z4 | !mf!F3/2 F/2 F F | D3/2 D/2 D D | _E3/2 F/2 E D |
+D/2 _E/2 C =B,2 | !p!F3/2 F/2 F F | D3/2 D/2 D D | _E3/2 F/2 E D |
+D/2 _E/2 C =B,2 | !mf!G, G,/2 G,/2 F, B,/2 C/2 | D D B,2 | B, B,/2 B,/2 A, D/2 E/2 |
+F F D2 | !p!G, G,/2 G,/2 F, B,/2 C/2 | D D B,2 | B, B,/2 B,/2 A, D/2 E/2 |
+F F D2 | !f!F/2 F/2 G/2 G/2 F/2 F/2 G | F/2 F/2 G/2 G/2 F/2 D/2 C | D/2 D/2 D/2 D/2 D/2 D/2 D/2 D/2 |
+G/2 C/2 D =B,2 | !p!F/2 F/2 G/2 G/2 F/2 F/2 G | F/2 F/2 G/2 G/2 F/2 D/2 C | D/2 D/2 D/2 D/2 D/2 D/2 D/2 D/2 |
+G/2 C/2 D =B,2 | !mf!F3/2 D/2 D3/2 D/2 | D/2 B,/2 C F,2 | G, G,/2 G,/2 F, F |
+F/2 F/2 F D2 | F3/2 D/2 D3/2 D/2 | D/2 B,/2 C F,2 | G, G,/2 G,/2 F, D |
+D/2 C/2 D =B,2 | !p!F3/2 D/2 D3/2 D/2 | D/2 B,/2 C F,2 | G, G,/2 G,/2 F, F |
+F/2 F/2 F D2 | !f!F3/2 D/2 D3/2 D/2 | D/2 B,/2 C F,2 | G, G,/2 G,/2 F, D |
+D/2 C/2 D =B,2 |]
+V:tenor vc clef=bass w=0.85
+z4 | D3/2 C/2 D C | B,3/2 A,/2 B, B, | B, B, C A, |
+B,/2 G, ^F,/2 G,2 | D3/2 C/2 D C | B,3/2 A,/2 B, B, | B, B, C A, |
+B,/2 G, ^F,/2 G,2 | B,3/2 B,/2 A, G, | A,2 G,2 | D3/2 D/2 C B, |
+C2 B,2 | B,3/2 B,/2 A, G, | A,2 G,2 | D3/2 D/2 C B, |
+C2 B,2 | D/2 D/2 D/2 E/2 D D/2 B,/2 | D/2 D/2 D/2 E/2 D/2 A,/2 A, | A,/2 A,/2 B,/2 B,/2 A,/2 A,/2 B,/2 B,/2 |
+A,/2 G,/2 A, G,2 | D/2 D/2 D/2 E/2 D D/2 B,/2 | D/2 D/2 D/2 E/2 D/2 A,/2 A, | A,/2 A,/2 B,/2 B,/2 A,/2 A,/2 B,/2 B,/2 |
+A,/2 G,/2 A, G,2 | C C/2 B,/2 A,3/2 G,/2 | F,/2 B,/2 B,/2 A,/2 B,2 | B, B,/2 B,/2 A,3/2 B,/2 |
+C/2 D/2 C B,2 | C C/2 B,/2 A,3/2 G,/2 | F,/2 B,/2 B,/2 A,/2 B,2 | B, B,/2 B,/2 A,/2 F,/2 B, |
+A,/2 G,/2 A, G,2 | C C/2 B,/2 A,3/2 G,/2 | F,/2 B,/2 B,/2 A,/2 B,2 | B, B,/2 B,/2 A,3/2 B,/2 |
+C/2 D/2 C B,2 | C C/2 B,/2 A,3/2 G,/2 | F,/2 B,/2 B,/2 A,/2 B,2 | B, B,/2 B,/2 A,/2 F,/2 B, |
+A,/2 G,/2 A, G,2 |]
+V:bass fag clef=bass w=0.95
+z4 | B,,3/2 F,/2 B,, F, | G,3/2 D,/2 G, G, | _E, E,/2 D,/2 C, D, |
+B,,/2 C,/2 A,, G,,2 | B,,3/2 F,/2 B,, F, | G,3/2 D,/2 G, G, | _E, E,/2 D,/2 C, D, |
+B,,/2 C,/2 A,, G,,2 | G,,/2 A,,/2 B,,/2 C,/2 D, _E, | D,2 _E,2 | B,,/2 C,/2 D,/2 E,/2 F, G, |
+F, F, B,,2 | G,,/2 A,,/2 B,,/2 C,/2 D, _E, | D,2 _E,2 | B,,/2 C,/2 D,/2 E,/2 F, G, |
+F, F, B,,2 | D,/2 D,/2 G,/2 C,/2 D,/2 D,/2 G, | D,/2 D,/2 G,/2 C,/2 D,/2 D,/2 F, | D,/2 D,/2 G,/2 G,/2 D,/2 D,/2 G,/2 G,/2 |
+D,/2 _E,/2 D, G,,2 | D,/2 D,/2 G,/2 C,/2 D,/2 D,/2 G, | D,/2 D,/2 G,/2 C,/2 D,/2 D,/2 F, | D,/2 D,/2 G,/2 G,/2 D,/2 D,/2 G,/2 G,/2 |
+D,/2 _E,/2 D, G,,2 | F,3/2 G,/2 D,3/2 D,/2 | D,/2 D,/2 C,/2 C,/2 B,,2 | G,,/2 A,,/2 B,,/2 C,/2 D,/2 E,/2 F,- |
+F,/2 B,,/2 F, B,,2 | F,3/2 G,/2 D,3/2 D,/2 | D,/2 D,/2 C, B,,2 | G,,/2 A,,/2 B,,/2 C,/2 D, G,, |
+D,/2 _E,/2 D, G,,2 | F,3/2 G,/2 D,3/2 D,/2 | D,/2 D,/2 C,/2 C,/2 B,,2 | G,,/2 A,,/2 B,,/2 C,/2 D,/2 E,/2 F,- |
+F,/2 B,,/2 F, B,,2 | F,3/2 G,/2 D,3/2 D,/2 | D,/2 D,/2 C, B,,2 | G,,/2 A,,/2 B,,/2 C,/2 D, G,, |
+D,/2 _E,/2 D, G,,2 |]
+V:lute lute w=0.9
+z4 | z4 | z4 | z4 |
+z4 | R[B,,DF]2 [B,,DF] [F,CF] | R[G,B,D]2 [G,B,D] [G,B,D] | R[_E,B,_E] [E,B,E] [C,CE] [D,A,D] |
+R[B,,B,D] [A,,G,C] [G,,G,=B,]2 | z4 | z4 | z4 |
+z4 | R[G,,G,B,] [B,,G,B,] [D,F,A,] [_E,G,B,] | R[D,A,D] [D,A,D] [_E,G,B,]2 | R[B,,B,D] [D,B,D] [F,A,C] [G,B,D] |
+R[F,CF] [F,CF] [B,,B,D]2 | z4 | z4 | z4 |
+z4 | R[D,DF] [G,DG] [D,DF] [G,DG] | R[D,DF] [G,DG] [D,DF] [F,A,C] | R[D,A,D] [G,B,D] [D,A,D] [G,B,D] |
+R[D,A,G] [D,A,D] [G,,G,=B,]2 | z4 | z4 | z4 |
+z4 | z4 | z4 | z4 |
+z4 | R[F,CF] [F,CF] [D,A,D]2 | R[D,F,D] [C,B,C] [B,,F,B,]2 | R[G,,G,B,] [B,,G,B,] [D,F,A,] [F,A,F] |
+R[F,CF] [F,CF] [B,,B,D]2 | R[F,CF] [F,CF] [D,A,D]2 | R[D,F,D] [C,B,C] [B,,F,B,]2 | R[G,,G,B,] [B,,G,B,] [D,F,A,] [G,,B,D] |
+R[D,A,D] [D,A,D] [G,,G,=B,]2 |]
+V:drum perc clef=bass w=0.95
+C,, ^C,,/^C,,/ C,,2 | C,, ^C,, C,, ^C,, | C,, ^C,, C,, ^C,, | C,, ^C,, C,, ^C,, |
+C,, ^C,,/^C,,/ C,,2 | C,, ^C,, C,, ^C,, | C,, ^C,, C,, ^C,, | C,, ^C,, C,, ^C,, |
+C,, ^C,,/^C,,/ C,,2 | C,, ^C,, C,, ^C,, | C,, ^C,, C,, ^C,, | C,, ^C,, C,, ^C,, |
+C,, ^C,,/^C,,/ C,,2 | C,, ^C,, C,, ^C,, | C,, ^C,, C,, ^C,, | C,, ^C,, C,, ^C,, |
+C,, ^C,,/^C,,/ C,,2 | C,, ^C,, C,, ^C,, | C,, ^C,, C,, ^C,, | C,, ^C,, C,, ^C,, |
+C,, ^C,,/^C,,/ C,,2 | C,, ^C,, C,, ^C,, | C,, ^C,, C,, ^C,, | C,, ^C,, C,, ^C,, |
+C,, ^C,,/^C,,/ C,,2 | C,, ^C,, C,, ^C,, | C,, ^C,, C,, ^C,, | C,, ^C,, C,, ^C,, |
+C,, ^C,,/^C,,/ C,,2 | C,, ^C,, C,, ^C,, | C,, ^C,, C,, ^C,, | C,, ^C,, C,, ^C,, |
+C,, ^C,,/^C,,/ C,,2 | C,, ^C,, C,, ^C,, | C,, ^C,, C,, ^C,, | C,, ^C,, C,, ^C,, |
+C,, ^C,,/^C,,/ C,,2 | C,, ^C,, C,, ^C,, | C,, ^C,, C,, ^C,, | C,, ^C,, C,, ^C,, |
+C,,4 |]

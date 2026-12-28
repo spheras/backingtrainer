@@ -1,0 +1,21 @@
+X:1
+T:Gavotte en rondeau
+M:2/2
+L:1/16
+K:G
+V:1
+"^Refrain""^Gracieusement"b4c'2d'2 |  g4 d4 g2b2a2b2 |  Tb4 a4 d'4 d'4 |  d'4c'2b2 c'2b2!prall!a2g2 |  a4 d4!,! b4c'2d'2 |  g4 d4 g2b2a2b2 |
+ Tb4 a4 d'4g'2f'2 |  e'2d'2c'2b2 Ta6g2 |  g8!,! :|  "^Couplet 1"d'4 g'4 |  !prall!b4 {a2}g4 Tb6c'2 |  d'8!,! g2a2g2a2 |  b4a2b2 c'4 b4 |
+ Ta8!,! a4b2c'2 |  b4!prall!a2g2 a4b2c'2 |  b4!prall!a2g2 a4b2c'2 |  b2c'2a2b2 g2a2b2c'2 |  d'8!,! "^Refrain"b4c'2d'2 |  g4 d4 g2b2a2b2 |
+ Tb4 a4 d'4 d'4 |  d'4c'2b2 c'2b2!prall!a2g2 |  a4 d4!,! b4c'2d'2 |  g4 d4 g2b2a2b2 |  Tb4 a4 d'4g'2f'2 |  e'2d'2c'2b2 Ta6g2 |
+ g8!,! "^Couplet 2"d4e2f2 |  g4 d4 d'2c'2!prall!b2a2 |  b4 {a2}g4 d'2c'2!prall!b2a2 |  b4c'2d'2 e'4!prall!d'2c'2 |  d'8!,! g'4g2a2 |  Ta4 g4 a2b2c'2d'2 |
+ Tb8!,! d'4c'2b2 |  a2b2a2b2 Tb6a2 |  a8!,! "^Refrain"b4c'2d'2 |  g4 d4 g2b2a2b2 |  Tb4 a4 d'2c'2d'2e'2 |  d'2c'2b2d'2 c'2b2!prall!a2g2 |
+ a4 d4!,! b4c'2d'2 |  g4 d4 g2b2a2b2 |  Tb4 a4 d'4g'2f'2 |  e'2d'2c'2b2 Ta6g2 |  g16 |]
+V:2
+"^Refrain""^Gracieusement"z8 |  z8 b4c'2d'2 |  g4 d4 b4 b4 |  b4a2g2 a2g2!prall!f2e2 |  d8 z8 |  z8 b4c'2d'2 |
+ g4 d4 b4 g4 |  c'2b2a2g2 Tf6g2 |  g8 :|  "^Couplet 1"z8 |  z8 d'4 g'4 |  !prall!b4 {a2}g4 Tb6c'2 |  d'4f2g2 a4 g4 |
+ Tf4 {e2}d4!,! f4e2d2 |  g4!prall!f2e2 f4e2d2 |  g4!prall!f2e2 f4e2d2 |  g4 f4 Te8 |  d8 "^Refrain"z8 |  z8 b4c'2d'2 |
+ g4 d4 b4 b4 |  b4a2g2 a2g2!prall!f2e2 |  d8 z8 |  z8 b4c'2d'2 |  g4 d4 b4 g4 |  c'2b2a2g2 Tf6g2 |
+ g8 "^Couplet 2"z8 |  z8 d4e2f2 |  g4 d4 b2a2!prall!g2f2 |  g4a2b2 c'4!prall!b2a2 |  b4 {a2}g4!,! b2c'2 d'4 |  d4 e4 f4 d4 |
+ g4 d4!,! b4a2g2 |  f2e2f2d2 g6a2 |  !prall!f4 {e2}d4 "^Refrain"z8 |  z8 b4c'2d'2 |  g4 d4 b4 b4 |  b4a2g2 a2g2!prall!f2e2 |
+ d8 z8 |  z8 b4c'2d'2 |  g4 d4 b4 g4 |  c'2b2a2g2 Tf6g2 |  g16 |]

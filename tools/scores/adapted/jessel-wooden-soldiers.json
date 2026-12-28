@@ -1,0 +1,20 @@
+{
+  "title": "Parade of the Wooden Soldiers",
+  "subtitle": "Die Parade der Zinnsoldaten, op. 123 · made easier for the melodica",
+  "composer": "Leon Jessel",
+  "collection": "With the teacher",
+  "key": "C",
+  "bpm": 92,
+  "beat": 1,
+  "level": 3,
+  "pedal": false,
+  "palette": ["#7a1f2b", "#e0a84a", "#fff0cf"],
+  "ambience": "confetti",
+  "about": "A box of toys opens at night and the soldiers go out on parade, with their drum and a little bell. Play short notes, all alike, as if you had legs of wood. When the tune comes back an octave higher, move your whole hand to the right during the rests. In the middle the soldiers go off duty: there you can sing a little. At the end they all fall over, and you play the last notes.",
+  "rights": "Work in the public domain, by Leon Jessel (1871–1942). Copied note by note for this app from the piano edition of Jos. W. Stern & Co. and Edw. B. Marks, New York, 1911, scanned by the Internet Archive. Changed for this app: the melodica has the tune, with some quick rhythms made easier, one high note an octave lower, the tune of the bass in the middle part two octaves higher, and the last run left to the piano; the clarinet and the glockenspiel play notes of the piano, and the drum is ours.",
+  "es": {
+    "title": "El desfile de los soldaditos de madera",
+    "subtitle": "Die Parade der Zinnsoldaten, op. 123 · más fácil, para melódica",
+    "about": "De noche se abre una caja de juguetes y los soldados salen a desfilar, con su tambor y una campanita. Toca las notas cortas y todas iguales, como si tuvieras las piernas de madera. Cuando la melodía vuelve una octava más arriba, mueve la mano entera a la derecha durante los silencios. En medio los soldados descansan: ahí puedes cantar un poco. Al final se caen todos, y tú tocas las últimas notas."
+  }
+}

@@ -1,0 +1,95 @@
+M:3/4
+L:1/4
+K:Gm
+V:second flute w=0.9
+!mp!z3 | z3 | z3 | z3 |
+z3 | z3 | z3 | z3 |
+b3/2 a/2 g | d' a d | g3/2 a/2 b | ^f3 |
+!mf!z d' g | a a/2b/2 c'/2a/2 | b b c' | d'3- |
+d' g' g' | g'3/2 a'/2 ^f' | g'3 | z d' a |
+b b e' | a a d' | g g/2b/2 a/2g/2 | ^f3/2 =e/2 d |
+!p!z2 b | b a a/4b/4c'/2 | c' b z | z2 a |
+a g g/4a/4b/2 | b a z | z2 d' | d' c'3/4d'/4 c' |
+c' b3/4c'/4 b | b a3/4b/4 a | a g/2^f/2 g | g3/2 a/2 ^f |
+!mp!g3 | z2 z/2 a/2 | b/2a/2 g/2a/2 b/2c'/2 | d'/2c'/2 b/2a/2 b/2^f/2 |
+g/2a/2 b/2c'/2 d'/2e'/2 | f'/2e'/2 d'/2c'/2 d'/2a/2 | b/2c'/2 d'/2c'/2 b/2g/2 | a a3/2 g/2 |
+g2 z | z d' d' | d' c'/2b/2 a/2g/2 | ^f2 z |
+!f!z3 | z d'3/2 d'/2 | e'/2d'/2 c'/2b/2 a/2g/2 | a/2g/2 a/2c'/2 b/2a/2 |
+g/2^f/2 g/2=e/2 f/2g/2 | ^f/2=e/2 f/2d/2 e/2f/2 | g3/2 g/2 a/2b/2 | a/2g/2 a/2b/2 c'/2a/2 |
+b/2c'/2 c'3/2 b/4c'/4 | d'3 | z2 g | ^f3/2 g/2 a |
+!mp!d d' e' | e' d'/2c'/2 b/2a/2 | b c'/2b/2 a/2g/2 | a2 d' |
+d' c'3/2 d'/2 | ^f/2g/2 g3/2 f/2 | !p!g3 | z a d' |
+z d' b | z c' a | z b g | z a ^f |
+!mf!g g/2a/2 b | a/2b/2 c' a | b g z | z2 d' |
+g' g'3/2 g'/2 | g'/2d'/2 f'3/2 f'/2 | !f!f'/2b/2 e'3/2 e'/2 | e'/2a/2 d'3/2 d'/2 |
+d'/2g/2 c'/2a/2 b/2g/2 | a b/2g/2 a/2^f/2 | g a/2^f/2 g/2=e/2 | !to:.75!^f3/4g/4 g3/2 f/2 |
+g3 |]
+V:right harpsichord w=0.85
+R[B,DG]3 | [A,DA]3 | [B,EG]3 | [^FA]2 [DFA] |
+[DGB]3 | [GA]2 [D^FA] | R[DGB]3 | [DA]3 |
+[B,EG]3 | [D^FA]2 [DFA] | [DGB]3 | [^FA]2 [CFA] |
+R[GB]2 [CEG] | [DF]2 [CDF] | [DG] [B,EG] [CEG] | [GA]2 [D^FA] |
+[DGB]3 | [GA]2 [D^FA] | [B,DG]2 [CEG] | [DA]3 |
+[B,GB]2 [CEA] | [D^FA]2 [DFA] | [DGB]3 | [^FA]3 |
+R[CDG] [DB]2 | [DFB] [CFA]2 | [CFA] [B,G]2 | [B,DG] [^FA] [DFA] |
+[DGB]3 | [GB] [C^FA]2 | [CDG] [DB]2 | [DFB] [CFA]2 |
+[CFA] [B,GB]2 | [B,GB] [GA] [D^FA] | [DGB]3 | [GA]2 [D^FA] |
+R[DB]3 | [DFA] [DFB] [DB] | [EGB]2 [DGB] | [DFB]2 [DB] |
+[DGB]3 | [FA]3 | [DGB]3 | [DA]3 |
+[B,DG] [CEG] [CEA] | [D^FA]2 [DFA] | [DGB] [D^Fc] [DGB] | [^FA]3 |
+R[CEG] [B,DG]2 | [A,DA]2 [B,DF] | [B,EG] [CEG] [C^FA] | [D^FA]2 [=EGB] |
+[DGB]2 [D^FA] | [^FA]2 [C=EG] | [B,DG] [CEG] [CEA] | [DA]2 [CDA] |
+[EG] [CEG]2 | [^FA]2 [DFA] | [DG]2 [CEG] | [^FA]3 |
+R[B,DG]2 [CEA] | [CEA] [A,DF] [B,DF] | [B,DG] [CEG] [CEA] | [D^FA] [GA]3/2 [DFA]/2 |
+[DG] [CEG] [CEG] | [^FA] [A,DG] [B,DG] | R[B,DG]3 | [A,FA]2 [A,DA] |
+[B,DG]2 [B,G] | [D^FA] [FA]2 | [DGB]3 | [^FA] [CFA] [FA] |
+R[B,DG]3 | [CFA]2 [DFA] | [EG]3 | [A,GA] [FA] [DFA] |
+[DFG] [CEG] [CEG] | [EG] [A,FA]2 | [B,FG] [CEG] [B,EG] | [CEA] [B,DF] [A,D] |
+[B,DG] [A,CE] [B,EG] | [D^FA] [GB] [DFA] | [DG] [CD^F] [B,DG] | [^FA] [B,DG]3/2 [DF]/2 |
+R[B,DG]3 |]
+V:left harpsichord clef=bass w=0.85
+G,3 | F,3 | E,3 | D, D C |
+B, A, G, | D D,2 | G,3 | F,3 |
+E,3 | D, D C | B, A, G, | D D,2 |
+G,3 | F,3 | E,3 | D, D C |
+B, A, G, | D D,2 | G,3 | F,3 |
+E,3 | D, D C | B, A, G, | D D,2 |
+G,3 | F,3 | E,3 | D, D C |
+B, A, G, | D D,2 | G,3 | F,3 |
+E,3 | D, D C | B, A, G, | D D,2 |
+G,3 | F,3 | E,3 | D, D C |
+B, A, G, | D D,2 | G,3 | F,3 |
+E,3 | D, D C | B, A, G, | D D,2 |
+G,3 | F,3 | E,3 | D, D C |
+B, A, G, | D D,2 | G,3 | F,3 |
+E,3 | D, D C | B, A, G, | D D,2 |
+G,3 | F,3 | E,3 | D, D C |
+B, A, G, | D D,2 | G,3 | F,3 |
+E,3 | D, D C | B, A, G, | D D,2 |
+G,3 | F,3 | E,3 | D, D C |
+B, A, G, | D D,2 | G,3 | F,3 |
+E,3 | D, D C | B, A, G, | D D,2 |
+G,3 |]
+V:gamba vc clef=bass w=0.95
+G,3 | F,3 | E,3 | D, D C |
+B, A, G, | D D,2 | G,3 | F,3 |
+E,3 | D, D C | B, A, G, | D D,2 |
+G,3 | F,3 | E,3 | D, D C |
+B, A, G, | D D,2 | G,3 | F,3 |
+E,3 | D, D C | B, A, G, | D D,2 |
+G,3 | F,3 | E,3 | D, D C |
+B, A, G, | D D,2 | G,3 | F,3 |
+E,3 | D, D C | B, A, G, | D D,2 |
+G,3 | F,3 | E,3 | D, D C |
+B, A, G, | D D,2 | G,3 | F,3 |
+E,3 | D, D C | B, A, G, | D D,2 |
+G,3 | F,3 | E,3 | D, D C |
+B, A, G, | D D,2 | G,3 | F,3 |
+E,3 | D, D C | B, A, G, | D D,2 |
+G,3 | F,3 | E,3 | D, D C |
+B, A, G, | D D,2 | G,3 | F,3 |
+E,3 | D, D C | B, A, G, | D D,2 |
+G,3 | F,3 | E,3 | D, D C |
+B, A, G, | D D,2 | G,3 | F,3 |
+E,3 | D, D C | B, A, G, | D D,2 |
+G,3 |]

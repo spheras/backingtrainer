@@ -24,7 +24,9 @@ const p = defineProps<{ card?: PieceCard; /** of a duet, the voice that is playe
   ),
   notes = computed(() => {
     if (!p.card) return [];
-    const { page, sound } = moved(p.card, p.part),
+    // What was written for it is where it has to be, even if it sounds an octave from where it is read
+    const own = of.value && !other.value,
+      { page, sound } = own ? { page: 0, sound: 0 } : moved(p.card, p.part),
       l = other.value ? [t('Your instrument now: {0}, with {1}.', ...mine.value)] : [];
     if (never.value) return [...l, t('It has notes that are impossible on your instrument.')];
     if (page % 12)

@@ -1,0 +1,15 @@
+% Schumann, Melodie, Album für die Jugend op. 68 no. 1
+% The upper voice of the piano, checked note by note against an old edition (K. Klauser, Leipzig, J. Schuberth & Co., plate 4359), Internet Archive (b26976821). The notes from PDMX QmQpYnSgW. The first repeat is written out, and so is the second, as the print does.
+X:1
+T:Melody
+C:Robert Schumann
+M:4/4
+L:1/8
+K:C
+V:1
+!p!(e2 d2 c2 B2 | Ac Bd c2 G2) | !>(!(g2 f2 e2 !>)!c2 | B2 A2 G2) z2 |
+!pp!(e2 d2 c2 B2 | Ac Bd c2 G2) | !>(!(g2 f2 e2 !>)!c2 | B2 A2 G2) z2 |
+!mp!(Md2 c2 B2) z2 | (Mf2 e2 d2) z2 | !mf!!>(!(La2 g2 f2 !>)!e2 | df eg f3 d)!,! |
+!p!(e2 d2 c2 B2 | Ac Bd c2 G2)!,! | !>(!(a2 g2 f2 !>)!e2 | df Bd c2) z2 |
+!mp!(Md2 c2 B2) z2 | (Mf2 e2 d2) z2 | !mf!!>(!(La2 g2 f2 !>)!e2 | df eg f3 d)!,! |
+!p!(e2 d2 c2 B2 | Ac Bd c2 G2)!,! | !>(!(a2 g2 f2 !>)!e2 | df Bd c2) z2 |]

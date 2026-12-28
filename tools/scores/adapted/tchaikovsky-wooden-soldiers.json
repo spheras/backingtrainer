@@ -1,0 +1,20 @@
+{
+  "title": "March of the wooden soldiers",
+  "subtitle": "Album for the young, op. 39 no. 5 · originally for piano",
+  "composer": "Piotr Ilyich Tchaikovsky",
+  "collection": "With the teacher",
+  "key": "D",
+  "bpm": 112,
+  "beat": 1,
+  "level": 3,
+  "pedal": false,
+  "palette": ["#1b2436", "#c8423b", "#f6dfae"],
+  "ambience": "confetti",
+  "about": "Very tiny soldiers marching far away, on the carpet: the whole piece is soft, and that is what makes it difficult. Play each note short and exact, with a little tongue and hardly any air. The quick note belongs to the one that follows it, never to the one before. In the middle the tune puts on a dark face with B flat; then the parade comes back and goes off on tiptoe.",
+  "rights": "Work in the public domain, by Piotr Ilyich Tchaikovsky (1840–1893). The notes come from a transcription of the MuseScore community (CC0), as gathered in the PDMX collection of public domain music, and were compared with an old edition (G. Schirmer, New York, 1904). Changed for this app: the upper voice is for the melodica and the rest is whole on the piano; the plucked violas, which double the left hand, and the snare drum are ours.",
+  "es": {
+    "title": "Marcha de los soldados de madera",
+    "subtitle": "Álbum de la juventud, op. 39 n.º 5 · original para piano",
+    "about": "Unos soldados muy pequeños que desfilan a lo lejos, por la alfombra: toda la pieza es suave, y eso es lo difícil. Toca cada nota corta y exacta, con un poco de lengua y casi sin aire. La nota rápida es de la que viene después, nunca de la de antes. En el centro la melodía pone cara seria con el si bemol; luego el desfile vuelve y se va de puntillas."
+  }
+}

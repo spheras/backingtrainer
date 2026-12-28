@@ -1,0 +1,38 @@
+% lh is the whole of the left hand of the print, and rh the notes that its right hand has under the tune, both on the piano. The violin has the upper octave of the print, where the tune goes in octaves (not in the first four bars of the trio). The double bass, which doubles the left hand, is ours.
+M:4/4
+L:1/8
+K:Cm
+V:lh piano clef=bass
+|:!p![C,,C,]2 [G,,G,]2 [^F,,^F,]2 [=F,,F,][E,,E,] | [D,,D,]3 [F,G,=B,] [F,G,=B,]2 [G,,,G,,]2 | [=B,,,=B,,]3 [F,G,=B,] [F,G,=B,]2 [G,,,G,,]2 | !mf![C,,C,]2 [G,,G,]2 [E,,E,]2 [G,,G,]2 | !p![C,,C,]2 [G,,G,]2 [^F,,^F,]2 [=F,,F,][E,,E,] | [D,,D,]3 [F,G,=B,] [F,G,=B,]2 [G,,,G,,]2 | [=B,,,=B,,]3 [F,G,=B,] [F,G,=B,]2 [G,,,G,,]2 | !mf![C,,C,]2 [G,,G,]2 [E,,E,]2 [G,,G,]2 |
+!p![C,,C,]3 [=E,G,B,C] [=E,G,B,C]2 [=E,,=E,]2 | [F,,F,]3 [F,A,C] [F,A,C]2 [A,,A,]2 | [G,,G,]3 [=E,G,B,C] [=E,G,B,C]2 [C,,C,]2 | [F,,F,]3 [F,A,C] [F,A,C]4 | [=B,,,=B,,]3 [F,G,=B,] [F,G,=B,]2 [G,,,G,,]2 | [C,,C,]3 [C,E,G,] [C,E,G,]2 [C,,C,]2 | [=B,,,=B,,]3 [F,G,=B,] [F,G,=B,]2 [G,,,G,,]2 | [C,,C,]2 G,,2 [C,,C,]4 :|
+|:!f![C,,C,]3 [E,G,C] [E,G,C]2 [^C,,^C,]2 | [D,,D,]3 [F,G,=B,] [F,G,=B,]2 [G,,,G,,]2 | [=B,,,=B,,]3 [F,G,=B,] [F,G,=B,]2 [G,,,G,,]2 | [C,,C,]3 [E,G,C] [E,G,C]2 [E,G,C]2 | !p!(C,,2 C,2) (E,,2 E,2) | [D,,D,]3 [F,G,=B,] [F,G,=B,]2 [F,G,=B,]2 | [=B,,,=B,,]3 [F,G,=B,] [F,G,=B,]2 [G,,,G,,]2 | !mf![C,,C,]3 [=E,G,C] [E,G,C][G,,,G,,][=A,,,=A,,][=B,,,=B,,] |
+!f![C,,C,]3 [E,G,C] [E,G,C]2 [^C,,^C,]2 | [D,,D,]3 [F,G,=B,] [F,G,=B,]2 [G,,,G,,]2 | [=B,,,=B,,]3 [F,G,=B,] [F,G,=B,]2 [G,,,G,,]2 | [C,,C,]3 [E,G,C] [E,G,C]2 [E,G,C]2 | !mf![F,,F,]3 [F,A,C] [F,A,C]2 [F,,F,]2 | [E,,E,]3 [G,B,E] [G,B,E]2 [G,B,E]2 | !p![D,,D,]3 [F,G,=B,] [F,G,=B,]2 [G,,,G,,]2 | [C,,C,]2 G,,2 [C,,C,]4 :|
+[K:C]|:!f!z8 | [G,,,G,,]3 [F,G,B,] [F,G,B,]2 [G,,,G,,]2 | [B,,,B,,]3 [F,G,B,] [F,G,B,]2 [G,,,G,,]2 | [C,,C,]3 [E,G,C] [E,G,C]2 [E,G,C]2 | z8 | [B,,,B,,]3 [F,G,B,] [F,G,B,]2 [G,,,G,,]2 | [B,,,B,,]3 [F,G,B,] [F,G,B,]2 [G,,,G,,]2 | [C,,C,]3 [E,G,C] [E,G,C]2 [E,G,C]2 |
+z8 | !mf![C,,C,]3 [E,G,_B,C] [E,G,_B,C]2 [C,,C,]2 | [E,,E,]3 [E,G,_B,C] [E,G,_B,C]2 [C,,C,]2 | [F,,F,]3 [A,CF] [A,CF]2 [A,CF]2 | !p![F,A,CF]2 z6 | [G,,,G,,]3 [F,G,B,] [F,G,B,]2 [G,,,G,,]2 | [B,,,B,,]3 [F,G,B,] [F,G,B,]2 [G,,,G,,]2 | [C,,C,]3 G,, [C,,C,]4 :|
+[K:Cm]!p![C,,C,]2 [G,,G,]2 [^F,,^F,]2 [=F,,F,][E,,E,] | [D,,D,]3 [F,G,=B,] [F,G,=B,]2 [G,,,G,,]2 | [=B,,,=B,,]3 [F,G,=B,] [F,G,=B,]2 [G,,,G,,]2 | !mf![C,,C,]2 [G,,G,]2 [E,,E,]2 [G,,G,]2 | !p![C,,C,]2 [G,,G,]2 [^F,,^F,]2 [=F,,F,][E,,E,] | [D,,D,]3 [F,G,=B,] [F,G,=B,]2 [G,,,G,,]2 | [=B,,,=B,,]3 [F,G,=B,] [F,G,=B,]2 [G,,,G,,]2 | !mf![C,,C,]2 [G,,G,]2 [E,,E,]2 [G,,G,]2 |
+!p![C,,C,]3 [=E,G,B,C] [=E,G,B,C]2 [=E,,=E,]2 | [F,,F,]3 [F,A,C] [F,A,C]2 [A,,A,]2 | [G,,G,]3 [=E,G,B,C] [=E,G,B,C]2 [C,,C,]2 | [F,,F,]3 [F,A,C] [F,A,C]4 | [=B,,,=B,,]3 [F,G,=B,] [F,G,=B,]2 [G,,,G,,]2 | [C,,C,]3 [C,E,G,] [C,E,G,]2 [C,,C,]2 | [=B,,,=B,,]3 [F,G,=B,] [F,G,=B,]2 [G,,,G,,]2 | [C,,C,]2 G,,2 [C,,C,]4 |
+!f![C,,C,]3 [E,G,C] [E,G,C]2 [^C,,^C,]2 | [D,,D,]3 [F,G,=B,] [F,G,=B,]2 [G,,,G,,]2 | [=B,,,=B,,]3 [F,G,=B,] [F,G,=B,]2 [G,,,G,,]2 | [C,,C,]3 [E,G,C] [E,G,C]2 [E,G,C]2 | !p!(C,,2 C,2) (E,,2 E,2) | [D,,D,]3 [F,G,=B,] [F,G,=B,]2 [F,G,=B,]2 | [=B,,,=B,,]3 [F,G,=B,] [F,G,=B,]2 [G,,,G,,]2 | !mf![C,,C,]3 [=E,G,C] [E,G,C][G,,,G,,][=A,,,=A,,][=B,,,=B,,] |
+!f![C,,C,]3 [E,G,C] [E,G,C]2 [^C,,^C,]2 | [D,,D,]3 [F,G,=B,] [F,G,=B,]2 [G,,,G,,]2 | [=B,,,=B,,]3 [F,G,=B,] [F,G,=B,]2 [G,,,G,,]2 | [C,,C,]3 [E,G,C] [E,G,C]2 [E,G,C]2 | !mf![F,,F,]3 [F,A,C] [F,A,C]2 [F,,F,]2 | [E,,E,]3 [G,B,E] [G,B,E]2 [G,B,E]2 | !p![D,,D,]3 [F,G,=B,] [F,G,=B,]2 [G,,,G,,]2 | !to:.92![C,,C,]2 G,,2 [C,,C,]4 |]
+V:rh piano w=0.8
+|:!p!z8 | [=B,F]3 z5 | [=B,F]3 z5 | !mf![CE]8 & z4 G4 | !p!z8 | [=B,F]3 z5 | [=B,F]3 z5 | !mf![CE]8 & z4 G4 |
+!p!z8 | [FA]3 z5 | [=EG]3 z5 | F8 & z4 A4 | z8 | [CE]3 z5 | =B,3 z5 | z4 [CEG]4 :|
+|:!f!z8 | z8 | z8 | z8 | !p!z8 | z8 | z8 | !mf!z8 |
+!f!z8 | z8 | z8 | z8 | !mf!z8 | [Be]8 | !p!z8 | z4 [eg]4 :|
+[K:C]|:!f!z8 | z8 | z8 | z8 | z8 | z8 | z8 | z8 |
+z8 | !mf!z8 | z8 | z8 | !p!z8 | z8 | z8 | z4 [eg]4 :|
+[K:Cm]!p!z8 | [=B,F]3 z5 | [=B,F]3 z5 | !mf![CE]8 & z4 G4 | !p!z8 | [=B,F]3 z5 | [=B,F]3 z5 | !mf![CE]8 & z4 G4 |
+!p!z8 | [FA]3 z5 | [=EG]3 z5 | F8 & z4 A4 | z8 | [CE]3 z5 | =B,3 z5 | z4 [CEG]4 |
+!f!z8 | z8 | z8 | z8 | !p!z8 | z8 | z8 | !mf!z8 |
+!f!z8 | z8 | z8 | z8 | !mf!z8 | [Be]8 | !p!z8 | z4 [eg]4 |]
+V:vn svn w=0.7
+|:!p!z8 | z8 | z8 | !mf!z8 | !p!z8 | z8 | z8 | !mf!z8 |
+!p!z8 | z8 | z8 | z8 | z8 | z8 | z8 | z8 :|
+|:!f!c'3 =b (c'bc'b) | c'3 =b (b^a b2) | z2 d'2 c'2 =b2 | c'4 g4 | !p!z8 | z8 | z8 | !mf!z8 |
+!f!c'3 =b (c'bc'b) | c'3 =b (b^a b2) | z2 d'2 c'2 =b2 | c'4 g4 | !mf!a3 g (fgab) | g8 | !p!f3 e (defg) | c4 .c'4 :|
+[K:C]|:!f!z8 | z8 | z8 | z8 | z2 (ga bc'd'e') | f'3 e' (d'^c' d'2) | z2 g'2 ^f'2 =f'2 | e'2 g'2 z (^f' g'2) |
+z2 (ef ga_bc') | !mf!d'3 c' (c'_b d'2) | z2 c'2 =b2 _b2 | a2 c'2 z (=b c'2) | !p!z8 | z8 | z8 | z4 c'4 :|
+[K:Cm]!p!z8 | z8 | z8 | !mf!z8 | !p!z8 | z8 | z8 | !mf!z8 |
+!p!z8 | z8 | z8 | z8 | z8 | z8 | z8 | z8 |
+!f!c'3 =b (c'bc'b) | c'3 =b (b^a b2) | z2 d'2 c'2 =b2 | c'4 g4 | !p!z8 | z8 | z8 | !mf!z8 |
+!f!c'3 =b (c'bc'b) | c'3 =b (b^a b2) | z2 d'2 c'2 =b2 | c'4 g4 | !mf!a3 g (fgab) | g8 | !p!f3 e (defg) | c4 .c'4 |]
+V:cb pcb =lh

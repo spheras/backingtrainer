@@ -1,0 +1,56 @@
+% The piano is the whole of Schumann's left hand, and the notes that his right hand has under the tune. The plucked cello is ours: it doubles the lowest notes of the left hand.
+M:6/8
+L:1/8
+K:Am
+V:lh piano
+!p!z |
+[B,D]2 [B,D] [B,D]3 | [CE]2 [CE] [CE]3 | [B,D]2 [B,D] [B,D]3 | L[CE]3- [CE]2 [B,D] |
+[^A,^C]2 [A,C] [A,C]3 | !<(![B,^D]2 [B,D] [B,D]2 !<)!!f!B, | E2 G, B,2 B,, | LE,3- E,2 z |
+!p![B,D]2 [B,D] [B,D]3 | [CE]2 [CE] [CE]3 | [B,D]2 [B,D] [B,D]3 | L[CE]3- [CE]2 [B,D] |
+[^A,^C]2 [A,C] [A,C]3 | !<(![B,^D]2 [B,D] [B,D]2 !<)!!f!B, | E2 G, B,2 B,, | LE,3- E,2 z |
+!p![^CE]2 [CE] [CE]3 | [^D^F]2 [DF] [DF]3 | [^CE]2 [CE] [CE]3 | L[^D^F]3- [DF]2 D |
+E2 E E z2 | !cresc![A,C]2 [A,C] [A,C]2 !f!C | B,A, G, D2 D, | LG,3- G,2 z |
+!p![^CE]2 [CE] [CE]3 | [^D^F]2 [DF] [DF]3 | [^CE]2 [CE] [CE]3 | L[^D^F]3- [DF]2 D |
+E2 E E z2 | !cresc![A,C]2 [A,C] [A,C]2 !f!C | B,A, G, D2 D, | G,2 !f![E,B,]- H[E,B,]2 z |
+!p![B,D]2 [B,D] [B,D]3 | [CE]2 [CE] [CE]3 | [B,D]2 [B,D] [B,D]3 | L[CE]3- [CE]2 [B,D] |
+[^A,^C]2 [A,C] [A,C]3 | !<(![B,^D]2 [B,D] [B,D]2 !<)!!f!B, | E2 G, B,2 B,, | LE,3- E,2 z |
+[M:2/4]!t:72!!p![A,CE]2 [A,DF][A,CE] | [A,DF][A,CE] [E,^G,D][A,C] | [A,CE]2 [A,DF][A,CE] | [A,DF][A,CE] [E,^G,D][A,C] | 
+!mp![A,CE]2 [^F,A,E][G,B,] | [^F,A,E][G,B,] B,E, | [A,CE]2 [^F,A,E][G,B,] | [^F,A,E][G,B,] B,E, | 
+!p![A,CE]2 [A,DF][A,CE] | [A,DF][A,CE] [E,^G,D][A,C] | [A,CE]2 [A,DF][A,CE] | [A,DF][A,CE] [E,^G,D][A,C] |
+[M:3/8]!t:99!!p!z3 |
+[M:6/8]
+[B,D]2 [B,D] [B,D]3 | [CE]2 [CE] [CE]3 | [B,D]2 [B,D] [B,D]3 | L[CE]3- [CE]2 [B,D] |
+[^A,^C]2 [A,C] [A,C]3 | !<(![B,^D]2 [B,D] [B,D]2 !<)!!f!B, | E2 G, B,2 B,, | LE,3- E,2 z |
+!p![^CE]2 [CE] [CE]3 | [^D^F]2 [DF] [DF]3 | [^CE]2 [CE] [CE]3 | L[^D^F]3- [DF]2 D |
+E2 E E z2 | !cresc![A,C]2 [A,C] [A,C]2 !f!C | B,A, G, D2 D, | G,2 !f![E,B,]- H[E,B,]2 z |
+!p![B,D]2 [B,D] [B,D]3 | [CE]2 [CE] [CE]3 | [B,D]2 [B,D] [B,D]3 | L[CE]3- [CE]2 [B,D] |
+[^A,^C]2 [A,C] [A,C]3 | !<(![B,^D]2 [B,D] [B,D]2 !<)!!f!B, | E2 G, B,2 B,, | !to:.9!LE,3- E,2 z |]
+V:rh piano w=0.8
+!p!z |
+z6 | z6 | z6 | z6 | z6 | z6 | z6 | z6 |
+z6 | z6 | z6 | z6 | z6 | z6 | z6 | z6 |
+z6 | z6 | z6 | z3 z2 ^F | z6 | E2 E E2 z | z6 | z6 |
+z6 | z6 | z6 | z3 z2 ^F | z6 | E2 E E2 z | z6 | z2 !f!E- E2 z |
+!p!z6 | z6 | z6 | z6 | z6 | z6 | z6 | z6 |
+[M:2/4]!p!z4 | z4 | z4 | z4 | 
+z4 | z2 ^D/ z3/ | z4 | z2 ^D/ z3/ |
+z4 | z4 | z4 | z4 | 
+[M:3/8]z3 |
+[M:6/8]
+z6 | z6 | z6 | z6 | z6 | z6 | z6 | z6 |
+z6 | z6 | z6 | z3 z2 ^F | z6 | E2 E E2 z | z6 | z2 !f!E- E2 z |
+!p!z6 | z6 | z6 | z6 | z6 | z6 | z6 | z6 |]
+V:vc pvc clef=bass w=0.7
+!p!z |
+B,,2 B,, B,,2 z | C,2 C, C,2 z | B,,2 B,, B,,2 z | C,3- C,2 B,, | ^A,,2 A,, A,,2 z | B,,2 B,, B,,2 B,, | E,2 G,, B,,2 B,, | E,,3- E,,2 z |
+!p!B,,2 B,, B,,2 z | C,2 C, C,2 z | B,,2 B,, B,,2 z | C,3- C,2 B,, | ^A,,2 A,, A,,2 z | B,,2 B,, B,,2 B,, | E,2 G,, B,,2 B,, | E,,3- E,,2 z |
+!p!^C,2 C, C,2 z | ^D,2 D, D,2 z | ^C,2 C, C,2 z | ^D,3- D,2 D, | E,2 E, E, z2 | A,,2 A,, A,,2 C, | B,,A,, G,, D,2 D, | G,,3- G,,2 z |
+!p!^C,2 C, C,2 z | ^D,2 D, D,2 z | ^C,2 C, C,2 z | ^D,3- D,2 D, | E,2 E, E, z2 | A,,2 A,, A,,2 C, | B,,A,, G,, D,2 D, | G,,2 !f!E,,- E,,2 z |
+!p!B,,2 B,, B,,2 z | C,2 C, C,2 z | B,,2 B,, B,,2 z | C,3- C,2 B,, | ^A,,2 A,, A,,2 z | B,,2 B,, B,,2 B,, | E,2 G,, B,,2 B,, | E,,3- E,,2 z |
+[M:2/4]!p!A,,2 A,,A,, | A,,A,, E,,A,, | A,,2 A,,A,, | A,,A,, E,,A,, | 
+!mp!A,,2 ^F,,G,, | ^F,,G,, B,,E,, | A,,2 ^F,,G,, | ^F,,G,, B,,E,, | 
+!p!A,,2 A,,A,, | A,,A,, E,,A,, | A,,2 A,,A,, | A,,A,, E,,A,, | 
+[M:3/8]z3 |
+[M:6/8]B,,2 B,, B,,2 z | C,2 C, C,2 z | B,,2 B,, B,,2 z | C,3- C,2 B,, | ^A,,2 A,, A,,2 z | B,,2 B,, B,,2 B,, | E,2 G,, B,,2 B,, | E,,3- E,,2 z |
+!p!^C,2 C, C,2 z | ^D,2 D, D,2 z | ^C,2 C, C,2 z | ^D,3- D,2 D, | E,2 E, E, z2 | A,,2 A,, A,,2 C, | B,,A,, G,, D,2 D, | G,,2 !f!E,,- E,,2 z |
+!p!B,,2 B,, B,,2 z | C,2 C, C,2 z | B,,2 B,, B,,2 z | C,3- C,2 B,, | ^A,,2 A,, A,,2 z | B,,2 B,, B,,2 B,, | E,2 G,, B,,2 B,, | E,,3- E,,2 z |]

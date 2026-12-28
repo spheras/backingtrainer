@@ -1,0 +1,20 @@
+X:1
+T:Two Ländler, op. 10 no. 12
+C:Ernst Krähmer
+M:3/4
+L:1/8
+K:C
+V:1
+!f!g2 | (gag^f) .g2 | (g2e2) .c'2 | .g2 .e'2 .c'2 | g'4 !,!e'2 | (g'f') .d'2 .d'2 | (f'e') .c'2 .c'2 | (babgab) | c'2 z2 :|
+|: e'2 | (d'e'd'^c') .d'2 | (g'a'g'^f') .g'2 | .^f'2 .g'2 .a'2 | g'4 !,!e'2 | (f'a') .d'2 .d'2 | (e'g') .c'2 .c'2 | (babgab) | c'2 z2 :|
+|: !mf!e'2 | !accent!e'4 d'2 | {d'}.c'2 .b2 .c'2 | !accent!d'4 b2 | .g2 (g'2f'2) | {f'}.e'2 .d'2 .e'2 | .f'2 (a2d'2) |
+{c'}.b2 .a2 .b2 | c'2 z2 :| |: d'2 | !accent!d'4 .c'2 | .b2 .g2 .f'2 | !accent!f'4 .e'2 | .d'2 .b2 !,!.a'2 |
+!accent!a'4 g'2 | !accent!f'4 e'2 | !accent!d'4 c'2 | (bgabc'd')!,! | !accent!e'4 d'2 | {d'}.c'2 .b2 .c'2 |
+!accent!d'4 b2 | .g2 (g'2f'2) | {f'}.e'2 .d'2 .e'2 | .f'2 (a2d'2) | {c'}.b2 .a2 .b2 | c'2 z2 :|
+V:2
+!f!g2 | (gag^f) .g2 | (g2e2) .c'2 | .g2 .e2 .c2 | g4 z2 | z2 g2 g2 | z2 e2 e2 | d2 f2 f2 | e2 z2 :|
+|: z2 | ^f2 a2 a2 | g2 b2 b2 | a2 b2 c'2 | b4 z2 | z2 g2 g2 | z2 e2 e2 | d2 f2 f2 | e2 z2 :|
+|: !mf!g2 | (cg^fg=fg) | (egdgeg) | (dgbgbg) | (^fg)(ag)(bg) | .c'2 .b2 ._b2 | .a2 .f2 .f2 |
+.d2 .g2 .f2 | e2 z2 :| |: b2 | !accent!b4 a2 | g2 g2 d'2 | !accent!d'4 c'2 | b2 g2 !,!f'2 |
+!accent!f'4 e'2 | !accent!d'4 c'2 | !accent!b4 a2 | g2 ^fgag!,! | (cg^fg=fg) | (egdgeg) |
+(dgbgbg) | (^fg)(ag)(bg) | .c'2 .b2 ._b2 | .a2 .f2 .f2 | .d2 .g2 .f2 | e2 z2 :|

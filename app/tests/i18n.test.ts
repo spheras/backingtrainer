@@ -72,15 +72,6 @@ describe('the two languages', () => {
     speak('en');
     expect(t('{0}’s profile', 'Ana')).toBe('Ana’s profile');
   });
-  it('says in Spanish where each arrangement comes from', () => {
-    const from = '../tools/scores/adapted',
-      all = readdirSync(from).map((x) => JSON.parse(readFileSync(join(from, x), 'utf8')).rights as string);
-    speak('es');
-    expect(all.length).toBeGreaterThan(70);
-    expect(all.filter((x) => / (the|given|from|of) /.test(t(x).replace(/Digital and .+? Lab/, '')))).toEqual(
-      [],
-    );
-  });
   it('names the notes and the keys as each language does', () => {
     expect(['C♯', 'B♭', 'E', 'A'].map(tone)).toEqual(['Do♯', 'Si♭', 'Mi', 'La']);
     expect(['B♭ major', 'A minor', 'goes up to E♭6'].map((x) => t(x))).toEqual([

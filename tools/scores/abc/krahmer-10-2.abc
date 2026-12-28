@@ -1,0 +1,20 @@
+X:1
+T:Adagio, op. 10 no. 2
+C:Ernst Krähmer
+M:3/4
+L:1/8
+K:F
+V:1
+"^dolce"!p!(c'2a2).f'2 | (d'2b2).g2 | f2 (egd'c') | (b2a2)!,! .c'2 | (c'2a2).a'2 | .a'2 (g'f'e'd') | e'2 (g'f'd'e') |
+c'2 z.c'.c'.c' | (c'2a2) f'2 | {(e'1}!accent!d'2 {(c'1}!accent!b2 {(a1}!accent!g2 | f2 (efd'c') | (b2a)!,! .c'.c'.c' | c'2 (a'g'f'e') | (e'd'c'bag) |
+f2 (efag) | f2 z2 !p!(ag) | (g2c'2) .d'2 | (d'2e'2)!,! !pp!(ag) | (g2c'2) .d'2 | (d'2e'2)!,! .g2 | .g'2 !<(!(f'e'd'!<)!c') |
+!<(!(d'e'!<)!f') !>(!(ae'!>)!d') | c'2 (d'/c'/=b/c'/) (e'd') | c'2 z.c'.=b.c' | d'3 .g'.f'.d' | c'3 !pp!.c'.=b.c' | d'3 .g'.f'.d' |
+!<(!c'6!,! | !<)!!mf!(c'2a2).f'2 | (d'2b2).g2 | f2 (efd'c') | (b2a)!,! .c'.c'.c' | !<(!(c'f'!<)!a'!>(!g'f'!>)!e') |
+(e'd'c'bag) | f2 !>(!(efag) | f3!,! (aga) | f3!,! (ag!>)!a) | !pp!f2 f2 f2 | f4 z2 |]
+V:2
+!p!(a2f2) a2 | b2 d4 | c4 e2 | (g2f2)!,! .a2 | (a2f2) f'2 | f'2 (e'd'c'=b) | c'2 f2 g2 |
+(eg).c!,!.g.a.b | (a2f2) a2 | b2 d4 | c4 e2 | (g2f)!,! .a.b.g | (ac'f'e'd'c') | b2 d2 g2 |
+c4 e2 | f2 z2 !p!(fe) | (e2g2) =b2 | (=b2c'2)!,! !pp!(fe) | (egeg)(=bg) | (=bg) c'2 z2 | e2 a2 g2 |
+f2 a2 gf | e2 (f/e/d/e/) gf | .e.g.e.g.e.g | .f.g.f.g.=b.g!,! | .e.g.e!pp!.g.e.g | .f.g.f.g.=b.g |
+!<(!(efgab!<)!g)!,! | !mf!(a2f2) a2 | b2 d4 | c4 e2 | (ge).f!,! (agb) | !<(!(ac'!<)!f'!>(!e'd'!>)!c') |
+b2 d2 g2 | !>(!c4 e2 | f4!,! c2 | f4 !>)!c2 | !pp!f2 a2 c'2 | f4 z2 |]

@@ -1,0 +1,26 @@
+X:1
+T:Allegro, op. 10 no. 6
+C:Ernst Krähmer
+M:4/4
+L:1/8
+K:G
+V:1
+!mf!.d'2 .d'2 (e'd'^c'd') | .b2 .b2 (c'b^ab) | .g2 .g2 (agfg) | (^g4 a2) z2 |
+.c'2 .c'2 (d'c'bc') | .a2 .a2 (ba^ga) | f2 (f'e') (d'c'ba) | .g2 .b2 .g2 z2 :|
+|: .a2 (a2 b2 ^c'2) | .d'2 .e'2 f'4 | .e'2 .a2 (a'2 g'2) | (f'g')(e'f') d'3!,! b |
+.a2 (a2 b2 ^c'2) | .d'2 .e'2 .f'2 .g'2 | (a'2 g'2) .e'2 .^c'2 | d'2!,! (fg abc'a) |
+.d'(d'^c'd') (e'd'c'd') | .b(b^ab) (c'bab) | .g(gfg) (agfg) | (^g4 a2) z2 |
+.c'(c'bc') (d'c'bc') | .a(a^ga) (baga) | f2 (f'e') (d'c'ba) | .g2 .b2 .g2 z2 :|
+|: !mf!.a2 .a2 (abc'a) | .g2 .b2 !wedge!d'4 | !accent!d'2 (c'a) !accent!d'2 (c'a) | (ga).b.g d4!,! |
+.a2 .a2 (abc'a) | .g2 !>(!(g'2 f'2 !>)!e'2) | !>(!(e'd').b!>)!.g !>(!(d'c').a!>)!.f | (gb).d.f !<(!(gb).e'.d' |
+(d'c').a.b (d'c').a.b | (gb).d.f (gb).e'.d' | (d'c').a.b (d'c').a.b | !<)!!f!g2 z2 g'2 z2 | g'4 z4 :|
+V:2
+!mf!b2 d2 b2 d2 | g2 d2 g2 d2 | b2 d2 g2 d2 | ^e2 d2 f2 d2!,! |
+a2 d2 a2 d2 | f2 d2 f2 d2 | c2 d2 f2 d2 | g2 d2 g2 z2 :|
+|: .a2 (a2 ^g2 =g2) | f2 a2 d'2 a2 | ^c'2 a2 c'2 a2 | .d'2 .a2 .f2 .d2!,! |
+.a2 (a2 ^g2 =g2) | f2 a2 d'2 a2 | ^c'2 a2 g2 a2 | f2!,! (de fgaf) |
+b2 d2 b2 d2 | g2 d2 g2 d2 | b2 d2 g2 d2 | ^e2 d2 f2 d2!,! |
+a2 d2 a2 d2 | f2 d2 f2 d2 | c2 d2 f2 d2 | g2 d2 g2 z2 :|
+|: !mf!c2 d2 f2 d2 | .g2 .g2 (b2 g2) | f2 d2 f2 d2 | b2 g2 (d'2 b2)!,! |
+c2 d2 f2 d2 | .g2 !>(!(e'2 d'2 !>)!c'2) | b2 g2 a2 f2 | g2 b2 !<(!d2 b2 |
+a2 f2 a2 f2 | g2 b2 d2 b2 | a2 f2 a2 f2 | !<)!!f!g2 z2 b2 z2 | b4 z4 :|

@@ -1,0 +1,21 @@
+{
+  "title": "Flor amorosa",
+  "subtitle": "The first choro · originally for flute and guitars",
+  "composer": "Joaquim Callado",
+  "collection": "With the teacher",
+  "key": "C",
+  "bpm": 132,
+  "beat": 1,
+  "level": 4,
+  "pedal": false,
+  "palette": ["#0f3a2c", "#e2a83b", "#fdf0d0"],
+  "ambience": "petals",
+  "trim": {"ch": 1, "cb": -1, "pd": -2},
+  "about": "“Loving flower”: the piece with which, they say, the choro of Brazil was born. Callado played the flute, and his friends the guitars, at parties in Rio de Janeiro. The tune smiles and teases: it slides down by semitones, jumps up and stops for a moment while the others wait for you. Learn those slides slowly, saying the keys. When the guitar goes quiet at the end of a phrase, you are alone: take the time you want, but not all of it.",
+  "rights": "Work in the public domain, by Joaquim Callado (1848–1880). The tune and the bass of the guitar come from a transcription of the MuseScore community (in the public domain), as gathered in the PDMX collection of public domain music. Changed for this app: in notes twice as long, with the return to the first part written out, and a rest in place of the three notes that lead from the first part to the second; the bass is for the piano, and the chords of the small guitar, the double bass, the tambourine, the slurs and the dynamics are ours. The words that were put to it later are not used.",
+  "es": {
+    "title": "Flor amorosa",
+    "subtitle": "El primer choro · original para flauta y guitarras",
+    "about": "La pieza con la que nació, según dicen, el choro de Brasil. Callado tocaba la flauta, y sus amigos las guitarras, en las fiestas de Río de Janeiro. La melodía sonríe y bromea: resbala por semitonos, salta hacia arriba y se para un momento mientras los demás te esperan. Aprende esos resbalones despacio, diciendo las teclas. Cuando la guitarra calla al final de una frase, la música es toda tuya: tómate el tiempo que quieras, pero no todo."
+  }
+}

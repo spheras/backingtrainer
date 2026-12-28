@@ -1,0 +1,21 @@
+{
+  "title": "El choclo",
+  "subtitle": "Tango · originally for piano, in D minor",
+  "composer": "Ángel Villoldo",
+  "collection": "With the teacher",
+  "key": "g",
+  "bpm": 112,
+  "beat": 1,
+  "level": 3,
+  "pedal": false,
+  "palette": ["#3a1418", "#c4793a", "#f9e3bd"],
+  "ambience": "sparks",
+  "trim": {"vn": -2, "cb": -1},
+  "about": "One of the first tangos that went round the world. “Choclo” is a cob of maize. The tango loves the bandoneon, a cousin of the melodica: both sing with air and little tongues of metal. Join the notes two by two, the first with weight and the second light, and wait for the rest before each new climb. The piano walks as in the old tangos: long, short, and two more steps.",
+  "rights": "Work in the public domain, by Ángel Villoldo (1861–1919). Copied note by note for this app from an old piano edition (E. Wende & Cie, Warsaw, about 1913), Jagiellonian Library, in the Internet Archive. Changed for this app: a fifth lower and in notes twice as long, with the tune for the melodica and the left hand of the piano whole, but for one note in the chords of two bars, which goes against its own harmony and is put right; the violin, which comes in later, is ours, and the double bass doubles the piano.",
+  "es": {
+    "title": "El choclo",
+    "subtitle": "Tango · original para piano, en re menor",
+    "about": "Uno de los primeros tangos que dieron la vuelta al mundo. Un «choclo» es una mazorca de maíz. El tango adora el bandoneón, que es primo de la melódica: los dos cantan con aire y con lengüetas de metal. Une las notas de dos en dos, la primera con peso y la segunda ligera, y espera al silencio antes de cada subida. El piano camina como en los tangos antiguos: un paso largo, uno corto y dos más."
+  }
+}

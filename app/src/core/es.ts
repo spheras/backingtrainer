@@ -4,6 +4,7 @@ import { EXAM } from './es-exam';
 import { GAMES } from './es-games';
 import { LESSONS } from './es-lessons';
 import { TRAIN } from './es-train';
+import { RIGHTS } from './es-rights';
 import { ES_WORDS } from './es-words';
 
 /** What the app says, in Spanish. The key is the text as it is written in the code, in English. */
@@ -11,6 +12,7 @@ export const ES: Record<string, string> = {
   ...ES_WORDS,
   ...EXAM,
   ...GAMES,
+  ...RIGHTS,
   ...CLASS,
   ...LESSONS,
   ...TRAIN,
@@ -157,6 +159,7 @@ export const ES: Record<string, string> = {
   'Concert songs': 'Canciones de concierto',
   'First steps': 'Primeros pasos',
   'With the teacher': 'Con tu profe',
+  'For the recorder': 'Para flauta dulce',
   Christmas: 'Navidad',
   'Ireland and Scotland': 'Irlanda y Escocia',
   Repertoire: 'Repertorio',
