@@ -1,0 +1,20 @@
+% Massenet, Elegie: the piano part, a minor third higher
+M:4/4
+L:1/8
+K:Gm
+V:rh piano
+!t:58!!mf!x4 z2 dc & x6 [EG]2 | !>(!A4 A2 B!>)!A & G4 ^F4 | !t:48!!pp![DG] [GB]2 [GB]2 [GB]2 [GB] | [GB] [GB]2 [GB]2 [GB]2 [GB] | % 1
+z [EG]2 [EG]2 [EGA]2 [EGA] | z [EG]2 [EGc] z [D^Fc]2 [DFB] | !p!z [GB]2 [GB]2 [GB]2 [GB] | [GB] [GB]2 [GB]2 [GB]2 [GB] | % 5
+z [EG]2 [EG]2 [EGA]2 [EGA] | z [EG]2 [EGc] z [D^Fc]2 [DFB] | z2 z [GB]2 [GB]2 [GB] | z [DGB]2 [GB]2 [GB]2 [GBc] | % 9
+z [Bd]2 [Bd]2 [Bd]2 [Bd] | [Bd] !t:52![FB]2 [FB]2 [FB]2 [FA] | z [FB]2 [^FA] [=FB] [FB]2 [^FA] | [^FA] [Fd]2 [Fd]2 [^Fd]2 [^Fd] | % 13
+[^Fd] [Fd]2 [Fd]2 !to:.75![DFc]2 [DFc] | !at!!pp![GB] [GB]2 [GB]2 [GB]2 [GB] | [GB] [GB]2 [GB]2 [GB]2 [GB] | z [EG]2 [EG]2 [EGA]2 [EGA] | % 17
+z [EG]2 [EGc] z [D^Fc]2 [DFB] | !t:42!!f!z [DF=B]2 [DF=B]2 [DF=B]2 [DF=B] | [DF=B] [DF=B]2 [DF=B]2 [DF=B]2 [FG=B] | !mp!z [EGc]2 [EGc] z [E^Fc]2 [CDF] | % 21
+!t:48!!pp![B,DG] [B,D]2 [B,D]2 [B,D]2 [B,D] | !to:.85!!<(![B,D] [B,D]2 [DG]2 [GB]2 !<)![GBd] | !t:50!!f![GBdg]4 [GBdg]4 | [GBdg]2 z2 z4 |] | % 25
+V:lh piano clef=bass
+G,,D, G,B, DG A,2 | D4 [D,C]4 | [G,B,] z z2 z4 | G,4 E2 D3/G,/ | % 1
+A,4 D2 C3/G,/ | A,4 D,4 | G,,2 G,2 A,3 B, | G,4 E2 D3/G,/ | % 5
+A,4 D2 C3/G,/ | A,4 D,4 | G,,2 z2 z4 | G,2 z2 G,2 ^F,2 | % 9
+F,2 z2 F2 B,3/C/ | D4 F,2 A,2 | B,2 ^F,2 G,2 A,2 | D4 D2 C2 & x4 D,4 | % 13
+B,4 A,4 & D,4 D,4 | G, z z2 z4 | G,4 D2 B,2 | A,4 D2 C3/G,/ | % 17
+A,4 D,4 | [G,,G,]2 [G,,G,]3/[A,,A,]/ [=B,,=B,]2 [C,C]2 | G,,[G,=B,] [D,C]2 G,4 | C2 z2 [D,,D,]4 | % 21
+G,,4 z4 | z2 z B, A,G, D,B,, | [G,,,D,,G,,]4 [G,,,D,,G,,]4 | [G,,,D,,G,,]2 z2 z4 |] | % 25

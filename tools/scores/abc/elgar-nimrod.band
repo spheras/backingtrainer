@@ -1,0 +1,28 @@
+% Elgar, Enigma Variations op. 36, IX Nimrod: the orchestra, reduced for piano
+M:3/4
+L:1/8
+K:Eb
+V:rh piano
+!t:50!z6 | !ppp![G,B,]2 [A,E]2 [A,E]2 | [B,E]2 [B,E]2 D2 & x4 A,F, | !pp![G,E]2 [G,EG]2 [=A,E]2 | % 1
+[DF]4 D2 & F,2 G,2 A,F, | [G,E]2 [B,GB]2 [CG]2 | !p!F4 E2 & =A,2 =B,2 C_B, | E6 & =A,G, F,3 G, | % 5
+!pp!E4 D2 & G,B, =A,2 _A,F, | [G,B,]2 [A,E]2 [A,E]2 | [B,E]2 [B,E]2 D2 & x4 A,F, | !p![G,E]2 [G,EG]2 [=A,E]2 | % 9
+[DF]4 D2 & F,2 G,2 A,F, | [G,E]2 [B,GB]2 [CG]2 | F4 E2 & A,2 B,2 CB, | !mp![DA]2 [cf]2 [Dc]2 | % 13
+[Be]2 [EB]2 [DA]2 | !>(![Ac]2 [FA]2 [CG]2 | [GB]2 [EG]2 [B,F]2 | [FA]2 !>)!!p![B,D]2 [A,C]2 | % 17
+!ppp!z2 G2 [FA][EG] | [DF] z [B,D]2 CB, | z2 [B,G]2 [A,F][G,E] | DA, C2 B,A, | % 21
+B,2 B,2 !<(![CE]2 | A3 [FA] !<)![FA]2 | !p!!<(![FA]2 [FA]3 [FA] | !mf![cf]3 [Bf] !<)![Ad]2 | % 25
+!f![GBe][EGB] [Ae]2 [FAe]2 | [Be]2 [FBe]2 [FAd][Ad] | [Ge]B [ge]2 [Fe]2 | [DFd]2 [DE]2 FA | % 29
+[EG]B [GBg]2 [CGA]2 | !<(![FAf]2 [FG]2 [EA]c | [DAd]f [cfc']2 [Dcd]2 | [Beb]2 [EBc]2 [DAd]f | % 33
+[Aca][Cc] [B,FAB]2 [DAd][Ff] | [Aca][Cc] [B,FAB]2 [DAd]!<)![Ff] | !t:44!!ff!(3[A_ca][Ee][_C_c] [B,B]3 [B,B] | !t:40!B6 & [B,D]2 [CEA]2 [A,DF]2 | % 37
+!t:36!!ff![GBeg][GBe] [Aea]2 [FAef]2 | !>(!!t:32![Beb]2 [Be]2 [Bd]2 & x2 F4 | !mp![GBe]6- | [GBe]2 !>)!z2 z2 |] | % 41
+V:lh piano clef=bass
+z6 | [E,,B,,E,]2 [C,,A,,C,]4 | G,,2 B,,2 B,,2 | [B,,E,]2 [C,,C,]4 | % 1
+B,,4 B,,2 | E,2 [E,,E,]4 | D,4 C,2 | C,4 C,2 | % 5
+[F,,C,]4 B,,2 | [E,,B,,E,]2 [C,,A,,C,]4 | G,,2 B,,2 B,,2 | [B,,E,]2 [C,,C,]4 | % 9
+B,,4 B,,2 | E,2 [E,,E,]4 | D,4 C,2 | [B,,F,B,]2 [A,,F,A,]4 | % 13
+[G,,E,G,]2 [_G,,E,_G,]2 [F,,B,,F,]2 | [E,,C,E,]2 [D,,D,]2 [E,,C,E,]2 | [D,,D,]2 [C,,C,]2 [D,,B,,D,]2 | [C,,C,]2 [B,,,B,,]4 | % 17
+G,2 z2 z2 | z [F,A,] z2 A,2 | [G,B,]B,, z2 z2 | F,C, E,2 D,C, | % 21
+[B,,G,]4 A,G, | F,C, E,4 | D,4 C,B,, | [A,,,A,,][E,,,E,,] [D,,,D,,]2 [B,,,,B,,,]2 | % 25
+[E,,B,,E,]2 [C,,A,,C,]4 | [G,,,G,,]2 [B,,,B,,]2 [B,,F,B,]2 | [E,G,B,]2 [C,,C,]4 & x2 G,2 =A,2 | B,,4 [B,,D,]2 & F,2 G,2 A,F, | % 29
+[E,G,]2 [E,,E,]4 & x2 B,2 C2 | D,4 [C,A,]2 & A,2 B,2 x2 | [B,,F,B,]2 [A,,F,A,]4 | [G,,E,G,]2 [_G,,E,_G,]2 [F,,B,,F,]2 | % 33
+[E,,C,E,]2 [D,,D,]2 [F,,B,,F,]2 | [E,,C,E,]2 [D,,D,]2 [F,,B,,F,]2 | [E,,_C,E,]2 [D,F,]2 [=C,E,]2 | [B,,,B,,]6 | % 37
+[E,,B,,E,]2 [C,,A,,C,]4 | [G,,E,G,]2 [B,,B,]2 [B,,,B,,]2 | [E,,B,,E,]6- | [E,,B,,E,]2 z2 z2 |] | % 41

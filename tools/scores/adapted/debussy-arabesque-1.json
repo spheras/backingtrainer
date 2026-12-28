@@ -1,0 +1,18 @@
+{
+  "title": "Arabesque no. 1",
+  "subtitle": "Andantino con moto · originally for piano",
+  "composer": "Claude Debussy",
+  "key": "E",
+  "bpm": 100,
+  "beat": 1,
+  "palette": ["#2c4a4f", "#9cc3a8", "#fbeecb"],
+  "ambience": "fireflies",
+  "trim": {"flute": 1},
+  "about": "Debussy was in his twenties when he wrote these curves that wind like the drawings of leaves on an old wall. It is in the key of the piano original: the flute draws the upper line and the piano the waves below, three notes against two when they meet. Keep the triplets even and light, as if they cost nothing. In both climbs you go an octave higher than the piano; in the middle, freer and slower, sing without counting; and near the end you fall alone from the top, while the piano waits.",
+  "rights": "Work in the public domain. Arranged for flute and piano for this app from several transcriptions of the MuseScore community in the PDMX dataset, given to the public domain (CC0).",
+  "es": {
+    "title": "Arabesca n.º 1",
+    "subtitle": "Andantino con moto · original para piano",
+    "about": "Debussy tenía veintitantos años cuando escribió estas curvas, que se enredan como los dibujos de hojas de un muro antiguo. Está en la tonalidad del original para piano: la flauta dibuja la línea de arriba y el piano las olas de abajo, tres notas contra dos cuando se encuentran. Que los tresillos salgan iguales y ligeros, como si no costaran nada. En las dos subidas vas una octava por encima del piano; en el centro, más libre y más lento, canta sin contar; y cerca del final la flauta cae a solas desde lo más alto, mientras el piano espera."
+  }
+}

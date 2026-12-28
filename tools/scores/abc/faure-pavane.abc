@@ -1,0 +1,35 @@
+% PDMX: the solo flute of the beginning where Fauré wrote it; where it sings with others, his highest part
+X:1
+T:Pavane
+C:Gabriel Fauré
+M:4/4
+L:1/8
+K:A
+V:1
+"^Allegretto moderato"z8 | !p!(F2- F3/G/ A2- A3/B/ | AG AF)!,! (G2- G3/A/ | GF GE)!,! (F2- F3/^E/ | % 1
+!>(!!>)!C8)!,! | !mp!(c2- c3/d/ !<(!e2- e3/f/ | ed e!<)!c)!,! (d2- d3/e/ | dc dB) !>(!(c3 !>)!^B | % 5
+c6) z2 | z8 | z8 | z8 | % 9
+z8 | !mp!(A2- A3/B/ !<(!c2- c3/d/ | cB c!<)!A)!,! (B2- B3/c/ | AG AF !>(!F2 ^E2 | % 13
+!>)!F4)!,! z4 | !p!(c2- c3/^d/ ^e2 (3^d^ef | gf ag ^e3 ^d)!,! | (c2- c3/^d/ =e2 (3^def | % 17
+gf ag e3 ^d)!,! | !<(!(c2 (3^Bc^d e3 ^d) | (c2 (3^Bc^d e3 !<)!^d)!,! | !mp!(g6 (3fgf | % 21
+!>(!^e8- | ^e4)!>)! z4 | !mp!(f2- f3/g/ a2- a3/b/ | ag af)!,! (g2- g3/a/ | % 25
+gf ge)!,! (f2- f3/^e/ | c8)!,! | !mf!!<(!(c'2- c'3/d'/ e'2- e'3/!<)!f'/ | e'd' e'c')!,! (d'2- d'3/e'/ | % 29
+d'c' d'b) !>(!(c'3 !>)!^b | c'6) z2 | z8 | z8 | % 33
+z8 | z8 | !mf!!<(!(a2- a3/b/ c'2- c'3/!<)!d'/ | !f!c'b c'a)!,! (b2- b3/c'/ | % 37
+ag af !>(!f2 ^e2 | !>)!f6)!,! z2 | z2 z!f!(d' c'/b/a/g/ ag) | (gf e) z z2 !p!(f2 | % 41
+g2 a2 f2 g2)!,! | (e4 d2 e2 | f2) z!f!(d' c'/b/a/g/ ag) | (gf e) z z2 !p!(f2 | % 45
+g2 a2 f2 g2)!,! | (e4 d2 e2)!,! | z2 z!f!(=c' b/a/=g/f/ gf) | (fe d) z z2 !p!(e2 | % 49
+f2 =g2 e2 f2)!,! | (d4 =c2 e2 | d2) z!f!(_b a/=g/=f/e/ fe) | (ed =c) z z2 !p!(d2 | % 53
+e2 =f2 d2 e2)!,! | !>(!(=c4 _B2 d2 | ^c2)!>)! z2 z4 | !mp!(c2- c3/^d/ ^e2 (3^d^ef | % 57
+gf ag ^e3 ^d)!,! | !p!(c2- c3/^d/ =e2 (3^def | gf ag e3 ^d)!,! | !<(!(c2 (3^Bc^d e3 ^d) | % 61
+(c2 (3^Bc^d e3 !<)!^d)!,! | !mp!(g6 (3fgf | !>(!^e8- | ^e4)!>)! z4 | % 65
+!mp!(f2- f3/g/ a2- a3/b/ | ag af)!,! (g2- g3/a/ | gf ge)!,! (f2- f3/^e/ | c8)!,! | % 69
+!mf!!<(!(c'2- c'3/d'/ e'2- e'3/!<)!f'/ | e'd' e'c')!,! (d'2- d'3/e'/ | d'c' d'b) !>(!(c'3 !>)!^b | c'6)!,! z2 | % 73
+z8 | z8 | z8 | z8 | % 77
+!mf!!<(!(a2- a3/b/ c'2- c'3/!<)!d'/ | !f!c'b c'a)!,! (b2- b3/c'/ | ag af !>(!f2 ^e2 | !>)!f8)!,! | % 81
+!p!(ag af f2 ^e2 | f8)!,! | !pp!(AG AF F2 ^E2 | F6)!,! z2 | % 85
+!p!(F2- F3/G/ A2 (3GAB | cB dc A3 G)!,! | (F2 (3^EFG A3 G) | (F2 (3^EFG A3 G)!,! | % 89
+!<(!((3GF^E (3FAc (3fa^e (3fg!<)!a | !mp!c'4) z4 | !pp!(F2- F3/G/) (F2- F3/G/) | (F2- F3/G/) (F2- F3/G/)!,! | % 93
+!<(!(F2 (3FGF) (GF (3FGF) | (GF (3FGF (3GAB (3c^d!<)!^e | !mf!f6)!,! z2 | !<(!(f2 g2) (g2 !<)!a2)!,! | % 97
+!p!!>(!(a8- | a4 ^e4)!>)!!,! | !pp!f8- | !>(!f4!>)! z4 | % 101
+z8 |] | % 105

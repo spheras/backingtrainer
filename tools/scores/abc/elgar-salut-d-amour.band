@@ -1,0 +1,56 @@
+% Elgar, Salut d'amour op. 12: the piano part
+M:2/4
+L:1/8
+K:E
+V:rh piano
+!t:76!!p!z [EG]2 [EG] | z [EG]2 [EG] | !pp!z [EG]2 [EG] | z [EB]2 [EB] | % 1
+z [EA]2 [EA] | z [DA]2 [DA] | z [B,EG]2 [^B,FG] | z [CEG]2 [CEG] | % 5
+z [B,EF]2 [^A,EF] | z [DB]2 [DA] | z [B,EG]2 [B,EG] | z [EGB]2 [EGB] | % 9
+!p!z [EAc]2 [^EBc] | z [Aa][Gg][Ff] | e2 cA | !to:.9!c2 BA | % 13
+!pp![EG]2 [EA]2 | [=G^A]2 [FB]2 | !at!!p!g2 Bg & z [EG]2 [EG] | fede & z [EB]2 [EB] | % 17
+a2 a2 & z [EA]2 [EA] | a2 B2 & z [DA]2 [DA] | g2 ^Bg & z [B,EG]2 [^B,FG] | fede & z [CEG]2 [CEG] | % 21
+f2 f2 & z [B,EF]2 [^A,EF] | f3 ^^f & z [DB]2 [DA] | z [B,EG]2 [B,EG] | z [EGB]2 [EGB] | % 25
+!mp!z [EAc]2 [^EBc] | z [Aa][Gg][Ff] | e2 cA | !to:.9![Ac]2 [GB][FA] | % 29
+!pp![EG]2 [EG]2 | [FA]2 [=G^A]2 | [K:G]!at!!pp!B d2 G | c c2 c | % 33
+c c2 F | B B2 B | B A2 A | A A2 A | % 37
+!mp!A G2 G | G F2 E | !mf!D B2 B | B B2 B | % 41
+!mf![Ace] [Ace]2 [Ace] | [^D^d] [Dd]2 [Dd] | !p!!to:.88![Ee] [Ee]2 [Ee] | !to:.7![Ee] [Ee]2 [^D^d] | % 45
+[K:E]!at!!p!e2 dc & z [EG]2 [EG] | B2 ^AB & z [DF]2 [DF] | c2 AG & z [CE]2 [CE] | F2 ^EF & z [B,D]2 [B,D] | % 49
+A2 ^EF & z [A,=E]2 [A,=E] | A2 ^EF & z [A,B,D]2 [A,B,D] | A2 ^EF & z [A,C]2 [A,C] | !to:.85!e2 dc & z [F]2 [D] | % 53
+!at!!pp!B4 & z [B,E]2 [B,E] | z [B,E]2 [B,E] | [Aa]2 =c[Aa] | [Gg][Ff][^E^e][Ff] | % 57
+[Gg] [EG]2 [FG] | z [EG]2 [EG] | f2 Fe | dcB[D=A] & z D2 x | % 61
+G3 z & z [B,E]2 [B,E] | z [EB]2 [E^B] | !mp!c2 C[^Ec] & z E x2 | BA3 & z F2 F | % 65
+!mf!z [=CEA][=CEA][=CEA] | [EA][EA][DF][DF] | !p!z [B,E][B,E][B,E] | [B,E][B,E] z [B,E] | % 69
+!t:84!!mp!z [A,=CA][A,=CA][A,=CA] | [A,A][A,A][B,DF][B,DF] | !mf!z [B,E][B,E][B,E] | !t:88!FE z2 & C2 x2 | % 73
+z [EAc] z [^EBc] | !<(!z [CFA][CFA]!<)![CFA] | !f!!t:80!z [EG] z [CG] | !t:66!!<(![=G,C=G]2 !<)![=G,CG]2 | % 77
+!ff![B,F]2 [B,E]2 | !t:56![A,D]2 !>(!=D2 | !t:48!C2 C!>)!C | !p!G2 [DF]2 | % 81
+!t:69!!pp!{e}g2 Bg | fede | a2 a2 | a2 gf | % 85
+{e}G2 B,G | FEDE | A2 A2 & z E2 E | A2 GF | % 89
+!pp!E [B,E]2 [B,E] | [EG] [EG]2 [GB] | [GBe]4 | [GBeg]4 | % 93
+!ppp![G,E]4- | [G,E]4 | !t:50![G,E]4- | [G,E]2 z2 |] | % 97
+V:lh piano clef=bass
+E,,4 & z [B,,E,]2 [B,,E,] | E,,4 & z [B,,E,]2 [B,,E,] | E,,4 & z [B,,E,]2 [B,,E,] | G,,4 & z E,2 E, | % 1
+F,,4 & z F,2 F, | B,,4 & z F,2 F, | [E,,E,]2 [D,,D,]2 | [C,,C,]4 | % 5
+F,,4 | B,,4 | [E,,E,]4 | [G,,G,]4 | % 9
+[A,,A,]2 [G,,G,]2 | F,,4 & z [F,C]2 [F,C] | [B,,,B,,]4- & z [G,B,][A,C][CE] | [B,,,B,,] z B,, z & z B,2 B,- | % 13
+E,, E,2 E,- & B, z2 z | E, E, D, B,, | E,,4 & z [B,,E,]2 [B,,E,] | G,,4 & z E,2 E, | % 17
+F,,4 & z F,2 F, | B,,4 & z F,2 F, | [E,,E,]2 [D,,D,]2 | [C,,C,]4 | % 21
+F,,4 | B,,4 | [E,,E,]4 | [G,,G,]4 | % 25
+[A,,A,]2 [G,,G,]2 | F,,4 & z [F,C]2 [F,C] | [B,,,B,,]4- & z [G,B,][A,C][CE] | [B,,,B,,] z B,, z & z B,2 B,- | % 29
+E,, E,2 E,- & B, z2 z | E, E,2 E, | [K:G]D,4 & z B,2 B, | D,4 & A, A,2 A, | % 33
+D,4 & A, A,2 A, | D,4 & G, G,2 G, | D,4 & G, G,2 G, | D,4 & G, F,2 C | % 37
+D,2 D,,2 & [B,D]2 [_B,^C]2 | D,2 D,,2 & [A,C] A,2 F, | G,,4 & [D,G,] [D,G,]2 [^D,G,] | G,,4 & [E,G,] [E,G,]2 [E,G,] | % 41
+[F,,F,]4 & z [A,C]2 [A,C] | B,,4 & z [A,B,]2 [A,B,] | B,,4 & z [G,B,]2 [G,B,] | B,,4 & z [G,C]2 [A,B,] | % 45
+[K:E]B,,4- & G,4 | B,,4 & =A,4 | B,,4- & G,4 | B,,4 & A,4 | % 49
+F,,4 & z [=C,F,]2 [=C,F,] | B,,4 & z F,2 F, | F,,4 & z [C,F,]2 [C,F,] | B,,,4 & z [A,B,]2 [A,B,] | % 53
+E,,4 & z G,2 G, | G,,4 & z E,2 E, | [F,,F,]4 & z A,2 A, | B,,4 & z B,2 B, | % 57
+E,,2 D,,2 & z G,2 G, | C,,4 & z G,2 B, | F,,4 & z ^A,2 ^A, | [B,,,B,,]4 & z B,2 B, | % 61
+E,,4 & z E,2 E, | G,,4 & z E,2 E, | [A,,A,]2 [G,,G,]2 | [F,,F,]2 z2 | % 65
+[F,,F,]4- | [F,,F,]2 [B,,B,][A,,A,] | [G,,G,]4- | [G,,G,]2 [G,,,G,,]2 | % 69
+[F,,,F,,]4- | [F,,,F,,]2 [B,,,B,,][A,,,A,,] | [G,,,G,,]4 | C,2 G,, z & z E, x2 | % 73
+[A,,,A,,] z [G,,,G,,] z | [F,,,F,,]4 & z C,F,A, | [C,,C,] z [B,,,B,,] z | [^A,,,^A,,]4 | % 77
+[A,,F,]2 [G,,E,]2 | [F,,D,]2 [^E,,=D,]2 & x2 G,3/B,/ | [F,,C,A,]4 | [B,,A,]4 | % 81
+E,,4 & z [E,B,]2 [E,B,] | G,,4 & z [B,E]2 [B,E] | F,,4 & z [A,E]2 [A,E] | B,,4 & z [A,B,]2 [A,B,] | % 85
+E,,4 & z [B,,E,]2 [B,,E,] | G,,4 & z [E,B,]2 [E,B,] | F,,4 & z [F,A,]2 [F,A,] | B,,4 & z [A,B,]2 [A,B,] | % 89
+E,,4 & z G,2 G, | E,,4 & B, B,2 E | E,4 | [E,B,E]4 | % 93
+E,,4- & x2 B,,2 | E,,4 & x2 B,,2 | [E,,,B,,]4- | [E,,,B,,]2 z2 |] | % 97

@@ -1,0 +1,48 @@
+% Faure, Dolly op. 56, 1 Berceuse: the four hands gathered in two
+M:2/4
+L:1/8
+K:E
+V:rh piano
+!t:66!!pp!G,/B,/E/C/ [A,D]2 | G,/B,/E/C/ [A,D]2 | G,/B,/E/C/ [A,D]2 | G,/B,/E/C/ [A,D]2 | % 1
+G,/B,/E/C/ [A,D]2 | G,/B,/E/C/ [A,D]2 | G,/B,/E/C/ [A,D]2 | G,/B,/E/C/ [A,D]2 | % 5
+G,/B,/E/B,/ [B,EG]2 | ^A,/E/F/E/ [F,B,D]2 | !p!D/F/B/G/ [E^A]2 | D/F/B/G/ [E^A]2 | % 9
+D/F/B/G/ [E^A]2 | D/F/B/G/ [E^A]2 | D/F/B/F/ [CFc]2 | F/G/^B/G/ [EGc]2 | % 13
+E/F/c/F/ [DFB]2 | B,/D/F/D/ [B,CG]2 | !pp!G/A,/B,/A,/ F2 & G2 x2 | G,/B,/E/C/ [A,D]2 | % 17
+G,/B,/E/C/ [A,D]2 | G,/B,/E/C/ [A,D]2 | G,/B,/E/C/ [A,D]2 | G,/B,/E/C/ [A,D]2 | % 21
+G,/B,/E/B,/ [B,EG]2 | ^A,/E/F/E/ [F,B,D]2 | B,/D/F/D/ [B,=DE]2 | C/^E/G/E/ [C=EF]2 | % 25
+=D/^^F/A/F/ [DEG]2 | E/G/B/G/ [EA]2 | !mp!F/^A/c/A/ [F=AB]2 | E/G/B/G/ [EGc]2 | % 29
+!>(!C/G/c/G/ !>)![DAB]2 | z/G,/E/B,/ G/E/B,/G,/ | [K:C]!p!z3/G,/E/C/G/E/ | z3/A,/E/C/A/E/ | % 33
+z3/G,/E/C/G/E/ | z3/G,/E/C/G/E/ | z3/B,/G/D/B/G/ | z3/B,/G/E/B/G/ | % 37
+z3/_B,/G/E/_B/G/ | z3/A,/G/^C/A/G/ | z3/A,/F/D/A/F/ | z3/_B,/F/D/_B/F/ | % 41
+z3/A,/F/D/A/F/ | z3/A,/F/D/A/F/ | z3/A,/E/C/A/E/ | z3/A,/F/D/A/F/ | % 45
+z3/A,/E/C/A/E/ | z3/A,/^D/B,/A/D/ | z3/B,/G/E/B/G/ | z3/C/G/E/c/G/ | % 49
+z3/B,/G/E/B/G/ | z3/B,/G/E/B/G/ | z3/B,/^F/D/B/F/ | z3/B,/E/^C/G/E/ | % 53
+[K:E]!mf!!to:.85!z/B,/F/D/ B/F/A/E/ | !>(!!to:.72!G/D/F/C/ D/A,/B,/!>)!F,/ | !at!!pp![eg]2 [da]2 & x/B/e/c/ x2 | [eg]2 [da]2 & x/B/e/c/ x2 | % 57
+[eg]2 [da]2 & x/B/e/c/ x2 | [eg]2 [da]2 & x/B/e/c/ x2 | [eg]2 [da]2 & x/B/e/c/ x2 | [eg]2 [da]2 & x/B/e/c/ x2 | % 61
+[eg]2 [da]2 & x/B/e/c/ x2 | [eg]2 [=deg]2 & x/B/e/c/ x2 | [ac']2 [g=d']2 & x/e/a/f/ x2 | [ac']2 [g=d']2 & x/e/a/f/ x2 | % 65
+[ac']2 [g=d']2 & x/e/a/f/ x2 | [ac']2 [e=gc']2 & x/e/a/e/ x2 | !mp!e2 [^egc']2 & x/g/b/g/ x2 | !to:.88!f2 [fa^d']2 & x/a/=d'/a/ x2 | % 69
+!at!!pp![gbe'] z [A,D]2 & x/B,/E/C/ x2 | G,/B,/E/C/ [A,D]2 | G,/B,/E/C/ [A,D]2 | G,/B,/E/C/ [A,D]2 | % 73
+!ppp![eg]2 [da]2 & x/B/e/c/ x2 | [eg]2 [da]2 & x/B/e/c/ x2 | [eg]2 [da]2 & x/B/e/c/ x2 | [eg]2 [da]2 & x/B/e/c/ x2 | % 77
+[eg]2 [da]2 & x/B/e/c/ x2 | !to:.8![eg]2 [da]2 & x/B/e/c/ x2 | [Beg]2 z2 |] | % 81
+V:lh piano clef=bass
+E,,B,,F,B,, | E,,B,,F,B,, | E,,B,,F,B,, | E,,B,,F,B,, | % 1
+E,,B,,F,B,, | E,,B,,F,B,, | E,,B,,F,B,, | E,,B,,F,B,, | % 5
+E,,B,,C,,C, | F,,F,B,,,B,, | B,,F,CF, | B,,F,CF, | % 9
+B,,F,CF, | B,,F,CF, | B,,F,A,,A, | G,,D,C,C | % 13
+^A,,F,B,,B, | D,,D,E,,E, | D,,B,,A,B,, | E,,B,,F,B,, | % 17
+E,,B,,F,B,, | E,,B,,F,B,, | E,,B,,F,B,, | E,,B,,F,B,, | % 21
+E,,B,,C,,C, | F,,F,B,,,B,, | G,,E,G,E, | A,,E,A,E, | % 25
+B,,E,B,E, | C,E,CE, | D,B,DB, | E,B,C,C | % 29
+A,,A,B,,,B,, | [E,,E,]2 [E,,E,]2 | [K:C]C,4 & x G, x2 | A,,4 & x A, x2 | % 33
+C,4 & x G, x2 | E,4 & x G, x2 | G,4 & x B, x2 | E,4 & x B, x2 | % 37
+E,,4 & x _B, x2 | A,,4 & x A, x2 | D,4 & x A, x2 | _B,,4 & x _B, x2 | % 41
+D,4 & x A, x2 | F,4 & x A, x2 | A,,4 & x A, x2 | D,4 & x A, x2 | % 45
+A,,4 & x A, x2 | B,,4 & x A, x2 | E,4 & x B, x2 | C,4 & x C x2 | % 49
+E,4 & x B, x2 | G,4 & x B, x2 | B,,4 & x B, x2 | E,4 & x B, x2 | % 53
+[K:E]B,,4 & x F,B,C | B,A,F,D, | E,,B,,F,B,, | E,,B,,F,B,, | % 57
+E,,B,,F,B,, & B,2 B,2- | E,,B,,F,B,, & B,G,A,B, | [E,,G,][B,,E,]F,[B,,G,] | E,,B,,F,B,, & E,2 F,2 | % 61
+E,,B,,F,B,, & B,2 B,2- | E,,B,,E,B,, & B,B,C=D | A,,E,B,E, & C2 x2 | A,,E,B,E, | % 65
+A,,E,B,E, & E2 E2- | A,,E,^A,,^A, & E x F^^F | z [B,,B,] z [B,,,B,,] & GFG^E | z [B,,B,] z [B,,,B,,] & AGAB, | % 69
+E,,B,,F,B,, | E,,B,,F,B,, | E,,B,,F,B,, | E,,B,,F,B,, | % 73
+E,,B,,F,B,, | E,,B,,F,B,, & B,2 B,2- | E,,B,,F,B,, & B,G,A,B, | [E,,G,][B,,E,]F,[B,,G,] | % 77
+E,,[B,,E,]F,[B,,G,] | E,,[B,,E,]F,[B,,G,] | [E,,G,]2 z2 & [B,E]2 x2 |] | % 81

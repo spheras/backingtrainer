@@ -1,0 +1,26 @@
+% Ravel, Pavane pour une infante defunte: the tune, from the piano original; see scores/adapted
+X:1
+T:Pavane pour une infante défunte
+C:Maurice Ravel
+M:4/4
+L:1/8
+K:G
+V:1
+"^Assez doux, mais d'une sonorité large"!p!(G4- GAFE | D2 EF FE E2)!,! | !<(!(B4- Bc!<)!AG | F2 GA- AB GF)!,! | % 1
+!>(!(E2 FG- GA F!>)!E | F4)!,! !mf!z !>(!(A!>)!FE | F) z (!>(!B4 !>)!B2)!,! | !p!(B4- BA dB | % 5
+B2 A2 G2 A2 | E4)!,! !pp!"^subito"(ED GF | E2) !p!"^un peu retenu"(B2 !>(!F2 !>)!E2 | F4)!,! z4 | % 9
+"^Très lointain"!pp!(f2 g2- gfga | d2 ^c2- c4)!,! | !<(!(d2 e2- ede!<)!f | !>(!B2 A2 !>)!F4)!,! | % 13
+!<(!(A2 B2- BAB!<)!^c)!,! | !mf!(F2 E3 DEF | [M:2/4]!>(!E2 !>)!D2)!,! | [M:4/4]!pp!(f2 g2- gfga | % 17
+d2 ^c2- c4)!,! | !<(!(d2 e2- ede!<)!f | !>(!B2 A2 !>)!F4)!,! | !<(!(A2 B2- BAB!<)!^c)!,! | % 21
+!mf!(f2 e3 def | e2 d) z !f!"^un peu plus lent"(Lf2 Le2- | eLdLeLf !>(!e2 !>)!Hd2)!,! | "^a tempo"!p!(g4- gafe | % 25
+d2 ef fe e2)!,! | !<(!(b4- bc'!<)!ag | f2 ga- ab gf)!,! | !>(!(e2 fg- ga f!>)!e | % 29
+f4)!,! !mf!"^cédez"(Lc !>(!A!>)!FE | F) z (!f!!>(!b4 !>)!b2)!,! | !p!(b4- ba d'b | b2 a2 g2 a2 | % 33
+e4)!,! !pp!(ed gf | e2) !ff!"^large"(Lb2 Ld'2 (3Lc'LbLa | !>(!b6 !>)!!mf!g)!,!!<(!g | (_bc'd'!<)!=f'- f'2 e'd' | % 37
+e'c'd') z z4 | z8 | z4 z2 z !p!!<(!(c | _e=fg!<)!_b- !>(!b2 a!>)!g | % 41
+a=fg) z z4 | !f!!<(!(3(_Bd=f!<)!La2-) a !ff!(L_BLdL=f | La3 a) !>(!=f2!>)! z (_e | c2) z (_B !p!G2 E2 | % 45
+[M:2/4]!>(!F2 !>)!G)!,!!<(!g | [M:4/4]!f!(_bc'd'!<)!=f'- f'2 e'd' | e'c'd')!,! z !f!(.=f.a.f.d | (3.=f.a.d' Le'3)!,! (f ad' | % 49
+Le'3 !>(!e' c'2)!,! !>)!z !p!!<(!(c | _e=fg!<)!_b- !>(!b2 a!>)!g | a=fg)!,! z !mf!(.L_B.d.B.G | !<(!(3_Bd=f !<)!!ff!La3) (L_BLdL=f | % 53
+La3 a)!,! !>(!(=f3!>)! _e | c3 _B !p!"^très grave"G2 E2 | [M:2/4]!>(!F2 !>)!HG2)!,! | [M:4/4]"^a tempo, marquez le chant"!p!(g4- gafe | % 57
+d2 ef fe e2)!,! | !<(!(b4- bc'!<)!ag | f2 ga- ab gf)!,! | !>(!(e2 fg- ga f!>)!e | % 61
+f4)!,! !mf!(Lc !>(!A!>)!FE | F) z (!mf!!>(!b4 !>)!b2)!,! | !pp!(b4- ba d'b | b2 a2 g2 a2 | % 65
+e4)!,! !pp!(ed gf | e2) !f!"^en élargissant beaucoup"!<(!(Lb2 Ld'2 (3Lc'Lb!<)!La | !ff!!>(!b6 !>)!b2)!,! | !f!!>(!Hg6 !>)!z2 |] | % 69

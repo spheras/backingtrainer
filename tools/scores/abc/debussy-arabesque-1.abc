@@ -1,0 +1,35 @@
+% PDMX: a copy whose hands are only a triplet apart, compared with five more. In the original key; bars 10-15 and their return an octave higher, and the cadences of bars 44 and 60 too
+X:1
+T:Arabesque no. 1
+C:Claude Debussy
+M:4/4
+L:1/8
+K:E
+V:1
+"^Andantino con moto"z8 | z8 | "^a tempo"z2 !p!(c2 f2 c2) | z2 (c2 f2 a2- | % 1
+!>(!a6 (3ag!>)!f) | z2 !p!((3efc (3eBc (3GBF | (3GEG D4 C2) | z2 !pp!((3efc (3eBc (3GBF | % 5
+(3GEG D4 C2)!,! | !p!((3BAB c2) "^poco a poco cresc."!<(!(ce de | c2 g4 !<)!e2)!,! | !mp!((3dcd e2) !<(!(eg fg | % 9
+e2 !<)!c'4)!,! ((3^ac'a | !mf!!<(!g2 e'4) ((3c'e'!<)!c')!,! | !f!(g'3 f') (g'3 f')!,! | !mp!(g3 f) !>(!(gf2 !>)!g)!,! | % 13
+"^a tempo"!p!(a4 g4 | f4 e4)!,! | (d4 e2) (gb | d4) (dc eg)!,! | % 17
+(B4 BA ce)!,! | !>(!G4 !>)!(3zAc (3egf | !p!(d2 G3) (F Ac | !>(!E4) !>)!(3zFA (3ce=d | % 21
+!>(!(G2 F4 !>)!=D2)!,! | "^a tempo"!pp!(C8- | C2 C2 E2 C2)!,! | (F8- | % 25
+!<(!F2 F2 A2 !<)!F2)!,! | !p!!<(!(B2 G2 B2 !<)!G2)!,! | !mp!(c8- | c2 A2 B2 c2)!,! | % 29
+(c8- | c2 !<(!A2 B2 !<)!c2)!,! | !mf!!<(!(d2 e2 f2 g2) | (a2 b2 c'2 !<)!d'2)!,! | % 33
+!f!(f'4 !>(!e'4- | !>)!e'4) z4 | [K:A]"^Tempo rubato (un peu moins vite)"!p!((3ede c2-) (cB Bc | A2 F4 G2)!,! | % 37
+(FE f4 e2)!,! | (FE !<(!g2-) (gb !<)!af)!,! | !mp!((3ede c2-) (cB Bc | A2) (f2- fMf Mfg) | % 41
+!>(!((3feB c4 e2 | !>)!e6) z2 | z8 | !mp!!<(!((3CEG (3BAG (3FAc (3edc | % 45
+(3Bdf !<)!a2-) (ag fe) | !>(!(fe dc dc B!>)!A)!,! | z8 | !mp!!<(!((3CEG (3BAG (3FAc (3edc | % 49
+(3Bdf !<)!a2-) (ag fg)!,! | !>(!((3Bdf a2-) (ag f!>)!g)!,! | !p!((3ede c2-) (cB Bc | A2 F4 G2)!,! | % 53
+(FE f4 e2)!,! | (FE !<(!g2-) (gb !<)!af)!,! | !mp!((3ede c2-) (cB Bc | A2) (g2- gf !<(!fg) | % 57
+!<)!((3feB !>(!c4 e2 | !>)!e6) z2 | [K:C]"^sans lenteur"!mf!((3gfg e4 d2) | (c2 G4 c2)!,! | % 61
+!<(!(d2 f2 g2 a!<)!c') | !f!(d'4 !>(!!>)!g4)!,! | !p!((3gfg e4 d2) | (e4 f4)!,! | % 65
+((3gfg e4 g2)!,! | [K:E]!pp!((3gfg e4 g2)!,! | "^Tempo I"!p!(a4 g4 | f4 e4) | % 69
+z2 !p!(c2 f2 c2) | z2 (c2 f2 a2- | !>(!a6 (3ag!>)!f) | z2 !p!((3efc (3eBc (3GBF | % 73
+(3GEG D4 C2) | z2 !pp!((3efc (3eBc (3GBF | (3GEG D4 C2)!,! | !p!((3BAB c2) "^poco a poco cresc."!<(!(ce de | % 77
+c2 g4 !<)!e2)!,! | !mp!((3dcd e2) !<(!(eg fg | e2 !<)!c'4)!,! ((3^ac'a | !mf!!<(!g2 e'4) ((3c'e'!<)!c')!,! | % 81
+!f!(g'3 f') (g'3 f')!,! | !mp!(g3 f) !>(!(gf2 !>)!g)!,! | !p!(a4 g4 | f4 e4)!,! | % 85
+!mp!(a2 bc') (ag ag- | g2 f4 e2- | e=d ef) !>(!(dc dc- | c2 B4 !>)!A2- | % 89
+!p!AG AG)!,! !>(!(cA F2- | [M:2/4]FE F!>)!E)!,! | [M:4/4]"^a tempo"!p!A6 z2 | ((3abc' (3e'c'b (3aec (3BAE) | % 93
+!pp!G6 z2 | F6!,! z2 | !p!E2 ((3e'f'c' (3e'bc' (3gbf | (3geg d4 c2)!,! | % 97
+!pp!B2 ((3efc (3eBc (3GBF | (3GEG D4 C2) | z8 | !pp!(B2 c2 e2 f2 | % 101
+!>(!g8- | !>)!g4) z4 | z8 |] | % 105

@@ -1,0 +1,22 @@
+% PDMX: the cello of three copies, an octave higher; the lengths tied as in the original
+X:1
+T:The Swan
+C:Camille Saint-Saëns
+M:6/4
+L:1/8
+K:G
+V:1
+"^Andantino grazioso"z12 | !p!(g2 f2 B2 e2 d2 G2) | % 1
+(A4- AB c4)!,! z2 | (E4 FG !<(!AB cd e!<)!f) | % 3
+!mp!!>(!b6- !>)!b z z4 | !p!(g2 f2 B2 e2 d2 G2) | % 5
+(^A4- AB ^c6)!,! | !<(!(F3^G ^AB ^cd ef ^g!<)!^a) | % 7
+!mf!!>(!d'6- !>)!d' z z4 | !mp!(d'2 b2 g2) (e2 f2 g2) | % 9
+(d4- de f4) z2 | (c'2 a2 =f2) (d2 e2 f2) | % 11
+(c4- cd e4) z2 | !p!(e2 A2 B2) (c4 de) | % 13
+(f6 e4) z2 | !mp!!<(!(e2 A2 B2) (^c4 de) | % 15
+=f6 !<)!^f6!,! | "^a tempo"!p!(g2 f2 B2 e2 d2 G2) | % 17
+(A4- AB c4)!,! z2 | (E4 FG !<(!AB cd e!<)!f) | % 19
+!mf!!>(!!>)!b12!,! | !mf!(b2 a2 e2) (g2 f2 c2)!,! | % 21
+!mp!(e2 d2 G2) "^rit."(A2 B2 G2)!,! | !>(!(B6 c2 d2 !>)!B2)!,! | % 23
+!p!e6!,! !pp!(e2 f2 d2 | "^a tempo"g12- | % 25
+!>(!g6) !>)!z2 z4 | z12 |] | % 27

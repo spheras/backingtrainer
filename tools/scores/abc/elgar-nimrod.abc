@@ -1,0 +1,19 @@
+% Elgar, Enigma Variations op. 36, IX Nimrod: the first violins, in places an octave higher; see scores/adapted
+X:1
+T:Nimrod
+C:Edward Elgar
+M:3/4
+L:1/8
+K:Eb
+V:1
+"^Adagio"!pp!(G6- | "^nobilmente"GE A2 F2 | B2 F2)!,! (FA | !p!GB e2 F2 | % 1
+d2 E2)!,! !<(!(FA | G!<)!B !mp!g2 =A2 | !>(!f2 G2)!,! (=Ac | ec =A3 B)!,! | % 5
+!>)!!pp!(BG F2)!,! (FA | !p!GE A2 F2 | B2 F2)!,! (FA | !mp!GB e2 F2 | % 9
+d2 E2)!,! !<(!(FA | GB g2 A2 | f2 G2)!,! (Ac | !<)!!mf!df c'2 d2 | % 13
+b2 c2)!,! (df | !>(!ac B2)!,! (ce | gB A2)!,! (Bd | fA !>)!!p!G3 F)!,! | % 17
+!pp!(B4 Bc- | c4 d2)!,! | (B4 Bc | !p!f4 B2)!,! | % 21
+!pp!(B4 !<(!c2 | e3 d !<)!c2)!,! | !mp!!<(!(B2 c3 d)!,! | !f!(c'3 b !<)!a2)!,! | % 25
+!ff!(ge a2 f2 | b2 f2)!,! (fa | gb e'2 f2 | d'2 e2)!,! (fa | % 29
+gb g'2 a2 | f'2 g2)!,! !<(!(ac' | d'f' c'2 d'2)!,! | (b2 c'2)!,! (d'f' | % 33
+ac' b2)!,! (d'f' | ac' b2)!,! (Ld'!<)!Lf' | !fff!"^rit."(3La'Le'L_c' b3)!,! b | b6!,! | % 37
+"^largamente"(LgLe La2 Lf2 | !>(!b2 f3 a | !mp!g6- | g2)!>)! z2 z2 |] | % 41

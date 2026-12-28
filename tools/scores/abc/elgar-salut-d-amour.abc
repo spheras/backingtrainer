@@ -1,0 +1,33 @@
+% Elgar, Salut d'amour op. 12: the violin part, in places the tune of the piano or an octave higher; see scores/adapted
+X:1
+T:Salut d'amour
+C:Edward Elgar
+M:2/4
+L:1/8
+K:E
+V:1
+"^Andantino"z4 | z4 | "^dolce"!p!(g2 Bg | fede) | % 1
+(.Ma2 .Ma2) | a2 !,!(B2 | g2 ^Bg | fede) | % 5
+(.Mf2 .Mf2) | f3 !,!(^^f | !<(!g2 Bg | fed!<)!e) | % 9
+!mf!!>(!(Lc'2 c'2- | c'2 b!>)!a)!,! | !p!(Mg2 MfMe | !>(!{e}c2 !>)!d2 | % 13
+!pp!e4-) | e2 z2 | z4 | z4 | % 17
+z4 | z4 | z4 | z4 | % 21
+z4 | z4 | !mp!!<(!(g2 Bg | fed!<)!e) | % 25
+!mf!(Lc'2 c'2- | !>(!c'2 b!>)!a)!,! | !p!"^dolce"(g2 fe | !>(!{e}c2 !>)!d2 | % 29
+!pp!e4- | e2) z2 | [K:G]"^a tempo"!pp!(g2 fe | c2 de)!,! | % 33
+(f2 ed | B2 cd)!,! | "^poco a poco cresc."!<(!(e2 fg | a2 b!<)!c')!,! | % 37
+!mf!(Md'2 f'e' | d'3)!,! (c' | !f!b2 ag | e2 fg)!,! | % 41
+!f!!>(!(bagf | ^d2 e!>)!f) | !mf!(g2 ab)!,! | !>(!(c'2 !>)!g'3/f'/ | % 45
+[K:E]"^a tempo, dolcissimo"!pp!e'4)!,! | (b4 | e'4 | b4)!,! | % 49
+(e'4 | b4)!,! | (c'4- | !>(!c'2 b!>)!a)!,! | % 53
+"^Tempo I"!p!(g2 Bg | fede) | (.Ma2 .Ma2) | a2 !,!(B2 | % 57
+g2 ^Bg | fede) | (.Mf2 .Mf2) | f3 !,!(^^f | % 61
+!<(!g2 Bg | fed!<)!e) | !mf!(Lc'2 !<(!c'2- | c'2 d'!<)!e')!,! | % 65
+!f!(a'f'2e' | !>(!=d'=c' f3/!>)!^c'/)!,! | !mp!(c'b2g | "^string."!<(!fe B3/!<)!=c/)!,! | % 69
+!mf!(af2e | !<(!=d=c F3/!<)!^c/)!,! | !mf!(c2 BG | "^accel. e cresc."FE)!,! !<(!(B3/^B/ | % 73
+cGAB | ca!<)!gf | !f!!<(!e^Bcd)!,! | "^rit."(ee'd'!<)!c' | % 77
+!ff!bdfe | d)!,!(Lb b3/g/ | !mf!"^rit. molto"g2 !>(!f2)!,! | (c2 !>)!d2 | % 81
+!pp!e4- | e)!,! z !p!"^più lento"(GB | !<(!^B2 !<)!c2 | !>(!^^c2 d2 | % 85
+e4- | e!>)!)!,! z (gb | !<(!^b2 !<)!c'2 | !>(!^^c'2 d'2 | % 89
+!pp!e'4- | e'4- | e'2!>)!) z2 | z4 | % 93
+!pp!(e4- | !>(!e4- | e4) | !>)!z4 |] | % 97

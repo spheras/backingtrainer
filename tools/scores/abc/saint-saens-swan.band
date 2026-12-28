@@ -1,0 +1,34 @@
+% PDMX: the reduction for one piano, compared between four copies. The last waves (bars 26-27) begin an octave higher than in them, where the sign 8va had been lost
+M:6/4
+L:1/16
+K:G
+V:rh piano
+!pp!B,DBG B,DBG B,DBG B,DBG B,DBG B,DBG | B,DBG B,DBG B,DBG B,DBG B,DBG B,DBG | % 1
+CEcA CEcA CEcA CEcA CEcA CEcA | CEcA CEcA CEcA !<(!CFcA CFcA CFcA!<)! | % 3
+!mp!!>(!B,DBG B,DBG B,DBG !>)!B,DBG B,DBG B,DBG | !pp!B,DBG B,DBG B,DBG B,DBG B,DBG B,DBG | % 5
+^CE^c^A CEcA CEcA CEcA CEcA CEcA | B,DBF B,DBF B,DBF !<(!^A,E^AF A,EAF A,EAF!<)! | % 7
+!mp!!>(!DFBF DFBF DFBF DFBF DFBF !>)!DFBF | !p!DGdB DGdB DGdB ^CE^cG CEcG CEcG | % 9
+CDcG CDcG CDcG CDcF CDcF CDcF | C=FcA CFcA CFcA B,DBF B,DBF B,DBF | % 11
+_B,C_B=F B,CBF B,CBF B,CBE B,CBE B,CBE | !pp!A,EAE A,EAE A,B,AD A,CAE A,CAE A,CAE | % 13
+A,DAF A,DAF A,DAF A,CAE A,CAE A,CAE | !p!!<(!A,B,AD A,B,AD A,B,AD A,^CAE A,CAE A,CAE | % 15
+A,DA=F B,DAF CDAF !to:.9!CDA^F CDBF CDcF!<)! | !at!!,!!pp!B,DBG B,DBG B,DBG B,DBG B,DBG B,DBG | % 17
+CEcA CEcA CEcA CEcA CEcA CEcA | CEcA CEcA CEcA !<(!CFcA CFcA CFcA!<)! | % 19
+!mp!!>(!B,DB=F B,DBF B,DBA D^GdB DGdB DGdB!>)! | !mp!CEcA CEcA CEcA CFcA CFcA CFcA | % 21
+!p!B,DBG B,DBG B,DBG !to:.8!!dim!R[CG]12 | B,DBG DGdB GBgd z12 | % 23
+!pp!B,EBG EGeB GBge R[DAc]4 z8 | !at!!pp!z4 e'g'e''b' d'g'd''b' be'b'g' bd'b'g' ege'b & x4 b2e2 b2d2 e2B2 d2B2 B2E2 | % 25
+!to:.8!!dim!dgd'b Bebg Bdbg EGeB DGdB B,DBG & B2D2 x20 | !ppp!z12 [GBdg]4 z8 |] | % 27
+V:lh piano clef=bass
+G,,2D,2 G,2D,2 G,,2D,2 G,,2D,2 G,2D,2 G,,2D,2 | G,,2D,2 G,2D,2 G,,2D,2 G,,2D,2 G,2D,2 G,,2D,2 | % 1
+G,,2E,2 A,2E,2 G,,2E,2 G,,2E,2 A,2E,2 G,,2E,2 | G,,2E,2 A,2E,2 G,,2E,2 G,,2D,2 A,2D,2 G,,2D,2 | % 3
+G,,2D,2 G,2D,2 G,,2D,2 G,,2D,2 G,2D,2 G,,2D,2 | G,,2D,2 G,2D,2 G,,2D,2 G,,2D,2 G,2D,2 G,,2D,2 | % 5
+G,,2E,2 ^A,2E,2 G,,2E,2 F,,2E,2 A,2E,2 F,,2E,2 | F,,2D,2 F,2D,2 F,,2D,2 F,,2^C,2 F,2C,2 F,,2C,2 | % 7
+B,,2F,2 B,2F,2 B,,2F,2 B,,2F,2 B,2F,2 B,,2F,2 | B,,2D,2 B,2D,2 B,,2D,2 _B,,2D,2 _B,2D,2 B,,2D,2 | % 9
+A,,2D,2 A,2D,2 A,,2D,2 D,,2D,2 A,2D,2 D,,2D,2 | A,,2C,2 A,2C,2 A,,2C,2 _A,,2C,2 _A,2C,2 A,,2C,2 | % 11
+G,,2C,2 G,2C,2 G,,2C,2 C,,2C,2 G,2C,2 C,,2C,2 | =F,,2A,,2 =F,2A,,2 F,,2A,,2 E,,2A,,2 E,2A,,2 E,,2A,,2 | % 13
+D,,2A,,2 D,2A,,2 D,,2A,,2 E,,2A,,2 E,2A,,2 E,,2A,,2 | =F,,2A,,2 =F,2A,,2 F,,2A,,2 E,,2A,,2 E,2A,,2 E,,2A,,2 | % 15
+D,,2A,,2 D,2A,,2 D,,2A,,2 C,2C,,2 B,,2B,,,2 A,,2A,,,2 | G,,2D,2 G,2D,2 G,,2D,2 G,,2D,2 G,2D,2 G,,2D,2 | % 17
+G,,2E,2 A,2E,2 G,,2E,2 G,,2E,2 A,2E,2 G,,2E,2 | G,,2E,2 A,2E,2 G,,2E,2 G,,2D,2 A,2D,2 G,,2D,2 | % 19
+G,,2D,2 G,2D,2 =F,,2B,,2 E,,2B,,2 ^G,2B,,2 E,,2B,,2 | A,,2E,2 A,2E,2 A,,2E,2 A,,2F,2 A,2F,2 A,,2F,2 | % 21
+B,,2D,2 G,2D,2 B,,2D,2 R[E,,E,A,]12 | {D,,}D,2G,2 B,2G,2 D2B,2 z12 & !P!x24 | % 23
+[D,,D,]16 z8 & !P!x12 !P!x12 | z24 & !P!x4 !P!x20 | % 25
+z4 E2B,2 D2B,2 B,2E,2 B,2D,2 G,2D,2 & !P!x24 | [G,,D,B,]4 z8 z12 & !P!x24 |] | % 27

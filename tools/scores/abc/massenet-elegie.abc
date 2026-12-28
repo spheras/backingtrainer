@@ -1,0 +1,15 @@
+% Massenet, Elegie: the cello part, an octave and a minor third higher; see scores/adapted
+X:1
+T:Élégie
+C:Jules Massenet
+M:4/4
+L:1/8
+K:Gm
+V:1
+"^Triste et très lent"z8 | z8 | "^très expressif, avec accablement"!p!G2 (g2 f2 =e2 | _e2 d3/G/ B4)!,! | % 1
+(d2 c3/G/ A4)!,! | (d2 c3/D/ A2 B3/D/ | G2)!,! !mf!(g2 f2 =e2 | _e2 d3/G/ B4)!,! | % 5
+!mp!(d2 c3/G/ A4)!,! | !>(!(d2 c3/D/ A2 B3/!>)!D/ | !p!G2 D4 G2)!,! | z2 !<(!(B3/c/ d2 =e2 | % 9
+!<)!!mp!f2 B3/c/ d4)!,! | !p!d z "^animez un peu"!<(!(F4 c3/e/ | d2 c3/e/ d2 c3/e/ | !<)!!mf!d)!,! z (d4 c3/d/ | % 13
+!>(!B2 B3/d/ "^en retenant beaucoup"A2 A3/!>)!d/ | !p!G)!,! z "^a tempo I"(g2 f2 =e2 | _e2 d3/G/ B4)!,! | !mp!(d2 c3/G/ A4)!,! | % 17
+!<(!(d2 c3/D/ A2 B3/!<)!D/ | !mf!G)!,! z !ff!(Lg4 _a3/d/)!,! | (Lg2 _a3/d/ !>(!g2 e3/d/ | !mf!c3/)!>)!!,!z/ !>(!(c4 B3/!>)!A/ | % 21
+!p!"^a tempo I"G3 A G D3)!,! | "^allargando"!<(!z (D GB dg b!<)!d' | !ff!!>(!g'8- | !>)!g'2) z2 z4 |] | % 25

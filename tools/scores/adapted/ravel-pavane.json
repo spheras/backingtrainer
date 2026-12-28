@@ -1,0 +1,17 @@
+{
+  "title": "Pavane pour une infante défunte",
+  "subtitle": "Assez doux, mais d'une sonorité large · originally for piano",
+  "composer": "Maurice Ravel",
+  "key": "G",
+  "bpm": 54,
+  "beat": 1,
+  "palette": ["#33273f", "#b98a6b", "#f6e3bd"],
+  "ambience": "petals",
+  "about": "A slow court dance for a princess of long ago, imagined by Ravel in 1899 as an old painter might have shown her; he said that he chose the title only because he liked its sound. He wrote it for piano and later for orchestra, where a horn begins. It is whole and in the key of the piano: the flute sings the theme low, then an octave higher, and the piano keeps the plucked steps of the dance. Do not let it drag, and breathe only where a phrase ends. Look after the low D of the beginning, which must sound round without being forced, and the great arches of the middle, where you rise to high F.",
+  "rights": "Work in the public domain. Arranged for flute and piano for this app from the score of the ASAP dataset (Foscarin and others, 2020), under CC BY-NC-SA 4.0, not to be sold; the arrangement has the same licence.",
+  "es": {
+    "title": "Pavana para una infanta difunta",
+    "subtitle": "Assez doux, mais d'une sonorité large · original para piano",
+    "about": "Una danza lenta de corte para una princesa de otros tiempos, que Ravel imaginó en 1899 como la habría retratado un pintor antiguo; decía que eligió el título solo porque le gustaba cómo sonaba. La escribió para piano y después para orquesta, donde empieza una trompa. Está entera y en la tonalidad del piano: la flauta canta el tema en el grave y luego una octava más arriba, y el piano mantiene los pasos punteados de la danza. No la dejes arrastrarse, y respira solo donde acaba una frase. Cuida el re grave del principio, que tiene que sonar redondo sin forzarlo, y los grandes arcos del centro, donde subes hasta el fa agudo."
+  }
+}

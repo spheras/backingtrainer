@@ -1,0 +1,29 @@
+% Faure, Dolly op. 56, 1 Berceuse: the tune, which goes from one pianist to the other; see scores/adapted
+X:1
+T:Berceuse
+C:Gabriel Fauré
+M:2/4
+L:1/8
+K:E
+V:1
+z4 | z4 | "^dolce"!p!(B2 B2- | BGAB | % 1
+GEFG | E2)!,! z2 | (B2 B2- | BGAB | % 5
+GEed | c2B)!,!z | !mp!(f2 f2- | fdef | % 9
+dBcd | B2F)!,!z | "^poco cresc."!<(!(f2 f2- | f!<)!gec | % 13
+!mf!efdB | !>(!d2 !>)!c2)!,! | !p!(b2 b2- | bgab | % 17
+gefg | e2B)!,!z | (b2 b2- | bgab | % 21
+gee'd' | c'2b)!,!z | !mp!!<(!(e'2 e'2- | e'c'ba)!,! | % 25
+(e'2 e'2- | e'c'b!<)!a)!,! | !f!(b2 b2- | bgfe)!,! | % 29
+!>(!(g2 f2 | e2 !>)!e)!,!z | [K:C]"^sempre dolce"!p!(e2 e2- | ecde)!,! | % 33
+(e2 c2- | cGAc)!,! | !<(!(Bd !<)!g2- | ge g2- | % 37
+!>(!g_Bdg | fed!>)!e)!,! | (f2 f2- | fdef)!,! | % 41
+(f2 d2- | dABd)!,! | !<(!(ce !<)!a2- | af a2- | % 45
+!>(!acea | g^fe!>)!f)!,! | (g2 g2- | ge^fg)!,! | % 49
+(g2 e2- | eB^ce)!,! | !<(!(d^f !<)!b2- | bg b2- | % 53
+[K:E]"^rall."!mf!bfd'c' | !>(!baf!>)!d)!,! | "^a tempo"!p!(B2 B2- | BGAB | % 57
+GEFG | E2)!,! z2 | (B2 B2- | BGAB | % 61
+GEFG | E2)!,! z2 | !mp!(e2 e2- | ec=de)!,! | % 65
+!<(!(cABc | Aed!<)!c)!,! | !mf!(B2 c2 | !>(!=d2 !>)!^d2 | % 69
+e)!,! z !p!(b2- | bgab | gefg | e2B)!,!z | % 73
+!pp!(B2 B2- | BGAB | GEFG | E2) (B2 | % 77
+!>(!e2) (B2 | E2) (B2 | e2)!>)! z2 |] | % 81
