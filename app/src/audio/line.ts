@@ -13,6 +13,7 @@ export interface Line {
     at: number;
     cycle: number;
     cycles: number;
+    /** how strong its fundamental is, if it is not 1: a reed, or a low flute, has more of the others */ first?: number;
   }[];
   /** the ups and downs of a real vibrato, a hundred a second */ vibrato: number[];
 }
@@ -23,6 +24,7 @@ export interface Ready {
     midi: number;
     /** samples in a cycle: not a whole number, if the player has another rate */ cycle: number;
     cycles: number;
+    first: number;
     /** three for each sample: harmonics, those over AIR, and the air of the breath */ x: Float32Array;
   }[];
   vibrato: number[];
@@ -48,7 +50,7 @@ export function ready(left: Float32Array, right: Float32Array, rate: number, say
     sum = h.reduce((a, b) => a + b, 0);
   return {
     vibrato: says.vibrato,
-    tones: says.tones.map(({ midi, at, cycle, cycles }) => {
+    tones: says.tones.map(({ midi, at, cycle, cycles, first = 1 }) => {
       const from = mark + (at - MARK) * rate,
         a = Math.floor(from),
         u = from - a,
@@ -64,7 +66,7 @@ export function ready(left: Float32Array, right: Float32Array, rate: number, say
         x[3 * i + 1] = 2 * l(a + i) - low;
         x[3 * i + 2] = ((right[a + i] ?? 0) + ((right[a + i + 1] ?? 0) - (right[a + i] ?? 0)) * u) / 4;
       }
-      return { midi, cycle: c, cycles, x };
+      return { midi, cycle: c, cycles, first, x };
     }),
   };
 }
@@ -390,6 +392,7 @@ export function dry(
         y = U.x,
         r0 = (turn - T.cycles * Math.floor(turn / T.cycles)) * T.cycle,
         z0 = (turn - U.cycles * Math.floor(turn / U.cycles)) * U.cycle,
+        one = v * T.first + w * U.first,
         n1 = 1 / hop;
       let gone = 0;
       for (let s = s0; s < s1; s++) {
@@ -405,7 +408,7 @@ export function dry(
           J = 3 * j,
           Q = 3 * q;
         out[s] +=
-          (g[c] + (g[d] - g[c]) * u) * sine[(e + 0.5) | 0] +
+          one * (g[c] + (g[d] - g[c]) * u) * sine[(e + 0.5) | 0] +
           (g[c + 1] + (g[d + 1] - g[c + 1]) * u) *
             (v * (x[J] + (x[J + 3] - x[J]) * ru) + w * (y[Q] + (y[Q + 3] - y[Q]) * zu)) +
           (g[c + 2] + (g[d + 2] - g[c + 2]) * u) *

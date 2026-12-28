@@ -65,7 +65,7 @@ import {
 } from '../core/teacher';
 import { phrase } from '../core/teachers';
 import { hardest, nextRate } from '../core/practice';
-import { FLUTE, instrument, phrases } from '../core/teachers';
+import { FLUTE, instrument, phrases, trembles } from '../core/teachers';
 import { fingers } from '../core/touch';
 import { back, guards, route, swap } from '../core/nav';
 import Beat from '../ui/Beat.vue';
@@ -3113,7 +3113,7 @@ const rated = (r: Rating) => {
           v-model="settings.phrasing"
           :label="t('Phrase as the score says')"
           :note="t('Slurs, tongue, accents and ends of phrases. Without it, the guide of before.')" /><Toggle
-          v-if="settings.phrasing"
+          v-if="settings.phrasing && trembles()"
           v-model="settings.vibrato"
           :label="t('Vibrato')"
       /></template>

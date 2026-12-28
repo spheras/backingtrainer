@@ -438,6 +438,7 @@ SCHEMAS = {
                         at=number(0, 60),
                         cycle=number(4, 4000, "integer"),
                         cycles=number(1, 100000, "integer"),
+                        first=number(0, 4),  # how strong its fundamental is, if it is not 1
                     ),
                     40,
                     1,

@@ -471,6 +471,11 @@
                     "type": "integer",
                     "minimum": 1,
                     "maximum": 100000
+                  },
+                  "first": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 4
                   }
                 }
               },

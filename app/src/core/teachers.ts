@@ -565,6 +565,8 @@ export const voiceNotes = () => brought(teacher.value?.instrument.tones, 'voice.
 export const lineNotes = () => brought(teacher.value?.instrument.line, 'line.mp3');
 /** Whether the guide of the one at hand can phrase */
 export const phrases = () => !!teacher.value?.instrument.line;
+/** and whether it trembles: a melodica does not */
+export const trembles = () => !!teacher.value?.instrument.line?.vibrato.length;
 /** Whether a library says that somebody teaches with it, and they are not here as they are now. Ours has somebody since the end of 2026: if it
  *  does not say so, what is here is from before. */
 export const lacking = (l: Library) =>

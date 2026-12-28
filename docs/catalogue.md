@@ -15,7 +15,7 @@ A folder in `app/public/content/<id>/`:
 | `piece.json` | the card: titles, level, key, the map between seconds and quarters, the notes that sound, rights |
 | `score.musicxml` | what is read (`score2.musicxml`, the second voice of a duet) |
 | `backing.mp3` | the accompaniment; missing in pieces for one (`alone`) and in duets (`duo`), where the app plays the other voice |
-| `sample.mp3` | 22 seconds to know what it is about |
+| `sample.mp3` | 22 seconds to know what it is about. For the library of another instrument, `python -m bt.taste` makes it again with the sound of its teacher |
 
 `index.json` is the list, `es.json` the texts in Spanish and `library.json` the card of the whole, which `build.index()` and `publish.py` write: it is the format of any [library](make-a-library.md), and `python -m bt.library check ../app/public/content` reviews ours like the rest. A piece with a recording takes 1–3 MB and GitHub Pages admits 1 GB in all; studies and duets take almost nothing.
 

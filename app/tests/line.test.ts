@@ -106,6 +106,15 @@ describe('the guide that phrases', () => {
     expect(rms(x, 0.5, 0.65)).toBeGreaterThan(0.05);
     expect(rms(x, 0.8, 0.95)).toBeLessThan(0.002);
   });
+  it('gives the fundamental the strength that the note says, as in a reed', () => {
+    const reed = ready(left, new Float32Array(left.length), R, {
+        vibrato: [], // and nothing trembles
+        tones: says.tones.map((t) => ({ ...t, first: 0.1 })),
+      }),
+      x = dry([[0.5, 1.5, 69, 0.7, '', 0]], 2.5, R, reed, undefined, false);
+    expect(rms(x, 0.7, 1.2) / rms(play([[0.5, 1.5, 69, 0.7, '', 0]], 2.5), 0.7, 1.2)).toBeLessThan(0.5);
+    expect(hz(x, 0.7, 1.2) / 880).toBeCloseTo(1, 1);
+  });
   it('does not slide from one note to the next', () => {
     // An octave, slurred: if the pitch went through the notes between, there would be a sixth on the way
     const x = play([A, [1, 1.5, 81, 0.7, 's', 1]], 3);
