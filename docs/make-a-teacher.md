@@ -380,7 +380,7 @@ Nobody is locked out: a lesson can be skipped, and whoever starts the course fur
 
 ### Exams
 
-The academy already examines on reading, rhythm, theory and the positions of your instrument. In `exams`, beside `lessons`, go the ones that only you can write: what to do when a note does not come out, which finger is the one that fails, how the instrument is taken care of, the tunes of your course.
+The academy already examines on reading, rhythm, theory and the positions of your instrument. In `exams`, beside `lessons`, go the ones that only you can write: what to do when a note does not come out, which finger is the one that fails, how the instrument is taken care of.
 
 ```json
 "exams": [
@@ -391,7 +391,7 @@ The academy already examines on reading, rhythm, theory and the positions of you
     "level": 1,
     "questions": [
       { "ask": "What is the head joint for?", "say": ["To make the sound", "To choose the note", "To hold it"], "why": "The air is cut there; the holes only change its length." },
-      { "ask": "Which tune begins like this?", "say": ["Ode to Joy", "Greensleeves"], "music": "B4 B4 C5 D5 | D5 C5 B4 A4", "key": 1, "hear": true }
+      { "ask": "What does this tune do?", "say": ["It goes down by steps", "It goes up by steps", "It leaps"], "music": "D5 C5 B4 A4 | G4:4", "key": 1, "hear": true }
     ]
   }
 ]

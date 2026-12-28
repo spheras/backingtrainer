@@ -19,7 +19,7 @@ Built on 2026-12-27. The class said what to play and listened to it, and nothing
 | A subject | A file with a `Subject` and a line in `SUBJECTS` (`core/exam/index.ts`). The hall, the grades, the certificates and the proposals come by themselves |
 | A way of answering | A `kind` in `question.ts` and how it looks in `ui/Question.vue` |
 
-**Of a teacher.** `exams` in `teacher.json`: a bank of questions written by hand, about what one needs to know to play that instrument (what to do when something does not come out, how it is taken care of, the tunes of the course), from which some are drawn each time. With a drawing, or a line of music that is seen or heard. See [make-a-teacher.md](../make-a-teacher.md#exams).
+**Of a teacher.** `exams` in `teacher.json`: a bank of questions written by hand, about what one needs to know to play that instrument (what to do when something does not come out, how it is taken care of), from which some are drawn each time. With a drawing, or a line of music that is seen or heard. See [make-a-teacher.md](../make-a-teacher.md#exams).
 
 **The works** (`core/audition.ts`). The best exam is to play. When a work is played from the first bar to the last, with the microphone on and without the guide, it gets a mark out of ten: 70 % the right notes, 30 % the notes in their moment. Half of the notes right is a zero, since that comes out by chance. Below 80 % of the speed there is no mark, and between that and the whole speed up to one point is taken off.
 
@@ -35,6 +35,7 @@ A question is **worth asking** if the one who knows the answer reads, understand
 - What no instrument of the academy uses. There is only the treble clef: that there are others is said once, and they are neither taught nor asked until there is a teacher whose instrument reads them.
 - Names that serve for nothing afterwards, such as mediant or supertonic, and words that nearly no score has.
 - Opinions, and what anybody answers rightly without knowing anything.
+- What nobody can be expected to do, such as telling the name of a song from its first notes on paper. It asks which songs one knows and not whether one reads. Three readers let that one through, and the owner laughed: before anything else, imagine a student answering it.
 
 And it is **well asked** if it is understood by whoever reads it alone, without the lesson, for that is how it comes in an exam:
 
@@ -73,7 +74,7 @@ With a teacher of an instrument, when half of the units of a level are done, the
 
 ## What hangs for ever
 
-The ids: `theory.1`, `course.3.reading.1`, `positions-flute.2`, `tutti-flute:tunes`. If the questions of an exam change so much that it is another one, give it another id.
+The ids: `theory.1`, `course.3.reading.1`, `positions-flute.2`, `tutti-flute:playing`. If the questions of an exam change so much that it is another one, give it another id.
 
 ## Left for later
 

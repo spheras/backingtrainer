@@ -141,7 +141,7 @@
       "id": "first-tunes",
       "grade": 1,
       "title": "You can read",
-      "aim": "You will read whole tunes you know, and recognise others without hearing them.",
+      "aim": "You will read whole tunes, and find out how they go before you play them.",
       "needs": ["whole-stave", "bars-and-meters", "first-signs"],
       "lessons": ["read-the-stars", "the-detective"],
       "drill": {
@@ -2701,43 +2701,67 @@
       "title": "The tune detective",
       "steps": [
         {
-          "says": "Detectives, attention! There are tunes hidden in these lines. Read them without playing them, and guess."
+          "says": "Detectives, attention! Whoever looks at a tune before playing it finds half of the work done. Look for the clues, and then listen to check them."
         },
         {
-          "says": "First case. Look how it moves: is there a leap at the beginning?",
+          "says": "First case. Look at how the notes move from one to the next.",
           "ask": {
-            "ask": "Which song is it?",
-            "say": ["Beethoven’s Ode to Joy", "The song of the stars", "Brother John"],
+            "ask": "Does this tune go by steps, or does it leap?",
+            "say": ["By steps, from beginning to end", "It leaps at the beginning", "It leaps at the end"],
             "music": "B4 B4 C5 D5 | D5 C5 B4 A4",
             "meter": [4, 4],
             "bpm": 112,
-            "why": "Two equal ones, and then step by step, up and down."
+            "why": "Each note is the same as the one before, or its neighbour. The fingers never have to jump."
           }
         },
         {
-          "says": "Second case.",
+          "says": "Check it with your ear, and follow the notes with your eyes. It is Beethoven’s Ode to Joy.",
+          "tune": {
+            "music": "B4 B4 C5 D5 | D5 C5 B4 A4 | G4 G4 A4 B4 | B4:1.5 A4:0.5 A4:2",
+            "bpm": 112,
+            "ways": ["listen"]
+          }
+        },
+        {
+          "says": "Second case. What is repeated has to be learnt only once.",
           "ask": {
-            "ask": "Which song is it?",
-            "say": ["Brother John", "The song of the stars", "The buns in the street"],
-            "music": "G4 A4 B4 G4 | G4 A4 B4 G4",
+            "ask": "Which bar is the same as the first one?",
+            "say": ["The second one", "The third one", "None"],
+            "music": "G4 A4 B4 G4 | G4 A4 B4 G4 | B4 C5 D5:2",
             "meter": [4, 4],
             "bpm": 112,
-            "why": "It climbs two steps, comes back, and does it again."
+            "why": "Three bars, and only two to learn."
           }
         },
         {
-          "says": "Third case, a short one.",
+          "says": "Now listen to each bar and its twin. The tune is called Brother John.",
+          "tune": {
+            "music": "G4 A4 B4 G4 | G4 A4 B4 G4 | B4 C5 D5:2 | B4 C5 D5:2",
+            "bpm": 112,
+            "ways": ["listen"]
+          }
+        },
+        {
+          "says": "Third case. Look for the place that needs more care.",
           "ask": {
-            "ask": "Which song is it?",
-            "say": ["The buns in the street", "The song of the stars", "Beethoven’s Ode to Joy"],
-            "music": "B4 A4 G4:2 | B4 A4 G4:2",
+            "ask": "Which bar has the shortest notes?",
+            "say": ["The second one", "The first one", "The last one"],
+            "music": "B4 A4 G4:2 | G4:0.5 G4:0.5 G4:0.5 G4:0.5 A4:0.5 A4:0.5 A4:0.5 A4:0.5 | B4 A4 G4:2",
             "meter": [4, 4],
-            "bpm": 100,
-            "why": "Three notes, walking down. It had changed its house, and you found it all the same!"
+            "bpm": 92,
+            "why": "Eight quavers. That bar says how fast you can begin: as fast as you can play it well."
           }
         },
         {
-          "says": "Fourth case. This one is new: the bells of a sleigh. Read while you listen.",
+          "says": "Listen to how that bar runs, and the others walk. The tune is called Hot Cross Buns.",
+          "tune": {
+            "music": "B4 A4 G4:2 | B4 A4 G4:2 | G4:0.5 G4:0.5 G4:0.5 G4:0.5 A4:0.5 A4:0.5 A4:0.5 A4:0.5 | B4 A4 G4:2",
+            "bpm": 92,
+            "ways": ["listen"]
+          }
+        },
+        {
+          "says": "Fourth case: the bells of a sleigh. Read while you listen.",
           "tune": {
             "music": "B4 B4 B4:2 | B4 B4 B4:2 | B4 D5 G4:1.5 A4:0.5 | B4:4",
             "bpm": 132,
@@ -2774,7 +2798,7 @@
           }
         },
         {
-          "says": "I take off my hat! A while ago these were dots on five lines. Now they talk to you."
+          "says": "I take off my hat! Before playing a tune you already know how it moves, what is repeated in it, and where it is hard."
         }
       ]
     },

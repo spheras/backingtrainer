@@ -45,6 +45,9 @@ describe('what is asked', () => {
       expect(q.say.join(' '), at).not.toMatch(/white key|black key/i);
     }
   });
+  it('never is the name of a song', () => {
+    expect(JSON.stringify(course)).not.toMatch(/(what|which) (song|tune|piece) (is|begins)/i);
+  });
   it('is not empty of answers', () => {
     for (const [at, q] of ALONE) {
       expect(new Set(q.say).size, at).toBe(q.say.length);
