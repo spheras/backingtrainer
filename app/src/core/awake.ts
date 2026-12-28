@@ -4,7 +4,8 @@ import { settings, toast } from './state';
 /** So long without music and without anybody touching anything, and the tablet may rest: it was left on the stand */
 const FORGOTTEN = 30 * 60e3;
 const reasons = new Set<() => boolean>();
-const busy = () => [...reasons].some((f) => f());
+/** Something is sounding, or being played */
+export const busy = () => [...reasons].some((f) => f());
 let lock: WakeLockSentinel | null = null,
   asking = false,
   told = false,

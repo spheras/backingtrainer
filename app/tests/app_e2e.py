@@ -6095,7 +6095,9 @@ def fit(a):
         time.sleep(0.3)
     mic, speakers = g.evaluate(kept)
     print("   the microphone takes", mic, speakers)
-    assert mic is not None and 0.09 < mic < 0.17 and speakers[0]["byEar"]
+    # What both take together is what is measured; the first one begins in what the browser says, which changes
+    assert mic is not None and abs(mic + speakers[0]["delay"] - 0.15) < 0.05, mic
+    assert speakers[0]["byEar"]
     # The speaker is set and the microphone is known: from now on nothing is corrected, with the instrument nor with fingers
     set_ = speakers[0]["delay"]
     g.wait_for_selector(".fin .bt.open")
@@ -6111,6 +6113,28 @@ def fit(a):
         g.go_back()
         g.click(".box .quiet")
         g.wait_for_selector(".stage", state="detached")
+    # As late as a wireless one: from the next time it has a name of its own, and it is asked whether it is the one that sounds
+    g.goto(URL)
+    to_settings(g)
+    g.click("button:has-text('Altavoz')")
+    g.locator("dialog input[type=range]").fill("200")
+    time.sleep(0.6)
+    g.goto(URL)
+    g.wait_for_selector("dialog >> text=¿Por dónde suena?")
+    fits(a, "through")
+    assert g.locator("dialog .main").inner_text().split() == [
+        "Altavoz",
+        "Bluetooth",
+        "200",
+        "ms",
+    ]
+    g.click("dialog >> text=Este dispositivo")
+    g.wait_for_selector("dialog", state="detached")
+    time.sleep(0.6)
+    g.goto(URL)
+    to_settings(g)
+    assert not g.locator("dialog").count()
+    assert "Este dispositivo" in g.inner_text("button:has-text('Altavoz')")
     assert not a.errors, a.errors
 
 

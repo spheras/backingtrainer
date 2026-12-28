@@ -741,6 +741,10 @@ export const ES: Record<string, string> = {
     'El navegador no deja guardar datos. ¿Estás en una ventana privada?',
   'Living room speaker': 'Altavoz del salón',
   'Bluetooth speaker': 'Altavoz Bluetooth',
+  'Where does it sound?': '¿Por dónde suena?',
+  'The score, the lights and the games wait for the speaker. With another one, they go out of time.':
+    'La partitura, las luces y los juegos esperan al altavoz. Si suena por otro, van a destiempo.',
+  'Set it by ear': 'Ajustarlo de oído',
   'Your speaker is {0} ms late, and I was counting on {1}':
     'Tu altavoz suena {0} ms tarde, y yo contaba con {1}',
   'Adjust it': 'Ajustarlo',

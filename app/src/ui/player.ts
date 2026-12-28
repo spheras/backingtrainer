@@ -1,6 +1,6 @@
 import { onBeforeUnmount } from 'vue';
 import { breath, sleepy } from '../audio/breath';
-import { engine } from '../audio/engine';
+import { calm, calming } from '../audio/calm';
 import { out } from '../audio/out';
 import { crisp, voice } from '../audio/voice';
 import type { Heard } from '../core/exam';
@@ -33,7 +33,9 @@ export function player() {
     src?.stop();
     src = null;
   };
+  const leave = calming();
   onBeforeUnmount(() => {
+    leave();
     gone = true;
     stop();
     quiet?.();
@@ -42,12 +44,11 @@ export function player() {
   async function play(h: Heard, mute = false): Promise<{ count: number; from: number; to: number } | null> {
     stop();
     const mine = last,
-      c = engine().ctx,
+      c = await calm(),
       q = 60 / h.bpm,
       before = (h.count ?? 0) * (h.ticks ?? 1) * q + 0.06,
       long = Math.max(...h.notes.map(([a, d]) => a + d)) * q,
       notes = h.notes.map(([a, d, m]): [number, number, number] => [before + a * q, d * q, m]);
-    await engine().unlock();
     const all = before + long + 1,
       x = mute
         ? new Float32Array(Math.ceil(all * c.sampleRate))

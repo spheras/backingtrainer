@@ -261,6 +261,7 @@ export interface Speaker {
   delay: number | null;
   /** set by whoever heard it */ byEar?: boolean;
   /** it has been said that it may not be right */ doubted?: boolean;
+  /** of the device: its delay is its own, and not that of a speaker that was not named */ own?: boolean;
 }
 export interface Profile {
   id: string;

@@ -29,6 +29,7 @@ import { lang, speak, t } from './i18n';
 import { weigh } from './latency';
 import { profileNow, speakerNow } from './once';
 import { home, route, tab } from './nav';
+import { apart, isLate } from './through';
 
 const DEFAULTS: Settings = {
   lang: 'auto',
@@ -207,6 +208,33 @@ export function toast(text: string, action?: string, run?: () => void) {
   toasts.value = [...toasts.value.slice(-1), { id, text: t(text), action: action && t(action), run }];
   setTimeout(() => dismiss(id), action ? 9000 : 4200);
 }
+/** Whether it is being asked where the sound comes out */
+export const asking = ref(false);
+const AWAY = 20 * 60e3;
+/** Whoever has a speaker that is late is asked if it is that one: when it is opened, when it is come back to after a while, and when something is plugged in or out */
+function askSpeaker() {
+  const some = () => settings.speakers.length > 1 && settings.speakers.some(isLate);
+  if (isLate(speaker.value) && some()) asking.value = true;
+  let left = 0;
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) left = Date.now();
+    else if (Date.now() - left > AWAY && isLate(speaker.value) && some()) asking.value = true;
+  });
+  // Without leave for the microphone they have no name, and having it changes them all: only two lists with names can be compared
+  const media = navigator.mediaDevices,
+    names = async () => {
+      const l = (await media.enumerateDevices().catch(() => [])).filter((d) => d.kind !== 'videoinput');
+      return l.some((d) => d.label) ? [...new Set(l.map((d) => d.label))].sort().join() : '';
+    };
+  let was = '';
+  if (!media?.enumerateDevices) return;
+  void names().then((x) => (was = x));
+  media.addEventListener?.('devicechange', async () => {
+    const x = await names();
+    if (was && x && x !== was && some()) asking.value = true;
+    was = x || was;
+  });
+}
 /** Whether the page to set the speaker by ear is open */
 export const fitting = ref(false);
 /** The speaker has been heard by the microphone. `loop`: seconds that both take; `lag`: what the speaker was counted to take; `said`: what the browser says of the microphone; `quiet`: nothing is said of the speaker, only the microphone is learnt */
@@ -257,10 +285,11 @@ export async function boot() {
     if (kept.tone === 'white') delete kept.tone;
   } // until then the notes went up in smoke and the cursor glided: now both are a choice
   known.value = (await getKV<Record<string, Known>>('known')) ?? {};
-  if (kept.speakers) kept.speakers = kept.speakers.map(speakerNow);
+  if (kept.speakers) Object.assign(kept, apart(kept.speakers.map(speakerNow), kept.speaker ?? 'device'));
   // It could be taken to nothing with a finger that was only passing by, and then nothing was heard and nobody knew why
   if ((kept.volAll ?? 1) < SOFTEST) kept.volAll = 1;
   Object.assign(settings, kept);
+  askSpeaker();
   speak(settings.lang);
   watch(
     () => settings.lang,

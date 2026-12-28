@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { t } from './core/i18n';
 import { computed, defineAsyncComponent, ref, watch } from 'vue';
-import { dismiss, fitting, kids, pieces, profile, settings, toasts, works } from './core/state';
+import { asking, dismiss, fitting, kids, pieces, profile, settings, toasts, works } from './core/state';
 import { wear } from './core/themes';
 import { home, route, tab, type Tab } from './core/nav';
 import { drillCard } from './core/exercises';
@@ -22,6 +22,8 @@ import Icon from './ui/Icon.vue';
 import Maestro from './ui/Maestro.vue';
 import Meadow from './ui/Meadow.vue';
 import SpeakerSheet from './ui/SpeakerSheet.vue';
+import Through from './ui/Through.vue';
+import { busy } from './core/awake';
 import { pic } from './core/friends';
 watch(
   () => settings.volAll,
@@ -52,6 +54,7 @@ const card = computed(
       drillCard(route.piece),
   ),
   last = ref<string | null>(null);
+let waits = 0;
 watch(
   () => route.piece,
   (n, o) => {
@@ -75,6 +78,18 @@ watch(
   () => hush(),
 );
 award();
+/** It is not asked over the music: it waits */
+const where = ref(false);
+watch(
+  asking,
+  (on) => {
+    clearInterval(waits);
+    where.value = on && !busy();
+    if (on && !where.value)
+      waits = window.setInterval(() => (where.value = !busy()) && clearInterval(waits), 1000);
+  },
+  { immediate: true },
+);
 const every: { id: Tab; icon: string; name: string }[] = [
   { id: 'class', icon: 'class', name: 'Class' },
   { id: 'library', icon: 'library', name: 'Library' },
@@ -153,6 +168,7 @@ const DRAWN: Record<string, string> = {
     </nav>
   </div>
   <SpeakerSheet v-if="fitting" @close="fitting = false" />
+  <Through v-else-if="where && profile" />
   <div class="toasts" aria-live="polite">
     <TransitionGroup name="t"
       ><div v-for="m in toasts" :key="m.id" class="toast">
