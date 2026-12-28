@@ -1,6 +1,6 @@
 import type { Gem, Run } from '../../core/hero';
 import { figure } from './figure';
-import { AHEAD, tint, written, type Look, type Road } from './road';
+import { AHEAD, toned, written, type Look, type Road } from './road';
 
 /** The road drawn on a flat canvas: for whoever has no graphics card, or wants no theatre around it */
 interface Spark {
@@ -95,7 +95,7 @@ export class Flat implements Road {
     this.pressed.set(lane, 0.99);
   }
   burst(lane: number, gem: Gem, exact: boolean) {
-    const colour = tint(gem.midi),
+    const colour = toned(gem),
       x = this.x(lane, 1);
     this.rings.push({ lane, age: 0, colour, exact });
     if (this.look.calm) return;
@@ -241,9 +241,9 @@ export class Flat implements Road {
       const held = m.is === 'hit' && long && run.down.get(m.lane) === m;
       if (m.is === 'hit' && !held) continue;
       const lost = m.is === 'missed',
-        colour = lost ? '#5b6d74' : tint(m.midi),
+        colour = lost ? '#5b6d74' : toned(m),
         a = this.at(held ? 0 : k),
-        r = R * a.s * 0.92;
+        r = R * a.s * (m.beat ? 0.6 : 0.92);
       if (long) {
         const b = this.at(Math.min(1, tail)),
           w = R * 0.42;
@@ -276,7 +276,7 @@ export class Flat implements Road {
       if (k < -0.1 && !held) continue;
       const x = this.x(m.lane, a.s);
       this.head(x, a.y, r, colour);
-      if (r > 9) {
+      if (r > 9 && !m.beat) {
         if (this.look.name) {
           c.font = `800 ${(r * 0.86).toFixed(1)}px 'Gabarito Variable', sans-serif`;
           c.textAlign = 'center';

@@ -53,7 +53,7 @@ import theatreLight from '../../assets/rain/theatre-light.glb?url';
 import { hole, Shards } from './crush';
 import { beam, dial, lying, plume, trail, TUBE } from './energy';
 import { figure } from './figure';
-import { tint, written, type Look, type Road } from './road';
+import { toned, written, type Look, type Road } from './road';
 
 /**
  * The theatre of the rain of notes. The road is the neck of an instrument, lacquered, with a string for each lane and a fret on each beat, and it goes
@@ -1069,7 +1069,7 @@ export class Hall implements Road {
     this.cups[lane].held = false;
   }
   burst(lane: number, gem: Gem, exact: boolean) {
-    const tone = new Tone(tint(gem.midi)),
+    const tone = new Tone(toned(gem)),
       p = this.pops.reduce((a, b) => (b.age > a.age ? b : a)),
       at = new Vector3(this.x(lane), 0.2, -NEAR),
       c = this.cups[lane];
@@ -1085,7 +1085,7 @@ export class Hall implements Road {
     if (!this.look.calm) this.dust.throw(at, tone, exact ? 40 : 16, this.time, exact ? 1.2 : 0.8);
   }
   whole(lane: number, gem: Gem) {
-    const tone = new Tone(tint(gem.midi));
+    const tone = new Tone(toned(gem));
     this.pulse(lane, tone, 1.7);
     this.cups[lane].fast += 6;
     this.holding[lane] = undefined;
@@ -1107,7 +1107,14 @@ export class Hall implements Road {
   private crush(lane: number, gem: Gem, tone: Color, n: number) {
     const calm = this.look.calm;
     this.struck.set(gem, { at: this.time, broken: n > 9 && !calm });
-    if (!calm) this.shards.break(new Vector3(this.x(lane), 0, -NEAR), tone, this.head, n, 0.75 + n / 40);
+    if (!calm)
+      this.shards.break(
+        new Vector3(this.x(lane), 0, -NEAR),
+        tone,
+        this.head * (gem.beat ? 0.7 : 1),
+        n,
+        0.75 + n / 40,
+      );
   }
   /** Light that goes away along a lane */
   private pulse(lane: number, tone: Color, strength: number) {
@@ -1120,8 +1127,8 @@ export class Hall implements Road {
   /* ── The notes ── */
   /** With its name on it, or its figure where only the rhythm counts */
   private skin(m: Gem, lost: boolean) {
-    const name = this.look.name ? this.look.name(m) : written(m.d),
-      colour = lost ? '#4a5358' : tint(m.midi),
+    const name = m.beat ? '' : this.look.name ? this.look.name(m) : written(m.d),
+      colour = lost ? '#4a5358' : toned(m),
       k = `${colour}/${name}`;
     let x = this.enamels.get(k);
     if (!x) {
@@ -1172,8 +1179,7 @@ export class Hall implements Road {
     return (this.coins[i] = { is, tilt, gold: [rim, foot], top, bar });
   }
   private notes(run: Run, now: number) {
-    const r = this.head,
-      z = (t: number) => -NEAR - ((t - now) / run.rate) * SPEED,
+    const z = (t: number) => -NEAR - ((t - now) / run.rate) * SPEED,
       last = -END + 1;
     let n = 0;
     for (const g of run.gems) {
@@ -1193,6 +1199,8 @@ export class Hall implements Road {
       if (old >= 1) continue;
       const lost = g.is === 'missed',
         c = this.coin(n++),
+        // A beat is a pearl, smaller than a note
+        r = this.head * (g.beat ? 0.66 : 1),
         skin = this.skin(g, lost),
         near = g.is === 'hit' ? -NEAR : at,
         // They rise from the road far away, rather than coming out of nothing
@@ -1227,7 +1235,7 @@ export class Hall implements Road {
         u.uFull.value = far * (1 - (1 - part) ** 2.4);
         u.uOn.value = held ? 1 : 0;
         u.uLost.value = lost ? 1 : 0;
-        (u.uTone.value as Color).set(tint(g.midi));
+        (u.uTone.value as Color).set(toned(g));
         if (held) this.full[g.lane] = [u.uFull.value, part];
       }
     }
@@ -1291,7 +1299,7 @@ export class Hall implements Road {
       const c = this.cups[i],
         g = held ? run.down.get(i)! : null;
       if (!c.held) c.on = Math.max(0, c.on - dt * 5);
-      if (g) c.tone.set(tint(g.midi));
+      if (g) c.tone.set(toned(g));
       // The key and the ring go on their springs, in steps that never get out of hand
       for (let k = 0; k < 4; k++) {
         const h = Math.min(dt, 0.04) / 4;

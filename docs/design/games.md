@@ -23,9 +23,12 @@ They were behind three doors, and nobody found them. `ui/GameCards.vue` has the 
 | Easy | 3 | At the most two in a second, the ones on the beat first |
 | Normal | 4 | Nearly all |
 | Hard | 5 | Every note |
+| Two hands | 4 | Every note, and beats between them, harder and harder |
 | With your instrument | 5 | Every note, and nothing is tapped: it is played |
 
 - **Lanes.** Each note goes where it is between the lowest and the highest of the nine around it, but it always moves as the melody does: up is to the right, a repeated note stays.
+- **Two hands** (`core/dance.ts`). A tune that is lovely to play may be dull to tap: a note each half a second. So beats, which are pearls without a name, are put between the notes, on the fractions of the bar where the band plays. Two lanes are of each hand, and everything goes in figures: trills, zigzags, stairs, a hand that holds while the other one dances. A phrase of four bars has one rhythm and one figure, which comes again, comes the other way round in the third bar, and is broken in the fourth: it is seen coming, and learnt. No hand is ever asked for more than it can do, and the same work has always the same dance.
+  - There are six levels, and one goes from one to the next at the end of each phrase (`Climb`): up with 88 % of what came, two at once with 97 %, down with less than 60 %. What is already seen on the road never changes. A beat that is missed does not silence the melody.
 - **When.** The moment of a touch is that of its event, and not that of the frame after it. `Run` learns how late the taps come as a rule (loudspeakers, fingers) and takes it off, so nobody has to calibrate anything. But **if the user has set the delay of the speaker, it is that one and no other**: nothing is learnt, nothing is looked for and nothing is offered, neither with fingers nor with the instrument. There, only what the microphone takes is found out, the first time.
 - **The score, above.** A roll of paper goes from one wooden roller to the other with the whole work on one line (`ui/rain/line.ts` engraves it, `ui/rain/Roll.vue` moves it). What sounds is under the needle, in a ring, and each note has the colour that it has on the road, so that one learns to read while tapping. It can be put away.
 - **The theatre** (`ui/rain/hall.ts`). The road is the neck of an instrument, with a string for each lane and a fret on each beat; it goes through an opera house towards the stage, where whoever wrote the work is, with other composers in the boxes. The lamps go up with the streak, slowly: nothing flashes.

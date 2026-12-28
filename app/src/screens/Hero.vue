@@ -6,6 +6,7 @@ import { engrave, heights, spelt, type Line } from '../ui/rain/line';
 import { FACES, figure, portrait } from '../core/portraits';
 import { person } from '../core/people';
 import { chart, PLAY, Run, starsOf, WAYS, type Best, type Gem, type Way } from '../core/hero';
+import { Climb, LEVELS } from '../core/dance';
 import { keepGame, playable, scoreOf } from '../core/games';
 import { didIf } from '../core/nursery';
 import { NOTES } from '../audio/pitch';
@@ -43,6 +44,7 @@ const card = shallowRef<PieceCard | null>(
     ref<HTMLElement>(),
   bar = ref<HTMLElement>(),
   streak = ref(0),
+  /** how hard it is now, in the way that goes up, from 1; or 0 */ level = ref(0),
   /** the stars that are already won */ stars = ref(0),
   /** beats that are left of the count */ left = ref(0),
   result = shallowRef<Best>(),
@@ -90,6 +92,8 @@ const fine = matchMedia('(hover: hover) and (pointer: fine)').matches,
 let info: PieceInfo,
   map: TimeMap,
   run: Run,
+  most: Run,
+  climb: Climb | null = null,
   road: Road | null = null,
   opened = '',
   beats: number[] = [],
@@ -148,15 +152,22 @@ async function begin() {
     if (!all) return;
     if (slow.value) await e.prepare();
     if (!alive) return;
+    climb = way.value.dance ? new Climb(work()) : null;
+    level.value = climb ? 1 : 0;
     run = new Run(
-      chart(info.solo, (q) => map.sec(q), way.value, rate.value),
+      climb?.begin() ?? chart(info.solo, sec, way.value, rate.value),
       way.value.near,
       rate.value,
-      phrases(),
+      climb?.cuts ?? phrases(),
       played.value ? WAIT : 0,
       !settled(),
+      climb?.tune,
     );
-    written = line.value ? heights(line.value, run.gems, (q) => map.sec(q)) : new Map();
+    // The theatre gets ready for the hardest that may come
+    most = climb ? new Run(climb.most(), way.value.near, rate.value) : run;
+    written = new Map(
+      line.value ? [...heights(line.value, run.tune, sec), ...heights(line.value, most.tune, sec)] : [],
+    );
     game.value = run;
     beats = Array.from({ length: Math.floor(info.end / info.beat) + 1 }, (_, i) => map.sec(i * info.beat));
     if (!(await stage())) return;
@@ -168,6 +179,21 @@ async function begin() {
   } catch {
     if (alive) is.value = 'failed';
   }
+}
+/** What a dance is made over: the melody, and when something else sounds */
+function work() {
+  const bars = line.value?.bars ?? [],
+    other = info.played?.[1] ?? info.second ?? [];
+  return {
+    id: card.value!.id,
+    solo: info.solo,
+    band: [...(info.band ?? []).map((n) => n[1]), ...other.map((n) => n[0])],
+    bars: bars.length ? bars : Array.from({ length: Math.ceil(info.end / 4) }, (_, i) => i * 4),
+    beat: info.beat,
+    end: info.end,
+    sec,
+    rate: rate.value,
+  };
 }
 /** Every four bars, a phrase */
 function phrases(): number[] {
@@ -304,8 +330,11 @@ function tick(ms: number) {
   prev = ms;
   left.value = w.state === 'count' ? Math.max(0, count.n - Math.max(0, w.beat)) : 0;
   const row = run.streak;
-  if (run.pass(now).length) {
-    sing(false);
+  climb?.look(run, now, (AHEAD + 0.3) * rate.value);
+  const got = run.pass(now);
+  if (got.length) {
+    // The tune is silent when a note of its own is missed, and not a beat
+    if (got.some((g) => !g.beat)) sing(false);
     tally.value?.lost(row);
   }
   shown =
@@ -315,6 +344,10 @@ function tick(ms: number) {
   stars.value = starsOf(run.share);
   for (const n of run.told()) {
     tally.value?.tell(n, (lane) => road!.spot(lane));
+    if (n.is === 'level') {
+      level.value = n.level;
+      if (!n.up) continue;
+    }
     if (n.is === 'whole') {
       road!.whole(n.gem.lane, n.gem);
       if (played.value) road!.release(n.gem.lane);
@@ -328,7 +361,7 @@ function tick(ms: number) {
 async function end() {
   e.stop();
   cancelAnimationFrame(raf);
-  const r = run.result(),
+  const r = { ...run.result(), ...(climb && { level: climb.top + 1 }) },
     old = best.value;
   record.value = !!old && r.score > old.score;
   if (played.value && ear.on) {
@@ -383,14 +416,16 @@ function down(id: number | string, lane: number, ms: number) {
   road!.press(lane);
   const x = run.tap(lane, heard(ms));
   if (!x) return;
-  sing(true);
+  if (!x.gem.beat) sing(true);
   crushed(x);
   if (settings.buzz && typeof id === 'number') navigator.vibrate?.(x.exact ? 14 : 7);
 }
 function crushed(x: NonNullable<ReturnType<Run['tap']>>) {
   road!.burst(x.gem.lane, x.gem, x.exact);
-  tally.value?.word(road!.spot(x.gem.lane), x.how, x.points);
-  stave.value?.hit(x.gem);
+  // There are too many beats to say something of each one: only what helps to get the next one
+  if (!x.gem.beat || x.how === 'early' || x.how === 'late')
+    tally.value?.word(road!.spot(x.gem.lane), x.how, x.points);
+  if (!x.gem.beat) stave.value?.hit(x.gem);
 }
 function up(id: number | string) {
   const lane = held.get(id);
@@ -495,7 +530,7 @@ async function stage(): Promise<boolean> {
       deep.value = true;
       if (alive) {
         fit();
-        if (!(await road.warm(run, beats)) && alive) {
+        if (!(await road.warm(most, beats)) && alive) {
           console.warn('The theatre is too much for this device');
           deep.value = false;
           await flat();
@@ -694,7 +729,7 @@ const praise = computed(() =>
       <div class="ti" :class="{ hears: played }">
         <b v-if="played"
           ><Icon name="mic" :size="20" />{{ heardName ? t('I hear {0}', heardName) : t('I am listening') }}</b
-        ><b v-else>{{ card!.title }}</b
+        ><b v-else>{{ level ? t('Level {0}', level) : card!.title }}</b
         ><i><i ref="bar" style="transform: scaleX(0)" /></i>
       </div>
       <div class="sc num" aria-hidden="true"><b ref="sum">0</b><Stars :n="stars" :size="19" /></div>
@@ -731,7 +766,10 @@ const praise = computed(() =>
       :record="record"
       :calm="calm"
       @star="road?.cheer()"
-      ><p v-if="short > 0" class="nx">
+      ><p v-if="result.level" class="nx">
+        {{ t('You got to level {0} of {1}', result.level, LEVELS.length) }}
+      </p>
+      <p v-if="short > 0" class="nx">
         {{
           short === 1
             ? t('One more note, and you have another star')

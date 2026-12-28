@@ -18,7 +18,7 @@ const p = defineProps<{
   name: (g: Gem) => string;
 }>();
 /** where each note is, in the units of the engraver, from the first line down */
-const where = heights(p.line, p.run.gems, p.sec);
+const where = heights(p.line, p.run.tune, p.sec);
 const high = Math.min(0, ...where.values()),
   low = Math.max(720, ...where.values()),
   AIR = 150;

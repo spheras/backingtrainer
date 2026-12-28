@@ -3,12 +3,13 @@
  * See docs/design/games.md.
  */
 export interface Way {
-  id: 'beat' | 'easy' | 'normal' | 'hard' | 'play';
+  id: 'beat' | 'easy' | 'normal' | 'hard' | 'hands' | 'play';
   name: string;
   says: string;
   /** one is the whole screen: only the rhythm counts */ lanes: 1 | 3 | 4 | 5;
   /** seconds between two notes, at least: the ones between are left to the band */ gap: number;
   /** how far from its moment a note may be tapped, in seconds */ near: number;
+  /** there are beats between the notes, and everything is shared between two hands, harder and harder (core/dance.ts) */ dance?: true;
 }
 /** With `t` */
 export const WAYS: Way[] = [
@@ -30,6 +31,15 @@ export const WAYS: Way[] = [
     near: 0.15,
   },
   { id: 'hard', name: 'Hard', says: 'Five lanes, and every note', lanes: 5, gap: 0.12, near: 0.12 },
+  {
+    id: 'hands',
+    name: 'Two hands',
+    says: 'Between the notes come beats to tap in time, in figures that go from one hand to the other. The better you do, the harder it gets.',
+    lanes: 4,
+    gap: 0.12,
+    near: 0.12,
+    dance: true,
+  },
 ];
 /** Nothing is tapped: each note is played, and the microphone listens (`audio/catch.ts`) */
 export const PLAY: Way = {
@@ -48,6 +58,7 @@ export interface Gem {
   /** what is written, in quarters */ d: number;
   is: 'coming' | 'hit' | 'missed';
   /** how far it was held, in seconds of the recording */ held: number;
+  /** it is no note of the melody: only something to tap in time */ beat?: true;
 }
 const /** From this length on, a note is held */ LONG = 0.6,
   /** and it can be let go this much before its end */ AIR = 0.12,
@@ -73,26 +84,36 @@ export function lanes(midi: number[], many: number): number[] {
   });
   return out;
 }
-/** The notes of a work for one of the ways of playing. `sec`: from quarters to seconds; `rate`: how fast it is going to go. */
-export function chart(
+/** The notes that are left when no two may be nearer than `gap` seconds. `sec`: from quarters to seconds; `rate`: how fast it is going to go. */
+export function thin(
   solo: readonly (readonly [q: number, d: number, midi: number, v?: number])[],
   sec: (q: number) => number,
-  way: Pick<Way, 'lanes' | 'gap'>,
+  gap: number,
   rate = 1,
-): Gem[] {
+) {
   const l: { q: number; d: number; midi: number; at: number }[] = [],
     strong = (q: number) =>
       Math.abs(q - Math.round(q)) < 1e-3 ? 2 : Math.abs(q * 2 - Math.round(q * 2)) < 1e-3 ? 1 : 0;
   for (const [q, d, midi] of solo) {
     const x = { q, d, midi, at: sec(q) },
       last = l.at(-1);
-    if (last && (x.at - last.at) / rate < way.gap - 1e-6) {
+    if (last && (x.at - last.at) / rate < gap - 1e-6) {
       // The one on the beat is the one that is kept
-      if (strong(q) > strong(last.q) && (x.at - (l.at(-2)?.at ?? -9)) / rate >= way.gap) l[l.length - 1] = x;
+      if (strong(q) > strong(last.q) && (x.at - (l.at(-2)?.at ?? -9)) / rate >= gap) l[l.length - 1] = x;
       continue;
     }
     l.push(x);
   }
+  return l;
+}
+/** The notes of a work for one of the ways of playing */
+export function chart(
+  solo: readonly (readonly [q: number, d: number, midi: number, v?: number])[],
+  sec: (q: number) => number,
+  way: Pick<Way, 'lanes' | 'gap'>,
+  rate = 1,
+): Gem[] {
+  const l = thin(solo, sec, way.gap, rate);
   const where = lanes(
     l.map((x) => x.midi),
     way.lanes,
@@ -129,6 +150,7 @@ export interface Best {
   streak: number;
   stars: number;
   at: number;
+  /** up to where it got, in the way that goes up */ level?: number;
 }
 /** What is known of a work and a way of playing it: “greensleeves:easy” */
 export type Scores = Record<string, Best>;
@@ -142,6 +164,7 @@ export const better = (a: Best | undefined, b: Best): Best =>
         streak: Math.max(a.streak, b.streak),
         stars: Math.max(a.stars, b.stars),
         at: b.score > a.score ? b.at : a.at,
+        ...((a.level || b.level) && { level: Math.max(a.level ?? 0, b.level ?? 0) }),
       };
 export function together(a: Scores = {}, b: Scores = {}): Scores {
   const out = { ...a };
@@ -155,7 +178,8 @@ export type How = 'perfect' | 'good' | 'early' | 'late';
 export type News =
   | { is: 'whole'; gem: Gem; points: number }
   | { is: 'times'; times: number; row: number }
-  | { is: 'phrase'; n: number; points: number };
+  | { is: 'phrase'; n: number; points: number }
+  | { is: 'level'; level: number; up: boolean };
 interface Phrase {
   from: number;
   all: number;
@@ -189,6 +213,7 @@ export class Run {
     /** when each phrase begins, in seconds of the recording */ cuts: number[] = [],
     /** seconds that the news of a note may take to come: a microphone needs to hear some of it */ public wait = 0,
     /** it gets used to the delay of the taps */ private learns = true,
+    /** the notes of the melody that may come, also those that are not in it yet */ readonly tune = gems,
   ) {
     this.phrases = cuts.map((from) => ({ from, all: 0, hit: 0, won: false }));
     for (const g of gems) {
@@ -203,6 +228,19 @@ export class Run {
     this.score += points * many;
     this.won[what] += points;
     this.won.row += points * (many - 1);
+  }
+  /** From a moment that is still to come, other notes. -> what was there is not any more */
+  swap(from: number, next: Gem[]) {
+    const i = this.gems.findIndex((g) => g.at >= from - 1e-3);
+    this.gems.splice(i < 0 ? this.gems.length : i, Infinity, ...next);
+    for (const p of this.phrases) if (p.from >= from - 0.02) p.all = 0;
+    for (const g of next) {
+      const p = this.phraseOf(g);
+      if (p) p.all++;
+    }
+  }
+  say(n: News) {
+    this.news.push(n);
   }
   /** What has happened since the last time that it was asked */
   told(): News[] {

@@ -50,7 +50,10 @@ function tell(n: News, at: (lane: number) => Spot) {
     const s = at(n.gem.lane);
     word(p.single ? s : { ...s, y: s.y - 46 }, 'whole', n.points);
   } else if (n.is === 'phrase') say(t('The whole phrase!'), `+${n.points}`);
-  else
+  else if (n.is === 'level') {
+    // Going down is not told: it is seen above, and that is enough
+    if (n.up) say(t('Level {0}', n.level), t('It gets harder'));
+  } else
     say(
       `×${n.times}`,
       n.times === TOP ? t('Everything is worth four times as much') : t('{0} in a row', n.row),

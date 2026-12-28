@@ -44,6 +44,8 @@ const TINTS = colours(
   step = (midi: number) => STEP[((midi % 12) + 12) % 12];
 /** The colour of a note on the road, and the same one as ink on paper */
 export const tint = (midi: number) => TINTS[step(midi)];
+/** The one of what comes: a beat is no note, and is a pearl among the enamels */
+export const toned = (g: Gem) => (g.beat ? '#f4ead6' : tint(g.midi));
 export const ink = (midi: number) => INKS[step(midi)];
 /** The figure of a length, in quarters, and whether it has a dot; three in the time of two are written as the longer one */
 export function written(d: number): [base: number, dot: boolean] {

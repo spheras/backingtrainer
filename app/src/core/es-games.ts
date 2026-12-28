@@ -88,6 +88,12 @@ export const GAMES: Record<string, string> = {
   'Four lanes, and nearly all the notes': 'Cuatro carriles, y casi todas las notas',
   Hard: 'Difícil',
   'Five lanes, and every note': 'Cinco carriles, y todas las notas',
+  'Two hands': 'A dos manos',
+  'Between the notes come beats to tap in time, in figures that go from one hand to the other. The better you do, the harder it gets.':
+    'Entre las notas llegan golpes que se pulsan a compás, en figuras que pasan de una mano a la otra. Cuanto mejor lo haces, más difícil se pone.',
+  'Level {0}': 'Nivel {0}',
+  'It gets harder': 'Se pone más difícil',
+  'You got to level {0} of {1}': 'Has llegado al nivel {0} de {1}',
   'It is a matter of practice': 'Es cuestión de práctica',
   'The melody comes down the road, with the band if it has one. Tap each note when it arrives.':
     'La melodía baja por el camino, con su acompañamiento si lo tiene. Pulsa cada nota cuando llegue.',

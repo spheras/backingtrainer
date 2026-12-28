@@ -48,7 +48,7 @@ onMounted(async () => {
   ro.observe(el.value!);
   await nextTick();
   let i = 0;
-  for (const g of p.run.gems) {
+  for (const g of p.run.tune) {
     while (i < heads.length - 1 && heads[i].at < g.at - 0.004) i++;
     if (Math.abs((heads[i]?.at ?? -9) - g.at) > 0.03) continue;
     const id = p.line.heads[i].id,
