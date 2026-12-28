@@ -463,6 +463,34 @@ def joined(solo, notes, bars):
     return [x for i, x in enumerate(out) if i not in ends]
 
 
+def airs(notes, bars):
+    """Where a comma tells to breathe: the end of each note that has one"""
+    at, k, measure, out = F(0), 0, notes[0].measure, []
+    for n in notes:
+        if n.measure is not measure:
+            at, k, measure = at + bars[k][1], k + 1, n.measure
+        if n.el.find(".//breath-mark") is not None:
+            out.append(float(at + n.t + n.d))
+    return out
+
+
+def airless(solo, commas, sec):
+    """-> the longest stretch without air, in seconds, and where it begins. One breathes in a rest, in a long note, and where a comma says so"""
+    since, worst, where = solo[0][0], 0, 0
+    for a, b in zip(solo, solo[1:]):
+        gap = sec(b[0]) - sec(a[0] + a[1])
+        if (
+            gap > 0.12
+            or sec(a[0] + a[1]) - sec(a[0]) > 0.9
+            or any(a[0] + 0.03 < q < b[0] + 0.03 for q in commas)
+        ):
+            since = b[0]
+        s = sec(b[0]) - sec(since)
+        if s > worst:
+            worst, where = s, since
+    return worst, where
+
+
 def music(m, notes, bars, xml, say):
     from music21 import key as mkey
 
@@ -512,14 +540,7 @@ def music(m, notes, bars, xml, say):
             f"the metronome ticks every {m['beat']:g} quarters in {bars[0][3][0]}/{bars[0][3][1]}",
         )
     # Somebody has to breathe: how long the flute goes on without a rest or a moment to steal
-    since, worst, where = solo[0][0], 0, 0
-    for a, b in zip(solo, solo[1:]):
-        gap = sec(b[0]) - sec(a[0] + a[1])
-        if gap > 0.12 or sec(a[0] + a[1]) - sec(a[0]) > 0.9:
-            since = b[0]
-        s = sec(b[0]) - sec(since)
-        if s > worst:
-            worst, where = s, since
+    worst, where = airless(solo, airs(notes, bars), sec)
     if worst > 14:
         say(
             "REMARK",

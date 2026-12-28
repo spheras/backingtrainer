@@ -440,6 +440,12 @@ assert seen.count("<tuplet ") == 2, seen
 assert 'bracket="no"' in seen, "its beam says enough"
 print("ok   two hairpins in a row, a sextuplet and a breath")
 
+# quavers without a rest: the only air is where the comma says
+row = [[i / 2, 0.5, 72] for i in range(41)]
+assert check.airless(row, [], lambda q: q) == (20, 0)
+assert check.airless(row, [12.0], lambda q: q) == (12 - 0.5, 0)
+print("ok   a comma to breathe is air")
+
 # a card with an ambience that the app does not know would be left out of any library
 said = []
 for mood in ("petals", "waves"):
