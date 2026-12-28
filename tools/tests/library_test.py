@@ -365,6 +365,20 @@ with tempfile.TemporaryDirectory() as tmp:
         (alone / n).write_bytes((t / "a" / n).read_bytes())
     assert "0 pieces" in heard(lambda x: (L.build(x), fail()), alone)
     assert "the library of a teacher" in (alone / "site/index.html").read_text("utf-8")
+    # And take works from another library, by their names
+    page = (alone / "library.txt").read_text("utf-8")
+    (alone / "library.txt").write_text(
+        page + "\nalso: btmusicbooks:telemann-canon-1, btmusicbooks:satie-gymnopedie-1\n  # two\n  btmusicbooks:telemann-canon-1\n",
+        "utf-8",
+    )
+    L.build(alone)
+    assert json.loads((alone / "site/index.json").read_text("utf-8"))["also"] == [
+        "btmusicbooks:telemann-canon-1",
+        "btmusicbooks:satie-gymnopedie-1",
+    ]
+    (alone / "library.txt").write_text(page + "\nalso: telemann-canon-1\n", "utf-8")
+    assert "is not a work of another library" in heard(L.build, alone)
+    (alone / "library.txt").write_text(page, "utf-8")
 
     # Once published: what a half-uploaded or a badly kept library looks like
     def look():

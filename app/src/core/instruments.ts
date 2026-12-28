@@ -1,4 +1,6 @@
-import { FLUTE, instrument, teachers } from './teachers';
+import { computed } from 'vue';
+import { shelves } from './libraries';
+import { FLUTE, instrument, teacherId, teachers } from './teachers';
 import type { PieceCard, PieceInfo } from './types';
 
 /** What each profile keeps of the instrument of its teacher */
@@ -40,9 +42,15 @@ export const possible = (p: Span & { moves?: PieceCard[] }, i: Reach = instrumen
   const hard = { low: i.low, high: i.high + MORE };
   return p.moves ? p.moves.some((m) => possible(m, i)) : fits(p, hard) || (!!p.voices && fits(p, hard, 2));
 };
+/** What the library of the teacher at hand takes from others: it only names them, and nothing is twice */
+const also = computed(() => new Set(shelves.value[teacherId.value]?.also));
+/** Whether a work that lives in another library is also for this instrument. A work is named whole, or one of its movements. */
+export const shared = (id: string) => also.value.has(id) || also.value.has(id.replace(/-\d+$/, ''));
 /** Whose piece it is, if it was made for another instrument. Those of the app are for everybody, and so are the ones of whoever does not teach. */
-export const foreign = (p: Pick<PieceCard, 'library'>) =>
-  teachers.value.find((x) => x.id === p.library && x.instrument.id !== instrument.value.id);
+export const foreign = (p: Pick<PieceCard, 'library' | 'id'>) =>
+  shared(p.id)
+    ? undefined
+    : teachers.value.find((x) => x.id === p.library && x.instrument.id !== instrument.value.id);
 /** A piece in the octave of the instrument at hand: from here on, notes are the ones that will sound. A duet goes where the voice that is played
  *  needs it, and the other one with it, however low it is: nobody has to play that one. */
 export function lifted(x: PieceInfo, part: Part = 1): PieceInfo {

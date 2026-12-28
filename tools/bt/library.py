@@ -201,6 +201,7 @@ DOING = dict(  # what is done in a page of a lesson: one of these, or nothing (d
         alone=YES,  # nothing is lit when it goes wrong
     ),
 )
+THEIRS = r"^[a-z2-7]{12}:[a-z0-9][a-z0-9-]{0,63}$"  # a work of another library
 ID = r"^([a-z2-7]{12}:)?[A-Za-z0-9][A-Za-z0-9.-]{0,79}$"  # greensleeves, a7m2q3xw4t3a:minuet, x.scale.G.major.1.legato
 THEORY = {  # the topics of the class of theory of the app, by courses: what a unit may ask to know before (`needs`). `bt/academy.py` checks it
     1: "pulse high-and-low long-and-short the-stave up-to-d bars-and-meters whole-stave home first-signs first-tunes".split(),
@@ -599,6 +600,7 @@ SCHEMAS["index"] = record(
     pieces=many(SCHEMAS["card"], 3000),
     works=table(SAID["about"]),
     withdrawn=many(like(NAME), 3000),
+    also=many(like(THEIRS), 3000),
 )
 KINDS = {"object": dict, "array": list, "string": str, "boolean": bool}
 
@@ -1077,7 +1079,9 @@ def grade(notes, sec, fifths, scale):
 
 # ── What the maker writes ───────────────────────────────────────────────────────────────────────
 
-ABOUT_LIBRARY = "id name about by contact language licence rights credits instrument moved withdrawn".split()
+ABOUT_LIBRARY = (
+    "id name about by contact language licence rights credits instrument moved withdrawn also".split()
+)
 ABOUT_PIECE = "title subtitle composer collection form about licence rights credits source level children bpm beat starts key colours mood with instrument".split()
 MORE = (
     "map",
@@ -1964,6 +1968,13 @@ def build(folder):
     index = {"version": 1, "works": works, "pieces": cards}
     if "withdrawn" in lib:
         index["withdrawn"] = re.findall(r"[a-z0-9-]+", lib["withdrawn"])
+    if "also" in lib:
+        index["also"] = list(dict.fromkeys(re.split(r"[\s,]+", lib["also"].strip(" ,"))))
+        for x in index["also"]:
+            if not re.fullmatch(THEIRS, x) or x.startswith(lib["id"] + ":"):
+                raise Fault(
+                    f"library.txt, “also”: “{x}” is not a work of another library. It is the id of that library, a colon and that of the work: btmusicbooks:telemann-canon-1"
+                )
     (tmp / "index.json").write_bytes(dumps(index))
     for k, v in texts.items():
         (tmp / f"{k}.json").write_bytes(dumps(v))

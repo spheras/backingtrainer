@@ -18,7 +18,7 @@ import type { Texts } from './guard';
 import { ours } from './homes';
 import { due, libraries, libraryOf, names, openLibraries, refresh, settle, shelves } from './libraries';
 import { lacking, meet, mine, openTeachers, OURS_ID, type Teacher } from './teachers';
-import { plays } from './instruments';
+import { plays, shared } from './instruments';
 import { keyOf, merge } from './marks';
 import { rebuild, uidOf } from './history';
 import { rough, traits, type Traits } from './skills';
@@ -115,14 +115,17 @@ export const wording = (texts: Record<string, Texts>, own: string): Texts =>
   own === lang.value ? {} : (texts[lang.value] ?? (own === 'en' ? {} : texts.en) ?? {});
 /** What the libraries that are on bring */
 const linked = computed(() => {
-  const on = libraries.value.filter((l) => l.on && shelves.value[l.id]),
+  const on = libraries.value.filter(
+      // Of one that is off there is still what the teacher at hand takes from it
+      (l) => shelves.value[l.id] && (l.on || shelves.value[l.id].cards.some((c) => shared(c.id))),
+    ),
     called = names(on, ['My own', ...raw.value.map((p) => p.collection)]);
   return on.flatMap((l) => {
     const s = shelves.value[l.id];
     // The example that ours carries for whoever makes a library is already in the app
-    const cards = ours(l)
-      ? s.cards.filter((p) => !raw.value.some((r) => p.id === `${l.id}:${r.id}`))
-      : s.cards;
+    const cards = (
+      ours(l) ? s.cards.filter((p) => !raw.value.some((r) => p.id === `${l.id}:${r.id}`)) : s.cards
+    ).filter((p) => l.on || shared(p.id));
     return told(cards, wording(s.texts, l.languages[0])).map((p) => ({
       ...p,
       from: ours(l) ? undefined : called[l.id], // ours are among the rest

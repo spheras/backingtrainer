@@ -234,6 +234,28 @@ describe('libraries of other people', () => {
       d: 'Backing Trainer (d.example)',
     });
   });
+  it('one may take works from another, that are not twice and stay where they are', async () => {
+    const { shared } = await import('../src/core/instruments');
+    const { mine } = await import('../src/core/teachers');
+    const { pieces } = await import('../src/core/state');
+    const B = 'https://bea.github.io/reeds/',
+      id = `${ID}:study-1`;
+    publish(A);
+    web.set(B + 'library.json', { ...FORMAT.library, id: OTHER, languages: ['en'], pieces: 0 });
+    web.set(B + 'index.json', { pieces: [], also: [id, `${ID}:sonata`] });
+    await L.add(await L.look(A));
+    await L.add(await L.look(B));
+    expect(shared(id)).toBe(false);
+    mine.value = { teacher: OTHER };
+    expect([shared(id), shared(`${ID}:sonata-2`), shared(`${ID}:other`)]).toEqual([true, true, false]);
+    const here = () => pieces.value.filter((p) => p.id === id).length;
+    expect(here()).toBe(1);
+    // The library where it lives is off: the ones that were taken are still there
+    await L.turn(ID, false);
+    expect(here()).toBe(1);
+    mine.value = null;
+    expect(here()).toBe(0);
+  });
   it('licences and people are shown as they are written', () => {
     expect(['CC-BY-SA-4.0', 'CC0-1.0', 'GPL-3.0-only', 'MIT'].map(L.licenceName)).toEqual([
       'CC BY-SA 4.0',

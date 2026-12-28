@@ -35,7 +35,7 @@ It goes through the same door as any library (`core/door.ts`, `core/guard.ts`): 
 
 ## How it was settled
 
-- **Music for several instruments.** What any instrument can play stays in the app: folk tunes, songs, dances, carols, the sixty tunes for children. What only one of them plays goes with its teacher: repertoire, sonatas, solos, studies and duets. Each teacher names the common tunes in their course, with their own advice, and the guide plays them with the instrument of the class.
+- **Music for several instruments.** What any instrument can play stays in the app: folk tunes, songs, dances, carols, the sixty tunes for children. What only one of them plays goes with its teacher: repertoire, sonatas, solos, studies and duets. Each teacher names the common tunes in their course, with their own advice, and the guide plays them with the instrument of the class. A work of one of them that also suits another (a sonata of the flute that fits in the recorder) **lives in one place**: the other library only names it, with `also:` in its `library.txt`. Nothing is copied: the app has the lists of the libraries, which are small, and brings the music of a work when it is opened, from where it lives.
 - **As many classes as one likes.** One is enrolled by Maestro Tutti, at his desk, and he also takes one off the list; the course is kept in case one comes back. With more than one class, one chooses the door on opening the app, and can leave a class and go into another at any time.
 - **What belongs to whom.** The minutes, the streak and the statistics, to the person; the level, the course and the homework, to the person with that teacher.
 - **Ids.** `core/moved.ts` has the pieces that moved, and brings the progress to their new names.

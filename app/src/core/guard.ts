@@ -53,6 +53,7 @@ export interface Shelf {
   works: Record<string, string>;
   texts: Record<string, Texts>;
   withdrawn: string[];
+  /** works of other libraries that are also for its instrument: only their names, and each one stays where it is */ also?: string[];
 }
 
 export class Refused extends Error {}
@@ -176,7 +177,11 @@ export function shelfOf(b: ArrayBuffer, id: string): { shelf: Shelf; dropped: nu
   const x = parse(b) as { pieces?: unknown[] };
   if (!Array.isArray(x?.pieces) || x.pieces.length > INDEX.properties.pieces.maxItems)
     throw new Refused('pieces: not a list, or too long');
-  const { works = {}, withdrawn = [] } = take({ ...(INDEX as Schema), required: [] }, { ...x, pieces: [] });
+  const {
+    works = {},
+    withdrawn = [],
+    also = [],
+  } = take({ ...(INDEX as Schema), required: [] }, { ...x, pieces: [] });
   const cards = new Map<string, PieceCard>();
   for (const p of x.pieces)
     try {
@@ -196,7 +201,7 @@ export function shelfOf(b: ArrayBuffer, id: string): { shelf: Shelf; dropped: nu
       if (!(e instanceof Refused)) throw e;
     }
   return {
-    shelf: { cards: [...cards.values()], works: within(works, id), texts: {}, withdrawn },
+    shelf: { cards: [...cards.values()], works: within(works, id), texts: {}, withdrawn, also },
     dropped: x.pieces.length - cards.size,
   };
 }
