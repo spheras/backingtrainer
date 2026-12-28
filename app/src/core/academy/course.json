@@ -165,24 +165,34 @@
       "id": "clefs",
       "grade": 2,
       "title": "The clef",
-      "aim": "You will know what a clef says, why there are several, and how to find the notes in each one.",
+      "aim": "You will know what a clef says, and read any note of the stave from three landmarks, without counting them all.",
       "needs": ["whole-stave", "ledger-lines"],
-      "lessons": ["what-a-clef-says", "the-other-clefs"],
+      "lessons": ["what-a-clef-says", "three-landmarks"],
       "test": {
         "long": 8,
         "rules": [
           {
             "subject": "reading",
             "kind": "name",
-            "grade": 1,
+            "grade": 2,
+            "many": 3
+          },
+          {
+            "subject": "reading",
+            "kind": "find",
+            "grade": 2,
             "many": 2
           }
         ],
         "questions": [
           {
-            "ask": "What does a clef say?",
-            "say": ["The name of one of the lines", "How many beats each bar has", "Which notes are sharp"],
-            "why": "With the name of one line, all the others are known by counting."
+            "ask": "What is the clef, at the beginning of the staff, for?",
+            "say": [
+              "To know which note each line is",
+              "To know how many beats each bar has",
+              "To know which notes are sharp"
+            ],
+            "why": "It gives a name to one line, and the others are found by counting."
           },
           {
             "ask": "Round which line does the treble clef curl?",
@@ -195,51 +205,24 @@
             "why": "The second line, and that line is G."
           },
           {
-            "ask": "This note is…",
-            "say": ["F", "D", "A"],
-            "why": "The two dots of the bass clef have the line of F between them.",
-            "music": "F3:4",
-            "clef": "F"
+            "ask": "With the treble clef, which note is in the third space, from the bottom?",
+            "say": ["C", "A", "E"],
+            "why": "The spaces, from below: F, A, C, E."
           },
           {
-            "ask": "This note is…",
-            "say": ["G", "E", "B"],
-            "why": "In the bass clef F is on the fourth line. This is one step higher.",
-            "music": "G3:4",
-            "clef": "F"
+            "ask": "With the treble clef, which note is on the highest line?",
+            "say": ["F", "D", "G"],
+            "why": "The lines, from below: E, G, B, D, F."
           },
           {
-            "ask": "This note is…",
-            "say": ["A", "F", "C"],
-            "why": "In the bass clef F is on the fourth line. This is two steps higher.",
-            "music": "A3:4",
-            "clef": "F"
+            "ask": "With the treble clef, which note is in the space just under the second line?",
+            "say": ["F", "A", "E"],
+            "why": "The second line is G, and just under it comes F."
           },
           {
-            "ask": "This note is…",
-            "say": ["C", "B", "D"],
-            "why": "In the C clef, C is where the two curves meet.",
-            "music": "C4:4",
-            "clef": "C"
-          },
-          {
-            "ask": "Which clef does a cello nearly always read?",
-            "say": ["The bass clef", "The treble clef", "None"],
-            "why": "It is a low instrument, and in that clef its notes are inside the stave."
-          },
-          {
-            "ask": "Why are there several clefs?",
-            "say": [
-              "To read low and high notes without so many little lines",
-              "To play faster or slower",
-              "To play louder or softer"
-            ],
-            "why": "Each instrument uses the one that leaves most of its notes inside the stave."
-          },
-          {
-            "ask": "A treble clef with a little 8 on top says that it sounds…",
-            "say": ["An octave higher", "Eight times", "Eight beats long"],
-            "why": "The names of the notes are the same."
+            "ask": "On a stave without a clef, what is the note on the second line called?",
+            "say": ["Nobody can know", "G", "B"],
+            "why": "It is the clef that gives a name to the lines."
           }
         ]
       },
@@ -311,19 +294,19 @@
             "why": "From C to D there is a tone, and in between there is a black key."
           },
           {
-            "ask": "Between which white keys is there only a semitone?",
+            "ask": "Between which notes is there only a semitone, with no sharps or flats?",
             "say": ["E and F, B and C", "C and D, F and G", "D and E, A and B"],
-            "why": "They are the two places without a black key in between."
+            "why": "Between all the others there is a tone."
           },
           {
-            "ask": "Which key is F sharp?",
-            "say": ["The black one just after F", "The black one just before F", "The white one after F"],
-            "why": "After it is higher, and the sharp raises."
+            "ask": "How high does F sharp sound?",
+            "say": ["Between F and G", "Between E and F", "The same as G"],
+            "why": "A semitone above F, and another one below G."
           },
           {
-            "ask": "B flat is the same key as…",
+            "ask": "B flat sounds the same as…",
             "say": ["A sharp", "C sharp", "A flat"],
-            "why": "The black key between A and B has both names."
+            "why": "It is half way between A and B: one sound, with two names."
           },
           {
             "ask": "This note is…",
@@ -355,17 +338,21 @@
         "long": 8,
         "questions": [
           {
-            "ask": "Where are the semitones of a major scale?",
+            "ask": "Number the notes of a major scale from 1 to 8. Between which ones is there only a semitone?",
             "say": [
               "Between 3 and 4, and between 7 and 8",
               "Between 1 and 2, and between 5 and 6",
               "Between 2 and 3, and between 6 and 7"
             ],
-            "why": "In C they are E–F and B–C. In all the others, in the same steps."
+            "why": "In C they are E–F and B–C. In all the others, in the same places."
           },
           {
-            "ask": "How is a major scale made?",
-            "say": ["Five tones and two semitones", "Seven tones", "Four tones and three semitones"],
+            "ask": "How is a major scale built, from the bottom?",
+            "say": [
+              "Tone, tone, semitone, tone, tone, tone, semitone",
+              "Tone, semitone, tone, tone, semitone, tone, tone",
+              "Semitone, tone, tone, tone, semitone, tone, tone"
+            ],
             "why": "Tone, tone, semitone; tone; tone, tone, semitone."
           },
           {
@@ -377,35 +364,35 @@
             "bpm": 108
           },
           {
-            "ask": "Listen well to the end. Is it a major scale?",
+            "ask": "Listen to the last two notes. Is it a major scale?",
             "say": ["No", "Yes"],
-            "why": "From G, with F and not F sharp: the last step is too wide.",
+            "why": "It goes from G to G, but with F and not F sharp. Between the last two there has to be a semitone, and here there is a tone.",
             "music": "G4 A4 B4 C5 D5 E5 F5 G5:2",
             "hear": true,
             "bpm": 108
           },
           {
-            "ask": "Listen to the middle. Is it a major scale?",
+            "ask": "Listen to the third note and the fourth. Is it a major scale?",
             "say": ["No", "Yes"],
-            "why": "From F, with B and not B flat: the fourth step is too high.",
+            "why": "It goes from F to F, but with B and not B flat. Between the third and the fourth there has to be a semitone, and here there is a tone.",
             "music": "F4 G4 A4 B4 C5 D5 E5 F5:2",
             "hear": true,
             "bpm": 108
           },
           {
-            "ask": "Which note does the scale of G major need?",
-            "say": ["F sharp", "B flat", "None: only white keys"],
-            "why": "So that there is a semitone between the seventh step and the eighth."
+            "ask": "Which sharp or flat is there in the scale of G major?",
+            "say": ["F sharp", "B flat", "None of them"],
+            "why": "G, A, B, C, D, E, F sharp, G. With a plain F, the seventh note would be too low."
           },
           {
-            "ask": "Which note does the scale of F major need?",
-            "say": ["B flat", "F sharp", "None: only white keys"],
-            "why": "So that there is a semitone between the third step and the fourth."
+            "ask": "Which sharp or flat is there in the scale of F major?",
+            "say": ["B flat", "F sharp", "None of them"],
+            "why": "F, G, A, B flat, C, D, E, F. With a plain B, the fourth note would be too high."
           },
           {
-            "ask": "Which major scale has only white keys?",
+            "ask": "Which major scale has neither sharps nor flats?",
             "say": ["That of C", "That of G", "That of F"],
-            "why": "Its semitones are where there is no black key: E–F and B–C."
+            "why": "Its semitones fall by themselves in their place: E–F and B–C."
           },
           {
             "ask": "Which scale is this?",
@@ -451,30 +438,21 @@
         ],
         "questions": [
           {
-            "ask": "What does the key signature say?",
+            "ask": "What does the key signature tell us?",
             "say": ["Which notes are always sharp or flat", "How many beats each bar has", "Which line is G"],
             "why": "The beats are said by the two numbers, and G, by the clef."
           },
           {
-            "ask": "Where is the key signature written?",
-            "say": [
-              "After the clef, and before the numbers of the bar",
-              "Before the clef",
-              "At the end of each line"
-            ],
-            "why": "Clef, signature, and numbers: always in that order."
-          },
-          {
-            "ask": "With this signature, the first note is…",
+            "ask": "Look at the key signature. The first note is…",
             "say": ["F sharp", "F", "F flat"],
             "why": "The sharp is drawn high up, but it is for every F.",
             "music": "F#4 G4 A4:2",
             "key": 1
           },
           {
-            "ask": "How long does a key signature last?",
+            "ask": "How far does a key signature hold?",
             "say": [
-              "Until the end, or until another one comes",
+              "Until the end of the piece, or until another one comes",
               "Until the end of the bar",
               "Until the end of the line"
             ],
@@ -490,24 +468,24 @@
             "bpm": 88
           },
           {
-            "ask": "With one flat, which notes change?",
-            "say": ["All the Bs", "All the Fs", "Only the first B"],
-            "why": "The first flat is always B flat."
+            "ask": "The key signature has one flat. Which notes are played flat?",
+            "say": ["Every B", "Every F", "Only the first B"],
+            "why": "When there is only one flat, it is always B flat."
           },
           {
-            "ask": "With two sharps, which notes change?",
+            "ask": "The key signature has two sharps. Which notes are played sharp?",
             "say": ["F and C", "B and E", "F and G"],
-            "why": "The first sharp is F, and the second one, C."
+            "why": "The sharps always come in the same order: first F, then C."
           },
           {
-            "ask": "How many of these notes does the signature change?",
+            "ask": "Look at the key signature. How many of these notes are played sharp?",
             "say": ["Two", "Only one", "None"],
             "why": "The two Fs: the high one and the low one.",
             "music": "G4 F#4 A4 F#5",
             "key": 1
           },
           {
-            "ask": "How many of these notes does the signature change?",
+            "ask": "Look at the key signature. How many of these notes are played flat?",
             "say": ["Only one", "Two", "None"],
             "why": "Only the B, which is B flat.",
             "music": "F4 A4 Bb4 C5",
@@ -538,7 +516,7 @@
       "title": "The road of a score",
       "aim": "You will find your way through repeats, first and second endings, and Da Capo.",
       "needs": ["first-signs"],
-      "lessons": ["repeats-and-endings"],
+      "lessons": ["repeats-and-endings", "the-sign-and-the-coda"],
       "drill": {
         "subject": "theory",
         "grade": 2
@@ -550,7 +528,7 @@
       "title": "How fast, how loud, how",
       "aim": "You will understand the words and signs that say how music is to be played.",
       "needs": ["first-signs"],
-      "lessons": ["how-fast", "how-loud", "how-to-say-it"],
+      "lessons": ["how-fast", "how-loud", "how-to-say-it", "more-words"],
       "drill": {
         "subject": "theory",
         "grade": 2
@@ -776,9 +754,9 @@
       "id": "transposing",
       "grade": 4,
       "title": "Moving house",
-      "aim": "You will move a tune to another key, and understand why some instruments do not sound what they read.",
+      "aim": "You will move a tune to another key, or an octave away, so that it suits your instrument or your voice.",
       "needs": ["interval-quality", "signatures"],
-      "lessons": ["moving-a-tune", "instruments-that-lie"],
+      "lessons": ["moving-a-tune", "too-low-too-high"],
       "drill": {
         "subject": "reading",
         "grade": 4
@@ -883,8 +861,8 @@
     {
       "id": "styles",
       "grade": 5,
-      "title": "Four centuries in one ear",
-      "aim": "You will recognise the ages of music by how they sound.",
+      "title": "Each music, its way",
+      "aim": "You will know how to play what the score does not say: in a Baroque dance, in a Classical phrase and in a Romantic melody.",
       "needs": ["forms"],
       "lessons": ["baroque-and-classical", "romantic-and-after"],
       "drill": {
@@ -1099,7 +1077,7 @@
           "says": "Follow this tune with your hand in the air. Where does it go?",
           "ask": {
             "ask": "The tune goes…",
-            "say": ["Up", "Down", "Always the same"],
+            "say": ["Up", "Down", "Stays on the same note"],
             "music": "C4 D4 E4 F4 G4:2",
             "bpm": 100,
             "hear": true,
@@ -1110,7 +1088,7 @@
           "says": "And this one?",
           "ask": {
             "ask": "The tune goes…",
-            "say": ["Down", "Up", "Always the same"],
+            "say": ["Down", "Up", "Stays on the same note"],
             "music": "G5 E5 D5 C5:2",
             "bpm": 100,
             "hear": true
@@ -1120,7 +1098,7 @@
           "says": "Careful with this one: it wants to trick you.",
           "ask": {
             "ask": "The tune goes…",
-            "say": ["Always the same", "Up", "Down"],
+            "say": ["Stays on the same note", "Up", "Down"],
             "music": "E4 E4 E4:0.5 E4:0.5 E4:2",
             "bpm": 100,
             "hear": true,
@@ -1172,8 +1150,8 @@
         {
           "says": "Three keys with the same name? Listen to two of them, one after the other.",
           "ask": {
-            "ask": "They sound…",
-            "say": ["Alike, one high and one low", "Like two notes that have nothing to do with each other"],
+            "ask": "Those two notes…",
+            "say": ["Have the same name: one low and one high", "Have different names"],
             "music": "C4:2 C5:2 C4:2 C5:2",
             "bpm": 80,
             "hear": true,
@@ -1477,13 +1455,22 @@
           }
         },
         {
-          "says": "And the one that hangs under the line lasts a whole bar: a semibreve rest.",
+          "says": "And the one that hangs under the line lasts a whole bar: a semibreve rest. Here the bar has four beats.",
           "ask": {
             "ask": "The one that hangs lasts…",
             "say": ["Four beats", "Two beats", "One beat"],
             "music": "G4:2 G4:2 | r:4",
             "meter": [4, 4],
             "why": "The heavy one hangs, and the light one sits."
+          }
+        },
+        {
+          "says": "The smallest one, like a 7 with a little ball, is the quaver rest: as long as a quaver.",
+          "ask": {
+            "ask": "How long is the silence?",
+            "say": ["Half a beat", "One beat", "Two beats"],
+            "music": "G4:0.5 r:0.5 G4 G4 G4",
+            "meter": [4, 4]
           }
         },
         {
@@ -1547,7 +1534,7 @@
           "says": "Look before you hear it.",
           "ask": {
             "ask": "The tune goes…",
-            "say": ["Down", "Up", "Always the same"],
+            "say": ["Down", "Up", "Stays on the same note"],
             "music": "D5 C5 B4 A4 | G4:4",
             "meter": [4, 4],
             "why": "Your eyes can hear already."
@@ -1795,7 +1782,7 @@
           }
         },
         {
-          "says": "One of these two is not Beethoven. Is this the beginning of his tune?",
+          "says": "Listen well. Is it the beginning of Beethoven’s tune?",
           "ask": {
             "ask": "Is it his tune?",
             "say": ["No, it goes down", "Yes, it is"],
@@ -1945,6 +1932,14 @@
           }
         },
         {
+          "says": "The lower one says which figure is worth a beat: 4 is the crotchet; 2, the minim; 8, the quaver.",
+          "ask": {
+            "ask": "In 2/4, each beat is worth…",
+            "say": ["A crotchet", "A minim", "A quaver"],
+            "why": "And there are two of them in each bar."
+          }
+        },
+        {
           "says": "Did you see it? That minim had a dot. A minim with a dot lasts three beats: it fills a whole bar of three.",
           "ask": {
             "ask": "It lasts…",
@@ -1954,9 +1949,9 @@
           }
         },
         {
-          "says": "Now look at this bar.",
+          "says": "Now look at this bar, and count its beats.",
           "ask": {
-            "ask": "Which number goes on top?",
+            "ask": "Of the two numbers after the clef, the upper one has to be a…",
             "say": ["4", "3", "5"],
             "music": "G4 G4:0.5 A4:0.5 B4 G4",
             "bpm": 90,
@@ -1966,7 +1961,7 @@
         {
           "says": "And this other bar?",
           "ask": {
-            "ask": "Which number goes on top?",
+            "ask": "Of the two numbers after the clef, the upper one has to be a…",
             "say": ["3", "2", "4"],
             "music": "D5:2 B4",
             "bpm": 90,
@@ -2175,7 +2170,7 @@
           "says": "Seven steps up, each note has a namesake. Are these two both called E?",
           "ask": {
             "ask": "Do they have the same name?",
-            "say": ["Yes: one low, one high", "No, they are two different notes"],
+            "say": ["Yes: one low, one high", "No: each one has its own name"],
             "music": "E4:2 E5:2",
             "bpm": 80,
             "hear": true,
@@ -2337,8 +2332,8 @@
         {
           "says": "Question or answer?",
           "ask": {
-            "ask": "This is…",
-            "say": ["A question", "An answer"],
+            "ask": "This tune sounds…",
+            "say": ["Half way, like a question", "Finished, like an answer"],
             "music": "C4 C4 G4 G4 A4 A4 G4:2",
             "bpm": 100,
             "hear": true,
@@ -2346,10 +2341,10 @@
           }
         },
         {
-          "says": "Question or answer?",
+          "says": "And this one: question, or answer?",
           "ask": {
-            "ask": "This is…",
-            "say": ["An answer", "A question"],
+            "ask": "This tune sounds…",
+            "say": ["Finished, like an answer", "Half way, like a question"],
             "music": "F4 F4 E4 E4 D4 D4 C4:2",
             "bpm": 100,
             "hear": true
@@ -2378,11 +2373,11 @@
           }
         },
         {
-          "says": "Loud is not the same as high, nor as quick.",
+          "says": "Loud is not the same as high, nor as quick. A low note may be loud, and a quick one, soft.",
           "ask": {
-            "ask": "Which of these is loud and low at once?",
-            "say": ["Thunder", "A mosquito", "A little bell"],
-            "why": "Thunder is forte. The mosquito is high and piano, thank goodness."
+            "ask": "A low note has to sound strong. What do you write under it?",
+            "say": ["f, forte", "p, piano", "Nothing: low notes are always strong"],
+            "why": "The stave says how high it is, and the letter, how strong."
           }
         },
         {
@@ -2596,9 +2591,9 @@
           }
         },
         {
-          "says": "With F sharp, or with F? Listen how the end changes. Which one feels like coming home?",
+          "says": "Listen to two ends, one after the other. Which one sounds more like an end?",
           "ask": {
-            "ask": "The one that pulls most towards home is…",
+            "ask": "The one that sounds more like an end is…",
             "say": ["The second one, with the sharp", "The first one, without it"],
             "music": "A4 G4 F4 G4:2 r A4 G4 F#4 G4:2",
             "bpm": 92,
@@ -2659,7 +2654,7 @@
           "says": "The middle is another thing. Listen to it.",
           "ask": {
             "ask": "How does it end?",
-            "say": ["In the air: it asks", "At home: it rests"],
+            "say": ["Half way, like a question", "At rest, like an answer"],
             "music": "D5 D5 C5 C5 B4 B4 A4:2 D5 D5 C5 C5 B4 B4 A4:2",
             "bpm": 104,
             "hear": true,
@@ -2711,7 +2706,7 @@
         {
           "says": "First case. Look how it moves: is there a leap at the beginning?",
           "ask": {
-            "ask": "It is…",
+            "ask": "Which song is it?",
             "say": ["Beethoven’s Ode to Joy", "The song of the stars", "Brother John"],
             "music": "B4 B4 C5 D5 | D5 C5 B4 A4",
             "meter": [4, 4],
@@ -2722,7 +2717,7 @@
         {
           "says": "Second case.",
           "ask": {
-            "ask": "It is…",
+            "ask": "Which song is it?",
             "say": ["Brother John", "The song of the stars", "The buns in the street"],
             "music": "G4 A4 B4 G4 | G4 A4 B4 G4",
             "meter": [4, 4],
@@ -2733,7 +2728,7 @@
         {
           "says": "Third case, a short one.",
           "ask": {
-            "ask": "It is…",
+            "ask": "Which song is it?",
             "say": ["The buns in the street", "The song of the stars", "Beethoven’s Ode to Joy"],
             "music": "B4 A4 G4:2 | B4 A4 G4:2",
             "meter": [4, 4],
@@ -2796,7 +2791,7 @@
         {
           "says": "And if a tune goes still lower? Listen to the last note.",
           "ask": {
-            "ask": "How many steps has it gone down?",
+            "ask": "From the first note, how many steps has it gone down?",
             "say": ["Four", "Three", "Six"],
             "music": "G4 F4 E4 D4 C4:2",
             "bpm": 88,
@@ -2986,8 +2981,8 @@
         {
           "says": "With a dot, or without it?",
           "ask": {
-            "ask": "What did you hear?",
-            "say": ["ta ti-ti ta ta", "A long dotted note, and a quick one"],
+            "ask": "Is there a dot?",
+            "say": ["No: ta ti-ti ta ta", "Yes: a long dotted note, and a quick one"],
             "music": "C5 C5:0.5 C5:0.5 C5 C5",
             "bpm": 80,
             "hear": true,
@@ -2997,8 +2992,8 @@
         {
           "says": "And now?",
           "ask": {
-            "ask": "What did you hear?",
-            "say": ["A long dotted note, and a quick one", "ta ti-ti ta ta"],
+            "ask": "Is there a dot?",
+            "say": ["Yes: a long dotted note, and a quick one", "No: ta ti-ti ta ta"],
             "music": "C5:1.5 C5:0.5 C5 C5",
             "bpm": 80,
             "hear": true
@@ -3050,7 +3045,7 @@
           }
         },
         {
-          "says": "A sound can be longer than its bar. Then two equal notes are written, one at each side of the line, joined by an arc: a tie."
+          "says": "A sound can be longer than its bar. Then two notes of the same height are written, one at each side of the line, joined by an arc: a tie."
         },
         {
           "says": "Only the first one is played, and it lasts as long as both together.",
@@ -3096,9 +3091,9 @@
           }
         },
         {
-          "says": "Which one is worth the same as this sound? Count the ticks of your foot.",
+          "says": "How long does the high note last? Count the beats with your foot while it sounds.",
           "ask": {
-            "ask": "The high note is like…",
+            "ask": "The high note lasts the same as…",
             "say": ["A minim tied to a crotchet", "Two crotchets tied", "Two minims tied"],
             "music": "C4 C4 C4 C4 G4:3 C4",
             "bpm": 92,
@@ -3249,14 +3244,6 @@
           }
         },
         {
-          "says": "White keys can have a sharp too, when the next key is white. Think!",
-          "ask": {
-            "ask": "E sharp is the same key as…",
-            "say": ["F", "D", "E"],
-            "why": "The key on the right of E is F, and it is white."
-          }
-        },
-        {
           "says": "The famous letter that Beethoven wrote to Elise. It cannot make up its mind.",
           "tune": {
             "music": "E5:0.5 D#5:0.5 E5:0.5 D#5:0.5 E5:0.5 B4:0.5 D5:0.5 C5:0.5 | A4:2",
@@ -3274,7 +3261,7 @@
           "says": "A sharp or a flat that appears along the way is an accidental. The question is: how long does it rule?"
         },
         {
-          "says": "It rules until the end of its bar, for that same note, though it is not written again. Look at the third note.",
+          "says": "A sharp or a flat rules until the end of its bar, for that same note, though it is not written again. Look at the third note.",
           "ask": {
             "ask": "The third note is…",
             "say": ["F sharp", "F", "G"],
@@ -3306,7 +3293,7 @@
         {
           "says": "Listen: which one do you hear at the end, F or F sharp?",
           "ask": {
-            "ask": "I hear first F sharp, and then…",
+            "ask": "The first F is F sharp. That of the end is…",
             "say": ["F: a little lower", "F sharp: the same again"],
             "music": "G4 F#4 G4 F4:2",
             "bpm": 76,
@@ -3366,9 +3353,9 @@
           }
         },
         {
-          "says": "Now one of its steps is wrong. Do you hear it?",
+          "says": "Now one of its notes is wrong. Do you hear it?",
           "ask": {
-            "ask": "The wrong step was…",
+            "ask": "The wrong note was…",
             "say": ["Half way up", "At the very top", "The very first one"],
             "music": "C4 D4 E4 F#4 G4 A4 B4 C5:2",
             "bpm": 108,
@@ -3410,9 +3397,9 @@
         {
           "says": "Tone, tone, semitone; tone; and again tone, tone, semitone.",
           "ask": {
-            "ask": "How many tones are there in all?",
-            "say": ["5", "7", "4"],
-            "why": "Five tones and two semitones: twelve semitones, a whole octave."
+            "ask": "After the first semitone, how many tones come in a row?",
+            "say": ["Three", "Two", "Four"],
+            "why": "And then the second semitone, which leads home."
           }
         },
         {
@@ -3474,9 +3461,9 @@
           }
         },
         {
-          "says": "And from F, on white keys? Listen to the fourth step.",
+          "says": "And from F, on white keys? Listen to the fourth note.",
           "ask": {
-            "ask": "The fourth step is…",
+            "ask": "The fourth note is…",
             "say": ["Too high", "Too low", "Just right"],
             "music": "F4 G4 A4 B4 C5 D5 E5 F5:2",
             "bpm": 108,
@@ -3500,9 +3487,9 @@
         {
           "says": "Then each scale has its own mark.",
           "ask": {
-            "ask": "The scale of F major needs…",
-            "say": ["B flat", "F sharp", "Nothing"],
-            "why": "And G major, F sharp. C major, nothing."
+            "ask": "In the scale of F major there is one…",
+            "say": ["B flat", "F sharp", "Neither sharps nor flats"],
+            "why": "The scale of G major has F sharp, and that of C major has neither sharps nor flats."
           }
         },
         {
@@ -3669,9 +3656,9 @@
           }
         },
         {
-          "says": "Each of those parts has four bars.",
+          "says": "Part A has four bars, and part B has another four.",
           "ask": {
-            "ask": "How many bars are heard in all?",
+            "ask": "If A–B–A is played, how many bars are heard in all?",
             "say": ["12", "8", "4"],
             "why": "Four, four and four, and only eight were written."
           }
@@ -3693,6 +3680,86 @@
           },
           "hands": {
             "right": ["k60", "k62", "k64", "k65", "k67"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "the-sign-and-the-coda",
+      "title": "The sign and the coda",
+      "steps": [
+        {
+          "says": "Two dots after a thick line open a repeat, and two dots before a thick line close it.",
+          "ask": {
+            "ask": "When you get to the ones that close, you go back to…",
+            "say": ["The ones that open", "The beginning of the piece, always", "The bar before"],
+            "why": "If there are none that open, then yes: to the beginning."
+          }
+        },
+        {
+          "says": "Da Capo goes back to the beginning. To go back to another place, there is a sign written there: an S with a stroke and two dots. It is called the segno.",
+          "ask": {
+            "ask": "You read “Dal Segno”. You…",
+            "say": ["Go back to the sign", "Go back to the very beginning", "Stop right there"],
+            "why": "It is often shortened: D.S. And Da Capo, D.C."
+          }
+        },
+        {
+          "says": "Dal Segno al Fine. What do you play?",
+          "order": [
+            {
+              "says": "From the beginning to the words Dal Segno"
+            },
+            {
+              "says": "Back to the sign"
+            },
+            {
+              "says": "From the sign to Fine"
+            }
+          ]
+        },
+        {
+          "says": "Some pieces have an ending apart, the Coda, marked with a circle and a cross. One jumps to it only the second time round.",
+          "ask": {
+            "ask": "The second time, you get to the circle with the cross. You…",
+            "say": [
+              "Jump to the Coda, and finish there",
+              "Go back to the sign once more",
+              "Go on, as the first time"
+            ]
+          }
+        },
+        {
+          "says": "The longest road of all: D.S. al Coda.",
+          "order": [
+            {
+              "says": "From the beginning to the words D.S. al Coda"
+            },
+            {
+              "says": "Back to the sign"
+            },
+            {
+              "says": "From the sign to the circle with the cross"
+            },
+            {
+              "says": "Jump to the Coda, and to the end"
+            }
+          ]
+        },
+        {
+          "says": "Playing with others, one also waits. A long thick bar with a number over it says how many bars of silence there are.",
+          "ask": {
+            "ask": "A 3 over it, in 4/4. How many beats do you count before you come in?",
+            "say": ["12", "3", "4"],
+            "why": "One counts like this: ONE two three four, TWO two three four, THREE two three four."
+          }
+        },
+        {
+          "says": "Try it: one bar, two of silence that you count, and you come in again right on time.",
+          "clap": {
+            "music": "C5 C5 C5:2 | r:4 | r:4 | C5 C5 C5:2",
+            "meter": [4, 4],
+            "bpm": 92
           }
         }
       ]
@@ -3950,6 +4017,72 @@
       ]
     },
     {
+      "id": "more-words",
+      "title": "A few words more",
+      "steps": [
+        {
+          "says": "Three new speeds, among those you know: Grave, Allegretto and Vivace. From the slowest to the quickest.",
+          "order": [
+            {
+              "says": "Grave: slow and solemn"
+            },
+            {
+              "says": "Andante: at a walking pace"
+            },
+            {
+              "says": "Allegretto: a little less fast than Allegro"
+            },
+            {
+              "says": "Allegro: fast and cheerful"
+            },
+            {
+              "says": "Vivace: lively and quick"
+            }
+          ]
+        },
+        {
+          "says": "Più is more, meno is less, and mosso, moved.",
+          "ask": {
+            "ask": "You read “più mosso”. From there on, you play…",
+            "say": ["Faster", "More slowly", "Louder"],
+            "why": "And at once: it is not little by little, like accelerando."
+          }
+        },
+        {
+          "says": "And at “meno mosso”?",
+          "ask": {
+            "ask": "From there on, you play…",
+            "say": ["More slowly", "Faster", "Softer"],
+            "why": "Less moved. The strength does not change."
+          }
+        },
+        {
+          "says": "Sforzando, which is written sf or sfz, is a sudden accent on one note.",
+          "ask": {
+            "ask": "And the notes that come after it are played…",
+            "say": ["As before it", "Louder and louder", "All with an accent"],
+            "why": "It is only for its own note."
+          }
+        },
+        {
+          "says": "Long words are shortened: cresc., dim., rit., accel.",
+          "ask": {
+            "ask": "Under the last two bars you read “rit.”. You…",
+            "say": ["Slow down little by little", "Get louder little by little", "Repeat them"],
+            "why": "Ritardando. The loud one would be cresc."
+          }
+        },
+        {
+          "says": "Play it twice: the first time Grave, and the second one, Vivace. It hardly seems the same tune.",
+          "tune": {
+            "music": "C5 G4 E4 G4 | C5 D5 C5:2",
+            "bpm": 96,
+            "ways": ["listen", "play"]
+          }
+        }
+      ]
+    },
+    {
       "id": "count-the-names",
       "title": "Count the names",
       "steps": [
@@ -4140,11 +4273,11 @@
           }
         },
         {
-          "says": "It was by Christian Petzold, an organist from Dresden. A good reader looks at three things before beginning.",
+          "says": "It was by Christian Petzold. Before the first note, a good reader looks at the signature.",
           "ask": {
-            "ask": "What comes first, after the clef?",
-            "say": ["The key signature", "The two numbers of the bar", "The first note"],
-            "why": "Clef, signature, meter. And then, the music."
+            "ask": "The key signature has one sharp. Which note is played sharp?",
+            "say": ["F", "G", "C"],
+            "why": "The first sharp is always that of F."
           }
         },
         {
@@ -4239,14 +4372,14 @@
           }
         },
         {
-          "says": "If somebody forgets the flat, this happens. Where does it hurt?",
+          "says": "If somebody forgets the flat, this happens. Where does it sound wrong?",
           "ask": {
-            "ask": "It hurts…",
+            "ask": "It sounds wrong…",
             "say": ["On B", "On A", "On the last C"],
             "music": "C5:1.5 D5:0.5 C5 B4 A4 B4 C5:2",
             "bpm": 100,
             "hear": true,
-            "why": "The bridge shakes. It needs its B flat."
+            "why": "The key signature asked for B flat."
           }
         },
         {
@@ -4299,7 +4432,7 @@
           }
         },
         {
-          "says": "Second grade finished! You no longer spell out the music: you read it."
+          "says": "Second course finished! You no longer spell out the music: you read it."
         }
       ]
     },
@@ -4520,12 +4653,12 @@
           }
         },
         {
-          "says": "The mistake that everybody makes is to let it go soft. Which one of the two is sharper?",
+          "says": "The mistake that everybody makes is to let the short one come too soon. One of these two is lazy.",
           "ask": {
-            "ask": "The one with the dot is…",
-            "say": ["The second one", "The first one"],
-            "music": "C5:0.5 C5:0.5 C5:0.5 C5:0.5 C5:2 r C5:0.75 C5:0.25 C5:0.75 C5:0.25 C5:2",
-            "bpm": 84,
+            "ask": "In which of the two is the dot well measured, three parts and one?",
+            "say": ["In the second one", "In the first one"],
+            "music": "C5:1t C5:0.5t C5:1t C5:0.5t C5:2 r C5:0.75 C5:0.25 C5:0.75 C5:0.25 C5:2",
+            "bpm": 66,
             "hear": true,
             "why": "Long and VERY short."
           }
@@ -4563,7 +4696,7 @@
       "title": "The boat that rocks",
       "steps": [
         {
-          "says": "Rock yourself from side to side. In each swing, how many small notes are there?",
+          "says": "Rock yourself from side to side. Counting the low one, how many notes are there in each swing?",
           "ask": {
             "ask": "In each swing there are…",
             "say": ["3", "2", "4"],
@@ -4859,10 +4992,13 @@
           }
         },
         {
-          "says": "A surprise. Something happens before the second beat. What?",
+          "says": "A surprise. Listen to the second note, and mark the beat with your foot.",
           "ask": {
-            "ask": "The long note…",
-            "say": ["Arrives early, and stays over the beat", "Falls exactly on the beat"],
+            "ask": "The second note…",
+            "say": [
+              "Comes in before the second beat, and goes on over it",
+              "Comes in right on the second beat"
+            ],
             "music": "C5:0.5 C5 C5:0.5 C5 C5",
             "bpm": 76,
             "hear": true,
@@ -4926,11 +5062,11 @@
           }
         },
         {
-          "says": "Listen to its king, Scott Joplin. How does the right hand go against the march of the left?",
+          "says": "Listen to its king, Scott Joplin. From the third note on, beat time with your foot. The longest note is the last one: where does it come in?",
           "ask": {
-            "ask": "The long notes…",
-            "say": ["Come between the beats", "Come on the beats"],
-            "music": "D4:0.25 D#4:0.25 E4:0.25 C5:0.5 E4:0.25 C5:0.5 E4:0.25 C5:1.5 C5:0.25 D5:0.25 D#5:0.25 E5:0.25 C5:0.25 D5:0.25 E5:0.5 B4:0.25 D5:0.5 C5:2",
+            "ask": "The last note…",
+            "say": ["Comes in just before the beat, and stays over it", "Comes in right on the beat"],
+            "music": "D4:0.25 D#4:0.25 E4:0.25 C5:0.5 E4:0.25 C5:0.5 E4:0.25 C5:1.5",
             "bpm": 66,
             "hear": true,
             "why": "That is why it makes you smile: it is always a little early."
@@ -4971,10 +5107,10 @@
           }
         },
         {
-          "says": "Syncopated, or straight?",
+          "says": "With syncopation, or without it?",
           "ask": {
             "ask": "It goes…",
-            "say": ["Straight, on its feet", "Syncopated"],
+            "say": ["Without syncopation", "With syncopation"],
             "music": "C5:0.5 E5:0.5 G5:0.5 E5:0.5 C5 C5",
             "bpm": 80,
             "hear": true
@@ -4984,7 +5120,7 @@
           "says": "And this one?",
           "ask": {
             "ask": "It goes…",
-            "say": ["Syncopated", "Straight, on its feet"],
+            "say": ["With syncopation", "Without syncopation"],
             "music": "C5:0.25 E5:0.5 G5:0.25 E5:0.5 C5:0.5 C5:0.25 E5:0.5 G5:0.25 E5",
             "bpm": 66,
             "hear": true,
@@ -5017,7 +5153,7 @@
       "title": "Seconds and thirds",
       "steps": [
         {
-          "says": "Two thirds from the same note. Which has more light?",
+          "says": "Two thirds from the same note. Listen to how far each one goes.",
           "ask": {
             "ask": "The wider one is…",
             "say": ["The first", "The second"],
@@ -5103,8 +5239,8 @@
         {
           "says": "Some intervals are neither major nor minor. Listen to these two, one note after the other.",
           "ask": {
-            "ask": "They sound…",
-            "say": ["Open, like a great empty hall", "Very narrow"],
+            "ask": "The second one is…",
+            "say": ["An octave", "A fifth", "A sixth"],
             "music": "C4 G4:2 r C4 C5:2",
             "bpm": 69,
             "hear": true,
@@ -5155,16 +5291,16 @@
         {
           "says": "Among the white keys there is one fourth that does not fit: six semitones. It is the augmented fourth.",
           "ask": {
-            "ask": "F to B is wider than perfect because…",
+            "ask": "The fourth from F to B is called augmented because, compared with a perfect one…",
             "say": ["It has one semitone more", "It has one note more", "It has one semitone less"],
             "music": "F4:2 B4:2",
             "why": "F, G, A, B: four names, and three whole tones."
           }
         },
         {
-          "says": "In old books they called it “the devil in music”. Which of these two is it?",
+          "says": "In old books they called the augmented fourth “the devil in music”. Listen to two fourths.",
           "ask": {
-            "ask": "The uneasy one is…",
+            "ask": "Which of the two is the augmented fourth?",
             "say": ["The second", "The first"],
             "music": "C4 F4:2 r F4 B4:2",
             "bpm": 69,
@@ -5499,12 +5635,12 @@
         {
           "says": "The flats come in the same list, read backwards: B, E, A, D, G, C, F.",
           "ask": {
-            "ask": "Three flats are…",
-            "say": ["B, E and A flat", "F, C and G flat", "B, C and D flat"]
+            "ask": "A key signature with three flats has those of…",
+            "say": ["B, E and A", "F, C and G", "B, C and D"]
           }
         },
         {
-          "says": "With flats, home is the last but one.",
+          "says": "With flats, home is the last but one. With a single flat there is no last but one: that is F major, by heart.",
           "ask": {
             "ask": "We are in…",
             "say": ["E flat major", "A flat major", "B flat major"],
@@ -5516,7 +5652,7 @@
         {
           "says": "And its minor cousin, three semitones below E flat: D, D flat, C.",
           "ask": {
-            "ask": "Three flats can also be…",
+            "ask": "Besides E flat major, three flats are the key signature of…",
             "say": ["C minor", "G minor", "A minor"],
             "why": "The key of so many stormy pages of Beethoven."
           }
@@ -5555,14 +5691,14 @@
       "title": "The queen and her minister",
       "steps": [
         {
-          "says": "Do you remember home? Listen, and say if we have got there.",
+          "says": "It begins on the tonic, C. Listen to where it stops.",
           "ask": {
-            "ask": "We are…",
-            "say": ["On the way", "At home"],
+            "ask": "Does it stop on the tonic?",
+            "say": ["No, on another note", "Yes, on the tonic"],
             "music": "C4 E4 G4 E4 F4 D4 G4:2",
             "bpm": 100,
             "hear": true,
-            "why": "We stopped on the fifth degree: it points home, but it is not home."
+            "why": "It stops on G, the fifth degree: it points to the tonic, but it is not the tonic."
           }
         },
         {
@@ -5613,7 +5749,7 @@
           }
         },
         {
-          "says": "Haydn wrote this for people who fell asleep at concerts. Nearly all of it is the queen and her minister.",
+          "says": "They say that Haydn wrote this for people who fell asleep at concerts. Nearly all of it is the queen and her minister.",
           "tune": {
             "music": "C5:0.5 C5:0.5 E5:0.5 E5:0.5 | G5:0.5 G5:0.5 E5 | F5:0.5 F5:0.5 D5:0.5 D5:0.5 | B4:0.5 B4:0.5 G4",
             "meter": [2, 4],
@@ -5670,15 +5806,15 @@
           ]
         },
         {
-          "says": "Supertonic is “the one above the tonic”. Mediant, “the one in the middle” between the tonic and the dominant.",
+          "says": "Four of them are used every day: tonic, subdominant, dominant and leading note. The other three may go by their number.",
           "ask": {
-            "ask": "In C major, the mediant is…",
+            "ask": "In C major, the third degree is…",
             "say": ["E", "D", "F"],
-            "why": "C, E, G: right in the middle."
+            "why": "C, D, E."
           }
         },
         {
-          "says": "The sixth is the submediant, and it is the tonic of the relative minor.",
+          "says": "The sixth degree is the tonic of the relative minor.",
           "ask": {
             "ask": "In F major, the sixth degree is…",
             "say": ["D", "E", "C"],
@@ -5839,8 +5975,8 @@
         {
           "says": "How does it move?",
           "ask": {
-            "ask": "Its beats are…",
-            "say": ["Of three: it rocks", "Of two: it marches"],
+            "ask": "Each beat divides in…",
+            "say": ["Three: it rocks", "Two: it marches"],
             "music": "C5 D5:0.5 E5:0.75 F5:0.25 E5:0.5 D5 B4:0.5 G4:1.5",
             "bpm": 100,
             "hear": true,
@@ -5881,7 +6017,7 @@
           "ask": {
             "ask": "That G sharp is the…",
             "say": ["Leading note", "Dominant", "Tonic"],
-            "why": "A semitone from home. You will see much more of this in the next grade."
+            "why": "A semitone from home. You will see much more of this in the next course."
           }
         },
         {
@@ -5903,10 +6039,10 @@
           }
         },
         {
-          "says": "Would it be the same without that sharp?",
+          "says": "The same end, without sharps and with them.",
           "ask": {
-            "ask": "The one that pulls harder towards home is…",
-            "say": ["The second, with sharps", "The first, without them"],
+            "ask": "The one that sounds more like an end is…",
+            "say": ["The second one, with the sharps", "The first one, without the sharps"],
             "music": "C5:0.75 B4:0.25 A4:0.5 G4:0.75 F4:0.25 G4:0.5 A4:3 r C5:0.75 B4:0.25 A4:0.5 G#4:0.75 F#4:0.25 G#4:0.5 A4:3",
             "bpm": 80,
             "hear": true
@@ -6000,7 +6136,7 @@
           }
         },
         {
-          "says": "Grade three! From here on, many people who already play begin to have doubts. We shall clear them up one by one."
+          "says": "Course three! From here on, many people who already play begin to have doubts. We shall clear them up one by one."
         }
       ]
     },
@@ -6080,8 +6216,8 @@
         {
           "says": "Beethoven’s famous moonlight is a sea of triplets.",
           "ask": {
-            "ask": "In each beat the music…",
-            "say": ["Climbs three notes", "Climbs two notes", "Stands still"],
+            "ask": "How many equal notes are there in each beat?",
+            "say": ["3", "2", "4"],
             "music": "E4:0.5 A4:0.5 C5:0.5 E4:0.5 A4:0.5 C5:0.5 E4:0.5 A4:0.5 C5:0.5 E4:0.5 A4:0.5 C5:0.5",
             "bpm": 84,
             "hear": true,
@@ -6171,7 +6307,7 @@
         {
           "says": "A hemiola: two bars of three that sound like three bars of two. The Baroque loves it just before the end.",
           "ask": {
-            "ask": "How many minims fill those six crotchets?",
+            "ask": "Two bars of 3/4 have six crotchets. How many minims is that?",
             "say": ["3", "2", "6"],
             "why": "Three times two."
           }
@@ -6200,10 +6336,10 @@
       "title": "A clock of twelve keys",
       "steps": [
         {
-          "says": "From C I jump a fifth, and from there another one. How many different notes are there?",
+          "says": "From C, a fifth up is G. And from there, another fifth?",
           "ask": {
-            "ask": "There are…",
-            "say": ["3", "2", "4"],
+            "ask": "A fifth above G there is…",
+            "say": ["D", "A", "C"],
             "music": "C4:2 G4:2 D5:2",
             "bpm": 84,
             "hear": true,
@@ -6396,11 +6532,11 @@
           }
         },
         {
-          "says": "And like this?",
+          "says": "Now two ends, one after the other: first that of the natural scale, and then one with G sharp.",
           "ask": {
-            "ask": "The end…",
-            "say": ["Pulls harder towards home", "Pulls less", "Is the same"],
-            "music": "A4 B4 C5 D5 E5 F5 G#5 A5:2",
+            "ask": "Compared with the first end, the second one…",
+            "say": ["Pulls harder towards the tonic", "Pulls less towards the tonic", "Sounds just the same"],
+            "music": "E5 F5 G5 A5:2 r E5 F5 G#5 A5:2",
             "bpm": 108,
             "hear": true,
             "why": "G sharp is a semitone from A: a leading note, at last."
@@ -6421,7 +6557,7 @@
           }
         },
         {
-          "says": "Where have you heard that wide step?",
+          "says": "Listen: where is that wide step?",
           "ask": {
             "ask": "The wide step comes…",
             "say": ["From the second note to the third", "From the first note to the second", "Nowhere"],
@@ -6432,7 +6568,7 @@
           }
         },
         {
-          "says": "In the score, the sharp of the leading note is never in the signature: it is written each time.",
+          "says": "In the score, the sign of the leading note is never in the signature: it is written each time.",
           "ask": {
             "ask": "In E minor, the leading note is…",
             "say": ["D sharp", "D", "F sharp"],
@@ -6637,10 +6773,10 @@
       "title": "Four characters",
       "steps": [
         {
-          "says": "The fifth can also shrink. How does this triad sound to you?",
+          "says": "The fifth can also shrink, or stretch. Listen to how far this one goes.",
           "ask": {
-            "ask": "It sounds…",
-            "say": ["Tight, as if frightened", "Open and calm"],
+            "ask": "Its fifth, compared with a perfect one, is…",
+            "say": ["Smaller", "Larger", "The same"],
             "music": "B4 D5 F5:2",
             "bpm": 84,
             "hear": true,
@@ -6648,10 +6784,10 @@
           }
         },
         {
-          "says": "Or it can stretch.",
+          "says": "And this one?",
           "ask": {
-            "ask": "It sounds…",
-            "say": ["As if it floated, not knowing where to go", "Like the end of a story"],
+            "ask": "Its fifth, compared with a perfect one, is…",
+            "say": ["Larger", "Smaller", "The same"],
             "music": "C4 E4 G#4:2",
             "bpm": 84,
             "hear": true,
@@ -6681,7 +6817,7 @@
           }
         },
         {
-          "says": "Which character is this?",
+          "says": "Which kind of triad is this?",
           "ask": {
             "ask": "It is…",
             "say": ["Minor", "Major", "Diminished"],
@@ -6760,7 +6896,7 @@
           }
         },
         {
-          "says": "Which pillar comes after the tonic here?",
+          "says": "Two triads. The first one is that of the tonic, C. Which one is the second?",
           "ask": {
             "ask": "It is…",
             "say": ["The dominant: G B D", "The subdominant: F A C"],
@@ -6814,10 +6950,10 @@
       "title": "Comma and full stop",
       "steps": [
         {
-          "says": "A cadence is the end of a phrase. Full stop, or comma?",
+          "says": "A cadence is the end of a phrase. Some close it like a full stop, and others leave it open like a comma.",
           "ask": {
-            "ask": "It is…",
-            "say": ["A full stop", "A comma"],
+            "ask": "This phrase is left…",
+            "say": ["Finished, as at a full stop", "In suspense, as at a comma"],
             "music": "E4 G4 C5 A4 G4:0.5 B4:0.5 D5:0.5 B4:0.5 C5:2",
             "bpm": 96,
             "hear": true,
@@ -6827,8 +6963,8 @@
         {
           "says": "And this one?",
           "ask": {
-            "ask": "It is…",
-            "say": ["A comma", "A full stop"],
+            "ask": "This phrase is left…",
+            "say": ["In suspense, as at a comma", "Finished, as at a full stop"],
             "music": "E4 G4 C5 A4 C5:0.5 G4:0.5 E4:0.5 G4:0.5 D5:2",
             "bpm": 96,
             "hear": true,
@@ -6876,10 +7012,10 @@
           }
         },
         {
-          "says": "In minor too. Is it a full stop?",
+          "says": "In minor it is the same. Listen to this end.",
           "ask": {
-            "ask": "It is…",
-            "say": ["A full stop", "A comma"],
+            "ask": "This phrase is left…",
+            "say": ["Finished, as at a full stop", "In suspense, as at a comma"],
             "music": "A4 C5 E5 D5 B4 G#4 A4:2",
             "bpm": 96,
             "hear": true,
@@ -6912,10 +7048,10 @@
       "title": "Amen, and a surprise",
       "steps": [
         {
-          "says": "Another way of resting, without the dominant. Does it push, or does it lie down gently?",
+          "says": "Another way of resting, gentler. It goes home to C, but from where?",
           "ask": {
-            "ask": "The end…",
-            "say": ["Lies down gently", "Pushes hard"],
+            "ask": "Just before home come…",
+            "say": ["F, A and C: the subdominant", "G, B and D: the dominant"],
             "music": "C4:0.5 E4:0.5 G4 C5:2 C5 A4 F4 A4 G4:0.5 E4:0.5 C4:3",
             "bpm": 76,
             "hear": true,
@@ -6931,22 +7067,14 @@
           }
         },
         {
-          "says": "And now, attention. Do we arrive home?",
+          "says": "And now, attention. After the dominant one expects the tonic.",
           "ask": {
-            "ask": "In the end we go…",
-            "say": ["Somewhere else", "Home, as expected"],
+            "ask": "What comes in the end is…",
+            "say": ["Another chord", "The tonic, as expected"],
             "music": "C5 A4 G4:0.5 B4:0.5 D5:0.5 F5:0.5 E5 C5 A4:2",
             "bpm": 96,
             "hear": true,
             "why": "The dominant promised C, and we got A: a deceptive cadence, from V to VI."
-          }
-        },
-        {
-          "says": "The sixth degree is a good disguise.",
-          "ask": {
-            "ask": "It deceives well because VI shares with I…",
-            "say": ["Two notes", "No notes", "All its notes"],
-            "why": "C E G and A C E: C and E in both."
           }
         },
         {
@@ -7036,8 +7164,8 @@
         {
           "says": "A little horizontal line over the note is a tenuto: hold it for its whole length, and lean on it a little.",
           "ask": {
-            "ask": "Tenuto is the opposite of…",
-            "say": ["Staccato", "Forte", "Adagio"]
+            "ask": "Tenuto asks you to…",
+            "say": ["Hold the note for its whole length", "Cut it short", "Play it faster"]
           }
         },
         {
@@ -7069,7 +7197,7 @@
           "says": "Two by two: the first one leans, and the second one is let go. It is called a sigh. What do you hear at the end of each pair?",
           "ask": {
             "ask": "At the end of each pair there is…",
-            "say": ["A little breath", "A strong blow", "A very long note"],
+            "say": ["A little gap: the second one is let go early", "A strong blow", "A very long note"],
             "music": "E5:0.5 D5:0.25 r:0.25 D5:0.5 C5:0.25 r:0.25 C5:0.5 B4:0.25 r:0.25 C5",
             "bpm": 72,
             "hear": true,
@@ -7106,11 +7234,17 @@
           "says": "Notes say what. Signs say how. And words say with what face! Nearly all of them are Italian."
         },
         {
-          "says": "Dolce: like the sweet taste. Cantabile: as if it were sung.",
+          "says": "Dolce, sweetly. Cantabile, as if it were sung. Con brio, with energy. Marcato, every note marked.",
           "ask": {
-            "ask": "For a lullaby you would write…",
-            "say": ["Dolce", "Marcato", "Con brio"],
-            "why": "Sweetly. Marcato would wake up the whole house."
+            "ask": "You want each note to have weight, and to be heard one by one. You write…",
+            "say": ["Marcato", "Dolce", "Cantabile"]
+          }
+        },
+        {
+          "says": "Espressivo, with expression. Sostenuto, holding each note. Tranquillo, calmly.",
+          "ask": {
+            "ask": "“Andante tranquillo” is…",
+            "say": ["At a walking pace, and calmly", "Slow, and very marked", "Fast, and with spirit"]
           }
         },
         {
@@ -7153,7 +7287,7 @@
           "says": "Rubato: “stolen time”. What does this tune do with its beat?",
           "ask": {
             "ask": "The beat…",
-            "say": ["Stretches and hurries, and gives it all back", "Is like a clock"],
+            "say": ["Is held back, and then runs", "Goes always the same, like a clock"],
             "music": "G4:1.5 A4:0.5 B4:0.5 C5:0.5 D5:1.5 E5:0.5 D5:0.5 C5:0.5 B4:0.75 A4:0.75 G4:1.5",
             "bpm": 84,
             "hear": true,
@@ -7215,10 +7349,10 @@
           }
         },
         {
-          "says": "A mordent is a bite: only once, and very quickly. Which one do you hear?",
+          "says": "A mordent is a bite: only once, and very quickly. Without a stroke it bites the note above; with a stroke through its sign, the one below. Listen to this one.",
           "ask": {
-            "ask": "The second note has…",
-            "say": ["A mordent: one quick bite", "A trill: a long shimmer", "Nothing"],
+            "ask": "It bites…",
+            "say": ["The note above", "The note below"],
             "music": "G4 C5:0.25 D5:0.25 C5:0.5 G4",
             "bpm": 92,
             "hear": true,
@@ -7236,7 +7370,7 @@
           }
         },
         {
-          "says": "What are they for? A harpsichord cannot hold a sound nor swell it. The ornament keeps the note alive, and points at it: look here!"
+          "says": "What are they for? They keep a note alive, and point at it: look here! They never change the beat."
         },
         {
           "says": "An ornament does not add time to the bar.",
@@ -7295,9 +7429,9 @@
           "says": "The sign of the turn is an S lying down. When you see it, go round: above, on it, below and on it."
         },
         {
-          "says": "Now, the most expressive one. Which of the two ends hurts a little before it rests?",
+          "says": "Now, the most expressive one. In one of the two ends, a note clashes a little before it rests. Which one?",
           "ask": {
-            "ask": "The one that hurts is…",
+            "ask": "It clashes in…",
             "say": ["The second one", "The first one"],
             "music": "E4 G4 C5:2 r:2 E4 G4 D5 C5",
             "bpm": 80,
@@ -7321,20 +7455,23 @@
           }
         },
         {
-          "says": "Leaning, or spark?",
+          "says": "Long or very quick? Listen to the note before each C.",
           "ask": {
-            "ask": "The small notes are…",
-            "say": ["Sparks", "Leaning notes"],
+            "ask": "That note is…",
+            "say": ["Very quick: an acciaccatura", "Long, leaning on the beat: an appoggiatura"],
             "music": "G4 B4:0.25 C5:0.75 G4 B4:0.25 C5:0.75",
             "bpm": 92,
             "hear": true
           }
         },
         {
-          "says": "And now?",
+          "says": "And now? Listen to the note before the C, and to the one before the E.",
           "ask": {
-            "ask": "The dissonant notes…",
-            "say": ["Lean, and let go", "Are sparks"],
+            "ask": "Those two notes are…",
+            "say": [
+              "Appoggiaturas: they lean on the beat, and go down",
+              "Acciaccaturas: they go by very quickly"
+            ],
             "music": "G4 D5 C5 G4 F4 E4:2",
             "bpm": 80,
             "hear": true,
@@ -7441,95 +7578,66 @@
       ]
     },
     {
-      "id": "instruments-that-lie",
-      "title": "Instruments that say another note",
+      "id": "too-low-too-high",
+      "title": "Too low, too high",
       "steps": [
         {
-          "says": "A clarinet reads C and a flute reads C. The clarinet sounds first. Is it the same note?",
+          "says": "A song goes lower than your instrument can.",
           "ask": {
-            "ask": "The clarinet has sounded…",
-            "say": ["A tone lower", "The same", "A tone higher"],
-            "music": "Bb4:2 C5:2",
-            "bpm": 72,
+            "ask": "What do you do?",
+            "say": [
+              "Play all of it an octave higher",
+              "Leave out the notes that you do not have",
+              "Raise only the lowest notes"
+            ],
+            "why": "If all of it moves together, the distances stay, and it is the same tune."
+          }
+        },
+        {
+          "says": "I play a beginning, and then I move it. How far?",
+          "ask": {
+            "ask": "The second time it is…",
+            "say": ["An octave higher", "A fifth higher", "Another tune"],
+            "music": "C4 E4 G4 E4 C4:2 r C5 E5 G5 E5 C5:2",
+            "bpm": 100,
             "hear": true,
-            "why": "The usual clarinet is “in B flat”: when it reads C, B flat sounds."
+            "why": "The same names, in another place."
           }
         },
         {
-          "says": "That is what “instrument in B flat” means: the note that sounds when they read a C. They are called transposing instruments."
-        },
-        {
-          "says": "The trumpet in B flat, too.",
+          "says": "An octave changes neither the names nor the signature. Any other distance changes both.",
           "ask": {
-            "ask": "It reads a G. What sounds?",
-            "say": ["F", "A", "G"],
-            "why": "A tone lower."
+            "ask": "A tune in C major, moved a fifth up, is in…",
+            "say": ["G major", "F major", "C major"],
+            "why": "And it needs its F sharp."
           }
         },
         {
-          "says": "The other way round now: we want a C to sound.",
+          "says": "One may also look for a key that is easier to read.",
           "ask": {
-            "ask": "What has to be written for a clarinet in B flat?",
-            "say": ["D", "B♭", "C"],
-            "why": "A tone higher, to make up for it."
+            "ask": "From E major, with four sharps, a tone down, you are in…",
+            "say": ["D major: two sharps", "F major: one flat", "A major: three sharps"]
           }
         },
         {
-          "says": "The French horn is in F: when it reads C, the F below sounds.",
-          "ask": {
-            "ask": "So it sounds lower by…",
-            "say": ["A perfect fifth", "A perfect fourth", "A tone"],
-            "why": "C, B, A, G, F: five names down."
-          }
-        },
-        {
-          "says": "The alto saxophone is in E flat.",
-          "ask": {
-            "ask": "It reads a C, and what sounds is…",
-            "say": ["E♭", "C", "B♭"],
-            "why": "The E flat below, a major sixth lower."
-          }
-        },
-        {
-          "says": "Why such a mess? So that whoever changes from one clarinet or saxophone to another keeps the same fingers for the same written note.",
-          "ask": {
-            "ask": "What changes from one to another is…",
-            "say": ["What sounds", "The fingers", "The clef"]
-          }
-        },
-        {
-          "says": "The flute wants to play a duet with a clarinet in B flat, in C major.",
-          "ask": {
-            "ask": "In which key does the clarinet read?",
-            "say": ["D major", "B flat major", "C major"],
-            "why": "A tone above C, with two sharps, so that both sound in C."
-          }
-        },
-        {
-          "says": "Be the clarinet: this is what it reads, in D…",
+          "says": "Here is a phrase in D.",
           "tune": {
-            "music": "D4 E4 F#4 D4 | F#4 G4 A4:2",
+            "music": "D5 B4 A4 F#4 | G4 E4 D4:2",
             "key": 2,
-            "bpm": 100,
+            "bpm": 92,
             "ways": ["listen", "touch"]
-          },
-          "hands": {
-            "right": ["k62", "k64", "k66", "k67", "k69"]
           }
         },
         {
-          "says": "…and this is what everybody hears, in C.",
+          "says": "And a tone lower, in C, for a deeper voice. The fingers change, and the tune does not.",
           "tune": {
-            "music": "C4 D4 E4 C4 | E4 F4 G4:2",
-            "bpm": 100,
+            "music": "C5 A4 G4 E4 | F4 D4 C4:2",
+            "bpm": 92,
             "ways": ["listen", "touch"]
-          },
-          "hands": {
-            "right": ["k60", "k62", "k64", "k65", "k67"]
           }
         },
         {
-          "says": "Grade four ends with a good read. Eyes ahead of your fingers!",
+          "says": "Course four ends with a good read. Eyes ahead of your fingers!",
           "drill": {
             "subject": "reading",
             "grade": 4,
@@ -7768,9 +7876,9 @@
           }
         },
         {
-          "says": "The drunken sailor, from grade three, was Dorian too.",
+          "says": "The drunken sailor, from course three, was Dorian too.",
           "ask": {
-            "ask": "Dorian is like a minor scale with…",
+            "ask": "Dorian is like a natural minor scale with…",
             "say": ["The sixth raised", "The second lowered", "The third raised"],
             "why": "If the third went up, it would not be minor any more."
           }
@@ -7789,7 +7897,7 @@
         {
           "says": "On the white keys, from E to E.",
           "ask": {
-            "ask": "Phrygian is like a minor scale with…",
+            "ask": "Phrygian is like a natural minor scale with…",
             "say": ["The second lowered", "The sixth raised", "The seventh raised"],
             "why": "E–F: a semitone at the very door."
           }
@@ -7834,7 +7942,7 @@
       "title": "Lydian and Mixolydian",
       "steps": [
         {
-          "says": "Two scales that are nearly major. What do you notice in the first one?",
+          "says": "Two scales that are nearly major. This is the first one.",
           "ask": {
             "ask": "Compared with a major scale…",
             "say": ["The fourth degree is higher", "The third degree is lower", "It is exactly the same"],
@@ -7895,14 +8003,6 @@
               "says": "Mixolydian: from G"
             }
           ]
-        },
-        {
-          "says": "And the two that are left with other names: from C it is the major scale; from A, the natural minor.",
-          "ask": {
-            "ask": "Which modes have a major third at the bottom?",
-            "say": ["Lydian and Mixolydian", "Dorian and Phrygian"],
-            "why": "F–A and G–B: four semitones. D–F and E–G, three."
-          }
         },
         {
           "says": "Careful: a mode can move house as well. The home here is D.",
@@ -7973,8 +8073,8 @@
         {
           "says": "Does this song use only those five notes? Listen for semitones.",
           "ask": {
-            "ask": "Amazing Grace is…",
-            "say": ["Pentatonic", "Chromatic"],
+            "ask": "Is Amazing Grace pentatonic?",
+            "say": ["Yes: five notes, and no semitone", "No: it has semitones"],
             "music": "D4 G4:2 B4:0.5 G4:0.5 B4:2 A4 G4:2 E4 D4:2",
             "bpm": 92,
             "hear": true,
@@ -8001,9 +8101,9 @@
           }
         },
         {
-          "says": "The blues adds one more note, and it hurts: E flat, between D and E. When does it come?",
+          "says": "The blues adds one more note, a sad one: E flat, between D and E. When does it come?",
           "ask": {
-            "ask": "It is…",
+            "ask": "The E flat is…",
             "say": ["The highest one", "The first one of all", "The last one"],
             "music": "A4 C5 D5 Eb5 D5 C5 A4:2",
             "bpm": 92,
@@ -8062,14 +8162,12 @@
           }
         },
         {
-          "says": "What does this chromatic scale imitate?",
+          "says": "On paper each of its notes needs a sign. Going up, each one is the one before, raised; coming down, the one before, lowered.",
           "ask": {
-            "ask": "It is like…",
-            "say": ["The wind, or an insect flying", "A march of soldiers"],
-            "music": "C5:0.25 C#5:0.25 D5:0.25 D#5:0.25 E5:0.25 F5:0.25 F#5:0.25 G5:0.25 G#5:0.25 G5:0.25 F#5:0.25 F5:0.25 E5:0.25 D#5:0.25 D5:0.25 C#5:0.25 C5",
-            "bpm": 112,
-            "hear": true,
-            "why": "Rimsky-Korsakov made a bumblebee fly like that."
+            "ask": "So, going up, it is usually written with…",
+            "say": ["Sharps", "Flats", "Naturals"],
+            "music": "G4 G#4 A4 A#4 B4",
+            "why": "And coming down, with flats: A, A flat, G."
           }
         },
         {
@@ -8079,21 +8177,14 @@
           }
         },
         {
-          "says": "Does it tell you where home is?",
+          "says": "Is there a note that sounds like the tonic?",
           "ask": {
-            "ask": "It sounds…",
-            "say": ["As if in a dream, without a home", "Like a full stop"],
+            "ask": "It sounds like the tonic…",
+            "say": ["None of them: all the steps are equal", "The first note", "The highest note"],
             "music": "C5:0.5 D5:0.5 E5:0.5 F#5:0.5 G#5:0.5 F#5:0.5 E5:0.5 D5:0.5 Bb4:0.5 G#4:0.5 Bb4:0.5 D5:0.5 E5:2",
             "bpm": 92,
             "hear": true,
             "why": "With all the steps equal, no note can say: here I rule. Debussy loved it."
-          }
-        },
-        {
-          "says": "The octave has twelve semitones, and each step takes two.",
-          "ask": {
-            "ask": "How many different notes are there in the whole-tone scale?",
-            "say": ["6", "7", "5"]
           }
         },
         {
@@ -8160,11 +8251,10 @@
           }
         },
         {
-          "says": "Then why not write G, and done? Because in a scale each letter has its turn.",
+          "says": "Then why not write G, and done? Because in a scale each letter has its turn: in G sharp minor, just before the last one comes some kind of F.",
           "ask": {
-            "ask": "In G sharp minor, the note below the tonic must be called…",
-            "say": ["F, with whatever signs it needs", "G"],
-            "why": "The seventh name is F. For it to be a semitone away, F double sharp."
+            "ask": "F sharp becomes F double sharp. It sounds…",
+            "say": ["A semitone higher", "A tone higher", "The same"]
           }
         },
         {
@@ -8197,17 +8287,6 @@
             "ask": "C flat is the same key as…",
             "say": ["B", "B flat", "D flat"],
             "why": "Between B and C there is only a semitone."
-          }
-        },
-        {
-          "says": "A spelling changes the meaning, not the sound: like “sea” and “see”. Do these two notes sound different?",
-          "ask": {
-            "ask": "They sound…",
-            "say": ["The same", "Different"],
-            "music": "G#4:2 Ab4:2",
-            "bpm": 69,
-            "hear": true,
-            "why": "G sharp wants to go up to A, and A flat, down to G."
           }
         },
         {
@@ -8259,9 +8338,9 @@
           }
         },
         {
-          "says": "And downwards: under middle C live B and A, with one line and with two.",
+          "says": "And downwards: just under the little line of middle C lives B, the lowest note of some flutes.",
           "staff": {
-            "music": "C4 B3 A3",
+            "music": "C4 B3 C4",
             "bpm": 80,
             "names": true
           }
@@ -8270,9 +8349,9 @@
           "says": "Which one is this?",
           "ask": {
             "ask": "This note is…",
-            "say": ["A", "B", "G"],
-            "music": "A3:4",
-            "why": "Two little lines, and the second one crosses it."
+            "say": ["B", "A", "C"],
+            "music": "B3:4",
+            "why": "It hangs from the little line of C."
           }
         },
         {
@@ -8395,14 +8474,14 @@
       "title": "Sisters of the seventh",
       "steps": [
         {
-          "says": "If all the thirds are minor, 3 and 3 and 3, this comes out. What film would you put it in?",
+          "says": "If all the thirds are minor, 3 and 3 and 3, this comes out.",
           "ask": {
-            "ask": "I would put it in one with…",
-            "say": ["A dark castle", "A picnic in the sun"],
+            "ask": "Does it rest?",
+            "say": ["No, it wants to go on", "Yes, it is at home"],
             "music": "B4 D5 F5 Ab5:2",
             "bpm": 84,
             "hear": true,
-            "why": "The diminished seventh: for two hundred years, the ghost of the opera."
+            "why": "The diminished seventh: it can go on to many places, and it stays in none."
           }
         },
         {
@@ -8416,12 +8495,12 @@
         {
           "says": "And this one: a major triad with a major seventh.",
           "ask": {
-            "ask": "It sounds…",
-            "say": ["Soft, like a sunset", "Terrible, like a storm"],
+            "ask": "Its last note, compared with the octave, is…",
+            "say": ["A semitone below", "A tone below", "In the same place"],
             "music": "C5 E5 G5 B5:2",
             "bpm": 84,
             "hear": true,
-            "why": "4, 7 and 11 semitones. Jazz and the French music of 1900 rest on it."
+            "why": "Eleven semitones from the first one; the octave has twelve."
           }
         },
         {
@@ -8439,7 +8518,7 @@
           ]
         },
         {
-          "says": "Which sister is this?",
+          "says": "Which kind of seventh is this?",
           "ask": {
             "ask": "It is the…",
             "say": ["Dominant seventh", "Major with a major seventh", "Diminished seventh"],
@@ -8499,10 +8578,10 @@
       "title": "The note that opens the door",
       "steps": [
         {
-          "says": "We go out from C. Do we sleep at home tonight?",
+          "says": "We begin in C major. Listen to where the tune rests at the end.",
           "ask": {
-            "ask": "We finish…",
-            "say": ["In another place, and at ease", "At home, on C"],
+            "ask": "At the end it rests…",
+            "say": ["On another tonic, G", "On the tonic of the beginning, C"],
             "music": "C4 E4 G4 E4 A4 G4 F#4 A4 G4:2",
             "bpm": 108,
             "hear": true,
@@ -8517,11 +8596,11 @@
           }
         },
         {
-          "says": "That F sharp was the leading note of the new home. Follow the leading note, and you will find the house.",
+          "says": "That F sharp was the leading note of the new home: a new sharp often is. A new flat is often its fourth degree.",
           "ask": {
             "ask": "In a piece in C, B flats appear. Probably we go to…",
             "say": ["F major", "G major", "E major"],
-            "why": "One flat: the neighbour on the left."
+            "why": "F, G, A, B flat: the fourth one. And one flat is the signature of F."
           }
         },
         {
@@ -8563,14 +8642,14 @@
           }
         },
         {
-          "says": "Visit, or move? Listen until the end. It begins on the tonic.",
+          "says": "It begins in C major, and a D sharp appears. Listen until the end.",
           "ask": {
-            "ask": "It was…",
-            "say": ["Only a visit", "A move"],
+            "ask": "That D sharp…",
+            "say": ["Only goes by: we are still in C major", "Takes us to another key"],
             "music": "C5 D5 D#5 E5 F5 D5 B4 G4 C5:2",
             "bpm": 108,
             "hear": true,
-            "why": "D sharp went by, and C went on being home."
+            "why": "It went up to E and was forgotten: the tune rests on C, as at the beginning."
           }
         },
         {
@@ -8596,7 +8675,7 @@
       "title": "A round trip",
       "steps": [
         {
-          "says": "Nearly all the pieces from 1650 to 1850 make the same journey. Put it in order.",
+          "says": "A great many pieces make the same journey. Put it in order.",
           "order": [
             {
               "says": "Show the home: the tonic"
@@ -8632,18 +8711,7 @@
           }
         },
         {
-          "says": "To go from one key to another without a jolt, one steps on a triad that belongs to both: a pivot, like a landing between two staircases."
-        },
-        {
-          "says": "C major and G major.",
-          "ask": {
-            "ask": "Which triad belongs to both?",
-            "say": ["A C E", "D F A", "G B D F"],
-            "why": "There is no F in it, neither natural nor sharp: nobody can say whose it is."
-          }
-        },
-        {
-          "says": "Step on the landing: C major, A C E, and out through D, F sharp, A to G.",
+          "says": "Out of C without a jolt: A, C, E belongs to both houses, and then D, F sharp, A opens the door of G.",
           "tune": {
             "music": "C4:0.5 E4:0.5 G4 A4:0.5 C5:0.5 E5 | D5:0.5 A4:0.5 F#4:0.5 D4:0.5 G4:2",
             "bpm": 80,
@@ -8813,11 +8881,10 @@
           ]
         },
         {
-          "says": "The letter to Elise is a rondo too.",
+          "says": "With letters: the refrain is A, and each adventure has another one.",
           "ask": {
-            "ask": "What comes back several times is…",
-            "say": ["The famous beginning", "The middle in F", "Nothing"],
-            "why": "Now you know why everybody remembers it."
+            "ask": "A–B–A–C–A is…",
+            "say": ["A rondo", "A ternary form", "A binary form"]
           }
         },
         {
@@ -8829,10 +8896,10 @@
           }
         },
         {
-          "says": "What has changed in this one?",
+          "says": "The theme was the song of the stars. Listen to this variation.",
           "ask": {
-            "ask": "This variation has…",
-            "say": ["More notes, round the same ones", "Another tune", "Fewer notes"],
+            "ask": "Compared with the theme, it has…",
+            "say": ["More notes, round the same ones", "Fewer notes", "Another tune"],
             "music": "C4:0.5 E4:0.5 C4:0.5 E4:0.5 G4:0.5 B4:0.5 G4:0.5 B4:0.5 A4:0.5 C5:0.5 A4:0.5 F4:0.5 G4:2",
             "bpm": 100,
             "hear": true,
@@ -8840,9 +8907,9 @@
           }
         },
         {
-          "says": "And in this one?",
+          "says": "Another variation of the same theme.",
           "ask": {
-            "ask": "This variation…",
+            "ask": "Compared with the theme, this one…",
             "say": ["Is in three", "Is in minor", "Goes backwards"],
             "music": "C4:2 C4 G4:2 G4 A4:2 A4 G4:3",
             "bpm": 144,
@@ -8851,9 +8918,9 @@
           }
         },
         {
-          "says": "And here?",
+          "says": "And one more variation.",
           "ask": {
-            "ask": "This variation…",
+            "ask": "Compared with the theme, this one…",
             "say": ["Is in minor", "Is in three", "Goes backwards"],
             "music": "C4 C4 G4 G4 Ab4 Ab4 G4:2 F4 F4 Eb4 Eb4 D4 D4 C4:2",
             "bpm": 92,
@@ -8902,20 +8969,20 @@
           }
         },
         {
-          "says": "Second character. How is it, compared with the first?",
+          "says": "The first theme, and after it the second. How is the second one?",
           "ask": {
-            "ask": "It is…",
+            "ask": "Compared with the first theme, the second one is…",
             "say": ["Calmer, and in another key", "The same", "Much louder and quicker"],
-            "music": "D5:2 B4 G4 A4:1.5 B4:0.5 G4:2 E5:2 C5 A4 B4 A4 G4:2",
+            "music": "C5 r:0.5 G4:0.5 C5 r:0.5 G4:0.5 C5:0.5 G4:0.5 C5:0.5 E5:0.5 G5 r D5:2 B4 G4 A4:1.5 B4:0.5 G4:2 E5:2 C5 A4 B4 A4 G4:2",
             "bpm": 112,
             "hear": true,
             "why": "It lives in G, the dominant. The two of them do not agree yet."
           }
         },
         {
-          "says": "Showing the two characters is the exposition.",
+          "says": "The first part, where the two themes are shown, is called the exposition.",
           "ask": {
-            "ask": "In a sonata in C major, the second theme first appears in…",
+            "ask": "In the exposition of a sonata in C major, the second theme is usually in…",
             "say": ["G major", "C major", "B major"],
             "why": "The dominant, as in all the journeys of that time."
           }
@@ -8935,7 +9002,7 @@
           "says": "And at last they come back: the recapitulation.",
           "ask": {
             "ask": "In the recapitulation, the second theme is in…",
-            "say": ["The home key, like the first", "The dominant again", "No key"],
+            "say": ["The main key, like the first one", "The dominant again", "A new key"],
             "why": "They have learnt to live in the same house. That is the end of the plot!"
           }
         },
@@ -8979,30 +9046,10 @@
     },
     {
       "id": "baroque-and-classical",
-      "title": "Wigs",
+      "title": "Dances and conversations",
       "steps": [
         {
-          "says": "The great ages, from the oldest to the newest.",
-          "order": [
-            {
-              "says": "Renaissance: until about 1600"
-            },
-            {
-              "says": "Baroque: from 1600 to 1750"
-            },
-            {
-              "says": "Classicism: until about 1820"
-            },
-            {
-              "says": "Romanticism: the rest of the 19th century"
-            },
-            {
-              "says": "The 20th century, and today"
-            }
-          ]
-        },
-        {
-          "says": "Baroque: a line that never stops to breathe, like a well-oiled machine.",
+          "says": "A Baroque score has hardly any signs: whoever played it knew what to do. Listen: quavers that never stop.",
           "tune": {
             "music": "G4:0.5 B4:0.5 D5:0.5 G5:0.5 F#5:0.5 D5:0.5 A4:0.5 D5:0.5 | E5:0.5 C5:0.5 G4:0.5 E5:0.5 D5:0.5 B4:0.5 G4:0.5 B4:0.5",
             "key": 1,
@@ -9011,43 +9058,33 @@
           }
         },
         {
-          "says": "Under it, a cello and a harpsichord played a bass with little numbers, and made up the chords.",
+          "says": "In them, slurs are few. Where there is none, each quaver has its tongue.",
           "ask": {
-            "ask": "That is…",
-            "say": ["The basso continuo", "The cadenza", "The rondo"],
-            "why": "The rhythm section of the 17th century."
+            "ask": "The quavers of a quick Baroque dance are usually played…",
+            "say": ["Light, and a little apart", "All joined, in one breath", "Heavy, all alike"],
+            "why": "As one walks when dancing: without dragging the feet."
           }
         },
         {
-          "says": "A Baroque suite: four dances.",
-          "order": [
-            {
-              "says": "Allemande: calm, in four"
-            },
-            {
-              "says": "Courante: it runs, in three"
-            },
-            {
-              "says": "Sarabande: slow and noble, in three"
-            },
-            {
-              "says": "Gigue: it hops, to finish"
-            }
-          ]
-        },
-        {
-          "says": "In France, equal quavers were played with a swing. How are these?",
+          "says": "Before the last note there is nearly always a trill, even if nobody has written it.",
           "ask": {
-            "ask": "Of each two…",
-            "say": ["The first one is longer", "Both are the same", "The second one is longer"],
-            "music": "G4 A4:0.5 B4 C5:0.5 D5 C5:0.5 B4 A4:0.5 G4:1.5",
-            "bpm": 132,
-            "hear": true,
-            "why": "They are called “notes inégales”, unequal notes. Jazz would discover them again!"
+            "ask": "In the Baroque, that trill usually begins…",
+            "say": [
+              "On the note above, leaning on it",
+              "On the written note, very quickly",
+              "On the note below"
+            ]
           }
         },
         {
-          "says": "Classicism: everything is clear, with question and answer, like a polite conversation. Haydn smiles.",
+          "says": "When a short phrase comes twice in a row, the second one is often an echo.",
+          "ask": {
+            "ask": "If nothing is written, you may play the second one…",
+            "say": ["Softer", "Faster", "More slowly"]
+          }
+        },
+        {
+          "says": "The Classical phrase talks: a question, and its answer. Each one has its breath, and ends softer than it began.",
           "tune": {
             "music": "C5:0.5 C5:0.5 E5:0.5 E5:0.5 | G5:0.5 G5:0.5 E5 | F5:0.5 F5:0.5 D5:0.5 D5:0.5 | B4:0.5 B4:0.5 G4",
             "meter": [2, 4],
@@ -9056,28 +9093,14 @@
           }
         },
         {
-          "says": "Baroque, or Classical?",
+          "says": "Two notes under one slur are a sigh. You know it already: one leans, and the other is let go.",
           "ask": {
-            "ask": "It sounds…",
-            "say": ["Baroque: it never stops", "Classical: short clear phrases"],
-            "music": "D5:0.5 G4:0.5 B4:0.5 D5:0.5 G5:0.5 D5:0.5 B4:0.5 G4:0.5 E5:0.5 G4:0.5 C5:0.5 E5:0.5 G5:0.5 E5:0.5 C5:0.5 G4:0.5",
-            "bpm": 108,
-            "hear": true
+            "ask": "The one with more weight is…",
+            "say": ["The first", "The second", "Neither: they are equal"]
           }
         },
         {
-          "says": "And now?",
-          "ask": {
-            "ask": "It sounds…",
-            "say": ["Classical: short clear phrases", "Baroque: it never stops"],
-            "music": "G4 B4 D5 r D5:0.5 C5:0.5 A4 F#4 r A4 C5 D5 r C5:0.5 B4:0.5 G4 G4 r",
-            "bpm": 126,
-            "hear": true,
-            "why": "It speaks, breathes, and answers itself."
-          }
-        },
-        {
-          "says": "Bow with your hand on your heart: the minuet that Bach’s family kept.",
+          "says": "A minuet: in each bar one beat with weight, and two light ones.",
           "tune": {
             "music": "D5 G4:0.5 A4:0.5 B4:0.5 C5:0.5 | D5 G4 G4 | E5 C5:0.5 D5:0.5 E5:0.5 F#5:0.5 | G5 G4 G4",
             "key": 1,
@@ -9090,10 +9113,10 @@
     },
     {
       "id": "romantic-and-after",
-      "title": "Storms and fog",
+      "title": "The long line",
       "steps": [
         {
-          "says": "Romanticism: the melody wants to say “I”. Long, singing, with sighs and wide leaps.",
+          "says": "The Romantic melody sings without hurry: long phrases, and wide leaps that one prepares with the air before getting there.",
           "tune": {
             "music": "E4 C5:1.5 B4:0.5 | A4:2 F5 E5 | D5:1.5 C5:0.5 B4 A4 | G#4:3",
             "bpm": 72,
@@ -9101,65 +9124,51 @@
           }
         },
         {
-          "says": "The Romantics loved legends, the night and far-off lands, and each country looked for its own songs.",
+          "says": "The crescendos of the Romantics may last for several bars.",
           "ask": {
-            "ask": "Which of these is Romantic?",
-            "say": ["Grieg, with his trolls", "Vivaldi, with his spring", "Haydn, with his surprise"],
-            "why": "Norway, 1875. Vivaldi is Baroque, and Haydn, Classical."
+            "ask": "A crescendo of four bars begins at piano. When its first bar ends, you are playing…",
+            "say": ["Still nearly soft", "Already very loud", "As loud as at the end"],
+            "why": "Whoever gives everything at the beginning has nothing left for the summit."
           }
         },
         {
-          "says": "Around 1900, in Paris, sounds become water and light. What scale is this?",
+          "says": "Allargando: slowing down, and with more sound. Morendo: dying away.",
           "ask": {
-            "ask": "It is…",
-            "say": ["Whole-tone", "Major", "Harmonic minor"],
-            "music": "G#5:0.5 F#5:0.5 E5:0.5 D5:0.5 C5:0.5 D5:0.5 E5:0.5 F#5:0.5 G#5:2",
-            "bpm": 92,
-            "hear": true,
-            "why": "Debussy: impressionism, as in the painters of his time."
+            "ask": "On the last line you read “allargando”. You…",
+            "say": ["Slow down, and give more sound", "Slow down, and fade out", "Hurry, and give more sound"]
           }
         },
         {
-          "says": "And then rhythm breaks its corset. What happens in this one?",
+          "says": "Scherzando, as if one were playing a game. Giocoso, full of joy.",
+          "ask": {
+            "ask": "For a “scherzando”, the notes should be…",
+            "say": ["Light and short", "Heavy and long", "Slow and joined"]
+          }
+        },
+        {
+          "says": "In the music of the last hundred years the accents move about. What happens in this one?",
           "ask": {
             "ask": "The strong beats come…",
             "say": ["At irregular distances", "Always every three", "Always every two"],
             "music": "C5 E4 E4 C5 E4 C5 E4 E4 C5 E4 E4 C5 E4 C5 E4 C5",
             "bpm": 176,
             "hear": true,
-            "why": "Stravinsky and Bartók, after 1910. You can count it in twos and threes."
+            "why": "You can count it in twos and threes, as in the bars of five and of seven."
           }
         },
         {
-          "says": "Four kinds of music you have met here. Put them by age, the oldest first.",
-          "order": [
-            {
-              "says": "Bach’s dances"
-            },
-            {
-              "says": "Mozart’s little night music"
-            },
-            {
-              "says": "Grieg’s trolls"
-            },
-            {
-              "says": "Joplin’s ragtime"
-            }
-          ]
-        },
-        {
-          "says": "Trust your ear: which age is this from?",
+          "says": "In jazz, equal quavers are not played equal. How are these?",
           "ask": {
-            "ask": "It is from about…",
-            "say": ["1900", "1720", "1600"],
-            "music": "C5:0.25 E5:0.5 G5:0.25 E5:0.5 C5:0.5 D5:0.25 F5:0.5 D5:0.25 B4 C5:0.25 E5:0.5 G5:0.25 E5:0.5 D5:0.5 C5:2",
-            "bpm": 60,
+            "ask": "Of each two…",
+            "say": ["The first one is longer", "Both are the same", "The second one is longer"],
+            "music": "G4 A4:0.5 B4 C5:0.5 D5 C5:0.5 B4 A4:0.5 G4:1.5",
+            "bpm": 132,
             "hear": true,
-            "why": "Syncopations against a march: ragtime."
+            "why": "It is called swing: they are written equal, and one plays them long and short."
           }
         },
         {
-          "says": "The great questions. In the library of the app you can listen to all these people.",
+          "says": "A few questions about everything in this course.",
           "drill": {
             "subject": "theory",
             "grade": 5,
@@ -9167,7 +9176,7 @@
           }
         },
         {
-          "says": "And Dvořák, who went to America and missed Bohemia. A Romantic to the bone.",
+          "says": "And to finish, Dvořák, who was far from home. One breath for each phrase.",
           "tune": {
             "music": "E4:0.75 G4:0.25 G4 E4:0.75 D4:0.25 C4 | D4:0.75 E4:0.25 G4:0.75 E4:0.25 D4:2",
             "meter": [4, 4],
@@ -9199,7 +9208,7 @@
           }
         },
         {
-          "says": "The first bar line comes after two quavers.",
+          "says": "It is counted in three, and the first bar line comes after two quavers.",
           "ask": {
             "ask": "It begins…",
             "say": ["With an upbeat, on the third beat", "On the first beat"],
@@ -9333,43 +9342,7 @@
           }
         },
         {
-          "says": "And now, a problem. This is what a cello plays, written with our clef. A cello sounds much lower than a flute.",
-          "tell": {
-            "music": "C3 E3 G3 C4",
-            "bpm": 70,
-            "hear": true,
-            "beats": [
-              {
-                "says": "Look at the first note. How many little lines does it need? Four. And a cello goes lower still.",
-                "notes": [0]
-              },
-              {
-                "says": "A whole page like that cannot be read: one would spend the day counting little lines.",
-                "notes": [0, 1, 2]
-              },
-              {
-                "says": "So another clef was made for it. The five lines are the same, but they have other names, lower ones, and the notes are inside again."
-              }
-            ]
-          }
-        },
-        {
-          "says": "Here is the same music, with the clef of the cello. Compare: where are the little lines now?",
-          "ask": {
-            "ask": "Why is there more than one clef?",
-            "say": [
-              "So that low and high instruments can be read without so many little lines",
-              "Because each country has its own",
-              "To make the page look nicer"
-            ],
-            "why": "Each instrument uses the one that leaves most of its notes inside the stave.",
-            "music": "C3 E3 G3 C4",
-            "clef": "F",
-            "bpm": 70
-          }
-        },
-        {
-          "says": "Ours is the treble one: that of the flute, the violin, and nearly any song. A slow tune by Dvořák, to read it calmly.",
+          "says": "There are other clefs, for much lower instruments. You will not need them here: all our music is in this one. A slow tune by Dvořák, to read it calmly.",
           "score": {
             "music": "B4:1.5 D5:0.5 D5:2 | B4:1.5 A4:0.5 G4:2 | A4:1.5 B4:0.5 D5:1.5 B4:0.5 | A4:4 | B4:1.5 D5:0.5 D5:2 | B4:1.5 A4:0.5 G4:2 | A4:1.5 B4:0.5 A4:1.5 G4:0.5 | G4:4",
             "meter": [4, 4],
@@ -9382,128 +9355,88 @@
       ]
     },
     {
-      "id": "the-other-clefs",
-      "title": "The other clefs",
+      "id": "three-landmarks",
+      "title": "Three landmarks",
       "steps": [
         {
-          "says": "Here is the one of the cello. It is called the bass clef, or the F clef. It is also that of the bassoon, the tuba, and the left hand of the piano.",
+          "says": "Counting from G each time is slow. Whoever reads well knows a few notes by sight, and jumps to the others from the nearest one.",
           "tell": {
-            "music": "F3 G3 A3 G3 | F3:4",
-            "clef": "F",
-            "bpm": 76,
+            "music": "G4 C5 F5 C5 | G4:4",
             "hear": true,
             "beats": [
               {
-                "says": "Long ago it was a letter F, and it has changed with the years. What matters are its two dots: they leave a line between them, the fourth.",
-                "sign": "clef"
-              },
-              {
-                "says": "That line is F. The same idea as before: the clef gives a name to one line.",
+                "says": "The first one you have already: G, on the second line, where the clef curls.",
                 "notes": [0, 4]
               },
               {
-                "says": "And from there one counts. A step up, G; another one, A.",
-                "notes": [1, 2]
-              }
-            ]
-          }
-        },
-        {
-          "says": "Careful: the eyes want to read it as always. Look at the clef first.",
-          "ask": {
-            "ask": "This note is…",
-            "say": ["F", "D", "G"],
-            "why": "It is on the fourth line, between the two dots. In our clef, that place is D.",
-            "music": "F3:4",
-            "clef": "F"
-          }
-        },
-        {
-          "says": "Count from the F.",
-          "ask": {
-            "ask": "This note is…",
-            "say": ["E", "C", "F"],
-            "why": "One step below F.",
-            "music": "E3:4",
-            "clef": "F"
-          }
-        },
-        {
-          "says": "Now a surprise. In our clef, middle C was below, on its own little line. Look where it is here.",
-          "tell": {
-            "music": "A3 B3 C4 B3 | A3:4",
-            "clef": "F",
-            "bpm": 76,
-            "beats": [
+                "says": "The second one is C, in the third space: just above the middle line.",
+                "notes": [1, 3]
+              },
               {
-                "says": "Above, and also on its own little line. It is the same C and the same key of the piano.",
+                "says": "And the third one, F, on the highest line.",
                 "notes": [2]
               },
               {
-                "says": "Middle C is the door between the two clefs: where one ends, the other begins. That is why a piano uses both.",
-                "notes": [2],
+                "says": "Listen to the three, and look at where each one lives.",
+                "notes": [0, 1, 2],
                 "hear": true
               }
             ]
           }
         },
         {
-          "says": "There is a third one, which you will hardly ever need. But you may meet it in an orchestra: it belongs to the viola.",
-          "tell": {
-            "music": "C4 D4 E4 D4 | C4:4",
-            "clef": "C",
-            "bpm": 76,
-            "hear": true,
-            "beats": [
-              {
-                "says": "It is the C clef. Two curves meet in the middle, and where they meet, on the third line, is C.",
-                "sign": "clef"
-              },
-              {
-                "says": "Middle C, again, and now right in the middle of the stave.",
-                "notes": [0, 4]
-              }
-            ]
+          "says": "Put each landmark in its place.",
+          "place": {
+            "notes": [67, 72, 77, 67, 77, 72]
           }
         },
         {
-          "says": "Three clefs, and each one names a line.",
+          "says": "Now the others, from the nearest landmark.",
           "ask": {
             "ask": "This note is…",
-            "say": ["C", "B", "G"],
-            "why": "The two curves meet on its line. In our clef, that place is B.",
-            "music": "C4:4",
-            "clef": "C"
+            "say": ["B", "D", "G"],
+            "music": "B4:4",
+            "why": "One step below the C of the third space."
           }
         },
         {
-          "says": "And the last one looks like ours, with a little 8 on top. Some recorder books use it.",
-          "tell": {
-            "music": "G5 A5 B5 A5 | G5:4",
-            "clef": "G8",
-            "hear": true,
-            "beats": [
-              {
-                "says": "The names are the same as in ours, in the same places: this is a G.",
-                "notes": [0, 4]
-              },
-              {
-                "says": "The 8 says only that it sounds an octave higher than it is written. Nothing changes for whoever reads.",
-                "sign": "clef"
-              }
-            ]
-          }
-        },
-        {
-          "says": "One last question, and the clef will have no secrets.",
+          "says": "And this one?",
           "ask": {
-            "ask": "You open a score that you have never seen. What do you look at first?",
-            "say": ["The clef, to know which line has a name", "The first note", "The last bar"],
-            "why": "Without the clef, the first note has no name."
+            "ask": "This note is…",
+            "say": ["E", "G", "D"],
+            "music": "E5:4",
+            "why": "One step below the F of the highest line."
           }
         },
         {
-          "says": "And now some music in ours, which is the one that you will read nearly always. The whole page, without hurry.",
+          "says": "And this one?",
+          "ask": {
+            "ask": "This note is…",
+            "say": ["D", "B", "E"],
+            "music": "D5:4",
+            "why": "One step above the C of the third space."
+          }
+        },
+        {
+          "says": "And this one?",
+          "ask": {
+            "ask": "This note is…",
+            "say": ["F", "A", "E"],
+            "music": "F4:4",
+            "why": "One step below the G of the clef."
+          }
+        },
+        {
+          "says": "All mixed, and never the same ones. Look for the nearest landmark, and jump.",
+          "drill": {
+            "subject": "reading",
+            "grade": 1,
+            "long": 8,
+            "only": ["name"]
+          }
+        },
+        {
+          "says": "And now some music with them. The whole page, without hurry.",
           "score": {
             "music": "E4 E4 F4 G4 | G4 F4 E4 D4 | C4 C4 D4 E4 | E4:1.5 D4:0.5 D4:2 | E4 E4 F4 G4 | G4 F4 E4 D4 | C4 C4 D4 E4 | D4:1.5 C4:0.5 C4:2",
             "meter": [4, 4],
@@ -9557,20 +9490,24 @@
         {
           "says": "Think of it before you go on.",
           "ask": {
-            "ask": "Another tune in G major. Which note will need a sharp?",
+            "ask": "Another tune in G major. Which note will be sharp?",
             "say": [
               "F, each time that it comes",
-              "G, which is the home note",
+              "G, each time that it comes",
               "A different one in each tune"
             ],
-            "why": "What needs the sharp is the scale, and the scale is the same for all the tunes in G major."
+            "why": "The sharp belongs to the scale, and all the tunes in G major use the same scale."
           }
         },
         {
           "says": "In a famous minuet in G there are fourteen F sharps in one page. Whoever copied it by hand could draw fourteen signs, one by one, and forget one. Musicians soon found something better.",
           "ask": {
-            "ask": "If every F of the page is sharp, what would you do?",
-            "say": ["Say it only once, at the beginning", "Write it on each F, always", "Not write any F"],
+            "ask": "How do you think they got rid of writing it on every F?",
+            "say": [
+              "Writing it once, at the beginning",
+              "Writing it only on the first F",
+              "Putting another note instead of F"
+            ],
             "why": "That is just what they did."
           }
         },
@@ -9635,7 +9572,7 @@
           }
         },
         {
-          "says": "Before you go, tell me in your own way what it is for.",
+          "says": "Before you go: what is the key signature for?",
           "ask": {
             "ask": "The key signature is there…",
             "say": [
@@ -9864,7 +9801,7 @@
         {
           "says": "Flats have their order, too: the first one is B, and the second one, E.",
           "ask": {
-            "ask": "Which notes change with two flats?",
+            "ask": "The key signature has two flats. Which notes are played flat?",
             "say": ["B and E", "F and C", "Only B"],
             "why": "B flat and E flat. F and C are for the sharps.",
             "music": "D5 Eb5 C5 Bb4",
@@ -9980,9 +9917,9 @@
         {
           "says": "Two scores that you have not read yet. Do the three looks. What does this signature say?",
           "ask": {
-            "ask": "Which note changes?",
-            "say": ["B: it is B flat", "F: it is F sharp", "None"],
-            "why": "One flat: that of B.",
+            "ask": "This key signature says that…",
+            "say": ["Every B is B flat", "Every F is F sharp", "There are neither sharps nor flats"],
+            "why": "There is one flat, and it is that of B.",
             "music": "A4 C5 A4 C5 | Bb4 Bb4 r Bb4",
             "key": -1,
             "meter": [4, 4],
@@ -10003,7 +9940,7 @@
         {
           "says": "The second one has two signs. Say them before you begin.",
           "ask": {
-            "ask": "Which notes change?",
+            "ask": "Which notes are played sharp?",
             "say": ["F and C", "B and E", "F and G"],
             "why": "The first sharp is always F, and the second one, C.",
             "music": "D5:2 C#5 B4 | A4 G4 F#4:2",

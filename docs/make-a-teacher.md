@@ -380,7 +380,7 @@ Nobody is locked out: a lesson can be skipped, and whoever starts the course fur
 
 ### Exams
 
-The academy already examines on reading, rhythm, theory and the positions of your instrument. In `exams`, beside `lessons`, go the ones that only you can write: its history, how it is taken care of, who wrote for it, the tunes of your course.
+The academy already examines on reading, rhythm, theory and the positions of your instrument. In `exams`, beside `lessons`, go the ones that only you can write: what to do when a note does not come out, which finger is the one that fails, how the instrument is taken care of, the tunes of your course.
 
 ```json
 "exams": [
@@ -408,7 +408,7 @@ The academy already examines on reading, rhythm, theory and the positions of you
 | `music` | One line of single notes, with their quarters: `G4 A4:0.5 B4:0.5 \| r:1 F#4:3`. Without a number, one quarter; `r` is a rest; `\|`, a bar line. `key` is the sharps, or the flats if negative, and `meter`, `[3, 4]` |
 | `hear`, `bpm` | With `"hear": true` it is not seen, but heard, at `bpm` quarters a minute |
 
-Ask what is worth knowing and has one answer. All of it is translated with the rest, in `es.json`.
+Ask what helps to play better, and has one answer: not who invented the instrument, nor in which year. In an exam the question comes alone, without the lesson, so say in it what it is about, in plain words, and read it to somebody who has not seen your course. All of it is translated with the rest, in `es.json`.
 
 ## 8. How they behave
 

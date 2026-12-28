@@ -49,8 +49,6 @@ export const EXAM: Record<string, string> = {
     '{0} preguntas, {1} para aprobar. Se puede repetir las veces que quieras, y nunca es igual.',
   'Begin the exam': 'Empezar el examen',
   'An exam?': '¿Un examen?',
-  'I think you are ready for it. If you would rather practise first, that is there too.':
-    'Creo que ya estás a punto. Si prefieres practicar antes, también se puede.',
   'Let us see': 'Vamos a verlo',
   'Another day': 'Otro día',
 
@@ -147,43 +145,50 @@ export const EXAM: Record<string, string> = {
   'The spaces, from below: {0}.': 'Los espacios, de abajo arriba: {0}.',
   'The lines, from below: {0}.': 'Las líneas, de abajo arriba: {0}.',
   'Which note is this?': '¿Qué nota es esta?',
-  'Where is {0}?': '¿Dónde está el {0}?',
-  'Which note is this, with that key signature?': '¿Qué nota es, con esa armadura?',
-  'The signature changes these, at any height: {0}.':
-    'La armadura cambia estas, estén a la altura que estén: {0}.',
-  'The signature only changes these: {0}.': 'La armadura solo cambia estas: {0}.',
-  'Which one is the last note?': '¿Cuál es la última nota?',
+  'On which staff is {0} written?': '¿En qué pentagrama está escrito un {0}?',
+  'Which note is this? Look at the key signature first.': '¿Qué nota es esta? Mira antes la armadura.',
+  'With this key signature these notes are always played so, high or low: {0}.':
+    'Con esta armadura, estas notas se tocan siempre así, graves o agudas: {0}.',
+  'With this key signature only these notes are altered: {0}.':
+    'Con esta armadura solo se alteran estas notas: {0}.',
+  'Which note is the last one? Mind the sharps and flats that came before.':
+    '¿Qué nota es la última? Ten en cuenta los sostenidos y bemoles que han salido antes.',
   'An accidental only lasts until the bar line: in the next bar it is over.':
     'Una alteración solo dura hasta la línea divisoria: en el compás siguiente ya no cuenta.',
   'An accidental lasts until the end of the bar, though it is not written again.':
     'Una alteración dura hasta el final del compás, aunque no se vuelva a escribir.',
-  'Which one says {0}?': '¿En cuál pone {0}?',
-  'Look only at the first note that is different in them.':
-    'Fíjate solo en la primera nota que sea distinta entre ellos.',
-  'Which one do you hear?': '¿Cuál es el que suena?',
+  'Where are these notes written: {0}?': '¿Dónde están escritas estas notas: {0}?',
+  'Compare them note by note, and leave out each one as soon as it does not match.':
+    'Compáralos nota a nota, y descarta cada uno en cuanto no coincida.',
+  'Listen. Which of these is being played?': 'Escucha. ¿Cuál de estos es el que suena?',
   'Follow it with a finger: does it go up or down, by step or by leap?':
     'Síguelo con el dedo: ¿sube o baja?, ¿de una en una o a saltos?',
-  'Which one sounds the same as this one?': '¿Cuál suena igual que esta?',
-  'They are the same key of a piano with two names. What changes is the scale they belong to.':
-    'Son la misma tecla del piano con dos nombres. Lo que cambia es la escala a la que pertenecen.',
+  'Which other note sounds the same as this one?': '¿Qué otra nota suena igual que esta?',
+  'It is one sound with two names. Which one is written depends on the scale of the piece.':
+    'Es un solo sonido con dos nombres. Cuál se escribe depende de la escala de la pieza.',
 
   /* Rhythm */
-  'Which rhythm do you hear?': '¿Qué ritmo suena?',
-  'Say it with the beat: the first bar decides it nearly always.':
-    'Dilo llevando el pulso: casi siempre lo decide el primer compás.',
+  'Listen. Which of these rhythms is being played?': 'Escucha. ¿Cuál de estos ritmos es el que suena?',
+  'Say it keeping the beat, and look for the place where they are different.':
+    'Dilo llevando el pulso, y busca el sitio donde se diferencian.',
   'Tap this rhythm, when the ticks before it are over.':
     'Marca este ritmo cuando acaben los golpes de entrada.',
   'Go slowly at home: first the beat with your foot, and then the rhythm over it.':
     'Hazlo despacio: primero el pulso con el pie, y luego el ritmo encima.',
-  'How many quarter notes does this rest last?': '¿Cuántas negras dura este silencio?',
-  'How many quarter notes does this note last?': '¿Cuántas negras dura esta nota?',
+  'If a quarter note is one beat, how many beats does this rest last?':
+    'Si la negra vale un pulso, ¿cuántos pulsos dura este silencio?',
+  'If a quarter note is one beat, how many beats does this note last?':
+    'Si la negra vale un pulso, ¿cuántos pulsos dura esta nota?',
   'It is {0}: {1}.': 'Es {0}: {1}.',
-  'What does this bar lack to be complete?': '¿Qué le falta a este compás para estar completo?',
+  'What is missing at the end of this bar to complete it?':
+    '¿Qué falta al final de este compás para completarlo?',
   'It has to add up to {0} eighth notes.': 'Tiene que sumar {0} corcheas.',
   'It has to add up to {0} quarter notes.': 'Tiene que sumar {0} negras.',
-  'Which meter is this bar in?': '¿En qué compás está?',
-  'Add up what it lasts, and look at how the beams are grouped.':
-    'Suma lo que dura, y mira cómo se agrupan las barras de las corcheas.',
+  'This bar is complete. Which meter is it in?': 'Este compás está completo. ¿Qué compás es?',
+  'Add up what it lasts: {0} eighth notes, and that is {1}.':
+    'Suma lo que dura: {0} corcheas, y eso es un {1}.',
+  'Add up what it lasts: {0} quarter notes, and that is {1}.':
+    'Suma lo que dura: {0} negras, y eso es un {1}.',
   'How many {0} fit in {1}?': '¿Cuántas {0} caben en {1}?',
   'Each figure lasts twice as long as the next one, and the dot adds half.':
     'Cada figura dura el doble que la siguiente, y el puntillo añade la mitad.',
@@ -207,7 +212,10 @@ export const EXAM: Record<string, string> = {
 
   /* Theory: the questions */
   'What does “{0}” mean in a score?': '¿Qué quiere decir «{0}» en una partitura?',
-  'What does this sign say?': '¿Qué dice este signo?',
+  'What does the sign that goes with these notes tell you to do?':
+    '¿Qué te manda hacer el signo que acompaña a estas notas?',
+  'What does the sign that goes with this note tell you to do?':
+    '¿Qué te manda hacer el signo que acompaña a esta nota?',
   '{0} shares its signature with {1}, three semitones higher.':
     '{0} comparte armadura con {1}, que está tres semitonos más arriba.',
   'With sharps, the tonic is a semitone above the last one: {0}.':
@@ -216,24 +224,25 @@ export const EXAM: Record<string, string> = {
   'One flat is F major: that one is learnt by heart.': 'Un bemol es Fa mayor: esa se aprende de memoria.',
   'Without sharps or flats: C major, or A minor.': 'Sin sostenidos ni bemoles: Do mayor, o La menor.',
   'What key signature does {0} have?': '¿Qué armadura tiene {0}?',
-  'Which minor key is this?': '¿Qué tonalidad menor es?',
-  'Which major key is this?': '¿Qué tonalidad mayor es?',
-  'What interval is there from one to the other?': '¿Qué intervalo hay de una a otra?',
+  'Of which minor key is this the key signature?': '¿De qué tonalidad menor es esta armadura?',
+  'Of which major key is this the key signature?': '¿De qué tonalidad mayor es esta armadura?',
+  'What interval is there between these two notes?': '¿Qué intervalo hay entre estas dos notas?',
   'Count the names, with both ends: {0}.': 'Cuenta los nombres, incluidos los dos extremos: {0}.',
-  'Which interval is this exactly?': '¿Qué intervalo es exactamente?',
-  '{0} names and {1} semitones: {2}.': '{0} nombres y {1} semitonos: {2}.',
+  'What is the full name of the interval between these two notes?':
+    '¿Cuál es el nombre completo del intervalo entre estas dos notas?',
+  'Counting names, {0}; counting semitones, {1}: {2}.':
+    'Contando nombres, {0}; contando semitonos, {1}: {2}.',
   'Which note is the {0} of {1}?': '¿Qué nota es la {0} de {1}?',
   'It is degree {0} of the scale: {1}.': 'Es el grado {0} de la escala: {1}.',
   'Which key is the relative of {0}?': '¿Cuál es el tono relativo de {0}?',
-  'They have the same signature, {0}, and their tonics are three semitones apart.':
-    'Tienen la misma armadura, {0}, y sus tónicas están a tres semitonos.',
-  'What arpeggio is this?': '¿Qué arpegio es este?',
-  'From its first note there are {0} semitones.': 'Desde su primera nota hay {0} semitonos.',
+  'They have the same key signature, and the minor one begins three semitones below.':
+    'Tienen la misma armadura, y la menor empieza tres semitonos más abajo.',
+  'What kind of chord is this, note by note?': '¿Qué clase de acorde es este, tocado nota a nota?',
+  'Semitones from its first note to each of the others: {0}.':
+    'Semitonos desde su primera nota hasta cada una de las otras: {0}.',
   'How do you read these notes, in order?': '¿Cómo se leen estas notas, en orden?',
   'Find the first one, and go from it by steps and leaps: it is faster than reading each one.':
     'Encuentra la primera, y sigue desde ella por pasos y saltos: es más rápido que leerlas una a una.',
-  'Which of them belongs to this time: {0}?': '¿Quién es de esta época: {0}?',
-  'In the library you can listen to them by style.': 'En la biblioteca puedes escucharlos por estilos.',
   'How is this note played? Press it on the instrument.':
     '¿Cómo se toca esta nota? Púlsala en el instrumento.',
   'Which note comes out like this?': '¿Qué nota sale así?',
@@ -257,11 +266,9 @@ export const EXAM: Record<string, string> = {
   'minor seventh': 'séptima menor',
   'major seventh': 'séptima mayor',
   'perfect octave': 'octava justa',
-  supertonic: 'supertónica',
   mediant: 'mediante',
   subdominant: 'subdominante',
   dominant: 'dominante',
-  submediant: 'superdominante',
   'leading note': 'sensible',
   major: 'mayor',
   minor: 'menor',
@@ -280,10 +287,7 @@ export const EXAM: Record<string, string> = {
   'very slow and broad': 'muy lento y amplio',
   'a little less fast than Allegro': 'algo menos rápido que Allegro',
   'lively and quick': 'vivo y rápido',
-  'a little quicker than Andante': 'algo más movido que Andante',
   'slow and solemn': 'lento y solemne',
-  'as fast as one can': 'lo más rápido que se pueda',
-  'a little less slow than Largo': 'algo menos lento que Largo',
   'slowing down little by little': 'cada vez más despacio',
   'getting faster little by little': 'cada vez más deprisa',
   'back to the speed of before': 'vuelve a la velocidad de antes',
@@ -291,19 +295,15 @@ export const EXAM: Record<string, string> = {
   'slower, from here on': 'menos movido, desde aquí',
   'held back at once': 'más despacio, de golpe',
   'taking time from some notes to give it to others': 'quitando tiempo a unas notas para dárselo a otras',
-  'pressing on, more and more urgent': 'apretando, con más y más urgencia',
-  'broader and louder at the same time': 'más ancho y más fuerte a la vez',
+  'slowing down, and with more sound': 'frenando, y con más sonido',
   'the beat stays the same though the meter changes': 'el pulso sigue igual aunque cambie el compás',
   soft: 'suave',
   loud: 'fuerte',
   'louder little by little': 'cada vez más fuerte',
   'softer little by little': 'cada vez más suave',
   'moderately loud': 'medio fuerte',
-  'suddenly soft': 'suave de repente',
   'a sudden accent on one note': 'un acento repentino en una nota',
   'dying away': 'apagándose, como si muriera',
-  'loud, and soft at once': 'fuerte, y enseguida suave',
-  'fading out, in sound and in speed': 'desvaneciéndose, en sonido y en velocidad',
   'joining the notes, without a break': 'ligando las notas, sin cortarlas',
   'short and detached': 'corto y separado',
   sweetly: 'con dulzura',
@@ -313,7 +313,7 @@ export const EXAM: Record<string, string> = {
   'with expression': 'con expresión',
   majestically: 'con majestad',
   'holding every note for its full length': 'manteniendo cada nota todo su valor',
-  'with spirit': 'con brío',
+  'with energy': 'con energía',
   playfully: 'jugando',
   calmly: 'con calma',
   'full of joy': 'con mucha alegría',
@@ -321,38 +321,50 @@ export const EXAM: Record<string, string> = {
   'it ends here': 'termina aquí',
   'back to the sign': 'vuelve al signo',
   'a last part, to finish': 'una última parte, para acabar',
-  'this movement is not played': 'este movimiento no se toca',
-  'on to the next movement without stopping': 'sigue con el movimiento siguiente sin parar',
-  'another way of playing it': 'otra manera de tocarlo',
   'everybody together': 'todos juntos',
 
   /* The signs */
   'Play softly': 'Tocar suave',
   'Play loudly': 'Tocar fuerte',
   'Breathe here': 'Respirar aquí',
-  'Only one breath and one tongue for both notes': 'Las dos notas con un solo aire y un solo golpe de lengua',
+  'Join both notes: the tongue only on the first one': 'Unir las dos notas: la lengua solo en la primera',
   'Play the note short': 'Tocar la nota corta',
-  'Hold the note longer than it lasts': 'Mantener la nota más de lo que dura',
+  'Hold the note longer than what is written': 'Alargar la nota más de lo que está escrito',
   'Play the note with more force than the others': 'Tocar la nota con más fuerza que las demás',
-  'Louder little by little': 'Cada vez más fuerte',
-  'Softer little by little': 'Cada vez más suave',
+  'Play louder little by little': 'Tocar cada vez más fuerte',
+  'Play softer little by little': 'Tocar cada vez más suave',
   'Hold the note for its full length': 'Mantener la nota todo su valor',
   'Play very softly': 'Tocar muy suave',
   'Play very loudly': 'Tocar muy fuerte',
-  'Alternate it quickly with the note above': 'Alternarla deprisa con la nota de arriba',
-  'The note, its neighbour and the note again, very quickly':
-    'La nota, su vecina y otra vez la nota, muy deprisa',
+  'Alternate the note, very quickly, with the one above': 'Alternar la nota, muy deprisa, con la de arriba',
+  'Play the note, its neighbour and the note again, very quickly':
+    'Tocar la nota, su vecina y otra vez la nota, muy deprisa',
   'Go around the note: above, on it, below and on it':
     'Rodear la nota: la de arriba, ella, la de abajo y ella',
-  'A sudden accent on this note': 'Un acento repentino en esta nota',
+  'Give a sudden accent to this note': 'Dar un acento repentino a esta nota',
 
   /* The rest, grade 1 */
-  'How many lines does a staff have?': '¿Cuántas líneas tiene un pentagrama?',
+  'How are the lines of the staff counted?': '¿Cómo se cuentan las líneas del pentagrama?',
+  'From the bottom up': 'De abajo arriba',
+  'From the top down': 'De arriba abajo',
+  'From the middle outwards': 'Desde la del medio hacia fuera',
+  'From left to right': 'De izquierda a derecha',
+  'The first one is the lowest: the higher a note is written, the higher it sounds.':
+    'La primera es la de abajo del todo: cuanto más arriba se escribe una nota, más aguda suena.',
+  'It makes it a little higher': 'La hace un poco más aguda',
+  'It makes it a little lower': 'La hace un poco más grave',
+  'It makes it longer': 'La hace más larga',
+  'It makes it louder': 'La hace más fuerte',
+  'It goes up to the note just beside it, by the smallest step there is.':
+    'Sube a la nota que tiene justo al lado, con el paso más pequeño que hay.',
+  'It makes it shorter': 'La hace más corta',
+  'It makes it softer': 'La hace más suave',
+  'It goes down to the note just beside it, by the smallest step there is.':
+    'Baja a la nota que tiene justo al lado, con el paso más pequeño que hay.',
   Five: 'Cinco',
   Four: 'Cuatro',
   Six: 'Seis',
   Seven: 'Siete',
-  'Five lines, and the four spaces between them.': 'Cinco líneas, y los cuatro espacios que hay entre ellas.',
   'What does the treble clef tell us?': '¿Qué nos dice la clave de sol?',
   'Where G is': 'Dónde está el Sol',
   'Where C is': 'Dónde está el Do',
@@ -362,14 +374,7 @@ export const EXAM: Record<string, string> = {
     'Se enrosca en la segunda línea, y esa línea es el Sol. Por eso se llama así.',
   'What does a sharp do to a note?': '¿Qué le hace un sostenido a una nota?',
   'Raises it a semitone': 'La sube un semitono',
-  'Lowers it a semitone': 'La baja un semitono',
-  'Makes it longer': 'La hace más larga',
-  'Makes it louder': 'La hace más fuerte',
-  'A semitone is the smallest step there is: from one key of a piano to the next.':
-    'El semitono es el paso más pequeño que hay: de una tecla del piano a la de al lado.',
   'What does a flat do to a note?': '¿Qué le hace un bemol a una nota?',
-  'Makes it shorter': 'La hace más corta',
-  'Makes it softer': 'La hace más suave',
   'What does a natural sign do?': '¿Qué hace un becuadro?',
   'Cancels a sharp or a flat': 'Anula un sostenido o un bemol',
   'Raises the note a semitone': 'Sube la nota un semitono',
@@ -397,44 +402,53 @@ export const EXAM: Record<string, string> = {
   'Back to the other dots, or to the beginning if there are none.':
     'Se vuelve a los otros puntos, o al principio si no los hay.',
   /* Grade 2 */
+  'Eight names, counting both ends: from one G to the next one.':
+    'Ocho nombres, contando los dos extremos: de un Sol al siguiente.',
+  'Between all the others there is a tone.': 'Entre todas las demás hay un tono.',
+  'What does a tie join?': '¿Qué une una ligadura de unión?',
+  'At the beginning of the staff, beside the clef, there is one sharp. Which notes are played sharp?':
+    'Al principio del pentagrama, junto a la clave, hay un sostenido. ¿Qué notas se tocan con sostenido?',
+  'Every F, high or low': 'Todos los Fa, agudos o graves',
+  'Only the F of the top line': 'Solo el Fa de la línea de arriba',
+  'Only the first F of each bar': 'Solo el primer Fa de cada compás',
+  'All the notes': 'Todas las notas',
+  'That sharp is always F sharp. It is written once, and it holds for all of them until the end.':
+    'Ese sostenido es siempre Fa sostenido. Se escribe una vez, y vale para todos hasta el final.',
   'What does a dot after a note do?': '¿Qué hace un puntillo detrás de una nota?',
   'Adds half of its length': 'Le añade la mitad de lo que dura',
   'Makes it twice as long': 'La hace el doble de larga',
   'Makes it short': 'La hace corta',
   'Adds one beat': 'Le añade un pulso',
-  'A dotted half note lasts two beats and one more: three.':
-    'Una blanca con puntillo dura dos pulsos y uno más: tres.',
-  'How long does an accidental last?': '¿Hasta cuándo dura una alteración?',
+  'A dotted quarter note lasts one beat and a half; a dotted half note, two and one more: three.':
+    'Una negra con puntillo dura un pulso y medio; una blanca con puntillo, dos y uno más: tres.',
+  'A sharp is written beside one note. How far does it hold?':
+    'Hay un sostenido escrito al lado de una nota. ¿Hasta dónde vale?',
   'Until the end of the bar': 'Hasta el final del compás',
   'Until the end of the piece': 'Hasta el final de la pieza',
   'Only for that note': 'Solo para esa nota',
-  'Until the next line': 'Hasta la línea siguiente',
-  'It serves for the same note at the same height. The bar line cancels it.':
-    'Vale para la misma nota a la misma altura. La línea divisoria la anula.',
+  'Until the end of the staff': 'Hasta el final del pentagrama',
+  'It holds for that same note, at that height, each time that it comes in the bar. The bar line cancels it.':
+    'Vale para esa misma nota, a esa altura, cada vez que salga en el compás. La línea divisoria lo anula.',
   'What is an octave?': '¿Qué es una octava?',
   'The distance from a note to the next one with the same name':
     'La distancia de una nota a la siguiente con el mismo nombre',
   'A group of eight bars': 'Un grupo de ocho compases',
   'A piece for eight': 'Una pieza para ocho',
   'A figure of eight beats': 'Una figura de ocho pulsos',
-  'Eight notes counting both ends, and twice the vibrations.':
-    'Ocho notas contando los dos extremos, y el doble de vibraciones.',
   'Between which notes is there only a semitone, with no sharps or flats?':
     '¿Entre qué notas hay solo un semitono, sin sostenidos ni bemoles?',
   'E–F and B–C': 'Mi–Fa y Si–Do',
   'C–D and F–G': 'Do–Re y Fa–Sol',
   'D–E and A–B': 'Re–Mi y La–Si',
   'E–F and A–B': 'Mi–Fa y La–Si',
-  'On a piano, they are the two places without a black key in between.':
-    'En el piano, son los dos sitios donde no hay tecla negra en medio.',
-  'What do 1 and 2 over the last bars mean?': '¿Qué quieren decir el 1 y el 2 sobre los últimos compases?',
-  'The first time, the one with 1; the second time, the one with 2':
-    'La primera vez, el del 1; la segunda, el del 2',
-  'Play them once and twice': 'Tocarlos una y dos veces',
-  'Two players take turns': 'Que dos personas se turnan',
-  'Count one and two': 'Contar uno y dos',
-  'On repeating, the bar with the 1 is skipped.': 'Al repetir, el compás del 1 se salta.',
-  'What joins a tie?': '¿Qué une una ligadura de unión?',
+  'At the end of a part that is repeated there is a bar with a 1 above, and another with a 2. How are they played?':
+    'Al final de una parte que se repite hay un compás con un 1 encima, y otro con un 2. ¿Cómo se tocan?',
+  'The first time, that of the 1; on repeating, only that of the 2':
+    'La primera vez, el del 1; al repetir, solo el del 2',
+  'Both of them, one after the other, both times': 'Los dos seguidos, las dos veces',
+  'That of the 1 once, and that of the 2 twice': 'El del 1 una vez, y el del 2 dos veces',
+  'One person plays that of the 1, and another that of the 2': 'Una persona el del 1, y otra el del 2',
+  'On repeating, one leaps over the bar with the 1.': 'Al repetir, se salta por encima del compás del 1.',
   'Two notes of the same height, which sound as one': 'Dos notas de la misma altura, que suenan como una',
   'Two different notes in one breath': 'Dos notas distintas en un solo aire',
   'Two bars that are repeated': 'Dos compases que se repiten',
@@ -449,11 +463,12 @@ export const EXAM: Record<string, string> = {
   'A breath is part of the music: it separates the phrases, as a comma does with words.':
     'La respiración es parte de la música: separa las frases, como una coma las palabras.',
   /* Grade 3 */
+  'Five tones and two semitones: ten, and two more.': 'Cinco tonos y dos semitonos: diez, y dos más.',
+  'What do C major and A minor have in common?': '¿Qué tienen en común Do mayor y La menor?',
   'How many semitones are there in an octave?': '¿Cuántos semitonos hay en una octava?',
   Twelve: 'Doce',
   Eight: 'Ocho',
   Ten: 'Diez',
-  'Seven white keys and five black ones.': 'Siete teclas blancas y cinco negras.',
   'How is a major scale built?': '¿Cómo se forma una escala mayor?',
   'Tone, tone, semitone, tone, tone, tone, semitone': 'Tono, tono, semitono, tono, tono, tono, semitono',
   'Tone, semitone, tone, tone, semitone, tone, tone': 'Tono, semitono, tono, tono, semitono, tono, tono',
@@ -461,7 +476,6 @@ export const EXAM: Record<string, string> = {
   'Semitone, tone, tone, tone, semitone, tone, tone': 'Semitono, tono, tono, tono, semitono, tono, tono',
   'The semitones are between the third and the fourth, and between the seventh and the eighth.':
     'Los semitonos están entre el tercero y el cuarto, y entre el séptimo y el octavo.',
-  'What do C major and A minor share?': '¿Qué comparten Do mayor y La menor?',
   'The key signature': 'La armadura',
   'The tonic': 'La tónica',
   'The dominant': 'La dominante',
@@ -479,11 +493,12 @@ export const EXAM: Record<string, string> = {
   'What is the name of the fifth degree of a scale?': '¿Cómo se llama el quinto grado de una escala?',
   'After the tonic, it is the one that rules most, and it always wants to go back to it.':
     'Después de la tónica, es la que más manda, y siempre quiere volver a ella.',
-  'In 6/8, how many beats does the bar have?': 'En 6/8, ¿cuántos pulsos tiene el compás?',
+  'At an ordinary speed, how many beats are felt in a bar of 6/8?':
+    'A una velocidad normal, ¿cuántos pulsos se sienten en un compás de 6/8?',
   'Two, of three eighth notes each': 'Dos, de tres corcheas cada uno',
   'Three, of two eighth notes each': 'Tres, de dos corcheas cada uno',
-  'It is counted in two and each beat is divided into three: a compound meter.':
-    'Se cuenta a dos y cada pulso se divide en tres: es un compás compuesto.',
+  'Only when it is very slow is it counted in six. Each beat is divided into three: it is a compound meter.':
+    'Solo se cuenta a seis cuando va muy lento. Cada pulso se divide en tres: es un compás compuesto.',
   'What is a syncopation?': '¿Qué es una síncopa?',
   'A note that begins on a weak part and goes on over a strong one':
     'Una nota que empieza en una parte débil y se prolonga sobre una fuerte',
@@ -507,37 +522,56 @@ export const EXAM: Record<string, string> = {
   'As in speech: it goes somewhere and it breathes at the end. Four or eight bars are usual.':
     'Como al hablar: va hacia algún sitio y respira al final. Lo normal son cuatro u ocho compases.',
   /* Grade 4 */
+  'Compared with the natural minor scale, which degree is higher in the harmonic one?':
+    'Comparada con la escala menor natural, ¿qué grado está más alto en la armónica?',
+  'Compared with the natural minor scale, which degrees are higher in the melodic one, going up?':
+    'Comparada con la escala menor natural, ¿qué grados están más altos en la melódica, al subir?',
+  'In a perfect cadence, from which chord to which does the music go?':
+    'En una cadencia perfecta, ¿de qué acorde a qué acorde va la música?',
+  'From the dominant to the tonic': 'De la dominante a la tónica',
+  'From the subdominant to the tonic': 'De la subdominante a la tónica',
+  'From the tonic to the dominant': 'De la tónica a la dominante',
+  'From the dominant to the sixth degree': 'De la dominante al sexto grado',
+  'Which cadence ends on the dominant, and leaves the phrase open?':
+    '¿Qué cadencia termina en la dominante y deja la frase abierta?',
+  'It is like a comma: something has to come after it.': 'Es como una coma: detrás tiene que venir algo.',
+  'In a deceptive cadence, which chord comes after the dominant?':
+    'En una cadencia rota, ¿qué acorde viene después de la dominante?',
+  'That of the sixth degree': 'El del sexto grado',
+  'That of the tonic': 'El de la tónica',
+  'That of the fourth degree': 'El del cuarto grado',
+  'That of the second degree': 'El del segundo grado',
+  'A bar with one beat too many': 'Un compás al que le sobra un pulso',
+  'Four notes under a slur. How many times does the tongue strike?':
+    'Cuatro notas bajo una ligadura. ¿Cuántas veces se da con la lengua?',
+  Once: 'Una',
+  'Four times': 'Cuatro',
+  Twice: 'Dos',
+  Never: 'Ninguna',
+  'Only on the first one: the same breath carries the others.':
+    'Solo en la primera: el mismo aire lleva a las demás.',
   'What is an appoggiatura?': '¿Qué es una apoyatura?',
   'A note that leans on the beat and then moves by step':
     'Una nota que se apoya en el pulso y luego pasa a la de al lado',
-  'A very fast note before the beat': 'Una nota muy rápida antes del pulso',
+  'A note that is played short and detached': 'Una nota que se toca corta y separada',
   'A note that is repeated': 'Una nota que se repite',
   'A note without a beat': 'Una nota sin pulso',
   'It takes its time from the note it leans on: usually half of it. That is where the expression is.':
     'Le quita tiempo a la nota en la que se apoya: normalmente la mitad. Ahí está la expresión.',
-  'What does the harmonic minor scale raise?': '¿Qué sube la escala menor armónica?',
   'The seventh degree': 'El séptimo grado',
   'The third degree': 'El tercer grado',
   'The sixth and the seventh degrees': 'El sexto y el séptimo grado',
   'The fourth degree': 'El cuarto grado',
   'So it has a leading note a semitone from the tonic, and that wide step from the sixth to the seventh.':
     'Así tiene una sensible a un semitono de la tónica, y ese paso tan ancho del sexto al séptimo.',
-  'And going up, what does the melodic minor scale raise?': 'Y al subir, ¿qué sube la escala menor melódica?',
   'The second and the third degrees': 'El segundo y el tercer grado',
   'Going down they return to their place, and it is the natural minor scale.':
     'Al bajar vuelven a su sitio, y es la escala menor natural.',
-  'Which chords make a perfect cadence?': '¿Qué acordes hacen una cadencia perfecta?',
-  'Dominant and tonic': 'Dominante y tónica',
-  'Subdominant and tonic': 'Subdominante y tónica',
-  'Tonic and dominant': 'Tónica y dominante',
-  'Dominant and sixth degree': 'Dominante y sexto grado',
   'It is the full stop of music.': 'Es el punto final de la música.',
-  'Which cadence stays in the air, as a comma?': '¿Qué cadencia se queda en el aire, como una coma?',
   'The half cadence': 'La semicadencia',
   'The perfect cadence': 'La cadencia perfecta',
   'The plagal cadence': 'La cadencia plagal',
   'The deceptive cadence': 'La cadencia rota',
-  'It stops on the dominant, and asks to go on.': 'Se para en la dominante, y pide seguir.',
   'What is a hemiola?': '¿Qué es una hemiola?',
   'Two bars of three that sound as three of two': 'Dos compases de tres que suenan como tres de dos',
   'A bar of five': 'Un compás de cinco',
@@ -558,34 +592,60 @@ export const EXAM: Record<string, string> = {
   'Music usually goes to neighbours: those with one sharp or flat more or less.':
     'La música suele ir a tonos vecinos: los que tienen una alteración más o menos.',
   /* Grade 5 */
-  'What is a cadenza?': '¿Qué es una cadencia de solista?',
+  'A piece in C major begins to have F sharps, and rests on G. Which key has it moved to?':
+    'En una pieza en Do mayor empiezan a salir Fa sostenidos, y la música descansa en Sol. ¿A qué tonalidad ha pasado?',
+  'To G major': 'A Sol mayor',
+  'To F major': 'A Fa mayor',
+  'To D minor': 'A Re menor',
+  'To none: it is still in C major': 'A ninguna: sigue en Do mayor',
+  'F sharp is the leading note of G. The new accidental tells which house one is going to.':
+    'Fa sostenido es la sensible de Sol. La alteración nueva dice a qué casa se va.',
+  'In a dominant seventh chord, where does the seventh usually move next?':
+    'En un acorde de séptima de dominante, ¿hacia dónde suele ir después la séptima?',
+  'Down, to the next note': 'Baja a la nota de al lado',
+  'Up, to the next note': 'Sube a la nota de al lado',
+  'Up, by a leap': 'Sube de un salto',
+  'It does not move': 'No se mueve',
+  'In G, B, D, F, the F goes down to E: that is where the phrase can rest.':
+    'En Sol, Si, Re, Fa, el Fa baja a Mi: ahí puede descansar la frase.',
+  'What does a double sharp do to a note?': '¿Qué le hace un doble sostenido a una nota?',
+  'Raises it a whole tone': 'La sube un tono entero',
+  'Takes away its sharp': 'Le quita el sostenido',
+  'Raises it an octave': 'La sube una octava',
+  'Two semitones. It is written when each degree of the scale has to keep its own name.':
+    'Dos semitonos. Se escribe para que cada grado de la escala conserve su nombre.',
+  'What does 8va over some notes mean?': '¿Qué quiere decir 8va encima de unas notas?',
+  'They are played an octave higher': 'Se tocan una octava más arriba',
+  'They are played eight times': 'Se tocan ocho veces',
+  'They are played faster': 'Se tocan más deprisa',
+  'They are left out': 'No se tocan',
+  'It saves many little lines. It ends where its dotted line does.':
+    'Ahorra muchas rayitas. Termina donde acaba su línea de puntos.',
+  'How are the five beats of 5/4 usually grouped?': 'En 5/4, ¿cómo se suelen agrupar los cinco pulsos?',
+  'Three and two, or two and three': 'Tres y dos, o dos y tres',
+  'All five equally strong': 'Los cinco igual de fuertes',
+  'Two and a half, twice': 'Dos y medio, dos veces',
+  'All five without any accent': 'Los cinco sin ningún acento',
+  'The second accent tells which of the two it is.': 'El segundo acento dice cuál de las dos es.',
+  'From D to D, without sharps or flats. Scarborough Fair is in this mode.':
+    'De Re a Re, sin sostenidos ni bemoles. Scarborough Fair está en este modo.',
+  'From G to G, without sharps or flats. It is everywhere in the music of Ireland.':
+    'De Sol a Sol, sin sostenidos ni bemoles. Está por todas partes en la música de Irlanda.',
+  'In a concerto, what is the cadenza?': 'En un concierto, ¿qué es la cadencia, o «cadenza»?',
   'A passage for the soloist alone, free in time': 'Un pasaje para el solista a solas, libre de tiempo',
-  'The end of every phrase': 'El final de cada frase',
+  'The first time that the orchestra plays': 'La primera vez que toca la orquesta',
   'A melody of the orchestra': 'Una melodía de la orquesta',
   'A passage that is repeated twice': 'Un pasaje que se repite dos veces',
   'It usually comes just before the end of a movement, while the orchestra waits.':
     'Suele llegar justo antes del final de un movimiento, mientras la orquesta espera.',
-  'Which mode is like a minor scale with its sixth degree raised?':
-    '¿Qué modo es como una escala menor con el sexto grado subido?',
+  'Which mode is like a natural minor scale with its sixth degree raised?':
+    '¿Qué modo es como una escala menor natural con el sexto grado subido?',
   Dorian: 'Dórico',
   Phrygian: 'Frigio',
   Lydian: 'Lidio',
   Mixolydian: 'Mixolidio',
-  Locrian: 'Locrio',
-  'On the white keys, from D to D. Scarborough Fair is in this mode.':
-    'En las teclas blancas, de Re a Re. Scarborough Fair está en este modo.',
   'Which mode is like a major scale with its seventh degree lowered?':
     '¿Qué modo es como una escala mayor con el séptimo grado bajado?',
-  'On the white keys, from G to G. It is everywhere in the music of Ireland.':
-    'En las teclas blancas, de Sol a Sol. Está por todas partes en la música de Irlanda.',
-  'Which are the parts of a movement in sonata form?':
-    '¿Cuáles son las partes de un movimiento en forma sonata?',
-  'Exposition, development and recapitulation': 'Exposición, desarrollo y reexposición',
-  'Theme and variations': 'Tema y variaciones',
-  'Minuet, trio and minuet': 'Minueto, trío y minueto',
-  'Prelude and fugue': 'Preludio y fuga',
-  'It shows two themes, plays with them, and brings them back in the home key.':
-    'Presenta dos temas, juega con ellos, y los trae de vuelta en el tono de casa.',
   'What is a rondo?': '¿Qué es un rondó?',
   'A piece whose refrain comes back between different episodes':
     'Una pieza cuyo estribillo vuelve entre episodios distintos',
@@ -593,35 +653,7 @@ export const EXAM: Record<string, string> = {
   'A dance in three': 'Una danza a tres',
   'A piece without a key': 'Una pieza sin tonalidad',
   'A B A C A: the refrain always comes home.': 'A B A C A: el estribillo siempre vuelve a casa.',
-  'Where does a deceptive cadence go from the dominant?': '¿Adónde va una cadencia rota desde la dominante?',
-  'To the sixth degree': 'Al sexto grado',
-  'To the tonic': 'A la tónica',
-  'To the fourth degree': 'Al cuarto grado',
-  'To the second degree': 'Al segundo grado',
   'The ear waits for the tonic and gets its relative.': 'El oído espera la tónica y le llega su relativo.',
-  'In the Baroque, how are equal eighth notes played in the French style?':
-    'En el Barroco, ¿cómo se tocan las corcheas iguales en el estilo francés?',
-  'Unequal: the first of each two longer': 'Desiguales: la primera de cada dos, más larga',
-  'All staccato': 'Todas en staccato',
-  'Faster and faster': 'Cada vez más deprisa',
-  'In triplets, leaving out the second one': 'En tresillos, quitando la segunda',
-  'They are the notes inégales. They go by step and in moderate movements.':
-    'Son las notes inégales. Se hacen por grados conjuntos y en movimientos moderados.',
-  'What is the basso continuo?': '¿Qué es el bajo continuo?',
-  'A bass with figures from which the chords are made up':
-    'Un bajo con cifras a partir de las cuales se improvisan los acordes',
-  'A very long bass note': 'Una nota muy larga en el bajo',
-  'The lowest voice of a choir': 'La voz más grave de un coro',
-  'A bass that repeats the same bars': 'Un bajo que repite los mismos compases',
-  'A cello plays the line, and a harpsichord fills in the harmony. The one that repeats is an ostinato.':
-    'Un violonchelo toca la línea, y un clave rellena la armonía. El que se repite es un ostinato.',
-  'Which is the usual order of a Baroque suite?': '¿Cuál es el orden habitual de una suite barroca?',
-  'Allemande, courante, sarabande and gigue': 'Alemanda, corrente, zarabanda y giga',
-  'Allegro, adagio, minuet and rondo': 'Allegro, adagio, minueto y rondó',
-  'Prelude, fugue, aria and choral': 'Preludio, fuga, aria y coral',
-  'Gigue, sarabande, courante and allemande': 'Giga, zarabanda, corrente y alemanda',
-  'Between the sarabande and the gigue there was room for minuets, bourrées or gavottes.':
-    'Entre la zarabanda y la giga cabían minuetos, bourrées o gavotas.',
   /* The marks of the works */
   'Reading, rhythm, theory, positions and works, by grades':
     'Lectura, ritmo, teoría, posiciones y obras, por grados',

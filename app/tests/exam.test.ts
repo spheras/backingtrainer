@@ -60,7 +60,6 @@ const ABOUT: About = {
   notes: [62, 64, 65, 67, 69, 71, 72, 74],
   call: (m) => `n${m}`,
   alike: (a, b) => (a === 62 && b === 74) || (a === 74 && b === 62),
-  people: { Baroque: ['Bach', 'Handel'], Classical: ['Mozart', 'Haydn'], Romantic: ['Schubert', 'Brahms'] },
 };
 const each = (f: (l: Question[], at: string) => void, seeds = 25) => {
   for (const s of SUBJECTS)

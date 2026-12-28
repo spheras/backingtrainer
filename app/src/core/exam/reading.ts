@@ -33,7 +33,7 @@ const findIt: Make = (g, r) => {
   return {
     kind: 'pick',
     topic: 'find',
-    ask: t('Where is {0}?', say(x)),
+    ask: t('On which staff is {0} written?', say(x)),
     ...r.among(
       { music: only(x) },
       others.map((k) => ({ music: only(at(k)) })),
@@ -56,12 +56,15 @@ const inKey: Make = (g, r) => {
   return {
     kind: 'pick',
     topic: 'key',
-    ask: t('Which note is this, with that key signature?'),
+    ask: t('Which note is this? Look at the key signature first.'),
     music: only(x, { fifths }),
     ...r.among({ text: say(x) }, texts(others)),
     why: x.alter
-      ? t('The signature changes these, at any height: {0}.', altered(fifths).join(', '))
-      : t('The signature only changes these: {0}.', altered(fifths).join(', ')),
+      ? t(
+          'With this key signature these notes are always played so, high or low: {0}.',
+          altered(fifths).join(', '),
+        )
+      : t('With this key signature only these notes are altered: {0}.', altered(fifths).join(', ')),
   };
 };
 /** An accidental and how far it goes */
@@ -79,7 +82,7 @@ const lasts: Make = (g, r) => {
   return {
     kind: 'pick',
     topic: 'lasts',
-    ask: t('Which one is the last note?'),
+    ask: t('Which note is the last one? Mind the sharps and flats that came before.'),
     music: { bars, meter: [4, 4], end: 'plain' },
     ...r.among(
       { text: say(last) },
@@ -116,13 +119,13 @@ const wordsOf: Make = (g, r) => {
   return {
     kind: 'pick',
     topic: 'words',
-    ask: t('Which one says {0}?', l.map(say).join(' · ')),
+    ask: t('Where are these notes written: {0}?', l.map(say).join(' · ')),
     ...r.among(
       { music: line(l) },
       Array.from({ length: 12 }, () => ({ music: line(moved(l, r)) })),
       2,
     ),
-    why: t('Look only at the first note that is different in them.'),
+    why: t('Compare them note by note, and leave out each one as soon as it does not match.'),
   };
 };
 /** Several in a row, as they are read when playing. From the third grade on, with a key signature */
@@ -139,7 +142,10 @@ const inOrder: Make = (g, r) => {
     music: { ...line(keyed(l)), ...(f ? { fifths: f } : {}) },
     ...r.among({ text: names(l) }, texts(Array.from({ length: 16 }, () => names(moved(l, r))))),
     why: f
-      ? t('The signature changes these, at any height: {0}.', altered(f).join(', '))
+      ? t(
+          'With this key signature these notes are always played so, high or low: {0}.',
+          altered(f).join(', '),
+        )
       : t('Find the first one, and go from it by steps and leaps: it is faster than reading each one.'),
   };
 };
@@ -148,7 +154,7 @@ const byEar: Make = (g, r) => {
   return {
     kind: 'pick',
     topic: 'ear',
-    ask: t('Which one do you hear?'),
+    ask: t('Listen. Which of these is being played?'),
     heard: {
       bpm: 84,
       notes: l.map((x, i): [number, number, number] => [i, i === l.length - 1 ? 2 : 1, midiOf(x)]),
@@ -192,10 +198,10 @@ const twins: Make = (_, r) => {
   return {
     kind: 'pick',
     topic: 'twins',
-    ask: t('Which one sounds the same as this one?'),
+    ask: t('Which other note sounds the same as this one?'),
     music: only(x),
     ...r.among({ text: say(right) }, texts(wrong.map(say))),
-    why: t('They are the same key of a piano with two names. What changes is the scale they belong to.'),
+    why: t('It is one sound with two names. Which one is written depends on the scale of the piece.'),
   };
 };
 

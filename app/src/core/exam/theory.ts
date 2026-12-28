@@ -46,7 +46,10 @@ const mark: Make = (g, r) => {
   return {
     kind: 'pick',
     topic: 'mark',
-    ask: t('What does this sign say?'),
+    ask:
+      bar.length > 1
+        ? t('What does the sign that goes with these notes tell you to do?')
+        : t('What does the sign that goes with this note tell you to do?'),
     music: { bars: [bar], end: 'plain' },
     ...r.among({ text: t(x.means) }, texts(others.map((y) => t(y.means)))),
   };
@@ -63,7 +66,8 @@ const know: Make = (g, r) => {
 };
 /** Which key it is, from its signature, or the other way round */
 const keyOf: Make = (g, r) => {
-  const most = KEYS[g],
+  // The second course reads with two, and gives a name only to the keys of its scales: C, G and F
+  const most = g < 3 ? 1 : KEYS[g],
     f = r.int(-most, most),
     low = g > 2 && r.dice() < 0.5,
     name = low ? minor : major,
@@ -72,7 +76,8 @@ const keyOf: Make = (g, r) => {
         .map((d) => f + d)
         .filter((x) => Math.abs(x) <= Math.max(3, most) && Math.abs(x) < 8),
     ),
-    back = r.dice() < 0.4,
+    // Without sharps or flats there is nothing drawn to ask about
+    back = !f || r.dice() < 0.4,
     whyKey = low
       ? t('{0} shares its signature with {1}, three semitones higher.', minor(f), major(f))
       : f > 0
@@ -93,7 +98,9 @@ const keyOf: Make = (g, r) => {
     : {
         kind: 'pick',
         topic: 'signature',
-        ask: low ? t('Which minor key is this?') : t('Which major key is this?'),
+        ask: low
+          ? t('Of which minor key is this the key signature?')
+          : t('Of which major key is this the key signature?'),
         music: { bars: [[{ n: null, d: 4 }]], fifths: f, end: 'plain' },
         ...r.among({ text: name(f) }, texts(others.map(name))),
         why: whyKey,
@@ -123,7 +130,9 @@ const above = (x: Name, steps: number, semitones: number, most = 1): Name | null
 };
 const interval: Make = (g, r) => {
   const x = at(r.int(row(of('C4')), row(of('C5'))), g > 3 && r.dice() < 0.5 ? r.one([1, -1]) : 0),
-    [steps, semi, name] = r.one(INTERVALS),
+    // The diminished fifth comes with the triads
+    known = INTERVALS.filter(([, , n]) => g > 3 || n !== 'diminished fifth'),
+    [steps, semi, name] = r.one(known),
     y = above(x, steps, semi);
   if (!y) return null;
   // One after the other, as they are played: these are instruments of a single voice
@@ -140,7 +149,7 @@ const interval: Make = (g, r) => {
     return {
       kind: 'pick',
       topic: 'interval',
-      ask: t('What interval is there from one to the other?'),
+      ask: t('What interval is there between these two notes?'),
       music,
       ...r.among(
         { text: t(SIZES[steps]) },
@@ -151,22 +160,20 @@ const interval: Make = (g, r) => {
         Array.from({ length: steps + 1 }, (_, i) => say(at(row(x) + i))).join(', '),
       ),
     };
-  const near = INTERVALS.filter(([s, , n]) => n !== name && Math.abs(s - steps) < 2).map(([, , n]) => t(n));
+  const near = known.filter(([s, , n]) => n !== name && Math.abs(s - steps) < 2).map(([, , n]) => t(n));
   return {
     kind: 'pick',
     topic: 'interval',
-    ask: t('Which interval is this exactly?'),
+    ask: t('What is the full name of the interval between these two notes?'),
     music,
     ...r.among({ text: t(name) }, texts(near)),
-    why: t('{0} names and {1} semitones: {2}.', steps + 1, semi, t(name)),
+    why: t('Counting names, {0}; counting semitones, {1}: {2}.', steps + 1, semi, t(name)),
   };
 };
+/** Those that are of use when playing: the names of the others serve for nothing */
 const DEGREES: [number, string][] = [
-  [1, 'supertonic'],
-  [2, 'mediant'],
   [3, 'subdominant'],
   [4, 'dominant'],
-  [5, 'submediant'],
   [6, 'leading note'],
 ];
 const SCALE = [0, 2, 4, 5, 7, 9, 11];
@@ -177,7 +184,7 @@ const tonicOf = (f: number, low = false): Name => {
 const degree: Make = (g, r) => {
   const most = KEYS[g] - (g > 4 ? 1 : 0),
     f = r.int(-most, most),
-    [k, name] = r.one(DEGREES.filter(([d]) => g > 3 || d === 4 || d === 3 || d === 6)),
+    [k, name] = r.one(DEGREES),
     x = above(tonicOf(f), k, SCALE[k], 2)!,
     others = [1, 2, 3, 4, 5, 6].filter((d) => d !== k).map((d) => say(above(tonicOf(f), d, SCALE[d], 2)!));
   return {
@@ -206,7 +213,7 @@ const relative: Make = (g, r) => {
       { text: to(f) },
       texts([1, -1, 2, -2, 3, -3].filter((d) => Math.abs(f + d) < 8).map((d) => to(f + d))),
     ),
-    why: t('They have the same signature, {0}, and their tonics are three semitones apart.', signs(f)),
+    why: t('They have the same key signature, and the minor one begins three semitones below.'),
   };
 };
 const CHORDS: [number, string, [number, number][]][] = [
@@ -279,34 +286,20 @@ const arpeggio: Make = (g, r) => {
   return {
     kind: 'pick',
     topic: 'arpeggio',
-    ask: t('What arpeggio is this?'),
+    ask: t('What kind of chord is this, note by note?'),
     music: { bars: [[x, ...(l as Name[])].map((y) => ({ n: spell(y), d: 1 }))], end: 'plain' },
     ...r.among(
       { text: t(name) },
       texts(CHORDS.filter(([k, n]) => n !== name && k <= Math.max(4, g)).map(([, n]) => t(n))),
     ),
-    why: t('From its first note there are {0} semitones.', up.map(([, d]) => d).join(', ')),
+    why: t('Semitones from its first note to each of the others: {0}.', up.map(([, d]) => d).join(', ')),
   };
 };
-const whose: Make = (_, r, a) => {
-  const styles = Object.keys(a.people).filter((s) => a.people[s].length);
-  if (styles.length < 3) return null;
-  const s = r.one(styles),
-    others = styles.filter((x) => x !== s).flatMap((x) => a.people[x]);
-  return {
-    kind: 'pick',
-    topic: 'whose',
-    ask: t('Which of them belongs to this time: {0}?', t(s)),
-    ...r.among({ text: r.one(a.people[s]) }, texts(others)),
-    why: t('In the library you can listen to them by style.'),
-  };
-};
-
 export const THEORY: Subject = {
   id: 'theory',
   name: 'Theory',
   says: 'Signs and words of the score, scales, intervals and forms',
-  by: { word, mark, fact: know, signature: keyOf, interval, degree, relative, arpeggio, whose, fits },
+  by: { word, mark, fact: know, signature: keyOf, interval, degree, relative, arpeggio, fits },
   plan: {
     1: [
       [know, 4],
@@ -341,14 +334,13 @@ export const THEORY: Subject = {
       [relative, 1],
     ],
     5: [
-      [know, 3],
+      [know, 4],
       [word, 1],
       [keyOf, 1],
       [interval, 1],
       [degree, 1],
       [arpeggio, 1],
       [relative, 1],
-      [whose, 1],
     ],
   },
 };

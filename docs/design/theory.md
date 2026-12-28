@@ -22,6 +22,12 @@ It is Maestro Tutti, the head of the academy, who already opens the door and pre
 - Some topics have a test of their own (`test`; `core/exam/topic.ts`), partly written by a rule and partly drawn from a bank. Where there is none, its lessons are enough.
 - Any topic can be opened at any moment to go over it. **Nobody is locked out**: one is told what is missing, and decides.
 
+## Only what one uses
+
+There is one clef, the treble one, because it is the one that every instrument of the academy reads. The course says once that there are others. The bass clef and those of C come when a teacher brings an instrument that needs them, and not before. In the same way there is nothing about composers, dates, or how instruments that nobody learns here are written. What is worth asking is told in [exams.md](exams.md#what-is-worth-asking), and it holds for what is worth teaching.
+
+Still to be written, and it is all used: common time and cut time with their signs, pages of 12/8, an accidental that crosses the bar line on a tie or that does not count in another octave, courtesy accidentals, a key signature that changes in the middle of a piece, *fp*, *simile*, and dots under a slur.
+
 ## Side by side with the instrument
 
 Everybody who enrols learns two things: theory, which is the same for all, and an instrument.

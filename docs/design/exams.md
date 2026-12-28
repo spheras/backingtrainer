@@ -19,11 +19,32 @@ Built on 2026-12-27. The class said what to play and listened to it, and nothing
 | A subject | A file with a `Subject` and a line in `SUBJECTS` (`core/exam/index.ts`). The hall, the grades, the certificates and the proposals come by themselves |
 | A way of answering | A `kind` in `question.ts` and how it looks in `ui/Question.vue` |
 
-**Of a teacher.** `exams` in `teacher.json`: a bank of questions written by hand, about anything (the history of their instrument, how it is taken care of, the tunes of the course), from which some are drawn each time. With a drawing, or a line of music that is seen or heard. See [make-a-teacher.md](../make-a-teacher.md#exams).
+**Of a teacher.** `exams` in `teacher.json`: a bank of questions written by hand, about what one needs to know to play that instrument (what to do when something does not come out, how it is taken care of, the tunes of the course), from which some are drawn each time. With a drawing, or a line of music that is seen or heard. See [make-a-teacher.md](../make-a-teacher.md#exams).
 
 **The works** (`core/audition.ts`). The best exam is to play. When a work is played from the first bar to the last, with the microphone on and without the guide, it gets a mark out of ten: 70 % the right notes, 30 % the notes in their moment. Half of the notes right is a zero, since that comes out by chance. Below 80 % of the speed there is no mark, and between that and the whole speed up to one point is taken off.
 
 The ear has its doubts, and they are never the fault of the player: a doubtful note does not count, and if more than a third are doubtful there is no mark, and the page says why. Marks are not stored: they come out of the sessions, so a better rule corrects the past too.
+
+## What is worth asking
+
+The owner met “Which clef does a cello nearly always read?” in an exam of theory. It was right, and it was explained in a lesson, and it was of no use to anybody there. Then “Which note does the scale of G major need?”, and “With one flat, which notes change?”: those were worth asking, and nobody could tell what they were asking. All the questions were read again, twice, and what came out of it holds for every new one, of the academy or of a teacher.
+
+A question is **worth asking** if the one who knows the answer reads, understands or plays better than the one who does not. So these are left out:
+
+- What is only trivia: dates, makers, which composer belongs to which time, how other instruments are written or built.
+- What no instrument of the academy uses. There is only the treble clef: that there are others is said once, and they are neither taught nor asked until there is a teacher whose instrument reads them.
+- Names that serve for nothing afterwards, such as mediant or supertonic, and words that nearly no score has.
+- Opinions, and what anybody answers rightly without knowing anything.
+
+And it is **well asked** if it is understood by whoever reads it alone, without the lesson, for that is how it comes in an exam:
+
+- It says what it is about: *the key signature has one flat*, and not *with one flat*. It says compared with what, and where one has to look.
+- It uses the word of the trade or an everyday one, and never a figure of speech: a scale *has* an F sharp, and does not *need* it. In a lesson, where the sentence above explains it, a melody may want to go home; in an exam, not.
+- All the answers are things of the same kind that answer that question, and none of the wrong ones can be defended.
+- What it asks has been explained before, in that course or in one before. Nothing asks a flute player about the keys of a piano.
+- The reason, afterwards, teaches: it does not repeat the answer.
+
+What can be watched by itself is watched by `app/tests/asked.test.ts`: each fact names the topic that explains it, no word or sign is asked before the course where it appears, no other clef comes out, and some turns of phrase are forbidden. Whether a question makes sense, only somebody who reads it can tell: read it aloud, in both languages, to somebody who has not seen the lesson.
 
 ## The exam of a course
 

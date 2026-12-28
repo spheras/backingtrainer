@@ -26,14 +26,14 @@ const hearIt: Make = (g, r) => {
   return {
     kind: 'pick',
     topic: 'hear',
-    ask: t('Which rhythm do you hear?'),
+    ask: t('Listen. Which of these rhythms is being played?'),
     heard: soundOf(x, g),
     ...r.among(
       { music: drawn(x) },
       l.map((y) => ({ music: drawn(y) })),
       2,
     ),
-    why: t('Say it with the beat: the first bar decides it nearly always.'),
+    why: t('Say it keeping the beat, and look for the place where they are different.'),
   };
 };
 const tapIt: Make = (g, r) => {
@@ -79,15 +79,17 @@ const figure = (d: number, rest = false): Snippet => ({
 const lengthOf: Make = (g, r) => {
   const rest = r.dice() < (g > 1 ? 0.4 : 0.25),
     [d] = r.one(
-      FIGURE.filter(([x]) => (rest ? REST[x] : g > 2 || x !== 0.75) && (g > 1 || (x >= 0.5 && x !== 1.5))),
+      FIGURE.filter(
+        ([x]) => (rest ? REST[x] : g > 2 || (x !== 0.75 && x !== 0.25)) && (g > 1 || (x >= 0.5 && x !== 1.5)),
+      ),
     ),
     others = [4, 3, 2, 1.5, 1, 0.75, 0.5, 0.25].filter((x) => x !== d);
   return {
     kind: 'pick',
     topic: 'long',
     ask: rest
-      ? t('How many quarter notes does this rest last?')
-      : t('How many quarter notes does this note last?'),
+      ? t('If a quarter note is one beat, how many beats does this rest last?')
+      : t('If a quarter note is one beat, how many beats does this note last?'),
     music: figure(d, rest),
     ...r.among({ text: count(d) }, texts(others.map(count))),
     why: t('It is {0}: {1}.', t(rest ? REST[d] : FIGURE.find(([x]) => x === d)![1]), count(d)),
@@ -112,13 +114,15 @@ const missing: Make = (g, r) => {
     i = bar.length - 1,
     gone = bar[i];
   if (gone.trip || gone.rest || !shape(gone.d)) return null;
-  const others = [3, 2, 1.5, 1, 0.75, 0.5, 0.25].filter((d) => d !== gone.d && (g > 1 || d !== 0.75));
+  const others = [3, 2, 1.5, 1, 0.75, 0.5, 0.25].filter(
+    (d) => d !== gone.d && (g > 2 || (d !== 0.75 && d !== 0.25)),
+  );
   const s = drawn({ ...x, bars: [bar.slice(0, i)] });
   if (!s.bars[0].length) return null;
   return {
     kind: 'pick',
     topic: 'missing',
-    ask: t('What does this bar lack to be complete?'),
+    ask: t('What is missing at the end of this bar to complete it?'),
     music: { ...s, end: 'plain' },
     ...r.among(
       { music: figure(gone.d) },
@@ -163,10 +167,13 @@ const whichMeter: Make = (g, r) => {
   return {
     kind: 'pick',
     topic: 'meter',
-    ask: t('Which meter is this bar in?'),
+    ask: t('This bar is complete. Which meter is it in?'),
     music: s,
     ...r.among({ text: text(m) }, texts(all.filter((y) => y !== m && !twin(y)).map(text))),
-    why: t('Add up what it lasts, and look at how the beams are grouped.'),
+    why:
+      m[1] === 8
+        ? t('Add up what it lasts: {0} eighth notes, and that is {1}.', m[0], text(m))
+        : t('Add up what it lasts: {0} quarter notes, and that is {1}.', m[0], text(m)),
   };
 };
 export const fits: Make = (g, r) => {
@@ -177,7 +184,8 @@ export const fits: Make = (g, r) => {
       [0.5, 'an eighth note', 'eighth notes'],
       [0.25, 'a sixteenth note', 'sixteenth notes'],
     ],
-    max = g > 1 ? 4 : 3,
+    // Sixteenth notes come in the third course
+    max = g > 2 ? 4 : 3,
     i = r.int(0, max - 1),
     j = r.int(i + 1, max),
     dot = g > 1 && names[i][0] >= 1 && r.dice() < 0.5 ? 1.5 : 1,

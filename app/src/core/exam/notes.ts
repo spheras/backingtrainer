@@ -27,7 +27,7 @@ const REACH: [string, string][] = [
   ['B3', 'B6'],
 ];
 export const reach = (g: Grade) => REACH[g].map((n) => row(of(n))) as [number, number];
-export const KEYS = [0, 1, 2, 3, 5, 7],
+export const KEYS = [0, 1, 2, 3, 5, 6],
   MAJORS = ['C♭', 'G♭', 'D♭', 'A♭', 'E♭', 'B♭', 'F', 'C', 'G', 'D', 'A', 'E', 'B', 'F♯', 'C♯'],
   MINORS = ['A♭', 'E♭', 'B♭', 'F', 'C', 'G', 'D', 'A', 'E', 'B', 'F♯', 'C♯', 'G♯', 'D♯', 'A♯'],
   major = (f: number) => t(`${MAJORS[f + 7]} major`),

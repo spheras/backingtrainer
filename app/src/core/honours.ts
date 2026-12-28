@@ -17,10 +17,7 @@ import {
 import { best } from './audition';
 import { isDrill } from './drills';
 import { apart, as } from './fingers';
-import { byline } from './people';
 import { cardOf } from './coach';
-import { face } from './portraits';
-import { style, STYLES } from './eras';
 import { t } from './i18n';
 import { fresh, medals, type Won } from './medals';
 import { course, hired, pitch, progressOf } from './teacher';
@@ -63,23 +60,14 @@ export function notesFor(g: Grade): number[] {
   for (const x of l) if (own.size < FEW) for (const n of x.notes!) own.add(n);
   return all.filter((n) => own.has(n));
 }
-export const aboutFor = (g: Grade): About => {
-  const people: Record<string, Set<string>> = {};
-  // Only those with a face in the app: names that one meets in it, and not once
-  for (const c of pieces.value)
-    if (face(c.composer) && STYLES.includes(style(c) as never))
-      (people[style(c)] ??= new Set()).add(t(byline(c.composer)));
-  delete people.Folk;
-  return {
-    notes: notesFor(g),
-    call: pitch,
-    alike: (a, b) => {
-      const x = positionsOf(b)[0];
-      return !!x && positionsOf(a).some((y) => !apart(as(x), as(y)).length);
-    },
-    people: Object.fromEntries(Object.entries(people).map(([k, v]) => [k, [...v]])),
-  };
-};
+export const aboutFor = (g: Grade): About => ({
+  notes: notesFor(g),
+  call: pitch,
+  alike: (a, b) => {
+    const x = positionsOf(b)[0];
+    return !!x && positionsOf(a).some((y) => !apart(as(x), as(y)).length);
+  },
+});
 /** Writes down an exam. -> whether it has been passed now for the first time */
 export async function keep({ id }: Exam, ok: number, of: number): Promise<boolean> {
   const old = results.value[id],

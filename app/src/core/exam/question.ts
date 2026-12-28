@@ -40,9 +40,8 @@ export interface About {
   /** the notes of the instrument that may be asked in this grade, as they sound, each with its position */ notes: number[];
   /** how a note of the instrument is called */ call: (midi: number) => string;
   /** whether two notes have the same fingers */ alike?: (a: number, b: number) => boolean;
-  /** who wrote the music, by style */ people: Record<string, string[]>;
 }
-export const NOBODY: About = { notes: [], call: String, people: {} };
+export const NOBODY: About = { notes: [], call: String };
 
 /** Writes a question of its kind; null, if this time it could not */
 export type Make = (g: Grade, r: Luck, a: About) => Question | null;
