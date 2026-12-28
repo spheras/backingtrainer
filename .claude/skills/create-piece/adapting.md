@@ -28,7 +28,8 @@ Everything runs in `tools/`, with `.venv/Scripts/python` and `PYTHONIOENCODING=u
 - **Ornaments** are signs in the flute (trill, turn, small notes) if the student knows how to play them, and written out in the piano, which only understands small notes `{..}` and the rolled chord `R`.
 - **It has to breathe, and it has to be possible to follow it.** `bpm` is the speed at which it is really played, in crotchets. The `rit.` of the source is `!to:.85!` in the piano, and it lasts until the next mark: **always write `!at!` where the tempo comes back**, or it goes on slowing down. A cadence that is not marked may take `!to:.94!`; a new section with another speed, `!t:80!`. A little is enough: somebody has to play over it.
 - **Pedal**: without marks it changes with the harmony, which is usually right. If the source has them, `!P!` in every bar; in music without pedal (baroque, staccato basses), `"pedal": false` in the card.
-- **Dynamics** in both: those of the source, one level more for the flute in the low register. A piece without any is not finished.
+- **Dynamics** in both: those of the source, one level more for the flute in the low register. A piece without any is not finished. They tell its form: where it is born, where it grows, which is the summit, how it ends; one level from beginning to end is a fault, and so is a change in every bar.
+- **The accompanying instrument is chosen, not taken by habit**: by its character, its range and how it goes with the flute. `harpsichord`, `lute` (its soft, dry stop) and `organ` for old music; harp for running notes; cello or bassoon for a bass that sings; clarinet or viola for a voice of like weight; piano where the piece is a pianist's. A subject is articulated alike in every voice, with slurs and dots also in the `.band`.
 - Titles or words that are not Spanish, French, Italian or English of the score, comments of the uploader and fingerings: out.
 
 ## The card

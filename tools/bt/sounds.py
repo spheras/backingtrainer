@@ -1,5 +1,6 @@
 """Prepares the sounds that need it, from what their authors give away, in tools/samples:
   python -m bt.sounds flute DIR     Cams Flute (Campbell Barton), the soundfont converted to sfz: DIR holds sf2_smpl.wav
+  python -m bt.sounds old DIR       harpsichord, its lute stop and organ, out of the Versilian Community Sample Library (CC0): DIR is a copy of it
   python -m bt.sounds piano FILE    Piano in 162 (Ivy Audio), its Close sfz; the samples are copied next to the result
 `python -m bt.voice pack` makes the flute of the app out of the first."""
 
@@ -98,6 +99,71 @@ def piano(file):
     print(len(names), "samples")
 
 
+# name: folder of the notes, of the sound of letting go, a file with the wrong name; and how it answers.
+# Neither a harpsichord nor an organ is louder when struck harder: the little they give here is what a player gets with the touch.
+OLD = {
+    "harpsichord": (
+        "Chordophones/Zithers/Harpsichord, French/Sustains",
+        "Chordophones/Zithers/Harpsichord, French/Releases",
+        "",
+        "ampeg_attack=0.001 ampeg_release=0.12 amp_veltrack=35",
+    ),
+    "lute": (
+        "Chordophones/Zithers/Harpsichord, English/Sustains/Lute",
+        "Chordophones/Zithers/Harpsichord, English/Releases/Lute",
+        "C5",
+        "ampeg_attack=0.001 ampeg_release=0.15 amp_veltrack=60",
+    ),
+    "organ": (
+        "Aerophones/Edge-blown Aerophones/Renaissance Organ/8'",
+        "",
+        "",
+        "ampeg_attack=0.012 ampeg_release=0.28 amp_veltrack=30",
+    ),
+}
+SEMITONES = {n: i for i, n in enumerate("C C# D D# E F F# G G# A A# B".split())}
+
+
+def old(folder):
+    """Each note begins at once and all of them are as loud as their neighbours: the originals differ by up to ten decibels"""
+    for name, (keys, offs, wrong, answer) in OLD.items():
+        out = SAMPLES / "old" / name
+        out.mkdir(parents=True, exist_ok=True)
+
+        def read(where, wrong=wrong):
+            r = {}
+            for f in sorted((Path(folder) / where).glob("*_rr1*.wav")) if where else []:
+                n = re.search(r"_([A-G]#?)(\d)_", f.name)
+                if n[1] + n[2] != wrong:
+                    r[24 + SEMITONES[n[1]] + 12 * int(n[2])] = sf.read(f, always_2d=True, dtype="float32")
+            return r
+
+        lines, notes, gone = [f"<global> loop_mode=no_loop {answer}"], read(keys), read(offs)
+        assert notes, f"no samples in {keys}"
+        at = sorted(notes)
+        for k, key in enumerate(at):
+            x, sr = notes[key]
+            e = envelope(x)
+            on = int(np.argmax(e > 0.1 * e[: 2 * sr].max()))
+            x = x[max(0, on - int(0.004 * sr)) :].copy()
+            n = int(0.003 * sr)
+            x[:n] *= np.linspace(0, 1, n, dtype="f4")[:, None]
+            gain = 0.08 / np.sqrt((x[: int(0.9 * sr)] ** 2).mean())
+            # Its last instants are noise: they are not brought up with the rest
+            sf.write(out / f"n{key}.flac", np.clip(x * gain, -1, 1), sr, subtype="PCM_24")
+            lo = 0 if k == 0 else (at[k - 1] + key) // 2 + 1
+            hi = 127 if k + 1 == len(at) else (key + at[k + 1]) // 2
+            lines.append(f"<region> sample=n{key}.flac lokey={lo} hikey={hi} pitch_keycenter={key}")
+            if key in gone:
+                y, sr = gone[key]
+                sf.write(out / f"r{key}.flac", np.clip(y * gain, -1, 1), sr, subtype="PCM_24")
+                lines.append(
+                    f"<region> trigger=release sample=r{key}.flac lokey={lo} hikey={hi} pitch_keycenter={key} volume=-9"
+                )
+        (out / f"{name}.sfz").write_text("\n".join([*lines, ""]), encoding="utf-8")
+        print(name, len(notes), "notes,", len(gone), "endings")
+
+
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
-    {"flute": flute, "piano": piano}[sys.argv[1]](sys.argv[2])
+    {"old": old, "flute": flute, "piano": piano}[sys.argv[1]](sys.argv[2])

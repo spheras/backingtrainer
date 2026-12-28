@@ -233,6 +233,9 @@ export const ES: Record<string, string> = {
   Glockenspiel: 'Campanitas',
   Horn: 'Trompa',
   Bassoon: 'Fagot',
+  Harpsichord: 'Clave',
+  'Lute stop': 'Clave con registro de laúd',
+  Organ: 'Órgano',
   Marimba: 'Marimba',
   Recording: 'Grabación',
   'Traditional, French': 'Tradicional francesa',
@@ -623,6 +626,8 @@ export const ES: Record<string, string> = {
   'Orchestra:': 'Orquesta:',
   'VSCO 2 Community Edition, by Versilian Studios (CC0).':
     'VSCO 2 Community Edition, de Versilian Studios (CC0).',
+  'Harpsichord and organ:': 'Clave y órgano:',
+  'Versilian Community Sample Library (CC0).': 'Versilian Community Sample Library (CC0).',
   'Scores:': 'Partituras:',
   'drawn with Verovio, by RISM Digital Center (LGPL-3.0).':
     'dibujadas con Verovio, de RISM Digital Center (LGPL-3.0).',
@@ -934,6 +939,8 @@ export const ES: Record<string, string> = {
     'Obra en dominio público. Transcripción en dominio público de la colección PDMX, comparada compás a compás para esta app con una edición alemana antigua del método de Devienne (Biblioteca Estatal de Baviera), de donde salen las ligaduras y los adornos.',
   'Old edition in the public domain: XIIX Canons mélodieux, ou VI Sonates en duo, by Telemann (Paris, 1738), copied note by note for this app and compared bar by bar with the edition by Johan Tufvesson.':
     'Edición antigua en dominio público: XIIX Canons mélodieux, ou VI Sonates en duo, de Telemann (París, 1738), copiada nota a nota para esta app y comparada compás a compás con la edición de Johan Tufvesson.',
+  'Sounds: Piano in 162 (Ivy Audio), Cams Flute (Campbell Barton) and VCSL, VSCO 2 Community Edition (Versilian Studios, CC0).':
+    'Sonidos: Piano in 162 (Ivy Audio), Cams Flute (Campbell Barton) y VCSL, VSCO 2 Community Edition (Versilian Studios, CC0).',
   'Sounds: Salamander Grand Piano (Alexander Holm, CC BY 3.0) and VSCO 2 Community Edition (Versilian Studios, CC0).':
     'Sonidos: Salamander Grand Piano (Alexander Holm, CC BY 3.0) y VSCO 2 Community Edition (Versilian Studios, CC0).',
   'Sounds: Piano in 162 (Ivy Audio) and VSCO 2 Community Edition (Versilian Studios, CC0).':

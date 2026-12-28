@@ -550,18 +550,53 @@ def spread(staves, order, flute):
     return out, sorted(set(marks))
 
 
-def fingers(s, notes, sec, loud, hits, beat, free, rnd):
+OLDER = "VCSL, VSCO 2"
+KEYS = ("harpsichord", "lute", "organ")  # they sing by letting go: what is not slurred has air after it
+
+
+def shape(at, flute, breaths):
+    """{quarter: share of the strength} What a musician does without its being written: the line opens as it climbs, a phrase ends softer than it began, who comes in after a silence is heard, and who has the quick notes speaks while the other one waits"""
+    qs = sorted(at)
+    top = [max(n[2] for n in at[q]) for q in qs]
+    ends = [float(max(n[0] + n[1] for n in at[q])) for q in qs]
+    moves = np.array([float(n[0]) for n in flute])
+    mine = np.array([float(q) for q in qs])
+    out = {}
+    for k, q in enumerate(qs):
+        x = float(q)
+        near = np.abs(mine - x) <= 4
+        g = 1 + 0.012 * float(np.clip(top[k] - np.mean(np.array(top)[near]), -8, 8))
+        gap = x - ends[k - 1] if k else 9
+        rest = mine[k + 1] - ends[k] if k + 1 < len(qs) else 0
+        if gap >= 1:
+            g *= 1.07
+        if rest >= 0.5 or any(abs(ends[k] - b) < 0.01 for b in breaths):
+            g *= 0.9
+        a, b = (np.sum(np.abs(v - x) <= 1.01) for v in (mine, moves))
+        out[q] = g * (1 + 0.1 * float(a - b) / float(a + b))
+    return out
+
+
+def fingers(s, notes, sec, loud, hits, beat, flute, breaths, rnd):
     """-> [on, off, midi, strength 0..1] in seconds, without what each sample is late"""
-    plucked = not render.INST[s.inst][4]
+    plucked, keys = not render.INST[s.inst][4], s.inst in KEYS
     at = {}
     for n in notes:
         at.setdefault(n[0], []).append(n)
-    ev = []
-    for q, L in sorted(at.items()):
-        L.sort(key=lambda n: n[2])
+    form = shape(at, flute, breaths)
+    ev, slurred = [], False
+    qs = sorted(at)
+    for i, q in enumerate(qs):
+        L = sorted(at[q], key=lambda n: n[2])
         x, t = float(q), sec(q)
         inside = float(L[0][4])
-        v = loud(x) * hits.get(x, 1) * s.w
+        v = loud(x) * hits.get(x, 1) * s.w * form[q]
+        binds = any(n[3].inside for n in L)
+        if slurred and not binds:
+            v *= 0.94  # the last one of a slur is let go
+        slurred = binds
+        then = at[qs[i + 1]] if i + 1 < len(qs) else L
+        leap = min(abs(a[2] - b[2]) for a in L for b in then) > 2
         v *= 1.05 if inside < 0.01 else 1.0 if inside % beat < 0.01 else 0.94
         rolled = any("R" in n[5] for n in L)
         for k, n in enumerate(L):
@@ -569,8 +604,6 @@ def fingers(s, notes, sec, loud, hits, beat, free, rnd):
             g = v * (1.12 if "L" in marks else 1.04 if "M" in marks else 1)
             if plucked and len(L) > 1:
                 g *= 1.05 if k == len(L) - 1 else 1.02 if k == 0 else 0.93
-            if plucked and k == len(L) - 1 and any(a <= x < b for a, b in free):
-                g *= 1.12  # the flute is silent: somebody has to sing
             a = t + rnd.gauss(0, 0.004)
             if rolled:
                 a += (k - (len(L) - 1) * 0.6) * min(0.055, 0.3 / len(L))
@@ -579,6 +612,8 @@ def fingers(s, notes, sec, loud, hits, beat, free, rnd):
                 b = a + max(0.09, (b - t) * 0.45)
             elif h.inside or "M" in marks:
                 b += 0.03
+            elif keys:
+                b = t + (b - t) * (0.72 if leap and d < 1 else 0.84 if d < 2 else 0.93)
             else:
                 b -= min(0.09, 0.1 * (b - t)) if not plucked else 0.02
             w = min(0.09, 0.3 * (b - t) / max(1, len(small)))
@@ -602,6 +637,33 @@ def pedals(marks, notes, sec, end):
     return render.pedal(lied.pedal(band, end), sec) if band else []
 
 
+def breathe(x, ev, loud, sec, end):
+    """Bows and breath do not hold a note as a machine does: it opens and closes, follows the crescendo while it sounds, and at the end of a phrase it dies away. `ev` with the moments when it is heard"""
+    g = np.arange(0, end + 0.05, 0.05)
+    q = lambda t: float(np.interp(t, [sec(v) for v in g], g))  # noqa: E731
+    T, G = [0.0], [1.0]
+    ev = sorted(ev)
+    for k, (a, b, *_) in enumerate(ev):
+        if a <= T[-1]:
+            continue
+        nxt = ev[k + 1][0] if k + 1 < len(ev) else b + 1
+        b = min(b, nxt)
+        long = min(1.0, max(0.0, (b - a - 0.35) / 0.9))
+        v0 = loud(q(a))
+        grown = [loud(q(a + (b - a) * u)) / v0 for u in (0.35, 0.7, 1)]
+        last = nxt - b > 0.18
+        T += [a, a + (b - a) * 0.35, a + (b - a) * 0.7, b - 0.001]
+        G += [
+            1 - 0.1 * long,
+            grown[0] * (1 + 0.08 * long),
+            grown[1] * (1 + 0.02 * long),
+            grown[2] * (1 - (0.42 if last else 0.12) * long),
+        ]
+    t = np.arange(len(x)) / SR
+    c = uniform_filter1d(np.interp(t, T, G), int(0.03 * SR))
+    return x * c.astype("f4")[:, None]
+
+
 def play(o, staves, played, marks, sec, end, flute):
     """-> what goes with the flute, stereo; {instrument: [[q, d, midi]]}"""
     bows()
@@ -609,14 +671,13 @@ def play(o, staves, played, marks, sec, end, flute):
         s.inst = BOWS.get(s.inst, s.inst)
     rnd = random.Random(zlib.crc32(o["id"].encode()))
     loud, hits = swell(marks, end)
-    busy = sorted((float(n[0]), float(n[0] + n[1])) for n in flute)
-    free = [(a, b) for (_, a), (b, _) in zip([(0, 0), *busy], [*busy, (end, end)]) if b - a >= 1.9]
+    breaths = [float(q) for q, w in marks if w == ","]
     stems, band = {}, {}
     for s in staves:
-        together = s.inst in ("piano", "harp")
+        together = s.inst in ("piano", "harp", *KEYS)
         k = s.inst if together else s.name
         x = stems.setdefault(k, [s, [], []])
-        x[1] += fingers(s, played[s.name], sec, loud, hits, o["beat"], free, rnd)
+        x[1] += fingers(s, played[s.name], sec, loud, hits, o["beat"], flute, breaths, rnd)
         x[2] += played[s.name]
         band.setdefault(s.inst, []).extend([float(q), float(d), m] for q, d, m, *_ in played[s.name])
     atk = render.attacks(sorted({s.inst for s in staves}))
@@ -653,6 +714,8 @@ def play(o, staves, played, marks, sec, end, flute):
         if render.INST[i][4]:
             gone = render.missing(x, mine)
             assert not gone, f"{k}: {len(gone)} of {len(mine)} notes cannot be heard: {gone[:6]}"
+            if i not in KEYS:
+                x = breathe(x, ev, loud, sec, end)
         return np.pad(x, ((0, N - len(x)), (0, 0)))
 
     with ThreadPoolExecutor(2) as ex:
@@ -779,7 +842,7 @@ def one(o):
         fire=[],
         about=o["about"],
         rights=o["rights"],
-        credits=build.CREDITS,
+        credits=build.CREDITS.replace("VSCO 2", OLDER if any(i in KEYS for i in band) else "VSCO 2"),
         parts=[render.INST[i][6] for i in band],
         band=[[i, round(a, 3), round(b, 3), m] for i, v in band.items() for a, b, m in v],
         recipe=recipe(o),

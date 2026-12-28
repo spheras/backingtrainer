@@ -41,6 +41,9 @@ INST = {
     "horn": (V + "FHornSus.sfz", -30, -0.2, 0.32, 1, 0.8, "Horn"),
     "ob": (V + "OboeSusVib.sfz", -30, 0.2, 0.25, 1, 0.8, "Oboe"),
     "fag": (V + "BassoonVib.sfz", -28, 0.15, 0.22, 1, 0.9, "Bassoon"),
+    "harpsichord": ("old/harpsichord/harpsichord.sfz", -27, 0.2, 0.2, 0, 0.9, "Harpsichord"),
+    "lute": ("old/lute/lute.sfz", -26, 0.2, 0.24, 0, 0.95, "Lute stop"),
+    "organ": ("old/organ/organ.sfz", -28, 0.1, 0.3, 1, 0.9, "Organ"),
 }
 MISSING = 20  # dB under its peers at which a sustained note counts as not played
 SKIP = 0.16  # seconds of the flute's sample that controller 20 can skip
@@ -133,6 +136,9 @@ RANGE = {
     "horn": (48, 68),
     "ob": (65, 86),
     "fag": (36, 64),
+    "harpsichord": (28, 84),
+    "lute": (34, 82),
+    "organ": (36, 88),
 }
 
 
@@ -297,6 +303,8 @@ RING = {
     "pvla": 1.5,
     "pvc": 2,
     "pcb": 2.2,
+    "harpsichord": 3,
+    "lute": 2,
 }  # seconds the last chord is left to die by itself
 FADE = {"flute": 1.5}  # and what bows and breath take to go; the rest, 1.9
 

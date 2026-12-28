@@ -4,7 +4,7 @@ Every piece is made by `tools/`: from a melody, an old edition or a free transcr
 
 ## Set up
 
-Python 3.10 or later, a virtual environment in `tools/.venv`, and the sounds in `tools/samples/` (Piano in 162 and Cams Flute, prepared by `python -m bt.sounds`, VSCO 2 CE and the sfizz player), which are not in git. Pieces without a recording (studies, works for flute alone, duets) need no sounds.
+Python 3.10 or later, a virtual environment in `tools/.venv`, and the sounds in `tools/samples/` (Piano in 162 and Cams Flute, prepared by `python -m bt.sounds`, VSCO 2 CE, the harpsichord, its lute stop and the organ of the Versilian Community Sample Library (`bt.sounds old`), and the sfizz player), which are not in git. Pieces without a recording (studies, works for flute alone, duets) need no sounds.
 
 ## What makes up a piece
 
@@ -50,6 +50,8 @@ A piece never moves again: progress hangs from its place. On 2026-12-27, when th
 | `bt/legacy.py` | the first pieces, from the sources of 2017 (in the computer of the owner) | `python -m bt.legacy <folder> [id ...]` |
 
 The first four are recorded with `python -m bt.build <id>`, the others with their own module. All of them fail if what sounds is not what is written or if a held note cannot be heard, and run the checker at the end.
+
+How an accompaniment is played (`recital.py`): the marks that are written rule, and over them each stave does what a musician does by itself (`shape`): it opens as it climbs, ends its phrases softer, is heard when it comes in, comes forward while the flute holds a note and makes room when it moves. Bows and winds shape every long note and follow a crescendo while it sounds (`breathe`); a harpsichord and an organ cannot, and speak by letting go: what is not slurred has air after it.
 
 In hand copies, the spaces of the text split the beams, and small notes `{..}` are crushed before the beat; with a length, `{f2}`, they lean on it and take half of the note (look at the print: with a slash or without); and just before a bar line they finish the trill of the last note. `played` is what sounds (ornaments, staccatos, breaths) and `solo` what is written. French books put a cross for the trill (it starts from the note above: `above=True` in the line of the piece) and a wavy line for the short shake. The note above is that of the key and of the bar; where the music has gone somewhere else, `!_!`, `!=!` or `!^!` before the T (or before `!prall!`) says it, and it is drawn and played. A rondeau and a dance with its double are written out as they are played, with their marks (Refrain, Couplet, Rondeau II), and without repeats the second time. `python -m bt.copied file.abc [reading.mxl]` checks the bars and compares them with what a machine read (Audiveris).
 
