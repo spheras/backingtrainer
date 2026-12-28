@@ -21,6 +21,11 @@ export const DOING = [
   'tell',
   'mend',
   'score',
+  'work',
+  'versus',
+  'sort',
+  'write',
+  'recap',
 ] as const;
 export type Doing = (typeof DOING)[number];
 export const doingOf = (p: Page): Doing | undefined => DOING.find((k) => p[k] !== undefined);
@@ -31,8 +36,78 @@ export const drawnLine = (l: Line): Snippet => ({
   fifths: l.key,
   meter: l.meter,
   clef: l.clef,
+  groups: l.groups,
   end: 'plain',
 });
+
+/* ── The lights of a bar ── */
+/** What is counted in a bar: `n` lights, each of them `unit` quarters long, and `by` in each beat */
+export interface Lights {
+  n: number;
+  unit: number;
+  by: number;
+}
+/** `fine`: there are notes shorter than a beat, and each half of it has its light */
+export function lightsOf([n, of]: [number, number], fine = false): Lights {
+  const unit = 4 / of;
+  if (of === 8 && n % 3 === 0) return { n, unit, by: 3 };
+  if (of === 8) return { n, unit, by: 1 };
+  return fine ? { n: n * 2, unit: unit / 2, by: 2 } : { n, unit, by: 1 };
+}
+export const isFine = (l: Partial<Line>) =>
+  !!l.music &&
+  bars(l.music)
+    .flat()
+    .some((x) => x.d < 1);
+/** Which light it is, at so many quarters from a bar line */
+export const lightAt = (x: Lights, q: number) => ((Math.floor(q / x.unit + 1e-6) % x.n) + x.n) % x.n;
+/** What is said on it: “1 2 3 4 5 6”, or “1 · 2 · 3 ·” */
+export const lightName = (x: Lights, i: number) =>
+  x.by !== 2 ? String(i + 1) : i % 2 ? '·' : String(i / 2 + 1);
+/** How much of its first bar is missing: it begins before the bar line */
+export function lacking(l: Partial<Line>): number {
+  const m = l.meter ?? [4, 4],
+    all = (m[0] * 4) / m[1],
+    b = l.music ? bars(l.music) : [],
+    first = b[0]?.reduce((s, x) => s + x.d, 0) ?? all;
+  return b.length > 1 ? Math.max(0, all - first) : 0;
+}
+
+/* ── Writing ── */
+/** Why a figure cannot go there: there is no room, or it would hide where a beat begins. `at`, `d`: quarters from the bar line, and how long. */
+export function refused(m: [number, number], at: number, d: number): 'room' | 'beat' | null {
+  const all = (m[0] * 4) / m[1],
+    beat = m[1] === 8 && m[0] % 3 === 0 ? 1.5 : 4 / m[1],
+    into = at % beat;
+  if (at + d > all + 1e-6) return 'room';
+  // Inside a beat one does not go out of it: the next one could not be seen
+  if (into > 1e-6 && into + d > beat + 1e-6) return 'beat';
+  // And what is longer than a beat is made of whole ones
+  if (d > beat + 1e-6 && Math.abs(d / beat - Math.round(d / beat)) > 1e-6 && beat === 1.5) return 'beat';
+  return null;
+}
+/** Figures, one after another, in the bars they fill */
+export function barred(m: [number, number], l: number[]): number[][] {
+  const all = (m[0] * 4) / m[1],
+    out: number[][] = [[]];
+  let at = 0;
+  for (const d of l) {
+    if (at > all - 1e-6) {
+      out.push([]);
+      at = 0;
+    }
+    out[out.length - 1].push(d);
+    at += Math.abs(d);
+  }
+  return out;
+}
+/** What was written, as a line: `names`, for each figure that is not a rest */
+export function lineOf(m: [number, number], l: number[], names: string[]): string {
+  let i = 0;
+  return barred(m, l)
+    .map((b) => b.map((d) => `${d < 0 ? 'r' : names[i++]}:${Math.abs(d)}`).join(' '))
+    .join(' | ');
+}
 /** A part of a page of music, as wide as there is room for */
 export interface System {
   of: Snippet;

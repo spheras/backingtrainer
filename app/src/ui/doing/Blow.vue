@@ -6,6 +6,7 @@ import { t } from '../../core/i18n';
 import type { Page } from '../../core/teachers';
 import Icon from '../Icon.vue';
 import Count from './Count.vue';
+import Todo from './Todo.vue';
 import type { Hearing } from '../hearing';
 /** A boat that sails while the sound holds. Without a microphone, a finger is held on the screen while one blows. */
 const p = defineProps<{ of: NonNullable<Page['blow']>; ear: Hearing }>();
@@ -57,6 +58,17 @@ onBeforeUnmount(() => {
 </script>
 <template>
   <div class="dg">
+    <Todo
+      :text="
+        of.air
+          ? t(
+              'Without the instrument: hold a finger on the button while you blow, and lift it when your air is over. The boat has to get to the island.',
+            )
+          : t(
+              'Play the note and hold it: the boat goes on for as long as it sounds, and has to get to the island. Without the microphone, hold a finger on the button while you play.',
+            )
+      "
+    />
     <Count :at="b.times" :of="b.of" />
     <div class="sea" :class="{ blows: b.had > 0 }" aria-hidden="true">
       <svg viewBox="0 0 400 170">

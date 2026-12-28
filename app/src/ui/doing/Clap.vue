@@ -10,6 +10,7 @@ import Music from '../Music.vue';
 import TapPad from '../TapPad.vue';
 import TapTrace from '../TapTrace.vue';
 import { player } from '../player';
+import Todo from './Todo.vue';
 /** A rhythm to be tapped, after hearing it. As many times as one likes. */
 const p = defineProps<{ of: NonNullable<Page['clap']> }>();
 const emit = defineEmits<{ done: []; say: [text: string, well?: boolean] }>();
@@ -72,6 +73,13 @@ function done(x: Tapped, y: Trace) {
 </script>
 <template>
   <div class="dg">
+    <Todo
+      :text="
+        t(
+          'Listen first. Then touch the drum: some ticks count, and after them you touch once for each note, for as long as it lasts.',
+        )
+      "
+    />
     <Music :of="drawn(r)" :size="44" :each="how ? undefined : last?.each" :how="how" :at="at" />
     <p v-if="groups.length" class="ws" aria-hidden="true">
       <b v-for="(l, g) in groups" :key="g"

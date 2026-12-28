@@ -13,6 +13,7 @@ import Music from '../Music.vue';
 import type { Hearing } from '../hearing';
 import { player } from '../player';
 import { nearHands } from './near';
+import Todo from './Todo.vue';
 import { noteOf, placesOf, useTool } from '../tool';
 import { tones } from '../tones';
 /** A little tune in three times: it is heard, it is touched on the drawing, and it is played. The fingers move with it. */
@@ -125,6 +126,17 @@ onBeforeUnmount(() => {
   still();
   p.ear.follow(null);
 });
+const todo = computed(() =>
+  way.value === 'listen'
+    ? tool.value.instrument.board
+      ? t('Only listen, for now. Each note lights up when it sounds, and the drawing shows you its fingers.')
+      : t('Only listen, for now. Follow the notes on the stave: each one lights up when it sounds.')
+    : way.value === 'touch'
+      ? t('Touch what lights up on the drawing, one note after another. You do not need the instrument yet.')
+      : t(
+          'Take your instrument and play the tune, as slowly as you like. With the microphone I hear you, and each note lights up when it is right. Without it, tell me when it has come out.',
+        ),
+);
 const sheet = computed(() => sheets.value.find((x) => at.value < x.to) ?? sheets.value[0]),
   place = computed(() => places.value[at.value]),
   done = computed(() => got.value >= notes.value.length),
@@ -147,6 +159,7 @@ const sheet = computed(() => sheets.value.find((x) => at.value < x.to) ?? sheets
         <Icon :name="i < open ? 'check' : SAID[w][0]" :size="20" />{{ t(SAID[w][1]) }}
       </button>
     </div>
+    <Todo :text="todo" />
     <Music
       :of="sheet.of"
       :at="at < 0 ? -1 : at - sheet.from"

@@ -22,6 +22,7 @@ import LessonPage from '../ui/LessonPage.vue';
 import NoteCard from '../ui/NoteCard.vue';
 import Teacher from '../ui/Teacher.vue';
 import { hearing } from '../ui/hearing';
+import { walk } from '../ui/walk';
 import '../ui/lesson.css';
 /** The instrument itself: a lesson, one page after another, or, with no lesson asked for, the map of all its notes (docs/design/notes.md) */
 const ear = hearing();
@@ -56,6 +57,12 @@ let wait = 0;
 const at = ref(0),
   page = computed(() => pages.value[at.value]);
 const top = ref<HTMLElement>();
+const way = walk(
+    () => lesson.value?.id,
+    () => pages.value.map((x) => (x.is === 'step' ? x.of : undefined)),
+    at,
+  ),
+  { from, part } = way;
 /** The hands on the notes of this lesson: on a keyboard, only if it says where they rest */
 const resting = computed(
   () => lesson.value?.hands ?? (isKeyboard(instrument.value.board?.parts ?? []) ? undefined : true),
@@ -153,6 +160,9 @@ function openLesson(id: string) {
         <div class="bar" aria-hidden="true">
           <i v-for="(_, i) in pages" :key="i" :class="{ ok: i <= at }" />
         </div>
+        <h2 v-if="part && page.is === 'step'" class="part">
+          <small>{{ part.n }}/{{ part.of }}</small> {{ part.says }}
+        </h2>
         <section v-if="page.is === 'kind'" class="pg"><Kinds /></section>
         <LessonPage
           v-else-if="page.is === 'step'"
@@ -162,6 +172,7 @@ function openLesson(id: string) {
           :hands="lesson.hands"
           :ear="ear"
           @done="did = true"
+          @leap="way.leap"
         />
         <section v-else-if="page.is === 'note'" :key="page.midi" class="pg">
           <NoteCard :midi="page.midi" :ear="ear" :hands="resting" />
@@ -185,7 +196,12 @@ function openLesson(id: string) {
           />
         </section>
         <footer :class="{ col: page.is === 'end' }">
-          <button v-if="at && page.is !== 'end'" class="btn soft" @click="at--">{{ t('Back') }}</button>
+          <button v-if="from !== null" class="btn main big" @click="way.back()">
+            {{ t('Back to the question') }}
+          </button>
+          <button v-if="at && page.is !== 'end' && from === null" class="btn soft" @click="at--">
+            {{ t('Back') }}
+          </button>
           <template v-if="page.is === 'ask'"
             ><button class="btn main" @click="on">
               {{ right || ear.on.value ? t('Next') : t('It came out') }}
@@ -208,7 +224,7 @@ function openLesson(id: string) {
             >
               {{ kids ? t('Go on') : t('Finish') }}
             </button></template
-          ><button v-else class="btn big" :class="left ? 'soft' : 'main'" @click="at++">
+          ><button v-else-if="from === null" class="btn big" :class="left ? 'soft' : 'main'" @click="at++">
             {{ left ? t('Skip it') : t('Next') }}
           </button>
         </footer>

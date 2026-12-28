@@ -666,6 +666,15 @@
                   "maxLength": 300,
                   "minLength": 1
                 },
+                "id": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+                },
+                "part": {
+                  "type": "string",
+                  "maxLength": 60,
+                  "minLength": 1
+                },
                 "picture": {
                   "type": "string",
                   "pattern": "^lesson-[a-z0-9-]{1,23}$"
@@ -818,6 +827,16 @@
                       "minimum": 30,
                       "maximum": 240
                     },
+                    "groups": {
+                      "type": "array",
+                      "items": {
+                        "type": "number",
+                        "minimum": 0.25,
+                        "maximum": 4
+                      },
+                      "maxItems": 8,
+                      "minItems": 1
+                    },
                     "words": {
                       "type": "array",
                       "items": {
@@ -897,6 +916,16 @@
                       "type": "number",
                       "minimum": 30,
                       "maximum": 240
+                    },
+                    "groups": {
+                      "type": "array",
+                      "items": {
+                        "type": "number",
+                        "minimum": 0.25,
+                        "maximum": 4
+                      },
+                      "maxItems": 8,
+                      "minItems": 1
                     },
                     "words": {
                       "type": "array",
@@ -1030,6 +1059,16 @@
                       "minimum": 30,
                       "maximum": 240
                     },
+                    "groups": {
+                      "type": "array",
+                      "items": {
+                        "type": "number",
+                        "minimum": 0.25,
+                        "maximum": 4
+                      },
+                      "maxItems": 8,
+                      "minItems": 1
+                    },
                     "names": {
                       "type": "boolean"
                     }
@@ -1113,6 +1152,16 @@
                       "minimum": 30,
                       "maximum": 240
                     },
+                    "groups": {
+                      "type": "array",
+                      "items": {
+                        "type": "number",
+                        "minimum": 0.25,
+                        "maximum": 4
+                      },
+                      "maxItems": 8,
+                      "minItems": 1
+                    },
                     "by": {
                       "type": "string",
                       "maxLength": 80,
@@ -1152,6 +1201,9 @@
                       },
                       "maxItems": 12,
                       "minItems": 1
+                    },
+                    "count": {
+                      "type": "boolean"
                     }
                   }
                 },
@@ -1185,6 +1237,16 @@
                       "type": "number",
                       "minimum": 30,
                       "maximum": 240
+                    },
+                    "groups": {
+                      "type": "array",
+                      "items": {
+                        "type": "number",
+                        "minimum": 0.25,
+                        "maximum": 4
+                      },
+                      "maxItems": 8,
+                      "minItems": 1
                     },
                     "gather": {
                       "type": "integer",
@@ -1224,6 +1286,16 @@
                       "minimum": 30,
                       "maximum": 240
                     },
+                    "groups": {
+                      "type": "array",
+                      "items": {
+                        "type": "number",
+                        "minimum": 0.25,
+                        "maximum": 4
+                      },
+                      "maxItems": 8,
+                      "minItems": 1
+                    },
                     "title": {
                       "type": "string",
                       "maxLength": 80,
@@ -1246,6 +1318,322 @@
                       "type": "boolean"
                     }
                   }
+                },
+                "work": {
+                  "type": "object",
+                  "required": ["id", "meter"],
+                  "properties": {
+                    "music": {
+                      "type": "string",
+                      "pattern": "^(?:r|[A-G](?:##?|bb?)?[1-7])(?::(?:0\\.25|0\\.375|0\\.5|0\\.75|1|1\\.5|2|3|4|6)|:(?:0\\.25|0\\.5|1)t)?~?(?: (?:\\| )?(?:r|[A-G](?:##?|bb?)?[1-7])(?::(?:0\\.25|0\\.375|0\\.5|0\\.75|1|1\\.5|2|3|4|6)|:(?:0\\.25|0\\.5|1)t)?~?){0,63}$"
+                    },
+                    "key": {
+                      "type": "integer",
+                      "minimum": -7,
+                      "maximum": 7
+                    },
+                    "clef": {
+                      "enum": ["G", "F", "C", "G8"]
+                    },
+                    "meter": {
+                      "type": "array",
+                      "items": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 16
+                      },
+                      "maxItems": 2,
+                      "minItems": 2
+                    },
+                    "bpm": {
+                      "type": "number",
+                      "minimum": 30,
+                      "maximum": 240
+                    },
+                    "groups": {
+                      "type": "array",
+                      "items": {
+                        "type": "number",
+                        "minimum": 0.25,
+                        "maximum": 4
+                      },
+                      "maxItems": 8,
+                      "minItems": 1
+                    },
+                    "id": {
+                      "type": "string",
+                      "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+                    },
+                    "tap": {
+                      "type": "boolean"
+                    }
+                  }
+                },
+                "versus": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": ["name", "says", "music", "meter"],
+                    "properties": {
+                      "music": {
+                        "type": "string",
+                        "pattern": "^(?:r|[A-G](?:##?|bb?)?[1-7])(?::(?:0\\.25|0\\.375|0\\.5|0\\.75|1|1\\.5|2|3|4|6)|:(?:0\\.25|0\\.5|1)t)?~?(?: (?:\\| )?(?:r|[A-G](?:##?|bb?)?[1-7])(?::(?:0\\.25|0\\.375|0\\.5|0\\.75|1|1\\.5|2|3|4|6)|:(?:0\\.25|0\\.5|1)t)?~?){0,63}$"
+                      },
+                      "key": {
+                        "type": "integer",
+                        "minimum": -7,
+                        "maximum": 7
+                      },
+                      "clef": {
+                        "enum": ["G", "F", "C", "G8"]
+                      },
+                      "meter": {
+                        "type": "array",
+                        "items": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 16
+                        },
+                        "maxItems": 2,
+                        "minItems": 2
+                      },
+                      "bpm": {
+                        "type": "number",
+                        "minimum": 30,
+                        "maximum": 240
+                      },
+                      "groups": {
+                        "type": "array",
+                        "items": {
+                          "type": "number",
+                          "minimum": 0.25,
+                          "maximum": 4
+                        },
+                        "maxItems": 8,
+                        "minItems": 1
+                      },
+                      "name": {
+                        "type": "string",
+                        "maxLength": 30,
+                        "minLength": 1
+                      },
+                      "says": {
+                        "type": "string",
+                        "maxLength": 300,
+                        "minLength": 1
+                      }
+                    }
+                  },
+                  "maxItems": 3,
+                  "minItems": 2
+                },
+                "sort": {
+                  "type": "object",
+                  "required": ["ask", "say", "of"],
+                  "properties": {
+                    "ask": {
+                      "type": "string",
+                      "maxLength": 160,
+                      "minLength": 1
+                    },
+                    "say": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "maxLength": 60,
+                        "minLength": 1
+                      },
+                      "maxItems": 4,
+                      "minItems": 2
+                    },
+                    "of": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": ["is", "why"],
+                        "properties": {
+                          "music": {
+                            "type": "string",
+                            "pattern": "^(?:r|[A-G](?:##?|bb?)?[1-7])(?::(?:0\\.25|0\\.375|0\\.5|0\\.75|1|1\\.5|2|3|4|6)|:(?:0\\.25|0\\.5|1)t)?~?(?: (?:\\| )?(?:r|[A-G](?:##?|bb?)?[1-7])(?::(?:0\\.25|0\\.375|0\\.5|0\\.75|1|1\\.5|2|3|4|6)|:(?:0\\.25|0\\.5|1)t)?~?){0,63}$"
+                          },
+                          "key": {
+                            "type": "integer",
+                            "minimum": -7,
+                            "maximum": 7
+                          },
+                          "clef": {
+                            "enum": ["G", "F", "C", "G8"]
+                          },
+                          "meter": {
+                            "type": "array",
+                            "items": {
+                              "type": "integer",
+                              "minimum": 1,
+                              "maximum": 16
+                            },
+                            "maxItems": 2,
+                            "minItems": 2
+                          },
+                          "bpm": {
+                            "type": "number",
+                            "minimum": 30,
+                            "maximum": 240
+                          },
+                          "groups": {
+                            "type": "array",
+                            "items": {
+                              "type": "number",
+                              "minimum": 0.25,
+                              "maximum": 4
+                            },
+                            "maxItems": 8,
+                            "minItems": 1
+                          },
+                          "work": {
+                            "type": "string",
+                            "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+                          },
+                          "hear": {
+                            "type": "boolean"
+                          },
+                          "why": {
+                            "type": "string",
+                            "maxLength": 300,
+                            "minLength": 1
+                          },
+                          "is": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 3
+                          }
+                        }
+                      },
+                      "maxItems": 12,
+                      "minItems": 2
+                    }
+                  }
+                },
+                "write": {
+                  "type": "object",
+                  "required": ["meter", "bars", "figures"],
+                  "properties": {
+                    "meter": {
+                      "type": "array",
+                      "items": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 16
+                      },
+                      "maxItems": 2,
+                      "minItems": 2
+                    },
+                    "bars": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 8
+                    },
+                    "figures": {
+                      "type": "array",
+                      "items": {
+                        "type": "number",
+                        "minimum": -4,
+                        "maximum": 6
+                      },
+                      "maxItems": 10,
+                      "minItems": 1
+                    },
+                    "notes": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "pattern": "^[A-G](#|b)?[2-7]$"
+                      },
+                      "maxItems": 10,
+                      "minItems": 2
+                    },
+                    "key": {
+                      "type": "integer",
+                      "minimum": -7,
+                      "maximum": 7
+                    },
+                    "clef": {
+                      "enum": ["G", "F", "C", "G8"]
+                    },
+                    "bpm": {
+                      "type": "number",
+                      "minimum": 30,
+                      "maximum": 240
+                    }
+                  }
+                },
+                "recap": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": ["ask", "say"],
+                    "properties": {
+                      "ask": {
+                        "type": "string",
+                        "maxLength": 240,
+                        "minLength": 1
+                      },
+                      "say": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "maxLength": 120,
+                          "minLength": 1
+                        },
+                        "maxItems": 5,
+                        "minItems": 2
+                      },
+                      "why": {
+                        "type": "string",
+                        "maxLength": 300,
+                        "minLength": 1
+                      },
+                      "picture": {
+                        "type": "string",
+                        "pattern": "^lesson-[a-z0-9-]{1,23}$"
+                      },
+                      "music": {
+                        "type": "string",
+                        "pattern": "^(?:r|[A-G](?:##?|bb?)?[1-7])(?::(?:0\\.25|0\\.375|0\\.5|0\\.75|1|1\\.5|2|3|4|6)|:(?:0\\.25|0\\.5|1)t)?~?(?: (?:\\| )?(?:r|[A-G](?:##?|bb?)?[1-7])(?::(?:0\\.25|0\\.375|0\\.5|0\\.75|1|1\\.5|2|3|4|6)|:(?:0\\.25|0\\.5|1)t)?~?){0,63}$"
+                      },
+                      "key": {
+                        "type": "integer",
+                        "minimum": -7,
+                        "maximum": 7
+                      },
+                      "clef": {
+                        "enum": ["G", "F", "C", "G8"]
+                      },
+                      "meter": {
+                        "type": "array",
+                        "items": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 16
+                        },
+                        "maxItems": 2,
+                        "minItems": 2
+                      },
+                      "hear": {
+                        "type": "boolean"
+                      },
+                      "bpm": {
+                        "type": "number",
+                        "minimum": 30,
+                        "maximum": 240
+                      },
+                      "back": {
+                        "type": "string",
+                        "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+                      }
+                    }
+                  },
+                  "maxItems": 10,
+                  "minItems": 2
                 }
               }
             },

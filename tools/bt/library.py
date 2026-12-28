@@ -132,7 +132,9 @@ QUESTION = dict(
     hear=YES,  # the music is heard, and not seen
     bpm=number(30, 240),
 )
-WRITTEN = {k: QUESTION[k] for k in ("music", "key", "clef", "meter", "bpm")}
+WRITTEN = {k: QUESTION[k] for k in ("music", "key", "clef", "meter", "bpm")} | {
+    "groups": many(number(0.25, 4), 8, 1)  # quarters that the beams join, if it is not a beat
+}
 DOING = dict(  # what is done in a page of a lesson: one of these, or nothing (docs/make-a-teacher.md)
     show=of(press=many(like(PART), 20), half=many(like(PART), 6), off=YES),
     finger=record("hand ask", hand={"enum": ["left", "right"]}, ask=many(number(1, 5, "integer"), 12, 1)),
@@ -186,6 +188,7 @@ DOING = dict(  # what is done in a page of a lesson: one of these, or nothing (d
             12,
             1,
         ),
+        count=YES,  # with the lights of its bar, and the metronome
     ),
     mend=record(  # the notes with a sharp or a flat are looked for. Without `key`, it sounds wrong until they are found
         "music",
@@ -199,6 +202,45 @@ DOING = dict(  # what is done in a page of a lesson: one of these, or nothing (d
         by=text(80, 1),
         ways=many({"enum": ["drum", "keys"]}, 2, 1),
         alone=YES,  # nothing is lit when it goes wrong
+    ),
+    work=record(  # a work of the catalogue of the app, as it is recorded, with the lights of its bar
+        "id meter",
+        **WRITTEN,  # the notes its tune begins with
+        id=like(NAME),
+        tap=YES,  # its beats are tapped on a drum
+    ),
+    versus=many(  # two things nearly the same, one under the other
+        record("name says music meter", **WRITTEN, name=text(30, 1), says=text(300, 1)), 3, 2
+    ),
+    sort=record(  # the same question about several things, one after another
+        "ask say of",
+        ask=text(160, 1),
+        say=many(text(60, 1), 4, 2),
+        of=many(
+            record(
+                "is why",
+                **WRITTEN,
+                work=like(NAME),
+                hear=YES,  # it is not seen until it is answered
+                why=text(300, 1),
+                **{"is": number(0, 3, "integer")},  # which of the answers
+            ),
+            12,
+            2,
+        ),
+    ),
+    write=record(  # bars to be written by the student
+        "meter bars figures",
+        meter=many(number(1, 16, "integer"), 2, 2),
+        bars=number(1, 8, "integer"),
+        figures=many(number(-4, 6), 10, 1),  # in quarters; a rest, if negative
+        notes=many(like("^[A-G](#|b)?[2-7]$"), 10, 2),  # for a tune, from the lowest one
+        key=number(-7, 7, "integer"),
+        clef={"enum": ["G", "F", "C", "G8"]},
+        bpm=number(30, 240),
+    ),
+    recap=many(  # what was learnt; `back`, the page (`id`) where it is explained
+        record("ask say", **QUESTION, back=like(NAME)), 10, 2
     ),
 )
 THEIRS = r"^[a-z2-7]{12}:[a-z0-9][a-z0-9-]{0,63}$"  # a work of another library
@@ -435,6 +477,8 @@ SCHEMAS = {
                     record(
                         "says",
                         says=text(300, 1),
+                        id=like(NAME),  # for whoever comes back to it (`recap`)
+                        part=text(60, 1),  # a new part of the lesson begins here
                         picture=like(PIC),
                         hands=HANDS,
                         help=many(  # what may go wrong, as the student would say it, and what is to be done
@@ -1463,8 +1507,14 @@ def room(name):
 def told(s):
     """Every sentence of a page of a lesson"""
     yield s["says"]
-    if q := s.get("ask"):
+    if "part" in s:
+        yield s["part"]
+    for q in (*([s["ask"]] if "ask" in s else ()), *s.get("recap", ())):
         yield from (q["ask"], *q["say"], *([q["why"]] if "why" in q else []))
+    for v in s.get("versus", ()):
+        yield from (v["name"], v["says"])
+    if q := s.get("sort"):
+        yield from (q["ask"], *q["say"], *(o["why"] for o in q["of"]))
     yield from (c["says"] for c in s.get("order", ()))
     yield from s.get("check", ())
     yield from (h[k] for h in s.get("help", ()) for k in ("if", "do"))
@@ -1477,7 +1527,9 @@ def told(s):
 def shown(s):
     """Every drawing of a page of a lesson, or of a question"""
     yield from (
-        y["picture"] for y in (s, s.get("ask"), *s.get("order", ())) if type(y) is dict and "picture" in y
+        y["picture"]
+        for y in (s, s.get("ask"), *s.get("order", ()), *s.get("recap", ()))
+        if type(y) is dict and "picture" in y
     )
 
 
@@ -1523,9 +1575,28 @@ def undone(s, l, parts, known, i):
         sounds = [pitched(x) - i.get("transpose", 0) for x in notes]
         if known and (lost := next((x for x, n in zip(notes, sounds) if n not in known), None)):
             return f"{'tune' if 'tune' in s else 'score'}: the note {lost} has no position"
-    if q := s.get("ask"):
+    for q in (
+        *([s["ask"]] if "ask" in s else ()),
+        *s.get("recap", ()),
+        *([s["sort"]] if "sort" in s else ()),
+    ):
         if len({x.casefold() for x in q["say"]}) < len(q["say"]):
             return "ask: two of its answers are the same"
+    for q in s.get("recap", ()):
+        if "back" in q and q["back"] not in [x.get("id") for x in l["steps"]]:
+            return f"recap: no page of this lesson is called {q['back']}"
+    for n, o in enumerate(s.get("sort", {}).get("of", ())):
+        if o["is"] >= len(s["sort"]["say"]):
+            return f"sort: there is no answer {o['is']} for the thing {n + 1}"
+        if not o.keys() & {"music", "work"}:
+            return f"sort: there is nothing to look at or to hear in the thing {n + 1}"
+    if w := s.get("write"):
+        bar, (n, of) = w["meter"][0] * 4 / w["meter"][1], w["meter"]
+        beat = 1.5 if of == 8 and n % 3 == 0 else 4 / of
+        if 0 in w["figures"] or max(map(abs, w["figures"])) > bar:
+            return "write: one of its figures does not fit in a bar"
+        if not any(abs(beat / abs(d) - round(beat / abs(d))) < 1e-6 for d in w["figures"]):
+            return "write: none of its figures alone fills a beat, and one could be left without a way on"
     if "says" in s and len({c["says"] for c in s.get("order", ())}) < len(s.get("order", ())):
         return "order: two cards are the same"
     return None

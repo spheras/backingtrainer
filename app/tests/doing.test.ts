@@ -8,6 +8,13 @@ import {
   rhythmLine,
   Search,
   soundLine,
+  barred,
+  lacking,
+  lightAt,
+  lightName,
+  lightsOf,
+  lineOf,
+  refused,
 } from '../src/core/doing';
 import { hands, open } from '../src/core/hands';
 import { KEYBOARD } from '../src/core/keyboard';
@@ -26,11 +33,43 @@ const keys = KEYBOARD.positions!,
 describe('what is done in a lesson', () => {
   it('is the same as in the format', () => {
     const step = SCHEMA.properties.lessons.items.properties.steps.items.properties;
-    expect(Object.keys(step).filter((k) => !['says', 'picture', 'hands', 'help'].includes(k))).toEqual([
-      ...DOING,
-    ]);
+    expect(
+      Object.keys(step).filter((k) => !['says', 'id', 'part', 'picture', 'hands', 'help'].includes(k)),
+    ).toEqual([...DOING]);
     expect(doingOf({ says: 'x' })).toBeUndefined();
     expect(doingOf({ says: 'x', blow: { seconds: 2 } })).toBe('blow');
+  });
+  it('counts a bar in its lights', () => {
+    expect(lightsOf([6, 8])).toEqual({ n: 6, unit: 0.5, by: 3 });
+    expect(lightsOf([3, 4], true)).toEqual({ n: 6, unit: 0.5, by: 2 });
+    expect(lightsOf([4, 4])).toEqual({ n: 4, unit: 1, by: 1 });
+    const six = lightsOf([6, 8]);
+    expect([0, 0.5, 1.5, 2.9, 3, -0.5].map((q) => lightAt(six, q))).toEqual([0, 1, 3, 5, 0, 5]);
+    expect(Array.from({ length: 6 }, (_, i) => lightName(lightsOf([3, 4], true), i)).join('')).toBe('1·2·3·');
+    // What is missing from a bar that begins before its line
+    expect(lacking({ music: 'D4:0.5 | G4 G4:0.5 A4 B4:0.5', meter: [6, 8] })).toBe(2.5);
+    expect(lacking({ music: 'G4 G4:0.5 A4 B4:0.5', meter: [6, 8] })).toBe(0);
+  });
+  it('says why a figure cannot go there', () => {
+    const six: [number, number] = [6, 8];
+    expect(refused(six, 0, 1.5)).toBeNull();
+    expect(refused(six, 0, 3)).toBeNull();
+    expect(refused(six, 0.5, 1)).toBeNull();
+    expect(refused(six, 1, 1)).toBe('beat');
+    expect(refused(six, 0, 2)).toBe('beat');
+    expect(refused(six, 2.5, 1)).toBe('room');
+    expect(refused([3, 4], 0, 2)).toBeNull();
+    // There is always a way on: whatever has been written, one of them fits
+    const go = (at: number): boolean =>
+      at > 3 - 1e-6 || [0.5, 1, 1.5, 3].filter((d) => !refused(six, at, d)).every((d) => go(at + d));
+    expect(go(0)).toBe(true);
+    for (let at = 0; at < 3; at += 0.5) expect(refused(six, at, 0.5)).toBeNull();
+  });
+  it('writes down what was put in the bars', () => {
+    expect(barred([6, 8], [1, 0.5, 1.5, -0.5])).toEqual([[1, 0.5, 1.5], [-0.5]]);
+    expect(lineOf([6, 8], [1, 0.5, 1.5, -0.5, 1], ['G4', 'A4', 'B4', 'C5'])).toBe(
+      'G4:1 A4:0.5 B4:1.5 | r:0.5 C5:1',
+    );
   });
   it('looks for keys one after another', () => {
     const s = new Search([goal(67), goal(69)], false, true, keys);

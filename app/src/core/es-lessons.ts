@@ -143,4 +143,78 @@ export const LESSONS: Record<string, string> = {
   'What comes after it': 'Lo que viene después',
   'These topics are built on this one.': 'Estos temas se apoyan en este.',
   'Follow the course from here': 'Seguir el curso desde aquí',
+  'What to do': 'Qué tienes que hacer',
+  'Only listen, for now. Follow the notes on the stave: each one lights up when it sounds.':
+    'De momento, solo escucha. Sigue las notas en el pentagrama: cada una se ilumina cuando suena.',
+  'Only listen, for now. Each note lights up when it sounds, and the drawing shows you its fingers.':
+    'De momento, solo escucha. Cada nota se ilumina cuando suena, y el dibujo te enseña sus dedos.',
+  'Touch what lights up on the drawing, one note after another. You do not need the instrument yet.':
+    'Toca en el dibujo lo que se ilumina, una nota detrás de otra. Todavía no te hace falta el instrumento.',
+  'Take your instrument and play the tune, as slowly as you like. With the microphone I hear you, and each note lights up when it is right. Without it, tell me when it has come out.':
+    'Coge tu instrumento y toca la melodía, tan despacio como quieras. Con el micrófono te oigo, y cada nota se ilumina cuando está bien. Sin él, dime cuándo te ha salido.',
+  'Listen first. Then touch the drum: some ticks count, and after them you touch once for each note, for as long as it lasts.':
+    'Primero escucha. Luego toca el tambor: suenan unos golpes que cuentan, y después lo tocas una vez por cada nota, dejando el dedo lo que dure.',
+  'Look for all of them on the drawing, in any order, and touch them.':
+    'Búscalas todas en el dibujo, en el orden que quieras, y tócalas.',
+  'Look for it on the drawing and touch it. Nothing lights up unless you go wrong.':
+    'Búscala en el dibujo y tócala. No se ilumina nada, salvo que te equivoques.',
+  'Touch what lights up on the drawing. Then do the same with your fingers on the instrument.':
+    'Toca en el dibujo lo que se ilumina. Luego haz lo mismo con tus dedos en el instrumento.',
+  'Without the instrument: hold a finger on the button while you blow, and lift it when your air is over. The boat has to get to the island.':
+    'Sin el instrumento: deja un dedo en el botón mientras soplas, y levántalo cuando se te acabe el aire. El barco tiene que llegar a la isla.',
+  'Play the note and hold it: the boat goes on for as long as it sounds, and has to get to the island. Without the microphone, hold a finger on the button while you play.':
+    'Toca la nota y aguántala: el barco avanza mientras suena, y tiene que llegar a la isla. Sin micrófono, deja un dedo en el botón mientras tocas.',
+  'Look at where each hand goes, and put yours in the same place on your instrument.':
+    'Mira dónde va cada mano y pon las tuyas en el mismo sitio de tu instrumento.',
+  'Look at which fingers go down on the drawing, and put yours like that on your instrument.':
+    'Mira qué dedos bajan en el dibujo y pon así los tuyos en tu instrumento.',
+  'Touch the notes, one by one, to hear them. Or hear all of them with the button below.':
+    'Toca las notas, una a una, para oírlas. O escúchalas todas con el botón de abajo.',
+  'Here we were. Let us see now.': 'Aquí nos habíamos quedado. Vamos a ver ahora.',
+  'You know it, and you have shown it. Well done!': 'Te lo sabes, y lo has demostrado. ¡Muy bien!',
+  'Next one': 'El siguiente',
+  'That was the last one': 'Era el último',
+  'See again where it was explained': 'Volver a ver la explicación',
+  'This recording could not be brought: there is no connection. You can go on.':
+    'No he podido traer esta grabación: no hay conexión. Puedes seguir adelante.',
+  'No, it is not that.': 'No, no es eso.',
+  'That is all of them. Well done!': 'Ya están todos. ¡Muy bien!',
+  'Yes, that is right.': 'Sí, eso es.',
+  'Hear one, and then the other, as many times as you like, and look at the large lights.':
+    'Escucha uno y luego el otro, todas las veces que quieras, y mira las luces grandes.',
+  'That is it! You have carried the beat of the whole work.':
+    '¡Eso es! Has llevado el pulso de la obra entera.',
+  'You touched more often than there are beats. Only the large lights: let the small ones go by.':
+    'Has tocado más veces de las que hay pulsos. Solo en las luces grandes: deja pasar las pequeñas.',
+  'Nearly! Listen to it once without touching, and move your foot. Once more.':
+    '¡Casi! Escúchala una vez sin tocar, moviendo el pie. Y otra vez.',
+  'Touch the drum, and the music begins. Let three beats go by, and then touch it on each large light.':
+    'Toca el tambor y empieza la música. Deja pasar tres pulsos, y luego tócalo con cada luz grande.',
+  'one quaver': 'una corchea',
+  '{0} quavers': '{0} corcheas',
+  'one crotchet': 'una negra',
+  '{0} crotchets': '{0} negras',
+  'It does not fit: in this bar there is only room for {0}, and that one lasts {1}.':
+    'No cabe: en este compás solo queda sitio para {0}, y esa dura {1}.',
+  'There would be room, but it would begin in one beat and end in another, and nobody could see where the foot falls. Fill the beat you are in first.':
+    'Sitio habría, pero empezaría en un pulso y acabaría en otro, y no se vería dónde cae el pie. Llena primero el pulso en el que estás.',
+  'All of them are full, and nothing is left over: it is well written. Hear it!':
+    'Está todo lleno y no sobra nada: está bien escrito. ¡Escúchalo!',
+  'That bar is full. On to the next one.': 'Ese compás ya está lleno. Vamos con el siguiente.',
+  'Your rhythm is ready, but it all sounds on the same note. Give it a tune: choose where each note goes.':
+    'Ya tienes el ritmo, pero todo suena en la misma nota. Dale una melodía: elige qué nota es cada una.',
+  'That was the last one. Hear your tune, and change whatever you like by touching its note.':
+    'Era la última. Escucha tu melodía, y cambia lo que quieras tocando su nota.',
+  'It is finished. Hear it, or rub something out and write it in another way.':
+    'Está terminado. Escúchalo, o borra algo y escríbelo de otra manera.',
+  'Bar {0} of {1}. Touch the figures, and they go into it one after another. The number says how many places each one takes.':
+    'Compás {0} de {1}. Toca las figuras y van entrando, una detrás de otra. El número dice cuántos sitios ocupa cada una.',
+  'The note in colour is the one that you are placing: touch its name below. To go back to a note, touch it on the stave.':
+    'La nota de color es la que estás colocando: toca abajo su nombre. Para volver a una nota, tócala en el pentagrama.',
+  'Your bars are empty': 'Tus compases están vacíos',
+  Rest: 'Silencio',
+  'Back to the rhythm': 'Volver al ritmo',
+  'Give it a tune': 'Ponerle melodía',
+  'Play it myself': 'Tocarla yo',
+  'Back to the question': 'Volver a la pregunta',
 };

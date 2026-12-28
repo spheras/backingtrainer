@@ -56,6 +56,14 @@ export interface Line {
   meter?: [number, number];
   bpm?: number;
   clef?: Clef;
+  /** how many quarters the beams join, if it is not a beat: “[1]” in 6/8 is a mistake, to be found */ groups?: number[];
+}
+/** Something to be heard or looked at, and which of the answers is its own (`sort`) */
+export interface Sorted extends Partial<Line> {
+  /** a work of the catalogue, as it is recorded */ work?: string;
+  /** the music is only heard */ hear?: boolean;
+  /** which of the answers, from 0 */ is: number;
+  why: string;
 }
 /** What a teacher says while pointing at the music */
 export interface Beat {
@@ -67,6 +75,8 @@ export interface Beat {
 /** A page of a lesson: something to see or to do, one thing in each (docs/design/lessons.md) */
 export interface Page {
   says: string;
+  /** its name, for whoever comes back to it from a review */ id?: string;
+  /** a new part of the lesson begins here, and what it is about */ part?: string;
   picture?: string;
   hands?: Hands;
   /** what may go wrong here, as whoever it happens to would say it, and what is to be done then */ help?: {
@@ -107,8 +117,31 @@ export interface Page {
   /** music on the wall: it stays there, and the teacher goes on explaining it, a thing at a time */ tell?: Line & {
     /** what it is, and whose */ by?: string;
     /** with what the page says */ hear?: boolean;
+    /** the lights of the bar go by under it, and the metronome with them */ count?: boolean;
     /** what comes after that */ beats: Beat[];
   };
+  /** a work of the catalogue, as it is recorded, with the lights of its meter; and the notes it begins with, which light up with it */
+  work?: Partial<Line> & { id: string; meter: [number, number]; /** the drum, on each beat */ tap?: boolean };
+  /** the same thing, written or felt in two ways, one under the other */ versus?: (Line & {
+    name: string;
+    says: string;
+  })[];
+  /** one thing after another, and always the same question. What went wrong comes back at the end. */ sort?: {
+    ask: string;
+    say: string[];
+    of: Sorted[];
+  };
+  /** bars to be written with the figures one knows; and then, with `notes`, a tune out of them */ write?: {
+    meter: [number, number];
+    bars: number;
+    /** in quarters; a rest, if negative */ figures: number[];
+    /** “G4”, “F#4” */ notes?: string[];
+    key?: number;
+    clef?: Clef;
+    bpm?: number;
+  };
+  /** what was learnt, in some questions. `back`: the page (`id`) where it is explained, for whoever does not know it */
+  recap?: (Written & { back?: string })[];
   /** the notes with a sharp or a flat are looked for. They are written without it, and it sounds wrong until each one is mended; with a `key`,
    *  the ones that the signature changes, and nothing sounds wrong */
   mend?: Line & {
@@ -291,6 +324,23 @@ function told(l: Library, k: Kept): Teacher {
 export const pageIn = (p: Page, x: (s: string) => string): Page => ({
   ...p,
   says: x(p.says),
+  ...(p.part && { part: x(p.part) }),
+  ...(p.versus && { versus: p.versus.map((v) => ({ ...v, name: x(v.name), says: x(v.says) })) }),
+  ...(p.sort && {
+    sort: {
+      ask: x(p.sort.ask),
+      say: p.sort.say.map(x),
+      of: p.sort.of.map((o) => ({ ...o, why: x(o.why) })),
+    },
+  }),
+  ...(p.recap && {
+    recap: p.recap.map((q) => ({
+      ...q,
+      ask: x(q.ask),
+      say: q.say.map(x),
+      ...(q.why && { why: x(q.why) }),
+    })),
+  }),
   ...(p.ask && {
     ask: { ...p.ask, ask: x(p.ask.ask), say: p.ask.say.map(x), ...(p.ask.why && { why: x(p.ask.why) }) },
   }),

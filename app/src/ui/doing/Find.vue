@@ -9,6 +9,7 @@ import type { Hands, Page } from '../../core/teachers';
 import Board from '../Board.vue';
 import StaffNote from '../StaffNote.vue';
 import Count from './Count.vue';
+import Todo from './Todo.vue';
 import { nearHands } from './near';
 import { placesOf, useTool } from '../tool';
 import { tones } from '../tones';
@@ -93,6 +94,15 @@ function tap(id: string) {
 </script>
 <template>
   <div class="dg">
+    <Todo
+      :text="
+        s.any
+          ? t('Look for all of them on the drawing, in any order, and touch them.')
+          : of.hidden
+            ? t('Look for it on the drawing and touch it. Nothing lights up unless you go wrong.')
+            : t('Touch what lights up on the drawing. Then do the same with your fingers on the instrument.')
+      "
+    />
     <div class="top1">
       <Count :at="s.got.length" :of="goals.length" />
       <div v-if="s.now?.midi !== undefined && !s.any" class="asked">

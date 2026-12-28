@@ -7,6 +7,7 @@ import { finger } from '../../core/notes';
 import Board from '../Board.vue';
 import Icon from '../Icon.vue';
 import { nearHands } from './near';
+import Todo from './Todo.vue';
 import { noteOf, useTool } from '../tool';
 import { tones } from '../tones';
 /** Only to be looked at: the instrument, and the hands on it. It sounds when it is touched. */
@@ -29,6 +30,13 @@ function tap(id: string) {
 </script>
 <template>
   <div class="dg">
+    <Todo
+      :text="
+        of.off
+          ? t('Look at where each hand goes, and put yours in the same place on your instrument.')
+          : t('Look at which fingers go down on the drawing, and put yours like that on your instrument.')
+      "
+    />
     <Board
       :press="press"
       :half="half"

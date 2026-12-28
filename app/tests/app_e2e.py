@@ -4048,6 +4048,82 @@ SOMEBODY = """addEventListener('DOMContentLoaded', () => { navigator.mediaDevice
       o.type = 'triangle'; v.gain.value = 0; o.connect(v).connect(d); o.start(); window.__play = m => { v.gain.value = m ? .3 : 0; if (m) o.frequency.value = 440 * 2 ** ((m - 69) / 12) }; window.__track = d.stream.getTracks()[0]; return d.stream } })"""
 
 
+def whole_class(a):
+    "a subject explained from the beginning (6/8): real works, bars that are right or wrong, bars of one's own, and the way back to what was not understood"
+    a.flute()
+    a.enter(teacher=True)
+    g = a.g
+    course = json.loads((FLUTE / "teacher/teacher.json").read_text("utf-8"))
+    es = json.loads((FLUTE / "teacher/es.json").read_text("utf-8"))
+    own = next(x for x in course["lessons"] if x["id"] == "two-big-beats")
+    g.click("text=Por mi cuenta")
+    g.click(".row:has-text('Sus notas, una por una, y las lecciones')")
+    g.click(f".ls .row:has-text('{es[own['title']]}')")
+    said = lambda: g.inner_text(".pg .te .say p")
+    answer = lambda x: g.click(f".ops button:has(span:text-is('{es[x]}'))")
+    seen = set()
+    for i, s in enumerate(own["steps"], 1):
+        g.wait_for_function(
+            "([n, s]) => document.querySelectorAll('.ln .bar .ok').length === n && document.querySelector('.pg .te p')?.textContent === s",
+            arg=[i, es[s["says"]]],
+        )
+        kind = next(
+            (k for k in ("work", "sort", "write", "recap") if k in s and k not in seen),
+            None,
+        )
+        if kind == "sort" and "work" in s["sort"]["of"][0]:
+            kind = None
+        seen.add(kind)
+        if kind:
+            fits(a, f"class-{kind}")
+        if kind == "work":
+            g.click(".wk .btn")
+            g.wait_for_selector(".li .on")
+            g.wait_for_selector(".lf g.now")
+        elif kind == "sort":
+            q = s["sort"]
+            for k, o in enumerate(q["of"]):
+                right = q["say"][o["is"]]
+                answer(next(x for x in q["say"] if x != right) if k == 1 else right)
+                assert es[o["why"]] in said(), said()
+                g.wait_for_selector(".fi b")
+                g.click(".dg .acts .main")
+            # The one that went wrong comes back
+            answer(q["say"][q["of"][1]["is"]])
+            g.click(".dg .acts .main")
+            g.wait_for_selector("footer .main")
+        elif kind == "write":
+            put = lambda n: g.click(f".cells button >> nth={n}")
+            put(1)
+            put(1)
+            assert "no se vería dónde cae el pie" in said(), said()
+            put(0)
+            put(4)
+            assert "Sitio habría" in said() or "No cabe" in said(), said()
+            put(2)
+            put(4)
+            assert "bien escrito" in said(), said()
+            g.click(".acts .main")
+            g.wait_for_selector("footer .main", timeout=30000)
+        elif kind == "recap":
+            for k, q in enumerate(s["recap"]):
+                if not k:
+                    answer(q["say"][1])
+                    g.click("text=Volver a ver la explicación")
+                    want = next(x for x in own["steps"] if x.get("id") == q["back"])
+                    a.wait(
+                        f"document.querySelector('.pg .te p')?.textContent == {json.dumps(es[want['says']])}"
+                    )
+                    g.click("text=Volver a la pregunta")
+                answer(q["say"][0])
+                g.click(".dg > .main")
+            g.wait_for_selector("footer .main")
+        g.click("footer .btn >> nth=-1")
+    g.wait_for_selector("text=Siguiente:")
+    # And one that is left half way is where it was
+    assert seen >= {"work", "sort", "write", "recap"}, seen
+
+
 def lesson(a):
     "the instrument itself: a lesson before the class, page after page; the notes that one plays into the microphone; the map of all of them, and the position from the score"
     g = a.g
@@ -6401,6 +6477,7 @@ ALL = [
     memory,
     nursery,
     lesson,
+    whole_class,
     doing,
     theory,
     training,

@@ -72,5 +72,22 @@ export function player() {
       now = performance.now() + 1000 * (lead + late);
     return { count: now + 60, from: now + before * 1000, to: now + (before + long) * 1000 };
   }
-  return { play, stop };
+  /** A piece of a recording, until it ends */
+  async function real(data: ArrayBuffer): Promise<{ from: number; to: number } | null> {
+    stop();
+    const mine = last,
+      c = await calm(),
+      b = await c.decodeAudioData(data.slice(0));
+    if (gone || mine !== last) return null;
+    src = c.createBufferSource();
+    src.buffer = b;
+    src.connect(out(c));
+    const lead = !quiet && sleepy(c) ? WAKE : 0.05;
+    if (lead === WAKE) quiet = breath(c);
+    src.start(c.currentTime + lead);
+    const late = speaker.value.delay ?? (c.outputLatency || c.baseLatency || 0),
+      from = performance.now() + 1000 * (lead + late);
+    return { from, to: from + b.duration * 1000 };
+  }
+  return { play, real, stop };
 }

@@ -13,15 +13,24 @@ import Mirror from './doing/Mirror.vue';
 import Order from './doing/Order.vue';
 import Place from './doing/Place.vue';
 import Quiz from './doing/Quiz.vue';
+import Recap from './doing/Recap.vue';
 import Score from './doing/Score.vue';
 import Show from './doing/Show.vue';
+import Sort from './doing/Sort.vue';
 import Staff from './doing/Staff.vue';
 import Tell from './doing/Tell.vue';
 import Tune from './doing/Tune.vue';
+import Versus from './doing/Versus.vue';
+import Work from './doing/Work.vue';
+import Write from './doing/Write.vue';
 /** What is done in a page of a lesson (docs/design/lessons.md). Each kind is a component of `doing`, which says when it is done and what the teacher
  *  has to say about it. A new kind is a file there, and its line here, in core/doing.ts and in tools/bt/library.py. */
 const p = defineProps<{ page: Page; /** those of the lesson */ hands?: Hands; ear: Hearing }>();
-const emit = defineEmits<{ done: []; say: [text: string, well?: boolean] }>();
+const emit = defineEmits<{
+  done: [];
+  say: [text: string, well?: boolean];
+  /** to the page of this name, to come back afterwards */ leap: [id: string];
+}>();
 const kind = computed(() => doingOf(p.page)),
   on = computed(() => p.page.hands ?? p.hands),
   is = {
@@ -46,6 +55,11 @@ const kind = computed(() => doingOf(p.page)),
     <Tell v-else-if="kind === 'tell'" :of="page.tell!" v-bind="is" />
     <Mend v-else-if="kind === 'mend'" :of="page.mend!" v-bind="is" />
     <Score v-else-if="kind === 'score'" :of="page.score!" :hands="on" v-bind="is" />
+    <Work v-else-if="kind === 'work'" :of="page.work!" v-bind="is" />
+    <Versus v-else-if="kind === 'versus'" :of="page.versus!" v-bind="is" />
+    <Sort v-else-if="kind === 'sort'" :of="page.sort!" v-bind="is" />
+    <Write v-else-if="kind === 'write'" :of="page.write!" :hands="on" :ear="ear" v-bind="is" />
+    <Recap v-else-if="kind === 'recap'" :of="page.recap!" v-bind="is" @leap="emit('leap', $event)" />
   </div>
 </template>
 <style>

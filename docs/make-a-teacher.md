@@ -345,6 +345,11 @@ First come the `steps`, one page for each, up to 24. Every page has `says`, one 
 | `staff` | Music to look at, that sounds when it is touched: `{"music": "B5 A5 G5", "names": true}` |
 | `place` | Notes to be put on the stave with a finger: `{"notes": [83, 81]}`; on a drawn keyboard, with `"on": "keys"` |
 | `tell` | Music that stays on the page while you explain it, one thing after another, for what does not fit in a sentence: see [design/lessons.md](design/lessons.md) |
+| `work` | A work of the catalogue of the app, as it is recorded, with its score and the lights of its bar; or its beats, to be tapped |
+| `versus` | Two things that are nearly the same, one under the other, to be compared |
+| `sort` | The same question about several things, each with its reason: *is this bar right?*, *which time is this work in?* |
+| `write` | Bars to be filled with figures, and then a tune out of them |
+| `recap` | Some questions at the end, each with the way back to the page that explains it |
 | `mend` | A line without its sharps or flats, which sounds wrong until they are found: `{"music": "G5 A5 B5 C6 | D6 E6 F#6 G6:1"}` |
 | `score` | A whole page of music, to tap on a drum and touch on the drawing: `{"title": "Study", "music": "…"}` |
 | `drill` | Questions that the app writes: `{"subject": "reading", "grade": 1, "long": 5}` |

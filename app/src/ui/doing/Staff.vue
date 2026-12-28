@@ -6,6 +6,7 @@ import type { Page } from '../../core/teachers';
 import Icon from '../Icon.vue';
 import Music from '../Music.vue';
 import { player } from '../player';
+import Todo from './Todo.vue';
 import { useTool } from '../tool';
 import { tones } from '../tones';
 /** A line of music to look at. Each note sounds when it is touched, and says its name. */
@@ -50,6 +51,9 @@ onBeforeUnmount(still);
 </script>
 <template>
   <div class="dg">
+    <Todo
+      :text="t('Touch the notes, one by one, to hear them. Or hear all of them with the button below.')"
+    />
     <Music :of="line" :at="at" :size="60" touch @tap="tap" />
     <div class="ns">
       <button

@@ -6,7 +6,7 @@ So a lesson is a chain of things **to do**. Each page has one idea, something to
 
 ## What a page can be
 
-A page is a step of the lesson. It always has `says`: one or two short sentences, read aloud, that a child of seven understands. Besides it, **one** of these:
+A page is a step of the lesson. It always has `says`: read aloud, in words that a child understands, and as long as it needs to be (*A class, and not cards*, below). Besides it, **one** of these:
 
 | | What the student sees and does |
 |---|---|
@@ -27,6 +27,13 @@ A page is a step of the lesson. It always has `says`: one or two short sentences
 | `mend` | A line that sounds wrong until the student finds the notes that need a sharp or a flat: `{"music": "...", "gather": 1}` gathers them at the end into the signature |
 | `score` | A whole page of music, tapped on a drum and touched on the drawn instrument, for as long as it takes: `{"title": "...", "music": "...", "ways": ["drum", "keys"]}` |
 | `drill` | Questions written by the app itself: `{"subject": "reading", "grade": 1, "long": 5}` |
+| `work` | A work of the catalogue, **as it is recorded**, with the lights of its bar going by, and the notes its tune begins with lighting up: `{"id": "morning-easy", "meter": [6, 8], "music": "..."}`. With `"tap": true` its beats are tapped on the drum. The music has to begin with the first note of the tune, for it is from there that it is followed |
+| `versus` | Two things that are nearly the same, one under the other, each with its button and its lights: the same six notes in 3/4 and in 6/8 |
+| `sort` | The same question about one thing after another: `{"ask": "Is this bar right?", "say": ["Yes", "There is a mistake"], "of": [{"music": "...", "meter": [6, 8], "is": 1, "why": "..."}]}`. The thing is a bar to be looked at, a line to be heard (`hear`) or a recorded work (`work`). The reason is said always, right or wrong, and a bar alone is measured under its notes. What went wrong comes back at the end. `groups` joins the beams in another way, which is also a mistake to be found |
+| `write` | Bars that the student fills with figures: `{"meter": [6, 8], "bars": 4, "figures": [0.5, 1, 1.5, -0.5], "notes": ["G4", "A4", "B4"]}`. What does not fit is told why; with `notes`, it becomes a tune, that is heard and then played |
+| `recap` | Some questions at the end. Each may say with `back` which page explains it (its `id`), and whoever does not know it goes there and comes back |
+
+`tell` with `"count": true` has the same lights, and the metronome. A page with `part` begins a new part of the lesson, and its name is over all the pages until the next one. Where one was in a lesson is kept while the app is open.
 
 After the steps come, as before, the new `notes` one by one, the same ones without looking, and the `game`.
 
@@ -55,6 +62,23 @@ The owner opened a lesson of Maestro Tutti, read *“Walk with a slow beat. Insi
 
 A lesson that a stranger of ten years cannot get through without asking anybody is not finished.
 
+## A class, and not cards
+
+The owner, learning 6/8 with Aurelia on 2026-12-28, stopped at a page that said *“With F sharp and C sharp, in D major. Two beats, and light”* over a tune, and wrote: “it looks like a riddle; what does she want me to do with that?” And then: “it is not that lesson, it is all of them: trying to do something in two sentences is not how music is taught”. The pages were things to do, and they were answered at once; but nobody had **explained** anything.
+
+What is taught for the first time (a meter, a figure, a key, an ornament) is a class of fifteen or twenty minutes, and the first one written so is `two-big-beats`, of Aurelia, on 6/8. It is not a mould: each subject asks for its own order, and what does not help is left out. But these are the questions to be answered before calling one finished:
+
+- **Has it been heard before it is explained?** In real music, and more than once, in works that do not look alike.
+- **Is it explained slowly, pointing at each thing, with its why?** What the two numbers are, why an 8, why the beams join three. In `tell`, one thing in each beat, as many as it takes.
+- **Is it explained again in another way**, for whoever did not get it: next to what it is confused with, with the body, with a picture?
+- **Are there examples, and some that are not it?** One learns what a thing is by telling it from what it is not.
+- **Is the student asked “is this right?”** Finding the mistake of somebody else, and being told why, teaches more than three explanations.
+- **Does the student make something with it?** Bars, a rhythm, a tune of their own, that sounds and is played.
+- **Is it played on the instrument**, first in something short and then in something that is music?
+- **What happens to whoever has not understood it?** They are taken back to where it was explained, and not told “nearly”.
+
+A bubble may have up to 300 characters, and in a class it needs them: a sentence that has been cut until nobody understands it is not simple. What is simple is a thing at a time, said with common words and with the reason.
+
 ## How to write a good one
 
 1. **One idea in each page**, and after at most two pages of looking, one of doing.
@@ -64,7 +88,7 @@ A lesson that a stranger of ten years cannot get through without asking anybody 
 5. **What goes wrong, and how one notices.** The two or three mistakes everybody makes, each with a page of its own where they come up: the hole that is not covered and squeaks, blowing too hard, the flat fingers.
 6. **What is hard is not said in one sentence.** Why it matters, where it is seen in real music, what it is made of, and a long page to use it. If a concept fits in one line, it is not the concept, but its definition.
 7. **It ends with music.** Two notes are already a tune. No lesson ends without something that can be shown at home.
-8. **Five minutes.** Eight to fourteen pages. What does not fit is another lesson.
+8. **As long as it takes.** Five minutes for a note or something of the hands; fifteen or twenty for a subject that is explained for the first time, in parts with their names.
 9. **Nothing is lost by going wrong**, nobody is told off, and nothing is compared.
 10. Without a microphone, without an instrument in the hands, and without reading, one can get to the end.
 
@@ -78,7 +102,7 @@ What was missed while two hundred and sixty lessons were being written:
 - Other fingerings of a note in `find` and `tune`: the B flat of the lever, the harmonics.
 - The hand that moves in the middle of a tune, and the thumb that passes under.
 - Accidentals in `place`, the name of a flat in `find`, drawings as the answers of `ask`.
-- A dictation: to hear a bar and write it.
+- A dictation: to hear a bar and write it (`write` has the figures already).
 
 ## The academy itself
 

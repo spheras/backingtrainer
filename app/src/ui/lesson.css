@@ -29,8 +29,57 @@
 }
 .ln > .pg {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 16px;
   animation: pg 0.35s var(--ease);
+}
+.ln > .part {
+  font: 700 20px/1.2 var(--display);
+  color: var(--amber);
+}
+.ln > .part small {
+  margin-right: 8px;
+  color: var(--dim);
+  font-size: 16px;
+}
+/* On a phone, whoever teaches is small, at the side of what the page is called, and what they say takes the whole width */
+@media (max-width: 520px) {
+  .ln > .pg:has(> .doing) > .te {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 9px;
+  }
+  .ln > .pg:has(> .doing) .who {
+    align-self: flex-start;
+  }
+  .ln > .pg:has(> .doing) .who .face {
+    --w: 54px !important;
+  }
+  .ln > .pg:has(> .doing) .who > :not(.face) {
+    width: 54px !important;
+  }
+  .ln > .part {
+    display: flex;
+    align-items: center;
+    height: 54px;
+    padding-left: 68px;
+  }
+  .ln > .part + .pg:has(> .doing) {
+    margin-top: -72px;
+  }
+  .ln > .pg:has(> .doing) .say {
+    flex: none;
+    min-height: 0;
+    border-radius: 8px 22px 22px;
+  }
+  .ln > .pg:has(> .doing) .say::before {
+    left: 20px;
+    top: -10px;
+    bottom: auto;
+    border: 7px solid #0000;
+    border-bottom: 11px solid var(--ink);
+    border-top: 0;
+  }
 }
 @keyframes pg {
   from {
@@ -96,11 +145,13 @@
 }
 .ln > footer {
   position: sticky;
-  bottom: 0;
+  /* Over what the screen leaves free under everything, or the page would be seen going by there */
+  bottom: calc(-28px - var(--sb));
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
-  padding: 12px 0 calc(16px + env(safe-area-inset-bottom));
+  margin-bottom: calc(-28px - var(--sb));
+  padding: 14px 0 calc(16px + var(--sb));
   background: linear-gradient(transparent, var(--bg) 18px);
 }
 .kids .ln > footer {

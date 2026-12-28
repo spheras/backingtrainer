@@ -14,7 +14,7 @@ const p = defineProps<{
   ear: Hearing;
   /** it is the head of the academy who gives it */ head?: boolean;
 }>();
-const emit = defineEmits<{ done: [] }>();
+const emit = defineEmits<{ done: []; leap: [id: string] }>();
 const root = ref<HTMLElement>(),
   said = ref(''),
   well = ref(false),
@@ -25,6 +25,10 @@ const root = ref<HTMLElement>(),
 function say(text: string, good = false) {
   said.value = text;
   well.value = good;
+  // What is said has to be read: on a phone, the one who says it may have been left above
+  const te = root.value?.querySelector('.te');
+  if (text && te && te.getBoundingClientRect().top < -8)
+    root.value!.scrollIntoView({ block: 'start', behavior: 'smooth' });
 }
 /** What to do when it does not come out: the teacher says it, and has to be seen */
 function rescue(text: string) {
@@ -42,7 +46,15 @@ function rescue(text: string) {
       :head="head ? (well ? 'arms' : n % 2 ? 'book' : 'baton') : undefined"
       :pose="well ? 'clap' : page.picture || doing ? undefined : n % 2 ? 'mind' : 'hold'"
     />
-    <Doing v-if="doing" :page="page" :hands="hands" :ear="ear" @say="say" @done="emit('done')" />
+    <Doing
+      v-if="doing"
+      :page="page"
+      :hands="hands"
+      :ear="ear"
+      @say="say"
+      @done="emit('done')"
+      @leap="emit('leap', $event)"
+    />
     <div v-if="page.help" class="help">
       <button v-for="h in page.help" :key="h.if" class="btn soft" @click="rescue(h.do)">
         <Icon name="help" /> {{ h.if }}
@@ -56,5 +68,10 @@ function rescue(text: string) {
   flex-wrap: wrap;
   justify-content: center;
   gap: 8px;
+}
+.help .btn {
+  height: auto;
+  min-height: 48px;
+  white-space: normal;
 }
 </style>

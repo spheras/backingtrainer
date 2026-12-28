@@ -21,6 +21,7 @@ import Icon from './Icon.vue';
 import LessonPage from './LessonPage.vue';
 import Teacher from './Teacher.vue';
 import { keyboard, TOOL } from './tool';
+import { walk } from './walk';
 import './lesson.css';
 /** A lesson of the head of the academy: its pages are those of any teacher, but what is touched in them is a keyboard */
 const p = defineProps<{ id: string }>();
@@ -37,6 +38,12 @@ const ear = hearing(),
     const d = step.value && doingOf(step.value);
     return !!d && d !== 'show' && !did.value;
   });
+const way = walk(
+    () => p.id,
+    () => steps.value,
+    at,
+  ),
+  { from, part } = way;
 onMounted(() => {
   summon();
   openBook().catch(() => {});
@@ -75,6 +82,9 @@ const bye = computed(() =>
         <div class="bar" aria-hidden="true">
           <i v-for="(_, i) in steps.length + 1" :key="i" :class="{ ok: i <= at }" />
         </div>
+        <h2 v-if="part && step" class="part">
+          <small>{{ part.n }}/{{ part.of }}</small> {{ part.says }}
+        </h2>
         <LessonPage
           v-if="step"
           :key="at"
@@ -84,6 +94,7 @@ const bye = computed(() =>
           :ear="ear"
           head
           @done="did = true"
+          @leap="way.leap"
         />
         <section v-else class="pg"><Teacher :text="bye" head="arms" stage /></section>
         <footer :class="{ col: end }">
@@ -100,8 +111,10 @@ const bye = computed(() =>
               {{ t('Finish') }}
             </button></template
           ><template v-else
-            ><button v-if="at" class="btn soft" @click="at--">{{ t('Back') }}</button
-            ><button class="btn big" :class="left ? 'soft' : 'main'" @click="at++">
+            ><button v-if="from !== null" class="btn main big" @click="way.back()">
+              {{ t('Back to the question') }}</button
+            ><button v-if="at && from === null" class="btn soft" @click="at--">{{ t('Back') }}</button
+            ><button v-if="from === null" class="btn big" :class="left ? 'soft' : 'main'" @click="at++">
               {{ left ? t('Skip it') : t('Next') }}
             </button></template
           >
