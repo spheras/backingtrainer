@@ -1,6 +1,9 @@
 /** The games */
 export const GAMES: Record<string, string> = {
   Games: 'Juegos',
+  'You play each note on it, along with the band, and the microphone listens':
+    'Tocas tú cada nota, con la banda, y el micrófono te escucha',
+  'I hear {0}': 'Oigo {0}',
   'All of them': 'Todos',
   'Each note, on the stave': 'Cada nota, en el pentagrama',
   'Under the keys, where it is written, as you hit it': 'Bajo los botones, en su sitio, cuando la tocas',

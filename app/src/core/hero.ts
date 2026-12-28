@@ -224,6 +224,15 @@ export class Run {
   strike(g: Gem, at: number) {
     return g.is === 'coming' ? this.hit(g, (at - g.at) / this.rate - this.late) : null;
   }
+  /** The clock was wrong, and what got away may have sounded: it is as if it were still to come */
+  back() {
+    for (const g of this.gems)
+      if (g.is === 'missed') {
+        g.is = 'coming';
+        this.gone--;
+      }
+    this.first = 0;
+  }
   private hit(best: Gem, off: number) {
     best.is = 'hit';
     this.late = Math.max(-0.06, Math.min(0.2, this.late + off * 0.12));

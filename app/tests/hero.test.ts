@@ -218,3 +218,36 @@ describe('what has been played', () => {
     ]);
   });
 });
+
+describe('with the instrument', () => {
+  const gem = (at: number, midi: number, end = at): Gem => ({
+    at,
+    end,
+    lane: 1,
+    midi,
+    d: 1,
+    is: 'coming',
+    held: 0,
+  });
+  it('counts the very note that has sounded, although its news comes late', () => {
+    const l = [gem(1, 60), gem(1.3, 62), gem(3, 64)],
+      r = new Run(l, 0.2, 1, [], 0.25);
+    expect(r.pass(1.4)).toEqual([]);
+    expect(r.strike(l[0], 1.02)?.how).toBe('perfect');
+    expect(r.strike(l[0], 1.02)).toBeNull();
+    expect(r.pass(1.8)).toEqual([l[1]]);
+    expect(r.strike(l[1], 1.3)).toBeNull();
+    expect([r.hits, r.gone]).toEqual([1, 1]);
+  });
+  it('forgives what got away, when it was the clock that was wrong', () => {
+    const l = [gem(1, 60), gem(1.5, 62), gem(2, 64)],
+      r = new Run(l, 0.2, 1, [], 0.25);
+    expect(r.pass(2.1)).toHaveLength(2);
+    r.back();
+    expect(r.gone).toBe(0);
+    r.strike(l[0], 1);
+    r.strike(l[1], 1.5);
+    expect(r.pass(1.6)).toEqual([]);
+    expect([r.hits, r.gone, r.streak]).toEqual([2, 0, 2]);
+  });
+});

@@ -104,7 +104,8 @@ function take({ at, mic, ref }: { at: number; mic: Float32Array; ref: Float32Arr
     const p = parts[parts.length - 1],
       real = (x: Int16Array) => Float32Array.from(x, (v) => v / 32768),
       caught = catcher.feed(real(p.mic), real(p.ref), (at - (taps.length - 1) / 2) / sr);
-    if (caught.length || heard !== catcher.note) self.postMessage({ caught, note: (heard = catcher.note) });
+    if (caught.length || heard !== catcher.note)
+      self.postMessage({ caught, note: (heard = catcher.note), shift: catcher.shift });
   }
   if (!follower) return;
   const place = follower.feed(

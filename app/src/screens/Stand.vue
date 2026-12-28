@@ -23,6 +23,7 @@ import {
   restock,
   saveState,
   settings,
+  lateSpeaker,
   speaker,
   stateOf,
   states,
@@ -1118,25 +1119,10 @@ const facts = (speed: number): Omit<Facts, 'notes' | 'report'> => ({
 let timed = false;
 function clocked(loop: number) {
   const own = (ear.track as { latency?: number }).latency || 0.03,
-    real = Math.max(0, Math.round((loop - own) * 100) / 100),
-    s = speaker.value;
+    real = Math.max(0, Math.round((loop - own) * 100) / 100);
   if (timed || kids.value || Math.abs(real - e.lag) < 0.12) return;
   timed = true;
-  toast(
-    t(
-      'Your speaker is {0} ms late, and I was counting on {1}',
-      Math.round(real * 1000),
-      Math.round(e.lag * 1000),
-    ),
-    t('Adjust it'),
-    () => {
-      if (s.id === 'device') {
-        const id = `s${Date.now()}`;
-        settings.speakers.push({ id, name: t('Bluetooth speaker'), delay: real });
-        settings.speaker = id;
-      } else speaker.value.delay = real;
-    },
-  );
+  lateSpeaker(real, e.lag);
 }
 /** Judges the last time through, up to now. Called before the engine forgets it. */
 async function assess(): Promise<Report | null> {

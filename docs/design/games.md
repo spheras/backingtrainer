@@ -23,6 +23,7 @@ They were behind three doors, and nobody found them. `ui/GameCards.vue` has the 
 | Easy | 3 | At the most two in a second, the ones on the beat first |
 | Normal | 4 | Nearly all |
 | Hard | 5 | Every note |
+| With your instrument | 5 | Every note, and nothing is tapped: it is played |
 
 - **Lanes.** Each note goes where it is between the lowest and the highest of the nine around it, but it always moves as the melody does: up is to the right, a repeated note stays.
 - **When.** The moment of a touch is that of its event, and not that of the frame after it. `Run` learns how late the taps come as a rule (loudspeakers, fingers) and takes it off, so nobody has to calibrate anything. The delay of a Bluetooth speaker comes from the settings, as in the stand.
@@ -36,6 +37,7 @@ They were behind three doors, and nobody found them. `ui/GameCards.vue` has the 
 - **With one lane, the figure is on the coin**, as the name is in the others. Stems standing on it looked like sticks.
 - **Points.** 100 for an exact note and 60 for a near one, times up to four with a streak; a long note gives more while it is held, and 50 if it gets to its end; four bars without a gap, 500, and a gold star on the score. Stars: half of the notes, 80 % and 95 %.
 - **The end** (`Finale.vue`) says where the points come from, a line after another, over a roll; then a chord for each star, and the hall claps as much as it was. Without stars the lamps go down, and a trombone gives up. Meanwhile one goes along the road until the stage. `python -m bt.ending` makes the four recordings, from VSCO 2 and two applauses, all CC0, and their moments are those of `TIMES`. A tap goes straight to the stars, and the music can be turned off. What the app has to say waits until the game is left (`hush`).
+- **With the instrument** (`PLAY` in `core/hero.ts`, `audio/catch.ts`). Each note is played when it gets to its ring, and the microphone says which ones have sounded; the melody is not heard, because it is the player's. A note breaks about a tenth of a second after it begins, which is what it takes to know which one it is, but what counts is when it began. Above, what is being heard. It needs no exact beginning: what is asked is to be there with the right note. Headphones are the best; with a loudspeaker some notes are not heard under the band.
 - **On stopping** it goes on from the beat before, after a count, and what was hit stays hit.
 - A work for one flute has no band: a soft click keeps the time, because what is missed is not heard, and then there would be nothing. In a duet, the other voice is the band (`audio/bring.ts`).
 - Works with several movements are not here yet: each movement is.
@@ -72,5 +74,4 @@ In the exercises, in the class and in the page of each piece. For children, a bi
 
 ## Left for later
 
-- **Playing the rain with the instrument**, through the microphone, instead of tapping it. The follower of `audio/` already hears notes as they are played, but it has to answer within a tenth of a second, and without headphones the band gets in. First, a test with a real flute.
 - Works with several movements, and duets between two people on the same screen.

@@ -198,6 +198,25 @@ export function toast(text: string, action?: string, run?: () => void) {
   toasts.value = [...toasts.value.slice(-1), { id, text: t(text), action: action && t(action), run }];
   setTimeout(() => dismiss(id), action ? 9000 : 4200);
 }
+/** The speaker takes longer than what was believed, and then the score goes ahead of the music */
+export function lateSpeaker(real: number, believed: number) {
+  toast(
+    t(
+      'Your speaker is {0} ms late, and I was counting on {1}',
+      Math.round(real * 1000),
+      Math.round(believed * 1000),
+    ),
+    t('Adjust it'),
+    () => {
+      const s = speaker.value;
+      if (s.id === 'device') {
+        const id = `s${Date.now()}`;
+        settings.speakers.push({ id, name: t('Bluetooth speaker'), delay: real });
+        settings.speaker = id;
+      } else s.delay = real;
+    },
+  );
+}
 export const dismiss = (id: number) => {
   toasts.value = toasts.value.filter((x) => x.id !== id);
 };

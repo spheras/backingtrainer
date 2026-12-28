@@ -5,18 +5,19 @@ import type { Cast } from '../ui/rain/hall';
 import { engrave, heights, spelt, type Line } from '../ui/rain/line';
 import { FACES, figure, portrait } from '../core/portraits';
 import { person } from '../core/people';
-import { chart, Run, starsOf, WAYS, type Best, type Gem, type Way } from '../core/hero';
+import { chart, PLAY, Run, starsOf, WAYS, type Best, type Gem, type Way } from '../core/hero';
 import { keepGame, playable, scoreOf } from '../core/games';
 import { didIf } from '../core/nursery';
 import { NOTES } from '../audio/pitch';
 import { bring } from '../audio/bring';
+import { Ear, type Caught } from '../audio/ear';
 import { engine } from '../audio/engine';
 import { pieceFiles, pieceInfo } from '../core/content';
 import { useBusy } from '../core/awake';
 import { t, tone } from '../core/i18n';
 import { signed } from '../core/catalog';
 import { back, go, guards, route } from '../core/nav';
-import { hush, kids, pieces, settings, speaker } from '../core/state';
+import { hush, kids, lateSpeaker, pieces, settings, speaker } from '../core/state';
 import { instrument } from '../core/teachers';
 import { mmss, TimeMap } from '../core/time';
 import type { PieceCard, PieceInfo } from '../core/types';
@@ -29,7 +30,7 @@ import Stars from '../ui/Stars.vue';
 import Stave from '../ui/rain/Stave.vue';
 import Tally from '../ui/rain/Tally.vue';
 import Toggle from '../ui/Toggle.vue';
-/** The melody of a work comes down the road, through a theatre, and is tapped as it arrives, with the band playing and the score above. What gets away is not heard. See docs/design/games.md. */
+/** The melody of a work comes down the road, through a theatre, and is tapped as it arrives, with the band playing and the score above. What gets away is not heard. Or it is played, and the microphone says which notes have sounded. See docs/design/games.md. */
 type Is = 'choose' | 'door' | 'loading' | 'playing' | 'paused' | 'end' | 'failed';
 const card = shallowRef<PieceCard | null>(
     pieces.value.find((c) => c.id === route.hero && playable(c)) ?? null,
@@ -62,12 +63,16 @@ const card = shallowRef<PieceCard | null>(
   }>(),
   hud = ref<HTMLElement>(),
   /** there is a theatre around the road */ deep = ref(false);
-const rate = computed(() => (slow.value ? 0.75 : 1)),
+/** With the instrument, if there is a way of hearing it */
+const ways = Ear.possible ? [...WAYS, PLAY] : WAYS,
+  played = computed(() => way.value === PLAY),
+  deaf = ref(''),
+  rate = computed(() => (slow.value ? 0.75 : 1)),
   best = computed(() => (card.value ? scoreOf(card.value.id, way.value.id) : undefined)),
   e = engine();
 
 /* ── Choosing ── */
-const won = (c: PieceCard) => Math.max(0, ...WAYS.map((w) => scoreOf(c.id, w.id)?.stars ?? 0));
+const won = (c: PieceCard) => Math.max(0, ...ways.map((w) => scoreOf(c.id, w.id)?.stars ?? 0));
 function choose(c: PieceCard) {
   void go({ hero: c.id });
 }
@@ -96,7 +101,7 @@ let info: PieceInfo,
 const LOUD = 0.75;
 /** The melody is heard while it is being hit */
 function sing(on: boolean) {
-  if (on !== silent) return;
+  if (on !== silent || played.value) return;
   silent = !on;
   e.volume('solo', on ? LOUD : 0.12);
 }
@@ -105,6 +110,19 @@ async function begin() {
   is.value = 'loading';
   hush(true);
   progress.value = 0;
+  deaf.value = '';
+  believed = null;
+  if (!played.value) ear.close();
+  else
+    try {
+      await e.unlock();
+      await ear.open(e.ctx, e.output);
+      if (!alive) return ear.close();
+    } catch (x) {
+      deaf.value = (x as Error).message;
+      is.value = 'door';
+      return;
+    }
   try {
     info = await pieceInfo(card.value!);
     const f = await pieceFiles(card.value!, (p) => (progress.value = p * 0.6));
@@ -125,6 +143,7 @@ async function begin() {
       f,
       () => alive,
       (p) => (progress.value = 0.6 + p * 0.35),
+      played.value,
     );
     if (!all) return;
     if (slow.value) await e.prepare();
@@ -134,6 +153,7 @@ async function begin() {
       way.value.near,
       rate.value,
       phrases(),
+      played.value ? 0.25 : 0,
     );
     written = line.value ? heights(line.value, run.gems, (q) => map.sec(q)) : new Map();
     game.value = run;
@@ -161,7 +181,7 @@ async function play(at: number) {
     beat = Math.min(1.2, Math.max(0.3, (beats[i + 1] - beats[i]) / rate.value)),
     n = Math.max(4, Math.ceil(AHEAD / beat));
   from = at;
-  e.delay = speaker.value.delay;
+  if (believed === null) e.delay = speaker.value.delay;
   e.tuning = settings.a4 / 440;
   e.volume('band', Math.max(0.3, settings.volBand));
   e.volume('click', settings.volClick);
@@ -190,11 +210,69 @@ async function play(at: number) {
   if (!alive || !e.log[0]) return;
   starts = performance.now() + (e.log[0].play - e.ctx.currentTime + e.lag) * 1000;
   count = { beat, n };
+  if (played.value) listen(at);
   prev = 0;
   cancelAnimationFrame(raf);
   raf = requestAnimationFrame(tick);
 }
 let count = { beat: 0.5, n: 4 };
+
+/* ── With the instrument ── */
+const ear = new Ear(),
+  /** what is heard: a semitone, or 0 */ hears = ref(0);
+let fades = 0,
+  /** what the speaker was thought to take, if it was not so */ believed: number | null = null;
+/** The notes that are still to come, from a second of the recording, are waited for by the microphone */
+function listen(at: number) {
+  const late = e.lag + ((ear.track as { latency?: number }).latency || 0.03),
+    of = run.gems.flatMap((g, i) => {
+      if (g.is !== 'coming' || g.at < at - 0.05) return [];
+      const when = (s: number) => e.log[0].play + (s - at) / rate.value + late,
+        next = run.gems[i + 1]?.at ?? Infinity;
+      return [
+        { g, t0: when(g.at), t1: when(g.end > g.at ? g.end : Math.min(next, g.at + 0.6)), midi: g.midi },
+      ];
+    }),
+    seen = (l: Caught[], note: number, shift: number) => {
+      if (is.value !== 'playing') return;
+      if (shift !== moved) {
+        // The road goes with what is heard, and not with what was believed
+        believed ??= e.lag;
+        e.delay = Math.max(0, e.lag + shift - moved);
+        moved = shift;
+        run.back();
+      }
+      for (const h of l) {
+        const { g, t0 } = of[h.i];
+        if (h.on) strike(g, g.at + (h.at - t0 - moved) * rate.value);
+        else {
+          run.lift(g.lane);
+          road!.release(g.lane);
+        }
+      }
+      // It would blink between two notes
+      clearTimeout(fades);
+      fades = window.setTimeout(() => (hears.value = note), note ? 50 : 350);
+    };
+  let moved = 0;
+  hears.value = 0;
+  ear.expect(
+    of.map(({ t0, t1, midi }) => ({ t0, t1, midi })),
+    12 * Math.log2(settings.a4 / 440),
+    seen,
+  );
+}
+/** A note has sounded, at a moment of the recording: it is as if a finger had come down on it, and gone up again if it is short */
+function strike(g: Gem, at: number) {
+  const x = run.strike(g, at);
+  if (!x) return;
+  road!.press(g.lane);
+  crushed(x);
+  if (g.end <= g.at) setTimeout(() => run.down.has(g.lane) || road?.release(g.lane), 150);
+}
+const heardName = computed(() =>
+  hears.value ? tone(NOTES[(((hears.value + (instrument.value.transpose ?? 0)) % 12) + 12) % 12]) : '',
+);
 /** Second of the recording that is heard at a moment of the page */
 function heard(ms: number): number {
   const w = e.where();
@@ -222,8 +300,10 @@ function tick(ms: number) {
   stars.value = starsOf(run.share);
   for (const n of run.told()) {
     tally.value?.tell(n, (lane) => road!.spot(lane));
-    if (n.is === 'whole') road!.whole(n.gem.lane, n.gem);
-    else road!.cheer();
+    if (n.is === 'whole') {
+      road!.whole(n.gem.lane, n.gem);
+      if (played.value) road!.release(n.gem.lane);
+    } else road!.cheer();
   }
   tally.value?.move();
   along.value = Math.min(1, Math.max(0, now / map.sec(info.end)));
@@ -237,6 +317,7 @@ async function end() {
   const r = run.result(),
     old = best.value;
   record.value = !!old && r.score > old.score;
+  if (believed !== null) lateSpeaker(e.lag, believed);
   result.value = r;
   is.value = 'end';
   road!.bow(r.stars);
@@ -283,10 +364,13 @@ function down(id: number | string, lane: number, ms: number) {
   const x = run.tap(lane, heard(ms));
   if (!x) return;
   sing(true);
-  road!.burst(lane, x.gem, x.exact);
-  tally.value?.word(road!.spot(lane), x.how, x.points);
-  stave.value?.hit(x.gem);
+  crushed(x);
   if (settings.buzz && typeof id === 'number') navigator.vibrate?.(x.exact ? 14 : 7);
+}
+function crushed(x: NonNullable<ReturnType<Run['tap']>>) {
+  road!.burst(x.gem.lane, x.gem, x.exact);
+  tally.value?.word(road!.spot(x.gem.lane), x.how, x.points);
+  stave.value?.hit(x.gem);
 }
 function up(id: number | string) {
   const lane = held.get(id);
@@ -298,13 +382,14 @@ function up(id: number | string) {
   }
 }
 const touch = (x: PointerEvent) => {
+  if (played.value) return;
   const r = canvas.value!.getBoundingClientRect();
   down(x.pointerId, road!.lane(x.clientX - r.left), x.timeStamp);
 };
 function key(x: KeyboardEvent) {
   if (x.repeat || x.ctrlKey || x.metaKey || x.altKey) return;
   if (x.key === 'Escape' && pause()) return x.preventDefault();
-  if (is.value !== 'playing') return;
+  if (is.value !== 'playing' || played.value) return;
   const i = way.value.lanes === 1 && x.key.length === 1 ? 0 : keys.value.indexOf(x.key.toLowerCase());
   if (i < 0) return;
   x.preventDefault();
@@ -357,7 +442,7 @@ async function stage(): Promise<boolean> {
     lanes: way.value.lanes,
     palette: card.value!.palette,
     name: way.value.lanes === 1 ? undefined : named,
-    keys: fine && way.value.lanes > 1 ? keys.value.map((k) => k.toUpperCase()) : undefined,
+    keys: fine && way.value.lanes > 1 && !played.value ? keys.value.map((k) => k.toUpperCase()) : undefined,
     calm,
   };
   deep.value = false;
@@ -412,6 +497,8 @@ onMounted(() => {
 onBeforeUnmount(() => {
   alive = false;
   hush(false);
+  clearTimeout(fades);
+  ear.close();
   road?.end();
   guards.delete(guard);
   ro.disconnect();
@@ -430,9 +517,9 @@ const short = computed(() => {
     to = r && [0.5, 0.8, 0.95][r.stars];
   return r && to ? Math.ceil(to * n - 1e-9) - game.value!.hits : 0;
 });
-const harder = computed(() => WAYS[WAYS.indexOf(way.value) + 1]);
+const harder = computed(() => (played.value ? undefined : WAYS[WAYS.indexOf(way.value) + 1]));
 function step() {
-  way.value = harder.value;
+  way.value = harder.value!;
   void start();
 }
 const praise = computed(() =>
@@ -460,19 +547,29 @@ const praise = computed(() =>
         <p class="dim">{{ [t(signed(card)), mmss(card.duration)].filter(Boolean).join(' · ') }}</p>
         <div class="ways" role="group" :aria-label="t('How')">
           <button
-            v-for="w in WAYS"
+            v-for="w in ways"
             :key="w.id"
             class="panel press"
             :aria-pressed="w === way"
             @click="way = w"
           >
-            <span class="ln" aria-hidden="true"><i v-for="k in w.lanes" :key="k" /></span
+            <span class="ln" aria-hidden="true"
+              ><Icon v-if="w === PLAY" name="mic" :size="32" /><template v-else
+                ><i v-for="k in w.lanes" :key="k" /></template></span
             ><span class="grow"
               ><b>{{ t(w.name) }}</b
               ><small>{{ t(w.says) }}</small></span
             ><Stars v-if="scoreOf(card.id, w.id)" :n="scoreOf(card.id, w.id)!.stars" :size="20" />
           </button>
         </div>
+        <p v-if="played" class="dim">
+          {{
+            t(
+              'The less the microphone hears of the band, the better it hears you: headphones are ideal, or the speaker far away and you close by. When it is not sure of a note, it does not count it.',
+            )
+          }}
+        </p>
+        <p v-if="deaf" class="bad" role="alert">{{ t(deaf) }}</p>
         <div v-if="e.canStretch" class="sp" role="group" :aria-label="t('Speed')">
           <button class="btn soft" :aria-pressed="slow" @click="slow = true">{{ t('Slow') }}</button><button
             class="btn soft"
@@ -511,7 +608,7 @@ const praise = computed(() =>
         v-show="!gone"
         :key="again"
         ref="canvas"
-        :aria-label="t('Tap here')"
+        :aria-label="played ? card!.title : t('Tap here')"
         role="img"
         @pointerdown.prevent="touch"
         @pointerup="up($event.pointerId)"
@@ -529,8 +626,11 @@ const praise = computed(() =>
       <button class="btn round soft" :aria-label="t('Pause')" @click="pause() || back()">
         <Icon :name="is === 'playing' ? 'pause' : 'back'" />
       </button>
-      <div class="ti">
-        <b>{{ card!.title }}</b><i><i :style="{ transform: `scaleX(${along})` }" /></i>
+      <div class="ti" :class="{ hears: played }">
+        <b v-if="played"
+          ><Icon name="mic" :size="20" />{{ heardName ? t('I hear {0}', heardName) : t('I am listening') }}</b
+        ><b v-else>{{ card!.title }}</b
+        ><i><i :style="{ transform: `scaleX(${along})` }" /></i>
       </div>
       <div class="sc num" aria-hidden="true">
         <b>{{ score }}</b><Stars :n="stars" :size="19" />
@@ -736,7 +836,7 @@ canvas {
     flex: 1;
     height: 70px;
   }
-  .hud.scored .ti {
+  .hud.scored .ti:not(.hears) {
     display: none;
   }
 }
@@ -758,6 +858,13 @@ canvas {
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
+}
+.ti b svg {
+  margin-right: 6px;
+  vertical-align: -4px;
+}
+.bad {
+  color: var(--amber);
 }
 .ti > i,
 .ld {

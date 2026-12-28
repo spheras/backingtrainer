@@ -6,6 +6,8 @@ import type { Awaited, Caught } from './catch';
 export type { Expected, Heard, Report, Verdict } from './judge';
 export type { Awaited, Caught, Place, Take, Written };
 
+/** `note`: what is heard in each moment, or 0. `shift`: how much later than what was believed the loudspeaker is, once it is known. */
+type Listener = (l: Caught[], note: number, shift: number) => void;
 /** Opens the microphone for as long as somebody is at the stand, and asks for a verdict when they stop */
 export class Ear {
   private stream: MediaStream | null = null;
@@ -15,7 +17,7 @@ export class Ear {
   private n = 0;
   private out: AudioNode | null = null;
   private tell: ((p: Place) => void) | null = null;
-  private caught: ((l: Caught[], note: number) => void) | null = null;
+  private caught: Listener | null = null;
   private wait = new Map<
     number,
     { ok: (r: any) => void; no: (e: Error) => void; step?: (p: number) => void }
@@ -63,7 +65,7 @@ export class Ear {
       this.w = new Worker(new URL('./ear.worker.ts', import.meta.url), { type: 'module' });
       this.w.onmessage = ({ data: d }) => {
         if (d.place) return this.tell?.(d.place);
-        if (d.caught) return this.caught?.(d.caught, d.note);
+        if (d.caught) return this.caught?.(d.caught, d.note, d.shift);
         const p = this.wait.get(d.id);
         if (d.progress !== undefined) return p?.step?.(d.progress);
         this.wait.delete(d.id);
@@ -135,8 +137,8 @@ export class Ear {
   go(to: number) {
     this.w?.postMessage({ go: to });
   }
-  /** Says which of these notes sound, with the band sounding too, as soon as each one is known. `note`: what is heard in each moment, or 0 */
-  expect(notes: Awaited[], tuning: number, tell: (l: Caught[], note: number) => void) {
+  /** Says which of these notes sound, with the band sounding too, as soon as each one is known. */
+  expect(notes: Awaited[], tuning: number, tell: Listener) {
     this.caught = tell;
     this.node?.port.postMessage({ size: 1024 });
     this.w?.postMessage({ await: notes, tuning });
