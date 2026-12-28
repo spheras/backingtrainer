@@ -1,0 +1,43 @@
+% The whole tune of the violin, an octave higher in the first section and in the second when it returns; the harmonics of the violin sound here an octave lower
+X:1
+T:Csárdás
+C:Vittorio Monti
+M:4/4
+L:1/8
+K:F
+V:1
+"^Largo"z8 | z4 z!p!(A {c}BA) | !mf!(a4- af fg | {fg}fe)!,! (b4- bB | % 1
+BA ^ce g)Mg (fc | ed) (d/^c/d/e/ f)!,!(A {c}BA) | !f!(a4- af fg | {fg}fe)!,! (b4- bB | % 5
+BA d^c g3)!,! (e | ed {de}d3/2^c/ d2) z2 | !mf!C2 ((6C/E/G/B/c/e/ g3/4f/4e3/4d/4 cB | BA {AB}A3/2^G/ A4)!,! | % 9
+!<(!E2 ((6E/^C/E/G/A/^c/ !<)!ec) !f!aA | (ed {de}d/^c/d/e/ f2) f2-!,! | !>(!(f2 B2) (B/4e/4f/4e/4^d/4e/4f/4e/4 !>)!(3gfe | eA) (A2 A^G/A/ B/A/c3/4B/4)!,! | % 13
+!p!({Bc}B/A/ {AB}A/G/ {GA}G/F/ {FG}F/E/ A3)!,! (E | ED {DE}D3/2^C/ D2) z2 | !f!c2 ((6c/e/g/b/c'/e'/ g'3/4f'/4e'3/4d'/4 c'b | ba {ab}a3/2^g/ a4)!,! | % 17
+!<(!A2 ((6A/^c/e/g/a/^c'/ !<)!e'c') !ff!a'a | (e'd' {d'e'}d'/^c'/d'/e'/ f'2) f'2-!,! | !>(!(f'2 b2) (b/4e'/4f'/4e'/4^d'/4e'/4f'/4e'/4 !>)!(3g'f'e' | e'a) (a2 a^g/a/ b/a/c'3/4b/4)!,! | % 21
+!mp!({bc'}b/a/ {ab}a/g/ {ga}g/f/ {fg}f/e/ a3)!,! (e | ed {de}d3/2^c/ d2) !f!.La z | [M:2/4]"^Allegro vivo".Ld' z z2 |: !mf!.d.Ld' z .b | % 25
+z .a z .f | (eLd2^c) | Ld2 .d z | (d/e/f/e/) (d/e/f/e/) | % 29
+(d/e/f/e/) (d/e/f/d/) | (fLe2_e) | L=e2 .e z | (g/a/b/a/) (g/a/b/a/) | % 33
+(g/a/b/a/) (g/b/a/g/) | (f/g/a/g/) (f/g/a/g/) | (f/g/a/g/) (f/a/g/f/) | !<(!(A/=B/^c/d/) (e/f/g/a/) | % 37
+!<)!!f!(b/a/g/f/) (e/d/^c/e/) | (eLd2^c) | Ld2 z2 :|: !mf!({d}c/=B/c/e/) (g/b/g/e/) | % 41
+({d}c/=B/c/e/) (g/b/g/e/) | (B/A/B/c/) (d/e/f/g/) | La2 .a z | !f!({B}A/^G/A/^c/) (e/g/e/c/) | % 45
+({B}A/^G/A/^c/) (e/g/e/c/) | (A/^G/A/=B/) (^c/d/e/d/) | Lf2 .f z | (b/a/g/a/) (b/a/g/a/) | % 49
+(b/a/g/a/) (b/a/g/b/) | (a/g/f/g/) (a/g/f/g/) | (a/g/f/g/) (a/g/f/a/) | !<(!(A/=B/^c/d/) (e/f/g/a/) | % 53
+!<)!(b/a/g/f/) (e/d/^c/e/) | (eLd2^c) | Ld2 z2 :| [K:D]"^Molto meno"!f!Md'2 Ma3/2a/ | % 57
+(ba gf | fe e/^d/e/g/) | b4!,! | !mf!(b3/2c/) (ce') | % 61
+(e'3/2g/) (MgMg) | (gf f/e/d/e/) | f3!,! a | !f!Md'2 Ma3/2a/ | % 65
+(ba gf | fe e/^d/e/g/) | b4!,! | !mf!(d'3/2a/) (MaMa) | % 69
+(ba) (ac | ed) (dc) | d2 z2 | !pp!(d'2 a3/2a/) | % 73
+(ba gf | fe eg) | b4!,! | (b3/2a/) (MaMa) | % 77
+(c'b ag | gf f=f) | f2 (Ma2!,! | d'2 a3/2a/) | % 81
+(ba gf | fe eg) | b4!,! | (d'2 a3/2a/ | % 85
+ba) (ac | ed) (dc) | Hd4 || [K:F]"^Allegro vivo"!mf!({d}c/=B/c/e/) (g/b/g/e/) | % 89
+({d}c/=B/c/e/) (g/b/g/e/) | (B/A/B/c/) (d/e/f/g/) | La2 .a z | !f!({B}A/^G/A/^c/) (e/g/e/c/) | % 93
+({B}A/^G/A/^c/) (e/g/e/c/) | (A/^G/A/=B/) (^c/d/e/d/) | Lf2 .f z | (b/a/g/a/) (b/a/g/a/) | % 97
+(b/a/g/a/) (b/a/g/b/) | (a/g/f/g/) (a/g/f/g/) | (a/g/f/g/) (a/g/f/a/) | !<(!(A/=B/^c/d/) (e/f/g/a/) | % 101
+!<)!(b/a/^g/a/) (g/a/=b/^c'/) || [K:D]"^Molto più vivo"!ff!.Ld' z z2 | z4 | !f!.dLd'2(b- | % 105
+b La2 f) | (eLd2c) | Ld2 .d z | (d/e/f/e/) (d/e/f/e/) | % 109
+(d/e/f/e/) (d/e/f/d/) | (fLe2_e) | L=e2 .e z | (g/a/b/a/) (g/a/b/a/) | % 113
+(g/a/b/a/) (g/b/a/g/) | (f/g/a/g/) (f/g/a/g/) | (f/g/a/g/) (f/g/a/f/) | (e/f/^g/f/) (e/f/g/f/) | % 117
+(e/f/^g/f/) (e/f/g/e/) | .aLa2(a- | a) La2!,! .A | .dLd'2(b- | % 121
+b La2 f) | (eLd2c) | Ld2 .d z | (d/e/f/e/) (d/e/f/e/) | % 125
+(d/e/f/e/) (d/e/f/d/) | (fLe2_e) | L=e2 .e z | (g/a/b/a/) (g/a/b/a/) | % 129
+(g/a/b/a/) (g/b/a/g/) | (f/g/a/g/) (f/g/a/g/) | (f/g/a/g/) (f/a/g/f/) | !<(!(e/^d/e/f/) (g/f/g/a/) | % 133
+(b/a/^g/a/) (g/a/b/c'/) | !<)!!ff!Ld'2 z2 | La2 z2 | Ld4 |] % 137

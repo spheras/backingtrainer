@@ -1,0 +1,34 @@
+% The run at the pitch of the violins; where the piano finishes a scale (bars 14, 66, 74) the flute breathes
+X:1
+T:Flight of the Bumblebee
+C:Nikolai Rimsky-Korsakov
+M:2/4
+L:1/16
+K:Am
+V:1
+"^Vivace"!f!(e'^d'=d'^c' d'c'=c'b | c'b_ba _ag^f=f) | !mf!(e^d=d^c dc=cB | !>(!cB_BA _AG^F!>)!=F) | % 1
+!p!.E2z2 z4 | z8 | !p!(e^d=d^c =cfe^d) | (e^d=d^c =c^cd^d) | % 5
+(e^d=d^c =cfe^d) | (e^d=d^c =c^cd^d) | (e^d=d^c dc=cB) | (c^cd^d efed) | % 9
+(e^d=d^c dc=cB) | (c^cd^d e2)z2 | !mp!(a^g=g^f =f_ba^g) | (a^g=g^f =f^fg^g) | % 13
+(a^g=g^f =f_ba^g) | (a^g=g^f =f^fg^g) | (a^g=g^f gf=fe) | (f^fg^g a_bag) | % 17
+(a^g=g^f gf=fe) | (f^fg^g a_bag) | .a2z2 a4 | !mf!L_b8 | % 21
+!mp!a4 a4 | !mf!L_b8!,! | !p!(A_BA^G ABAG) | (A_BA^G ABAG) | % 25
+!<(!(A_B=Bc ^c=cB_B) | (A_B=Bc ^c=cB!<)!_B) | !mf!.A2z2 d4 | L_e8 | % 29
+!mp!d4 d4 | !mf!L_e8!,! | !p!(d_ed^c dedc) | (d_ed^c dedc) | % 33
+!<(!(d_e=ef ^f=fe_e) | (d_e=ef ^f=fe!<)!_e) | !mp!(d^c=cB _B_ed^c) | (d^c=cB _B=Bc^c) | % 37
+(d^c=cB cB_BA) | (_B=Bc^c =c^cd^d) | !f!(e'^d'=d'^c' d'c'=c'b | c'b_ba _ag^f=f) | % 41
+.e2z2 z4 | z8 | !mf!(efe^d efed) | !<(!(efe^d efe!<)!d) | % 45
+!f!(e^d=d^c dc=cB | !>(!cB_BA _AG^F!>)!=F) | .E2z2!mf! .e2.c2 | .A2.F2 .A2.c2 | % 49
+Me4 .e2.c2 | .A2.F2 .A2.c2 | .e2z2 z4 | z8 | % 53
+z8 | z8 | !mf!(e^d=d^c =cfe^d) | (e^d=d^c =c^cd^d) | % 57
+(e^d=d^c =cfe^d) | (e^d=d^c =c^cd^d) | (e^d=d^c dc=cB) | (c^cd^d efed) | % 61
+(e^d=d^c dc=cB) | (c^cd^d e2)z2 | (a^g=g^f =f_ba^g) | (a^g=g^f =f^fg^g) | % 65
+(a^g=g^f =f_ba^g) | (a^g=g^f =f^fg^g) | !<(!(a^g=g^f gf=fe) | (f^fg^g a_bag) | % 69
+(a^g=g^f =f^fg!<)!^g) | !f!(abc'd' e'2)z2 | !ff!(e'^d'=d'^c' =c'f'e'^d') | (e'^d'=d'^c' =c'^c'd'^d') | % 73
+(e'^d'=d'^c' =c'f'e'^d') | (e'^d'=d'^c' =c'^c'd'^d') | .e'2z2!mf! .a2.f2 | .d2.B2 .d2.f2 | % 77
+.a2z2 z4 | z8 | z2!f!(^ga _b=bc'^c') | (d'^c'=c'b c'b_ba) | % 81
+!mp!!<(!(^GA_B=B c^cd^d) | (efe^d e^fg!<)!^g) | !f!(a^g=g^f gf=fe) | (fe^d=d ^c=cB_B) | % 85
+!mf!(a^g=g^f gf=fe) | (fe^d=d ^c=cB_B)!,! | !mp!(A_BA^G BGBG) | .A2.B2 .^c2.d2 | % 89
+(efe^d fdfd) | !<(!.e2.^f2 .g2!<)!.^g2 | !f!.a2z2 z4 | z8 | % 93
+!p!(EF^FG ^GA_B=B) | (c^cd^d e^fg^g) | !pp!.a2z2 z4 | z8 | % 97
+z8 |]% 101

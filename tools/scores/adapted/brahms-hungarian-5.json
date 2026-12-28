@@ -1,0 +1,18 @@
+{
+  "title": "Hungarian Dance no. 5",
+  "subtitle": "Hungarian Dances · originally for piano four hands, in F♯ minor",
+  "composer": "Johannes Brahms",
+  "key": "g",
+  "bpm": 126,
+  "beat": 1,
+  "palette": ["#5b1f24", "#d98b3a", "#fbe6bf"],
+  "ambience": "fireflies",
+  "trim": {"flute": 1},
+  "about": "Brahms believed that this was a folk tune; it was a csárdás by Béla Kéler, and it has been the most famous Hungarian dance in the world ever since. Here you have almost everything that one of the two pianists plays with the right hand. The secret is in the contrasts: long and heavy notes with an accent, then quavers that hardly touch the floor. Where it says “poco sostenuto” the dance stands still, and at “Vivace” it runs away again: watch the piano, that knows when. In the return the piano begins alone, so that you arrive fresh at the great run upwards.",
+  "rights": "Work in the public domain. Arranged for flute and piano for this app from a transcription of the original for piano four hands by the MuseScore community in the PDMX dataset, given to the public domain (CC0).",
+  "es": {
+    "title": "Danza húngara n.º 5",
+    "subtitle": "Danzas húngaras · original para piano a cuatro manos, en fa sostenido menor",
+    "about": "Brahms creía que era una melodía popular; en realidad era una csárdás de Béla Kéler, y desde entonces es la danza húngara más famosa del mundo. Aquí te toca casi todo lo que uno de los dos pianistas hace con la mano derecha. El secreto está en los contrastes: notas largas y pesadas, con acento, y luego corcheas que apenas tocan el suelo. Donde dice «poco sostenuto» la danza se detiene, y en «Vivace» echa a correr otra vez: escucha al piano, que sabe cuándo. En la vuelta el piano empieza solo, para que llegues con fuerzas a la gran subida."
+  }
+}

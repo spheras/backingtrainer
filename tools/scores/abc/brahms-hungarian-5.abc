@@ -1,0 +1,36 @@
+% The upper line of the first player of the two at the piano, an octave lower where it goes over the flute. The original is in F sharp minor; the orchestra plays it in G minor, as here
+X:1
+T:Hungarian Dance no. 5
+C:Johannes Brahms
+M:2/4
+L:1/8
+K:Bb
+V:1
+"^Allegro"!f!(Ld3g) | (Lb3g) | (L^f3 g/2a/2) | Lg4!,! | % 1
+(Le3 f/2g/2) | d4 | (c/2B/2)(B/2A/2) A3/2(d/2 | G3) z | % 5
+!f!(Ld3 g/2b/2) | (Ld'3b) | (La3 b/2c'/2) | b4!,! | % 9
+!p!(e/2f/2g/2e/2) (d/2e/2f/2d/2) | (c/2d/2e/2c/2) (B/2c/2d/2B/2) | !<(!(c/2B/2)(B/2A/2) A3/2!<)!(d/2 | !f!G2) .Lg z | % 13
+!f!(Ld3g) | (Lb3g) | (L^f3 g/2a/2) | Lg4!,! | % 17
+(Le3 f/2g/2) | d4 | (c/2B/2)(B/2A/2) A3/2(d/2 | G3) z | % 21
+!mp!!<(!(D3/2G/2 B/2d/2g/2!<)!b/2 | !f!Ld'3b) | (La3 b/2c'/2) | b4!,! | % 25
+!p!(e'/2f'/2g'/2e'/2) (d'/2e'/2f'/2d'/2) | (c'/2d'/2e'/2c'/2) (b/2c'/2d'/2b/2) | !<(!(c'/2b/2)(b/2a/2) a3/2!<)!(d'/2 | !f!g2) .Lg z |: % 29
+!f!Md'2 Md'2 | (Le'3d') | z Lc'2 (=b/2c'/2) | (d'/2c'/2=b/2d'/2) Lc' z | % 33
+!f!Mc'2 Mc'2 | (Ld'3c') | z Lb2 (a/2b/2) | (c'/2b/2a/2c'/2) Lb z | % 37
+"^poco rit."!p!Ma2 Ma2 | (c'b2a) | (ag2)(^f/2g/2) | (a/2g/2^f/2a/2) Hg z | % 41
+"^a tempo"!f!.Ld'z z3/2.d/2 | .L=ez .L^fz | !f!{a}.g(Lg2 ^f/2g/2) | (a/2g/2)(3(^f/2g/2a/2) .g z :| % 45
+[K:G]"^Vivace"!mf!.Lg.d .d.d | (dc Bc) | .d.d .d.d | .Lg.d .d.d | % 49
+(dc BA) | .G.G .Gz | !f!.Lg'.d' .d'.d' | (d'c' bc') | % 53
+.d'.d' .d'.d' | .Lg'.d' .d'.d' | (d'c' ba) | .g.g .gz | % 57
+"^poco sostenuto"z4 | z4 | "^Vivace"!f!.b.b .c'.c' | .d'.Lg' Ld'2 | % 61
+"^poco sostenuto"z4 | z4 | "^Vivace"!f!(d'c' ba) | .g.Lg' .g z | % 65
+"^poco sostenuto"!p!(M.bM.b M.c'M.c' | M.bM.b M.aM.a)!,! | "^Vivace"!f!.b.b .c'.c' | .d'.Lg' Ld'2!,! | % 69
+"^poco sostenuto"!p!(M.bM.b M.c'M.c' | M.d'M.d' M.d'M.d')!,! | "^Vivace"!f!(d'c' ba) | .g.Lg' .g z || % 73
+[K:Bb]"^Tempo I"z4 | z4 | z4 | z4 | % 77
+z4 | z4 | z4 | z4 | % 81
+!mp!!<(!(D3/2G/2 B/2d/2g/2!<)!b/2 | !f!Ld'3b) | (La3 b/2c'/2) | b4!,! | % 85
+!p!(e'/2f'/2g'/2e'/2) (d'/2e'/2f'/2d'/2) | (c'/2d'/2e'/2c'/2) (b/2c'/2d'/2b/2) | !<(!(c'/2b/2)(b/2a/2) a3/2!<)!(d'/2 | !f!g2) .Lg z | % 89
+!f!Md'2 Md'2 | (Le'3d') | z Lc'2 (=b/2c'/2) | (d'/2c'/2=b/2d'/2) Lc' z | % 93
+!f!Mc'2 Mc'2 | (Ld'3c') | z Lb2 (a/2b/2) | (c'/2b/2a/2c'/2) Lb z | % 97
+"^poco rit."!p!Ma2 Ma2 | (c'b2a) | (ag2)(^f/2g/2) | (a/2g/2^f/2a/2) Hg z | % 101
+"^a tempo"!f!.Ld'z z3/2.d/2 | .L=ez .L^fz | !f!{a}.g(Lg2 ^f/2g/2) | (a/2g/2)(3(^f/2g/2a/2) .g z | % 105
+!ff!.Lg'z .Ld'z | Lg3z |] % 109

@@ -1,0 +1,18 @@
+{
+  "title": "Étude op. 2 no. 1",
+  "subtitle": "Originally for piano, in C♯ minor",
+  "composer": "Alexander Scriabin",
+  "key": "d",
+  "bpm": 76,
+  "beat": 1,
+  "palette": ["#1c1a2e", "#8a5a83", "#ecdfe8"],
+  "ambience": "snow",
+  "trim": {"flute": 1},
+  "about": "Scriabin was about fifteen when he wrote this study, and it is one long sigh: a line that climbs slowly and falls at once. On the piano the difficulty is to make the top note sing over full chords; here the singing is yours and the chords stay with the piano. Think of two bars as one breath, and do not let the short note before the long one become heavy. The beginning is in the low register, so play it with a dark and concentrated sound. The first phrase comes back in the middle an octave higher than in the original, for that is where the music asks for most; at the end it goes down again until it dies away. It is a semitone higher than Scriabin wrote it, where the fingers of the flute are more at home.",
+  "rights": "Work in the public domain. Arranged for flute and piano for this app from a transcription of the MuseScore community in the PDMX dataset, given to the public domain (CC0).",
+  "es": {
+    "title": "Estudio op. 2 n.º 1",
+    "subtitle": "Original para piano, en do sostenido menor",
+    "about": "Scriabin tenía unos quince años cuando escribió este estudio, y es todo él un largo suspiro: una línea que sube despacio y cae enseguida. En el piano lo difícil es hacer cantar la nota de arriba sobre acordes llenos; aquí el canto es tuyo y los acordes se quedan en el piano. Piensa cada dos compases como una sola respiración, y no dejes que pese la nota corta que va antes de la larga. El principio está en el registro grave: tócalo con un sonido oscuro y concentrado. La primera frase vuelve en el centro una octava más aguda que en el original, porque ahí es donde la música pide más; al final baja otra vez hasta apagarse. Está un semitono más arriba de como lo escribió Scriabin, donde los dedos de la flauta se encuentran más cómodos."
+  }
+}

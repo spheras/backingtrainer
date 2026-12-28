@@ -1,0 +1,20 @@
+% The first phrase returns in bar 26 an octave higher; the rest at the pitch of the right hand, all of it a semitone above the original
+X:1
+T:Étude op. 2 no. 1
+C:Alexander Scriabin
+M:3/4
+L:1/16
+K:Dm
+V:1
+"^Andante"!mp!(D2E2 F2G2 A2d2 | c3B) MB8 | (G2A2 B2c2 d2g2 | f3e) Me8!,! | % 1
+!<(!(d2e2 f2g2 a2d'2 | !<)!!mf!c'3a) (Ma4 f4 | e3c) (Mc4 e4 | c3A) MA8!,! | % 5
+!mp!(D2E2 F2G2 A2d2 | c3=B) MB8!,! | !<(!(A2=B2 c2d2 e2a2 | !<)!!mf!g3^f) Mf8!,! | % 9
+!f!(e2^f2 g2a2 =b2e'2 | d'3=b) (Mb4 g4 | ^f3d) (Md4 f4 | d3=B) MB8!,! | % 13
+!pp!(=B2^c2 {^d}c2=c2 ^c2^f2 | ^c3=B) MB8!,! | !pp!(=B2^c2 {^d}c2=c2 (3^c2^g2^f2 | ^f3=B) MB8!,! | % 17
+!mf!Me8 Me4 | M_e4 Md4 Md4 | z12 | z12 | % 21
+z12 | !f!(d2e2 f2g2 a2d'2 | c'3b) Mb8!,! | (g2a2 b2c'2 d'2g'2 | % 25
+f'3e') Me'8!,! | !mf!(d2e2 f2g2 a2d'2 | c'3a) (Ma4 f4 | e3c) (Mc4 e4 | % 29
+c3A) MA8!,! | !pp!(A2B2 {c}B2A2 B2e2 | B3A) MA8!,! | (A2B2 {c}B2A2 (3B2f2e2 | % 33
+e3A) MA8!,! | !p!(A2B2 {c}B2A2 d2G2 | F2G2 {A}G2F2 B2E2)!,! | z12 | % 37
+z12 | !p!(D2E2 F2G2 A2d2 | c3B A4 G4)!,! | (F3D) MD4 (G4 | % 41
+F2D2) MD8 |]% 45

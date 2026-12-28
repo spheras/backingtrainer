@@ -1,0 +1,23 @@
+% The flute that opens the scene in the opera, the voice of Norma, and the second verse an octave higher where the flute had it at the beginning
+X:1
+T:Casta diva
+C:Vincenzo Bellini
+M:12/8
+L:1/8
+K:F
+V:1
+"^Andante sostenuto assai"z12 | z12 | z12 | !p!(a6 a3/2b/4a/4g/2a/2 c'3/2b/2a/2g/2 | % 1
+g3)!,! (g3/2f/2a/2g/2 f) z2 (f2 f/2g/2 | a3 f2 f/2g/2 a3)!,! (d'2c' | d'2 d'/2c'/2 {d'}c'ba b3) z3 | !mf!(b6 b3/2c'/4b/4a/2b/2 d'3/2c'/2b/2a/2 | % 5
+a3)!,! (a3/2c'/2b/2^f/2 g) z2 (g2 g/2a/2 | b2g d'2c' d'c'b)!,! (ba^g- | ^g3 a) z2 z3 !mf!(a2d' | {e'}d'^c'e' b3) z (^ga f'e'd' | % 9
+{e'}d'^c'e' b3)!,! !p!(=b3 =c'2c' | c'2^c' d'ab)!,! (=c'b^f g2 H^g | a3) z3 z6 | !p!"^dolce"(A6 A3/2B/4A/4G/2A/2 c3/2B/2A/2G/2 | % 13
+G3)!,! (G3/2F/2A/2G/2 F) z2 (F2 F/2G/2 | A3 F2 F/2G/2 A3)!,! (d2c | d2 d/2c/2 {d}cBA B3) z3 | !mp!(B6 B3/2c/4B/4A/2B/2 d3/2c/2B/2A/2 | % 17
+A3)!,! (A3/2c/2B/2^F/2 G) z2 (G2 G/2A/2 | B2G d2c dcB)!,! (BA^G- | ^G3 A) z2 z3 !mf!(A2d | {e}d^ce B3) z (^GA fed | % 21
+{e}d^ce B3)!,! !p!(=B3 =c2 c/2c/2 | d2c d2c =B2c)!,! !<(!(=B/2c/2d/2e/2f/2g/2 | a)Ma2 MaMa2 MaMa2 Ma!<)!Ma2!,! | !f!(b3/2a/2g/2f/2 g3/2f/2e/2d/2 e3/2d/2c/2B/2 c3/2B/2A/2G/2)!,! | % 25
+!>(!(d3/2c/2=B/2c/2 e3/2f/2c/2A/2 A3/2G/2^F/2G/2 =B3/2c/2_B/2!>)!G/2 | !p!F2) z z3 z6 | z12 | !p!(c3 c3/2^d/4=e/4f/4e/4d/4e/4 c3 c3/2f/4g/4a/4g/4f/4g/4 | % 29
+e3)!,! (e3/2g/4a/4b/4a/4g/4f/4 e3/2e/4f/4g/4f/4e/4d/4 c3/2c/4d/4e/4d/4c/4B/4 | A2) z z3 z6 | z12 | !p!(c3 c3/2^d/4=e/4f/4e/4d/4e/4 c3 c3/2f/4g/4a/4g/4f/4g/4 | % 33
+e3)!,! (e3/2b/4a/4_a/4g/4^f/4=f/4 e3/2g/4f/4e/4^d/4=d/4^c/4 =c3/2e/4d/4^c/4=c/4=B/4_B/4 | A2) z z3 z6 | z12 | z12 | % 37
+!mp!(a6 a3/2b/4a/4g/2a/2 c'3/2b/2a/2g/2 | g3)!,! (g3/2f/2a/2g/2 f) z2 (f2 f/2g/2 | a3 f2 f/2g/2 a3)!,! (d'2c' | d'2 d'/2c'/2 {d'}c'ba b3) z3 | % 41
+!mf!(b6 b3/2c'/4b/4a/2b/2 d'3/2c'/2b/2a/2 | a3)!,! (a3/2c'/2b/2^f/2 g) z2 (g2 g/2a/2 | b2g d'2c' d'c'b)!,! (ba^g- | ^g3 a) z2 z3 !f!(a2d' | % 45
+{e'}d'^c'e' b3) z (^ga f'e'd' | {e'}d'^c'e' b3)!,! !p!(=B3 c2 c/2c/2 | d2c d2c =B2c)!,! !<(!(=B/2c/2d/2e/2f/2g/2 | a)Ma2 MaMa2 MaMa2 Ma!<)!Ma2!,! | % 49
+!ff!(b3/2a/2g/2f/2 g3/2f/2e/2d/2 e3/2d/2c/2B/2 c3/2B/2A/2G/2)!,! | !>(!(d3/2c/2=B/2c/2 e3/2f/2c/2A/2 A3/2G/2^F/2G/2 =B3/2c/2_B/2!>)!G/2 | !p!F2) z z3 !pp!(f6- | f6 e6)!,! | % 53
+(b6- b3- b2a- | a6- a3) z3 | a2 z z3 f2 z z3 | Hf6 z6 |] % 57

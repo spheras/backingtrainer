@@ -1,0 +1,75 @@
+M:4/4
+L:1/8
+K:F
+V:rh piano
+!t:46!!f![FAd]2 [FBd]2 H[EGBd]2 [EGA^c]2 | !t:52!!p!z2 [A,DF]2 [DFA]2 z2 | z2 [A,DF]2 [DFA]2 z2 | z2 [B,DEG]2 [DEGB]2 z2 | % 1
+z2 [A,^CEG]2 z2 [CEGA]2 | z2 [A,DF]2 [DFA]2 z2 | z2 [A,DF]2 [DFA]2 z2 | z2 [B,DEG]2 [DEGB]2 z2 | % 5
+z2 [A,^CEG]2 z2 [CEGA]2 | [A,DF]2 !to:.85![G,A,^C]2 [F,A,D]2 !at!z2 | !p!z2 [G,B,CE]2 z2 [G,B,CE]2 | z2 [A,CF]2 z2 [A,CF]2 | % 9
+z2 [G,A,^CE]2 z2 [G,A,CE]2 | z2 [A,DF]2 [DFA]2 z2 | z2 [B,DEG]2 [DEGB]2 z2 | z2 [A,DF]2 [DFA]2 z2 | % 13
+!pp!z2 [G,A,^CE]2 z2 [G,A,CE]2 | [F,A,D]2 !to:.85![G,A,^C]2 [F,A,D]2 !at!z2 | !mf!z2 [CEGB]2 z2 [CEGB]2 | z2 [CFA]2 z2 [CFA]2 | % 17
+!<(!z2 [^CEGA]2 z2 !<)![CEGA]2 | !f!z2 [DFA]2 [FAd]2 z2 | !>(!z2 [DEGB]2 !>)![GBde]2 z2 | !mf!z2 [DFA]2 [FAd]2 z2 | % 21
+!p!z2 [^CEGA]2 z2 [CEGA]2 | [DFA]2 !to:.75![^CEG]2 [DFA]2 !f!L[CEGA] z | [M:2/4]!t:138!L[DFAd] z z2 |: !p!z [A,DF] z [A,DF] | % 25
+z [A,DF] z [A,DF] | z [A,DF] z [A,DF] | z [A,DF] z [A,DF] | z [A,DF] z [A,DF] | % 29
+z [A,DF] z [A,DF] | z [B,DEG] z [B,DEG] | z [B,DEG] z [B,DEG] | z [B,DEG] z [B,DEG] | % 33
+z [B,DEG] z [B,DEG] | z [A,DF] z [A,DF] | z [A,DF] z [A,DF] | z [A,^CEG] z [A,CEG] | % 37
+z [A,^CEG] z [A,CEG] | z [A,DF] z [A,^CEG] | z [A,DF] z [A,DF] :|: !p!z [B,CEG] z [B,CEG] | % 41
+z [B,CEG] z [B,CEG] | z [A,CF] z [A,CF] | z [A,CF] z [A,CF] | z [A,^CEG] z [A,CEG] | % 45
+z [A,^CEG] z [A,CEG] | z [A,DF] z [A,DF] | z [A,DF] z [A,DF] | z [B,DEG] z [B,DEG] | % 49
+z [B,DEG] z [B,DEG] | z [A,DF] z [A,DF] | z [A,DF] z [A,DF] | z [A,^CEG] z [A,CEG] | % 53
+z [A,^CEG] z [A,CEG] | z [A,DF] z [A,^CEG] | L[A,DF]2 z2 :| [K:D]!t:69!!mf![DFA]2 [A,DF]2 | % 57
+z2 [_B,DF]2 | z2 [B,DE]2 | z2 [B,DEG]2 | !mp!z2 [A,CEG]2 | % 61
+z2 [A,CEG]2 | z2 [A,DF]2 | z2 [A,DF][A,CG] | !mf![DFA]2 [A,DF]2 | % 65
+z2 [_B,DF]2 | z2 [B,DE]2 | z2 [B,DEG]2 | !mp![DFA]2 [A,DF]2 | % 69
+[A,CEG]2 [A,CEG][A,CG] | [A,DF]2 !to:.85!z [G,A,CE] | [F,A,D]2 !at!z2 | !t:63!!pp!M[DFA]2 M[A,DF]2 | % 73
+M[A,DF]2 M[_B,DF]2 | M[B,DE]2 M[B,DE]2 | M[B,DEG]2 M[B,DEG]2 | M[CEG]2 M[A,CEG]2 | % 77
+M[A,CEG]2 M[A,CE]2 | M[A,DF]2 M[A,DF]2 | M[A,DF]2 M[A,CEG]2 | M[DFA]2 M[A,DF]2 | % 81
+M[A,DF]2 M[_B,DF]2 | M[B,DE]2 M[B,DE]2 | M[B,DEG]2 M[B,DEG]2 | M[A,DF]2 M[A,DF]2 | % 85
+M[A,CEG]2 M[A,CG]2 | [A,DF]2 !to:.8!z [G,A,C] | H[F,A,D]4 || [K:F]!t:138!!p!z [B,CEG] z [B,CEG] | % 89
+z [B,CEG] z [B,CEG] | z [A,CF] z [A,CF] | z [A,CF] z [A,CF] | !mf!z [A,^CEG] z [A,CEG] | % 93
+z [A,^CEG] z [A,CEG] | z [A,DF] z [A,DF] | z [A,DF] z [A,DF] | z [B,DEG] z [B,DEG] | % 97
+z [B,DEG] z [B,DEG] | z [A,DF] z [A,DF] | z [A,DF] z [A,DF] | z [A,^CEG] z [A,CEG] | % 101
+z [A,^CEG] z [A,CEG] || [K:D]!t:152!!ff!L[DFAd] [A,DF] z [A,DF] | z [A,DF] z [A,DF] | !mf!z [A,DF] z [A,DF] | % 105
+z [A,DF] z [A,DF] | z [A,DF] z [A,DF] | z [A,DF] z [A,DF] | z [A,DF] z [A,DF] | % 109
+z [A,DF] z [A,DF] | z [B,DEG] z [B,DEG] | z [B,DEG] z [B,DEG] | z [B,DEG] z [B,DEG] | % 113
+z [B,DEG] z [B,DEG] | z [A,DF] z [A,DF] | z [A,DF] z [A,DF] | z [^G,B,DE] z [G,B,DE] | % 117
+z [^G,B,DE] z [G,B,DE] | z [A,CE] z [A,CE] | z [A,CEG] z [A,CEG] | !f!z [A,DF] z [A,DF] | % 121
+z [A,DF] z [A,DF] | z [A,DF] z [A,DF] | z [A,DF] z [A,DF] | z [A,DF] z [A,DF] | % 125
+z [A,DF] z [A,DF] | z [B,DEG] z [B,DEG] | z [B,DEG] z [B,DEG] | z [B,DEG] z [B,DEG] | % 129
+z [B,DEG] z [B,DEG] | z [A,DF] z [A,DF] | z [A,DF] z [A,DF] | z [B,DEG] z [B,DEG] | % 133
+z [A,CEG] z [A,CEG] | !ff!L[DFAd]2 z2 | L[EAe]2 z2 | L[A,DFA]4 |] % 137
+V:lh piano clef=bass
+[D,,D,]2 [B,,,B,,]2 H[G,,,G,,]2 [A,,,A,,]2 | [D,,D,]6 z2 | [D,,D,]6 A,,2 | [G,,,G,,]6 G,,2 | % 1
+[^C,,^C,]4 [A,,,A,,]4 | [D,,D,]6 z2 | [D,,D,]6 A,,2 | [G,,,G,,]6 z2 | % 5
+[^C,,^C,]4 [A,,,A,,]4 | D,2 A,,2 [D,,D,]2 z2 | [E,,E,]4 [C,,C,]4 | [F,,F,]4 [F,,C,]4 | % 9
+[^C,,^C,]4 [A,,,A,,]4 | [D,,D,]6 z2 | [G,,G,]2 E,2 [G,,,G,,]2 z2 | A,,2 A,2 A,,2 z2 | % 13
+[^C,,^C,]4 [A,,,A,,]4 | D,2 A,,2 [D,,D,]2 z2 | [E,,E,]4 [C,,C,]4 | [F,,F,]4 [F,,C,]4 | % 17
+[^C,,^C,]4 [A,,,A,,]4 | [D,,D,]6 z2 | [G,,G,]2 E,2 [G,,,G,,]2 z2 | A,,2 A,2 A,,2 z2 | % 21
+[^C,,^C,]4 [A,,,A,,]4 | D,2 A,,2 [D,,D,]2 L[A,,,A,,] z | [M:2/4]L[D,,D,] z z2 |: [D,,D,] z [A,,,A,,] z | % 25
+[D,,D,] z [A,,,A,,] z | [D,,D,] z [A,,,A,,] z | [D,,D,] z [A,,,A,,] z | [D,,D,] z [A,,,A,,] z | % 29
+[D,,D,] z [A,,,A,,] z | [G,,,G,,] z [B,,,B,,] z | [G,,G,] z [G,,,G,,] z | [E,,E,] z [B,,,B,,] z | % 33
+[E,,E,] z [G,,,G,,] z | [A,,,A,,] z [D,,D,] z | [F,,F,] z [A,,,A,,] z | [E,,E,] z [A,,,A,,] z | % 37
+[^C,,^C,] z [G,,G,] z | [F,,F,] z [E,,E,] z | [D,,D,] z [A,,,A,,] z :|: [C,,C,] z [E,,E,] z | % 41
+[G,,G,] z [C,,C,] z | [F,,F,] z [C,,C,] z | [A,,,A,,] z [C,,C,] z | [^C,,^C,] z [A,,,A,,] z | % 45
+[E,,E,] z [^C,,^C,] z | [D,,D,] z [A,,A,] z | [D,,D,] z [A,,,A,,] z | [G,,,G,,] z [E,,E,] z | % 49
+[G,,G,] z [G,,,G,,] z | [A,,,A,,] z [D,,D,] z | [F,,F,] z [A,,,A,,] z | [E,,E,] z [A,,,A,,] z | % 53
+[^C,,^C,] z [G,,G,] z | [F,,F,] z [A,,A,] z | L[D,,D,]2 z2 :| [K:D][D,,D,]4 | % 57
+[F,,F,]4 | [G,,G,]4 | [E,,E,]4 | C,3/2E,/ A,2 | % 61
+A,,3/2E,/ A,2 | D,3/2F,/ z A, | D,3 A, | [D,,D,]4 | % 65
+[F,,F,]4 | [G,,G,]4 | [E,,E,]4 | A,,2 A,2 | % 69
+A,,2 A,2 | D,3 A,, | D,,2 z2 | D,2 A,2 | % 73
+F,2 D,2 | G,,2 G,E, | G,,2 G,2 | A,,2 A,2 | % 77
+A,,2 A,2 | D,2 A,,2 | D,2 A,,2 | D,2 A,2 | % 81
+F,2 D,2 | G,,2 G,E, | G,,2 G,2 | F,2 A,2 | % 85
+A,,2 A,,2 | D,3 A,, | H[D,,D,]4 || [K:F][C,,C,] z [E,,E,] z | % 89
+[G,,G,] z [C,,C,] z | [F,,F,] z [C,,C,] z | [A,,,A,,] z [C,,C,] z | [^C,,^C,] z [A,,,A,,] z | % 93
+[E,,E,] z [^C,,^C,] z | [D,,D,] z [A,,A,] z | [D,,D,] z [A,,,A,,] z | [G,,,G,,] z [E,,E,] z | % 97
+[G,,G,] z [G,,,G,,] z | [A,,,A,,] z [D,,D,] z | [F,,F,] z [A,,,A,,] z | [E,,E,] z [A,,,A,,] z | % 101
+[^C,,^C,] z [A,,A,] z || [K:D][D,,D,] z [A,,,A,,] z | [D,,D,] z [A,,,A,,] z | [D,,D,] z [A,,,A,,] z | % 105
+[D,,D,] z [A,,,A,,] z | [D,,D,] z [A,,,A,,] z | [D,,D,] z [A,,,A,,] z | [D,,D,] z [A,,,A,,] z | % 109
+[D,,D,] z [A,,,A,,] z | [G,,,G,,] z [B,,,B,,] z | [G,,,G,,] z [G,,G,] z | [E,,E,] z [B,,,B,,] z | % 113
+[E,,E,] z [G,,G,] z | [A,,A,] z [D,,D,] z | [A,,A,] z [A,,,A,,] z | [^G,,^G,] z [E,,E,] z | % 117
+[B,,,B,,] z [E,,E,] z | [A,,,A,,] z [G,,G,] z | [E,,E,] z [A,,A,] z | [D,,D,] z [A,,,A,,] z | % 121
+[D,,D,] z [A,,,A,,] z | [D,,D,] z [A,,,A,,] z | [D,,D,] z [A,,,A,,] z | [D,,D,] z [A,,,A,,] z | % 125
+[D,,D,] z [A,,,A,,] z | [G,,,G,,] z [B,,,B,,] z | [G,,,G,,] z [G,,G,] z | [E,,E,] z [B,,,B,,] z | % 129
+[E,,E,] z [E,,E,] z | [A,,A,] z [D,,D,] z | [A,,A,] z [A,,,A,,] z | [G,,G,] z [E,,E,] z | % 133
+[^C,,^C,] z [A,,A,] z | L[D,,D,]2 z2 | L[A,,,A,,]2 z2 | L[D,,D,]4 |] % 137

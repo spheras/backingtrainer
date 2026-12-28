@@ -1,0 +1,18 @@
+{
+  "title": "Csárdás",
+  "subtitle": "Originally for violin (or mandolin) and piano",
+  "composer": "Vittorio Monti",
+  "key": "d",
+  "bpm": 52,
+  "beat": 1,
+  "palette": ["#4a1a2c", "#e0a03a", "#fde9c4"],
+  "ambience": "sparks",
+  "trim": {"flute": 1},
+  "about": "The csárdás of the cafés, written by a Neapolitan about 1904: every violinist with a waistcoat has played it from table to table. It begins as a lament, free and dark (lassan), and it bursts into a dance (friska). Give the slow part all the time it asks for, and a big sound. In the fast one, practise the semiquavers in groups of four, slowly and very even, and put the accent on the long notes that go against the beat. In the middle there is a rest in D major: the second time it was written for the harmonics of the violin, so play it as if it came from far away.",
+  "rights": "Work in the public domain. Arranged for flute and piano for this app from transcriptions of the MuseScore community in the PDMX dataset (the accompaniment, from versions for strings and for orchestra), given to the public domain (CC0).",
+  "es": {
+    "title": "Csárdás",
+    "subtitle": "Original para violín (o mandolina) y piano",
+    "about": "La csárdás de los cafés, escrita por un napolitano hacia 1904: no hay violinista con chaleco que no la haya tocado de mesa en mesa. Empieza como un lamento, libre y oscuro (lassan), y estalla en un baile (friska). Dale a la parte lenta todo el tiempo que pide, y un sonido grande. En la rápida, estudia las semicorcheas en grupos de cuatro, despacio y muy iguales, y pon el acento en las notas largas que van contra el compás. En medio hay un descanso en re mayor: la segunda vez se escribió para los armónicos del violín, así que tócala como si llegara de muy lejos."
+  }
+}

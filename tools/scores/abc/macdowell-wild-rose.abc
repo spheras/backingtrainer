@@ -1,0 +1,21 @@
+% The tune at its own pitch. The copy loses a quaver in bar 41: the voices fit again with a crotchet there
+X:1
+T:To a Wild Rose
+C:Edward MacDowell
+M:2/4
+L:1/8
+K:A
+V:1
+"^With simple tenderness"!p!(ce Me2) | (Be Me2) | (ce fa | f2 c2)!,! | % 1
+!p!(FB MB2) | (c2 G2) | (FB MB2 | A4)!,! | % 5
+!pp!(ce Me2) | (Be Me2) | !<(!(ce fa | !<)!!mp!g2 f2)!,! | % 9
+!p!(a2 f2 | e2 c2) | (FB MB2 | A4)!,! | % 13
+!pp!(e3B | dA MA2) | (cB AB | c2 e2)!,! | % 17
+!p!g4 | (gf ef) | g4 | !<(!(gf ef) | % 21
+!<)!!f!(gb Mb2) | (bd' Md'2) | (f'd' f'd') | !>(!f'2- !>)!f'2!,! | % 25
+!p!(ce Me2) | (Be Me2) | (ce fa | f2 c2)!,! | % 29
+!p!(FB MB2) | (c2 G2) | (FB MB2 | A4)!,! | % 33
+!p!(e3^d | =dA MA2)!,! | (cB AB | c2 e2- | % 37
+!mp!e2 ^d2 | =dA MA2)!,! | (cB AB | c2 e2)!,! | % 41
+!p!(cB AB | c2 e2 | !pp!a4) | z4 | % 45
+!pp!(FA3- | A4- | A4) |] % 49

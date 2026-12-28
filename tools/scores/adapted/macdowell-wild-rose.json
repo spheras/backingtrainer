@@ -1,0 +1,18 @@
+{
+  "title": "To a Wild Rose",
+  "subtitle": "Woodland Sketches, op. 51 no. 1 · originally for piano",
+  "composer": "Edward MacDowell",
+  "key": "A",
+  "bpm": 80,
+  "beat": 1,
+  "palette": ["#24372c", "#e59aa8", "#fbeef0"],
+  "ambience": "petals",
+  "trim": {"flute": 1},
+  "about": "MacDowell asked for it to be played “with simple tenderness”, and that is all the difficulty there is: few notes, and each one looked after. Here you have the tune just as he wrote it, and the piano keeps the chords that go with it. The short figure of two quavers and a crotchet comes again and again: give the crotchet a soft tongue and let it rest. In the middle everything grows up to a high F sharp; prepare it with a deep breath and open the sound without pushing. At the end, wait in silence for the chord of the piano and leave the last note hanging.",
+  "rights": "Work in the public domain. Arranged for flute and piano for this app from a transcription of the MuseScore community in the PDMX dataset, given to the public domain (CC0).",
+  "es": {
+    "title": "A una rosa silvestre",
+    "subtitle": "Escenas del bosque, op. 51 n.º 1 · original para piano",
+    "about": "MacDowell pidió que se tocara «con sencilla ternura», y esa es toda la dificultad: pocas notas, y cada una bien cuidada. Aquí tienes la melodía tal como él la escribió, y el piano se queda con los acordes que la acompañan. La figura breve de dos corcheas y una negra vuelve una y otra vez: ataca la negra con la lengua suave y déjala reposar. En el centro todo crece hasta un fa sostenido agudo; prepáralo con una respiración honda y abre el sonido sin empujar. Al final, espera en silencio el acorde del piano y deja la última nota en el aire."
+  }
+}

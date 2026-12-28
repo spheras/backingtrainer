@@ -1,0 +1,21 @@
+% The voice of Nemorino; the flute answers the bassoon in the prelude, and most of the second verse is an octave higher. In B flat minor in the opera, a semitone lower here
+X:1
+T:Una furtiva lagrima
+C:Gaetano Donizetti
+M:6/8
+L:1/8
+K:Am
+V:1
+"^Larghetto"z6 | z6 | z6 | z6 | % 1
+z6 | !p!!<(!(e {ef}^de g2!<)!f | e3) (d {de}cB | A)(f/e/^d/e/ ^G)(f/e/^d/e/ | % 5
+A2) z z3 | !p!(eA)MA (MA2MA) | (A3/4^G/4 B2) MB z2 | (fB)MB ({Bc}dcB | % 9
+A2) z z3 | !mf!(e^de g2f) | (^d3/2e/2 e) z (e2 | ded cBA | % 13
+E2) z z3 | !mp!(eB)MB (c {cd}BA | B2) z z3 | (efd cBA | % 17
+!<(!e6)!<)!!,! | !f!(e3 c) z (e | gfe def | c2) (MG3/4MG/4) (e2 {e}d | % 21
+c2) z z3 | z6 | !p!(e'a)Ma (Ma2Ma) | (a3/4^g/4 b2) Mb z2 | % 25
+(f'b)Mb ({bc'}d'c'b | a2) z z3 | !mf!(e'^d'e' g'2f' | ^d'2) (^d'/e'/ Me'2)!,! (e' | % 29
+Md'3/2)Md'/ Md' (Md'c')Mc' | b2 z z2 z/ !p!e/ | (e3/2B/)MB/MB/ (d3/2c/B/A/ | B2) z z2 e | % 33
+(e3/2B/)MB/MB/ (d3/2c/B/A/ | !<(!e6)!<)!!,! | [K:A]!f!(fec edB | A3)!,! !p!!<(!(^A/B/c/d/e/!<)!f/ | % 37
+fA)MA (BcB | A) z z !f!e3!,! | (fec e/d/f/e/d/B/ | A3)!,! !p!!<(!(B c/d/e/!<)!f/ | % 41
+fA)MA (HG2 c3/4B/4)!,! | "^a piacere"!mp!(F/E/F/G/A/B/ A/G/A/B/c/d/ | c/B/c/d/ Me f/e/d/B/G/E/) | !pp!A6- | % 45
+A3 z3 | z6 | z6 |] % 49
