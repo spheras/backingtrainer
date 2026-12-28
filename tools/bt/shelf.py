@@ -11,6 +11,7 @@ import shutil
 import sys
 from pathlib import Path
 
+from . import adapted
 from . import build as factory
 from .library import ABOUT_LIBRARY, Fault, build, notes_of
 
@@ -102,6 +103,8 @@ def main(args):
     for guide in ("make-a-library", "make-a-teacher"):
         shutil.copy(APP / f"docs/{guide}.md", to / "docs")
     es = json.loads((source / "es.json").read_text("utf-8"))
+    # The arrangements are hers alone, and the index of the app does not know them
+    es |= {k: dict(zip(("title", "subtitle", "about"), v, strict=True)) for k, *v in adapted.texts()}
     works = json.loads((source / "index.json").read_text("utf-8"))["works"]
     said = notes_of(to / "library.txt", ABOUT_LIBRARY)
     for want in ids or hers(source, to):
