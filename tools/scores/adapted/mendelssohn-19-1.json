@@ -1,0 +1,18 @@
+{
+  "title": "Song without Words in E major",
+  "subtitle": "Songs without Words op. 19 no. 1 · originally for piano",
+  "composer": "Felix Mendelssohn",
+  "key": "E",
+  "bpm": 80,
+  "beat": 1,
+  "palette": ["#35503f", "#a3bd8f", "#fbeecb"],
+  "ambience": "petals",
+  "trim": {"flute": 1},
+  "about": "The first of all the Songs without Words: a voice over a harp that never stops. The flute takes the voice, in the original key, and the piano keeps the murmur and the bass. The first part comes twice, and the second time you sing it an octave higher; so does the return at the end. Do not count the semiquavers of the piano, float on them. The last note before each breath is the one that must be looked after. In the middle there is a run up to C natural: start it without hurry and let it fall by its own weight.",
+  "rights": "Work in the public domain. Arranged for flute and piano for this app from a transcription of the MuseScore community in the PDMX dataset, given to the public domain (CC0), corrected against the edition of Breitkopf & Härtel of 1874–82, as copied by Nora Widdecke for the Mutopia Project (CC0).",
+  "es": {
+    "title": "Romanza sin palabras en mi mayor",
+    "subtitle": "Romanzas sin palabras op. 19 n.º 1 · original para piano",
+    "about": "La primera de todas las Romanzas sin palabras: una voz sobre un arpa que nunca se detiene. La flauta toma la voz, en el tono original, y el piano conserva el murmullo y el bajo. La primera parte suena dos veces, y la segunda la cantas una octava más arriba; también la vuelta del final. No cuentes las semicorcheas del piano: flota sobre ellas. La nota que hay que cuidar es la última antes de cada respiración. En el centro hay una carrera hasta el do natural: empiézala sin prisa y deja que caiga por su propio peso."
+  }
+}

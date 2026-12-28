@@ -1,0 +1,18 @@
+{
+  "title": "Venetian Boat Song",
+  "subtitle": "Songs without Words op. 19 no. 6 · originally for piano",
+  "composer": "Felix Mendelssohn",
+  "key": "g",
+  "bpm": 58,
+  "beat": 1.5,
+  "palette": ["#16323f", "#5f93a0", "#f3d9b1"],
+  "ambience": "bubbles",
+  "trim": {"flute": 1.5},
+  "about": "Mendelssohn wrote it in Venice in 1830, listening to the gondoliers at night. The piano rows, and keeps the second voice, a third or a sixth below you; the flute has the first, in the original key, and rises an octave in the middle, where the song grows. Feel two slow beats in the bar. When the tune comes back, the two high D's between its phrases are calls from another boat: very light and far away. At the end you ring twice, low, like a bell.",
+  "rights": "Work in the public domain. Arranged for flute and piano for this app from a transcription of the MuseScore community in the PDMX dataset, given to the public domain (CC0), corrected against the edition of Breitkopf & Härtel, as copied by Ryan Prince for the Mutopia Project (CC BY 4.0).",
+  "es": {
+    "title": "Canción de góndola veneciana",
+    "subtitle": "Romanzas sin palabras op. 19 n.º 6 · original para piano",
+    "about": "Mendelssohn la escribió en Venecia en 1830, escuchando de noche a los gondoleros. El piano rema y conserva la segunda voz, una tercera o una sexta por debajo de ti; la flauta lleva la primera, en el tono original, y sube una octava en el centro, donde la canción crece. Siente dos tiempos lentos en cada compás. Cuando vuelve la melodía, los dos re agudos que hay entre sus frases son llamadas desde otra barca: muy ligeros y lejanos. Al final suenas dos veces en el grave, como una campana."
+  }
+}

@@ -1,0 +1,23 @@
+M:4/4
+L:1/8
+K:F
+V:rh piano
+!p!z2 | x2 [F,C]6 | x2 !<(!F6-!<)! | !>(!x4 !>)!x3 E & F2 E4 C2- | % 1
+F x !,!E4 x2 & C2 C4 C2 | x2 [F,C]6 | x2 !mp![GA-]6 | !p!A3 _A G c E ^F | % 5
+!to:.88!F4 E2 x C | !at!!p!x2 [F,C]6 | x2 !<(!F6-!<)! | !>(!x4 !>)!x3 E & F2 E4 C2- | % 9
+F x E4 !,!x2 & C2 C4 C2 | !p!x2 [F,C]6 | x2 !mp![GA-]6 | !p!A3 _A G c E ^F | % 13
+!to:.86!F4 E2 x C || !at!!p!x2 [F,C]6 | c B A4 x2 & x5 ^F A2 | G3 _E D G B, x | % 17
+!to:.94!x3 C B,2 x2 | !at!!mp!x2 [B,F]6 | !mf!f2 e4 x2 & x5 ^c e2 | !mp!d3 B A d F G | % 21
+!dim!x3 G !to:.82!F2 E2 & F A x6 || !at!!p!x2 [F,C]6 | x2 !<(!F6-!<)! | !>(!x4 !>)!x3 E & F2 E4 C2- | % 25
+F x !,!E4 x2 & C2 C4 C2 | x2 [F,C]6 | x2 !mp!!to:.8![F-Gd]6 | !at!!p!x6 !to:.75!x ^F & F2 E4 D2- | % 29
+G x !pp!x C- HC4 & D2 B,2 A,4 |] % 33
+V:lh piano clef=bass
+z2 | F,,2 [C,A,]6- & F,,8- | [C,A,]2 D4 C B, & F,,2 {B,,F,}F,6 | A,2 B, A, G,2 [A,,F,] [C,G,] & C,2 C,4 x2 | % 1
+[F,A,]2 G,4 x2 & x2 C, D, C, B,, G,, A,, | F,,2 [C,A,]6- & F,,8- | [F,,C,A,]2 E6 & x2 {^C,A,}A,6- | D3 [F,C-] [G,C]3 [A,C] & [D,A,]3 x5 | % 5
+=B, G A, B, [C,C] D, B,, G,, & G,4 x4 | F,,2 [C,A,]6- & F,,8- | [C,A,]2 D4 C B, & F,,2 {B,,F,}F,6 | A,2 B, A, G,2 [A,,F,] [C,G,] & C,2 C,4 x2 | % 9
+[F,A,]2 G,4 x2 & x2 C, D, C, B,, G,, A,, | F,,2 [C,A,]6- & F,,8- | [F,,C,A,]2 E6 & x2 {^C,A,}A,6- | D3 [F,C-] [G,C]3 [A,C] & [D,A,]3 x5 | % 13
+=B, G A, B, [C,C] D, B,, G,, & G,4 x4 || F,,2 [C,A,]6 & F,,8 | x G, ^F, A, D x3 & x C, D,4- D, ^F, & x4 D4- | x7 C & D3 [C,^F,] [D,G,]3 _E, & G,3 x5 | % 17
+B, D G, A,- A, G, G,, A,, & D,3 D,- D, G, G,, A,, | B,,,2 [F,D]6 | x [G,D] ^C E A x3 & x2 A,4- A, ^C & x4 A4- | A3 [G,^C] [A,D]3 B, & D3 x5 | % 21
+x2 D [^CE] D2 [B,=C] C, & A,4- A, B,- x2 || F,,2 [C,A,]6- & F,,8- | [C,A,]2 D4 C B, & F,,2 {B,,F,}F,6 | A,2 B, A, G,2 [A,,F,] [C,G,] & C,2 C,4 x2 | % 25
+[F,A,]2 G,4 x2 & x2 C, D, C, B,, G,, A,, | F,,2 [C,A,]6- & F,,8- | [F,,C,A,]2 H[G,,=B,,=B,]6 | [C,A,C]2 C4 [B,,G,] [D,A,] & x2 C,4 x2 & x2 B, A, G,2 x2 | % 29
+[G,B,]2 [C,-G,]2 H[F,,C,]4 & x2 C, C,, x4 |] % 33

@@ -1,0 +1,18 @@
+{
+  "title": "Of Foreign Lands and Peoples",
+  "subtitle": "Kinderszenen op. 15 no. 1 · originally for piano",
+  "composer": "Robert Schumann",
+  "key": "G",
+  "bpm": 58,
+  "beat": 1,
+  "palette": ["#27506b", "#8fbcc4", "#fbe9c6"],
+  "ambience": "petals",
+  "trim": {"flute": 1},
+  "about": "The door of the Scenes from Childhood: somebody tells a child about faraway countries. The flute has the tune of the piano, which keeps its murmur of triplets and its bass. The repeats are written out, and the second time you tell the story an octave higher. Nearly all of it is a leap up and a soft way down: join them with the air, without an accent at the top. Your dotted notes come after the last triplet of the piano, unhurried, and at the fermata let the sound wait.",
+  "rights": "Work in the public domain. Arranged for flute and piano for this app from the edition of the Digital and Cognitive Musicology Lab (DCML), under CC BY-NC-SA 4.0, not to be sold; the arrangement has the same licence.",
+  "es": {
+    "title": "De gentes y países extraños",
+    "subtitle": "Escenas de niños op. 15 n.º 1 · original para piano",
+    "about": "La puerta de las Escenas de niños: alguien le habla a un niño de países lejanos. La flauta lleva la melodía del piano, que conserva su murmullo de tresillos y su bajo. Las repeticiones están escritas, y la segunda vez cuentas la historia una octava más arriba. Casi toda la melodía es un salto hacia arriba y una bajada suave: únelos con el aire, sin acento en lo alto. Tus notas con puntillo acaban después del último tresillo del piano, sin prisa, y en el calderón deja que el sonido espere."
+  }
+}

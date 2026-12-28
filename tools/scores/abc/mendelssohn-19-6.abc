@@ -1,0 +1,20 @@
+% Op. 19 no. 6 (PDMX, corrected with the Breitkopf edition of 1874 as copied by Mutopia). Bars 26 to 33 an octave higher
+X:1
+T:Venetian Boat Song
+C:Felix Mendelssohn
+M:6/8
+L:1/8
+K:Bb
+V:1
+z6 | z6 | z6 | z6 | % 1
+z6 | z6 | z3 z2!p!(d | c2B A2c | % 5
+B2A G2)!,!(D | !<(!E2E E/F/!<)!GE | !>(!!>)!D4) z(d | c2B A2c | % 9
+B2A G)!,!(GA | !<(!B^cd f=e!<)!d) | !mf!L(a2f !>(!d2!>)!A)!,! | !p!!<(!(B^cd f=e!<)!d) | % 13
+d3- d z!mp!(d | !>(!f2d c2=B | c2G _A2=B)!,! | (c2G _A2=B | % 17
+c3-!>)! c)!,! z!p!c | (e2A) (e2A)!,! | !<(!e3-!<)! !>(!(e2d | c2B AB!>)!G)!,! | % 21
+!>(!(.Md.Md.Md .Md.Md!>)!.Md)!,! | !mp!(d'be' d'2g')!,! | (d'be' d'2g')!,! | (d'c'b a2)!,!a | % 25
+(!<(!d'2a c'2!<)!b)!,! | (d'be' d'2g')!,! | !<(!(d'be' !<)!d'2)!,!!f!Lg'- | g'(g'e' d'e'c' | % 29
+!>(!bc'a ga^f | !>)!g2)z z2!p!(d | c2B A2c | B2)!,!Md' Md'2(B | % 33
+A2G ^F2A) | !pp!G2!,!Md' Md'2(B | G2)!,!Md' Md'3 | z6 | % 37
+z6 | z6 | z6 | z3 !pp!D3- | % 41
+D z2 D3- | D z2 z3 |] % 45

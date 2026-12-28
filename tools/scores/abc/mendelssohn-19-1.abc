@@ -1,0 +1,24 @@
+% Op. 19 no. 1 (PDMX). An octave higher: the repeat of the first part, the return of the tune and the end
+X:1
+T:Song without Words
+C:Felix Mendelssohn
+M:4/4
+L:1/8
+K:E
+V:1
+z8 | z6 !p!(A2 | G2 F2 E2) (e2 | d2 c2 B2)!,! (c2 | % 1
+A2 BF !turn!G2)(BA | G4 F) z (A2 | G2 F2 E2) (e2 | d2 c2 B2)!,! !<(!(g2 | % 5
+!<)!c6)!mf!!,!(g2 | c6)!,! Mc2 | (c2 e2 !>(!d2)(cG | B4 ^A4 | % 9
+A4 !>)!G) z !p!MG2 | (^A2 !<(!B2 d2 c3/2!<)!B/) | MB4 z2 !p!(a2 | g2 f2 e2) (e'2 | % 13
+d'2 c'2 b2)!,! (c'2 | a2 bf !turn!g2)(ba | g4 f) z (a2 | g2 f2 e2) (e'2 | % 17
+d'2 c'2 b2)!,! !<(!(g'2 | !<)!c'6)!mf!!,!(g'2 | c'6)!,! Mc'2 | (c'2 e'2 !>(!d'2)(c'g | % 21
+b4 ^a4 | a4 !>)!g) z !p!Mg2 | (^a2 !<(!b2 d'2 c'3/2!<)!b/) | Mb4 z2 .MF.MF | % 25
+!p!(=G2 FE A2)!,! .MA.MA | (B2 A=G !<(!=c2)!,! .Mc.Mc | (=d2 =c!<)!B)!,! !mf!(=g2 fe | !<(!=d2)!,! !<)!d2 !f!(d/f/a/=c'/ b/a/=g/f/ | % 29
+e/^d/f- f/e/=d/=c/ !>(!B/A/G/A/ G/A/B/c/ | =d2 B2 !>)!A2)!,! !mp!(e2 | =d2 B2 A2)!,! (B=c | B)(B=dB) !>(!(BA=GA | % 33
+!>)!B6) z2 | z !p!(B=dB) (BA=GA | B6)!,! (^A2 | B4) z2 (=c2 | % 37
+B4) z2 !p!(a2 | g2 f2 e2) (e'2 | d'2 c'2 b2)!,! (c'2 | ac' ba g)&(g ba | % 41
+g4 f) z !<(!(ga | b2 g2 f2)!,!(c'2 | b2 g2 f2)!,! Me'2 | L(e'2 !<)!b3)!f!!,!(b c'b | % 45
+!>(!a4 g!>)!f)!,! !mf!(ga | b2 g2 f2)!,!(c'2 | !<(!b2 g2 f2)!,!(e'2 | d'2 c'2 !<)!bd'f'a' | % 49
+L!f!g'!>(!d' f'e' d'c'af | !>)!e4)!,! !p!(d4 | =d4 c) z (c2 | !<(!d2 !<)!e2 !>(!g2 f3/2e/) | % 53
+!>)!Me4 z2 (=d2 | c4) z2 (=c2 | B4) z2 !pp!(gf | e4) z2 (g2 | % 57
+e4) Me4 | He8 |] % 61

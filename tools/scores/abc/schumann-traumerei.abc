@@ -1,0 +1,17 @@
+% Kinderszenen no. 7 (DCML). The repeat of the first part is written out: the second time, its first phrase an octave higher
+X:1
+T:Träumerei
+C:Robert Schumann
+M:4/4
+L:1/8
+K:F
+V:1
+!p!(C2 | F4- F)!,!!<(!(E FA | c!<)!f)!>(!f4 (e!>)!d | cf)!,!!<(!(GA B!<)!d)!>(!(FG | % 1
+A!>)!c) G4!,! (C2 | F4- F)!,!!<(!(E FA | c!<)!a) !mf!!>(!(a3g fe | f!>)!a)!,!!p!(df e3_e | % 5
+d2 e2 c4)!,! | !p!f4- f!,!!<(!(e fa | c'!<)!f')!>(!f'4 (e'!>)!d' | c'f')!,!!<(!(ga b!<)!d')!>(!(fg | % 9
+a!>)!c') g4!,! !p!(C2 | F4- F)!,!!<(!(E FA | c!<)!a) !mf!!>(!(a3g fe | f!>)!a)!,!!p!(df e3_e | % 13
+d2 e2 c4)!,! || !p!F4- F!,!!<(!(E FA | c!<)!_e)!>(!e4 (d!>)!c | Bd)!,!(GA B3A | % 17
+G3D- D2)z!mp!(F | B4- B)!,!!<(!(A Bd | f!<)!b) !mf!b4!,!!>(!(ag | f!>)!a)!mp!(de f3e | % 21
+d3A-!dim! A2 G2)!,! || !p!{C}F4- F!,!!<(!(E FA | c!<)!f)!>(!f4 (e!>)!d | cf)!,!!<(!(GA B!<)!d)!>(!(FG | % 25
+A!>)!c) G4!,! (C2 | F4- F)!,!!<(!(E FA | c!<)!a)!mf!!>(!(Ha3g f!>)!d | !p!cf)!,!(GA Bd)!dim!(GA | % 29
+Bd) !pp!(DE HF4) |] % 33

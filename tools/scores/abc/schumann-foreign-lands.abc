@@ -1,0 +1,19 @@
+% Kinderszenen no. 1 (DCML). Both repeats are written out; the second time an octave higher, but for the last phrase
+X:1
+T:Of Foreign Lands and Peoples
+C:Robert Schumann
+M:2/4
+L:1/8
+K:G
+V:1
+!p!(B2 g2 | f3/2e/2 d2)!,! | (B2 g2 | f3/2e/2 d2)!,! | % 1
+(B2 g2 | e3/2d/2 !>(!c2 | A2 d2 | !>)!B4)!,! | % 5
+!p!(b2 g'2 | f'3/2e'/2 d'2)!,! | (b2 g'2 | f'3/2e'/2 d'2)!,! | % 9
+(b2 g'2 | e'3/2d'/2 !>(!c'2 | a2 d'2 | !>)!b4)!,! || % 13
+!p!(B2 c2 | A2 B2)!,! | !>(!(G2 A2 | F2 !>)!G2)!,! | % 17
+!<(!(E2 F2 | G3/2A/2 HB3/2!<)!c/2) | !p!(d2 g2 | f3/2e/2 d2)!,! | % 21
+(B2 g2 | f3/2e/2 d2)!,! | (B2 g2 | e3/2d/2 !>(!c2 | % 25
+A2 d2 | !>)!B4)!,! || !p!(b2 c'2 | a2 b2)!,! | % 29
+!>(!(g2 a2 | f2 !>)!g2)!,! | !<(!(e2 f2 | g3/2a/2 Hb3/2!<)!c'/2) | % 33
+!p!(d'2 g'2 | f'3/2e'/2 d'2)!,! | !pp!(B2 g2 | f3/2e/2 d2)!,! | % 37
+(B2 g2 | e3/2d/2 c2 | A2 d2 | B4) |] % 41

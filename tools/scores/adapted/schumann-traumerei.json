@@ -1,0 +1,18 @@
+{
+  "title": "Träumerei",
+  "subtitle": "Kinderszenen op. 15 no. 7 · originally for piano",
+  "composer": "Robert Schumann",
+  "key": "F",
+  "bpm": 60,
+  "beat": 1,
+  "palette": ["#2b2340", "#b79ad6", "#fde9c9"],
+  "ambience": "stars",
+  "trim": {"flute": 1.5},
+  "about": "“Dreaming”, the heart of the Scenes from Childhood of 1838, which are not for children: they are an adult remembering. Here the flute has the whole tune, in the key and at the height of the piano, and the first part comes twice, the second time beginning an octave higher. The same rise comes back again and again and each time opens a little further: let every one grow out of the long note before it, and keep the widest for the last, with its fermata. The low F at the beginning wants warm, slow air.",
+  "rights": "Work in the public domain. Arranged for flute and piano for this app from the edition of the Digital and Cognitive Musicology Lab (DCML), under CC BY-NC-SA 4.0, not to be sold; the arrangement has the same licence.",
+  "es": {
+    "title": "Träumerei (Ensueño)",
+    "subtitle": "Escenas de niños op. 15 n.º 7 · original para piano",
+    "about": "«Ensueño» es el corazón de las Escenas de niños, de 1838, que no son para niños: son los recuerdos de una persona adulta. Aquí la flauta lleva toda la melodía, en el tono y a la altura del piano, y la primera parte suena dos veces, la segunda empezando una octava más arriba. La misma subida vuelve una y otra vez, y cada vez se abre un poco más: haz que nazca de la nota larga de antes y guarda la más amplia para la última, la del calderón. El fa grave del principio pide un aire cálido y lento."
+  }
+}

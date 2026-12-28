@@ -1,0 +1,19 @@
+{
+  "title": "Impromptu in G major",
+  "subtitle": "Op. 90 no. 3, D 899 · originally for piano, in G♭ major",
+  "composer": "Franz Schubert",
+  "key": "G",
+  "bpm": 112,
+  "beat": 2,
+  "level": 4,
+  "palette": ["#27364f", "#8fa8b8", "#f3e9d2"],
+  "ambience": "stars",
+  "trim": {"flute": 1},
+  "about": "Schubert wrote it in 1827 for the piano alone: a very long song over a murmur of triplets that never stops. Here the song is yours and the murmur stays with the piano. He wrote it in G flat, with six flats; this is in G, one semitone higher, and with each of his long bars cut in two, as the first edition did in 1857 to make it easier to read. Two beats in a bar, and no hurry: count the long notes to the end and let the piano move beneath them. Breathe where it is marked, because the phrases do not wait. When the first tune comes back you play it an octave higher; keep it as soft as the first time, and save air for the low C sharp of the last page.",
+  "rights": "Work in the public domain. Arranged for flute and piano for this app from the score of the ASAP dataset (Foscarin and others, 2020), under CC BY-NC-SA 4.0, not to be sold; the arrangement has the same licence. One note of the tune was corrected against the edition of Breitkopf & Härtel of 1888, as copied by Ph. Raynaud for the Mutopia Project (CC0).",
+  "es": {
+    "title": "Impromptu en sol mayor",
+    "subtitle": "Op. 90 n.º 3, D 899 · original para piano, en sol bemol mayor",
+    "about": "Schubert lo escribió en 1827 para piano solo: una canción larguísima sobre un murmullo de tresillos que no se para nunca. Aquí la canción es tuya y el murmullo se queda en el piano. Él lo escribió en sol bemol, con seis bemoles; este está en sol, un semitono más arriba, y con cada uno de sus largos compases partido en dos, como hizo la primera edición, en 1857, para que se leyera mejor. Dos pulsos por compás y ninguna prisa: cuenta las notas largas hasta el final y deja que el piano se mueva por debajo. Respira donde está marcado, porque las frases no esperan. Cuando vuelve la primera melodía la tocas una octava más arriba; que siga siendo tan suave como la primera vez, y guarda aire para el do sostenido grave de la última página."
+  }
+}

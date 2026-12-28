@@ -1,0 +1,28 @@
+% D 780 no. 3 (ASAP). Bars 27 to 34 and 43 to 46 an octave higher
+X:1
+T:Moment musical
+C:Franz Schubert
+M:2/4
+L:1/8
+K:Ab
+V:1
+z4 | z4 | !p!{B}.A(A/B/) .A.G | {AB}Lc2 {AB}Lc2 | % 1
+{B}.A(A/B/) .A.c | {c}Lf2 {c}Lf2!,! | {_g}.f(f/_g/) .f.f | .f.b f2 | % 5
+(c/B/A/B/ c/d/c/=e/) | Lf2 Lf2!,! | {B}.A(A/B/) .A.G | {AB}Lc2 {AB}Lc2 | % 9
+{B}.A(A/B/) .A.c | {c}Lf2 {c}Lf2!,! | {_g}.f(f/_g/) .f.f | .f.b f2 | % 13
+(c/B/A/B/ c/d/c/=e/) | Lf2 Lf2!,! | !mp!Lc2 Lc2 | (c/d/e/d/) (d3/2c/) | % 17
+{c}.B.B (c/B/A/B/) | MB2 Mc2!,! | {e}La2 {e}La2 | (g/f/=e/f/) f2 | % 21
+(f/e/)Me2.e | Me2 Me2!,! | !p!Lc'2 Lc'2 | (c'/d'/e'/d'/) (d'3/2c'/) | % 25
+{c'}.b.b (c'/b/a/b/) | Mb2 Mc'2!,! | {e'}La'2 {e'}La'2 | (g'/f'/=e'/f'/) f'2 | % 29
+(f'/e'/)Me'2.e' | Me'2 Me'2!,! | !f!L=e2 Le2 | {f}.a(a/g/) .f(e/d/) | % 33
+Lc2 L=e2 | {f}.a(a/g/) .f(e/d/)!,! | !p!Mc2 Mc2 | (c/d/e/d/) d(c/B/) | % 37
+.A.A (A/B/c/B/) | A2 A2!,! | !f!L=e'2 Le'2 | {f'}.a'(a'/g'/) .f'(e'/d'/) | % 41
+Lc'2 L=e'2 | {f'}.a'(a'/g'/) .f'(e'/d'/)!,! | !p!Mc2 Mc2 | (c/d/e/d/) d(c/B/) | % 45
+.A.A (A/B/c/B/) | A2 A2!,! | !pp!{B}.A(A/B/) .A.G | {AB}Lc2 {AB}Lc2 | % 49
+{B}.A(A/B/) .A.c | {c}Lf2 {c}Lf2!,! | {_g}.f(f/_g/) .f.f | .f.b f2 | % 53
+(c/B/A/B/ c/d/c/=e/) | Lf2 Lf2!,! | {a}.g(g/a/) .g.g | (ba2)(g/f/) | % 57
+{d}.c(c/d/) .c.=e | f2 f2!,! | !ppp!{a}.g(g/a/) .g.g | (ba2)(g/f/) | % 61
+{=d}.c(c/=d/) .c.=d | {=d}.c(c/=d/) .c.=d | {=d}.c(c/=d/) .c.=e | f2 f2!,! | % 65
+{=d}.c(c/=d/) .c.=A | B2 B2!,! | {c}.B(B/c/) .B.=E | F2 F2!,! | % 69
+!dim!{=d}.c(c/=d/) .c.=A | B2 B2!,! | {c}.B(B/c/) .B.=E | F2 F2!,! | % 73
+!ppp!F2 F2 | HF4 |] % 77

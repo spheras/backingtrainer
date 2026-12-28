@@ -1,0 +1,18 @@
+{
+  "title": "Intermezzo in A major",
+  "subtitle": "Six Piano Pieces op. 118 no. 2 · originally for piano",
+  "composer": "Johannes Brahms",
+  "key": "A",
+  "bpm": 72,
+  "beat": 1,
+  "palette": ["#4b2f2a", "#c49a6c", "#fbead0"],
+  "ambience": "petals",
+  "trim": {"flute": 1},
+  "about": "Brahms was sixty when he wrote it, in 1893, and dedicated it to Clara Schumann. “Andante teneramente”: tenderly. The flute has the tune, in the original key, and all the inner voices stay with the piano: listen to them, because they often answer you. Two notes and a sigh, and then the same two with a much wider leap: do not push the high A, let it open. In the middle, in F sharp minor, breathe in the middle of the bar, as the phrases do; its repeat is written out, and then comes a chorale, slower and very soft. When the tune comes back, one of its phrases rises an octave.",
+  "rights": "Work in the public domain. Arranged for flute and piano for this app from the score of the ASAP dataset (Foscarin and others, 2020), under CC BY-NC-SA 4.0, not to be sold; the arrangement has the same licence.",
+  "es": {
+    "title": "Intermezzo en la mayor",
+    "subtitle": "Seis piezas para piano op. 118 n.º 2 · original para piano",
+    "about": "Brahms tenía sesenta años cuando lo escribió, en 1893, y se lo dedicó a Clara Schumann. «Andante teneramente»: con ternura. La flauta lleva la melodía, en el tono original, y todas las voces interiores se quedan en el piano: escúchalas, porque a menudo te contestan. Dos notas y un suspiro, y luego las mismas dos con un salto mucho más ancho: no empujes el la agudo, deja que se abra. En el centro, en fa sostenido menor, respira en mitad del compás, como hacen las frases; su repetición está escrita, y después viene un coral, más lento y muy suave. Cuando vuelve la melodía, una de sus frases sube una octava."
+  }
+}
