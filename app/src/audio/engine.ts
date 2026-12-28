@@ -1,7 +1,8 @@
 import createStretch, { type StretchNode } from 'signalsmith-stretch';
 import stretchUrl from '../../node_modules/signalsmith-stretch/SignalsmithStretch.mjs?url';
 import { SmoothClock } from '../core/time';
-import { breath } from './breath';
+import { speaker } from '../core/state';
+import { breath, SLEEPS } from './breath';
 import { out } from './out';
 
 createStretch.moduleUrl = new URL(stretchUrl, document.baseURI).href;
@@ -57,6 +58,7 @@ class Slow {
   private gen = 0;
   private orders: Order[] = [];
   private pending: Order | null = null;
+  /** It works all the time that it is plugged in, even with nothing to do: only once there is */ private plugged = false;
   constructor(
     private ctx: AudioContext,
     private to: AudioNode,
@@ -99,7 +101,6 @@ class Slow {
         numberOfOutputs: 1,
         outputChannelCount: [this.channels],
       });
-      node.connect(this.to);
       return node;
     } catch (x) {
       this.node = null;
@@ -110,6 +111,10 @@ class Slow {
     return !!this.ready;
   }
   play(from: number, to: number, input: number, rate: number, semitones: number) {
+    if (this.ready && !this.plugged) {
+      this.ready.connect(this.to);
+      this.plugged = true;
+    }
     const stop = this.orders.at(-1) ?? this.pending;
     if (stop && !stop.active && stop.output > from - 0.2) {
       this.orders = this.orders.filter((o) => o !== stop);
@@ -133,6 +138,8 @@ class Slow {
   /** Gives the memory back */
   free() {
     this.gen++;
+    if (this.plugged) this.ready?.disconnect();
+    this.plugged = false;
     this.ready = null;
     const had = this.filled;
     this.filled = null;
@@ -182,7 +189,8 @@ export class Engine {
   tuning = 1;
   playing = false;
   delay: number | null = null;
-  /** while there is a piece, the speaker is kept awake */ private quiet: (() => void) | null = null;
+  /** while there is a piece, a speaker that falls asleep is kept awake */ private quiet:
+    (() => void) | null = null;
   onInterrupt: () => void = () => {};
 
   constructor() {
@@ -224,7 +232,7 @@ export class Engine {
       this.backing = b;
       this.solo = s;
       this.length = (b ?? s)?.duration ?? seconds;
-      this.quiet ??= breath(this.ctx);
+      if ((speaker.value.delay ?? 0) >= SLEEPS) this.quiet ??= breath(this.ctx);
     }
     return (b ?? s)?.duration ?? seconds;
   }

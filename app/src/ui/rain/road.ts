@@ -15,6 +15,7 @@ export interface Spot {
   r: number;
 }
 export interface Road {
+  readonly el: HTMLCanvasElement;
   /** Gets everything ready, before the music and once it has its size. -> false if this device cannot do with it */
   warm(run: Run, beats: number[]): Promise<boolean>;
   /** In pixels of the page; `top`: what is covered from above, by the score and the points */
@@ -32,6 +33,7 @@ export interface Road {
   /** `now`, in seconds of the recording; `dt`, since the last picture */
   draw(run: Run, now: number, beats: number[], dt: number): void;
   /** It is over: towards the stage, with as much light as stars there are */ bow(stars: number): void;
+  /** From the beginning again, for another run of the same work: what it took to get it ready is not done twice */ rewind(): void;
   end(): void;
 }
 /** Seconds that are seen ahead */

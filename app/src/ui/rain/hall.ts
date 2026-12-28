@@ -999,9 +999,28 @@ export class Hall implements Road {
   }
   /** how high the eye is */ private tall = 3;
   /** since when it is over, and with how many stars */ private over?: { at: number; stars: number };
+  /** what was seen in front of the hall when it was over */ private seen: Object3D[] = [];
   bow(stars: number) {
     this.over = { at: this.time, stars };
     this.taken = false;
+  }
+  rewind() {
+    for (const x of this.seen) x.visible = true;
+    this.seen = [];
+    this.over = undefined;
+    this.level = DARK;
+    this.tide = 0;
+    this.struck.clear();
+    this.holding = [];
+    for (const c of this.cups) {
+      c.held = false;
+      c.on = c.charge = 0;
+    }
+    // Before the photographs are taken again, the eye goes back to its place
+    this.lens();
+    this.pixels();
+    this.slow = this.many = this.before = 0;
+    this.last = -1e9;
   }
   /** Where the eye is, and where it has the horizon. When it is over it goes along the road, until the stage is all there is */
   private lens(end = !!this.over) {
@@ -1452,6 +1471,7 @@ export class Hall implements Road {
       }
       this.lens(true);
       this.pose(2, [0.08, 0.6, 0.85, 1][end.stars]);
+      this.seen = [...new Set([...this.seen, ...this.alive.filter((x) => x.visible)])];
       for (const x of this.alive) x.visible = x === this.dust.points;
       u.uEnd.value = this.photos[2];
     } else {
@@ -1536,10 +1556,12 @@ export class Hall implements Road {
         next = this.lower(took > 3 * LIMIT);
       this.tried.push([this.rung, Math.round(took * 10) / 10]);
       if (took < LIMIT || next === this.rung)
-        return this.pace !== 'auto' || this.rung < RUNGS.length - 1 || took < TOO_MUCH;
+        // Where it has stood once it stands: a device that is busy for a moment does not lose its theatre
+        return (Hall.stood ||= this.pace !== 'auto' || this.rung < RUNGS.length - 1 || took < TOO_MUCH);
       this.step(next);
     }
   }
+  /** it has been good enough here, since the app was opened */ private static stood = false;
   /** What each step took, for whoever wants to know */ readonly tried: [rung: number, ms: number][] = [];
   /** The next step down. `far`: it is so slow that there is no use in trying them one by one */
   private lower(far: boolean) {

@@ -5910,6 +5910,17 @@ def survive(a):
     g.wait_for_selector(".fin", timeout=40000)
     g.wait_for_selector(".fin .bt.open", timeout=20000)
     assert "Nivel 1" in g.inner_text(".fin"), g.inner_text(".fin")
+    # Again: in the same theatre, that is not made another time, and with all that sounded
+    g.evaluate("window.__one = __road; window.__run0 = __run; 0")
+    g.click(".fin >> text=Otra vez")
+    a.wait(
+        "window.__run !== __run0 && document.querySelector('.road:not(.dim)') && __app.where().state === 'play'",
+        60,
+    )
+    assert g.evaluate("__road === __one || !('rung' in __road)")
+    assert g.locator(".hs .on").count() == 5
+    a.wait("__endless.quick", 20)
+    a.shot("survive-again")
     # Somebody who misses nothing: another turn, and higher, with everything in its place
     g.click(".fin .btn.main")
     a.wait(

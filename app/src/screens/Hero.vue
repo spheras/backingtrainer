@@ -57,6 +57,7 @@ const card = shallowRef<PieceCard | null>(
   canvas = ref<HTMLCanvasElement>(),
   /** another canvas each time: one that was used for one thing does not serve for the other */ again =
     ref(0),
+  /** the times that it has begun: the score begins with it */ begun = ref(0),
   line = shallowRef<Line>(),
   game = shallowRef<Run>(),
   roll = ref<InstanceType<typeof Roll>>(),
@@ -101,6 +102,8 @@ let info: PieceInfo,
   /** the beats of the recording */ pulse: number[] = [],
   road: Road | null = null,
   opened = '',
+  /** what the engine has */ loaded = '',
+  /** what the road was made for */ laid = '',
   beats: number[] = [],
   raf = 0,
   prev = 0,
@@ -112,7 +115,8 @@ const LOUD = 0.75;
 function sing(on: boolean) {
   if (on !== silent || played.value) return;
   silent = !on;
-  e.volume('solo', on ? LOUD : 0.12);
+  // It is missed, but it does not go: many bands are very soft on the speaker of a phone, and some works have none
+  e.volume('solo', on ? LOUD : e.hasBand ? 0.3 : 0.45);
 }
 async function begin() {
   void e.unlock();
@@ -144,22 +148,25 @@ async function begin() {
         : undefined;
     opened = card.value!.id;
     if (!alive) return;
-    const all = await bring(
-      e,
-      card.value!,
-      info,
-      map,
-      f,
-      () => alive,
-      (p) => (progress.value = 0.6 + p * 0.35),
-      played.value,
-    );
-    if (!all) return;
-    // Without an end, each turn goes a little faster
-    if (slow.value || (way.value.endless && e.canStretch)) await e.prepare();
+    const mine = `${opened} ${played.value}`;
+    if (loaded !== mine) {
+      loaded = '';
+      const all = await bring(
+        e,
+        card.value!,
+        info,
+        map,
+        f,
+        () => alive,
+        (p) => (progress.value = 0.6 + p * 0.35),
+        played.value,
+      );
+      if (!all) return;
+      loaded = mine;
+    }
+    if (slow.value) await e.prepare();
     if (!alive) return;
     endless = way.value.endless ? new Survival(work()) : null;
-    if (endless) endless.quick = e.canStretch;
     level.value = endless ? 1 : 0;
     lives.value = LIVES;
     run = new Run(
@@ -301,11 +308,21 @@ async function play(when: number) {
     speed !== 1,
   );
   if (!alive || !e.log[0]) return;
+  hurry();
   count = { beat, n };
   if (played.value) listen(at);
   prev = 0;
   cancelAnimationFrame(raf);
   raf = requestAnimationFrame(tick);
+}
+/** Without an end, each turn goes a little faster. What that needs is got ready while it is counted in, and only if it is there: the music does not wait for it */
+function hurry() {
+  const s = endless;
+  if (!s || s.quick || !e.canStretch) return;
+  e.prepare().then(
+    () => (s.quick = true),
+    (x) => console.warn('It will not go faster:', x),
+  );
 }
 let count = { beat: 0.5, n: 4 },
   /** the turn in which it began to play */ first = 0;
@@ -463,7 +480,6 @@ function pause() {
 async function resume() {
   void e.unlock();
   if (gone.value) {
-    gone.value = false;
     is.value = 'loading';
     if (!(await stage())) return;
     Object.assign(window, { __road: road });
@@ -479,7 +495,7 @@ function down(id: number | string, lane: number, ms: number) {
   road!.press(lane);
   const x = run.tap(lane, heard(ms));
   if (!x) return;
-  if (!x.gem.beat) sing(true);
+  sing(true);
   crushed(x);
   if (settings.buzz && typeof id === 'number') navigator.vibrate?.(x.exact ? 14 : 7);
 }
@@ -557,6 +573,19 @@ const named = (g: Gem) => {
 };
 /** The road, in its theatre if there is a graphics card and it is wanted. -> false if nobody is there any more */
 async function stage(): Promise<boolean> {
+  const plan = [card.value!.id, way.value.id, settings.theatre, settings.hall].join(' ');
+  begun.value++;
+  await nextTick();
+  if (!alive) return false;
+  // Another theatre each time is a lot for a tablet, that may not have done with the one before
+  if (road && deep.value && laid === plan && canvas.value === road.el && !gone.value) {
+    road.lines((line.value?.bars ?? []).map(sec));
+    road.rewind();
+    fit();
+    return true;
+  }
+  laid = plan;
+  gone.value = false;
   road?.end();
   road = null;
   again.value++;
@@ -811,7 +840,7 @@ const praise = computed(() =>
       <Roll
         v-if="settings.roll && line && page"
         ref="roll"
-        :key="`${card!.id} ${again}`"
+        :key="`${card!.id} ${begun}`"
         class="rl"
         :line="line"
         :run="page"
@@ -823,7 +852,7 @@ const praise = computed(() =>
       v-if="settings.stave && line && game && under && is !== 'loading'"
       v-show="is === 'playing'"
       ref="stave"
-      :key="`s${card!.id} ${again}`"
+      :key="`s${card!.id} ${begun}`"
       v-bind="under"
       :line="line"
       :run="game"
