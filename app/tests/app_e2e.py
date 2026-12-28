@@ -5908,9 +5908,9 @@ def survive(a):
     assert g.locator(".hs .on").count() <= 3
     a.shot("survive")
     g.wait_for_selector(".fin", timeout=40000)
+    g.wait_for_selector(".fin .bt.open", timeout=20000)
     assert "Nivel 1" in g.inner_text(".fin"), g.inner_text(".fin")
     # Somebody who misses nothing: another turn, and higher, with everything in its place
-    g.click(".fin")
     g.click(".fin .btn.main")
     a.wait(
         "window.__app.where().state === 'play' && !document.querySelector('.box') && __endless.lives === 5",

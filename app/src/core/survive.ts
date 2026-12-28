@@ -1,6 +1,6 @@
 /**
  * The way of the rain of notes that has no end: the work goes round and round, a life is lost when something gets away, and for as long as there are any,
- * it gets harder. First the dance does (core/dance.ts), and when there is no harder one, each turn is a little faster. Pure.
+ * it gets harder: the dance does (core/dance.ts), each turn is a little faster than the one before, and when there is no harder dance, a good deal faster. Pure.
  *
  * Its time is that of the player, in seconds since the first note, and not that of the recording: this one begins again in each turn, and goes at another speed.
  */
@@ -11,7 +11,8 @@ export const LIVES = 5;
 /** Seconds after a life is lost in which nothing else is: whoever trips has time to get in again */
 const GRACE = 1.5,
   /** a level lasts at least this, and it only goes up in the middle of a turn if there is as much left */ STAY = 25,
-  /** each turn after the last level */ FASTER = 0.06,
+  /** what each level adds to the speed of the next turn; and each one after the last dance */ FAST = 0.03,
+  FASTER = 0.06,
   FASTEST = 1.5;
 export interface Turn {
   /** when it begins */ from: number;
@@ -76,7 +77,13 @@ export class Survival {
     while (this.turns.length <= n) {
       const x = this.turns.at(-1)!,
         rate = this.quick
-          ? Math.min(FASTEST, this.w.rate * (1 + FASTER * Math.max(0, this.coming - LEVELS.length)))
+          ? this.w.rate *
+            Math.min(
+              FASTEST,
+              1 +
+                FAST * (Math.min(this.coming, LEVELS.length) - 1) +
+                FASTER * Math.max(0, this.coming - LEVELS.length),
+            )
           : this.w.rate;
       this.turns.push({ from: x.to, to: x.to + this.long / rate, rate });
     }

@@ -88,9 +88,8 @@ describe('surviving', () => {
     const { s, r, seen } = play(200, () => true);
     // A turn is 38.4 s, too short to go up in the middle of it
     expect(seen.slice(0, 4).map((x) => x[0])).toEqual([3, 5, 6, 7]);
-    expect(seen.slice(0, 3).map((x) => x[1])).toEqual([38, 77, 115]);
-    expect(s.turns.slice(0, 3).map((x) => x.rate)).toEqual([1, 1, 1]);
-    expect(s.turns[4].rate).toBeCloseTo(1.06);
+    expect(seen.slice(0, 3).map((x) => x[1])).toEqual([38, 75, 109]);
+    expect(s.turns.slice(0, 5).map((x) => +x.rate.toFixed(2))).toEqual([1, 1.06, 1.12, 1.15, 1.21]);
     expect(s.turns.every((x, i, l) => !i || x.from === l[i - 1].to)).toBe(true);
     expect(s.lives).toBe(LIVES);
     expect(r.share).toBe(1);

@@ -155,9 +155,11 @@ async function begin() {
       played.value,
     );
     if (!all) return;
-    if (slow.value) await e.prepare();
+    // Without an end, each turn goes a little faster
+    if (slow.value || (way.value.endless && e.canStretch)) await e.prepare();
     if (!alive) return;
     endless = way.value.endless ? new Survival(work()) : null;
+    if (endless) endless.quick = e.canStretch;
     level.value = endless ? 1 : 0;
     lives.value = LIVES;
     run = new Run(
@@ -179,7 +181,12 @@ async function begin() {
     beats = pulse;
     if (!(await stage())) return;
     if (endless) around(0);
-    /* for the automatic checks */ Object.assign(window, { __run: run, __road: road, __endless: endless, __heard: heard });
+    /* for the automatic checks */ Object.assign(window, {
+      __run: run,
+      __road: road,
+      __endless: endless,
+      __heard: heard,
+    });
     streak.value = stars.value = shown = 0;
     told = '';
     tell(0, 0);
@@ -211,16 +218,7 @@ function survive(now: number, lost: boolean) {
   if (n !== round[0] || s.turns.length !== round[1]) around(now);
   if (lost && s.fail(now) && settings.buzz) navigator.vibrate?.([30, 40, 60]);
   lives.value = s.lives;
-  // The last levels go faster, and that takes a while to get ready
-  if (s.level >= 4 && !s.quick && !readying && e.canStretch) {
-    readying = true;
-    void e
-      .prepare()
-      .then(() => (s.quick = true))
-      .catch((x) => console.warn(x));
-  }
 }
-let readying = false;
 /** What a dance is made over: the melody, and when something else sounds */
 function work() {
   const bars = line.value?.bars ?? [],
