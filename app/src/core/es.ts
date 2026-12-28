@@ -354,7 +354,7 @@ export const ES: Record<string, string> = {
   'It has very high notes for your instrument.': 'Tiene notas muy agudas para tu instrumento.',
   'Impossible on your instrument': 'Imposible en tu instrumento',
   'For {0}': 'Para {0}',
-  'It is a work for {0}, from the library of {1}.': 'Es una obra para {0}, de la biblioteca de {1}.',
+  'Work for {0}, from the library of {1}': 'Obra para {0}, de la biblioteca de {1}',
   'as it is': 'tal como está',
   'adapted: an octave higher': 'adaptada: una octava más arriba',
   'adapted: an octave lower': 'adaptada: una octava más abajo',
@@ -365,7 +365,8 @@ export const ES: Record<string, string> = {
   '1 work that you can play': '1 obra que puedes tocar',
   '{0} works that you can play': '{0} obras que puedes tocar',
   Change: 'Cambiar',
-  'For {0}, with {1}': 'Para {0}, con {1}',
+  'Your instrument: {0}, with {1}': 'Tu instrumento: {0}, con {1}',
+  'Your instrument now: {0}, with {1}.': 'Tu instrumento ahora: {0}, con {1}.',
   'The page is written in another key, so that on your instrument it sounds in its own.':
     'La página está escrita en otra tonalidad, para que en tu instrumento suene en la suya.',
   'The page is written an octave higher than the original, in the same key.':

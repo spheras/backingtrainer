@@ -14,17 +14,19 @@ const p = defineProps<{ card?: PieceCard }>(),
   emit = defineEmits<{ changed: [] }>(),
   open = ref(false),
   never = computed(() => !!p.card && !possible(p.card)),
-  of = computed(() => {
-    const x = p.card && foreign(p.card);
-    return x
-      ? [t('It is a work for {0}, from the library of {1}.', x.instrument.title.toLowerCase(), x.name)]
-      : [];
-  }),
+  /** A work of another instrument says first which one it is for, and then the one at hand: the other way round it looked as if it were for this one */
+  other = computed(() => p.card && foreign(p.card)),
+  of = computed(
+    () => other.value ?? (p.card && p.card.library === teacher.value?.id ? teacher.value : undefined),
+  ),
+  mine = computed(() =>
+    teacher.value ? [instrument.value.title.toLowerCase(), teacher.value.name] : ['', ''],
+  ),
   notes = computed(() => {
     if (!p.card) return [];
-    if (never.value) return [t('It has notes that are impossible on your instrument.'), ...of.value];
     const { page, sound } = moved(p.card),
-      l = [...of.value];
+      l = other.value ? [t('Your instrument now: {0}, with {1}.', ...mine.value)] : [];
+    if (never.value) return [...l, t('It has notes that are impossible on your instrument.')];
     if (page % 12)
       l.push(t('The page is written in another key, so that on your instrument it sounds in its own.'));
     else if (page > 0) l.push(t('The page is written an octave higher than the original, in the same key.'));
@@ -44,12 +46,14 @@ const p = defineProps<{ card?: PieceCard }>(),
     :class="{ never }"
     @click="open = true"
   >
-    <Face :size="48" /><span class="grow"
-      ><b>{{ t('For {0}, with {1}', instrument.title.toLowerCase(), teacher.name) }}</b
+    <Theirs v-if="card && other" :card="card" /><Face v-else :size="48" /><span class="grow"
+      ><b>{{
+        of
+          ? t('Work for {0}, from the library of {1}', of.instrument.title.toLowerCase(), of.name)
+          : t('Your instrument: {0}, with {1}', ...mine)
+      }}</b
       ><small v-for="n in notes" :key="n">{{ n }}</small></span
-    ><Theirs v-if="card" :card="card" /><span v-if="teachers.length > 1" class="go"
-      >{{ t('Change') }}<Icon name="next" :size="18"
-    /></span>
+    ><span v-if="teachers.length > 1" class="go">{{ t('Change') }}<Icon name="next" :size="18" /></span>
   </button>
   <Sheet v-if="open" :title="t('Your instrument')" @close="open = false"
     ><p class="dim">
@@ -74,7 +78,7 @@ const p = defineProps<{ card?: PieceCard }>(),
   width: 100%;
   min-height: 60px;
   margin: 6px 0 10px;
-  padding: 6px 16px 6px 8px;
+  padding: 6px 16px 6px 10px;
   border-radius: 20px;
   background: var(--card);
   text-align: left;

@@ -1678,7 +1678,12 @@ def phrasing(a):
     a.open("Dos voces enamoradas", False)
     low = lambda: g.evaluate("Math.min(...__stand.parsed().notes.map(n => n[2]))")
     who = g.locator(".body .w")
-    assert "con Aurelia" in who.inner_text() and not who.locator("small").count()
+    assert (
+        who.inner_text().startswith(
+            "Obra para flauta travesera, de la biblioteca de Aurelia"
+        )
+        and not who.locator("small").count()
+    )
     a.shot("phrasing-page")
     g.click(".acts .main")
     a.ready()
@@ -1735,6 +1740,7 @@ def phrasing(a):
     a.wait("document.querySelector('.body .w small')")
     says = who.inner_text()
     print("  ", says.replace("\n", " | "))
+    assert says.startswith("Obra para flauta travesera")
     assert "con Bruno" in says and "imposibles" in says
     a.shot("phrasing-bruno")
     g.click(".acts .main")
