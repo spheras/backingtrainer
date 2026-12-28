@@ -1747,6 +1747,7 @@ FINE = [
     "Barre, Michel",
     "Encina",
     "Rouget de",
+    "Zequinha de",
 ] + [
     x
     for f in (CONTENT, FLUTE)
