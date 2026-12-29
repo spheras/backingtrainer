@@ -269,7 +269,7 @@ LIST = [
         152,
         "Russian traditional",
         "The Russian dance everyone knows from a video game of falling blocks.",
-        dict(minor=1),
+        dict(up=-9),
     ),
     (
         "Blow the Wind Southerly",
@@ -864,7 +864,7 @@ LIST = [
         152,
         "Welsh carol",
         "Fa la la la la. It started life as a Welsh New Year’s Eve song.",
-        {},
+        dict(mend=('A/2B/2c "Bb"', 'A/2=B/2c "Bb"')),
     ),
     (
         "Ding Dong",

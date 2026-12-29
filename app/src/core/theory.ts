@@ -1,6 +1,7 @@
 import { computed, shallowRef } from 'vue';
 import { marked, passed, questions, sitting, SUBJECTS, type Exam, type Grade, type Test } from './exam';
 import { partId, PARTS, rungFor, type Part } from './exam/course';
+import { Luck } from './exam/question';
 import { aboutFor, resultOf, results } from './honours';
 import { lang, t } from './i18n';
 import { kids, profile, saveProfile, tutorPrefs } from './state';
@@ -191,11 +192,17 @@ const courseOf = (id: string) => topic(id)?.grade;
 export const topOf = (l: Ladder, g: Grade) => rungFor(l, g, courseOf);
 /** How fast a rhythm has to go, against what is written */
 export const SPEED: Record<Grade, number> = { 1: 0.7, 2: 0.75, 3: 0.8, 4: 0.9, 5: 1 };
+/** How many are asked about the topics of a course: every one of them is asked about, and up to three times */
+const ABOUT = 30;
 /** Its questions: of its topics, and of reading, rhythm and theory, as those of any exam */
 export function askedIn(g: Grade): Exam {
   const tests = chapters.value.flatMap((u) => (u.grade === g && u.test ? [testOf(`topic.${u.id}`)!] : [])),
+    many = Math.max(tests.length, Math.min(ABOUT, tests.length * 3)),
     all = () => [
-      ...tests.flatMap((x) => x.questions().slice(0, 3)),
+      // One of each, in the order of the course, and one more of those that the lot says
+      ...new Luck(Math.random)
+        .mix(tests.map((_, i) => Math.ceil((many - i) / tests.length)))
+        .flatMap((n, i) => tests[i].questions().slice(0, n)),
       ...SUBJECTS.filter((s) => !s.own).flatMap((s) =>
         questions(s, g, aboutFor(g), Math.random, s.id === 'theory' ? 10 : 6),
       ),
@@ -206,7 +213,7 @@ export function askedIn(g: Grade): Exam {
     says: t('Everything that the course explains'),
     grade: g,
     part: g,
-    long: 22 + tests.length * 3,
+    long: 22 + many,
     questions: all,
     another: () => all()[0],
   };

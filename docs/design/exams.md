@@ -53,7 +53,7 @@ What can be watched by itself is watched by `app/tests/asked.test.ts`: each fact
 
 | Part | What is done | To pass |
 |---|---|---|
-| `theory` | From 22 questions up: three of each topic of the course that has a test, and those of reading, rhythm and theory of that grade | 80 % |
+| `theory` | Up to 52 questions: 30 about the topics of the course that have a test, at least one of each, and 22 of reading, rhythm and theory of that grade | 80 % |
 | `writing` | Notes put on the stave with the finger, with their signs, and the notes of a line that its signature changes | 80 % |
 | `dictation` | Three melodies and three rhythms, that are heard as many times as one likes and written down | 80 % |
 | `reading.1`, `reading.2` | A whole score at the stand, never seen before, on the keyboard. In course 5, in time | 90 %, at the first touch |

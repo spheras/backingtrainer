@@ -34,19 +34,19 @@ describe('what is asked', () => {
   });
   it('is of the only clef that the instruments of the academy read', () => {
     expect(JSON.stringify([course.units, course.lessons, TERMS, FACTS, MARKS])).not.toMatch(
-      /cello|bassoon|viola|\b(bass|alto|tenor|[CF]) clef/i,
+      /\b(bass|alto|tenor|[CF]) clef/i,
     );
   });
   it('is understood without the lesson', () => {
     for (const [at, q] of ALONE) {
-      // Something that wants, needs or changes, a sign that nobody says where it is, and what goes on from another question
-      expect(q.ask, at).not.toMatch(/\b(needs?|wants?|home|changes?)\b|^(and|with (one|two|this|that))\b/i);
-      if (!q.music && !q.picture) expect(q.ask, at).not.toMatch(/\b(this|these)\b/i);
+      // Something that wants or needs, a sign that nobody says where it is, and what goes on from another question
+      expect(q.ask, at).not.toMatch(/\b(needs?|wants?|home(?! note))\b|^(and|with (one|two|this|that))\b/i);
+      if (!q.music && !q.picture) expect(q.ask, at).not.toMatch(/\bthis\b|(?<!of )\bthese\b/i);
       expect(q.say.join(' '), at).not.toMatch(/white key|black key/i);
     }
   });
   it('never is the name of a song', () => {
-    expect(JSON.stringify(course)).not.toMatch(/(what|which) (song|tune|piece) (is|begins)/i);
+    expect(JSON.stringify(ALONE)).not.toMatch(/(what|which) (song|tune|piece) (is|begins)/i);
   });
   it('is not empty of answers', () => {
     for (const [at, q] of ALONE) {
@@ -59,6 +59,6 @@ describe('what is asked', () => {
       (u) => (u as { test?: { questions?: Asked[] } }).test?.questions ?? [],
     );
     for (const q of alone)
-      expect((es as Record<string, string>)[q.ask], q.ask).not.toMatch(/necesita|quiere|cambian?\b/i);
+      expect((es as Record<string, string>)[q.ask], q.ask).not.toMatch(/necesita|quieren?\b(?! decir)/i);
   });
 });

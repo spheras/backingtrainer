@@ -30,15 +30,6 @@ function hand() {
     emit('say', t('All of them are in their place, with their signs. Bravo!'), true);
     return emit('done');
   }
-  if (p.secret)
-    return emit(
-      'say',
-      t(
-        'Number {0} is not it yet: there is {1}. Think it out again.',
-        i + 1,
-        tone(nameOf(parse(mine.value[i]!))),
-      ),
-    );
   const a = parse(p.names[i]),
     b = parse(mine.value[i]!);
   if (p.exact && a.step === b.step && a.alter === b.alter)
@@ -47,6 +38,11 @@ function hand() {
       b.octave < a.octave
         ? t('That is its name, but this one is higher: look for it further up.')
         : t('That is its name, but this one is lower: look for it further down.'),
+    );
+  if (p.secret)
+    return emit(
+      'say',
+      t('Number {0} is not it yet: there is {1}. Think it out again.', i + 1, tone(nameOf(b))),
     );
   emit(
     'say',

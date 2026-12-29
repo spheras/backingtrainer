@@ -64,7 +64,8 @@ describe('the exam of a course', () => {
     for (const l of ['rhythm', 'reading'] as const) {
       const t = GRADES.map((g) => rungFor(l, g, courseOf));
       expect(t).toEqual([...t].sort((a, b) => a - b));
-      expect(new Set(t.slice(0, 4)).size).toBe(4);
+      // The rhythm has all its figures in the third year
+      expect(new Set(t.slice(0, 4)).size).toBe(l === 'rhythm' ? 3 : 4);
     }
   });
   it('can be done without a mistake', () => {
