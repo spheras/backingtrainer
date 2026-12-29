@@ -23,6 +23,7 @@ const p = defineProps<{
   play: ReturnType<typeof player>;
   /** no more tries */ over?: boolean;
   /** quarters a minute, if it is not the pace of the grade */ bpm?: number;
+  /** the metronome is not heard from here to here, in quarters */ hush?: [number, number];
   /** nothing is said until the end: an exam */ quiet?: boolean;
 }>();
 const emit = defineEmits<{
@@ -39,7 +40,7 @@ let from = 0,
   timers: number[] = [],
   live: Live | null = null,
   frame = 0;
-const h = computed(() => ({ ...soundOf(p.of, p.grade), ...(p.bpm && { bpm: p.bpm }) })),
+const h = computed(() => ({ ...soundOf(p.of, p.grade), ...(p.bpm && { bpm: p.bpm }), hush: p.hush })),
   each = computed(() => ((h.value.ticks ?? 1) * 60) / h.value.bpm);
 const clear = () => {
   timers.forEach(clearTimeout);

@@ -26,6 +26,8 @@ export const PRINTED = [
     'mordent',
     'lower',
     'turn',
+    /** its stem goes that way, though it should not: a mistake to be found */ 'up',
+    'down',
   ] as const,
   /** from the softest to the loudest, and those of one note */ LOUD = [
     'pp',

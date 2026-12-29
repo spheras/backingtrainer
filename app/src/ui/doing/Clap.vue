@@ -97,6 +97,7 @@ function done(x: Tapped, y: Trace) {
       :grade="1"
       :play="play"
       :bpm="of.bpm"
+      :hush="of.hush"
       @pointerdown.capture="still"
       @done="done"
       @live="how = $event"

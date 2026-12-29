@@ -68,7 +68,7 @@ PART, PIC = "^[a-z0-9][a-z0-9-]{0,15}$", "^lesson-[a-z0-9-]{1,23}$"
 # and, round a note, “(” and “)” for a slur, and in brackets what is written on it: “[f,staccato]” (docs/design/lessons.md has them all)
 ROUND = "|".join(
     (
-        "staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|court|bpm|<|>|=",
+        "staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|up|down|court|bpm|<|>|=",
         "pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds",
         r"key-?[0-7]|\d{1,2}/\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7]",
     )
@@ -170,7 +170,29 @@ DOING = dict(  # what is done in a page of a lesson: one of these, or nothing (d
         exact=YES,  # in its octave
         air=YES,  # without the instrument: the microphone has nothing to hear
     ),
-    clap=record("music", **WRITTEN, words=many(text(12), 64, 1)),  # “ti”, “ka”: what is said on each note
+    clap=record(
+        "music",
+        **WRITTEN,
+        words=many(text(12), 64, 1),  # “ti”, “ka”: what is said on each note
+        hush=many(number(0, 64), 2, 2),  # the metronome is not heard from here to here, in quarters
+    ),
+    both=record("music", **WRITTEN),  # the beat with one hand, and this rhythm with the other
+    spot=record(  # the bar that is not as it sounds, or that is badly written, is touched
+        "of",
+        ask=text(160, 1),
+        of=many(
+            record(
+                "music why",
+                **WRITTEN,
+                heard=like(MUSIC),  # what sounds, that is not what is written
+                bars=many(number(1, 16, "integer"), 4, 1),  # without it: which bars are badly written, from 1
+                why=text(300, 1),
+            ),
+            8,
+            1,
+        ),
+    ),
+    lines=record("music meter", **WRITTEN),  # its bar lines have to be put
     ask=record("ask say", **QUESTION),
     order=many(record("says", says=text(80, 1), picture=like(PIC)), 6, 2),  # as it should be
     check=many(text(120, 1), 6, 1),
@@ -1544,6 +1566,8 @@ def told(s):
         yield from (v["name"], v["says"])
     if q := s.get("sort"):
         yield from (q["ask"], *q["say"], *(o["why"] for o in q["of"]))
+    if q := s.get("spot"):
+        yield from (*([q["ask"]] if "ask" in q else ()), *(o["why"] for o in q["of"]))
     yield from (c["says"] for c in s.get("order", ()))
     yield from s.get("check", ())
     yield from (h[k] for h in s.get("help", ()) for k in ("if", "do"))
@@ -1591,7 +1615,7 @@ def undone(s, l, parts, known, i):
             return f"tell: there is no note {lost}"
         if any(b.get("sign") == "key" for b in t["beats"]) and not t.get("key"):
             return "tell: there is no key signature to look at"
-    for k in ("tune", "clap", "mend", "score"):
+    for k in ("tune", "clap", "mend", "score", "both", "lines"):
         if re.search(
             r"open|back|\bd[cs]\b", " ".join(re.findall(r"\[[^]]*\]", s.get(k, {}).get("music", "")))
         ):
@@ -1628,6 +1652,16 @@ def undone(s, l, parts, known, i):
             return f"sort: there is no answer {o['is']} for the thing {n + 1}"
         if not o.keys() & {"music", "work"}:
             return f"sort: there is nothing to look at or to hear in the thing {n + 1}"
+    for n, o in enumerate(s.get("spot", {}).get("of", ())):
+        if ("heard" in o) == ("bars" in o):
+            return f"spot: the thing {n + 1} wants what is heard, or the bars that are badly written"
+        a, b = (" ".join(o.get(k, "").split()).split(" | ") for k in ("music", "heard"))
+        if "heard" in o and (len(a) != len(b) or a == b):
+            return f"spot: in the thing {n + 1}, what is heard has other bars, or is the same"
+        if max(o.get("bars", [1])) > len(a):
+            return f"spot: the thing {n + 1} has no bar {max(o['bars'])}"
+    if (x := s.get("lines")) and not 2 <= len(x["music"].split("|")) <= 6:
+        return "lines: from two to six bars"
     if (x := s.get("score")) and ("music" in x) == ("rung" in x):
         return "score: it wants music, or a rung"
     if (x := s.get("score")) and "music" in x and "title" not in x:

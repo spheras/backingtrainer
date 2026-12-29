@@ -130,11 +130,18 @@ def faults(c, es):
                 yield at + "nobody can answer a list: something to do, that the app hears or sees"
             if (d := s.get("drill")) and d["subject"] not in ("reading", "rhythm", "theory"):
                 yield at + f"there is no drill of {d['subject']}"
-            for k in ("tune", "clap", "staff", "ask", "tell", "mend", "score"):
+            for k in ("tune", "clap", "staff", "ask", "tell", "mend", "score", "both", "lines"):
                 music = s.get(k, {}).get("music")
                 if not music:
                     continue
                 yield from (at + f"{k}: {x}" for x in uneven(music, s[k].get("meter")))
+            for n, o in enumerate(s.get("spot", {}).get("of", ()), 1):
+                if "heard" in o:
+                    yield from (
+                        f"{at}spot {n}: {x}"
+                        for k in ("music", "heard")
+                        for x in uneven(o[k], o.get("meter"))
+                    )
         if sum(any(k in s for k in lib.DOING) for s in l["steps"]) * 2 < len(l["steps"]):
             yield f"{l['id']}: more than half of its pages are only words"
     said = set(spoken(c))

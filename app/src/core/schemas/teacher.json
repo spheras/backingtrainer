@@ -867,7 +867,7 @@
                   "properties": {
                     "music": {
                       "type": "string",
-                      "pattern": "^(?:r|[A-G](?:##?|bb?)?[1-7])(?::(?:0\\.25|0\\.375|0\\.5|0\\.75|1|1\\.5|2|3|4|6)|:(?:0\\.25|0\\.5|1)t)?~?[()]{0,2}(?:\\[(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])(?:,(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])){0,5}\\])?(?: (?:\\| )?(?:r|[A-G](?:##?|bb?)?[1-7])(?::(?:0\\.25|0\\.375|0\\.5|0\\.75|1|1\\.5|2|3|4|6)|:(?:0\\.25|0\\.5|1)t)?~?[()]{0,2}(?:\\[(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])(?:,(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])){0,5}\\])?){0,63}$"
+                      "pattern": "^(?:r|[A-G](?:##?|bb?)?[1-7])(?::(?:0\\.25|0\\.375|0\\.5|0\\.75|1|1\\.5|2|3|4|6)|:(?:0\\.25|0\\.5|1)t)?~?[()]{0,2}(?:\\[(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|up|down|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])(?:,(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|up|down|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])){0,5}\\])?(?: (?:\\| )?(?:r|[A-G](?:##?|bb?)?[1-7])(?::(?:0\\.25|0\\.375|0\\.5|0\\.75|1|1\\.5|2|3|4|6)|:(?:0\\.25|0\\.5|1)t)?~?[()]{0,2}(?:\\[(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|up|down|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])(?:,(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|up|down|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])){0,5}\\])?){0,63}$"
                     },
                     "key": {
                       "type": "integer",
@@ -957,7 +957,7 @@
                   "properties": {
                     "music": {
                       "type": "string",
-                      "pattern": "^(?:r|[A-G](?:##?|bb?)?[1-7])(?::(?:0\\.25|0\\.375|0\\.5|0\\.75|1|1\\.5|2|3|4|6)|:(?:0\\.25|0\\.5|1)t)?~?[()]{0,2}(?:\\[(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])(?:,(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])){0,5}\\])?(?: (?:\\| )?(?:r|[A-G](?:##?|bb?)?[1-7])(?::(?:0\\.25|0\\.375|0\\.5|0\\.75|1|1\\.5|2|3|4|6)|:(?:0\\.25|0\\.5|1)t)?~?[()]{0,2}(?:\\[(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])(?:,(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])){0,5}\\])?){0,63}$"
+                      "pattern": "^(?:r|[A-G](?:##?|bb?)?[1-7])(?::(?:0\\.25|0\\.375|0\\.5|0\\.75|1|1\\.5|2|3|4|6)|:(?:0\\.25|0\\.5|1)t)?~?[()]{0,2}(?:\\[(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|up|down|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])(?:,(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|up|down|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])){0,5}\\])?(?: (?:\\| )?(?:r|[A-G](?:##?|bb?)?[1-7])(?::(?:0\\.25|0\\.375|0\\.5|0\\.75|1|1\\.5|2|3|4|6)|:(?:0\\.25|0\\.5|1)t)?~?[()]{0,2}(?:\\[(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|up|down|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])(?:,(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|up|down|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])){0,5}\\])?){0,63}$"
                     },
                     "key": {
                       "type": "integer",
@@ -1000,6 +1000,180 @@
                       },
                       "maxItems": 64,
                       "minItems": 1
+                    },
+                    "hush": {
+                      "type": "array",
+                      "items": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 64
+                      },
+                      "maxItems": 2,
+                      "minItems": 2
+                    }
+                  }
+                },
+                "both": {
+                  "type": "object",
+                  "required": ["music"],
+                  "properties": {
+                    "music": {
+                      "type": "string",
+                      "pattern": "^(?:r|[A-G](?:##?|bb?)?[1-7])(?::(?:0\\.25|0\\.375|0\\.5|0\\.75|1|1\\.5|2|3|4|6)|:(?:0\\.25|0\\.5|1)t)?~?[()]{0,2}(?:\\[(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|up|down|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])(?:,(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|up|down|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])){0,5}\\])?(?: (?:\\| )?(?:r|[A-G](?:##?|bb?)?[1-7])(?::(?:0\\.25|0\\.375|0\\.5|0\\.75|1|1\\.5|2|3|4|6)|:(?:0\\.25|0\\.5|1)t)?~?[()]{0,2}(?:\\[(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|up|down|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])(?:,(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|up|down|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])){0,5}\\])?){0,63}$"
+                    },
+                    "key": {
+                      "type": "integer",
+                      "minimum": -7,
+                      "maximum": 7
+                    },
+                    "clef": {
+                      "enum": ["G", "F", "C", "G8"]
+                    },
+                    "meter": {
+                      "type": "array",
+                      "items": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 16
+                      },
+                      "maxItems": 2,
+                      "minItems": 2
+                    },
+                    "bpm": {
+                      "type": "number",
+                      "minimum": 30,
+                      "maximum": 240
+                    },
+                    "groups": {
+                      "type": "array",
+                      "items": {
+                        "type": "number",
+                        "minimum": 0.25,
+                        "maximum": 4
+                      },
+                      "maxItems": 8,
+                      "minItems": 1
+                    }
+                  }
+                },
+                "spot": {
+                  "type": "object",
+                  "required": ["of"],
+                  "properties": {
+                    "ask": {
+                      "type": "string",
+                      "maxLength": 160,
+                      "minLength": 1
+                    },
+                    "of": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": ["music", "why"],
+                        "properties": {
+                          "music": {
+                            "type": "string",
+                            "pattern": "^(?:r|[A-G](?:##?|bb?)?[1-7])(?::(?:0\\.25|0\\.375|0\\.5|0\\.75|1|1\\.5|2|3|4|6)|:(?:0\\.25|0\\.5|1)t)?~?[()]{0,2}(?:\\[(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|up|down|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])(?:,(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|up|down|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])){0,5}\\])?(?: (?:\\| )?(?:r|[A-G](?:##?|bb?)?[1-7])(?::(?:0\\.25|0\\.375|0\\.5|0\\.75|1|1\\.5|2|3|4|6)|:(?:0\\.25|0\\.5|1)t)?~?[()]{0,2}(?:\\[(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|up|down|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])(?:,(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|up|down|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])){0,5}\\])?){0,63}$"
+                          },
+                          "key": {
+                            "type": "integer",
+                            "minimum": -7,
+                            "maximum": 7
+                          },
+                          "clef": {
+                            "enum": ["G", "F", "C", "G8"]
+                          },
+                          "meter": {
+                            "type": "array",
+                            "items": {
+                              "type": "integer",
+                              "minimum": 1,
+                              "maximum": 16
+                            },
+                            "maxItems": 2,
+                            "minItems": 2
+                          },
+                          "bpm": {
+                            "type": "number",
+                            "minimum": 30,
+                            "maximum": 240
+                          },
+                          "groups": {
+                            "type": "array",
+                            "items": {
+                              "type": "number",
+                              "minimum": 0.25,
+                              "maximum": 4
+                            },
+                            "maxItems": 8,
+                            "minItems": 1
+                          },
+                          "heard": {
+                            "type": "string",
+                            "pattern": "^(?:r|[A-G](?:##?|bb?)?[1-7])(?::(?:0\\.25|0\\.375|0\\.5|0\\.75|1|1\\.5|2|3|4|6)|:(?:0\\.25|0\\.5|1)t)?~?[()]{0,2}(?:\\[(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|up|down|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])(?:,(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|up|down|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])){0,5}\\])?(?: (?:\\| )?(?:r|[A-G](?:##?|bb?)?[1-7])(?::(?:0\\.25|0\\.375|0\\.5|0\\.75|1|1\\.5|2|3|4|6)|:(?:0\\.25|0\\.5|1)t)?~?[()]{0,2}(?:\\[(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|up|down|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])(?:,(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|up|down|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])){0,5}\\])?){0,63}$"
+                          },
+                          "bars": {
+                            "type": "array",
+                            "items": {
+                              "type": "integer",
+                              "minimum": 1,
+                              "maximum": 16
+                            },
+                            "maxItems": 4,
+                            "minItems": 1
+                          },
+                          "why": {
+                            "type": "string",
+                            "maxLength": 300,
+                            "minLength": 1
+                          }
+                        }
+                      },
+                      "maxItems": 8,
+                      "minItems": 1
+                    }
+                  }
+                },
+                "lines": {
+                  "type": "object",
+                  "required": ["music", "meter"],
+                  "properties": {
+                    "music": {
+                      "type": "string",
+                      "pattern": "^(?:r|[A-G](?:##?|bb?)?[1-7])(?::(?:0\\.25|0\\.375|0\\.5|0\\.75|1|1\\.5|2|3|4|6)|:(?:0\\.25|0\\.5|1)t)?~?[()]{0,2}(?:\\[(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|up|down|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])(?:,(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|up|down|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])){0,5}\\])?(?: (?:\\| )?(?:r|[A-G](?:##?|bb?)?[1-7])(?::(?:0\\.25|0\\.375|0\\.5|0\\.75|1|1\\.5|2|3|4|6)|:(?:0\\.25|0\\.5|1)t)?~?[()]{0,2}(?:\\[(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|up|down|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])(?:,(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|up|down|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])){0,5}\\])?){0,63}$"
+                    },
+                    "key": {
+                      "type": "integer",
+                      "minimum": -7,
+                      "maximum": 7
+                    },
+                    "clef": {
+                      "enum": ["G", "F", "C", "G8"]
+                    },
+                    "meter": {
+                      "type": "array",
+                      "items": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 16
+                      },
+                      "maxItems": 2,
+                      "minItems": 2
+                    },
+                    "bpm": {
+                      "type": "number",
+                      "minimum": 30,
+                      "maximum": 240
+                    },
+                    "groups": {
+                      "type": "array",
+                      "items": {
+                        "type": "number",
+                        "minimum": 0.25,
+                        "maximum": 4
+                      },
+                      "maxItems": 8,
+                      "minItems": 1
                     }
                   }
                 },
@@ -1033,7 +1207,7 @@
                     },
                     "music": {
                       "type": "string",
-                      "pattern": "^(?:r|[A-G](?:##?|bb?)?[1-7])(?::(?:0\\.25|0\\.375|0\\.5|0\\.75|1|1\\.5|2|3|4|6)|:(?:0\\.25|0\\.5|1)t)?~?[()]{0,2}(?:\\[(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])(?:,(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])){0,5}\\])?(?: (?:\\| )?(?:r|[A-G](?:##?|bb?)?[1-7])(?::(?:0\\.25|0\\.375|0\\.5|0\\.75|1|1\\.5|2|3|4|6)|:(?:0\\.25|0\\.5|1)t)?~?[()]{0,2}(?:\\[(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])(?:,(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])){0,5}\\])?){0,63}$"
+                      "pattern": "^(?:r|[A-G](?:##?|bb?)?[1-7])(?::(?:0\\.25|0\\.375|0\\.5|0\\.75|1|1\\.5|2|3|4|6)|:(?:0\\.25|0\\.5|1)t)?~?[()]{0,2}(?:\\[(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|up|down|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])(?:,(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|up|down|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])){0,5}\\])?(?: (?:\\| )?(?:r|[A-G](?:##?|bb?)?[1-7])(?::(?:0\\.25|0\\.375|0\\.5|0\\.75|1|1\\.5|2|3|4|6)|:(?:0\\.25|0\\.5|1)t)?~?[()]{0,2}(?:\\[(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|up|down|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])(?:,(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|up|down|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])){0,5}\\])?){0,63}$"
                     },
                     "key": {
                       "type": "integer",
@@ -1099,7 +1273,7 @@
                   "properties": {
                     "music": {
                       "type": "string",
-                      "pattern": "^(?:r|[A-G](?:##?|bb?)?[1-7])(?::(?:0\\.25|0\\.375|0\\.5|0\\.75|1|1\\.5|2|3|4|6)|:(?:0\\.25|0\\.5|1)t)?~?[()]{0,2}(?:\\[(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])(?:,(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])){0,5}\\])?(?: (?:\\| )?(?:r|[A-G](?:##?|bb?)?[1-7])(?::(?:0\\.25|0\\.375|0\\.5|0\\.75|1|1\\.5|2|3|4|6)|:(?:0\\.25|0\\.5|1)t)?~?[()]{0,2}(?:\\[(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])(?:,(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])){0,5}\\])?){0,63}$"
+                      "pattern": "^(?:r|[A-G](?:##?|bb?)?[1-7])(?::(?:0\\.25|0\\.375|0\\.5|0\\.75|1|1\\.5|2|3|4|6)|:(?:0\\.25|0\\.5|1)t)?~?[()]{0,2}(?:\\[(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|up|down|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])(?:,(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|up|down|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])){0,5}\\])?(?: (?:\\| )?(?:r|[A-G](?:##?|bb?)?[1-7])(?::(?:0\\.25|0\\.375|0\\.5|0\\.75|1|1\\.5|2|3|4|6)|:(?:0\\.25|0\\.5|1)t)?~?[()]{0,2}(?:\\[(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|up|down|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])(?:,(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|up|down|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])){0,5}\\])?){0,63}$"
                     },
                     "key": {
                       "type": "integer",
@@ -1205,7 +1379,7 @@
                   "properties": {
                     "music": {
                       "type": "string",
-                      "pattern": "^(?:r|[A-G](?:##?|bb?)?[1-7])(?::(?:0\\.25|0\\.375|0\\.5|0\\.75|1|1\\.5|2|3|4|6)|:(?:0\\.25|0\\.5|1)t)?~?[()]{0,2}(?:\\[(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])(?:,(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])){0,5}\\])?(?: (?:\\| )?(?:r|[A-G](?:##?|bb?)?[1-7])(?::(?:0\\.25|0\\.375|0\\.5|0\\.75|1|1\\.5|2|3|4|6)|:(?:0\\.25|0\\.5|1)t)?~?[()]{0,2}(?:\\[(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])(?:,(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])){0,5}\\])?){0,63}$"
+                      "pattern": "^(?:r|[A-G](?:##?|bb?)?[1-7])(?::(?:0\\.25|0\\.375|0\\.5|0\\.75|1|1\\.5|2|3|4|6)|:(?:0\\.25|0\\.5|1)t)?~?[()]{0,2}(?:\\[(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|up|down|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])(?:,(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|up|down|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])){0,5}\\])?(?: (?:\\| )?(?:r|[A-G](?:##?|bb?)?[1-7])(?::(?:0\\.25|0\\.375|0\\.5|0\\.75|1|1\\.5|2|3|4|6)|:(?:0\\.25|0\\.5|1)t)?~?[()]{0,2}(?:\\[(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|up|down|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])(?:,(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|up|down|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])){0,5}\\])?){0,63}$"
                     },
                     "key": {
                       "type": "integer",
@@ -1291,7 +1465,7 @@
                   "properties": {
                     "music": {
                       "type": "string",
-                      "pattern": "^(?:r|[A-G](?:##?|bb?)?[1-7])(?::(?:0\\.25|0\\.375|0\\.5|0\\.75|1|1\\.5|2|3|4|6)|:(?:0\\.25|0\\.5|1)t)?~?[()]{0,2}(?:\\[(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])(?:,(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])){0,5}\\])?(?: (?:\\| )?(?:r|[A-G](?:##?|bb?)?[1-7])(?::(?:0\\.25|0\\.375|0\\.5|0\\.75|1|1\\.5|2|3|4|6)|:(?:0\\.25|0\\.5|1)t)?~?[()]{0,2}(?:\\[(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])(?:,(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])){0,5}\\])?){0,63}$"
+                      "pattern": "^(?:r|[A-G](?:##?|bb?)?[1-7])(?::(?:0\\.25|0\\.375|0\\.5|0\\.75|1|1\\.5|2|3|4|6)|:(?:0\\.25|0\\.5|1)t)?~?[()]{0,2}(?:\\[(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|up|down|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])(?:,(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|up|down|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])){0,5}\\])?(?: (?:\\| )?(?:r|[A-G](?:##?|bb?)?[1-7])(?::(?:0\\.25|0\\.375|0\\.5|0\\.75|1|1\\.5|2|3|4|6)|:(?:0\\.25|0\\.5|1)t)?~?[()]{0,2}(?:\\[(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|up|down|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])(?:,(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|up|down|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])){0,5}\\])?){0,63}$"
                     },
                     "key": {
                       "type": "integer",
@@ -1339,7 +1513,7 @@
                   "properties": {
                     "music": {
                       "type": "string",
-                      "pattern": "^(?:r|[A-G](?:##?|bb?)?[1-7])(?::(?:0\\.25|0\\.375|0\\.5|0\\.75|1|1\\.5|2|3|4|6)|:(?:0\\.25|0\\.5|1)t)?~?[()]{0,2}(?:\\[(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])(?:,(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])){0,5}\\])?(?: (?:\\| )?(?:r|[A-G](?:##?|bb?)?[1-7])(?::(?:0\\.25|0\\.375|0\\.5|0\\.75|1|1\\.5|2|3|4|6)|:(?:0\\.25|0\\.5|1)t)?~?[()]{0,2}(?:\\[(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])(?:,(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])){0,5}\\])?){0,399}$"
+                      "pattern": "^(?:r|[A-G](?:##?|bb?)?[1-7])(?::(?:0\\.25|0\\.375|0\\.5|0\\.75|1|1\\.5|2|3|4|6)|:(?:0\\.25|0\\.5|1)t)?~?[()]{0,2}(?:\\[(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|up|down|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])(?:,(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|up|down|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])){0,5}\\])?(?: (?:\\| )?(?:r|[A-G](?:##?|bb?)?[1-7])(?::(?:0\\.25|0\\.375|0\\.5|0\\.75|1|1\\.5|2|3|4|6)|:(?:0\\.25|0\\.5|1)t)?~?[()]{0,2}(?:\\[(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|up|down|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])(?:,(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|up|down|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])){0,5}\\])?){0,399}$"
                     },
                     "key": {
                       "type": "integer",
@@ -1412,7 +1586,7 @@
                   "properties": {
                     "music": {
                       "type": "string",
-                      "pattern": "^(?:r|[A-G](?:##?|bb?)?[1-7])(?::(?:0\\.25|0\\.375|0\\.5|0\\.75|1|1\\.5|2|3|4|6)|:(?:0\\.25|0\\.5|1)t)?~?[()]{0,2}(?:\\[(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])(?:,(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])){0,5}\\])?(?: (?:\\| )?(?:r|[A-G](?:##?|bb?)?[1-7])(?::(?:0\\.25|0\\.375|0\\.5|0\\.75|1|1\\.5|2|3|4|6)|:(?:0\\.25|0\\.5|1)t)?~?[()]{0,2}(?:\\[(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])(?:,(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])){0,5}\\])?){0,63}$"
+                      "pattern": "^(?:r|[A-G](?:##?|bb?)?[1-7])(?::(?:0\\.25|0\\.375|0\\.5|0\\.75|1|1\\.5|2|3|4|6)|:(?:0\\.25|0\\.5|1)t)?~?[()]{0,2}(?:\\[(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|up|down|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])(?:,(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|up|down|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])){0,5}\\])?(?: (?:\\| )?(?:r|[A-G](?:##?|bb?)?[1-7])(?::(?:0\\.25|0\\.375|0\\.5|0\\.75|1|1\\.5|2|3|4|6)|:(?:0\\.25|0\\.5|1)t)?~?[()]{0,2}(?:\\[(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|up|down|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])(?:,(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|up|down|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])){0,5}\\])?){0,63}$"
                     },
                     "key": {
                       "type": "integer",
@@ -1464,7 +1638,7 @@
                     "properties": {
                       "music": {
                         "type": "string",
-                        "pattern": "^(?:r|[A-G](?:##?|bb?)?[1-7])(?::(?:0\\.25|0\\.375|0\\.5|0\\.75|1|1\\.5|2|3|4|6)|:(?:0\\.25|0\\.5|1)t)?~?[()]{0,2}(?:\\[(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])(?:,(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])){0,5}\\])?(?: (?:\\| )?(?:r|[A-G](?:##?|bb?)?[1-7])(?::(?:0\\.25|0\\.375|0\\.5|0\\.75|1|1\\.5|2|3|4|6)|:(?:0\\.25|0\\.5|1)t)?~?[()]{0,2}(?:\\[(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])(?:,(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])){0,5}\\])?){0,63}$"
+                        "pattern": "^(?:r|[A-G](?:##?|bb?)?[1-7])(?::(?:0\\.25|0\\.375|0\\.5|0\\.75|1|1\\.5|2|3|4|6)|:(?:0\\.25|0\\.5|1)t)?~?[()]{0,2}(?:\\[(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|up|down|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])(?:,(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|up|down|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])){0,5}\\])?(?: (?:\\| )?(?:r|[A-G](?:##?|bb?)?[1-7])(?::(?:0\\.25|0\\.375|0\\.5|0\\.75|1|1\\.5|2|3|4|6)|:(?:0\\.25|0\\.5|1)t)?~?[()]{0,2}(?:\\[(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|up|down|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])(?:,(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|up|down|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])){0,5}\\])?){0,63}$"
                       },
                       "key": {
                         "type": "integer",
@@ -1541,7 +1715,7 @@
                         "properties": {
                           "music": {
                             "type": "string",
-                            "pattern": "^(?:r|[A-G](?:##?|bb?)?[1-7])(?::(?:0\\.25|0\\.375|0\\.5|0\\.75|1|1\\.5|2|3|4|6)|:(?:0\\.25|0\\.5|1)t)?~?[()]{0,2}(?:\\[(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])(?:,(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])){0,5}\\])?(?: (?:\\| )?(?:r|[A-G](?:##?|bb?)?[1-7])(?::(?:0\\.25|0\\.375|0\\.5|0\\.75|1|1\\.5|2|3|4|6)|:(?:0\\.25|0\\.5|1)t)?~?[()]{0,2}(?:\\[(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])(?:,(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])){0,5}\\])?){0,63}$"
+                            "pattern": "^(?:r|[A-G](?:##?|bb?)?[1-7])(?::(?:0\\.25|0\\.375|0\\.5|0\\.75|1|1\\.5|2|3|4|6)|:(?:0\\.25|0\\.5|1)t)?~?[()]{0,2}(?:\\[(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|up|down|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])(?:,(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|up|down|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])){0,5}\\])?(?: (?:\\| )?(?:r|[A-G](?:##?|bb?)?[1-7])(?::(?:0\\.25|0\\.375|0\\.5|0\\.75|1|1\\.5|2|3|4|6)|:(?:0\\.25|0\\.5|1)t)?~?[()]{0,2}(?:\\[(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|up|down|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])(?:,(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|up|down|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])){0,5}\\])?){0,63}$"
                           },
                           "key": {
                             "type": "integer",
@@ -1641,7 +1815,7 @@
                     },
                     "like": {
                       "type": "string",
-                      "pattern": "^(?:r|[A-G](?:##?|bb?)?[1-7])(?::(?:0\\.25|0\\.375|0\\.5|0\\.75|1|1\\.5|2|3|4|6)|:(?:0\\.25|0\\.5|1)t)?~?[()]{0,2}(?:\\[(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])(?:,(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])){0,5}\\])?(?: (?:\\| )?(?:r|[A-G](?:##?|bb?)?[1-7])(?::(?:0\\.25|0\\.375|0\\.5|0\\.75|1|1\\.5|2|3|4|6)|:(?:0\\.25|0\\.5|1)t)?~?[()]{0,2}(?:\\[(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])(?:,(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])){0,5}\\])?){0,63}$"
+                      "pattern": "^(?:r|[A-G](?:##?|bb?)?[1-7])(?::(?:0\\.25|0\\.375|0\\.5|0\\.75|1|1\\.5|2|3|4|6)|:(?:0\\.25|0\\.5|1)t)?~?[()]{0,2}(?:\\[(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|up|down|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])(?:,(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|up|down|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])){0,5}\\])?(?: (?:\\| )?(?:r|[A-G](?:##?|bb?)?[1-7])(?::(?:0\\.25|0\\.375|0\\.5|0\\.75|1|1\\.5|2|3|4|6)|:(?:0\\.25|0\\.5|1)t)?~?[()]{0,2}(?:\\[(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|up|down|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])(?:,(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|up|down|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])){0,5}\\])?){0,63}$"
                     },
                     "notes": {
                       "type": "array",
@@ -1699,7 +1873,7 @@
                       },
                       "music": {
                         "type": "string",
-                        "pattern": "^(?:r|[A-G](?:##?|bb?)?[1-7])(?::(?:0\\.25|0\\.375|0\\.5|0\\.75|1|1\\.5|2|3|4|6)|:(?:0\\.25|0\\.5|1)t)?~?[()]{0,2}(?:\\[(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])(?:,(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])){0,5}\\])?(?: (?:\\| )?(?:r|[A-G](?:##?|bb?)?[1-7])(?::(?:0\\.25|0\\.375|0\\.5|0\\.75|1|1\\.5|2|3|4|6)|:(?:0\\.25|0\\.5|1)t)?~?[()]{0,2}(?:\\[(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])(?:,(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])){0,5}\\])?){0,63}$"
+                        "pattern": "^(?:r|[A-G](?:##?|bb?)?[1-7])(?::(?:0\\.25|0\\.375|0\\.5|0\\.75|1|1\\.5|2|3|4|6)|:(?:0\\.25|0\\.5|1)t)?~?[()]{0,2}(?:\\[(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|up|down|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])(?:,(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|up|down|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])){0,5}\\])?(?: (?:\\| )?(?:r|[A-G](?:##?|bb?)?[1-7])(?::(?:0\\.25|0\\.375|0\\.5|0\\.75|1|1\\.5|2|3|4|6)|:(?:0\\.25|0\\.5|1)t)?~?[()]{0,2}(?:\\[(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|up|down|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])(?:,(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|up|down|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])){0,5}\\])?){0,63}$"
                       },
                       "key": {
                         "type": "integer",
@@ -1858,7 +2032,7 @@
                 },
                 "music": {
                   "type": "string",
-                  "pattern": "^(?:r|[A-G](?:##?|bb?)?[1-7])(?::(?:0\\.25|0\\.375|0\\.5|0\\.75|1|1\\.5|2|3|4|6)|:(?:0\\.25|0\\.5|1)t)?~?[()]{0,2}(?:\\[(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])(?:,(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])){0,5}\\])?(?: (?:\\| )?(?:r|[A-G](?:##?|bb?)?[1-7])(?::(?:0\\.25|0\\.375|0\\.5|0\\.75|1|1\\.5|2|3|4|6)|:(?:0\\.25|0\\.5|1)t)?~?[()]{0,2}(?:\\[(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])(?:,(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])){0,5}\\])?){0,63}$"
+                  "pattern": "^(?:r|[A-G](?:##?|bb?)?[1-7])(?::(?:0\\.25|0\\.375|0\\.5|0\\.75|1|1\\.5|2|3|4|6)|:(?:0\\.25|0\\.5|1)t)?~?[()]{0,2}(?:\\[(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|up|down|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])(?:,(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|up|down|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])){0,5}\\])?(?: (?:\\| )?(?:r|[A-G](?:##?|bb?)?[1-7])(?::(?:0\\.25|0\\.375|0\\.5|0\\.75|1|1\\.5|2|3|4|6)|:(?:0\\.25|0\\.5|1)t)?~?[()]{0,2}(?:\\[(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|up|down|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])(?:,(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|up|down|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])){0,5}\\])?){0,63}$"
                 },
                 "key": {
                   "type": "integer",

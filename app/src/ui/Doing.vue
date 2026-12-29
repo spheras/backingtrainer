@@ -3,11 +3,13 @@ import { computed } from 'vue';
 import { doingOf } from '../core/doing';
 import type { Hands, Page } from '../core/teachers';
 import type { Hearing } from './hearing';
+import Both from './doing/Both.vue';
 import Blow from './doing/Blow.vue';
 import Clap from './doing/Clap.vue';
 import Drill from './doing/Drill.vue';
 import Find from './doing/Find.vue';
 import FingerGame from './doing/FingerGame.vue';
+import Lines from './doing/Lines.vue';
 import Mend from './doing/Mend.vue';
 import Mirror from './doing/Mirror.vue';
 import Order from './doing/Order.vue';
@@ -17,6 +19,7 @@ import Recap from './doing/Recap.vue';
 import Score from './doing/Score.vue';
 import Show from './doing/Show.vue';
 import Sort from './doing/Sort.vue';
+import Spot from './doing/Spot.vue';
 import Staff from './doing/Staff.vue';
 import Tell from './doing/Tell.vue';
 import Tune from './doing/Tune.vue';
@@ -59,6 +62,9 @@ const kind = computed(() => doingOf(p.page)),
     <Versus v-else-if="kind === 'versus'" :of="page.versus!" v-bind="is" />
     <Sort v-else-if="kind === 'sort'" :of="page.sort!" v-bind="is" />
     <Write v-else-if="kind === 'write'" :of="page.write!" :hands="on" :ear="ear" v-bind="is" />
+    <Spot v-else-if="kind === 'spot'" :of="page.spot!" v-bind="is" />
+    <Lines v-else-if="kind === 'lines'" :of="page.lines!" v-bind="is" />
+    <Both v-else-if="kind === 'both'" :of="page.both!" v-bind="is" />
     <Recap v-else-if="kind === 'recap'" :of="page.recap!" v-bind="is" @leap="emit('leap', $event)" />
   </div>
 </template>

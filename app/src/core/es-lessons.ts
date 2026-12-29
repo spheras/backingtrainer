@@ -251,4 +251,30 @@ export const LESSONS: Record<string, string> = {
   'Hear mine': 'Escuchar el mío',
   'Well done! That is all for today. There is homework, to be done better tomorrow than now: what is slept on stays.':
     '¡Muy bien! Por hoy ya está. Hay deberes, y es mejor hacerlos mañana que ahora: lo que se duerme, se queda.',
+  'That bar sounds as it is written. Listen again, and follow it with your finger.':
+    'Ese compás suena como está escrito. Escucha otra vez y ve siguiéndolo con el dedo.',
+  'There is nothing wrong in that bar. Look at the others.': 'En ese compás no hay nada mal. Mira los otros.',
+  'That is one of them. There is another.': 'Ese es uno. Hay otro más.',
+  'Follow the page while it sounds. One bar is not as it is written: touch it.':
+    'Sigue la partitura mientras suena. Hay un compás que no suena como está escrito: tócalo.',
+  'Something is badly written. Touch the bar where it is.':
+    'Hay algo mal escrito. Toca el compás en el que está.',
+  'As it is written': 'Como está escrito',
+  'That is it! Each bar has what it should.': '¡Eso es! Cada compás tiene lo que debe.',
+  'Look at bar {0}, counting from the beginning of the line: its beats add up to {1}, and they should be {2}.':
+    'Mira el compás {0}, contando desde el principio de la línea: sus tiempos suman {1}, y deberían sumar {2}.',
+  'Touch a note to put a bar line before it. Touch it again to take it away. Count the beats!':
+    'Toca una nota para poner una barra de compás delante. Si la tocas otra vez, se quita. ¡Cuenta los tiempos!',
+  'Is it right?': '¿Está bien?',
+  'Both at once, and each one in its place!': '¡Los dos a la vez, y cada uno en su sitio!',
+  'The rhythm was right. The beat got lost: do the beat alone for a while, and then add the other.':
+    'El ritmo estaba bien. El pulso se ha perdido: haz un rato solo el pulso y luego añade el otro.',
+  'The beat was steady. Look at the rhythm: where does it go together with the beat?':
+    'El pulso ha ido firme. Fíjate en el ritmo: ¿dónde coincide con el pulso?',
+  'It is hard to do two things at once. First only the beat, then only the rhythm, and then both.':
+    'Hacer dos cosas a la vez cuesta. Primero solo el pulso, luego solo el ritmo y después los dos.',
+  'Begin, and wait for the count. With one hand touch the beat, always equal; with the other, the rhythm that is written.':
+    'Empieza y espera a que termine la cuenta. Con una mano toca el pulso, siempre igual; con la otra, el ritmo que está escrito.',
+  'The beat': 'El pulso',
+  'The rhythm': 'El ritmo',
 };

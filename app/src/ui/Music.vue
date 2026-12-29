@@ -12,7 +12,8 @@ const p = defineProps<{
   got?: number;
   /** what is being spoken of: these notes, or one of the signs at the beginning */ light?: number[];
   sign?: 'clef' | 'key' | 'meter';
-  /** its notes can be touched */ touch?: boolean;
+  /** its notes can be touched; or its bars, or its notes and its rests */ touch?: boolean | 'bar' | 'any';
+  /** how some of its bars went */ bars?: Record<number, 'ok' | 'no' | 'light'>;
   /** without its own piece of paper: it is a row of a page (Leaf.vue) */ bare?: boolean;
 }>();
 const emit = defineEmits<{ tap: [note: number] }>();
@@ -43,6 +44,7 @@ function fit() {
   out.removeAttribute('height');
   out.setAttribute('width', String(Math.round(w * k)));
 }
+const ALL = 'g.note, g.rest, g.mRest';
 const SIGNS = { clef: 'g.clef', key: 'g.keySig', meter: 'g.meterSig' };
 function mark() {
   el.value?.querySelectorAll('g.note').forEach((n, i) => {
@@ -52,17 +54,24 @@ function mark() {
     n.classList.toggle('best', p.how?.[i] === 'exact');
     n.classList.toggle('light', !!p.light?.includes(i));
   });
+  if (p.bars)
+    el.value?.querySelectorAll('g.measure').forEach((n, i) => {
+      for (const x of ['ok', 'no', 'light']) n.classList.toggle(x, p.bars![i] === x);
+    });
   for (const [x, of] of Object.entries(SIGNS))
     el.value?.querySelectorAll(of).forEach((n) => n.classList.toggle('light', x === p.sign));
 }
 /** The note nearest to the finger */
 function tap(e: PointerEvent) {
   if (!p.touch) return;
+  const bar = p.touch === 'bar';
   let best = -1,
-    far = 60;
-  el.value?.querySelectorAll('g.note').forEach((n, i) => {
+    far = bar ? 40 : 60;
+  el.value?.querySelectorAll(bar ? 'g.measure' : p.touch === 'any' ? ALL : 'g.note').forEach((n, i) => {
     const b = (n.querySelector('.notehead') ?? n).getBoundingClientRect(),
-      d = Math.abs(e.clientX - b.x - b.width / 2);
+      d = bar
+        ? Math.max(0, b.left - e.clientX, e.clientX - b.right)
+        : Math.abs(e.clientX - b.x - b.width / 2);
     if (d < far) [best, far] = [i, d];
   });
   if (best >= 0) emit('tap', best);
@@ -85,7 +94,7 @@ watch(
   { immediate: true },
 );
 watch(
-  () => [p.each, p.at, p.got, p.how, p.light, p.sign],
+  () => [p.each, p.at, p.got, p.how, p.light, p.sign, p.bars],
   () => mark(),
 );
 </script>
@@ -134,6 +143,9 @@ watch(
 .mu :deep(.now) {
   fill: #d8481f;
   color: #d8481f;
+}
+.mu :deep(.measure.light) {
+  stroke-width: 0;
 }
 .mu :deep(.light) {
   fill: #c4400f;

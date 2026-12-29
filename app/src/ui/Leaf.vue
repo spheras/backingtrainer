@@ -13,9 +13,12 @@ const p = defineProps<{
   light?: number[];
   sign?: 'clef' | 'key' | 'meter';
   how?: string[];
-  touch?: boolean;
+  touch?: boolean | 'bar';
+  /** how each bar went */ each?: Record<number, 'ok' | 'no' | 'light'>;
 }>();
 const emit = defineEmits<{ tap: [note: number] }>();
+/** the bars before each row, for those that are touched */
+const before = (s: System) => p.rows.slice(0, p.rows.indexOf(s)).reduce((a, r) => a + r.of.bars.length, 0);
 const view = computed(() => {
   const room = p.room ?? Infinity;
   if (p.rows.length <= room) return p.rows;
@@ -37,7 +40,8 @@ const view = computed(() => {
       :sign="sign"
       :how="how?.slice(s.from, s.to)"
       :touch="touch"
-      @tap="emit('tap', $event + s.from)"
+      :bars="each && Object.fromEntries(Object.entries(each).map(([k, v]) => [+k - before(s), v]))"
+      @tap="emit('tap', $event + (touch === 'bar' ? before(s) : s.from))"
     />
   </div>
 </template>

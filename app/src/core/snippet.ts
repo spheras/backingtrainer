@@ -269,7 +269,7 @@ export function engrave(s: Snippet): string {
           needs = ((now.get(at) ?? signature(fifths, p.step)) !== p.alter && !(stop && !k)) || is('court');
         // What a tie brings over the bar line does not stay for the other notes of the bar
         if (!(stop && !k)) now.set(at, p.alter);
-        return `<note${x.lit ? ' color="#d8481f"' : ''}>${k ? '<chord/>' : ''}<pitch><step>${LETTERS[p.step]}</step>${p.alter ? `<alter>${p.alter}</alter>` : ''}<octave>${p.octave}</octave></pitch>${shapeOf}${stop ? '<tie type="stop"/>' : ''}${go ? '<tie type="start"/>' : ''}${written}${needs ? `<accidental${is('court') ? ' parentheses="yes"' : ''}>${ACCIDENTAL[p.alter]}</accidental>` : ''}${time}${k ? '' : joined[i].map((h, v) => `<beam number="${v + 1}">${h}</beam>`).join('')}${signs && !k ? `<notations>${signs}</notations>` : ''}</note>`;
+        return `<note${x.lit ? ' color="#d8481f"' : ''}>${k ? '<chord/>' : ''}<pitch><step>${LETTERS[p.step]}</step>${p.alter ? `<alter>${p.alter}</alter>` : ''}<octave>${p.octave}</octave></pitch>${shapeOf}${stop ? '<tie type="stop"/>' : ''}${go ? '<tie type="start"/>' : ''}${written}${needs ? `<accidental${is('court') ? ' parentheses="yes"' : ''}>${ACCIDENTAL[p.alter]}</accidental>` : ''}${time}${is('up') ? '<stem>up</stem>' : is('down') ? '<stem>down</stem>' : ''}${k ? '' : joined[i].map((h, v) => `<beam number="${v + 1}">${h}</beam>`).join('')}${signs && !k ? `<notations>${signs}</notations>` : ''}</note>`;
       });
       return before + small() + all.join('') + after;
     });

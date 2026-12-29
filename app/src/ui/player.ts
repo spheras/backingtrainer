@@ -59,8 +59,11 @@ export function player() {
           : await voice(notes, (s) => s, c, all);
     if (gone || mine !== last) return null;
     if (h.ticks)
-      for (let k = 0; 0.06 + k * h.ticks * q < before + long - 0.02; k++)
+      for (let k = 0; 0.06 + k * h.ticks * q < before + long - 0.02; k++) {
+        const at = (k - (h.count ?? 0)) * h.ticks;
+        if (h.hush && at >= h.hush[0] - 1e-6 && at < h.hush[1] - 1e-6) continue;
         tick(x, c.sampleRate, 0.06 + k * h.ticks * q, h.bar ? k % h.bar === 0 : !k);
+      }
     const b = c.createBuffer(1, x.length, c.sampleRate);
     b.copyToChannel(x as Float32Array<ArrayBuffer>, 0);
     src = c.createBufferSource();

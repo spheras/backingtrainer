@@ -4897,6 +4897,42 @@ def doing(a):
         {"says": "Where do they live?", "place": {"notes": [67, 74]}},
         {"says": "Read and touch.", "place": {"notes": [67], "on": "keys"}},
         {"says": "Questions.", "drill": {"subject": "theory", "grade": 1, "long": 2}},
+        {
+            "says": "Which bar?",
+            "spot": {
+                "of": [
+                    {
+                        "music": "G4 A4 | B4 G4",
+                        "heard": "G4 A4 | B4 A4",
+                        "meter": [2, 4],
+                        "bpm": 200,
+                        "why": "It ends higher.",
+                    },
+                    {
+                        "music": "G4 A4 B4 | G4 G4",
+                        "bars": [1],
+                        "meter": [2, 4],
+                        "why": "Three.",
+                    },
+                ]
+            },
+        },
+        {
+            "says": "Where do they go?",
+            "lines": {
+                "music": "G4 A4 | B4:0.5 A4:0.5 r | G4:2",
+                "meter": [2, 4],
+                "bpm": 200,
+            },
+        },
+        {
+            "says": "Both.",
+            "both": {
+                "music": "G4 G4:0.5 G4:0.5 | G4 G4",
+                "meter": [2, 4],
+                "bpm": 100,
+            },
+        },
     ]
     first = script["course"][0]["lessons"][0]
     next(x for x in script["lessons"] if x["id"] == first).update(
@@ -5048,6 +5084,52 @@ def doing(a):
     done()
     page(14)
     g.click("footer .btn >> nth=-1")
+    page(15)
+
+    def bar(k):
+        b = g.locator(".lf g.measure").nth(k).bounding_box()
+        g.mouse.click(b["x"] + b["width"] / 2, b["y"] + b["height"] / 2)
+
+    g.wait_for_selector(".lf g.measure >> nth=1")
+    bar(0)
+    g.wait_for_selector(".lf g.measure.no")
+    bar(1)
+    a.wait("document.querySelector('.te p').innerText.includes('It ends higher.')")
+    a.shot("doing-spot")
+    g.click("text=El siguiente")
+    a.wait("document.querySelectorAll('.lf g.measure.ok').length == 0")
+    a.wait("document.querySelectorAll('.lf g.note').length == 5")
+    bar(0)
+    g.click("text=Era el último")
+    done()
+    page(16)
+
+    def sign(k):
+        b = g.locator(".mu g.note, .mu g.rest").nth(k).bounding_box()
+        g.mouse.click(b["x"] + b["width"] / 2, b["y"] + b["height"] / 2)
+        time.sleep(0.4)
+
+    g.wait_for_selector(".mu g.note >> nth=4")
+    sign(3)
+    g.click("text=¿Está bien?")
+    a.wait("document.querySelector('.te p').innerText.includes('2½')")
+    for k in (3, 2, 5):
+        sign(k)
+    a.shot("doing-lines")
+    g.click("text=¿Está bien?")
+    done()
+    page(17)
+    g.evaluate("window.__both = null")
+    g.click(".acts >> text=Empezar")
+    a.wait("window.__both")
+    g.evaluate("""() => {
+        const { from, want } = window.__both,
+            pad = (k) => document.querySelectorAll('.two button')[k];
+        for (const [k, l] of [[0, want.foot], [1, want.hand]])
+            for (const s of l)
+                setTimeout(() => pad(k).dispatchEvent(new PointerEvent('pointerdown', { cancelable: true })), from + s * 1000 - performance.now());
+    }""")
+    done()
     g.wait_for_selector("footer.col")
     # On a tablet, lying down
     g.set_viewport_size({"width": 1180, "height": 820})

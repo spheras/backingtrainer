@@ -25,6 +25,9 @@ export const DOING = [
   'versus',
   'sort',
   'write',
+  'spot',
+  'lines',
+  'both',
   'recap',
 ] as const;
 export type Doing = (typeof DOING)[number];
@@ -345,4 +348,31 @@ export class Breath {
     this.times++;
     return true;
   }
+}
+
+/* ── A page and what sounds, and bars without their lines ── */
+/** The bars that are not as they sound, or that are badly written, from 0 */
+export function differing(l: Line & { heard?: string; bars?: number[] }): number[] {
+  if (l.heard === undefined) return (l.bars ?? []).map((b) => b - 1);
+  const [a, b] = [l.music, l.heard].map((x) => x.split('|').map((y) => y.trim().replace(/\s+/g, ' ')));
+  return a.flatMap((x, i) => (x === b[i] ? [] : [i]));
+}
+/** The same figures, in bars that begin at these */
+export function barsOf<X>(all: X[], cuts: number[]): X[][] {
+  return [0, ...cuts].map((from, i) => all.slice(from, cuts[i]));
+}
+/** 3.5 -> “3½” */
+export function fraction(x: number): string {
+  const whole = Math.floor(x + 1e-6),
+    rest = ['', '¼', '½', '¾'][Math.round((x - whole) * 4) % 4];
+  return whole || !rest ? whole + rest : rest;
+}
+/** Where the beats of a rhythm are, in quarters, also when it begins before the first one */
+export function beatsOf(r: Rhythm): number[] {
+  const long = r.bars.map((b) => b.reduce((a, x) => a + x.d, 0)),
+    short = Math.max(0, (r.meter[0] * 4) / r.meter[1] - long[0]) % r.beat,
+    end = long.reduce((a, x) => a + x, 0),
+    out: number[] = [];
+  for (let q = short > 1e-6 ? r.beat - short : 0; q < end - 1e-6; q += r.beat) out.push(q);
+  return out;
 }

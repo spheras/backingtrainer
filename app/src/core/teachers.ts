@@ -113,7 +113,16 @@ export interface Page {
     /** in its octave */ exact?: boolean;
     /** without the instrument: the microphone has nothing to hear */ air?: boolean;
   };
-  /** a rhythm to be tapped, with what is said on each note */ clap?: Line & { words?: string[] };
+  /** a rhythm to be tapped, with what is said on each note */ clap?: Line & {
+    words?: string[];
+    /** the metronome is not heard from here to here, in quarters */ hush?: [number, number];
+  };
+  /** the beat with one hand, or with the foot, and the rhythm with the other */ both?: Line;
+  /** the bar that is not as it sounds (`heard`), or that is badly written (`bars`, from 1): it is touched */ spot?: {
+    ask?: string;
+    of: (Line & { heard?: string; bars?: number[]; why: string })[];
+  };
+  /** music without its bar lines, which have to be put */ lines?: Line & { meter: [number, number] };
   ask?: Written;
   /** cards to be put in their order */ order?: { says: string; picture?: string }[];
   /** what to look at in oneself. Nobody answers: only for the body and the instrument */ check?: string[];
@@ -343,6 +352,12 @@ export const pageIn = (p: Page, x: (s: string) => string): Page => ({
       ask: x(p.sort.ask),
       say: p.sort.say.map(x),
       of: p.sort.of.map((o) => ({ ...o, why: x(o.why) })),
+    },
+  }),
+  ...(p.spot && {
+    spot: {
+      ...(p.spot.ask && { ask: x(p.spot.ask) }),
+      of: p.spot.of.map((o) => ({ ...o, why: x(o.why) })),
     },
   }),
   ...(p.recap && {
