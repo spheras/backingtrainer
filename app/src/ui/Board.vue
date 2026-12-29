@@ -6,7 +6,8 @@ import { settings } from '../core/state';
 import { hands as handsOn, isKeyboard, type Hand } from '../core/hands';
 import { dress, teacher, type Hands, type Part } from '../core/teachers';
 import HandShape from './HandShape.vue';
-import KeyHand, { onKeys } from './KeyHand.vue';
+import { onKeys } from '../core/keyhand';
+import KeyHand from './KeyHand.vue';
 import Grip from './Grip.vue';
 import { useTool } from './tool';
 /** The instrument, with the fingers on it. With `touch`, its keys and holes can be pressed. The picture (board.webp) and the places of everything

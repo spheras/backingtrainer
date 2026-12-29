@@ -466,7 +466,10 @@ export async function removeProfile(id: string) {
   const d = await db(),
     tx = d.transaction(['profiles', 'states', 'sessions', 'marks', 'kv'], 'readwrite');
   await tx.objectStore('profiles').delete(id);
-  for (const k of [tutorKey(id), goneKey(id)]) await tx.objectStore('kv').delete(k);
+  const kv = tx.objectStore('kv');
+  for (const k of [tutorKey(id), goneKey(id)]) await kv.delete(k);
+  // What was recorded goes too (core/looks.ts)
+  for (const k of await kv.getAllKeys()) if (String(k).startsWith(`look/${id}/`)) await kv.delete(k);
   for (const s of ['states', 'sessions', 'marks'] as const)
     for (const k of await tx.objectStore(s).index('profile').getAllKeys(id))
       await tx.objectStore(s).delete(k as never);

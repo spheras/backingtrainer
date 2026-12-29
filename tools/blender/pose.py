@@ -1002,7 +1002,7 @@ PIXELS = 2.4  # for each unit
 
 
 def over_keys(a):
-    """One picture with the pieces of a right hand: its back, and each finger on a white key and on a black one. Each piece can be turned about where
+    """One picture with the pieces of a right hand: its back with the thumb, more and less open; and each finger on a white key and on a black one. Each piece can be turned about where
     it is born; what is told beside them is where each thing is"""
 
     def tips(**other):
@@ -1017,24 +1017,23 @@ def over_keys(a):
     white = reach(tips(), SCALE)
     _, place, turn = white
     x = HAND.skinned(HAND.stand(*white, SCALE), SCALE)
-    poses = {"back": white[0]}
+    poses = {}
     # The palm stays where it was, and only the fingers look for other keys
     for f in LONG:
         poses[f] = white[0]
         poses[f + "-in"] = alter(white, f, (tips()[f][0], -DARK, 12), SCALE)
-    poses["thumb"] = white[0]
-    poses["thumb-under"] = alter(white, "thumb", (KEY * 0.5, -TALL["thumb"], 0), SCALE)
+    # The thumb is not one finger more: it comes from the wrist, opens, and goes back towards the others, in an arch. On the next key, on some of a
+    # key more, and on one and a half: of one piece with the back, for between them there would be a seam
+    for n, more in enumerate((0, 0.6, 1.3)):
+        poses[f"open-{n}"] = alter(white, "thumb", (-(2 + more) * KEY + 6, -TALL["thumb"] - 4, 0), SCALE, 18)
     rest = HAND.rest
     whose = {f: HAND.weight[:, [i for i, n in enumerate(HAND.names) if n[:-1] == f]].sum(1) for f in FINGERS}
     along = {f: (HAND.points - rest[f + "0"][1]) @ rest[f + "0"][0][:, 1] for f in LONG}
     seen = {f: soft(whose[f], 0.05, 0.5) * soft(along[f], -45, 5) for f in LONG}
-    # Of the thumb, what is under the hand too: when it opens, nothing is to be seen between them
-    x_, y_ = HAND.points[:, 0], HAND.points[:, 1]
-    seen["thumb"] = np.maximum(soft(whose["thumb"], 0.005, 0.06), soft(x_, 40, 80) * soft(y_, -230, -190))
     back = np.ones(len(x))
     for f in LONG:
         back = np.minimum(back, 1 - soft(whose[f], 0.3, 0.7) * soft(along[f], 8, 50))
-    back = np.minimum(back, 1 - soft(whose["thumb"], 0.75, 1))
+    seen["open"] = back
     told, tiles = {}, []
     S.render.film_transparent = True
     for name, pose in poses.items():
@@ -1042,11 +1041,11 @@ def over_keys(a):
         scene = Scene(a)
         at = HAND.stand(pose, place, turn, SCALE)
         p = HAND.skinned(at, SCALE)
-        only = back if f == "back" else seen[f]
+        only = seen[f]
         q = p[only > 0.02]
         low, high = q.min(0)[:2] - 3, q.max(0)[:2] + 3
-        if f in ("back", "thumb"):
-            low[1] = -a.low if name != "thumb-under" else -250
+        if f == "open":
+            low[1] = -a.low
         scene.hand("right", p, SCALE, (), only)
         scene.light = unit((-0.5, 0.55, 0.72))
         scene.build()
@@ -1068,15 +1067,15 @@ def over_keys(a):
         i[..., 3] *= loaded(file)[..., 0]
         tiles.append((name, i))
         told[name] = {"at": [round(float(v), 1) for v in (low[0], -high[1], wide, tall)]}
-        if f != "back":
-            born = at["thumb1" if f == "thumb" else f + "0"][1]
-            tip = HAND.tip(at, f)[0]
-            if f == "thumb":  # the middle of what is seen
-                m, t = at["thumb3"]
-                tip = t + m[:, 1] * HAND.extra("thumb3")["long"] * 0.62 * SCALE
-            told[name] |= {
-                k: [round(float(v[0]), 1), round(float(-v[1]), 1)] for k, v in (("born", born), ("tip", tip))
-            }
+        f = "thumb" if f == "open" else f
+        born = at["thumb1" if f == "thumb" else f + "0"][1]
+        tip = HAND.tip(at, f)[0]
+        if f == "thumb":  # the middle of what is seen
+            m, t = at["thumb3"]
+            tip = t + m[:, 1] * HAND.extra("thumb3")["long"] * 0.62 * SCALE
+        told[name] |= {
+            k: [round(float(v[0]), 1), round(float(-v[1]), 1)] for k, v in (("born", born), ("tip", tip))
+        }
     # All of them on one sheet, in rows
     tiles.sort(key=lambda t: -t[1].shape[0])
     wide, x, y, row, spots = 1240, 0, 0, 0, {}
@@ -1104,8 +1103,8 @@ def over_keys(a):
     print(f"written {out}: {wide} x {len(sheet)}")
 
 
-def alter(hand, f, tip, size):
-    """The same hand with one finger somewhere else"""
+def alter(hand, f, tip, size, arch=0):
+    """The same hand with one finger somewhere else. `arch`: of a thumb, how far out its knuckles go from its tip"""
     pose, place, turn = hand
     tip = np.array(tip, float)
 
@@ -1116,6 +1115,11 @@ def alter(hand, f, tip, size):
         out += [
             0.5 * max(0, v * 60 - hi, lo - v * 60) for v, lo, hi in zip(y, LEAST[f], MOST[f], strict=True)
         ]
+        if arch:
+            for joint, much in (("2", 1), ("3", 0.8)):
+                out.append((at[f + joint][1][0] - (tip[0] - arch * much)) / size * 0.12)
+            # Its last joint bends towards the hand, and never outwards
+            out.append(0.25 * max(0, 18 - y[5] * 60))
         return np.array([*out, *(q - tip) / size * 0.35, 0.8 * (1 + look[2])])
 
     y = least(cost, np.array(pose[f], float) / 60)

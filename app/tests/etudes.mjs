@@ -13,7 +13,6 @@ const { engrave } = await s.ssrLoadModule('/src/core/snippet.ts');
 const { bars } = await s.ssrLoadModule('/src/core/music.ts');
 if (!from || !out) throw new Error('node tests/etudes.mjs PAGES.json OUT_DIR');
 mkdirSync(out, { recursive: true });
-const esc = (x) => x.replaceAll('&', '&amp;').replaceAll('<', '&lt;');
 let bad = 0;
 for (const p of JSON.parse(readFileSync(from, 'utf8'))) {
   const say = (x) => {

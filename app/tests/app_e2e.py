@@ -3971,6 +3971,98 @@ def goals(a):
     assert not a.errors, a.errors
 
 
+def look_back(a):
+    "once a month, a note, a scale and some bars recorded, and a month later heard beside those of before; they stay, they can be deleted, and there is a switch"
+    g = a.g
+    a.flute()
+    a.c.add_init_script(SHIFT)
+    a.c.add_init_script(SOMEBODY)
+    g.goto(URL)
+    g.set_viewport_size({"width": 360, "height": 740})
+    a.enter(teacher=True)
+    g.wait_for_selector(".plan")
+    WHAT = "Lo que trabajamos además del curso"
+    talk(g, WHAT)
+    g.wait_for_selector("dialog .gr .line")
+    # Nobody knows anybody yet
+    assert not g.locator("dialog >> text=¿Miramos atrás?").count()
+    work = next(p["id"] for p in spanish() if p["level"] == 1)
+    g.evaluate(
+        """([work, scale]) => new Promise((ok) => { const r = indexedDB.open('backingtrainer'); r.onsuccess = () => { const t = r.result.transaction(['sessions', 'profiles'], 'readwrite');
+          t.objectStore('profiles').getAll().onsuccess = (e) => { const profile = e.target.result[0].id;
+            for (const [ago, piece] of [[4, work], [3, work], [2, work], [1, work], [1, scale]]) { const at = Date.now() - ago * 864e5;
+              t.objectStore('sessions').add({ uid: `${piece}-${ago}`, profile, piece, title: piece, at, seconds: 60, rate: 1, from: 0, to: 7, completed: true, solo: false, loops: 0, accuracy: 0.9, rating: 'clean', takes: [] }) } };
+          t.oncomplete = () => { r.result.close(); ok() } } })""",
+        [work, "x.scale.G.major.1.legato"],
+    )
+
+    def three():
+        "the three things, one after the other"
+        g.click("dialog >> text=Empezar")
+        for i in range(3):
+            g.wait_for_selector(f"dialog >> text={i + 1}/3")
+            if i:
+                g.wait_for_selector("dialog .sys svg")
+            fits(a, f"look-{i}")
+            g.click("dialog .acts .btn.main:has-text('Grabar')")
+            g.wait_for_selector("dialog .on")
+            g.wait_for_timeout(300)
+            g.evaluate("__play(71)")
+            g.wait_for_selector("dialog .on .hot")
+            g.wait_for_timeout(2600)
+            g.evaluate("__play(0)")
+            # The note ends by itself; the others too, a little later
+            g.wait_for_selector("dialog .take", timeout=9000)
+            assert "segundos" in g.inner_text("dialog .take")
+            g.click("dialog >> text=Me quedo con esta")
+
+    g.reload()
+    g.wait_for_selector(".doors")
+    talk(g, WHAT)
+    g.click("dialog >> text=Vamos >> nth=0")
+    fits(a, "look-intro")
+    three()
+    g.wait_for_selector("dialog >> text=Estas son las primeras")
+    # It is heard
+    g.click("dialog .take >> nth=0")
+    g.wait_for_selector("dialog .take[aria-pressed=true]")
+    a.wait("!document.querySelector('dialog .take[aria-pressed=true]')")
+    g.fill("dialog textarea", "El principio")
+    fits(a, "look-first")
+    g.click("dialog >> text=Listo")
+    g.wait_for_selector("dialog .gr >> text=Tú, antes")
+    assert not g.locator("dialog >> text=¿Miramos atrás?").count()
+    # A month later, beside each other
+    g.evaluate("localStorage.shift = 29")
+    g.reload()
+    g.wait_for_selector(".doors")
+    talk(g, WHAT)
+    g.click("dialog .ask:has-text('¿Miramos atrás?') .btn")
+    three()
+    g.wait_for_selector("dialog >> text=¿Cuáles te gustan más?")
+    assert g.locator("dialog .take").count() == 6
+    g.click("dialog >> text=Se parecen")
+    fits(a, "look-beside")
+    g.click("dialog >> text=Listo")
+    g.click("dialog >> text=Tú, antes")
+    g.wait_for_selector("dialog .card >> nth=1")
+    assert "El principio" in g.inner_text("dialog .card >> nth=1")
+    fits(a, "look-past")
+    g.click("dialog .card >> nth=1 >> .del")
+    g.click("dialog .card >> nth=1 >> .del")
+    a.wait("document.querySelectorAll('dialog .card').length === 1")
+    g.click("dialog >> text=Listo")
+    # And one may do without it
+    g.evaluate("localStorage.shift = 60")
+    g.reload()
+    g.wait_for_selector(".doors")
+    talk(g, WHAT)
+    g.wait_for_selector("dialog >> text=¿Miramos atrás?")
+    g.click("dialog [role=switch]:has-text('Mirar atrás cada mes')")
+    a.wait("!document.querySelector('dialog .ask')")
+    assert not a.errors, a.errors
+
+
 def memory(a):
     "what went wrong on several days is remembered: a step of the class goes back to it, the teacher says how it went, and there is a notebook with what resists, what gets better and what is over"
     g = a.g
@@ -6882,6 +6974,7 @@ ALL = [
     teaching,
     remind,
     goals,
+    look_back,
     memory,
     nursery,
     lesson,

@@ -67,6 +67,7 @@ Once a month the teacher asks for the same three things: a long note, a scale an
 - What the microphone does know is said as a fact and not as a mark: how many seconds it lasted, whether it held its pitch, at which speed the scale went.
 - The rest is asked: *which one do you like best? What has changed?* What one answers is kept beside the recording.
 - It comes with a proposal for the goals of the next weeks.
+- Until there have been three days of playing it is not offered; then, every four weeks. The things are the same as the last time, for they are heard side by side; the first time, what one has at hand.
 - It is offered, and *not today* leaves it for the next class. Without a microphone it is not offered, and the goals are proposed without it.
 
 ## Limits
@@ -75,9 +76,11 @@ Once a month the teacher asks for the same three things: a long note, a scale an
 - Children do not see goals. Their class has the exercises of the step, without saying it.
 - A teacher without `growth` has none of this.
 - No marks, no debts, no comparisons with anybody else.
-- The recordings never leave the device, except in a copy that the student makes.
+- The recordings never leave the device: they are not in the copies either, where they would weigh more than all the rest. They go with the profile, and each month can be deleted.
 - It never holds back the course, nor the course it.
 
 ## Where it is
+
+The look back: `core/look.ts`, pure (when, what is kept, what the microphone can say, the bars of a score); `core/looks.ts`, the drawer (`look/<profile>/<teacher>` in `kv`) and which things; `ui/LookBack.vue`.
 
 `core/growth.ts`, pure: which step, when it is over, which goals, and what goes into the class. `core/teacher.ts` puts it in the class. What the teacher writes is checked by `tools/bt/library.py`: a step whose notes have not been taught in its `from`, a thread of a strand that does not exist.

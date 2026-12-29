@@ -40,6 +40,8 @@ export interface Growth {
   at: Record<string, Spot>;
   goals: Goal[];
   /** false: no goals, and the class is only that of the course */ on?: boolean;
+  /** false: no look back each month */ looks?: boolean;
+  /** the day of the last one (core/look.ts) */ looked?: number;
   /** threads that are not wanted as a goal for a while, and until which day */ no?: Record<string, number>;
 }
 export const NONE: Growth = { at: {}, goals: [] };

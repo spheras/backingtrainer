@@ -533,4 +533,53 @@ export const CLASS: Record<string, string> = {
   'Goals beside the course': 'Objetivos además del curso',
   'Without them, the class has only what the course says':
     'Sin ellos, la clase tiene solo lo que dice el curso',
+
+  /* The look back */
+  'Shall we look back?': '¿Miramos atrás?',
+  'Three things recorded, to hear how you play now and how you played before.':
+    'Tres cosas grabadas, para oír cómo tocas ahora y cómo tocabas antes.',
+  'Let us do it': 'Vamos',
+  'Yourself, before': 'Tú, antes',
+  'What we have recorded each month': 'Lo que hemos grabado cada mes',
+  'A look back each month': 'Mirar atrás cada mes',
+  'Three things recorded, that never leave this device':
+    'Tres cosas grabadas, que nunca salen de este dispositivo',
+  'A long note': 'Una nota larga',
+  'A scale': 'Una escala',
+  'A few bars of a work': 'Unos compases de una obra',
+  'I have not heard anything. Come nearer, and try again.': 'No he oído nada. Acércate, y prueba otra vez.',
+  'This recording cannot be played here.': 'Esta grabación no se puede oír aquí.',
+  'its height did not move': 'la altura no se ha movido',
+  'its height moved some {0} hundredths of a semitone':
+    'la altura se ha movido unas {0} centésimas de semitono',
+  'That of today': 'La de hoy',
+  'That of {0}': 'La del {0}',
+  'They are alike': 'Se parecen',
+  'Then this month has been worth it, and you have heard it yourself.':
+    'Entonces este mes ha merecido la pena, y lo has oído tú.',
+  'It happens: not every day sounds the same. What did that one have? That is what to look for.':
+    'Pasa: no todos los días suenan igual. ¿Qué tenía aquella? Eso es lo que hay que buscar.',
+  'What changes slowly is not heard in a month. Compare with the first one, when you have it.':
+    'Lo que cambia despacio no se oye en un mes. Compáralas con la primera, cuando la tengas.',
+  'They are only on this device, and nobody else hears them.':
+    'Están solo en este dispositivo, y nadie más las oye.',
+  'Yes, delete it for ever': 'Sí, borrarla para siempre',
+  'What improves slowly is not noticed from one day to the next. Once a month we record the same things, always the same, and you hear them beside those of before.':
+    'Lo que mejora despacio no se nota de un día para otro. Una vez al mes grabamos lo mismo, siempre lo mismo, y lo oyes al lado de lo de antes.',
+  'There is no mark. The recordings stay on this device, and nobody else hears them.':
+    'No hay nota. Las grabaciones se quedan en este dispositivo, y nadie más las oye.',
+  'This note, in one breath, for as long as it sounds well.':
+    'Esta nota, de una sola respiración, mientras suene bien.',
+  'At the speed at which it goes well, without stopping.': 'A la velocidad a la que te sale bien, sin parar.',
+  'Only these bars, by yourself, at the speed that you like.':
+    'Solo estos compases, sin acompañamiento, a la velocidad que te guste.',
+  'I am listening: begin whenever you like': 'Te escucho: empieza cuando quieras',
+  'That is it': 'Ya está',
+  Record: 'Grabar',
+  'I keep this one': 'Me quedo con esta',
+  'These are the first ones: they are kept for ever. In a month you will hear them beside others.':
+    'Estas son las primeras: se guardan para siempre. Dentro de un mes las oirás al lado de otras.',
+  'Which ones do you like more?': '¿Cuáles te gustan más?',
+  'What has changed?': '¿Qué ha cambiado?',
+  'What do you hear in them?': '¿Qué oyes en ellas?',
 };

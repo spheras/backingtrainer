@@ -2,6 +2,8 @@ import { computed, ref } from 'vue';
 import { isDrill } from './drills';
 import { SIDE, memory, offers } from './coach';
 import { t } from './i18n';
+import { canRecord } from '../audio/hark';
+import { due } from './look';
 import {
   aimAt,
   beside,
@@ -28,10 +30,10 @@ import { dayNo, verdict } from './tutor';
 
 /** Progress of one's own, beside the course: what the teacher proposes to look after, when a step is over, and what the student answers. The rules
  *  are in core/growth.ts, and the class of each day takes them in core/teacher.ts. See docs/design/growth.md. */
-const today = () => dayNo(Date.now()),
-  keep = (g: typeof growth.value) => saveTutor({ growth: g, today: undefined });
+export const today = () => dayNo(Date.now());
+const keep = (g: typeof growth.value) => saveTutor({ growth: g, today: undefined });
 /** What was played with this teacher, exercises too */
-const played = computed(() =>
+export const played = computed(() =>
   sessions.value.filter(
     (s) => s.piece && !s.skip && !s.manual && !s.unsure && (s.teacher ?? OURS_ID) === teacherId.value,
   ),
@@ -94,11 +96,22 @@ export const proposals = computed(() => {
 const met = computed(
   () => new Set(played.value.filter((s) => !isDrill(s.piece)).map((s) => dayNo(s.at))).size,
 );
+/** Each month, the same three things recorded again (core/looks.ts) */
+export const wantsLooks = computed(() => growth.value.looks !== false);
+export const setLooks = (on: boolean) => keep({ ...growth.value, looks: on });
+export const looking = computed(
+  () => grows.value && wantsLooks.value && canRecord() && due(growth.value.looked, today(), met.value),
+);
 /** What there is to talk about at the end of a class, if there is something */
 export const talk = computed<{ title: string; says: string } | null>(() => {
-  if (!grows.value || !wantsGoals.value) return null;
-  const done = lines.value.find((x) => x.ripe);
+  if (!grows.value) return null;
+  const done = wantsGoals.value && lines.value.find((x) => x.ripe);
   if (done) return { title: t('Is it there already?'), says: done.step!.title };
+  if (looking.value)
+    return {
+      title: t('Shall we look back?'),
+      says: t('Three things recorded, to hear how you play now and how you played before.'),
+    };
   return !goals.value.length && met.value > 2 && proposals.value.length
     ? {
         title: t('What shall we work on these weeks?'),

@@ -2,8 +2,15 @@ import { t } from '../core/i18n';
 import { engine } from './engine';
 import { pitch } from './pitch';
 
+/** Whether what is heard can be kept here (core/looks.ts) */
+export const canRecord = () => !!navigator.mediaDevices?.getUserMedia && 'MediaRecorder' in self;
+
 /** Listens to one note after another, and says how high each moment is (null, if nothing clear sounds) and how loud, in decibels. What comes in goes nowhere else. */
-export async function hark(tell: (hz: number | null, db: number) => void, low = 180): Promise<() => void> {
+export async function hark(
+  tell: (hz: number | null, db: number) => void,
+  low = 180,
+  /** the microphone itself, for whoever records it */ open?: (s: MediaStream) => void,
+): Promise<() => void> {
   if (!navigator.mediaDevices?.getUserMedia)
     throw new Error(t('The microphone only works on https addresses.'));
   const e = engine();
@@ -28,6 +35,7 @@ export async function hark(tell: (hz: number | null, db: number) => void, low = 
     buf = new Float32Array(4096);
   an.fftSize = 4096;
   src.connect(an);
+  open?.(stream);
   let raf = 0;
   const loop = () => {
     raf = requestAnimationFrame(loop);
