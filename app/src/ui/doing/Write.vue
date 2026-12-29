@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
-import { barred, drawnLine, lightsOf, lineOf, refused, systems } from '../../core/doing';
+import { barred, drawnLine, exact, lightsOf, lineOf, refused, systems } from '../../core/doing';
 import { t, tone } from '../../core/i18n';
 import { bars } from '../../core/music';
 import { midiOf, nameOf, parse } from '../../core/snippet';
@@ -32,7 +32,22 @@ const narrow = matchMedia('(max-width: 520px)').matches,
   ),
   bar = computed(() => lights.value.n * lights.value.unit),
   given = p.of.given?.length ?? 0,
-  l = ref<number[]>([...(p.of.given ?? [])]),
+  /** whether some note of what sounds goes over a beat */ across = computed(
+    () =>
+      p.of.across ||
+      barred(
+        meter.value,
+        asked.map((x) => x.d),
+      ).some((b) => {
+        let a = 0;
+        return b.some((d) => {
+          const over = refused(meter.value, a, Math.abs(d)) === 'beat';
+          a += Math.abs(d);
+          return over;
+        });
+      }),
+  ),
+  l = ref<number[]>((p.of.given ?? []).map(exact)),
   /** a dictation: what is heard, and has to be written */ sung = computed<Line | null>(() =>
     p.of.like ? { ...line.value, music: p.of.like } : null,
   ),
@@ -77,11 +92,16 @@ const all = computed(() => barred(meter.value, l.value)),
     return rows.value.findIndex((x) => i < x.to);
   });
 const figures = computed(() =>
-  p.of.figures.map((d) => ({
+  p.of.figures.map(exact).map((d) => ({
     d,
     n: Math.round((Math.abs(d) / lights.value.unit) * 100) / 100,
   })),
 );
+/** “1½” */
+const part = (n: number) => {
+  const x = { 0.25: '¼', 0.33: '⅓', 0.5: '½', 0.67: '⅔', 0.75: '¾' }[Math.round((n % 1) * 100) / 100];
+  return x ? `${Math.floor(n) || ''}${x}` : String(n);
+};
 /** In so many quavers, or crotchets: that is what the lower number says */
 const units = (n: number) =>
   lights.value.unit === 0.5
@@ -93,7 +113,7 @@ const units = (n: number) =>
       : t('{0} crotchets', n);
 function put(d: number) {
   s.still();
-  const why = refused(meter.value, into.value, Math.abs(d)),
+  const why = refused(meter.value, into.value, Math.abs(d), across.value),
     n = Math.round((Math.abs(d) / lights.value.unit) * 100) / 100,
     free = Math.round(((bar.value - into.value) / lights.value.unit) * 100) / 100;
   if (why === 'room')
@@ -285,7 +305,7 @@ const todo = computed(() =>
         :aria-label="`${f.d < 0 ? t('Rest') : t('Note')}: ${units(f.n)}`"
         @click="put(f.d)"
       >
-        <NoteSign :of="Math.abs(f.d)" :rest="f.d < 0" /><b>{{ f.n }}</b>
+        <NoteSign :of="Math.abs(f.d)" :rest="f.d < 0" /><b>{{ part(f.n) }}</b>
       </button>
     </div>
     <div v-else class="names">

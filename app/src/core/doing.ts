@@ -63,7 +63,7 @@ export const isFine = (l: Partial<Line>) =>
   !!l.music &&
   bars(l.music)
     .flat()
-    .some((x) => x.d < 1);
+    .some((x) => x.d < 1 && !x.trip);
 /** Which light it is, at so many quarters from a bar line */
 export const lightAt = (x: Lights, q: number) => ((Math.floor(q / x.unit + 1e-6) % x.n) + x.n) % x.n;
 /** What is said on it: “1 2 3 4 5 6”, or “1 · 2 · 3 ·” */
@@ -80,11 +80,23 @@ export function lacking(l: Partial<Line>): number {
 
 /* ── Writing ── */
 /** Why a figure cannot go there: there is no room, or it would hide where a beat begins. `at`, `d`: quarters from the bar line, and how long. */
-export function refused(m: [number, number], at: number, d: number): 'room' | 'beat' | null {
+export function refused(
+  m: [number, number],
+  at: number,
+  d: number,
+  /** syncopations are being written: a note may go over a beat */ across?: boolean,
+): 'room' | 'beat' | null {
   const all = (m[0] * 4) / m[1],
     beat = m[1] === 8 && m[0] % 3 === 0 ? 1.5 : 4 / m[1],
     into = at % beat;
   if (at + d > all + 1e-6) return 'room';
+  if (across) return null;
+  // What is of three in a beat goes with what is of three
+  if (beat === 1) {
+    const thirds = (x: number) => Math.abs(x * 3 - Math.round(x * 3)) < 1e-6,
+      free = into < 1e-6 || beat - into < 1e-6;
+    if (free ? false : thirds(into) !== thirds(d)) return 'beat';
+  }
   // Inside a beat one does not go out of it: the next one could not be seen
   if (into > 1e-6 && into + d > beat + 1e-6) return 'beat';
   // And what is longer than a beat is made of whole ones
@@ -106,11 +118,16 @@ export function barred(m: [number, number], l: number[]): number[][] {
   }
   return out;
 }
+/** One that lasts a third of a beat, or two, is written as a quaver or a crotchet of a triplet */
+const third = (d: number) => Math.abs(d * 3 - Math.round(d * 3)) < 0.01 && Math.abs(d - Math.round(d)) > 0.01,
+  long = (d: number) => (third(d) ? `${Math.round(d * 3) / 2}t` : d);
+/** “0.3333”, as it was typed -> what it is */
+export const exact = (d: number) => (third(d) ? Math.round(d * 3) / 3 : d);
 /** What was written, as a line: `names`, for each figure that is not a rest */
 export function lineOf(m: [number, number], l: number[], names: string[]): string {
   let i = 0;
   return barred(m, l)
-    .map((b) => b.map((d) => `${d < 0 ? 'r' : names[i++]}:${Math.abs(d)}`).join(' '))
+    .map((b) => b.map((d) => `${d < 0 ? 'r' : names[i++]}:${long(Math.abs(d))}`).join(' '))
     .join(' | ');
 }
 /** A part of a page of music, as wide as there is room for */

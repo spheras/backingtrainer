@@ -86,6 +86,8 @@ This is a whole teacher:
 | `practice` | With what each part of your classes is worked on, in the place of `sound` and `technique`: see [How you share out a class](#how-you-share-out-a-class) (optional) |
 | `weeks` | How many it usually takes (optional). It is said in the syllabus, and nobody is hurried by it |
 | `week` | A week of its own, if it is not that of `plan` (optional) |
+| `tempo` | The speed of its exercises the first time, in beats a minute: 60 in a first year, 72 in a third (optional) |
+| `trial` | The exam of playing, in the last unit of a year: see [The exam of a year](#the-exam-of-a-year) (optional) |
 
 ### Theory is not yours to teach
 
@@ -143,6 +145,21 @@ And in each unit, with what:
 ```
 
 One of each comes in a class, another one each day. Besides scales and pieces, you may ask for exercises **made with the notes you say** (`x.change.B4-C5.legato`), or with those of the day: `new` are the ones just learnt, `known` all of them, and `hard` those of the bar that the student is stuck in. The seven tools, and all that they can do, are in [design/teaching.md](design/teaching.md#the-tools-of-the-workshop).
+
+### The exam of a year
+
+What shows how one plays is playing. In the last unit of each year put a `trial`: its parts, what may come in each one, and what it is worth.
+
+```json
+"trial": [
+  { "title": "Scales", "says": "Even, and without looking at the page.", "of": ["x.scale.G.major.5.tongued", "x.scale.F.major.5.tongued", "x.arpeggio.G.major.5.legato"], "draw": 2, "marks": 25 },
+  { "title": "A study", "says": "Its slurs, and a breath where it says.", "of": ["study-1", "study-2"], "marks": 25 },
+  { "title": "A work", "says": "Whole, with the accompaniment.", "of": ["greensleeves", "minuet"], "marks": 35 },
+  { "title": "At sight", "says": "Once, and without stopping.", "of": ["x.tune.known.4"], "marks": 15, "once": true }
+]
+```
+
+The app draws the lots, listens, gives the marks and writes the certificate. The `marks` add up to a hundred, and with sixty it is passed. `draw` is how many come out of `of` (one, if you do not say). Of each thing the best of the first three times counts, and only the first where it is `once`. It is not done in one sitting: a part today and another on Friday. What is asked has to have been worked on before in that year, and nothing `hard` can be asked, because that is different for everybody.
 
 `notes` has your advice for each piece, which is said before playing it. It is worth more than anything else here, because only somebody who has taught it knows it:
 

@@ -12,6 +12,7 @@ export interface Rule {
   /** which kind of question: `by`, in the subject */ kind: string;
   grade: Grade;
   many: number;
+  /** for reading: from this note to that one, and not as far as the grade goes */ notes?: [string, string];
 }
 export interface Test {
   /** how many are asked */ long: number;
@@ -30,6 +31,7 @@ export function sitting(
     rules = test.rules ?? [],
     bank = test.questions ?? [];
   const write = (x: Rule, seen: Set<string>): Question | null => {
+    r.span = x.notes;
     for (let k = 0; k < 60; k++) {
       const q = makeOf(x)?.(x.grade, r, about());
       if (q && !seen.has(keyIn(q))) return q;

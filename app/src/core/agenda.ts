@@ -1,6 +1,7 @@
 import { computed } from 'vue';
 import { isDrill } from './drills';
 import { proposed } from './honours';
+import { due, titled } from './examiner';
 import { lang, t } from './i18n';
 import type { Step, Task } from './lesson';
 import { learnt, leftIn, lessons } from './notes';
@@ -33,6 +34,7 @@ import {
   tasks,
   teaching,
   today,
+  trialId,
   unit,
   unskip,
   wanted,
@@ -40,6 +42,7 @@ import {
   weekday,
   why,
   work,
+  worked,
 } from './teacher';
 import { phrase, teacher, type Lesson } from './teachers';
 import { ahead, type Classes, type Plan } from './remind';
@@ -173,7 +176,16 @@ export const agenda = computed<Item[]>(() => {
         step: s,
       };
     }),
-    e = proposed.value;
+    u = unit.value,
+    // The one of the year comes before any other
+    own = u && due(u) && worked(u) ? u : null,
+    e = own
+      ? { id: trialId(own), title: titled(own), says: t('You have done all of this course: play it for me.') }
+      : proposed.value && {
+          id: proposed.value.id,
+          title: t('An exam? {0}', proposed.value.title),
+          says: t('I think you are ready for it.'),
+        };
   return [
     ...old,
     ...theory.value,
@@ -184,8 +196,8 @@ export const agenda = computed<Item[]>(() => {
           {
             is: 'exam',
             key: e.id,
-            title: t('An exam? {0}', e.title),
-            says: t('I think you are ready for it.'),
+            title: e.title,
+            says: e.says,
             minutes: EXAM,
             done: false,
             id: e.id,

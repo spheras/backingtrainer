@@ -33,40 +33,45 @@ const T = 1 / 3,
   TT = 2 / 3,
   EIGHT: [number, number][] = [[6, 8]];
 export const RHYTHM: Beats[] = [
-  { title: 'Crotchets and minims', topic: 'long-and-short', cells: [[1], [2]], words: [['ta'], ['ta-a']] },
+  { title: 'Crotchets and minims', topic: 'bars-and-meters', cells: [[1], [2]], words: [['ta'], ['ta-a']] },
   {
     title: 'The long ones, of three beats and of four',
-    topic: 'bars-and-meters',
+    topic: 'bars-of-four',
     cells: [[3], [4]],
     words: [['ta-a-a'], ['ta-a-a-a']],
   },
-  { title: 'The rests', topic: 'long-and-short', cells: [[-1], [-2]], words: [[], []] },
+  { title: 'The rests', topic: 'bars-and-meters', cells: [[-1], [-2]], words: [[], []] },
   { title: 'Quavers, in pairs', topic: 'long-and-short', cells: [[0.5, 0.5]], words: [['ti', 'ti']] },
-  { title: 'Dotted crotchet and quaver', topic: 'dot-and-tie', cells: [[1.5, 0.5]], words: [['ta-a', 'ti']] },
+  {
+    title: 'Dotted crotchet and quaver',
+    topic: 'dotted-crotchet',
+    cells: [[1.5, 0.5]],
+    words: [['ta-a', 'ti']],
+  },
   { title: 'Ties', topic: 'dot-and-tie', cells: [], words: [] },
   {
     title: 'Four semiquavers',
     topic: 'semiquavers',
     cells: [[0.25, 0.25, 0.25, 0.25]],
-    words: [['ti', 'ri', 'ti', 'ri']],
+    words: [['ti', 'ka', 'ti', 'ka']],
   },
   {
     title: 'Quaver and two semiquavers, and the other way round',
-    topic: 'semiquavers',
+    topic: 'semiquaver-cells',
     cells: [
       [0.5, 0.25, 0.25],
       [0.25, 0.25, 0.5],
     ],
     words: [
-      ['ti', 'ti', 'ri'],
-      ['ti', 'ri', 'ti'],
+      ['ti', 'ti', 'ka'],
+      ['ti', 'ka', 'ti'],
     ],
   },
   {
     title: 'Dotted quaver and semiquaver',
-    topic: 'semiquavers',
+    topic: 'dotted-quavers',
     cells: [[0.75, 0.25]],
-    words: [['ti-i', 'ri']],
+    words: [['ti-i', 'ka']],
   },
   {
     title: 'The quaver rest: off the beat',
@@ -87,22 +92,23 @@ export const RHYTHM: Beats[] = [
   },
   {
     title: 'Semiquavers in 6/8',
-    topic: 'compound-time',
+    topic: 'more-compound',
     cells: [
       [0.75, 0.25, 0.5],
       [0.5, 0.25, 0.25, 0.5],
       [0.25, 0.25, 0.25, 0.25, 0.25, 0.25],
     ],
     words: [
-      ['ti-i', 'ri', 'ti'],
-      ['ti', 'ti', 'ri', 'ti'],
-      ['ti', 'ri', 'ti', 'ri', 'ti', 'ri'],
+      ['ti-i', 'ka', 'ti'],
+      ['ti', 'ti', 'ka', 'ti'],
+      ['ti', 'ka', 'ti', 'ka', 'ti', 'ka'],
     ],
     meters: EIGHT,
   },
   { title: 'Triplets', topic: 'triplets', cells: [[T, T, T]], words: [['tri', 'o', 'la']] },
   {
     title: 'Everything together',
+    topic: 'semiquaver-rests',
     cells: [
       [0.25, 0.5, 0.25],
       [0.25, 0.75],
@@ -110,17 +116,17 @@ export const RHYTHM: Beats[] = [
       [-0.25, 0.25, 0.25, 0.25],
     ],
     words: [
-      ['ti', 'ti', 'ri'],
+      ['ti', 'ti', 'ka'],
       ['ti', 'ri-i'],
       ['ta', 'ti'],
-      ['ri', 'ti', 'ri'],
+      ['ka', 'ti', 'ka'],
     ],
   },
 ];
 export const READING: Notes[] = [
   { title: 'Three notes: G, A and B', topic: 'the-stave', lo: 'G4', hi: 'B4', fresh: 'G4 A4 B4' },
   { title: 'Up to D', topic: 'up-to-d', lo: 'G4', hi: 'D5', fresh: 'C5 D5' },
-  { title: 'Down to E', topic: 'whole-stave', lo: 'E4', hi: 'D5', fresh: 'F4 E4' },
+  { title: 'Down to E', topic: 'down-to-c', lo: 'E4', hi: 'D5', fresh: 'F4 E4' },
   { title: 'The whole stave', topic: 'whole-stave', lo: 'D4', hi: 'G5', fresh: 'D4 E5 F5 G5' },
   { title: 'Ledger lines', topic: 'ledger-lines', lo: 'C4', hi: 'A5', fresh: 'C4 A5' },
   {
@@ -133,10 +139,10 @@ export const READING: Notes[] = [
   },
   { title: 'One sharp', topic: 'key-signature', lo: 'D4', hi: 'G5', keys: [1], fresh: 'F#4 F#5' },
   { title: 'One flat', topic: 'key-signature', lo: 'D4', hi: 'G5', keys: [-1], fresh: 'Bb4' },
-  { title: 'Two signs', topic: 'key-signature', lo: 'D4', hi: 'A5', keys: [2, -2], fresh: 'F#4 C#5 F#5' },
+  { title: 'Two signs', topic: 'signatures', lo: 'D4', hi: 'A5', keys: [2, -2], fresh: 'F#4 C#5 F#5' },
   { title: 'Up to high C', topic: 'ledger-lines', lo: 'C4', hi: 'C6', fresh: 'A5 B5 C6' },
-  { title: 'Three signs', topic: 'signatures', lo: 'C4', hi: 'B5', keys: [3, -3], fresh: 'F#4 G#4 C#5' },
-  { title: 'Far above the stave', topic: 'double-accidentals', lo: 'C4', hi: 'G6', fresh: 'D6 E6 F6 G6' },
+  { title: 'Three signs', topic: 'three-signs', lo: 'C4', hi: 'B5', keys: [3, -3], fresh: 'F#4 G#4 C#5' },
+  { title: 'Far above the stave', topic: 'octave-higher', lo: 'C4', hi: 'G6', fresh: 'D6 E6 F6 G6' },
   {
     title: 'Four signs or more',
     topic: 'circle-of-fifths',
@@ -231,6 +237,8 @@ function beats(rung: number, dice: Dice, many = 8): Line {
   const fits = (l: Cell[], at: number) =>
     l.filter((c) => {
       const s = size(c);
+      // Two beats of silence in a bar of three are two rests
+      if (meter[0] === 3 && c.length === 1 && c[0] === -2) return false;
       return (
         at + s <= all + 1e-6 &&
         (s <= beat || (meter[0] === 3 ? at === 0 || s <= 2 : near((at / beat) % 2, 0)))

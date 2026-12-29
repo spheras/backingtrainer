@@ -176,6 +176,7 @@ export interface TutorPrefs {
   };
   /** false: nothing of Maestro Tutti in this class */ theory?: boolean;
   /** exams put off, and until which day */ exams?: Record<string, number>;
+  /** the exam of playing that has been begun (core/trial.ts) */ trial?: import('./trial').Trial;
   /** lessons about the instrument that are done, and which kind of it one has */ lessons?: string[];
   kind?: string;
   /** how many notes the echo has got to */ echo?: number;

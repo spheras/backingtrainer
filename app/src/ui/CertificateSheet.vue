@@ -56,11 +56,15 @@ function body(): Body {
     return {
       title: t('Certificate'),
       says: [
-        t('has passed the exam of {0}', exam.subject ? t(exam.subject.name) : exam.title),
+        exam.played
+          ? t('has passed the playing exam of course {0}', exam.grade!)
+          : t('has passed the exam of {0}', exam.subject ? t(exam.subject.name) : exam.title),
         [
           (!exam.subject || exam.subject.own) && teacher.value ? teacher.value.instrument.title : '',
-          exam.grade ? t('Grade {0}', exam.grade) : '',
-          t('{0} right answers out of {1}', r.best, r.of),
+          exam.grade && !exam.played ? t('Grade {0}', exam.grade) : '',
+          exam.played
+            ? t('{0} marks out of {1}', r.best, r.of)
+            : t('{0} right answers out of {1}', r.best, r.of),
           honours(r) ? t('with honours') : '',
         ]
           .filter(Boolean)

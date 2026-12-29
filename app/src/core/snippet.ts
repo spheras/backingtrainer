@@ -223,7 +223,7 @@ export function engrave(s: Snippet): string {
       }
       for (const m of ['fine', 'dc', 'ds', 'tocoda'])
         if (is(m))
-          before += `<direction placement="above"><direction-type><words font-weight="bold">${JUMP[m][0]}</words></direction-type><sound ${JUMP[m][1]}/></direction>`;
+          before += `<direction placement="above"><direction-type><words font-weight="bold">${s.bars.flat().some((y) => y.marks?.includes('tocoda')) ? JUMP[m][0].replace('al Fine', 'al Coda') : JUMP[m][0]}</words></direction-type><sound ${JUMP[m][1]}/></direction>`;
       // A hairpin of the exams ends with its bar; one of a lesson, where it says, or at the end
       if (
         wedge &&

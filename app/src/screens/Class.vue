@@ -83,8 +83,10 @@ import {
   why,
   work,
   worksOf,
+  trialId,
 } from '../core/teacher';
-import { putOff, proposed } from '../core/honours';
+import { putOff } from '../core/honours';
+import { titled } from '../core/examiner';
 import { lessons } from '../core/notes';
 import { openBook, topic } from '../core/theory';
 import { able, allow, calendarFile, googleLink, look as look1 } from '../core/remind';
@@ -214,7 +216,7 @@ function leave() {
   leaveClass();
 }
 function put(x: Item) {
-  if (x.is === 'exam') void putOff(proposed.value!);
+  if (x.is === 'exam') void putOff({ id: x.id });
   else void over1(x);
   open.value = null;
 }
@@ -685,6 +687,12 @@ async function tell(by: 1 | -1) {
     /></Sheet>
     <Sheet v-if="sheet === 'unit' && about" :title="about.title" @close="sheet = 'road'">
       <p>{{ about.aim }}</p>
+      <button v-if="about.trial?.length" class="row" @click="go({ exam: trialId(about) })">
+        <Icon name="class" /><span class="grow"
+          ><b>{{ titled(about) }}</b
+          ><small>{{ about.trial.map((x) => x.title).join(' · ') }}</small></span
+        ><Icon name="next" :size="20" />
+      </button>
       <p v-if="about.weeks" class="dim">
         {{ t('It usually takes {0}.', plural(about.weeks, 'week', 'weeks')) }}
       </p>

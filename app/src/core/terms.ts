@@ -78,7 +78,7 @@ export const MARKS: { g: number; mark: Mark; means: string }[] = [
   { g: 1, mark: 'p', means: 'Play softly' },
   { g: 1, mark: 'f', means: 'Play loudly' },
   { g: 1, mark: 'breath', means: 'Breathe here' },
-  { g: 2, mark: 'slur', means: 'Join both notes: the tongue only on the first one' },
+  { g: 2, mark: 'slur', means: 'Join both notes: nothing is heard between them' },
   { g: 2, mark: 'staccato', means: 'Play the note short' },
   { g: 2, mark: 'fermata', means: 'Hold the note longer than what is written' },
   { g: 2, mark: 'accent', means: 'Play the note with more force than the others' },
@@ -239,7 +239,7 @@ export const FACTS: Fact[] = [
       'Two bars that are repeated',
       'Two voices',
     ],
-    'The second one is not tongued again. If the notes are different, it is a slur.',
+    'The second one is not played again. If the notes are different, it is a slur.',
   ),
   fact(
     2,
@@ -422,9 +422,14 @@ export const FACTS: Fact[] = [
   fact(
     4,
     'articulation',
-    'Four notes under a slur. How many times does the tongue strike?',
-    ['Once', 'Four times', 'Twice', 'Never'],
-    'Only on the first one: the same breath carries the others.',
+    'Four notes under a slur. How are they played?',
+    [
+      'Joined, with nothing between them',
+      'Short, and apart from each other',
+      'Each one louder',
+      'As one long note',
+    ],
+    'Only the first one is begun afresh: the others come out of it one after another.',
   ),
   fact(
     5,

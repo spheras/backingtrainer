@@ -34,7 +34,31 @@ const READ: Record<string, (x: object) => unknown> = {
   speech: (x) => speechOf(send(x)),
 };
 
+/** What the guard understands of a schema: whatever else it said would not be looked at */
+const KNOWS =
+  'type enum minimum maximum maxLength minLength pattern items minItems maxItems required properties propertyNames additionalProperties additionalItems description'.split(
+    ' ',
+  );
+const words = (s: any): string[] =>
+  Array.isArray(s)
+    ? s.flatMap(words)
+    : typeof s === 'object'
+      ? [
+          ...Object.keys(s),
+          ...Object.values(s.properties ?? {}).flatMap(words),
+          ...[s.items, s.propertyNames, s.additionalProperties].flatMap((x) => (x ? words(x) : [])),
+        ]
+      : [];
+
 describe('what a library sends', () => {
+  it('is described with nothing that the guard would pass over', () => {
+    const all = import.meta.glob('../src/core/schemas/*.json', { eager: true, import: 'default' });
+    for (const [f, s] of Object.entries(all))
+      expect(
+        [...new Set(words(s))].filter((k) => !KNOWS.includes(k) && !k.startsWith('$') && k !== 'title'),
+        f,
+      ).toEqual([]);
+  });
   it.each(FORMAT.cases as [string, string, object, boolean][])('%s: %s', (what, _, by, good) => {
     const x = change(FORMAT[what as 'card'], by);
     if (good) expect(() => READ[what](x)).not.toThrow();

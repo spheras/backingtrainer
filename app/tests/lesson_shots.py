@@ -1,7 +1,7 @@
 """Photographs every page of the lessons of a teacher, as a student sees them, to look at them before publishing.
 
   python library.py build                                         (in the library of the teacher)
-  python tests/lesson_shots.py ../../tutti-flute/site OUT [lesson ...] [--wide] [--kids]
+  python tests/lesson_shots.py ../../tutti-flute/site OUT [lesson ...] [--wide] [--kids] [--of=recorder]
 
 The built app has to be served (npm run build; npx vite preview --port 4173), or be at BT_URL. Needs Playwright. OUT gets
 <lesson>-<page>.png; and what the page complained about, if it did, is printed."""
@@ -25,6 +25,8 @@ def main():
     words = [x for x in sys.argv[1:] if not x.startswith("--")]
     site, out, only = Path(words[0]).resolve(), Path(words[1]).resolve(), words[2:]
     wide, kids = (f"--{x}" in sys.argv for x in ("wide", "kids"))
+    # A library that is still being written is not in the folder of its name
+    of = next((f"tutti-{x[5:]}" for x in sys.argv if x.startswith("--of=")), "")
     out.mkdir(parents=True, exist_ok=True)
     script = json.loads((site / "teacher/teacher.json").read_text("utf-8"))
     lib = json.loads((site / "library.json").read_text("utf-8"))
@@ -40,7 +42,7 @@ def main():
             body = json.dumps(script).encode()
             lib["teacher"]["files"]["teacher.json"] = len(body)
             a = e.App(p, size=size)
-            own = next(x for x in NAMES if x.split("/")[-2] in str(site))
+            own = next(x for x in NAMES if x.split("/")[-2] in (of or str(site)))
             for x in NAMES:
                 if x != own:
                     a.c.route(x + "**", lambda r: r.fulfill(status=404, body=""))
@@ -65,10 +67,14 @@ def main():
                 g.click("text=20 min")
                 g.click(f".card1:has-text('{NAMES[own]}')")
                 g.click(".prof")
+                g.click("text=Todavía no sé leer")
                 g.click("text=/^Conocer a/")
                 g.click("text=Estoy empezando")
+                g.click("text=Este es mi sitio")
                 g.click("text=De momento no")
                 g.click(".btn:has-text('Empezamos')")
+                g.wait_for_selector(".plan li.lesson")
+                e.only_hers(a)
                 g.click(".tea .go", timeout=60000)
             k = 0
             while True:

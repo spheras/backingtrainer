@@ -7,8 +7,13 @@ const BPM = [0, 76, 76, 72, 72, 72],
   /** where a rhythm is written, and the note with which it is played */ BEAT_NOTE = 71;
 export const paceOf = (r: Rhythm, g: Grade) => (r.beat === 0.5 ? 144 / 2 : r.beat === 1.5 ? 90 : BPM[g]);
 /** Ticks before it: a bar, and two when they are short */
-export const countOf = (r: Rhythm) =>
-  ((r.meter[0] * 4) / r.meter[1] / r.beat) * (r.meter[0] === 2 && r.meter[1] === 4 ? 2 : 1);
+export function countOf(r: Rhythm): number {
+  const full = (r.meter[0] * 4) / r.meter[1],
+    first = r.bars[0]?.reduce((a, b) => a + b.d, 0) ?? full,
+    /** a first bar that is short is an upbeat: what it lacks is counted too */ lacks =
+      r.bars.length > 1 ? Math.max(0, full - first) : 0;
+  return (full * (r.meter[0] === 2 && r.meter[1] === 4 ? 2 : 1) + lacks) / r.beat;
+}
 export function soundOf(r: Rhythm, g: Grade): Heard {
   return {
     bpm: paceOf(r, g),

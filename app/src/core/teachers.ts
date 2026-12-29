@@ -38,6 +38,8 @@ export interface Unit {
   /** the exercises of each strand of the class (core/teaching.ts), in the place of `sound` and `technique` */ practice?: Practice;
   /** the strands of each class of the week, if they are not those of the plan */ week?: string[][];
   /** how many weeks it usually takes */ weeks?: number;
+  /** how fast its exercises are begun, in crotchets a minute: whoever plays them well is asked for more */ tempo?: number;
+  /** the exam of playing that closes it, if it has one: that of the year */ trial?: import('./trial').TrialPart[];
 }
 export type Time = 'class' | 'practice' | 'homework' | 'review';
 /** Something about the instrument itself: how to hold it, how to blow, how some notes are made */
@@ -157,6 +159,7 @@ export interface Page {
     key?: number;
     clef?: Clef;
     bpm?: number;
+    /** a note may go over a beat: syncopations. In a dictation it is known by itself */ across?: boolean;
   };
   /** what was learnt, in some questions. `back`: the page (`id`) where it is explained, for whoever does not know it */
   recap?: (Written & { back?: string })[];
@@ -179,12 +182,15 @@ export interface Page {
     on?: 'staff' | 'keys';
     /** with their signs, all of them on one stave: “F#4” */ names?: string[];
     key?: number;
+    /** which ones they are is not said: it is what the page asks */ secret?: boolean;
+    /** in its octave, and not in any */ exact?: boolean;
   };
   /** questions that the app writes */ drill?: {
     subject: string;
     grade: number;
     long?: number;
     /** only about these things (`by`, in core/exam) */ only?: string[];
+    /** for reading: from this note to that one, and not as far as the grade goes */ notes?: [string, string];
   };
 }
 /** Something of the instrument, as it is drawn for the fingers: a hole, a key, or its body, which nobody presses */
@@ -329,6 +335,14 @@ function told(l: Library, k: Kept): Teacher {
       aim: x(u.aim),
       ...(u.listen && { listen: x(u.listen) }),
       studies: u.studies.map(id),
+      ...(u.trial && {
+        trial: u.trial.map((p) => ({
+          ...p,
+          title: x(p.title),
+          says: x(p.says),
+          of: p.of.map((y) => (y.startsWith('x.') ? y : id(y))),
+        })),
+      }),
       ...(u.practice && {
         practice: Object.fromEntries(
           Object.entries(u.practice).map(([k, l]) => [k, l.map((y) => (y.startsWith('x.') ? y : id(y)))]),

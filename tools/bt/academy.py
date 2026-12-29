@@ -34,6 +34,9 @@ COURSE = lib.record(
                         kind=lib.like(lib.NAME),
                         grade=lib.number(1, 5, "integer"),
                         many=lib.number(1, 12, "integer"),
+                        notes=lib.many(
+                            lib.like("^[A-G][2-7]$"), 2, 2
+                        ),  # for reading: from this note to that one
                     ),
                     8,
                 ),
@@ -76,16 +79,24 @@ def spoken(c):
 
 
 def uneven(music, meter):
-    """The bars that do not have what their time says. The first one may be short, if it begins before the beat."""
+    """The bars that do not have what their time says. The first one may be short, if it begins before the beat, and then the last one is too."""
     if not meter or "|" not in music:
         return
     full = meter[0] * 4 / meter[1]
-    for i, b in enumerate(music.split("|")):
+    l = music.split("|")
+
+    def long(b):
+        return sum(map(lib.lasts, lib.bare(b)))
+
+    for i, b in enumerate(l):
         if new := re.search(r"[\[,](\d+)/(\d+)[],]", b):
             full = int(new[1]) * 4 / int(new[2])
-        long = sum(map(lib.lasts, lib.bare(b)))
-        if abs(long - full) > 1e-6 and not (i == 0 and long < full):
-            yield f"a bar of {long:g} quarters: {b.strip()}"
+        x = long(b)
+        # What an upbeat takes, the last bar gives back
+        if i == len(l) - 1 and abs(long(l[0]) + x - full) < 1e-6:
+            continue
+        if abs(x - full) > 1e-6 and not (i == 0 and x < full):
+            yield f"a bar of {x:g} quarters: {b.strip()}"
 
 
 def faults(c, es, whole=True):

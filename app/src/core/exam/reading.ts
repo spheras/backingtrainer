@@ -14,7 +14,7 @@ const why = (x: Name) => {
     : t('The lines, from below: {0}.', ['E', 'G', 'B', 'D', 'F'].map(tone).join(', '));
 };
 const nameIt: Make = (g, r) => {
-  const [lo, hi] = reach(g),
+  const [lo, hi] = reach(g, r),
     x = at(r.int(g > 3 ? Math.max(lo, row(of('F5'))) : lo, hi)),
     near = [1, -1, 2, -2, 3].map((d) => say(at(row(x) + d)));
   return {
@@ -27,7 +27,7 @@ const nameIt: Make = (g, r) => {
   };
 };
 const findIt: Make = (g, r) => {
-  const [lo, hi] = reach(g),
+  const [lo, hi] = reach(g, r),
     x = at(r.int(lo, hi)),
     others = [1, -1, 2, -2, 3, -3].map((d) => row(x) + d).filter((k) => k >= lo && k <= hi);
   return {
@@ -44,7 +44,7 @@ const findIt: Make = (g, r) => {
 const inKey: Make = (g, r) => {
   const n = r.int(1, KEYS[g]),
     fifths = r.dice() < 0.5 ? n : -n,
-    [lo, hi] = reach(g),
+    [lo, hi] = reach(g, r),
     all = Array.from({ length: hi - lo + 1 }, (_, i) => at(lo + i)),
     touched = all.filter((x) => signature(fifths, x.step)),
     x = { ...(r.dice() < 0.75 ? r.one(touched) : r.one(all)) };
@@ -69,7 +69,7 @@ const inKey: Make = (g, r) => {
 };
 /** An accidental and how far it goes */
 const lasts: Make = (g, r) => {
-  const [lo, hi] = reach(g),
+  const [lo, hi] = reach(g, r),
     k = r.int(lo + 1, hi - 1),
     alter = r.dice() < 0.5 ? 1 : -1,
     x = at(k, alter),
@@ -95,7 +95,7 @@ const lasts: Make = (g, r) => {
 };
 /** A few notes in a row that go somewhere */
 function tune(g: Grade, r: Luck, long: number): Name[] {
-  const [lo, hi] = [reach(g)[0], Math.min(reach(g)[1], row(of(g < 4 ? 'G5' : 'D6')))],
+  const [lo, hi] = [reach(g, r)[0], Math.min(reach(g, r)[1], row(of(g < 4 ? 'G5' : 'D6')))],
     leap = Math.min(4, g + 1);
   let k = r.int(lo + 2, hi - 2);
   const l = [k];
@@ -167,7 +167,7 @@ const byEar: Make = (g, r) => {
     why: t('Follow it with a finger: does it go up or down, by step or by leap?'),
   };
 };
-const twins: Make = (_, r) => {
+const twins: Make = (g, r) => {
   const x = r.one(
       [
         'F#5',
@@ -186,7 +186,10 @@ const twins: Make = (_, r) => {
         'Db5',
         'A#4',
         'Gb5',
-      ].map(of),
+      ]
+        // The double ones are of the last course
+        .filter((n) => g > 4 || !/##|bb/.test(n))
+        .map(of),
     ),
     m = midiOf(x),
     of12 = (y: Name) => ((midiOf(y) % 12) + 12) % 12,

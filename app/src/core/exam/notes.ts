@@ -1,6 +1,6 @@
 import { plural, t, tone } from '../i18n';
 import { LETTERS, parse, spell, type Name, type Snippet } from '../snippet';
-import type { Grade } from './question';
+import type { Grade, Luck } from './question';
 
 /** Notes and keys, as the questions need them */
 export const of = (n: string) => parse(n),
@@ -26,7 +26,7 @@ const REACH: [string, string][] = [
   ['B3', 'E6'],
   ['B3', 'B6'],
 ];
-export const reach = (g: Grade) => REACH[g].map((n) => row(of(n))) as [number, number];
+export const reach = (g: Grade, r?: Luck) => (r?.span ?? REACH[g]).map((n) => row(of(n))) as [number, number];
 export const KEYS = [0, 1, 2, 3, 5, 6],
   MAJORS = ['C♭', 'G♭', 'D♭', 'A♭', 'E♭', 'B♭', 'F', 'C', 'G', 'D', 'A', 'E', 'B', 'F♯', 'C♯'],
   MINORS = ['A♭', 'E♭', 'B♭', 'F', 'C', 'G', 'D', 'A', 'E', 'B', 'F♯', 'C♯', 'G♯', 'D♯', 'A♯'],

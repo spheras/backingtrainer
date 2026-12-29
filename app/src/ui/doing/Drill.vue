@@ -15,7 +15,7 @@ const tool = useTool(),
   grade = Math.max(1, Math.min(5, p.of.grade)) as Grade,
   goal = p.of.long ?? 5,
   make = (before?: ReturnType<typeof another>) =>
-    another(subject, grade, aboutFor(grade), before, Math.random, p.of.only),
+    another(subject, grade, aboutFor(grade), before, Math.random, p.of.only, p.of.notes),
   q = ref(make()),
   given = ref<Given>({}),
   shown = ref(false),

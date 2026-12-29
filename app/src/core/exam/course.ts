@@ -30,13 +30,11 @@ export function partIn(id: string): { grade: Grade; part?: Part } | null {
 }
 /** The highest rung of each ladder whose matter belongs to a course, or to one before */
 export function rungFor(l: Ladder, g: Grade, courseOf: (topic: string) => number | undefined): number {
-  const all = l === 'rhythm' ? RHYTHM : READING;
-  let top = 1;
-  all.forEach((r, i) => {
-    // What has no topic is everything together: for the last two courses
-    if ((r.topic ? (courseOf(r.topic) ?? 9) : 4) <= g) top = i + 1;
-  });
-  return top;
+  // A page of a rung has everything of those before it in it: as far as there is nothing of a later course
+  const late = (l === 'rhythm' ? RHYTHM : READING).findIndex(
+    (r) => (r.topic ? (courseOf(r.topic) ?? 9) : 4) > g,
+  );
+  return late < 0 ? (l === 'rhythm' ? RHYTHM : READING).length : Math.max(1, late);
 }
 
 /** Something that is written by hand */

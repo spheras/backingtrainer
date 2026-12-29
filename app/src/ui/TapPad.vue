@@ -88,7 +88,8 @@ async function begin() {
 function follow() {
   frame = requestAnimationFrame(follow);
   const now = (performance.now() - from) / 1000,
-    b = Math.floor(now / each.value);
+    // An upbeat begins inside a bar, and perhaps inside a beat
+    b = now < 0 ? -1 : Math.floor(now / each.value + ((h.value.count ?? 0) % (h.value.bar ?? 4)) + 1e-6);
   if (b !== beat.value) beat.value = b;
   if (live?.pass(now).length) {
     drum.value?.missed();

@@ -63,6 +63,18 @@ How hard the scores are is not written anywhere: it is the last step of each lad
 
 With the last part the course is **accredited**, and all those before it: their topics count as settled for every teacher, the training goes on from the next step, and there is a certificate. Nothing is ever taken away by failing, and nobody has to take it: seeing the lessons, or saying “this one I know”, still opens the same doors.
 
+## The exam of playing
+
+`core/trial.ts` (the lots and the marks, pure), `core/examiner.ts` and `ui/exam/PlayingExam.vue`. A year of an instrument is closed by playing, and not by answering questions about it. The teacher writes the parts in the last unit of the year (`trial`, in `teacher.json`): scales, long notes, a study, a work, something at sight; with what may come in each and what it is worth, a hundred in all.
+
+- **It is drawn**, and it is drawn again each time that it is taken.
+- **It is played at the stand**, as everything else: with its accompaniment, and marked by what the microphone hears (`markIn`). For whoever plays without the microphone, by what they say themselves: “clean”, “some mistakes”, “lost”.
+- **A slip is not a failure**: of each thing, the best of the first three times. At sight, only the first.
+- **On as many days as one needs.** What is played for the exam is practice too, and counts as such.
+- With 60 it is passed, and with 90 it has honours; there is a certificate. If not, it says what is left to work on, and lots are drawn again whenever one likes.
+- What cannot be played on this device (a piece that is not there) takes nothing from anybody.
+- It is proposed when the rest of the unit is done. The unit is over with it, or with “I know this already”: nobody is held back.
+
 ## Prizes
 
 - A **certificate** for each exam and for each work with a pass, and a **diploma** for a whole grade. It is an image with the name of the student, to save, share or print. It is something between the student and the app: it has no official value, and nothing in it pretends otherwise.
@@ -70,11 +82,11 @@ With the last part the course is **accredited**, and all those before it: their 
 
 ## The teacher proposes them
 
-With a teacher of an instrument, when half of the units of a level are done, the class shows an exam of that grade, one at a time. “Later” leaves it for a week. Never two, and never before the music.
+With a teacher of an instrument, when half of the units of a level are done, the class shows an exam of that grade, one at a time; and that of playing, when it is the only thing left in its unit. “Later” leaves it for a week. Never two, and never before the music.
 
 ## What hangs for ever
 
-The ids: `theory.1`, `course.3.reading.1`, `positions-flute.2`, `tutti-flute:playing`. If the questions of an exam change so much that it is another one, give it another id.
+The ids: `play-tutti-flute.famous-tunes` (the unit that brings it), `theory.1`, `course.3.reading.1`, `positions-flute.2`, `tutti-flute:playing`. If the questions of an exam change so much that it is another one, give it another id.
 
 ## Left for later
 

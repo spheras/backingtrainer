@@ -77,6 +77,10 @@ They are scores like any other: they are engraved, they have a speed, loops, a m
 
 A unit is over with four of its strands played in it (or all of them, if there are fewer), one study and one work that go well, or when one says “I know this already”. What was made on the day counts as one exercise whichever notes it had.
 
+An exercise that has never been played begins at the `tempo` of its unit, and not at that of its page: the same scale goes slower in the first year than in the last. From then on, at the speed at which one left it.
+
+A year is closed with an **exam of playing** (`trial`), whose parts, lots and marks are written by the teacher and carried out by the app: [exams.md](exams.md#the-exam-of-playing).
+
 ## What has to be known before
 
 `needs`, in a unit and in a lesson: topics of the theory of Maestro Tutti, which is the first course for every instrument. A unit cannot need a topic of a year later than its own, and the checker says so; so the two courses cannot come apart without somebody noticing. What each year has on both sides: [curriculum.md](curriculum.md). The app shows what is missing, and a door to it; nothing is closed (`theory.md`, *One thing on top of another*).
@@ -106,4 +110,3 @@ They were there already, and they are part of the same box:
 - A strand of **pages of sound and body** without a score: the head joint alone, breathing. Today they are lessons.
 - Trills and mordents as a tool, and harmonics with their own fingering.
 - That the teacher says a sentence of their own about an exercise made on the day, and not only about its strand.
-- A speed for each year: today a scale begins at the speed of its length.

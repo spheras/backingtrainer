@@ -202,6 +202,8 @@ DOING = dict(  # what is done in a page of a lesson: one of these, or nothing (d
         on={"enum": ["staff", "keys"]},
         names=many(like("^[A-G](#|b)?[4-5]$"), 8, 2),  # with their signs, and all of them on one stave
         key=number(-7, 7, "integer"),
+        secret=YES,  # which ones they are is not said: it is what is asked
+        exact=YES,  # in its octave
     ),
     drill=record(
         "subject grade",
@@ -209,6 +211,7 @@ DOING = dict(  # what is done in a page of a lesson: one of these, or nothing (d
         grade=number(1, 5, "integer"),
         long=number(1, 10, "integer"),
         only=many(like(NAME), 6, 1),  # these kinds of question (`by`, in app/src/core/exam)
+        notes=many(like("^[A-G][2-7]$"), 2, 2),  # for reading: from this note to that one, at least five
     ),
     tell=record(  # music on the wall, that is explained without hurry: it stays there, and what is spoken of lights up
         "music beats",
@@ -275,13 +278,14 @@ DOING = dict(  # what is done in a page of a lesson: one of these, or nothing (d
         "meter bars figures",
         meter=many(number(1, 16, "integer"), 2, 2),
         bars=number(1, 8, "integer"),
-        figures=many(number(-4, 6), 10, 1),  # in quarters; a rest, if negative
+        figures=many(number(-4, 6), 10, 1),  # in quarters; a rest, if negative; 0.3333, the quaver of a triplet
         given=many(number(-4, 6), 32, 1),  # those that are there from the beginning
         like=like(MUSIC),  # a dictation: this is heard, and has to be written
         notes=many(like("^[A-G](#|b)?[2-7]$"), 10, 2),  # for a tune, from the lowest one
         key=number(-7, 7, "integer"),
         clef={"enum": ["G", "F", "C", "G8"]},
         bpm=number(30, 240),
+        across=YES,  # a note may go over a beat
     ),
     recap=many(  # what was learnt; `back`, the page (`id`) where it is explained
         record("ask say", **QUESTION, back=like(NAME)), 10, 2
@@ -557,6 +561,20 @@ SCHEMAS = {
                 },
                 week=many(many(like(NAME), 8, 1), 7, 1),  # its own, if it is not that of `plan`
                 weeks=number(1, 12, "integer"),  # how many it usually takes
+                tempo=number(30, 160),  # how fast its exercises are begun, in crotchets a minute
+                trial=many(  # the exam of playing that closes a year: what may come, and what it is worth
+                    record(
+                        "title says of marks",
+                        title=text(40, 1),
+                        says=text(240, 1),
+                        of=many(like(ID), 40, 1),
+                        draw=number(1, 6, "integer"),  # how many of them
+                        marks=number(1, 100, "integer"),
+                        once={"enum": [True]},  # at sight: only the first time counts
+                    ),
+                    10,
+                    2,
+                ),
             ),
             200,
         ),
@@ -1748,10 +1766,10 @@ def undone(s, l, parts, known, i):
         if (
             "like" in w
             and "given" in w
-            and list(map(silent, bare(w["like"])))[: len(w["given"])] != w["given"]
+            and [round(silent(x), 3) for x in bare(w["like"])][: len(w["given"])] != [round(x, 3) for x in w["given"]]
         ):
             return "write: what is given is not how the dictation begins"
-        if "like" in w and (lost := set(map(silent, bare(w["like"]))) - set(w["figures"])):
+        if "like" in w and (lost := {round(silent(x), 3) for x in bare(w["like"])} - {round(x, 3) for x in w["figures"]}):
             return f"write: the dictation has {lost}, and it is not among the figures"
         bar, (n, of) = w["meter"][0] * 4 / w["meter"][1], w["meter"]
         beat = 1.5 if of == 8 and n % 3 == 0 else 4 / of
@@ -1818,6 +1836,9 @@ def spoken(x):
         yield from (s["title"], s["purpose"])
     for s in x.get("plan", {}).get("strands", ()):
         yield from (s["title"], s["why"])
+    for u in x["course"]:
+        for p in u.get("trial", ()):
+            yield from (p["title"], p["says"])
     yield from x.get("notes", {}).values()
     for l in x.get("words", {}).values():
         yield from l
@@ -1832,6 +1853,7 @@ def uses(x):
             *u["studies"],
             *u["works"],
             *(k for l in u.get("practice", {}).values() for k in l),
+            *(k for p in u.get("trial", ()) for k in p["of"]),
             *([u["duet"]] if "duet" in u else []),
         )
     yield from (s["id"] for s in x.get("path", {}).get("steps", ()))
@@ -1853,6 +1875,16 @@ def unplanned(t):
     for where, w in (("plan", (plan or {}).get("week")), *((u["id"], u.get("week")) for u in units)):
         if lost := next((s for d in w or () for s in d if s not in strands), None):
             return f"{where}: week: there is no strand {lost}"
+    for u in units:
+        for p in u.get("trial", ()):
+            if len(set(p["of"])) < max(len(p["of"]), p.get("draw", 1)):
+                return (
+                    f"course: {u['id']}: trial, {p['title']}: the same thing twice, or fewer than are drawn"
+                )
+            if any(k.startswith("x.") and "." + "hard." in k for k in p["of"]):
+                return f"course: {u['id']}: trial, {p['title']}: “hard” is not there every day"
+        if "trial" in u and (n := sum(p["marks"] for p in u["trial"])) != 100:
+            return f"course: {u['id']}: the marks of its trial add up to {n}, and not to 100"
     for u in units:
         taught |= {n + up for l in u.get("lessons", ()) for n in notes.get(l, ())}
         for s, l in u.get("practice", {}).items():

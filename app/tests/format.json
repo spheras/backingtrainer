@@ -198,6 +198,66 @@
     ["teacher", "as it should be", {}, true],
     [
       "teacher",
+      "the parts of the class, and the exam of the year",
+      {
+        "plan": {
+          "strands": [{ "id": "sound", "title": "Sound", "why": "Before the rest." }],
+          "week": [["sound"]]
+        },
+        "course": [
+          {
+            "id": "one",
+            "level": 1,
+            "title": "One",
+            "aim": "The first tune.",
+            "sound": [],
+            "technique": [],
+            "studies": [],
+            "works": ["study-1"],
+            "lessons": ["how-to-hold-it", "b"],
+            "tempo": 60,
+            "practice": { "sound": ["x.hold.new.long"] },
+            "trial": [
+              { "title": "A tune", "says": "Whole.", "of": ["study-1"], "marks": 60 },
+              { "title": "At sight", "says": "Once.", "of": ["x.tune.known.1"], "marks": 40, "once": true }
+            ]
+          }
+        ]
+      },
+      true
+    ],
+    [
+      "teacher",
+      "read at sight, or not",
+      {
+        "plan": {
+          "strands": [{ "id": "sound", "title": "Sound", "why": "Before the rest." }],
+          "week": [["sound"]]
+        },
+        "course": [
+          {
+            "id": "one",
+            "level": 1,
+            "title": "One",
+            "aim": "The first tune.",
+            "sound": [],
+            "technique": [],
+            "studies": [],
+            "works": ["study-1"],
+            "lessons": ["how-to-hold-it", "b"],
+            "tempo": 60,
+            "practice": { "sound": ["x.hold.new.long"] },
+            "trial": [
+              { "title": "A tune", "says": "Whole.", "of": ["study-1"], "marks": 60 },
+              { "title": "At sight", "says": "Once.", "of": ["x.tune.known.1"], "marks": 40, "once": "yes" }
+            ]
+          }
+        ]
+      },
+      false
+    ],
+    [
+      "teacher",
       "only what is needed",
       { "voice": null, "places": null, "path": null, "notes": null, "words": null, "rules": null },
       true

@@ -54,9 +54,19 @@ function set(s: number) {
 function put() {
   if (won.value || at.value >= want.length) return;
   const w = want[at.value];
-  // Any of its places is right: the question is which note it is
-  if (here.value % 7 !== step(w) % 7) {
+  // Any of its places is right, unless it is said: the question is which note it is
+  const other = here.value % 7 !== step(w) % 7;
+  if (other || (p.of.exact && here.value !== step(w))) {
     told.value = true;
+    if (!other)
+      return emit(
+        'say',
+        here.value < step(w)
+          ? t('That is its name, but this one is higher: look for it further up.')
+          : t('That is its name, but this one is lower: look for it further down.'),
+      );
+    if (p.of.secret)
+      return emit('say', t('That is {0}, and it is not the one. Count again.', name(midi(here.value))));
     return emit('say', t('There lives {0}. Look for {1}.', name(midi(here.value)), name(w)));
   }
   won.value = true;
@@ -92,7 +102,7 @@ onBeforeUnmount(() => clearTimeout(wait));
     <div class="top1">
       <Count :at="at" :of="want.length" />
       <p v-if="at < want.length" class="asked">
-        <b>{{ name(want[at]) }}</b>
+        <b>{{ of.secret ? '?' : name(want[at]) }}</b>
       </p>
     </div>
     <div class="pp">

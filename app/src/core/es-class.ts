@@ -162,6 +162,7 @@ export const CLASS: Record<string, string> = {
   'Now, the whole thing': 'Ahora, entera',
   /* Homework */
   Homework: 'Deberes',
+  Practice: 'Práctica',
   'Bar {0}, at {1}%': 'Compás {0}, al {1} %',
   'Bars {0} to {1}, at {2}%': 'Compases {0} a {1}, al {2} %',
   'Whole, at {0}%': 'Entera, al {0} %',
@@ -443,4 +444,27 @@ export const CLASS: Record<string, string> = {
   'Slowly, and then twice as fast': 'Despacio, y luego el doble de rápido',
   week: 'semana',
   weeks: 'semanas',
+  'Exam of playing, course {0}': 'Examen de tocar, curso {0}',
+  'Passed, {0}! And what you have played is yours for ever.':
+    '¡Aprobado, {0}! Y lo que has tocado ya es tuyo para siempre.',
+  'Not yet, and nothing is lost: now you know what to work on. We draw again whenever you like.':
+    'Todavía no, y no se pierde nada: ahora sabes qué trabajar. Volvemos a sortear cuando quieras.',
+  'One thing at a time, in the order you like. It can be on more than one day.':
+    'Cada cosa a su tiempo, en el orden que quieras. Puede ser en más de un día.',
+  'You have passed it. You can take it again whenever you like.':
+    'Lo tienes aprobado. Puedes repetirlo cuando quieras.',
+  'The exam of the course is played. I draw what you play, I listen to you, and with {0} out of a hundred you pass.':
+    'El examen del curso se toca. Yo sorteo lo que tocas, te escucho, y con {0} de cien apruebas.',
+  '{0} are needed': 'Hacen falta {0}',
+  '{0} marks': '{0} puntos',
+  'Never seen: it is read only once': 'Nunca vista: se lee una sola vez',
+  'It counts the best of the first three times': 'Cuenta la mejor de las tres primeras veces',
+  'Without the microphone, you say how each thing went. With it, the marks are given by what is heard.':
+    'Sin el micrófono, tú dices cómo ha ido cada cosa. Con él, la nota sale de lo que se oye.',
+  'Draw again': 'Volver a sortear',
+  'Draw what I play': 'Sortear lo que toco',
+  'Scales, a study, a work and something at sight: what closes each course.':
+    'Escalas, un estudio, una obra y algo a primera vista: lo que cierra cada curso.',
+  'You have done all of this course: play it for me.': 'Has hecho todo este curso: tócalo para mí.',
+  Playing: 'Tocar',
 };

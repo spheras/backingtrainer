@@ -31,6 +31,12 @@ export const LESSONS: Record<string, string> = {
   'Something else comes before that.': 'Antes de eso va otra cosa.',
   'That is not the first thing.': 'Eso no es lo primero.',
   'Everything in its place!': '¡Cada cosa en su sitio!',
+  'That is {0}, and it is not the one. Count again.': 'Eso es {0}, y no es la que buscamos. Vuelve a contar.',
+  'That is its name, but this one is higher: look for it further up.':
+    'Se llama así, pero esta es más aguda: búscala más arriba.',
+  'That is its name, but this one is lower: look for it further down.':
+    'Se llama así, pero esta es más grave: búscala más abajo.',
+  'Touch what lights up on the drawing, and it sounds.': 'Toca lo que se enciende en el dibujo y sonará.',
   'There lives {0}. Look for {1}.': 'Ahí vive {0}. Busca {1}.',
   'Note {0}': 'Nota {0}',
   'Hear all of it': 'Oírlo todo',
@@ -262,9 +268,9 @@ export const LESSONS: Record<string, string> = {
   'As it is written': 'Como está escrito',
   'That is it! Each bar has what it should.': '¡Eso es! Cada compás tiene lo que debe.',
   'Look at bar {0}, counting from the beginning of the line: its beats add up to {1}, and they should be {2}.':
-    'Mira el compás {0}, contando desde el principio de la línea: sus tiempos suman {1}, y deberían sumar {2}.',
+    'Mira el compás {0}, contando desde el principio de la línea: sus pulsos suman {1}, y deberían sumar {2}.',
   'Touch a note to put a bar line before it. Touch it again to take it away. Count the beats!':
-    'Toca una nota para poner una barra de compás delante. Si la tocas otra vez, se quita. ¡Cuenta los tiempos!',
+    'Toca una nota para poner una línea divisoria delante. Si la tocas otra vez, se quita. ¡Cuenta los pulsos!',
   'Is it right?': '¿Está bien?',
   'Both at once, and each one in its place!': '¡Los dos a la vez, y cada uno en su sitio!',
   'The rhythm was right. The beat got lost: do the beat alone for a while, and then add the other.':

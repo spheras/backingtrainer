@@ -3227,6 +3227,119 @@ PUT = """([sessions, states]) => new Promise((ok, no) => { const r = indexedDB.o
     for (const s of sessions) t.objectStore('sessions').add({ ...s, profile }); for (const s of states) t.objectStore('states').put({ ...s, profile, key: `${profile}/${s.piece}` }) }; t.oncomplete = () => { d.close(); ok() } } })"""
 
 
+def teaching(a):
+    "a teacher who says how the class is shared out: its parts, with exercises made on the day; and the year that is closed by playing, with lots, marks and a certificate"
+    g = a.g
+    f = FLUTE / "teacher/teacher.json"
+    mine = json.loads(f.read_text("utf-8"))
+    first = {
+        **mine["course"][0],
+        "lessons": ["first-b", "b-a-g"],
+        "sound": [],
+        "technique": [],
+        "studies": [],
+        "works": ["tres-notas"],
+        "practice": {
+            "sound": ["x.hold.G4-A4-B4.long"],
+            "fingers": ["x.change.A4-B4.legato"],
+        },
+        "trial": [
+            {
+                "title": "Two exercises",
+                "says": "The change of fingers, even.",
+                "of": ["x.hold.G4-A4-B4.long", "x.change.A4-B4.legato"],
+                "draw": 2,
+                "marks": 40,
+            },
+            {"title": "A tune", "says": "Whole.", "of": ["tres-notas"], "marks": 40},
+            {
+                "title": "At sight",
+                "says": "Once, and without stopping.",
+                "of": ["x.tune.known.1"],
+                "marks": 20,
+                "once": True,
+            },
+        ],
+    }
+    first.pop("duet", None)
+    mine["course"][0] = first
+    mine["plan"] = {
+        "strands": [
+            {"id": "sound", "title": "Sound", "why": "Before anything else."},
+            {"id": "fingers", "title": "Fingers", "why": "Slowly."},
+        ]
+    }
+    body = json.dumps(mine).encode()
+    lib = json.loads((FLUTE / "library.json").read_text("utf-8"))
+    lib["teacher"]["files"]["teacher.json"] = len(body)
+    a.flute(
+        change={"teacher/teacher.json": body, "library.json": json.dumps(lib).encode()}
+    )
+    g.set_viewport_size({"width": 360, "height": 740})
+    a.enter(teacher=True)
+    g.wait_for_selector(".plan")
+    only_hers(a)
+    plan = g.inner_text(".plan")
+    # Nobody begins in the first unit here: a strand that is not named goes on with what the last one said
+    assert -1 < plan.find("Before anything else.") < plan.find("Slowly."), plan
+    assert "Notas largas" in plan and "De una nota a otra" in plan, plan
+    fits(a, "teaching-class")
+
+    def played(*ids, mark=9.2, ago=0):
+        "as if they had been played, and heard"
+        now = time.time() * 1000 - ago
+        g.evaluate(
+            PUT,
+            [
+                [
+                    {
+                        "piece": i,
+                        "title": i,
+                        "at": now + k,
+                        "seconds": 40,
+                        "rate": 1,
+                        "from": 0,
+                        "to": 7,
+                        "completed": True,
+                        "solo": False,
+                        "loops": 0,
+                        "rating": "clean" if mark > 8 else "lost",
+                    }
+                    for k, i in enumerate(ids)
+                ],
+                [],
+            ],
+        )
+        g.reload()
+
+    # The exam is in the hall, and its parts are said before one sits it
+    by_oneself(g, "Exámenes")
+    g.click("text=Examen de tocar, curso 1")
+    g.wait_for_selector("text=Sortear lo que toco")
+    fits(a, "teaching-before")
+    g.click("text=Sortear lo que toco")
+    g.wait_for_selector(".panel .row >> nth=3")
+    assert g.locator(".panel .row").count() == 4
+    fits(a, "teaching-drawn")
+    # What was made on the day has its notes from now on, and it is played at the stand
+    g.click(".panel:has-text('At sight') .row")
+    g.wait_for_selector(".stand .sheet svg, .stand svg", timeout=30000)
+    a.shot("teaching-stand")
+    g.go_back()
+    g.wait_for_selector(".panel .row")
+    sight = next(x["trial"]["picks"][2][0] for x in a.db("kv") if x.get("trial"))
+    assert sight.startswith("x.tune.") and "known" not in sight, sight
+    played("x.hold.G4-A4-B4.long", "x.change.A4-B4.legato", "tres-notas", sight)
+    by_oneself(g, "Exámenes")
+    g.click("text=Examen de tocar, curso 1")
+    g.wait_for_selector("text=Examen aprobado")
+    fits(a, "teaching-passed")
+    g.click("text=Tu certificado")
+    g.wait_for_selector("dialog[open]")
+    fits(a, "teaching-paper")
+    assert g.locator("dialog[open] img, dialog[open] canvas, dialog[open] svg").count()
+
+
 def past(a, days, pieces):
     "practice of other days, stored as the versions before the tutor did: without names, laps or anything new"
     now = time.time() * 1000
@@ -6555,6 +6668,7 @@ ALL = [
     teacher,
     leads,
     week,
+    teaching,
     remind,
     memory,
     nursery,

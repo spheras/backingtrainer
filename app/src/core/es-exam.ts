@@ -126,6 +126,8 @@ export const EXAM: Record<string, string> = {
   Diploma: 'Diploma',
   'awarded to': 'concedido a',
   'has passed the exam of {0}': 'por aprobar el examen de {0}',
+  'has passed the playing exam of course {0}': 'por aprobar el examen de tocar del curso {0}',
+  '{0} marks out of {1}': '{0} puntos de {1}',
   '{0} right answers out of {1}': '{0} aciertos de {1}',
   'with honours': 'con matrícula de honor',
   'has passed all the exams of grade {0}': 'por aprobar todos los exámenes del grado {0}',
@@ -234,7 +236,7 @@ export const EXAM: Record<string, string> = {
     'Contando nombres, {0}; contando semitonos, {1}: {2}.',
   'Which note is the {0} of {1}?': '¿Qué nota es la {0} de {1}?',
   'It is degree {0} of the scale: {1}.': 'Es el grado {0} de la escala: {1}.',
-  'Which key is the relative of {0}?': '¿Cuál es el tono relativo de {0}?',
+  'Which key is the relative of {0}?': '¿Cuál es la tonalidad relativa de {0}?',
   'They have the same key signature, and the minor one begins three semitones below.':
     'Tienen la misma armadura, y la menor empieza tres semitonos más abajo.',
   'What kind of chord is this, note by note?': '¿Qué clase de acorde es este, tocado nota a nota?',
@@ -327,7 +329,7 @@ export const EXAM: Record<string, string> = {
   'Play softly': 'Tocar suave',
   'Play loudly': 'Tocar fuerte',
   'Breathe here': 'Respirar aquí',
-  'Join both notes: the tongue only on the first one': 'Unir las dos notas: la lengua solo en la primera',
+  'Join both notes: nothing is heard between them': 'Unir las dos notas: entre ellas no se oye nada',
   'Play the note short': 'Tocar la nota corta',
   'Hold the note longer than what is written': 'Alargar la nota más de lo que está escrito',
   'Play the note with more force than the others': 'Tocar la nota con más fuerza que las demás',
@@ -453,8 +455,8 @@ export const EXAM: Record<string, string> = {
   'Two different notes in one breath': 'Dos notas distintas en un solo aire',
   'Two bars that are repeated': 'Dos compases que se repiten',
   'Two voices': 'Dos voces',
-  'The second one is not tongued again. If the notes are different, it is a slur.':
-    'La segunda no se vuelve a picar. Si las notas son distintas, es una ligadura de expresión.',
+  'The second one is not played again. If the notes are different, it is a slur.':
+    'La segunda no se vuelve a tocar. Si las notas son distintas, es una ligadura de expresión.',
   'Where is it best to breathe?': '¿Dónde es mejor respirar?',
   'At the end of a phrase, or after a long note': 'Al final de una frase, o después de una nota larga',
   'In the middle of a slur': 'En medio de una ligadura',
@@ -542,14 +544,13 @@ export const EXAM: Record<string, string> = {
   'That of the fourth degree': 'El del cuarto grado',
   'That of the second degree': 'El del segundo grado',
   'A bar with one beat too many': 'Un compás al que le sobra un pulso',
-  'Four notes under a slur. How many times does the tongue strike?':
-    'Cuatro notas bajo una ligadura. ¿Cuántas veces se da con la lengua?',
-  Once: 'Una',
-  'Four times': 'Cuatro',
-  Twice: 'Dos',
-  Never: 'Ninguna',
-  'Only on the first one: the same breath carries the others.':
-    'Solo en la primera: el mismo aire lleva a las demás.',
+  'Four notes under a slur. How are they played?': 'Cuatro notas bajo una ligadura. ¿Cómo se tocan?',
+  'Joined, with nothing between them': 'Unidas, sin nada entre ellas',
+  'Short, and apart from each other': 'Cortas y separadas',
+  'Each one louder': 'Cada una más fuerte',
+  'As one long note': 'Como una sola nota larga',
+  'Only the first one is begun afresh: the others come out of it one after another.':
+    'Solo la primera empieza de nuevo: las demás salen de ella una tras otra.',
   'What is an appoggiatura?': '¿Qué es una apoyatura?',
   'A note that leans on the beat and then moves by step':
     'Una nota que se apoya en el pulso y luego pasa a la de al lado',

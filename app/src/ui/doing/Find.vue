@@ -100,7 +100,11 @@ function tap(id: string) {
           ? t('Look for all of them on the drawing, in any order, and touch them.')
           : of.hidden
             ? t('Look for it on the drawing and touch it. Nothing lights up unless you go wrong.')
-            : t('Touch what lights up on the drawing. Then do the same with your fingers on the instrument.')
+            : s.keys && !hands
+              ? t('Touch what lights up on the drawing, and it sounds.')
+              : t(
+                  'Touch what lights up on the drawing. Then do the same with your fingers on the instrument.',
+                )
       "
     />
     <div class="top1">

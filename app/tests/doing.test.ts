@@ -65,6 +65,21 @@ describe('what is done in a lesson', () => {
     expect(go(0)).toBe(true);
     for (let at = 0; at < 3; at += 0.5) expect(refused(six, at, 0.5)).toBeNull();
   });
+  it('writes triplets, that are not mixed with halves in a beat', () => {
+    const T = 1 / 3;
+    expect(refused([2, 4], 0, T)).toBeNull();
+    expect(refused([2, 4], T, 0.5)).toBe('beat');
+    expect(refused([2, 4], 0.5, T)).toBe('beat');
+    expect(refused([2, 4], T, 2 * T)).toBeNull();
+    expect(refused([2, 4], 2 * T, 1)).toBe('beat');
+    expect(barred([2, 4], [T, T, T, 1, 0.5, 0.5])).toEqual([
+      [T, T, T, 1],
+      [0.5, 0.5],
+    ]);
+    expect(lineOf([2, 4], [T, T, T, 1, 2 * T, T], ['G4', 'A4', 'B4', 'C5', 'G4', 'G4'])).toBe(
+      'G4:0.5t A4:0.5t B4:0.5t C5:1 | G4:1t G4:0.5t',
+    );
+  });
   it('writes down what was put in the bars', () => {
     expect(barred([6, 8], [1, 0.5, 1.5, -0.5])).toEqual([[1, 0.5, 1.5], [-0.5]]);
     expect(lineOf([6, 8], [1, 0.5, 1.5, -0.5, 1], ['G4', 'A4', 'B4', 'C5'])).toBe(

@@ -212,9 +212,21 @@ const turns = computed<Turn[]>(() => {
 export const strandOf = (s: Step) =>
   s.strand ? teacher.value?.plan?.strands.find((x) => x.id === s.strand) : undefined;
 export const labelOf = (s: Step) => strandOf(s)?.title ?? t(KINDS[s.kind]);
+/** The exam of playing that closes a unit, among the results of the student */
+export const trialId = (u: Unit) => `play-${teacherId.value}.${u.id}`;
+/** One of its exercises with the notes of today, if it can be made */
+export const ready = (u: Unit, id: string): string | null =>
+  made([id], hasIn(taughtBy(u), stubborn.value), day()).find((m) =>
+    isDrill(m.id) ? exists(m.id) : there(m.id),
+  )?.id ?? null;
+/** All that is practised in it is done; if it has an exam, that is what is left. One without music yet, as the first of all, is its lessons. */
+export const worked = (u: Unit) =>
+  progressOf(u).whole && (u.studies.length + u.works.length > 0 || !leftIn(u).length);
 export const over = (u: Unit) =>
   log.value.known.includes(u.id) ||
-  (kids.value ? grown(u, leftIn(u).length, there, (id) => stateOf(id).stars) : progressOf(u).whole);
+  (kids.value
+    ? grown(u, leftIn(u).length, there, (id) => stateOf(id).stars)
+    : worked(u) && (!u.trial?.length || !!profile.value?.exams?.[trialId(u)]?.at));
 export const unit = computed(() =>
   course.value.length ? current(course.value, log.value.from, over) : null,
 );
@@ -475,10 +487,15 @@ watch(
   () => teaching.value && !kids.value && half.value && !week.value.held.includes(day()),
   (yes) => yes && void saveTutor({ week: { ...week.value, held: [...week.value.held, day()] } }),
 );
+const gentle = (tempo: number, bpm = tempo) =>
+  Math.min(1, Math.max(0.5, Math.round((tempo / bpm) * 20) / 20));
 /** The speed to play it at: the one that suits, for what is studied; the last one, for the exercises */
 export const pace = (piece: string) => {
   const s = today.value.steps.find((x) => x.piece === piece);
   if (s?.rate) return s.rate;
+  // The exercises of a year have their speed, whatever they are: a scale of one octave goes slower in the first than in the last
+  if (isDrill(piece) && unit.value?.tempo && !stateOf(piece).plays)
+    return gentle(unit.value.tempo, card(piece)?.bpm);
   const p = isDrill(piece) ? null : proposal(piece);
   return p ? speedOf(p) : stateOf(piece).rate;
 };

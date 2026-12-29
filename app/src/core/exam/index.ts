@@ -33,6 +33,7 @@ export interface Exam {
   /** one more, to practise */ another: (before?: Question) => Question;
   /** the topic of the class of theory that it closes (topic.ts): it has no certificate */ topic?: string;
   /** it is a part of the exam of a course (course.ts) */ part?: Grade;
+  /** it is played, and not asked: marks out of a hundred (core/trial.ts) */ played?: boolean;
 }
 
 export const keyIn = (q: Question) => JSON.stringify([q.ask, q.music ?? q.heard ?? q.midi]);
@@ -70,9 +71,11 @@ export function another(
   before?: Question,
   dice: Dice = Math.random,
   /** only these kinds */ only?: string[],
+  /** from this note to that one */ notes?: [string, string],
 ): Question {
   const r = new Luck(dice),
     bag = only?.map((x) => subject.by[x]) ?? subject.plan[grade].flatMap(([m, n]) => Array<Make>(n).fill(m));
+  r.span = notes;
   for (let k = 0; ; k++) {
     const q = r.one(bag)(grade, r, about);
     if (q && (k > 60 || !before || (keyIn(q) !== keyIn(before) && (!!only || q.topic !== before.topic))))

@@ -21,14 +21,16 @@ import { back, go, route, tab } from '../core/nav';
 import { kind } from '../core/notes';
 import { LEVELS } from '../core/practice';
 import { profile } from '../core/state';
-import { hired } from '../core/teacher';
+import { hired, trialId } from '../core/teacher';
 import { partIn } from '../core/exam/course';
+import { resultIn, titled, trialIn, trials } from '../core/examiner';
 import { askedIn, handIn, testOf } from '../core/theory';
 import { dress, instrument, teacher } from '../core/teachers';
 import { engine } from '../audio/engine';
 import { warmUp } from '../score/client';
 import CertificateSheet from '../ui/CertificateSheet.vue';
 import CourseExam from '../ui/exam/CourseExam.vue';
+import PlayingExam from '../ui/exam/PlayingExam.vue';
 import Paper from '../ui/exam/Paper.vue';
 import Icon from '../ui/Icon.vue';
 import Question from '../ui/Question.vue';
@@ -38,7 +40,8 @@ import WorkMark from '../ui/WorkMark.vue';
 import type { Pose } from '../ui/Face.vue';
 /** The exams (docs/design/exams.md): the hall with all of them, and one of them: what is in it, its ten questions, and how it went. Practising is
  *  the same without an end, and with the answer at once. */
-const course = partIn(route.exam ?? '');
+const course = partIn(route.exam ?? ''),
+  playing = computed(() => trialIn(route.exam ?? ''));
 const one =
     course?.part === 'theory'
       ? askedIn(course.grade)
@@ -159,7 +162,10 @@ const FEW = 5,
   work = shallowRef<Played>();
 </script>
 <template>
-  <CourseExam v-if="course && !course.part" :grade="course.grade" />
+  <CourseExam v-if="course && !course.part" :grade="course.grade" /><PlayingExam
+    v-else-if="playing"
+    :of="playing"
+  />
   <Paper
     v-else-if="course?.part === 'writing' || course?.part === 'dictation'"
     :grade="course.grade"
@@ -216,6 +222,19 @@ const FEW = 5,
               }}</small>
             </button>
           </div>
+        </section>
+        <section v-if="trials.length" class="panel sb">
+          <h2>{{ t('Playing') }}</h2>
+          <p class="dim">
+            {{ t('Scales, a study, a work and something at sight: what closes each course.') }}
+          </p>
+          <button v-for="u in trials" :key="u.id" class="row" @click="go({ exam: trialId(u) })">
+            <Seal :grade="u.level" :state="seal(trialId(u))" /><span class="grow"
+              ><b>{{ titled(u) }}</b
+              ><small>{{ u.trial!.map((x) => x.title).join(' · ') }}</small></span
+            ><span v-if="resultIn(u)" class="num dim">{{ marks(trialId(u)) }}</span
+            ><Icon name="next" :size="20" />
+          </button>
         </section>
         <section v-if="theirs.length" class="panel sb">
           <h2>{{ here ? t('{0} asks', here.name) : t('Of this instrument') }}</h2>

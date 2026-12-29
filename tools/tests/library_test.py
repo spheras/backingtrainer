@@ -344,6 +344,19 @@ with tempfile.TemporaryDirectory() as tmp:
         (lambda x: planned(x, practice={"sound": ["x.hold.new.loud"]}), "x.hold.new.loud"),
         (lambda x: planned(x, practice={"sound": ["x.hold.new.long"] * 2}), "is there twice"),
         (lambda x: planned(x, week=[["sound"], ["fingers"]]), "there is no strand fingers"),
+        (
+            lambda x: planned(
+                x, trial=[{"title": t, "says": "So.", "of": ["my-waltz"], "marks": 40} for t in "ab"]
+            ),
+            "add up to 80",
+        ),
+        (
+            lambda x: planned(
+                x,
+                trial=[{"title": t, "says": "So.", "of": ["my-waltz"], "marks": 50, "draw": 2} for t in "ab"],
+            ),
+            "fewer than are drawn",
+        ),
         (lambda x: x["exams"].append(x["exams"][0]), "is there twice"),
         (lambda x: x["exams"][0]["questions"][0].update(say=["Three", "three"]), "answers are the same"),
         (lambda x: x["exams"][0]["questions"][0].update(hear=True), "it has no music"),

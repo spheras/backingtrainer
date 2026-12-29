@@ -69,6 +69,10 @@ export interface Subject {
 /** The dice, and what is done with them */
 export class Luck {
   constructor(readonly dice: Dice) {}
+  /** the lowest and the highest note to ask about, in the place of those of the grade: “C4”, “G4” */ span?: [
+    string,
+    string,
+  ];
   int = (a: number, b: number) => a + Math.min(b - a, Math.floor(this.dice() * (b - a + 1)));
   one = <X>(l: readonly X[]): X => l[this.int(0, l.length - 1)];
   mix = <X>(l: readonly X[]): X[] => {

@@ -774,6 +774,54 @@
             "type": "integer",
             "minimum": 1,
             "maximum": 12
+          },
+          "tempo": {
+            "type": "number",
+            "minimum": 30,
+            "maximum": 160
+          },
+          "trial": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["title", "says", "of", "marks"],
+              "properties": {
+                "title": {
+                  "type": "string",
+                  "maxLength": 40,
+                  "minLength": 1
+                },
+                "says": {
+                  "type": "string",
+                  "maxLength": 240,
+                  "minLength": 1
+                },
+                "of": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^([a-z2-7]{12}:)?[A-Za-z0-9][A-Za-z0-9.-]{0,79}$"
+                  },
+                  "maxItems": 40,
+                  "minItems": 1
+                },
+                "draw": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 6
+                },
+                "marks": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 100
+                },
+                "once": {
+                  "enum": [true]
+                }
+              }
+            },
+            "maxItems": 10,
+            "minItems": 2
           }
         }
       },
@@ -1520,6 +1568,12 @@
                       "type": "integer",
                       "minimum": -7,
                       "maximum": 7
+                    },
+                    "secret": {
+                      "type": "boolean"
+                    },
+                    "exact": {
+                      "type": "boolean"
                     }
                   }
                 },
@@ -1548,6 +1602,15 @@
                       },
                       "maxItems": 6,
                       "minItems": 1
+                    },
+                    "notes": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "pattern": "^[A-G][2-7]$"
+                      },
+                      "maxItems": 2,
+                      "minItems": 2
                     }
                   }
                 },
@@ -2016,6 +2079,9 @@
                       "type": "number",
                       "minimum": 30,
                       "maximum": 240
+                    },
+                    "across": {
+                      "type": "boolean"
                     }
                   }
                 },
