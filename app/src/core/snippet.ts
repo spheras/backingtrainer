@@ -169,6 +169,8 @@ export function engrave(s: Snippet): string {
   let tied = false,
     slur = false,
     wedge = false;
+  // A row that begins with another time has to say it, as any other bar would
+  const timed = s.meter ?? s.bars[0]?.[0]?.meter;
   const bars = s.bars.map((l, b) => {
     // Another signature or another time, before the first note of the bar
     const { key, meter } = l[0] ?? {},
@@ -287,7 +289,7 @@ export function engrave(s: Snippet): string {
           : '';
     const head = b
       ? change
-      : `<attributes><divisions>${DIV}</divisions><key><fifths>${fifths}</fifths></key>${s.meter ? `<time><beats>${beats}</beats><beat-type>${value}</beat-type></time>` : ''}${
+      : `<attributes><divisions>${DIV}</divisions><key><fifths>${fifths}</fifths></key>${timed ? `<time><beats>${beats}</beats><beat-type>${value}</beat-type></time>` : ''}${
           s.rhythm
             ? '<staff-details><staff-lines>1</staff-lines></staff-details><clef><sign>percussion</sign></clef>'
             : `<clef>${CLEF[s.clef ?? 'G']}</clef>`

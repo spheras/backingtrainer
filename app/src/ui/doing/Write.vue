@@ -256,7 +256,9 @@ const todo = computed(() =>
       )
     : stage.value === 'figures'
       ? full.value
-        ? t('It is finished. Hear it, or rub something out and write it in another way.')
+        ? p.of.notes
+          ? t('The rhythm is ready. Hear it, and then give it a tune.')
+          : t('It is finished. Hear it, or rub something out and write it in another way.')
         : t(
             'Bar {0} of {1}. Touch the figures, and they go into it one after another. The number says how many places each one takes.',
             now.value + 1,

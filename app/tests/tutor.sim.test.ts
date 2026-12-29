@@ -167,7 +167,8 @@ const mean = (l: number[]) => l.reduce((a, b) => a + b, 0) / l.length,
 
 /** `sides`: with what the microphone says of each side, and without it, as in the app for now (core/coach.ts) */
 const four = (name: string, world: keyof typeof WORLDS, sides: boolean) => {
-  const l = Array.from({ length: 6 }, (_, i) => run(name, i + 1, world, sides)),
+  // With six of them, one unlucky student moved the mean more than a change of the tutor does
+  const l = Array.from({ length: 12 }, (_, i) => run(name, i + 1, world, sides)),
     off = Object.keys(PEOPLE[name].off)[0];
   const r = {
     error: mean(l.map((x) => x.error)),

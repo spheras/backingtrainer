@@ -211,6 +211,9 @@ export const LESSONS: Record<string, string> = {
     'Ya tienes el ritmo, pero todo suena en la misma nota. Dale una melodía: elige qué nota es cada una.',
   'That was the last one. Hear your tune, and change whatever you like by touching its note.':
     'Era la última. Escucha tu melodía, y cambia lo que quieras tocando su nota.',
+  'The rhythm is ready. Hear it, and then give it a tune.':
+    'El ritmo está listo. Escúchalo, y después dale una melodía.',
+  Slower: 'Más despacio',
   'It is finished. Hear it, or rub something out and write it in another way.':
     'Está terminado. Escúchalo, o borra algo y escríbelo de otra manera.',
   'Bar {0} of {1}. Touch the figures, and they go into it one after another. The number says how many places each one takes.':

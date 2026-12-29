@@ -60,6 +60,7 @@ TUTOR, PICTURE, SOUND = (
 TRIANGLES = 80_000  # of the model of an instrument
 WIDEST = 1600  # pixels of a drawing: once decoded, it takes four bytes for each one
 LONGEST = 1200  # seconds: half an hour of music, once decoded, does not fit in a phone
+RUNGS = {"rhythm": 15, "reading": 13}  # steps of the training of the app (app/src/core/ladder.ts)
 FORMS = ["two voices", "canon", "fugue", "counterpoint"]  # how the voices of a piece go together
 MOODS = ["fireflies", "stars", "snow", "petals", "bubbles", "confetti", "sparks", "none"]
 FINGERS = ("thumb", "index", "middle", "ring", "little")
@@ -1768,6 +1769,10 @@ def undone(s, l, parts, known, i):
         return "lines: from two to six bars"
     if (x := s.get("score")) and ("music" in x) == ("rung" in x):
         return "score: it wants music, or a rung"
+    if x and "rung" in x:
+        kind, n = x["rung"].split(".")
+        if not 1 <= int(n) <= RUNGS[kind]:
+            return f"score: the training of {kind} goes from 1 to {RUNGS[kind]}, and not to {n}"
     if (x := s.get("score")) and "music" in x and "title" not in x:
         return "score: it has no title"
     if w := s.get("write"):

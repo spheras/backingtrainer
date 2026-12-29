@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import course from '../src/core/academy/course.json';
 import { ES } from '../src/core/es';
@@ -27,6 +28,12 @@ const each = LADDERS.flatMap((l) => rungs(l).map((r, i) => [l, i + 1, r] as [Lad
     return bars(x.music).every((b) => Math.abs(b.reduce((a, y) => a + y.d, 0) - (n * 4) / u) < 0.01);
   };
 describe('the training', () => {
+  it('has the steps that the library of a teacher may ask for', () => {
+    const said = readFileSync('../tools/bt/library.py', 'utf8').match(
+      /^RUNGS = \{"rhythm": (\d+), "reading": (\d+)\}/m,
+    )!;
+    expect([rungs('rhythm').length, rungs('reading').length]).toEqual([+said[1], +said[2]]);
+  });
   it('has for each rung a name in Spanish, and a topic that exists', () => {
     const topics = new Set(course.units.map((u) => u.id));
     for (const [, , r] of each) {

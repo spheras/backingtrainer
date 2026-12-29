@@ -37,7 +37,10 @@ const tool = useTool(),
               ? ['listen', 'touch', 'play']
               : ['listen', 'play']),
     ),
-  heard = computed(() => countedLine(p.of, up.value)),
+  /** seven tenths of its speed, for whoever wants to hear it slowly */ slow = ref(false),
+  heard = computed(() =>
+    countedLine({ ...p.of, bpm: Math.round((p.of.bpm ?? 80) * (slow.value ? 0.7 : 1)) }, up.value),
+  ),
   notes = computed(() => heard.value.notes.map((n) => n[2])),
   /** on a phone, two bars at a time, that can be read */ sheets = computed(() => {
     const all = drawnLine(p.of);
@@ -85,6 +88,11 @@ async function listen() {
     at.value = way.value === 'listen' ? -1 : got.value;
     if (way.value === 'listen') well();
   });
+}
+/** Slower, or at its speed again; and it is heard so */
+function paced() {
+  slow.value = !slow.value;
+  void listen();
 }
 /** This way is done: the next one, or the end */
 function well() {
@@ -140,7 +148,7 @@ onBeforeUnmount(() => {
   still();
   p.ear.follow(null);
 });
-/** By ear, neither the stave nor the fingers are seen until it has come out */
+/** By ear, neither the stave nor the fingers are seen until it has come out; at first sight, neither are the fingers */
 const shown = computed(() => !p.of.copy || came.value);
 const todo = computed(() =>
   p.of.copy && !came.value
@@ -207,7 +215,7 @@ const sheet = computed(() => sheets.value.find((x) => at.value < x.to) ?? sheets
       }}</span>
     </div>
     <Board
-      v-if="tool.instrument.board && shown"
+      v-if="tool.instrument.board && shown && (!of.unheard || done)"
       :press="way === 'touch' ? [] : (place?.press ?? [])"
       :half="way === 'touch' ? [] : place?.half"
       :hands="hands ?? (keys ? undefined : true)"
@@ -222,6 +230,9 @@ const sheet = computed(() => sheets.value.find((x) => at.value < x.to) ?? sheets
     <div class="acts">
       <button v-if="!of.unheard || done" class="btn soft" :disabled="sounding" @click="listen">
         <Icon name="volume" />{{ of.unheard ? t('Hear it') : t('Hear it again') }}
+      </button>
+      <button v-if="!of.unheard || done" class="btn soft" :aria-pressed="slow" @click="paced">
+        <Icon :name="slow ? 'check' : 'speed'" />{{ t('Slower') }}
       </button>
       <template v-if="way === 'play' && !done">
         <button v-if="Ear.possible && !ear.on.value" class="btn soft" @click="ear.start()">

@@ -196,13 +196,13 @@ export const SPEED: Record<Grade, number> = { 1: 0.7, 2: 0.75, 3: 0.8, 4: 0.9, 5
 const ABOUT = 30;
 /** Its questions: of its topics, and of reading, rhythm and theory, as those of any exam */
 export function askedIn(g: Grade): Exam {
-  const tests = chapters.value.flatMap((u) => (u.grade === g && u.test ? [testOf(`topic.${u.id}`)!] : [])),
-    many = Math.max(tests.length, Math.min(ABOUT, tests.length * 3)),
+  const topics = chapters.value.filter((u) => u.grade === g && u.test),
+    many = Math.max(topics.length, Math.min(ABOUT, topics.length * 3)),
     all = () => [
       // One of each, in the order of the course, and one more of those that the lot says
       ...new Luck(Math.random)
-        .mix(tests.map((_, i) => Math.ceil((many - i) / tests.length)))
-        .flatMap((n, i) => tests[i].questions().slice(0, n)),
+        .mix(topics.map((_, i) => Math.ceil((many - i) / topics.length)))
+        .flatMap((n, i) => testOf(`topic.${topics[i].id}`)!.questions().slice(0, n)),
       ...SUBJECTS.filter((s) => !s.own).flatMap((s) =>
         questions(s, g, aboutFor(g), Math.random, s.id === 'theory' ? 10 : 6),
       ),
