@@ -24,7 +24,7 @@ export const LIMITS = {
   ) as Record<string, number>,
 };
 /** Bytes of each file of a teacher, and pixels of a drawing */
-export const TUTOR = { json: 1_000_000, webp: 250_000, mp3: 1_000_000, glb: 1_048_576, wide: 1600 };
+export const TUTOR = { json: 4_000_000, webp: 250_000, mp3: 1_000_000, glb: 1_048_576, wide: 1600 };
 export const LONGEST = CARD.properties.duration.maximum;
 
 export interface Manifest {

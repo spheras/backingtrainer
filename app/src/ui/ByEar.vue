@@ -367,7 +367,7 @@ const says = computed(() => {
 }
 .nts {
   margin-top: -8px;
-  flex-wrap: nowrap;
+  flex-wrap: wrap;
   gap: 7px;
 }
 .nt {

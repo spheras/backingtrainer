@@ -491,7 +491,7 @@ export const EXAM: Record<string, string> = {
   'Leading note': 'Sensible',
   Mediant: 'Mediante',
   'It is home: where the music rests and usually ends.':
-    'Es la casa: donde la música descansa y suele acabar.',
+    'Es la nota de reposo: donde la música descansa y suele acabar.',
   'What is the name of the fifth degree of a scale?': '¿Cómo se llama el quinto grado de una escala?',
   'After the tonic, it is the one that rules most, and it always wants to go back to it.':
     'Después de la tónica, es la que más manda, y siempre quiere volver a ella.',
@@ -600,7 +600,7 @@ export const EXAM: Record<string, string> = {
   'To D minor': 'A Re menor',
   'To none: it is still in C major': 'A ninguna: sigue en Do mayor',
   'F sharp is the leading note of G. The new accidental tells which house one is going to.':
-    'Fa sostenido es la sensible de Sol. La alteración nueva dice a qué casa se va.',
+    'Fa sostenido es la sensible de Sol. La alteración nueva dice a qué tonalidad se va.',
   'In a dominant seventh chord, where does the seventh usually move next?':
     'En un acorde de séptima de dominante, ¿hacia dónde suele ir después la séptima?',
   'Down, to the next note': 'Baja a la nota de al lado',
@@ -653,7 +653,7 @@ export const EXAM: Record<string, string> = {
   'A canon for three voices': 'Un canon a tres voces',
   'A dance in three': 'Una danza a tres',
   'A piece without a key': 'Una pieza sin tonalidad',
-  'A B A C A: the refrain always comes home.': 'A B A C A: el estribillo siempre vuelve a casa.',
+  'A B A C A: the refrain always comes home.': 'A B A C A: el estribillo siempre vuelve.',
   'The ear waits for the tonic and gets its relative.': 'El oído espera la tónica y le llega su relativo.',
   /* The marks of the works */
   'Reading, rhythm, theory, positions and works, by grades':

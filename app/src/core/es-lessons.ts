@@ -15,6 +15,12 @@ export const LESSONS: Record<string, string> = {
   'What a long breath!': '¡Qué soplo tan largo!',
   'It got there! Breathe, and once more.': '¡Ha llegado! Respira, y otra vez.',
   'Blow: I am listening': 'Sopla: te escucho',
+  'Touch here, and get ready to play': 'Toca aquí, y prepárate para tocar',
+  'Now: play and hold it': 'Ahora: toca y mantenla',
+  'It lasted to the end': 'Me ha durado hasta el final',
+  'Not yet': 'Todavía no',
+  'Rest a moment, and take the air low down. It does not matter if it takes several days.':
+    'Descansa un momento, y coge el aire abajo. No pasa nada si tarda varios días en salir.',
   'Hold your finger here while you blow': 'Deja el dedo aquí mientras soplas',
   'Nearly! Once more.': '¡Casi! Otra vez.',
   'Listen to it first, and count aloud. Once more.': 'Escúchalo antes y cuenta en voz alta. Otra vez.',
@@ -168,8 +174,8 @@ export const LESSONS: Record<string, string> = {
     'Toca en el dibujo lo que se ilumina. Luego haz lo mismo con tus dedos en el instrumento.',
   'Without the instrument: hold a finger on the button while you blow, and lift it when your air is over. The boat has to get to the island.':
     'Sin el instrumento: deja un dedo en el botón mientras soplas, y levántalo cuando se te acabe el aire. El barco tiene que llegar a la isla.',
-  'Play the note and hold it: the boat goes on for as long as it sounds, and has to get to the island. Without the microphone, hold a finger on the button while you play.':
-    'Toca la nota y aguántala: el barco avanza mientras suena, y tiene que llegar a la isla. Sin micrófono, deja un dedo en el botón mientras tocas.',
+  'Play the note and hold it: the boat goes on for as long as it sounds, and has to get to the island. Without the microphone, touch the button, take your instrument, and play while the boat goes.':
+    'Toca la nota y aguántala: el barco avanza mientras suena, y tiene que llegar a la isla. Sin micrófono, toca el botón, coge tu instrumento y toca mientras avanza el barco.',
   'Look at where each hand goes, and put yours in the same place on your instrument.':
     'Mira dónde va cada mano y pon las tuyas en el mismo sitio de tu instrumento.',
   'Look at which fingers go down on the drawing, and put yours like that on your instrument.':

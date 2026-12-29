@@ -4509,10 +4509,10 @@ def byear(a):
     home = g.inner_text(".nt.home")
     other = next(x for x in g.locator(".nt:not(.home)").all_inner_texts() if x != home)
     play([other, home, other])
-    g.wait_for_selector(f".hear:has-text('La casa es {home}')")
+    g.wait_for_selector(f".hear:has-text('La nota de reposo es {home}')")
     fits(a, "answer-air")
     play([other, home])
-    said("Ha vuelto a casa")
+    said("Ha vuelto a la nota de reposo")
     assert g.locator(".mine .on").count() == 5
     fits(a, "answer-done")
     g.click("text=Oírnos a los dos")
@@ -4986,6 +4986,7 @@ def doing(a):
         {"says": "Find them.", "find": {"notes": [67, 69]}},
         {"says": "Two of them.", "find": {"parts": ["fs4", "gs4"], "any": True}},
         {"says": "Alone.", "find": {"notes": [71], "hidden": True}},
+        {"says": "By oneself.", "blow": {"seconds": 1, "times": 1}},
         {"says": "A tune.", "tune": {"music": "G4 A4 B4:2", "bpm": 160}},
         {"says": "Blow.", "blow": {"seconds": 1, "times": 2}},
         {"says": "Clap.", "clap": {"music": "C5 C5:0.5 C5:0.5 C5:2", "bpm": 120}},
@@ -5141,6 +5142,13 @@ def doing(a):
     key("b4")
     done()
     page(5)
+    # Without a microphone it goes by itself: the hands are on the instrument
+    for answer in ("Todavía no", "Ha durado hasta el final"):
+        g.click(".pad:has-text('Toca aquí')")
+        g.wait_for_selector(".pad.held", timeout=5000)
+        g.click(f"text={answer}")
+    done()
+    page(6)
     g.click(".acts .main:has-text('Ahora tú')")
     for k in ("g4", "a4", "b4"):
         a.wait(f"document.querySelector('.lit')?.dataset.part == '{k}'")
@@ -5153,40 +5161,40 @@ def doing(a):
         g.evaluate(f"__play({n})")
         a.wait(f"document.querySelectorAll('.ws .ok').length == {k + 1}")
     done()
-    page(6)
+    page(7)
     for k in range(2):
         g.evaluate("__play(67)")
         a.wait(f"document.querySelectorAll('.ct .on').length == {k + 1}")
         g.evaluate("__play(0)")
         time.sleep(1.8 if not k else 0.1)
     done()
-    page(7)
+    page(8)
     g.click(".pad")
     a.wait("document.querySelector('.pad.on')")
     g.evaluate(
         "() => { const pad = document.querySelector('.pad'); }"
     )  # the tapping itself is measured by the scenario of the exams
     g.click("footer .btn >> nth=-1")
-    page(8)
+    page(9)
     g.click(".ops >> text=That one")
     a.wait("document.querySelector('.te p').innerText.includes('Casi')")
     g.click(".ops >> text=This one")
     a.wait("document.querySelector('.te p').innerText.includes('Because.')")
     done()
-    page(9)
+    page(10)
     g.click(".cs >> text=Card three")
     a.wait("document.querySelector('.te p').innerText.includes('primero')")
     for x in ("Card one", "Card two", "Card three"):
         g.click(f".cs >> text={x}")
     done()
-    page(10)
+    page(11)
     g.click("text=Ya me he fijado")
     done()
-    page(11)
+    page(12)
     g.click(".ns button >> nth=0")
     g.click(".ns button >> nth=1")
     done()
-    page(12)
+    page(13)
     g.click("text=Aquí")  # it is on the line of the B
     a.wait("document.querySelector('.te p').innerText.includes('Ahí vive Si')")
     for _ in range(2):
@@ -5199,12 +5207,12 @@ def doing(a):
         g.click("[aria-label='Un sitio más arriba']")
     g.click("text=Aquí")
     done()
-    page(13)
+    page(14)
     key("g4")
     done()
-    page(14)
-    g.click("footer .btn >> nth=-1")
     page(15)
+    g.click("footer .btn >> nth=-1")
+    page(16)
 
     def bar(k):
         b = g.locator(".lf g.measure").nth(k).bounding_box()
@@ -5222,7 +5230,7 @@ def doing(a):
     bar(0)
     g.click("text=Era el último")
     done()
-    page(16)
+    page(17)
 
     def sign(k):
         b = g.locator(".mu g.note, .mu g.rest").nth(k).bounding_box()
@@ -5238,7 +5246,7 @@ def doing(a):
     a.shot("doing-lines")
     g.click("text=¿Está bien?")
     done()
-    page(17)
+    page(18)
     g.evaluate("window.__both = null")
     g.click(".acts >> text=Empezar")
     a.wait("window.__both")
@@ -5254,7 +5262,7 @@ def doing(a):
     said = lambda x: a.wait(
         f"document.querySelector('.te p').innerText.includes({json.dumps(x)})"
     )
-    page(18)
+    page(19)
     g.evaluate("__play(67)")
     said("casi toda igual")
     g.evaluate("__play(0)")
@@ -5264,7 +5272,7 @@ def doing(a):
     a.shot("doing-grow")
     g.evaluate("__play(0)")
     done()
-    page(19)
+    page(20)
     g.evaluate("__play(66.7)")
     said("estaba baja")
     g.evaluate("__play(0)")
@@ -5273,7 +5281,7 @@ def doing(a):
     g.evaluate("__play(67)")
     said("Afinada")
     done()
-    page(20)
+    page(21)
     assert not g.locator("text=Oírla").count(), "at first sight, it is not heard"
     for k, n in enumerate((67, 69)):
         g.evaluate(f"__play({n})")
@@ -5281,7 +5289,7 @@ def doing(a):
     g.evaluate("__play(0)")
     g.wait_for_selector("text=Oírla")
     done()
-    page(21)
+    page(22)
     assert not g.locator(".dg .lf, .dg .mu").count(), "by ear, it is not seen"
     g.click(".acts .main:has-text('Ahora tú')")
     for k, n in enumerate((69, 67)):

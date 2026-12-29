@@ -2236,7 +2236,7 @@
           }
         }
       },
-      "maxItems": 200
+      "maxItems": 600
     },
     "exams": {
       "type": "array",

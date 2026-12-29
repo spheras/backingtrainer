@@ -305,6 +305,7 @@ function told(l: Library, k: Kept): Teacher {
       (at: string) => (text: string) =>
         say && Object.hasOwn(say, `${at}|${text}`) ? say[`${at}|${text}`] : x(text),
     mine = new Set(shelves.value[l.id]?.cards.map((c) => c.id));
+  let lessons: Teacher['lessons'];
   /** Of their own library, or else of the app or of the library that is named */
   const id = (p: string) => (mine.has(`${l.id}:${p}`) ? `${l.id}:${p}` : p);
   return {
@@ -321,11 +322,14 @@ function told(l: Library, k: Kept): Teacher {
       },
       positions: s.instrument.positions?.map((p) => ({ ...p, ...(p.says && { says: x(p.says) }) })),
     },
-    lessons: s.lessons?.map((l) => ({
-      ...l,
-      title: within(l.id)(l.title),
-      steps: l.steps?.map((p) => pageIn(p, within(l.id))),
-    })),
+    // Thousands of pages: they are not said until somebody opens a lesson
+    get lessons() {
+      return (lessons ??= s.lessons?.map((l) => ({
+        ...l,
+        title: within(l.id)(l.title),
+        steps: l.steps?.map((p) => pageIn(p, within(l.id))),
+      })));
+    },
     exams: s.exams?.map((e) => ({
       ...e,
       title: x(e.title),

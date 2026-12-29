@@ -53,7 +53,7 @@ SIZES = {
 }
 HEAD, LIST, WORDS = 64_000, 4 * MB, 2 * MB  # library.json, index.json and each list of texts
 TUTOR, PICTURE, SOUND = (
-    MB,
+    4 * MB,
     MB // 4,
     MB,
 )  # each file of a teacher: the JSON ones, each drawing, and the notes of the voice or the model of the instrument
@@ -619,7 +619,7 @@ SCHEMAS = {
                     **{"is": {"enum": ["echo", "answer"]}},
                 ),
             ),
-            200,
+            600,
         ),
         exams=many(  # a bank of questions about anything: some are drawn each time
             record(

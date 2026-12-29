@@ -255,10 +255,10 @@ export const CLASS: Record<string, string> = {
   'I play, and you give it back. Look at nothing: listen. You may sing it first.':
     'Yo toco y tú me lo devuelves. No mires nada: escucha. Puedes cantarlo primero.',
   'I ask with a little tune, and you answer with another one of yours. End on {0}, which is home.':
-    'Yo pregunto con una melodía corta y tú respondes con otra tuya. Acaba en {0}, que es la casa.',
+    'Yo pregunto con una melodía corta y tú respondes con otra tuya. Acaba en {0}, que es la nota de reposo.',
   Begin: 'Empezar',
   'With these notes': 'Con estas notas',
-  '{0}, home': '{0}, la casa',
+  '{0}, home': '{0}, la nota de reposo',
   'Listen…': 'Escucha…',
   'Your turn: I am listening': 'Te toca: te escucho',
   'Your turn: play it': 'Te toca: tócalo',
@@ -268,9 +268,9 @@ export const CLASS: Record<string, string> = {
   Higher: 'Más arriba',
   'A little lower': 'Un poco más abajo',
   Lower: 'Más abajo',
-  'It is still up in the air. Home is {0}.': 'Se ha quedado en el aire. La casa es {0}.',
+  'It is still up in the air. Home is {0}.': 'Se ha quedado en el aire. La nota de reposo es {0}.',
   'It has come home: it sounds finished. Listen to us both!':
-    'Ha vuelto a casa: suena a terminado. ¡Escúchanos a los dos!',
+    'Ha vuelto a la nota de reposo: suena a terminado. ¡Escúchanos a los dos!',
   'Nice. Shall I ask you another one?': 'Muy bien. ¿Te pregunto otra?',
   'Just like mine!': '¡Igual que la mía!',
   'Twice in a row! The next one is a little longer.': '¡Dos seguidas! La próxima es un poquito más larga.',
@@ -318,10 +318,10 @@ export const CLASS: Record<string, string> = {
     'Ha llegado, pero ha sido casi toda igual. La diferencia se tiene que oír: exagérala.',
   'In tune.': 'Afinada.',
   'That is how it goes: look at the line.': 'Así es: mira la línea.',
-  'Play the note and hold it. The thick line is what is asked for, louder the higher it goes; the thin one is you. Without the microphone, hold a finger on the button while you play.':
-    'Toca la nota y mantenla. La línea gruesa es lo que se pide: cuanto más alta, más fuerte. La fina eres tú. Sin micrófono, deja un dedo en el botón mientras tocas.',
-  'Play the note and hold it. The thick line is where it is in tune; the thin one is you: above it, too high; under it, too low. Without the microphone, hold a finger on the button while you play.':
-    'Toca la nota y mantenla. La línea gruesa es donde está afinada. La fina eres tú: por encima, alta; por debajo, baja. Sin micrófono, deja un dedo en el botón mientras tocas.',
+  'Play the note and hold it. The thick line is what is asked for, louder the higher it goes; the thin one is you. Without the microphone, touch the button, take your instrument, and play while the dot goes along.':
+    'Toca la nota y mantenla. La línea gruesa es lo que se pide: cuanto más alta, más fuerte. La fina eres tú. Sin micrófono, toca el botón, coge tu instrumento y toca mientras avanza el punto.',
+  'Play the note and hold it. The thick line is where it is in tune; the thin one is you: above it, too high; under it, too low. Without the microphone, touch the button, take your instrument, and play while the dot goes along.':
+    'Toca la nota y mantenla. La línea gruesa es donde está afinada. La fina eres tú: por encima, alta; por debajo, baja. Sin micrófono, toca el botón, coge tu instrumento y toca mientras avanza el punto.',
   'Number {0} is not it yet: there is {1}. Think it out again.':
     'La número {0} todavía no es: ahí hay {1}. Piénsala otra vez.',
   'Think which notes they are, and put each one in its place, with its sign if it has one.':

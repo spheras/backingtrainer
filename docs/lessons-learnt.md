@@ -1,0 +1,76 @@
+# What we learnt the hard way
+
+Each line here cost a mistake, some of them twice. Read it before any large piece of work: before writing lessons, adding music, touching the sound, or publishing. How things work is in [architecture.md](architecture.md); here is what to do and what not to do again. When something goes wrong that could happen again, it gets a line here, or better, a rule in a checker.
+
+## What the academy is
+
+- **One app, and each teacher in a repository of their own, as data and never as code.** Nothing in the app may know the name, the course or the instrument of one of them. What all of them need is a mechanism of the app, with a name of its own in their data.
+- **Theory is one course for everybody** (Maestro Tutti) and the teacher of an instrument does not explain it: “what a 6/8 is” is theory; two waves of air in a bar of 6/8 is the flute. Year 1 of one goes with year 1 of the other, and each unit says what theory it `needs`.
+- **Everything new is optional**, with its switch, and nothing is owed: no debts, no lost streaks.
+- Everything is in English (code, documents, data, commits), and translated into Spanish. The sentences about sources and licences stay in English.
+- Ids of pieces, units and lessons are kept for ever.
+
+## Lessons and questions
+
+- **Two sentences and a card do not teach.** A concept is heard, explained, explained again in another way, compared with what it is not, done, judged (“is this right?”), created, and met again days later. The model is `two-big-beats`. It is not a mould either: “do not work like a robot”.
+- **Say what one sees, what to do and what for.** Poetic short texts are read as riddles. Titles say what is learnt.
+- **A question has to be understood alone**, by somebody who has not seen the lesson, and be of use to whoever plays or reads. Nothing about dates, other instruments or clefs that nobody here reads; no “what tune begins like this?”; no metaphors (a scale does not “need” a note); no wrong answer that is also true. Rules in [design/exams.md](design/exams.md) and `app/tests/asked.test.ts`.
+- **Whoever wrote something does not see its faults.** Every part of a course is gone over by somebody else, page by page, in Spanish, before it goes in. All the reviews of December 2026 found false statements: a bar that was not that bar, a finger of the wrong hand, a chord with a note that it does not have.
+- What reviewers found again and again in the lessons of instruments:
+  - tunes with nowhere to breathe: a rest or a comma at least every 7 or 8 seconds, at the end of a phrase;
+  - a third hand: nobody can hold an instrument and touch the screen at once;
+  - long high notes one after another without rest; “press hard”; anything held to the limit; pain called normal;
+  - the answer written on the page that asks for it, or always in the same place (plagal always high, perfect always low);
+  - drills that begin faster than the lesson teaches;
+  - a page “at first sight” that shows the fingers.
+- What the microphone cannot know (a beautiful sound, tight lips, tonguing) is asked, or listened to by the student; it never gets a mark.
+- What two schools do in two ways is said so. Nothing here has been tried yet by a teacher with pupils: each `TODO.md` of a teacher says what they should look at.
+
+## Music and rights
+
+- Whole works, never shortened; single notes, no chords; what matters most is the people in the middle and those who begin.
+- Never copy what a modern editor added. Composer, arranger and lyricist dead by the end of 1945 (one more year each January); editions with a non-commercial licence are fine, and `rights` says “not to be sold”. Clear published scores and not manuscripts to be deciphered. Sites that refuse machines are left alone (MuseScore, MuseHub, Sibley, Zenodo).
+- Four pieces under copyright are `private`: they never leave home, and never go to the repository of a teacher.
+- **Only free sounds in the project.** The sound bank of the owner is theirs.
+- **The transverse flute sounds as its owner loves it: do not touch it, nor question it.** “Flauta” may be the recorder: always say which one. A sample sounds with the instrument that it is for.
+- What changes silently looks like a fault: say it when a page is moved by an octave, and for which instrument a work is.
+- A tune of a database may have its signature or a note wrong (Korobeiniki, Deck the Halls): the last note rules, and `mend`, `up`, `sign` in `tools/bt/folk.py` put it right without moving the rest.
+- Never `python -m bt.build` without ids.
+
+## Screens
+
+- Light that flashes with a note is never wanted. The default cursor frames the note and paints it red.
+- A control that can silence or hide something needs a floor, a warning, or a visible way back. When “nothing sounds”, look first at the general volume of the app.
+- A slider ignores a finger that goes up or down the page.
+- For anything that is looked at or played with, let the owner try it before the long tests. For the rest, test first.
+- Measure on slow devices: a slow tablet and a phone are what people have. Never animate many notes of the score one by one.
+- Bluetooth is late by some 200 ms, and a speaker falls asleep: the metronome keeps it awake. The delay that somebody sets by ear is respected.
+
+## Building, testing, publishing
+
+- `export PATH=/e/BackingTrainer/.tools/node:$PATH` in each shell. Python is `tools/.venv/Scripts/python`, never the bare one, with `PYTHONIOENCODING=utf-8`; for Playwright, `.tools/pw/Scripts/python`.
+- `ruff` runs from `tools/` for the factory, and from `app/` for `app/tests/*.py`, or the line length is another one and the whole file changes. Prettier never touches `docs/*.md` nor `teacher.json`.
+- After changing the shapes in `tools/bt/library.py`: `python bt/library.py schemas ../app/src/core/schemas`, prettier on them, and **publish the app before the teachers**, because the guard of the old app refuses what it does not know. The same file is copied to each teacher.
+- The guard understands only some words of JSON Schema (no `const`). The files of a teacher may have 4 MB, a course 600 lessons.
+- A build that is cut short has no `dist/sw.js`, and half of the end-to-end tests fail. Do not build while tests run on that `dist`.
+- The page has a strict CSP: in tests `wait_for_selector` or `a.wait`, not `wait_for_function` with a string.
+- `cursor`, `remind` and `smooth` may fail only because the computer is busy: run them again alone before looking for a fault. A mean of six simulated students moves with luck; of twelve, hardly.
+- Things of the app are pushed first (`tools/publish.py`, `gh-pages`, `master`), and then `main` of each teacher, whose site is built by a GitHub Action.
+
+## Working on this computer
+
+- Several sessions work here at once, also on other projects. **Temporary files with a name of your own, in your own folder**, never in the common temporary folder: a script with a common name (`ed.py`) turned out to be the one of another project, and it was run on it.
+- Never `git checkout FILE`, `git stash` or a revert over work that is not committed. Look at what is there before overwriting it.
+- Commands of more than a minute go in the background, in parts.
+
+## Working with helpers
+
+- What to write goes in a brief that anybody can follow, with a finished example, the plan of all of it, a checker to run, and a report that says what is not finished. The ones of the courses are in [design/writing-courses.md](design/writing-courses.md).
+- Each one writes in a folder of their own; one program joins the parts, and can be run again. The plan is not run again once writing has begun.
+- One writes and another reviews, with the doubts of the first. Some twelve at once is what this computer and the limit of use can bear; if the limit stops them, the files are there and they go on from them.
+- A helper that searches for music goes deep: many languages, several rounds.
+
+## Telling the owner
+
+- In Spanish, short, without technical words, and with the truth: what is done, what has only been checked by a program, what nobody has heard yet.
+- An opinion is asked for to get an opinion. A decision that has been made is not opened again.
