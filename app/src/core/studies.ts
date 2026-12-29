@@ -53,7 +53,7 @@ function sing(l: Line, rung: number, dice: Dice): Line {
           .split(' ')
           .map((x, j, bar) => {
             if (!x.startsWith('B4')) return x;
-            if (i === last && j === bar.length - 1) k = home;
+            if (i === last && j === bar.length - 1 && !tied) k = home;
             else if (!tied && (i || j)) {
               const x = dice();
               if (x < 0.12) d = -d;

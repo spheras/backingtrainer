@@ -12,6 +12,7 @@ import { mp3Seconds, Refused, speechOf, teacherOf, TUTOR, webpSize } from './gua
 import { lang, t } from './i18n';
 import { RULES, type Rules } from './lesson';
 import type { Profile } from './types';
+import type { Plan, Practice } from './teaching';
 import { WORDS, type Occasion } from './words';
 
 /**
@@ -34,6 +35,9 @@ export interface Unit {
   /** for two */ duet?: string;
   /** the topics of theory that it is built on (core/academy/course.json) */ needs?: string[];
   /** about the instrument itself, before playing */ lessons?: string[];
+  /** the exercises of each strand of the class (core/teaching.ts), in the place of `sound` and `technique` */ practice?: Practice;
+  /** the strands of each class of the week, if they are not those of the plan */ week?: string[][];
+  /** how many weeks it usually takes */ weeks?: number;
 }
 export type Time = 'class' | 'practice' | 'homework' | 'review';
 /** Something about the instrument itself: how to hold it, how to blow, how some notes are made */
@@ -238,6 +242,7 @@ export interface Instrument {
 }
 /** teacher.json, as it is checked by core/guard.ts */
 export interface Script {
+  /** what a class is made of, and each day of the week (core/teaching.ts) */ plan?: Plan;
   name: string;
   says: string;
   /** what is by others in what they bring */ credits?: string;
@@ -315,12 +320,20 @@ function told(l: Library, k: Kept): Teacher {
         ...(q.why && { why: x(q.why) }),
       })),
     })),
+    ...(s.plan && {
+      plan: { ...s.plan, strands: s.plan.strands.map((y) => ({ ...y, title: x(y.title), why: x(y.why) })) },
+    }),
     course: s.course.map((u) => ({
       ...u,
       title: x(u.title),
       aim: x(u.aim),
       ...(u.listen && { listen: x(u.listen) }),
       studies: u.studies.map(id),
+      ...(u.practice && {
+        practice: Object.fromEntries(
+          Object.entries(u.practice).map(([k, l]) => [k, l.map((y) => (y.startsWith('x.') ? y : id(y)))]),
+        ),
+      }),
       works: u.works.map(id),
       ...(u.duet && { duet: id(u.duet) }),
     })),

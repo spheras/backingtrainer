@@ -9,6 +9,7 @@ import { plural, t } from '../core/i18n';
 import { LEVELS } from '../core/practice';
 import { mmss } from '../core/time';
 import { MINUTES } from '../core/lesson';
+import { dayNo } from '../core/tutor';
 import type { PieceCard } from '../core/types';
 import { accept, aloud, profile, saveTutor, settings, toast, tutorPrefs } from '../core/state';
 import {
@@ -61,6 +62,8 @@ import {
   ofWeek,
   oneMore,
   onDay,
+  days,
+  strandsOf,
   over,
   rest,
   resting,
@@ -108,6 +111,24 @@ import Hall from '../ui/Hall.vue';
 import Seats from '../ui/Seats.vue';
 import Backdrop from '../ui/Backdrop.vue';
 import { Ear } from '../audio/ear';
+/** What each class of the week is for, if the teacher shares it out: the strands of each one */
+const shared = computed(() => {
+  const l = days.value.filter((d) => d.is !== 'rest');
+  return l
+    .map((d, i) => ({
+      day: d.day,
+      now: d.day === dayNo(Date.now()),
+      done: d.is === 'held',
+      strands: strandsOf(i + 1)
+        .map((s) => s.title)
+        .join(' · '),
+    }))
+    .filter((d) => d.strands);
+});
+/** With what a unit works on each strand */
+const drilled = computed(
+  () => teacher.value?.plan?.strands.filter((s) => about.value?.practice?.[s.id]?.length) ?? [],
+);
 /** The place of the teacher. She says what the week is for and what today is, and one button goes through all of it; the rest waits behind two
  *  doors: what one tells her, and what one does alone (docs/design/class.md). */
 const sheet = ref<
@@ -404,6 +425,11 @@ async function tell(by: 1 | -1) {
           </button>
         </h2>
         <WeekStave />
+        <ol v-if="shared.length" class="str">
+          <li v-for="d in shared" :key="d.day" :class="{ now: d.now, ok: d.done }">
+            <b>{{ d.now ? t('Today') : weekday(d.day) }}</b><span>{{ d.strands }}</span>
+          </li>
+        </ol>
         <div v-if="aim" class="aim">
           <p class="kick">
             {{ closing && ofWeek > 1 ? t('On {0}', weekday(closing.day)) : t('What the week is for') }}
@@ -659,9 +685,21 @@ async function tell(by: 1 | -1) {
     /></Sheet>
     <Sheet v-if="sheet === 'unit' && about" :title="about.title" @close="sheet = 'road'">
       <p>{{ about.aim }}</p>
+      <p v-if="about.weeks" class="dim">
+        {{ t('It usually takes {0}.', plural(about.weeks, 'week', 'weeks')) }}
+      </p>
       <template v-if="about.needs?.length">
         <h3>{{ t('What it is built on, with Maestro Tutti') }}</h3>
         <Needs :of="about.needs.flatMap((id) => topic(id) ?? [])" />
+      </template>
+      <template v-if="drilled.length">
+        <h3>{{ t('What is worked on') }}</h3>
+        <dl class="dr">
+          <div v-for="s in drilled" :key="s.id">
+            <dt>{{ s.title }}</dt>
+            <dd>{{ s.why }}</dd>
+          </div>
+        </dl>
       </template>
       <h3>{{ t('Works to choose from') }}</h3>
       <button v-for="c in worksOf(about)" :key="c.id" class="row pick" @click="go({ piece: c.id })">
@@ -674,7 +712,11 @@ async function tell(by: 1 | -1) {
       <p class="dim">
         {{
           [
-            plural(about.sound.length + about.technique.length, 'exercise', 'exercises'),
+            plural(
+              about.sound.length + about.technique.length + Object.values(about.practice ?? {}).flat().length,
+              'exercise',
+              'exercises',
+            ),
             about.studies.length && plural(about.studies.length, 'study', 'studies'),
           ]
             .filter(Boolean)
@@ -902,6 +944,49 @@ small {
   padding-inline: 16px;
 }
 /* ── The week ── */
+.str {
+  display: grid;
+  gap: 2px;
+  margin: 10px 0 4px;
+  padding: 0;
+  list-style: none;
+}
+.str li {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr);
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: 14px;
+  line-height: 1.35;
+}
+.str b::first-letter {
+  text-transform: uppercase;
+}
+.str span {
+  color: var(--dim);
+}
+.str .now {
+  background: rgb(var(--coral-rgb) / 15%);
+}
+.str .now span {
+  color: inherit;
+}
+.str .ok b {
+  color: var(--leaf);
+}
+.dr {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+}
+.dr dt {
+  font-weight: 700;
+}
+.dr dd {
+  margin: 0;
+  color: var(--dim);
+  line-height: 1.4;
+}
 .aim {
   margin-top: 8px;
   padding: 15px 18px;

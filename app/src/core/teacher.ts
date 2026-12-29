@@ -1,7 +1,7 @@
 import { computed, ref, shallowRef, watch } from 'vue';
 import { NOTES as NAMES } from '../audio/pitch';
 import { sights, type Sight } from './brief';
-import { drillCard } from './exercises';
+import { drillCard, exists } from './exercises';
 import { isDrill, read } from './drills';
 import { lang, t, tone } from './i18n';
 import {
@@ -37,7 +37,9 @@ import {
   type Parts,
   type Step,
   type Task,
+  type Turn,
 } from './lesson';
+import { drawer, hasIn, made, ofTheDay, strandsOn, told as timesOf } from './teaching';
 import { follow, kids, pieces, profile, saveTutor, sessions, stateOf, states, tutorPrefs } from './state';
 import {
   instrument,
@@ -54,7 +56,8 @@ import { grown } from './child';
 import { dayNo } from './tutor';
 import { hardest } from './practice';
 import type { PieceCard, PieceInfo, Rating, Session, Today } from './types';
-import { pieceInfo } from './content';
+import { pieceInfo, pieceScore } from './content';
+import { notesIn } from './workshop';
 import { calendar, DAYS, goal, monday, stage, type Bars, type Stage, type Week } from './week';
 
 /** The class: that of today, where the course goes, and what is said. Who gives it, and how, comes from the library of the teacher at hand
@@ -156,7 +159,7 @@ const there = (id: string) => cards.value.has(id);
 
 /* ── The course ──────────────────────────────────────── */
 export const course = computed<Unit[]>(() => {
-  const real = (l: string[]) => l.filter((id) => read(id));
+  const real = (l: string[]) => l.filter(exists);
   return (teacher.value?.course ?? []).map((u) => ({
     ...u,
     sound: real(u.sound),
@@ -166,7 +169,49 @@ export const course = computed<Unit[]>(() => {
 const rules = computed(() => teacher.value?.rules);
 /** What the teacher says of a piece, if there is something */
 const note = (id: string) => teacher.value?.notes[id];
-export const progressOf = (u: Unit) => progress(u, past.value.lives, states, there, rules.value);
+/* With what each strand of the class is worked on (core/teaching.ts) */
+/** The place that resists, note by note, once its score has been opened */
+const stubborn = shallowRef<string[]>([]);
+/** The notes of each unit up to this one, as they are written for the instrument */
+const taughtBy = (u: Unit) =>
+  course.value
+    .slice(0, course.value.indexOf(u) + 1)
+    .map((x) =>
+      (x.lessons ?? [])
+        .flatMap((id) => lessons.value.find((l) => l.id === id)?.notes ?? [])
+        .map((m) => m + (instrument.value.transpose ?? 0)),
+    );
+/** What there is today for a strand, in this unit */
+const drillsOf = (u: Unit, strand: string) =>
+  made(drawer(course.value, u, strand), hasIn(taughtBy(u), stubborn.value), day()).filter((m) =>
+    isDrill(m.id) ? exists(m.id) : there(m.id),
+  );
+/** Of the strands that this unit has of its own, those that have been played, up to four */
+function warmed(u: Unit): [number, number] | undefined {
+  const own = Object.keys(u.practice ?? {});
+  if (!teacher.value?.plan || !own.length) return;
+  const l = own.map((s) => drillsOf(u, s)).filter((x) => x.length),
+    of = Math.min(4, l.length);
+  return [Math.min(of, l.filter((x) => x.some((m) => timesOf(m, states).times > 0)).length), of];
+}
+export const progressOf = (u: Unit) => progress(u, past.value.lives, states, there, rules.value, warmed(u));
+/** The strands of one of the classes of the week */
+export const strandsOf = (n: number, u: Unit | null = unit.value) =>
+  u && teacher.value?.plan ? strandsOn(teacher.value.plan, u, n) : [];
+/** And with what each one is worked on today */
+const turns = computed<Turn[]>(() => {
+  const u = unit.value;
+  return u
+    ? strandsOf(Math.max(1, nth.value)).flatMap(({ id, share, room }) => {
+        const piece = ofTheDay(drillsOf(u, id), states);
+        return piece ? [{ strand: id, piece, share, room }] : [];
+      })
+    : [];
+});
+/** What a step is called, and what it is for */
+export const strandOf = (s: Step) =>
+  s.strand ? teacher.value?.plan?.strands.find((x) => x.id === s.strand) : undefined;
+export const labelOf = (s: Step) => strandOf(s)?.title ?? t(KINDS[s.kind]);
 export const over = (u: Unit) =>
   log.value.known.includes(u.id) ||
   (kids.value ? grown(u, leftIn(u).length, there, (id) => stateOf(id).stars) : progressOf(u).whole);
@@ -336,6 +381,17 @@ export const listening = computed(
   () => !!work.value && onDay.value && stageOf(work.value, nth.value).do === 'listen',
 );
 
+/** With the notes of the place that resists, exercises are made too: they are looked for in its score, once somebody is in class */
+watch(
+  () =>
+    teaching.value && teacher.value?.plan ? memory.value.places.find((p) => p.how === 'stuck') : undefined,
+  async (p) => {
+    const c = p && cards.value.get(p.piece),
+      xml = c && (await pieceScore(c).catch(() => null));
+    stubborn.value = xml ? notesIn(new TextDecoder().decode(xml), p.bars) : [];
+  },
+);
+
 /** Lessons before the class: one, or some more for whoever begins and has several waiting */
 const LESSON = 5,
   TASK = 3;
@@ -367,7 +423,7 @@ export const today = computed<Today>(() => {
     lessons: first,
     tasks: old,
     ...(theory.value && { theory: theory.value }),
-    steps: plan(room, parts.value, rules.value).map((s) =>
+    steps: plan(room, parts.value, rules.value, turns.value).map((s) =>
       s.kind === 'recall'
         ? { ...s, bars: passage(parts.value.place!), rate: speed(parts.value.place!) }
         : s.kind === 'work' && now?.do === 'part'
@@ -480,7 +536,7 @@ export function remembered(): string {
 export function why(s: Step): string {
   const c = card(s.piece);
   if (s.kind === 'recall') return again(s);
-  if (s.kind === 'sound' || s.kind === 'technique') return c?.about ?? '';
+  if (s.kind === 'sound' || s.kind === 'technique') return strandOf(s)?.why ?? c?.about ?? '';
   const p = proposal(s.piece);
   if (p && p.why !== 'reach') return reason(p);
   return note(s.piece) ?? (p ? reason(p) : '');
@@ -523,7 +579,7 @@ export function briefing(
 ): string {
   const s = lesson ? today.value.steps.find((x) => x.piece === info.id) : undefined,
     st = stateOf(info.id),
-    open = s && !played.value.get(info.id) ? phrase(s.kind) : '',
+    open = s && !played.value.get(info.id) ? (strandOf(s)?.why ?? phrase(s.kind)) : '',
     own = note(info.id);
   if (info.made) return `${open} ${info.about}`.trim();
   if (s?.kind === 'recall') return `${open} ${again(s)}`.trim();

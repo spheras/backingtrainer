@@ -83,6 +83,9 @@ This is a whole teacher:
 | `duet` | Something to play with somebody (optional) |
 | `lessons` | Lessons about the instrument that come before the rest: see [Fingers and lessons](#7-fingers-and-lessons) (optional) |
 | `needs` | What one has to know of theory before it: see [Theory](#theory-is-not-yours-to-teach) (optional, and you should say it) |
+| `practice` | With what each part of your classes is worked on, in the place of `sound` and `technique`: see [How you share out a class](#how-you-share-out-a-class) (optional) |
+| `weeks` | How many it usually takes (optional). It is said in the syllabus, and nobody is hurried by it |
+| `week` | A week of its own, if it is not that of `plan` (optional) |
 
 ### Theory is not yours to teach
 
@@ -92,11 +95,11 @@ His courses are five, as your levels are, and both go side by side: **a unit can
 
 | Course | Topics |
 |---|---|
-| 1 | `pulse`, `high-and-low`, `long-and-short`, `the-stave`, `up-to-d`, `bars-and-meters`, `whole-stave`, `home`, `first-signs`, `first-tunes` |
-| 2 | `ledger-lines`, `clefs`, `dot-and-tie`, `sharps-and-flats`, `major-scales`, `key-signature`, `upbeat`, `the-road`, `speed-and-force`, `leaps`, `reading-in-a-key` |
-| 3 | `semiquavers`, `compound-time`, `syncopation`, `triplets`, `interval-quality`, `minor-keys`, `signatures`, `degrees`, `phrases`, `minor-tunes` |
-| 4 | `circle-of-fifths`, `minor-scales`, `triads`, `cadences`, `articulation`, `ornaments`, `transposing` |
-| 5 | `irregular-meters`, `modes`, `other-scales`, `double-accidentals`, `seventh-chords`, `modulation`, `forms`, `sonata`, `styles`, `the-whole-score` |
+| 1 | `pulse`, `high-and-low`, `long-and-short`, `the-stave`, `bars-and-meters`, `up-to-d`, `down-to-c`, `review-1-1`, `dot-and-tie`, `bars-of-four`, `whole-stave`, `clefs`, `single-quaver`, `first-signs`, `review-1-2`, `home`, `c-major`, `leaps`, `dotted-crotchet`, `speed-and-force`, `upbeat`, `the-road`, `first-tunes` |
+| 2 | `again-2`, `semiquavers`, `major-scales`, `key-signature`, `sharps-and-flats`, `small-intervals`, `semiquaver-cells`, `review-2-1`, `compound-time`, `ledger-lines`, `ways-to-begin`, `syncopation`, `minor-keys`, `signatures`, `review-2-2`, `triplets`, `dotted-quavers`, `degrees`, `answers`, `more-signs`, `reading-in-a-key` |
+| 3 | `again-3`, `semiquaver-rests`, `three-signs`, `interval-quality`, `quaver-beat`, `review-3-1`, `more-compound`, `minor-scales`, `triads`, `duplets`, `review-3-2`, `cut-time`, `phrases`, `octave-higher`, `minor-tunes`, `own-tune`, `whole-page-3` |
+| 4 | `again-4`, `circle-of-fifths`, `small-values`, `all-intervals`, `review-4-1`, `inversions`, `cadences`, `ornaments`, `changing-meter`, `review-4-2`, `transposing`, `modulation`, `articulation`, `sixteen-bars`, `whole-page-4` |
+| 5 | `again-5`, `irregular-meters`, `double-accidentals`, `modes`, `review-5-1`, `other-scales`, `seventh-chords`, `far-and-back`, `two-rhythms`, `imitation`, `review-5-2`, `forms`, `sonata`, `styles`, `own-piece`, `the-whole-score` |
 
 The works need nothing written: the app measures the hardest rhythm and the hardest notes of each one, and offers first those that can be read. And no work is offered with a note higher or lower than the ones that your [lessons](#7-fingers-and-lessons) have taught.
 
@@ -113,6 +116,33 @@ The works need nothing written: the app measures the hardest rhythm and the hard
 | Articulation | `tongued`, `legato`, `slur2`, `slur3`, `staccato`, `three1`, `one3`, `two2`, `off`, `double`; `all`, for `turns` |
 
 Not everything goes with everything, and what does not exist is left out. [The course of Aurelia](https://github.com/tutti-academy/tutti-flute/blob/main/teacher/teacher.json) has more than a hundred and fifty that do.
+
+### How you share out a class
+
+Without saying anything, a class has an exercise of sound, one of technique, a study and a work. If you teach in some other way, say it in `plan`: which **strands** you work on all the year (the breath, the fingers, the tongue, reading…), what each one is for, and which of them each class of the week has.
+
+```json
+"plan": {
+  "strands": [
+    { "id": "sound", "title": "Sound", "why": "Long notes: each one as good as the best.", "share": 1.2 },
+    { "id": "fingers", "title": "Fingers", "why": "The change that does not come out, slowly.", "room": 15 },
+    { "id": "reading", "title": "Reading", "why": "Something you have never seen, once and without stopping.", "room": 20 }
+  ],
+  "week": [["sound", "fingers"], ["sound", "reading"]]
+}
+```
+
+And in each unit, with what:
+
+```json
+"practice": {
+  "sound": ["x.hold.new.long", "x.long.G.major.5.tongued"],
+  "fingers": ["x.change.B4-C5.legato", "x.rhythms.hard.all"],
+  "reading": ["x.tune.known.2"]
+}
+```
+
+One of each comes in a class, another one each day. Besides scales and pieces, you may ask for exercises **made with the notes you say** (`x.change.B4-C5.legato`), or with those of the day: `new` are the ones just learnt, `known` all of them, and `hard` those of the bar that the student is stuck in. The seven tools, and all that they can do, are in [design/teaching.md](design/teaching.md#the-tools-of-the-workshop).
 
 `notes` has your advice for each piece, which is said before playing it. It is worth more than anything else here, because only somebody who has taught it knows it:
 

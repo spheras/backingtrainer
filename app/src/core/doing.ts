@@ -12,6 +12,9 @@ export const DOING = [
   'tune',
   'blow',
   'clap',
+  'both',
+  'spot',
+  'lines',
   'ask',
   'order',
   'check',
@@ -25,9 +28,6 @@ export const DOING = [
   'versus',
   'sort',
   'write',
-  'spot',
-  'lines',
-  'both',
   'recap',
 ] as const;
 export type Doing = (typeof DOING)[number];

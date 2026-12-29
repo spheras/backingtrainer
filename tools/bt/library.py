@@ -290,11 +290,29 @@ DOING = dict(  # what is done in a page of a lesson: one of these, or nothing (d
 THEIRS = r"^[a-z2-7]{12}:[a-z0-9][a-z0-9-]{0,63}$"  # a work of another library
 ID = r"^([a-z2-7]{12}:)?[A-Za-z0-9][A-Za-z0-9.-]{0,79}$"  # greensleeves, a7m2q3xw4t3a:minuet, x.scale.G.major.1.legato
 THEORY = {  # the topics of the class of theory of the app, by courses: what a unit may ask to know before (`needs`). `bt/academy.py` checks it
-    1: "pulse high-and-low long-and-short the-stave up-to-d bars-and-meters whole-stave home first-signs first-tunes".split(),
-    2: "ledger-lines clefs dot-and-tie sharps-and-flats major-scales key-signature upbeat the-road speed-and-force leaps reading-in-a-key".split(),
-    3: "semiquavers compound-time syncopation triplets interval-quality minor-keys signatures degrees phrases minor-tunes".split(),
-    4: "circle-of-fifths minor-scales triads cadences articulation ornaments transposing".split(),
-    5: "irregular-meters modes other-scales double-accidentals seventh-chords modulation forms sonata styles the-whole-score".split(),
+    1: (
+        "pulse high-and-low long-and-short the-stave bars-and-meters up-to-d down-to-c review-1-1 "
+        "dot-and-tie bars-of-four whole-stave clefs single-quaver first-signs review-1-2 home c-major "
+        "leaps dotted-crotchet speed-and-force upbeat the-road first-tunes"
+    ).split(),
+    2: (
+        "again-2 semiquavers major-scales key-signature sharps-and-flats small-intervals "
+        "semiquaver-cells review-2-1 compound-time ledger-lines ways-to-begin syncopation minor-keys signatures "
+        "review-2-2 triplets dotted-quavers degrees answers more-signs reading-in-a-key"
+    ).split(),
+    3: (
+        "again-3 semiquaver-rests three-signs interval-quality quaver-beat review-3-1 more-compound "
+        "minor-scales triads duplets review-3-2 cut-time phrases octave-higher minor-tunes own-tune "
+        "whole-page-3"
+    ).split(),
+    4: (
+        "again-4 circle-of-fifths small-values all-intervals review-4-1 inversions cadences ornaments "
+        "changing-meter review-4-2 transposing modulation articulation sixteen-bars whole-page-4"
+    ).split(),
+    5: (
+        "again-5 irregular-meters double-accidentals modes review-5-1 other-scales seventh-chords "
+        "far-and-back two-rhythms imitation review-5-2 forms sonata styles own-piece the-whole-score"
+    ).split(),
 }
 PAGES = 30  # of a lesson, at the most
 TIME = {
@@ -499,6 +517,24 @@ SCHEMAS = {
             "propertyNames": like(r"^[a-z][a-z0-9-]{0,30}(\.head)?$"),
             "additionalProperties": many(number(-100, 200), 3, 3),
         },
+        plan=record(  # how this teacher gives a class: docs/design/teaching.md
+            "strands",
+            strands=many(  # its parts, in their order, before the study and the work
+                record(
+                    "id title why",
+                    id=like(NAME),
+                    title=text(30, 1),
+                    why=text(240, 1),  # what it is for: it is said before beginning
+                    share=number(0.2, 6),  # of the time: a scale is 1.4, and the work 3.6
+                    room=number(0, 60),  # from how many minutes on there is room for it
+                ),
+                12,
+                1,
+            ),
+            week=many(
+                many(like(NAME), 8, 1), 7, 1
+            ),  # the strands of the first class of the week, of the second…
+        ),
         course=many(
             record(
                 "id level title aim sound technique studies works",
@@ -514,6 +550,13 @@ SCHEMAS = {
                 duet=like(ID),
                 lessons=many(like(NAME), 12),
                 needs=many({"enum": [*COURSE_OF]}, 8),
+                practice={  # the exercises of each strand of `plan`, in the place of `sound` and `technique`
+                    "type": "object",
+                    "propertyNames": like(NAME),
+                    "additionalProperties": many(like(ID), 12, 1),
+                },
+                week=many(many(like(NAME), 8, 1), 7, 1),  # its own, if it is not that of `plan`
+                weeks=number(1, 12, "integer"),  # how many it usually takes
             ),
             200,
         ),
@@ -1498,6 +1541,41 @@ class Piece:
 # ── The teacher ─────────────────────────────────────────────────────────────────────────────────
 
 DRILL = re.compile(r"x\.[a-z]+\d?\.[A-G][bs]?\.[a-z]+\d?\.[1235]\.[a-z]+\d?")
+TOOLS = {  # the exercises that are made on the spot: how many notes, and how they are played (app/src/core/workshop.ts)
+    "hold": (1, 8, "short long swell fade".split()),
+    "change": (2, 3, "legato tongued".split()),
+    "leap": (2, 8, "legato tongued".split()),
+    "tongue": (1, 6, "crotchets quavers mixed staccato triplets semiquavers".split()),
+    "figure": (2, 10, [str(n) for n in range(1, 16)]),  # a step of the training of rhythm
+    "tune": (3, 10, [str(n) for n in range(1, 16)]),
+    "rhythms": (3, 16, "all slow".split()),
+}
+WANTED = (
+    "new",
+    "known",
+    "hard",
+)  # in the place of their notes: those just learnt, all of them, or those of the bar that resists
+
+
+def crafted(k):
+    """An exercise made on the spot, “x.change.B4-C5.legato” or “x.tune.known.3” -> its tool and its notes (None, if they are looked for on the day);
+    or None, if it is not one"""
+    _, tool, notes, how, *seed = [*k.split("."), "", "", ""][: max(4, k.count(".") + 1)]
+    if tool not in TOOLS or not k.startswith("x."):
+        return None
+    least, most, ways = TOOLS[tool]
+    if how not in ways or len(seed) > (tool in ("figure", "tune")):
+        return None
+    if notes in WANTED:
+        return None if seed else (tool, None)
+    l = notes.split("-")
+    if not least <= len(l) <= most or not all(re.fullmatch("[A-G][sb]?[2-7]", n) for n in l):
+        return None
+    if tool in ("figure", "tune") and not (seed and re.fullmatch(r"\d{1,6}", seed[0])):
+        return None
+    return tool, [n.replace("s", "#") for n in l]
+
+
 FACE = "face"  # the only drawing that cannot be missing
 OVER = {  # what may be drawn over the face, or on its own, and what it is; `2` is the second moment of a gesture
     "a e o happy lids eyes": "a mouth, the smile, the eyelids and the smiling eyes",
@@ -1738,6 +1816,8 @@ def spoken(x):
             yield from (q["ask"], *q["say"], *([q["why"]] if "why" in q else []))
     for s in p.get("steps", ()):
         yield from (s["title"], s["purpose"])
+    for s in x.get("plan", {}).get("strands", ()):
+        yield from (s["title"], s["why"])
     yield from x.get("notes", {}).values()
     for l in x.get("words", {}).values():
         yield from l
@@ -1751,6 +1831,7 @@ def uses(x):
             *u["technique"],
             *u["studies"],
             *u["works"],
+            *(k for l in u.get("practice", {}).values() for k in l),
             *([u["duet"]] if "duet" in u else []),
         )
     yield from (s["id"] for s in x.get("path", {}).get("steps", ()))
@@ -1759,6 +1840,36 @@ def uses(x):
 
 def gaps(s):
     return set(re.findall(r"\{(\d)\}", s))
+
+
+def unplanned(t):
+    """What does not agree in the way of giving a class (`plan`, and `practice` in the units), or None"""
+    plan, units = t.get("plan"), t["course"]
+    strands = [s["id"] for s in plan["strands"]] if plan else []
+    if twice := next((s for s in strands if strands.count(s) > 1), None):
+        return f"plan: {twice} is there twice"
+    taught, up = set(), t["instrument"].get("transpose", 0)
+    notes = {l["id"]: l.get("notes", []) for l in t.get("lessons", ())}
+    for where, w in (("plan", (plan or {}).get("week")), *((u["id"], u.get("week")) for u in units)):
+        if lost := next((s for d in w or () for s in d if s not in strands), None):
+            return f"{where}: week: there is no strand {lost}"
+    for u in units:
+        taught |= {n + up for l in u.get("lessons", ()) for n in notes.get(l, ())}
+        for s, l in u.get("practice", {}).items():
+            here = f"course: {u['id']}: practice.{s}"
+            if s not in strands:
+                return f"{here}: there is no such strand in plan"
+            if twice := next((k for k in l if l.count(k) > 1), None):
+                return f"{here}: {twice} is there twice"
+            for tool, of in filter(None, map(crafted, l)):
+                if of is None:
+                    if len(taught) < TOOLS[tool][0]:
+                        return (
+                            f"{here}: {tool} wants {TOOLS[tool][0]} notes, and there are {len(taught)} taught"
+                        )
+                elif lost := next((n for n in of if pitched(n) not in taught), None):
+                    return f"{here}: {tool} asks for {lost}, and it has not been taught yet"
+    return None
 
 
 def amiss(t):
@@ -1809,6 +1920,8 @@ def amiss(t):
         for n, s in enumerate(l.get("steps", ())):
             if e := undone(s, l, parts, known, i):
                 return f"lessons: {l['id']}, page {n + 1}: {e}"
+    if e := unplanned(t):
+        return e
     exams = [e["id"] for e in t.get("exams", ())]
     if twice := next((x for x in exams if exams.count(x) > 1), None):
         return f"exams: {twice} is there twice"
@@ -1823,7 +1936,7 @@ def amiss(t):
         if twice := next((q for q in asked if asked.count(q) > 1), None):
             return f"exams: {e['id']} asks twice {show(twice[0])}"
     for k in uses(t):
-        if k.startswith("x.") and not DRILL.fullmatch(k):
+        if k.startswith("x.") and not DRILL.fullmatch(k) and not crafted(k):
             return f"{k}: no exercise is written so"
     steps, stages = t.get("path", {}).get("steps", []), t.get("path", {}).get("stages", [])
     if sum(stages) != len(steps):

@@ -408,4 +408,39 @@ export const CLASS: Record<string, string> = {
     'Estas notas ya son tuyas. Las encontrarás en lo que viene ahora.',
   'That is all. Come back to this lesson whenever you like.':
     'Eso es todo. Vuelve a esta lección cuando quieras.',
+  'What is worked on': 'Qué se trabaja',
+  'It usually takes {0}.': 'Suele llevar {0}.',
+  'With the notes {0}': 'Con las notas {0}',
+  'A rhythm that you know from the class of theory, with the notes that you play. Count a bar aloud before you go in.':
+    'Un ritmo que ya conoces de la clase de teoría, con las notas que tocas. Cuenta un compás en voz alta antes de entrar.',
+  'To be read at sight': 'Para leer a primera vista',
+  'Long notes: {0}': 'Notas largas: {0}',
+  'From one note to the other: {0}': 'De una nota a otra: {0}',
+  'Slowly at first, and the notes must not notice the change. When it goes quicker, the fingers move just as little.':
+    'Despacio al principio, y que el cambio no se note. Cuando vaya más rápido, los dedos se mueven igual de poco.',
+  'Leaps: {0}': 'Saltos: {0}',
+  'Hear the next note inside before you leave this one, and join them without a bump.':
+    'Oye por dentro la nota siguiente antes de dejar esta, y únelas sin que se note un golpe.',
+  'The tongue: {0}': 'La lengua: {0}',
+  'The air goes on without stopping, and the tongue only touches it. All the notes begin alike.':
+    'El aire sigue sin pararse, y la lengua solo lo roza. Todas las notas empiezan igual.',
+  'A new tune to be read: {0}': 'Una melodía nueva para leer: {0}',
+  'Nobody has played it before. Look at it first: where it begins, where it leaps and where it ends. Then go slowly, and do not stop.':
+    'Nadie la ha tocado antes. Mírala primero: dónde empieza, dónde salta y dónde acaba. Luego ve despacio, y no te pares.',
+  'A difficult passage, note by note: {0}': 'Un pasaje difícil, nota a nota: {0}',
+  'The same notes in other rhythms: each one gives your fingers time to think in another place. At the end, all alike.':
+    'Las mismas notas con otros ritmos: cada uno da tiempo a los dedos a pensar en un sitio distinto. Al final, todas iguales.',
+  'Three beats each': 'Tres tiempos cada una',
+  'Eight beats each': 'Ocho tiempos cada una',
+  'Growing and fading': 'Creciendo y apagándose',
+  'Fading to nothing': 'Apagándose del todo',
+  'In crotchets': 'En negras',
+  'In quavers': 'En corcheas',
+  'Crotchets and quavers': 'Negras y corcheas',
+  'In triplets': 'En tresillos',
+  'In semiquavers': 'En semicorcheas',
+  'In four rhythms': 'Con cuatro ritmos',
+  'Slowly, and then twice as fast': 'Despacio, y luego el doble de rápido',
+  week: 'semana',
+  weeks: 'semanas',
 };

@@ -1,6 +1,7 @@
 """The course of reading and theory of Maestro Tutti, which lives in the app and has the lessons of any teacher (docs/design/theory.md).
 
-python -m bt.academy [FOLDER]      checks course.json and es.json: app/src/core/academy, if it is not said"""
+python -m bt.academy [FOLDER]      checks course.json and es.json: app/src/core/academy, if it is not said. Another folder may have only
+                                   some of the topics, for whoever is writing them"""
 
 import json
 import re
@@ -25,7 +26,7 @@ COURSE = lib.record(
             needs=lib.many(lib.like(lib.NAME), 8),  # the topics that it is built on, all of them before it
             test=lib.record(  # how one knows that it is known
                 "long",
-                long=lib.number(4, 12, "integer"),
+                long=lib.number(4, 24, "integer"),
                 rules=lib.many(  # questions that the app writes
                     lib.record(
                         "subject kind grade many",
@@ -87,7 +88,7 @@ def uneven(music, meter):
             yield f"a bar of {long:g} quarters: {b.strip()}"
 
 
-def faults(c, es):
+def faults(c, es, whole=True):
     if e := lib.wrong(c, COURSE):
         yield e
         return
@@ -102,12 +103,12 @@ def faults(c, es):
     grades = [u["grade"] for u in c["units"]]
     if grades != sorted(grades):
         yield "units: the grades are not in order"
-    if {k: [u["id"] for u in c["units"] if u["grade"] == k] for k in lib.THEORY} != lib.THEORY:
+    if whole and {k: [u["id"] for u in c["units"] if u["grade"] == k] for k in lib.THEORY} != lib.THEORY:
         yield "THEORY, in bt/library.py, does not say the same topics in the same courses"
     before = []
     for u in c["units"]:
         for x in u["needs"]:
-            if x not in before:
+            if x not in (before if whole else lib.COURSE_OF):
                 yield f"{u['id']}: it is built on {x}, which does not come before"
         before.append(u["id"])
         if t := u.get("test"):
@@ -138,9 +139,7 @@ def faults(c, es):
             for n, o in enumerate(s.get("spot", {}).get("of", ()), 1):
                 if "heard" in o:
                     yield from (
-                        f"{at}spot {n}: {x}"
-                        for k in ("music", "heard")
-                        for x in uneven(o[k], o.get("meter"))
+                        f"{at}spot {n}: {x}" for k in ("music", "heard") for x in uneven(o[k], o.get("meter"))
                     )
         if sum(any(k in s for k in lib.DOING) for s in l["steps"]) * 2 < len(l["steps"]):
             yield f"{l['id']}: more than half of its pages are only words"
@@ -154,7 +153,7 @@ def faults(c, es):
 def main(folder=HOME):
     folder = Path(folder)
     c, es = (json.loads((folder / f"{x}.json").read_text("utf-8")) for x in ("course", "es"))
-    l = list(faults(c, es))
+    l = list(faults(c, es, folder == HOME))
     print(*l, sep="\n")
     pages = sum(len(x["steps"]) for x in c["lessons"])
     print(f"{len(c['units'])} units, {len(c['lessons'])} lessons, {pages} pages, {len(l)} faults")

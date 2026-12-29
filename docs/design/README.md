@@ -12,6 +12,8 @@ Research and proposals written before the code. They say what was considered and
 | [memory.md](memory.md) | What the teacher remembers: topics that go well, topics and places that resist, and going back to them | Built |
 | [lessons.md](lessons.md) | First lessons that are done and not read: hands, a keyboard to touch, rhythms, cards | Built. Its kinds of pages are being gone over with the owner, one by one |
 | [theory.md](theory.md) | The class of Maestro Tutti: reading and theory, without an instrument and for everybody | Built, with the exam that gives a whole course to whoever knows it |
+| [teaching.md](teaching.md) | How one teaches: the mechanisms that every teacher uses, the parts of a class, the week, and exercises made on the day | Built |
+| [curriculum.md](curriculum.md) | What is learnt in each of the five years, in theory and on the instrument, side by side | Theory and years being rewritten |
 | [training.md](training.md) | Reading and rhythm, trained for months on whole scores, with a drum or a small keyboard | Built |
 | [notes.md](notes.md) | The instrument itself: lessons about holding it and playing each note, with the fingers drawn | Built |
 | [by-ear.md](by-ear.md) | Playing without a score: the echo, and question and answer | Built |

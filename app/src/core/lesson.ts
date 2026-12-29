@@ -15,6 +15,14 @@ export interface Step {
   minutes: number;
   /** only these: of a `recall`, or the part of the work that is read today */ bars?: [number, number];
   rate?: number;
+  /** which of the strands of the teacher it is (core/teaching.ts); its `kind` is then `technique` */ strand?: string;
+}
+/** An exercise of a strand, for the class of today */
+export interface Turn {
+  strand: string;
+  piece: string;
+  share?: number;
+  room?: number;
 }
 export const MINUTES = [10, 20, 30, 45, 60];
 
@@ -48,19 +56,35 @@ export const RULES: Rules = {
 const ORDER: Kind[] = ['sound', 'technique', 'recall', 'study', 'work', 'friend'];
 /** What there is for each part of the class; what is missing leaves its time to the rest */
 export type Parts = Partial<Record<Kind, string>>;
-export function plan(minutes: number, parts: Parts, { share, room }: Rules = RULES): Step[] {
+export function plan(
+  minutes: number,
+  parts: Parts,
+  { share, room }: Rules = RULES,
+  /** what the teacher has for each strand of today, in place of the sound and the technique */ turns?: Turn[],
+): Step[] {
   const fits = (k: Kind) =>
     !!parts[k] &&
     (minutes >= room[k] ||
       // With no old friend waiting, a short class has room for a study
       (k === 'study' && !parts.friend && minutes >= room.friend));
   const some = ORDER.filter(fits);
-  const all = some.reduce((a, k) => a + share[k], 0) || 1;
-  const steps = some.map((kind) => ({
-    kind,
-    piece: parts[kind]!,
-    minutes: Math.max(2, Math.round((minutes * share[kind]) / all)),
-  }));
+  const own = (turns ?? []).filter((x) => minutes >= (x.room ?? 0)),
+    rest = turns?.length ? some.filter((k) => k !== 'sound' && k !== 'technique') : some,
+    weigh = (x: Turn) => x.share ?? share.sound,
+    sum = () => own.reduce((a, x) => a + weigh(x), 0) + rest.reduce((a, k) => a + share[k], 0) || 1;
+  // Nothing is done in one minute: with little time there are fewer things, and not all of them hurried
+  while (own.length > 1 && own.some((x) => (minutes * weigh(x)) / sum() < 1.5)) own.pop();
+  const all = sum(),
+    long = (x: number) => Math.max(2, Math.round((minutes * x) / all)),
+    steps: Step[] = [
+      ...own.map((x) => ({
+        kind: 'technique' as const,
+        strand: x.strand,
+        piece: x.piece,
+        minutes: long(weigh(x)),
+      })),
+      ...rest.map((kind) => ({ kind, piece: parts[kind]!, minutes: long(share[kind]) })),
+    ];
   const big = steps.find((s) => s.kind === 'work') ?? steps.at(-1);
   if (big) big.minutes = Math.max(2, big.minutes + minutes - steps.reduce((a, s) => a + s.minutes, 0));
   return steps;
@@ -85,12 +109,16 @@ export function progress(
   states: States,
   there: (id: string) => boolean,
   r: Rules = RULES,
+  /** the exercises of its strands, if the teacher has them: how many of them there are, and how many have been played */ turns?: [
+    done: number,
+    of: number,
+  ],
 ): Progress {
   const count = (l: string[], ok: (id: string) => boolean, of: number): [number, number] => {
       const n = Math.min(of, l.length);
       return [Math.min(n, l.filter(ok).length), n];
     },
-    warm = count([...u.sound, ...u.technique], (id) => !!states[id]?.completed, 2),
+    warm = turns ?? count([...u.sound, ...u.technique], (id) => !!states[id]?.completed, 2),
     study = count(u.studies.filter(there), (id) => mastered(id, lives, states, r.cleanStudy), 1),
     work = count(u.works.filter(there), (id) => mastered(id, lives, states, r.clean), 1),
     done = warm[0] * 0.5 + study[0] * 1.5 + work[0] * 2.5,

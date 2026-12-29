@@ -298,6 +298,10 @@ with tempfile.TemporaryDirectory() as tmp:
         j = json.dumps(g).encode()
         return b"glTF" + bytes(8) + len(j).to_bytes(4, "little") + b"JSON" + j
 
+    def planned(x, **unit):
+        x["plan"] = {"strands": [{"id": "sound", "title": "The sound", "why": "So that it is yours."}]}
+        x["course"][0].update(unit)
+
     need = {"t", "1"}
     assert L.solid(solid(["body", "t", "1"]), need) is None
     for b, says in (
@@ -334,6 +338,12 @@ with tempfile.TemporaryDirectory() as tmp:
         (lambda x: page(x, order=[{"says": "a"}, {"says": "a"}]), "two cards are the same"),
         (lambda x: page(x, blow={"seconds": 40}), "seconds"),
         (lambda x: page(x, ask={"ask": "Which?", "say": ["a", "b"], "picture": "lesson-x"}), "lesson-x.webp"),
+        (lambda x: page(x, spot={"music": "G4 A4 | B4:2", "bars": [3]}), "spot"),
+        (lambda x: planned(x, practice={"breath": ["x.hold.new.long"]}), "there is no such strand"),
+        (lambda x: planned(x, practice={"sound": ["x.hold.C6.long"]}), "asks for C6"),
+        (lambda x: planned(x, practice={"sound": ["x.hold.new.loud"]}), "x.hold.new.loud"),
+        (lambda x: planned(x, practice={"sound": ["x.hold.new.long"] * 2}), "is there twice"),
+        (lambda x: planned(x, week=[["sound"], ["fingers"]]), "there is no strand fingers"),
         (lambda x: x["exams"].append(x["exams"][0]), "is there twice"),
         (lambda x: x["exams"][0]["questions"][0].update(say=["Three", "three"]), "answers are the same"),
         (lambda x: x["exams"][0]["questions"][0].update(hear=True), "it has no music"),
@@ -345,7 +355,7 @@ with tempfile.TemporaryDirectory() as tmp:
         x = json.loads(json.dumps(ana))
         change(x)
         teach(x)
-        assert says in heard(L.build, t / "a"), says
+        assert says in (got := heard(L.build, t / "a")), (says, got[-600:])
     teach(ana)
     (T / "lesson-hands.webp").write_bytes(drawn_as(600))
     assert "nothing shows it" in heard(L.build, t / "a")
@@ -368,7 +378,8 @@ with tempfile.TemporaryDirectory() as tmp:
     # And take works from another library, by their names
     page = (alone / "library.txt").read_text("utf-8")
     (alone / "library.txt").write_text(
-        page + "\nalso: btmusicbooks:telemann-canon-1, btmusicbooks:satie-gymnopedie-1\n  # two\n  btmusicbooks:telemann-canon-1\n",
+        page
+        + "\nalso: btmusicbooks:telemann-canon-1, btmusicbooks:satie-gymnopedie-1\n  # two\n  btmusicbooks:telemann-canon-1\n",
         "utf-8",
     )
     L.build(alone)

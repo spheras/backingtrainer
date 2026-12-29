@@ -2,14 +2,18 @@
 import { computed } from 'vue';
 import { t } from '../core/i18n';
 import type { Kind, Step } from '../core/lesson';
-import { KINDS } from '../core/teacher';
+import { labelOf } from '../core/teacher';
 /** The class of today written on a stave: a note for each step, wider the longer it takes. Touching one, it is seen below. */
 const p = defineProps<{ steps: Step[]; done: boolean[]; at: number }>();
 const emit = defineEmits<{ pick: [i: number] }>();
 const HIGH: Record<Kind, number> = { sound: 4, technique: 2, recall: 1, study: 3, work: 0, friend: 2 },
   W = 100;
 const notes = computed(() =>
-  p.steps.map((s, i) => ({ s, x: (i + 0.5) * W, y: 20 + HIGH[s.kind] * 7, up: HIGH[s.kind] > 1 })),
+  p.steps.map((s, i) => {
+    // The strands of a teacher go up and down, one after another
+    const high = s.strand ? 4 - (i % 3) : HIGH[s.kind];
+    return { s, x: (i + 0.5) * W, y: 20 + high * 7, up: high > 1 };
+  }),
 );
 const line = computed(() => notes.value.map((n, i) => `${i ? 'L' : 'M'}${n.x} ${n.y}`).join(''));
 </script>
@@ -27,10 +31,10 @@ const line = computed(() => notes.value.map((n, i) => `${i ? 'L' : 'M'}${n.x} ${
     </svg>
     <button
       v-for="(n, i) in notes"
-      :key="n.s.kind"
+      :key="n.s.kind + (n.s.strand ?? '')"
       :class="{ ok: done[i], on: i === at }"
       :aria-pressed="i === at"
-      :aria-label="`${t(KINDS[n.s.kind])}, ${n.s.minutes} min${done[i] ? ', ' + t('done') : ''}`"
+      :aria-label="`${labelOf(n.s)}, ${n.s.minutes} min${done[i] ? ', ' + t('done') : ''}`"
       @click="emit('pick', i)"
     >
       <svg viewBox="0 0 60 74" aria-hidden="true">
@@ -39,7 +43,7 @@ const line = computed(() => notes.value.map((n, i) => `${i ? 'L' : 'M'}${n.x} ${
           <ellipse cx="30" :cy="n.y" rx="9" ry="6.500" :transform="`rotate(-20 30 ${n.y})`" />
         </g>
       </svg>
-      <b>{{ t(KINDS[n.s.kind]) }}</b><small class="num">{{ done[i] ? '✓' : `${n.s.minutes} min` }}</small>
+      <b>{{ labelOf(n.s) }}</b><small class="num">{{ done[i] ? '✓' : `${n.s.minutes} min` }}</small>
     </button>
   </div>
 </template>

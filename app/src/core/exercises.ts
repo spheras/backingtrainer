@@ -21,8 +21,10 @@ import {
 } from './drills';
 import { rungs } from './ladder';
 import { study, studyIn } from './studies';
+import { orderIn, workshop, type Order } from './workshop';
 import { computed } from 'vue';
 import { t, tone } from './i18n';
+import { nameOf, parse } from './snippet';
 import { teacher, type Stage } from './teachers';
 
 /* What the exercises are called, and how they come into the app as one more piece. The music is in core/drills.ts. */
@@ -125,6 +127,47 @@ export const TITLES: Record<Exclude<Kind, 'scale' | 'arpeggio' | 'broken'>, stri
     turns: 'The fingers already know the way: give all your attention to the tongue.',
   };
 
+/** Those that are made for the moment: {0}, their notes */
+export const TOOL_NAMES: Record<Exclude<Order['tool'], 'figure'>, [title: string, about: string]> = {
+    hold: ['Long notes: {0}', 'Listen to how each note begins, how it stays and how it ends.'],
+    change: [
+      'From one note to the other: {0}',
+      'Slowly at first, and the notes must not notice the change. When it goes quicker, the fingers move just as little.',
+    ],
+    leap: [
+      'Leaps: {0}',
+      'Hear the next note inside before you leave this one, and join them without a bump.',
+    ],
+    tongue: [
+      'The tongue: {0}',
+      'The air goes on without stopping, and the tongue only touches it. All the notes begin alike.',
+    ],
+    tune: [
+      'A new tune to be read: {0}',
+      'Nobody has played it before. Look at it first: where it begins, where it leaps and where it ends. Then go slowly, and do not stop.',
+    ],
+    rhythms: [
+      'A difficult passage, note by note: {0}',
+      'The same notes in other rhythms: each one gives your fingers time to think in another place. At the end, all alike.',
+    ],
+  },
+  HOW_NAMES: Record<string, string> = {
+    short: 'Three beats each',
+    long: 'Eight beats each',
+    swell: 'Growing and fading',
+    fade: 'Fading to nothing',
+    legato: 'Slurred',
+    tongued: 'Tongued',
+    crotchets: 'In crotchets',
+    quavers: 'In quavers',
+    mixed: 'Crotchets and quavers',
+    staccato: 'Staccato',
+    triplets: 'In triplets',
+    semiquavers: 'In semiquavers',
+    all: 'In four rhythms',
+    slow: 'Slowly, and then twice as fast',
+  };
+
 /** “A harmonic minor”, or the note it begins with if it has no key */
 export const tonality = (r: Pick<Recipe, 'key' | 'mode'>) =>
   r.mode === 'harmonic' || r.mode === 'melodic'
@@ -160,17 +203,44 @@ const made = new Map<string, Drill>();
 export const way = computed(() => (teacher.value?.path ?? []).filter((s) => read(s.id)));
 const steps = computed(() => new Map(way.value.map((s) => [s.id, s])));
 const music = (id: string): Drill | null => {
-  const s = studyIn(id),
-    r = s ? null : read(id);
-  if (!s && !r) return null;
-  if (!made.has(id)) made.set(id, s ? study(s) : drill(r!));
+  if (!made.has(id)) {
+    const s = studyIn(id),
+      o = s ? null : orderIn(id),
+      r = s || o ? null : read(id);
+    if (!s && !o && !r) return null;
+    made.set(id, s ? study(s) : o ? workshop(o) : drill(r!));
+  }
   return made.get(id)!;
 };
+/** Whether an id is that of an exercise: of a key, of the training, or made for the moment (core/workshop.ts) */
+export const exists = (id: string) => !!(studyIn(id) || orderIn(id) || read(id));
+
+const nameList = (l: string[]) => [...new Set(l.map((n) => tone(nameOf(parse(n)))))].join(' ');
+/** What an exercise made for the moment is called, and what to look at in it */
+function order(o: Order): Pick<PieceInfo, 'title' | 'subtitle' | 'about'> {
+  const l = nameList(o.notes),
+    how = HOW_NAMES[o.how];
+  if (o.tool === 'figure')
+    return {
+      title: t(rungs('rhythm')[+o.how - 1].title),
+      subtitle: t('With the notes {0}', l),
+      about: t(
+        'A rhythm that you know from the class of theory, with the notes that you play. Count a bar aloud before you go in.',
+      ),
+    };
+  return {
+    title: t(TOOL_NAMES[o.tool][0], l),
+    subtitle: how ? t(how) : t('To be read at sight'),
+    about: t(TOOL_NAMES[o.tool][1]),
+  };
+}
 /** An exercise as one more piece, in the language in use. The ones in the path have a name and a purpose of their own. */
 export function drillInfo(id: string): PieceInfo | null {
   const m = music(id),
     of = studyIn(id),
     r = m && read(id);
+  const o = orderIn(id);
+  if (m && o) return { ...m.info, ...order(o) };
   // What was learnt in the class of theory, to be played
   if (m && of)
     return {
