@@ -33,7 +33,7 @@ const FIRST = 2,
 /** What there is to do: something new, a song with it, something known, and a game. A song waits until its notes have been taught. */
 export function plot(f: Facts): Thing[] {
   const next = f.lessons.findIndex((l) => l.notes),
-    n = next < 0 ? Math.min(1, f.lessons.length) : Math.min(FIRST, next + 1),
+    n = next < 0 ? Math.min(f.notes ? 1 : FIRST, f.lessons.length) : Math.min(FIRST, next + 1),
     ready = !f.lessons.slice(n).some((l) => l.notes),
     out: Thing[] = f.lessons.slice(0, n).map(({ id }) => ({ is: 'lesson', id })),
     song = ready ? [...f.songs].sort((a, b) => f.stars(a) - f.stars(b))[0] : undefined,

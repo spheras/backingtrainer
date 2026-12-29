@@ -210,6 +210,7 @@ export const CLASS: Record<string, string> = {
   'One moment: I am calling the teachers.': 'Un momento: estoy llamando a los profes.',
   'I cannot reach the teachers. Is there a connection?': 'No consigo hablar con los profes. ¿Hay conexión?',
   'Ten minutes, if you feel like it': 'Diez minutos, si te apetece',
+  'Read it all': 'Leerlo todo',
   'One that you know, to finish': 'Una que ya sabes, para terminar',
   'It asks for “{0}”: good for what we work on.': 'Pide «{0}»: viene bien para lo que trabajamos.',
   'It asks for {0}: good for what we work on.': 'Pide {0}: viene bien para lo que trabajamos.',

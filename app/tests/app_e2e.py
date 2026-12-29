@@ -3913,6 +3913,15 @@ def goals(a):
     "progress of one's own: what the teacher proposes beside the course, with its reason; the class works on it, a day without a class too; and one leaves it, or does without all of it"
     g = a.g
     a.flute()
+    a.c.add_init_script(SHIFT)
+    g.goto(URL)
+
+    def on(day):
+        "that day of the week, from Monday (0) on"
+        g.evaluate(f"localStorage.shift = {day - time.localtime().tm_wday}")
+        g.reload()
+
+    on(1)
     a.enter(teacher=True)
     g.wait_for_selector(".plan")
     g.set_viewport_size({"width": 360, "height": 740})
@@ -3938,12 +3947,18 @@ def goals(a):
             break
     assert first in g.inner_text(".plan .why"), g.inner_text(".plan")
     fits(a, "goals-class")
-    # On a day without a class, ten minutes if one feels like it
-    talk(g, "Hoy no puedo")
+    # On the day after a class, ten minutes if one feels like it
+    g.evaluate(
+        """() => new Promise((ok) => { const r = indexedDB.open('backingtrainer'); r.onsuccess = () => { const t = r.result.transaction(['kv', 'profiles'], 'readwrite'), kv = t.objectStore('kv');
+          t.objectStore('profiles').getAll().onsuccess = (e) => { const key = `tutor/${e.target.result[0].id}`; kv.get(key).onsuccess = (e) => {
+            const d = new Date(), day = Math.round(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5); kv.put({ ...e.target.result, week: { from: day - 1, since: day, held: [day] } }, key) } };
+          t.oncomplete = () => { r.result.close(); ok() } } })"""
+    )
+    on(2)
     g.wait_for_selector(".plan[aria-label='Diez minutos, si te apetece'] li")
     assert first in g.inner_text(".plan[aria-label='Diez minutos, si te apetece']")
     fits(a, "goals-day-off")
-    g.click(".plan[aria-label='Diez minutos, si te apetece'] .btn >> nth=0")
+    g.click(".plan[aria-label='Diez minutos, si te apetece'] .it >> nth=0")
     a.ready()
     g.go_back()
     g.wait_for_selector(".doors")
@@ -4091,7 +4106,16 @@ def memory(a):
 def nursery(a):
     "children have a teacher too: large, aloud, and with one thing at a time; what comes next appears by itself, the notes are a game, and at the end there is a sticker"
     g = a.g
-    a.flute()
+    # It begins two lessons before the first notes, which have their songs
+    course, es = whole(FLUTE)
+    ours = ["two-sounds", "hold-the-sound", "b-a-g"]
+    for u in course["course"]:
+        u["lessons"] = [i for i in u.get("lessons", ()) if i not in ours]
+    unit = next(u for u in course["course"] if u["id"] == "three-notes")
+    unit["lessons"] = ours
+    course["course"].remove(unit)
+    course["course"].insert(0, unit)
+    a.flute(change=instead(course, es))
     g.set_viewport_size({"width": 360, "height": 740})
     g.goto(URL)
     g.click(".about .btn")
@@ -4104,9 +4128,7 @@ def nursery(a):
     assert "Leo" in says() and "Aurelia" in says(), says()
     assert g.locator("nav button").count() == 5
     fits(a, "nursery-home")
-    course = whole(FLUTE)[0]
     own = {x["id"]: x for x in course["lessons"]}
-    unit = course["course"][0]
     todo = unit["lessons"]
 
     def lesson():
@@ -5245,7 +5267,7 @@ def doing(a):
         g.click("footer .btn >> nth=-1")
 
     page(0, False)
-    assert g.locator(".hd.right .on").count() == 1, "the thumb is on its key"
+    assert g.locator(".kh.right .on").count() == 1, "the thumb is on its key"
     done()
     page(1)
     finger = lambda k: g.locator(".oh g.touch").nth(k).dispatch_event("pointerdown")
@@ -5471,10 +5493,10 @@ def school(a):
     g.click(".btn:has-text('Empezamos')")
     g.wait_for_selector(".plan li.lesson")
     fits(a, "school-class")
-    assert "Las tres primeras notas" in unit_of(g)
+    course, es = whole(beside["recorder"])
+    assert es[course["course"][0]["title"]] in unit_of(g), unit_of(g)
 
     # The first time with notes, which recorder one has. The F is not the same in the two of them
-    course = whole(beside["recorder"])[0]
     own = {x["id"]: x for x in course["lessons"]}
     before = [bool(own[i].get("notes")) for i in course["course"][0]["lessons"]]
     only_hers(a)

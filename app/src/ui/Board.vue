@@ -6,6 +6,7 @@ import { settings } from '../core/state';
 import { hands as handsOn, isKeyboard, type Hand } from '../core/hands';
 import { dress, teacher, type Hands, type Part } from '../core/teachers';
 import HandShape from './HandShape.vue';
+import KeyHand, { onKeys } from './KeyHand.vue';
 import Grip from './Grip.vue';
 import { useTool } from './tool';
 /** The instrument, with the fingers on it. With `touch`, its keys and holes can be pressed. The picture (board.webp) and the places of everything
@@ -106,6 +107,11 @@ const drawn = computed<Hand[]>(() =>
       )
     : [],
 );
+/** On a keyboard, a photographed hand where it can be; where it cannot, the drawn one */
+const photo = computed(
+  () => new Map(drawn.value.map((h) => [h, keys.value ? onKeys(h, board.value!.parts) : null])),
+);
+const boxOf = (h: Hand) => photo.value.get(h)?.box ?? h.box;
 /** Which hand presses it: on a keyboard, the one that is there */
 const side = (x: Part) =>
   x.hand ?? drawn.value.find((h) => h.fingers.some((f) => f.part === x.id))?.side ?? 'left';
@@ -154,7 +160,7 @@ const rows = computed(() => {
   }
   return edges.slice(1).map((x, i) => {
     const l = b.parts.filter((q) => q.at[0] + q.at[2] > edges[i] && q.at[0] < x),
-      on = over(edges[i], x - edges[i]).map((q) => q.box),
+      on = over(edges[i], x - edges[i]).map(boxOf),
       top = Math.min(Math.max(0, Math.min(...l.map((q) => q.at[1])) - 12), ...on.map((q) => q[1])),
       low = Math.max(Math.min(h, Math.max(...l.map((q) => q.at[1] + q.at[3])) + 14), ...on.map((q) => q[3]));
     return [edges[i], top, x - edges[i], low - top];
@@ -290,8 +296,11 @@ const label = (x: Part) => p.call?.(x.id) ?? x.says ?? x.id;
           {{ names[z.id] }}
         </text>
       </g>
-      <g class="hs" :class="{ keys }">
-        <HandShape v-for="q in over(x, w)" :key="q.side" :of="q" layer="over" />
+      <g class="hs" :class="{ keys: over(x, w).some((q) => !photo.get(q)) }">
+        <template v-for="q in over(x, w)" :key="q.side">
+          <KeyHand v-if="photo.get(q)" :of="q" :on="photo.get(q)!" />
+          <HandShape v-else :of="q" layer="over" />
+        </template>
       </g></svg
     ><button v-if="turns && !solid" class="chip td" @click="show(true)">
       {{ t('See it in 3D') }}</button

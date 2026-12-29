@@ -28,9 +28,12 @@ export function calendar(today: number, want: number[], w: Week, off?: number): 
     moved = new Set<number>();
   for (const d of w.more ?? []) if (d >= today && !held.has(d)) plan.add(d);
   let owed = wanted.length - held.size - plan.size;
-  // Somebody who came of their own accord does not have to come the next day, but the last class is kept: it is what the week is for
+  // Somebody who came of their own accord does not have to come the next day, but the last class is kept: it is what the week is for. Counted from
+  // that day, and not from today: what was free yesterday is free today.
+  const extra = Math.max(...[...held, ...(w.more ?? [])].filter((d) => !wanted.includes(d)), -1),
+    since = extra < 0 ? today : extra;
   while (owed < 0) {
-    const next = [...plan].sort((a, b) => a - b).find((d) => d > today);
+    const next = [...plan].sort((a, b) => a - b).find((d) => d > since);
     if (next === undefined || plan.size < 2 || w.more?.includes(next)) break;
     plan.delete(next);
     owed++;

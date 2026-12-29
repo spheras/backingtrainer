@@ -43,7 +43,12 @@ describe.each(HOMES.map((h) => ({ ...h, site: siteOf(h.id, h.url) })).filter((h)
       lessons = x.lessons ?? [],
       { positions = [], board, kinds = [], low, high } = x.instrument;
     const page = (id: string) =>
-      [`${site}/${id}`, `${DIR}/${id}`].map((d) => `${d}/score.musicxml`).find(existsSync);
+      (id.includes(':') // one of another library, that comes with the app
+        ? [`${siteOf(OURS.id, OURS.url)}/${id.split(':')[1]}`]
+        : [`${site}/${id}`, `${DIR}/${id}`]
+      )
+        .map((d) => `${d}/score.musicxml`)
+        .find(existsSync);
 
     it('are all in a unit, and everything is told in both languages', () => {
       expect(x.course.flatMap((u) => u.lessons ?? []).sort()).toEqual(lessons.map((l) => l.id).sort());
@@ -120,7 +125,7 @@ describe.each(HOMES.map((h) => ({ ...h, site: siteOf(h.id, h.url) })).filter((h)
       ]);
       expect(all.filter((y, i) => all.indexOf(y) !== i)).toEqual([]);
       expect(Object.keys(x.notes ?? {}).filter((id) => !all.includes(id) && !page(id))).toEqual([]);
-      for (const s of Object.values(x.notes ?? {})) expect(s.length, s).toBeLessThanOrEqual(300);
+      for (const s of Object.values(x.notes ?? {})) expect(s.length, s).toBeLessThanOrEqual(400);
     });
   },
 );
