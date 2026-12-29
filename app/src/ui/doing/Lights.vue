@@ -10,7 +10,7 @@ const groups = computed(() =>
 );
 </script>
 <template>
-  <div class="li" :class="{ many: of.n > 6 }" aria-hidden="true">
+  <div class="li" :class="{ many: of.n > 6, more: of.n > 9 }" aria-hidden="true">
     <span v-for="(g, k) in groups" :key="k" class="g"
       ><i v-for="(n, i) in g" :key="n" :class="{ big: !i, on: n === at }">{{ lightName(of, n) }}</i></span
     >
@@ -57,6 +57,12 @@ i {
 }
 .many .big {
   width: clamp(27px, 7.4vw, 46px);
+}
+.more i {
+  width: clamp(15px, 4.3vw, 34px);
+}
+.more .big {
+  width: clamp(23px, 6.6vw, 46px);
 }
 .on {
   background: var(--teal);

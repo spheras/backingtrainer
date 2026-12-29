@@ -5,12 +5,13 @@ import { nameOf, parse } from '../../core/snippet';
 import StaffPad from '../exam/StaffPad.vue';
 import Icon from '../Icon.vue';
 import Todo from './Todo.vue';
-/** Notes with their sharps and flats, written by the student: the name of each one is over its place. In any octave. */
-const p = defineProps<{ names: string[]; fifths?: number }>();
+/** Notes with their sharps and flats, written by the student: the name of each one is over its place, or only its number, if
+ *  the page asks which ones they are. In any octave. */
+const p = defineProps<{ names: string[]; fifths?: number; secret?: boolean }>();
 const emit = defineEmits<{ done: []; say: [text: string, well?: boolean] }>();
 const mine = ref<(string | null)[]>(p.names.map(() => null)),
   each = ref<boolean[]>(),
-  over = p.names.map((n) => tone(nameOf(parse(n)))),
+  over = p.names.map((n, i) => (p.secret ? `${i + 1}` : tone(nameOf(parse(n))))),
   full = computed(() => mine.value.every((x) => x));
 function hand() {
   if (each.value) {
@@ -29,6 +30,15 @@ function hand() {
     emit('say', t('All of them are in their place, with their signs. Bravo!'), true);
     return emit('done');
   }
+  if (p.secret)
+    return emit(
+      'say',
+      t(
+        'Number {0} is not it yet: there is {1}. Think it out again.',
+        i + 1,
+        tone(nameOf(parse(mine.value[i]!))),
+      ),
+    );
   const a = parse(p.names[i]),
     b = parse(mine.value[i]!);
   emit(
@@ -48,7 +58,13 @@ function hand() {
 </script>
 <template>
   <div class="dg">
-    <Todo :text="t('Put each note in its place, and the sign that its name says in front of it.')" />
+    <Todo
+      :text="
+        secret
+          ? t('Think which notes they are, and put each one in its place, with its sign if it has one.')
+          : t('Put each note in its place, and the sign that its name says in front of it.')
+      "
+    />
     <StaffPad v-model="mine" :fifths="fifths ?? 0" signs :over="over" :each="each" />
     <div class="acts">
       <button v-if="!each || each.includes(false)" class="btn main" :disabled="!full && !each" @click="hand">

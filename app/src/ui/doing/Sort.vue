@@ -141,6 +141,16 @@ h2 {
   font-weight: 600;
   line-height: 1.25;
 }
+@media (max-width: 420px) {
+  .three button {
+    gap: 4px;
+    padding-inline: 4px;
+    font-size: 17px;
+  }
+  .three svg {
+    display: none;
+  }
+}
 .ops .no {
   opacity: 0.45;
 }

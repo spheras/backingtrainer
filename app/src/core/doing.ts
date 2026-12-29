@@ -55,7 +55,8 @@ export interface Lights {
 /** `fine`: there are notes shorter than a beat, and each half of it has its light */
 export function lightsOf([n, of]: [number, number], fine = false): Lights {
   const unit = 4 / of;
-  if (of === 8 && n % 3 === 0) return { n, unit, by: 3 };
+  // 6/4 is two beats of three crotchets, as 6/8 is of three quavers
+  if ((of === 8 && n % 3 === 0) || (of === 4 && n === 6)) return { n, unit, by: 3 };
   if (of === 8) return { n, unit, by: 1 };
   return fine ? { n: n * 2, unit: unit / 2, by: 2 } : { n, unit, by: 1 };
 }

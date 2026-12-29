@@ -1084,6 +1084,18 @@
                     },
                     "hidden": {
                       "type": "boolean"
+                    },
+                    "names": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "pattern": "^[A-G](##|bb|#|b)?$"
+                      },
+                      "maxItems": 16,
+                      "minItems": 1
+                    },
+                    "secret": {
+                      "type": "boolean"
                     }
                   }
                 },

@@ -108,6 +108,8 @@ export interface Page {
     parts?: string[];
     /** in any order */ any?: boolean;
     /** the next one is not lit until it goes wrong */ hidden?: boolean;
+    /** how each of the notes is said: “D#” */ names?: string[];
+    /** which ones they are is not said: it is what the page asks */ secret?: boolean;
   };
   /** heard, touched and played */ tune?: Line & {
     words?: string[];

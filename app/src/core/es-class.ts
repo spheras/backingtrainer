@@ -322,6 +322,10 @@ export const CLASS: Record<string, string> = {
     'Toca la nota y mantenla. La línea gruesa es lo que se pide: cuanto más alta, más fuerte. La fina eres tú. Sin micrófono, deja un dedo en el botón mientras tocas.',
   'Play the note and hold it. The thick line is where it is in tune; the thin one is you: above it, too high; under it, too low. Without the microphone, hold a finger on the button while you play.':
     'Toca la nota y mantenla. La línea gruesa es donde está afinada. La fina eres tú: por encima, alta; por debajo, baja. Sin micrófono, deja un dedo en el botón mientras tocas.',
+  'Number {0} is not it yet: there is {1}. Think it out again.':
+    'La número {0} todavía no es: ahí hay {1}. Piénsala otra vez.',
+  'Think which notes they are, and put each one in its place, with its sign if it has one.':
+    'Piensa qué notas son, y pon cada una en su sitio, con su signo si lo lleva.',
   'Hear it': 'Oírla',
   'See it in 3D': 'Verlo en 3D',
   classes: 'clases',

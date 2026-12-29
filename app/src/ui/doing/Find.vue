@@ -5,6 +5,7 @@ import { Search, type Goal } from '../../core/doing';
 import { single } from '../../core/fingers';
 import { t, tone } from '../../core/i18n';
 import { finger } from '../../core/notes';
+import { nameOf, parse } from '../../core/snippet';
 import type { Hands, Page } from '../../core/teachers';
 import Board from '../Board.vue';
 import StaffNote from '../StaffNote.vue';
@@ -23,7 +24,11 @@ const emit = defineEmits<{ done: []; say: [text: string, well?: boolean] }>();
 const tool = useTool(),
   play = tones(),
   up = computed(() => tool.value.instrument.transpose ?? 0),
-  name = (m: number) => tone(NOTES[(m + up.value) % 12]);
+  name = (m: number) => {
+    // As it is written there: a D sharp is not an E flat
+    const said = p.of.names?.[p.of.notes?.indexOf(m) ?? -1];
+    return tone(said ? nameOf(parse(said + '4')) : NOTES[(m + up.value) % 12]);
+  };
 const goals: Goal[] = p.of.notes
     ? p.of.notes.map((midi) => {
         const x = placesOf(tool.value, midi)[0];
@@ -69,7 +74,7 @@ function tap(id: string) {
     told.value = true;
     emit(
       'say',
-      goal?.midi === undefined || s.any
+      goal?.midi === undefined || s.any || p.of.secret
         ? t('Nearly! Look again.')
         : sound === undefined
           ? t('That finger does not go there. Look at the ones that are lit.')
@@ -109,7 +114,7 @@ function tap(id: string) {
     />
     <div class="top1">
       <Count :at="s.got.length" :of="goals.length" />
-      <div v-if="s.now?.midi !== undefined && !s.any" class="asked">
+      <div v-if="s.now?.midi !== undefined && !s.any && !of.secret" class="asked">
         <StaffNote v-if="read" :midi="s.now.midi + up" /><b v-else>{{ name(s.now.midi) }}</b>
       </div>
     </div>

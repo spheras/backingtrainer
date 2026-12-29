@@ -154,6 +154,8 @@ DOING = dict(  # what is done in a page of a lesson: one of these, or nothing (d
         parts=many(like(PART), 16, 1),  # what is not a note
         any=YES,  # all of them, in any order
         hidden=YES,  # the next one is not lit
+        names=many(like("^[A-G](##|bb|#|b)?$"), 16, 1),  # how each of the notes is said
+        secret=YES,  # which ones they are is not said: it is what is asked
     ),
     tune=record(
         "music",
@@ -281,7 +283,9 @@ DOING = dict(  # what is done in a page of a lesson: one of these, or nothing (d
         "meter bars figures",
         meter=many(number(1, 16, "integer"), 2, 2),
         bars=number(1, 8, "integer"),
-        figures=many(number(-4, 6), 10, 1),  # in quarters; a rest, if negative; 0.3333, the quaver of a triplet
+        figures=many(
+            number(-4, 6), 10, 1
+        ),  # in quarters; a rest, if negative; 0.3333, the quaver of a triplet
         given=many(number(-4, 6), 32, 1),  # those that are there from the beginning
         like=like(MUSIC),  # a dictation: this is heard, and has to be written
         notes=many(like("^[A-G](#|b)?[2-7]$"), 10, 2),  # for a tune, from the lowest one
@@ -1769,10 +1773,13 @@ def undone(s, l, parts, known, i):
         if (
             "like" in w
             and "given" in w
-            and [round(silent(x), 3) for x in bare(w["like"])][: len(w["given"])] != [round(x, 3) for x in w["given"]]
+            and [round(silent(x), 3) for x in bare(w["like"])][: len(w["given"])]
+            != [round(x, 3) for x in w["given"]]
         ):
             return "write: what is given is not how the dictation begins"
-        if "like" in w and (lost := {round(silent(x), 3) for x in bare(w["like"])} - {round(x, 3) for x in w["figures"]}):
+        if "like" in w and (
+            lost := {round(silent(x), 3) for x in bare(w["like"])} - {round(x, 3) for x in w["figures"]}
+        ):
             return f"write: the dictation has {lost}, and it is not among the figures"
         bar, (n, of) = w["meter"][0] * 4 / w["meter"][1], w["meter"]
         beat = 1.5 if of == 8 and n % 3 == 0 else 4 / of
