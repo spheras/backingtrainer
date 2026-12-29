@@ -2,7 +2,7 @@ import { onBeforeUnmount } from 'vue';
 import { breath, sleepy } from '../audio/breath';
 import { calm, calming } from '../audio/calm';
 import { out } from '../audio/out';
-import { crisp, voice } from '../audio/voice';
+import { crisp, voice, type Sung } from '../audio/voice';
 import type { Heard } from '../core/exam';
 import { speaker } from '../core/state';
 
@@ -48,7 +48,9 @@ export function player() {
       q = 60 / h.bpm,
       before = (h.count ?? 0) * (h.ticks ?? 1) * q + 0.06,
       long = Math.max(...h.notes.map(([a, d]) => a + d)) * q,
-      notes = h.notes.map(([a, d, m]): [number, number, number] => [before + a * q, d * q, m]);
+      notes = (h.crisp || !h.played ? h.notes : h.played).map(
+        ([a, d, m, ...how]) => [before + a * q, d * q, m, ...how] as Sung,
+      );
     const all = before + long + 1,
       x = mute
         ? new Float32Array(Math.ceil(all * c.sampleRate))

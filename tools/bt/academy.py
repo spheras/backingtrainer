@@ -3,6 +3,7 @@
 python -m bt.academy [FOLDER]      checks course.json and es.json: app/src/core/academy, if it is not said"""
 
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -20,7 +21,7 @@ COURSE = lib.record(
             grade=lib.number(1, 5, "integer"),
             title=lib.text(80, 1),
             aim=lib.text(240, 1),
-            lessons=lib.many(lib.like(lib.NAME), 12, 1),
+            lessons=lib.many(lib.like(lib.NAME), 20, 1),
             needs=lib.many(lib.like(lib.NAME), 8),  # the topics that it is built on, all of them before it
             test=lib.record(  # how one knows that it is known
                 "long",
@@ -48,7 +49,12 @@ COURSE = lib.record(
     ),
     lessons=lib.many(
         lib.record(
-            "id title steps", id=lib.like(lib.NAME), title=lib.text(80, 1), steps=STEPS, hands=lib.HANDS
+            "id title steps",
+            id=lib.like(lib.NAME),
+            title=lib.text(80, 1),
+            steps=STEPS,
+            hands=lib.HANDS,
+            **{"is": lib.TIME},
         ),
         1000,
         1,
@@ -66,6 +72,19 @@ def spoken(c):
         yield l["title"]
         for s in l["steps"]:
             yield from lib.told(s)
+
+
+def uneven(music, meter):
+    """The bars that do not have what their time says. The first one may be short, if it begins before the beat."""
+    if not meter or "|" not in music:
+        return
+    full = meter[0] * 4 / meter[1]
+    for i, b in enumerate(music.split("|")):
+        if new := re.search(r"[\[,](\d+)/(\d+)[],]", b):
+            full = int(new[1]) * 4 / int(new[2])
+        long = sum(map(lib.lasts, lib.bare(b)))
+        if abs(long - full) > 1e-6 and not (i == 0 and long < full):
+            yield f"a bar of {long:g} quarters: {b.strip()}"
 
 
 def faults(c, es):
@@ -115,11 +134,7 @@ def faults(c, es):
                 music = s.get(k, {}).get("music")
                 if not music:
                     continue
-                n4, of = s[k].get("meter", (0, 4))
-                for b in music.split("|"):
-                    long = sum(map(lib.lasts, b.split()))
-                    if n4 and "|" in music and abs(long - n4 * 4 / of) > 1e-6:
-                        yield at + f"{k}: a bar of {long:g} quarters: {b.strip()}"
+                yield from (at + f"{k}: {x}" for x in uneven(music, s[k].get("meter")))
         if sum(any(k in s for k in lib.DOING) for s in l["steps"]) * 2 < len(l["steps"]):
             yield f"{l['id']}: more than half of its pages are only words"
     said = set(spoken(c))

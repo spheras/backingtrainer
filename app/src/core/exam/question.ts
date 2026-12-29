@@ -1,3 +1,4 @@
+import type { Struck } from '../music';
 import type { Dice } from '../echo';
 import { sounds, type Held } from '../fingers';
 import { tappedWell, type Rhythm, type Tapped } from '../rhythm';
@@ -14,6 +15,8 @@ export interface Option {
 /** What is heard: quarters, quarters, height; and the ticks of the metronome under it */
 export interface Heard {
   notes: [q: number, d: number, midi: number][];
+  /** the same with what is written round them: slurred, short, strong, with their ornaments */ played?: Struck[];
+  /** which written note each of `notes` is, if some of them come twice */ heads?: number[];
   bpm: number;
   ticks?: number;
   /** ticks alone before it begins */ count?: number;

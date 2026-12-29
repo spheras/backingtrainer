@@ -217,4 +217,38 @@ export const LESSONS: Record<string, string> = {
   'Give it a tune': 'Ponerle melodía',
   'Play it myself': 'Tocarla yo',
   'Back to the question': 'Volver a la pregunta',
+  'This lesson is built on something that Maestro Tutti explains. If you know it already, tick it and let us go on. If not, go to him first: here I take it for granted.':
+    'Esta clase se apoya en algo que explica Maestro Tutti. Si ya lo sabes, márcalo y seguimos. Si no, pasa antes por su clase: aquí lo doy por sabido.',
+  'Say each note aloud, and touch its name. There is no hurry: the music waits for you.':
+    'Di cada nota en voz alta y toca su nombre. No hay prisa: la música te espera.',
+  'Its names': 'Sus nombres',
+  'Now its names': 'Ahora, sus nombres',
+  'All of them are in their place, with their signs. Bravo!':
+    'Todas están en su sitio y con su signo. ¡Bravo!',
+  'Where I asked for {0}, there is {1}. Count from the line of the clef, which is G.':
+    'Donde te pedía {0} hay {1}. Cuenta desde la línea de la clave, que es Sol.',
+  '{0} is on its line or in its space, but its sign is not right: look at what its name says.':
+    '{0} está en su línea o en su espacio, pero el signo no es ese: fíjate en lo que dice su nombre.',
+  'Put each note in its place, and the sign that its name says in front of it.':
+    'Pon cada nota en su sitio y, delante, el signo que dice su nombre.',
+  'Mend the wrong ones': 'Corregir las que fallan',
+  'All the bars are full. Hear yours, and if it sounds the same, hand it in.':
+    'Todos los compases están llenos. Escucha el tuyo y, si suena igual, entrégalo.',
+  'That is exactly what sounded. Well heard!': 'Es exactamente lo que ha sonado. ¡Qué buen oído!',
+  'Bar {0} is not what sounds. Tap it with your finger while you hear it: it has {1} notes. I have rubbed out from there on.':
+    'El compás {0} no es lo que suena. Márcalo con el dedo mientras lo escuchas: tiene {1} notas. He borrado desde ahí.',
+  'Up to bar {0} it is right. Bar {1} is not what sounds: hear it again, and look only at that one.':
+    'Hasta el compás {0} está bien. El {1} no es lo que suena: vuelve a escucharlo y fíjate solo en ese.',
+  'The first bar is not what sounds. Hear it again, and count the notes of that bar alone.':
+    'El primer compás no es lo que suena. Escúchalo otra vez y cuenta solo las notas de ese compás.',
+  '{0} of {1} are right. Those that are not are marked: hear it again, and listen whether it goes up or down there.':
+    '{0} de {1} están bien. Las que no, están marcadas: escúchalo otra vez y fíjate en si ahí sube o baja.',
+  'The rhythm is right. Now its notes: the first one is given.':
+    'El ritmo está bien. Ahora, las notas: la primera te la doy.',
+  'Hear the dictation as many times as you like, and write what sounds: bar {0} of {1}. Touch the figures, and they go into it one after another.':
+    'Escucha el dictado cuantas veces quieras y escribe lo que suena: compás {0} de {1}. Toca las figuras y se colocan una detrás de otra.',
+  'Hear the dictation': 'Escuchar el dictado',
+  'Hear mine': 'Escuchar el mío',
+  'Well done! That is all for today. There is homework, to be done better tomorrow than now: what is slept on stays.':
+    '¡Muy bien! Por hoy ya está. Hay deberes, y es mejor hacerlos mañana que ahora: lo que se duerme, se queda.',
 };

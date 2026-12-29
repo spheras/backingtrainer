@@ -2,6 +2,7 @@
 import { computed, ref } from 'vue';
 import { barred, drawnLine, lightsOf, lineOf, refused, systems } from '../../core/doing';
 import { t, tone } from '../../core/i18n';
+import { bars } from '../../core/music';
 import { midiOf, nameOf, parse } from '../../core/snippet';
 import type { Hands, Line, Page } from '../../core/teachers';
 import type { Hearing } from '../hearing';
@@ -30,7 +31,18 @@ const narrow = matchMedia('(max-width: 520px)').matches,
     ),
   ),
   bar = computed(() => lights.value.n * lights.value.unit),
-  l = ref<number[]>([]),
+  given = p.of.given?.length ?? 0,
+  l = ref<number[]>([...(p.of.given ?? [])]),
+  /** a dictation: what is heard, and has to be written */ sung = computed<Line | null>(() =>
+    p.of.like ? { ...line.value, music: p.of.like } : null,
+  ),
+  /** the figures and the notes that it has */ asked = p.of.like
+    ? bars(p.of.like)
+        .flat()
+        .map((x) => ({ d: x.n === null ? -x.d : x.d, n: x.n as string | null }))
+    : [],
+  /** how many times it was handed in, and the notes that are not right */ handed = ref(0),
+  wrong = ref<number[]>([]),
   /** what each note is, for those that have been given one */ names = ref<string[]>([]),
   stage = ref<'figures' | 'notes' | 'play'>('figures'),
   /** the note that is being given its place */ at = ref(0);
@@ -103,12 +115,70 @@ function put(d: number) {
   const was = now.value;
   l.value = [...l.value, d];
   if (d > 0) void key.touch(sounds(rest.value));
-  if (full.value)
+  if (full.value && p.of.like)
+    emit('say', t('All the bars are full. Hear yours, and if it sounds the same, hand it in.'));
+  else if (full.value)
     emit('say', t('All of them are full, and nothing is left over: it is well written. Hear it!'), true);
   else if (now.value !== was) emit('say', t('That bar is full. On to the next one.'), true);
 }
+/** What was written against what was heard: a bar, or a note, at a time */
+function hand() {
+  s.still();
+  handed.value++;
+  if (stage.value === 'figures') {
+    const mine = barred(meter.value, l.value),
+      theirs = barred(
+        meter.value,
+        asked.map((x) => x.d),
+      ),
+      off = theirs.findIndex((b, i) => String(b) !== String(mine[i]));
+    if (off < 0) {
+      if (!p.of.notes) {
+        emit('say', t('That is exactly what sounded. Well heard!'), true);
+        return emit('done');
+      }
+      return begin();
+    }
+    const before = asked.length && theirs.slice(0, off).flat().length;
+    // What is right stays, and one goes on from there
+    l.value = l.value.slice(0, Math.max(given, Number(before)));
+    return emit(
+      'say',
+      handed.value > 2
+        ? t(
+            'Bar {0} is not what sounds. Tap it with your finger while you hear it: it has {1} notes. I have rubbed out from there on.',
+            off + 1,
+            theirs[off].filter((d) => d > 0).length,
+          )
+        : off
+          ? t(
+              'Up to bar {0} it is right. Bar {1} is not what sounds: hear it again, and look only at that one.',
+              off,
+              off + 1,
+            )
+          : t('The first bar is not what sounds. Hear it again, and count the notes of that bar alone.'),
+    );
+  }
+  const want = asked.flatMap((x) => x.n ?? []);
+  wrong.value = want.flatMap((n, i) => (n === chosen(i) ? [] : [i]));
+  if (!wrong.value.length) {
+    emit('say', t('That is exactly what sounded. Well heard!'), true);
+    return emit('done');
+  }
+  at.value = wrong.value[0];
+  emit(
+    'say',
+    t(
+      '{0} of {1} are right. Those that are not are marked: hear it again, and listen whether it goes up or down there.',
+      want.length - wrong.value.length,
+      want.length,
+    ),
+  );
+}
+const dictate = () => (s.on.value ? s.still() : void s.line(sung.value!, true, 'sung'));
 function rub() {
   s.still();
+  if (l.value.length <= given) return;
   l.value = l.value.slice(0, -1);
   names.value = names.value.slice(0, many.value);
 }
@@ -116,7 +186,7 @@ const sounds = (n: string) => midiOf(parse(n)) - (tool.value.instrument.transpos
 async function hear() {
   if (s.on.value) return s.still();
   const done = await s.line(line.value, true);
-  if (done && full.value && (!p.of.notes || stage.value === 'notes')) {
+  if (done && full.value && !p.of.like && (!p.of.notes || stage.value === 'notes')) {
     heard.value = true;
     emit('done');
   }
@@ -127,6 +197,12 @@ function begin() {
   s.still();
   stage.value = 'notes';
   at.value = 0;
+  if (p.of.like) {
+    handed.value = 0;
+    names.value = Array.from({ length: many.value }, (_, i) => (i ? rest.value : asked.find((x) => x.n)!.n!));
+    at.value = Math.min(1, many.value - 1);
+    return emit('say', t('The rhythm is right. Now its notes: the first one is given.'), true);
+  }
   emit(
     'say',
     t(
@@ -136,12 +212,14 @@ function begin() {
 }
 function give(n: string) {
   s.still();
+  if (p.of.like && !at.value) return;
+  wrong.value = wrong.value.filter((i) => i !== at.value);
   const x = Array.from({ length: many.value }, (_, i) => names.value[i] ?? rest.value);
   x[at.value] = n;
   names.value = x;
   void key.touch(sounds(n));
   if (at.value < many.value - 1) at.value++;
-  else
+  else if (!p.of.like)
     emit(
       'say',
       t('That was the last one. Hear your tune, and change whatever you like by touching its note.'),
@@ -150,17 +228,23 @@ function give(n: string) {
 }
 const chosen = (i: number) => names.value[i] ?? rest.value;
 const todo = computed(() =>
-  stage.value === 'figures'
-    ? full.value
-      ? t('It is finished. Hear it, or rub something out and write it in another way.')
+  p.of.like && stage.value === 'figures' && !full.value
+    ? t(
+        'Hear the dictation as many times as you like, and write what sounds: bar {0} of {1}. Touch the figures, and they go into it one after another.',
+        now.value + 1,
+        p.of.bars,
+      )
+    : stage.value === 'figures'
+      ? full.value
+        ? t('It is finished. Hear it, or rub something out and write it in another way.')
+        : t(
+            'Bar {0} of {1}. Touch the figures, and they go into it one after another. The number says how many places each one takes.',
+            now.value + 1,
+            p.of.bars,
+          )
       : t(
-          'Bar {0} of {1}. Touch the figures, and they go into it one after another. The number says how many places each one takes.',
-          now.value + 1,
-          p.of.bars,
-        )
-    : t(
-        'The note in colour is the one that you are placing: touch its name below. To go back to a note, touch it on the stave.',
-      ),
+          'The note in colour is the one that you are placing: touch its name below. To go back to a note, touch it on the stave.',
+        ),
 );
 </script>
 <template>
@@ -180,8 +264,11 @@ const todo = computed(() =>
       :size="narrow ? 46 : 52"
       :room="narrow ? 2 : 3"
       :row="row"
-      :at="s.note.value"
+      :at="s.on.value === 'sung' ? -1 : s.note.value"
       :light="stage === 'notes' && !s.on.value ? [at] : undefined"
+      :how="
+        wrong.length ? Array.from({ length: many }, (_, i) => (wrong.includes(i) ? 'no' : '')) : undefined
+      "
       :touch="stage === 'notes'"
       @tap="at = $event"
     />
@@ -213,13 +300,21 @@ const todo = computed(() =>
       </button>
     </div>
     <div class="acts">
-      <button v-if="stage === 'figures'" class="btn soft" :disabled="!l.length" @click="rub">
+      <button v-if="sung" class="btn main" @click="dictate">
+        <Icon :name="s.on.value === 'sung' ? 'pause' : 'ear'" />{{
+          s.on.value === 'sung' ? t('Stop') : t('Hear the dictation')
+        }}</button
+      ><button v-if="stage === 'figures'" class="btn soft" :disabled="l.length <= given" @click="rub">
         <Icon name="undo" />{{ t('Rub out the last one') }}</button
       ><button v-else class="btn soft" @click="((stage = 'figures'), s.still())">
         <Icon name="back" />{{ t('Back to the rhythm') }}</button
-      ><button v-if="l.length" class="btn" :class="full && !heard ? 'main' : 'soft'" @click="hear">
-        <Icon :name="s.on.value ? 'pause' : 'volume'" />{{ s.on.value ? t('Stop') : t('Hear it') }}</button
-      ><button v-if="full && of.notes && stage === 'figures'" class="btn soft" @click="begin">
+      ><button v-if="l.length" class="btn" :class="full && !heard && !sung ? 'main' : 'soft'" @click="hear">
+        <Icon :name="s.on.value && s.on.value !== 'sung' ? 'pause' : 'volume'" />{{
+          s.on.value && s.on.value !== 'sung' ? t('Stop') : sung ? t('Hear mine') : t('Hear it')
+        }}</button
+      ><button v-if="sung && full" class="btn main" @click="hand">
+        <Icon name="check" />{{ t('Hand it in') }}</button
+      ><button v-if="full && of.notes && !sung && stage === 'figures'" class="btn soft" @click="begin">
         <Icon name="music" />{{ t('Give it a tune') }}</button
       ><button v-if="stage === 'notes' && heard" class="btn main" @click="stage = 'play'">
         <Icon name="music" />{{ t('Play it myself') }}

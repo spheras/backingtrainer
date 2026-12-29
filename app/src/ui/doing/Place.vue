@@ -9,6 +9,7 @@ import { useTool } from '../tool';
 import { tones } from '../tones';
 import Count from './Count.vue';
 import Find from './Find.vue';
+import Signed from './Signed.vue';
 /** A note is said, and one puts it on the stave with a finger. On the keyboard it is the other way round: it is read there, and touched. */
 const p = defineProps<{ of: NonNullable<Page['place']>; hands?: Hands }>();
 const emit = defineEmits<{ done: []; say: [text: string, well?: boolean] }>();
@@ -20,7 +21,7 @@ const LETTERS = 'CDEFGAB',
 const tool = useTool(),
   key = tones(),
   up = tool.value.instrument.transpose ?? 0,
-  want = p.of.notes.map((n) => n + up),
+  want = (p.of.notes ?? []).map((n) => n + up),
   step = (m: number) => LETTERS.indexOf(NOTES[m % 12][0]) + 7 * (Math.floor(m / 12) - 1),
   midi = (s: number) => WHITE[s % 7] + 12 * (Math.floor(s / 7) + 1),
   name = (m: number) => tone(NOTES[m % 12]);
@@ -72,8 +73,15 @@ function put() {
 onBeforeUnmount(() => clearTimeout(wait));
 </script>
 <template>
+  <Signed
+    v-if="of.names"
+    :names="of.names"
+    :fifths="of.key"
+    @done="emit('done')"
+    @say="(x, w) => emit('say', x, w)"
+  />
   <Find
-    v-if="of.on === 'keys'"
+    v-else-if="of.on === 'keys'"
     :of="{ notes: of.notes, hidden: true }"
     :hands="hands"
     read

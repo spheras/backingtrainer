@@ -8,7 +8,7 @@ import type { Studied } from './studied';
 import { LADDERS, rungs, type Ladder } from './ladder';
 import type { Route } from './nav';
 import { studyId } from './studies';
-import { pageIn, type Lesson } from './teachers';
+import { pageIn, type Lesson, type Time } from './teachers';
 import { climbOf, climbTo } from './training';
 import { dayNo } from './tutor';
 
@@ -64,6 +64,14 @@ export const topic = (id: string) => chapters.value.find((u) => u.id === id);
 export const topicOf = (lesson: string) => chapters.value.find((u) => u.lessons.includes(lesson));
 const all = computed(() => new Map(book.value?.course.lessons.map((l) => [l.id, l])));
 export const titleOf = (id: string) => x.value(all.value.get(id)?.title ?? id);
+/** What a lesson is for. With `t` */
+export const TIMES: Record<Time, string> = {
+  class: 'Lesson',
+  practice: 'Practice',
+  homework: 'Homework',
+  review: 'Review',
+};
+export const timeOf = (id: string): Time => all.value.get(id)?.is ?? 'class';
 export function lessonFor(id: string): Lesson | undefined {
   const l = all.value.get(id);
   return l && { ...l, title: x.value(l.title), steps: l.steps?.map((p) => pageIn(p, x.value)) };

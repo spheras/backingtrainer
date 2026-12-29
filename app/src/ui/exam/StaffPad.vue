@@ -242,11 +242,15 @@ svg {
 /* The seven of them in one row, also on a phone */
 @media (max-width: 420px) {
   .acts {
-    gap: 5px;
+    flex-wrap: nowrap;
+    gap: 4px;
   }
   .acts .btn {
-    width: 44px;
+    flex: 1 1 40px;
+    width: auto;
+    min-width: 40px;
     min-height: 48px;
+    padding: 0;
   }
 }
 </style>

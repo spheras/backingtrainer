@@ -18,6 +18,8 @@ import {
   say,
   settled,
   studied,
+  timeOf,
+  TIMES,
   titleOf,
   topic,
 } from '../core/theory';
@@ -98,7 +100,8 @@ const learn = (id: string) => void go({ theory: id }),
               i + 1
             }}</template></span
           ><span class="grow"
-            ><b>{{ titleOf(lesson) }}</b></span
+            ><b>{{ titleOf(lesson) }}</b
+            ><small v-if="timeOf(lesson) !== 'class'">{{ t(TIMES[timeOf(lesson)]) }}</small></span
           ><Icon name="next" :size="20" />
         </button>
         <button v-if="u.test" class="row" @click="test(u.id)">

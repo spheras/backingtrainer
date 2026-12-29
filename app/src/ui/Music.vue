@@ -28,7 +28,9 @@ function fit() {
     page = inner?.querySelector<SVGGElement>('.page-margin');
   if (!out || !inner || !page) return;
   // Only the bars: the page has unseen things in its corners
-  const l = [...page.querySelectorAll<SVGGElement>('.measure')].map((x) => x.getBBox()),
+  const l = [...page.querySelectorAll<SVGGElement>('.measure, .ending, .voltaBracket')].map((x) =>
+      x.getBBox(),
+    ),
     left = Math.min(...l.map((b) => b.x)),
     high = Math.min(...l.map((b) => b.y)),
     m = page.transform.baseVal.consolidate()?.matrix,

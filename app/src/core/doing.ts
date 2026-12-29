@@ -37,6 +37,8 @@ export const drawnLine = (l: Line): Snippet => ({
   meter: l.meter,
   clef: l.clef,
   groups: l.groups,
+  bpm: l.bpm,
+  upbeat: lacking(l) > 0,
   end: 'plain',
 });
 
@@ -118,6 +120,8 @@ export interface System {
 export function systems(of: Snippet, per: number): System[] {
   const l = of.bars,
     out: System[] = [];
+  let fifths = of.fifths;
+  let inside = of.meter;
   for (let i = 0, from = 0; i < l.length;) {
     const rest = l.slice(i, i + per + 1),
       next =
@@ -127,10 +131,20 @@ export function systems(of: Snippet, per: number): System[] {
       bars = l.slice(i, next),
       to = from + bars.flat().filter((x) => x.n !== null).length;
     out.push({
-      of: { ...of, bars, ...(i && { meter: undefined }), ...(next < l.length && { end: 'plain' }) },
+      of: {
+        ...of,
+        bars,
+        fifths,
+        ...(i && { meter: undefined, upbeat: false, inside }),
+        ...(next < l.length && { end: 'plain' }),
+      },
       from,
       to,
     });
+    for (const x of bars.flat()) {
+      fifths = x.key ?? fifths;
+      inside = x.meter ?? inside;
+    }
     i = next;
     from = to;
   }
@@ -144,7 +158,11 @@ export const lineNames = (l: Line): string[] =>
 /** And to be heard: `up`, semitones from what sounds to what is written */
 export function soundLine(l: Line, up = 0): Heard {
   const s = sung(bars(l.music), l.bpm ?? 80);
-  return { ...s, notes: s.notes.map(([q, d, m]) => [q, d, m - up]) };
+  return {
+    ...s,
+    notes: s.notes.map(([q, d, m]) => [q, d, m - up]),
+    ...(s.played && { played: s.played.map(([q, d, m, v, how]) => [q, d, m - up, v, how]) }),
+  };
 }
 /** The same, with the metronome: a bar of it alone, and then under the tune. Without it, if the bars do not say where it goes. */
 export function countedLine(l: Line, up = 0): Heard {

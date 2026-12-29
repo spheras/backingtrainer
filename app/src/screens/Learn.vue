@@ -11,6 +11,7 @@ import { isKeyboard } from '../core/hands';
 import { finish, kinds, known, learnt, lessons, ordered, positionsOf, range } from '../core/notes';
 import { pitch, teaching } from '../core/teacher';
 import { nextItem, start } from '../core/agenda';
+import { openBook, wanting, type Chapter } from '../core/theory';
 import { kids, tutorPrefs } from '../core/state';
 import { dress, instrument, teacher, type Page as Step } from '../core/teachers';
 import ByEar from '../ui/ByEar.vue';
@@ -19,6 +20,7 @@ import Games from '../ui/Games.vue';
 import Icon from '../ui/Icon.vue';
 import Kinds from '../ui/Kinds.vue';
 import LessonPage from '../ui/LessonPage.vue';
+import Needs from '../ui/Needs.vue';
 import NoteCard from '../ui/NoteCard.vue';
 import Teacher from '../ui/Teacher.vue';
 import { hearing } from '../ui/hearing';
@@ -32,19 +34,30 @@ if (who) void dress(who.id);
 
 /* ── The lesson ── */
 type Page =
+  | { is: 'needs'; of: Chapter[] }
   | { is: 'kind' }
   | { is: 'step'; of: Step }
   | { is: 'note'; midi: number }
   | { is: 'ask' }
   | { is: 'game'; game: Game; notes?: number[] }
   | { is: 'end' };
+/** What theory it takes for granted and is not known yet: it is said before beginning, and not in the middle */
+let asked: Chapter[] = [];
+const ready = ref(false);
+void openBook()
+  .catch(() => {})
+  .then(() => {
+    asked = wanting(lesson.value?.needs);
+    ready.value = true;
+  });
 /** Which of the instruments that look alike one has: asked once, before the first note */
 const unsure = kinds.value.length > 0 && !tutorPrefs.value.kind;
 const pages = computed<Page[]>(() => {
   const l = lesson.value;
-  if (!l) return [];
+  if (!l || (l.needs && !ready.value)) return [];
   const notes = (l.notes ?? []).filter((n) => positionsOf(n).length);
   return [
+    ...(asked.length ? [{ is: 'needs' as const, of: asked }] : []),
     ...(unsure && l.notes ? [{ is: 'kind' as const }] : []),
     ...(l.steps ?? []).map((s) => ({ is: 'step' as const, of: s })),
     ...notes.map((midi) => ({ is: 'note' as const, midi })),
@@ -163,7 +176,18 @@ function openLesson(id: string) {
         <h2 v-if="part && page.is === 'step'" class="part">
           <small>{{ part.n }}/{{ part.of }}</small> {{ part.says }}
         </h2>
-        <section v-if="page.is === 'kind'" class="pg"><Kinds /></section>
+        <section v-if="page.is === 'needs'" class="pg">
+          <Teacher
+            :text="
+              t(
+                'This lesson is built on something that Maestro Tutti explains. If you know it already, tick it and let us go on. If not, go to him first: here I take it for granted.',
+              )
+            "
+            pose="hold"
+          />
+          <div class="panel"><Needs :of="page.of" /></div>
+        </section>
+        <section v-else-if="page.is === 'kind'" class="pg"><Kinds /></section>
         <LessonPage
           v-else-if="page.is === 'step'"
           :key="at"

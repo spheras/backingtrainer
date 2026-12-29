@@ -12,6 +12,8 @@ import {
   openBook,
   over,
   studied,
+  timeOf,
+  TIMES,
   titleOf,
   topicOf,
 } from '../core/theory';
@@ -28,6 +30,7 @@ const p = defineProps<{ id: string }>();
 provide(TOOL, keyboard);
 const ear = hearing(),
   lesson = computed(() => lessonFor(p.id)),
+  time = computed(() => timeOf(p.id)),
   steps = computed(() => lesson.value?.steps ?? []),
   at = ref(0),
   did = ref(false),
@@ -61,7 +64,11 @@ const unit = computed(() => topicOf(p.id)),
   last = computed(() => !!unit.value && !rest.value);
 const bye = computed(() =>
   !last.value
-    ? t('Well done! That is all for this lesson.')
+    ? rest.value && timeOf(rest.value) === 'homework'
+      ? t(
+          'Well done! That is all for today. There is homework, to be done better tomorrow than now: what is slept on stays.',
+        )
+      : t('Well done! That is all for this lesson.')
     : test.value
       ? t(
           'Well done! You have been through the whole topic. A short test, and we will know that it is yours.',
@@ -76,7 +83,10 @@ const bye = computed(() =>
     <div class="mid ln">
       <header>
         <button class="btn round soft" :aria-label="t('Back')" @click="back()"><Icon name="back" /></button>
-        <h1>{{ lesson?.title }}</h1>
+        <div>
+          <p v-if="lesson && time !== 'class'" class="kick">{{ t(TIMES[time]) }}</p>
+          <h1>{{ lesson?.title }}</h1>
+        </div>
       </header>
       <template v-if="lesson">
         <div class="bar" aria-hidden="true">
@@ -105,9 +115,18 @@ const bye = computed(() =>
               @click="(swap({ theory: `@${unit!.id}` }), go({ exam: `topic.${unit!.id}` }))"
             >
               {{ t('The test of this topic') }}</button
-            ><button v-else-if="following" class="btn main big" @click="swap({ theory: following })">
+            ><button
+              v-else-if="following"
+              class="btn big"
+              :class="timeOf(following) === 'homework' ? 'soft' : 'main'"
+              @click="swap({ theory: following })"
+            >
               {{ t('Next: {0}', titleOf(following)) }}</button
-            ><button class="btn big" :class="following || test ? 'soft' : 'main'" @click="back()">
+            ><button
+              class="btn big"
+              :class="(following && timeOf(following) !== 'homework') || test ? 'soft' : 'main'"
+              @click="back()"
+            >
               {{ t('Finish') }}
             </button></template
           ><template v-else

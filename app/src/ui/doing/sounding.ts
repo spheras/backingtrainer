@@ -52,11 +52,13 @@ export function sounding() {
   const when = (at: number, f: () => void) =>
     timers.push(window.setTimeout(f, Math.max(0, at - performance.now())));
   function follow(line: Partial<Line>, ms: (q: number) => number, up = 0) {
-    if (line.music)
-      soundLine(line as Line, up).notes.forEach(([q, d], i) => {
-        when(ms(q), () => (note.value = i));
-        when(ms(q + d) - 30, () => note.value === i && (note.value = -1));
-      });
+    if (!line.music) return;
+    const h = soundLine(line as Line, up);
+    h.notes.forEach(([q, d], k) => {
+      const i = h.heads?.[k] ?? k;
+      when(ms(q), () => (note.value = i));
+      when(ms(q + d) - 30, () => note.value === i && (note.value = -1));
+    });
   }
   /** A line of music; with `count`, the metronome under it: each light a tick, and the beats stronger */
   async function line(l: Line, count = false, id = 'line'): Promise<boolean> {

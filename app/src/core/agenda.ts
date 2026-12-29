@@ -11,6 +11,7 @@ import {
   days,
   done,
   greeting,
+  lesson,
   left,
   listening,
   measure,
@@ -44,7 +45,17 @@ import { phrase, teacher, type Lesson } from './teachers';
 import { ahead, type Classes, type Plan } from './remind';
 import { dayNo } from './tutor';
 import { rungs, type Ladder } from './ladder';
-import { begun as begunTheory, chapter, chapters, heldToday, nextLesson, wanting } from './theory';
+import {
+  begun as begunTheory,
+  chapter,
+  chapters,
+  heldToday,
+  nextLesson,
+  timeOf,
+  titleOf,
+  TIMES,
+  wanting,
+} from './theory';
 import './reads';
 import { climbOf, practice, trainedToday } from './training';
 import { go, swap, type Route } from './nav';
@@ -80,16 +91,19 @@ export const homework = (h: Task & { done: boolean }): Item => ({
   task: h,
 });
 /** The topics that the unit is built on, and which are not known yet */
-export const lacking = computed(() => wanting(unit.value?.needs));
+export const lacking = computed(() =>
+  wanting([...(unit.value?.needs ?? []), ...(lesson.value?.needs ?? [])]),
+);
 /** The time with the head of the academy: what the instrument is waiting for, a lesson of the course, or whole pages to read, in turns */
 const theory = computed<Item[]>(() => {
   const minutes = today.value.theory;
   if (!minutes || !chapters.value.length) return [];
   const first = lacking.value[0],
-    lesson = nextLesson.value,
+    then = nextLesson.value,
+    time = then && timeOf(then),
     day = dayNo(Date.now()),
     ladder: Ladder = (day >> 1) % 2 ? 'reading' : 'rhythm',
-    pages = !!lesson && begunTheory.value && !first && day % 2 === 1,
+    pages = !!then && begunTheory.value && !first && day % 2 === 1,
     rung = climbOf(ladder).at;
   return [
     {
@@ -102,16 +116,18 @@ const theory = computed<Item[]>(() => {
           ? t('First, what this unit is built on: {0}', first.title)
           : pages || !chapter.value
             ? t('Whole scores to read: {0}', t(rungs(ladder)[rung - 1].title))
-            : chapter.value.title,
+            : time && time !== 'class'
+              ? `${t(TIMES[time])}: ${titleOf(then!)}`
+              : chapter.value.title,
       minutes,
       done: today.value.skip.includes('theory') || heldToday.value || trainedToday.value > 1,
       to: !begunTheory.value
         ? { theory: '' }
         : first
           ? { theory: `@${first.id}` }
-          : pages || !lesson
+          : pages || !then
             ? practice(ladder, rung)
-            : { theory: lesson },
+            : { theory: then },
     },
   ];
 });
@@ -128,7 +144,7 @@ export const agenda = computed<Item[]>(() => {
             {
               is: 'lesson',
               key: `lesson ${id}`,
-              title: t('Lesson: {0}', l.title),
+              title: `${t(TIMES[l.is ?? 'class'])}: ${l.title}`,
               says: l.notes?.length ? l.notes.map(pitch).join(' · ') : t('What is new today'),
               minutes: minutesOf.lesson,
               done: learnt(l),

@@ -65,7 +65,18 @@ MOODS = ["fireflies", "stars", "snow", "petals", "bubbles", "confetti", "sparks"
 FINGERS = ("thumb", "index", "middle", "ring", "little")
 PART, PIC = "^[a-z0-9][a-z0-9-]{0,15}$", "^lesson-[a-z0-9-]{1,23}$"
 # “G4 A4:0.5 r:0.5 | F#4:3~ | F#4”: notes and rests with their quarters, tied to the next one, and the bars; “:0.5t”, one of a triplet
-SIGNS = r"(?:r|[A-G](?:##?|bb?)?[1-7])(?::(?:0\.25|0\.375|0\.5|0\.75|1|1\.5|2|3|4|6)|:(?:0\.25|0\.5|1)t)?~?"
+# and, round a note, “(” and “)” for a slur, and in brackets what is written on it: “[f,staccato]” (docs/design/lessons.md has them all)
+ROUND = "|".join(
+    (
+        "staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|court|bpm|<|>|=",
+        "pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds",
+        r"key-?[0-7]|\d{1,2}/\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7]",
+    )
+)
+SIGNS = (
+    r"(?:r|[A-G](?:##?|bb?)?[1-7])(?::(?:0\.25|0\.375|0\.5|0\.75|1|1\.5|2|3|4|6)|:(?:0\.25|0\.5|1)t)?~?"
+    rf"[()]{{0,2}}(?:\[(?:{ROUND})(?:,(?:{ROUND})){{0,5}}\])?"
+)
 MUSIC = f"^{SIGNS}(?: (?:\\| )?{SIGNS}){{0,63}}$"
 PAGE = f"^{SIGNS}(?: (?:\\| )?{SIGNS}){{0,399}}$"  # a whole one
 NAME, LICENCE = "^[a-z0-9][a-z0-9-]{0,63}$", "^[A-Za-z0-9][A-Za-z0-9.+-]{1,39}$"
@@ -164,7 +175,12 @@ DOING = dict(  # what is done in a page of a lesson: one of these, or nothing (d
     order=many(record("says", says=text(80, 1), picture=like(PIC)), 6, 2),  # as it should be
     check=many(text(120, 1), 6, 1),
     staff=record("music", **WRITTEN, names=YES),
-    place=record("notes", notes=many(PITCH, 8, 1), on={"enum": ["staff", "keys"]}),
+    place=of(
+        notes=many(PITCH, 8, 1),
+        on={"enum": ["staff", "keys"]},
+        names=many(like("^[A-G](#|b)?[4-5]$"), 8, 2),  # with their signs, and all of them on one stave
+        key=number(-7, 7, "integer"),
+    ),
     drill=record(
         "subject grade",
         subject={"enum": ["reading", "rhythm", "theory", "positions"]},
@@ -195,12 +211,16 @@ DOING = dict(  # what is done in a page of a lesson: one of these, or nothing (d
         **WRITTEN,
         gather=number(-7, 7, "integer"),  # and then all their signs go into this signature
     ),
-    score=record(  # a whole page: its rhythm on a drum, and its notes on the drawn instrument
-        "music title",
+    score=record(  # a whole page: its rhythm on a drum, and its notes by their names or on the drawn instrument
+        "",
         **WRITTEN | {"music": like(PAGE)},
+        rung=like(
+            r"^(rhythm|reading)\.\d{1,2}$"
+        ),  # instead of music: one that the app writes, another each time, of this step of the training
+        bars=number(2, 16, "integer"),
         title=text(80, 1),
         by=text(80, 1),
-        ways=many({"enum": ["drum", "keys"]}, 2, 1),
+        ways=many({"enum": ["drum", "names", "keys"]}, 3, 1),
         alone=YES,  # nothing is lit when it goes wrong
     ),
     work=record(  # a work of the catalogue of the app, as it is recorded, with the lights of its bar
@@ -234,6 +254,8 @@ DOING = dict(  # what is done in a page of a lesson: one of these, or nothing (d
         meter=many(number(1, 16, "integer"), 2, 2),
         bars=number(1, 8, "integer"),
         figures=many(number(-4, 6), 10, 1),  # in quarters; a rest, if negative
+        given=many(number(-4, 6), 32, 1),  # those that are there from the beginning
+        like=like(MUSIC),  # a dictation: this is heard, and has to be written
         notes=many(like("^[A-G](#|b)?[2-7]$"), 10, 2),  # for a tune, from the lowest one
         key=number(-7, 7, "integer"),
         clef={"enum": ["G", "F", "C", "G8"]},
@@ -252,6 +274,10 @@ THEORY = {  # the topics of the class of theory of the app, by courses: what a u
     4: "circle-of-fifths minor-scales triads cadences articulation ornaments transposing".split(),
     5: "irregular-meters modes other-scales double-accidentals seventh-chords modulation forms sonata styles the-whole-score".split(),
 }
+PAGES = 30  # of a lesson, at the most
+TIME = {
+    "enum": ["class", "practice", "homework", "review"]
+}  # what a lesson is for; a class, if it does not say it
 COURSE_OF = {k: g for g, l in THEORY.items() for k in l}
 
 SCHEMAS = {
@@ -474,6 +500,8 @@ SCHEMAS = {
                 "id title",
                 id=like(NAME),
                 title=text(80, 1),
+                **{"is": TIME},
+                needs=many({"enum": [*COURSE_OF]}, 6, 1),  # the theory that it takes for granted
                 steps=many(
                     record(
                         "says",
@@ -487,7 +515,7 @@ SCHEMAS = {
                         ),
                         **DOING,
                     ),
-                    24,
+                    PAGES,
                 ),
                 hands=HANDS,  # where the fingers rest in this lesson, if the instrument does not say it
                 notes=many(PITCH, 12, 1),  # the ones that are learnt in it
@@ -1550,19 +1578,28 @@ def undone(s, l, parts, known, i):
         return "find: it wants notes, or parts"
     if lost := next((n for n in s.get("find", {}).get("notes", ()) if n not in known), None):
         return f"find: the note {lost} has no position"
+    if "place" in s and ("notes" in s["place"]) == ("names" in s["place"]):
+        return "place: it wants notes, or names"
     for k in ("tune", "clap"):
         t = s.get(k, {"music": ""})
-        notes = [x for x in t["music"].replace("|", " ").split() if x[0] != "r"]
+        notes = [x for x in bare(t["music"]) if x[0] != "r"]
         if len(t.get("words", notes)) != len(notes):
             return f"{k}: {len(notes)} notes, and {len(t['words'])} words"
     if t := s.get("tell"):
-        notes = [x for x in t["music"].replace("|", " ").split() if x[0] != "r"]
+        notes = [x for x in bare(t["music"]) if x[0] != "r"]
         if lost := next((n for b in t["beats"] for n in b.get("notes", ()) if n >= len(notes)), None):
             return f"tell: there is no note {lost}"
         if any(b.get("sign") == "key" for b in t["beats"]) and not t.get("key"):
             return "tell: there is no key signature to look at"
+    for k in ("tune", "clap", "mend", "score"):
+        if re.search(
+            r"open|back|\bd[cs]\b", " ".join(re.findall(r"\[[^]]*\]", s.get(k, {}).get("music", "")))
+        ):
+            return f"{k}: a repeat can be heard and looked at, but not touched"
+    if re.search("(acci|appo)=", s.get("mend", {}).get("music", "")):
+        return "mend: a small note cannot be mended"
     if t := s.get("mend"):
-        notes = [x for x in t["music"].replace("|", " ").split() if x[0] != "r"]
+        notes = [x for x in bare(t["music"]) if x[0] != "r"]
         if not any(x[1] in "#b" for x in notes):
             return "mend: nothing in it has a sharp or a flat"
         if (k := t.get("key") or t.get("gather")) and (
@@ -1571,8 +1608,8 @@ def undone(s, l, parts, known, i):
             )
         ):
             return f"mend: the signature does not say {lost}"
-    if t := s.get("tune") or s.get("score"):
-        notes = [x for x in t["music"].replace("|", " ").split() if x[0] != "r"]
+    if (t := s.get("tune") or s.get("score")) and "music" in t:
+        notes = [x for x in bare(t["music"]) if x[0] != "r"]
         sounds = [pitched(x) - i.get("transpose", 0) for x in notes]
         if known and (lost := next((x for x, n in zip(notes, sounds) if n not in known), None)):
             return f"{'tune' if 'tune' in s else 'score'}: the note {lost} has no position"
@@ -1591,7 +1628,19 @@ def undone(s, l, parts, known, i):
             return f"sort: there is no answer {o['is']} for the thing {n + 1}"
         if not o.keys() & {"music", "work"}:
             return f"sort: there is nothing to look at or to hear in the thing {n + 1}"
+    if (x := s.get("score")) and ("music" in x) == ("rung" in x):
+        return "score: it wants music, or a rung"
+    if (x := s.get("score")) and "music" in x and "title" not in x:
+        return "score: it has no title"
     if w := s.get("write"):
+        if (
+            "like" in w
+            and "given" in w
+            and list(map(silent, bare(w["like"])))[: len(w["given"])] != w["given"]
+        ):
+            return "write: what is given is not how the dictation begins"
+        if "like" in w and (lost := set(map(silent, bare(w["like"]))) - set(w["figures"])):
+            return f"write: the dictation has {lost}, and it is not among the figures"
         bar, (n, of) = w["meter"][0] * 4 / w["meter"][1], w["meter"]
         beat = 1.5 if of == 8 and n % 3 == 0 else 4 / of
         if 0 in w["figures"] or max(map(abs, w["figures"])) > bar:
@@ -1603,10 +1652,20 @@ def undone(s, l, parts, known, i):
     return None
 
 
+def bare(music):
+    """Its notes and rests, without its bars nor what is written round them"""
+    return re.sub(r"[()]|\[[^]]*\]", "", music).replace("|", " ").split()
+
+
 def lasts(x):
     """“F#4:0.5t” -> quarters"""
     d = x.rstrip("~").partition(":")[2] or "1"
     return float(d[:-1]) * 2 / 3 if d[-1] == "t" else float(d)
+
+
+def silent(x):
+    """The same, and negative if it is a rest: as they are in `write`"""
+    return -lasts(x) if x[0] == "r" else lasts(x)
 
 
 def altered(key):

@@ -22,20 +22,43 @@ A page is a step of the lesson. It always has `says`: read aloud, in words that 
 | `order` | Cards out of order, to be put right: how the flute is put together, what is done first. A list of `{"says": "...", "picture": "..."}` as it should be |
 | `check` | What to look at in oneself, with the instrument in the hands or in a mirror: `["My shoulders are down", "..."]`. Nothing is ticked: the app cannot see it. Only for the body and the instrument, once in a lesson at the most, and never in theory |
 | `staff` | A line of music to look at and touch: each note sounds. `{"music": "...", "names": true}` |
-| `place` | Put a note on the stave with the finger, or on the drawn keyboard: `{"notes": [67, 71]}` |
+| `place` | Put a note on the stave with the finger, or on the drawn keyboard: `{"notes": [67, 71]}`. With `names` instead (`["F#4", "Bb4"]`, and a `key` if there is one), all of them go on one stave, each with the sign that its name says in front of it |
 | `tell` | Music on the wall that stays there while the teacher explains it, one thing after another: `{"music": "...", "by": "...", "beats": [...]}`. Each beat says something and lights up the notes it speaks about, or plays them. For what does not fit in a sentence |
 | `mend` | A line that sounds wrong until the student finds the notes that need a sharp or a flat: `{"music": "...", "gather": 1}` gathers them at the end into the signature |
-| `score` | A whole page of music, tapped on a drum and touched on the drawn instrument, for as long as it takes: `{"title": "...", "music": "...", "ways": ["drum", "keys"]}` |
+| `score` | A whole page of music, tapped on a drum and touched on the drawn instrument, for as long as it takes: `{"title": "...", "music": "...", "ways": ["drum", "names", "keys"]}`. `names`: each note is said aloud, and touched among the seven names. With `"rung": "rhythm.4"` instead of music, the app writes the page, another each time, with what is new in that step of the training; `bars`, how long |
 | `drill` | Questions written by the app itself: `{"subject": "reading", "grade": 1, "long": 5}` |
 | `work` | A work of the catalogue, **as it is recorded**, with the lights of its bar going by, and the notes its tune begins with lighting up: `{"id": "morning-easy", "meter": [6, 8], "music": "..."}`. With `"tap": true` its beats are tapped on the drum. The music has to begin with the first note of the tune, for it is from there that it is followed |
 | `versus` | Two things that are nearly the same, one under the other, each with its button and its lights: the same six notes in 3/4 and in 6/8 |
 | `sort` | The same question about one thing after another: `{"ask": "Is this bar right?", "say": ["Yes", "There is a mistake"], "of": [{"music": "...", "meter": [6, 8], "is": 1, "why": "..."}]}`. The thing is a bar to be looked at, a line to be heard (`hear`) or a recorded work (`work`). The reason is said always, right or wrong, and a bar alone is measured under its notes. What went wrong comes back at the end. `groups` joins the beams in another way, which is also a mistake to be found |
-| `write` | Bars that the student fills with figures: `{"meter": [6, 8], "bars": 4, "figures": [0.5, 1, 1.5, -0.5], "notes": ["G4", "A4", "B4"]}`. What does not fit is told why; with `notes`, it becomes a tune, that is heard and then played |
+| `write` | Bars that the student fills with figures: `{"meter": [6, 8], "bars": 4, "figures": [0.5, 1, 1.5, -0.5], "notes": ["G4", "A4", "B4"]}`. What does not fit is told why; with `notes`, it becomes a tune, that is heard and then played. `given`, figures that are there from the beginning: a bar to be finished. `like`, a line of music: it is a **dictation**, that is heard as often as one likes, written, and compared bar by bar; with `notes`, first its rhythm and then its melody |
 | `recap` | Some questions at the end. Each may say with `back` which page explains it (its `id`), and whoever does not know it goes there and comes back |
+
+### How music is typed
+
+`"G4 A4:0.5( B4:0.5) | r F#4:3~[f,fermata]"`: notes and rests with their quarters (a crotchet, if it does not say), and the bars between them.
+
+| | |
+|---|---|
+| `~` | tied to the next one |
+| `0.5t` | one of a triplet |
+| `(` and `)` | after a note: a slur begins, or ends |
+| `[...]` | after all that, what is written round the note, with commas |
+
+In the brackets: `staccato`, `accent`, `marcato`, `tenuto`, `fermata`, `breath`; `trill`, `mordent` (with the note above), `lower` (with the one below), `turn`; `acci=D5` and `appo=D5`, a small note before it, crossed out or not; `pp` to `ff`, `fp`, `sfz`; `<` and `>`, a hairpin begins, as far as the next dynamic or `=`; `w=a_tempo`, a word over it; `bpm`, the mark of the metronome, with the speed of the line; `court`, an accidental that is only a reminder; `key-1` and `3/4`, another signature or another time from that bar on.
+
+Of the bar where the note is: `open` and `back`, a repeat; `1st` and `2nd`, its endings; `double`, `end`; `segno`, `coda`, `tocoda`, `fine`, `dc` (D.C. al Fine), `ds`. **What is written is what sounds**: slurs, short and strong notes, dynamics and ornaments are played, and a repeat goes back, with the light on the note that sounds. Repeats are for what is looked at and heard (`tell`, `staff`, `versus`, `sort`), and not for what is touched.
+
+A first bar that is short, in a line with `meter`, is an upbeat.
 
 `tell` with `"count": true` has the same lights, and the metronome. A page with `part` begins a new part of the lesson, and its name is over all the pages until the next one. Where one was in a lesson is kept while the app is open.
 
 After the steps come, as before, the new `notes` one by one, the same ones without looking, and the `game`.
+
+## What a lesson is for
+
+`is`, in a lesson: a `class`, if it does not say it, where something is explained; `practice`, exercises for what is known already; `homework`, for another day; `review`, before a test. They come in the order of the unit, and each one is called by its name in the list and in the plan of the day. Homework is a lesson like the others, with little said and much done, and with things that are new each time (`drill`, `score` with `rung`): it can be done again.
+
+`needs`, in a lesson of a teacher: the topics of theory that it takes for granted. What is not known yet is said before beginning, with a door to Maestro Tutti; and nothing is closed. **The teacher of an instrument does not explain theory**: what 6/8 is belongs to him, and how it is played on this instrument, to the teacher.
 
 ## The hands
 
@@ -96,13 +119,11 @@ A bubble may have up to 300 characters, and in a class it needs them: a sentence
 
 What was missed while two hundred and sixty lessons were being written:
 
-- In `music`: slurs, staccato dots and accents, dynamics, repeats, ornaments, and an upbeat in a line with `meter`. The engraver knows most of them (`core/snippet.ts`); the text has no way to write them.
-- Loudness on being heard, and two or three notes at once.
+- A `rit.` that is heard, and two or three notes at once.
 - Beams and claps for five and seven quavers.
 - Other fingerings of a note in `find` and `tune`: the B flat of the lever, the harmonics.
 - The hand that moves in the middle of a tune, and the thumb that passes under.
-- Accidentals in `place`, the name of a flat in `find`, drawings as the answers of `ask`.
-- A dictation: to hear a bar and write it (`write` has the figures already).
+- The name of a flat in `find`, drawings as the answers of `ask`.
 
 ## The academy itself
 

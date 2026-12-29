@@ -8,6 +8,12 @@ export interface Sign {
   tie?: boolean;
   /** three in the time of two */ trip?: boolean;
   /** above or below it: staccato, accent… */ mark?: Mark;
+  /** the same, as many as there are, and those of its bar: a repeat, *fine*… (core/music.ts) */ marks?: string[];
+  /** a slur begins here, “(”, or ends, “)” */ slur?: string;
+  /** a small note before it, crossed out or not */ grace?: { kind: 'acci' | 'appo'; n: string };
+  /** a word over it */ words?: string;
+  /** from here on, another signature, or another time */ key?: number;
+  meter?: [number, number];
   /** its colour is another one: it is what is asked about */ lit?: boolean;
 }
 export type Mark =
@@ -36,6 +42,12 @@ export interface Snippet {
   /** how long each group of beams is, in quarters, if it is not the beat */ groups?: number[];
   /** the last bar line: the end, a repeat, or an open bar */ end?: 'end' | 'repeat' | 'plain';
   /** only the rhythm: one line, all in the same place */ rhythm?: boolean;
+  /** quarters a minute, for the mark that says them */ bpm?: number;
+  /** the time it is in, if it is not written: it was at the beginning of the page */ inside?: [
+    number,
+    number,
+  ];
+  /** its first bar is not whole: it begins before the beat */ upbeat?: boolean;
   /** which clef, if it is not the treble one */ clef?: Clef;
 }
 /** Treble, bass, alto, and the treble one an octave higher, of the recorder */
@@ -124,26 +136,53 @@ function beams(l: Sign[], groups: number[]): string[][] {
   });
   return out;
 }
-const DYNAMIC = new Set<Mark>(['pp', 'p', 'mp', 'mf', 'f', 'ff', 'sfz']),
-  ARTICULATION = new Set<Mark>(['staccato', 'accent', 'tenuto', 'breath']),
-  ORNAMENT: Partial<Record<Mark, string>> = {
+const LOUD = new Set(['pp', 'p', 'mp', 'mf', 'f', 'ff', 'fp', 'sfz']),
+  ARTICULATION: Record<string, string> = {
+    staccato: '<staccato/>',
+    accent: '<accent/>',
+    marcato: '<strong-accent type="up"/>',
+    tenuto: '<tenuto/>',
+    breath: '<breath-mark/>',
+  },
+  ORNAMENT: Record<string, string> = {
     trill: 'trill-mark',
     mordent: 'inverted-mordent',
+    lower: 'mordent',
     turn: 'turn',
+  },
+  JUMP: Record<string, [text: string, sound: string]> = {
+    fine: ['Fine', 'fine="yes"'],
+    dc: ['D.C. al Fine', 'dacapo="yes"'],
+    ds: ['D.S. al Fine', 'dalsegno="segno"'],
+    tocoda: ['To Coda', 'tocoda="coda"'],
   };
+const direction = (x: string, place = 'below') =>
+    `<direction placement="${place}"><direction-type>${x}</direction-type></direction>`,
+  safe = (x: string) => x.replaceAll('&', '&amp;').replaceAll('<', '&lt;'),
+  words = (x: string, more = '') => direction(`<words font-weight="bold"${more}>${safe(x)}</words>`, 'above');
 
 export function engrave(s: Snippet): string {
-  const fifths = s.fifths ?? 0,
-    [beats, value] = s.meter ?? [4, 4],
-    groups = s.groups ?? [value === 8 && beats % 3 === 0 ? 1.5 : value === 8 ? 0.5 * beats : 4 / value],
-    direction = (x: string) =>
-      `<direction placement="below"><direction-type>${x}</direction-type></direction>`;
+  let fifths = s.fifths ?? 0,
+    [beats, value] = s.meter ?? s.inside ?? [4, 4];
+  const beatsOf = () =>
+    s.groups ?? [value === 8 && beats % 3 === 0 ? 1.5 : value === 8 ? 0.5 * beats : 4 / value];
   let tied = false,
-    slur = false;
+    slur = false,
+    wedge = false;
   const bars = s.bars.map((l, b) => {
+    // Another signature or another time, before the first note of the bar
+    const { key, meter } = l[0] ?? {},
+      change =
+        b && (key !== undefined || meter)
+          ? `<attributes>${key !== undefined ? `<key><fifths>${key}</fifths></key>` : ''}${meter ? `<time><beats>${meter[0]}</beats><beat-type>${meter[1]}</beat-type></time>` : ''}</attributes>`
+          : '';
+    if (key !== undefined) fifths = key;
+    if (meter) [beats, value] = meter;
     const now = new Map<number, number>(),
-      joined = beams(l, groups);
+      joined = beams(l, beatsOf()),
+      whole = l.length === 1 && l[0].n === null && near(l[0].d, (beats * 4) / value);
     let trip = 0;
+    const of = (m: string) => l.some((x) => x.marks?.includes(m));
     const notes = l.map((x, i) => {
       const [, type, dots] = shape(x.d, x.trip) ?? WHOLE[4],
         first = x.trip && near(trip, Math.round(trip));
@@ -157,60 +196,104 @@ export function engrave(s: Snippet): string {
           (last ? '<tuplet type="stop"/>' : ''),
         shapeOf = `<duration>${Math.round(x.d * DIV)}</duration>`,
         written = `<type>${type}</type>${'<dot/>'.repeat(dots)}`;
+      const marks: string[] = [...(x.marks ?? []), ...(x.mark ? [x.mark] : [])],
+        is = (m: string) => marks.includes(m);
+      const loud = marks.find((m) => LOUD.has(m)),
+        opens = is('<') || is('louder') ? 'crescendo' : is('>') || is('softer') ? 'diminuendo' : '';
+      let before = '',
+        after = '';
+      if (wedge && (loud || opens)) {
+        before += direction('<wedge type="stop"/>');
+        wedge = false;
+      }
+      if (is('bpm') && s.bpm) {
+        const three = value === 8 && beats % 3 === 0;
+        before += direction(
+          `<metronome><beat-unit>quarter</beat-unit>${three ? '<beat-unit-dot/>' : ''}<per-minute>${Math.round(three ? s.bpm / 1.5 : s.bpm)}</per-minute></metronome>`,
+          'above',
+        );
+      }
+      if (x.words) before += words(x.words, ' font-style="italic"');
+      if (is('segno')) before += direction('<segno/>', 'above');
+      if (is('coda')) before += direction('<coda/>', 'above');
+      if (loud) before += direction(`<dynamics><${loud}/></dynamics>`);
+      if (opens) {
+        before += direction(`<wedge type="${opens}"/>`);
+        wedge = true;
+      }
+      for (const m of ['fine', 'dc', 'ds', 'tocoda'])
+        if (is(m))
+          before += `<direction placement="above"><direction-type><words font-weight="bold">${JUMP[m][0]}</words></direction-type><sound ${JUMP[m][1]}/></direction>`;
+      // A hairpin of the exams ends with its bar; one of a lesson, where it says, or at the end
+      if (
+        wedge &&
+        (is('=') ||
+          (i === l.length - 1 &&
+            (b === s.bars.length - 1 || l.some((y) => y.mark === 'louder' || y.mark === 'softer'))))
+      ) {
+        after += direction('<wedge type="stop"/>');
+        wedge = false;
+      }
       if (x.n === null)
-        return `<note><rest/>${shapeOf}${written}${time}${tuplet ? `<notations>${tuplet}</notations>` : ''}</note>`;
+        return `${before}<note>${whole ? '<rest measure="yes"/>' : '<rest/>'}${shapeOf}${whole ? '' : written}${time}${tuplet || is('fermata') ? `<notations>${tuplet}${is('fermata') ? '<fermata/>' : ''}</notations>` : ''}</note>${after}`;
       const stop = tied,
         go = !!x.tie;
       tied = go;
-      const m = x.mark,
-        closes = slur;
-      slur = m === 'slur';
-      const before =
-          m && DYNAMIC.has(m)
-            ? direction(`<dynamics>${m === 'sfz' ? '<sfz/>' : `<${m}/>`}</dynamics>`)
-            : m === 'louder' || m === 'softer'
-              ? direction(`<wedge type="${m === 'louder' ? 'crescendo' : 'diminuendo'}"/>`)
-              : '',
-        after =
-          i === l.length - 1 && l.some((y) => y.mark === 'louder' || y.mark === 'softer')
-            ? direction('<wedge type="stop"/>')
-            : '',
+      const ends = b === s.bars.length - 1 && i === l.length - 1,
+        // The slur of the exams goes to the next note; that of a lesson, as far as it says
+        closes = slur && (x.slur?.includes(')') || (!x.slur && l[i - 1]?.mark === 'slur') || ends),
+        begins = !ends && (x.slur?.includes('(') || is('slur'));
+      if (closes) slur = false;
+      if (begins) slur = true;
+      const touch = marks.flatMap((m) => ARTICULATION[m] ?? []).join(''),
         signs =
           (stop ? '<tied type="stop"/>' : '') +
           (go ? '<tied type="start"/>' : '') +
           (closes ? '<slur type="stop" number="1"/>' : '') +
-          (slur ? '<slur type="start" number="1"/>' : '') +
+          (begins ? '<slur type="start" number="1"/>' : '') +
           tuplet +
-          (m && ORNAMENT[m] ? `<ornaments><${ORNAMENT[m]}/></ornaments>` : '') +
-          (m && ARTICULATION.has(m)
-            ? `<articulations><${m === 'breath' ? 'breath-mark' : m}/></articulations>`
-            : '') +
-          (m === 'fermata' ? '<fermata/>' : '');
+          marks.flatMap((m) => (ORNAMENT[m] ? `<ornaments><${ORNAMENT[m]}/></ornaments>` : [])).join('') +
+          (touch && `<articulations>${touch}</articulations>`) +
+          (is('fermata') ? '<fermata/>' : '');
+      const small = () => {
+        if (!x.grace) return '';
+        const p = parse(x.grace.n),
+          at = p.octave * 7 + p.step,
+          needs = (now.get(at) ?? signature(fifths, p.step)) !== p.alter;
+        now.set(at, p.alter);
+        return `<note><grace${x.grace.kind === 'acci' ? ' slash="yes"' : ''}/><pitch><step>${LETTERS[p.step]}</step>${p.alter ? `<alter>${p.alter}</alter>` : ''}<octave>${p.octave}</octave></pitch><type>eighth</type>${needs ? `<accidental>${ACCIDENTAL[p.alter]}</accidental>` : ''}</note>`;
+      };
       const all = (Array.isArray(x.n) ? x.n : [x.n]).map((name, k) => {
         const p = parse(name),
           at = p.octave * 7 + p.step,
-          needs = (now.get(at) ?? signature(fifths, p.step)) !== p.alter && !(stop && !k);
-        now.set(at, p.alter);
-        return `<note${x.lit ? ' color="#d8481f"' : ''}>${k ? '<chord/>' : ''}<pitch><step>${LETTERS[p.step]}</step>${p.alter ? `<alter>${p.alter}</alter>` : ''}<octave>${p.octave}</octave></pitch>${shapeOf}${stop ? '<tie type="stop"/>' : ''}${go ? '<tie type="start"/>' : ''}${written}${needs ? `<accidental>${ACCIDENTAL[p.alter]}</accidental>` : ''}${time}${k ? '' : joined[i].map((h, v) => `<beam number="${v + 1}">${h}</beam>`).join('')}${signs && !k ? `<notations>${signs}</notations>` : ''}</note>`;
+          needs = ((now.get(at) ?? signature(fifths, p.step)) !== p.alter && !(stop && !k)) || is('court');
+        // What a tie brings over the bar line does not stay for the other notes of the bar
+        if (!(stop && !k)) now.set(at, p.alter);
+        return `<note${x.lit ? ' color="#d8481f"' : ''}>${k ? '<chord/>' : ''}<pitch><step>${LETTERS[p.step]}</step>${p.alter ? `<alter>${p.alter}</alter>` : ''}<octave>${p.octave}</octave></pitch>${shapeOf}${stop ? '<tie type="stop"/>' : ''}${go ? '<tie type="start"/>' : ''}${written}${needs ? `<accidental${is('court') ? ' parentheses="yes"' : ''}>${ACCIDENTAL[p.alter]}</accidental>` : ''}${time}${k ? '' : joined[i].map((h, v) => `<beam number="${v + 1}">${h}</beam>`).join('')}${signs && !k ? `<notations>${signs}</notations>` : ''}</note>`;
       });
-      return before + all.join('') + after;
+      return before + small() + all.join('') + after;
     });
     const last = b === s.bars.length - 1,
-      line = !last
-        ? ''
-        : s.end === 'repeat'
-          ? '<barline location="right"><bar-style>light-heavy</bar-style><repeat direction="backward"/></barline>'
-          : s.end === 'plain'
-            ? ''
-            : '<barline location="right"><bar-style>light-heavy</bar-style></barline>';
+      ending = of('1st') ? '1' : of('2nd') ? '2' : '',
+      back = of('back') || (last && s.end === 'repeat'),
+      final = of('end') || of('fine') || (last && s.end !== 'plain' && !back);
+    const left =
+        of('open') || ending
+          ? `<barline location="left">${of('open') ? '<bar-style>heavy-light</bar-style>' : ''}${ending ? `<ending number="${ending}" type="start"/>` : ''}${of('open') ? '<repeat direction="forward"/>' : ''}</barline>`
+          : '',
+      right =
+        back || final || ending || of('double')
+          ? `<barline location="right">${back || final ? '<bar-style>light-heavy</bar-style>' : of('double') ? '<bar-style>light-light</bar-style>' : ''}${ending ? `<ending number="${ending}" type="${ending === '1' ? 'stop' : 'discontinue'}"/>` : ''}${back ? '<repeat direction="backward"/>' : ''}</barline>`
+          : '';
     const head = b
-      ? ''
+      ? change
       : `<attributes><divisions>${DIV}</divisions><key><fifths>${fifths}</fifths></key>${s.meter ? `<time><beats>${beats}</beats><beat-type>${value}</beat-type></time>` : ''}${
           s.rhythm
             ? '<staff-details><staff-lines>1</staff-lines></staff-details><clef><sign>percussion</sign></clef>'
             : `<clef>${CLEF[s.clef ?? 'G']}</clef>`
         }</attributes>`;
-    return `<measure number="${b + 1}">${head}${notes.join('')}${line}</measure>`;
+    const short = s.upbeat && !b;
+    return `<measure number="${b + (s.upbeat ? 0 : 1)}"${short ? ' implicit="yes"' : ''}>${left}${head}${notes.join('')}${right}</measure>`;
   });
   return `<?xml version="1.0" encoding="UTF-8"?>\n<score-partwise version="4.0"><part-list><score-part id="P1"><part-name></part-name></score-part></part-list><part id="P1">${bars.join('')}</part></score-partwise>\n`;
 }

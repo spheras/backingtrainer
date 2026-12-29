@@ -35,10 +35,13 @@ export interface Unit {
   /** the topics of theory that it is built on (core/academy/course.json) */ needs?: string[];
   /** about the instrument itself, before playing */ lessons?: string[];
 }
+export type Time = 'class' | 'practice' | 'homework' | 'review';
 /** Something about the instrument itself: how to hold it, how to blow, how some notes are made */
 export interface Lesson {
   id: string;
   title: string;
+  /** what it is for, if it is not a class: something to be repeated, homework of another day, or a review */ is?: Time;
+  /** the topics of theory that it takes for granted (core/academy/course.json) */ needs?: string[];
   steps?: Page[];
   /** where the fingers rest in it, if the instrument does not say it */ hands?: Hands;
   /** the notes that are learnt in it, as they sound */ notes?: number[];
@@ -135,6 +138,8 @@ export interface Page {
     meter: [number, number];
     bars: number;
     /** in quarters; a rest, if negative */ figures: number[];
+    /** those that are there from the beginning */ given?: number[];
+    /** a dictation: this is heard, and has to be written */ like?: string;
     /** “G4”, “F#4” */ notes?: string[];
     key?: number;
     clef?: Clef;
@@ -147,14 +152,21 @@ export interface Page {
   mend?: Line & {
     /** once they are all mended, their signs are gathered into this signature */ gather?: number;
   };
-  /** a whole page of music, tapped on a drum and touched on the drawn instrument, for as long as it takes */ score?: Line & {
-    title: string;
+  /** a whole page of music, tapped on a drum and touched on the drawn instrument, for as long as it takes */ score?: Partial<Line> & {
+    /** instead of music: a page that the app writes, another each time, of this step of the training: “rhythm.4” */ rung?: string;
+    bars?: number;
+    title?: string;
     by?: string;
-    ways?: ('drum' | 'keys')[];
+    ways?: ('drum' | 'names' | 'keys')[];
     /** the key is not lit when it goes wrong */ alone?: boolean;
   };
   /** music to look at, that sounds when touched */ staff?: Line & { names?: boolean };
-  /** notes to be put on the stave, or on a keyboard */ place?: { notes: number[]; on?: 'staff' | 'keys' };
+  /** notes to be put on the stave, or on a keyboard */ place?: {
+    notes?: number[];
+    on?: 'staff' | 'keys';
+    /** with their signs, all of them on one stave: “F#4” */ names?: string[];
+    key?: number;
+  };
   /** questions that the app writes */ drill?: {
     subject: string;
     grade: number;
@@ -354,7 +366,11 @@ export const pageIn = (p: Page, x: (s: string) => string): Page => ({
     },
   }),
   ...(p.score && {
-    score: { ...p.score, title: x(p.score.title), ...(p.score.by && { by: x(p.score.by) }) },
+    score: {
+      ...p.score,
+      ...(p.score.title && { title: x(p.score.title) }),
+      ...(p.score.by && { by: x(p.score.by) }),
+    },
   }),
   ...(p.check && { check: p.check.map(x) }),
   ...(p.tune?.words && { tune: { ...p.tune, words: p.tune.words.map(x) } }),
