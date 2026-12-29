@@ -40,4 +40,4 @@ Read before touching:
 
 ## Publish
 
-`npm run build` and `python tools/publish.py` leave the app in the local `gh-pages` branch, without pushing (`git push --force-with-lease origin gh-pages`). It is always one commit, without the previous ones: the pieces are 600 MB, and each version of them would stay for ever. Pieces with `private` (still under copyright) are left out; at home they are there. Publish the app before the teachers: the guard of the old one refuses what it does not know.
+With everything committed and `npm run build` done, `bash tools/go-live.sh` publishes the app and waits until it can be seen; then, `main` of each teacher. By hand: `npm run build` and `python tools/publish.py` leave the app in the local `gh-pages` branch, without pushing (`git push --force-with-lease origin gh-pages`). It is always one commit, without the previous ones: the pieces are 600 MB, and each version of them would stay for ever. Pieces with `private` (still under copyright) are left out; at home they are there. Publish the app before the teachers: the guard of the old one refuses what it does not know.

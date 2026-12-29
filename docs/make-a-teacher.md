@@ -79,7 +79,7 @@ This is a whole teacher:
 | `sound` | One or two exercises of sound |
 | `technique` | Two or three: scales, arpeggios, articulation |
 | `studies` | Pieces that are for studying. It may be empty |
-| `works` | To choose from: three to five is a good number, and one of them finishes the unit |
+| `works` | To choose from: three to five is a good number, and one of them finishes the unit. A unit with none is finished by its lessons: until three notes have been taught, no tune is offered and the class is made of lessons |
 | `duet` | Something to play with somebody (optional) |
 | `lessons` | Lessons about the instrument that come before the rest: see [Fingers and lessons](#7-fingers-and-lessons) (optional) |
 | `needs` | What one has to know of theory before it: see [Theory](#theory-is-not-yours-to-teach) (optional, and you should say it) |
@@ -425,6 +425,15 @@ Music is written as it is **read**, and `notes` are the ones that **sound**, as 
 `size` is that of the picture; `view`, the part of it that is seen (left, top, width and height), if it is not all; `behind`, the hands whose thumb is on the other side of the instrument. All the tips have to be inside of what is seen.
 
 Without `grip`, and on a keyboard, the app draws them over the instrument. If each finger has its own hole or key, the app knows it by the `hand` and the `finger` of each part. On a keyboard say where they rest, from the thumb to the little finger, in the lesson or in one page: `"hands": {"right": ["g4", "a4", "b4", "c5", "d5"]}`. If the fingers of your instrument are not numbered from 1 to 5, `instrument.numbers` says how: `{"left": ["0", "1", "2", "3", ""], "right": ["", "4", "5", "6", "7"]}`.
+
+**Pictures of hands** for the lessons: do not draw them, and do not deform a drawing: photograph them with [pose.py](https://github.com/tutti-academy/tutti-academy.github.io/blob/master/tools/blender/pose.py), which uses the 3D hand of the app and [Blender](https://www.blender.org) 4.5. If your `model.glb` has hands, it puts them on the instrument for a note or for some parts, seen from the front, from behind or as whoever plays, or it shows only one of them, and it can light the fingers that press. Without an instrument, it makes a hand alone: open, round, or on five keys. They come out transparent, and take some tens of KB:
+
+```
+blender -b -Y --factory-startup -P tools/blender/pose.py -- lesson-first-note.webp --teacher ../tutti-flute/teacher --note B5 --mark
+blender -b -Y --factory-startup -P tools/blender/pose.py -- lesson-round-hand.webp --hand right --shape round --view side
+```
+
+All that can be asked for is at the top of the file. Look at each picture before using it: the right finger has to be on the right key.
 
 How to write a lesson that teaches something, page by page, is in [design/lessons.md](design/lessons.md): one idea in each page, and something to do in most of them.
 

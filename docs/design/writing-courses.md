@@ -86,6 +86,8 @@ In `tools/`, with `.venv/Scripts/python` and `PYTHONIOENCODING=utf-8`:
 | `python -m bt.academy [FOLDER]` | Checks the course of theory |
 | `python library.py build`, in the library of a teacher | Checks their course: notes that nobody has taught, theory of a later year, texts without translation, pictures that nobody shows |
 
+Pictures of hands: do not draw them, do not deform a drawing, photograph them with `tools/blender/pose.py` (`blender -b -Y --factory-startup -P tools/blender/pose.py -- OUT.webp --teacher LIBRARY/teacher --note B5 --mark`): the hands on the instrument of a teacher, or one alone. What it can do, with examples, is at the top of the file. Look at each one before it goes into a lesson.
+
 In `app/`:
 
 | | |

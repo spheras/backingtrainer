@@ -447,7 +447,8 @@ watch(
   },
 );
 
-/** Lessons before the class: one, or some more for whoever begins and has several waiting. With nothing to play yet, the class is made of them. */
+/** Lessons before the class: one, or some more for whoever begins and has several waiting. With nothing to play yet, the class is made of them;
+ *  if there is, most of the time is for playing. */
 const LESSON = 5,
   TASK = 3;
 export const minutesOf = { lesson: LESSON, task: TASK };
@@ -456,7 +457,7 @@ const firstLessons = () => {
     n = !work.value
       ? Math.min(5, Math.floor((minutes.value - theory.value) / LESSON))
       : l.length > 3
-        ? Math.floor(minutes.value / 10)
+        ? Math.floor(minutes.value / 20)
         : 1;
   return l.slice(0, Math.max(1, n)).map((x) => x.id);
 };

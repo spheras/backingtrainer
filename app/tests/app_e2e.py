@@ -3909,6 +3909,53 @@ def remind(a):
     assert not a.errors, a.errors
 
 
+def goals(a):
+    "progress of one's own: what the teacher proposes beside the course, with its reason; the class works on it, a day without a class too; and one leaves it, or does without all of it"
+    g = a.g
+    a.flute()
+    a.enter(teacher=True)
+    g.wait_for_selector(".plan")
+    g.set_viewport_size({"width": 360, "height": 740})
+    talk(g, "Lo que trabajamos además del curso")
+    g.wait_for_selector("dialog .gr .card")
+    fits(a, "goals")
+    assert g.locator("dialog .gr .line").count() > 4
+    first = g.inner_text("dialog .gr .card >> nth=0 >> b")
+    g.click("dialog .gr .card >> nth=0 >> text=Vamos a trabajarlo")
+    g.wait_for_selector("dialog h3:has-text('Lo que trabajamos estas semanas')")
+    assert g.inner_text("dialog .gr .card >> nth=0 >> b") == first
+    # A thread opens, and says how one knows
+    g.click("dialog .gr .line .row >> nth=0")
+    assert "Cómo saberlo" in g.inner_text("dialog .gr .line .in")
+    fits(a, "goals-chosen")
+    g.keyboard.press("Escape")
+    a.wait("!document.querySelector('dialog[open]')")
+    # It is in the class of today, and says so
+    rows = g.locator(".plan li.technique .it")
+    for i in range(rows.count()):
+        rows.nth(i).click()
+        if g.locator(".plan .why:has-text('Tu objetivo de estas semanas')").count():
+            break
+    assert first in g.inner_text(".plan .why"), g.inner_text(".plan")
+    fits(a, "goals-class")
+    # On a day without a class, ten minutes if one feels like it
+    talk(g, "Hoy no puedo")
+    g.wait_for_selector(".plan[aria-label='Diez minutos, si te apetece'] li")
+    assert first in g.inner_text(".plan[aria-label='Diez minutos, si te apetece']")
+    fits(a, "goals-day-off")
+    g.click(".plan[aria-label='Diez minutos, si te apetece'] .btn >> nth=0")
+    a.ready()
+    g.go_back()
+    g.wait_for_selector(".doors")
+    # It is left, and another one is proposed; or nothing at all
+    talk(g, "Lo que trabajamos además del curso")
+    g.click("dialog >> text=Dejarlo por ahora")
+    a.wait("!document.querySelector('dialog .dots')")
+    g.click("dialog [role=switch]:has-text('Objetivos además del curso')")
+    a.wait("!document.querySelector('dialog .gr .card')")
+    assert not a.errors, a.errors
+
+
 def memory(a):
     "what went wrong on several days is remembered: a step of the class goes back to it, the teacher says how it went, and there is a notebook with what resists, what gets better and what is over"
     g = a.g
@@ -6812,6 +6859,7 @@ ALL = [
     week,
     teaching,
     remind,
+    goals,
     memory,
     nursery,
     lesson,

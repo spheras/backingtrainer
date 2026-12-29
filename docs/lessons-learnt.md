@@ -58,6 +58,7 @@ Each line here cost a mistake, some of them twice. Read it before any large piec
 - A build that is cut short has no `dist/sw.js`, and half of the end-to-end tests fail. Do not build while tests run on that `dist`.
 - The page has a strict CSP: in tests `wait_for_selector` or `a.wait`, not `wait_for_function` with a string.
 - `cursor`, `remind` and `smooth` may fail only because the computer is busy: run them again alone before looking for a fault. A mean of six simulated students moves with luck; of twelve, hardly.
+- Look at the class that a real newcomer gets on the first day, with the new course: the checker and the tests were content, and somebody who only had the head of the flute in the hands was offered a carol, “right at your level”.
 - Things of the app are pushed first (`bash tools/go-live.sh`: `gh-pages`, `master`, and it waits until it is seen), and then `main` of each teacher, whose site is built by a GitHub Action.
 
 ## Working on this computer
