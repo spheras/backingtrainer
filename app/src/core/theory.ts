@@ -48,22 +48,23 @@ export const openBook = () =>
       throw e;
     },
   ));
+/** In the language of the student. A sentence that is not translated alike everywhere (“the first”, a line or a space) says where: “the-stave|The first” */
 const x = computed(() => {
   const es = lang.value === 'es' ? book.value?.es : undefined;
-  return (s: string) => (es && Object.hasOwn(es, s) ? es[s] : s);
+  return (at: string) => (s: string) => (es && (es[`${at}|${s}`] ?? es[s])) || s;
 });
 export const chapters = computed<Chapter[]>(() =>
   (book.value?.course.units ?? []).map((u, _, l) => ({
     ...u,
-    title: x.value(u.title),
-    aim: x.value(u.aim),
+    title: x.value(u.id)(u.title),
+    aim: x.value(u.id)(u.aim),
     number: `${u.grade}.${l.filter((y) => y.grade === u.grade).indexOf(u) + 1}`,
   })),
 );
 export const topic = (id: string) => chapters.value.find((u) => u.id === id);
 export const topicOf = (lesson: string) => chapters.value.find((u) => u.lessons.includes(lesson));
 const all = computed(() => new Map(book.value?.course.lessons.map((l) => [l.id, l])));
-export const titleOf = (id: string) => x.value(all.value.get(id)?.title ?? id);
+export const titleOf = (id: string) => x.value(id)(all.value.get(id)?.title ?? id);
 /** What a lesson is for. With `t` */
 export const TIMES: Record<Time, string> = {
   class: 'Lesson',
@@ -73,8 +74,9 @@ export const TIMES: Record<Time, string> = {
 };
 export const timeOf = (id: string): Time => all.value.get(id)?.is ?? 'class';
 export function lessonFor(id: string): Lesson | undefined {
-  const l = all.value.get(id);
-  return l && { ...l, title: x.value(l.title), steps: l.steps?.map((p) => pageIn(p, x.value)) };
+  const l = all.value.get(id),
+    say = x.value(id);
+  return l && { ...l, title: say(l.title), steps: l.steps?.map((p) => pageIn(p, say)) };
 }
 
 /* ── What one has done ── */
@@ -89,7 +91,7 @@ export const doneIn = (u: Chapter) => u.lessons.filter(studied).length;
 export function testOf(id: string): Exam | null {
   const u = topic(id.replace(/^topic\./, ''));
   if (!u?.test || !id.startsWith('topic.')) return null;
-  const say = x.value,
+  const say = x.value(u.id),
     questions = u.test.questions?.map((q) => ({
       ...q,
       ask: say(q.ask),

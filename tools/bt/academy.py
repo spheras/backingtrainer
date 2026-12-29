@@ -67,15 +67,20 @@ COURSE = lib.record(
 OURS = {"id": "keyboard", "transpose": 0}
 
 
-def spoken(c):
+def places(c):
+    """Where each text is said: the id of a unit or of a lesson, and the text"""
     for u in c["units"]:
-        yield from (u["title"], u["aim"])
+        yield from ((u["id"], x) for x in (u["title"], u["aim"]))
         for q in u.get("test", {}).get("questions", ()):
-            yield from (q["ask"], *q["say"], q["why"])
+            yield from ((u["id"], x) for x in (q["ask"], *q["say"], q["why"]))
     for l in c["lessons"]:
-        yield l["title"]
+        yield l["id"], l["title"]
         for s in l["steps"]:
-            yield from lib.told(s)
+            yield from ((l["id"], x) for x in lib.told(s))
+
+
+def spoken(c):
+    return (x for _, x in places(c))
 
 
 def uneven(music, meter):
@@ -157,7 +162,8 @@ def faults(c, es, whole=True):
     said = set(spoken(c))
     for x in sorted(said - set(es)):
         yield f"not in Spanish: {x}"
-    for x in sorted(set(es) - said):
+    # “the-stave|The first”: said in another way there than in the rest
+    for x in sorted(set(es) - said - {f"{at}|{x}" for at, x in places(c)}):
         yield f"nobody says it any more: {x}"
 
 
