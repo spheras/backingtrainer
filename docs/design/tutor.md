@@ -81,7 +81,7 @@ Between anchors, straight lines. **The anchors are my proposal**, checked only f
 - `high`, `keys`, `fingers` and `leaps` separate the levels well. **`rhythm` and `low` hardly do**: rhythm needs a better formula, and only 5 works demand low notes. Until then neither may become the weekly focus.
 - Slurs and staccatos exist in the MusicXML of only 29 and 18 works, so matching by articulation is not possible yet.
 - **What the catalogue lacks for a tutor:** no study or work written for flute is within reach of a newcomer at levels 1 to 3. The seven at level 3 all go up to C6 or higher (as far as G6); most of that level stops at G5. The most useful additions are easy studies (Gariboldi op. 132 and similar).
-- `propuesta-catalogo.md` would leave about 6, 13, 7, 16 and 11 works within reach of a newcomer at each level, against 18, 28, 25, 27 and 11 today. **Levels 1 and 3 would run dry soon** (titles matched by name, so the counts are approximate).
+- **No piece is removed from the catalogue** (decided on 2026-12-29). A list of 99 to remove was written before the courses, and 58 of them turned out to be used in lessons: look at the courses of every teacher before touching a piece. If simple songs crowd the catalogue, order it better.
 
 ## 5. The algorithm
 
