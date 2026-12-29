@@ -1162,6 +1162,9 @@
                     },
                     "unheard": {
                       "type": "boolean"
+                    },
+                    "copy": {
+                      "type": "boolean"
                     }
                   }
                 },

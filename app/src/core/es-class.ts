@@ -326,6 +326,10 @@ export const CLASS: Record<string, string> = {
     'La número {0} todavía no es: ahí hay {1}. Piénsala otra vez.',
   'Think which notes they are, and put each one in its place, with its sign if it has one.':
     'Piensa qué notas son, y pon cada una en su sitio, con su signo si lo lleva.',
+  'By ear: listen to it as often as you like, and sing it. The score is not seen yet.':
+    'De oído: escúchala las veces que quieras, y cántala. La partitura todavía no se ve.',
+  'Look for it on your instrument, note by note, and hear it again when you need to. With the microphone I hear you. When it has come out, the score appears.':
+    'Búscala en tu instrumento, nota a nota, y vuelve a oírla cuando te haga falta. Con el micrófono te escucho. Cuando te haya salido, aparece la partitura.',
   'Hear it': 'Oírla',
   'See it in 3D': 'Verlo en 3D',
   classes: 'clases',

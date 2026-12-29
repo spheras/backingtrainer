@@ -5052,6 +5052,7 @@ def doing(a):
             "blow": {"seconds": 1, "times": 2, "note": 67, "tuned": True},
         },
         {"says": "At sight.", "tune": {"music": "G4 A4", "unheard": True}},
+        {"says": "By ear.", "tune": {"music": "A4 G4", "bpm": 200, "copy": True}},
     ]
     first = script["course"][0]["lessons"][0]
     next(x for x in script["lessons"] if x["id"] == first).update(
@@ -5279,6 +5280,15 @@ def doing(a):
         a.wait(f"document.querySelectorAll('.ws .ok').length == {k + 1}")
     g.evaluate("__play(0)")
     g.wait_for_selector("text=Oírla")
+    done()
+    page(21)
+    assert not g.locator(".dg .lf, .dg .mu").count(), "by ear, it is not seen"
+    g.click(".acts .main:has-text('Ahora tú')")
+    for k, n in enumerate((69, 67)):
+        g.evaluate(f"__play({n})")
+        a.wait(f"document.querySelectorAll('.ws .ok').length == {k + 1}")
+    g.evaluate("__play(0)")
+    g.wait_for_selector(".dg .lf, .dg .mu")
     done()
     g.wait_for_selector("footer.col")
     # On a tablet, lying down

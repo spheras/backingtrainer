@@ -7,7 +7,7 @@ import Icon from '../Icon.vue';
 import Todo from './Todo.vue';
 /** Notes with their sharps and flats, written by the student: the name of each one is over its place, or only its number, if
  *  the page asks which ones they are. In any octave. */
-const p = defineProps<{ names: string[]; fifths?: number; secret?: boolean }>();
+const p = defineProps<{ names: string[]; fifths?: number; secret?: boolean; exact?: boolean }>();
 const emit = defineEmits<{ done: []; say: [text: string, well?: boolean] }>();
 const mine = ref<(string | null)[]>(p.names.map(() => null)),
   each = ref<boolean[]>(),
@@ -23,7 +23,7 @@ function hand() {
   each.value = p.names.map((n, i) => {
     const a = parse(n),
       b = parse(mine.value[i]!);
-    return a.step === b.step && a.alter === b.alter;
+    return a.step === b.step && a.alter === b.alter && (!p.exact || a.octave === b.octave);
   });
   const i = each.value.indexOf(false);
   if (i < 0) {
@@ -41,6 +41,13 @@ function hand() {
     );
   const a = parse(p.names[i]),
     b = parse(mine.value[i]!);
+  if (p.exact && a.step === b.step && a.alter === b.alter)
+    return emit(
+      'say',
+      b.octave < a.octave
+        ? t('That is its name, but this one is higher: look for it further up.')
+        : t('That is its name, but this one is lower: look for it further down.'),
+    );
   emit(
     'say',
     a.step !== b.step

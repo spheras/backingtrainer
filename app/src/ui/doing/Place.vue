@@ -88,6 +88,7 @@ onBeforeUnmount(() => clearTimeout(wait));
     :names="of.names"
     :fifths="of.key"
     :secret="of.secret"
+    :exact="of.exact"
     @done="emit('done')"
     @say="(x, w) => emit('say', x, w)"
   />

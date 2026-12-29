@@ -116,6 +116,7 @@ export interface Page {
     ways?: ('listen' | 'touch' | 'play')[];
     exact?: boolean;
     /** at first sight: it can only be heard once it has been played */ unheard?: boolean;
+    /** by ear: it can only be seen once it has been played */ copy?: boolean;
   };
   /** air, as long as it holds */ blow?: {
     seconds: number;

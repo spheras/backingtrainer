@@ -29,7 +29,13 @@ const tool = useTool(),
     computed<Way[]>(
       () =>
         p.of.ways ??
-        (p.of.unheard ? ['play'] : keys.value ? ['listen', 'touch', 'play'] : ['listen', 'play']),
+        (p.of.unheard
+          ? ['play']
+          : p.of.copy
+            ? ['listen', 'play']
+            : keys.value
+              ? ['listen', 'touch', 'play']
+              : ['listen', 'play']),
     ),
   heard = computed(() => countedLine(p.of, up.value)),
   notes = computed(() => heard.value.notes.map((n) => n[2])),
@@ -101,7 +107,9 @@ function go(w: Way) {
   // Whoever has chosen what to do has read already: the instrument, whole
   if (narrow) root.value?.scrollIntoView({ block: 'start', behavior: 'smooth' });
 }
+const /** played to the end, once */ came = ref(false);
 function end() {
+  came.value = true;
   got.value = notes.value.length;
   at.value = -1;
   emit('say', way.value === 'play' ? t('That was music!') : t('That is it!'), true);
@@ -132,20 +140,32 @@ onBeforeUnmount(() => {
   still();
   p.ear.follow(null);
 });
+/** By ear, neither the stave nor the fingers are seen until it has come out */
+const shown = computed(() => !p.of.copy || came.value);
 const todo = computed(() =>
-  way.value === 'listen'
-    ? tool.value.instrument.board
-      ? t('Only listen, for now. Each note lights up when it sounds, and the drawing shows you its fingers.')
-      : t('Only listen, for now. Follow the notes on the stave: each one lights up when it sounds.')
-    : way.value === 'touch'
-      ? t('Touch what lights up on the drawing, one note after another. You do not need the instrument yet.')
-      : p.of.unheard
+  p.of.copy && !came.value
+    ? way.value === 'listen'
+      ? t('By ear: listen to it as often as you like, and sing it. The score is not seen yet.')
+      : t(
+          'Look for it on your instrument, note by note, and hear it again when you need to. With the microphone I hear you. When it has come out, the score appears.',
+        )
+    : way.value === 'listen'
+      ? tool.value.instrument.board
         ? t(
-            'At first sight: it cannot be heard until you have played it. Look at it for half a minute, with your fingers and without a sound. Then play it slowly, from beginning to end, and do not stop for a mistake.',
+            'Only listen, for now. Each note lights up when it sounds, and the drawing shows you its fingers.',
           )
-        : t(
-            'Take your instrument and play the tune, as slowly as you like. With the microphone I hear you, and each note lights up when it is right. Without it, tell me when it has come out.',
-          ),
+        : t('Only listen, for now. Follow the notes on the stave: each one lights up when it sounds.')
+      : way.value === 'touch'
+        ? t(
+            'Touch what lights up on the drawing, one note after another. You do not need the instrument yet.',
+          )
+        : p.of.unheard
+          ? t(
+              'At first sight: it cannot be heard until you have played it. Look at it for half a minute, with your fingers and without a sound. Then play it slowly, from beginning to end, and do not stop for a mistake.',
+            )
+          : t(
+              'Take your instrument and play the tune, as slowly as you like. With the microphone I hear you, and each note lights up when it is right. Without it, tell me when it has come out.',
+            ),
 );
 const sheet = computed(() => sheets.value.find((x) => at.value < x.to) ?? sheets.value[0]),
   place = computed(() => places.value[at.value]),
@@ -170,19 +190,24 @@ const sheet = computed(() => sheets.value.find((x) => at.value < x.to) ?? sheets
       </button>
     </div>
     <Todo :text="todo" />
+    <!-- At first sight, all of it before beginning -->
+    <template v-if="of.unheard && !got">
+      <Music v-for="s in sheets" :key="s.from" :of="s.of" :size="48" />
+    </template>
     <Music
+      v-else-if="shown"
       :of="sheet.of"
       :at="at < 0 ? -1 : at - sheet.from"
       :got="way === 'listen' ? 0 : got - sheet.from"
       :size="48"
     />
-    <div class="ws" aria-hidden="true">
+    <div v-if="shown || way === 'play'" class="ws" aria-hidden="true">
       <span v-for="i in range(sheet)" :key="i" :class="{ now: i === at, ok: way !== 'listen' && i < got }">{{
-        of.unheard && !of.words && i >= got ? '·' : words[i]
+        (of.unheard || !shown) && !of.words && i >= got ? '·' : words[i]
       }}</span>
     </div>
     <Board
-      v-if="tool.instrument.board"
+      v-if="tool.instrument.board && shown"
       :press="way === 'touch' ? [] : (place?.press ?? [])"
       :half="way === 'touch' ? [] : place?.half"
       :hands="hands ?? (keys ? undefined : true)"

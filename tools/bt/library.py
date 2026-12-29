@@ -164,6 +164,7 @@ DOING = dict(  # what is done in a page of a lesson: one of these, or nothing (d
         ways=many({"enum": ["listen", "touch", "play"]}, 3, 1),
         exact=YES,  # in its octave
         unheard=YES,  # at first sight: it can only be heard once it has been played
+        copy=YES,  # by ear: it is seen once it has been played
     ),
     blow=record(
         "seconds",
