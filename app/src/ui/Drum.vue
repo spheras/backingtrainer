@@ -2,11 +2,10 @@
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { t } from '../core/i18n';
 import { settings } from '../core/state';
-import { DRUMS } from './drums';
+import { DRUMS, strokes } from './drums';
 import { Sparks } from './sparks';
 /** The drum: it is struck with a finger, anywhere on its place and not only on its skin, or with the space bar. It says how each note went, and nothing else: who counts and who judges is whoever uses it.
- *  Nothing sounds under the finger: a tablet always takes some thousandths of a second, and a note that comes after the finger that made it puts one off
- *  the beat. A light grows on the skin instead, for as long as the note lasts, also if the finger has gone:
+ *  It sounds at once, or not at all: see `strokes`. A light grows on the skin, for as long as the note lasts, also if the finger has gone:
  *  it is only cut short by `freed`, where the length counts. */
 const p = defineProps<{
   is: 'ready' | 'count' | 'on';
@@ -35,6 +34,7 @@ const size = computed(() => ({
 }));
 let room: ResizeObserver | undefined;
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sound = strokes();
 let sparks: Sparks | null = null,
   spot: { x: number; y: number } | null = null,
   k = 0;
@@ -102,6 +102,7 @@ function press(e: PointerEvent) {
   touch(e.timeStamp);
 }
 function touch(at: number) {
+  if (!p.over || p.is !== 'ready') sound.hit();
   down.value = p.is !== 'ready';
   strike();
   emit('press', at);
@@ -148,11 +149,15 @@ onMounted(() => {
   fit();
   room = new ResizeObserver(fit);
   room.observe(pad.value!);
-  watch(look, fit);
+  watch(look, () => {
+    fit();
+    sound.load();
+  });
   window.addEventListener('keydown', key);
   window.addEventListener('keyup', key);
 });
 onBeforeUnmount(() => {
+  sound.leave();
   room?.disconnect();
   window.removeEventListener('keydown', key);
   window.removeEventListener('keyup', key);

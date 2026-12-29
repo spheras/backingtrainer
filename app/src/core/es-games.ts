@@ -152,6 +152,9 @@ export const GAMES: Record<string, string> = {
   'A drum': 'Un tambor',
   'A tambourine': 'Una pandereta',
   'Strike here': 'Golpea aquí',
+  'It sounds when it is struck': 'Que suene al golpear',
+  'Except through a wireless speaker, where it would come late':
+    'Menos con un altavoz inalámbrico, donde llegaría tarde',
   'On the drum, the length counts too': 'En el tambor, contar también lo que dura cada nota',
   'Each note is held down for as long as it lasts. Without this, it is enough to strike it in time.':
     'Hay que mantener pulsada cada nota lo que dura. Sin esto, basta con dar el golpe a tiempo.',

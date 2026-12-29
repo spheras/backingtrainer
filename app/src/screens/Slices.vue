@@ -10,6 +10,7 @@ import Stars from '../ui/Stars.vue';
 import Toggle from '../ui/Toggle.vue';
 import Figure from '../ui/slices/Figure.vue';
 import Pie from '../ui/slices/Pie.vue';
+import { strokes } from '../ui/drums';
 import { pulse, type Tick } from '../ui/pulse';
 import { Sparks } from '../ui/sparks';
 /** Circles of rhythm: they come down in a queue, and each one is struck for four beats, with the metronome. The rules are in core/slices.ts. */
@@ -33,7 +34,8 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches,
 let sparks: Sparks | null = null,
   frame = 0,
   k = 0;
-const clock = pulse(),
+const sound = strokes(),
+  clock = pulse(),
   best = computed(() => profile.value?.games?.slices),
   level = computed(() => levelOf(cur.value)),
   PACE: [Pace, string][] = [
@@ -140,6 +142,7 @@ function spark(colour: string, many: number, x?: number, y?: number) {
 }
 function strike(at: number, x?: number, y?: number) {
   if (is.value !== 'on') return;
+  sound.hit();
   struck.value++;
   if (settings.buzz) navigator.vibrate?.(8);
   const r = game.value!.down(clock.now(at));
@@ -248,6 +251,7 @@ onMounted(() => {
 });
 onBeforeUnmount(() => {
   halt();
+  sound.leave();
   room?.disconnect();
   sparks?.end();
   window.removeEventListener('keydown', key);

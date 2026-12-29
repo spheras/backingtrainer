@@ -70,6 +70,7 @@ const DEFAULTS: Settings = {
   drum: 'drum',
   needle: true,
   slices: true,
+  struck: true,
   lengths: false,
   applause: true,
   roll: true,

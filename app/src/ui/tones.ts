@@ -1,5 +1,6 @@
 import { onBeforeUnmount } from 'vue';
 import { out } from '../audio/out';
+import { quick as context, touching, wake } from '../audio/quick';
 import { plain, sampled } from '../audio/voice';
 import { settings } from '../core/state';
 
@@ -8,15 +9,6 @@ import { settings } from '../core/state';
  * asks for a large cushion (`playback`), so that nothing cuts a work, and a finger needs the smallest one; a note was made before it was heard,
  * and now it is played straight from the notes of the teacher; and it began with its breath, and now with its sound.
  */
-let quick: AudioContext | null = null,
-  users = 0,
-  rest = 0;
-const context = () => (quick ??= new AudioContext({ latencyHint: 'interactive' }));
-/** A sound card that is asleep takes its time to wake up: it is kept awake for as long as there is something to be touched */
-function wake() {
-  clearTimeout(rest);
-  if (context().state !== 'running') void context().resume();
-}
 type Ready = Awaited<ReturnType<typeof sampled>>;
 const HELD = 1.1,
   RISE = 0.004,
@@ -28,14 +20,9 @@ export function tones() {
   let gone = false,
     turn = 0,
     has: Ready | undefined;
-  users++;
-  wake();
+  const leave = touching();
   const load = async () => (has ??= await sampled(context()).catch(() => null));
   void load();
-  const cover = () => {
-    if (!document.hidden) wake();
-  };
-  document.addEventListener('visibilitychange', cover);
   function hush() {
     turn++;
     const c = context();
@@ -92,8 +79,7 @@ export function tones() {
   onBeforeUnmount(() => {
     gone = true;
     hush();
-    document.removeEventListener('visibilitychange', cover);
-    if (!--users) rest = window.setTimeout(() => void context().suspend(), 20_000);
+    leave();
   });
   return {
     /** One takes the place of the one before, as in an instrument that is blown; several, on a keyboard, sound together */

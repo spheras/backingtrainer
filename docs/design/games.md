@@ -96,7 +96,7 @@ Both share `ui/pulse.ts`: a metronome without an end, whose ticks are written a 
 
 ## The drum
 
-`ui/Drum.vue`, wherever a rhythm is tapped: a drum or a tambourine (`ui/drums.ts`, chosen in the settings), both drawn by the owner with Gemini. The skin gives where the finger falls, two waves leave from there, and a light grows as far as the rim for as long as the note lasts. It makes no sound: on many devices it would come late. **Only the strike counts**, not how long the finger stays: see [training.md](training.md).
+`ui/Drum.vue`, wherever a rhythm is tapped: a drum or a tambourine (`ui/drums.ts`, chosen in the settings), both drawn by the owner with Gemini. The skin gives where the finger falls, two waves leave from there, and a light grows as far as the rim for as long as the note lasts. It sounds in the very moment of the touch (`strokes`, by the quick way out, `audio/quick.ts`): two short strokes of each, from VSCO 2 CE, kept as wav because an mp3 begins late. Through a wireless speaker it would come after the finger and lead astray, so there it is silent; and there is a switch. **Only the strike counts**, not how long the finger stays: see [training.md](training.md).
 
 ## Where they are
 

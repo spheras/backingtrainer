@@ -258,6 +258,11 @@ async function full() {
           </button>
         </div>
         <Toggle
+          v-model="settings.struck"
+          :label="t('It sounds when it is struck')"
+          :note="t('Except through a wireless speaker, where it would come late')"
+        />
+        <Toggle
           v-model="settings.lengths"
           :label="t('On the drum, the length counts too')"
           :note="
