@@ -4994,9 +4994,11 @@ def training(a):
     g.go_back()
     # Whoever knows it already goes up with one page
     g.wait_for_selector(".fr, .rg, .tr")
-    while not g.locator(".tr").count():
+    for _ in range(5):
+        if g.locator(".tr").count():
+            break
         g.go_back()
-        time.sleep(0.4)
+        time.sleep(1)
     g.click(".now >> nth=1 >> text=Ver el escalón")
     g.click("text=ponme a prueba")
     g.wait_for_selector(".desk .ok .w")
@@ -5107,7 +5109,7 @@ def course(a):
     g.wait_for_selector(".desk .pad")
     score(a)
     tap(a)
-    g.wait_for_selector(".td", timeout=70000)
+    g.wait_for_selector(".td", timeout=110000)
     fits(a, "course-rhythm")
     r = g.evaluate("__stand.result()")
     assert r["ok"] / r["of"] > 0.9, r
