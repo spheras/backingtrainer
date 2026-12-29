@@ -2,7 +2,7 @@ import { onBeforeUnmount } from 'vue';
 import { breath, sleepy } from '../audio/breath';
 import { calm, calming } from '../audio/calm';
 import { out } from '../audio/out';
-import { crisp, voice, type Sung } from '../audio/voice';
+import { closed, crisp, voice, type Sung } from '../audio/voice';
 import type { Heard } from '../core/exam';
 import { speaker } from '../core/state';
 
@@ -47,7 +47,10 @@ export function player() {
       c = await calm(),
       q = 60 / h.bpm,
       before = (h.clicks ? Math.max(0, -h.clicks[0][0]) : (h.count ?? 0) * (h.ticks ?? 1)) * q + 0.06,
-      long = Math.max(...h.notes.map(([a, d]) => a + d)) * q,
+      counted = !!(h.clicks || h.ticks),
+      exact = counted || !!h.exact,
+      sung = Math.max(...h.notes.map(([a, d]) => a + d)) * q,
+      long = sung + (exact ? (h.rest ?? 0) * q : 0),
       notes = (h.crisp || !h.played ? h.notes : h.played).map(
         ([a, d, m, ...how]) => [before + a * q, d * q, m, ...how] as Sung,
       );
@@ -58,6 +61,7 @@ export function player() {
           ? await crisp(notes, c, all)
           : await voice(notes, (s) => s, c, all);
     if (gone || mine !== last) return null;
+    if (exact && !mute) closed(x, c.sampleRate, before + sung, counted ? 0.09 : 0.25);
     for (const [at, strong] of h.clicks ?? []) tick(x, c.sampleRate, before + at * q, strong);
     if (h.ticks)
       for (let k = 0; 0.06 + k * h.ticks * q < before + long - 0.02; k++) {

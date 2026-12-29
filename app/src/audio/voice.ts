@@ -155,6 +155,14 @@ export function tongued(
   return out;
 }
 
+/** Where music is explained or counted, a note is as long as it is written, the last one too: whoever learns to count takes the tail that closes a tune for a longer
+ *  note. It is let go in a moment, as those that have a rest after them, and the hall with it. */
+export function closed(x: Float32Array, rate: number, at: number, fall = 0.09) {
+  const from = Math.round(at * rate),
+    n = Math.round(fall * rate);
+  for (let i = Math.max(0, from); i < x.length; i++) x[i] *= i < from + n ? (1 - (i - from) / n) ** 2 : 0;
+}
+
 let breath: { id: string; left: Float32Array; right: Float32Array } | null = null;
 /** One line of breath (./line.ts), away from the page. null if it is not to be: without its notes, without knowing how to play them, or with
  *  several at a time */

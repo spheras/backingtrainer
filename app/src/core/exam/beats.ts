@@ -1,4 +1,4 @@
-import { lightsOf } from '../doing';
+import { lightsOf, silenceAfter } from '../doing';
 import { t } from '../i18n';
 import { decoys, drawn, rhythm, spans, type Rhythm } from '../rhythm';
 import { shape, type Snippet } from '../snippet';
@@ -16,7 +16,9 @@ export function countOf(r: Rhythm): number {
   return (full * (r.meter[0] === 2 && r.meter[1] === 4 ? 2 : 1) + lacks) / r.beat;
 }
 export function soundOf(r: Rhythm, g: Grade): Heard {
+  const rest = silenceAfter(r.bars.flat());
   return {
+    ...(rest && { rest }),
     bpm: paceOf(r, g),
     ticks: r.beat,
     count: countOf(r),

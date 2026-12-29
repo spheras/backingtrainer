@@ -77,7 +77,7 @@ export function sounding() {
                   ({ at, i, of }) => [at, of.by > 1 || of.beats ? falls(of, i) : !i] as [number, boolean],
                 ),
               }
-            : h,
+            : { ...h, exact: true },
         )
         .catch(() => null);
     if (!at) return false;

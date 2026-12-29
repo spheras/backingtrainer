@@ -28,6 +28,8 @@ Each line here cost a mistake, some of them twice. Read it before any large piec
 - What the microphone cannot know (a beautiful sound, tight lips, tonguing) is asked, or listened to by the student; it never gets a mark.
 - What two schools do in two ways is said so. Nothing here has been tried yet by a teacher with pupils: each `TODO.md` of a teacher says what they should look at.
 
+- **Where something is explained or counted, the sound ends where it is written.** The long tail that closes a work makes the last crotchet look like a minim, and a silence at the end has its beat and its light too. The works and the tunes that are only listened to keep their tail (`exact` and `rest`, in `Heard`).
+
 ## Music and rights
 
 - Whole works, never shortened; single notes, no chords; what matters most is the people in the middle and those who begin.

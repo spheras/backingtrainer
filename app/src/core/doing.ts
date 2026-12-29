@@ -207,11 +207,19 @@ export const lineNames = (l: Line): string[] =>
   bars(l.music)
     .flat()
     .flatMap((x) => (typeof x.n === 'string' ? [nameOf(parse(x.n))] : []));
+/** How much silence is written after the last note */
+export function silenceAfter(l: { d: number; rest?: boolean }[]): number {
+  const last = l.findLastIndex((x) => !x.rest);
+  return l.slice(last + 1).reduce((s, x) => s + x.d, 0);
+}
 /** And to be heard: `up`, semitones from what sounds to what is written */
 export function soundLine(l: Line, up = 0): Heard {
-  const s = sung(bars(l.music), l.bpm ?? 80);
+  const all = bars(l.music),
+    s = sung(all, l.bpm ?? 80),
+    rest = silenceAfter(all.flat().map((x) => ({ d: x.d, rest: x.n === null })));
   return {
     ...s,
+    ...(rest && { rest }),
     notes: s.notes.map(([q, d, m]) => [q, d, m - up]),
     ...(s.played && { played: s.played.map(([q, d, m, v, how]) => [q, d, m - up, v, how]) }),
   };

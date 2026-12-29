@@ -14,7 +14,7 @@ const p = defineProps<{ of: NonNullable<Page['staff']> }>();
 const emit = defineEmits<{ done: [] }>();
 const tool = useTool(),
   up = computed(() => tool.value.instrument.transpose ?? 0),
-  heard = computed(() => soundLine(p.of, up.value)),
+  heard = computed(() => ({ ...soundLine(p.of, up.value), exact: true })),
   notes = computed(() => heard.value.notes.map((n) => n[2])),
   names = computed(() => lineNames(p.of)),
   line = computed(() => drawnLine(p.of)),

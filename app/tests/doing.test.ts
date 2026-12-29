@@ -21,6 +21,7 @@ import {
 } from '../src/core/doing';
 import { hands } from '../src/core/hands';
 import { KEYBOARD } from '../src/core/keyboard';
+import { closed } from '../src/audio/voice';
 import SCHEMA from '../src/core/schemas/teacher.json';
 import type { Part, Position } from '../src/core/teachers';
 
@@ -201,9 +202,19 @@ describe('what is done in a lesson', () => {
         [3, 1, 78],
       ],
     });
+    // The silence at the end is part of the music, and the lights go on until it is over
+    expect(soundLine({ music: 'C4 C4 | C4 r' }).rest).toBe(1);
+    expect(soundLine({ music: 'C4 r | C4 C4' }).rest).toBeUndefined();
     const r = rhythmLine({ music: 'C5:1.5 r:1.5', meter: [6, 8] });
     expect([r.beat, r.bars]).toEqual([1.5, [[{ d: 1.5 }, { d: 1.5, rest: true }]]]);
   });
+});
+
+it('ends a note where it is written, if it is counted', () => {
+  const x = new Float32Array(3000).fill(1);
+  closed(x, 1000, 1);
+  expect([x[999], x[1090], x[2999]]).toEqual([1, 0, 0]);
+  expect(x[1045]).toBeLessThan(0.3);
 });
 
 describe('the hands', () => {

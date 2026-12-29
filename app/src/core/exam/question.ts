@@ -30,6 +30,8 @@ export interface Heard {
     number,
     number,
   ];
+  /** the silence that is written after the last note, in quarters: it is counted too, if there is a metronome or it is `exact` */ rest?: number;
+  /** it is explained, and not only listened to: the last note ends where it is written, without the tail that closes a tune */ exact?: boolean;
   /** what matters is when each note begins and ends: they are apart, and without a hall */ crisp?: boolean;
 }
 export interface Question {
