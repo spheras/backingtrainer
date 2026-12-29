@@ -1,11 +1,11 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref, shallowRef, triggerRef } from 'vue';
+import { computed, onBeforeUnmount, onMounted, ref, shallowRef, triggerRef, watch } from 'vue';
 import paper from '../assets/paper.webp';
 import { keepGame } from '../core/games';
 import { t } from '../core/i18n';
 import { back } from '../core/nav';
 import { heldWell, LONG } from '../core/rhythm';
-import { LIVES, Ribbon, speedOf, starsFor, type Bar } from '../core/ribbon';
+import { LIVES, Ribbon, starsFor, type Bar, type Pace } from '../core/ribbon';
 import { profile, settings } from '../core/state';
 import { dress, teacher } from '../core/teachers';
 import Drum from '../ui/Drum.vue';
@@ -26,16 +26,37 @@ const is = ref<Is>('ready'),
   belt = ref<HTMLElement>(),
   wide = ref(360),
   clock = pulse(),
-  best = computed(() => profile.value?.games?.beat?.score ?? 0);
+  best = computed(() => profile.value?.games?.beat?.score ?? 0),
+  /** the furthest level, and the one to begin with */ far = computed(
+    () => profile.value?.games?.beat?.level ?? 1,
+  ),
+  origin = ref(1),
+  pace = ref<Pace>('steady');
+const PACE: [Pace, string][] = [
+  ['calm', 'Nice and slow'],
+  ['steady', 'At a walk'],
+  ['brisk', 'Quickly'],
+];
 let frame = 0,
   held: { bar: Bar; at: number; long: number } | null = null,
   room: ResizeObserver | undefined;
 const short = ref(innerHeight < 460),
   high = computed(() => (short.value ? 112 : 156)),
-  unit = computed(() => Math.max(104, Math.min(140, wide.value / 7))),
-  /** where each note is struck */ mark = computed(() => Math.max(104, wide.value * 0.2)),
+  /** of a quarter, in the pattern that comes next */ small = computed(() =>
+    short.value ? 64 : Math.min(84, (wide.value - 24) / 4),
+  ),
+  unit = computed(() => Math.max(84, Math.min(140, wide.value / 7))),
+  /** where each note is struck */ mark = computed(() => Math.max(88, wide.value * 0.2)),
   here = computed(() => game.value.bar(cur.value)),
+  next = computed(() => (is.value === 'over' ? null : game.value.after(cur.value))),
   size = (b: Bar) => (b.of.meter[0] * 4) / b.of.meter[1];
+/** What is said over a bar: that a level begins, and with what, and how many times a pattern comes */
+const flag = (b: Bar) => {
+  if (b.back) return b.run ? t('Again') : '';
+  if (!b.n || b.level !== game.value.bar(b.n - 1).level)
+    return `${b.level} · ${b.name ? t(b.name) : t('Everything you know')}`;
+  return b.run > 1 ? `×${b.run}` : '';
+};
 /** Where each bar begins, in quarters */
 const starts: number[] = [0];
 const start = (k: number) => {
@@ -53,11 +74,17 @@ const seen = computed(() => {
     l.push(g.bar(k));
   return l;
 });
+/** What is seen before beginning is what will be played */
+watch(origin, (k) => {
+  if (is.value !== 'ready') return;
+  starts.length = 1;
+  game.value = new Ribbon(Math.random, pace.value, k);
+});
 if (teacher.value) void dress(teacher.value.id);
 async function begin(from = 0) {
   halt();
   if (!from) {
-    game.value = new Ribbon();
+    game.value = new Ribbon(Math.random, pace.value, origin.value);
     starts.length = 1;
   } else game.value.restart(from);
   starts.length = Math.min(starts.length, from + 1);
@@ -126,7 +153,15 @@ async function finish() {
   const { done, best: streak } = game.value;
   is.value = 'over';
   news.value = done > best.value;
-  await keepGame('beat', { score: done, hit: 1, streak, stars: starsFor(done), at: Date.now() });
+  await keepGame('beat', {
+    score: done,
+    hit: 1,
+    streak,
+    stars: starsFor(done),
+    at: Date.now(),
+    level: here.value.level,
+  });
+  origin.value = here.value.level;
 }
 function press(stamp: number) {
   if (is.value === 'ready') return void begin();
@@ -200,8 +235,7 @@ onBeforeUnmount(() => {
         />
         <span class="grow" />
         <span class="dim"
-          >{{ t('Level {0}', here.level) }} · {{ here.of.beat === 1.5 ? '♩.' : '♩' }} =
-          {{ speedOf(here.level) }}</span
+          >{{ t('Level {0}', here.level) }} · {{ here.of.beat === 1.5 ? '♩.' : '♩' }} = {{ here.speed }}</span
         >
       </p>
       <div
@@ -218,10 +252,9 @@ onBeforeUnmount(() => {
             :class="b.won"
             :style="{ left: `${start(b.n) * unit}px`, width: `${size(b) * unit}px` }"
           >
-            <span v-if="b.back" class="fl"><Icon name="undo" :size="14" />{{ t('Again') }}</span>
-            <span v-else-if="b.n && b.level !== game.bar(b.n - 1).level" class="fl lv">{{
-              `${t('Level {0}', b.level)} · ${b.of.meter.join('/')}`
-            }}</span>
+            <span v-if="flag(b)" class="fl" :class="{ lv: !b.back }"
+              ><Icon v-if="b.back" name="undo" :size="14" />{{ flag(b) }}</span
+            >
             <RibbonBar :of="b.of" :unit="unit" :high="high" :how="b.notes.map((x) => x.how)" />
           </div>
         </div>
@@ -231,6 +264,10 @@ onBeforeUnmount(() => {
         >
         <i class="nd" :style="{ left: `${mark}px` }" />
       </div>
+      <p v-if="is === 'on' || is === 'count'" class="nx">
+        <span class="dim">{{ next ? t('What comes next') : t('A new level') }}</span>
+        <RibbonBar v-if="next" :key="cur" :of="next" :unit="small" :high="short ? 50 : 64" :how="[]" />
+      </p>
       <template v-if="is === 'over'">
         <Stars :n="starsFor(game.done)" :size="44" pop class="st" />
         <Teacher v-if="teacher" :text="ending" :size="128" :pose="news ? 'clap' : 'mind'" stage />
@@ -242,13 +279,37 @@ onBeforeUnmount(() => {
       </button>
       <template v-else>
         <Drum :is="is" ref="drum" class="dr" :n="n" @press="press" @lift="lift" />
-        <p v-if="is === 'ready'" class="dim ct">
+        <p v-if="is === 'ready'" class="ct">
           {{
             t(
               'The ribbon does not stop. Strike the drum when each note gets to the mark, and look at what is coming.',
             )
           }}
         </p>
+      </template>
+      <template v-if="is === 'ready' || is === 'over'">
+        <div class="row pc" role="group" :aria-label="t('Speed')">
+          <button
+            v-for="[p, name] in PACE"
+            :key="p"
+            class="chip"
+            :aria-pressed="pace === p"
+            @click="pace = p"
+          >
+            {{ t(name) }}
+          </button>
+        </div>
+        <div v-if="far > 1" class="row pc" role="group" :aria-label="t('Where to begin')">
+          <button
+            v-for="k in [...new Set([1, Math.max(1, far - 4), far])]"
+            :key="k"
+            class="chip"
+            :aria-pressed="origin === k"
+            @click="origin = k"
+          >
+            {{ k === 1 ? t('From the beginning') : t('Level {0}', k) }}
+          </button>
+        </div>
       </template>
     </div>
   </div>
@@ -379,7 +440,30 @@ h1 {
   border-radius: 50%;
 }
 .be .dr {
-  height: clamp(190px, 44vh, 420px);
+  height: clamp(180px, 40vh, 420px);
+}
+/* The pattern that comes after the one that is being played */
+.nx {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  height: 92px;
+  margin: 0;
+  overflow: hidden;
+}
+.nx :deep(svg.bar) {
+  flex: none;
+  color: inherit;
+  fill: currentColor;
+}
+.nx :deep(line),
+.nx :deep(.tie) {
+  stroke: currentColor;
+}
+.pc {
+  flex-wrap: wrap;
+  justify-content: center;
 }
 .lead {
   font-size: 22px;
@@ -395,6 +479,12 @@ h1 {
 @media (max-height: 460px) {
   .be {
     gap: 4px;
+  }
+  .nx {
+    flex-direction: row;
+    justify-content: center;
+    gap: 18px;
+    height: 50px;
   }
   h1 {
     font-size: 22px;

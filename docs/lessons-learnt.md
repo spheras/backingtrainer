@@ -7,6 +7,7 @@ Each line here cost a mistake, some of them twice. Read it before any large piec
 - **One app, and each teacher in a repository of their own, as data and never as code.** Nothing in the app may know the name, the course or the instrument of one of them. What all of them need is a mechanism of the app, with a name of its own in their data.
 - **Theory is one course for everybody** (Maestro Tutti) and the teacher of an instrument does not explain it: “what a 6/8 is” is theory; two waves of air in a bar of 6/8 is the flute. Year 1 of one goes with year 1 of the other, and each unit says what theory it `needs`.
 - **Everything new is optional**, with its switch, and nothing is owed: no debts, no lost streaks.
+- **A game gets harder by what is learnt, and not by going faster.** What comes is repeated, changed a little and joined, and comes back later; bars invented by chance teach nothing, and there is no time to read them if it hurries.
 - Everything is in English (code, documents, data, commits), and translated into Spanish. The sentences about sources and licences stay in English.
 - Ids of pieces, units and lessons are kept for ever.
 

@@ -1,5 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { levelOf, LIVES, meterOf, Ribbon } from '../src/core/ribbon';
+import { ES } from '../src/core/es';
+import { Book, LESSONS, lessonOf, written } from '../src/core/patterns';
+import { onsets } from '../src/core/rhythm';
+import { LIVES, Ribbon } from '../src/core/ribbon';
 
 const play = (g: Ribbon, to: number, late = 0, skip = (_bar: number, _note: number) => false) => {
   for (let n = 0; n < to; n++)
@@ -9,48 +12,96 @@ const play = (g: Ribbon, to: number, late = 0, skip = (_bar: number, _note: numb
     });
   g.pass(g.bar(to).from + 0.4);
 };
+describe('the patterns', () => {
+  it('fill their bar, and those of a set do not sound the same', () => {
+    for (const { name, meter, sets } of LESSONS)
+      for (const set of sets) {
+        const l = set.map((x) => written(x, meter));
+        for (const r of l)
+          expect(
+            r.bars[0].reduce((a, b) => a + b.d, 0),
+            `${name}: ${set}`,
+          ).toBeCloseTo((meter[0] * 4) / meter[1]);
+        expect(new Set(l.map((r) => String(onsets(r)))).size, `${name}: ${set}`).toBe(3);
+      }
+  });
+  it('are said in Spanish', () => {
+    for (const { name } of LESSONS) expect(ES[name], name).toBeTruthy();
+  });
+  it('come all of them, one in each level, and every fourth level mixes the known ones', () => {
+    const l = Array.from({ length: 24 }, (_, i) => lessonOf(i + 1));
+    expect(l.filter((x) => x !== null)).toEqual(LESSONS.map((_, i) => i));
+    expect([l[3], l[7], l[22]]).toEqual([null, null, null]);
+    for (let k = 0; k < 20; k++) {
+      const b = new Book(),
+        known = [1, 2, 3].flatMap((n) => b.level(n).map((x) => x.of));
+      // Nothing new in it: what was learnt
+      for (const x of b.level(4)) expect(known).toContain(x.of);
+    }
+  });
+  it('do not hurry: the hardest level is not quicker than the first one', () => {
+    const b = new Book(),
+      speeds = Array.from({ length: 40 }, (_, i) => b.level(i + 1)[0].speed);
+    expect(Math.max(...speeds)).toBe(speeds[0]);
+  });
+});
 describe('the ribbon of rhythms', () => {
-  it('has bars that are full, one after another, in the time of their level', () => {
+  it('has bars that are full, one after another', () => {
     const g = new Ribbon();
-    g.bar(60);
+    g.bar(300);
     g.bars.forEach((b, i) => {
-      expect(b.of.meter).toEqual(meterOf(levelOf(i)));
-      expect(b.of.bars.flat().reduce((a, x) => a + x.d, 0)).toBeCloseTo((b.of.meter[0] * 4) / b.of.meter[1]);
       if (i) expect(b.from).toBeCloseTo(g.bars[i - 1].from + g.bars[i - 1].long);
     });
   });
+  it('repeats each pattern, says how many times, and which one comes', () => {
+    const g = new Ribbon();
+    g.bar(7);
+    expect(g.bars.slice(0, 8).map((b) => b.run)).toEqual([2, 0, 2, 0, 1, 1, 1, 1]);
+    expect(g.bars[1].of).toBe(g.bars[0].of);
+    expect(g.after(0)).toBe(g.bars[2].of);
+    expect(g.after(7)).toBeNull();
+  });
   it('is won by whoever is always as late as a slow device', () => {
     for (let k = 0; k < 20; k++) {
-      const g = new Ribbon();
-      play(g, 40, 0.1);
-      expect([g.lives, g.done]).toEqual([LIVES, 40]);
+      const g = new Ribbon(Math.random, 'brisk');
+      play(g, 240, 0.1);
+      expect([g.lives, g.done]).toEqual([LIVES, 240]);
     }
   });
-  it('forgives one slip in a bar, and for two it takes a life and brings the bar back', () => {
+  it('forgives one slip in a bar', () => {
     const g = new Ribbon();
     play(g, 1, 0, (_, i) => i === 1);
     expect([g.lives, g.done, g.row, g.bars[0].won]).toEqual([LIVES, 1, 0, 'nearly']);
-    const h = new Ribbon();
-    play(h, 1, 0, (_, i) => i < 2);
-    expect([h.lives, h.done, h.bars[0].won]).toEqual([LIVES - 1, 0, 'no']);
-    h.bar(4);
-    expect(h.bars.filter((b) => b.back).map((b) => b.of)).toEqual([h.bars[0].of]);
+  });
+  it('takes a life for two slips, and brings the pattern back, twice, before the next level', () => {
+    const g = new Ribbon();
+    play(g, 1, 0, (_, i) => i < 2);
+    expect([g.lives, g.done, g.bars[0].won]).toEqual([LIVES - 1, 0, 'no']);
+    g.bar(10);
+    expect(g.bars.filter((b) => b.back).map((b) => b.n)).toEqual([8, 9]);
+    expect(g.bars[8]).toMatchObject({ of: g.bars[0].of, level: 1, run: 2 });
+    expect(g.bars[10].level).toBe(2);
+  });
+  it('begins with the level that is asked for', () => {
+    expect(new Ribbon(Math.random, 'calm', 7).bar(0).level).toBe(7);
   });
   it('is not won by touching all the time', () => {
     const g = new Ribbon();
-    for (let t = 0; t < g.bar(8).from; t += 0.11) {
+    for (let t = 0; t < g.bar(12).from; t += 0.11) {
       g.down(t);
       g.pass(t);
     }
     expect(g.lives).toBeLessThanOrEqual(0);
   });
-  it('goes on from the bar that was there, after a rest', () => {
+  it('goes on from the bar that was there, after a rest, and with the same ones after it', () => {
     const g = new Ribbon();
     play(g, 3);
-    const from = g.bar(3).from;
+    const { from } = g.bar(3),
+      then = g.bar(5).of;
     g.down(from);
     g.restart(3);
     expect(g.bar(3)).toMatchObject({ from, extra: 0 });
     expect(g.bar(3).notes.every((x) => !x.how)).toBe(true);
+    expect(g.bar(5).of).toBe(then);
   });
 });

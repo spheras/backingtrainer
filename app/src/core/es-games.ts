@@ -80,7 +80,8 @@ export const GAMES: Record<string, string> = {
   'Try the gap again': 'Volver a probar el hueco',
   'Try the gaps again': 'Volver a probar los huecos',
   'The machine of rhythms': 'La máquina de ritmos',
-  'Read them and tap them, with three lives': 'Léelos y púlsalos, con tres vidas',
+  'Patterns that are repeated, changed and joined, with a drum':
+    'Patrones que se repiten, cambian y se juntan, con un tambor',
   'Only the rhythm': 'Solo el ritmo',
   'The whole screen is one button: tap every note, as it is written':
     'Toda la pantalla es un botón: pulsa cada nota, tal como está escrita',
@@ -126,6 +127,15 @@ export const GAMES: Record<string, string> = {
     'Lee el ritmo. Toca, espera la cuenta y da un golpe en el tambor cuando empieza cada nota.',
   'The ribbon does not stop. Strike the drum when each note gets to the mark, and look at what is coming.':
     'La cinta no se para. Golpea el tambor cuando cada nota llegue a la marca, y ve mirando lo que viene.',
+  'In three: the waltz': 'De tres en tres: el vals',
+  'The habanera and the tresillo': 'La habanera y el tresillo cubano',
+  'The siciliana': 'La siciliana',
+  'Syncopation inside the beat': 'Síncopas dentro del pulso',
+  'The polonaise and the mazurka': 'La polonesa y la mazurca',
+  'Everything you know': 'Todo lo que ya sabes',
+  'What comes next': 'Lo que viene',
+  'A new level': 'Un nivel nuevo',
+  'Where to begin': 'Por dónde empezar',
   'One bar! It is your best time.': '¡Un compás! Es tu mejor marca.',
   'One bar. Your best time was {0}.': 'Un compás. Tu mejor marca fue {0}.',
   '{0} bars! It is your best time.': '¡{0} compases! Es tu mejor marca.',

@@ -76,11 +76,15 @@ Built on 2026-12-28: `screens/Wind.vue`, with the rules in `core/wind.ts` and th
 
 ## The machine of rhythms
 
-`screens/Beats.vue`, with the rules in `core/ribbon.ts` and the drawing in `ui/ribbon/`. Until 2026-12-29 a rhythm came, was read, tapped after a count, and judged; the owner asked for music that does not stop.
+`screens/Beats.vue`, with the rules in `core/ribbon.ts`, the music in `core/patterns.ts` and the drawing in `ui/ribbon/`. Until 2026-12-29 a rhythm came, was read, tapped after a count, and judged; the owner asked for music that does not stop.
 
 - **A ribbon of paper** goes by, bar after bar, and each note is struck when it gets to the mark. The notes are as far from each other as they are long, so the ribbon goes at one speed: that is why it is drawn here (`Bar.vue`) and not by the engraver.
-- **One slip in a bar is forgiven**, and two take one of four lives. The bar that got away comes again a little later, with a flag that says so. Eight bars without a slip give a life back.
-- Six bars are a level: a little quicker, harder figures, and another time (4/4, 3/4, 6/8), which is announced over the ribbon.
+- **One slip in a bar is forgiven**, and two take one of four lives. The pattern that got away comes again twice before the next level, with a flag that says so. Eight bars without a slip give a life back.
+- **What grows is the rhythm, and not the hurry.** It got quicker with each level and the bars were invented by chance; the owner had no time to read them, and there was nothing to learn in them. Now a level is one new figure, in patterns that somebody has written: one is repeated until the hand knows it, then another that is nearly the same, and then both are joined and closed with a third one (`AAAABBBBABAC`). The speed is that at which one can still read, and it does not go up; there are three to choose from.
+- **What was learnt comes back**: every fourth level has nothing new, and mixes patterns of the ones before, the very same ones. After the last figure all of them do, and each bar changes.
+- Sixteen figures: from crotchets to the syncopation inside the beat, by way of the waltz, the habanera, the siciliana, the polonaise and the mazurka. Their name is said on the ribbon, and how many times each pattern comes. Each has three sets, chosen by chance, so no two games are the same.
+- **What comes next** is always seen under the ribbon, whole, to get ready for it.
+- One may begin with the level one has got to, or a few before.
 - After a rest it begins again from the same bar, with its count.
 
 ## The circles of rhythm

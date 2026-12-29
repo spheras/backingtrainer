@@ -6457,7 +6457,10 @@ def rhythms(a):
     a.wait("window.__ribbon")
     robot(".pad", "__ribbon", "bars")
     a.wait("__ribbon.game.done >= 2", 30)
-    assert g.evaluate("__ribbon.game.lives") == 4, "whoever is exact loses nothing"
+    lost = g.evaluate(
+        "__ribbon.game.bars.filter((b) => b.won === 'no').map((b) => [b.notes.map((n) => n.how), b.extra, __ribbon.game.shift])"
+    )
+    assert not lost, f"whoever is exact loses nothing: {lost}"
     a.shot("beats-live")
     fits(a, "beats-on")
     # A rest, and it goes on from the same bar

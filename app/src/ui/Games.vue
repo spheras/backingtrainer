@@ -20,7 +20,7 @@ defineProps<{ answer?: boolean; big?: boolean }>();
   <button class="row" @click="go({ game: 'beat' })">
     <Icon name="metronome" :size="22" /><span class="grow"
       ><b>{{ t('The machine of rhythms') }}</b
-      ><small>{{ t('Read them and tap them, with three lives') }}</small></span
+      ><small>{{ t('Patterns that are repeated, changed and joined, with a drum') }}</small></span
     ><Icon name="next" :size="20" />
   </button>
   <template v-if="lessons.length">
