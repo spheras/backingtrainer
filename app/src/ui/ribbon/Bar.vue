@@ -10,14 +10,16 @@ const p = defineProps<{
   unit: number;
   high: number;
   how: string[];
+  /** pixels of a space of the staff */ space?: number;
+  /** where its middle line is */ mid?: number;
   /** the signature, which is not written in each bar */ fifths?: number;
 }>();
 const stave = computed(() => !!p.of.on),
-  /** pixels of a space of the staff */ s = computed(() =>
-    Math.min(11, stave.value ? p.high / 14 : p.unit * 0.086),
+  /** pixels of a space of the staff */ s = computed(
+    () => p.space ?? Math.min(11, stave.value ? p.high / 14 : p.unit * 0.086),
   ),
   glyph = computed(() => s.value / 250),
-  y = computed(() => p.high / 2 + (stave.value ? 0 : s.value * 0.9)),
+  y = computed(() => p.mid ?? p.high / 2 + (stave.value ? 0 : s.value * 0.9)),
   close = (a: number, b: number) => Math.abs(a - b) < 1e-3;
 interface Drawn {
   at: number;

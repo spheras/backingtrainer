@@ -22,6 +22,7 @@ const p = defineProps<{
   of: Ribbon;
   fifths: number;
   way: 'names' | 'keys' | 'play';
+  /** the ones that may come: the paper makes room for the highest and the lowest */ notes?: string[];
   hands?: Hands;
   ear: Hearing;
 }>();
@@ -36,7 +37,14 @@ const tool = useTool(),
   band = ref<HTMLElement>(),
   wide = ref(360),
   /** over a drawing there is less room */ HIGH = p.way === 'keys' ? 140 : 172,
-  SPACE = Math.min(11, HIGH / 14);
+  /** places above the middle line, the B of the fourth octave */ rows = (p.notes ?? []).map((n) => {
+    const x = parse(n);
+    return x.octave * 7 + x.step - 34;
+  }),
+  top = Math.max(4, ...rows),
+  low = Math.min(-4, ...rows),
+  SPACE = Math.min(11, HIGH / ((top - low) / 2 + 3)),
+  /** where the middle line is */ MID = HIGH / 2 + ((top + low) / 4) * SPACE;
 const here = computed(() => game.value.bar(bar.value)),
   names = computed(() => here.value.of.on!.map(parse)),
   want = computed(() => names.value[at.value]),
@@ -153,7 +161,15 @@ onBeforeUnmount(() => {
           class="one"
           :style="{ left: `${start(b.n) * unit}px`, width: `${size(b) * unit}px` }"
         >
-          <RibbonBar :of="b.of" :unit="unit" :high="HIGH" :fifths="fifths" :how="b.notes.map((x) => x.how)" />
+          <RibbonBar
+            :of="b.of"
+            :unit="unit"
+            :high="HIGH"
+            :space="SPACE"
+            :mid="MID"
+            :fifths="fifths"
+            :how="b.notes.map((x) => x.how)"
+          />
         </div>
       </div>
       <i class="nd" :style="{ left: `${mark}px` }" />
@@ -163,18 +179,18 @@ onBeforeUnmount(() => {
           :key="k"
           x1="0"
           :x2="left + 14"
-          :y1="HIGH / 2 + k * SPACE"
-          :y2="HIGH / 2 + k * SPACE"
+          :y1="MID + k * SPACE"
+          :y2="MID + k * SPACE"
         />
         <path
           :d="GLYPHS.clef"
-          :transform="`translate(8 ${HIGH / 2 + SPACE}) scale(${SPACE / 250} ${-SPACE / 250})`"
+          :transform="`translate(8 ${MID + SPACE}) scale(${SPACE / 250} ${-SPACE / 250})`"
         />
         <path
           v-for="(row, k) in signs"
           :key="`s${k}`"
           :d="fifths > 0 ? GLYPHS.sharp : GLYPHS.flat"
-          :transform="`translate(${8 + SPACE * (2.8 + k * 0.95)} ${HIGH / 2 - (row * SPACE) / 2}) scale(${SPACE / 250} ${-SPACE / 250})`"
+          :transform="`translate(${8 + SPACE * (2.8 + k * 0.95)} ${MID - (row * SPACE) / 2}) scale(${SPACE / 250} ${-SPACE / 250})`"
         />
       </svg>
     </div>

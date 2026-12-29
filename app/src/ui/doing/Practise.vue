@@ -106,6 +106,7 @@ if (drum)
       :of="notes!"
       :fifths="maker.key"
       :way="way as 'names'"
+      :notes="maker.order.notes"
       :hands="hands"
       :ear="ear"
       @over="told([$event])"
