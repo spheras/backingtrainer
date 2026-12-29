@@ -3513,7 +3513,7 @@ button.pr {
 .stand {
   --ok: #14805e;
   --off: #7446c9;
-  --desk: calc(clamp(118px, 22vh, 190px) + var(--sb) + 48px);
+  --desk: calc(clamp(150px, 29vh, 260px) + var(--sb) + 48px);
 }
 .stand.night {
   --ok: #7fe0b4;

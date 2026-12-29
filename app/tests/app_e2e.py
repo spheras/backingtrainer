@@ -3221,7 +3221,7 @@ def fits(a, where):
         """() => { const top = document.querySelector('dialog[open]') ?? document.querySelector('main, .stand'), box = top.querySelector('.screen') ?? top;
       const small = [...top.querySelectorAll('button,input,select,textarea,[role=slider],[role=switch]')].filter(e => e.type !== 'file' && e.checkVisibility()).map(e => [e, e.getBoundingClientRect()])
         .filter(([, b]) => b.width && Math.min(b.width, b.height) < 39.5).map(([e, b]) => `${e.className} ${e.textContent.trim().slice(0, 20)} ${Math.round(b.width)}x${Math.round(b.height)}`);
-      const out = [...top.querySelectorAll('*')].filter(e => !e.closest('.hs,.roll,svg') && e.checkVisibility() && e.getBoundingClientRect().right > innerWidth + 1).map(e => e.className || e.tagName);
+      const out = [...top.querySelectorAll('*')].filter(e => !e.closest('.hs,.roll,.belt,svg') && e.checkVisibility() && e.getBoundingClientRect().right > innerWidth + 1).map(e => e.className || e.tagName);
       return { small, out: out.slice(0, 5), wide: box.scrollWidth > box.clientWidth + 1 } }"""
     )
     assert not r["small"] and not r["out"] and not r["wide"], (where, r)
@@ -6307,7 +6307,7 @@ def exam(a):
 
 
 def games(a):
-    "the rain of notes, tapped to the end by a robot, with a pause on the way and its record; with fingers in its lanes; and the machine of rhythms, until the three lives are over"
+    "the rain of notes, tapped to the end by a robot, with a pause on the way and its record; with fingers in its lanes; and the last ones that were played"
     g = a.g
     g.set_viewport_size({"width": 360, "height": 740})
     a.enter(kids=False)
@@ -6414,44 +6414,77 @@ def games(a):
     # Among the last games there is the one that was played
     assert "Suenan las campanas" in g.inner_text(".gs .panel")
 
+    assert not a.errors, a.errors
+
+
+def rhythms(a):
+    "the machine of rhythms, with a rest on the way, and the circles of rhythm: a robot loses nothing, and whoever does nothing loses the four lives"
+    g = a.g
+    g.set_viewport_size({"width": 360, "height": 740})
+    a.enter()
+    a.alone()
+    g.click("nav >> text=Biblioteca")
+    g.wait_for_selector(".gc")
+    g.click("section:has(.gc) .hd button")
+
+    def robot(pad, game, taps):
+        "one that touches each note at its moment, until it is told not to"
+        g.evaluate(
+            """([where, name, taps]) => {
+                const pad = document.querySelector(where), done = new Set();
+                pad.setPointerCapture = () => {};
+                const f = () => {
+                    const x = window[name], [l, key] = taps === 'bars' ? [x.game.bars, (b) => b.n] : [x.game.discs, (d) => d.n];
+                    for (const b of l) b.notes.forEach((n, i) => {
+                        const k = key(b) + '/' + i;
+                        if (done.has(k) || n.at - x.now() > 0.012) return;
+                        done.add(k);
+                        const r = pad.getBoundingClientRect(), o = { pointerId: 1, bubbles: true, clientX: r.x + r.width / 2, clientY: r.y + r.height / 2 };
+                        pad.dispatchEvent(new PointerEvent('pointerdown', o));
+                        pad.dispatchEvent(new PointerEvent('pointerup', o));
+                    });
+                    window.__robot = setTimeout(f, 4);
+                };
+                f();
+            }""",
+            [pad, game, taps],
+        )
+
     g.click(".row:has-text('La máquina de ritmos')")
-    g.wait_for_selector(".pad")
+    g.wait_for_selector(".band .bar")
     fits(a, "beats")
-    # A robot that reads it well, and holds each note
-    g.evaluate("window.__tap = null")
     g.click(".pad")
-    a.wait("window.__tap")
-    g.evaluate("""() => {
-        const pad = document.querySelector('.pad'), say = (type, ms) => {
-            const e = new KeyboardEvent(type, { code: 'Space', key: ' ', bubbles: true, cancelable: true });
-            Object.defineProperty(e, 'timeStamp', { value: ms });
-            pad.dispatchEvent(e);
-        };
-        window.__words = [];
-        new MutationObserver(() => { const x = pad.querySelector('.wd'); if (x) window.__words.push(x.innerText); })
-            .observe(pad, { childList: true, subtree: true });
-        for (const [at, long] of __tap.want) {
-            const d = __tap.from + at * 1000, u = d + long * 850;
-            setTimeout(() => say('keydown', d), d - performance.now());
-            setTimeout(() => say('keyup', u), u - performance.now());
-        }
-    }""")
-    a.wait("document.querySelector('.pad .fill')")
-    g.wait_for_selector(".sk")
+    a.wait("window.__ribbon")
+    robot(".pad", "__ribbon", "bars")
+    a.wait("__ribbon.game.done >= 2", 30)
+    assert g.evaluate("__ribbon.game.lives") == 4, "whoever is exact loses nothing"
     a.shot("beats-live")
-    g.wait_for_selector(".tr", timeout=30000)
-    assert g.inner_text(".be .lead") == "¡Perfecto!", g.inner_text(".be")
-    assert "¡Clavada!" in g.evaluate("__words"), g.evaluate("__words")
-    fits(a, "beats-done")
+    fits(a, "beats-on")
+    # A rest, and it goes on from the same bar
+    g.click("header [aria-label=Pausa]")
+    g.wait_for_selector(".pad", state="detached")
+    was = g.evaluate("clearTimeout(__robot) || __ribbon.game.done")
     g.click(".be .main")
-    g.wait_for_selector(".pad")
-    for k in range(3):
-        g.click(".pad")
-        g.wait_for_selector(".pad", state="detached", timeout=30000)
-        if k < 2:
-            g.click(".be .main")
-            g.wait_for_selector(".pad")
-    assert "Un ritmo" in g.inner_text(".be")
+    g.wait_for_selector(".pad.on", timeout=15000)
+    # And nobody touches anything: the four lives go away
+    g.wait_for_selector(".be .st", timeout=60000)
+    assert f"{was} compases" in g.inner_text(".be"), g.inner_text(".be")
+    fits(a, "beats-done")
+    g.click("header .btn")
+
+    g.click(".row:has-text('Círculos de ritmo')")
+    g.wait_for_selector(".show")
+    fits(a, "slices")
+    g.click(".chip:has-text('Rápido')")
+    g.click(".over .main")
+    a.wait("window.__slices")
+    robot(".stage", "__slices", "discs")
+    a.wait("__slices.game.right >= 2", 30)
+    assert g.evaluate("__slices.game.lives") == 4
+    fits(a, "slices-on")
+    g.evaluate("clearTimeout(__robot)")
+    g.wait_for_selector(".over .big.num", timeout=60000)
+    assert "mejor marca" in g.inner_text(".over")
     assert not a.errors, a.errors
 
 
@@ -6951,6 +6984,7 @@ ALL = [
     awake,
     exam,
     games,
+    rhythms,
     wind,
     games_alone,
     games_played,

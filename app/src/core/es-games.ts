@@ -122,6 +122,39 @@ export const GAMES: Record<string, string> = {
   '{0} rhythms. Your best time was {1}.': '{0} ritmos. Tu mejor marca es {1}.',
   'Read the rhythm. Touch, wait for the count, and press each note for as long as it lasts.':
     'Lee el ritmo. Toca, espera la cuenta y mantén pulsada cada nota lo que dura.',
+  'Read the rhythm. Touch, wait for the count, and strike the drum when each note begins.':
+    'Lee el ritmo. Toca, espera la cuenta y da un golpe en el tambor cuando empieza cada nota.',
+  'The ribbon does not stop. Strike the drum when each note gets to the mark, and look at what is coming.':
+    'La cinta no se para. Golpea el tambor cuando cada nota llegue a la marca, y ve mirando lo que viene.',
+  'One bar! It is your best time.': '¡Un compás! Es tu mejor marca.',
+  'One bar. Your best time was {0}.': 'Un compás. Tu mejor marca fue {0}.',
+  '{0} bars! It is your best time.': '¡{0} compases! Es tu mejor marca.',
+  '{0} bars. Your best time was {1}.': '{0} compases. Tu mejor marca fue {1}.',
+  /* The circles of rhythm */
+  'Circles of rhythm': 'Círculos de ritmo',
+  'Each circle is a beat: strike its slices, and get ready for the next one':
+    'Cada círculo es un pulso: golpea sus porciones y prepárate para el siguiente',
+  'Each circle is one beat, and each slice is a note: the larger it is, the longer it lasts. Strike it once for each slice, following the ticks.':
+    'Cada círculo es un pulso y cada porción, una nota: cuanto más grande, más dura. Da un golpe por cada porción, siguiendo la claqueta.',
+  'Every circle is repeated for four beats. Look at the queue: the next one is coming.':
+    'Cada círculo se repite cuatro pulsos. Mira la cola: ya viene el siguiente.',
+  'A hand that goes round with the beat': 'Una aguja que da la vuelta con el pulso',
+  'Show the slices': 'Ver las porciones',
+  'Without them, only the figures are read': 'Sin ellas, solo se leen las figuras',
+  'A life': 'Una vida menos',
+  'Your best so far!': '¡Tu mejor marca!',
+  'Your best: {0}': 'Tu mejor marca: {0}',
+  'Nice and slow': 'Tranquilo',
+  'At a walk': 'Andando',
+  Quickly: 'Rápido',
+  '{0} circles in a row': '{0} círculos seguidos',
+  'What rhythms are struck on': 'Dónde se golpean los ritmos',
+  'A drum': 'Un tambor',
+  'A tambourine': 'Una pandereta',
+  'Strike here': 'Golpea aquí',
+  'On the drum, the length counts too': 'En el tambor, contar también lo que dura cada nota',
+  'Each note is held down for as long as it lasts. Without this, it is enough to strike it in time.':
+    'Hay que mantener pulsada cada nota lo que dura. Sin esto, basta con dar el golpe a tiempo.',
   /* What is said while a rhythm is tapped: a word or two, that is read in passing */
   'Spot on!': '¡Clavada!',
   'A little early': 'Un pelín pronto',

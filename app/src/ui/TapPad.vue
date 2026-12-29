@@ -13,9 +13,10 @@ import {
   type Tapped,
   type Trace,
 } from '../core/rhythm';
+import { settings } from '../core/state';
 import type { player } from './player';
 import Drum from './Drum.vue';
-/** Where a rhythm is tapped, with a finger or with the space bar, each note for as long as it lasts. The metronome counts first, and goes on under it.
+/** Where a rhythm is tapped, with a finger or with the space bar. Only where each note begins counts, unless `hold` or whoever plays wants its length too. The metronome counts first, and goes on under it.
  *  It says how it goes while it goes, but never what comes: that is what has to be read. */
 const p = defineProps<{
   of: Rhythm;
@@ -25,6 +26,7 @@ const p = defineProps<{
   /** quarters a minute, if it is not the pace of the grade */ bpm?: number;
   /** the metronome is not heard from here to here, in quarters */ hush?: [number, number];
   /** nothing is said until the end: an exam */ quiet?: boolean;
+  /** each note is held for as long as it lasts: that is what is being learnt */ hold?: boolean;
 }>();
 const emit = defineEmits<{
   done: [Tapped, Trace];
@@ -35,6 +37,7 @@ const is = ref<Is>('ready'),
   /** the beat that is being counted, and the one that sounds */ n = ref(0),
   beat = ref(-1),
   drum = ref<InstanceType<typeof Drum>>();
+const holds = computed(() => p.hold || settings.lengths);
 let from = 0,
   taps: [down: number, up: number][] = [],
   timers: number[] = [],
@@ -79,7 +82,7 @@ async function begin() {
         taps.map((y) => y[0]),
         near,
       ),
-      drawn = trace(want, taps, x, near);
+      drawn = trace(want, taps, x, near, holds.value);
     if (x.ok > x.of / 2) usual = x.late;
     emit('done', x, drawn);
   });
@@ -114,7 +117,8 @@ function lift(at: number) {
   const last = taps[taps.length - 1];
   if (!last || last[1] < Infinity) return;
   last[1] = Math.max(last[0] + 0.02, (at - from) / 1000);
-  drum.value?.freed(live?.up(last[1]) ?? null);
+  const r = live?.up(last[1]);
+  if (holds.value) drum.value?.freed(r ?? null);
 }
 onBeforeUnmount(clear);
 </script>

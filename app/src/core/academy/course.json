@@ -17556,6 +17556,7 @@
         {
           "says": "Touch it, and do not lift your finger until its two beats have gone by. In your voice: “ta-a”, a single sound.",
           "clap": {
+            "hold": true,
             "music": "C5 C5 | C5:2 | C5 C5 | C5:2",
             "meter": [2, 4],
             "bpm": 84,
@@ -18126,6 +18127,7 @@
         {
           "says": "Few words today. Read, and hold the long ones.",
           "clap": {
+            "hold": true,
             "music": "C5:2 | C5 C5 | C5:0.5 C5:0.5 C5:0.5 C5:0.5 | C5:2",
             "meter": [2, 4],
             "bpm": 88
@@ -21020,6 +21022,7 @@
           "part": "Now you",
           "says": "With your hands. Hear it first, as often as you need, and count. In the second bar two quavers share a beat: “two-and”. The last note lasts two beats, and after it there is one of silence.",
           "clap": {
+            "hold": true,
             "music": "C5 C5 C5 | C5 C5:0.5 C5:0.5 C5 | C5:2 C5 | C5:2 r",
             "meter": [3, 4],
             "bpm": 80,
@@ -21299,6 +21302,7 @@
         {
           "says": "Tap it, and hold your finger down for as long as each sound lasts. Where there is a tie, do not lift it: only the first of the two is struck. In the second bar the sound begins on “three” and goes on into the next bar.",
           "clap": {
+            "hold": true,
             "music": "C5:2~ C5 | C5 C5 C5:1~ | C5 C5 C5 | C5:2 r",
             "meter": [3, 4],
             "bpm": 76
@@ -21366,6 +21370,7 @@
           "part": "What you already know",
           "says": "First, a rhythm with a tie, as in the last class. The first of the two notes is touched, and held until the second one is over.",
           "clap": {
+            "hold": true,
             "music": "C5 C5 C5 | C5:2~ C5 | C5 C5:0.5 C5:0.5 C5 | C5:2~ C5",
             "meter": [3, 4],
             "bpm": 80
@@ -21568,6 +21573,7 @@
           "part": "Now you",
           "says": "With your hands. The whole first bar is one single sound: touch, and do not lift your finger until you have said “three”.",
           "clap": {
+            "hold": true,
             "music": "C5:3 | C5 C5 C5 | C5:2 C5 | C5:3",
             "meter": [3, 4],
             "bpm": 84,
@@ -22093,6 +22099,7 @@
         {
           "says": "Before the test, a turn through everything, with older things as well. First, tap this in 2/4, and hold the minims to the end.",
           "clap": {
+            "hold": true,
             "music": "C5:0.5 C5:0.5 C5 | C5 r | C5:0.5 C5:0.5 C5:0.5 C5:0.5 | C5:2",
             "meter": [2, 4],
             "bpm": 84
@@ -22228,6 +22235,7 @@
           "part": "What you already know",
           "says": "First, three beats, to have them well in your body. Tap it, and hold the dotted notes until the next ONE.",
           "clap": {
+            "hold": true,
             "music": "C5 C5 C5 | C5:3 | C5:2 C5 | C5:3",
             "meter": [3, 4],
             "bpm": 88
@@ -22657,6 +22665,7 @@
           "part": "Now you",
           "says": "With your hands, from the longest to the shortest and back. Keep your finger down through the whole semibreve, and count the four aloud.",
           "clap": {
+            "hold": true,
             "music": "C5:4 | C5:2 C5:2 | C5 C5 C5:0.5 C5:0.5 C5 | C5:4",
             "meter": [4, 4],
             "bpm": 88,
@@ -29047,6 +29056,7 @@
         {
           "says": "First the hands. This is the rhythm that we are going to use today, a minim at the end of each two bars. Tap it, and keep the minim until its second beat is over.",
           "clap": {
+            "hold": true,
             "music": "C5 C5 C5:0.5 C5:0.5 C5 | C5 C5 C5:2",
             "meter": [4, 4],
             "bpm": 88,

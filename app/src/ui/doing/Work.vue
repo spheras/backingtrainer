@@ -127,6 +127,6 @@ onBeforeUnmount(() => cancelAnimationFrame(frame));
   }
 }
 .dr :deep(.pad) {
-  height: clamp(110px, 19vh, 190px);
+  height: clamp(160px, 28vh, 260px);
 }
 </style>

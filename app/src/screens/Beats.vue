@@ -1,93 +1,178 @@
 <script setup lang="ts">
-import { computed, onMounted, ref, shallowRef } from 'vue';
-import type { Grade } from '../core/exam';
+import { computed, onBeforeUnmount, onMounted, ref, shallowRef, triggerRef } from 'vue';
+import paper from '../assets/paper.webp';
 import { keepGame } from '../core/games';
 import { t } from '../core/i18n';
 import { back } from '../core/nav';
-import {
-  drawn,
-  keptWell,
-  length,
-  rhythm,
-  tappedWell,
-  type How,
-  type Rhythm,
-  type Tapped,
-  type Trace,
-} from '../core/rhythm';
-import { soundOf } from '../core/exam';
-import { profile } from '../core/state';
+import { heldWell, LONG } from '../core/rhythm';
+import { LIVES, Ribbon, speedOf, starsFor, type Bar } from '../core/ribbon';
+import { profile, settings } from '../core/state';
 import { dress, teacher } from '../core/teachers';
-import { warmUp } from '../score/client';
+import Drum from '../ui/Drum.vue';
 import Icon from '../ui/Icon.vue';
-import Music from '../ui/Music.vue';
 import Stars from '../ui/Stars.vue';
-import TapPad from '../ui/TapPad.vue';
-import TapTrace from '../ui/TapTrace.vue';
 import Teacher from '../ui/Teacher.vue';
-import { player } from '../ui/player';
-/** The machine of rhythms: one is read and tapped, and then another one, a little harder each time, for as long as three lives last */
-const LIVES = 3,
-  /** of these, one goes up to the next grade */ EACH = 4;
-const play = player(),
-  done = ref(0),
-  lives = ref(LIVES),
-  last = shallowRef<Tapped>(),
-  drew = shallowRef<Trace>(),
-  how = shallowRef<How[]>(),
-  /** a perfect one gave a life back */ back1 = ref(false),
-  over = ref(false),
-  news = ref(false);
-const grade = computed(() => Math.min(5, 1 + Math.floor(done.value / EACH)) as Grade),
-  of = shallowRef<Rhythm>(rhythm(1)),
+import { pulse, type Tick } from '../ui/pulse';
+import RibbonBar from '../ui/ribbon/Bar.vue';
+/** The machine of rhythms: a ribbon with music that does not stop, and a drum. What is right and what is not is in core/ribbon.ts. */
+type Is = 'ready' | 'count' | 'on' | 'paused' | 'over';
+const is = ref<Is>('ready'),
+  game = shallowRef(new Ribbon()),
+  cur = ref(0),
   n = ref(0),
-  best = computed(() => profile.value?.games?.beat?.score ?? 0),
-  placed = computed(() => !!last.value && tappedWell(last.value)),
-  well = computed(() => placed.value && !!drew.value && keptWell(drew.value)),
-  sec = computed(() => 60 / soundOf(of.value, grade.value).bpm);
-const ending = computed(() =>
-  done.value === 1
-    ? news.value
-      ? t('One rhythm! It is your best time.')
-      : t('One rhythm. Your best time was {0}.', best.value)
-    : news.value
-      ? t('{0} rhythms! It is your best time.', done.value)
-      : t('{0} rhythms. Your best time was {1}.', done.value, best.value),
-);
-if (teacher.value) void dress(teacher.value.id);
-onMounted(warmUp);
-function next() {
-  // After a mistake, the same one again: that is how it is learnt
-  if (!last.value || well.value) of.value = rhythm(grade.value);
-  last.value = drew.value = how.value = undefined;
-  n.value++;
-}
-function begin() {
-  done.value = 0;
-  lives.value = LIVES;
-  over.value = false;
-  last.value = undefined;
-  next();
-}
-async function tapped(x: Tapped, y: Trace) {
-  last.value = x;
-  drew.value = y;
-  back1.value = y.exact && lives.value < LIVES;
-  if (well.value) {
-    done.value++;
-    if (back1.value) lives.value++;
-  } else if (!--lives.value) {
-    over.value = true;
-    news.value = done.value > best.value;
-    await keepGame('beat', {
-      score: done.value,
-      hit: 1,
-      streak: done.value,
-      stars: Math.min(3, Math.floor(done.value / EACH)),
-      at: Date.now(),
-    });
+  news = ref(false),
+  drum = ref<InstanceType<typeof Drum>>(),
+  band = ref<HTMLElement>(),
+  belt = ref<HTMLElement>(),
+  wide = ref(360),
+  clock = pulse(),
+  best = computed(() => profile.value?.games?.beat?.score ?? 0);
+let frame = 0,
+  held: { bar: Bar; at: number; long: number } | null = null,
+  room: ResizeObserver | undefined;
+const short = ref(innerHeight < 460),
+  high = computed(() => (short.value ? 112 : 156)),
+  unit = computed(() => Math.max(104, Math.min(140, wide.value / 7))),
+  /** where each note is struck */ mark = computed(() => Math.max(104, wide.value * 0.2)),
+  here = computed(() => game.value.bar(cur.value)),
+  size = (b: Bar) => (b.of.meter[0] * 4) / b.of.meter[1];
+/** Where each bar begins, in quarters */
+const starts: number[] = [0];
+const start = (k: number) => {
+  while (starts.length <= k) {
+    const i = starts.length;
+    starts.push(starts[i - 1] + size(game.value.bar(i - 1)));
   }
+  return starts[k];
+};
+const seen = computed(() => {
+  const g = game.value,
+    l: Bar[] = [],
+    from = Math.max(0, cur.value - 1);
+  for (let k = from; k <= cur.value || start(k) - start(cur.value) < wide.value / unit.value + 1; k++)
+    l.push(g.bar(k));
+  return l;
+});
+if (teacher.value) void dress(teacher.value.id);
+async function begin(from = 0) {
+  halt();
+  if (!from) {
+    game.value = new Ribbon();
+    starts.length = 1;
+  } else game.value.restart(from);
+  starts.length = Math.min(starts.length, from + 1);
+  const g = game.value,
+    first = g.bar(from),
+    beats = size(first) / first.of.beat,
+    /** a bar of ticks, and two if they are short */ count = beats < 3 ? beats * 2 : beats;
+  cur.value = from;
+  n.value = 0;
+  held = null;
+  is.value = 'count';
+  let to = from,
+    beat = -count;
+  const ok = await clock.start((): Tick => {
+    const b = g.bar(to),
+      l = size(b) / b.of.beat,
+      tick: Tick = { at: b.from + beat * b.beat, how: beat % l === 0 ? 'first' : 'beat' };
+    if (++beat === l) {
+      to++;
+      beat = 0;
+    }
+    return tick;
+  });
+  if (!ok) return;
+  /* for the automatic checks */ (window as unknown as { __ribbon: object }).__ribbon = {
+    game: g,
+    now: () => clock.now(),
+  };
+  const follow = () => {
+    frame = requestAnimationFrame(follow);
+    clock.tune();
+    const at = clock.now();
+    if (is.value === 'count') {
+      const k = Math.floor((at - first.from) / first.beat + count + 1e-3);
+      n.value = Math.max(0, (k % beats) + 1);
+      if (at > first.from - 0.3) is.value = 'on';
+    }
+    const now = Math.max(from, g.now(Math.max(0, at)));
+    if (now !== cur.value) cur.value = now;
+    roll(at);
+    const { missed, over } = g.pass(at);
+    if (missed) drum.value?.missed();
+    if (missed || over.length) triggerRef(game);
+    if (g.lives <= 0) void finish();
+  };
+  frame = requestAnimationFrame(follow);
 }
+/** The ribbon, with that moment under the mark */
+function roll(at: number) {
+  const b = game.value.bar(cur.value),
+    q = start(cur.value) + (at - b.from) / b.quarter;
+  if (belt.value)
+    belt.value.style.transform = `translate3d(${(mark.value - q * unit.value).toFixed(2)}px,0,0)`;
+}
+function halt() {
+  clock.halt();
+  cancelAnimationFrame(frame);
+}
+function pause() {
+  if (is.value !== 'on' && is.value !== 'count') return;
+  halt();
+  is.value = 'paused';
+}
+async function finish() {
+  halt();
+  const { done, best: streak } = game.value;
+  is.value = 'over';
+  news.value = done > best.value;
+  await keepGame('beat', { score: done, hit: 1, streak, stars: starsFor(done), at: Date.now() });
+}
+function press(stamp: number) {
+  if (is.value === 'ready') return void begin();
+  if (is.value !== 'on') return;
+  const at = clock.now(stamp),
+    r = game.value.down(at);
+  held = r && { bar: r.bar, at, long: r.long };
+  drum.value?.hit(r, game.value.streak);
+  triggerRef(game);
+}
+/** Only for whoever wants the length to count */
+function lift(stamp: number) {
+  const h = held;
+  held = null;
+  if (!h || !settings.lengths || h.long < LONG) return;
+  const stayed = clock.now(stamp) - h.at,
+    well = heldWell(h.long, stayed);
+  if (!well && !h.bar.won) h.bar.extra++;
+  drum.value?.freed({ well, short: stayed < h.long });
+}
+const ending = computed(() => {
+  const { done } = game.value;
+  return done === 1
+    ? news.value
+      ? t('One bar! It is your best time.')
+      : t('One bar. Your best time was {0}.', best.value)
+    : news.value
+      ? t('{0} bars! It is your best time.', done)
+      : t('{0} bars. Your best time was {1}.', done, best.value);
+});
+const hidden = () => document.hidden && pause();
+onMounted(() => {
+  room = new ResizeObserver(() => {
+    if (!band.value?.clientWidth) return;
+    wide.value = band.value.clientWidth;
+    short.value = innerHeight < 460;
+    if (is.value === 'ready') roll(0);
+  });
+  room.observe(band.value!);
+  document.addEventListener('visibilitychange', hidden);
+});
+onBeforeUnmount(() => {
+  halt();
+  room?.disconnect();
+  document.removeEventListener('visibilitychange', hidden);
+});
 </script>
 <template>
   <div class="screen">
@@ -95,50 +180,74 @@ async function tapped(x: Tapped, y: Trace) {
       <header>
         <button class="btn round soft" :aria-label="t('Back')" @click="back()"><Icon name="back" /></button>
         <h1>{{ t('The machine of rhythms') }}</h1>
-        <span class="num cn">{{ done }}</span>
+        <span class="num cn">{{ game.done }}</span>
+        <button
+          v-if="is === 'on' || is === 'count'"
+          class="btn round soft"
+          :aria-label="t('Pause')"
+          @click="pause"
+        >
+          <Icon name="pause" />
+        </button>
       </header>
-      <p class="hl" role="img" :aria-label="t('{0} lives', lives)">
-        <Icon v-for="k in LIVES" :key="k" name="heart" :fill="k <= lives" :class="{ no: k > lives }" />
-        <span class="grow" />
-        <span class="dim">{{ t('Grade {0}', grade) }}</span>
-      </p>
-      <template v-if="over">
-        <Teacher v-if="teacher" :text="ending" :size="128" :pose="news ? 'clap' : 'mind'" stage />
-        <p v-else class="lead">
-          {{ ending }}
-        </p>
-        <button class="btn main big" @click="begin"><Icon name="play" />{{ t('Again') }}</button>
-      </template>
-      <template v-else>
-        <Music :of="drawn(of)" :size="44" :each="last?.each" :how="how" />
-        <TapPad
-          v-if="!last"
-          :key="n"
-          :of="of"
-          :grade="grade"
-          :play="play"
-          @done="tapped"
-          @live="how = $event"
+      <p class="hl" role="img" :aria-label="t('{0} lives', Math.max(0, game.lives))">
+        <Icon
+          v-for="k in LIVES"
+          :key="k"
+          name="heart"
+          :fill="k <= game.lives"
+          :class="{ gone: k > game.lives }"
         />
-        <template v-else>
-          <p class="lead" :class="well ? 'yes' : 'no'" role="status">
-            {{ drew?.exact ? t('Perfect!') : well ? t('That is it!') : t('Not this time') }}
-          </p>
-          <Stars v-if="well" class="st" :n="drew?.exact ? 3 : last.ok === last.of ? 2 : 1" :size="40" pop />
-          <TapTrace v-if="drew" :of="drew" :long="length(of) * sec" :beat="of.beat * sec" />
-          <p class="dim ct">
-            {{ t('{0} of {1} in their place', last.ok, last.of)
-            }}{{ last.extra ? ` · ${t('{0} too many', last.extra)}` : ''
-            }}{{ drew?.long ? ` · ${t('{0} of {1} with their length', drew.kept, drew.long)}` : '' }}
-          </p>
-          <p v-if="back1" class="ct">{{ t('So well played that a life comes back.') }}</p>
-          <p v-else-if="placed && !well" class="ct">
-            {{ t('The beginnings were right. Now hold each note until it ends.') }}
-          </p>
-          <button class="btn main big" @click="next">{{ well ? t('Next') : t('Try it once more') }}</button>
-        </template>
-        <p v-if="!last && !done && lives === LIVES" class="dim ct">
-          {{ t('Read the rhythm. Touch, wait for the count, and press each note for as long as it lasts.') }}
+        <span class="grow" />
+        <span class="dim"
+          >{{ t('Level {0}', here.level) }} · {{ here.of.beat === 1.5 ? '♩.' : '♩' }} =
+          {{ speedOf(here.level) }}</span
+        >
+      </p>
+      <div
+        v-show="is !== 'over'"
+        ref="band"
+        class="band"
+        :style="{ height: `${high}px`, backgroundImage: `url(${paper})` }"
+      >
+        <div ref="belt" class="belt">
+          <div
+            v-for="b in seen"
+            :key="b.n"
+            class="one"
+            :class="b.won"
+            :style="{ left: `${start(b.n) * unit}px`, width: `${size(b) * unit}px` }"
+          >
+            <span v-if="b.back" class="fl"><Icon name="undo" :size="14" />{{ t('Again') }}</span>
+            <span v-else-if="b.n && b.level !== game.bar(b.n - 1).level" class="fl lv">{{
+              `${t('Level {0}', b.level)} · ${b.of.meter.join('/')}`
+            }}</span>
+            <RibbonBar :of="b.of" :unit="unit" :high="high" :how="b.notes.map((x) => x.how)" />
+          </div>
+        </div>
+        <b class="mt num" aria-hidden="true"
+          ><span>{{ here.of.meter[0] }}</span
+          ><span>{{ here.of.meter[1] }}</span></b
+        >
+        <i class="nd" :style="{ left: `${mark}px` }" />
+      </div>
+      <template v-if="is === 'over'">
+        <Stars :n="starsFor(game.done)" :size="44" pop class="st" />
+        <Teacher v-if="teacher" :text="ending" :size="128" :pose="news ? 'clap' : 'mind'" stage />
+        <p v-else class="lead">{{ ending }}</p>
+        <button class="btn main big" @click="begin()"><Icon name="play" />{{ t('Again') }}</button>
+      </template>
+      <button v-else-if="is === 'paused'" class="btn main big" @click="begin(cur)">
+        <Icon name="play" />{{ t('Go on') }}
+      </button>
+      <template v-else>
+        <Drum :is="is" ref="drum" class="dr" :n="n" @press="press" @lift="lift" />
+        <p v-if="is === 'ready'" class="dim ct">
+          {{
+            t(
+              'The ribbon does not stop. Strike the drum when each note gets to the mark, and look at what is coming.',
+            )
+          }}
         </p>
       </template>
     </div>
@@ -148,7 +257,7 @@ async function tapped(x: Tapped, y: Trace) {
 .be {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 18px;
+  gap: 14px;
   align-content: start;
 }
 header,
@@ -161,7 +270,7 @@ header,
   gap: 6px;
   color: var(--flame);
 }
-.no {
+.gone {
   opacity: 0.3;
 }
 h1 {
@@ -172,22 +281,126 @@ h1 {
   font: 800 34px/1 var(--display);
   color: var(--gold);
 }
+.band {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+  background: #f6eeda;
+  background-size: 420px;
+  color: #17130f;
+  box-shadow:
+    inset 26px 0 22px -18px #5a3d1a66,
+    inset -26px 0 22px -18px #5a3d1a66;
+}
+.belt {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+.one {
+  position: absolute;
+  top: 0;
+  height: 100%;
+}
+.one::before {
+  content: '';
+  position: absolute;
+  inset: 34px 14px 14px -10px;
+  border-radius: 14px;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.one.all::before {
+  opacity: 0.3;
+  background: #ffb02e;
+}
+.one.nearly::before {
+  opacity: 0.22;
+  background: #35c3a4;
+}
+.one.no::before {
+  opacity: 0.22;
+  background: #e0563f;
+}
+.one :deep(svg.bar) {
+  position: relative;
+}
+.fl {
+  position: absolute;
+  z-index: 1;
+  left: -8px;
+  top: 8px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 10px;
+  border-radius: 10px;
+  background: #8f1d1d;
+  color: #fff6e2;
+  font: 700 14px/1.4 var(--display);
+  white-space: nowrap;
+}
+.fl.lv {
+  background: #24504a;
+}
+/* The time of the bar that is going by */
+.mt {
+  position: absolute;
+  inset: 0 auto 0 0;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  width: 62px;
+  padding-right: 10px;
+  background: linear-gradient(90deg, #f6eeda 70%, #f6eeda00);
+  font:
+    800 40px/0.86 Georgia,
+    serif;
+}
+.nd {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  margin-left: -2px;
+  background: #e08700;
+  opacity: 0.75;
+}
+.nd::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: calc(50% + 9px);
+  box-sizing: border-box;
+  width: 40px;
+  height: 40px;
+  margin: -20px;
+  border: 4px solid #e08700;
+  border-radius: 50%;
+}
+.be .dr {
+  height: clamp(190px, 44vh, 420px);
+}
 .lead {
   font-size: 22px;
   font-weight: 700;
   text-align: center;
-}
-.yes {
-  color: var(--leaf);
-}
-.no.lead {
-  opacity: 1;
-  color: var(--flame);
 }
 .ct {
   text-align: center;
 }
 .st {
   justify-self: center;
+}
+@media (max-height: 460px) {
+  .be {
+    gap: 4px;
+  }
+  h1 {
+    font-size: 22px;
+  }
+  .be .dr {
+    height: 42vh;
+  }
 }
 </style>

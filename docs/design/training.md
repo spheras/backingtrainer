@@ -25,7 +25,7 @@ Whole scores, never a loose line:
 
 On the stand, the same one where one plays (`hand` in the route), with the accompaniment. What changes is what lies at the bottom:
 
-- **Rhythm: a drum.** The music goes on and does not wait. One taps each note at its moment. The drum makes no sound, since on many devices it would come late and lead astray; it lights up.
+- **Rhythm: a drum.** The music goes on and does not wait. One strikes each note at its moment, **and only that counts**: until 2026-12-29 the finger had to stay for as long as the note lasted, and it was frustrating, for a drum is struck. The pad still fills for as long as the note lasts. The length is asked for in the few lessons that teach it (`"hold": true`), and from whoever wants it (a switch, off). The drum makes no sound, since on many devices it would come late and lead astray; it lights up.
 - **Reading: a small keyboard.** The score waits for each note, as long as it takes. *In time* is for afterwards: then the music does not wait.
 
 The notes are coloured on the score itself as they go, and at the end the bars that resisted are marked, to go over them by themselves. `core/reader.ts` says what is right and what is not; it is pure. `ui/reading.ts` is the conversation, and `screens/Stand.vue` puts the page and the sound.

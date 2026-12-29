@@ -41,6 +41,7 @@ const Progress = defineAsyncComponent(() => import('./screens/Progress.vue')),
   Exam = defineAsyncComponent(() => import('./screens/Exam.vue')),
   Prizes = defineAsyncComponent(() => import('./screens/Prizes.vue')),
   Beats = defineAsyncComponent(() => import('./screens/Beats.vue')),
+  Slices = defineAsyncComponent(() => import('./screens/Slices.vue')),
   Games = defineAsyncComponent(() => import('./screens/Games.vue')),
   Hero = defineAsyncComponent(() => import('./screens/Hero.vue')),
   Wind = defineAsyncComponent(() => import('./screens/Wind.vue')),
@@ -135,9 +136,9 @@ const DRAWN: Record<string, string> = {
         :card="card"
       /><Import v-else-if="route.importing" /><Bench v-else-if="route.bench" /><Beats
         v-else-if="route.game === 'beat'"
-      /><ByEar v-else-if="route.game" :key="route.game" /><Games v-else-if="route.games" /><Prizes
-        v-else-if="route.prizes"
-      /><Exam v-else-if="route.exam !== null" :key="route.exam" /><Learn
+      /><Slices v-else-if="route.game === 'slices'" /><ByEar v-else-if="route.game" :key="route.game" /><Games
+        v-else-if="route.games"
+      /><Prizes v-else-if="route.prizes" /><Exam v-else-if="route.exam !== null" :key="route.exam" /><Learn
         v-else-if="route.learn !== null"
         :key="route.learn"
       /><Train v-else-if="route.train !== null" /><Theory

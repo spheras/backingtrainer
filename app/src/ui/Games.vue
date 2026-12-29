@@ -9,6 +9,14 @@ defineProps<{ answer?: boolean; big?: boolean }>();
 </script>
 <template>
   <GameCards class="cards" :big="big" />
+  <button class="row" @click="go({ game: 'slices' })">
+    <Icon name="metronome" :size="22" /><span class="grow"
+      ><b>{{ t('Circles of rhythm') }}</b
+      ><small>{{
+        t('Each circle is a beat: strike its slices, and get ready for the next one')
+      }}</small></span
+    ><Icon name="next" :size="20" />
+  </button>
   <button class="row" @click="go({ game: 'beat' })">
     <Icon name="metronome" :size="22" /><span class="grow"
       ><b>{{ t('The machine of rhythms') }}</b

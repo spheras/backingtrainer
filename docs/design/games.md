@@ -76,7 +76,27 @@ Built on 2026-12-28: `screens/Wind.vue`, with the rules in `core/wind.ts` and th
 
 ## The machine of rhythms
 
-`screens/Beats.vue`, over `core/rhythm.ts`, the one of the exams. A bar comes, it is read, and it is tapped after the count. Each one right counts, they get harder, and there are three lives.
+`screens/Beats.vue`, with the rules in `core/ribbon.ts` and the drawing in `ui/ribbon/`. Until 2026-12-29 a rhythm came, was read, tapped after a count, and judged; the owner asked for music that does not stop.
+
+- **A ribbon of paper** goes by, bar after bar, and each note is struck when it gets to the mark. The notes are as far from each other as they are long, so the ribbon goes at one speed: that is why it is drawn here (`Bar.vue`) and not by the engraver.
+- **One slip in a bar is forgiven**, and two take one of four lives. The bar that got away comes again a little later, with a flag that says so. Eight bars without a slip give a life back.
+- Six bars are a level: a little quicker, harder figures, and another time (4/4, 3/4, 6/8), which is announced over the ribbon.
+- After a rest it begins again from the same bar, with its count.
+
+## The circles of rhythm
+
+`screens/Slices.vue`, `core/slices.ts` and `ui/slices/`. An idea of the owner, from an exercise of schools: each circle is a beat, cut in slices as large as its notes are long, and beside it, how it is written. It is struck for four beats, and then comes the next one.
+
+- **The queue.** The next four are always seen, as in Tetris, and one gets ready for them. The one that comes down gets to its place exactly with its beat.
+- Nine figures, which come in one by one, each level (four circles) a little quicker. One of the four beats may go wrong.
+- A hand that goes round shows where the beat is inside the circle; it may be put away, and so may the slices, and then only the figures are read.
+- It is struck anywhere: to aim at each slice would be a test of aim.
+
+Both share `ui/pulse.ts`: a metronome without an end, whose ticks are written a little before they sound, and the clock against which touches are measured. How late the touches come is learnt while playing, as everywhere.
+
+## The drum
+
+`ui/Drum.vue`, wherever a rhythm is tapped: a drum or a tambourine (`ui/drums.ts`, chosen in the settings), both drawn by the owner with Gemini. The skin gives where the finger falls, two waves leave from there, and a light grows as far as the rim for as long as the note lasts. It makes no sound: on many devices it would come late. **Only the strike counts**, not how long the finger stays: see [training.md](training.md).
 
 ## Where they are
 

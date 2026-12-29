@@ -306,6 +306,6 @@ onBeforeUnmount(still);
   color: var(--on);
 }
 .sc :deep(.pad) {
-  height: clamp(110px, 18vh, 180px);
+  height: clamp(160px, 27vh, 260px);
 }
 </style>

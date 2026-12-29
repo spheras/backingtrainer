@@ -13,7 +13,8 @@ export interface Route {
   /** a lesson about the instrument; '', all its notes */ learn: string | null;
   /** the class of reading and theory: a lesson; '', its page */ theory: string | null;
   /** the training of reading and rhythm: “rhythm.7”, a rung; '', both ladders */ train: string | null;
-  /** playing by ear with the teacher, or the machine of rhythms */ game: Game | 'beat' | null;
+  /** playing by ear with the teacher, the machine of rhythms, or the circles of rhythm */ game:
+    Game | 'beat' | 'slices' | null;
   /** all the games together */ games: boolean;
   /** the rain of notes, with this work; '', to choose one */ hero: string | null;
   /** the score in the wind, with this work; '', to choose one */ wind: string | null;

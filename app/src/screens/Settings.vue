@@ -33,6 +33,7 @@ import { enrolled } from '../core/teacher';
 import { teacher, teachers } from '../core/teachers';
 import { DRAWN, IMAGINED, PAINTERS } from '../core/portraits';
 import { built, canCheck, check, newer, renew, standalone } from '../core/pwa';
+import { DRUMS } from '../ui/drums';
 import Icon from '../ui/Icon.vue';
 import Install from '../ui/Install.vue';
 import Sheet from '../ui/Sheet.vue';
@@ -243,6 +244,28 @@ async function full() {
             :model-value="Math.round(settings.zoom * 100)"
             @update:model-value="settings.zoom = $event / 100" /></label
         ><Toggle v-if="!kids" v-model="settings.names" :label="t('Note names')" />
+      </section>
+      <section class="panel">
+        <h2>{{ t('What rhythms are struck on') }}</h2>
+        <div class="dm" role="group" :aria-label="t('What rhythms are struck on')">
+          <button
+            v-for="(x, k) in DRUMS"
+            :key="k"
+            :aria-pressed="settings.drum === k"
+            @click="settings.drum = k"
+          >
+            <img :src="x.src" alt="" />{{ t(x.name) }}
+          </button>
+        </div>
+        <Toggle
+          v-model="settings.lengths"
+          :label="t('On the drum, the length counts too')"
+          :note="
+            t(
+              'Each note is held down for as long as it lasts. Without this, it is enough to strike it in time.',
+            )
+          "
+        />
       </section>
       <section class="panel gfx">
         <h2>{{ lang === 'es' ? 'Idioma' : 'Language · Idioma' }}</h2>
@@ -488,6 +511,26 @@ async function full() {
   </div>
 </template>
 <style scoped>
+.dm {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.dm button {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding: 14px 10px;
+  border-radius: 18px;
+  background: var(--card2);
+  font-weight: 600;
+}
+.dm [aria-pressed='true'] {
+  box-shadow: inset 0 0 0 3px var(--amber);
+}
+.dm img {
+  height: 92px;
+}
 h1 {
   font-size: clamp(28px, 5vw, 40px);
   margin-bottom: 20px;

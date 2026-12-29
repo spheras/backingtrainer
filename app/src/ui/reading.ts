@@ -5,6 +5,7 @@ import type { Ladder } from '../core/ladder';
 import { cleanly, right } from '../core/ladder';
 import { rungIn, climbed, climbOf, rungOf } from '../core/training';
 import { route } from '../core/nav';
+import { settings } from '../core/state';
 import type { Grade } from '../core/exam';
 import { partIn } from '../core/exam/course';
 import { handIn, SPEED } from '../core/theory';
@@ -133,7 +134,7 @@ export function reading(hand: Ladder | null, desk: Desk) {
     },
     lift(stamp: number) {
       const at = desk.when(stamp);
-      drum.value?.freed((at !== null && beats?.up(at)) || null);
+      if (settings.lengths) drum.value?.freed((at !== null && beats?.up(at)) || null);
     },
     /** On the keyboard. The note that was read, if it was that one: only when the score waits */
     key(pc: number, stamp: number): number | null {

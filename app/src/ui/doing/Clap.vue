@@ -4,6 +4,7 @@ import { rhythmLine } from '../../core/doing';
 import { soundOf } from '../../core/exam';
 import { t } from '../../core/i18n';
 import { drawn, length, spans, tappedWell, type How, type Tapped, type Trace } from '../../core/rhythm';
+import { settings } from '../../core/state';
 import type { Page } from '../../core/teachers';
 import Icon from '../Icon.vue';
 import Music from '../Music.vue';
@@ -76,7 +77,9 @@ function done(x: Tapped, y: Trace) {
     <Todo
       :text="
         t(
-          'Listen first. Then touch the drum: some ticks count, and after them you touch once for each note, for as long as it lasts.',
+          of.hold || settings.lengths
+            ? 'Listen first. Then touch the drum: some ticks count, and after them you touch once for each note, for as long as it lasts.'
+            : 'Listen first. Then strike the drum: some ticks count, and after them you strike once for each note, when it begins.',
         )
       "
     />
@@ -98,6 +101,7 @@ function done(x: Tapped, y: Trace) {
       :play="play"
       :bpm="of.bpm"
       :hush="of.hush"
+      :hold="of.hold"
       @pointerdown.capture="still"
       @done="done"
       @live="how = $event"
@@ -125,6 +129,6 @@ function done(x: Tapped, y: Trace) {
   border-radius: 13px;
 }
 .dg :deep(.pad) {
-  height: clamp(120px, 21vh, 200px);
+  height: clamp(170px, 30vh, 280px);
 }
 </style>

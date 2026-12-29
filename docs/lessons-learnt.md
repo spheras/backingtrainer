@@ -50,6 +50,7 @@ Each line here cost a mistake, some of them twice. Read it before any large piec
 - Nothing heavy waits at the door. What is not needed to begin (the pages of a course, a voice, a model) comes when it is opened, and is kept so that it works without a connection.
 - Measure on slow devices: a slow tablet and a phone are what people have. Never animate many notes of the score one by one.
 - Bluetooth is late by some 200 ms, and a speaker falls asleep: the metronome keeps it awake. The delay that somebody sets by ear is respected.
+- A thing that is struck looks like one, and not like a button: the drum was a rounded rectangle until the owner drew one. And **one thing is asked for at a time**: that the finger stayed on the drum for as long as the note lasted was asked for by the owner, and found frustrating by the owner once it was used.
 
 ## Building, testing, publishing
 

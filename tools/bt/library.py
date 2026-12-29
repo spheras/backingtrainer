@@ -183,6 +183,7 @@ DOING = dict(  # what is done in a page of a lesson: one of these, or nothing (d
         **WRITTEN,
         words=many(text(12), 64, 1),  # “ti”, “ka”: what is said on each note
         hush=many(number(0, 64), 2, 2),  # the metronome is not heard from here to here, in quarters
+        hold=YES,  # each note is held for as long as it lasts: only where that is what is taught
     ),
     both=record("music", **WRITTEN),  # the beat with one hand, and this rhythm with the other
     spot=record(  # the bar that is not as it sounds, or that is badly written, is touched

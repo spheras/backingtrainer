@@ -166,6 +166,8 @@ export const LESSONS: Record<string, string> = {
     'Coge tu instrumento y toca la melodía, tan despacio como quieras. Con el micrófono te oigo, y cada nota se ilumina cuando está bien. Sin él, dime cuándo te ha salido.',
   'Listen first. Then touch the drum: some ticks count, and after them you touch once for each note, for as long as it lasts.':
     'Primero escucha. Luego toca el tambor: suenan unos golpes que cuentan, y después lo tocas una vez por cada nota, dejando el dedo lo que dure.',
+  'Listen first. Then strike the drum: some ticks count, and after them you strike once for each note, when it begins.':
+    'Primero escucha. Luego toca el tambor: suenan unos golpes que cuentan, y después das un golpe por cada nota, cuando empieza.',
   'Look for all of them on the drawing, in any order, and touch them.':
     'Búscalas todas en el dibujo, en el orden que quieras, y tócalas.',
   'Look for it on the drawing and touch it. Nothing lights up unless you go wrong.':

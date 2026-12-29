@@ -1340,6 +1340,9 @@
                       },
                       "maxItems": 2,
                       "minItems": 2
+                    },
+                    "hold": {
+                      "type": "boolean"
                     }
                   }
                 },

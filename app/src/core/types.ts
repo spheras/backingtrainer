@@ -319,6 +319,10 @@ export interface Settings {
   /** the step on which it had to stay on this device (ui/rain/hall.ts) */ rung: number;
   /** and each note that is hit, on a stave under the keys */ stave: boolean;
   /** the phone shakes a little with each note that is hit */ buzz: boolean;
+  /** in the circles of rhythm: a hand that goes round, and the slices */ needle: boolean;
+  slices: boolean;
+  /** what a rhythm is struck on (ui/drums.ts) */ drum: 'drum' | 'tambourine';
+  /** on the drum, the length of each note counts too, and not only where it begins */ lengths: boolean;
   /** the music and the hall when a game is over */ applause: boolean;
   roll: boolean;
   fps: boolean;

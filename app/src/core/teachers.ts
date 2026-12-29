@@ -132,6 +132,7 @@ export interface Page {
   /** a rhythm to be tapped, with what is said on each note */ clap?: Line & {
     words?: string[];
     /** the metronome is not heard from here to here, in quarters */ hush?: [number, number];
+    /** the finger stays down for as long as each note lasts: only where that is what is taught */ hold?: boolean;
   };
   /** the beat with one hand, or with the foot, and the rhythm with the other */ both?: Line;
   /** the bar that is not as it sounds (`heard`), or that is badly written (`bars`, from 1): it is touched */ spot?: {

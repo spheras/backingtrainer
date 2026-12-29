@@ -340,6 +340,18 @@ describe('a rhythm that is held', () => {
     expect(keptWell(x)).toBe(false);
     expect(x.got[1].kept).toBeUndefined();
   });
+  it('is only struck, if its length is not asked for: a short tap is as good as a long one', () => {
+    const got = want.map(([at]): [number, number] => [at, at + 0.06]),
+      j = judge(
+        want.map((w) => w[0]),
+        got.map((g) => g[0]),
+        0.12,
+      ),
+      x = trace(want, got, j, 0.12, false);
+    expect(x).toMatchObject({ long: 0, kept: 0, exact: true });
+    expect(keptWell(x)).toBe(true);
+    expect(x.got.every((g) => g.long === 0 && g.kept === undefined)).toBe(true);
+  });
   it('is told when a tap comes too soon or too late, and it is not taken for one too many', () => {
     const l = new Live(want, 0.12);
     expect(l.down(0.75 - 0.25)).toMatchObject({ i: 1, far: true, exact: false });

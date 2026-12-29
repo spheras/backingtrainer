@@ -1,10 +1,13 @@
 <script setup lang="ts">
-import { onBeforeUnmount, onMounted, ref, watch } from 'vue';
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { t } from '../core/i18n';
+import { settings } from '../core/state';
+import { DRUMS } from './drums';
 import { Sparks } from './sparks';
-/** The drum: a large pad that is touched, or the space bar. It says how each note went, and nothing else: who counts and who judges is whoever uses it.
+/** The drum: it is struck with a finger, anywhere on its place and not only on its skin, or with the space bar. It says how each note went, and nothing else: who counts and who judges is whoever uses it.
  *  Nothing sounds under the finger: a tablet always takes some thousandths of a second, and a note that comes after the finger that made it puts one off
- *  the beat. The pad fills instead, for as long as the note lasts. */
+ *  the beat. A light grows on the skin instead, for as long as the note lasts, also if the finger has gone:
+ *  it is only cut short by `freed`, where the length counts. */
 const p = defineProps<{
   is: 'ready' | 'count' | 'on';
   /** the beat that is being counted */ n?: number;
@@ -18,6 +21,19 @@ const pad = ref<HTMLElement>(),
   streak = ref(0),
   word = ref<{ text: string; how: string; k: number }>(),
   /** the note under the finger */ fill = ref<{ k: number; ms: number; how: string }>();
+const look = computed(() => DRUMS[settings.drum] ?? DRUMS.drum),
+  /** how wide it is drawn: all of it is seen, in the room that there is */ wide = ref(0),
+  /** where it was struck last, on its skin (0–1) */ blow = ref<{ k: number; x: number; y: number }>();
+const size = computed(() => ({
+  width: `${wide.value}px`,
+  height: `${wide.value / look.value.wide}px`,
+  fontSize: `${Math.max(15, wide.value / 10)}px`,
+  '--x': look.value.skin[0],
+  '--y': look.value.skin[1],
+  '--rx': look.value.skin[2],
+  '--ry': look.value.skin[3],
+}));
+let room: ResizeObserver | undefined;
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let sparks: Sparks | null = null,
   spot: { x: number; y: number } | null = null,
@@ -87,7 +103,26 @@ function press(e: PointerEvent) {
 }
 function touch(at: number) {
   down.value = p.is !== 'ready';
+  strike();
   emit('press', at);
+}
+/** The skin gives where the finger falls, or in the middle */
+const skin = ref<HTMLElement>();
+function strike() {
+  if (p.over && p.is === 'ready') return;
+  let x = 0.5,
+    y = 0.5;
+  const b = skin.value?.getBoundingClientRect(),
+    o = pad.value?.getBoundingClientRect();
+  if (spot && b && o) {
+    x = (spot.x + o.left - b.left) / b.width - 0.5;
+    y = (spot.y + o.top - b.top) / b.height - 0.5;
+    const far = Math.max(1, Math.hypot(x, y) / 0.36);
+    x = 0.5 + x / far;
+    y = 0.5 + y / far;
+  }
+  blow.value = { k: ++k, x, y };
+  if (settings.buzz) navigator.vibrate?.(8);
 }
 function lift(at: number) {
   if (!down.value) return;
@@ -106,10 +141,19 @@ function key(e: KeyboardEvent) {
   else if (!e.repeat) tap(e.timeStamp);
 }
 onMounted(() => {
+  const fit = () => {
+    const b = pad.value!;
+    wide.value = Math.floor(Math.min(b.clientWidth, b.clientHeight * look.value.wide));
+  };
+  fit();
+  room = new ResizeObserver(fit);
+  room.observe(pad.value!);
+  watch(look, fit);
   window.addEventListener('keydown', key);
   window.addEventListener('keyup', key);
 });
 onBeforeUnmount(() => {
+  room?.disconnect();
   window.removeEventListener('keydown', key);
   window.removeEventListener('keyup', key);
   sparks?.end();
@@ -128,14 +172,35 @@ onBeforeUnmount(() => {
     @keyup.enter.prevent="lift($event.timeStamp)"
     @contextmenu.prevent
   >
-    <i v-if="fill" :key="fill.k" class="fill" :class="fill.how" :style="{ '--ms': `${fill.ms}ms` }" />
-    <b v-if="is === 'ready'"
-      >{{ over ? t('Done') : t('Touch to begin') }}<small v-if="!over">{{ t('or the space bar') }}</small></b
-    ><b v-else-if="is === 'count'" class="n">{{ n || '…' }}</b
-    ><b v-else-if="word" :key="word.k" class="wd" :class="word.how">{{ word.text }}</b
-    ><b v-else>{{ t('Tap here') }}</b>
+    <span class="drum" :style="size">
+      <span :key="`b${blow?.k ?? 0}`" class="body" :class="{ struck: blow }">
+        <img :src="look.src" alt="" draggable="false" />
+        <img class="hide" :src="look.src" alt="" draggable="false" />
+      </span>
+      <span ref="skin" class="skin">
+        <i v-if="fill" :key="fill.k" class="fill" :class="fill.how" :style="{ '--ms': `${fill.ms}ms` }" />
+        <span
+          v-if="blow"
+          :key="blow.k"
+          class="blow"
+          :style="{ left: `${blow.x * 100}%`, top: `${blow.y * 100}%` }"
+          ><i /><i
+        /></span>
+      </span>
+    </span>
     <span v-if="streak >= 3" :key="streak" class="sk num">×{{ streak }}</span>
     <canvas ref="canvas" aria-hidden="true" />
+    <!-- What it says is over the sparks -->
+    <span class="drum over" :style="size">
+      <span class="on-it"
+        ><b v-if="is === 'ready'"
+          >{{ over ? t('Done') : t('Touch to begin')
+          }}<small v-if="!over">{{ t('or the space bar') }}</small></b
+        ><b v-else-if="is === 'count'" :key="`n${n}`" class="n">{{ n || '…' }}</b
+        ><b v-else-if="word" :key="word.k" class="wd" :class="word.how">{{ word.text }}</b
+        ><b v-else>{{ t('Strike here') }}</b></span
+      >
+    </span>
   </button>
 </template>
 <style scoped>
@@ -144,62 +209,142 @@ onBeforeUnmount(() => {
   display: grid;
   place-items: center;
   width: 100%;
-  height: clamp(150px, 27vh, 230px);
-  overflow: hidden;
-  border-radius: 28px;
-  background: var(--card2);
-  box-shadow: inset 0 0 0 3px var(--line);
+  height: clamp(190px, 34vh, 320px);
   touch-action: none;
   user-select: none;
   -webkit-user-select: none;
-  font: 700 24px/1.2 var(--display);
-  transition: box-shadow 0.35s;
+  -webkit-tap-highlight-color: transparent;
 }
-.pad > b {
+.drum {
   position: relative;
-  text-align: center;
-}
-small {
   display: block;
-  margin-top: 6px;
-  font: 500 15px var(--body);
-  color: var(--dim);
+  filter: drop-shadow(0 10px 10px #0006);
 }
-.n {
-  font-size: 76px;
-  color: var(--gold);
+.pad > .drum {
+  grid-area: 1 / 1;
 }
-.on {
-  background: #1d3f46;
-  color: #fff;
-  box-shadow: inset 0 0 0 3px #ffffff30;
+.pad > .over {
+  filter: none;
+  pointer-events: none;
 }
-.warm {
-  box-shadow: inset 0 0 0 4px #ffb02e80;
+.pad:disabled .drum {
+  opacity: 0.55;
 }
-.hot {
-  box-shadow:
-    inset 0 0 0 5px #ffb02e,
-    inset 0 0 46px #ffb02e55;
+.body,
+.body img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
 }
-.on.down {
-  background: #245159;
+/* The skin once more, on its own, for it to move and the drum not */
+.hide {
+  clip-path: ellipse(
+    calc(var(--rx) * 97%) calc(var(--ry) * 97%) at calc(var(--x) * 100%) calc(var(--y) * 100%)
+  );
+  transform-origin: calc(var(--x) * 100%) calc(var(--y) * 100%);
 }
-/* The note grows for as long as it lasts. At the other side it is time to let go, and it goes away by itself */
+.struck {
+  animation: sink 0.24s ease-out;
+}
+.struck .hide {
+  animation: shake 0.34s ease-out;
+}
+@keyframes sink {
+  18% {
+    transform: translateY(3.5%) scale(0.985);
+  }
+  55% {
+    transform: translateY(-1%);
+  }
+}
+@keyframes shake {
+  14% {
+    transform: translateY(2.2%) scale(0.955);
+  }
+  34% {
+    transform: translateY(-0.8%) scale(1.02);
+  }
+  56% {
+    transform: scale(0.988);
+  }
+  78% {
+    transform: scale(1.006);
+  }
+}
+.skin {
+  position: absolute;
+  left: calc((var(--x) - var(--rx)) * 100%);
+  top: calc((var(--y) - var(--ry)) * 100%);
+  width: calc(var(--rx) * 200%);
+  height: calc(var(--ry) * 200%);
+  overflow: hidden;
+  border-radius: 50%;
+}
+/* Where it was struck it goes in, and two waves leave from there */
+.blow {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+.blow::before,
+.blow i {
+  content: '';
+  position: absolute;
+  left: -2.6em;
+  top: -2em;
+  width: 5.2em;
+  height: 4em;
+  border-radius: 50%;
+}
+.blow::before {
+  background: radial-gradient(closest-side, #4a2606b0, #4a260655 45%, #4a260600);
+  animation: dent 0.3s ease-out both;
+}
+.blow i {
+  border: 0.16em solid #6b3d1266;
+  animation: wave 0.42s ease-out both;
+}
+.blow i + i {
+  animation-delay: 0.09s;
+}
+@keyframes dent {
+  from {
+    transform: scale(0.55);
+  }
+  to {
+    opacity: 0;
+  }
+}
+@keyframes wave {
+  from {
+    opacity: 1;
+    transform: scale(0.15);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.7);
+  }
+}
+/* The light grows for as long as the note lasts: when it gets to the rim, the note is over, and it goes away by itself */
 .fill {
   position: absolute;
   inset: 0;
-  transform-origin: left;
-  background: linear-gradient(90deg, #2f8f7c, #43c2a4);
+  border: 0.22em solid #0f8a74;
+  border-radius: 50%;
+  background: #35c3a455;
   animation:
     grow var(--ms) linear both,
-    ebb 0.35s var(--ms) ease-in forwards;
+    ebb 0.3s var(--ms) ease-in forwards;
 }
 .fill.exact {
-  background: linear-gradient(90deg, #c67a0b, #f7a824);
+  border-color: #e08700;
+  background: #ffb02e77;
 }
 .fill.off {
-  background: linear-gradient(90deg, #5a4793, #8d78cf);
+  border-color: #7458c4;
+  background: #8d78cf55;
 }
 @keyframes ebb {
   to {
@@ -208,31 +353,58 @@ small {
 }
 @keyframes grow {
   from {
-    transform: scaleX(0.02);
+    transform: scale(0.06);
   }
 }
+.on-it {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--y) * 100%);
+  display: grid;
+  place-items: center;
+  width: 86%;
+  transform: translate(-50%, -50%);
+  color: #43240b;
+  text-align: center;
+  font: 800 1em/1.1 var(--display);
+}
+small {
+  display: block;
+  margin-top: 0.3em;
+  font: 600 max(13px, 0.52em) / 1.2 var(--body);
+}
+.n {
+  font-size: 3em;
+  line-height: 1;
+  color: #8f1d1d;
+  animation: hit 0.2s var(--ease);
+}
 .wd {
-  font-size: clamp(26px, 7vw, 38px);
-  text-shadow: 0 2px 10px #0008;
+  font-size: 1.06em;
   animation: hit 0.2s var(--ease);
 }
 .wd.exact {
-  color: #ffe3a6;
+  color: #7a3d00;
+}
+.wd.good {
+  color: #0a5145;
 }
 .wd.off {
-  color: #d9cdff;
+  color: #4c338c;
 }
 .wd.no {
-  color: #ffb39c;
+  color: #a02414;
 }
 .sk {
   position: absolute;
-  top: 12px;
-  right: 18px;
-  font: 800 26px/1 var(--display);
-  color: #ffd98a;
-  text-shadow: 0 2px 8px #0008;
+  top: 4px;
+  right: 6px;
+  font: 800 28px/1 var(--display);
+  color: var(--gold);
   animation: hit 0.2s var(--ease);
+}
+.hot .drum:not(.over) {
+  filter: drop-shadow(0 0 16px #ffb02ea0);
 }
 canvas {
   position: absolute;
@@ -247,9 +419,16 @@ canvas {
   }
 }
 @media (prefers-reduced-motion: reduce) {
+  .n,
   .wd,
-  .sk {
+  .sk,
+  .struck,
+  .struck .hide,
+  .blow i {
     animation: none;
+  }
+  .blow i {
+    display: none;
   }
 }
 @media (hover: none) {

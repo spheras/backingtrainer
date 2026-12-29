@@ -275,7 +275,7 @@ export function judge(want: number[], got: number[], near: number): Tapped {
 export const tappedWell = (x: Tapped) =>
   x.ok >= Math.ceil(x.of * 0.85) && x.extra <= Math.max(1, x.of * 0.15);
 
-/* ── Pressing each note for as long as it lasts ── */
+/* ── Pressing each note for as long as it lasts: only where that is what is being learnt, or for whoever wants it. A drum is struck. ── */
 /** From this length on, in seconds, it is told whether a note was held */
 export const LONG = 0.42;
 const /** of its length, what is enough */ ENOUGH = 0.6,
@@ -372,22 +372,24 @@ export function trace(
   got: [down: number, up: number][],
   x: Tapped,
   near: number,
+  /** without it only where each note begins is told, and there is no length in what is drawn */ holds = true,
 ): Trace {
   const of = new Map(x.by.map((g, i) => [g, i])),
     astray = new Set(x.astray),
     l = got.map(([a, b], g): Trace['got'][number] => {
       const i = of.get(g) ?? -1,
-        at = a - x.late;
-      if (i < 0) return { at, long: b - a, how: astray.has(g) ? 'off' : 'no' };
+        at = a - x.late,
+        stayed = holds ? b - a : 0;
+      if (i < 0) return { at, long: stayed, how: astray.has(g) ? 'off' : 'no' };
       const [w, long] = want[i];
       return {
         at,
-        long: b - a,
+        long: stayed,
         how: Math.abs(at - w) <= near * 0.45 ? 'exact' : 'good',
-        ...(long >= LONG && { kept: heldWell(long, b - a) }),
+        ...(holds && long >= LONG && { kept: heldWell(long, b - a) }),
       };
     }),
-    long = want.filter((w) => w[1] >= LONG).length,
+    long = holds ? want.filter((w) => w[1] >= LONG).length : 0,
     kept = l.filter((y) => y.kept).length;
   return {
     want,

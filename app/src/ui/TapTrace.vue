@@ -2,7 +2,7 @@
 import { computed } from 'vue';
 import { t } from '../core/i18n';
 import type { Trace } from '../core/rhythm';
-/** What was written over what was done: where each note began, and how long it was held. It is only seen when it is over. */
+/** What was written over what was done: where each note began, and, if it counted, how long it was held. It is only seen when it is over. */
 const p = defineProps<{
   of: Trace;
   /** seconds of the whole, and of each beat */ long: number;
@@ -26,7 +26,7 @@ const at = (s: number) => `${(100 * Math.max(0, s)) / p.long}%`,
       <i
         v-for="g in of.got.filter((x) => x.at < long)"
         :key="g.at"
-        :class="[g.how, { cut: g.kept === false }]"
+        :class="[g.how, { cut: g.kept === false, tick: !g.long }]"
         :style="{ left: at(g.at), width: wide(g.at, g.long) }"
       />
     </div>
@@ -86,6 +86,10 @@ i.off,
 i.no,
 .no::before {
   background-color: var(--coral);
+}
+/* Only where it began: its length was not asked for */
+i.tick {
+  width: 9px !important;
 }
 /* One that was not held for its length has its end open */
 i.cut {
