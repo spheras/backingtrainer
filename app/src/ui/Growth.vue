@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
-import { engine } from '../audio/engine';
 import {
   because,
   goBack,
@@ -15,9 +14,8 @@ import {
 } from '../core/goals';
 import { G } from '../core/growth';
 import { t } from '../core/i18n';
-import { go } from '../core/nav';
-import { exerciseOf, goals, pace } from '../core/teacher';
-import { patchState } from '../core/state';
+import { exerciseOf, goals } from '../core/teacher';
+import { playAlone } from './alone';
 import Icon from './Icon.vue';
 import Toggle from './Toggle.vue';
 /** Progress of one's own: what is looked after these weeks, what the teacher proposes, whether a step is there already, and where one is on each
@@ -29,10 +27,7 @@ const ripe = computed(() => lines.value.filter((x) => x.ripe && x.goal)),
 const open = ref('');
 function play(step: (typeof goals.value)[number]['step'] | null) {
   const piece = step && exerciseOf(step);
-  if (!piece) return;
-  void engine().unlock();
-  void patchState(piece, { rate: pace(piece) });
-  void go({ piece, stand: true, lesson: false, loop: null, suite: false, flowing: false });
+  if (piece) playAlone(piece);
 }
 </script>
 <template>

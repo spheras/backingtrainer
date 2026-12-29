@@ -1,6 +1,6 @@
 import { computed, ref } from 'vue';
 import { isDrill } from './drills';
-import { SIDE, memory } from './coach';
+import { SIDE, memory, offers } from './coach';
 import { t } from './i18n';
 import {
   aimAt,
@@ -19,8 +19,10 @@ import {
   type Rung,
   type Thread,
 } from './growth';
-import { kids, saveTutor, sessions } from './state';
-import { course, goals, growth, rungOf, threads, unit } from './teacher';
+import { asks, rough, type Skill } from './skills';
+import { asked as traitsOf, kids, saveTutor, sessions } from './state';
+import type { PieceCard } from './types';
+import { card, course, exerciseOf, goals, growth, rungOf, threads, unit } from './teacher';
 import { OURS_ID, teacherId } from './teachers';
 import { dayNo, verdict } from './tutor';
 
@@ -119,6 +121,36 @@ export const because = (b: Because): string => {
       return t('It is never finished, and it is its turn.');
   }
 };
+/** A day without a class: ten minutes of what is looked after, and a piece that one knows. Nobody is reminded of it, and nothing is owed. */
+export const idle = computed(() => {
+  if (!grows.value || !wantsGoals.value) return [];
+  const l = goals.value.flatMap(({ thread, step }) => {
+      const piece = exerciseOf(step);
+      return piece ? [{ piece, title: step.title, says: thread.title }] : [];
+    }),
+    friend = l.length ? offers.value.find((o) => o.slot === 'friend')?.piece : undefined,
+    c = friend && card(friend);
+  return c ? [...l, { piece: c.id, title: c.title, says: t('One that you know, to finish') }] : l;
+});
+/** Of these works, those that ask most for what is looked after go first, and say why */
+export function towards(l: PieceCard[]): { card: PieceCard; says: string }[] {
+  const says = new Map<string, string>();
+  if (wantsGoals.value && !kids.value && l.length > 1)
+    for (const { thread, step } of goals.value) {
+      for (const c of l)
+        if (step.practice.includes(c.id))
+          says.set(c.id, t('It asks for “{0}”: good for what we work on.', step.title));
+      for (const side of (thread.sides ?? []) as Skill[]) {
+        const weigh = (c: PieceCard) => asks(traitsOf.value[c.id] ?? rough(c))[side],
+          mean = l.reduce((a, c) => a + weigh(c), 0) / l.length,
+          most = [...l].sort((a, b) => weigh(b) - weigh(a))[0];
+        // It has to stand out among them
+        if (weigh(most) > mean + 0.4 && !says.has(most.id))
+          says.set(most.id, t('It asks for {0}: good for what we work on.', t(SIDE[side])));
+      }
+    }
+  return l.map((c) => ({ card: c, says: says.get(c.id) ?? '' })).sort((a, b) => +!!b.says - +!!a.says);
+}
 /* What one answers */
 export const lookAfter = (x: Thread) => keep(aimAt(growth.value, x.id, today()));
 export const leaveIt = (x: Thread) => keep(drop(growth.value, x.id, today()));

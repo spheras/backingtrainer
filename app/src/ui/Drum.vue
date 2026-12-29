@@ -26,7 +26,9 @@ const say = (text: string, how: string) => {
   if (!p.quiet) word.value = { text, how, k: ++k };
 };
 const burst = (colour: string, many: number, x?: number, y?: number) => {
-  const box = pad.value!.getBoundingClientRect();
+  // It may be on its way out of the screen, and a finger still on it
+  const box = pad.value?.getBoundingClientRect();
+  if (!box) return;
   sparks ??= new Sparks(canvas.value!, calm);
   sparks.burst(x ?? spot?.x ?? box.width / 2, y ?? spot?.y ?? box.height / 2, colour, many);
 };
@@ -69,16 +71,17 @@ defineExpose({
     if (!r || p.quiet) return;
     if (r.well) {
       say(t('Its whole length!'), 'exact');
-      const b = pad.value!.getBoundingClientRect();
-      burst('#ffc247', 14, b.width - 26, b.height / 2);
+      const b = pad.value?.getBoundingClientRect();
+      if (b) burst('#ffc247', 14, b.width - 26, b.height / 2);
     } else say(r.short ? t('Hold it longer') : t('Let go sooner'), 'good');
   },
   /** A note went by without anybody */
   missed: () => (streak.value = 0),
 });
 function press(e: PointerEvent) {
-  const b = pad.value!.getBoundingClientRect();
-  pad.value!.setPointerCapture(e.pointerId);
+  if (!pad.value) return;
+  const b = pad.value.getBoundingClientRect();
+  pad.value.setPointerCapture(e.pointerId);
   spot = { x: e.clientX - b.left, y: e.clientY - b.top };
   touch(e.timeStamp);
 }

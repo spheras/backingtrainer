@@ -85,7 +85,7 @@ import {
   worksOf,
   trialId,
 } from '../core/teacher';
-import { asked, grows, lines, wantsGoals } from '../core/goals';
+import { asked, grows, idle as spare, lines, towards, wantsGoals } from '../core/goals';
 import { putOff } from '../core/honours';
 import { titled } from '../core/examiner';
 import { lessons } from '../core/notes';
@@ -110,6 +110,7 @@ import Toggle from '../ui/Toggle.vue';
 import WeekStave from '../ui/WeekStave.vue';
 import Why from '../ui/Why.vue';
 import Face from '../ui/Face.vue';
+import { playAlone } from '../ui/alone';
 import Growth from '../ui/Growth.vue';
 import Hall from '../ui/Hall.vue';
 import Seats from '../ui/Seats.vue';
@@ -448,6 +449,19 @@ async function tell(by: 1 | -1) {
           </li>
         </ol>
       </section>
+      <section v-if="!onDay && spare.length" class="plan" :aria-label="t('Ten minutes, if you feel like it')">
+        <h2>{{ t('Ten minutes, if you feel like it') }}</h2>
+        <ol>
+          <li v-for="(x, i) in spare" :key="x.piece" class="task">
+            <button class="it" @click="playAlone(x.piece)">
+              <i>{{ i + 1 }}</i><span class="grow"
+                ><b>{{ x.title }}</b
+                ><small>{{ x.says }}</small></span
+              ><Icon name="play" :size="20" />
+            </button>
+          </li>
+        </ol>
+      </section>
       <section class="wek" :aria-label="t('Your week')">
         <h2>
           {{ t('Your week')
@@ -690,7 +704,7 @@ async function tell(by: 1 | -1) {
       >
         <template v-if="list.length"
           ><h3>{{ name }}</h3>
-          <div v-for="c in list" :key="c.id" class="pick">
+          <div v-for="{ card: c, says } in towards(list)" :key="c.id" class="pick">
             <button class="row" @click="choose(c)">
               <span class="ar"><Cover :card="c" now /></span
               ><span class="grow"
@@ -698,7 +712,7 @@ async function tell(by: 1 | -1) {
                 ><small
                   >{{ t(c.composer) }} · {{ mmss(c.duration)
                   }}{{ knows(c.id) ? ` · ${t('you know it')}` : '' }}</small
-                ></span
+                ><small v-if="says" class="suits">{{ says }}</small></span
               ><Level :n="c.level" /></button
             ><button
               v-if="others.includes(c)"
@@ -1055,6 +1069,9 @@ small {
   margin: 0 0 3px;
   color: var(--gold);
   font-weight: 600;
+}
+.suits {
+  color: var(--teal);
 }
 .gls {
   display: grid;

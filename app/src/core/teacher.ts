@@ -52,7 +52,7 @@ import {
   type Teacher,
   type Unit,
 } from './teachers';
-import { learnt, leftIn, lessonOf, lessons, log } from './notes';
+import { known as learntNotes, learnt, leftIn, lessonOf, lessons, log } from './notes';
 import { grown } from './child';
 import { dayNo } from './tutor';
 import { hardest } from './practice';
@@ -173,18 +173,19 @@ const note = (id: string) => teacher.value?.notes[id];
 /* With what each strand of the class is worked on (core/teaching.ts) */
 /** The place that resists, note by note, once its score has been opened */
 const stubborn = shallowRef<string[]>([]);
-/** The notes of each unit up to this one, as they are written for the instrument */
-const taughtBy = (u: Unit) =>
+/** The notes of each unit up to this one, as they are written for the instrument. `now`: only those
+ *  whose lesson has been given. */
+const taughtBy = (u: Unit, now = false) =>
   course.value
     .slice(0, course.value.indexOf(u) + 1)
     .map((x) =>
       (x.lessons ?? [])
-        .flatMap((id) => lessons.value.find((l) => l.id === id)?.notes ?? [])
+        .flatMap((id) => lessons.value.find((l) => l.id === id && (!now || learnt(l)))?.notes ?? [])
         .map((m) => m + (instrument.value.transpose ?? 0)),
     );
 /** What there is today for a strand, in this unit */
-const drillsOf = (u: Unit, strand: string) =>
-  made(drawer(course.value, u, strand), hasIn(taughtBy(u), stubborn.value, day()), day()).filter((m) =>
+const drillsOf = (u: Unit, strand: string, now = false) =>
+  made(drawer(course.value, u, strand), hasIn(taughtBy(u, now), stubborn.value, day()), day()).filter((m) =>
     isDrill(m.id) ? exists(m.id) : there(m.id),
   );
 /** Of the strands that this unit has of its own, those that have been played, up to four */
@@ -209,7 +210,7 @@ const turns = computed<Turn[]>(() => {
   return all.flatMap(({ id, share, room }) => {
     const goal = own.find((g) => g.thread.strand === id),
       mine = goal && ofTheDay(exercisesOf(goal.step), states),
-      l = u && now.some((s) => s.id === id) ? drillsOf(u, id) : [],
+      l = u && now.some((s) => s.id === id) ? drillsOf(u, id, true) : [],
       piece = goal && l.some((m) => timesOf(m, states).times) ? undefined : ofTheDay(l, states);
     return [
       ...(mine
@@ -230,7 +231,7 @@ export const rungOf = (x: Thread): Rung | null =>
 /** What there is today to work on a step with */
 const exercisesOf = (r: Rung) =>
   whereabouts.value
-    ? made(r.practice, hasIn(taughtBy(whereabouts.value), stubborn.value, day()), day()).filter((m) =>
+    ? made(r.practice, hasIn(taughtBy(whereabouts.value, true), stubborn.value, day()), day()).filter((m) =>
         isDrill(m.id) ? exists(m.id) : there(m.id),
       )
     : [];
@@ -311,6 +312,13 @@ export const minutes = computed(() => tutorPrefs.value.minutes ?? 30);
 export const setMinutes = (n: number) => saveTutor({ minutes: n, today: undefined });
 /** Whether a work can be read with the theory that is known: core/reads.ts says it, which knows of it */
 export const legible = shallowRef<(id: string) => boolean>(() => true);
+/** Whoever has not been taught three notes yet gets no tune: with only the head of the flute in the hands, a carol is a joke. */
+const readyFor = (id: string) => {
+  const u = unit.value;
+  if (!u || learntNotes.value.size > 2 || !lessons.value.some((x) => x.notes?.length)) return true;
+  // Too few for a tune: only what the unit itself asks for, once its notes are there
+  return [...u.works, ...u.studies].includes(id) && !leftIn(u).some((x) => x.notes?.length);
+};
 /** The work of the class: the one chosen, the one being studied, the one of the unit, or what the tutor would propose */
 export const work = computed<string | undefined>(() => {
   const mine = log.value.work,
@@ -322,9 +330,9 @@ export const work = computed<string | undefined>(() => {
     on ??
     going ??
     // First, those that can be read with what has been learnt
-    u?.works.find((id) => there(id) && !knows(id) && legible.value(id)) ??
-    u?.works.find((id) => there(id) && !knows(id)) ??
-    offers.value.find((o) => o.slot === 'new')?.piece
+    u?.works.find((id) => there(id) && readyFor(id) && !knows(id) && legible.value(id)) ??
+    u?.works.find((id) => there(id) && readyFor(id) && !knows(id)) ??
+    offers.value.find((o) => o.slot === 'new' && readyFor(o.piece))?.piece
   );
 });
 export const takeUp = (piece: string) => keep({ work: piece });
@@ -347,7 +355,7 @@ const parts = computed<Parts & { place?: Place }>(() => {
   const u = unit.value,
     w = work.value,
     friend = offers.value.find((o) => o.slot === 'friend')?.piece,
-    s = u ? study(u, past.value.lives, states, there, rules.value) : undefined,
+    s = u ? study(u, past.value.lives, states, (id) => there(id) && readyFor(id), rules.value) : undefined,
     // Somewhere else that resisted: what resists in the work or in the study is seen to there
     place =
       recall(memory.value.places, day(), (id) => there(id) && id !== w && id !== s && id !== friend) ??
@@ -439,13 +447,18 @@ watch(
   },
 );
 
-/** Lessons before the class: one, or some more for whoever begins and has several waiting */
+/** Lessons before the class: one, or some more for whoever begins and has several waiting. With nothing to play yet, the class is made of them. */
 const LESSON = 5,
   TASK = 3;
 export const minutesOf = { lesson: LESSON, task: TASK };
 const firstLessons = () => {
-  const l = unit.value ? leftIn(unit.value) : [];
-  return l.slice(0, l.length > 3 ? Math.max(1, Math.floor(minutes.value / 10)) : 1).map((x) => x.id);
+  const l = unit.value ? leftIn(unit.value) : [],
+    n = !work.value
+      ? Math.min(5, Math.floor((minutes.value - theory.value) / LESSON))
+      : l.length > 3
+        ? Math.floor(minutes.value / 10)
+        : 1;
+  return l.slice(0, Math.max(1, n)).map((x) => x.id);
 };
 /** Homework of another day that is still to be done */
 const owed = () => tasks.value.filter((x) => !x.done && dayNo(x.at) < day()).map((x) => x.piece);
@@ -516,7 +529,10 @@ const half = computed(() => {
       const x = lessons.value.find((y) => y.id === id);
       return x && learnt(x);
     }).length;
-  return all > 0 && got > 0 && got + know * LESSON >= (all + (today.value.lessons?.length ?? 0) * LESSON) / 2;
+  return (
+    (got > 0 || (!all && know > 0)) &&
+    got + know * LESSON >= (all + (today.value.lessons?.length ?? 0) * LESSON) / 2
+  );
 });
 watch(
   () => teaching.value && !kids.value && half.value && !week.value.held.includes(day()),
@@ -764,7 +780,7 @@ export function greeting(): string {
   // Once in the class, what matters is how the class goes
   if (lesson.value && left.value === today.value.steps.length) return phrase('lesson', lesson.value.title);
   if (!sessions.value.length) return phrase('first');
-  if (!today.value.steps.length) return phrase('empty');
+  if (!today.value.steps.length && !today.value.lessons?.length) return phrase('empty');
   const old = tasks.value.filter((x) => dayNo(x.at) < day());
   if (!n)
     return [

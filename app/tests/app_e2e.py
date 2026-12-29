@@ -50,6 +50,17 @@ def whole(site):
     return json.loads(x["teacher.json"]), json.loads(x.get("es.json", b"{}"))
 
 
+def instead(script, es, site=FLUTE):
+    "the files of a teacher with another course, for `App.flute(change=…)`"
+    head = json.loads((site / "library.json").read_text("utf-8"))
+    files = {"teacher.json": json.dumps(script), "es.json": json.dumps(es)}
+    files = {k: x.encode() for k, x in files.items()}
+    head["teacher"]["files"] |= {k: len(x) for k, x in files.items()}
+    return {f"teacher/{k}": x for k, x in files.items()} | {
+        "library.json": json.dumps(head).encode()
+    }
+
+
 def spanish(lent=False):
     "every piece, with the titles that a browser in Spanish shows. `lent`: also those that came with Aurelia"
     es = content("es")
@@ -3248,7 +3259,7 @@ def only_hers(a):
 
 def lesson_of(g):
     "the lesson that is the next thing to be done"
-    return g.inner_text(".plan li.now.lesson b").removeprefix("Lección: ")
+    return g.inner_text(".plan li.now.lesson b").split(": ", 1)[1]
 
 
 def known(g):
@@ -3257,7 +3268,30 @@ def known(g):
     if not g.locator(".plan li.now.open").count():
         g.click(".plan li.now .it")
     g.click(".plan li.now >> text=Esto ya lo sé")
-    g.wait_for_selector(f".plan li.now b:not(:text-is('Lección: {was}'))")
+    a_different_one = lambda: (
+        not g.locator(".plan li.now.lesson").count() or lesson_of(g) != was
+    )
+    for _ in range(60):
+        if a_different_one():
+            return
+        time.sleep(0.1)
+    raise AssertionError(f"{was} is still there")
+
+
+def all_known(g):
+    "every lesson of the unit, passed over"
+    for _ in range(20):
+        l = g.locator(".plan li.lesson:not(.ok)")
+        if not l.count():
+            return
+        was = l.first.locator("b").inner_text()
+        if "open" not in l.first.get_attribute("class"):
+            l.first.locator(".it").click()
+        g.click(".plan li.lesson.open >> text=Esto ya lo sé")
+        g.wait_for_selector(
+            f'.plan li.lesson:not(.ok) b:text-is("{was}")', state="detached"
+        )
+    raise AssertionError("there is no end to its lessons")
 
 
 PUT = """([sessions, states]) => new Promise((ok, no) => { const r = indexedDB.open('backingtrainer'); r.onerror = no;
@@ -3489,7 +3523,11 @@ def teacher(a):
     # A third of it is for the head of the academy, and the rest, for the instrument
     assert "Maestro Tutti" in g.inner_text(".plan li.theory .it")
     assert g.inner_text(".plan li.theory .num") == "7 min"
-    assert all(g.locator(f".plan li.{x}").count() == 1 for x in ("sound", "work"))
+    # What is new of the unit comes first; once it is known, there is time to play
+    assert g.locator(".plan li.lesson").count()
+    all_known(g)
+    assert g.locator(".plan li.work").count()
+    assert g.locator(".plan li.sound, .plan li.technique").count()
     fits(a, "class")
     # More time, more things; and no clock
     talk(g, "El tiempo que tengo hoy")
@@ -3498,8 +3536,9 @@ def teacher(a):
     a.wait("!document.querySelector('dialog[open]')")
     mins = [int(x.split()[0]) for x in g.locator(".plan .it .num").all_inner_texts()]
     assert sum(mins) == 45, mins
-    kinds = ("theory", "sound", "technique", "study", "work")
-    assert all(g.locator(f".plan li.{x}").count() == 1 for x in kinds)
+    kinds = ("theory", "technique", "study", "work")
+    there = {x: g.locator(f".plan li.{x}").count() for x in kinds}
+    assert all(there.values()) and there["work"] == 1, there
     # Unless one does not want it
     only_hers(a)
     assert not g.locator(".plan li.theory").count()
@@ -3521,9 +3560,9 @@ def teacher(a):
     a.wait("!document.querySelector('dialog[open]')")
     assert title() == other, (title(), other)
     # One step after another without going back to the class
-    first = g.inner_text(".plan li.sound .it b")
-    g.click(".plan li.sound .it")
-    g.click(".plan li.sound .more .btn >> nth=0")
+    first = g.inner_text(".plan li.technique >> nth=0 >> .it b")
+    g.click(".plan li.technique >> nth=0 >> .it")
+    g.click(".plan li.technique >> nth=0 >> .more .btn >> nth=0")
     a.ready()
     if g.locator(".tips").count():
         g.click(".tips .btn")
@@ -4201,15 +4240,24 @@ SOMEBODY = """addEventListener('DOMContentLoaded', () => { navigator.mediaDevice
 
 def whole_class(a):
     "a subject explained from the beginning (6/8): real works, bars that are right or wrong, bars of one's own, and the way back to what was not understood"
-    a.flute()
-    a.enter(teacher=True)
-    g = a.g
-    course = whole(FLUTE)[0]
-    es = whole(FLUTE)[1]
+    home = ROOT / "src/core/academy"
+    course, said_in = (
+        json.loads((home / f"{x}.json").read_text("utf-8")) for x in ("course", "es")
+    )
     own = next(x for x in course["lessons"] if x["id"] == "two-big-beats")
-    g.click("text=Por mi cuenta")
-    g.click(".row:has-text('Sus notas, una por una, y las lecciones')")
-    g.click(f".ls .row:has-text('{es[own['title']]}')")
+    unit = {**course["units"][0], "lessons": [own["id"]]}
+    a.academy({"units": [unit], "lessons": [own]}, said_in)
+    es = said_in | {
+        k.split("|", 1)[1]: v
+        for k, v in said_in.items()
+        if k.startswith(own["id"] + "|")
+    }
+    a.enter()
+    g = a.g
+    g.click("nav >> text=Clase")
+    g.click(".ask .op")
+    g.click("text=Este es mi curso")
+    g.click(".now .main")
     said = lambda: g.inner_text(".pg .te .say p")
     answer = lambda x: g.click(f".ops button:has(span:text-is('{es[x]}'))")
     seen = set()
@@ -4270,15 +4318,20 @@ def whole_class(a):
                 g.click(".dg > .main")
             g.wait_for_selector("footer .main")
         g.click("footer .btn >> nth=-1")
-    g.wait_for_selector("text=Siguiente:")
-    # And one that is left half way is where it was
+    g.wait_for_selector("footer.col")
     assert seen >= {"work", "sort", "write", "recap"}, seen
 
 
 def lesson(a):
     "the instrument itself: a lesson before the class, page after page; the notes that one plays into the microphone; the map of all of them, and the position from the score"
     g = a.g
-    a.flute()
+    # Two lessons without notes, and the one of the first three
+    course, es = whole(FLUTE)
+    ours = ["two-sounds", "hold-the-sound", "b-a-g"]
+    for u in course["course"]:
+        u["lessons"] = [i for i in u.get("lessons", ()) if i not in ours]
+    course["course"][0]["lessons"] = ours
+    a.flute(change=instead(course, es))
     a.c.add_init_script(SOMEBODY)
     g.set_viewport_size({"width": 360, "height": 740})
     g.goto(URL)
@@ -4296,8 +4349,6 @@ def lesson(a):
     g.click("text=De momento no")
     g.click(".btn:has-text('Empezamos')")
     g.wait_for_selector(".plan li.lesson")
-    course = whole(FLUTE)[0]
-    es = whole(FLUTE)[1]
     own = {x["id"]: x for x in course["lessons"]}
     first = [own[i] for i in course["course"][0]["lessons"]]
     only_hers(a)
