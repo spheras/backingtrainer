@@ -13,7 +13,7 @@ import { pitch, teaching } from '../core/teacher';
 import { nextItem, start } from '../core/agenda';
 import { openBook, wanting, type Chapter } from '../core/theory';
 import { kids, tutorPrefs } from '../core/state';
-import { dress, instrument, teacher, type Page as Step } from '../core/teachers';
+import { dress, instrument, openPages, stepsOf, teacher, type Page as Step } from '../core/teachers';
 import ByEar from '../ui/ByEar.vue';
 import Explorer from '../ui/Explorer.vue';
 import Games from '../ui/Games.vue';
@@ -43,7 +43,13 @@ type Page =
   | { is: 'end' };
 /** What theory it takes for granted and is not known yet: it is said before beginning, and not in the middle */
 let asked: Chapter[] = [];
-const ready = ref(false);
+const ready = ref(false),
+  failed = ref(false);
+function bring() {
+  failed.value = false;
+  if (who && lesson.value) openPages(who.id, lesson.value).catch(() => (failed.value = true));
+}
+bring();
 void openBook()
   .catch(() => {})
   .then(() => {
@@ -53,13 +59,14 @@ void openBook()
 /** Which of the instruments that look alike one has: asked once, before the first note */
 const unsure = kinds.value.length > 0 && !tutorPrefs.value.kind;
 const pages = computed<Page[]>(() => {
-  const l = lesson.value;
-  if (!l || (l.needs && !ready.value)) return [];
+  const l = lesson.value,
+    steps = l && stepsOf(l);
+  if (!l || !steps || (l.needs && !ready.value)) return [];
   const notes = (l.notes ?? []).filter((n) => positionsOf(n).length);
   return [
     ...(asked.length ? [{ is: 'needs' as const, of: asked }] : []),
     ...(unsure && l.notes ? [{ is: 'kind' as const }] : []),
-    ...(l.steps ?? []).map((s) => ({ is: 'step' as const, of: s })),
+    ...steps.map((s) => ({ is: 'step' as const, of: s })),
     ...notes.map((midi) => ({ is: 'note' as const, midi })),
     ...(notes.length ? [{ is: 'ask' as const }] : []),
     ...(l.game ? [{ is: 'game' as const, game: l.game.is, notes: l.game.notes }] : []),
@@ -253,6 +260,12 @@ function openLesson(id: string) {
           </button>
         </footer>
       </template>
+      <section v-else-if="lesson" class="pg">
+        <template v-if="failed"
+          ><p>{{ t('The lesson could not be brought. Is there a connection?') }}</p>
+          <button class="btn main" @click="bring">{{ t('Try again') }}</button></template
+        >
+      </section>
       <template v-else>
         <div v-if="range.length" ref="hands" class="hands">
           <Explorer v-model="seen" :ear="ear" @lesson="openLesson" />

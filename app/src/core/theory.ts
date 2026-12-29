@@ -34,28 +34,69 @@ export interface Chapter {
 }
 interface Book {
   units: Omit<Chapter, 'number'>[];
-  lessons: Lesson[];
+  lessons: Omit<Lesson, 'steps'>[];
+  es: Record<string, string>;
 }
-/* ── The book: it is only brought when somebody goes to this class ── */
-const book = shallowRef<{ course: Book; es: Record<string, string> }>();
-let coming: Promise<void> | undefined;
+interface Year {
+  steps: Record<string, NonNullable<Lesson['steps']>>;
+  questions: Record<string, NonNullable<Test['questions']>>;
+  es: Record<string, string>;
+}
+/* ── The book: its contents are brought when somebody goes to this class, and each year when one of its lessons is opened (scripts/academy.ts) ── */
+const book = shallowRef<Book>(),
+  years = shallowRef<Partial<Record<number, Year>>>({});
+const coming = new Map<number, Promise<void>>();
+/** Without a connection the first time, it is asked for again the next one: it may be there */
+const bring = <T>(n: number, from: () => Promise<{ default: unknown }>, put: (x: T) => void) => {
+  let p = coming.get(n);
+  if (!p) {
+    p = from().then(
+      (x) => put(x.default as T),
+      (e) => {
+        coming.delete(n);
+        throw e;
+      },
+    );
+    coming.set(n, p);
+  }
+  return p;
+};
 export const openBook = () =>
-  (coming ??= Promise.all([import('./academy/course.json'), import('./academy/es.json')]).then(
-    ([c, es]) => {
-      book.value = { course: c.default as unknown as Book, es: es.default };
-    },
-    (e) => {
-      coming = undefined; // without a connection the first time: next time it may be there
-      throw e;
-    },
-  ));
+  bring<Book>(
+    0,
+    () => import('virtual:academy/theory'),
+    (x) => (book.value = x),
+  );
+const YEARS: Record<Grade, () => Promise<{ default: unknown }>> = {
+  1: () => import('virtual:academy/theory-1'),
+  2: () => import('virtual:academy/theory-2'),
+  3: () => import('virtual:academy/theory-3'),
+  4: () => import('virtual:academy/theory-4'),
+  5: () => import('virtual:academy/theory-5'),
+};
+/** The pages and the questions of a year */
+export const openYear = async (g: Grade) => {
+  await openBook();
+  await bring<Year>(g, YEARS[g], (x) => (years.value = { ...years.value, [g]: x }));
+};
+export const opened = (g: Grade) => !!years.value[g];
+/** The year of a lesson, or of the test of a topic: “topic.the-stave” */
+export async function openFor(id: string) {
+  await openBook();
+  const u = topicOf(id) ?? topic(id.replace(/^topic\./, ''));
+  if (u) await openYear(u.grade);
+}
 /** In the language of the student. A sentence that is not translated alike everywhere (“the first”, a line or a space) says where: “the-stave|The first” */
 const x = computed(() => {
-  const es = lang.value === 'es' ? book.value?.es : undefined;
-  return (at: string) => (s: string) => (es && (es[`${at}|${s}`] ?? es[s])) || s;
+  const l =
+      lang.value === 'es'
+        ? [book.value, ...Object.values(years.value)].flatMap((y) => (y ? [y.es] : []))
+        : [],
+    find = (k: string) => l.find((es) => Object.hasOwn(es, k))?.[k];
+  return (at: string) => (s: string) => (l.length && (find(`${at}|${s}`) ?? find(s))) || s;
 });
 export const chapters = computed<Chapter[]>(() =>
-  (book.value?.course.units ?? []).map((u, _, l) => ({
+  (book.value?.units ?? []).map((u, _, l) => ({
     ...u,
     title: x.value(u.id)(u.title),
     aim: x.value(u.id)(u.aim),
@@ -64,7 +105,7 @@ export const chapters = computed<Chapter[]>(() =>
 );
 export const topic = (id: string) => chapters.value.find((u) => u.id === id);
 export const topicOf = (lesson: string) => chapters.value.find((u) => u.lessons.includes(lesson));
-const all = computed(() => new Map(book.value?.course.lessons.map((l) => [l.id, l])));
+const all = computed(() => new Map(book.value?.lessons.map((l) => [l.id, l])));
 export const titleOf = (id: string) => x.value(id)(all.value.get(id)?.title ?? id);
 /** What a lesson is for. With `t` */
 export const TIMES: Record<Time, string> = {
@@ -74,10 +115,13 @@ export const TIMES: Record<Time, string> = {
   review: 'Review',
 };
 export const timeOf = (id: string): Time => all.value.get(id)?.is ?? 'class';
+/** Without its pages, until its year is open */
 export function lessonFor(id: string): Lesson | undefined {
   const l = all.value.get(id),
-    say = x.value(id);
-  return l && { ...l, title: say(l.title), steps: l.steps?.map((p) => pageIn(p, say)) };
+    say = x.value(id),
+    u = topicOf(id),
+    steps = u && years.value[u.grade]?.steps[id];
+  return l && { ...l, title: say(l.title), steps: steps?.map((p) => pageIn(p, say)) };
 }
 
 /* ── What one has done ── */
@@ -88,12 +132,12 @@ const keep = async (s: Partial<Studied>) => {
 };
 export const studied = (id: string) => done.value.has(id);
 export const doneIn = (u: Chapter) => u.lessons.filter(studied).length;
-/** The test of a topic, as an exam that one takes */
+/** The test of a topic, as an exam that one takes, once its year is open */
 export function testOf(id: string): Exam | null {
   const u = topic(id.replace(/^topic\./, ''));
-  if (!u?.test || !id.startsWith('topic.')) return null;
+  if (!u?.test || !years.value[u.grade] || !id.startsWith('topic.')) return null;
   const say = x.value(u.id),
-    questions = u.test.questions?.map((q) => ({
+    questions = years.value[u.grade]!.questions[u.id]?.map((q) => ({
       ...q,
       ask: say(q.ask),
       say: q.say.map(say),

@@ -28,7 +28,8 @@ def main():
     # A library that is still being written is not in the folder of its name
     of = next((f"tutti-{x[5:]}" for x in sys.argv if x.startswith("--of=")), "")
     out.mkdir(parents=True, exist_ok=True)
-    script = json.loads((site / "teacher/teacher.json").read_text("utf-8"))
+    script, es = e.whole(site)
+    spanish = json.dumps(es).encode()
     lib = json.loads((site / "library.json").read_text("utf-8"))
     lessons = {x["id"]: x for x in script["lessons"]}
     asked = only or [i for u in script["course"] for i in u.get("lessons", ())]
@@ -40,7 +41,10 @@ def main():
             for u in script["course"][1:]:
                 u["lessons"] = [i for i in u.get("lessons", ()) if i != id]
             body = json.dumps(script).encode()
-            lib["teacher"]["files"]["teacher.json"] = len(body)
+            lib["teacher"]["files"] |= {
+                "teacher.json": len(body),
+                "es.json": len(spanish),
+            }
             a = e.App(p, size=size)
             own = next(x for x in NAMES if x.split("/")[-2] in (of or str(site)))
             for x in NAMES:
@@ -50,6 +54,7 @@ def main():
                 own,
                 {
                     "teacher/teacher.json": body,
+                    "teacher/es.json": spanish,
                     "library.json": json.dumps(lib).encode(),
                 },
                 site,

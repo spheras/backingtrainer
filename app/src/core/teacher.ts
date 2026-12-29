@@ -39,6 +39,7 @@ import {
   type Task,
   type Turn,
 } from './lesson';
+import { G, going, NONE, stepOf, type Growth, type Rung, type Thread } from './growth';
 import { drawer, hasIn, made, ofTheDay, strandsOn, told as timesOf } from './teaching';
 import { follow, kids, pieces, profile, saveTutor, sessions, stateOf, states, tutorPrefs } from './state';
 import {
@@ -183,7 +184,7 @@ const taughtBy = (u: Unit) =>
     );
 /** What there is today for a strand, in this unit */
 const drillsOf = (u: Unit, strand: string) =>
-  made(drawer(course.value, u, strand), hasIn(taughtBy(u), stubborn.value), day()).filter((m) =>
+  made(drawer(course.value, u, strand), hasIn(taughtBy(u), stubborn.value, day()), day()).filter((m) =>
     isDrill(m.id) ? exists(m.id) : there(m.id),
   );
 /** Of the strands that this unit has of its own, those that have been played, up to four */
@@ -198,16 +199,50 @@ export const progressOf = (u: Unit) => progress(u, past.value.lives, states, the
 /** The strands of one of the classes of the week */
 export const strandsOf = (n: number, u: Unit | null = unit.value) =>
   u && teacher.value?.plan ? strandsOn(teacher.value.plan, u, n) : [];
-/** And with what each one is worked on today */
+/** And with what each one is worked on today. The strand of a goal is in every class, and works on its step; what the unit has for it comes too,
+ *  until it has been played once. */
 const turns = computed<Turn[]>(() => {
-  const u = unit.value;
-  return u
-    ? strandsOf(Math.max(1, nth.value)).flatMap(({ id, share, room }) => {
-        const piece = ofTheDay(drillsOf(u, id), states);
-        return piece ? [{ strand: id, piece, share, room }] : [];
-      })
-    : [];
+  const u = unit.value,
+    all = teacher.value?.plan?.strands ?? [],
+    now = u ? strandsOf(Math.max(1, nth.value)) : [],
+    own = goals.value;
+  return all.flatMap(({ id, share, room }) => {
+    const goal = own.find((g) => g.thread.strand === id),
+      mine = goal && ofTheDay(exercisesOf(goal.step), states),
+      l = u && now.some((s) => s.id === id) ? drillsOf(u, id) : [],
+      piece = goal && l.some((m) => timesOf(m, states).times) ? undefined : ofTheDay(l, states);
+    return [
+      ...(mine
+        ? [{ strand: id, piece: mine, share: (share ?? 1) * G.share, room: 0, thread: goal.thread.id }]
+        : []),
+      ...(piece && piece !== mine ? [{ strand: id, piece, share, room }] : []),
+    ];
+  });
 });
+
+/* ── Beside the course (core/growth.ts) ──────────────── */
+export const growth = computed<Growth>(() => tutorPrefs.value.growth ?? NONE);
+export const threads = computed<Thread[]>(() => (teacher.value?.plan && teacher.value.growth) || []);
+/** The unit that one is in, or the last one once the course is over: the sound goes on */
+const whereabouts = computed(() => unit.value ?? course.value.at(-1));
+export const rungOf = (x: Thread): Rung | null =>
+  whereabouts.value ? stepOf(x, growth.value, course.value, whereabouts.value.id) : null;
+/** What there is today to work on a step with */
+const exercisesOf = (r: Rung) =>
+  whereabouts.value
+    ? made(r.practice, hasIn(taughtBy(whereabouts.value), stubborn.value, day()), day()).filter((m) =>
+        isDrill(m.id) ? exists(m.id) : there(m.id),
+      )
+    : [];
+export const exerciseOf = (r: Rung) => ofTheDay(exercisesOf(r), states);
+/** The threads that are looked after these weeks */
+export const goals = computed(() =>
+  going(growth.value, day(), (id) => threads.value.some((x) => x.id === id)).flatMap((g) => {
+    const thread = threads.value.find((x) => x.id === g.thread)!,
+      step = rungOf(thread);
+    return step ? [{ thread, step, since: g.since }] : [];
+  }),
+);
 /** What a step is called, and what it is for */
 export const strandOf = (s: Step) =>
   s.strand ? teacher.value?.plan?.strands.find((x) => x.id === s.strand) : undefined;
@@ -216,7 +251,7 @@ export const labelOf = (s: Step) => strandOf(s)?.title ?? t(KINDS[s.kind]);
 export const trialId = (u: Unit) => `play-${teacherId.value}.${u.id}`;
 /** One of its exercises with the notes of today, if it can be made */
 export const ready = (u: Unit, id: string): string | null =>
-  made([id], hasIn(taughtBy(u), stubborn.value), day()).find((m) =>
+  made([id], hasIn(taughtBy(u), stubborn.value, day()), day()).find((m) =>
     isDrill(m.id) ? exists(m.id) : there(m.id),
   )?.id ?? null;
 /** All that is practised in it is done; if it has an exam, that is what is left. One without music yet, as the first of all, is its lessons. */
@@ -553,6 +588,8 @@ export function remembered(): string {
 export function why(s: Step): string {
   const c = card(s.piece);
   if (s.kind === 'recall') return again(s);
+  const g = s.thread ? goals.value.find((x) => x.thread.id === s.thread) : undefined;
+  if (g) return `${t('Your goal of these weeks: {0}.', g.step.title)} ${g.step.aim}`;
   if (s.kind === 'sound' || s.kind === 'technique') return strandOf(s)?.why ?? c?.about ?? '';
   const p = proposal(s.piece);
   if (p && p.why !== 'reach') return reason(p);

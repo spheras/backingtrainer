@@ -9,7 +9,7 @@ import {
   learnt,
   lessonFor,
   nextLesson,
-  openBook,
+  openFor,
   over,
   studied,
   timeOf,
@@ -49,8 +49,14 @@ const way = walk(
   { from, part } = way;
 onMounted(() => {
   summon();
-  openBook().catch(() => {});
+  bring();
 });
+const failed = ref(false),
+  bring = () => {
+    failed.value = false;
+    openFor(p.id).catch(() => (failed.value = true));
+  };
+watch(() => p.id, bring);
 watch(at, () => {
   did.value = false;
   top.value?.scrollTo(0, 0);
@@ -88,7 +94,11 @@ const bye = computed(() =>
           <h1>{{ lesson?.title }}</h1>
         </div>
       </header>
-      <template v-if="lesson">
+      <section v-if="failed" class="pg">
+        <p>{{ t('The course could not be brought. Is there a connection?') }}</p>
+        <button class="btn main" @click="bring">{{ t('Try again') }}</button>
+      </section>
+      <template v-else-if="lesson && steps.length">
         <div class="bar" aria-hidden="true">
           <i v-for="(_, i) in steps.length + 1" :key="i" :class="{ ok: i <= at }" />
         </div>

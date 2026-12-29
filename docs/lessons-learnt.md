@@ -22,7 +22,8 @@ Each line here cost a mistake, some of them twice. Read it before any large piec
   - long high notes one after another without rest; “press hard”; anything held to the limit; pain called normal;
   - the answer written on the page that asks for it, or always in the same place (plagal always high, perfect always low);
   - drills that begin faster than the lesson teaches;
-  - a page “at first sight” that shows the fingers.
+  - a page “at first sight” that shows the fingers;
+  - exercises made on the day (`x.hold.known…`, `x.tune.known…`) that are eight long notes at the end of the range, or that mix a note with its sharp: read what they give in that unit, or choose the notes. The checker refuses an exercise that does not exist.
 - What the microphone cannot know (a beautiful sound, tight lips, tonguing) is asked, or listened to by the student; it never gets a mark.
 - What two schools do in two ways is said so. Nothing here has been tried yet by a teacher with pupils: each `TODO.md` of a teacher says what they should look at.
 
@@ -43,6 +44,8 @@ Each line here cost a mistake, some of them twice. Read it before any large piec
 - A control that can silence or hide something needs a floor, a warning, or a visible way back. When “nothing sounds”, look first at the general volume of the app.
 - A slider ignores a finger that goes up or down the page.
 - For anything that is looked at or played with, let the owner try it before the long tests. For the rest, test first.
+- **A picture that the owner has drawn is not cut, bent or deformed by a program.** Ask them for the one that is needed, with a guide of the exact shape and the words for Gemini: they like doing it. Hands on an instrument are photographed from the models in three dimensions (`tools/blender/pose.py`).
+- Nothing heavy waits at the door. What is not needed to begin (the pages of a course, a voice, a model) comes when it is opened, and is kept so that it works without a connection.
 - Measure on slow devices: a slow tablet and a phone are what people have. Never animate many notes of the score one by one.
 - Bluetooth is late by some 200 ms, and a speaker falls asleep: the metronome keeps it awake. The delay that somebody sets by ear is respected.
 
@@ -55,7 +58,7 @@ Each line here cost a mistake, some of them twice. Read it before any large piec
 - A build that is cut short has no `dist/sw.js`, and half of the end-to-end tests fail. Do not build while tests run on that `dist`.
 - The page has a strict CSP: in tests `wait_for_selector` or `a.wait`, not `wait_for_function` with a string.
 - `cursor`, `remind` and `smooth` may fail only because the computer is busy: run them again alone before looking for a fault. A mean of six simulated students moves with luck; of twelve, hardly.
-- Things of the app are pushed first (`tools/publish.py`, `gh-pages`, `master`), and then `main` of each teacher, whose site is built by a GitHub Action.
+- Things of the app are pushed first (`bash tools/go-live.sh`: `gh-pages`, `master`, and it waits until it is seen), and then `main` of each teacher, whose site is built by a GitHub Action.
 
 ## Working on this computer
 

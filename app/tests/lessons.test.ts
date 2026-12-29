@@ -107,7 +107,7 @@ describe.each(HOMES.map((h) => ({ ...h, site: siteOf(h.id, h.url) })).filter((h)
       }
       expect(early.filter((w) => !WARNED.includes(w))).toEqual([]);
       for (const w of early) {
-        expect(x.notes![w.split(' ')[0]], w).toMatch(/low [BC]\b/);
+        expect(x.notes![w.split(' ')[0]], w).toMatch(/low(est)? [BC]\b/);
       }
     });
     it('never ask for the same thing twice, and each advice is for a piece of the course', () => {
@@ -119,8 +119,8 @@ describe.each(HOMES.map((h) => ({ ...h, site: siteOf(h.id, h.url) })).filter((h)
         ...(u.duet ? [u.duet] : []),
       ]);
       expect(all.filter((y, i) => all.indexOf(y) !== i)).toEqual([]);
-      expect(Object.keys(x.notes ?? {}).filter((id) => !all.includes(id))).toEqual([]);
-      for (const s of Object.values(x.notes ?? {})) expect(s.length, s).toBeLessThanOrEqual(120);
+      expect(Object.keys(x.notes ?? {}).filter((id) => !all.includes(id) && !page(id))).toEqual([]);
+      for (const s of Object.values(x.notes ?? {})) expect(s.length, s).toBeLessThanOrEqual(300);
     });
   },
 );

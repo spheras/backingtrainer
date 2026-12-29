@@ -114,30 +114,6 @@ function shape(
 const NUMBERS = ['1', '2', '3', '4', '5'];
 export const numberOf = (side: Side, k: number, numbers?: Hands) => (numbers?.[side] ?? NUMBERS)[k] ?? '';
 
-/** An open hand on the table, seen from above, in a square of `SIZE` */
-export const SIZE = 100;
-export function open(side: Side, numbers?: Hands): Hand {
-  const unit = 15,
-    x = side === 'right' ? 1 : -1,
-    h = shape(
-      side,
-      { up: [0, -1], along: [x, 0] },
-      [
-        [-3.55 * unit, -0.1 * unit],
-        [-1.95 * unit, 2.35 * unit],
-        [-0.55 * unit, 2.85 * unit],
-        [0.95 * unit, 2.6 * unit],
-        [2.4 * unit, 1.75 * unit],
-      ],
-      unit,
-      [false, false, false, false, false],
-      [],
-      [0, 1, 2, 3, 4].map((k) => numberOf(side, k, numbers)),
-      false,
-    );
-  return h;
-}
-
 /** Where a finger touches a part, from its corner: the keys of a keyboard, near their end; the rest, in the middle */
 function spot(p: Part, thumb: boolean): [number, number] {
   const [l, t, w, h] = p.at;

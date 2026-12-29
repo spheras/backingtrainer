@@ -94,6 +94,17 @@ describe('what is looked for on the day', () => {
     const wide = hasIn([[62, 64, 65, 66, 67, 69, 70, 71, 72, 74, 76, 77, 78, 79], [73]]);
     expect(wide.known.length).toBeLessThanOrEqual(8);
     expect(wide.known).toContain('C#5');
+    // With the highest notes just learnt, every other day is for those in the middle; and what was played yesterday counts today
+    const high = [
+        [60, 62, 64, 65, 67, 69, 71, 72, 74, 76, 77, 79, 81, 83, 84],
+        [86, 88, 89],
+      ],
+      [one, two] = [0, 1].map((d) => hasIn(high, [], d));
+    expect(one.known).toContain('F6');
+    expect(two.known).not.toContain('D6');
+    expect(two.known[0]).toBe('C5');
+    const [a, b] = [one, two].map((h) => made(['x.tune.known.2'], h, 9)[0]);
+    expect([a.other, b.other]).toEqual([b.mark, a.mark]);
   });
   it('reads the notes of some bars out of a score', () => {
     const { d } = whole('x.change.E4-Fs4.legato');

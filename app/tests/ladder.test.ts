@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import course from '../src/core/academy/course.json';
+import { KINDS, MODES } from '../src/core/drills';
 import { ES } from '../src/core/es';
 import { headsOf } from '../src/core/doing';
 import { bars } from '../src/core/exam';
@@ -33,6 +34,19 @@ describe('the training', () => {
       /^RUNGS = \{"rhythm": (\d+), "reading": (\d+)\}/m,
     )!;
     expect([rungs('rhythm').length, rungs('reading').length]).toEqual([+said[1], +said[2]]);
+  });
+  it('and the exercises of the app that it may ask for', () => {
+    const said = JSON.parse(
+      readFileSync('../tools/bt/library.py', 'utf8').match(/^DRILLS = json\.loads\("""([^]*?)"""\)/m)![1],
+    );
+    expect(said.kinds).toEqual(
+      Object.fromEntries(
+        Object.entries(KINDS).map(([k, x]) => [k, [x.modes, x.spans, x.arts].map((l) => l.join(' '))]),
+      ),
+    );
+    expect(said.keys).toEqual(
+      Object.fromEntries(Object.entries(MODES).map(([k, x]) => [k, x.keys.join(' ')])),
+    );
   });
   it('has for each rung a name in Spanish, and a topic that exists', () => {
     const topics = new Set(course.units.map((u) => u.id));

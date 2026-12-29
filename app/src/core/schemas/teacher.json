@@ -567,6 +567,86 @@
         }
       }
     },
+    "growth": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "strand", "title", "why", "steps"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+          },
+          "strand": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 40,
+            "minLength": 1
+          },
+          "why": {
+            "type": "string",
+            "maxLength": 240,
+            "minLength": 1
+          },
+          "sides": {
+            "type": "array",
+            "items": {
+              "enum": ["high", "low", "keys", "fingers", "rhythm", "leaps", "stamina"]
+            },
+            "maxItems": 7,
+            "minItems": 1
+          },
+          "steps": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["id", "title", "aim", "sign", "from", "practice"],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+                },
+                "title": {
+                  "type": "string",
+                  "maxLength": 80,
+                  "minLength": 1
+                },
+                "aim": {
+                  "type": "string",
+                  "maxLength": 240,
+                  "minLength": 1
+                },
+                "sign": {
+                  "type": "string",
+                  "maxLength": 240,
+                  "minLength": 1
+                },
+                "from": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+                },
+                "practice": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^([a-z2-7]{12}:)?[A-Za-z0-9][A-Za-z0-9.-]{0,79}$"
+                  },
+                  "maxItems": 12,
+                  "minItems": 1
+                }
+              }
+            },
+            "maxItems": 20,
+            "minItems": 1
+          }
+        }
+      },
+      "maxItems": 16,
+      "minItems": 1
+    },
     "course": {
       "type": "array",
       "items": {
@@ -2181,6 +2261,11 @@
               }
             },
             "maxItems": 30
+          },
+          "pages": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 40
           },
           "hands": {
             "type": "object",

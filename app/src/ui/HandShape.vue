@@ -5,13 +5,7 @@ import type { Hand } from '../core/hands';
 defineProps<{
   of: Hand;
   /** only what goes behind the instrument, or what goes before it */ layer?: 'under' | 'over';
-  /** nothing is written on them */ blank?: boolean;
-  /** the one that waves */ wave?: number;
-  /** those that can be touched */ touch?: boolean;
-  /** the ones that are said to be wrong */ no?: number[];
-  /** open on the table: nothing is lifted */ flat?: boolean;
 }>();
-defineEmits<{ tap: [finger: number] }>();
 </script>
 <template>
   <g class="hd" :class="of.side">
@@ -23,10 +17,9 @@ defineEmits<{ tap: [finger: number] }>();
       <g
         v-if="!layer || (layer === 'under') === f.under"
         :transform="`translate(${f.x} ${f.y}) rotate(${f.turn})`"
-        :class="{ on: f.on, wave: wave === k, no: no?.includes(k), touch }"
-        @pointerdown="touch && $emit('tap', k)"
+        :class="{ on: f.on }"
       >
-        <g class="mv" :style="{ '--off': f.on || flat ? '0px' : `${of.unit * 0.34}px` }">
+        <g class="mv" :style="{ '--off': f.on ? '0px' : `${of.unit * 0.34}px` }">
           <rect
             class="skin"
             :x="-f.wide / 2"
@@ -38,7 +31,7 @@ defineEmits<{ tap: [finger: number] }>();
           />
           <circle class="tip" :cy="-f.long" :r="f.wide * 0.4" :stroke-width="of.unit * 0.04" />
           <text
-            v-if="f.text && !blank"
+            v-if="f.text"
             :transform="`translate(0 ${-f.long}) rotate(${-f.turn})`"
             :font-size="f.wide * 0.62"
             dy=".35em"
@@ -82,9 +75,6 @@ defineEmits<{ tap: [finger: number] }>();
   fill: #ff7a59;
   stroke: #8a2a12;
 }
-.no .tip {
-  fill: #d9d2c6;
-}
 text {
   fill: #2a1c10;
   font-family: var(--display);
@@ -96,27 +86,9 @@ text {
   transform: translateY(var(--off));
   transition: transform 0.16s var(--ease);
 }
-.touch {
-  cursor: pointer;
-}
-.wave .mv {
-  animation: wv 0.9s ease-in-out;
-}
-@keyframes wv {
-  25%,
-  75% {
-    transform: rotate(-9deg);
-  }
-  50% {
-    transform: rotate(9deg);
-  }
-}
 @media (prefers-reduced-motion: reduce) {
   .mv {
     transition: none;
-  }
-  .wave .mv {
-    animation: none;
   }
 }
 </style>

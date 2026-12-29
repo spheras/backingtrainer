@@ -1,12 +1,13 @@
 import type { PieceCard, PieceInfo } from './types';
 import CARD from './schemas/card.json';
 import INDEX from './schemas/index.json';
+import LESSONS from './schemas/lessons.json';
 import LIBRARY from './schemas/library.json';
 import PIECE from './schemas/piece.json';
 import SPEECH from './schemas/speech.json';
 import TEACHER from './schemas/teacher.json';
 import TEXTS from './schemas/texts.json';
-import type { Script } from './teachers';
+import type { Page, Script } from './teachers';
 import { WORDS } from './words';
 
 /** Libraries are made by other people, so nothing they send is believed. What comes in is copied field by field, and only
@@ -223,6 +224,12 @@ export function teacherOf(b: ArrayBuffer): Script {
   return x;
 }
 export const speechOf = (b: ArrayBuffer): Record<string, string> => take(SPEECH as Schema, parse(b));
+/** The pages of some lessons of a teacher, and how they are said in other languages (`parted`, in tools/bt/library.py) */
+export interface Pages {
+  lessons: Record<string, Page[]>;
+  speech?: Record<string, Record<string, string>>;
+}
+export const pagesOf = (b: ArrayBuffer): Pages => take(LESSONS as Schema, parse(b));
 /** Width and height of a WebP, without opening it */
 export function webpSize(data: ArrayBuffer): [number, number] {
   const b = new Uint8Array(data),

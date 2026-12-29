@@ -85,6 +85,7 @@ import {
   worksOf,
   trialId,
 } from '../core/teacher';
+import { asked, grows, lines, wantsGoals } from '../core/goals';
 import { putOff } from '../core/honours';
 import { titled } from '../core/examiner';
 import { lessons } from '../core/notes';
@@ -109,6 +110,7 @@ import Toggle from '../ui/Toggle.vue';
 import WeekStave from '../ui/WeekStave.vue';
 import Why from '../ui/Why.vue';
 import Face from '../ui/Face.vue';
+import Growth from '../ui/Growth.vue';
 import Hall from '../ui/Hall.vue';
 import Seats from '../ui/Seats.vue';
 import Backdrop from '../ui/Backdrop.vue';
@@ -134,7 +136,18 @@ const drilled = computed(
 /** The place of the teacher. She says what the week is for and what today is, and one button goes through all of it; the rest waits behind two
  *  doors: what one tells her, and what one does alone (docs/design/class.md). */
 const sheet = ref<
-    '' | 'memory' | 'minutes' | 'works' | 'road' | 'unit' | 'level' | 'why' | 'talk' | 'own' | 'days'
+    | ''
+    | 'growth'
+    | 'memory'
+    | 'minutes'
+    | 'works'
+    | 'road'
+    | 'unit'
+    | 'level'
+    | 'why'
+    | 'talk'
+    | 'own'
+    | 'days'
   >(''),
   about = ref<Unit | null>(null);
 /** One of the list may be open, to see what it is, or to do it out of turn */
@@ -257,6 +270,22 @@ function look(u: Unit) {
   about.value = u;
   sheet.value = 'unit';
 }
+/** What is looked after these weeks, in a line (core/goals.ts) */
+const looked = computed(() =>
+  lines.value
+    .filter((x) => x.goal)
+    .map((x) => x.step!.title)
+    .join(' · '),
+);
+watch(
+  asked,
+  (yes) => {
+    if (!yes) return;
+    asked.value = false;
+    sheet.value = 'growth';
+  },
+  { immediate: true },
+);
 /** In a line: how much resists, and how much does not any more */
 const recalled = computed(() => {
   const n = (...how: string[]) =>
@@ -393,7 +422,7 @@ async function tell(by: 1 | -1) {
                 ><button v-if="x.is === 'lesson' && !x.done" class="btn soft" @click="put(x)">
                   {{ t('I already know this') }}</button
                 ><button
-                  v-else-if="['step', 'exam', 'theory'].includes(x.is)"
+                  v-else-if="['step', 'exam', 'theory', 'growth'].includes(x.is)"
                   class="btn soft"
                   @click="put(x)"
                 >
@@ -439,6 +468,10 @@ async function tell(by: 1 | -1) {
           <b>{{ aim.title }}</b>
           <p v-if="aim.says">{{ aim.says }}</p>
         </div>
+        <button v-if="grows && wantsGoals && looked" class="gls" @click="sheet = 'growth'">
+          <span class="kick">{{ t('What we work on these weeks') }}</span>
+          <b>{{ looked }}</b><Icon name="next" :size="20" />
+        </button>
         <div class="doors">
           <button class="btn soft" @click="sheet = 'talk'">{{ t('Talk to {0}', NAME) }}</button><button
             class="btn soft"
@@ -501,6 +534,11 @@ async function tell(by: 1 | -1) {
           <Icon name="follow" /><span class="grow"
             ><b>{{ t('Where the course goes') }}</b
             ><small>{{ unit ? unit.title : t('You have reached the end of the road') }}</small></span
+          ><Icon name="next" :size="20" /></button
+        ><button v-if="grows" class="row" @click="sheet = 'growth'">
+          <Icon name="up" /><span class="grow"
+            ><b>{{ t('What we work on besides the course') }}</b
+            ><small>{{ looked || t('The sound, the scales: what is never finished') }}</small></span
           ><Icon name="next" :size="20" /></button
         ><button class="row" @click="sheet = 'memory'">
           <Icon name="pencil" /><span class="grow"
@@ -635,6 +673,9 @@ async function tell(by: 1 | -1) {
         "
         @update:model-value="saveTutor({ theory: $event, today: undefined })"
       />
+    </Sheet>
+    <Sheet v-if="sheet === 'growth'" :title="t('Your progress')" @close="sheet = ''">
+      <Growth />
     </Sheet>
     <Sheet v-if="sheet === 'memory'" :title="t('What {0} remembers', NAME)" @close="sheet = ''">
       <Notebook />
@@ -1014,6 +1055,20 @@ small {
   margin: 0 0 3px;
   color: var(--gold);
   font-weight: 600;
+}
+.gls {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2px 10px;
+  align-items: center;
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: 20px;
+  background: var(--card2);
+  text-align: left;
+}
+.gls .kick {
+  grid-column: 1 / -1;
 }
 .doors {
   display: flex;

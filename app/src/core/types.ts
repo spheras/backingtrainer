@@ -187,6 +187,7 @@ export interface TutorPrefs {
   /** the advice on the app already given */ told?: number;
   /** the day the teacher was given off (see dayNo) */ free?: number;
   /** homework */ tasks?: import('./lesson').Task[];
+  /** what goes on beside the course: the step of each thread, and the goals of these weeks (core/growth.ts) */ growth?: import('./growth').Growth;
   /** the class of a child, and the stickers of all of them */ child?: import('./child').Plan;
   stickers?: string[];
   /** the same with other teachers, for when one goes back to them */ others?: Record<string, TutorPrefs>;

@@ -19,3 +19,16 @@ declare module 'signalsmith-stretch' {
 }
 /** When this version was built (vite.config.ts) */
 declare const __BUILT__: string;
+/** The course of theory, in parts (scripts/academy.ts) */
+declare module 'virtual:academy/theory' {
+  const contents: { units: unknown[]; lessons: unknown[]; es: Record<string, string> };
+  export default contents;
+}
+declare module 'virtual:academy/theory-*' {
+  const year: {
+    steps: Record<string, unknown[]>;
+    questions: Record<string, unknown[]>;
+    es: Record<string, string>;
+  };
+  export default year;
+}

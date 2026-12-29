@@ -3,6 +3,7 @@ import { defineConfig } from 'vitest/config';
 import vue from '@vitejs/plugin-vue';
 import ssl from '@vitejs/plugin-basic-ssl';
 import { VitePWA } from 'vite-plugin-pwa';
+import { academy } from './scripts/academy';
 import { traitsOfScores } from './scripts/traits';
 
 /** What the page may do, as a net under everything else: whatever got in from a score or a library could run nothing nor call anybody.
@@ -59,6 +60,7 @@ export default defineConfig({
     vue(),
     policy,
     styleLast,
+    academy(),
     traitsOfScores(),
     // Sound at other speeds and the microphone need https, also inside the home network
     ...(process.env.BT_HTTPS ? [ssl({ name: 'tutti-academy' })] : []),

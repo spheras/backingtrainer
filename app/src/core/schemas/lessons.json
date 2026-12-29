@@ -1,0 +1,1271 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "lessons",
+  "type": "object",
+  "required": ["lessons"],
+  "properties": {
+    "lessons": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+      },
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": ["says"],
+          "properties": {
+            "says": {
+              "type": "string",
+              "maxLength": 300,
+              "minLength": 1
+            },
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+            },
+            "part": {
+              "type": "string",
+              "maxLength": 60,
+              "minLength": 1
+            },
+            "picture": {
+              "type": "string",
+              "pattern": "^lesson-[a-z0-9-]{1,23}$"
+            },
+            "hands": {
+              "type": "object",
+              "properties": {
+                "left": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^([a-z0-9][a-z0-9-]{0,15})?$"
+                  },
+                  "maxItems": 5,
+                  "minItems": 5
+                },
+                "right": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^([a-z0-9][a-z0-9-]{0,15})?$"
+                  },
+                  "maxItems": 5,
+                  "minItems": 5
+                }
+              }
+            },
+            "help": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["if", "do"],
+                "properties": {
+                  "if": {
+                    "type": "string",
+                    "maxLength": 60,
+                    "minLength": 1
+                  },
+                  "do": {
+                    "type": "string",
+                    "maxLength": 300,
+                    "minLength": 1
+                  }
+                }
+              },
+              "maxItems": 4,
+              "minItems": 1
+            },
+            "show": {
+              "type": "object",
+              "properties": {
+                "press": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9][a-z0-9-]{0,15}$"
+                  },
+                  "maxItems": 20
+                },
+                "half": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9][a-z0-9-]{0,15}$"
+                  },
+                  "maxItems": 6
+                },
+                "off": {
+                  "type": "boolean"
+                }
+              }
+            },
+            "finger": {
+              "type": "object",
+              "required": ["hand", "ask"],
+              "properties": {
+                "hand": {
+                  "enum": ["left", "right"]
+                },
+                "ask": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 5
+                  },
+                  "maxItems": 12,
+                  "minItems": 1
+                }
+              }
+            },
+            "find": {
+              "type": "object",
+              "properties": {
+                "notes": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 127
+                  },
+                  "maxItems": 16,
+                  "minItems": 1
+                },
+                "parts": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9][a-z0-9-]{0,15}$"
+                  },
+                  "maxItems": 16,
+                  "minItems": 1
+                },
+                "any": {
+                  "type": "boolean"
+                },
+                "hidden": {
+                  "type": "boolean"
+                },
+                "names": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[A-G](##|bb|#|b)?$"
+                  },
+                  "maxItems": 16,
+                  "minItems": 1
+                },
+                "secret": {
+                  "type": "boolean"
+                }
+              }
+            },
+            "tune": {
+              "type": "object",
+              "required": ["music"],
+              "properties": {
+                "music": {
+                  "type": "string",
+                  "pattern": "^(?:r|[A-G](?:##?|bb?)?[1-7])(?::(?:0\\.25|0\\.375|0\\.5|0\\.75|1|1\\.5|2|3|4|6)|:(?:0\\.25|0\\.5|1)t)?~?[()]{0,2}(?:\\[(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|up|down|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])(?:,(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|up|down|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])){0,5}\\])?(?: (?:\\| )?(?:r|[A-G](?:##?|bb?)?[1-7])(?::(?:0\\.25|0\\.375|0\\.5|0\\.75|1|1\\.5|2|3|4|6)|:(?:0\\.25|0\\.5|1)t)?~?[()]{0,2}(?:\\[(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|up|down|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])(?:,(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|up|down|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])){0,5}\\])?){0,63}$"
+                },
+                "key": {
+                  "type": "integer",
+                  "minimum": -7,
+                  "maximum": 7
+                },
+                "clef": {
+                  "enum": ["G", "F", "C", "G8"]
+                },
+                "meter": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 16
+                  },
+                  "maxItems": 2,
+                  "minItems": 2
+                },
+                "bpm": {
+                  "type": "number",
+                  "minimum": 30,
+                  "maximum": 240
+                },
+                "groups": {
+                  "type": "array",
+                  "items": {
+                    "type": "number",
+                    "minimum": 0.25,
+                    "maximum": 4
+                  },
+                  "maxItems": 8,
+                  "minItems": 1
+                },
+                "words": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "maxLength": 12
+                  },
+                  "maxItems": 64,
+                  "minItems": 1
+                },
+                "ways": {
+                  "type": "array",
+                  "items": {
+                    "enum": ["listen", "touch", "play"]
+                  },
+                  "maxItems": 3,
+                  "minItems": 1
+                },
+                "exact": {
+                  "type": "boolean"
+                },
+                "unheard": {
+                  "type": "boolean"
+                },
+                "copy": {
+                  "type": "boolean"
+                }
+              }
+            },
+            "blow": {
+              "type": "object",
+              "required": ["seconds"],
+              "properties": {
+                "seconds": {
+                  "type": "number",
+                  "minimum": 1,
+                  "maximum": 20
+                },
+                "times": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 6
+                },
+                "note": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 127
+                },
+                "exact": {
+                  "type": "boolean"
+                },
+                "air": {
+                  "type": "boolean"
+                },
+                "shape": {
+                  "enum": ["even", "grow", "fade", "swell"]
+                },
+                "tuned": {
+                  "type": "boolean"
+                }
+              }
+            },
+            "clap": {
+              "type": "object",
+              "required": ["music"],
+              "properties": {
+                "music": {
+                  "type": "string",
+                  "pattern": "^(?:r|[A-G](?:##?|bb?)?[1-7])(?::(?:0\\.25|0\\.375|0\\.5|0\\.75|1|1\\.5|2|3|4|6)|:(?:0\\.25|0\\.5|1)t)?~?[()]{0,2}(?:\\[(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|up|down|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])(?:,(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|up|down|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])){0,5}\\])?(?: (?:\\| )?(?:r|[A-G](?:##?|bb?)?[1-7])(?::(?:0\\.25|0\\.375|0\\.5|0\\.75|1|1\\.5|2|3|4|6)|:(?:0\\.25|0\\.5|1)t)?~?[()]{0,2}(?:\\[(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|up|down|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])(?:,(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|up|down|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])){0,5}\\])?){0,63}$"
+                },
+                "key": {
+                  "type": "integer",
+                  "minimum": -7,
+                  "maximum": 7
+                },
+                "clef": {
+                  "enum": ["G", "F", "C", "G8"]
+                },
+                "meter": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 16
+                  },
+                  "maxItems": 2,
+                  "minItems": 2
+                },
+                "bpm": {
+                  "type": "number",
+                  "minimum": 30,
+                  "maximum": 240
+                },
+                "groups": {
+                  "type": "array",
+                  "items": {
+                    "type": "number",
+                    "minimum": 0.25,
+                    "maximum": 4
+                  },
+                  "maxItems": 8,
+                  "minItems": 1
+                },
+                "words": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "maxLength": 12
+                  },
+                  "maxItems": 64,
+                  "minItems": 1
+                },
+                "hush": {
+                  "type": "array",
+                  "items": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 64
+                  },
+                  "maxItems": 2,
+                  "minItems": 2
+                }
+              }
+            },
+            "both": {
+              "type": "object",
+              "required": ["music"],
+              "properties": {
+                "music": {
+                  "type": "string",
+                  "pattern": "^(?:r|[A-G](?:##?|bb?)?[1-7])(?::(?:0\\.25|0\\.375|0\\.5|0\\.75|1|1\\.5|2|3|4|6)|:(?:0\\.25|0\\.5|1)t)?~?[()]{0,2}(?:\\[(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|up|down|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])(?:,(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|up|down|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])){0,5}\\])?(?: (?:\\| )?(?:r|[A-G](?:##?|bb?)?[1-7])(?::(?:0\\.25|0\\.375|0\\.5|0\\.75|1|1\\.5|2|3|4|6)|:(?:0\\.25|0\\.5|1)t)?~?[()]{0,2}(?:\\[(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|up|down|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])(?:,(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|up|down|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])){0,5}\\])?){0,63}$"
+                },
+                "key": {
+                  "type": "integer",
+                  "minimum": -7,
+                  "maximum": 7
+                },
+                "clef": {
+                  "enum": ["G", "F", "C", "G8"]
+                },
+                "meter": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 16
+                  },
+                  "maxItems": 2,
+                  "minItems": 2
+                },
+                "bpm": {
+                  "type": "number",
+                  "minimum": 30,
+                  "maximum": 240
+                },
+                "groups": {
+                  "type": "array",
+                  "items": {
+                    "type": "number",
+                    "minimum": 0.25,
+                    "maximum": 4
+                  },
+                  "maxItems": 8,
+                  "minItems": 1
+                }
+              }
+            },
+            "spot": {
+              "type": "object",
+              "required": ["of"],
+              "properties": {
+                "ask": {
+                  "type": "string",
+                  "maxLength": 160,
+                  "minLength": 1
+                },
+                "of": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": ["music", "why"],
+                    "properties": {
+                      "music": {
+                        "type": "string",
+                        "pattern": "^(?:r|[A-G](?:##?|bb?)?[1-7])(?::(?:0\\.25|0\\.375|0\\.5|0\\.75|1|1\\.5|2|3|4|6)|:(?:0\\.25|0\\.5|1)t)?~?[()]{0,2}(?:\\[(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|up|down|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])(?:,(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|up|down|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])){0,5}\\])?(?: (?:\\| )?(?:r|[A-G](?:##?|bb?)?[1-7])(?::(?:0\\.25|0\\.375|0\\.5|0\\.75|1|1\\.5|2|3|4|6)|:(?:0\\.25|0\\.5|1)t)?~?[()]{0,2}(?:\\[(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|up|down|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])(?:,(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|up|down|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])){0,5}\\])?){0,63}$"
+                      },
+                      "key": {
+                        "type": "integer",
+                        "minimum": -7,
+                        "maximum": 7
+                      },
+                      "clef": {
+                        "enum": ["G", "F", "C", "G8"]
+                      },
+                      "meter": {
+                        "type": "array",
+                        "items": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 16
+                        },
+                        "maxItems": 2,
+                        "minItems": 2
+                      },
+                      "bpm": {
+                        "type": "number",
+                        "minimum": 30,
+                        "maximum": 240
+                      },
+                      "groups": {
+                        "type": "array",
+                        "items": {
+                          "type": "number",
+                          "minimum": 0.25,
+                          "maximum": 4
+                        },
+                        "maxItems": 8,
+                        "minItems": 1
+                      },
+                      "heard": {
+                        "type": "string",
+                        "pattern": "^(?:r|[A-G](?:##?|bb?)?[1-7])(?::(?:0\\.25|0\\.375|0\\.5|0\\.75|1|1\\.5|2|3|4|6)|:(?:0\\.25|0\\.5|1)t)?~?[()]{0,2}(?:\\[(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|up|down|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])(?:,(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|up|down|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])){0,5}\\])?(?: (?:\\| )?(?:r|[A-G](?:##?|bb?)?[1-7])(?::(?:0\\.25|0\\.375|0\\.5|0\\.75|1|1\\.5|2|3|4|6)|:(?:0\\.25|0\\.5|1)t)?~?[()]{0,2}(?:\\[(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|up|down|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])(?:,(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|up|down|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])){0,5}\\])?){0,63}$"
+                      },
+                      "bars": {
+                        "type": "array",
+                        "items": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 16
+                        },
+                        "maxItems": 4,
+                        "minItems": 1
+                      },
+                      "why": {
+                        "type": "string",
+                        "maxLength": 300,
+                        "minLength": 1
+                      }
+                    }
+                  },
+                  "maxItems": 8,
+                  "minItems": 1
+                }
+              }
+            },
+            "lines": {
+              "type": "object",
+              "required": ["music", "meter"],
+              "properties": {
+                "music": {
+                  "type": "string",
+                  "pattern": "^(?:r|[A-G](?:##?|bb?)?[1-7])(?::(?:0\\.25|0\\.375|0\\.5|0\\.75|1|1\\.5|2|3|4|6)|:(?:0\\.25|0\\.5|1)t)?~?[()]{0,2}(?:\\[(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|up|down|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])(?:,(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|up|down|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])){0,5}\\])?(?: (?:\\| )?(?:r|[A-G](?:##?|bb?)?[1-7])(?::(?:0\\.25|0\\.375|0\\.5|0\\.75|1|1\\.5|2|3|4|6)|:(?:0\\.25|0\\.5|1)t)?~?[()]{0,2}(?:\\[(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|up|down|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])(?:,(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|up|down|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])){0,5}\\])?){0,63}$"
+                },
+                "key": {
+                  "type": "integer",
+                  "minimum": -7,
+                  "maximum": 7
+                },
+                "clef": {
+                  "enum": ["G", "F", "C", "G8"]
+                },
+                "meter": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 16
+                  },
+                  "maxItems": 2,
+                  "minItems": 2
+                },
+                "bpm": {
+                  "type": "number",
+                  "minimum": 30,
+                  "maximum": 240
+                },
+                "groups": {
+                  "type": "array",
+                  "items": {
+                    "type": "number",
+                    "minimum": 0.25,
+                    "maximum": 4
+                  },
+                  "maxItems": 8,
+                  "minItems": 1
+                }
+              }
+            },
+            "ask": {
+              "type": "object",
+              "required": ["ask", "say"],
+              "properties": {
+                "ask": {
+                  "type": "string",
+                  "maxLength": 240,
+                  "minLength": 1
+                },
+                "say": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "maxLength": 120,
+                    "minLength": 1
+                  },
+                  "maxItems": 5,
+                  "minItems": 2
+                },
+                "why": {
+                  "type": "string",
+                  "maxLength": 300,
+                  "minLength": 1
+                },
+                "picture": {
+                  "type": "string",
+                  "pattern": "^lesson-[a-z0-9-]{1,23}$"
+                },
+                "music": {
+                  "type": "string",
+                  "pattern": "^(?:r|[A-G](?:##?|bb?)?[1-7])(?::(?:0\\.25|0\\.375|0\\.5|0\\.75|1|1\\.5|2|3|4|6)|:(?:0\\.25|0\\.5|1)t)?~?[()]{0,2}(?:\\[(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|up|down|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])(?:,(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|up|down|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])){0,5}\\])?(?: (?:\\| )?(?:r|[A-G](?:##?|bb?)?[1-7])(?::(?:0\\.25|0\\.375|0\\.5|0\\.75|1|1\\.5|2|3|4|6)|:(?:0\\.25|0\\.5|1)t)?~?[()]{0,2}(?:\\[(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|up|down|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])(?:,(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|up|down|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])){0,5}\\])?){0,63}$"
+                },
+                "key": {
+                  "type": "integer",
+                  "minimum": -7,
+                  "maximum": 7
+                },
+                "clef": {
+                  "enum": ["G", "F", "C", "G8"]
+                },
+                "meter": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 16
+                  },
+                  "maxItems": 2,
+                  "minItems": 2
+                },
+                "hear": {
+                  "type": "boolean"
+                },
+                "bpm": {
+                  "type": "number",
+                  "minimum": 30,
+                  "maximum": 240
+                }
+              }
+            },
+            "order": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["says"],
+                "properties": {
+                  "says": {
+                    "type": "string",
+                    "maxLength": 80,
+                    "minLength": 1
+                  },
+                  "picture": {
+                    "type": "string",
+                    "pattern": "^lesson-[a-z0-9-]{1,23}$"
+                  }
+                }
+              },
+              "maxItems": 6,
+              "minItems": 2
+            },
+            "check": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "maxLength": 120,
+                "minLength": 1
+              },
+              "maxItems": 6,
+              "minItems": 1
+            },
+            "staff": {
+              "type": "object",
+              "required": ["music"],
+              "properties": {
+                "music": {
+                  "type": "string",
+                  "pattern": "^(?:r|[A-G](?:##?|bb?)?[1-7])(?::(?:0\\.25|0\\.375|0\\.5|0\\.75|1|1\\.5|2|3|4|6)|:(?:0\\.25|0\\.5|1)t)?~?[()]{0,2}(?:\\[(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|up|down|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])(?:,(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|up|down|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])){0,5}\\])?(?: (?:\\| )?(?:r|[A-G](?:##?|bb?)?[1-7])(?::(?:0\\.25|0\\.375|0\\.5|0\\.75|1|1\\.5|2|3|4|6)|:(?:0\\.25|0\\.5|1)t)?~?[()]{0,2}(?:\\[(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|up|down|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])(?:,(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|up|down|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])){0,5}\\])?){0,63}$"
+                },
+                "key": {
+                  "type": "integer",
+                  "minimum": -7,
+                  "maximum": 7
+                },
+                "clef": {
+                  "enum": ["G", "F", "C", "G8"]
+                },
+                "meter": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 16
+                  },
+                  "maxItems": 2,
+                  "minItems": 2
+                },
+                "bpm": {
+                  "type": "number",
+                  "minimum": 30,
+                  "maximum": 240
+                },
+                "groups": {
+                  "type": "array",
+                  "items": {
+                    "type": "number",
+                    "minimum": 0.25,
+                    "maximum": 4
+                  },
+                  "maxItems": 8,
+                  "minItems": 1
+                },
+                "names": {
+                  "type": "boolean"
+                }
+              }
+            },
+            "place": {
+              "type": "object",
+              "properties": {
+                "notes": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 127
+                  },
+                  "maxItems": 8,
+                  "minItems": 1
+                },
+                "on": {
+                  "enum": ["staff", "keys"]
+                },
+                "names": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[A-G](#|b)?[4-5]$"
+                  },
+                  "maxItems": 8,
+                  "minItems": 2
+                },
+                "key": {
+                  "type": "integer",
+                  "minimum": -7,
+                  "maximum": 7
+                },
+                "secret": {
+                  "type": "boolean"
+                },
+                "exact": {
+                  "type": "boolean"
+                }
+              }
+            },
+            "drill": {
+              "type": "object",
+              "required": ["subject", "grade"],
+              "properties": {
+                "subject": {
+                  "enum": ["reading", "rhythm", "theory", "positions"]
+                },
+                "grade": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 5
+                },
+                "long": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 10
+                },
+                "only": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+                  },
+                  "maxItems": 6,
+                  "minItems": 1
+                },
+                "notes": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[A-G][2-7]$"
+                  },
+                  "maxItems": 2,
+                  "minItems": 2
+                }
+              }
+            },
+            "tell": {
+              "type": "object",
+              "required": ["music", "beats"],
+              "properties": {
+                "music": {
+                  "type": "string",
+                  "pattern": "^(?:r|[A-G](?:##?|bb?)?[1-7])(?::(?:0\\.25|0\\.375|0\\.5|0\\.75|1|1\\.5|2|3|4|6)|:(?:0\\.25|0\\.5|1)t)?~?[()]{0,2}(?:\\[(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|up|down|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])(?:,(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|up|down|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])){0,5}\\])?(?: (?:\\| )?(?:r|[A-G](?:##?|bb?)?[1-7])(?::(?:0\\.25|0\\.375|0\\.5|0\\.75|1|1\\.5|2|3|4|6)|:(?:0\\.25|0\\.5|1)t)?~?[()]{0,2}(?:\\[(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|up|down|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])(?:,(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|up|down|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])){0,5}\\])?){0,63}$"
+                },
+                "key": {
+                  "type": "integer",
+                  "minimum": -7,
+                  "maximum": 7
+                },
+                "clef": {
+                  "enum": ["G", "F", "C", "G8"]
+                },
+                "meter": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 16
+                  },
+                  "maxItems": 2,
+                  "minItems": 2
+                },
+                "bpm": {
+                  "type": "number",
+                  "minimum": 30,
+                  "maximum": 240
+                },
+                "groups": {
+                  "type": "array",
+                  "items": {
+                    "type": "number",
+                    "minimum": 0.25,
+                    "maximum": 4
+                  },
+                  "maxItems": 8,
+                  "minItems": 1
+                },
+                "by": {
+                  "type": "string",
+                  "maxLength": 80,
+                  "minLength": 1
+                },
+                "hear": {
+                  "type": "boolean"
+                },
+                "beats": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": ["says"],
+                    "properties": {
+                      "says": {
+                        "type": "string",
+                        "maxLength": 300,
+                        "minLength": 1
+                      },
+                      "notes": {
+                        "type": "array",
+                        "items": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 399
+                        },
+                        "maxItems": 64,
+                        "minItems": 1
+                      },
+                      "sign": {
+                        "enum": ["clef", "key", "meter"]
+                      },
+                      "hear": {
+                        "type": "boolean"
+                      }
+                    }
+                  },
+                  "maxItems": 12,
+                  "minItems": 1
+                },
+                "count": {
+                  "type": "boolean"
+                }
+              }
+            },
+            "mend": {
+              "type": "object",
+              "required": ["music"],
+              "properties": {
+                "music": {
+                  "type": "string",
+                  "pattern": "^(?:r|[A-G](?:##?|bb?)?[1-7])(?::(?:0\\.25|0\\.375|0\\.5|0\\.75|1|1\\.5|2|3|4|6)|:(?:0\\.25|0\\.5|1)t)?~?[()]{0,2}(?:\\[(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|up|down|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])(?:,(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|up|down|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])){0,5}\\])?(?: (?:\\| )?(?:r|[A-G](?:##?|bb?)?[1-7])(?::(?:0\\.25|0\\.375|0\\.5|0\\.75|1|1\\.5|2|3|4|6)|:(?:0\\.25|0\\.5|1)t)?~?[()]{0,2}(?:\\[(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|up|down|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])(?:,(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|up|down|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])){0,5}\\])?){0,63}$"
+                },
+                "key": {
+                  "type": "integer",
+                  "minimum": -7,
+                  "maximum": 7
+                },
+                "clef": {
+                  "enum": ["G", "F", "C", "G8"]
+                },
+                "meter": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 16
+                  },
+                  "maxItems": 2,
+                  "minItems": 2
+                },
+                "bpm": {
+                  "type": "number",
+                  "minimum": 30,
+                  "maximum": 240
+                },
+                "groups": {
+                  "type": "array",
+                  "items": {
+                    "type": "number",
+                    "minimum": 0.25,
+                    "maximum": 4
+                  },
+                  "maxItems": 8,
+                  "minItems": 1
+                },
+                "gather": {
+                  "type": "integer",
+                  "minimum": -7,
+                  "maximum": 7
+                }
+              }
+            },
+            "score": {
+              "type": "object",
+              "required": [],
+              "properties": {
+                "music": {
+                  "type": "string",
+                  "pattern": "^(?:r|[A-G](?:##?|bb?)?[1-7])(?::(?:0\\.25|0\\.375|0\\.5|0\\.75|1|1\\.5|2|3|4|6)|:(?:0\\.25|0\\.5|1)t)?~?[()]{0,2}(?:\\[(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|up|down|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])(?:,(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|up|down|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])){0,5}\\])?(?: (?:\\| )?(?:r|[A-G](?:##?|bb?)?[1-7])(?::(?:0\\.25|0\\.375|0\\.5|0\\.75|1|1\\.5|2|3|4|6)|:(?:0\\.25|0\\.5|1)t)?~?[()]{0,2}(?:\\[(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|up|down|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])(?:,(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|up|down|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])){0,5}\\])?){0,399}$"
+                },
+                "key": {
+                  "type": "integer",
+                  "minimum": -7,
+                  "maximum": 7
+                },
+                "clef": {
+                  "enum": ["G", "F", "C", "G8"]
+                },
+                "meter": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 16
+                  },
+                  "maxItems": 2,
+                  "minItems": 2
+                },
+                "bpm": {
+                  "type": "number",
+                  "minimum": 30,
+                  "maximum": 240
+                },
+                "groups": {
+                  "type": "array",
+                  "items": {
+                    "type": "number",
+                    "minimum": 0.25,
+                    "maximum": 4
+                  },
+                  "maxItems": 8,
+                  "minItems": 1
+                },
+                "rung": {
+                  "type": "string",
+                  "pattern": "^(rhythm|reading)\\.\\d{1,2}$"
+                },
+                "bars": {
+                  "type": "integer",
+                  "minimum": 2,
+                  "maximum": 16
+                },
+                "title": {
+                  "type": "string",
+                  "maxLength": 80,
+                  "minLength": 1
+                },
+                "by": {
+                  "type": "string",
+                  "maxLength": 80,
+                  "minLength": 1
+                },
+                "ways": {
+                  "type": "array",
+                  "items": {
+                    "enum": ["drum", "names", "keys"]
+                  },
+                  "maxItems": 3,
+                  "minItems": 1
+                },
+                "alone": {
+                  "type": "boolean"
+                }
+              }
+            },
+            "work": {
+              "type": "object",
+              "required": ["id", "meter"],
+              "properties": {
+                "music": {
+                  "type": "string",
+                  "pattern": "^(?:r|[A-G](?:##?|bb?)?[1-7])(?::(?:0\\.25|0\\.375|0\\.5|0\\.75|1|1\\.5|2|3|4|6)|:(?:0\\.25|0\\.5|1)t)?~?[()]{0,2}(?:\\[(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|up|down|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])(?:,(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|up|down|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])){0,5}\\])?(?: (?:\\| )?(?:r|[A-G](?:##?|bb?)?[1-7])(?::(?:0\\.25|0\\.375|0\\.5|0\\.75|1|1\\.5|2|3|4|6)|:(?:0\\.25|0\\.5|1)t)?~?[()]{0,2}(?:\\[(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|up|down|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])(?:,(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|up|down|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])){0,5}\\])?){0,63}$"
+                },
+                "key": {
+                  "type": "integer",
+                  "minimum": -7,
+                  "maximum": 7
+                },
+                "clef": {
+                  "enum": ["G", "F", "C", "G8"]
+                },
+                "meter": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 16
+                  },
+                  "maxItems": 2,
+                  "minItems": 2
+                },
+                "bpm": {
+                  "type": "number",
+                  "minimum": 30,
+                  "maximum": 240
+                },
+                "groups": {
+                  "type": "array",
+                  "items": {
+                    "type": "number",
+                    "minimum": 0.25,
+                    "maximum": 4
+                  },
+                  "maxItems": 8,
+                  "minItems": 1
+                },
+                "id": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+                },
+                "tap": {
+                  "type": "boolean"
+                }
+              }
+            },
+            "versus": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["name", "says", "music", "meter"],
+                "properties": {
+                  "music": {
+                    "type": "string",
+                    "pattern": "^(?:r|[A-G](?:##?|bb?)?[1-7])(?::(?:0\\.25|0\\.375|0\\.5|0\\.75|1|1\\.5|2|3|4|6)|:(?:0\\.25|0\\.5|1)t)?~?[()]{0,2}(?:\\[(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|up|down|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])(?:,(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|up|down|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])){0,5}\\])?(?: (?:\\| )?(?:r|[A-G](?:##?|bb?)?[1-7])(?::(?:0\\.25|0\\.375|0\\.5|0\\.75|1|1\\.5|2|3|4|6)|:(?:0\\.25|0\\.5|1)t)?~?[()]{0,2}(?:\\[(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|up|down|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])(?:,(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|up|down|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])){0,5}\\])?){0,63}$"
+                  },
+                  "key": {
+                    "type": "integer",
+                    "minimum": -7,
+                    "maximum": 7
+                  },
+                  "clef": {
+                    "enum": ["G", "F", "C", "G8"]
+                  },
+                  "meter": {
+                    "type": "array",
+                    "items": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 16
+                    },
+                    "maxItems": 2,
+                    "minItems": 2
+                  },
+                  "bpm": {
+                    "type": "number",
+                    "minimum": 30,
+                    "maximum": 240
+                  },
+                  "groups": {
+                    "type": "array",
+                    "items": {
+                      "type": "number",
+                      "minimum": 0.25,
+                      "maximum": 4
+                    },
+                    "maxItems": 8,
+                    "minItems": 1
+                  },
+                  "name": {
+                    "type": "string",
+                    "maxLength": 30,
+                    "minLength": 1
+                  },
+                  "says": {
+                    "type": "string",
+                    "maxLength": 300,
+                    "minLength": 1
+                  }
+                }
+              },
+              "maxItems": 3,
+              "minItems": 2
+            },
+            "sort": {
+              "type": "object",
+              "required": ["ask", "say", "of"],
+              "properties": {
+                "ask": {
+                  "type": "string",
+                  "maxLength": 160,
+                  "minLength": 1
+                },
+                "say": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "maxLength": 60,
+                    "minLength": 1
+                  },
+                  "maxItems": 4,
+                  "minItems": 2
+                },
+                "of": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": ["is", "why"],
+                    "properties": {
+                      "music": {
+                        "type": "string",
+                        "pattern": "^(?:r|[A-G](?:##?|bb?)?[1-7])(?::(?:0\\.25|0\\.375|0\\.5|0\\.75|1|1\\.5|2|3|4|6)|:(?:0\\.25|0\\.5|1)t)?~?[()]{0,2}(?:\\[(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|up|down|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])(?:,(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|up|down|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])){0,5}\\])?(?: (?:\\| )?(?:r|[A-G](?:##?|bb?)?[1-7])(?::(?:0\\.25|0\\.375|0\\.5|0\\.75|1|1\\.5|2|3|4|6)|:(?:0\\.25|0\\.5|1)t)?~?[()]{0,2}(?:\\[(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|up|down|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])(?:,(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|up|down|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])){0,5}\\])?){0,63}$"
+                      },
+                      "key": {
+                        "type": "integer",
+                        "minimum": -7,
+                        "maximum": 7
+                      },
+                      "clef": {
+                        "enum": ["G", "F", "C", "G8"]
+                      },
+                      "meter": {
+                        "type": "array",
+                        "items": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 16
+                        },
+                        "maxItems": 2,
+                        "minItems": 2
+                      },
+                      "bpm": {
+                        "type": "number",
+                        "minimum": 30,
+                        "maximum": 240
+                      },
+                      "groups": {
+                        "type": "array",
+                        "items": {
+                          "type": "number",
+                          "minimum": 0.25,
+                          "maximum": 4
+                        },
+                        "maxItems": 8,
+                        "minItems": 1
+                      },
+                      "work": {
+                        "type": "string",
+                        "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+                      },
+                      "hear": {
+                        "type": "boolean"
+                      },
+                      "why": {
+                        "type": "string",
+                        "maxLength": 300,
+                        "minLength": 1
+                      },
+                      "is": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 3
+                      }
+                    }
+                  },
+                  "maxItems": 12,
+                  "minItems": 2
+                }
+              }
+            },
+            "write": {
+              "type": "object",
+              "required": ["meter", "bars", "figures"],
+              "properties": {
+                "meter": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 16
+                  },
+                  "maxItems": 2,
+                  "minItems": 2
+                },
+                "bars": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 8
+                },
+                "figures": {
+                  "type": "array",
+                  "items": {
+                    "type": "number",
+                    "minimum": -4,
+                    "maximum": 6
+                  },
+                  "maxItems": 10,
+                  "minItems": 1
+                },
+                "given": {
+                  "type": "array",
+                  "items": {
+                    "type": "number",
+                    "minimum": -4,
+                    "maximum": 6
+                  },
+                  "maxItems": 32,
+                  "minItems": 1
+                },
+                "like": {
+                  "type": "string",
+                  "pattern": "^(?:r|[A-G](?:##?|bb?)?[1-7])(?::(?:0\\.25|0\\.375|0\\.5|0\\.75|1|1\\.5|2|3|4|6)|:(?:0\\.25|0\\.5|1)t)?~?[()]{0,2}(?:\\[(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|up|down|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])(?:,(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|up|down|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])){0,5}\\])?(?: (?:\\| )?(?:r|[A-G](?:##?|bb?)?[1-7])(?::(?:0\\.25|0\\.375|0\\.5|0\\.75|1|1\\.5|2|3|4|6)|:(?:0\\.25|0\\.5|1)t)?~?[()]{0,2}(?:\\[(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|up|down|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])(?:,(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|up|down|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])){0,5}\\])?){0,63}$"
+                },
+                "notes": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[A-G](#|b)?[2-7]$"
+                  },
+                  "maxItems": 10,
+                  "minItems": 2
+                },
+                "key": {
+                  "type": "integer",
+                  "minimum": -7,
+                  "maximum": 7
+                },
+                "clef": {
+                  "enum": ["G", "F", "C", "G8"]
+                },
+                "bpm": {
+                  "type": "number",
+                  "minimum": 30,
+                  "maximum": 240
+                },
+                "across": {
+                  "type": "boolean"
+                }
+              }
+            },
+            "recap": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["ask", "say"],
+                "properties": {
+                  "ask": {
+                    "type": "string",
+                    "maxLength": 240,
+                    "minLength": 1
+                  },
+                  "say": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "maxLength": 120,
+                      "minLength": 1
+                    },
+                    "maxItems": 5,
+                    "minItems": 2
+                  },
+                  "why": {
+                    "type": "string",
+                    "maxLength": 300,
+                    "minLength": 1
+                  },
+                  "picture": {
+                    "type": "string",
+                    "pattern": "^lesson-[a-z0-9-]{1,23}$"
+                  },
+                  "music": {
+                    "type": "string",
+                    "pattern": "^(?:r|[A-G](?:##?|bb?)?[1-7])(?::(?:0\\.25|0\\.375|0\\.5|0\\.75|1|1\\.5|2|3|4|6)|:(?:0\\.25|0\\.5|1)t)?~?[()]{0,2}(?:\\[(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|up|down|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])(?:,(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|up|down|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])){0,5}\\])?(?: (?:\\| )?(?:r|[A-G](?:##?|bb?)?[1-7])(?::(?:0\\.25|0\\.375|0\\.5|0\\.75|1|1\\.5|2|3|4|6)|:(?:0\\.25|0\\.5|1)t)?~?[()]{0,2}(?:\\[(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|up|down|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])(?:,(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|up|down|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])){0,5}\\])?){0,63}$"
+                  },
+                  "key": {
+                    "type": "integer",
+                    "minimum": -7,
+                    "maximum": 7
+                  },
+                  "clef": {
+                    "enum": ["G", "F", "C", "G8"]
+                  },
+                  "meter": {
+                    "type": "array",
+                    "items": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 16
+                    },
+                    "maxItems": 2,
+                    "minItems": 2
+                  },
+                  "hear": {
+                    "type": "boolean"
+                  },
+                  "bpm": {
+                    "type": "number",
+                    "minimum": 30,
+                    "maximum": 240
+                  },
+                  "back": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+                  }
+                }
+              },
+              "maxItems": 10,
+              "minItems": 2
+            }
+          }
+        },
+        "maxItems": 30
+      }
+    },
+    "speech": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[a-z]{2,3}$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "propertyNames": {
+          "type": "string",
+          "maxLength": 500,
+          "minLength": 1
+        },
+        "additionalProperties": {
+          "type": "string",
+          "maxLength": 700,
+          "minLength": 1
+        }
+      }
+    }
+  }
+}

@@ -16,6 +16,7 @@ export interface Step {
   /** only these: of a `recall`, or the part of the work that is read today */ bars?: [number, number];
   rate?: number;
   /** which of the strands of the teacher it is (core/teaching.ts); its `kind` is then `technique` */ strand?: string;
+  /** and of what goes on beside the course, if it is a goal of these weeks (core/growth.ts) */ thread?: string;
 }
 /** An exercise of a strand, for the class of today */
 export interface Turn {
@@ -23,6 +24,7 @@ export interface Turn {
   piece: string;
   share?: number;
   room?: number;
+  thread?: string;
 }
 export const MINUTES = [10, 20, 30, 45, 60];
 
@@ -80,6 +82,7 @@ export function plan(
       ...own.map((x) => ({
         kind: 'technique' as const,
         strand: x.strand,
+        ...(x.thread && { thread: x.thread }),
         piece: x.piece,
         minutes: long(weigh(x)),
       })),

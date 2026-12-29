@@ -12,7 +12,8 @@ import {
   askedIn,
   chapters,
   courseTitle,
-  openBook,
+  opened,
+  openYear,
   proved,
   sheetFor,
   topOf,
@@ -25,7 +26,7 @@ import Teacher from '../Teacher.vue';
 /** The exam of a whole course: its parts, which of them are done, and what each one asks for. In any order, and on as many days as one likes. */
 const p = defineProps<{ grade: Grade }>();
 onMounted(() => {
-  void openBook().catch(() => {});
+  void openYear(p.grade).catch(() => {});
   void warmUp();
 });
 const paper = ref(false),
@@ -50,7 +51,9 @@ const parts = computed(() =>
         rhythm: t('The rhythm of a whole score, {0} of 2', n),
       }[kind],
       says: {
-        theory: t('{0} questions about everything in the course', askedIn(p.grade).long),
+        theory: opened(p.grade)
+          ? t('{0} questions about everything in the course', askedIn(p.grade).long)
+          : '',
         writing:
           p.grade > 1
             ? t('Notes on the stave, and what a signature changes')

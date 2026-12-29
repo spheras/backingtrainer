@@ -8,11 +8,12 @@ import type { Clef } from './snippet';
 import type { Brought, Written } from './exam/brought';
 import { db, getKV, setKV } from './db';
 import { pull, Trouble } from './door';
-import { mp3Seconds, Refused, speechOf, teacherOf, TUTOR, webpSize } from './guard';
+import { mp3Seconds, pagesOf, Refused, speechOf, teacherOf, TUTOR, webpSize, type Pages } from './guard';
 import { lang, t } from './i18n';
 import { RULES, type Rules } from './lesson';
 import type { Profile } from './types';
 import type { Plan, Practice } from './teaching';
+import type { Thread } from './growth';
 import { WORDS, type Occasion } from './words';
 
 /**
@@ -51,6 +52,7 @@ export interface Lesson {
   /** what it is for, if it is not a class: something to be repeated, homework of another day, or a review */ is?: Time;
   /** the topics of theory that it takes for granted (core/academy/course.json) */ needs?: string[];
   steps?: Page[];
+  /** they are in `lessons-<this number>.json`, which is brought when one of its lessons is opened */ pages?: number;
   /** where the fingers rest in it, if the instrument does not say it */ hands?: Hands;
   /** the notes that are learnt in it, as they sound */ notes?: number[];
   /** played by ear with the teacher at the end; its notes, if they are not all that are known, home first */ game?: {
@@ -256,6 +258,7 @@ export interface Instrument {
 }
 /** teacher.json, as it is checked by core/guard.ts */
 export interface Script {
+  /** what goes on beside the course (core/growth.ts) */ growth?: Thread[];
   /** what a class is made of, and each day of the week (core/teaching.ts) */ plan?: Plan;
   name: string;
   says: string;
@@ -343,6 +346,20 @@ function told(l: Library, k: Kept): Teacher {
     })),
     ...(s.plan && {
       plan: { ...s.plan, strands: s.plan.strands.map((y) => ({ ...y, title: x(y.title), why: x(y.why) })) },
+    }),
+    ...(s.growth && {
+      growth: s.growth.map((g) => ({
+        ...g,
+        title: x(g.title),
+        why: x(g.why),
+        steps: g.steps.map((r) => ({
+          ...r,
+          title: x(r.title),
+          aim: x(r.aim),
+          sign: x(r.sign),
+          practice: r.practice.map((y) => (y.startsWith('x.') ? y : id(y))),
+        })),
+      })),
     }),
     course: s.course.map((u) => ({
       ...u,
@@ -536,12 +553,50 @@ async function file(id: string, f: string): Promise<ArrayBuffer> {
     c = await box(id),
     hit = await c?.match(url);
   if (hit) return hit.arrayBuffer();
-  const kind = f.slice(f.lastIndexOf('.') + 1) as 'webp' | 'mp3' | 'glb',
+  const kind = f.slice(f.lastIndexOf('.') + 1) as 'webp' | 'mp3' | 'glb' | 'json',
     b = await pull(`${l.url}teacher/${f}?v=${k.revision}`, TUTOR[kind], { bytes: k.files[f] });
   await c
     ?.put(url, new Response(b.slice(0), { headers: { 'content-length': String(b.byteLength) } }))
     .catch(() => {});
   return b;
+}
+/* The pages of the lessons: a year of them weighs as much as the rest of the app, so each year waits for its first lesson */
+const years = shallowRef<Record<string, Pages>>({}),
+  yearOf = (id: string, l: Lesson) => `${id}/${kept.value[id]?.revision}/${l.pages}`;
+/** Brings those of a lesson, with the others of its year */
+export async function openPages(id: string, l: Lesson): Promise<void> {
+  const k = yearOf(id, l);
+  if (!l.pages || years.value[k]) return;
+  const x = pagesOf(await file(id, `lessons-${l.pages}.json`));
+  years.value = { ...years.value, [k]: x };
+}
+/** The pages of a lesson of the teacher at hand, in the language of the app; undefined while they are not here */
+export function stepsOf(l: Lesson): Page[] | undefined {
+  if (!l.pages) return l.steps ?? [];
+  const id = teacherId.value,
+    y = years.value[yearOf(id, l)],
+    own = libraries.value.find((z) => z.id === id)?.languages[0] === lang.value,
+    say = own ? undefined : (y?.speech?.[lang.value] ?? y?.speech?.en),
+    find = (k: string) => (say && Object.hasOwn(say, k) ? say[k] : undefined);
+  return y && (y.lessons[l.id] ?? []).map((p) => pageIn(p, (s) => find(`${l.id}|${s}`) ?? find(s) ?? s));
+}
+/** With nothing else to do, the years that are not here are brought to be kept, so that a lesson opens without a connection */
+let stocking = false;
+async function stock(id: string) {
+  const c = await box(id),
+    line = (navigator as { connection?: { saveData?: boolean } }).connection;
+  if (!c || stocking || line?.saveData) return;
+  stocking = true;
+  try {
+    for (const f of Object.keys(kept.value[id]?.files ?? {}).filter((x) => x.startsWith('lessons-'))) {
+      await new Promise((ok) => setTimeout(ok, 4000));
+      await file(id, f);
+    }
+  } catch {
+    // another day
+  } finally {
+    stocking = false;
+  }
 }
 /** The instrument that can be turned, for whoever asks for it; undefined if there is none */
 export const solidOf = (id: string) =>
@@ -604,6 +659,7 @@ export function dress(id: string): Promise<void> {
       looks[id] = Object.fromEntries(await Promise.all(first.map(one)));
       const rest = await Promise.all(all.filter((f) => !first.includes(f)).map(one));
       looks[id] = { ...looks[id], ...Object.fromEntries(rest) };
+      if (id === teacherId.value && mine.value) void stock(id);
     })();
     dressing.set(id, p);
     p.catch(() => dressing.delete(id)); // without a connection it will be another time

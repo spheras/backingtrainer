@@ -293,8 +293,10 @@ library.json      who makes it, licence, languages, and a mark that changes with
 index.json        one card for each piece
 es.json …         the texts in each of the other languages (optional)
 <piece>/          piece.json  score.musicxml  [score2.musicxml]  [backing.mp3]  [guide.mp3]  [sample.mp3]
-teacher/          teacher.json  [es.json …]  face.webp  [….webp]  [voice.mp3]  [line.mp3]   (optional)
+teacher/          teacher.json  [es.json …]  [lessons-1.json …]  face.webp  [….webp]  [voice.mp3]  [line.mp3]   (optional)
 ```
+
+The pages of the lessons of a teacher are the heaviest thing there is, so `build` takes them out of `teacher.json` and leaves them by levels, `lessons-1.json` to `lessons-5.json`, each with its translations: the app brings a year when its first lesson is opened. In your folder it is all together, and there is nothing to do.
 
 The rules are JSON Schemas, and they are inside `library.py` (`python library.py schemas FOLDER` writes them down): the app applies those very rules to whatever it opens. If you make libraries with a program of your own, `python library.py check` is what decides. Tutti Academy's own pieces are published in this same format.
 

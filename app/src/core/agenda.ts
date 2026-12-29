@@ -1,5 +1,6 @@
 import { computed } from 'vue';
 import { isDrill } from './drills';
+import { asked, talk } from './goals';
 import { proposed } from './honours';
 import { due, titled } from './examiner';
 import { lang, t } from './i18n';
@@ -76,6 +77,7 @@ export type Item = {
   | { is: 'lesson'; lesson: Lesson }
   | { is: 'step'; step: Step }
   | { is: 'exam'; id: string }
+  | { is: 'growth' }
   | { is: 'theory'; to: Partial<Route> }
 );
 const EXAM = 5;
@@ -191,6 +193,10 @@ export const agenda = computed<Item[]>(() => {
     ...theory.value,
     ...learn,
     ...steps,
+    // Besides the course: what we look after, and whether it is there already
+    ...(talk.value
+      ? [{ is: 'growth', key: 'growth', ...talk.value, minutes: 2, done: x.skip.includes('growth') } as Item]
+      : []),
     ...(e
       ? [
           {
@@ -207,7 +213,7 @@ export const agenda = computed<Item[]>(() => {
   ];
 });
 /** An exam is offered, and a class is over without it */
-export const must = computed(() => agenda.value.filter((x) => x.is !== 'exam'));
+export const must = computed(() => agenda.value.filter((x) => x.is !== 'exam' && x.is !== 'growth'));
 export const nextItem = computed(() => must.value.find((x) => !x.done) ?? null);
 export const begun = computed(() => must.value.some((x) => x.done));
 export const total = computed(() => must.value.reduce((a, x) => a + x.minutes, 0));
@@ -228,6 +234,10 @@ export async function start(x: Item, then = false) {
   if (x.is === 'lesson')
     return to({ learn: x.lesson.id, lesson: true, piece: null, stand: false, loop: null });
   if (x.is === 'exam') return to({ exam: x.id });
+  if (x.is === 'growth') {
+    asked.value = true;
+    return to({ piece: null, stand: false, loop: null, learn: null });
+  }
   if (x.is === 'theory') return to({ ...x.to, piece: null, stand: false, loop: null, learn: null });
   const id = x.is === 'task' ? x.task.piece : x.step.piece,
     bars = x.is === 'task' ? x.task.bars : x.step.bars;
@@ -246,7 +256,7 @@ export async function start(x: Item, then = false) {
 export async function pass(x: Item) {
   await settle();
   const what = x.is === 'step' ? x.step.piece : x.is;
-  if (x.is === 'step' || x.is === 'theory') await (x.done ? unskip : skip)(what);
+  if (x.is === 'step' || x.is === 'theory' || x.is === 'growth') await (x.done ? unskip : skip)(what);
   if (x.is === 'lesson') await swapLesson(x.lesson.id);
 }
 

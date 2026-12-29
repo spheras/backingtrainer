@@ -18,6 +18,9 @@ OLD = os.environ.get(
 )  # the path of another Chromium: old tablets have old ones
 ROOT = Path(__file__).resolve().parent.parent
 CONTENT = ROOT / "public/content"
+sys.path.insert(0, str(ROOT.parent / "tools/bt"))
+import library as LIB  # noqa: E402
+
 SHOTS = Path(sys.argv[1]) if len(sys.argv) > 1 and "/" in sys.argv[1] else None
 
 
@@ -36,6 +39,15 @@ FLUTE = next(
     ),
     Path("tutti-flute/site"),
 )
+
+
+def whole(site):
+    "(teacher.json, es.json) of a library that is built, with the pages of its lessons in their places again"
+    d, files = Path(site) / "teacher", {}
+    for x in d.glob("*.json"):
+        files[x.name] = x.read_bytes()
+    x = LIB.joined(files)
+    return json.loads(x["teacher.json"]), json.loads(x.get("es.json", b"{}"))
 
 
 def spanish(lent=False):
@@ -138,9 +150,35 @@ class App:
 
     def academy(s, course, es):
         "the course of the head of the academy, instead of that of the app"
-        for name, x in (("course", course), ("es", es)):
+        year = {l: u["grade"] for u in course["units"] for l in u["lessons"]}
+        bare = [
+            {**u, "test": {k: v for k, v in u["test"].items() if k != "questions"}}
+            if "test" in u
+            else u
+            for u in course["units"]
+        ]
+        names = [
+            {k: v for k, v in l.items() if k != "steps"} for l in course["lessons"]
+        ]
+        parts = [("theory", {"units": bare, "lessons": names, "es": es})]
+        for n in range(1, 6):
+            steps = {
+                l["id"]: l["steps"]
+                for l in course["lessons"]
+                if year.get(l["id"]) == n and "steps" in l
+            }
+            asked = {
+                u["id"]: u["test"]["questions"]
+                for u in course["units"]
+                if u["grade"] == n and "questions" in u.get("test", {})
+            }
+            parts.append(
+                (f"theory-{n}", {"steps": steps, "questions": asked, "es": es})
+            )
+        for name, x in parts:
+            # Its mark has eight letters: “theory-*” would be those of the years too
             s.c.route(
-                f"**/assets/{name}-*.js",
+                re.compile(rf"/assets/{name}-[\w-]{{8}}\.js"),
                 lambda r, _, b=f"export default {json.dumps(x)}": r.fulfill(
                     body=b, content_type="text/javascript"
                 ),
@@ -3980,7 +4018,7 @@ def nursery(a):
     assert "Leo" in says() and "Aurelia" in says(), says()
     assert g.locator("nav button").count() == 5
     fits(a, "nursery-home")
-    course = json.loads((FLUTE / "teacher/teacher.json").read_text("utf-8"))
+    course = whole(FLUTE)[0]
     own = {x["id"]: x for x in course["lessons"]}
     unit = course["course"][0]
     todo = unit["lessons"]
@@ -4093,7 +4131,7 @@ def nursery(a):
 
 def recorder():
     "another teacher, for another instrument, with hardly anything of their own: the drawings of Aurelia, two words and one unit"
-    t = json.loads((FLUTE / "teacher/teacher.json").read_text("utf-8"))
+    t = whole(FLUTE)[0]
     own = {
         "name": "Bruno",
         "says": "Easy tunes to play in class.",
@@ -4166,8 +4204,8 @@ def whole_class(a):
     a.flute()
     a.enter(teacher=True)
     g = a.g
-    course = json.loads((FLUTE / "teacher/teacher.json").read_text("utf-8"))
-    es = json.loads((FLUTE / "teacher/es.json").read_text("utf-8"))
+    course = whole(FLUTE)[0]
+    es = whole(FLUTE)[1]
     own = next(x for x in course["lessons"] if x["id"] == "two-big-beats")
     g.click("text=Por mi cuenta")
     g.click(".row:has-text('Sus notas, una por una, y las lecciones')")
@@ -4258,8 +4296,8 @@ def lesson(a):
     g.click("text=De momento no")
     g.click(".btn:has-text('Empezamos')")
     g.wait_for_selector(".plan li.lesson")
-    course = json.loads((FLUTE / "teacher/teacher.json").read_text("utf-8"))
-    es = json.loads((FLUTE / "teacher/es.json").read_text("utf-8"))
+    course = whole(FLUTE)[0]
+    es = whole(FLUTE)[1]
     own = {x["id"]: x for x in course["lessons"]}
     first = [own[i] for i in course["course"][0]["lessons"]]
     only_hers(a)
@@ -4978,7 +5016,7 @@ def doing(a):
     "a lesson that is done and not read: hands, keys to touch, a tune in three times, air, rhythm, questions, cards, a list, and the stave"
     g = a.g
     site = FLUTE.parent.parent / "tutti-melodica/site"
-    script = json.loads((site / "teacher/teacher.json").read_text("utf-8"))
+    script = whole(site)[0]
     hand = {"right": ["g4", "a4", "b4", "c5", "d5"]}
     steps = [
         {"says": "Look.", "show": {"press": ["g4"]}},
@@ -5338,9 +5376,7 @@ def school(a):
     assert "Las tres primeras notas" in unit_of(g)
 
     # The first time with notes, which recorder one has. The F is not the same in the two of them
-    course = json.loads(
-        (beside["recorder"] / "teacher/teacher.json").read_text("utf-8")
-    )
+    course = whole(beside["recorder"])[0]
     own = {x["id"]: x for x in course["lessons"]}
     before = [bool(own[i].get("notes")) for i in course["course"][0]["lessons"]]
     only_hers(a)
@@ -5942,8 +5978,8 @@ def exam(a):
     by_oneself(g, "Exámenes")
     fits(a, "exam-hall")
     assert g.locator(".gr button").count() == 20
-    teacher = json.loads((FLUTE / "teacher/teacher.json").read_text("utf-8"))
-    es = json.loads((FLUTE / "teacher/es.json").read_text("utf-8"))
+    teacher = whole(FLUTE)[0]
+    es = whole(FLUTE)[1]
 
     def take(answers=None):
         g.evaluate("__dice(7)")

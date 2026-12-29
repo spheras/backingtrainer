@@ -213,7 +213,7 @@ function sung(o: Order, long: number): Line {
         } else if (!tied && (i || j)) walk();
         // Nothing is tied to what comes again: it may be another note
         tied = x.endsWith('~') && !middle;
-        const breath = j === notes.length - 1 && i % 4 === 3 && !tied ? '[breath]' : '';
+        const breath = j === notes.length - 1 && i % 2 === 1 && !tied ? '[breath]' : '';
         return pool[k] + (middle ? x.slice(2).replace('~', '') : x.slice(2)) + breath;
       });
     first = [...first, { text, k }];
@@ -320,6 +320,7 @@ export type Wanted = (typeof WANTED)[number];
 export interface Has {
   /** learnt in the last lesson with notes, and the ones they have beside them */ new: string[];
   /** all of them, home first */ known: string[];
+  /** those of the other days (`hasIn`, in teaching.ts) */ other?: string[];
   /** those of the place that resists, one after another; none, if nothing does */ hard: string[];
 }
 /** `x.change.new.legato` -> `x.change.B4-C5.legato`; the ones that are already whole, as they are; null, if there is nothing to make it with */

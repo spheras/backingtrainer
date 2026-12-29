@@ -124,6 +124,7 @@ NOTE["additionalItems"] = False
 NOTES = many(NOTE, 30000)
 PARTS = ("sound", "technique", "recall", "study", "work", "friend")  # of a class
 SAID = {"title": text(120, 1), "subtitle": text(160), "about": text(1500)}
+BOOK = re.compile(r"lessons-\d+\.json")  # pages of a teacher that `build` has put apart
 FILE = r"^[a-z][a-z0-9-]{0,30}\.(json|webp|mp3|glb)$"
 HAND = many(
     like("^([a-z0-9][a-z0-9-]{0,15})?$"), 5, 5
@@ -333,6 +334,26 @@ TIME = {
 }  # what a lesson is for; a class, if it does not say it
 COURSE_OF = {k: g for g, l in THEORY.items() for k in l}
 
+SIDES = (
+    "high low keys fingers rhythm leaps stamina".split()
+)  # of playing, as the app measures them: core/skills.ts
+
+PAGE = many(
+    record(
+        "says",
+        says=text(300, 1),
+        id=like(NAME),  # for whoever comes back to it (`recap`)
+        part=text(60, 1),  # a new part of the lesson begins here
+        picture=like(PIC),
+        hands=HANDS,
+        help=many(  # what may go wrong, as the student would say it, and what is to be done
+            record("if do", **{"if": text(60, 1), "do": text(300, 1)}), 4, 1
+        ),
+        **DOING,
+    ),
+    PAGES,
+)
+
 SCHEMAS = {
     "library": record(
         "format schema id name by contact languages licence revision pieces",
@@ -357,7 +378,7 @@ SCHEMAS = {
             files={
                 "type": "object",
                 "propertyNames": like(FILE),
-                "additionalProperties": number(1, MB, "integer"),
+                "additionalProperties": number(1, 4 * MB, "integer"),
             },
         ),
     ),
@@ -548,6 +569,31 @@ SCHEMAS = {
                 many(like(NAME), 8, 1), 7, 1
             ),  # the strands of the first class of the week, of the second…
         ),
+        growth=many(  # what goes on beside the course, for years: docs/design/growth.md
+            record(
+                "id strand title why steps",
+                id=like(NAME),
+                strand=like(NAME),  # the one of `plan` that it hangs from
+                title=text(40, 1),
+                why=text(240, 1),
+                sides=many({"enum": SIDES}, 7, 1),  # what it makes better, of what the app can measure
+                steps=many(
+                    record(
+                        "id title aim sign from practice",
+                        id=like(NAME),
+                        title=text(80, 1),
+                        aim=text(240, 1),  # what one will be able to do
+                        sign=text(240, 1),  # how one knows that it is there, alone and at home
+                        **{"from": like(NAME)},  # the unit that teaches its notes
+                        practice=many(like(ID), 12, 1),
+                    ),
+                    20,
+                    1,
+                ),
+            ),
+            16,
+            1,
+        ),
         course=many(
             record(
                 "id level title aim sound technique studies works",
@@ -594,21 +640,10 @@ SCHEMAS = {
                 title=text(80, 1),
                 **{"is": TIME},
                 needs=many({"enum": [*COURSE_OF]}, 6, 1),  # the theory that it takes for granted
-                steps=many(
-                    record(
-                        "says",
-                        says=text(300, 1),
-                        id=like(NAME),  # for whoever comes back to it (`recap`)
-                        part=text(60, 1),  # a new part of the lesson begins here
-                        picture=like(PIC),
-                        hands=HANDS,
-                        help=many(  # what may go wrong, as the student would say it, and what is to be done
-                            record("if do", **{"if": text(60, 1), "do": text(300, 1)}), 4, 1
-                        ),
-                        **DOING,
-                    ),
-                    PAGES,
-                ),
+                steps=PAGE,
+                pages=number(
+                    1, 40, "integer"
+                ),  # they are in lessons-<this number>.json: `build` parts a course so
                 hands=HANDS,  # where the fingers rest in this lesson, if the instrument does not say it
                 notes=many(PITCH, 12, 1),  # the ones that are learnt in it
                 game=record(  # played by ear with the teacher at the end
@@ -760,6 +795,17 @@ SCHEMAS = {
         "additionalProperties": text(700, 1),
     },
 }
+SCHEMAS["lessons"] = (
+    record(  # the pages of some lessons of a teacher, and how they are said in other languages
+        "lessons",
+        lessons=table(PAGE),
+        speech={
+            "type": "object",
+            "propertyNames": like("^[a-z]{2,3}$"),
+            "additionalProperties": SCHEMAS["speech"],
+        },
+    )
+)
 SCHEMAS["index"] = record(
     "pieces",
     pieces=many(SCHEMAS["card"], 3000),
@@ -1567,7 +1613,59 @@ class Piece:
 
 # ── The teacher ─────────────────────────────────────────────────────────────────────────────────
 
-DRILL = re.compile(r"x\.[a-z]+\d?\.[A-G][bs]?\.[a-z]+\d?\.[1235]\.[a-z]+\d?")
+# The exercises of the app (app/src/core/drills.ts, and a test there sees that they are the same): “x.scale.Bb.major.1.legato” is its kind, its
+# key, its mode, how far it goes and how it is tongued. For each kind, which modes, which spans and which ways there are; for each mode, its keys
+DRILLS = json.loads("""{"kinds": {
+ "long": ["major minor","5 1 2","tongued"],
+ "swell": ["major minor","5 1 2","tongued"],
+ "semitones": ["chromatic","5 1","legato"],
+ "octaves": ["major minor","5 1","legato"],
+ "scale": ["major minor harmonic melodic chromatic pentatonic minorpent blues whole","5 1 2 3","tongued legato slur2 three1 one3 two2 off staccato double"],
+ "arpeggio": ["major minor dom7 dim7","1 2 3","tongued legato slur2 three1 one3 two2 off staccato double"],
+ "broken": ["major minor dom7 dim7","1 2","tongued legato slur3 two1 one2 staccato"],
+ "thirds": ["major minor harmonic melodic","1 2","tongued legato slur2 three1 one3 two2 off staccato double"],
+ "fourths": ["major minor harmonic melodic","1 2","tongued legato slur2 three1 one3 two2 off staccato double"],
+ "sixths": ["major minor harmonic melodic","1 2","tongued legato slur2 three1 one3 two2 off staccato double"],
+ "threes": ["major minor harmonic melodic","1 2","tongued legato slur3 two1 one2 staccato"],
+ "fours": ["major minor harmonic melodic","1 2","tongued legato slur2 three1 one3 two2 off staccato double"],
+ "fives": ["major minor harmonic melodic","1 2","tongued legato slur2 three1 one3 two2 off staccato double"],
+ "turns": ["major minor harmonic melodic","1 2","all tongued legato slur2 three1 one3 two2 off staccato double"]
+}, "keys": {
+ "major": "Cb Gb Db Ab Eb Bb F C G D A E B Fs Cs",
+ "minor": "Ab Eb Bb F C G D A E B Fs Cs Gs Ds As",
+ "harmonic": "Ab Eb Bb F C G D A E B Fs Cs Gs Ds As",
+ "melodic": "Ab Eb Bb F C G D A E B Fs Cs Gs Ds As",
+ "chromatic": "C Db D Eb E F Fs G Ab A Bb B",
+ "pentatonic": "Cb Gb Db Ab Eb Bb F C G D A E B Fs Cs",
+ "minorpent": "Ab Eb Bb F C G D A E B Fs Cs Gs Ds As",
+ "blues": "Ab Eb Bb F C G D A E B Fs Cs Gs Ds As",
+ "whole": "C Db D Eb E F Fs G Ab A Bb B",
+ "dom7": "Cb Gb Db Ab Eb Bb F C G D A E B Fs Cs",
+ "dim7": "Ab Eb Bb F C G D A E B Fs Cs Gs Ds As"
+}}""")
+
+
+def drill(k):
+    """What is wrong with the name of an exercise of the app, or None"""
+    x, kind, key, mode, span, art, *more = [*k.split("."), *[""] * 6][: max(6, k.count(".") + 1)]
+    if x != "x" or more or kind not in DRILLS["kinds"]:
+        return "no exercise is written so"
+    modes, spans, arts = (l.split() for l in DRILLS["kinds"][kind])
+    if kind == "scale" and mode not in ("major", "minor", "harmonic", "melodic"):
+        spans.remove("5")
+    if kind == "broken" and mode in ("dom7", "dim7"):  # chords of four notes go in fours
+        arts = DRILLS["kinds"]["arpeggio"][2].split()
+    for what, said, there in (
+        ("mode", mode, modes),
+        ("key", key, DRILLS["keys"].get(mode, "").split()),
+        ("span", span, spans),
+        ("way", art, arts),
+    ):
+        if said not in there:
+            return f"there is no {what} “{said}” in {kind}: {', '.join(there)}"
+    return None
+
+
 TOOLS = {  # the exercises that are made on the spot: how many notes, and how they are played (app/src/core/workshop.ts)
     "hold": (1, 8, "short long swell fade".split()),
     "change": (2, 3, "legato tongued".split()),
@@ -1658,6 +1756,55 @@ def solid(b, needed):
 def room(name):
     """How big a file of the teacher may be"""
     return TUTOR if name.endswith(".json") else SOUND if name.endswith((".mp3", ".glb")) else PICTURE
+
+
+def parted(files):
+    """The lessons of a teacher weigh more than all the rest, and nobody needs those of the third year in their first class: their pages go in
+    files of their own, one for each level of the course, with how they are said in other languages. In the folder it is all together."""
+    t = json.loads(files["teacher.json"])
+    if not any(l.get("steps") for l in t.get("lessons", ())):
+        return files
+    level = {l: u["level"] for u in t["course"] for l in u.get("lessons", ())}
+    speech = {n[:-5]: json.loads(b) for n, b in files.items() if re.fullmatch(r"[a-z]{2,3}\.json", n)}
+    books = {}
+    for l in t["lessons"]:
+        if pages := l.pop("steps", None):
+            l["pages"] = level.get(l["id"], 1)
+            books.setdefault(l["pages"], {})[l["id"]] = pages
+    out = files | {"teacher.json": dumps(t)}
+
+    def said(all_, there):
+        """What is said here, also when it is said in another way in that lesson: “the-stave|The first”"""
+        return {
+            k: {x: y for x, y in say.items() if x in all_ or tuple(x.split("|", 1)) in there}
+            for k, say in speech.items()
+        }
+
+    for k, say in said(set(spoken(t)), {(l["id"], l["title"]) for l in t["lessons"]}).items():
+        out[f"{k}.json"] = dumps(say)
+    for n, ls in books.items():
+        there = {(i, s) for i, pages in ls.items() for p in pages for s in told(p)}
+        out[f"lessons-{n}.json"] = dumps({"lessons": ls, "speech": said({s for _, s in there}, there)})
+    return out
+
+
+def joined(files):
+    """The same, together again"""
+    books = {n: json.loads(b) for n, b in files.items() if BOOK.fullmatch(n)}
+    if not books:
+        return files
+    t = json.loads(files["teacher.json"])
+    out = {n: b for n, b in files.items() if n not in books}
+    for l in t.get("lessons", ()):
+        if (n := l.pop("pages", None)) and (
+            pages := books.get(f"lessons-{n}.json", {}).get("lessons", {}).get(l["id"])
+        ):
+            l["steps"] = pages
+    out["teacher.json"] = dumps(t)
+    for x in books.values():
+        for k, say in x.get("speech", {}).items():
+            out[f"{k}.json"] = dumps(json.loads(out.get(f"{k}.json", b"{}")) | say)
+    return out
 
 
 def told(s):
@@ -1852,6 +1999,8 @@ def spoken(x):
         yield from (s["title"], s["purpose"])
     for s in x.get("plan", {}).get("strands", ()):
         yield from (s["title"], s["why"])
+    for g in x.get("growth", ()):
+        yield from (g["title"], g["why"], *(s[k] for s in g["steps"] for k in ("title", "aim", "sign")))
     for u in x["course"]:
         for p in u.get("trial", ()):
             yield from (p["title"], p["says"])
@@ -1872,6 +2021,7 @@ def uses(x):
             *(k for p in u.get("trial", ()) for k in p["of"]),
             *([u["duet"]] if "duet" in u else []),
         )
+    yield from (k for g in x.get("growth", ()) for s in g["steps"] for k in s["practice"])
     yield from (s["id"] for s in x.get("path", {}).get("steps", ()))
     yield from x.get("notes", {})
 
@@ -1917,6 +2067,34 @@ def unplanned(t):
                         )
                 elif lost := next((n for n in of if pitched(n) not in taught), None):
                     return f"{here}: {tool} asks for {lost}, and it has not been taught yet"
+    return outgrown(t, strands, notes, up)
+
+
+def outgrown(t, strands, notes, up):
+    """What does not agree in the threads that go on beside the course (`growth`), or None"""
+    threads, units = t.get("growth", []), t["course"]
+    ids = [u["id"] for u in units]
+    if twice := next((g["id"] for g in threads if sum(x["id"] == g["id"] for x in threads) > 1), None):
+        return f"growth: {twice} is there twice"
+    for g in threads:
+        here, before, names = f"growth: {g['id']}", 0, [s["id"] for s in g["steps"]]
+        if g["strand"] not in strands:
+            return f"{here}: there is no strand {g['strand']} in plan"
+        if twice := next((s for s in names if names.count(s) > 1), None):
+            return f"{here}: the step {twice} is there twice"
+        for s in g["steps"]:
+            if s["from"] not in ids:
+                return f"{here}: {s['id']}: there is no unit {s['from']}"
+            if (at := ids.index(s["from"])) < before:
+                return f"{here}: {s['id']} can be done before the step that goes before it"
+            before = at
+            taught = {n + up for u in units[: at + 1] for l in u.get("lessons", ()) for n in notes.get(l, ())}
+            for tool, of in filter(None, map(crafted, s["practice"])):
+                if of is None:
+                    if len(taught) < TOOLS[tool][0]:
+                        return f"{here}: {s['id']}: {tool} wants {TOOLS[tool][0]} notes, and there are {len(taught)} taught"
+                elif lost := next((n for n in of if pitched(n) not in taught), None):
+                    return f"{here}: {s['id']}: {tool} asks for {lost}, which is not taught by then"
     return None
 
 
@@ -1961,6 +2139,8 @@ def amiss(t):
     if lost := next((x for x in given if x not in lessons), None):
         return f"course: there is no lesson {lost}"
     for l in t.get("lessons", ()):
+        if "pages" in l:
+            return f"lessons: {l['id']}: its pages go in `steps`; `pages` is written by `build`"
         if not l.get("steps") and not l.get("notes") and "game" not in l:
             return f"lessons: {l['id']} is empty"
         if lost := next((n for n in l.get("notes", ()) if n not in known), None):
@@ -1984,8 +2164,8 @@ def amiss(t):
         if twice := next((q for q in asked if asked.count(q) > 1), None):
             return f"exams: {e['id']} asks twice {show(twice[0])}"
     for k in uses(t):
-        if k.startswith("x.") and not DRILL.fullmatch(k) and not crafted(k):
-            return f"{k}: no exercise is written so"
+        if k.startswith("x.") and not crafted(k) and (e := drill(k)):
+            return f"{k}: {e}"
     steps, stages = t.get("path", {}).get("steps", []), t.get("path", {}).get("stages", [])
     if sum(stages) != len(steps):
         return f"path: its stages add up to {sum(stages)}, and there are {len(steps)} steps"
@@ -1999,6 +2179,14 @@ def amiss(t):
 
 def tutor(files, languages):
     """What is wrong with the files of a teacher ({name: bytes}), beyond what the schemas say, or None"""
+    if "teacher.json" in files and any(BOOK.fullmatch(n) for n in files):
+        try:
+            for n in filter(BOOK.fullmatch, files):
+                if e := wrong(loads(files[n]), SCHEMAS["lessons"]):
+                    return f"{n}{e if e[0] in '.[' else ' ' + e}"
+            files = joined(files)
+        except ValueError as e:
+            return f"the lessons: {e}"
     x = {}
     for n, b in files.items():
         if len(b) > room(n):
@@ -2152,7 +2340,7 @@ def teacher_of(folder, base, own):
         print(
             f"       look at this: {len(out)} pieces are not in this library. They have to be among those of the app, or be written with the id of their library: {', '.join(out[:8])}{'…' if len(out) > 8 else ''}"
         )
-    return files
+    return parted(files)
 
 
 def rows(s):

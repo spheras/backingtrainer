@@ -19,7 +19,7 @@ import {
   lineOf,
   refused,
 } from '../src/core/doing';
-import { hands, open } from '../src/core/hands';
+import { hands } from '../src/core/hands';
 import { KEYBOARD } from '../src/core/keyboard';
 import SCHEMA from '../src/core/schemas/teacher.json';
 import type { Part, Position } from '../src/core/teachers';
@@ -262,10 +262,6 @@ describe('the hands', () => {
     // As it is seen from the front: the left hand comes from the right
     expect(l.fingers[1].x).toBeGreaterThan(116);
     expect(r.fingers[1].x).toBeLessThan(84);
-  });
-  it('lie open on the table, each with its thumb inside', () => {
-    expect(tipOf(open('right').fingers[0])[0]).toBeLessThan(tipOf(open('right').fingers[1])[0]);
-    expect(tipOf(open('left').fingers[0])[0]).toBeGreaterThan(tipOf(open('left').fingers[1])[0]);
   });
 });
 

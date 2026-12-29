@@ -45,8 +45,9 @@ const high = (n: string) => midiOf(parse(n));
 /** For a tune no more notes than these */
 const ENOUGH = 8;
 /** What there is to make exercises with in a unit. `taught`: the notes of each unit up to this one, as they are written; `hard`: those of the place that
- *  resists, one after another. */
-export function hasIn(taught: number[][], hard: string[] = []): Has {
+ *  resists, one after another. `day`: one day round what is new, and the next one in the middle of all that is known; otherwise whoever is learning
+ *  the highest notes would read and hold nothing else for months. */
+export function hasIn(taught: number[][], hard: string[] = [], day = 0): Has {
   const all = [...new Set(taught.flat())].sort((a, b) => a - b).map(written),
     last = [...taught].reverse().find((l) => l.length) ?? [],
     fresh = [...new Set(last)].sort((a, b) => a - b).map(written);
@@ -55,25 +56,35 @@ export function hasIn(taught: number[][], hard: string[] = []): Has {
   // Round what is new, and without the notes that are strange to the key
   const key = keyOf(all),
     plain = all.filter((n) => fresh.includes(n) || inKey(n, key)),
-    mid = fresh.length ? fresh.reduce((a, n) => a + high(n), 0) / fresh.length : 0,
-    near = [...plain]
-      .sort((a, b) => Math.abs(high(a) - mid) - Math.abs(high(b) - mid) || high(a) - high(b))
-      .slice(0, ENOUGH)
-      .sort((a, b) => high(a) - high(b));
-  return { new: news, known: homeFirst(near), hard };
+    round = (l: string[]) => {
+      const mid = l.length ? (high(l[0]) + high(l[l.length - 1])) / 2 : 0;
+      return homeFirst(
+        [...plain]
+          .sort((a, b) => Math.abs(high(a) - mid) - Math.abs(high(b) - mid) || high(a) - high(b))
+          .slice(0, ENOUGH)
+          .sort((a, b) => high(a) - high(b)),
+      );
+    },
+    two = [round(fresh.length ? fresh : plain), round(plain)];
+  if (day % 2) two.reverse();
+  return { new: news, known: two[0], other: two[1], hard };
 }
 const beside = (all: string[], n: string) => {
   const i = all.indexOf(n);
   return [all[i - 1], all[i + 1]].filter((x): x is string => !!x);
 };
 const inKey = (n: string, key: number) => signature(key, parse(n).step) === parse(n).alter;
-/** The note that a tune comes home to: the tonic of its key, if it is there; if not, its fifth, or the lowest one */
+/** The note that a tune comes home to: the tonic of its key, if it is there, and of two of them the one in the middle, or the high one: to begin and
+ *  end on the lowest note of all is the hardest thing for whoever blows. If not, its fifth, or the lowest one */
 function homeFirst(l: string[]): string[] {
   if (!l.length) return l;
   const key = keyOf(l),
     tonic = (((key * 7) % 12) + 12) % 12,
     pc = (n: string) => high(n) % 12,
-    home = l.find((n) => pc(n) === tonic) ?? l.find((n) => pc(n) === (tonic + 7) % 12) ?? l[0];
+    mid = (high(l[0]) + high(l[l.length - 1])) / 2,
+    off = (n: string) => Math.abs(high(n) - mid),
+    one = (p: number) => l.filter((n) => pc(n) === p).sort((a, b) => off(a) - off(b) || high(b) - high(a))[0],
+    home = one(tonic) ?? one((tonic + 7) % 12) ?? l[0];
   return [home, ...l.filter((n) => n !== home)];
 }
 
@@ -81,25 +92,25 @@ function homeFirst(l: string[]): string[] {
 export interface Made {
   id: string;
   mark: string;
+  /** what it is called on the other days */ other?: string;
 }
 /** The exercises of a drawer, for this day: those that cannot be made today are left out */
 export const made = (l: string[], has: Has, seed: number): Made[] =>
   l.flatMap((id) => {
     const to = filledIn(id, has, seed);
     if (!to) return [];
-    const [, , what] = id.split('.');
-    // Made on the day: without its number, which is another one tomorrow
-    return {
-      id: to,
-      mark: WANTED.includes(what as Wanted) ? to.split('.').slice(0, 4).join('.') : to,
-    };
+    const [, , what] = id.split('.'),
+      // Made on the day: without its number, which is another one tomorrow
+      name = (x: string) => (WANTED.includes(what as Wanted) ? x.split('.').slice(0, 4).join('.') : x),
+      other = has.other && filledIn(id, { ...has, known: has.other }, seed);
+    return { id: to, mark: name(to), ...(other && name(other) !== name(to) && { other: name(other) }) };
   });
 /** Times that it was played to the end, and when the last one was */
 export function told(m: Made, states: States): { times: number; last: number } {
   let times = 0,
     last = 0;
   for (const [id, s] of Object.entries(states))
-    if (s && (id === m.mark || id.startsWith(m.mark + '.'))) {
+    if (s && [m.mark, m.other].some((x) => x && (id === x || id.startsWith(x + '.')))) {
       times += s.completed;
       last = Math.max(last, s.last);
     }

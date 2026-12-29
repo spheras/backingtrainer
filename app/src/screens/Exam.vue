@@ -24,7 +24,7 @@ import { profile } from '../core/state';
 import { hired, trialId } from '../core/teacher';
 import { partIn } from '../core/exam/course';
 import { resultIn, titled, trialIn, trials } from '../core/examiner';
-import { askedIn, handIn, testOf } from '../core/theory';
+import { askedIn, handIn, openFor, opened, openYear, testOf } from '../core/theory';
 import { dress, instrument, teacher } from '../core/teachers';
 import { engine } from '../audio/engine';
 import { warmUp } from '../score/client';
@@ -42,16 +42,27 @@ import type { Pose } from '../ui/Face.vue';
  *  the same without an end, and with the answer at once. */
 const course = partIn(route.exam ?? ''),
   playing = computed(() => trialIn(route.exam ?? ''));
-const one =
+const one = computed(() =>
     course?.part === 'theory'
-      ? askedIn(course.grade)
+      ? opened(course.grade)
+        ? askedIn(course.grade)
+        : null
       : (testOf(route.exam ?? '') ?? examOf(route.exam ?? '')),
+  ),
   /** it is of the head of the academy, whoever one's teacher is, and it has no certificate of its own */ his =
-    !!one && !!(one.topic || one.part);
+    computed(() => !!one.value && !!(one.value.topic || one.value.part));
+/** Those of the head of the academy are in his books, by years (core/theory.ts) */
+const failed = ref(false),
+  booked = course?.part === 'theory' || !!route.exam?.startsWith('topic.'),
+  bring = () => {
+    failed.value = false;
+    if (booked) (course ? openYear(course.grade) : openFor(route.exam!)).catch(() => (failed.value = true));
+  };
+bring();
 if (teacher.value) void dress(teacher.value.id);
 onMounted(warmUp);
 const here = computed(() => (hired.value ? teacher.value : null)),
-  old = computed(() => (one ? resultOf(one.id) : undefined));
+  old = computed(() => (one.value ? resultOf(one.value.id) : undefined));
 const seal = (id: string) => {
   const r = resultOf(id);
   return honours(r) ? 'honours' : passed(r) ? 'passed' : r ? 'tried' : 'none';
@@ -83,7 +94,7 @@ const q = computed(() => list.value[at.value]),
 watch([at, is], () => top.value?.scrollTo(0, 0));
 function begin(how: 'exam' | 'practice') {
   void engine().unlock();
-  list.value = how === 'exam' ? one!.questions() : [one!.another()];
+  list.value = how === 'exam' ? one.value!.questions() : [one.value!.another()];
   given.value = list.value.map(() => ({}));
   at.value = 0;
   shown.value = crowned.value = false;
@@ -95,11 +106,11 @@ async function on() {
     if (at.value + 1 < list.value.length) return void at.value++;
     is.value = 'end';
     if (course?.part) crowned.value = await handIn(course.grade, course.part, ok.value, list.value.length);
-    else first.value = await keep(one!, ok.value, list.value.length);
+    else first.value = await keep(one.value!, ok.value, list.value.length);
     return;
   }
   if (!shown.value) return check();
-  list.value = [one!.another(q.value)];
+  list.value = [one.value!.another(q.value)];
   given.value = [{}];
   shown.value = false;
   top.value?.scrollTo(0, 0);
@@ -118,7 +129,7 @@ const ready = computed(() => !!q.value && answered(q.value, given.value[at.value
 /* ── What is said ── */
 const door = computed(() => {
   const r = old.value;
-  if (one!.topic && passed(r))
+  if (one.value!.topic && passed(r))
     return t('This topic is settled: you have passed its test. You can take it again whenever you like.');
   if (honours(r))
     return t('This one you have without a single mistake. You can take it again whenever you like.');
@@ -127,8 +138,8 @@ const door = computed(() => {
   if (r) return t('You were at {0} out of {1}. Practise a little and it is yours.', r.best, r.of);
   return t(
     '{0} questions, and with {1} right ones you pass. There is no hurry: no clock is running.',
-    one!.long,
-    enough(one!.long),
+    one.value!.long,
+    enough(one.value!.long),
   );
 });
 const verdict = computed<{ text: string; pose: Pose }>(() => {
@@ -146,12 +157,14 @@ const verdict = computed<{ text: string; pose: Pose }>(() => {
     : { text: t('Not yet, and nothing is lost. Read why, practise a little, and come back.'), pose: 'mind' };
 });
 const diploma = computed(
-  () => !!one?.subject && whole(results.value, one.grade!, here.value ? instrument.value.id : undefined),
+  () =>
+    !!one.value?.subject &&
+    whole(results.value, one.value.grade!, here.value ? instrument.value.id : undefined),
 );
 /** The one that comes after this */
 const following = computed<Exam | null>(() => {
-  const g = one?.grade;
-  if (!g || his) return null;
+  const g = one.value?.grade;
+  if (!g || his.value) return null;
   const s = subjects.value.find((y) => !passed(resultOf(idOf(y, g))));
   return s ? ofGrade(s, g) : g < 5 ? ofGrade(subjects.value[0], (g + 1) as Grade) : null;
 });
@@ -188,7 +201,13 @@ const FEW = 5,
         }}</span>
       </header>
 
-      <template v-if="!one">
+      <section v-if="!one && booked" class="pg">
+        <template v-if="failed"
+          ><p>{{ t('The course could not be brought. Is there a connection?') }}</p>
+          <button class="btn main" @click="bring">{{ t('Try again') }}</button></template
+        >
+      </section>
+      <template v-else-if="!one">
         <Teacher
           v-if="here"
           :text="

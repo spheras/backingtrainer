@@ -374,7 +374,18 @@ with tempfile.TemporaryDirectory() as tmp:
     assert "nothing shows it" in heard(L.build, t / "a")
     (T / "lesson-hands.webp").unlink()
     head = json.loads((site / "library.json").read_text("utf-8"))["teacher"]
-    assert (head["name"], sorted(head["files"])) == ("Ana", ["face.webp", "teacher.json"]), head
+    # The pages of the lessons go apart, and together again they are what was written
+    assert (head["name"], sorted(head["files"])) == (
+        "Ana",
+        ["face.webp", "lessons-1.json", "teacher.json"],
+    ), head
+    inside = {f.name: f.read_bytes() for f in (site / "teacher").glob("*.json")}
+    assert not any("steps" in l for l in json.loads(inside["teacher.json"])["lessons"])
+    assert json.loads(L.joined(inside)["teacher.json"]) == json.loads(L.dumps(ana))
+    say = {s: f"[{s}]" for s in L.spoken(ana)}
+    say[f"{ana['lessons'][0]['id']}|{ana['lessons'][0]['steps'][0]['says']}"] = "otherwise"
+    whole = {"teacher.json": L.dumps(ana), "es.json": L.dumps(say)}
+    assert json.loads(L.joined(L.parted(whole))["es.json"]) == json.loads(L.dumps(say))
     before = (site / "index.json").read_bytes()
     (P / "bad.musicxml").write_text("nothing", "utf-8")
     assert "Nothing has been changed" in heard(L.build, t / "a")

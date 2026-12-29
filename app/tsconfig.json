@@ -4,5 +4,5 @@
     "strict": true, "noUnusedLocals": true, "noUnusedParameters": true, "skipLibCheck": true, "noEmit": true,
     "types": ["vite/client", "vite-plugin-pwa/client"], "resolveJsonModule": true, "allowArbitraryExtensions": true
   },
-  "include": ["src", "tests", "vite.config.ts"]
+  "include": ["src", "tests", "scripts", "vite.config.ts"]
 }

@@ -22,8 +22,8 @@ LEFT = re.compile(r"[-+]?[A-G][#b]?\d(\.\.[A-G][#b]?\d)?")
 def of(folder):
     "(units, lessons, Spanish, notes about the pieces) of a teacher, or of the course of theory"
     if folder:
-        c = json.loads((folder / "teacher/teacher.json").read_text("utf-8"))
-        es = json.loads((folder / "teacher/es.json").read_text("utf-8"))
+        files = lib.joined({f.name: f.read_bytes() for f in (folder / "teacher").glob("*.json")})
+        c, es = json.loads(files["teacher.json"]), json.loads(files["es.json"])
         return c["course"], c["lessons"], es, c.get("notes", {})
     home = APP / "src/core/academy"
     c = json.loads((home / "course.json").read_text("utf-8"))

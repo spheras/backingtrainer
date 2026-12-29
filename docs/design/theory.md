@@ -47,7 +47,7 @@ In the class. Whoever has a teacher finds him in the plan of the day, with his p
 
 `core/theory.ts` brings the course when somebody goes to the class, and knows what is done; `screens/Theory.vue` is the page (`route.theory`: empty, the road; if not, a lesson, in `ui/TheoryLesson.vue`), and `ui/LessonPage.vue` a page of a lesson, the same for him and for the teachers. `ui/tool.ts` puts the keyboard of `core/keyboard.ts` where the others have their instrument.
 
-`app/src/core/academy/course.json`, with the lessons in the format of the teachers, and `es.json`, their Spanish. It is data in the app, checked by the same rules (`python -m bt.academy`); `python tests/theory_shots.py` photographs them. What is done is kept as the lessons of any teacher are, under `academy`, in the student and not in what each teacher knows of them. Ids are for ever.
+`app/src/core/academy/course.json`, with the lessons in the format of the teachers, and `es.json`, their Spanish. The app does not bring all of it at once: `app/scripts/academy.ts` parts it when it is built, the contents on one side and the pages of each year on another, and a year comes when one of its lessons or tests is opened. It is data in the app, checked by the same rules (`python -m bt.academy`); `python tests/theory_shots.py` photographs them. What is done is kept as the lessons of any teacher are, under `academy`, in the student and not in what each teacher knows of them. Ids are for ever.
 
 ## In which course one is
 
