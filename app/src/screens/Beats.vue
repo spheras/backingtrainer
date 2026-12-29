@@ -42,9 +42,15 @@ let frame = 0,
   room: ResizeObserver | undefined;
 const short = ref(innerHeight < 460),
   high = computed(() => (short.value ? 112 : 156)),
-  /** of a quarter, in the pattern that comes next */ small = computed(() =>
-    short.value ? 64 : Math.min(84, (wide.value - 24) / 4),
-  ),
+  /** of a quarter, in the pattern that comes next */ small = computed(() => {
+    const bars = (next.value ?? []).map((r) => (r.meter[0] * 4) / r.meter[1]);
+    if (narrow.value) return Math.min(84, (wide.value - 24) / 4);
+    return Math.min(
+      short.value ? 58 : 84,
+      (wide.value - (short.value ? 170 : 24)) / Math.max(4, bars.length * (bars[0] ?? 0)),
+    );
+  }),
+  /** two bars, one under the other */ narrow = computed(() => !short.value && wide.value < 560),
   unit = computed(() => Math.max(84, Math.min(140, wide.value / 7))),
   /** where each note is struck */ mark = computed(() => Math.max(88, wide.value * 0.2)),
   here = computed(() => game.value.bar(cur.value)),
@@ -75,16 +81,16 @@ const seen = computed(() => {
   return l;
 });
 /** What is seen before beginning is what will be played */
-watch(origin, (k) => {
+watch([origin, pace], () => {
   if (is.value !== 'ready') return;
   starts.length = 1;
-  game.value = new Ribbon(Math.random, pace.value, k);
+  game.value = new Ribbon(Math.random, pace.value, origin.value);
 });
 if (teacher.value) void dress(teacher.value.id);
 async function begin(from = 0) {
   halt();
   if (!from) {
-    game.value = new Ribbon(Math.random, pace.value, origin.value);
+    if (is.value !== 'ready') game.value = new Ribbon(Math.random, pace.value, origin.value);
     starts.length = 1;
   } else game.value.restart(from);
   starts.length = Math.min(starts.length, from + 1);
@@ -264,9 +270,17 @@ onBeforeUnmount(() => {
         >
         <i class="nd" :style="{ left: `${mark}px` }" />
       </div>
-      <p v-if="is === 'on' || is === 'count'" class="nx">
+      <p v-if="is === 'on' || is === 'count'" class="nx" :class="{ narrow }">
         <span class="dim">{{ next ? t('What comes next') : t('A new level') }}</span>
-        <RibbonBar v-if="next" :key="cur" :of="next" :unit="small" :high="short ? 50 : 64" :how="[]" />
+        <span class="ph"
+          ><RibbonBar
+            v-for="(of, k) in next ?? []"
+            :key="k"
+            :of="of"
+            :unit="small"
+            :high="short ? 50 : narrow ? 52 : 64"
+            :how="[]"
+        /></span>
       </p>
       <template v-if="is === 'over'">
         <Stars :n="starsFor(game.done)" :size="44" pop class="st" />
@@ -440,9 +454,9 @@ h1 {
   border-radius: 50%;
 }
 .be .dr {
-  height: clamp(180px, 40vh, 420px);
+  height: clamp(180px, 38vh, 420px);
 }
-/* The pattern that comes after the one that is being played */
+/* The phrase that comes after the one that is being played */
 .nx {
   display: flex;
   flex-direction: column;
@@ -451,6 +465,15 @@ h1 {
   height: 92px;
   margin: 0;
   overflow: hidden;
+}
+.ph {
+  display: flex;
+}
+.nx.narrow {
+  height: 126px;
+}
+.narrow .ph {
+  flex-direction: column;
 }
 .nx :deep(svg.bar) {
   flex: none;

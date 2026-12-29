@@ -12,26 +12,31 @@ const play = (g: Ribbon, to: number, late = 0, skip = (_bar: number, _note: numb
     });
   g.pass(g.bar(to).from + 0.4);
 };
+const names = LESSONS.flatMap((l) => l.tunes.map((x) => x.name));
 describe('the patterns', () => {
-  it('fill their bar, and those of a set do not sound the same', () => {
-    for (const { name, meter, sets } of LESSONS)
-      for (const set of sets) {
-        const l = set.map((x) => written(x, meter));
-        for (const r of l)
+  it('fill their bars, and those of a tune do not sound the same', () => {
+    for (const { meter, tunes } of LESSONS)
+      for (const { name, of } of tunes) {
+        const l = of.map((x) => written(x, meter));
+        for (const r of l.flat())
           expect(
             r.bars[0].reduce((a, b) => a + b.d, 0),
-            `${name}: ${set}`,
+            name,
           ).toBeCloseTo((meter[0] * 4) / meter[1]);
-        expect(new Set(l.map((r) => String(onsets(r)))).size, `${name}: ${set}`).toBe(3);
+        expect(new Set(l.map((p) => p.map((r) => String(onsets(r))).join())).size, name).toBe(3);
       }
   });
+  it('have long and short notes from the first level on', () => {
+    for (const { name, of } of LESSONS[0].tunes)
+      expect(new Set(of.flatMap((x) => [...x.replace(/[ |]/g, '')])).size, name).toBeGreaterThan(3);
+  });
   it('are said in Spanish', () => {
-    for (const { name } of LESSONS) expect(ES[name], name).toBeTruthy();
+    for (const x of names) expect(ES[x], x).toBeTruthy();
   });
   it('come all of them, one in each level, and every fourth level mixes the known ones', () => {
-    const l = Array.from({ length: 24 }, (_, i) => lessonOf(i + 1));
+    const l = Array.from({ length: 20 }, (_, i) => lessonOf(i + 1));
     expect(l.filter((x) => x !== null)).toEqual(LESSONS.map((_, i) => i));
-    expect([l[3], l[7], l[22]]).toEqual([null, null, null]);
+    expect([l[3], l[7], l[17]]).toEqual([null, null, null]);
     for (let k = 0; k < 20; k++) {
       const b = new Book(),
         known = [1, 2, 3].flatMap((n) => b.level(n).map((x) => x.of));
@@ -55,11 +60,12 @@ describe('the ribbon of rhythms', () => {
   });
   it('repeats each pattern, says how many times, and which one comes', () => {
     const g = new Ribbon();
-    g.bar(7);
-    expect(g.bars.slice(0, 8).map((b) => b.run)).toEqual([2, 0, 2, 0, 1, 1, 1, 1]);
-    expect(g.bars[1].of).toBe(g.bars[0].of);
-    expect(g.after(0)).toBe(g.bars[2].of);
-    expect(g.after(7)).toBeNull();
+    g.bar(13);
+    // Two bars each: AABBABC
+    expect(g.bars.slice(0, 14).map((b) => b.run)).toEqual([2, 0, 0, 0, 2, 0, 0, 0, 1, 0, 1, 0, 1, 0]);
+    expect(g.bars[2].of).toBe(g.bars[0].of);
+    expect(g.after(0)).toBe(g.bars[4].phrase);
+    expect(g.after(13)).toBeNull();
   });
   it('is won by whoever is always as late as a slow device', () => {
     for (let k = 0; k < 20; k++) {
@@ -73,14 +79,21 @@ describe('the ribbon of rhythms', () => {
     play(g, 1, 0, (_, i) => i === 1);
     expect([g.lives, g.done, g.row, g.bars[0].won]).toEqual([LIVES, 1, 0, 'nearly']);
   });
-  it('takes a life for two slips, and brings the pattern back, twice, before the next level', () => {
+  it('takes a life for two slips, and brings the phrase back before the next level', () => {
     const g = new Ribbon();
     play(g, 1, 0, (_, i) => i < 2);
     expect([g.lives, g.done, g.bars[0].won]).toEqual([LIVES - 1, 0, 'no']);
-    g.bar(10);
-    expect(g.bars.filter((b) => b.back).map((b) => b.n)).toEqual([8, 9]);
-    expect(g.bars[8]).toMatchObject({ of: g.bars[0].of, level: 1, run: 2 });
-    expect(g.bars[10].level).toBe(2);
+    g.bar(16);
+    expect(g.bars.filter((b) => b.back).map((b) => b.n)).toEqual([14, 15]);
+    expect(g.bars[14]).toMatchObject({ of: g.bars[0].of, level: 1, run: 1 });
+    expect(g.bars[16].level).toBe(2);
+  });
+  it('does not forgive the only note of a bar', () => {
+    const g = new Ribbon(() => 0);
+    const long = g.bar(5);
+    expect(long.notes.length).toBe(1);
+    play(g, 6, 0, (n) => n === 5);
+    expect([g.lives, long.won]).toEqual([LIVES - 1, 'no']);
   });
   it('begins with the level that is asked for', () => {
     expect(new Ribbon(Math.random, 'calm', 7).bar(0).level).toBe(7);

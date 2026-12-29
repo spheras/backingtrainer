@@ -1,5 +1,5 @@
 import type { Dice } from './echo';
-import { Book, type Planned } from './patterns';
+import { Book, type Phrase, type Planned } from './patterns';
 import { spans, type Rhythm } from './rhythm';
 
 /**
@@ -15,9 +15,10 @@ export interface Mark {
 export interface Bar {
   n: number;
   level: number;
-  /** what is learnt in its level; none, if it is a mixture */ name: string | null;
+  /** the rhythm of its level; none, if it is a mixture */ name: string | null;
   /** beats a minute */ speed: number;
-  /** how many times its pattern comes, if it is the first of them; 0 in the others */ run: number;
+  /** the phrase it belongs to, of one or two bars */ phrase: Phrase;
+  /** how many times its phrase comes, if it begins the first of them; 0 in the others */ run: number;
   /** one bar */ of: Rhythm;
   from: number;
   /** seconds of a quarter, of a beat, and of all of it */ quarter: number;
@@ -44,7 +45,7 @@ export class Ribbon {
   /** notes in a row */ streak = 0;
   best = 0;
   /** how late the touches come on this device */ shift = 0;
-  private again: Rhythm[] = [];
+  private again: Phrase[] = [];
   private plan: Planned[] = [];
   private level: number;
   private readonly book: Book;
@@ -60,45 +61,52 @@ export class Ribbon {
     while (this.bars.length <= n) {
       const last = this.bars[this.bars.length - 1];
       if (!this.plan.length) this.fill(last);
-      const x = this.plan.shift()!,
-        { of, level, name, speed } = x,
+      const { of: phrase, level, name, speed, back } = this.plan.shift()!,
         beat = 60 / speed,
-        quarter = beat / of.beat,
-        from = last ? last.from + last.long : 0,
-        more = this.plan.findIndex((y) => y.of !== of || y.level !== level);
-      this.bars.push({
-        n: this.bars.length,
-        level,
-        name,
-        speed,
-        run: last?.of === of && last.level === level ? 0 : 1 + (more < 0 ? this.plan.length : more),
-        of,
-        from,
-        quarter,
-        beat,
-        long: ((of.meter[0] * 4) / of.meter[1]) * quarter,
-        notes: spans(of).map(([q, d]) => ({ at: from + q * quarter, long: d * quarter, how: '' })),
-        extra: 0,
-        back: !!x.back,
+        more = this.plan.findIndex((y) => y.of !== phrase),
+        first = last?.phrase !== phrase || last.level !== level || last.back !== !!back;
+      phrase.forEach((of, i) => {
+        const quarter = beat / of.beat,
+          before = this.bars[this.bars.length - 1],
+          from = before ? before.from + before.long : 0;
+        this.bars.push({
+          n: this.bars.length,
+          level,
+          name,
+          speed,
+          phrase,
+          run: i || !first ? 0 : 1 + (more < 0 ? this.plan.length : more),
+          of,
+          from,
+          quarter,
+          beat,
+          long: ((of.meter[0] * 4) / of.meter[1]) * quarter,
+          notes: spans(of).map(([q, d]) => ({ at: from + q * quarter, long: d * quarter, how: '' })),
+          extra: 0,
+          back: !!back,
+        });
       });
     }
     return this.bars[n];
   }
-  /** What got away in a level comes again before the next one, twice, to end up knowing it */
+  /** What got away in a level comes again before the next one, to end up knowing it */
   private fill(last?: Bar) {
     if (last && this.again.length)
-      this.plan = this.again.flatMap((of) => {
-        const { level, name, speed } = this.bars.find((b) => b.of === of)!,
-          x = { of, level, name, speed, back: true };
-        return [x, x];
+      this.plan = this.again.map((of) => {
+        const { level, name, speed } = this.bars.find((b) => b.phrase === of)!;
+        return { of, level, name, speed, back: true };
       });
     else this.plan = this.book.level(++this.level);
     this.again = [];
   }
-  /** The next pattern that is not that of this bar, as far as it is known; null, if what comes is another level */
-  after(n: number): Rhythm | null {
-    const { of } = this.bar(n);
-    return [...this.bars.slice(n + 1), ...this.plan].find((x) => x.of !== of)?.of ?? null;
+  /** The next phrase that is not that of this bar, as far as it is known; null, if what comes is another level */
+  after(n: number): Phrase | null {
+    const { phrase } = this.bar(n);
+    return (
+      this.bars.slice(n + 1).find((x) => x.phrase !== phrase)?.phrase ??
+      this.plan.find((x) => x.of !== phrase)?.of ??
+      null
+    );
   }
   now(at: number): number {
     let n = 0;
@@ -162,11 +170,12 @@ export class Ribbon {
       });
       if (b.notes.some((n) => !n.how) || x < b.from + b.long - 0.12) continue;
       const slips = b.notes.filter((n) => n.how === 'no' || n.how === 'off').length + b.extra;
-      b.won = slips ? (slips === 1 ? 'nearly' : 'no') : 'all';
+      // Of one long note alone, that slip is all there was
+      b.won = !slips ? 'all' : slips === 1 && b.notes.some((n) => n.how && n.how !== 'no') ? 'nearly' : 'no';
       if (b.won === 'no') {
         this.lives--;
         this.row = 0;
-        if (!b.back && !this.again.includes(b.of)) this.again.push(b.of);
+        if (!b.back && !this.again.includes(b.phrase)) this.again.push(b.phrase);
       } else {
         this.done++;
         this.row = b.won === 'all' ? this.row + 1 : 0;

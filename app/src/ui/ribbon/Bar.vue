@@ -97,7 +97,7 @@ const stem = computed(() => s.value * 0.58),
       />
       <g v-else :class="how[n.i]">
         <path
-          :d="GLYPHS[base(n) >= 2 ? 'half' : 'black']"
+          :d="GLYPHS[base(n) >= 4 ? 'whole' : base(n) >= 2 ? 'half' : 'black']"
           :transform="`translate(${n.x - s * 0.62} ${y}) scale(${glyph} ${-glyph})`"
         />
         <rect
