@@ -1,4 +1,5 @@
 import type { Dice } from './echo';
+import type { Source } from './maker';
 import { Book, type Phrase, type Planned } from './patterns';
 import { spans, type Rhythm } from './rhythm';
 
@@ -37,6 +38,11 @@ const NEAR = [0, 0.15, 0.14, 0.12, 0.11, 0.1],
   FAR = 0.3;
 export const starsFor = (bars: number) => (bars >= 80 ? 3 : bars >= 36 ? 2 : bars >= 12 ? 1 : 0);
 
+export interface Ways {
+  /** what gives it its phrases; without it, the rhythms that everybody has heard */ from?: Source;
+  /** it is practice, and not a game: no life is lost, what got away comes back at once until it comes out, and it goes slower for whoever needs it */
+  calm?: boolean;
+}
 export class Ribbon {
   readonly bars: Bar[] = [];
   lives = LIVES;
@@ -48,20 +54,23 @@ export class Ribbon {
   private again: Phrase[] = [];
   private plan: Planned[] = [];
   private level: number;
-  private readonly book: Book;
+  private readonly book: Source;
+  /** how fast, against what its phrases say */ private pace = 1;
   constructor(
     dice: Dice = Math.random,
     pace: Pace = 'steady',
     /** the level it begins with */ readonly first = 1,
+    private readonly ways: Ways = {},
   ) {
     this.level = first - 1;
-    this.book = new Book(dice, PACES[pace]);
+    this.book = ways.from ?? new Book(dice, PACES[pace]);
   }
   bar(n: number): Bar {
     while (this.bars.length <= n) {
       const last = this.bars[this.bars.length - 1];
       if (!this.plan.length) this.fill(last);
-      const { of: phrase, level, name, speed, back } = this.plan.shift()!,
+      const { of: phrase, level, name, speed: usual, back } = this.plan.shift()!,
+        speed = Math.round(usual * this.pace),
         beat = 60 / speed,
         more = this.plan.findIndex((y) => y.of !== phrase),
         first = last?.phrase !== phrase || last.level !== level || last.back !== !!back;
@@ -169,22 +178,47 @@ export class Ribbon {
         missed = true;
       });
       if (b.notes.some((n) => !n.how) || x < b.from + b.long - 0.12) continue;
-      const slips = b.notes.filter((n) => n.how === 'no' || n.how === 'off').length + b.extra;
-      // Of one long note alone, that slip is all there was
-      b.won = !slips ? 'all' : slips === 1 && b.notes.some((n) => n.how && n.how !== 'no') ? 'nearly' : 'no';
-      if (b.won === 'no') {
-        this.lives--;
-        this.row = 0;
-        if (!b.back && !this.again.includes(b.phrase)) this.again.push(b.phrase);
-      } else {
-        this.done++;
-        this.row = b.won === 'all' ? this.row + 1 : 0;
-        // Eight without a slip give a life back
-        if (this.row && this.row % 8 === 0 && this.lives < LIVES) this.lives++;
-      }
+      this.settle(b);
       over.push(b);
     }
     return { missed, over };
+  }
+  /** What a bar has come to */
+  settle(b: Bar) {
+    const slips = b.notes.filter((n) => n.how === 'no' || n.how === 'off').length + b.extra;
+    // Of one long note alone, that slip is all there was
+    b.won = !slips ? 'all' : slips === 1 && b.notes.some((n) => n.how && n.how !== 'no') ? 'nearly' : 'no';
+    if (this.ways.calm) return this.practised(b);
+    if (b.won === 'no') {
+      this.lives--;
+      this.row = 0;
+      if (!b.back && !this.again.includes(b.phrase)) this.again.push(b.phrase);
+    } else {
+      this.done++;
+      this.row = b.won === 'all' ? this.row + 1 : 0;
+      // Eight without a slip give a life back
+      if (this.row && this.row % 8 === 0 && this.lives < LIVES) this.lives++;
+    }
+  }
+  private practised(b: Bar) {
+    const { phrase, level, name } = b;
+    if (b.won === 'no') {
+      this.row = 0;
+      this.pace = Math.max(0.6, this.pace - 0.08);
+      // After what comes now, unless it is there already
+      if (!this.plan.some((x) => x.of === phrase && x.back))
+        this.plan.splice(Math.min(1, this.plan.length), 0, {
+          of: phrase,
+          level,
+          name,
+          speed: this.plan[0]?.speed ?? Math.round(b.speed / this.pace),
+          back: true,
+        });
+      return;
+    }
+    this.done++;
+    this.row = b.won === 'all' ? this.row + 1 : 0;
+    if (this.row && this.row % 3 === 0) this.pace = Math.min(1, this.pace + 0.08);
   }
   /** After a rest, the bar that was there begins again */
   restart(n: number) {

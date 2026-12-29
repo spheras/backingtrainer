@@ -14,6 +14,7 @@ import TapPad from '../TapPad.vue';
 import { player } from '../player';
 import { noteOf, placesOf, useTool } from '../tool';
 import { tones } from '../tones';
+import Names from './Names.vue';
 import { nearHands } from './near';
 /** A whole page of music, and not a bar: its rhythm on a drum, with the beat, and its notes on the drawn instrument, which waits. What goes wrong is
  *  answered with its reason, and at the end one is told how the reading went, not how fast. */
@@ -29,7 +30,6 @@ const [ladder, step] = (p.of.rung ?? 'rhythm.1').split('.') as [Ladder, string],
         title: p.of.title ?? t(rungs(ladder)[+step - 1].title),
         ...written(ladder, +step, Math.random, p.of.bars ?? 8),
       };
-const LETTERS = ['C', 'D', 'E', 'F', 'G', 'A', 'B'];
 const narrow = matchMedia('(max-width: 520px)').matches,
   tool = useTool(),
   play = player(),
@@ -215,17 +215,11 @@ onBeforeUnmount(still);
           ><span>{{ t('of those that the signature changes') }}</span></template
         >
       </p>
-      <div v-else-if="way === 'names'" class="names">
-        <button
-          v-for="(l, k) in LETTERS"
-          :key="l"
-          class="press"
-          :class="{ lit: tries > 1 && !page.alone && names[at]?.step === k }"
-          @click="call(k)"
-        >
-          {{ tone(l) }}
-        </button>
-      </div>
+      <Names
+        v-else-if="way === 'names'"
+        :lit="tries > 1 && !page.alone ? names[at]?.step : undefined"
+        @call="call"
+      />
       <Board
         v-else
         :press="[]"
@@ -289,21 +283,6 @@ onBeforeUnmount(still);
 .res b {
   font: 800 34px/1 var(--display);
   color: var(--gold);
-}
-.names {
-  display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: 6px;
-}
-.names button {
-  min-height: 72px;
-  border-radius: 16px;
-  background: var(--card2);
-  font: 700 clamp(18px, 4.6vw, 26px)/1 var(--display);
-}
-.names .lit {
-  background: var(--amber);
-  color: var(--on);
 }
 .sc :deep(.pad) {
   height: clamp(160px, 27vh, 260px);

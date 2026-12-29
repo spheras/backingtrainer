@@ -13,6 +13,7 @@ import Lines from './doing/Lines.vue';
 import Mend from './doing/Mend.vue';
 import Mirror from './doing/Mirror.vue';
 import Order from './doing/Order.vue';
+import Practise from './doing/Practise.vue';
 import Place from './doing/Place.vue';
 import Quiz from './doing/Quiz.vue';
 import Recap from './doing/Recap.vue';
@@ -62,6 +63,7 @@ const kind = computed(() => doingOf(p.page)),
     <Versus v-else-if="kind === 'versus'" :of="page.versus!" v-bind="is" />
     <Sort v-else-if="kind === 'sort'" :of="page.sort!" v-bind="is" />
     <Write v-else-if="kind === 'write'" :of="page.write!" :hands="on" :ear="ear" v-bind="is" />
+    <Practise v-else-if="kind === 'practise'" :of="page.practise!" :hands="on" :ear="ear" v-bind="is" />
     <Spot v-else-if="kind === 'spot'" :of="page.spot!" v-bind="is" />
     <Lines v-else-if="kind === 'lines'" :of="page.lines!" v-bind="is" />
     <Both v-else-if="kind === 'both'" :of="page.both!" v-bind="is" />

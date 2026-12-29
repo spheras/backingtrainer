@@ -34,6 +34,7 @@ A page is a step of the lesson. It always has `says`: read aloud, in words that 
 | `spot` | Which bar? With `heard`, the page says one thing and another is played: the bar that is different is touched. With `bars` (the first is 1), the ones that are badly written. `{"music": "...", "heard": "...", "why": "..."}` |
 | `lines` | A row of notes without its bar lines, that are put with a finger: `{"meter": [3, 4], "music": "..."}`. A line in the wrong place is measured in front of the student |
 | `both` | The beat with one hand and the rhythm with the other: `{"music": "...", "bpm": 60}`. Two large buttons, or two keys |
+| `practise` | Practice made on the spot by `core/maker.ts`, on a ribbon that does not end: rhythms on the drum, or notes that are said, touched or played while the ribbon waits. It asks for what the lesson has just taught, among what was known, and it is over when enough bars have come out: `{"figures": [[1.5, 0.5]], "goal": 8}`. A lesson that teaches a figure or a note has one before its `recap` |
 | `recap` | Some questions at the end. Each may say with `back` which page explains it (its `id`), and whoever does not know it goes there and comes back |
 
 ### How music is typed

@@ -2192,6 +2192,99 @@
                     }
                   }
                 },
+                "practise": {
+                  "type": "object",
+                  "properties": {
+                    "step": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 15
+                    },
+                    "figures": {
+                      "type": "array",
+                      "items": {
+                        "type": "array",
+                        "items": {
+                          "type": "number",
+                          "minimum": -4,
+                          "maximum": 4
+                        },
+                        "maxItems": 8,
+                        "minItems": 1
+                      },
+                      "maxItems": 6,
+                      "minItems": 1
+                    },
+                    "known": {
+                      "type": "array",
+                      "items": {
+                        "type": "array",
+                        "items": {
+                          "type": "number",
+                          "minimum": -4,
+                          "maximum": 4
+                        },
+                        "maxItems": 8,
+                        "minItems": 1
+                      },
+                      "maxItems": 8,
+                      "minItems": 1
+                    },
+                    "notes": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "pattern": "^[A-G](#|b)?[2-7]$"
+                      },
+                      "maxItems": 12,
+                      "minItems": 2
+                    },
+                    "fresh": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "pattern": "^[A-G](#|b)?[2-7]$"
+                      },
+                      "maxItems": 6,
+                      "minItems": 1
+                    },
+                    "music": {
+                      "type": "string",
+                      "pattern": "^(?:r|[A-G](?:##?|bb?)?[1-7])(?::(?:0\\.25|0\\.375|0\\.5|0\\.75|1|1\\.5|2|3|4|6)|:(?:0\\.25|0\\.5|1)t)?~?[()]{0,2}(?:\\[(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|up|down|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])(?:,(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|up|down|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])){0,5}\\])?(?: (?:\\| )?(?:r|[A-G](?:##?|bb?)?[1-7])(?::(?:0\\.25|0\\.375|0\\.5|0\\.75|1|1\\.5|2|3|4|6)|:(?:0\\.25|0\\.5|1)t)?~?[()]{0,2}(?:\\[(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|up|down|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])(?:,(?:staccato|accent|marcato|tenuto|fermata|breath|trill|mordent|lower|turn|up|down|court|bpm|<|>|=|pp|p|mp|mf|f|ff|fp|sfz|open|back|1st|2nd|double|end|segno|coda|tocoda|fine|dc|ds|key-?[0-7]|\\d{1,2}/\\d{1,2}|w=[A-Za-zà-ÿ0-9._-]{1,24}|(?:acci|appo)=[A-G](?:#|b)?[1-7])){0,5}\\])?){0,63}$"
+                    },
+                    "on": {
+                      "enum": ["drum", "names", "keys", "play"]
+                    },
+                    "whose": {
+                      "enum": ["new", "known", "hard"]
+                    },
+                    "goal": {
+                      "type": "integer",
+                      "minimum": 2,
+                      "maximum": 32
+                    },
+                    "meter": {
+                      "type": "array",
+                      "items": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 16
+                      },
+                      "maxItems": 2,
+                      "minItems": 2
+                    },
+                    "key": {
+                      "type": "integer",
+                      "minimum": -7,
+                      "maximum": 7
+                    },
+                    "bpm": {
+                      "type": "number",
+                      "minimum": 30,
+                      "maximum": 160
+                    }
+                  }
+                },
                 "recap": {
                   "type": "array",
                   "items": {

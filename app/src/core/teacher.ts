@@ -183,6 +183,11 @@ const taughtBy = (u: Unit, now = false) =>
         .flatMap((id) => lessons.value.find((l) => l.id === id && (!now || learnt(l)))?.notes ?? [])
         .map((m) => m + (instrument.value.transpose ?? 0)),
     );
+/** What whoever is learning has today to make exercises with: what is new, what is known, and what resists */
+export const stock = () =>
+  whereabouts.value
+    ? hasIn(taughtBy(whereabouts.value, true), stubborn.value, day())
+    : { new: [], known: [], hard: [] };
 /** What there is today for a strand, in this unit */
 const drillsOf = (u: Unit, strand: string, now = false) =>
   made(drawer(course.value, u, strand), hasIn(taughtBy(u, now), stubborn.value, day()), day()).filter((m) =>

@@ -298,6 +298,24 @@ DOING = dict(  # what is done in a page of a lesson: one of these, or nothing (d
         bpm=number(30, 240),
         across=YES,  # a note may go over a beat
     ),
+    practise=of(  # practice made while it goes, for as long as somebody needs it, on a ribbon that goes by
+        step=number(
+            1, 15, "integer"
+        ),  # what is new in this step of the training of rhythm, among what was before
+        figures=many(many(number(-4, 4), 8, 1), 6, 1),  # or these: what goes in a beat or two, in quarters
+        known=many(many(number(-4, 4), 8, 1), 8, 1),  # what goes with them
+        notes=many(like("^[A-G](#|b)?[2-7]$"), 12, 2),  # with these notes, as they are read, home first
+        fresh=many(like("^[A-G](#|b)?[2-7]$"), 6, 1),  # those of them that have to come often
+        music=like(MUSIC),  # or this music, by pairs of bars, instead of making it
+        on={"enum": ["drum", "names", "keys", "play"]},  # on a drum; or the notes: said, touched or played
+        whose={
+            "enum": ["new", "known", "hard"]
+        },  # made for whoever is there: their last notes, all that they know, or those of the place that resists; on the drum, their step
+        goal=number(2, 32, "integer"),  # bars that have to come out: 8, if it is not said
+        meter=many(number(1, 16, "integer"), 2, 2),
+        key=number(-7, 7, "integer"),
+        bpm=number(30, 160),  # beats a minute
+    ),
     recap=many(  # what was learnt; `back`, the page (`id`) where it is explained
         record("ask say", **QUESTION, back=like(NAME)), 10, 2
     ),
@@ -1913,6 +1931,8 @@ def undone(s, l, parts, known, i):
             return f"spot: in the thing {n + 1}, what is heard has other bars, or is the same"
         if max(o.get("bars", [1])) > len(a):
             return f"spot: the thing {n + 1} has no bar {max(o['bars'])}"
+    if (x := s.get("practise")) is not None and (e := unpractised(x, known, i)):
+        return f"practise: {e}"
     if (x := s.get("lines")) and not 2 <= len(x["music"].split("|")) <= 6:
         return "lines: from two to six bars"
     if (x := s.get("score")) and ("music" in x) == ("rung" in x):
@@ -1943,6 +1963,47 @@ def undone(s, l, parts, known, i):
             return "write: none of its figures alone fills a beat, and one could be left without a way on"
     if "says" in s and len({c["says"] for c in s.get("order", ())}) < len(s.get("order", ())):
         return "order: two cards are the same"
+    return None
+
+
+def unpractised(x, known, i):
+    """What does not agree in practice that is made while it goes, or None"""
+    ways = [k for k in ("step", "figures", "music") if k in x]
+    if len(ways) > 1:
+        return f"{ways[0]} and {ways[1]}: one of them"
+    if "whose" in x and (more := next((k for k in ("notes", "fresh", "music", "key") if k in x), None)):
+        return f"whose and {more}: the app looks for the notes, or they are said"
+    if not ways and not x.keys() & {"notes", "whose"}:
+        return "it wants a step, some figures, some notes, music, or whose it is"
+    if x.get("on", "drum") != "drum" and not x.keys() & {"notes", "whose"}:
+        return "to read notes, it wants them in `notes`"
+    if x.get("on") == "drum" and "notes" in x:
+        return "on a drum there are no notes"
+    n, u = x.get("meter", (4, 4))
+    if f"{n}/{u}" not in ("2/4", "3/4", "4/4", "6/8", "9/8", "12/8"):
+        return f"there is no practice in {n}/{u}"
+    if "step" in x and "meter" in x and (x["step"] in (12, 13)) != (u == 8):
+        return f"the step {x['step']} is not in {n}/{u}"
+    three = u == 8 or (
+        "meter" not in x and all(abs(sum(map(abs, f)) % 1.5) < 1e-3 for f in x.get("figures", ()))
+    )
+    for f in (*x.get("figures", ()), *x.get("known", ())):
+        beats = sum(map(abs, f)) / (1.5 if three and "figures" in x else 1)
+        if 0 in f or abs(beats - round(beats)) > 1e-2 or not 1 <= round(beats) <= n * 4 / u:
+            return f"{f} does not fill a beat, or it does not fit in a bar"
+    if lost := next((f for f in x.get("fresh", ()) if f not in x.get("notes", ())), None):
+        return f"{lost} is new, and it is not among its notes"
+    if known and (
+        lost := next((a for a in x.get("notes", ()) if pitched(a) - i.get("transpose", 0) not in known), None)
+    ):
+        return f"the note {lost} has no position"
+    if "music" in x:
+        notes = [a.partition(":")[0] for a in bare(x["music"]) if a[0] != "r"]
+        if "notes" in x and (lost := next((a for a in notes if a not in x["notes"]), None)):
+            return f"{lost} is in its music, and not among its notes"
+        for b, bar in enumerate(x["music"].split("|"), 1):
+            if abs(sum(map(lasts, bare(bar))) - n * 4 / u) > 1e-2:
+                return f"its bar {b} is not whole"
     return None
 
 

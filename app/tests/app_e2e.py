@@ -6417,6 +6417,30 @@ def games(a):
     assert not a.errors, a.errors
 
 
+def robot(g, pad, game, taps):
+    "one that touches each note at its moment, until it is told not to"
+    g.evaluate(
+        """([where, name, taps]) => {
+            const pad = document.querySelector(where), done = new Set();
+            pad.setPointerCapture = () => {};
+            const f = () => {
+                const x = window[name], [l, key] = taps === 'bars' ? [x.game.bars, (b) => b.n] : [x.game.discs, (d) => d.n];
+                for (const b of l) b.notes.forEach((n, i) => {
+                    const k = key(b) + '/' + i;
+                    if (done.has(k) || n.at - x.now() > 0.012) return;
+                    done.add(k);
+                    const r = pad.getBoundingClientRect(), o = { pointerId: 1, bubbles: true, clientX: r.x + r.width / 2, clientY: r.y + r.height / 2 };
+                    pad.dispatchEvent(new PointerEvent('pointerdown', o));
+                    pad.dispatchEvent(new PointerEvent('pointerup', o));
+                });
+                window.__robot = setTimeout(f, 4);
+            };
+            f();
+        }""",
+        [pad, game, taps],
+    )
+
+
 def rhythms(a):
     "the machine of rhythms, with a rest on the way, and the circles of rhythm: a robot loses nothing, and whoever does nothing loses the four lives"
     g = a.g
@@ -6427,35 +6451,12 @@ def rhythms(a):
     g.wait_for_selector(".gc")
     g.click("section:has(.gc) .hd button")
 
-    def robot(pad, game, taps):
-        "one that touches each note at its moment, until it is told not to"
-        g.evaluate(
-            """([where, name, taps]) => {
-                const pad = document.querySelector(where), done = new Set();
-                pad.setPointerCapture = () => {};
-                const f = () => {
-                    const x = window[name], [l, key] = taps === 'bars' ? [x.game.bars, (b) => b.n] : [x.game.discs, (d) => d.n];
-                    for (const b of l) b.notes.forEach((n, i) => {
-                        const k = key(b) + '/' + i;
-                        if (done.has(k) || n.at - x.now() > 0.012) return;
-                        done.add(k);
-                        const r = pad.getBoundingClientRect(), o = { pointerId: 1, bubbles: true, clientX: r.x + r.width / 2, clientY: r.y + r.height / 2 };
-                        pad.dispatchEvent(new PointerEvent('pointerdown', o));
-                        pad.dispatchEvent(new PointerEvent('pointerup', o));
-                    });
-                    window.__robot = setTimeout(f, 4);
-                };
-                f();
-            }""",
-            [pad, game, taps],
-        )
-
     g.click(".row:has-text('La máquina de ritmos')")
     g.wait_for_selector(".band .bar")
     fits(a, "beats")
     g.click(".pad")
     a.wait("window.__ribbon")
-    robot(".pad", "__ribbon", "bars")
+    robot(g, ".pad", "__ribbon", "bars")
     a.wait("__ribbon.game.done >= 2", 30)
     lost = g.evaluate(
         "__ribbon.game.bars.filter((b) => b.won === 'no').map((b) => [b.notes.map((n) => n.how), b.extra, __ribbon.game.shift])"
@@ -6481,13 +6482,81 @@ def rhythms(a):
     g.click(".chip:has-text('Rápido')")
     g.click(".over .main")
     a.wait("window.__slices")
-    robot(".stage", "__slices", "discs")
+    robot(g, ".stage", "__slices", "discs")
     a.wait("__slices.game.right >= 2", 30)
     assert g.evaluate("__slices.game.lives") == 4
     fits(a, "slices-on")
     g.evaluate("clearTimeout(__robot)")
     g.wait_for_selector(".over .big.num", timeout=60000)
     assert "mejor marca" in g.inner_text(".over")
+    assert not a.errors, a.errors
+
+
+def practise(a):
+    "practice made on the spot, in a lesson: a rhythm on the ribbon until it comes out, and notes that wait, by name and on the drawing"
+    g = a.g
+    asks = (
+        {"step": 5, "goal": 3},
+        {"notes": ["G4", "A4", "B4"], "fresh": ["B4"], "goal": 2},
+        {"notes": ["D4", "E4", "F#4", "G4"], "key": 2, "on": "keys", "goal": 2},
+    )
+    a.academy(
+        {
+            "units": [{"id": "a", "grade": 1, "title": "Unit a", "aim": "An aim.", "lessons": ["one"]}],
+            "lessons": [
+                {"id": "one", "title": "The one", "steps": [{"says": "Go.", "practise": x} for x in asks]}
+            ],
+        },
+        {},
+    )
+    g.set_viewport_size({"width": 360, "height": 740})
+    a.enter()
+    g.click("nav >> text=Clase")
+    g.click(".ask .op >> nth=0")
+    g.click("text=Este es mi curso")
+    g.click(".now .main")
+    g.wait_for_selector(".pr .band")
+    g.click(".pad")
+    a.wait("window.__ribbon")
+    robot(g, ".pad", "__ribbon", "bars")
+    a.wait("__ribbon.game.done >= 1", 30)
+    seen = """(x) => { const r = document.querySelector(x).getBoundingClientRect(),
+        end = document.querySelector('footer').getBoundingClientRect().top; return r.top >= 0 && r.bottom <= end + 4; }"""
+    assert g.evaluate(seen, ".pr .band") and g.evaluate(seen, ".pr .pad"), "the ribbon and the drum, together"
+    a.shot("practise-drum")
+    fits(a, "practise-drum")
+    g.wait_for_selector(".pr .done", timeout=30000)
+    g.evaluate("clearTimeout(__robot)")
+    next_ = "footer .btn >> nth=-1"
+    g.click(next_)
+
+    # By name: a wrong one is told, and the ribbon waits
+    g.wait_for_selector(".wa .names")
+    ask = lambda: g.evaluate("__wait.next()")
+    SAID = {"C": "Do", "D": "Re", "E": "Mi", "F": "Fa", "G": "Sol", "A": "La", "B": "Si"}
+    g.click(".wa .names button:text-is('Do')")
+    a.wait("document.querySelector('.pg .te p').innerText.includes('Esa no')")
+    a.shot("practise-names")
+    fits(a, "practise-names")
+    for _ in range(40):
+        if g.locator(".pr .done").count():
+            break
+        g.click(f".wa .names button:text-is('{SAID[ask()['step']]}')")
+    assert g.locator(".pr .done").count()
+    g.click(next_)
+
+    # On the drawing, with the signature
+    g.wait_for_selector(".wa .hd path >> nth=2")
+    a.shot("practise-keys")
+    fits(a, "practise-keys")
+    for _ in range(40):
+        if g.locator(".pr .done").count():
+            break
+        k = g.locator(f".touch [data-part=k{ask()['midi']}]").first
+        k.dispatch_event("focus")
+        k.press("Enter")
+        time.sleep(0.05)
+    assert g.locator(".pr .done").count()
     assert not a.errors, a.errors
 
 
@@ -6988,6 +7057,7 @@ ALL = [
     exam,
     games,
     rhythms,
+    practise,
     wind,
     games_alone,
     games_played,

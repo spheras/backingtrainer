@@ -93,13 +93,22 @@ They were there already, and they are part of the same box:
 
 | | Where |
 |---|---|
-| Lessons: twenty-six kinds of page; explaining on the wall, comparing, “is this right?”, writing bars, dictation, finding the bar that is wrong | [lessons.md](lessons.md) |
+| Lessons: twenty-seven kinds of page; explaining on the wall, comparing, “is this right?”, writing bars, dictation, finding the bar that is wrong | [lessons.md](lessons.md) |
+| Exercises made to measure: a teacher asks for “bars with these notes, and look for this one”, “with the dotted crotchet”, or “with what this person finds hard”, and they come, in phrases that repeat and change, until it comes out (`practise`, `core/maker.ts`) | [lessons.md](lessons.md), [make-a-teacher.md](../make-a-teacher.md) |
 | A lesson that is a class, practice, homework or a review | `is`, in the same place |
 | Homework of the class, and what is brought from it | [class.md](class.md) |
 | Months of rhythm and reading, on whole pages | [training.md](training.md) |
 | Echo, question and answer | [by-ear.md](by-ear.md) |
 | What resisted comes back some other day | [memory.md](memory.md) |
 | Tests of a topic, exams of a course, marks of the works | [exams.md](exams.md) |
+
+## A teacher asks, and the app makes it
+
+Think of a teacher as somebody who gives a class and says to the app: “a page with the dotted crotchet, until it comes out”. They do not write each bar, nor have to know how it is made; and it is not a screen where whoever learns fills in a form. So the order says **what** is practised (`step`, `figures`, `notes`, `music`, or `whose` it is), **how** it is answered (`on`) and **until when** (`goal`), and nothing else. Whether a lesson has a ribbon, and for what, is up to each teacher.
+
+- The notes that go with a new one make a scale with it. Seven neighbours in a row, half a tone apart, are not a tune, and nobody learns to read with them.
+- There are no lives and no hurry. What does not come out returns after the next phrase, and the drum slows down a little until it does.
+- What is missing: the ribbon in the class of each day, outside the lessons. There, the exercises made to measure are still scores (`core/workshop.ts`).
 
 ## Checked
 

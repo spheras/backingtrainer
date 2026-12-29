@@ -28,6 +28,7 @@ export const DOING = [
   'versus',
   'sort',
   'write',
+  'practise',
   'recap',
 ] as const;
 export type Doing = (typeof DOING)[number];

@@ -15,6 +15,7 @@ export interface Rhythm {
   meter: [number, number];
   /** quarters between two ticks of the metronome */ beat: number;
   bars: Beat[][];
+  /** the notes it is on, one for each that is struck, if they matter: “G4” */ on?: string[];
   groups?: number[];
 }
 type Cell = number[];

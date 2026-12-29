@@ -396,6 +396,7 @@ First come the `steps`, one page for each, up to 24. Every page has `says`, one 
 | `versus` | Two things that are nearly the same, one under the other, to be compared |
 | `sort` | The same question about several things, each with its reason: *is this bar right?*, *which time is this work in?* |
 | `write` | Bars to be filled with figures, and then a tune out of them |
+| `practise` | Practice that the app makes up on the spot, for as long as somebody needs it: `{"notes": ["G4", "A4", "B4"], "fresh": ["B4"], "on": "play"}` asks for bars with those notes (home first, as they are written), with the new ones coming often. `on` says how it is answered: `play` on the instrument, `keys`, `names`, or `drum`, for rhythm, where what is asked for is a `step` of the training of rhythm or some `figures`. `music` brings bars of your own. `whose` (`new`, `known`, `hard`) lets the app choose for whoever is there: their last notes, all that they know, or those of the place that resists. The page is over when `goal` bars have come out (8, if it is not said); one that does not come out comes back in a while |
 | `recap` | Some questions at the end, each with the way back to the page that explains it |
 | `mend` | A line without its sharps or flats, which sounds wrong until they are found: `{"music": "G5 A5 B5 C6 | D6 E6 F#6 G6:1"}` |
 | `score` | A whole page of music, to tap on a drum and touch on the drawing: `{"title": "Study", "music": "…"}` |

@@ -159,6 +159,20 @@ export const GAMES: Record<string, string> = {
   'One bar. Your best time was {0}.': 'Un compás. Tu mejor marca fue {0}.',
   '{0} bars! It is your best time.': '¡{0} compases! Es tu mejor marca.',
   '{0} bars. Your best time was {1}.': '{0} compases. Tu mejor marca fue {1}.',
+  /* Practice made while it goes, in the lessons */
+  'It did not': 'No me ha salido',
+  'No hurry: it goes a little slower now. Count aloud, and let that one come again.':
+    'Sin prisa: ahora va un poco más despacio. Cuenta en voz alta y espera a que vuelva ese ritmo.',
+  'That is it, you have it! Go on for as long as you like, or to the next thing.':
+    '¡Eso es, ya te sale! Sigue todo lo que quieras, o pasa a lo siguiente.',
+  'Strike the drum when each note gets to the mark. What does not come out comes again, until it does.':
+    'Golpea el tambor cuando cada nota llegue a la marca. Lo que no salga vuelve, hasta que te salga.',
+  'Say each note, and touch its name. The ribbon waits for you.':
+    'Di cada nota y toca su nombre. La cinta te espera.',
+  'Touch each note on the drawing. The ribbon waits for you.':
+    'Toca cada nota en el dibujo. La cinta te espera.',
+  'Play each note on your instrument. The ribbon waits for you.':
+    'Toca cada nota con tu instrumento. La cinta te espera.',
   /* The circles of rhythm */
   'Circles of rhythm': 'Círculos de ritmo',
   'Each circle is a beat: strike its slices, and get ready for the next one':

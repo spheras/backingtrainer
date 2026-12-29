@@ -172,6 +172,14 @@ export interface Page {
     bpm?: number;
     /** a note may go over a beat: syncopations. In a dictation it is known by itself */ across?: boolean;
   };
+  /** practice made while it goes, for as long as somebody needs it: a rhythm on a drum, or notes, on a ribbon (core/maker.ts) */
+  practise?: import('./maker').Order & {
+    /** the drum; or the notes, by their names, on the drawing or on the real instrument, and then the ribbon waits */
+    on?: 'drum' | 'names' | 'keys' | 'play';
+    /** made for whoever is there: with the notes they have just learnt, with all that they know, or with those of the place that resists; and on
+     *  the drum, with the step of the training that they are on */ whose?: 'new' | 'known' | 'hard';
+    /** how many bars have to come out: 8, if it is not said */ goal?: number;
+  };
   /** what was learnt, in some questions. `back`: the page (`id`) where it is explained, for whoever does not know it */
   recap?: (Written & { back?: string })[];
   /** the notes with a sharp or a flat are looked for. They are written without it, and it sounds wrong until each one is mended; with a `key`,
