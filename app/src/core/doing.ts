@@ -51,12 +51,24 @@ export interface Lights {
   n: number;
   unit: number;
   by: number;
+  /** where each beat begins, if they are not all as long: 3 + 2 */ beats?: number[];
 }
+/** The beats of 5/8, 7/8 or 8/8, by how their quavers are joined; none, if they are all alike or the beams say nothing of it */
+function uneven(n: number, of: number, groups?: number[]): number[] | undefined {
+  if (of !== 8 || !groups || new Set(groups).size < 2) return;
+  let at = 0;
+  const l = groups.map((g) => (at += g * 2) - g * 2);
+  return Math.abs(at - n) < 1e-6 ? l : undefined;
+}
+/** Whether the foot falls there */
+export const falls = (x: Lights, i: number) => (x.beats ? x.beats.includes(i) : i % x.by === 0);
 /** `fine`: there are notes shorter than a beat, and each half of it has its light */
-export function lightsOf([n, of]: [number, number], fine = false): Lights {
-  const unit = 4 / of;
-  // 6/4 is two beats of three crotchets, as 6/8 is of three quavers
-  if ((of === 8 && n % 3 === 0) || (of === 4 && n === 6)) return { n, unit, by: 3 };
+export function lightsOf([n, of]: [number, number], fine = false, groups?: number[]): Lights {
+  const unit = 4 / of,
+    beats = uneven(n, of, groups);
+  if (beats) return { n, unit, by: 1, beats };
+  // 6/4 is two beats of three crotchets, as 6/8 is of three quavers; and 9/4, three
+  if ((of === 8 && n % 3 === 0) || (of === 4 && n > 3 && n % 3 === 0)) return { n, unit, by: 3 };
   if (of === 8) return { n, unit, by: 1 };
   return fine ? { n: n * 2, unit: unit / 2, by: 2 } : { n, unit, by: 1 };
 }
@@ -70,6 +82,24 @@ export const lightAt = (x: Lights, q: number) => ((Math.floor(q / x.unit + 1e-6)
 /** What is said on it: “1 2 3 4 5 6”, or “1 · 2 · 3 ·” */
 export const lightName = (x: Lights, i: number) =>
   x.by !== 2 ? String(i + 1) : i % 2 ? '·' : String(i / 2 + 1);
+/** The lights of a whole line as they go by, with a bar of them before it: where each one falls, in quarters, and in which bar it is. Where the
+ *  meter changes, they change. */
+export function lightsAlong(l: Line): { at: number; i: number; of: Lights }[] {
+  const all = bars(l.music),
+    fine = isFine(l),
+    short = lacking(l);
+  let of = lightsOf(l.meter ?? [4, 4], fine, l.groups),
+    at = -short;
+  const out = Array.from({ length: of.n }, (_, i) => ({ at: at + (i - of.n) * of.unit, i, of }));
+  all.forEach((b, k) => {
+    const m = k ? b.find((x) => x.meter)?.meter : undefined;
+    if (m) of = lightsOf(m, fine, l.groups);
+    const long = b.reduce((s, x) => s + x.d, 0) + (k ? 0 : short);
+    for (let i = 0; i * of.unit < long - 1e-6; i++) out.push({ at: at + i * of.unit, i: i % of.n, of });
+    at += long;
+  });
+  return out;
+}
 /** How much of its first bar is missing: it begins before the bar line */
 export function lacking(l: Partial<Line>): number {
   const m = l.meter ?? [4, 4],
@@ -195,7 +225,8 @@ export function countedLine(l: Line, up = 0): Heard {
     odd = (x: number, y: number) => Math.abs(x - y) > 1e-6;
   if (long.slice(lacks ? 1 : 0, -1).some((x) => odd(x, full)) || odd(lacks / beat, Math.round(lacks / beat)))
     return soundLine(l, up);
-  return { ...soundLine(l, up), ticks: beat, bar: full / beat, count: (full + lacks) / beat };
+  const strong = lightsOf(meter, false, l.groups).beats;
+  return { ...soundLine(l, up), ticks: beat, bar: full / beat, count: (full + lacks) / beat, strong };
 }
 /** Only when it is played */
 export function rhythmLine(l: Line): Rhythm {
@@ -204,6 +235,7 @@ export function rhythmLine(l: Line): Rhythm {
   return {
     meter,
     beat: of === 8 ? (n % 3 ? 0.5 : 1.5) : 4 / of,
+    ...(uneven(n, of, l.groups) && { groups: l.groups }),
     bars: bars(l.music).map((b) =>
       b.map((x): Beat => ({
         d: x.d,

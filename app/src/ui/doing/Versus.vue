@@ -14,7 +14,7 @@ const emit = defineEmits<{ done: []; say: [text: string, well?: boolean] }>();
 const s = sounding(),
   got = ref(new Set<number>()),
   ways = computed(() =>
-    p.of.map((v) => ({ v, music: drawnLine(v), lights: lightsOf(v.meter ?? [4, 4], isFine(v)) })),
+    p.of.map((v) => ({ v, music: drawnLine(v), lights: lightsOf(v.meter ?? [4, 4], isFine(v), v.groups) })),
   );
 async function hear(i: number) {
   if (s.on.value === `w${i}`) return s.still();
@@ -39,7 +39,10 @@ async function hear(i: number) {
         </button>
       </header>
       <Music :of="w.music" :size="44" :at="s.on.value === `w${i}` ? s.note.value : -1" />
-      <Lights :of="w.lights" :at="s.on.value === `w${i}` ? s.light.value : -1" />
+      <Lights
+        :of="(s.on.value === `w${i}` && s.lights.value) || w.lights"
+        :at="s.on.value === `w${i}` ? s.light.value : -1"
+      />
     </article>
   </div>
 </template>

@@ -46,7 +46,7 @@ export function player() {
     const mine = last,
       c = await calm(),
       q = 60 / h.bpm,
-      before = (h.count ?? 0) * (h.ticks ?? 1) * q + 0.06,
+      before = (h.clicks ? Math.max(0, -h.clicks[0][0]) : (h.count ?? 0) * (h.ticks ?? 1)) * q + 0.06,
       long = Math.max(...h.notes.map(([a, d]) => a + d)) * q,
       notes = (h.crisp || !h.played ? h.notes : h.played).map(
         ([a, d, m, ...how]) => [before + a * q, d * q, m, ...how] as Sung,
@@ -58,11 +58,12 @@ export function player() {
           ? await crisp(notes, c, all)
           : await voice(notes, (s) => s, c, all);
     if (gone || mine !== last) return null;
+    for (const [at, strong] of h.clicks ?? []) tick(x, c.sampleRate, before + at * q, strong);
     if (h.ticks)
       for (let k = 0; 0.06 + k * h.ticks * q < before + long - 0.02; k++) {
         const at = (k - (h.count ?? 0)) * h.ticks;
         if (h.hush && at >= h.hush[0] - 1e-6 && at < h.hush[1] - 1e-6) continue;
-        tick(x, c.sampleRate, 0.06 + k * h.ticks * q, h.bar ? k % h.bar === 0 : !k);
+        tick(x, c.sampleRate, 0.06 + k * h.ticks * q, h.bar ? (h.strong ?? [0]).includes(k % h.bar) : !k);
       }
     const b = c.createBuffer(1, x.length, c.sampleRate);
     b.copyToChannel(x as Float32Array<ArrayBuffer>, 0);

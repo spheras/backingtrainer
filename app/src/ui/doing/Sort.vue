@@ -30,7 +30,11 @@ const narrow = matchMedia('(max-width: 520px)').matches,
   /** a whole phrase, in rows that can be read */ rows = computed(() =>
     music.value && music.value.bars.length > 2 ? systems(music.value, narrow ? 2 : 4) : null,
   ),
-  lights = computed(() => lightsOf(now.value?.meter ?? [4, 4], !!now.value && isFine(now.value))),
+  lights = computed(
+    () =>
+      s.lights.value ??
+      lightsOf(now.value?.meter ?? [4, 4], !!now.value && isFine(now.value), now.value?.groups),
+  ),
   /** a bar alone, that is looked at: how much of it is full */ full = computed(() => {
     const x = now.value;
     if (!told.value || !x?.music || !x.meter || x.work || x.hear) return null;

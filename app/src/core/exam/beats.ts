@@ -1,3 +1,4 @@
+import { lightsOf } from '../doing';
 import { t } from '../i18n';
 import { decoys, drawn, rhythm, spans, type Rhythm } from '../rhythm';
 import { shape, type Snippet } from '../snippet';
@@ -20,6 +21,7 @@ export function soundOf(r: Rhythm, g: Grade): Heard {
     ticks: r.beat,
     count: countOf(r),
     bar: (r.meter[0] * 4) / r.meter[1] / r.beat,
+    ...(r.groups && r.beat === 0.5 && { strong: lightsOf(r.meter, false, r.groups).beats }),
     crisp: true,
     notes: spans(r).map(([at, long]) => [at, long, BEAT_NOTE]),
   };

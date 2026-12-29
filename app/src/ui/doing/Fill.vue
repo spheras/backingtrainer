@@ -6,6 +6,7 @@ const p = defineProps<{
   /** how many places it has, how long each one is, and how many go in a beat */ n: number;
   unit: number;
   by: number;
+  beats?: number[];
 }>();
 const wide = computed(() => {
   let at = 0;
@@ -25,7 +26,7 @@ const all = computed(() =>
     <i
       v-for="k in all"
       :key="k"
-      :class="{ beat: (k - 1) % by === 0 && k <= n, out: k > n }"
+      :class="{ beat: (beats ? beats.includes(k - 1) : (k - 1) % by === 0) && k <= n, out: k > n }"
       :style="{ gridColumn: k }"
       >{{ k }}</i
     >

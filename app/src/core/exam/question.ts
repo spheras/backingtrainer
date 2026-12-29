@@ -21,6 +21,11 @@ export interface Heard {
   ticks?: number;
   /** ticks alone before it begins */ count?: number;
   /** ticks in a bar, the first one stronger */ bar?: number;
+  /** which of them are strong, if it is not only the first */ strong?: number[];
+  /** each tick, one by one, if they are not all as far from one another: where, and whether it is strong */ clicks?: [
+    at: number,
+    strong: boolean,
+  ][];
   /** the ticks are not heard from here to here, in quarters: whoever taps has to go on alone */ hush?: [
     number,
     number,

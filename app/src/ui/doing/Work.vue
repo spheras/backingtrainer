@@ -17,7 +17,7 @@ const emit = defineEmits<{ done: []; say: [text: string, well?: boolean] }>();
 const narrow = matchMedia('(max-width: 520px)').matches,
   s = sounding(),
   card = computed(() => workOf(p.of.id)),
-  lights = computed(() => lightsOf(p.of.meter, isFine(p.of))),
+  lights = computed(() => lightsOf(p.of.meter, isFine(p.of), p.of.groups)),
   rows = computed(() => (p.of.music ? systems(drawnLine(p.of as Line), narrow ? 2 : 4) : [])),
   row = computed(() => (s.note.value < 0 ? row0.value : rows.value.findIndex((x) => s.note.value < x.to))),
   row0 = ref(0),

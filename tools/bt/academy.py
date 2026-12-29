@@ -160,6 +160,8 @@ def faults(c, es, whole=True):
         if sum(any(k in s for k in lib.DOING) for s in l["steps"]) * 2 < len(l["steps"]):
             yield f"{l['id']}: more than half of its pages are only words"
     said = set(spoken(c))
+    for x in sorted(x for x in es if not (isinstance(es[x], str) and es[x].strip())):
+        yield f"its Spanish is empty: {x}"
     for x in sorted(said - set(es)):
         yield f"not in Spanish: {x}"
     # “the-stave|The first”: said in another way there than in the rest

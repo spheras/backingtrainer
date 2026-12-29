@@ -1,6 +1,6 @@
 import { onBeforeUnmount, ref } from 'vue';
 import { pieceInfo, theirSample } from '../../core/content';
-import { lacking, lightAt, lightsOf, isFine, soundLine, type Lights } from '../../core/doing';
+import { falls, isFine, lightAt, lightsAlong, lightsOf, soundLine, type Lights } from '../../core/doing';
 import { pieces } from '../../core/state';
 import type { Line } from '../../core/teachers';
 import { TimeMap } from '../../core/time';
@@ -38,7 +38,8 @@ export function sounding() {
     tool = useTool(),
     /** what sounds, by its name; '' if nothing does */ on = ref(''),
     note = ref(-1),
-    light = ref(-1);
+    light = ref(-1),
+    /** the lights of the bar that is going by: another meter has others */ lights = ref<Lights>();
   let timers: number[] = [];
   const still = () => {
     timers.forEach(clearTimeout);
@@ -46,6 +47,7 @@ export function sounding() {
     play.stop();
     on.value = '';
     note.value = light.value = -1;
+    lights.value = undefined;
   };
   onBeforeUnmount(still);
   /** At a moment of the page */
@@ -64,22 +66,29 @@ export function sounding() {
   async function line(l: Line, count = false, id = 'line'): Promise<boolean> {
     still();
     on.value = id;
-    const x = lightsOf(l.meter ?? [4, 4], isFine(l)),
-      short = lacking(l),
+    const along = lightsAlong(l),
       h = soundLine(l, tool.value.instrument.transpose ?? 0),
-      long = h.notes.reduce((m, [q, d]) => Math.max(m, q + d), 0),
       at = await play
         .play(
           count
-            ? { ...h, ticks: x.unit, bar: x.by > 1 ? x.by : x.n, count: (short + x.n * x.unit) / x.unit }
+            ? {
+                ...h,
+                clicks: along.map(
+                  ({ at, i, of }) => [at, of.by > 1 || of.beats ? falls(of, i) : !i] as [number, boolean],
+                ),
+              }
             : h,
         )
         .catch(() => null);
     if (!at) return false;
     const q = 60000 / h.bpm;
     if (l.meter)
-      for (let k = count ? -Math.round((short + x.n * x.unit) / x.unit) : 0; k * x.unit < long - 1e-6; k++)
-        when(at.from + k * x.unit * q, () => (light.value = lightAt(x, k * x.unit + short)));
+      for (const x of along)
+        if (count || x.at > -1e-6)
+          when(at.from + x.at * q, () => {
+            lights.value = x.of;
+            light.value = x.i;
+          });
     follow(l, (b) => at.from + b * q);
     return new Promise((ok) => when(at.to + 60, () => (still(), ok(true))));
   }
@@ -87,7 +96,7 @@ export function sounding() {
   async function work(c: PieceCard, l: Partial<Line>, each?: (beats: number[]) => void): Promise<boolean> {
     still();
     on.value = c.id;
-    const x = lightsOf(l.meter ?? [4, 4], isFine(l));
+    const x = lightsOf(l.meter ?? [4, 4], isFine(l), l.groups);
     try {
       const w = await bring(c);
       if (on.value !== c.id) return true;
@@ -100,7 +109,7 @@ export function sounding() {
       for (let k = Math.ceil(w.from / x.unit - 1e-6); ms(k * x.unit) < at.to - 300; k++) {
         const i = lightAt(x, (k * x.unit) % bar);
         when(ms(k * x.unit), () => (light.value = i));
-        if (i % x.by === 0) beats.push(ms(k * x.unit));
+        if (falls(x, i)) beats.push(ms(k * x.unit));
       }
       follow(l, (q) => ms(w.from + q));
       each?.(beats);
@@ -110,7 +119,7 @@ export function sounding() {
       return false;
     }
   }
-  return { on, note, light, line, work, still };
+  return { on, note, light, lights, line, work, still };
 }
 export type Sounding = ReturnType<typeof sounding>;
 export type { Lights };

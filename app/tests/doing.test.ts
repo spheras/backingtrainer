@@ -14,6 +14,7 @@ import {
   lacking,
   lightAt,
   lightName,
+  lightsAlong,
   lightsOf,
   lineOf,
   refused,
@@ -45,6 +46,27 @@ describe('what is done in a lesson', () => {
     expect(lightsOf([6, 8])).toEqual({ n: 6, unit: 0.5, by: 3 });
     expect(lightsOf([3, 4], true)).toEqual({ n: 6, unit: 0.5, by: 2 });
     expect(lightsOf([4, 4])).toEqual({ n: 4, unit: 1, by: 1 });
+    expect(lightsOf([6, 4], true)).toEqual({ n: 6, unit: 1, by: 3 });
+    // Five quavers: three and two, or two and three
+    expect(lightsOf([5, 8], false, [1.5, 1]).beats).toEqual([0, 3]);
+    expect(lightsOf([5, 8], false, [1, 1.5]).beats).toEqual([0, 2]);
+    expect(lightsOf([6, 8], false, [1]).beats).toBeUndefined();
+    expect(countedLine({ music: 'C5:1.5 C5 | C5:2.5', meter: [5, 8], groups: [1.5, 1] }).strong).toEqual([
+      0, 3,
+    ]);
+    // The meter changes in the second bar, after a bar that is counted and an upbeat
+    const along = lightsAlong({ music: 'G4 | C5 C5 | C5:1.5[6/8] C5:1.5', meter: [2, 4] });
+    expect(along.map((x) => [x.at, x.i]).slice(0, 6)).toEqual([
+      [-3, 0],
+      [-2, 1],
+      [-1, 0],
+      [0, 1],
+      [1, 0],
+      [2, 1],
+    ]);
+    expect(along.slice(-6).map((x) => [x.at, x.i, x.of.by])).toEqual(
+      [0, 1, 2, 3, 4, 5].map((i) => [3 + i / 2, i, 3]),
+    );
     const six = lightsOf([6, 8]);
     expect([0, 0.5, 1.5, 2.9, 3, -0.5].map((q) => lightAt(six, q))).toEqual([0, 1, 3, 5, 0, 5]);
     expect(Array.from({ length: 6 }, (_, i) => lightName(lightsOf([3, 4], true), i)).join('')).toBe('1·2·3·');

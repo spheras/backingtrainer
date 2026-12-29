@@ -12,7 +12,7 @@ const p = defineProps<{ of: NonNullable<Page['tell']> }>();
 const emit = defineEmits<{ done: []; say: [text: string, well?: boolean] }>();
 const narrow = matchMedia('(max-width: 520px)').matches,
   s = sounding(),
-  lights = computed(() => lightsOf(p.of.meter ?? [4, 4], isFine(p.of))),
+  lights = computed(() => s.lights.value ?? lightsOf(p.of.meter ?? [4, 4], isFine(p.of), p.of.groups)),
   /** 0 is what the page itself says */ n = ref(0),
   beat = computed<Partial<Beat>>(() => p.of.beats[n.value - 1] ?? { hear: p.of.hear }),
   last = computed(() => n.value === p.of.beats.length),

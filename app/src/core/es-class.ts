@@ -330,6 +330,9 @@ export const CLASS: Record<string, string> = {
     'De oído: escúchala las veces que quieras, y cántala. La partitura todavía no se ve.',
   'Look for it on your instrument, note by note, and hear it again when you need to. With the microphone I hear you. When it has come out, the score appears.':
     'Búscala en tu instrumento, nota a nota, y vuelve a oírla cuando te haga falta. Con el micrófono te escucho. Cuando te haya salido, aparece la partitura.',
+  'The lines before': 'Las líneas de antes',
+  'The lines after': 'Las líneas siguientes',
+  'Lines {0} to {1} of {2}': 'Líneas {0} a {1} de {2}',
   'Hear it': 'Oírla',
   'See it in 3D': 'Verlo en 3D',
   classes: 'clases',

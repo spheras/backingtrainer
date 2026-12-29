@@ -3,11 +3,10 @@ import { computed } from 'vue';
 import { lightName, type Lights } from '../../core/doing';
 /** What is counted in a bar, in lights: the large ones are the beats, where the foot falls. The one that sounds fills up. */
 const p = defineProps<{ of: Lights; at?: number }>();
-const groups = computed(() =>
-  Array.from({ length: p.of.n / p.of.by }, (_, g) =>
-    Array.from({ length: p.of.by }, (_, i) => g * p.of.by + i),
-  ),
-);
+const groups = computed(() => {
+  const from = p.of.beats ?? Array.from({ length: p.of.n / p.of.by }, (_, g) => g * p.of.by);
+  return from.map((a, k) => Array.from({ length: (from[k + 1] ?? p.of.n) - a }, (_, i) => a + i));
+});
 </script>
 <template>
   <div class="li" :class="{ many: of.n > 6, more: of.n > 9 }" aria-hidden="true">
