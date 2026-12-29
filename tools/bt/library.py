@@ -161,6 +161,7 @@ DOING = dict(  # what is done in a page of a lesson: one of these, or nothing (d
         words=many(text(12), 64, 1),  # a syllable or the number of a finger for each note
         ways=many({"enum": ["listen", "touch", "play"]}, 3, 1),
         exact=YES,  # in its octave
+        unheard=YES,  # at first sight: it can only be heard once it has been played
     ),
     blow=record(
         "seconds",
@@ -169,6 +170,8 @@ DOING = dict(  # what is done in a page of a lesson: one of these, or nothing (d
         note=PITCH,
         exact=YES,  # in its octave
         air=YES,  # without the instrument: the microphone has nothing to hear
+        shape={"enum": ["even", "grow", "fade", "swell"]},  # its loudness is drawn, over this one
+        tuned=YES,  # with `note`: whether it is high or low is drawn
     ),
     clap=record(
         "music",

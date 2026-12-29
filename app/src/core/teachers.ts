@@ -42,6 +42,8 @@ export interface Unit {
   /** the exam of playing that closes it, if it has one: that of the year */ trial?: import('./trial').TrialPart[];
 }
 export type Time = 'class' | 'practice' | 'homework' | 'review';
+/** How loud a held note goes: always the same, more and more, less and less, or both */
+export type Shape = 'even' | 'grow' | 'fade' | 'swell';
 /** Something about the instrument itself: how to hold it, how to blow, how some notes are made */
 export interface Lesson {
   id: string;
@@ -111,6 +113,7 @@ export interface Page {
     words?: string[];
     ways?: ('listen' | 'touch' | 'play')[];
     exact?: boolean;
+    /** at first sight: it can only be heard once it has been played */ unheard?: boolean;
   };
   /** air, as long as it holds */ blow?: {
     seconds: number;
@@ -118,6 +121,8 @@ export interface Page {
     note?: number;
     /** in its octave */ exact?: boolean;
     /** without the instrument: the microphone has nothing to hear */ air?: boolean;
+    /** its loudness is drawn while it sounds, over the one that is asked for */ shape?: Shape;
+    /** with `note`: whether it is high or low is drawn */ tuned?: boolean;
   };
   /** a rhythm to be tapped, with what is said on each note */ clap?: Line & {
     words?: string[];

@@ -4158,7 +4158,7 @@ def recorder():
 
 # Somebody who plays one note: __play(midi), or nothing
 SOMEBODY = """addEventListener('DOMContentLoaded', () => { navigator.mediaDevices.getUserMedia = async () => { const c = __app.ctx, d = c.createMediaStreamDestination(), o = c.createOscillator(), v = c.createGain()
-      o.type = 'triangle'; v.gain.value = 0; o.connect(v).connect(d); o.start(); window.__play = m => { v.gain.value = m ? .3 : 0; if (m) o.frequency.value = 440 * 2 ** ((m - 69) / 12) }; window.__track = d.stream.getTracks()[0]; return d.stream } })"""
+      o.type = 'triangle'; v.gain.value = 0; o.connect(v).connect(d); o.start(); window.__play = m => { v.gain.value = m ? .3 : 0; if (m) o.frequency.value = 440 * 2 ** ((m - 69) / 12) }; window.__loud = (a, b, s) => { v.gain.setValueAtTime(a, c.currentTime); v.gain.exponentialRampToValueAtTime(b, c.currentTime + s) }; window.__track = d.stream.getTracks()[0]; return d.stream } })"""
 
 
 def whole_class(a):
@@ -5046,6 +5046,12 @@ def doing(a):
                 "bpm": 100,
             },
         },
+        {"says": "Louder.", "blow": {"seconds": 2, "times": 2, "shape": "grow"}},
+        {
+            "says": "In its place.",
+            "blow": {"seconds": 1, "times": 2, "note": 67, "tuned": True},
+        },
+        {"says": "At sight.", "tune": {"music": "G4 A4", "unheard": True}},
     ]
     first = script["course"][0]["lessons"][0]
     next(x for x in script["lessons"] if x["id"] == first).update(
@@ -5242,6 +5248,37 @@ def doing(a):
             for (const s of l)
                 setTimeout(() => pad(k).dispatchEvent(new PointerEvent('pointerdown', { cancelable: true })), from + s * 1000 - performance.now());
     }""")
+    done()
+    # The note that is seen: how loud it goes, and whether it is high or low
+    said = lambda x: a.wait(
+        f"document.querySelector('.te p').innerText.includes({json.dumps(x)})"
+    )
+    page(18)
+    g.evaluate("__play(67)")
+    said("casi toda igual")
+    g.evaluate("__play(0)")
+    time.sleep(1.9)
+    g.evaluate("() => { __play(67); __loud(.05, .4, 2) }")
+    said("Así es")
+    a.shot("doing-grow")
+    g.evaluate("__play(0)")
+    done()
+    page(19)
+    g.evaluate("__play(66.7)")
+    said("estaba baja")
+    g.evaluate("__play(0)")
+    a.shot("doing-low")
+    time.sleep(1.9)
+    g.evaluate("__play(67)")
+    said("Afinada")
+    done()
+    page(20)
+    assert not g.locator("text=Oírla").count(), "at first sight, it is not heard"
+    for k, n in enumerate((67, 69)):
+        g.evaluate(f"__play({n})")
+        a.wait(f"document.querySelectorAll('.ws .ok').length == {k + 1}")
+    g.evaluate("__play(0)")
+    g.wait_for_selector("text=Oírla")
     done()
     g.wait_for_selector("footer.col")
     # On a tablet, lying down

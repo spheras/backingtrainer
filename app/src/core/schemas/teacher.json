@@ -1147,6 +1147,9 @@
                     },
                     "exact": {
                       "type": "boolean"
+                    },
+                    "unheard": {
+                      "type": "boolean"
                     }
                   }
                 },
@@ -1173,6 +1176,12 @@
                       "type": "boolean"
                     },
                     "air": {
+                      "type": "boolean"
+                    },
+                    "shape": {
+                      "enum": ["even", "grow", "fade", "swell"]
+                    },
+                    "tuned": {
                       "type": "boolean"
                     }
                   }

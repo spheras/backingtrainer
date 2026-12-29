@@ -2,7 +2,7 @@ import { bars, sung, type Heard } from './exam';
 import { sounds, type Held } from './fingers';
 import type { Beat, Rhythm } from './rhythm';
 import { nameOf, parse, type Snippet } from './snippet';
-import type { Line, Page, Position } from './teachers';
+import type { Line, Page, Position, Shape } from './teachers';
 
 /** What is done in the pages of a lesson, without its drawing (ui/doing). Pure. See docs/design/lessons.md. */
 export const DOING = [
@@ -364,6 +364,61 @@ export class Breath {
     this.had = 0;
     this.times++;
     return true;
+  }
+}
+
+/* ── A held note that is seen: how loud it goes, or how well in tune ── */
+/** What is asked of a note, from 0 to 1 at each moment of it (0 to 1) */
+export const wanted = (s: Shape, x: number) =>
+  s === 'even'
+    ? 0.5
+    : s === 'grow'
+      ? 0.15 + 0.7 * x
+      : s === 'fade'
+        ? 0.85 - 0.7 * x
+        : 0.85 - 1.4 * Math.abs(x - 0.5);
+const mid = (v: number[]) => [...v].sort((a, b) => a - b)[v.length >> 1] ?? 0;
+/** The note as it goes. Decibels if it has a shape; if not, cents above or below. The microphone of a telephone is not a measure: what counts is
+ *  how it goes against its own beginning, and it is told, never forbidden. */
+export class HeldNote {
+  /** moment (0 to 1) and value of each instant */ points: [at: number, value: number][] = [];
+  private last: number[] = [];
+  constructor(readonly shape: Shape | null) {}
+  add(at: number, value: number) {
+    if (at < (this.points[this.points.length - 1]?.[0] ?? 0)) this.points = this.last = [];
+    // An instant alone jumps: with the ones before
+    this.last = [...this.last.slice(-4), value];
+    this.points.push([Math.min(1, at), this.last.reduce((a, b) => a + b, 0) / this.last.length]);
+  }
+  private part(a: number, b: number) {
+    return mid(this.points.filter(([x]) => x >= a && x <= b).map((p) => p[1]));
+  }
+  /** each one to be drawn, 0 to 1 */ get drawn(): [number, number][] {
+    if (!this.shape) return this.points.map(([x, c]) => [x, Math.max(0, Math.min(1, 0.5 + c / 100))]);
+    const s = this.shape,
+      from = this.part(0.02, 0.12) || this.points[0]?.[1] || 0,
+      base = wanted(s, 0);
+    return this.points.map(([x, d]) => [x, Math.max(0.02, Math.min(0.98, base + (d - from) / 16))]);
+  }
+  /** What there is to say of it once it is over. The beginning and the end of a note are never steady: they do not count. */
+  get told(): 'well' | 'low' | 'high' | 'waves' | 'falls' | 'rises' | 'flat' {
+    const s = this.shape,
+      a = this.part(0.06, 0.25),
+      b = this.part(0.4, 0.6),
+      c = this.part(0.75, 0.95);
+    if (!s) {
+      const m = this.part(0.1, 0.95);
+      return Math.abs(m) <= 12 ? 'well' : m < 0 ? 'low' : 'high';
+    }
+    if (s === 'even') {
+      if (c - a < -5) return 'falls';
+      if (c - a > 5) return 'rises';
+      const v = this.points.filter(([x]) => x > 0.1 && x < 0.92).map((p) => p[1]),
+        off = v.map((x) => Math.abs(x - mid(v))).sort((x, y) => x - y);
+      return (off[Math.floor(off.length * 0.85)] ?? 0) > 3.5 ? 'waves' : 'well';
+    }
+    const up = s === 'fade' ? a - c : s === 'grow' ? c - a : Math.min(b - a, b - c);
+    return up >= 4 ? 'well' : 'flat';
   }
 }
 

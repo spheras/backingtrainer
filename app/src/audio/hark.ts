@@ -2,8 +2,8 @@ import { t } from '../core/i18n';
 import { engine } from './engine';
 import { pitch } from './pitch';
 
-/** Listens to one note after another, and says how high each moment is; null, if nothing clear sounds. What comes in goes nowhere else. */
-export async function hark(tell: (hz: number | null) => void, low = 180): Promise<() => void> {
+/** Listens to one note after another, and says how high each moment is (null, if nothing clear sounds) and how loud, in decibels. What comes in goes nowhere else. */
+export async function hark(tell: (hz: number | null, db: number) => void, low = 180): Promise<() => void> {
   if (!navigator.mediaDevices?.getUserMedia)
     throw new Error(t('The microphone only works on https addresses.'));
   const e = engine();
@@ -32,7 +32,9 @@ export async function hark(tell: (hz: number | null) => void, low = 180): Promis
   const loop = () => {
     raf = requestAnimationFrame(loop);
     an.getFloatTimeDomainData(buf);
-    tell(pitch(buf, an.context.sampleRate, low)?.hz ?? null);
+    let sum = 0;
+    for (const x of buf) sum += x * x;
+    tell(pitch(buf, an.context.sampleRate, low)?.hz ?? null, 10 * Math.log10(sum / buf.length + 1e-9));
   };
   loop();
   return () => {

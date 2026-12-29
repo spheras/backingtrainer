@@ -26,7 +26,11 @@ const tool = useTool(),
   up = computed(() => tool.value.instrument.transpose ?? 0),
   keys = computed(() => single(tool.value.positions)),
   /** without a drawing, or with a drawing that asks for many fingers at once, only heard and played */ ways =
-    computed<Way[]>(() => p.of.ways ?? (keys.value ? ['listen', 'touch', 'play'] : ['listen', 'play'])),
+    computed<Way[]>(
+      () =>
+        p.of.ways ??
+        (p.of.unheard ? ['play'] : keys.value ? ['listen', 'touch', 'play'] : ['listen', 'play']),
+    ),
   heard = computed(() => countedLine(p.of, up.value)),
   notes = computed(() => heard.value.notes.map((n) => n[2])),
   /** on a phone, two bars at a time, that can be read */ sheets = computed(() => {
@@ -50,7 +54,9 @@ const way = ref<Way>(ways.value[0]),
   sounding = ref(false),
   no = ref<string[]>([]);
 let timers: number[] = [],
-  echo: Echo | null = null;
+  // Where it is only played, it is listened to from the beginning
+  echo = way.value === 'play' ? new Echo(notes.value, p.of.exact) : null;
+if (way.value !== 'listen') at.value = 0;
 const range = (x: { from: number; to: number }) =>
   Array.from({ length: x.to - x.from }, (_, i) => x.from + i);
 const still = () => {
@@ -133,9 +139,13 @@ const todo = computed(() =>
       : t('Only listen, for now. Follow the notes on the stave: each one lights up when it sounds.')
     : way.value === 'touch'
       ? t('Touch what lights up on the drawing, one note after another. You do not need the instrument yet.')
-      : t(
-          'Take your instrument and play the tune, as slowly as you like. With the microphone I hear you, and each note lights up when it is right. Without it, tell me when it has come out.',
-        ),
+      : p.of.unheard
+        ? t(
+            'At first sight: it cannot be heard until you have played it. Look at it for half a minute, with your fingers and without a sound. Then play it slowly, from beginning to end, and do not stop for a mistake.',
+          )
+        : t(
+            'Take your instrument and play the tune, as slowly as you like. With the microphone I hear you, and each note lights up when it is right. Without it, tell me when it has come out.',
+          ),
 );
 const sheet = computed(() => sheets.value.find((x) => at.value < x.to) ?? sheets.value[0]),
   place = computed(() => places.value[at.value]),
@@ -168,7 +178,7 @@ const sheet = computed(() => sheets.value.find((x) => at.value < x.to) ?? sheets
     />
     <div class="ws" aria-hidden="true">
       <span v-for="i in range(sheet)" :key="i" :class="{ now: i === at, ok: way !== 'listen' && i < got }">{{
-        words[i]
+        of.unheard && !of.words && i >= got ? '·' : words[i]
       }}</span>
     </div>
     <Board
@@ -185,8 +195,8 @@ const sheet = computed(() => sheets.value.find((x) => at.value < x.to) ?? sheets
     />
     <p v-if="ear.error.value" role="alert" class="er">{{ ear.error.value }}</p>
     <div class="acts">
-      <button class="btn soft" :disabled="sounding" @click="listen">
-        <Icon name="volume" />{{ t('Hear it again') }}
+      <button v-if="!of.unheard || done" class="btn soft" :disabled="sounding" @click="listen">
+        <Icon name="volume" />{{ of.unheard ? t('Hear it') : t('Hear it again') }}
       </button>
       <template v-if="way === 'play' && !done">
         <button v-if="Ear.possible && !ear.on.value" class="btn soft" @click="ear.start()">

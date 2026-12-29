@@ -28,16 +28,17 @@ export function hearing() {
     last = 0,
     lost = 0,
     then: (() => void) | null = null,
-    each: ((midi: number | null, at: number, dt: number) => void) | null = null,
+    each: ((midi: number | null, at: number, dt: number, cents: number, db: number) => void) | null = null,
     src: AudioBufferSourceNode | null = null;
   useBusy(() => on.value);
-  function heard(hz: number | null) {
+  function heard(hz: number | null, db: number) {
     const now = performance.now(),
       dt = Math.min(60, now - last);
     last = now;
     if (now < deaf) return;
-    const m = hz ? toNote(hz, settings.a4).midi : null;
-    each?.(m, now, dt);
+    const x = hz ? toNote(hz, settings.a4) : null,
+      m = x?.midi ?? null;
+    each?.(m, now, dt, x?.cents ?? 0, db);
     if (m === null) {
       if ((lost += dt) > 160) {
         note.value = null;

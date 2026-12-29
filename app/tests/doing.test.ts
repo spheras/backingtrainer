@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import {
   Breath,
+  HeldNote,
+  wanted,
   countedLine,
   doingOf,
   DOING,
@@ -142,6 +144,31 @@ describe('what is done in a lesson', () => {
     expect([b.times, b.far, b.done]).toEqual([1, 0, false]);
     b.hear(true, 1000);
     expect(b.done).toBe(true);
+  });
+  it('draws a held note, and tells how it went', () => {
+    const play = (shape: 'even' | 'grow' | 'fade' | 'swell' | null, f: (x: number) => number) => {
+      const h = new HeldNote(shape);
+      for (let i = 0; i <= 240; i++) h.add(i / 240, f(i / 240));
+      return h;
+    };
+    expect(play('even', (x) => -30 + Math.sin(x * 90)).told).toBe('well');
+    expect(play('even', (x) => -30 + 6 * Math.sin(x * 38)).told).toBe('waves');
+    expect(play('even', (x) => -30 - 12 * x).told).toBe('falls');
+    expect(play('even', (x) => -30 + 12 * x).told).toBe('rises');
+    expect(play('grow', (x) => -34 + 10 * x).told).toBe('well');
+    expect(play('grow', () => -30).told).toBe('flat');
+    expect(play('fade', (x) => -24 - 10 * x).told).toBe('well');
+    expect(play('swell', (x) => -34 + 20 * (0.5 - Math.abs(x - 0.5))).told).toBe('well');
+    expect(play('swell', (x) => -34 + 10 * x).told).toBe('flat');
+    expect(play(null, () => 5).told).toBe('well');
+    expect([play(null, () => -30).told, play(null, () => 25).told]).toEqual(['low', 'high']);
+    // It begins where what is asked for begins, whatever the loudness of the room
+    const { drawn } = play('fade', () => -51);
+    expect(drawn[120][1]).toBeCloseTo(wanted('fade', 0));
+    // If it breaks, it begins again
+    const h = play('even', () => -30);
+    h.add(0, -20);
+    expect(h.points.length).toBe(1);
   });
   it('reads a line of music, to be heard on an instrument that sounds elsewhere, and to be tapped', () => {
     expect(soundLine({ music: 'C4 r:0.5 G4:1.5 | F#4', bpm: 60 }, -12)).toEqual({

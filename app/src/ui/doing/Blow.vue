@@ -1,19 +1,40 @@
 <script setup lang="ts">
-import { onBeforeUnmount, onMounted, reactive, ref } from 'vue';
+import { computed, onBeforeUnmount, onMounted, reactive, ref } from 'vue';
 import { Ear } from '../../audio/ear';
-import { Breath } from '../../core/doing';
+import { Breath, HeldNote, wanted } from '../../core/doing';
 import { t } from '../../core/i18n';
 import type { Page } from '../../core/teachers';
 import Icon from '../Icon.vue';
 import Count from './Count.vue';
 import Todo from './Todo.vue';
 import type { Hearing } from '../hearing';
-/** A boat that sails while the sound holds. Without a microphone, a finger is held on the screen while one blows. */
+/** A boat that sails while the sound holds; or the note itself, drawn while it sounds: how loud it goes, or how well in tune. Without a microphone,
+ *  a finger is held on the screen while one blows. */
 const p = defineProps<{ of: NonNullable<Page['blow']>; ear: Hearing }>();
 const emit = defineEmits<{ done: []; say: [text: string, well?: boolean] }>();
 const b = reactive(new Breath(p.of.seconds * 1000, p.of.times ?? 3)),
   held = ref(false),
   /** it has just got there, and rests before the next one */ rest = ref(false);
+const seen = computed(() => !!p.of.shape || !!p.of.tuned),
+  note = ref(new HeldNote(p.of.shape ?? null)),
+  /** with both, a soft note that does not go down */ height = ref(new HeldNote(null)),
+  /** what is asked for, and what is heard */ line = (v: [number, number][]) =>
+    v
+      .map(([x, y], i) => `${i ? 'L' : 'M'}${(16 + x * 368).toFixed(1)} ${(154 - y * 138).toFixed(1)}`)
+      .join('');
+const ask = computed(() =>
+    line(Array.from({ length: 21 }, (_, i) => [i / 20, p.of.shape ? wanted(p.of.shape, i / 20) : 0.5])),
+  ),
+  got = computed(() => line(note.value.drawn));
+const SAID = {
+  low: () => t('In its place it is a little higher: yours was low.'),
+  high: () => t('In its place it is a little lower: yours was high.'),
+  waves: () =>
+    t('It got there, but it went up and down. Look at the line: once more, with the air all equal.'),
+  falls: () => t('It got there, but the end was softer than the beginning. Keep some air for the end.'),
+  rises: () => t('It got there, but the end was louder than the beginning. Let the air out as it began.'),
+  flat: () => t('It got there, but it was almost all the same. The difference has to be heard: more of it.'),
+};
 let frame = 0,
   last = 0,
   /** ms in another octave */ away = 0,
@@ -22,7 +43,12 @@ function blown(on: boolean, dt: number) {
   if (rest.value || !b.hear(on, dt)) return;
   rest.value = true;
   held.value = false;
-  emit('say', b.done ? t('What a long breath!') : t('It got there! Breathe, and once more.'), true);
+  const first = seen.value && p.ear.on.value ? note.value.told : 'well',
+    how = first === 'well' && p.of.tuned && p.ear.on.value ? height.value.told : first;
+  if (how !== 'well') emit('say', SAID[how]());
+  else if (seen.value && p.ear.on.value)
+    emit('say', p.of.tuned ? t('In tune.') : t('That is how it goes: look at the line.'), true);
+  else emit('say', b.done ? t('What a long breath!') : t('It got there! Breathe, and once more.'), true);
   if (b.done) return emit('done');
   wait = window.setTimeout(() => (rest.value = false), 1600);
 }
@@ -34,11 +60,19 @@ function tick(now: number) {
 onMounted(() => {
   frame = requestAnimationFrame(tick);
   if (p.of.air) return;
-  p.ear.follow((m, _, dt) => {
+  p.ear.follow((m, _, dt, cents, db) => {
     // Any octave: what is trained is the air, unless it is the jump itself
     const { note: n, exact } = p.of,
       same = m !== null && (n === undefined || m % 12 === n % 12),
       well = same && (!exact || m === n);
+    if (seen.value && well && !rest.value && !b.done) {
+      if (!b.had) {
+        note.value = new HeldNote(p.of.shape ?? null);
+        height.value = new HeldNote(null);
+      }
+      height.value.add(b.far, cents);
+      note.value.add(b.far, p.of.shape ? db : cents);
+    }
     blown(well, dt);
     away = same && !well ? away + dt : 0;
     if (away > 700 && n !== undefined && !rest.value) {
@@ -64,13 +98,28 @@ onBeforeUnmount(() => {
           ? t(
               'Without the instrument: hold a finger on the button while you blow, and lift it when your air is over. The boat has to get to the island.',
             )
-          : t(
-              'Play the note and hold it: the boat goes on for as long as it sounds, and has to get to the island. Without the microphone, hold a finger on the button while you play.',
-            )
+          : of.shape
+            ? t(
+                'Play the note and hold it. The thick line is what is asked for, louder the higher it goes; the thin one is you. Without the microphone, hold a finger on the button while you play.',
+              )
+            : of.tuned
+              ? t(
+                  'Play the note and hold it. The thick line is where it is in tune; the thin one is you: above it, too high; under it, too low. Without the microphone, hold a finger on the button while you play.',
+                )
+              : t(
+                  'Play the note and hold it: the boat goes on for as long as it sounds, and has to get to the island. Without the microphone, hold a finger on the button while you play.',
+                )
       "
     />
     <Count :at="b.times" :of="b.of" />
-    <div class="sea" :class="{ blows: b.had > 0 }" aria-hidden="true">
+    <div v-if="seen" class="seen" aria-hidden="true">
+      <svg viewBox="0 0 400 170">
+        <path :d="ask" class="wish" />
+        <path v-if="ear.on.value" :d="got" class="mine" />
+        <circle v-else :cx="16 + b.far * 368" cy="160" r="6" class="dot" />
+      </svg>
+    </div>
+    <div v-else class="sea" :class="{ blows: b.had > 0 }" aria-hidden="true">
       <svg viewBox="0 0 400 170">
         <rect width="400" height="170" fill="#bfe9ff" />
         <circle cx="52" cy="38" r="20" fill="#ffd25e" />
@@ -151,6 +200,29 @@ svg {
   height: auto;
   margin-inline: auto;
   border-radius: 24px;
+}
+.seen > svg {
+  width: min(100%, 620px);
+  height: auto;
+  margin-inline: auto;
+  border-radius: 24px;
+  background: var(--card2);
+}
+.seen path {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.wish {
+  stroke: var(--line);
+  stroke-width: 26;
+}
+.mine {
+  stroke: var(--teal);
+  stroke-width: 5;
+}
+.dot {
+  fill: var(--teal);
 }
 .boat {
   transition: transform 0.12s linear;

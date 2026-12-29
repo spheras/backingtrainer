@@ -302,6 +302,26 @@ export const CLASS: Record<string, string> = {
   Fingerings: 'Digitaciones',
   Usual: 'La de siempre',
   'See the position': 'Ver la posición',
+  'At first sight: it cannot be heard until you have played it. Look at it for half a minute, with your fingers and without a sound. Then play it slowly, from beginning to end, and do not stop for a mistake.':
+    'A primera vista: no se puede oír hasta que la hayas tocado. Mírala medio minuto, con los dedos y sin sonar. Luego tócala despacio, de principio a fin, y no te pares por un fallo.',
+  'In its place it is a little higher: yours was low.':
+    'Su sitio está un poco más arriba: la tuya estaba baja.',
+  'In its place it is a little lower: yours was high.':
+    'Su sitio está un poco más abajo: la tuya estaba alta.',
+  'It got there, but it went up and down. Look at the line: once more, with the air all equal.':
+    'Ha llegado, pero subía y bajaba. Mira la línea: otra vez, con el aire igual todo el rato.',
+  'It got there, but the end was softer than the beginning. Keep some air for the end.':
+    'Ha llegado, pero el final era más flojo que el principio. Guarda aire para el final.',
+  'It got there, but the end was louder than the beginning. Let the air out as it began.':
+    'Ha llegado, pero el final era más fuerte que el principio. Suelta el aire como al empezar.',
+  'It got there, but it was almost all the same. The difference has to be heard: more of it.':
+    'Ha llegado, pero ha sido casi toda igual. La diferencia se tiene que oír: exagérala.',
+  'In tune.': 'Afinada.',
+  'That is how it goes: look at the line.': 'Así es: mira la línea.',
+  'Play the note and hold it. The thick line is what is asked for, louder the higher it goes; the thin one is you. Without the microphone, hold a finger on the button while you play.':
+    'Toca la nota y mantenla. La línea gruesa es lo que se pide: cuanto más alta, más fuerte. La fina eres tú. Sin micrófono, deja un dedo en el botón mientras tocas.',
+  'Play the note and hold it. The thick line is where it is in tune; the thin one is you: above it, too high; under it, too low. Without the microphone, hold a finger on the button while you play.':
+    'Toca la nota y mantenla. La línea gruesa es donde está afinada. La fina eres tú: por encima, alta; por debajo, baja. Sin micrófono, deja un dedo en el botón mientras tocas.',
   'Hear it': 'Oírla',
   'See it in 3D': 'Verlo en 3D',
   classes: 'clases',
