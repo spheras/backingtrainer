@@ -494,6 +494,8 @@ Write `teacher.json` in the language of your library. For another one, add a fil
 
 All of them have to be there, and `library.py` says which are missing. The app speaks English and Spanish.
 
+A short sentence is sometimes not said alike everywhere: “The first one” may be a note in a lesson (*la primera*) and a finger in another (*el primero*). Say it as usual, and, for the lesson where it is said in another way, once more with the id of that lesson in front: `"long-and-short|The first one": "El primero"`.
+
 ## 10. Build it and try it
 
 ```

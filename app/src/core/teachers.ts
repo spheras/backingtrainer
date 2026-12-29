@@ -301,6 +301,9 @@ function told(l: Library, k: Kept): Teacher {
   const s = k.script,
     say = l.languages[0] === lang.value ? undefined : (k.speech[lang.value] ?? k.speech.en),
     x = (text: string) => (say && Object.hasOwn(say, text) ? say[text] : text),
+    /** in this lesson, if it is said there in another way: “the-stave|The first” */ within =
+      (at: string) => (text: string) =>
+        say && Object.hasOwn(say, `${at}|${text}`) ? say[`${at}|${text}`] : x(text),
     mine = new Set(shelves.value[l.id]?.cards.map((c) => c.id));
   /** Of their own library, or else of the app or of the library that is named */
   const id = (p: string) => (mine.has(`${l.id}:${p}`) ? `${l.id}:${p}` : p);
@@ -320,8 +323,8 @@ function told(l: Library, k: Kept): Teacher {
     },
     lessons: s.lessons?.map((l) => ({
       ...l,
-      title: x(l.title),
-      steps: l.steps?.map((p) => pageIn(p, x)),
+      title: within(l.id)(l.title),
+      steps: l.steps?.map((p) => pageIn(p, within(l.id))),
     })),
     exams: s.exams?.map((e) => ({
       ...e,

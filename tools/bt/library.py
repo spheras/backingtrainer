@@ -2088,11 +2088,17 @@ def tutor(files, languages):
         if [n["midi"] for n in L] != sorted({n["midi"] for n in L}):
             return "instrument.line: its notes go from the lowest to the highest"
     all_ = set(spoken(t))
+    # “the-stave|The first”: said in another way in that lesson than in the rest
+    there = {
+        f"{l['id']}|{s}"
+        for l in t.get("lessons", ())
+        for s in (l["title"], *(y for p in l.get("steps", ()) for y in told(p)))
+    }
     for lang in languages:
         said = x.get(f"{lang}.json", {})
         if lost := sorted(all_ - said.keys() - {i["name"]}):
             return f"{lang}.json: {len(lost)} sentences are not there, for example {show(lost[0])}"
-        if left := sorted(said.keys() - all_):
+        if left := sorted(said.keys() - all_ - there):
             return f"{lang}.json: {len(left)} are not said by the teacher, for example {show(left[0])}"
         if odd := next((k for k, v in said.items() if gaps(k) != gaps(v)), None):
             return f"{lang}.json: the gaps are not the same in {show(odd)}"
