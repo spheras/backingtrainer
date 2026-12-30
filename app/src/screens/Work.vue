@@ -10,6 +10,7 @@ import { warmUp } from '../score/client';
 import { engine } from '../audio/engine';
 import Beat from '../ui/Beat.vue';
 import Cover from '../ui/Cover.vue';
+import Further from '../ui/Further.vue';
 import Icon from '../ui/Icon.vue';
 import Level from '../ui/Level.vue';
 import Unsure from '../ui/Unsure.vue';
@@ -50,6 +51,7 @@ function whole(listen = false) {
       </button>
       <Unsure :of="moves" />
       <p v-if="card.about" class="about">{{ card.about }}</p>
+      <Further :card="card" />
       <h2>
         {{ t('Movements')
         }}<small v-if="done" class="num">{{ t('{0} of {1} played', done, moves.length) }}</small>

@@ -312,6 +312,14 @@ async function full() {
         >
         <Graphics />
       </section>
+      <section v-if="!kids" class="panel">
+        <h2>{{ t('To know more') }}</h2>
+        <Toggle
+          v-model="settings.further"
+          :label="t('Links to Wikipedia and YouTube')"
+          :note="t('On the page of each work. They open outside the app, and children never see them.')"
+        />
+      </section>
       <Libraries v-if="!kids" />
       <section class="panel">
         <h2>{{ t('On this device') }}</h2>

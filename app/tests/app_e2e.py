@@ -2151,6 +2151,40 @@ def start(a):
     a.g.wait_for_selector(".meet" if a.lent else ".hero")
 
 
+def further(a):
+    "from the page of a work one can read about it and hear others play it, outside the app; never in the mode for children"
+    g = a.g
+    a.flute()
+    a.enter()
+    links = lambda: g.evaluate(
+        "[...document.querySelectorAll('.fu a')].map(x => [decodeURIComponent(x.href), x.rel, x.target, x.getBoundingClientRect().height, x.innerText])"
+    )
+    a.open("Para Elisa", stand=False)
+    g.wait_for_selector(".fu a")
+    l = links()
+    assert len(l) == 3 and l[0][0] == "https://es.wikipedia.org/wiki/Para_Elisa", l
+    assert "flauta" in l[1][0] and "flauta" not in l[2][0], l
+    assert all(
+        "noreferrer" in x[1] and x[2] == "_blank" and x[3] >= 40 for x in l
+    ), l
+    g.locator(".fu").scroll_into_view_if_needed()
+    a.shot("further")
+    g.set_viewport_size({"width": 390, "height": 800})
+    g.locator(".fu").scroll_into_view_if_needed()
+    assert g.evaluate("document.documentElement.scrollWidth") <= 390
+    a.shot("further-phone")
+    g.evaluate("history.back()")
+    a.open("Londonderry Air", stand=False)
+    g.wait_for_selector(".fu a")
+    assert "en.wikipedia" in links()[0][0] and "en inglés" in links()[0][4], links()
+    kid = App(PLAYWRIGHT, locale="es-ES")
+    kid.enter(kids=True)
+    kid.g.locator(".k").first.click()
+    kid.g.wait_for_selector(".pc h1")
+    assert not kid.g.locator(".fu").count()
+    kid.b.close()
+
+
 def english(a):
     "a browser in German gets the app in English, with no Spanish left anywhere; Spanish can be chosen and is remembered"
     g = a.g
@@ -7123,6 +7157,7 @@ ALL = [
     listening,
     narrow,
     work,
+    further,
     looks,
     name,
     install,
@@ -7132,6 +7167,7 @@ if __name__ == "__main__":
     names = [x for x in sys.argv[1:] if "/" not in x]
     bad = 0
     with sync_playwright() as p:
+        PLAYWRIGHT = p
         for f in ALL:
             if names and f.__name__ not in names:
                 continue

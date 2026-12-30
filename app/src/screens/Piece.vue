@@ -47,6 +47,7 @@ import Unsure from '../ui/Unsure.vue';
 import DrillCover from '../ui/DrillCover.vue';
 import KidCover from '../ui/KidCover.vue';
 import GameCards from '../ui/GameCards.vue';
+import Further from '../ui/Further.vue';
 import Faint from '../ui/Faint.vue';
 import Icon from '../ui/Icon.vue';
 import KeySignature from '../ui/KeySignature.vue';
@@ -319,6 +320,7 @@ async function remove() {
         </dl>
         <template v-if="info"
           ><p v-if="card.about ?? info.about" class="about">{{ card.about ?? info.about }}</p>
+          <Further :card="card" />
           <Asks v-if="info.solo?.length && !card.made" :of="info" :up="profile?.transpose ?? 0" />
           <p v-if="card.alone && !card.made" class="dim">
             {{ t('A score to play on your own: no accompaniment, and a metronome if you want it.') }}

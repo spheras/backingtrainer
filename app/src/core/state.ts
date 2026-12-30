@@ -83,6 +83,7 @@ const DEFAULTS: Settings = {
   tell: true,
   led: false,
   phrasing: true,
+  further: true,
   vibrato: true,
   volAll: 1,
   volBand: 0.9,

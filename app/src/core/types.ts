@@ -338,6 +338,7 @@ export interface Settings {
   /** and these of its buttons */ told: string[];
   /** whoever teaches children says it aloud too */ tell: boolean;
   /** and how the score follows the player */ led: boolean;
+  /** links to read about a work and to hear it, outside the app */ further: boolean;
   /** the guide plays slurs, tongue and accents as the score says, and with vibrato */ phrasing: boolean;
   vibrato: boolean;
   /** of all that the app plays */ volAll: number;

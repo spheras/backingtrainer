@@ -922,6 +922,19 @@ export const ES: Record<string, string> = {
   'It needs a newer version of this app.': 'Necesita una versión más nueva de esta app.',
   'At its address there is now a different library.': 'En su dirección hay ahora otra biblioteca distinta.',
   'It has moved to another address.': 'Se ha mudado a otra dirección.',
+  'To know more': 'Para saber más',
+  'Links to Wikipedia and YouTube': 'Enlaces a Wikipedia y YouTube',
+  'On the page of each work. They open outside the app, and children never see them.':
+    'En la página de cada obra. Se abren fuera de la app, y los niños no los ven nunca.',
+  'About this music': 'Sobre esta música',
+  'About the work it comes from': 'Sobre la obra de la que sale',
+  'About the composer': 'Sobre quien la compuso',
+  'About this kind of dance': 'Sobre este tipo de danza',
+  'in English': 'en inglés',
+  'Hear it on your instrument': 'Escucharla con tu instrumento',
+  'Hear other versions': 'Escuchar otras versiones',
+  'What you find there may be in another key, at another speed or longer: it is to listen to, not to play along with.':
+    'Lo que encuentres allí puede estar en otro tono, ir a otra velocidad o ser más largo: es para escuchar, no para tocar encima.',
   'That is not an address. It looks like name/library, or https://…':
     'Eso no es una dirección. Son de la forma nombre/biblioteca, o https://…',
   'That is the library of the app: it is already here.': 'Esa es la biblioteca de la app: ya está aquí.',
