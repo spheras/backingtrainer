@@ -639,6 +639,38 @@ export const ES: Record<string, string> = {
     'Flecha hacia arriba, alta; hacia abajo, baja. Toca una nota para oírla afinada.',
   'Too high': 'Alta',
   'Too low': 'Baja',
+  'Nothing comes in through the microphone.': 'Por el micrófono no llega nada.',
+  'Waiting for the device to give the microphone…': 'Esperando a que el dispositivo dé el micrófono…',
+  'Try the microphone': 'Probar el micrófono',
+  'Speak, whistle or play for a few seconds…': 'Habla, silba o toca unos segundos…',
+  'If it goes on the same, this is what has to be told:': 'Si sigue igual, esto es lo que hay que contar:',
+  'The microphone works': 'El micrófono funciona',
+  'What sounds near the device comes in.': 'Llega lo que suena cerca del dispositivo.',
+  'The microphone works, but hardly anything comes in': 'El micrófono funciona, pero casi no llega nada',
+  'Try it again making a noise near the device, and look at whether its case covers the microphone.':
+    'Pruébalo otra vez haciendo ruido cerca del dispositivo, y mira si la funda tapa el micrófono.',
+  'Here there is no microphone for the app': 'Aquí la app no puede usar el micrófono',
+  'The app does not have permission': 'La app no tiene permiso',
+  'Open this page in the browser (not the installed app), touch the icon to the left of the address, Permissions, and allow the microphone. Then close the app and open it again.':
+    'Abre esta página en el navegador (no en la app instalada), toca el icono a la izquierda de la dirección, Permisos, y permite el micrófono. Después cierra la app y vuelve a abrirla.',
+  'The device does not let the browser use the microphone':
+    'El dispositivo no deja que el navegador use el micrófono',
+  'The installed app uses the microphone through the browser. In the settings of the device: Applications, the browser (Chrome, or yours), Permissions, Microphone, Allow.':
+    'La app instalada usa el micrófono a través del navegador. En los ajustes del dispositivo: Aplicaciones, el navegador (Chrome, o el tuyo), Permisos, Micrófono, Permitir.',
+  'The permission has not been answered': 'El permiso está sin contestar',
+  'A question about the microphone should have appeared. Close the app, open it again and answer Allow.':
+    'Debería haber salido una pregunta sobre el micrófono. Cierra la app, vuelve a abrirla y contesta Permitir.',
+  'Disconnect headphones and speakers, and try it again.':
+    'Desconecta auriculares y altavoces, y pruébalo otra vez.',
+  'Another app may be using it: a call, a recorder or a voice assistant. If not, start the device again.':
+    'Puede que lo esté usando otra aplicación: una llamada, una grabadora o un asistente de voz. Si no, reinicia el dispositivo.',
+  'The microphone opens, but the device gives only silence':
+    'El micrófono se abre, pero el dispositivo solo da silencio',
+  'The app has permission. Many phones have a button that turns the microphone off for every app, among the quick settings at the top of the screen: look for “Microphone access”. If it is on, disconnect the Bluetooth, close the other apps and start the device again.':
+    'La app tiene permiso. Muchos móviles tienen un botón que apaga el micrófono para todas las aplicaciones, entre los ajustes rápidos de arriba de la pantalla: busca «Acceso al micrófono». Si está encendido, desconecta el Bluetooth, cierra las demás aplicaciones y reinicia el dispositivo.',
+  'The sound of the app has not started': 'El sonido de la app no se ha puesto en marcha',
+  'Close the app completely, open it again and try it once more.':
+    'Cierra la app del todo, vuelve a abrirla y pruébalo otra vez.',
   '{0}: in tune. Hear it': '{0}: afinada. Oírla',
   '{0}: {1} cents sharp. Hear it': '{0}: {1} cents alta. Oírla',
   '{0}: {1} cents flat. Hear it': '{0}: {1} cents baja. Oírla',

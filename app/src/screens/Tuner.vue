@@ -9,6 +9,7 @@ import { NOTES, toHz, toNote } from '../audio/pitch';
 import { profile, settings } from '../core/state';
 import ConcertA from '../ui/ConcertA.vue';
 import Icon from '../ui/Icon.vue';
+import MicCheck from '../ui/MicCheck.vue';
 import Leaning from '../ui/tuner/Leaning.vue';
 import { FAIR, Notes, paint, type Known, type Point } from '../ui/tuner/stage';
 const on = ref(false),
@@ -25,24 +26,31 @@ let unhear: (() => void) | null = null,
   notes = new Notes(),
   learnt = 0,
   glow = 0,
-  coming: { midi: number; times: number } | null = null,
-  miss = 0,
+  coming: { midi: number; since: number } | null = null,
+  /** since when nothing is heard */ lost = 0,
   voices: OscillatorNode[] = [],
   gain: GainNode | null = null,
   busy = false,
+  late = 0,
   gone = false;
 async function listen() {
   if (busy) return;
   busy = true;
   error.value = '';
+  late = window.setTimeout(() => (error.value = t('Waiting for the device to give the microphone…')), 3000);
   trace = [];
   try {
-    unhear = await hark(heard);
+    unhear = await hark(heard, undefined, undefined, () => {
+      stop();
+      error.value = t('Nothing comes in through the microphone.');
+    });
+    error.value = '';
     on.value = true;
     if (gone || document.hidden) stop();
   } catch (x) {
     error.value = (x as Error).message;
   } finally {
+    clearTimeout(late);
     busy = false;
   }
 }
@@ -61,19 +69,14 @@ function heard(hz: number | null, db: number) {
     same = !!n && note.value?.midi === n.midi,
     dt = Math.min(0.1, now - (trace.at(-1)?.t ?? now));
   // On the way from one note to another there are others that nobody plays
-  coming =
-    n && !same
-      ? coming?.midi === n.midi
-        ? { ...coming, times: coming.times + 1 }
-        : { midi: n.midi, times: 1 }
-      : null;
+  coming = n && !same ? (coming?.midi === n.midi ? coming : { midi: n.midi, since: now }) : null;
   // An octave or a twelfth away it is nearly always the same note, badly heard
   const far = n && note.value ? Math.abs(n.midi - note.value.midi) : 0;
-  if (coming && coming.times < (far === 12 || far === 19 || far === 24 ? 12 : 4)) return draw(now);
+  if (coming && now - coming.since < (far === 12 || far === 19 || far === 24 ? 0.2 : 0.05)) return draw(now);
   if (n) {
     shown.value = same ? shown.value + (n.cents - shown.value) * 0.25 : n.cents;
     note.value = n;
-    miss = 0;
+    lost = 0;
     trace.push({
       t: now,
       c: shown.value,
@@ -82,9 +85,10 @@ function heard(hz: number | null, db: number) {
     });
   } else {
     // What is lost for an instant does not cut the line
-    if (++miss < 6) return draw(now);
+    lost ||= now;
+    if (now - lost < 0.1) return draw(now);
     if (trace.at(-1)?.c !== null) trace.push({ t: now, c: null, loud: 0 });
-    if (miss > 25) note.value = null;
+    if (now - lost > 0.4) note.value = null;
   }
   notes.hear(n?.midi ?? null, n?.cents ?? 0, now);
   if (now - learnt > 0.4) {
@@ -211,6 +215,7 @@ const ok = () => !!note.value && Math.abs(shown.value) < FAIR;
         <p>{{ t('Play a note and see whether it is sharp or flat, and whether it stays still.') }}</p>
         <p v-if="error" role="alert" class="er">{{ error }}</p>
         <button class="btn main big" @click="listen">{{ t('Start') }}</button>
+        <MicCheck />
       </div>
       <div v-if="on || known.length" class="panel">
         <div class="row">

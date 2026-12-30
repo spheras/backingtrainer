@@ -3,33 +3,9 @@ import type { Expected, Report } from './judge';
 import type { Take } from './ear.worker';
 import type { Place, Written } from './follow';
 import type { Awaited, Caught } from './catch';
+import { ask, DEAD, PATIENCE, WAYS } from './mic';
 export type { Expected, Heard, Report, Verdict } from './judge';
 export type { Awaited, Caught, Place, Take, Written };
-
-const raw = { echoCancellation: false, noiseSuppression: false, autoGainControl: false },
-  /** the earpiece of a phone is called “Headset earpiece”, and it is the phone itself */
-  FAR = /bluetooth|hands-?free|manos libres|headset(?! earpiece)|airpods|buds/i,
-  /** below this nothing comes in, not even the noise of the room */ DEAD = 6e-5,
-  /** seconds of nothing at all before asking for the microphone in another way */ PATIENCE = 1.5,
-  WAYS = 3;
-/** Some phones give a microphone that is open and never says anything. The ways of asking for it, from the best one: as it is and near; as it is, whichever the phone gives; and as the phone likes it. */
-async function ask(way: number): Promise<MediaStream> {
-  const get = (audio: MediaTrackConstraints | true) => navigator.mediaDevices.getUserMedia({ audio }),
-    s = await get(way < 2 ? raw : true);
-  // The microphone of a Bluetooth headset or speaker turns the music into a phone call: the one in the device is better
-  if (way || !FAR.test(s.getAudioTracks()[0]?.label ?? '')) return s;
-  const near = (await navigator.mediaDevices.enumerateDevices()).find(
-    (d) =>
-      d.kind === 'audioinput' &&
-      d.deviceId &&
-      !['default', 'communications'].includes(d.deviceId) &&
-      d.label &&
-      !FAR.test(d.label),
-  );
-  if (!near) return s;
-  s.getTracks().forEach((t) => t.stop());
-  return get({ ...raw, deviceId: { exact: near.deviceId } });
-}
 
 /** `note`: what is heard in each moment, or 0. `shift`: how much later than what was believed the loudspeaker is, once it is known. */
 type Listener = (l: Caught[], note: number, shift: number) => void;

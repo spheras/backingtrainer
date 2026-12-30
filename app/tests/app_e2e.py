@@ -6294,7 +6294,7 @@ def tuner(a):
     g.click("nav >> text=Afinador")
     g.click(".btn.main")
 
-    def play(m, s=1.6):
+    def play(m, s=2.2):
         "a note with vibrato, that is not heard for 45 ms and goes up an octave for 60 ms in each half a second"
         g.evaluate(
             """([m, s]) => new Promise(ok => { const t0 = performance.now(); const tick = () => { const t = (performance.now() - t0) / 1000
@@ -6319,6 +6319,42 @@ def tuner(a):
     g.click(".stage .end")
     g.wait_for_selector(".btn.main.big")
     assert g.locator(".staff button").count() == 3, "they stay when it stops"
+
+
+def mic_check(a):
+    "whoever is not heard finds out why: silence, a refusal of the page or of the phone, a question without an answer, or that it works; and the tuner asks in another way and says it"
+    g = a.g
+    a.c.add_init_script(
+        """window.__asked = 0; window.__good = 9; window.__no = null; window.__may = 'granted'; addEventListener('DOMContentLoaded', () => {
+          navigator.permissions.query = async () => ({ state: __may }); navigator.mediaDevices.getUserMedia = async () => {
+          __asked++; if (__no) throw new DOMException('Permission denied', __no)
+          const c = __app.ctx, d = c.createMediaStreamDestination(); if (__asked <= __good) return d.stream
+          const o = c.createOscillator(), z = c.createGain(); z.gain.value = .2; o.connect(z).connect(d); o.start(); return d.stream } })"""
+    )
+    a.flute()
+    a.enter()
+    g.click("nav >> text=Afinador")
+
+    def check(js, says):
+        g.evaluate(f"(__asked = 0, {js})")
+        g.click("text=Probar el micrófono")
+        g.wait_for_selector(f'.said b:has-text("{says}")', timeout=12000)
+
+    check("__good = 9", "solo da silencio")
+    assert g.evaluate("__asked") == 3 and "way 3" in g.inner_text(".said pre")
+    a.shot("mic-mute")
+    check("__no = 'NotAllowedError'", "no deja que el navegador")
+    check("__may = 'denied'", "no tiene permiso")
+    check("__no = 'NotReadableError'", "No se ha podido abrir")
+    check("(__no = null, __may = 'granted', __good = 1)", "El micrófono funciona")
+    # The tuner by itself: the second way is the one that hears
+    g.evaluate("(__asked = 0, __good = 1)")
+    g.click(".btn.main.big")
+    a.wait("/cents|Afinada/.test(document.querySelector('.stage')?.innerText)", 10)
+    g.click(".stage .end")
+    g.evaluate("(__asked = 0, __good = 9)")
+    g.click(".btn.main.big")
+    g.wait_for_selector(".er >> text=no llega nada", timeout=12000)
 
 
 def awake(a):
@@ -7316,6 +7352,7 @@ ALL = [
     bench,
     tuning,
     tuner,
+    mic_check,
     ear,
     follow,
     silence,
