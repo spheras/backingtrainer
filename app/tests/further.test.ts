@@ -35,7 +35,10 @@ describe('to know more about a work', () => {
     expect(asked(search(c({ id: 'canon-pachelbel', composer: 'Johann Pachelbel' })))).toBe(
       "Pachelbel's Canon",
     );
-    expect(search(c({ composer: 'Tutti Academy' }))).toBeNull();
+    for (const composer of ['Tutti Academy', 'José Amuedo']) {
+      expect(search(c({ composer }))).toBeNull();
+      expect(page(c({ composer }), 'es')).toBeNull();
+    }
   });
   it('one that is only in Spanish is opened in Spanish', () => {
     const id = Object.entries(pages.works).find(([, v]) => v[1] === null)![0];

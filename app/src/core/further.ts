@@ -21,6 +21,9 @@ const WORKS = pages.works as Record<string, (string | null)[]>,
   PEOPLE = pages.people as Record<string, string[]>,
   NOBODY = /^(traditional|anonymous|tutti academy)/i;
 
+/** Written for the app: they are nowhere else */
+const OURS = /^(tutti academy|josé amuedo)$/i;
+
 /** A movement has the page of its work */
 const written = (id: string) => WORKS[id] ?? WORKS[id.replace(/-\d+$/, '')];
 
@@ -51,7 +54,7 @@ const plain = (s: string) => s.replace(/\s*\([^)]*\)/g, ''),
  * translated is of no use: “Rice pudding” is found as “Arroz con leche”, which is under it.
  */
 export function search(c: Of, on = ''): string | null {
-  if (c.made || /^tutti academy/i.test(c.composer)) return null;
+  if (c.made || OURS.test(c.composer)) return null;
   const p = page(c, 'en'),
     [title, subtitle] = c.was ?? [c.title, c.subtitle ?? ''],
     who = NOBODY.test(c.composer) ? '' : c.composer.replace(/^attributed to /i, ''),
