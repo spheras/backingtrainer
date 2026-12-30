@@ -80,6 +80,13 @@ function thin(x: Float32Array, k: number, taps: Float32Array, by: number) {
   return out;
 }
 function take({ at, mic, ref }: { at: number; mic: Float32Array; ref: Float32Array }) {
+  let top = -1,
+    low = 1;
+  for (const v of mic) {
+    if (v > top) top = v;
+    if (v < low) low = v;
+  }
+  self.postMessage({ level: (top - low) / 2 });
   if (next >= 0 && at !== next) {
     // The sound card stumbled: what was heard before is still good, unless the clock is another one
     if (at < next - sr) {

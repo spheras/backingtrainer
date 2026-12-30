@@ -519,6 +519,9 @@ export const ES: Record<string, string> = {
   'Go on with the class': 'Seguir con la clase',
   'Tell how it went': 'Decir cómo ha ido',
   'I follow you': 'Te sigo',
+  'I cannot hear you': 'No te oigo',
+  'Nothing comes in through the microphone. Close other apps that may be using it (a call, a recorder, a voice assistant), disconnect the Bluetooth headphones and look at whether the browser has permission to use it.':
+    'Por el micrófono no llega nada. Cierra otras aplicaciones que lo puedan estar usando (una llamada, una grabadora, un asistente de voz), desconecta los auriculares Bluetooth y mira si el navegador tiene permiso para usarlo.',
   'Play when you like': 'Toca cuando quieras',
   'Nothing sounds but you. Press play and start when you like: the score goes where you go, and waits when you wait. To change place, play from there or touch the bar.':
     'Aquí solo suenas tú. Dale al play y empieza cuando quieras: la partitura va por donde vas tú y, si te paras, te espera. Para cambiar de sitio, toca desde allí o toca el compás con el dedo.',

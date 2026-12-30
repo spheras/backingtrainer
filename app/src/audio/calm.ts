@@ -4,13 +4,14 @@
  * slow device a bit of silence gets in here and there, and a metronome slows down, hurries or loses a tick. Nothing of that kind is ever put in this one.
  */
 import { engine } from './engine';
+import { restful } from './rest';
 
 let own: AudioContext | null = null,
   users = 0,
   rest = 0;
 /** Some browsers only let one begin while a finger is there: in them, the one of the pieces, which has begun already */
 export async function calm(): Promise<AudioContext> {
-  own ??= new AudioContext({ latencyHint: 'playback' });
+  own ??= restful(new AudioContext({ latencyHint: 'playback' }));
   if (own.state !== 'running')
     await Promise.race([own.resume().catch(() => {}), new Promise((ok) => setTimeout(ok, 400))]);
   if ((own.state as string) === 'running') return own;

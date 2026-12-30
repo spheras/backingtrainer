@@ -1,3 +1,4 @@
+import { restful } from './rest';
 import createStretch, { type StretchNode } from 'signalsmith-stretch';
 import stretchUrl from '../../node_modules/signalsmith-stretch/SignalsmithStretch.mjs?url';
 import { SmoothClock } from '../core/time';
@@ -193,7 +194,7 @@ export class Engine {
   onInterrupt: () => void = () => {};
 
   constructor() {
-    this.ctx = new AudioContext({ latencyHint: 'playback' });
+    this.ctx = restful(new AudioContext({ latencyHint: 'playback' }));
     const c = this.ctx;
     this.out = c.createGain();
     this.out.connect(out(c));

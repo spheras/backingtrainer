@@ -70,6 +70,7 @@ import { fingers } from '../core/touch';
 import { back, guards, route, swap } from '../core/nav';
 import Beat from '../ui/Beat.vue';
 import Icon from '../ui/Icon.vue';
+import Hearing from '../ui/Hearing.vue';
 import Sheet from '../ui/Sheet.vue';
 import ConcertA from '../ui/ConcertA.vue';
 import Overall from '../ui/Overall.vue';
@@ -969,6 +970,7 @@ watch(
 let micAt = 0,
   judged = 0;
 async function open_ear(): Promise<boolean> {
+  if (ear.silent) ear.close(); // from the beginning: whoever had it may have let it go
   if (ear.on) return true;
   micError.value = '';
   micAt = performance.now();
@@ -1336,7 +1338,7 @@ async function play(at?: number) {
   drop();
   heardOut.value = false;
   if ((rests.value && !led.value) || only.value) ear.close(); // there is nothing to listen to
-  if (!only.value && (led.value || (hears.value && !rests.value)) && sings.value && !ear.on) {
+  if (!only.value && (led.value || (hears.value && !rests.value)) && sings.value && (!ear.on || ear.silent)) {
     if (!(await open_ear())) {
       toast(t(micError.value || 'The microphone could not be opened'));
       if (led.value) setLed(false);
@@ -1916,6 +1918,7 @@ function again(r?: number, passage?: [number, number]) {
 const chosen = ref(!!st.follow),
   led = computed(() => !hand && !only.value && chosen.value && sings.value && !kids.value),
   trailing = ref(false),
+  /** the microphone is open and gives nothing */ deaf = ref(false),
   /** listening, and nothing has been played yet */ waiting = ref(false);
 let steps: Step[] = [],
   since = 0,
@@ -1974,6 +1977,7 @@ function pursue(at: number) {
   settings.led = true;
   phase.value = 'playing';
   trailing.value = waiting.value = true;
+  deaf.value = false;
   since = now;
   steps = [{ t: now, on: now, i: i - 1, wait: i, pace: 1.1, quiet: true }];
   zone.value = null;
@@ -2020,6 +2024,11 @@ function send(bar: number) {
   seek(b.q);
   ungone();
 }
+/** Whoever had the microphone may have let it go */
+async function retry_ear() {
+  pause();
+  await play();
+}
 /** Nobody has played for a while: that time is not practice */
 const idle = () => {
   const s = steps.at(-1)!;
@@ -2029,7 +2038,8 @@ const idle = () => {
 function watchful() {
   if (hand) return;
   const s = steps.at(-1)!;
-  if (!ear.on || e.ctx.state !== 'running') {
+  if (deaf.value !== ear.silent) deaf.value = ear.silent;
+  if ((!ear.on && !ear.silent) || e.ctx.state !== 'running') {
     pause();
     toast(t('The sound was interrupted'));
   } else if (s.i === tune().length - 1 && s.quiet && e.ctx.currentTime - s.t > 1.2) {
@@ -2711,6 +2721,18 @@ const rated = (r: Rating) => {
       ><span v-else-if="!kept?.steps && !only" class="num">{{ Math.round(live * 100) }} %</span
       ><span v-if="loop && !replaying && !trailing">{{ t('Lap {0}', lap + 1) }}</span
       ><button :aria-label="t('Pause')" @click.stop="pause"><Icon name="pause" :size="26" /></button>
+      <Hearing v-if="trailing && !hand" :ear="ear" />
+    </div>
+    <div v-if="phase === 'playing' && trailing && deaf" class="deaf" role="alert">
+      <b>{{ t('I cannot hear you') }}</b>
+      <p>
+        {{
+          t(
+            'Nothing comes in through the microphone. Close other apps that may be using it (a call, a recorder, a voice assistant), disconnect the Bluetooth headphones and look at whether the browser has permission to use it.',
+          )
+        }}
+      </p>
+      <button class="btn main" @click.stop="retry_ear">{{ t('Try again') }}</button>
     </div>
     <Tray v-if="jot.on && phase === 'ready' && !done && !coming" :jot="jot" @done="jot.leave()" />
     <footer v-else-if="phase === 'ready' && review" class="ctl back">
@@ -4111,6 +4133,21 @@ button.pr {
 }
 .night .live {
   background: rgb(var(--edge-rgb) / 66%);
+}
+.deaf {
+  position: absolute;
+  right: calc(14px + var(--sr));
+  top: calc(76px + var(--st));
+  width: min(380px, calc(100% - 28px));
+  padding: 16px 18px;
+  border-radius: 18px;
+  background: var(--card);
+  color: #fff;
+  box-shadow: 0 8px 30px #0005;
+}
+.deaf p {
+  margin: 6px 0 12px;
+  line-height: 1.4;
 }
 .fps {
   opacity: 0.6;

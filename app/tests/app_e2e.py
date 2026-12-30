@@ -1041,7 +1041,7 @@ def smooth(a):
         assert m < 18 and late < 0.05
 
 
-MIC = """navigator.mediaDevices.getUserMedia = async () => { const e = __app, c = e.ctx, d = c.createMediaStreamDestination(), l = c.createDelay(1), g = c.createGain(); l.delayTime.value = .15; g.gain.value = .3; e.output.connect(l).connect(g).connect(d); window.__mic = d; return d.stream }
+MIC = """navigator.mediaDevices.getUserMedia = async () => { const e = __app, c = e.ctx, d = c.createMediaStreamDestination(), l = c.createDelay(1), g = c.createGain(); l.delayTime.value = .15; g.gain.value = .3; e.output.connect(l).connect(g).connect(d); window.__mic = d; const o = c.createOscillator(), z = c.createGain(); z.gain.value = 2e-4; o.connect(z).connect(d); o.start(); return d.stream }
 window.__flute = wrong => { (window.__old ?? []).forEach(s => s.stop()); window.__old = []; const e = __app, c = e.ctx, l = e.log[0], v = c.createGain(); v.gain.value = .9; v.connect(__mic); __stand.info().solo.forEach(([q, d, m], i) => { const a = __stand.sec(q), n = (__stand.sec(q + d) - a) / l.rate, x = i in wrong ? wrong[i] : 0; if (x === null || a < l.from - .01) return; const s = c.createBufferSource(), g = c.createGain(), t = l.play + (a - l.from) / l.rate + .17; s.buffer = e.solo; s.playbackRate.value = 2 ** (x / 12); s.connect(g).connect(v); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(1, t + .01); g.gain.setValueAtTime(1, t + n - .02); g.gain.linearRampToValueAtTime(0, t + n); if (l.rate < .99) { s.loop = true; s.loopStart = a + n * l.rate * .4; s.loopEnd = a + n * l.rate * .8 } s.start(t, a); s.stop(t + n + .01); __old.push(s) }) }"""
 
 
@@ -1225,6 +1225,69 @@ def ear(a):
         8,
     )
     a.shot("ear4")
+
+
+def silence(a):
+    "a phone whose microphone is open and gives nothing: it is asked for in another way; and if there is none, it is said, and it can be tried again"
+    g = a.g
+    a.c.add_init_script(
+        """window.__asked = []; window.__good = 1; addEventListener('DOMContentLoaded', () => { navigator.mediaDevices.getUserMedia = async w => {
+          const c = __app.ctx, d = c.createMediaStreamDestination(), n = __asked.push(w.audio); if (n <= __good) return d.stream
+          const o = c.createOscillator(), z = c.createGain(); z.gain.value = .02; o.connect(z).connect(d); o.start(); return d.stream } })"""
+    )
+    a.flute()
+    a.enter()
+    a.open("Flauta para Hugo")
+    g.click('.solo >> text="Sígueme"')
+    a.wait("__stand.ear.on")
+    g.click(".go")
+    g.wait_for_selector(".live .level")
+    a.wait("__stand.ear.level > .01", 10)
+    assert g.evaluate("__asked.length") == 2 and not g.locator(".deaf").count()
+    a.shot("silence1")
+    g.evaluate("__stand.pause()")
+    # Another one that never gives anything
+    g.evaluate("(__stand.ear.close(), __asked.length = 0, __good = 3)")
+    g.click(".go")
+    g.wait_for_selector(".deaf", timeout=15000)
+    asked = g.evaluate("__asked")
+    assert len(asked) == 3 and asked[2] is True, asked
+    a.shot("silence2")
+    # Whoever had it has let it go
+    g.click(".deaf button")
+    a.wait("__stand.ear.level > .01", 10)
+    assert g.locator(".live .level").count() and not g.locator(".deaf").count()
+
+
+def dark(a):
+    "with the screen off no sound is left open, which would empty the battery, and on coming back everything is as it was"
+    g = a.g
+    a.c.add_init_script(
+        """window.__made = []; const Real = AudioContext; window.AudioContext = class extends Real { constructor(o) { super(o); __made.push(this) } }
+        window.__screen = on => { for (const [k, v] of [['hidden', !on], ['visibilityState', on ? 'visible' : 'hidden']]) Object.defineProperty(document, k, { value: v, configurable: true }); document.dispatchEvent(new Event('visibilitychange')) }"""
+    )
+    a.flute()
+    a.enter()
+    a.open("Flauta para Hugo")
+    states = "__made.map(c => c.state)"
+    for playing in (True, False):
+        if playing:
+            g.evaluate("__stand.play()")
+            a.wait('__stand.s.where && __stand.s.where.state == "play"')
+        assert "running" in g.evaluate(states)
+        g.evaluate("__screen(false)")
+        a.wait('__made.every(c => c.state != "running")', 5)
+        # Nor is it opened by something that was about to begin
+        g.evaluate("__app.ctx.resume()")
+        time.sleep(0.5)
+        assert "running" not in g.evaluate(states)
+        g.evaluate("__screen(true)")
+        a.wait('__app.ctx.state == "running"', 5)
+        assert not g.evaluate("__app.playing"), "it waits for whoever comes back"
+    g.evaluate("__stand.play()")
+    a.wait('__stand.s.where && __stand.s.where.state == "play"')
+    t = g.evaluate("__app.ctx.currentTime")
+    a.wait(f"__app.ctx.currentTime > {t} + 1", 5)
 
 
 def follow(a):
@@ -7207,6 +7270,8 @@ ALL = [
     tuning,
     ear,
     follow,
+    silence,
+    dark,
     touch,
     cursor,
     solo,

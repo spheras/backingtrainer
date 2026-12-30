@@ -6,6 +6,31 @@ import type { Awaited, Caught } from './catch';
 export type { Expected, Heard, Report, Verdict } from './judge';
 export type { Awaited, Caught, Place, Take, Written };
 
+const raw = { echoCancellation: false, noiseSuppression: false, autoGainControl: false },
+  /** the earpiece of a phone is called “Headset earpiece”, and it is the phone itself */
+  FAR = /bluetooth|hands-?free|manos libres|headset(?! earpiece)|airpods|buds/i,
+  /** below this nothing comes in, not even the noise of the room */ DEAD = 6e-5,
+  /** seconds of nothing at all before asking for the microphone in another way */ PATIENCE = 1.5,
+  WAYS = 3;
+/** Some phones give a microphone that is open and never says anything. The ways of asking for it, from the best one: as it is and near; as it is, whichever the phone gives; and as the phone likes it. */
+async function ask(way: number): Promise<MediaStream> {
+  const get = (audio: MediaTrackConstraints | true) => navigator.mediaDevices.getUserMedia({ audio }),
+    s = await get(way < 2 ? raw : true);
+  // The microphone of a Bluetooth headset or speaker turns the music into a phone call: the one in the device is better
+  if (way || !FAR.test(s.getAudioTracks()[0]?.label ?? '')) return s;
+  const near = (await navigator.mediaDevices.enumerateDevices()).find(
+    (d) =>
+      d.kind === 'audioinput' &&
+      d.deviceId &&
+      !['default', 'communications'].includes(d.deviceId) &&
+      d.label &&
+      !FAR.test(d.label),
+  );
+  if (!near) return s;
+  s.getTracks().forEach((t) => t.stop());
+  return get({ ...raw, deviceId: { exact: near.deviceId } });
+}
+
 /** `note`: what is heard in each moment, or 0. `shift`: how much later than what was believed the loudspeaker is, once it is known. */
 type Listener = (l: Caught[], note: number, shift: number) => void;
 /** Opens the microphone for as long as somebody is at the stand, and asks for a verdict when they stop */
@@ -24,8 +49,14 @@ export class Ear {
   >();
   name = '';
   /** what was heard before this moment of the audio clock is not there: the microphone was not open yet, or it was forgotten */ since = 0;
+  /** how much comes in now, from 0 to 1 */ level = 0;
+  /** it is open, and nothing at all comes in, however it is asked for */ silent = false;
+  private way = 0;
+  private renewing = false;
+  /** something has come in since it was opened */ private alive = false;
+  /** the first moment of the nothing that there is now */ private hush = 0;
   get on() {
-    return !!this.stream?.active;
+    return this.renewing || this.stream?.getAudioTracks()[0]?.readyState === 'live';
   }
   static get possible() {
     return !!navigator.mediaDevices?.getUserMedia && !!window.AudioWorkletNode;
@@ -36,34 +67,15 @@ export class Ear {
     if (this.on) return;
     this.close();
     if (!Ear.possible) throw new Error('To listen to you, the app has to be opened on an https address.');
-    const raw = { echoCancellation: false, noiseSuppression: false, autoGainControl: false };
     try {
-      let s = await navigator.mediaDevices.getUserMedia({ audio: raw });
-      // The microphone of a Bluetooth headset or speaker turns the music into a phone call: the one in the device is better
-      const label = s.getAudioTracks()[0]?.label ?? '',
-        far = /bluetooth|hands-?free|manos libres|headset|airpods|buds/i;
-      if (far.test(label)) {
-        const near = (await navigator.mediaDevices.enumerateDevices()).find(
-          (d) =>
-            d.kind === 'audioinput' &&
-            d.deviceId &&
-            !['default', 'communications'].includes(d.deviceId) &&
-            d.label &&
-            !far.test(d.label),
-        );
-        if (near) {
-          s.getTracks().forEach((t) => t.stop());
-          s = await navigator.mediaDevices.getUserMedia({
-            audio: { ...raw, deviceId: { exact: near.deviceId } },
-          });
-        }
-      }
+      const s = await ask(0);
       this.stream = s;
       this.name = s.getAudioTracks()[0]?.label ?? '';
       await ctx.audioWorklet.addModule(tapUrl);
       if (this.stream !== s) return;
       this.w = new Worker(new URL('./ear.worker.ts', import.meta.url), { type: 'module' });
       this.w.onmessage = ({ data: d }) => {
+        if (d.level !== undefined) return this.weigh(d.level);
         if (d.place) return this.tell?.(d.place);
         if (d.caught) return this.caught?.(d.caught, d.note, d.shift);
         const p = this.wait.get(d.id);
@@ -88,7 +100,7 @@ export class Ear {
       this.w.postMessage({ port: ch.port2, rate: ctx.sampleRate }, [ch.port2]);
       this.src.connect(this.node, 0, 0);
       out.connect(this.node, 0, 1);
-      this.since = ctx.currentTime;
+      this.since = this.hush = ctx.currentTime;
       this.node.connect(ctx.destination); // it gives silence; connected so that every browser runs it
     } catch (x) {
       this.close();
@@ -105,6 +117,47 @@ export class Ear {
               : (x as Error).message,
       );
     }
+  }
+  private weigh(level: number) {
+    this.level = level;
+    const now = this.src?.context.currentTime ?? 0,
+      track = this.stream?.getAudioTracks()[0];
+    if (level > DEAD) {
+      this.alive = true;
+      this.silent = false;
+      this.hush = now;
+    } else if (this.renewing || this.silent || now - this.hush < PATIENCE) return;
+    // One that has worked may be cleaning the noise of a quiet room: it is only believed to be lost if the browser says so
+    else if (!this.alive || track?.muted || track?.readyState !== 'live') void this.renew();
+  }
+  /** Asks for the microphone in the next way. Who listens goes on as they were: only where the sound comes from changes. */
+  private async renew() {
+    const { node, src } = this;
+    if (!node || !src) return;
+    this.way = this.alive ? 0 : this.way + 1;
+    this.alive = false;
+    this.renewing = true;
+    // First it is let go: some phones give silence to the second one who asks
+    this.stream?.getTracks().forEach((t) => t.stop());
+    for (; this.way < WAYS; this.way++) {
+      let s: MediaStream;
+      try {
+        s = await ask(this.way);
+      } catch {
+        continue;
+      }
+      if (this.node !== node) return s.getTracks().forEach((t) => t.stop()); // they left meanwhile
+      this.src = (src.context as AudioContext).createMediaStreamSource(s);
+      src.disconnect();
+      this.src.connect(node, 0, 0);
+      this.stream = s;
+      this.name = s.getAudioTracks()[0]?.label ?? '';
+      break;
+    }
+    if (this.node !== node) return;
+    this.renewing = false;
+    this.silent = this.way >= WAYS;
+    this.since = this.hush = src.context.currentTime;
   }
   /** Forget what was heard until now */
   clear() {
@@ -167,6 +220,8 @@ export class Ear {
     });
   }
   close() {
+    this.renewing = this.alive = this.silent = false;
+    this.way = this.level = 0;
     this.stream?.getTracks().forEach((t) => t.stop());
     this.stream = null;
     this.src?.disconnect();
