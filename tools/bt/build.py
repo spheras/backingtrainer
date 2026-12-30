@@ -12,7 +12,7 @@ import numpy as np
 import soundfile as sf
 from scipy.signal import resample_poly
 
-from . import adapted, level, library, render, score, tidy, voice
+from . import adapted, level, library, orchestra, render, score, tidy, voice
 from .arrange import arrange
 from .recipe import fingerprint
 
@@ -41,6 +41,7 @@ THEIRS = {
     "For the recorder",
 }
 CREDITS = "Sounds: Piano in 162 (Ivy Audio), Cams Flute (Campbell Barton) and VSCO 2 Community Edition (Versilian Studios, CC0)."
+CREDITS_ORCHESTRA = "Sounds: Piano in 162 (Ivy Audio), Cams Flute (Campbell Barton), VSCO 2 Community Edition and Versilian Community Sample Library (Versilian Studios, CC0), and Meta Open Sound (CC0)."
 
 
 def quarters(sec, end, step):
@@ -96,7 +97,11 @@ def keep(path, x):
 
 
 def recipe(p):
-    return fingerprint(vars(p), ("arrange.py", "render.py"), kind="v")  # v: the flute is played by the app
+    # v: the flute is played by the app
+    written = orchestra.source(p.id)
+    if written:
+        return fingerprint(vars(p), ("band.py", "players.py", "render.py", str(written)), kind="v")
+    return fingerprint(vars(p), ("arrange.py", "render.py"), kind="v")
 
 
 def one(p):
@@ -104,7 +109,6 @@ def one(p):
     d = OUT / p.id
     d.mkdir(parents=True, exist_ok=True)
     solo = p.notes()
-    parts = p.band or arrange(p)
     score.write(p, d / "score.musicxml")
     tidy.tidy(d / "score.musicxml")
     _, end, bars = score.verify(d / "score.musicxml", solo)
@@ -112,7 +116,11 @@ def one(p):
         f"{p.id}: the score lasts {end} quarters in {len(bars)} bars, the music {p.end} in {p.bars}"
     )
     sec = render.clock(p)
-    fl, acc, dry = render.perform(p, parts, sec, solo, p.id)
+    if orchestra.source(p.id):
+        fl, acc, dry, parts = orchestra.perform(p, sec, solo)
+    else:
+        parts = p.band or arrange(p)
+        fl, acc, dry = render.perform(p, parts, sec, solo, p.id)
     err = render.onsets(dry, solo, sec)
     med = float(np.median(err))
     p90 = np.percentile(np.abs(err - med), 90)
@@ -121,7 +129,7 @@ def one(p):
     )
     keep(d / "backing.mp3", acc)
     sample(d, fl, acc, solo, sec)
-    band = {render.INST[k][6]: 0 for k in parts}
+    band = {render.INST[k][6] if k in render.INST else k: 0 for k in parts}
     meta = dict(
         id=p.id,
         title=p.title,
@@ -143,7 +151,7 @@ def one(p):
         fire=[b * p.bar for b in p.fire],
         about=p.about,
         rights=p.rights,
-        credits=CREDITS,
+        credits=CREDITS_ORCHESTRA if orchestra.source(p.id) else CREDITS,
         parts=list(band),
         band=[[k, round(q, 3), round(x, 3), n] for k, v in parts.items() for q, x, n in v],
         recipe=recipe(p),

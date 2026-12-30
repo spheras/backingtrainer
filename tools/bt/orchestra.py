@@ -1,0 +1,174 @@
+"""Accompaniments written by hand for the orchestra of bt/band.py, one file each in `scores/orchestra`: they take the place of what bt/arrange.py works
+out from the chords, and nothing else of the piece moves: neither its score nor its time.
+
+    python -m bt.orchestra                 what is written, and what comes next
+    python -m bt.orchestra try ID [...]    build/orchestra/ID.mp3 with the flute of the guide, ID.band.mp3 without it, and how it came out
+    python -m bt.build ID                  puts it in the catalogue
+
+A file has `write(s, p)`: s is the Song, p the piece. `HALL`: seconds that it rings."""
+
+import contextlib
+import importlib.util
+import io
+import re
+import sys
+import tempfile
+from pathlib import Path
+
+import numpy as np
+import soundfile as sf
+from scipy.ndimage import uniform_filter1d
+
+from . import render
+from .band import Song, lufs, name_of
+from .players import SOUNDS, called
+
+SR = render.SR
+HERE = render.ROOT / "scores" / "orchestra"
+LEAD = 0.12  # seconds that Song leaves before its first beat
+OVER = 0.7  # LU of the band over the flute, on the whole
+
+
+def source(id):
+    f = HERE / f"{id}.py"
+    return f if f.exists() else None
+
+
+def load(id):
+    spec = importlib.util.spec_from_file_location("orchestra_" + re.sub(r"\W", "_", id), source(id))
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m
+
+
+def song(p, sec):
+    m = load(p.id)
+    s = Song(
+        p.id,
+        p.bpm,
+        p.meter,
+        p.bars,
+        loop=False,
+        hall=getattr(m, "HALL", 2.2),
+        loudness=-19,
+        clock=lambda q: sec(q) - LEAD,
+    )
+    m.write(s, p)
+    return s
+
+
+def recorded(s, stems=False):
+    """-> what sounds, the report, and each layer"""
+    with tempfile.TemporaryDirectory() as d, contextlib.redirect_stdout(io.StringIO()) as say:
+        s.render(d, stems=stems, wav=True)
+        layers = {f.name.split(".")[1]: sf.read(f, dtype="float32")[0] for f in Path(d).glob("*.*.wav")}
+        return sf.read(f"{d}/{s.id}.wav", dtype="float32")[0], say.getvalue(), layers
+
+
+def parts(s):
+    """{name in the app: [[quarter, quarters, note]]}"""
+    out = {}
+    for (k, _), v in s.parts.items():
+        out.setdefault(called(k), []).extend([q, d, m] for q, d, m, *_ in v)
+    return {k: sorted(v) for k, v in out.items()}
+
+
+def together(fl, acc):
+    """The band at its place beside the flute -> the same as render.perform"""
+    n = max(len(fl), len(acc))
+    fl, acc = np.pad(fl, (0, n - len(fl))), np.pad(acc, ((0, n - len(acc)), (0, 0)))
+    acc = acc * 10 ** ((lufs(np.stack([fl, fl], 1)) + OVER - lufs(acc)) / 20)
+    return render.master(fl.astype("f4"), acc.astype("f4"))
+
+
+def perform(p, sec, solo):
+    """-> flute, band, dry flute, who plays"""
+    s = song(p, sec)
+    fl, _, dry = render.perform(p, {}, sec, solo, p.id)
+    fl, acc = together(fl, recorded(s)[0])
+    return fl, acc, dry, parts(s)
+
+
+# ── Before anybody hears it ──────────────────────────────────────────────────
+def entrances(s, sec, layers):
+    """How suddenly every held note begins: dB that it rises in its own line, and dB over all the others -> the ones that would startle somebody"""
+
+    def loud(x):
+        return 20 * np.log10(np.sqrt(uniform_filter1d((x**2).mean(1), SR // 20).clip(0)) + 1e-6)
+
+    rows, whole = [], sum(layers.values())
+    for (k, _), v in s.parts.items():
+        if k[0] == "*" or not SOUNDS[k].held:
+            continue
+        mine, rest = loud(layers[k]), loud(whole - layers[k])
+        for q in sorted({n[0] for n in v}):
+            i, w = int(sec(q) * SR), int(0.35 * SR)
+            top = mine[i : i + w].max()
+            rise, over = (
+                top - max(mine[max(0, i - int(0.2 * SR)) : i + 1].min(), -60),
+                top - rest[i : i + w].mean(),
+            )
+            if rise > 20 and over > -3 or rise > 9 and over > 2:
+                names = "/".join(name_of(n[2]) for n in v if n[0] == q)
+                rows.append(
+                    f"  {sec(q):6.1f} s, bar {int(q // s.bar)}: {k} {names} rises {rise:.0f} dB, {over:+.0f} over the others"
+                )
+    return rows
+
+
+def rubs(s, solo):
+    """Notes a semitone from the flute that stay"""
+    out = []
+    for (k, _), v in s.parts.items():
+        for q, d, m, *_ in v if k[0] != "*" else ():
+            for q2, d2, m2 in solo:
+                both = min(q + d, q2 + d2) - max(q, q2)
+                if (both >= 0.5 and (m2 - m) % 12 in (1, 11)) or (both >= 0.25 and abs(m2 - m) == 1):
+                    a = max(q, q2)
+                    out.append(
+                        (
+                            a,
+                            f"  bar {int(a // s.bar)} at {a % s.bar:g}: flute {name_of(m2)} with {name_of(m)} ({k}), {both:g}",
+                        )
+                    )
+    return [x for _, x in sorted(set(out))]
+
+
+def rehearse(p):
+    out = render.BUILD / "orchestra"
+    out.mkdir(parents=True, exist_ok=True)
+    sec, solo = render.clock(p), p.notes()
+    s = song(p, sec)
+    apart = song(p, sec)
+    apart.parts = type(apart.parts)(list, {(k, k.lstrip("*")): v for (k, _), v in apart.parts.items()})
+    band, _, layers = recorded(apart, stems=True)
+    fl, *_ = render.perform(p, {}, sec, solo, p.id)
+    fl, acc = together(fl, band)
+    render.save(out / f"{p.id}.mp3", acc + fl[:, None])
+    render.save(out / f"{p.id}.band.mp3", acc)
+    print(recorded(s)[1].split("files:")[0])
+    db = lambda x: 20 * np.log10(np.sqrt((x**2).mean()) + 1e-9)  # noqa: E731
+    print("bars    flute  band")
+    for b in range(0, p.bars, 4):
+        a, z = (int(sec(x * p.bar) * SR) for x in (b, min(b + 4, p.bars)))
+        print(f"{b:3} {sec(b * p.bar):4.0f}s {db(fl[a:z]):6.1f}{db(acc[a:z]):6.1f}")
+    print("entrances that startle:", *(entrances(s, sec, layers) or ["none"]), sep="\n")
+    print("rubs with the flute:", *(rubs(s, solo) or ["none"]), sep="\n")
+
+
+def main():
+    from .pieces import ALL
+
+    known = {p.id: p for p in ALL}
+    if sys.argv[1:2] == ["try"]:
+        for i in sys.argv[2:]:
+            rehearse(known[i])
+        return
+    done = {f.stem for f in HERE.glob("*.py")}
+    print("written:", *sorted(done))
+    print("worked out from the chords:", *(i for i, p in known.items() if i not in done and not p.kids))
+
+
+if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8")
+    main()

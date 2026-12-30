@@ -37,6 +37,7 @@ Each line here cost a mistake, some of them twice. Read it before any large piec
 - An adaptation says so on its page, and what the original is for (`first` in `core/further.ts`): elsewhere it sounds with other instruments.
 - Never copy what a modern editor added. Composer, arranger and lyricist dead by the end of 1945 (one more year each January); editions with a non-commercial licence are fine, and `rights` says “not to be sold”. Clear published scores and not manuscripts to be deciphered. Sites that refuse machines are left alone (MuseScore, MuseHub, Sibley, Zenodo).
 - Four pieces under copyright are `private`: they never leave home, and never go to the repository of a teacher.
+- **An accompaniment is written, not worked out.** A figure that repeats while instruments pile up sounds childish, whatever the sounds. And delicacy: one bow that comes in suddenly spoils a page. How to do it, and which ones come next, in [design/orchestrations.md](design/orchestrations.md).
 - **Only free sounds in the project**, never those of a bank that somebody has bought.
 - **The sound of the transverse flute is settled**: it is not changed without agreeing it first. “Flauta” may be the recorder: always say which one. A sample sounds with the instrument that it is for.
 - What changes silently looks like a fault: say it when a page is moved by an octave, and for which instrument a work is.

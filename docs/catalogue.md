@@ -4,7 +4,7 @@ Every piece is made by `tools/`: from a melody, an old edition or a free transcr
 
 ## Set up
 
-Python 3.10 or later, a virtual environment in `tools/.venv`, and the sounds in `tools/samples/` (Piano in 162 and Cams Flute, prepared by `python -m bt.sounds`, VSCO 2 CE, the harpsichord, its lute stop and the organ of the Versilian Community Sample Library (`bt.sounds old`), and the sfizz player), which are not in git. Pieces without a recording (studies, works for flute alone, duets) need no sounds.
+Python 3.10 or later, a virtual environment in `tools/.venv`, and the sounds in `tools/samples/` (Piano in 162 and Cams Flute, prepared by `python -m bt.sounds`, VSCO 2 CE, the harpsichord, its lute stop and the organ of the Versilian Community Sample Library (`bt.sounds old`), and the sfizz player), which are not in git. Those of the orchestra (`bt/band.py`) are brought by `python -m bt.fetch`. Pieces without a recording (studies, works for flute alone, duets) need no sounds.
 
 ## What makes up a piece
 
@@ -35,6 +35,7 @@ A piece never moves again: progress hangs from its place. On 2026-12-27, when th
 | Module | For | To add one |
 |---|---|---|
 | `bt/pieces.py` | our own arrangements | an `add(...)` with melody, chords, sections and style (fields in `Piece`, `music.py`; styles in `arrange.py`) |
+| `bt/orchestra.py` | the accompaniment of one of our arrangements, written by hand for an orchestra ([how, and which ones](design/orchestrations.md)) | `scores/orchestra/ID.py`; `python -m bt.orchestra try ID`, and then `bt.build ID` |
 | `bt/folk.py` | tunes of the Nottingham Music Database (`scores/nottingham.abc`) | a line in `LIST`; key, sections and band are worked out. A `K:` in the middle of a tune changes its key, and `mend` corrects a slip of the database |
 | `bt/school.py` | tunes for the first years, for school above all (`scores/school.abc`, each with where it was copied from) | the tune with its chords in `school.abc` and a line in `LIST`. They are played in the key in which they are written, because a beginner knows only a few notes |
 | `bt/world.py` | songs of many countries, from Wikipedia | melody and chords in `scores/world.txt`, and a line in `LIST` |

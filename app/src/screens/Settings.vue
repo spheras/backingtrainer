@@ -465,7 +465,11 @@ async function full() {
           <b>{{ t('Orchestra:') }}</b> {{ t('VSCO 2 Community Edition, by Versilian Studios (CC0).') }}
         </p>
         <p>
-          <b>{{ t('Harpsichord and organ:') }}</b> {{ t('Versilian Community Sample Library (CC0).') }}
+          <b>{{ t('Harpsichord, organ, folk harp and drums:') }}</b>
+          {{ t('Versilian Community Sample Library (CC0).') }}
+        </p>
+        <p>
+          <b>{{ t('Guitar:') }}</b> {{ t('Meta Open Sound (CC0).') }}
         </p>
         <p>
           <b>{{ t('Scores:') }}</b> {{ t('drawn with Verovio, by RISM Digital Center (LGPL-3.0).') }}
