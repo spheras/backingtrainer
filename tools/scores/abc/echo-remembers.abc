@@ -1,0 +1,16 @@
+X:1
+T:What the Piano Remembers
+C:Echo
+Q:1/4=84
+M:3/4
+L:1/4
+K:G
+Z | Z | Z | Z |
+!p!(B e f | g2 e) | (d2 B | A3)!,! | !<(!(c e g | f2 d) | !<)!(e3- | "^rit."!>(!e2 !>)!^d) |
+Z | Z |
+!mp!"^a tempo"(B e f | b3-) | (b a/g/ d | f2 e/d/)!,! | !<(!(a2 g/e/ | !<)!b2 a/f/) | (g2 f/a/ | "^rit."b2) z |
+Z | Z |
+!mf!"^a tempo"(B/e/ g/e/ f/b/) | (g/b/ e'/b/ g/e/) | (d'/b/ g/b/ d/g/) | a z/ (f/ a/d'/) | !<(!(c' e'/c'/ a/g/) | (f/b/ d'/b/ a/f/)!,! | (e/g/ b/e'/ d'/c'/) | !<)!!f!"^rit."b2 !>(!(a/!>)!f/)!,! |
+!p!"^più calmo"(E A B) | Z | (G c d) | Z | !mp!(_B _e =f | g2) z | !<(!(g3 | "^rit."!<)!Hf3)!,! |
+!f!"^a piena voce"(b e' f' | g'2 e')!,! | (d'2 b | a3)!,! | (c' e' g' | f'2 d')!,! | (e'3- | "^rit."!>(!e'2 !>)!^d')!,! |
+!pp!"^calmo"(B e f | g3- | g3) | Z | !p!(B e f | a3)!,! | "^rit."!>(!(g3- | !>)!g2) z | Z |]

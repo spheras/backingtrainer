@@ -1003,6 +1003,9 @@ export const ES: Record<string, string> = {
     'Escrito por Carl Reinecke (1824–1910): Piezas para piano a cuatro manos en el ámbito de cinco notas, op. 54. Copiado nota a nota para esta app de la edición de Bartholf Senff, Leipzig (plancha 187), en dominio público, escaneada por la Sibley Music Library (Eastman School of Music, Universidad de Rochester). En la edición quien aprende toca con las dos manos en octavas: aquí se toca la de abajo.',
   'Work in the public domain, copied from a public domain transcription in the PDMX collection: the trumpet and the second violin.':
     'Obra en dominio público, copiada de una transcripción en dominio público de la colección PDMX: la trompeta y el segundo violín.',
+  Echo: 'Eco',
+  'Work by Echo, under the CC0 licence. Echo is not a person: this music was composed by an artificial intelligence.':
+    'Obra de Eco, con licencia CC0. Eco no es una persona: esta música la compuso una inteligencia artificial.',
   'Work by José Amuedo, under the CC BY-SA licence.': 'Obra de José Amuedo, con licencia CC BY-SA.',
   'Original Tutti Academy exercise, GPL-3.0.': 'Ejercicio original de Tutti Academy, GPL-3.0.',
   'Original Tutti Academy piece, GPL-3.0.': 'Pieza original de Tutti Academy, GPL-3.0.',

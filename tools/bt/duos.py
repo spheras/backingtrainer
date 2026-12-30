@@ -16,6 +16,21 @@ LEAD = 0.6
 KOEHLER = "Old edition in the public domain: 40 Progressive Duets op. 55 by Ernesto Köhler (Zimmermann, Leipzig), copied note by note for this app from the one in the Sibley Library (University of Rochester)."
 LIST = [
     dict(
+        id="echo-what-if",
+        abc="echo-what-if",
+        title="And What If…?",
+        subtitle="For flute alone",
+        composer="Echo",
+        collection="Repertoire",
+        key="D",
+        bpm=126,
+        beat=1.5,
+        palette=("#1f4a4a", "#e08a4f", "#fdf0d0"),
+        ambience="bubbles",
+        rights="Work by Echo, under the CC0 licence. Echo is not a person: this music was composed by an artificial intelligence.",
+        about="Three short notes and a little jump: “and what if…?”. Each question brings another one, higher up or in a key where nobody expected it, until, after a while of thinking it over with long, joined notes, one goes too far, falls all the way down and there is silence. Then it begins again, very low. Make every question sound like one, light at the end, and leave the last without an answer.",
+    ),
+    dict(
         id="koehler-andante",
         level=3,
         abc="koehler-55-10",

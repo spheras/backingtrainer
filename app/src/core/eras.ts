@@ -29,7 +29,7 @@ const WHO: Record<string, string> = Object.fromEntries(
       ],
       [
         NEW,
-        'Satie/E Bartók/B Robles/DA Garner/E Kondo/KM Giacchino/M Jobim/AC Amuedo/J Nielsen/C Gaubert/P Debussy/C Ravel/M Rachmaninoff/S Scriabin/A Joplin/S Nazareth/E Abreu/Z',
+        'Satie/E Bartók/B Robles/DA Garner/E Kondo/KM Giacchino/M Jobim/AC Amuedo/J Nielsen/C Gaubert/P Debussy/C Ravel/M Rachmaninoff/S Scriabin/A Joplin/S Nazareth/E Abreu/Z Echo/',
       ],
       [
         POP,

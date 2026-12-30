@@ -218,6 +218,21 @@ LIST = [
         ambience="petals",
         about="The sad sister of “Primeiro amor”: a tune in D minor that sighs downwards, says it all again an octave higher, and lets out its complaint in the part of the quavers. The Trio, in F major, remembers the good days: long notes, all in one breath of four bars. In the high octave, keep the lips small and the air fast, so that the high A sings and does not shout.",
     ),
+    dict(
+        id="echo-remembers",
+        level=4,
+        abc="echo-remembers",
+        title="What the Piano Remembers",
+        subtitle="For flute and piano",
+        composer="Echo",
+        rights="Work by Echo, under the CC0 licence. Echo is not a person: this music was composed by an artificial intelligence.",
+        key="e",
+        bpm=84,
+        beat=1,
+        palette=("#2a2f45", "#c9785a", "#f6e6d3"),
+        ambience="fireflies",
+        about="The flute begins again and again with the same three notes, or almost, as if it had never played them, and each time a different tune comes out. The piano does not forget: it plays underneath what you played before, until all of it sounds together. Begin each time as if it were the first, and in the last bars listen to who keeps the three notes.",
+    ),
 ]
 TOKEN = re.compile(
     r"(?P<deco>![^!]+!)|(?P<field>\[[KML]:[^\]]*\])|(?P<end>\[[12])|(?P<bar>\|\]|:\|:?|\|\||\|:|\|)|\((?P<tup>\d)(?::(?P<in>\d))?|(?P<open>\()|(?P<close>\))|(?P<grace>\{[^}]*\})|(?P<mark>[.LTHMR](?=[.LTHMR^_=A-Ga-gz!\[({]))|(?P<rest>[zxZ])(?P<rl>\d*/*\d*)|\[(?P<chord>[^\]]+)\](?P<cl>\d*/*\d*)(?P<ct>-)?|(?P<one>(?:\^\^|\^|__|_|=)?[A-Ga-g][,\']*)(?P<nl>\d*/*\d*)(?P<nt>-)?|(?P<over>&)|(?P<skip>\s+)"

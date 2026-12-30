@@ -1,0 +1,34 @@
+% The harmony is the same in the four verses, and each tune of the flute fits over those before it: the piano takes them, one by one, an octave or two lower
+M:3/4
+L:1/4
+K:G
+V:right piano w=1.0
+!pp!z [GB] [GB] | z [EGB]2 | z [GB] [GB] | !to:.9!z [EGB]2 |
+!at!!p!z [GB] [GB] | z [EB] [EB] | z [DG] [DG] | z [FA]2!,! | z [EG] [EG] | z [DF] [DFA] | z [EG] [EGB] | !to:.86!z [EFB] [^DFB] |
+!at!z [GB] [GB] | z [EGB]2 |
+!mp!(B, E F | G2 E) | (D2 B, | A,3)!,! | (C E G | F2 D) | (E3- | !to:.88!E2 ^D) |
+!at!!p!z [GB] [GB] | z [EGB]2 |
+!mp!(B, E F | B3-) & G2 E | (B A/G/ D | F2 E/D/)!,! & A,3 | !<(!(A2 G/E/ | B2 A/F/) & F2 D | !<)!(G2 F/A/ & E3- | !mf!!to:.8!B2) z & E2 ^D |
+!t:76!!pp![A,CE]3 | !p!([=Fc]2 [FA]) | !pp![CEG]3 | !p!([_A_e]2 [_Ac]) | [G_B]3 | ([G_e]2 [Gd]) | !<(!([Ec]2 [EB]) | !<)!!to:.75!([EFB]2 [^DFB]) |
+!t:88!!f!(B,/E/ G/E/ F/B/) | (G/B/ e/B/ G/E/) | (d/B/ G/B/ D/G/) | A3/ F/ (A/d/)!,! | (c e/c/ A/G/) | (F/B/ d/B/ A/F/) | (E/G/ B/e/ d/c/) | !to:.7!!>(![FB]2 !>)!(A/F/) |
+!t:76!!pp!z [GB]2 | !p!(G2 E) | (D2 B, | A,3) | !pp!z [EG]2 | z [DFA]2 | !to:.7!z [DGB]2 | !mf!([Bb] [ee'] [ff']- | H[ff']3) |]
+V:left piano clef=bass w=0.92
+E,3 | C,3 | E,3 | C,3 |
+E,3 | C,3 | B,,3 | D,3 | A,,3 | B,,3 | C,3 | B,,3 |
+E,3 | C,3 |
+(E,,/B,,/ E,/G,/ E,/B,,/) | (C,,/G,,/ C,/E,/ G,/E,/) | (B,,/D,/ G,/D,/ G,/D,/) | (D,,/A,,/ D,/F,/ D,/A,,/) | (A,,/E,/ G,/E,/ G,/E,/) | (B,,/F,/ A,/F,/ A,/F,/) | (C,/G,/ B,/G,/ B,/G,/) | (B,,/F,/ B,/F,/ A,/F,/) |
+E,3 | C,3 |
+E,, [B,,G,] [B,,G,] | C,, [G,,E,] [G,,E,] | B,,, [D,G,] [D,G,] | D,, [A,,F,] [A,,F,] | A,,, [A,,E,] [A,,E,] | B,,, [B,,F,] [B,,F,] | C,, [C,G,] [C,G,] | B,,, [B,,F,] [B,,A,] |
+A,,3 | [=F,,C,]3 | C,3 | [_A,,_E,]3 | [_E,,_B,,]3 | [C,G,]3 | [A,,E,]3 | [B,,,B,,]3 |
+E,,3 | C,3 | B,,3 | D,,3 | A,,3 | B,,3 | C,3 | B,,3 |
+E,3 | [C,G,]3 | [B,,G,]3 | [A,,E,]3 | C,3 | D,3 | [G,,D,]3 | [G,,D,]3- | [G,,D,]3 |]
+V:tenor piano clef=bass w=1.0
+z3 | z3 | z3 | z3 |
+z3 | z3 | z3 | z3 | z3 | z3 | z3 | z3 |
+z3 | z3 |
+z3 | z3 | z3 | z3 | z3 | z3 | z3 | z3 |
+z3 | z3 |
+z3 | z3 | (D2 B,) | z3 | (C E) z | z3 | z3 | z3 |
+z3 | z3 | z3 | z3 | z3 | z3 | z3 | z3 |
+(B,, E, F, | B,3-) | (B, A,/G,/ D, | F,2 E,/D,/) | (A,2 G,/E,/ | B,2 A,/F,/) | (G,2 F,/A,/ | B,3) |
+z3 | z3 | z3 | z3 | z3 | z3 | z3 | z3 | z3 |]

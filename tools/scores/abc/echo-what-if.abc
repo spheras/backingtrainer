@@ -1,0 +1,15 @@
+X:1
+T:And What If...?
+C:Echo
+Q:3/8=84
+M:6/8
+L:1/8
+K:D
+!mf!"^curioso".d.e.f (a2 b) | f3-f z2 | .d.e.f (a2 c') | b3-b z2 | !<(!.b.a.b (c'2 !<)!d') | (a2 f) (g2 e) | !>(!.f.e.d (c2 !>)!B) | A3-A z2 |
+!mf!.d.e.f (a2 b) | f3-f z2 | .d.e.^g (b2 d') | c'3-c' z2 | !<(!.c'.b.c' (d'2 !<)!e') | !f!(d'2 b) (g2 e) | !>(!.c.d.e (f2 !>)!g) | a3-a z2 ||
+!p!"^pensieroso"(B3 d2 f | e3 c3)!,! | (A3 c2 e | d3 B3)!,! | (G2 B d2 g | f2 e d2 c) | !<(!(B2 c d2 e | !<)!f3-f) z2 |
+!mp!(b3 d'2 f' | e'3 c'3)!,! | (a3 c'2 e' | d'3 b3)!,! | (g2 b d'2 b | a2 g f2 e) | !>(!(=f2 e d2 !>)!_B | A3-A) z2 ||
+!mf!.d.e.f (a2 b) | f3-f z2 | .d.e.f (a2 c') | b3-b z2 | !mp!.=f.g.a (=c'2 d') | a3-a z2 | !<(!._a._b.=c' (_e'2 !<)!=f') | !f!=c'3-c' z2 |
+!>(!(=c'/_b/_a/=g/=f/_e/ _d/=c/_B/_A/=G/!>)!=F/) | !p!E3-E z2 | z3 Hz3 |
+!p!"^di nuovo".D.E.F (A2 B) | F3-F z2 | .D.E.F (A2 c) | B3-B z2 | !cresc!.B.A.B (c2 d) | .c.d.e (f2 g) | .e.f.g (a2 b)!,! | !f!.f.a.d' (f'2 e') |
+(d'2 b) (a2 f) | (g2 e) (c2 A) | .d z2 z3 | !p!.d.e.f (a2 !pp!Hc') |]

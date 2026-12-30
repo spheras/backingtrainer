@@ -40,6 +40,8 @@ Each line here cost a mistake, some of them twice. Read it before any large piec
 - What changes silently looks like a fault: say it when a page is moved by an octave, and for which instrument a work is.
 - A tune of a database may have its signature or a note wrong (Korobeiniki, Deck the Halls): the last note rules, and `mend`, `up`, `sign` in `tools/bt/folk.py` put it right without moving the rest.
 - Never `python -m bt.build` without ids.
+- **A recording to judge a piece by is made with the flute of the app** (`python -m bt.taste`, `app/tests/guide.mjs`) and not with `voice.live`, which only repeats the samples: held notes sag a little, and it sounds out of tune.
+- **What an artificial intelligence composes says so** in its `rights`, under a name of its own that nobody takes for a person, and never under the trademark of a company.
 
 ## Screens
 
