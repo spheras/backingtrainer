@@ -1338,6 +1338,7 @@ async function play(at?: number) {
   drop();
   heardOut.value = false;
   if ((rests.value && !led.value) || only.value) ear.close(); // there is nothing to listen to
+  if (!led.value && ear.call) ear.close(); // with music, only as it is
   if (!only.value && (led.value || (hears.value && !rests.value)) && sings.value && (!ear.on || ear.silent)) {
     if (!(await open_ear())) {
       toast(t(micError.value || 'The microphone could not be opened'));

@@ -1257,6 +1257,17 @@ def silence(a):
     g.click(".deaf button")
     a.wait("__stand.ear.level > .01", 10)
     assert g.locator(".live .level").count() and not g.locator(".deaf").count()
+    # With music it is not asked for again: the phone would stop it, and turn it down as in a call
+    g.evaluate("(__stand.pause(), __stand.ear.close(), __asked.length = 0, __good = 9)")
+    g.click('.solo >> text="Sígueme"')
+    g.click('[aria-label="Escucharme al tocar"]')
+    g.click("dialog [role=switch]")
+    g.keyboard.press("Escape")
+    a.wait("__stand.ear.on")
+    g.evaluate("__stand.play()")
+    a.wait('__stand.s.where && __stand.s.where.state == "play"')
+    time.sleep(4)
+    assert g.evaluate("__asked").__len__() == 1, g.evaluate("__asked")
 
 
 def dark(a):

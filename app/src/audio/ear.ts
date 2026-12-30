@@ -58,6 +58,10 @@ export class Ear {
   get on() {
     return this.renewing || this.stream?.getAudioTracks()[0]?.readyState === 'live';
   }
+  /** It was asked for as the phone likes it, which some take for a call: the music goes down, and the keys of the volume do nothing to it */
+  get call() {
+    return this.way === WAYS - 1 && !!this.stream;
+  }
   static get possible() {
     return !!navigator.mediaDevices?.getUserMedia && !!window.AudioWorkletNode;
   }
@@ -126,7 +130,8 @@ export class Ear {
       this.alive = true;
       this.silent = false;
       this.hush = now;
-    } else if (this.renewing || this.silent || now - this.hush < PATIENCE) return;
+    } else if (!this.tell || this.renewing || this.silent || now - this.hush < PATIENCE)
+      return; // never while there is music: it stops for a moment, and as a call it is turned down
     // One that has worked may be cleaning the noise of a quiet room: it is only believed to be lost if the browser says so
     else if (!this.alive || track?.muted || track?.readyState !== 'live') void this.renew();
   }
@@ -191,6 +196,7 @@ export class Ear {
   /** Says which note is being played, as it is heard, beginning with the note `from`. The moments are those of the audio clock. */
   follow(notes: Written[], from: number, tell: (p: Place) => void) {
     this.tell = tell;
+    this.hush = this.src?.context.currentTime ?? 0;
     this.node?.port.postMessage({ size: 1024 });
     this.w?.postMessage({ follow: notes, from });
   }
