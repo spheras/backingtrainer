@@ -97,7 +97,7 @@ const suited = computed(() => works.value.filter((p) => !kids.value || p.kids ||
   apt = computed(() =>
     suited.value.filter((p) => {
       const x = foreign(p)?.instrument.id;
-      if (p.imported || standing.value[p.id]?.last) return true;
+      if (p.imported || standing.value[p.id]?.last || standing.value[p.id]?.fav) return true;
       return x ? settings.beyond.includes(x) && possible(p) : p.library === teacherId.value || possible(p);
     }),
   ),
@@ -153,6 +153,13 @@ const last = computed(() => {
 });
 /** The first page opens with what was played last */
 const hero = computed(() => last.value ?? pieces.value.find((p) => p.id === reach.value[0]?.piece) ?? null);
+/** The favourites, the last ones played first */
+const loved = computed(() =>
+  all.value
+    .filter((p) => standing.value[p.id]?.fav)
+    .sort((a, b) => (standing.value[b.id]?.last ?? 0) - (standing.value[a.id]?.last ?? 0)),
+);
+const loving = computed(() => choice.mark.includes('fav'));
 const season = christmas();
 const ideas = computed(() =>
   reach.value
@@ -276,6 +283,14 @@ const cover = (p: PieceCard, o: string | null) => (o === p.id ? { viewTransition
             @click="panel = true"
           >
             <Icon name="filter" /><b v-if="marks.length" class="num">{{ marks.length }}</b></button
+          ><button
+            class="btn round love"
+            :aria-pressed="loving"
+            :aria-label="t('Your favourites')"
+            :title="t('Your favourites')"
+            @click="loving ? toggle('mark', 'fav') : only('mark', 'fav')"
+          >
+            <Icon name="heart" :fill="loving" /></button
           ><button class="btn round" :aria-label="t('Add my own')" @click="go({ importing: true })">
             <Icon name="plus" />
           </button>
@@ -303,13 +318,33 @@ const cover = (p: PieceCard, o: string | null) => (o === p.id ? { viewTransition
                 ><button class="lnk" @click="clear()">{{ t('Clear all') }}</button>
               </div>
               <p v-if="!found.length" class="none">
-                {{ t('Nothing here with those filters.') }}
+                {{
+                  loving && !loved.length
+                    ? t('You have no favourites yet: touch the heart at the top of the page of a work.')
+                    : t('Nothing here with those filters.')
+                }}
                 <button class="lnk" @click="clear()">{{ t('Show everything') }}</button>
               </p>
             </Catalogue>
           </div>
         </div>
         <template v-else>
+          <section v-if="loved.length" class="loved">
+            <h2 class="hd">
+              <span>{{ t('Your favourites') }}</span><button
+                v-if="loved.length > SOME"
+                @click="only('mark', 'fav')"
+              >
+                {{ t('See all') }} <span class="num">{{ loved.length }}</span><Icon name="next" :size="18" />
+              </button>
+            </h2>
+            <div class="hs">
+              <button v-for="p in loved.slice(0, SOME)" :key="p.id" class="c press" @click="openPiece(p)">
+                <span class="art"><Cover :card="p" now /><Theirs :card="p" /></span><b>{{ p.title }}</b
+                ><span class="m"><Level :n="p.level" />{{ t(p.composer) }}</span>
+              </button>
+            </div>
+          </section>
           <section>
             <h2 class="hd">
               <span>{{ t('Games') }}</span><button @click="go({ games: true })">
@@ -483,6 +518,9 @@ h1 {
   font: 600 16px var(--body);
   color: var(--gold);
   white-space: nowrap;
+}
+.love {
+  color: var(--coral);
 }
 aside {
   display: none;

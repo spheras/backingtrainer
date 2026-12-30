@@ -1540,6 +1540,42 @@ def touch(a):
     print("   smaller than 40 px:", tiny or "nothing")
 
 
+def favourites(a):
+    "the works with a heart have their row on the first page and a button beside the search, which also says how to have one"
+    g = a.g
+    a.enter()
+    heart = '[aria-label="Tus favoritas"]'
+    assert g.locator(".loved").count() == 0
+    g.click(heart)
+    g.wait_for_selector("text=Todavía no tienes favoritas")
+    g.click(heart)
+    for name in ("Greensleeves", "Para Elisa"):
+        a.open(name, stand=False)
+        g.click('[aria-label="Añadir a favoritas"]')
+        g.evaluate("history.back()")
+        g.wait_for_selector("input[type=search]")
+        time.sleep(0.6)
+    g.fill("input[type=search]", "")
+    g.click('button:has-text("Para ti")')
+    g.wait_for_selector(".loved")
+    names = g.locator(".loved .c b").all_inner_texts()
+    assert sorted(names) == ["Greensleeves", "Para Elisa"], names
+    a.shot("favourites")
+    g.click(heart)
+    g.wait_for_selector(".it")
+    assert g.locator(".it").count() == 2
+    assert g.get_attribute(heart, "aria-pressed") == "true"
+    g.click(heart)
+    a.wait("document.querySelectorAll('.it').length !== 2")
+    g.set_viewport_size({"width": 360, "height": 740})
+    g.click('button:has-text("Para ti")')
+    b = g.locator(heart).bounding_box()
+    assert b["width"] >= 40 and b["height"] >= 40, b
+    assert g.evaluate("document.documentElement.scrollWidth") <= 360
+    g.evaluate("document.querySelector('.screen').scrollTop = 0")
+    a.shot("favourites-phone")
+
+
 def looks(a):
     "papers, colours of the notes, the cursor, and notes that go some bars after they sound"
     g = a.g
@@ -2167,9 +2203,7 @@ def further(a):
     assert g.evaluate(
         "[...document.querySelectorAll('.fu img')].every(x => x.complete && x.naturalWidth)"
     ), "a logo that is not seen"
-    assert all(
-        "noreferrer" in x[1] and x[2] == "_blank" and x[3] >= 40 for x in l
-    ), l
+    assert all("noreferrer" in x[1] and x[2] == "_blank" and x[3] >= 40 for x in l), l
     g.locator(".fu").scroll_into_view_if_needed()
     a.shot("further")
     g.set_viewport_size({"width": 390, "height": 800})
@@ -6541,9 +6575,21 @@ def practise(a):
     )
     a.academy(
         {
-            "units": [{"id": "a", "grade": 1, "title": "Unit a", "aim": "An aim.", "lessons": ["one"]}],
+            "units": [
+                {
+                    "id": "a",
+                    "grade": 1,
+                    "title": "Unit a",
+                    "aim": "An aim.",
+                    "lessons": ["one"],
+                }
+            ],
             "lessons": [
-                {"id": "one", "title": "The one", "steps": [{"says": "Go.", "practise": x} for x in asks]}
+                {
+                    "id": "one",
+                    "title": "The one",
+                    "steps": [{"says": "Go.", "practise": x} for x in asks],
+                }
             ],
         },
         {},
@@ -6561,7 +6607,9 @@ def practise(a):
     a.wait("__ribbon.game.done >= 1", 30)
     seen = """(x) => { const r = document.querySelector(x).getBoundingClientRect(),
         end = document.querySelector('footer').getBoundingClientRect().top; return r.top >= 0 && r.bottom <= end + 4; }"""
-    assert g.evaluate(seen, ".pr .band") and g.evaluate(seen, ".pr .pad"), "the ribbon and the drum, together"
+    assert g.evaluate(seen, ".pr .band") and g.evaluate(seen, ".pr .pad"), (
+        "the ribbon and the drum, together"
+    )
     a.shot("practise-drum")
     fits(a, "practise-drum")
     g.wait_for_selector(".pr .done", timeout=30000)
@@ -6572,7 +6620,15 @@ def practise(a):
     # By name: a wrong one is told, and the ribbon waits
     g.wait_for_selector(".wa .names")
     ask = lambda: g.evaluate("__wait.next()")
-    SAID = {"C": "Do", "D": "Re", "E": "Mi", "F": "Fa", "G": "Sol", "A": "La", "B": "Si"}
+    SAID = {
+        "C": "Do",
+        "D": "Re",
+        "E": "Mi",
+        "F": "Fa",
+        "G": "Sol",
+        "A": "La",
+        "B": "Si",
+    }
     g.click(".wa .names button:text-is('Do')")
     a.wait("document.querySelector('.pg .te p').innerText.includes('Esa no')")
     a.shot("practise-names")
@@ -7161,6 +7217,7 @@ ALL = [
     narrow,
     work,
     further,
+    favourites,
     looks,
     name,
     install,

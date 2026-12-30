@@ -57,6 +57,9 @@ export const ES: Record<string, string> = {
   'Add my own': 'Añadir la mía',
   'Remove {0}': 'Quitar {0}',
   'Clear all': 'Quitar todos',
+  'Your favourites': 'Tus favoritas',
+  'You have no favourites yet: touch the heart at the top of the page of a work.':
+    'Todavía no tienes favoritas: toca el corazón que hay arriba en la página de una obra.',
   'Nothing here with those filters.': 'Nada por aquí con esos filtros.',
   'Show everything': 'Ver todo',
   'Picked for you': 'A tu medida',
