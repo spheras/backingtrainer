@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import { lang, t } from '../core/i18n';
-import { page, search } from '../core/further';
+import { page, search, sung } from '../core/further';
 import { kids, settings } from '../core/state';
 import { instrument, teacher } from '../core/teachers';
 import type { PieceCard } from '../core/types';
@@ -35,7 +35,9 @@ const p = defineProps<{ card: PieceCard; /** in English, as they come */ rights?
       ><i><img :src="youtube" alt="" /></i
       ><span
         ><b>{{ t('Look for it on YouTube') }}</b
-        ><small>{{ t('To hear how others play it') }}</small></span
+        ><small>{{
+          t(sung(card) ? 'It is a song: there it is sung, with its words' : 'To hear how others play it')
+        }}</small></span
       ></a
     >
     <p v-if="hear" class="dim small">

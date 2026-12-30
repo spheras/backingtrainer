@@ -939,6 +939,7 @@ export const ES: Record<string, string> = {
   'in English': 'en inglés',
   'in Spanish': 'en español',
   'Read about it in Wikipedia': 'Leer en Wikipedia',
+  'It is a song: there it is sung, with its words': 'Es una canción: allí la oirás cantada, con su letra',
   'Look for it on YouTube': 'Buscar en YouTube',
   'To hear how others play it': 'Para oír cómo la tocan otros',
   'What you find on YouTube may be in another key, at another speed or longer: it is to listen to, not to play along with.':

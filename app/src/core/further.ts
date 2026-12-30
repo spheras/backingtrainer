@@ -16,10 +16,15 @@ export interface Page {
   href: string;
 }
 type Of = Pick<PieceCard, 'id' | 'title' | 'subtitle' | 'composer'> &
-  Partial<Pick<PieceCard, 'made' | 'was' | 'library'>>;
+  Partial<Pick<PieceCard, 'made' | 'was' | 'library' | 'collection'>>;
 const WORKS = pages.works as Record<string, (string | null)[]>,
+  /** Whose name finds other works: a “Volkslied” or a “Ständchen” is any of a hundred. Asked for by the first words, or by where it comes from. */
+  SEARCHES = pages.searches as Record<string, string>,
   PEOPLE = pages.people as Record<string, string[]>,
   NOBODY = /^(traditional|anonymous|tutti academy)/i;
+
+/** A song with its piano: others sing it, and with the name of an instrument what comes out is another work */
+export const sung = (c: Of) => c.collection === 'Concert songs';
 
 /** What its own author gave to a library is nowhere else yet */
 const given = (c: Of, rights = '') =>
@@ -56,6 +61,9 @@ const plain = (s: string) => s.replace(/\s*\([^)]*\)/g, ''),
  */
 export function search(c: Of, on = '', rights = ''): string | null {
   if (c.made || given(c, rights)) return null;
+  const link = (words: string[]) =>
+    `https://www.youtube.com/results?${new URLSearchParams({ search_query: words.filter(Boolean).join(' ') })}`;
+  if (SEARCHES[c.id]) return link([SEARCHES[c.id]]);
   const p = page(c, 'en'),
     [title, subtitle] = c.was ?? [c.title, c.subtitle ?? ''],
     who = NOBODY.test(c.composer) ? '' : c.composer.replace(/^attributed to /i, ''),
@@ -73,5 +81,5 @@ export function search(c: Of, on = '', rights = ''): string | null {
   else if (head && !SAYS.test(head) && !(who && head.includes(surname))) words = [head];
   else words = [called, who || called.includes(head) ? '' : head];
   if (who && !words.join(' ').includes(surname)) words.push(who);
-  return `https://www.youtube.com/results?${new URLSearchParams({ search_query: [...words, on].filter(Boolean).join(' ') })}`;
+  return link([...words, sung(c) ? '' : on]);
 }

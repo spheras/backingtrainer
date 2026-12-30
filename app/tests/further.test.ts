@@ -41,6 +41,13 @@ describe('to know more about a work', () => {
     expect(search(new_, 'flute', 'Work by Somebody New, under the CC BY-SA licence.')).toBeNull();
     expect(search(new_, 'flute', 'Work in the public domain.')).not.toBeNull();
   });
+  it('a name that is of many works is asked for by its first words, and a song without an instrument', () => {
+    const song = { collection: 'Concert songs', composer: 'Johannes Brahms' };
+    expect(asked(search(c({ id: 'golondrinas-brahms', ...song }), 'flute'))).toContain('Die Schwälble');
+    expect(
+      asked(search(c({ title: 'The blacksmith', subtitle: 'Der Schmied, Op. 19 No. 4', ...song }), 'flute')),
+    ).toBe('Der Schmied, Op. 19 No. 4 Johannes Brahms');
+  });
   it('one that is only in Spanish is opened in Spanish', () => {
     const id = Object.entries(pages.works).find(([, v]) => v[1] === null)![0];
     expect(page(c({ id }), 'en')!.lang).toBe('es');
