@@ -18,7 +18,7 @@ Reader in mind: intermediate flautist, alone at home, phone or tablet on the sta
 | Pedal and keyboard | `key()` in `Stand.vue`: PageDown or ArrowDown plays and pauses, PageUp or ArrowUp restarts, arrows move a bar, `l` loops | Nobody is told. The score scrolls by itself, so page turning is not needed |
 | Hard passage | `hardest()` in `core/practice.ts`: **one** passage per piece | `heat` mixes three things: laps played, bars where one paused, mistakes heard. Practising a passage makes it look harder, and nothing ever lowers it |
 | Slow loops that speed up | `ramp` and `rateOf()`: +5 % every n laps up to 100 % | It speeds up whether or not the laps were clean |
-| Drone and tuner | `Tuner.vue`: 12 reference notes, trace, steadiness over about 1.5 s | Drone is only in the tuner, never under music. No history |
+| Drone and tuner | `Tuner.vue`: 12 reference notes, ribbon over a string, steadiness over about 1.5 s, each held note on a staff with how far it was | Drone is only in the tuner, never under music. The notes are forgotten on leaving |
 | Intonation | `judge.ts` measures cents on held notes and keeps one median for the whole take | The per-note values are thrown away |
 | Recording | `tap.worklet.js` takes microphone and app output on the same samples. The worker keeps 12 minutes at 12 kHz | Only used for the verdict. It cannot be heard |
 | Fingerings, warm-ups, plan, links, printing | Nothing | Everything |

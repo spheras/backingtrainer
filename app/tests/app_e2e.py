@@ -6285,6 +6285,42 @@ def tuning(a):
     g.wait_for_selector("text=446 Hz")
 
 
+def tuner(a):
+    "the note and how far it is, with a sound that is lost at moments and jumps an octave; and the notes that were held, on the staff"
+    a.c.add_init_script(SOMEBODY)
+    a.flute()
+    g = a.g
+    a.enter()
+    g.click("nav >> text=Afinador")
+    g.click(".btn.main")
+
+    def play(m, s=1.6):
+        "a note with vibrato, that is not heard for 45 ms and goes up an octave for 60 ms in each half a second"
+        g.evaluate(
+            """([m, s]) => new Promise(ok => { const t0 = performance.now(); const tick = () => { const t = (performance.now() - t0) / 1000
+              if (t > s) return ok(); const k = t % 0.5; __play(t > 0.3 && k < 0.045 ? 0 : m + 0.04 * Math.sin(t * 33) + (t > 0.3 && k > 0.2 && k < 0.26 ? 12 : 0)); setTimeout(tick, 12) }; tick() })""",
+            [m, s],
+        )
+
+    for m, name, cents in ((69.14, "La", 14), (71.02, "Si", 0), (66.8, "Sol", -20)):
+        play(m)
+        said = " ".join(g.inner_text(".stage").split())
+        print("  ", said)
+        assert said.startswith(name), (name, said)
+        got = re.search(r"(\d+) cents (alta|baja)", said)
+        if cents:
+            assert got and got[2] == ("alta" if cents > 0 else "baja"), said
+            assert abs(int(got[1]) - abs(cents)) <= 6, (cents, said)
+        else:
+            assert "Afinada" in said, said
+    # The octave that slipped in is not among the notes that were held
+    a.wait("document.querySelectorAll('.staff button').length == 3")
+    a.shot("tuner")
+    g.click(".stage .end")
+    g.wait_for_selector(".btn.main.big")
+    assert g.locator(".staff button").count() == 3, "they stay when it stops"
+
+
 def awake(a):
     "the screen stays on, sounding or not, unless it is turned off in the settings; and covers are only drawn when they are about to be seen"
     g = a.g
@@ -7279,6 +7315,7 @@ ALL = [
     drills,
     bench,
     tuning,
+    tuner,
     ear,
     follow,
     silence,
