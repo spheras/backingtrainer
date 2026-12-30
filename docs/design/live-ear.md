@@ -1,6 +1,6 @@
 # Tutti Academy: marks while you play
 
-Asked by the owner on 2026-12-26: what the ear writes after stopping is what impresses most; could it be written, optionally, while playing? What works today must not get worse.
+Proposed on 2026-12-26: what the ear writes after stopping is what impresses most; could it be written, optionally, while playing? What works today must not get worse.
 
 ## Why it is judged afterwards today
 

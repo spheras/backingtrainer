@@ -124,7 +124,7 @@ Progressive, in score, and with no doubt about the licence: the cleanest legal c
 | **Closed to programs** | – | No | – | Memoria de Madrid, BN Brasil, HathiTrust (403); e-rara, e-manuscripta, Austrian National Library, Belgium KBR (robots); NYPL, Harvard (bot checks); Google Books (robots); Internet Culturale (images); Vienna City Library, Hungary MANDA, Valencia BiValDi (robots) |
 | **No answer** | – | – | – | British Library manuscripts, SLUB Dresden, Russian State Library |
 
-**Decision for the owner: the Danish scans.** The music is long out of copyright, but the library labels the PDFs CC BY-NC-ND. We would copy the notes, not publish the scan. I think that is lawful, but the project's rule is "not NC", so someone must decide before using them. For the works I marked NC-ND, look first for a PDM copy in Munich.
+**To decide: the Danish scans.** The music is long out of copyright, but the library labels the PDFs CC BY-NC-ND. We would copy the notes, not publish the scan. I think that is lawful, but the project's rule is "not NC", so someone must decide before using them. For the works I marked NC-ND, look first for a PDM copy in Munich.
 
 ---
 
@@ -202,4 +202,4 @@ What surprised me:
 - The best music for level 2-3 was in a collection we already knew: we had only looked at its most famous numbers.
 - Some catalogue entries hide half a work: two books of duets for beginners have only the second flute.
 
-To decide by the owner: whether the Danish scans (labelled NC-ND, old music) may be used as a source, and whether Roman's written-out harpsichord may be used or we make our own.
+To decide: whether the Danish scans (labelled NC-ND, old music) may be used as a source, and whether Roman's written-out harpsichord may be used or we make our own.

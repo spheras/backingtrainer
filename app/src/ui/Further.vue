@@ -9,7 +9,7 @@ import type { PieceCard } from '../core/types';
 import wikipedia from '../assets/further/wikipedia.svg';
 import youtube from '../assets/further/youtube.svg';
 /** To read about a work and to hear it played by others. It opens outside: nothing of those pages comes into the app. */
-const p = defineProps<{ card: PieceCard }>(),
+const p = defineProps<{ card: PieceCard; /** in English, as they come */ rights?: string }>(),
   ABOUT = {
     work: 'About this music',
     from: 'About the work it comes from',
@@ -18,7 +18,7 @@ const p = defineProps<{ card: PieceCard }>(),
   },
   TONGUE = { en: 'in English', es: 'in Spanish' },
   read = computed(() => page(p.card, lang.value)),
-  hear = computed(() => search(p.card, teacher.value ? instrument.value.name.toLowerCase() : ''));
+  hear = computed(() => search(p.card, teacher.value ? instrument.value.name.toLowerCase() : '', p.rights));
 </script>
 <template>
   <section v-if="settings.further && !kids && (read || hear)" class="fu" :aria-label="t('To know more')">

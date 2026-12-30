@@ -2,12 +2,7 @@
 
 **Built 2026-12-29**: the course of theory and those of the three teachers were written again in this way. It is for whoever goes on with them, adds an instrument, or mends a lesson; a person or an agent. What a page can be and how a class is written is in [lessons.md](lessons.md), which is the law; what is learnt in each year, in [curriculum.md](curriculum.md); what schools do, in [the syllabuses](../syllabus/README.md).
 
-Why it was done again, said by its owner, who plays the transverse flute and is a beginner in theory:
-
-> “Trying to do something in two sentences is not how music is taught.”
-> “Let us learn 6/8, what it is, understand it, I explain it to you again in another way, we see examples, exercises, we write scores in 6/8, is this one right?… do not work like a robot.”
-> “The teacher of the instrument does not have to tell you what 6/8 is, because that should be in the course of theory. At most she gives you exercises in 6/8, to practise them on the flute.”
-> “Things are not learned with two sentences and on to the next one. There have to be exercises, homework, reading, exams.”
+Why it was done again: music is not taught in two sentences and on to the next thing. A concept (6/8) is explained, explained again in another way, seen in examples, exercised, written, and judged (“is this one right?”); there are homework, reading and exams; and no two lessons are made in the same mould.
 
 ## Whose is each thing
 
@@ -47,7 +42,7 @@ What was learnt comes back: each lesson begins with a page or two of something o
 ## The way of doing it
 
 1. **The plan** first, of the whole course: units, in order, with what they need, the new notes, the lessons there are and the music. A program checks it: no unit asks for theory that comes later, no piece has a note that has not been taught.
-2. **A finished class** as an example, that the owner has liked: `two-big-beats`, in `app/src/core/academy/course.json`.
+2. **A finished class** as an example: `two-big-beats`, in `app/src/core/academy/course.json`.
 3. **In parts** of four to eight units, one author each, in folders of their own, and a program that joins them and can be run again. An author finishes one unit before beginning the next, and says in the report what is not finished.
 4. **Another one goes over it**, page by page and in Spanish, without having written it, with the doubts of the author in hand. It has never been for nothing: all 27 parts had something false in them.
 5. **One more goes over the whole**, for what only shows when the parts are together: the same thing called by two names, explained twice, or said in one part and denied in another.

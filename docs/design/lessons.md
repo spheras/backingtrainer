@@ -1,6 +1,6 @@
 # Lessons one does
 
-**Agreed 2026-12-27; being built.** The first lessons were sentences with a picture now and then. The owner tried those of the melodica: "nobody can learn like this; *your fingers are 1 2 3 4 5* is something no child understands". They are right. A teacher in a room does not read out instructions: shows, takes the hand of the child, puts the finger where it goes, says *now you*, looks, and says *that is it*.
+**Agreed 2026-12-27; being built.** The first lessons were sentences with a picture now and then. Nobody can learn like that: *your fingers are 1 2 3 4 5* is something no child understands. A teacher in a room does not read out instructions: shows, takes the hand of the child, puts the finger where it goes, says *now you*, looks, and says *that is it*.
 
 So a lesson is a chain of things **to do**. Each page has one idea, something to look at or listen to, and something to touch, blow or play. What is done is answered at once.
 
@@ -68,7 +68,7 @@ After the steps come, as before, the new `notes` one by one, the same ones witho
 
 A child learns from seeing the hand on the instrument, and has to see a hand that could be theirs.
 
-- **On a flute, real ones.** The teacher brings a picture of two hands that hold it, `instrument.grip`, with the place of each fingertip. The keys are lit on the drawing of the instrument, and the same fingers on the picture: full, the ones that go down; a ring, the ones that wait. Hands were first drawn flat over the tube, as on a piano, and that is not how anybody holds a flute: the owner laughed at them. A wrong posture is worse than none.
+- **On a flute, real ones.** The teacher brings a picture of two hands that hold it, `instrument.grip`, with the place of each fingertip. The keys are lit on the drawing of the instrument, and the same fingers on the picture: full, the ones that go down; a ring, the ones that wait. Hands were first drawn flat over the tube, as on a piano, and that is not how anybody holds a flute. A wrong posture is worse than none.
 - **On a keyboard**, where they do lie flat, or without that picture, the app draws them: five fingers, each with its number. It has to know where they rest:
 
 - On an instrument where each finger has its own hole or key (flute, recorder), from `hand` and `finger` of each part of the `board`.
@@ -78,20 +78,20 @@ A child learns from seeing the hand on the instrument, and has to see a hand tha
 
 ## Does this page stay?
 
-The owner opened a lesson of Maestro Tutti, read *“Walk with a slow beat. Inside each step say ti-ti, and then ti-ka-ti-ka”*, with two boxes under it, *“Two syllables fit in each step”* and *“And four, all equal”*, and asked: what is this? Do I tick it? What for? Is it an exercise? They were right, and no reader of the text had seen it: it reads well, and nothing happens in it. So each page has to pass these, in this order, looking at the **screen** and not at the text:
+A lesson of Maestro Tutti said *“Walk with a slow beat. Inside each step say ti-ti, and then ti-ka-ti-ka”*, with two boxes under it, *“Two syllables fit in each step”* and *“And four, all equal”*, and nobody could tell what it was: something to tick, an exercise, and what for? No reader of the text had seen it: it reads well, and nothing happens in it. So each page has to pass these, in this order, looking at the **screen** and not at the text:
 
 1. **Without reading, one sees what to touch.** One thing to do, and only one.
 2. **The app answers.** It hears it, sees it or knows it. What it cannot check is not an exercise: it is said in passing, in the page where it is of use, or it is left out.
 3. **No word before its sound.** “Ti-ka”, “upbeat”, “syncopation”: first it is heard and seen moving, then it is done, and then it is given its name.
 4. **Somebody would miss it.** If the lesson is the same without the page, the page goes. A question whose answer was in the sentence above it teaches nothing.
-5. **A question asks something.** *“Nearly all of us run in the same places. Where does one usually run? In what is easy / Only at the end / In the long rests, never”*: the owner did not see what one learns from it, and was right. A hundred and forty questions like that one, of a hundred and ninety with only words, whose answer was an opinion or could be guessed by whoever had never held the instrument, were taken out of the three teachers on 2026-12-27. The good advice that was in them is now where it is needed: under the exercise, with a button that says what happens to one (`help`: *“It squeaks”*, *“I get lost”*).
+5. **A question asks something.** *“Nearly all of us run in the same places. Where does one usually run? In what is easy / Only at the end / In the long rests, never”*: one learns nothing from it. A hundred and forty questions like that one, of a hundred and ninety with only words, whose answer was an opinion or could be guessed by whoever had never held the instrument, were taken out of the three teachers on 2026-12-27. The good advice that was in them is now where it is needed: under the exercise, with a button that says what happens to one (`help`: *“It squeaks”*, *“I get lost”*).
 6. **It is not the third one the same.** After two questions, something with the hands or the ears.
 
 A lesson that a stranger of ten years cannot get through without asking anybody is not finished.
 
 ## A class, and not cards
 
-The owner, learning 6/8 with Aurelia on 2026-12-28, stopped at a page that said *“With F sharp and C sharp, in D major. Two beats, and light”* over a tune, and wrote: “it looks like a riddle; what does she want me to do with that?” And then: “it is not that lesson, it is all of them: trying to do something in two sentences is not how music is taught”. The pages were things to do, and they were answered at once; but nobody had **explained** anything.
+A lesson on 6/8 had a page that said *“With F sharp and C sharp, in D major. Two beats, and light”* over a tune. It reads like a riddle, and it does not say what to do. And it was not that lesson, it was all of them: music is not taught in two sentences. The pages were things to do, and they were answered at once; but nobody had **explained** anything.
 
 What is taught for the first time (a meter, a figure, a key, an ornament) is a class of fifteen or twenty minutes, and the first one written so is `two-big-beats`, on 6/8, which Aurelia gave and is now of Maestro Tutti. It is not a mould: each subject asks for its own order, and what does not help is left out. But these are the questions to be answered before calling one finished:
 

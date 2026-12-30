@@ -11,7 +11,7 @@ import fingers from '../assets/hand/fingers.webp';
 const p = defineProps<{ of: Hand; on: OnKeys }>();
 const HIGH = sheet.low,
   /** a finger that waits, up in the air, is seen so much further back */ WAITS = 8;
-/** The fingers one by one, as the owner drew them, so thin that two fit where a black key and a white one meet */
+/** The fingers one by one, so thin that two fit where a black key and a white one meet */
 const ALONE = alone.fingers as Record<string, { cut: number[]; tip: number }>,
   THIN = 0.29;
 const fade = useId();

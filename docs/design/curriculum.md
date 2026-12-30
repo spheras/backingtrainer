@@ -1,6 +1,6 @@
 # What goes side by side: the years of theory and those of each instrument
 
-**Agreed 2026-12-29.** The owner: "the teacher of the instrument does not have to explain what 6/8 is, because that should be in the course of theory. At most she gives you exercises in 6/8, to practise them on the flute. The two courses have to match: if I am in year 1 of theory, year 1 of the flute has to match. And year 1 of theory is the core for every instrument."
+**Agreed 2026-12-29.** The teacher of an instrument does not explain what 6/8 is, because that is in the course of theory: at most there are exercises in 6/8, to practise it on the instrument. The two courses match: year 1 of theory goes with year 1 of the flute, and it is the core for every instrument.
 
 So everybody does the same five years with Maestro Tutti, and beside them the years of an instrument. What each unit of an instrument takes for granted is in its `needs`, and the checker does not let a unit ask for something of a later year (`THEORY` and `COURSE_OF` in `tools/bt/library.py`). Where the instrument would like to go faster than reading, it waits, or plays by ear.
 

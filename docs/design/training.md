@@ -1,6 +1,6 @@
 # Reading and rhythm, for months
 
-**Agreed 2026-12-27; built.** The owner, on the exercises of the lessons: "they are fine, but they are almost an anecdote. We need hard exercises of reading. Four little notes and you know it already? I have gone from crotchets to dotted ones and quavers in an afternoon. That takes time: days, months, one harder figure after another. First they are read, and then they are played." And on where: "do not be afraid of putting a score, a whole one, the one we see when we play a piece, and doing the exercise there."
+**Agreed 2026-12-27; built.** The exercises of the lessons are an anecdote: four notes, and from crotchets to dotted ones and quavers in an afternoon. Reading takes days and months, one harder figure after another: first they are read, and then they are played. And it is done on a whole score, the one that is seen when a piece is played.
 
 A lesson says what a dotted note is. This is where one learns to read them.
 
@@ -34,7 +34,7 @@ It works with any score. That is why the page of each work offers it, **first it
 
 ## Not there yet
 
-- Games with this, with roads and points. The owner likes the idea and wants each one agreed before it is made.
+- Games with this, with roads and points. Each one is agreed before it is made.
 - Singing the notes with their names, heard by the microphone.
 - Going over what was learnt long ago, without being asked.
 - The bass clef.

@@ -3,7 +3,7 @@
 ## The rule
 
 - The app is published from Spain: the composer, the lyricist if there is a text, and whoever made the arrangement must have been **dead for more than 80 years** (in 2026, deaths up to 1945; those of 1946, such as Falla, from 1 January 2027).
-- The **edition** counts too: an old edition, or a transcription under CC0, public domain, CC BY, CC BY-SA, CC BY-NC or CC BY-NC-SA. The last two are welcome because the app is free, without advertising nor payments (settled by the owner, 2026-12-26): their `rights` say it in so many words (“CC BY-NC-SA 4.0, not to be sold”), for whoever takes the piece from here, and they would have to leave if the app ever made money. Not ND, because an accompaniment is a change, nor “personal use only”, because this is publishing.
+- The **edition** counts too: an old edition, or a transcription under CC0, public domain, CC BY, CC BY-SA, CC BY-NC or CC BY-NC-SA. The last two are welcome because the app is free, without advertising nor payments (settled on 2026-12-26): their `rights` say it in so many words (“CC BY-NC-SA 4.0, not to be sold”), for whoever takes the piece from here, and they would have to leave if the app ever made money. Not ND, because an accompaniment is a change, nor “personal use only”, because this is publishing.
 - The keyboard part that a modern editor wrote for a baroque sonata is theirs, even if whoever uploaded it says CC0. Take the flute and the bass, and make the keyboard with `bt.continuo`.
 - What the uploader of a file says is only their word: check the dates of the composer and of the arranger.
 - The source is credited in `rights`. What is CC BY-SA or CC BY-NC-SA stays so, with our accompaniment and our recording.

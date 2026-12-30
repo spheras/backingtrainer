@@ -320,7 +320,7 @@ async function remove() {
         </dl>
         <template v-if="info"
           ><p v-if="card.about ?? info.about" class="about">{{ card.about ?? info.about }}</p>
-          <Further :card="card" />
+          <Further :card="card" :rights="info.rights" />
           <Asks v-if="info.solo?.length && !card.made" :of="info" :up="profile?.transpose ?? 0" />
           <p v-if="card.alone && !card.made" class="dim">
             {{ t('A score to play on your own: no accompaniment, and a metronome if you want it.') }}

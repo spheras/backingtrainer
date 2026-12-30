@@ -1,6 +1,6 @@
 # An academy: each teacher, in a repository of their own
 
-Agreed with the owner on 2026-12-26. The app was turning into one for flautists only, and players of other instruments were being left out. So it becomes **Tutti Academy**: the app is the base, one chooses a teacher among those there are, and the teacher brings the instrument, the course and the music. Tutti Flute is the first one.
+Agreed on 2026-12-26. The app was turning into one for flautists only, and players of other instruments were being left out. So it becomes **Tutti Academy**: the app is the base, one chooses a teacher among those there are, and the teacher brings the instrument, the course and the music. Tutti Flute is the first one.
 
 ## What was agreed
 

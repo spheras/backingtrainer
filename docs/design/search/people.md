@@ -156,7 +156,7 @@ Read directly: App Store and Google Play reviews of tonestro and ABRSM Flute Pra
 | github.com/lukas-buergi | the same fantasias | Yes, CC BY-SA 3.0; nothing new |
 | github.com/FranklinChen/lilypond-music | Telemann TWV 40:102, two flutes, LilyPond | Header says Public Domain (Mutopia 885): yes, music not looked at |
 | github.com/bel28kent/telemann | 214 files: fantasias, methodical sonatas, Essercizii | No licence: only to compare |
-| **runeberg.org/as2flvln** | **Agrell, Aurelli and Vinci, six sonatas for two German flutes** (London, 18th century), PDF and PMX source, SEEN page 1, lovely, level 3-4 | **No:** the footer says "©1997 Johan Tufvesson · Non-commercial copying welcome". The owner could ask him; or copy the London print, which is in the music library in Stockholm |
+| **runeberg.org/as2flvln** | **Agrell, Aurelli and Vinci, six sonatas for two German flutes** (London, 18th century), PDF and PMX source, SEEN page 1, lovely, level 3-4 | **No:** the footer says "©1997 Johan Tufvesson · Non-commercial copying welcome". He could be asked; or copy the London print, which is in the music library in Stockholm |
 | flutetunes.com | thousands of tunes | No: own rights, no profit. Good list of what is looked for |
 | traversopractice.net | 53 exercises taken from real baroque pieces | No licence. **The idea is worth copying**: warm-ups made from the works themselves |
 | faculty.evansville.edu/ck6 (Clark Kimberling) | trios, quartets, carols | "Free downloadable", no licence seen |

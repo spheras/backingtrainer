@@ -6,7 +6,7 @@ Six rounds. The raw notes of every round are in `D/raw_notes.md`; page images in
 - **SEEN**: I opened it and looked at the music. For the PDMX scores this means every part was measured (bars, gaps, range) and the ones marked "drawn" were also engraved and read, first bars only.
 - **LISTED**: I only read the catalogue entry, the file names and the licence.
 - **IMSLP is LISTED by necessity.** Its robots.txt forbids programs to fetch files. I read its catalogue through its own listing API, which is allowed. **A person has to click the download.** Licences below are copied from the entry of each file.
-- **I have not listened to anything**: no recording and no sample. The owner's ear must decide.
+- **I have not listened to anything**: no recording and no sample. A person's ear must decide.
 - Levels are my estimate. Years marked (W) come from Wikidata, (I) from IMSLP, (P) from other pages; the rest is general knowledge and was not looked up.
 
 ## 1. The finds, ranked

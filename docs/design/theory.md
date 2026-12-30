@@ -1,6 +1,6 @@
 # The class of Maestro Tutti: reading and theory
 
-**Agreed 2026-12-27; built, except what is said at the end.** The owner: "in the academy there should always be a teacher who is not of an instrument, but of musical theory and reading. That one would not be in another repository, but in the main one, with lots of exercises, without an instrument."
+**Agreed 2026-12-27; built, except what is said at the end.** In the academy there is always a teacher who is not of an instrument, but of musical theory and reading. That one is not in another repository, but in the main one, with lots of exercises, and without an instrument.
 
 It is Maestro Tutti, the head of the academy, who already opens the door and presides over the exams. He is there for everybody: whoever has a teacher, whoever has none, grown-ups and children.
 
@@ -15,7 +15,7 @@ It is Maestro Tutti, the head of the academy, who already opens the door and pre
 
 ## One thing on top of another
 
-"To explain the key signature", the owner said, "I need to be very sure that they can read each note of the stave, that they know what a sharp is, and the clef. And how do we know it?"
+To explain the key signature, one has to be very sure that they can read each note of the stave, and that they know the clef and what a sharp is. And how is it known?
 
 - Each topic says what it `needs`: others, always before it in the course.
 - On getting to one, there is a list of what has to be known (`ui/Needs.vue`). **What was passed in the app is ticked already**; the rest is asked, and the student is believed (`known`). A tick stays for ever, and is not asked again. Beside each one there is a door for whoever says *this one I do not know*.

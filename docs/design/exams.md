@@ -1,6 +1,6 @@
 # Exams, marks and prizes
 
-Built on 2026-12-27. The class said what to play and listened to it, and nothing asked what one knows. The owner wanted teachers to examine: reading, rhythm, theory, the fingers, the works themselves; with medals and certificates; and made so that more can be added later.
+Built on 2026-12-27. The class said what to play and listened to it, and nothing asked what one knows. So teachers examine: reading, rhythm, theory, the fingers, the works themselves; with medals and certificates; and made so that more can be added later.
 
 ## What was agreed
 
@@ -27,7 +27,7 @@ The ear has its doubts, and they are never the fault of the player: a doubtful n
 
 ## What is worth asking
 
-The owner met “Which clef does a cello nearly always read?” in an exam of theory. It was right, and it was explained in a lesson, and it was of no use to anybody there. Then “Which note does the scale of G major need?”, and “With one flat, which notes change?”: those were worth asking, and nobody could tell what they were asking. All the questions were read again, twice, and what came out of it holds for every new one, of the academy or of a teacher.
+An exam of theory asked “Which clef does a cello nearly always read?”. It was right, and it was explained in a lesson, and it was of no use to anybody there. Then “Which note does the scale of G major need?”, and “With one flat, which notes change?”: those were worth asking, and nobody could tell what they were asking. All the questions were read again, twice, and what came out of it holds for every new one, of the academy or of a teacher.
 
 A question is **worth asking** if the one who knows the answer reads, understands or plays better than the one who does not. So these are left out:
 
@@ -35,7 +35,7 @@ A question is **worth asking** if the one who knows the answer reads, understand
 - What no instrument of the academy uses. There is only the treble clef: that there are others is said once, and they are neither taught nor asked until there is a teacher whose instrument reads them.
 - Names that serve for nothing afterwards, such as mediant or supertonic, and words that nearly no score has.
 - Opinions, and what anybody answers rightly without knowing anything.
-- What nobody can be expected to do, such as telling the name of a song from its first notes on paper. It asks which songs one knows and not whether one reads. Three readers let that one through, and the owner laughed: before anything else, imagine a student answering it.
+- What nobody can be expected to do, such as telling the name of a song from its first notes on paper. It asks which songs one knows and not whether one reads. Three readers let that one through: before anything else, imagine a student answering it.
 
 And it is **well asked** if it is understood by whoever reads it alone, without the lesson, for that is how it comes in an exam:
 

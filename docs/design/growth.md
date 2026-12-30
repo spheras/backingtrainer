@@ -1,8 +1,8 @@
 # Progress of one's own: what goes on beside the course
 
-**Agreed with the owner on 2026-12-29.** Being built, in this order: the threads and the plan of the day; then the look back of each month.
+**Agreed on 2026-12-29.** Being built, in this order: the threads and the plan of the day; then the look back of each month.
 
-The owner: "besides the official knowledge of the course, the tutor has to be something more: the person who guides you through what goes worst, who helps you get better day by day, who proposes works, who gives you the plan of each day to better your sound. Perhaps the course is on the fingering of B flat, but you still have to grow in sound, to go on practising scales, to go on working on the vibrato."
+Besides the official knowledge of the course, the tutor guides one through what goes worst, helps to get better day by day, proposes works, and gives the plan of each day. The course may be on the fingering of B flat, and one still has to grow in sound, and go on with the scales and the vibrato.
 
 So there are two roads at once:
 

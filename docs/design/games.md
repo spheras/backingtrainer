@@ -1,6 +1,6 @@
 # Games
 
-Built on 2026-12-27, asked for by the owner: rhythm games in which every note is tapped on the screen, and the fun of the guitar games. The game by ear is in [by-ear.md](by-ear.md).
+Built on 2026-12-27: rhythm games in which every note is tapped on the screen, and the fun of the guitar games. The game by ear is in [by-ear.md](by-ear.md).
 
 ## What was agreed
 
@@ -76,11 +76,11 @@ Built on 2026-12-28: `screens/Wind.vue`, with the rules in `core/wind.ts` and th
 
 ## The machine of rhythms
 
-`screens/Beats.vue`, with the rules in `core/ribbon.ts`, the music in `core/patterns.ts` and the drawing in `ui/ribbon/`. Until 2026-12-29 a rhythm came, was read, tapped after a count, and judged; the owner asked for music that does not stop.
+`screens/Beats.vue`, with the rules in `core/ribbon.ts`, the music in `core/patterns.ts` and the drawing in `ui/ribbon/`. Until 2026-12-29 a rhythm came, was read, tapped after a count, and judged; now the music does not stop.
 
 - **A ribbon of paper** goes by, bar after bar, and each note is struck when it gets to the mark. The notes are as far from each other as they are long, so the ribbon goes at one speed: that is why it is drawn here (`Bar.vue`) and not by the engraver.
 - **One slip in a bar is forgiven**, and two take one of four lives. The pattern that got away comes again twice before the next level, with a flag that says so. Eight bars without a slip give a life back.
-- **What grows is the rhythm, and not the hurry.** It got quicker with each level and the bars were invented by chance; the owner had no time to read them, and there was nothing to learn in them. Then each level was one new figure, from crotchets on, and that was dull. Now **a level is a rhythm that everybody has heard**: the can-can, five knocks at the door, the clapping of a stadium, the Fifth of Beethoven, the minuet, the gallop, the conga, the habanera, the clave of the son, swing, the polonaise, the bossa nova… A phrase of one or two bars, with long and short notes from the first level on.
+- **What grows is the rhythm, and not the hurry.** It got quicker with each level and the bars were invented by chance; there was no time to read them, and there was nothing to learn in them. Then each level was one new figure, from crotchets on, and that was dull. Now **a level is a rhythm that everybody has heard**: the can-can, five knocks at the door, the clapping of a stadium, the Fifth of Beethoven, the minuet, the gallop, the conga, the habanera, the clave of the son, swing, the polonaise, the bossa nova… A phrase of one or two bars, with long and short notes from the first level on.
 - A phrase is played twice, then its cousin twice, and then they are joined and closed with a third one (`AABBABC`). The speed is that at which one can still read, and it does not go up; there are three to choose from.
 - **What was learnt comes back**: every fourth level has nothing new, and mixes patterns of the ones before, the very same ones. After the last figure all of them do, and each bar changes.
 - The name of the rhythm is said on the ribbon, and how many times each phrase comes. Most levels have two rhythms, one of which is chosen by chance, so games are not the same.
@@ -90,7 +90,7 @@ Built on 2026-12-28: `screens/Wind.vue`, with the rules in `core/wind.ts` and th
 
 ## The circles of rhythm
 
-`screens/Slices.vue`, `core/slices.ts` and `ui/slices/`. An idea of the owner, from an exercise of schools: each circle is a beat, cut in slices as large as its notes are long, and beside it, how it is written. It is struck for four beats, and then comes the next one.
+`screens/Slices.vue`, `core/slices.ts` and `ui/slices/`. From an exercise of schools: each circle is a beat, cut in slices as large as its notes are long, and beside it, how it is written. It is struck for four beats, and then comes the next one.
 
 - **The queue.** The next four are always seen, as in Tetris, and one gets ready for them. The one that comes down gets to its place exactly with its beat.
 - Nine figures, which come in one by one, each level (four circles) a little quicker. One of the four beats may go wrong.
@@ -101,7 +101,7 @@ Both share `ui/pulse.ts`: a metronome without an end, whose ticks are written a 
 
 ## The drum
 
-`ui/Drum.vue`, wherever a rhythm is tapped: a drum or a tambourine (`ui/drums.ts`, chosen in the settings), both drawn by the owner with Gemini. The skin gives where the finger falls, two waves leave from there, and a light grows as far as the rim for as long as the note lasts. It sounds in the very moment of the touch (`strokes`, by the quick way out, `audio/quick.ts`): two short strokes of each, from VSCO 2 CE, kept as wav because an mp3 begins late. Through a wireless speaker it would come after the finger and lead astray, so there it is silent; and there is a switch. **Only the strike counts**, not how long the finger stays: see [training.md](training.md).
+`ui/Drum.vue`, wherever a rhythm is tapped: a drum or a tambourine (`ui/drums.ts`, chosen in the settings), both drawn for this app. The skin gives where the finger falls, two waves leave from there, and a light grows as far as the rim for as long as the note lasts. It sounds in the very moment of the touch (`strokes`, by the quick way out, `audio/quick.ts`): two short strokes of each, from VSCO 2 CE, kept as wav because an mp3 begins late. Through a wireless speaker it would come after the finger and lead astray, so there it is silent; and there is a switch. **Only the strike counts**, not how long the finger stays: see [training.md](training.md).
 
 ## Where they are
 

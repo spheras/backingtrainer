@@ -1,6 +1,6 @@
 # The instrument itself
 
-Built on 2026-12-27. The course had music for every level and nothing about the instrument: how it is put together, how it is held, where the fingers go. On a flute one learns the notes one by one, and each brings its position. The owner asked for it for every instrument.
+Built on 2026-12-27. The course had music for every level and nothing about the instrument: how it is put together, how it is held, where the fingers go. On a flute one learns the notes one by one, and each brings its position. It is there for every instrument.
 
 ## What was agreed
 
@@ -24,7 +24,7 @@ All the notes of the instrument, by octaves: those that are known, painted. Touc
 
 ## The drawing answers
 
-Asked for by the owner afterwards: to see the instrument as it is, and move its keys. A teacher may bring a drawing of the whole instrument, `board.webp`, with every key where it is (`tools/blender/boards.py` makes in three dimensions those of the recorder and the melodica; that of the flute is a picture of a real one, body and foot, with a window for the keys of the thumb, which are behind. The first one was a fingering chart dressed in metal, and whoever plays the flute did not recognise it), and the shapes of `board` go over it, where the keys are. On a narrow screen a long instrument goes in two rows.
+Added afterwards: to see the instrument as it is, and move its keys. A teacher may bring a drawing of the whole instrument, `board.webp`, with every key where it is (`tools/blender/boards.py` makes in three dimensions those of the recorder and the melodica; that of the flute is a picture of a real one, body and foot, with a window for the keys of the thumb, which are behind. The first one was a fingering chart dressed in metal, and whoever plays the flute did not recognise it), and the shapes of `board` go over it, where the keys are. On a narrow screen a long instrument goes in two rows.
 
 Any key can be pressed with a finger, and it says what sounds with that position, or that it is none (`core/fingers.ts`). `ui/Explorer.vue` goes both ways: from the note to the fingers and from the fingers to the note. The last part of a lesson asks for the position on the drawing itself, and so does the exam of positions. On a keyboard each key has its name on it.
 

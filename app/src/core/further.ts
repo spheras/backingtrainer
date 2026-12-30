@@ -21,8 +21,9 @@ const WORKS = pages.works as Record<string, (string | null)[]>,
   PEOPLE = pages.people as Record<string, string[]>,
   NOBODY = /^(traditional|anonymous|tutti academy)/i;
 
-/** Written for the app: they are nowhere else */
-const OURS = /^(tutti academy|josé amuedo)$/i;
+/** What its own author gave to a library is nowhere else yet */
+const given = (c: Of, rights = '') =>
+  /^tutti academy$/i.test(c.composer) || rights.startsWith(`Work by ${c.composer}, under`);
 
 /** A movement has the page of its work */
 const written = (id: string) => WORKS[id] ?? WORKS[id.replace(/-\d+$/, '')];
@@ -53,8 +54,8 @@ const plain = (s: string) => s.replace(/\s*\([^)]*\)/g, ''),
  * Everything in English or in the language of the work, whoever asks: there are many more of those, and they are the same music. But a title that we
  * translated is of no use: “Rice pudding” is found as “Arroz con leche”, which is under it.
  */
-export function search(c: Of, on = ''): string | null {
-  if (c.made || OURS.test(c.composer)) return null;
+export function search(c: Of, on = '', rights = ''): string | null {
+  if (c.made || given(c, rights)) return null;
   const p = page(c, 'en'),
     [title, subtitle] = c.was ?? [c.title, c.subtitle ?? ''],
     who = NOBODY.test(c.composer) ? '' : c.composer.replace(/^attributed to /i, ''),

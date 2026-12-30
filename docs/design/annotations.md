@@ -33,7 +33,7 @@ It would also beat what others do. Newzik says a MusicXML score stops being "liq
 
 Two lessons. Marks are **provisional**, so removing one must be as easy as writing it. And a teacher reads them: they show what the student understood [3].
 
-I found no source for how flute teachers *write* the B♭ fingerings. The labels in §3 are a proposal for the user or their teacher to approve.
+I found no source for how flute teachers *write* the B♭ fingerings. The labels in §3 are a proposal, for a flute teacher to approve.
 ### In the apps
 | App | Good | Bad |
 |---|---|---|
@@ -213,13 +213,13 @@ If step 1 must shrink, drop glasses, text and dynamics (7–8 units left). Do no
 | The migration hides the user's progress | `oldVersion`, the `upgrade` test, and advice to make a backup before publishing |
 | Marks over engraved slurs and words | Automatic height in step 1, by hand in step 2; look at ten real pieces with `bt.look` as a guide |
 | `Stand.vue` keeps growing | Logic in `marks.ts`, tray apart |
-| The fingering labels are wrong | Ask the user and their teacher first |
+| The fingering labels are wrong | Ask flute teachers first |
 | Alignment hangs a mark on a neighbour | Rare in the trial (3 of 1338 notes on a different note); `check` flags a changed pitch, not an identical neighbour |
 | Frames | Argued from how `.sys` works, **not measured**: `smooth` decides |
 | Too many marks | Colours and hide; no limit |
-### To ask the user
-1. How do they and their teacher write the three B♭ fingerings?
-2. Do they own a stylus for the tablet? If so, step 3 goes before step 2.
+### Open questions
+1. How do teachers write the three B♭ fingerings?
+2. How many people have a stylus for the tablet? If many, step 3 goes before step 2.
 3. May the speaker button leave the top bar on phones?
 
 ## Sources

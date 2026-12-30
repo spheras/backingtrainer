@@ -1,6 +1,6 @@
 # The class: a teacher, a course and homework
 
-Built on 2026-12-26. It answers a complaint of the owner: there was plenty of good music and nobody to say what to do with it.
+Built on 2026-12-26. There was plenty of good music and nobody to say what to do with it.
 
 ## What was agreed
 
@@ -37,7 +37,7 @@ The class of a day is kept with the profile and is not made again on the same da
 
 ## The week, and a page that says what to do
 
-**Built, 2026-12-27.** The owner opened the class and did not know what to do: her comment, and under it a pile of things. *Are these what my teacher wants, or not? I understand it as a guided section, with a plan, even a weekly one.* So the page has one voice and one button.
+**Built, 2026-12-27.** Whoever opened the class did not know what to do: there was the comment of the teacher, and under it a pile of things, and nothing said whether those were what she wanted. A class is guided, with a plan, even a weekly one. So the page has one voice and one button.
 
 - **She leads.** She says what the week is for and what today is, and one button begins the class. From the end of each thing one goes to the next, without coming back to choose.
 - **What we will do today**: one list, in order, with the minutes and the reason of each thing, whatever it is: homework of another day, a lesson, the steps with music, and an exam if there is one to propose (`core/agenda.ts`). A row opens to see it, to do it out of turn, or to say *not today* or *I already know this*. The minutes said are those of the whole class, lessons included.
@@ -59,7 +59,7 @@ Only if one asks for it, and nothing of it is on from the beginning (`core/remin
 
 `core/speech.ts`: the voice of the system, if there is one in the language, and only if it is turned on. Without voice the mouth moves for as long as it would take to say it. The shapes of the mouth come from the vowels.
 
-The drawings were made with Gemini on a transparent background, in sheets: faces, moods, gestures, and the second moment of each gesture. `python -m bt.teacher FOLDER FACES MOODS GESTURES GESTURES2` cuts them out, aligns each one with the first face, keeps only what changes and writes where each one goes in teacher.json.
+The drawings were made with an image generator on a transparent background, in sheets: faces, moods, gestures, and the second moment of each gesture. `python -m bt.teacher FOLDER FACES MOODS GESTURES GESTURES2` cuts them out, aligns each one with the first face, keeps only what changes and writes where each one goes in teacher.json.
 
 ## Left for later
 

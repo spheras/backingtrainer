@@ -8,7 +8,7 @@ import { sleepy } from '../audio/breath';
 import { out } from '../audio/out';
 import { quick, touching, wake } from '../audio/quick';
 import { settings } from '../core/state';
-/** What a rhythm is struck on. Pictures of the owner of the app, both seen from the same place.
+/** What a rhythm is struck on. Pictures made for the app, both seen from the same place.
  *  `wide`: how many times its height. `skin`: where its skin is, as parts of the picture: the centre, and the two radii. `hits`: two strokes, which take turns. */
 export const DRUMS = {
   drum: {

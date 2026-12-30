@@ -17,6 +17,7 @@ tools/build/
 tools/.venv/
 docs/example-library/site/
 
-# Of the computer of the owner
+# Of the computer and of the person who works here
+CLAUDE.local.md
 .tools/
 prototipo/

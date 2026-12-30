@@ -58,7 +58,7 @@ Boehm's 24 studies op. 37 with his own piano (5).
 ## For a person
 IMSLP lets nobody but people download. In order of worth: Köhler op. 33 III, Gariboldi op. 132 (an old print, not the modern typesetting), the solo flute part of
 Kelly's Serenade op. 7 (what we have, IMSLP 390676, is horn, harp and strings only), Harty's In Ireland, the recordings of piano alone for
-Seitz op. 22, and Kolodin's for Schubert D. 889. Done from the prints that the owner downloaded: Gaubert's Madrigal, Pattápio Silva op. 2, 4, 5 and 9.
+Seitz op. 22, and Kolodin's for Schubert D. 889. Done from prints downloaded by hand: Gaubert's Madrigal, Pattápio Silva op. 2, 4, 5 and 9.
 
 Also worth it: writing to Richard Shann. 469 of his editions state no licence that we could find, Blavet’s sonatas among them (`search/shann.md`).
 

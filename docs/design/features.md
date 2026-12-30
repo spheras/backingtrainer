@@ -64,7 +64,7 @@ Cost: S = one or two files, M = a new module and a screen, L = several modules a
 
 | # | Feature | Value to the student | Cost | Risk | Depends on |
 |---|---|---|---|---|---|
-| 0 | Repairs A and B | Everything rests on them | S + M | Low; A needs a real flute | The user, 10 minutes with the flute |
+| 0 | Repairs A and B | Everything rests on them | S + M | Low; A needs a real flute | Ten minutes with a real flute |
 | 1 | **Passages that resist**: list, clean-lap ladder, back tomorrow | Very high, best evidence | M | A false mistake sends one to practise what is fine | Ear; without it, the player's own rating |
 | 2 | **Record with the band and listen back** | Very high: a flautist cannot judge while blowing | M | iOS sound while the microphone is open; memory | Nothing |
 | 3 | **Warm-ups made on the device** | Very high, used daily, weighs nothing | M | Notation errors in rare keys | Nothing |

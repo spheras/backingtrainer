@@ -1,6 +1,6 @@
 # How one teaches: the mechanisms of the academy
 
-**Agreed 2026-12-29; built.** The owner: "once the syllabuses match, you will have to make standard ways of teaching for every instrument. Mechanisms, I mean: teachers can propose how the classes are shared out in the week and in the day, which kinds of exercise they use, with which tools. The core has the mechanisms and the tools; the teachers use them with the contents they choose, some fixed (scores) and some dynamic, which may be exercises invented for that very moment. But always with the mechanisms that the academy offers."
+**Agreed 2026-12-29; built.** Once the syllabuses match, there are standard ways of teaching for every instrument. Teachers propose how the classes are shared out in the week and in the day, which kinds of exercise they use and with which tools. The core has the mechanisms and the tools; the teachers use them with the contents they choose, some fixed (scores) and some made for that very moment, and always with the mechanisms of the academy.
 
 So there are two sides, and the line between them does not move:
 

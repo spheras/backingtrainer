@@ -10,7 +10,7 @@ Research and proposals written before the code. They say what was considered and
 | [teachers.md](teachers.md) | An academy: each teacher with an instrument, in a repository of their own; as many classes as one likes | Steps 1 to 4 built |
 | [children.md](children.md) | The class of a child: one thing at a time, aloud, without marks, and a sticker | Built |
 | [memory.md](memory.md) | What the teacher remembers: topics that go well, topics and places that resist, and going back to them | Built |
-| [lessons.md](lessons.md) | First lessons that are done and not read: hands, a keyboard to touch, rhythms, cards | Built. Its kinds of pages are being gone over with the owner, one by one |
+| [lessons.md](lessons.md) | First lessons that are done and not read: hands, a keyboard to touch, rhythms, cards | Built. Its kinds of pages are being gone over, one by one |
 | [theory.md](theory.md) | The class of Maestro Tutti: reading and theory, without an instrument and for everybody | Built, with the exam that gives a whole course to whoever knows it |
 | [teaching.md](teaching.md) | How one teaches: the mechanisms that every teacher uses, the parts of a class, the week, and exercises made on the day | Built |
 | [growth.md](growth.md) | Progress of one's own, beside the course: threads that are worked on for years, goals, the plan of the day, a look back each month | Built |

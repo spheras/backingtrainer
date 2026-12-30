@@ -175,7 +175,7 @@ export function infoOf(x: unknown, card: PieceCard): PieceInfo
 
 ## 7. Responsibility
 
-Not legal advice; the owner should confirm it before the directory opens.
+Not legal advice; somebody who knows should confirm it before the directory opens.
 
 - **Rights.** Spanish law ([LSSI, article 17](https://www.boe.es/buscar/act.php?id=BOE-A-2002-13758#a17)) covers directories of links: no liability without actual knowledge that the content is unlawful or, with it, if the link is diligently removed. The EU Court (GS Media, C-160/15, read [in summary](https://wilmap.stanford.edu/node/29780)) looks at whether the linker knew and whether there was profit. So: link and do not copy, stay non-commercial, act on notices, keep a dated record. Suggesting a repository means looking at it first, so the directory stays short.
 - **The maintainer declares** in the pull request that they have the rights of score, edition and recording in their country. A licence per piece is compulsory: the validator fails without it and the app says "licence not declared". We do not certify terms of protection, which change by country.
@@ -224,7 +224,7 @@ Our files hardly move. Our `index.json` gets a `repository.json` next to it with
 
 **2. Others can make one.** `tools/bt/repo.py`, `check.py` with arguments, JSON Schemas, template, documentation, `work`/`movement` in `works.ts`, `guide.mp3`, names of new instruments in `instruments.ts`.
 
-**3. The directory.** `directory.json`, switches, `blocked`, `#repo=` links and QR, "Report a problem", the children's switch, the `source` facet. Not before the owner has read section 7.
+**3. The directory.** `directory.json`, switches, `blocked`, `#repo=` links and QR, "Report a problem", the children's switch, the `source` facet. Not before section 7 is confirmed.
 
 **4. Comfort.** Limit and megabytes per repository, "Download all" per repository, `moved`, grey rows in `Progress.vue`, repositories in the backup.
 

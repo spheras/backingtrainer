@@ -13,7 +13,7 @@ Each line here cost a mistake, some of them twice. Read it before any large piec
 
 ## Lessons and questions
 
-- **Two sentences and a card do not teach.** A concept is heard, explained, explained again in another way, compared with what it is not, done, judged (“is this right?”), created, and met again days later. The model is `two-big-beats`. It is not a mould either: “do not work like a robot”.
+- **Two sentences and a card do not teach.** A concept is heard, explained, explained again in another way, compared with what it is not, done, judged (“is this right?”), created, and met again days later. The model is `two-big-beats`. It is not a mould either.
 - **Say what one sees, what to do and what for.** Poetic short texts are read as riddles. Titles say what is learnt.
 - **A question has to be understood alone**, by somebody who has not seen the lesson, and be of use to whoever plays or reads. Nothing about dates, other instruments or clefs that nobody here reads; no “what tune begins like this?”; no metaphors (a scale does not “need” a note); no wrong answer that is also true. Rules in [design/exams.md](design/exams.md) and `app/tests/asked.test.ts`.
 - **Whoever wrote something does not see its faults.** Every part of a course is gone over by somebody else, page by page, in Spanish, before it goes in. All the reviews of December 2026 found false statements: a bar that was not that bar, a finger of the wrong hand, a chord with a note that it does not have.
@@ -35,8 +35,8 @@ Each line here cost a mistake, some of them twice. Read it before any large piec
 - Whole works, never shortened; single notes, no chords; what matters most is the people in the middle and those who begin.
 - Never copy what a modern editor added. Composer, arranger and lyricist dead by the end of 1945 (one more year each January); editions with a non-commercial licence are fine, and `rights` says “not to be sold”. Clear published scores and not manuscripts to be deciphered. Sites that refuse machines are left alone (MuseScore, MuseHub, Sibley, Zenodo).
 - Four pieces under copyright are `private`: they never leave home, and never go to the repository of a teacher.
-- **Only free sounds in the project.** The sound bank of the owner is theirs.
-- **The transverse flute sounds as its owner loves it: do not touch it, nor question it.** “Flauta” may be the recorder: always say which one. A sample sounds with the instrument that it is for.
+- **Only free sounds in the project**, never those of a bank that somebody has bought.
+- **The sound of the transverse flute is settled**: it is not changed without agreeing it first. “Flauta” may be the recorder: always say which one. A sample sounds with the instrument that it is for.
 - What changes silently looks like a fault: say it when a page is moved by an octave, and for which instrument a work is.
 - A tune of a database may have its signature or a note wrong (Korobeiniki, Deck the Halls): the last note rules, and `mend`, `up`, `sign` in `tools/bt/folk.py` put it right without moving the rest.
 - Never `python -m bt.build` without ids.
@@ -46,18 +46,18 @@ Each line here cost a mistake, some of them twice. Read it before any large piec
 - Light that flashes with a note is never wanted. The default cursor frames the note and paints it red.
 - A control that can silence or hide something needs a floor, a warning, or a visible way back. When “nothing sounds”, look first at the general volume of the app.
 - A slider ignores a finger that goes up or down the page.
-- For anything that is looked at or played with, let the owner try it before the long tests. For the rest, test first.
-- **A picture that the owner has drawn is not cut, bent or deformed by a program.** Ask them for the one that is needed, with a guide of the exact shape and the words for Gemini: they like doing it. Hands on an instrument are photographed from the models in three dimensions (`tools/blender/pose.py`).
-- **A hand on a keyboard looks right only in this order** (`core/keyhand.ts`, told by the owner, who saw every wrong one): the hand is straight, as vertical as it can be, and it moves instead of turning; then it opens, all the fingers a little further from each other, like a fan; and only when it gives no more does a finger stretch. The thumb is not a fifth finger: it comes from the wrist, in an arch, and opposes the others. When it passes under them no hand is drawn, for from above it is a tangle: lone fingers (`assets/hand/fingers.webp`, drawn by the owner), straight and thin, one on each key and none over another. **Better no hand than one with twisted fingers**; `tests/keyhand.test.ts` goes over every position of the lessons.
-- Show a sheet with the real cases, numbered, and the owner says which ones are wrong in a minute. An image of one good case hides the bad ones.
+- For anything that is looked at or played with, let a person try it before the long tests. For the rest, test first.
+- **A picture that somebody has drawn is not cut, bent or deformed by a program.** Ask for the one that is needed, with a guide of the exact shape. Hands on an instrument are photographed from the models in three dimensions (`tools/blender/pose.py`).
+- **A hand on a keyboard looks right only in this order** (`core/keyhand.ts`): the hand is straight, as vertical as it can be, and it moves instead of turning; then it opens, all the fingers a little further from each other, like a fan; and only when it gives no more does a finger stretch. The thumb is not a fifth finger: it comes from the wrist, in an arch, and opposes the others. When it passes under them no hand is drawn, for from above it is a tangle: lone fingers (`assets/hand/fingers.webp`), straight and thin, one on each key and none over another. **Better no hand than one with twisted fingers**; `tests/keyhand.test.ts` goes over every position of the lessons.
+- Show a sheet with the real cases, numbered: whoever looks at it says which ones are wrong in a minute. An image of one good case hides the bad ones.
 - Nothing heavy waits at the door. What is not needed to begin (the pages of a course, a voice, a model) comes when it is opened, and is kept so that it works without a connection.
 - Measure on slow devices: a slow tablet and a phone are what people have. Never animate many notes of the score one by one.
 - Bluetooth is late by some 200 ms, and a speaker falls asleep: the metronome keeps it awake. The delay that somebody sets by ear is respected.
-- A thing that is struck looks like one, and not like a button: the drum was a rounded rectangle until the owner drew one. And **one thing is asked for at a time**: that the finger stayed on the drum for as long as the note lasted was asked for by the owner, and found frustrating by the owner once it was used.
+- A thing that is struck looks like one, and not like a button: the drum was a rounded rectangle until one was drawn. And **one thing is asked for at a time**: that the finger stayed on the drum for as long as the note lasted seemed right, and was frustrating once it was used.
 
 ## Building, testing, publishing
 
-- `export PATH=/e/BackingTrainer/.tools/node:$PATH` in each shell. Python is `tools/.venv/Scripts/python`, never the bare one, with `PYTHONIOENCODING=utf-8`; for Playwright, `.tools/pw/Scripts/python`.
+- A portable Node, if there is one, goes in the `PATH` of each shell. Python is `tools/.venv/Scripts/python`, never the bare one, with `PYTHONIOENCODING=utf-8`; for Playwright, `.tools/pw/Scripts/python`.
 - `ruff` runs from `tools/` for the factory, and from `app/` for `app/tests/*.py`, or the line length is another one and the whole file changes. Prettier never touches `docs/*.md` nor `teacher.json`.
 - After changing the shapes in `tools/bt/library.py`: `python bt/library.py schemas ../app/src/core/schemas`, prettier on them, and **publish the app before the teachers**, because the guard of the old app refuses what it does not know. The same file is copied to each teacher.
 - The guard understands only some words of JSON Schema (no `const`). The files of a teacher may have 4 MB, a course 600 lessons.
@@ -67,9 +67,9 @@ Each line here cost a mistake, some of them twice. Read it before any large piec
 - Look at the class that a real newcomer gets on the first day, with the new course: the checker and the tests were content, and somebody who only had the head of the flute in the hands was offered a carol, “right at your level”.
 - Things of the app are pushed first (`bash tools/go-live.sh`: `gh-pages`, `master`, and it waits until it is seen), and then `main` of each teacher, whose site is built by a GitHub Action.
 
-## Working on this computer
+## Several sessions at once
 
-- Several sessions work here at once, also on other projects. **Temporary files with a name of your own, in your own folder**, never in the common temporary folder: a script with a common name (`ed.py`) turned out to be the one of another project, and it was run on it.
+- Several sessions may work on one computer, also on other projects. **Temporary files with a name of your own, in your own folder**, never in the common temporary folder: a script with a common name (`ed.py`) turned out to be the one of another project, and it was run on it.
 - Never `git checkout FILE`, `git stash` or a revert over work that is not committed. Look at what is there before overwriting it.
 - Commands of more than a minute go in the background, in parts.
 
@@ -77,10 +77,10 @@ Each line here cost a mistake, some of them twice. Read it before any large piec
 
 - What to write goes in a brief that anybody can follow, with a finished example, the plan of all of it, a checker to run, and a report that says what is not finished. The ones of the courses are in [design/writing-courses.md](design/writing-courses.md).
 - Each one writes in a folder of their own; one program joins the parts, and can be run again. The plan is not run again once writing has begun.
-- One writes and another reviews, with the doubts of the first. Some twelve at once is what this computer and the limit of use can bear; if the limit stops them, the files are there and they go on from them.
+- One writes and another reviews, with the doubts of the first. Some twelve at once is what a computer and the limits of use can bear; if the limit stops them, the files are there and they go on from them.
 - A helper that searches for music goes deep: many languages, several rounds.
 
-## Telling the owner
+## A public project
 
-- In Spanish, short, without technical words, and with the truth: what is done, what has only been checked by a program, what nobody has heard yet.
-- An opinion is asked for to get an opinion. A decision that has been made is not opened again.
+- **Everything that is pushed can be read by anybody, for ever.** No names, tastes, words, plans or computers of whoever works on it: neither in the documents nor in the skills, the comments, the tests or the messages of commits. “X does not want this” is written as the reason, that holds for anybody. A rule of the app is about a kind of thing, and never about a person.
+- Authors are credited where credits go (`composer`, `rights`), and nowhere else.

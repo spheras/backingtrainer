@@ -1,11 +1,11 @@
 # Tutti Academy
 
-An app to learn an instrument with a teacher, reading the score while the accompaniment plays. One chooses the teacher, who brings the instrument: Aurelia, for the transverse flute, who comes first in everything, and Bruno (recorder) and Lía (melodica), for school. Each one lives in a library: `tutti-flute`, `tutti-recorder` and `tutti-melodica` (clones in `.tools/`, whose built `site` the tests use; `python library.py build` makes it). It is a public project: everything that is written for it (code, comments, documents, commits, data) is in English, with the texts of the app translated into Spanish. Talk to the owner in Spanish.
+An app to learn an instrument with a teacher, reading the score while the accompaniment plays. One chooses the teacher, who brings the instrument: Aurelia, for the transverse flute, who comes first in everything, and Bruno (recorder) and Lía (melodica), for school. Each one lives in a library: `tutti-flute`, `tutti-recorder` and `tutti-melodica` (clones in `.tools/`, whose built `site` the tests use; `python library.py build` makes it). It is a public project: everything that is written for it (code, comments, documents, commits, data) is in English, with the texts of the app translated into Spanish. **Nothing that is committed names or describes a person who works on it**: neither their tastes, nor their words, nor their computer, in code, comments, documents, data or messages of commits. Write the reason and the rule, that hold for anybody. What is of one person goes in `CLAUDE.local.md`, which is not in git.
 
 `app/` is the app and `tools/` the factory of pieces.
 
 Read before touching:
-- `docs/lessons-learnt.md`: **first of all, and whole.** What went wrong once, so that it does not again: teaching, music, rights, screens, tests, publishing, and how the owner wants to be told.
+- `docs/lessons-learnt.md`: **first of all, and whole.** What went wrong once, so that it does not again: teaching, music, rights, screens, tests and publishing.
 - `docs/architecture.md`: the clock, the audio, the score, the microphone, and the traps already paid for.
 - `docs/catalogue.md`: how pieces are made, the modules in `tools/bt`, texts and rights.
 - `docs/make-a-library.md`: the published format, for other people who make pieces. `tools/bt/library.py` is all they have: one file, only the standard library.
@@ -14,7 +14,7 @@ Read before touching:
 
 ## Run and test
 
-- `open-app.cmd` builds and serves over https on this computer and the wifi. Portable Node: `export PATH=/e/BackingTrainer/.tools/node:$PATH`.
+- `open-app.cmd` builds and serves over https on this computer and the wifi. If Node is not installed, a portable one may live in `.tools/node`: put it in the `PATH`.
 - In `app/`: `npm run dev | build | check | lint | format | test`.
 - End to end (Python with Playwright, `.tools/pw/Scripts/python`, and Chrome; `dist/` served on port 4173): `python tests/app_e2e.py [scenario]` (`PART=1/3` splits `everything`) and `python tests/sync_e2e.py [join]`. `smooth` measures frames: only worth anything on an idle computer.
 - The ear is measured with simulated recordings: in `tools/`, `python -m bt.earcases DIR [piece ...]`; in `app/`, `node tests/ear_bench.mjs DIR`. What must never get worse is “right marked as mistake”. The score that follows the player has its own: `python -m bt.followcases DIR` and `node tests/follow_bench.mjs DIR`. The game that is played with the instrument, `node tests/catch_bench.mjs DIR`, with the recordings of `bt.earcases`.

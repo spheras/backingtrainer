@@ -35,10 +35,11 @@ describe('to know more about a work', () => {
     expect(asked(search(c({ id: 'canon-pachelbel', composer: 'Johann Pachelbel' })))).toBe(
       "Pachelbel's Canon",
     );
-    for (const composer of ['Tutti Academy', 'José Amuedo']) {
-      expect(search(c({ composer }))).toBeNull();
-      expect(page(c({ composer }), 'es')).toBeNull();
-    }
+    expect(search(c({ composer: 'Tutti Academy' }))).toBeNull();
+    // Given by who wrote it: there is no recording of it anywhere
+    const new_ = c({ composer: 'Somebody New' });
+    expect(search(new_, 'flute', 'Work by Somebody New, under the CC BY-SA licence.')).toBeNull();
+    expect(search(new_, 'flute', 'Work in the public domain.')).not.toBeNull();
   });
   it('one that is only in Spanish is opened in Spanish', () => {
     const id = Object.entries(pages.works).find(([, v]) => v[1] === null)![0];

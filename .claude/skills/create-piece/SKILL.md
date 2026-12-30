@@ -55,4 +55,4 @@ A copy made by hand is always compared with what a machine read (Audiveris, in `
 
 ## 6. Hand it over
 
-Say what was added, where it comes from, the level, the length, the size and what remains doubtful. Give the owner a short sample: their ear decides. Do not publish, push or delete other pieces unless asked to.
+Say what was added, where it comes from, the level, the length, the size and what remains doubtful. Give a short sample to whoever asked for it: a person's ear decides. Do not publish, push or delete other pieces unless asked to.

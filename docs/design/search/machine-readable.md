@@ -104,7 +104,7 @@ Flute + harpsichord · level 4-5 · **SEEN** (D6 and g2, first page)
 
 1. **[Kuhnen, Urtextausgaben](https://noten.kuhnen-musik.de/01-urtext.php)**: CC BY-SA, from the prints, LilyPond. Besides the above: Dornel op. 3, Hotteterre, Dieupart, Mancini, P. D. Philidor, Telemann's Methodical sonatas (plain, ornamented and bass). Round 7.
 2. **OpenScore Lieder**: range, bars and parts of all 1,352 songs in `C/osall.json`. Round 11.
-3. **Shann's 1,354 Denemo sources**: a treasure, but *most editions are CC BY-NC-SA and cannot be used*. The editor has been moving to CC BY-SA since 2024 (op. 11 and op. 12 of Valentine, Schickhardt op. 23, Boismortier op. 3). **A letter from the owner could free the rest.** I wrote to nobody. Round 10.
+3. **Shann's 1,354 Denemo sources**: a treasure, but *most editions are CC BY-NC-SA and cannot be used*. The editor has been moving to CC BY-SA since 2024 (op. 11 and op. 12 of Valentine, Schickhardt op. 23, Boismortier op. 3). Nobody has been written to. Round 10.
 4. **IMSLP**: 1,138 works for flute, recorder or oboe with a modern edition under a free licence, 158 of them with the source file; table in `C/ims/dig.txt`. A person has to download them (robots.txt forbids `/images/`). First: Blavet *Premier recueil*, Caix d'Hervelois, De Fesch op. 11, Quantz op. 2. Rounds 8 and 9.
 5. **Gubbledenut/ABC_TuneBooks**: 44 English dance and song books in ABC, CC0. Two parts in Longman's cotillons, Rutherford 1772, Straight & Skillern's *Minuets* (1777) and John Moore's third book. The rest are single lines. Only Longman was measured.
 6. **[Public Domain Song Anthology](https://doi.org/10.32881/book2)** (Berger and Israels, 2020, CC0): 348 American songs in MusicXML with chord names; 50 parsed, B3 to D6, one page each. For playing with chords, level 2. "Public domain" there means the United States: **check composer and lyricist against 1945 one by one** (*Tico-tico*, for example, needs it).
@@ -245,7 +245,7 @@ Blavet *Premier recueil de pièces* (2 flutes, XML) · Godard *Suite de trois mo
   - Schickhardt (c. 1681-1762), 12 sonatas op. 23, recorder: `Schickhardt/Op 23/`, CC BY-SA 4.0 (11-5-2026). 60 movements, F4-F6, clean. PARSED. (Movement 1 of sonata 1 "completed by Richard Shann": leave it out.)
   - **Boismortier, 6 flute sonatas op. 3**: CC BY-SA 4.0, on IMSLP since 17-11-2026, PDF only (its source is not in the folder yet). LISTED.
   - Marcello, sonata in A minor S.774 (`Marcello/`) and Mancini (one sonata of the twelve): CC BY-SA 4.0. PARSED.
-  - Since they have been moving to CC BY-SA, **a polite letter from the owner could free the rest** (Boismortier op. 9 and 44, Naudot op. 16, Quantz Q.19/Q.33 are complete sets for the flute).
+  - Since they have been moving to CC BY-SA, the rest may follow (Boismortier op. 9 and 44, Naudot op. 16, Quantz Q.19/Q.33 are complete sets for the flute).
 - [codello-scores/stahl-nocturne](https://github.com/codello-scores/stahl-nocturne) (MIT, LilyPond): Ernst Stahl, *Nocturne* op. 66 for flute, violin, cello and piano or harp (print of 1896). A sweet salon piece, 12/8, complete source. Stahl: 1846-1924 (Wikidata). PARSED (text read).
 - Dead ends: **partitions.bzh / celticscores.com** (773 tunes for flute with LilyPond): CC BY-NC-SA. partiturasflautatravesera.blogspot.com: modern pop.
 - Levande musikarv (Swedish Academy): Laura Netzel (1839-1927) *Suite pour flute et piano* op. 33 and Erik Drake (1788-1870) *Divertimento* for piano and flute have a free modern edition in PDF; see below for the licence.

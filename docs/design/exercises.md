@@ -1,6 +1,6 @@
 # Tutti Academy: exercises
 
-Agreed with the owner on 2026-12-26: exercises of every kind, written by us, by the hundred. This replaces point 3 of section 7 in `features.md` ("warm-ups made on the device").
+Agreed on 2026-12-26: exercises of every kind, written by us, by the hundred. This replaces point 3 of section 7 in `features.md` ("warm-ups made on the device").
 
 ## 1. The idea
 
