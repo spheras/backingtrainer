@@ -40,7 +40,7 @@ export class Ear {
   }
   /** It is only heard as in a call (./mic.ts), and the music goes down */
   get call() {
-    return this.way === CALL && !!this.stream;
+    return this.way >= CALL && !!this.stream;
   }
   /** This way of having it gave nothing while there was music: the next time, another one */
   spoil() {
@@ -135,7 +135,7 @@ export class Ear {
       track = this.stream?.getAudioTracks()[0];
     if (!node || !c || this.silent || (this.alive && track?.readyState === 'live' && !track.muted)) return;
     this.hush = c.currentTime;
-    for (const end = performance.now() + 12000; performance.now() < end;) {
+    for (const end = performance.now() + 20000; performance.now() < end;) {
       await new Promise((ok) => setTimeout(ok, 30));
       if (this.node !== node || this.silent || (this.alive && !this.renewing) || c.state !== 'running')
         return;
@@ -154,7 +154,12 @@ export class Ear {
       this.alive = true;
       this.silent = false;
       this.hush = now;
-    } else if (!(this.tell || this.settling) || this.renewing || this.silent || now - this.hush < PATIENCE)
+    } else if (
+      !(this.tell || this.settling) ||
+      this.renewing ||
+      this.silent ||
+      now - this.hush < (this.settling ? 1 : PATIENCE)
+    )
       return; // never while there is music: it stops for a moment, and as a call it is turned down
     // One that has worked may be cleaning the noise of a quiet room: it is only believed to be lost if the browser says so
     else if (!this.alive || track?.muted || track?.readyState !== 'live') void this.renew();

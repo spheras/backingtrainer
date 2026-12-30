@@ -649,7 +649,11 @@ export const ES: Record<string, string> = {
   'This device only hears you as in a call, and turns the music down. Without “Listen to me play” it sounds as always.':
     'Este dispositivo solo te oye como en una llamada, y baja la música. Sin «Escucharme al tocar» suena como siempre.',
   'Try the microphone': 'Probar el micrófono',
-  'Speak, whistle or play for a few seconds…': 'Habla, silba o toca unos segundos…',
+  'Play or whistle a long note until it ends: up to 20 seconds…':
+    'Toca o silba notas largas hasta que acabe: hasta 20 segundos…',
+  'The microphone works, but only as in a call': 'El micrófono funciona, pero solo como en una llamada',
+  'The device turns the music down and takes it away from what is heard, with pieces of who plays. With headphones with a cable it goes better.':
+    'El dispositivo baja la música y la borra de lo que oye, y se lleva trozos de quien toca. Con auriculares de cable va mejor.',
   'If it goes on the same, this is what has to be told:': 'Si sigue igual, esto es lo que hay que contar:',
   'The microphone works': 'El micrófono funciona',
   'What sounds near the device comes in.': 'Llega lo que suena cerca del dispositivo.',

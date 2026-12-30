@@ -29,6 +29,12 @@ const long = computed(() => Math.min(1, Math.max(0, (20 * Math.log10(level.value
   said = computed(() => {
     const what: Record<Fault, [string, string]> = {
       none: [t('The microphone works'), t('What sounds near the device comes in.')],
+      call: [
+        t('The microphone works, but only as in a call'),
+        t(
+          'The device turns the music down and takes it away from what is heard, with pieces of who plays. With headphones with a cable it goes better.',
+        ),
+      ],
       faint: [
         t('The microphone works, but hardly anything comes in'),
         t('Try it again making a noise near the device, and look at whether its case covers the microphone.'),
@@ -81,7 +87,7 @@ const long = computed(() => Math.min(1, Math.max(0, (20 * Math.log10(level.value
   <div class="check">
     <button class="btn soft" :disabled="busy" @click="look">{{ t('Try the microphone') }}</button>
     <template v-if="busy">
-      <p role="status">{{ t('Speak, whistle or play for a few seconds…') }}</p>
+      <p role="status">{{ t('Play or whistle a long note until it ends: up to 20 seconds…') }}</p>
       <span class="level" aria-hidden="true"><i :style="{ transform: `scaleX(${long})` }" /></span>
     </template>
     <div v-else-if="found && said" class="said" role="status">

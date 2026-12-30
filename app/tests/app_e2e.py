@@ -1251,11 +1251,11 @@ def silence(a):
         "[localStorage.getItem('mic-way'), __asked, __stand.ear.way, __stand.ear.top]"
     )
     # Another one that never gives anything
-    g.evaluate("(__stand.ear.close(), __asked.length = 0, __good = 4)")
+    g.evaluate("(__stand.ear.close(), __asked.length = 0, __good = 7)")
     g.click(".go")
-    g.wait_for_selector(".deaf", timeout=15000)
+    g.wait_for_selector(".deaf", timeout=25000)
     asked = g.evaluate("__asked")
-    assert len(asked) == 4 and asked[3] is True, asked
+    assert len(asked) == 7 and asked[6] is True, asked
     a.shot("silence2")
     # Whoever had it has let it go
     g.click(".deaf button")
@@ -1271,11 +1271,11 @@ def silence(a):
 
     def plays():
         g.evaluate("void __stand.play()")
-        a.wait('__stand.s.phase == "playing" && __stand.s.where?.state == "play"', 15)
+        a.wait('__stand.s.phase == "playing" && __stand.s.where?.state == "play"', 25)
         return g.evaluate("__asked.length")
 
     assert plays() == 3 and g.evaluate("__stand.ear.level > .01"), g.evaluate("__asked")
-    assert g.evaluate("__asked[2].noiseSuppression") is True
+    assert g.evaluate("__asked[2].channelCount == 1") is True
     # and now it is lost with the music
     g.evaluate("(__stand.ear.clear(), __z.gain.value = 0)")
     time.sleep(1)
@@ -1294,7 +1294,7 @@ def silence(a):
     a.wait('__stand.s.phase == "ready"')
     # Nothing at all: it is said, and the music sounds the same, with the microphone let go
     g.evaluate("(__stand.ear.close(), __asked.length = 0, __good = 9)")
-    assert plays() == 4 and not g.evaluate("__stand.ear.on")
+    assert plays() == 7 and not g.evaluate("__stand.ear.on")
     g.wait_for_selector("text=En el afinador puedes probarlo")
     a.shot("silence3")
     # A score that is only open, with nobody touching it, has neither the sound nor the microphone open
@@ -1442,6 +1442,25 @@ def follow(a):
     q = a.st()["q"]
     assert q < N[truth[20][1]] + 4, q
     g.keyboard.press("Space")
+    # In every size its buttons are within the screen, and the take goes out as a file that any player opens
+    was = g.viewport_size
+    for w, h in ((320, 640), (390, 780), (780, 360)):
+        g.set_viewport_size({"width": w, "height": h})
+        time.sleep(0.4)
+        a.shot(f"heard-{w}")
+        out = g.evaluate(
+            "[...document.querySelectorAll('footer button')].map(e => [e.innerText, e.getBoundingClientRect()]).filter(([, r]) => r.left < 0 || r.right > innerWidth || r.bottom > innerHeight).map(([t]) => t)"
+        )
+        assert not out, (w, out)
+    g.set_viewport_size(was)
+    g.evaluate("navigator.canShare = undefined")
+    with g.expect_download() as d:
+        g.click('footer >> text="Guardar"')
+    b = Path(d.value.path()).read_bytes()
+    n = struct.unpack("<I", b[40:44])[0]
+    told = json.loads(b[44 : 44 + n])
+    print("  ", d.value.suggested_filename, len(b) // 1000, "kB", told["trail"][-1:])
+    assert b[:4] == b"RIFF" and b[22] == 1 and len(b) > 48000 and told["health"]
     g.click('text="Ya me he escuchado"')
     # The end: the last three bars, and it stops by itself
     g.evaluate("__stand.play(__stand.parsed().bars.at(-6).q)")
@@ -6373,10 +6392,10 @@ def mic_check(a):
     def check(js, says):
         g.evaluate(f"(__asked = 0, {js})")
         g.click("text=Probar el micrófono")
-        g.wait_for_selector(f'.said b:has-text("{says}")', timeout=12000)
+        g.wait_for_selector(f'.said b:has-text("{says}")', timeout=30000)
 
     check("__good = 9", "solo da silencio")
-    assert g.evaluate("__asked") == 4 and "way 4" in g.inner_text(".said pre"), (
+    assert g.evaluate("__asked") == 7 and "way 7" in g.inner_text(".said pre"), (
         g.evaluate("__asked"),
         g.inner_text(".said pre"),
     )
@@ -6384,7 +6403,8 @@ def mic_check(a):
     check("__no = 'NotAllowedError'", "no deja que el navegador")
     check("__may = 'denied'", "no tiene permiso")
     check("__no = 'NotReadableError'", "No se ha podido abrir")
-    check("(__no = null, __may = 'granted', __good = 1)", "El micrófono funciona")
+    check("(__no = null, __may = 'granted', __good = 5)", "solo como en una llamada")
+    check("__good = 1", "El micrófono funciona")
     # The tuner by itself: the second way is the one that hears
     g.evaluate("(__asked = 0, __good = 1)")
     g.click(".btn.main.big")
@@ -6392,7 +6412,7 @@ def mic_check(a):
     g.click(".stage .end")
     g.evaluate("(__asked = 0, __good = 9)")
     g.click(".btn.main.big")
-    g.wait_for_selector(".er >> text=no llega nada", timeout=12000)
+    g.wait_for_selector(".er >> text=no llega nada", timeout=25000)
 
 
 def awake(a):

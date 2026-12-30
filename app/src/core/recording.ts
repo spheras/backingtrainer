@@ -35,6 +35,8 @@ export interface Facts {
   /** the band was already sounding when the microphone was opened: the first seconds are not here */ late?: boolean;
   /** how the clock of the microphone went */ health?: Health;
   /** seconds that the right side has been moved, so that both sound together; what is written keeps the times of the app */ aligned?: number;
+  /** what happened with the microphone until then (audio/mic.ts), and how many times the sound of the app was late */ trail?: string[];
+  output?: object;
   device: { agent: string; rate: number; lag: number; instrument: string };
   /** by whoever played */ told?: Told;
   where?: 'speaker' | 'headphones';
@@ -47,12 +49,14 @@ export interface Raw {
   /** moment of the audio clock where it begins */ at: number;
 }
 
-export function wav({ mic, ref, rate }: Raw, facts: Facts): Blob {
+/** Without `ref`, only the microphone, for whoever wants to hear themselves */
+export function wav({ mic, ref, rate }: Omit<Raw, 'ref' | 'at'> & { ref?: Raw['ref'] }, facts: Facts): Blob {
   const text = new TextEncoder().encode(JSON.stringify(facts)),
     pad = text.length % 2,
     n = mic.length,
+    wide = ref ? 4 : 2,
     by = Math.round((facts.aligned ?? 0) * rate),
-    size = 12 + 24 + 8 + text.length + pad + 8 + n * 4,
+    size = 12 + 24 + 8 + text.length + pad + 8 + n * wide,
     b = new ArrayBuffer(size),
     v = new DataView(b);
   let i = 0;
@@ -72,20 +76,20 @@ export function wav({ mic, ref, rate }: Raw, facts: Facts): Blob {
   name('WAVEfmt ');
   long(16);
   short(1);
-  short(2);
+  short(wide / 2);
   long(rate);
-  long(rate * 4);
-  short(4);
+  long(rate * wide);
+  short(wide);
   short(16);
   name('tuti');
   long(text.length);
   new Uint8Array(b, i, text.length).set(text);
   i += text.length + pad;
   name('data');
-  long(n * 4);
+  long(n * wide);
   for (let k = 0; k < n; k++) {
     short(mic[k]);
-    short(ref[k - by] ?? 0);
+    if (ref) short(ref[k - by] ?? 0);
   }
   return new Blob([b], { type: 'audio/wav' });
 }

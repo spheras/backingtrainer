@@ -43,7 +43,9 @@ import type { Facts, Raw } from '../core/recording';
 import PrintSheet from '../ui/PrintSheet.vue';
 import RecordingSheet from '../ui/RecordingSheet.vue';
 import { Ear, type Expected, type Heard, type Place, type Report } from '../audio/ear';
-import { DEAD } from '../audio/mic';
+import { DEAD, diary, stumbles } from '../audio/mic';
+import { fileName, wav } from '../core/recording';
+import { saveFile } from '../core/save';
 import { along, lead, returns, type Step } from '../core/trail';
 import { friend } from '../core/friends';
 import { NOTES } from '../audio/pitch';
@@ -1009,6 +1011,8 @@ interface Kept {
   run: (typeof e.log)[number];
   /** second of the recording where it was stopped */ end: number;
   level: number;
+  /** how the clock of the microphone went */ health: Facts['health'];
+  /** what is written beside it, if it is saved */ about: Omit<Facts, 'notes' | 'report'>;
   /** when the score followed the player: where they were at each second of the take */ steps?: Step[];
 }
 /** The last take, for whoever wants to send it to be looked at (core/recording.ts) */
@@ -1060,7 +1064,7 @@ async function saveTake() {
     /* the microphone was closed meanwhile: there is nothing to listen to */
   }
 }
-function sounding({ x, at, rate }: Awaited<ReturnType<Ear['take']>>) {
+function sounding({ x, at, rate, health }: Awaited<ReturnType<Ear['take']>>) {
   const sound = e.ctx.createBuffer(1, x.length, rate),
     y = sound.getChannelData(0),
     loud = [];
@@ -1068,7 +1072,25 @@ function sounding({ x, at, rate }: Awaited<ReturnType<Ear['take']>>) {
   // Microphones hear from very little to a lot: all takes are heard at the same strength, whatever a knock may do
   for (let i = 0; i < x.length; i += 23) loud.push(Math.abs(y[i]));
   const peak = loud.sort((a, b) => a - b)[Math.floor(loud.length * 0.995)];
-  return { sound, at, level: Math.min(16, 0.4 / Math.max(peak, 1e-4)) };
+  return { sound, at, health, about: facts(1), level: Math.min(16, 0.4 / Math.max(peak, 1e-4)) };
+}
+/** The take as a file that any player opens: only who played, as loud as it is heard here */
+function saveKept() {
+  const k = kept.value;
+  if (!k) return;
+  const mic = Int16Array.from(
+      k.sound.getChannelData(0),
+      (v) => Math.max(-1, Math.min(1, v * k.level)) * 32767,
+    ),
+    x: Facts = {
+      ...k.about,
+      rate: k.run.speed,
+      notes: [],
+      report: report.value,
+      health: k.health,
+      output: stumbles(e.ctx),
+    };
+  void saveFile(fileName(x), wav({ mic, rate: k.sound.sampleRate }, x), 'audio/wav');
 }
 function listen(at?: number) {
   const k = kept.value;
@@ -1087,6 +1109,8 @@ function listen(at?: number) {
     a = s >= k.run.from - 0.01 && s < k.end - 0.5 ? s : k.run.from,
     media = k.steps ? along(k.steps, a, tune()) : a;
   review.value = true;
+  // Nobody is listened to now, and an open microphone takes from the sound; `play` opens it again
+  if (!thinking.value) ear.close();
   from = barAt(parsed.value!.bars, map.pos(media + 0.001));
   plans = [{ from: media, to: k.steps ? Infinity : k.end } as PassPlan];
   phase.value = 'playing';
@@ -1122,6 +1146,8 @@ const facts = (speed: number): Omit<Facts, 'notes' | 'report'> => ({
     click: settings.click ? settings.volClick : 0,
   },
   mic: { name: ear.name, settings: ear.track },
+  trail: [...diary],
+  output: stumbles(e.ctx),
   device: { agent: navigator.userAgent, rate: e.ctx.sampleRate, lag: e.lag, instrument: instrument.value.id },
 });
 /** With the speaker in the microphone it is known how long both of them take */
@@ -2798,6 +2824,7 @@ const rated = (r: Rating) => {
       <button class="btn round soft" :aria-label="t('Go to the beginning')" @click="step(-9999)">
         <Icon name="start" /></button
       ><button class="btn main big" @click="listen()"><Icon name="ear" :size="28" />{{ t('Listen') }}</button
+      ><button v-if="kept" class="btn soft" @click="saveKept"><Icon name="download" />{{ t('Save') }}</button
       ><button v-if="!turn" class="btn soft" @click="close_review">
         {{ t('I have finished listening') }}
       </button>
@@ -4125,6 +4152,11 @@ button.pr {
   gap: 10px;
   animation: rise 0.4s var(--ease);
   max-width: calc(100% - 20px);
+}
+/* Buttons with words: in a narrow screen they go in two rows */
+.ctl.back {
+  flex-wrap: wrap;
+  width: max-content;
 }
 .go {
   width: 84px;
