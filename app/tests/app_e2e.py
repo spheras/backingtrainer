@@ -2162,8 +2162,11 @@ def further(a):
     a.open("Para Elisa", stand=False)
     g.wait_for_selector(".fu a")
     l = links()
-    assert len(l) == 3 and l[0][0] == "https://es.wikipedia.org/wiki/Para_Elisa", l
-    assert "flauta" in l[1][0] and "flauta" not in l[2][0], l
+    assert len(l) == 2 and l[0][0] == "https://es.wikipedia.org/wiki/Para_Elisa", l
+    assert "flauta" in l[1][0], l
+    assert g.evaluate(
+        "[...document.querySelectorAll('.fu img')].every(x => x.complete && x.naturalWidth)"
+    ), "a logo that is not seen"
     assert all(
         "noreferrer" in x[1] and x[2] == "_blank" and x[3] >= 40 for x in l
     ), l

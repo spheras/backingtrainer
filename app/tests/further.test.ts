@@ -30,6 +30,10 @@ describe('to know more about a work', () => {
     );
     expect(search(c({ composer: 'Tutti Academy' }), 'es')).toBeNull();
   });
+  it('one that is only in Spanish is opened in Spanish', () => {
+    const id = Object.entries(pages.works).find(([, v]) => v[1] === null)![0];
+    expect(page(c({ id }), 'en')!.lang).toBe('es');
+  });
   it('says what each page is', () => {
     for (const [k, v] of Object.entries(pages.works)) expect(['work', 'from', 'form'], k).toContain(v[0]);
   });

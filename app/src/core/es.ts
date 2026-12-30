@@ -931,10 +931,12 @@ export const ES: Record<string, string> = {
   'About the composer': 'Sobre quien la compuso',
   'About this kind of dance': 'Sobre este tipo de danza',
   'in English': 'en inglés',
-  'Hear it on your instrument': 'Escucharla con tu instrumento',
-  'Hear other versions': 'Escuchar otras versiones',
-  'What you find there may be in another key, at another speed or longer: it is to listen to, not to play along with.':
-    'Lo que encuentres allí puede estar en otro tono, ir a otra velocidad o ser más largo: es para escuchar, no para tocar encima.',
+  'in Spanish': 'en español',
+  'Read about it in Wikipedia': 'Leer en Wikipedia',
+  'Look for it on YouTube': 'Buscar en YouTube',
+  'To hear how others play it': 'Para oír cómo la tocan otros',
+  'What you find on YouTube may be in another key, at another speed or longer: it is to listen to, not to play along with.':
+    'Lo que encuentres en YouTube puede estar en otro tono, ir a otra velocidad o ser más largo: es para escuchar, no para tocar encima.',
   'That is not an address. It looks like name/library, or https://…':
     'Eso no es una dirección. Son de la forma nombre/biblioteca, o https://…',
   'That is the library of the app: it is already here.': 'Esa es la biblioteca de la app: ya está aquí.',

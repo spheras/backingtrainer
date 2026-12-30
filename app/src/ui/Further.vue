@@ -5,6 +5,9 @@ import { page, search } from '../core/further';
 import { kids, settings } from '../core/state';
 import { instrument, teacher } from '../core/teachers';
 import type { PieceCard } from '../core/types';
+// The marks of Wikipedia and YouTube, as they give them: only to go to their sites, and never drawn again nor in other colours
+import wikipedia from '../assets/further/wikipedia.svg';
+import youtube from '../assets/further/youtube.svg';
 /** To read about a work and to hear it played by others. It opens outside: nothing of those pages comes into the app. */
 const p = defineProps<{ card: PieceCard }>(),
   ABOUT = {
@@ -13,24 +16,34 @@ const p = defineProps<{ card: PieceCard }>(),
     form: 'About this kind of dance',
     by: 'About the composer',
   },
+  TONGUE = { en: 'in English', es: 'in Spanish' },
   read = computed(() => page(p.card, lang.value)),
-  any = computed(() => search(p.card, lang.value)),
-  mine = computed(() => teacher.value && search(p.card, lang.value, instrument.value.title.toLowerCase()));
+  hear = computed(() =>
+    search(p.card, lang.value, teacher.value ? instrument.value.title.toLowerCase() : ''),
+  );
 </script>
 <template>
-  <section v-if="settings.further && !kids && (read || any)" class="fu" :aria-label="t('To know more')">
+  <section v-if="settings.further && !kids && (read || hear)" class="fu" :aria-label="t('To know more')">
     <a v-if="read" :href="read.href" target="_blank" rel="noopener noreferrer"
-      >{{ t(ABOUT[read.kind]) }}
-      <small>Wikipedia · {{ read.title }}{{ read.lang === lang ? '' : ` (${t('in English')})` }}</small></a
-    ><a v-if="mine" :href="mine" target="_blank" rel="noopener noreferrer"
-      >{{ t('Hear it on your instrument') }} <small>YouTube · {{ instrument.title.toLowerCase() }}</small></a
-    ><a v-if="any" :href="any" target="_blank" rel="noopener noreferrer"
-      >{{ t('Hear other versions') }} <small>YouTube</small></a
+      ><i><img :src="wikipedia" alt="" /></i
+      ><span
+        ><b>{{ t('Read about it in Wikipedia') }}</b
+        ><small
+          >{{ t(ABOUT[read.kind]) }}: {{ read.title
+          }}{{ read.lang === lang ? '' : ` (${t(TONGUE[read.lang])})` }}</small
+        ></span
+      ></a
+    ><a v-if="hear" :href="hear" target="_blank" rel="noopener noreferrer"
+      ><i><img :src="youtube" alt="" /></i
+      ><span
+        ><b>{{ t('Look for it on YouTube') }}</b
+        ><small>{{ t('To hear how others play it') }}</small></span
+      ></a
     >
-    <p v-if="any" class="dim small">
+    <p v-if="hear" class="dim small">
       {{
         t(
-          'What you find there may be in another key, at another speed or longer: it is to listen to, not to play along with.',
+          'What you find on YouTube may be in another key, at another speed or longer: it is to listen to, not to play along with.',
         )
       }}
     </p>
@@ -40,25 +53,48 @@ const p = defineProps<{ card: PieceCard }>(),
 .fu {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
-  margin: 4px 0 18px;
+  gap: 12px;
+  margin: 18px 0 22px;
 }
 a {
-  flex: 1 1 200px;
+  flex: 1 1 280px;
   display: flex;
-  flex-direction: column;
-  justify-content: center;
-  min-height: 56px;
-  padding: 9px 16px;
-  border-radius: 14px;
-  background: var(--card);
-  color: var(--gold);
-  font-weight: 600;
+  align-items: center;
+  gap: 16px;
+  min-height: 80px;
+  padding: 12px 18px 12px 12px;
+  border-radius: 18px;
+  border: 1.5px solid var(--line);
+  background: var(--card2);
+  color: inherit;
   text-decoration: none;
 }
+a:active {
+  background: var(--card);
+}
+i {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 56px;
+  border-radius: 12px;
+  background: #fff;
+}
+img {
+  width: 40px;
+  max-height: 40px;
+}
+b,
 small {
+  display: block;
+}
+b {
+  font: 700 19px/1.2 var(--display);
+}
+small {
+  margin-top: 3px;
   color: var(--dim);
-  font-weight: 400;
 }
 p {
   flex: 1 0 100%;
