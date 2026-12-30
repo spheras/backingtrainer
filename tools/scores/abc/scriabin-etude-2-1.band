@@ -2,7 +2,7 @@ M:3/4
 L:1/16
 K:Dm
 V:rh piano
-!t:76!!p![F,A,]2[F,A,]2 [A,D]2[A,D]2 F2[A,DF]2 | [G,CDG]2[G,CDG]2 [G,B,DG]2[G,B,DG]2 [G,B,DG]2[G,B,DG]2 | [G,B,D]2[B,D]2 [DG]2[F,D]2 [B,G]2[B,DG]2 | [DB]2[DB]2 [DB]2[DB]2 [^CA]2[CA]2 | % 1
+!t:52!!p![F,A,]2[F,A,]2 [A,D]2[A,D]2 F2[A,DF]2 | [G,CDG]2[G,CDG]2 [G,B,DG]2[G,B,DG]2 [G,B,DG]2[G,B,DG]2 | [G,B,D]2[B,D]2 [DG]2[F,D]2 [B,G]2[B,DG]2 | [DB]2[DB]2 [DB]2[DB]2 [^CA]2[CA]2 | % 1
 !<(![FA]2[FA]2 [Ad]2[Ad]2 [Af]2[Fd]2 | !<)!!mp![Fc]2[EAc]2 [_EAc]2[=EAc]2 [EFA]2[A,FA]2 | [=B,EA]2[CA]2 [FA]2[EA]2 [F^Gd]2[FGd]2 | !p![A,CE]2[A,CE]2 [G,^C]2[G,C]2 [G,C]2[G,C]2 | % 5
 [F,A,]2[F,A,]2 [A,D]2[A,D]2 [DF]2z2 | [DFA]2[DFA]2 [DFA]2[DF^G]2 [DEG]2[DG]2 | !<(![CE]2[CE]2 [EA]2[EA]2 [Ac]2z2 | !<)!!mp![Ace]2[Ace]2 [Ace]2[Ac^d]2 [A=Bd]2[Ad]2 | % 9
 !mf![G=B]2[GB]2 [Be]2[Be]2 [Be]2[Ge]2 | [Gd]2[^F=Bd]2 [^EBd]2[FBd]2 [FGB]2[=B,GB]2 | [^C^F=B]2[DB]2 [GB]2[FB]2 [G^Ae]2[GAe]2 | !p![=B,D^F]2[B,DF]2 [DF]2F2 F2F2 | % 13

@@ -26,6 +26,13 @@ const WORKS = pages.works as Record<string, (string | null)[]>,
 /** A song with its piano: others sing it, and with the name of an instrument what comes out is another work */
 export const sung = (c: Of) => c.collection === 'Concert songs';
 
+/** What it was written for, if that is not what is played here: whoever hears it elsewhere will hear something else. The arrangements of a teacher say it under their title. */
+export function first(c: Of, rights = ''): string | null {
+  if (c.made || /originally/i.test((c.was?.[1] ?? c.subtitle) || '')) return null;
+  if (rights.includes('The voice goes to the solo instrument')) return 'voice and piano';
+  return (pages.first as Record<string, string>)[c.id] ?? null;
+}
+
 /** What its own author gave to a library is nowhere else yet */
 const given = (c: Of, rights = '') =>
   /^tutti academy$/i.test(c.composer) || rights.startsWith(`Work by ${c.composer}, under`);

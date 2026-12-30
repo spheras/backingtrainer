@@ -3,7 +3,7 @@
   "subtitle": "Originally for piano, in C♯ minor",
   "composer": "Alexander Scriabin",
   "key": "d",
-  "bpm": 76,
+  "bpm": 52,
   "beat": 1,
   "palette": ["#1c1a2e", "#8a5a83", "#ecdfe8"],
   "ambience": "snow",

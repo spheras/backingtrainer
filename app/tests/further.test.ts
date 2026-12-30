@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import pages from '../src/core/further.json';
-import { page, search } from '../src/core/further';
+import { first, page, search } from '../src/core/further';
 const c = (x: object) => ({ id: 'x', title: 'X', subtitle: '', composer: 'Traditional', ...x }),
   asked = (u: string | null) => new URL(u!).searchParams.get('search_query');
 describe('to know more about a work', () => {
@@ -47,6 +47,14 @@ describe('to know more about a work', () => {
     expect(
       asked(search(c({ title: 'The blacksmith', subtitle: 'Der Schmied, Op. 19 No. 4', ...song }), 'flute')),
     ).toBe('Der Schmied, Op. 19 No. 4 Johannes Brahms');
+  });
+  it('an adaptation says what the original is for', () => {
+    expect(first(c({ id: 'para-elisa' }))).toBe('piano');
+    expect(first(c({}), 'Score from X. The voice goes to the solo instrument; the piano is…')).toBe(
+      'voice and piano',
+    );
+    expect(first(c({ subtitle: 'Op. 9 · originally for piano' }))).toBeNull();
+    expect(first(c({}))).toBeNull();
   });
   it('one that is only in Spanish is opened in Spanish', () => {
     const id = Object.entries(pages.works).find(([, v]) => v[1] === null)![0];

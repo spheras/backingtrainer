@@ -33,6 +33,8 @@ Each line here cost a mistake, some of them twice. Read it before any large piec
 ## Music and rights
 
 - Whole works, never shortened; single notes, no chords; what matters most is the people in the middle and those who begin.
+- **The speed of a work is looked up, not guessed.** The importer of the songs did not keep the word of the composer, and nine were far from it: a “Bewegt” at less than half its speed. Read the word, and compare the length with that of recordings.
+- An adaptation says so on its page, and what the original is for (`first` in `core/further.ts`): elsewhere it sounds with other instruments.
 - Never copy what a modern editor added. Composer, arranger and lyricist dead by the end of 1945 (one more year each January); editions with a non-commercial licence are fine, and `rights` says “not to be sold”. Clear published scores and not manuscripts to be deciphered. Sites that refuse machines are left alone (MuseScore, MuseHub, Sibley, Zenodo).
 - Four pieces under copyright are `private`: they never leave home, and never go to the repository of a teacher.
 - **Only free sounds in the project**, never those of a bank that somebody has bought.

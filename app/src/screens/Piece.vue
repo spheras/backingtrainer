@@ -4,6 +4,7 @@ import { computed, onBeforeUnmount, onMounted, ref, shallowRef } from 'vue';
 import type { PieceCard, PieceInfo } from '../core/types';
 import { hardest, LEVELS } from '../core/practice';
 import { folk } from '../core/catalog';
+import { first } from '../core/further';
 import { pace, pulses, signature, written } from '../core/filter';
 import { anatomy, fastest } from '../core/skills';
 import { mmss } from '../core/time';
@@ -56,6 +57,8 @@ import PrintSheet from '../ui/PrintSheet.vue';
 import Stars from '../ui/Stars.vue';
 import Sheet from '../ui/Sheet.vue';
 const p = defineProps<{ card: PieceCard }>();
+/** what it was written for, if it was not for this */
+const origin = computed(() => first(p.card, info.value?.rights));
 const info = shallowRef<PieceInfo>(),
   asking = shallowRef(false),
   st = computed(() => stateOf(p.card.id));
@@ -207,6 +210,9 @@ async function remove() {
     <div class="body mid">
       <h1>{{ card.title }}</h1>
       <p class="sub">{{ [folk(card) ? '' : t(card.composer), card.subtitle].filter(Boolean).join(' · ') }}</p>
+      <p v-if="origin" class="origin">
+        <Icon name="music" :size="18" />{{ t('Adaptation: the original is for {0}', t(origin)) }}
+      </p>
       <Faint />
       <template v-if="kids"
         ><Stars :n="st.stars" :size="54" class="st" />
@@ -464,6 +470,16 @@ dd {
   display: flex;
   align-items: center;
   gap: 8px;
+}
+.origin {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  padding: 7px 14px;
+  border-radius: 14px;
+  background: var(--card2);
+  font-weight: 600;
 }
 .about {
   font-size: 18px;
