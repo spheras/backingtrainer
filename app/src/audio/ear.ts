@@ -3,7 +3,7 @@ import type { Expected, Report } from './judge';
 import type { Take } from './ear.worker';
 import type { Place, Written } from './follow';
 import type { Awaited, Caught } from './catch';
-import { ask, DEAD, PATIENCE, WAYS } from './mic';
+import { ask, CALL, DEAD, hears, jot, PATIENCE, spoil, spoilt, ways } from './mic';
 export type { Expected, Heard, Report, Verdict } from './judge';
 export type { Awaited, Caught, Place, Take, Written };
 
@@ -28,27 +28,49 @@ export class Ear {
   /** how much comes in now, from 0 to 1 */ level = 0;
   /** it is open, and nothing at all comes in, however it is asked for */ silent = false;
   private way = 0;
+  /** the ways that have not been tried */ private left: number[] = [];
+  /** the loudest that has come in since it was cleared */ top = 0;
+  private settling: Promise<void> | null = null;
+  private opening: Promise<void> | null = null;
   private renewing = false;
   /** something has come in since it was opened */ private alive = false;
   /** the first moment of the nothing that there is now */ private hush = 0;
   get on() {
     return this.renewing || this.stream?.getAudioTracks()[0]?.readyState === 'live';
   }
-  /** It was asked for as the phone likes it, which some take for a call: the music goes down, and the keys of the volume do nothing to it */
+  /** It is only heard as in a call (./mic.ts), and the music goes down */
   get call() {
-    return this.way === WAYS - 1 && !!this.stream;
+    return this.way === CALL && !!this.stream;
+  }
+  /** This way of having it gave nothing while there was music: the next time, another one */
+  spoil() {
+    jot(`way ${this.way + 1} gave nothing with music`);
+    spoil(this.way);
+  }
+  get spoilt() {
+    return spoilt(this.way);
   }
   static get possible() {
     return !!navigator.mediaDevices?.getUserMedia && !!window.AudioWorkletNode;
   }
 
-  /** Throws an error with a text for the user */
-  async open(ctx: AudioContext, out: AudioNode) {
-    if (this.on) return;
+  /** Throws an error with a text for the user. `sure`: it does not come back until something comes in, or every way has been tried: never with music sounding */
+  open(ctx: AudioContext, out: AudioNode, sure = true): Promise<void> {
+    // Whoever comes while it is being opened waits for the same one
+    if (this.opening) return this.opening;
+    if (this.on) return Promise.resolve();
+    const p = this.begin(ctx, out, sure).finally(() => {
+      if (this.opening === p) this.opening = null;
+    });
+    return (this.opening = p);
+  }
+  private async begin(ctx: AudioContext, out: AudioNode, sure: boolean) {
     this.close();
     if (!Ear.possible) throw new Error('To listen to you, the app has to be opened on an https address.');
     try {
-      const s = await ask(0);
+      this.left = ways();
+      this.way = this.left.shift()!;
+      const s = await ask(this.way);
       this.stream = s;
       this.name = s.getAudioTracks()[0]?.label ?? '';
       await ctx.audioWorklet.addModule(tapUrl);
@@ -82,6 +104,7 @@ export class Ear {
       out.connect(this.node, 0, 1);
       this.since = this.hush = ctx.currentTime;
       this.node.connect(ctx.destination); // it gives silence; connected so that every browser runs it
+      if (sure) await this.ready();
     } catch (x) {
       this.close();
       const n = x instanceof DOMException ? x.name : '';
@@ -98,15 +121,40 @@ export class Ear {
       );
     }
   }
+  /** Comes back once something comes in, or when every way has been tried. To be called before the music. */
+  ready(): Promise<void> {
+    if (this.settling) return this.settling;
+    const p = this.settle().finally(() => {
+      if (this.settling === p) this.settling = null;
+    });
+    return (this.settling = p);
+  }
+  private async settle() {
+    const { node } = this,
+      c = this.src?.context,
+      track = this.stream?.getAudioTracks()[0];
+    if (!node || !c || this.silent || (this.alive && track?.readyState === 'live' && !track.muted)) return;
+    this.hush = c.currentTime;
+    for (const end = performance.now() + 12000; performance.now() < end;) {
+      await new Promise((ok) => setTimeout(ok, 30));
+      if (this.node !== node || this.silent || (this.alive && !this.renewing) || c.state !== 'running')
+        return;
+    }
+  }
   private weigh(level: number) {
     this.level = level;
+    this.top = Math.max(this.top, level);
     const now = this.src?.context.currentTime ?? 0,
       track = this.stream?.getAudioTracks()[0];
     if (level > DEAD) {
+      if (!this.alive) {
+        jot(`way ${this.way + 1} hears: ${this.name}`);
+        hears(this.way);
+      }
       this.alive = true;
       this.silent = false;
       this.hush = now;
-    } else if (!this.tell || this.renewing || this.silent || now - this.hush < PATIENCE)
+    } else if (!(this.tell || this.settling) || this.renewing || this.silent || now - this.hush < PATIENCE)
       return; // never while there is music: it stops for a moment, and as a call it is turned down
     // One that has worked may be cleaning the noise of a quiet room: it is only believed to be lost if the browser says so
     else if (!this.alive || track?.muted || track?.readyState !== 'live') void this.renew();
@@ -115,12 +163,15 @@ export class Ear {
   private async renew() {
     const { node, src } = this;
     if (!node || !src) return;
-    this.way = this.alive ? 0 : this.way + 1;
+    jot(`way ${this.way + 1} ${this.alive ? 'was lost' : 'gives silence'}`);
+    if (this.alive) this.left = ways();
     this.alive = false;
     this.renewing = true;
     // First it is let go: some phones give silence to the second one who asks
     this.stream?.getTracks().forEach((t) => t.stop());
-    for (; this.way < WAYS; this.way++) {
+    let got = false;
+    while (this.left.length) {
+      this.way = this.left.shift()!;
       let s: MediaStream;
       try {
         s = await ask(this.way);
@@ -133,15 +184,17 @@ export class Ear {
       this.src.connect(node, 0, 0);
       this.stream = s;
       this.name = s.getAudioTracks()[0]?.label ?? '';
+      got = true;
       break;
     }
     if (this.node !== node) return;
     this.renewing = false;
-    this.silent = this.way >= WAYS;
+    this.silent = !got;
     this.since = this.hush = src.context.currentTime;
   }
   /** Forget what was heard until now */
   clear() {
+    this.top = 0;
     this.since = this.src?.context.currentTime ?? 0;
     this.w?.postMessage({ clear: true });
   }
@@ -202,8 +255,9 @@ export class Ear {
     });
   }
   close() {
+    this.opening = this.settling = null;
     this.renewing = this.alive = this.silent = false;
-    this.way = this.level = 0;
+    this.way = this.level = this.top = 0;
     this.stream?.getTracks().forEach((t) => t.stop());
     this.stream = null;
     this.src?.disconnect();

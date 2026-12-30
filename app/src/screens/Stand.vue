@@ -43,6 +43,7 @@ import type { Facts, Raw } from '../core/recording';
 import PrintSheet from '../ui/PrintSheet.vue';
 import RecordingSheet from '../ui/RecordingSheet.vue';
 import { Ear, type Expected, type Heard, type Place, type Report } from '../audio/ear';
+import { DEAD } from '../audio/mic';
 import { along, lead, returns, type Step } from '../core/trail';
 import { friend } from '../core/friends';
 import { NOTES } from '../audio/pitch';
@@ -970,13 +971,12 @@ watch(
 let micAt = 0,
   judged = 0;
 async function open_ear(): Promise<boolean> {
-  if (ear.silent) ear.close(); // from the beginning: whoever had it may have let it go
-  if (ear.on) return true;
+  if (ear.silent || ear.spoilt) ear.close(); // from the beginning: whoever had it may have let it go
   micError.value = '';
   micAt = performance.now();
   try {
     await e.unlock();
-    await ear.open(e.ctx, e.output);
+    await ear.open(e.ctx, e.output, phase.value !== 'playing');
     micAt = performance.now();
     ear.lab(settings.lab);
     if (!alive || !(settings.ear || led.value)) {
@@ -1136,7 +1136,9 @@ async function assess(): Promise<Report | null> {
   const solo = info.value?.solo ?? [],
     now = e.ctx.currentTime - e.lag - 0.15,
     takes = sess.takes,
+    top = ear.top,
     id = ++judged;
+  lost = false;
   if (!ear.on || clouded || !solo.length) return null;
   const of = (l: (typeof e.log)[number]) =>
     solo.flatMap(([q, d, midi]) => {
@@ -1186,6 +1188,10 @@ async function assess(): Promise<Report | null> {
         },
       };
     if (r.leak) clocked(r.delay);
+    if (r.deaf && top <= DEAD) {
+      lost = true;
+      ear.spoil();
+    }
     report.value = r;
     late = r.deaf ? 0 : r.delay;
     told.value = r.deaf ? [] : last.x.map((x, i) => ({ q: x.q, h: r.notes[i] }));
@@ -1327,9 +1333,40 @@ function plan(n: number): PassPlan | null {
     clicks,
   });
 }
+/** ms with nobody touching a score that does not sound */
+const DOZE = 12000;
+let readying = false,
+  lowered = false,
+  lost = false;
+/** Before the first note the microphone has to be hearing: once there is music it is not asked for again */
+async function prick(): Promise<void> {
+  const slow = setTimeout(() => toast(t('Preparing the microphone…')), 700);
+  readying = true;
+  try {
+    const ok = await open_ear();
+    if (ok) await ear.ready();
+    if (!ok) {
+      toast(t(micError.value || 'The microphone could not be opened'));
+      if (led.value) setLed(false);
+    } else if (!led.value && ear.silent) {
+      ear.close();
+      toast(t('Nothing comes in through the microphone. In the tuner you can try it and see why.'));
+    } else if (!led.value && ear.call && !lowered) {
+      lowered = true;
+      toast(
+        t(
+          'This device only hears you as in a call, and turns the music down. Without “Listen to me play” it sounds as always.',
+        ),
+      );
+    }
+  } finally {
+    clearTimeout(slow);
+    readying = false;
+  }
+}
 async function play(at?: number) {
   if (review.value) return listen(at);
-  if (phase.value !== 'ready' || picking.value || coming.value || making.value) return;
+  if (phase.value !== 'ready' || picking.value || coming.value || making.value || readying) return;
   const p = parsed.value!;
   jot.leave();
   sheet.value = '';
@@ -1338,12 +1375,8 @@ async function play(at?: number) {
   drop();
   heardOut.value = false;
   if ((rests.value && !led.value) || only.value) ear.close(); // there is nothing to listen to
-  if (!led.value && ear.call) ear.close(); // with music, only as it is
-  if (!only.value && (led.value || (hears.value && !rests.value)) && sings.value && (!ear.on || ear.silent)) {
-    if (!(await open_ear())) {
-      toast(t(micError.value || 'The microphone could not be opened'));
-      if (led.value) setLed(false);
-    }
+  if (!only.value && (led.value || (hears.value && !rests.value)) && sings.value) {
+    await prick();
     if (!alive || phase.value !== 'ready') return;
   }
   if (hand) {
@@ -1515,9 +1548,11 @@ function pause() {
       if (!r?.nobody) s.loud = true;
       if (r?.deaf)
         toast(
-          r.nobody
-            ? t('I have not heard you play')
-            : t('I could not hear you well this time. Try headphones, or get closer to the microphone'),
+          lost
+            ? t('Nothing came in through the microphone. Play it again: I will ask for it in another way')
+            : r.nobody
+              ? t('I have not heard you play')
+              : t('I could not hear you well this time. Try headphones, or get closer to the microphone'),
         );
       else if (r) resist();
     });
@@ -1612,6 +1647,8 @@ async function finish() {
   }
   const r = await verdict;
   if (!r || r.deaf) {
+    if (r && lost)
+      toast(t('Nothing came in through the microphone. Play it again: I will ask for it in another way'));
     if (s && !whole && !r?.nobody) await saveRating(s);
     return;
   }
@@ -2407,6 +2444,21 @@ const hidden = () => {
     void closeSession(false);
   }
 };
+/** A score that is only open, with nobody touching it, has neither the sound nor the microphone open. A touch opens the sound again, and playing, both. */
+let dozing = 0;
+function doze() {
+  clearTimeout(dozing);
+  dozing = window.setTimeout(() => {
+    if (!alive || phase.value !== 'ready' || readying || thinking.value) return;
+    ear.close();
+    e.rest(0);
+  }, DOZE);
+}
+const stir = () => {
+  if (e.ctx.state === 'suspended' && dozing && !document.hidden) void e.unlock().catch(() => {});
+  doze();
+};
+watch(phase, (now) => (now === 'ready' ? doze() : clearTimeout(dozing)));
 const devices = () => {
   if (performance.now() - micAt < 2500) return;
   if (phase.value === 'playing') pause();
@@ -2422,6 +2474,8 @@ e.onInterrupt = () => {
 onMounted(() => {
   guards.add(guard);
   addEventListener('keydown', key);
+  addEventListener('keydown', stir);
+  addEventListener('pointerdown', stir);
   document.addEventListener('visibilitychange', hidden);
   navigator.mediaDevices?.addEventListener?.('devicechange', devices);
   ro.observe(view.value!);
@@ -2435,8 +2489,12 @@ onMounted(() => {
 onBeforeUnmount(() => {
   alive = false;
   clearTimeout(leaving);
+  clearTimeout(dozing);
+  removeEventListener('keydown', stir);
+  removeEventListener('pointerdown', stir);
   halt();
   ear.close();
+  e.rest();
   e.stop();
   void closeSession(false);
   e.unload();

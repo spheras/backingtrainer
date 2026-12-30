@@ -5,11 +5,52 @@ const raw = { echoCancellation: false, noiseSuppression: false, autoGainControl:
 export const DEAD = 6e-5;
 /** seconds of nothing at all before asking for the microphone in another way */
 export const PATIENCE = 1.5;
-export const WAYS = 3;
-/** Some phones give a microphone that is open and never says anything. The ways of asking for it, from the best one: as it is and near; as it is, whichever the phone gives; and as the phone likes it. */
+export const WAYS = 4;
+/** As the phone likes it, which some take for a call: the music goes down, and the keys of the volume do nothing to it. Always the last one. */
+export const CALL = WAYS - 1;
+/** Without the echo it is no call, and the phone gives another of its microphones */
+const clean = { echoCancellation: false, noiseSuppression: true, autoGainControl: true };
+/** What has happened with the microphone since the app was opened, for whoever has to mend it */
+export const diary: string[] = [];
+export function jot(what: string) {
+  diary.push(`${new Date().toTimeString().slice(0, 8)} ${what}`);
+  if (diary.length > 14) diary.shift();
+}
+const KEY = 'mic-way',
+  /** the ones that gave nothing while there was music */ bad = new Set<number>();
+let good = 0;
+try {
+  good = Math.min(CALL - 1, Math.max(0, Number(localStorage.getItem(KEY)) || 0));
+} catch {
+  /* it is looked for each time */
+}
+/** This one hears: the next time it is the first. The one of the calls is not kept for another day. */
+export function hears(way: number) {
+  if (good === way) return;
+  good = way;
+  try {
+    if (way !== CALL) localStorage.setItem(KEY, String(way));
+  } catch {
+    /* for today */
+  }
+}
+export function spoil(way: number) {
+  bad.add(way);
+  if (bad.size >= WAYS) bad.clear();
+}
+export const spoilt = (way: number) => bad.has(way);
+/** In which order they are tried */
+export function ways(): number[] {
+  const l = [0, 1, 2].filter((w) => w !== good);
+  if (good !== CALL) l.unshift(good);
+  l.push(CALL);
+  if (good === CALL) l.unshift(l.pop()!);
+  return [...l.filter((w) => !bad.has(w)), ...l.filter((w) => bad.has(w))];
+}
+/** Some phones give a microphone that is open and never says anything. The ways of asking for it, from the best one: as it is and near; as it is, whichever the phone gives; with its noise cleaned; and as in a call. */
 export async function ask(way: number): Promise<MediaStream> {
   const get = (audio: MediaTrackConstraints | true) => navigator.mediaDevices.getUserMedia({ audio }),
-    s = await get(way < 2 ? raw : true);
+    s = await get(way < 2 ? raw : way === CALL ? true : clean);
   // The microphone of a Bluetooth headset or speaker turns the music into a phone call: the one in the device is better
   if (way || !FAR.test(s.getAudioTracks()[0]?.label ?? '')) return s;
   const near = (await navigator.mediaDevices.enumerateDevices()).find(
@@ -95,9 +136,16 @@ export async function examine(ctx: AudioContext, tell: (level: number) => void):
     s.getTracks().forEach((t) => t.stop());
     fault = 'mute';
     best = Math.max(best, top);
-    if (top > DEAD) break;
+    if (top > DEAD) {
+      hears(way);
+      break;
+    }
   }
   tell(0);
+  const stats = (ctx as { playbackStats?: { toJSON?: () => object } }).playbackStats;
+  if (stats?.toJSON) say('output', JSON.stringify(stats.toJSON()));
+  say('delay', `${ctx.baseLatency} ${ctx.outputLatency}`);
+  lines.push(...diary);
   if (best > DEAD) return { fault: best > 0.002 ? 'none' : 'faint', lines };
   try {
     for (const d of await navigator.mediaDevices.enumerateDevices())

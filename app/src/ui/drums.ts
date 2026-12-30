@@ -4,7 +4,7 @@ import drum2 from '../assets/drum/drum-2.wav?url';
 import tambourine from '../assets/drum/tambourine.webp';
 import tambourine1 from '../assets/drum/tambourine-1.wav?url';
 import tambourine2 from '../assets/drum/tambourine-2.wav?url';
-import { sleepy } from '../audio/breath';
+import { tardy } from '../audio/breath';
 import { out } from '../audio/out';
 import { quick, touching, wake } from '../audio/quick';
 import { settings } from '../core/state';
@@ -59,7 +59,7 @@ export function strokes() {
     hit() {
       const c = quick();
       wake();
-      if (!settings.struck || sleepy(c)) return;
+      if (!settings.struck || tardy(c)) return;
       const b = here.get(get()[k++ % 2]);
       if (!b) return;
       const src = c.createBufferSource(),

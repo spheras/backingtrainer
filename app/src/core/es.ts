@@ -641,6 +641,13 @@ export const ES: Record<string, string> = {
   'Too low': 'Baja',
   'Nothing comes in through the microphone.': 'Por el micrófono no llega nada.',
   'Waiting for the device to give the microphone…': 'Esperando a que el dispositivo dé el micrófono…',
+  'Preparing the microphone…': 'Preparando el micrófono…',
+  'Nothing comes in through the microphone. In the tuner you can try it and see why.':
+    'Por el micrófono no llega nada. En el afinador puedes probarlo y ver por qué.',
+  'Nothing came in through the microphone. Play it again: I will ask for it in another way':
+    'Por el micrófono no ha llegado nada. Tócalo otra vez: lo pediré de otra manera',
+  'This device only hears you as in a call, and turns the music down. Without “Listen to me play” it sounds as always.':
+    'Este dispositivo solo te oye como en una llamada, y baja la música. Sin «Escucharme al tocar» suena como siempre.',
   'Try the microphone': 'Probar el micrófono',
   'Speak, whistle or play for a few seconds…': 'Habla, silba o toca unos segundos…',
   'If it goes on the same, this is what has to be told:': 'Si sigue igual, esto es lo que hay que contar:',

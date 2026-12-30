@@ -87,10 +87,8 @@ const long = computed(() => Math.min(1, Math.max(0, (20 * Math.log10(level.value
     <div v-else-if="found && said" class="said" role="status">
       <b>{{ said[0] }}</b>
       <p>{{ said[1] }}</p>
-      <template v-if="found.fault !== 'none'">
-        <p class="dim small">{{ t('If it goes on the same, this is what has to be told:') }}</p>
-        <pre>{{ found.lines.join('\n') }}</pre>
-      </template>
+      <p class="dim small">{{ t('If it goes on the same, this is what has to be told:') }}</p>
+      <pre>{{ found.lines.join('\n') }}</pre>
     </div>
   </div>
 </template>

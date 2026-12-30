@@ -1,4 +1,4 @@
-import { speaker } from '../core/state';
+import { settings, speaker } from '../core/state';
 
 /**
  * A Bluetooth speaker falls asleep when nothing at all comes to it, and wakes up with a crackle, or late: a knock on its own is eaten, and in the
@@ -22,5 +22,7 @@ export function breath(c: AudioContext): () => void {
     low.stop(t + 0.4);
   };
 }
-/** Whether the speaker is one of those: they take their time, by what was set for it or by what the browser says. The ones of the devices are always awake. */
-export const sleepy = (c: AudioContext) => Math.max(speaker.value.delay ?? 0, c.outputLatency || 0) >= 0.1;
+/** Whether the speaker is one of those: a wireless one, that somebody has said is being used. Not by what the browser says that it takes: a phone alone may take as long, and in its own speaker the tone clicks. */
+export const sleepy = () => settings.speaker !== 'device' && (speaker.value.delay ?? 0) >= 0.1;
+/** Whether what sounds comes too late to be under a finger, whatever the reason */
+export const tardy = (c: AudioContext) => Math.max(speaker.value.delay ?? 0, c.outputLatency || 0) >= 0.1;

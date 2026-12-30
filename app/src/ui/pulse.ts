@@ -57,7 +57,7 @@ export function pulse() {
       c = await calm();
     if (mine !== asked) return false;
     ctx = c;
-    const waking = !quiet && sleepy(c);
+    const waking = !quiet && sleepy();
     if (waking) quiet = breath(c);
     late = speaker.value.delay ?? (c.outputLatency || c.baseLatency || 0);
     let t = next();

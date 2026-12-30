@@ -74,7 +74,7 @@ export function player() {
     src = c.createBufferSource();
     src.buffer = b;
     src.connect(out(c));
-    const lead = !quiet && sleepy(c) ? WAKE : 0;
+    const lead = !quiet && sleepy() ? WAKE : 0;
     if (lead) quiet = breath(c);
     src.start(c.currentTime + lead);
     // As late as the speaker was set to be, as everywhere
@@ -92,7 +92,7 @@ export function player() {
     src = c.createBufferSource();
     src.buffer = b;
     src.connect(out(c));
-    const lead = !quiet && sleepy(c) ? WAKE : 0.05;
+    const lead = !quiet && sleepy() ? WAKE : 0.05;
     if (lead === WAKE) quiet = breath(c);
     src.start(c.currentTime + lead);
     const late = speaker.value.delay ?? (c.outputLatency || c.baseLatency || 0),

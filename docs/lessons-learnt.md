@@ -58,6 +58,7 @@ Each line here cost a mistake, some of them twice. Read it before any large piec
 - Measure on slow devices: a slow tablet and a phone are what people have. Never animate many notes of the score one by one.
 - A microphone may be open and give nothing (another app has it, or the phone does not like how it was asked for), and nobody notices but the one who plays. It is asked for in other ways, what comes in is seen on the screen, and if there is nothing it is said.
 - Stopping the music does not close the sound: a tablet with its screen off had no battery hours later. Every `AudioContext` goes through `audio/rest.ts`, which stops it when the page is not seen.
+- What is kept open “just in case” is heard: a tone for wireless speakers went on in the speaker of a phone, with a score that nobody was playing, and clicked. Sound and microphone are open only while something sounds or listens, and a guess about the device (what the browser says that it takes) is not a fact.
 - Bluetooth is late by some 200 ms, and a speaker falls asleep: the metronome keeps it awake. The delay that somebody sets by ear is respected.
 - A thing that is struck looks like one, and not like a button: the drum was a rounded rectangle until one was drawn. And **one thing is asked for at a time**: that the finger stayed on the drum for as long as the note lasted seemed right, and was frustrating once it was used.
 

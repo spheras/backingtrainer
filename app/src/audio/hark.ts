@@ -1,6 +1,6 @@
 import { t } from '../core/i18n';
 import { engine } from './engine';
-import { ask, DEAD, PATIENCE, WAYS } from './mic';
+import { ask, DEAD, hears, PATIENCE, ways } from './mic';
 import { pitch } from './pitch';
 
 /** Whether what is heard can be kept here (core/looks.ts) */
@@ -18,9 +18,11 @@ export async function hark(
   const e = engine();
   // A way out for the sound that does not start is no reason for not asking
   await Promise.race([e.unlock().catch(() => {}), new Promise((ok) => setTimeout(ok, 1000))]);
-  let stream: MediaStream;
+  const left = ways();
+  let way = left.shift()!,
+    stream: MediaStream;
   try {
-    stream = await ask(0);
+    stream = await ask(way);
   } catch (x) {
     throw new Error(
       x instanceof DOMException && x.name === 'NotAllowedError'
@@ -40,7 +42,6 @@ export async function hark(
   src.connect(an);
   open?.(stream);
   let raf = 0,
-    way = 0,
     hush = performance.now(),
     alive = false,
     shut = false;
@@ -48,7 +49,8 @@ export async function hark(
   async function renew() {
     alive = true; // not twice at once
     stream.getTracks().forEach((x) => x.stop());
-    while (++way < WAYS) {
+    while (left.length) {
+      way = left.shift()!;
       try {
         const s = await ask(way);
         if (shut) return s.getTracks().forEach((x) => x.stop());
@@ -70,8 +72,10 @@ export async function hark(
     an.getFloatTimeDomainData(buf);
     let sum = 0;
     for (const x of buf) sum += x * x;
-    if (Math.sqrt(sum / buf.length) > DEAD) alive = true;
-    else if (!alive && !open && performance.now() - hush > PATIENCE * 1000) void renew();
+    if (Math.sqrt(sum / buf.length) > DEAD) {
+      if (!alive) hears(way);
+      alive = true;
+    } else if (!alive && !open && performance.now() - hush > PATIENCE * 1000) void renew();
     tell(pitch(buf, an.context.sampleRate, low)?.hz ?? null, 10 * Math.log10(sum / buf.length + 1e-9));
   };
   loop();

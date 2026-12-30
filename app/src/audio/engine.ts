@@ -189,8 +189,9 @@ export class Engine {
   tuning = 1;
   playing = false;
   delay: number | null = null;
-  /** while there is a piece, a speaker that falls asleep is kept awake */ private quiet:
-    (() => void) | null = null;
+  /** while it plays, a speaker that falls asleep is kept awake */ private quiet: (() => void) | null = null;
+  private hushing = 0;
+  /** when somebody last wanted sound */ private wanted = 0;
   onInterrupt: () => void = () => {};
 
   constructor() {
@@ -215,7 +216,15 @@ export class Engine {
   }
   /** Must be called from a tap: browsers keep audio silent until then */
   unlock() {
+    this.wanted = performance.now();
     return this.ctx.state === 'running' ? Promise.resolve() : this.ctx.resume();
+  }
+  /** Nobody is going to need the sound for now: unless it is asked for in the meantime, it is shut. One that is open and silent clicks on some phones, and spends the battery. */
+  rest(ms = 4000) {
+    const { wanted } = this;
+    setTimeout(() => {
+      if (!this.playing && this.wanted === wanted && this.ctx.state === 'running') void this.ctx.suspend();
+    }, ms);
   }
   /** Speed changes need a secure page (https or localhost) */
   get canStretch() {
@@ -232,7 +241,6 @@ export class Engine {
       this.backing = b;
       this.solo = s;
       this.length = (b ?? s)?.duration ?? seconds;
-      if (sleepy(this.ctx)) this.quiet ??= breath(this.ctx);
     }
     return (b ?? s)?.duration ?? seconds;
   }
@@ -248,11 +256,15 @@ export class Engine {
     if (gen === this.gen && this[as] === b && this.playing)
       for (const p of this.passes) this.sound(p, b, as === 'solo' ? this.soloGain : this.bandGain, slow);
   }
+  private still() {
+    clearTimeout(this.hushing);
+    this.quiet?.();
+    this.quiet = null;
+  }
   /** Gives the memory back as soon as a piece is left */
   unload() {
     this.stop();
-    this.quiet?.();
-    this.quiet = null;
+    this.still();
     this.gen++;
     this.bandSlow.free();
     this.soloSlow.free();
@@ -300,7 +312,11 @@ export class Engine {
     this.log = [];
     this.playing = true;
     this.clock.reset();
-    this.add(this.ctx.currentTime + 0.22 + wait);
+    clearTimeout(this.hushing);
+    // One that was asleep takes a moment to wake up, and would eat the first knock
+    const woken = !this.quiet && sleepy();
+    if (woken) this.quiet = breath(this.ctx);
+    this.add(this.ctx.currentTime + 0.22 + (woken ? 0.3 : 0) + wait);
     this.timer = window.setInterval(() => this.pump(), 60);
     this.pump();
   }
@@ -485,6 +501,8 @@ export class Engine {
   stop() {
     clearInterval(this.timer);
     const now = this.ctx.currentTime;
+    clearTimeout(this.hushing);
+    if (this.quiet) this.hushing = window.setTimeout(() => this.still(), 3000); // whoever stops often begins again at once
     if (this.playing) {
       const g = this.out.gain;
       g.cancelScheduledValues(now);

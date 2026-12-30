@@ -1228,12 +1228,12 @@ def ear(a):
 
 
 def silence(a):
-    "a phone whose microphone is open and gives nothing: it is asked for in another way; and if there is none, it is said, and it can be tried again"
+    "a phone whose microphone is open and gives nothing: it is asked for in another way before the music, and never while it sounds; if there is none, it is said; and one that is lost with the music is asked for in another way the next time"
     g = a.g
     a.c.add_init_script(
         """window.__asked = []; window.__good = 1; addEventListener('DOMContentLoaded', () => { navigator.mediaDevices.getUserMedia = async w => {
           const c = __app.ctx, d = c.createMediaStreamDestination(), n = __asked.push(w.audio); if (n <= __good) return d.stream
-          const o = c.createOscillator(), z = c.createGain(); z.gain.value = .02; o.connect(z).connect(d); o.start(); return d.stream } })"""
+          const o = c.createOscillator(), z = window.__z = c.createGain(); z.gain.value = .02; o.connect(z).connect(d); o.start(); return d.stream } })"""
     )
     a.flute()
     a.enter()
@@ -1246,28 +1246,63 @@ def silence(a):
     assert g.evaluate("__asked.length") == 2 and not g.locator(".deaf").count()
     a.shot("silence1")
     g.evaluate("__stand.pause()")
+    # The way that heard is the first one the next time
+    assert g.evaluate("localStorage.getItem('mic-way')") == "1", g.evaluate(
+        "[localStorage.getItem('mic-way'), __asked, __stand.ear.way, __stand.ear.top]"
+    )
     # Another one that never gives anything
-    g.evaluate("(__stand.ear.close(), __asked.length = 0, __good = 3)")
+    g.evaluate("(__stand.ear.close(), __asked.length = 0, __good = 4)")
     g.click(".go")
     g.wait_for_selector(".deaf", timeout=15000)
     asked = g.evaluate("__asked")
-    assert len(asked) == 3 and asked[2] is True, asked
+    assert len(asked) == 4 and asked[3] is True, asked
     a.shot("silence2")
     # Whoever had it has let it go
     g.click(".deaf button")
     a.wait("__stand.ear.level > .01", 10)
-    assert g.locator(".live .level").count() and not g.locator(".deaf").count()
-    # With music it is not asked for again: the phone would stop it, and turn it down as in a call
-    g.evaluate("(__stand.pause(), __stand.ear.close(), __asked.length = 0, __good = 9)")
+    g.wait_for_selector(".live .level")
+    assert not g.locator(".deaf").count()
+    # With music: it is proved before the first note, and not asked for again while it sounds
+    g.evaluate("(__stand.pause(), __stand.ear.close(), __asked.length = 0, __good = 2)")
     g.click('.solo >> text="Sígueme"')
     g.click('[aria-label="Escucharme al tocar"]')
     g.click("dialog [role=switch]")
     g.keyboard.press("Escape")
-    a.wait("__stand.ear.on")
-    g.evaluate("__stand.play()")
-    a.wait('__stand.s.where && __stand.s.where.state == "play"')
-    time.sleep(4)
-    assert g.evaluate("__asked").__len__() == 1, g.evaluate("__asked")
+
+    def plays():
+        g.evaluate("void __stand.play()")
+        a.wait('__stand.s.phase == "playing" && __stand.s.where?.state == "play"', 15)
+        return g.evaluate("__asked.length")
+
+    assert plays() == 3 and g.evaluate("__stand.ear.level > .01"), g.evaluate("__asked")
+    assert g.evaluate("__asked[2].noiseSuppression") is True
+    # and now it is lost with the music
+    g.evaluate("(__stand.ear.clear(), __z.gain.value = 0)")
+    time.sleep(1)
+    g.evaluate("(__stand.ear.top = 0)")
+    time.sleep(9)
+    assert g.evaluate("__asked.length") == 3
+    g.evaluate("__stand.pause()")
+    g.wait_for_selector("text=lo pediré de otra manera", timeout=15000)
+    g.evaluate("(__asked.length = 0, __good = 0)")
+    a.wait('__stand.s.phase == "ready"')
+    plays()
+    assert g.evaluate("__asked.length == 1 && __asked[0].noiseSuppression === false"), (
+        g.evaluate("__asked")
+    )
+    g.evaluate("__stand.pause()")
+    a.wait('__stand.s.phase == "ready"')
+    # Nothing at all: it is said, and the music sounds the same, with the microphone let go
+    g.evaluate("(__stand.ear.close(), __asked.length = 0, __good = 9)")
+    assert plays() == 4 and not g.evaluate("__stand.ear.on")
+    g.wait_for_selector("text=En el afinador puedes probarlo")
+    a.shot("silence3")
+    # A score that is only open, with nobody touching it, has neither the sound nor the microphone open
+    g.evaluate("(__asked.length = 0, __good = 0)")
+    g.evaluate("__stand.pause()")
+    a.wait('__stand.s.phase == "ready"')
+    a.wait("__app.ctx.state == 'suspended' && !__stand.ear.on", 20)
+    assert plays() == 1 and g.evaluate("__app.ctx.state == 'running'")
 
 
 def dark(a):
@@ -4541,7 +4576,7 @@ def recorder():
 
 # Somebody who plays one note: __play(midi), or nothing
 SOMEBODY = """addEventListener('DOMContentLoaded', () => { navigator.mediaDevices.getUserMedia = async () => { const c = __app.ctx, d = c.createMediaStreamDestination(), o = c.createOscillator(), v = c.createGain()
-      o.type = 'triangle'; v.gain.value = 0; o.connect(v).connect(d); o.start(); window.__play = m => { v.gain.value = m ? .3 : 0; if (m) o.frequency.value = 440 * 2 ** ((m - 69) / 12) }; window.__loud = (a, b, s) => { v.gain.setValueAtTime(a, c.currentTime); v.gain.exponentialRampToValueAtTime(b, c.currentTime + s) }; window.__track = d.stream.getTracks()[0]; return d.stream } })"""
+      o.type = 'triangle'; v.gain.value = 0; o.connect(v).connect(d); o.start(); const r = c.createOscillator(), y = c.createGain(); y.gain.value = 2e-4; r.connect(y).connect(d); r.start(); window.__play = m => { v.gain.value = m ? .3 : 0; if (m) o.frequency.value = 440 * 2 ** ((m - 69) / 12) }; window.__loud = (a, b, s) => { v.gain.setValueAtTime(a, c.currentTime); v.gain.exponentialRampToValueAtTime(b, c.currentTime + s) }; window.__track = d.stream.getTracks()[0]; return d.stream } })"""
 
 
 def whole_class(a):
@@ -6341,7 +6376,10 @@ def mic_check(a):
         g.wait_for_selector(f'.said b:has-text("{says}")', timeout=12000)
 
     check("__good = 9", "solo da silencio")
-    assert g.evaluate("__asked") == 3 and "way 3" in g.inner_text(".said pre")
+    assert g.evaluate("__asked") == 4 and "way 4" in g.inner_text(".said pre"), (
+        g.evaluate("__asked"),
+        g.inner_text(".said pre"),
+    )
     a.shot("mic-mute")
     check("__no = 'NotAllowedError'", "no deja que el navegador")
     check("__may = 'denied'", "no tiene permiso")
