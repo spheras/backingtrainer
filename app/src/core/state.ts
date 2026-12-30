@@ -113,9 +113,9 @@ export const pieces = computed(() => [
   ...linked.value,
 ]);
 export const told = (l: PieceCard[], said: Texts) =>
-  l.map((p) => {
+  l.map((p): PieceCard => {
     const x = said[p.id];
-    return x && !p.imported ? { ...p, ...x, en: `${p.title} ${p.subtitle}` } : p;
+    return x && !p.imported ? { ...p, ...x, en: `${p.title} ${p.subtitle}`, was: [p.title, p.subtitle] } : p;
   });
 /** The texts of a library in the language in use; if it has none, in English; and if not even that, as they come */
 export const wording = (texts: Record<string, Texts>, own: string): Texts =>

@@ -18,9 +18,7 @@ const p = defineProps<{ card: PieceCard }>(),
   },
   TONGUE = { en: 'in English', es: 'in Spanish' },
   read = computed(() => page(p.card, lang.value)),
-  hear = computed(() =>
-    search(p.card, lang.value, teacher.value ? instrument.value.title.toLowerCase() : ''),
-  );
+  hear = computed(() => search(p.card, teacher.value ? instrument.value.name.toLowerCase() : ''));
 </script>
 <template>
   <section v-if="settings.further && !kids && (read || hear)" class="fu" :aria-label="t('To know more')">

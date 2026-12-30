@@ -15,20 +15,27 @@ describe('to know more about a work', () => {
     expect(page(c({}), 'es')).toBeNull();
     expect(page(c({ id: 'para-elisa', made: true }), 'es')).toBeNull();
   });
-  it('looks for it by its name in its own language, by who made it, and on what', () => {
-    expect(
+  it('looks for it in English or in its own language, never by a title that we translated', () => {
+    const was = (title: string, subtitle: string, composer = 'Traditional', more = {}) =>
       asked(
-        search(
-          c({ title: 'Junto al mar', subtitle: 'Am Meer, D. 957', composer: 'Franz Schubert' }),
-          'es',
-          'flauta',
-        ),
-      ),
-    ).toBe('Junto al mar Am Meer, D. 957 Franz Schubert flauta');
-    expect(asked(search(c({ id: 'canon-pachelbel', composer: 'Johann Pachelbel' }), 'en'))).toBe(
+        search(c({ title: 'Otro', subtitle: 'otro', composer, was: [title, subtitle], ...more }), 'flute'),
+      );
+    expect(was('Rice pudding', 'Arroz con leche · Spain and Latin America')).toBe('Arroz con leche flute');
+    expect(was('By the sea', 'Am Meer, D. 957', 'Franz Schubert')).toBe(
+      'Am Meer, D. 957 Franz Schubert flute',
+    );
+    expect(was('Off She Goes', 'Jig')).toBe('Off She Goes Jig flute');
+    expect(was('Swallowtail Jig', 'Jig')).toBe('Swallowtail Jig flute');
+    expect(was('Theme from Swan Lake', 'The oboe’s tune', 'Pyotr Ilyich Tchaikovsky')).toBe(
+      'Swan Lake Pyotr Ilyich Tchaikovsky flute',
+    );
+    expect(was('Sonata in A minor · 3', 'Op. 2 No. 10 · Largo', 'Benedetto Marcello', { library: 'x' })).toBe(
+      'Sonata in A minor Op. 2 No. 10 Benedetto Marcello flute',
+    );
+    expect(asked(search(c({ id: 'canon-pachelbel', composer: 'Johann Pachelbel' })))).toBe(
       "Pachelbel's Canon",
     );
-    expect(search(c({ composer: 'Tutti Academy' }), 'es')).toBeNull();
+    expect(search(c({ composer: 'Tutti Academy' }))).toBeNull();
   });
   it('one that is only in Spanish is opened in Spanish', () => {
     const id = Object.entries(pages.works).find(([, v]) => v[1] === null)![0];

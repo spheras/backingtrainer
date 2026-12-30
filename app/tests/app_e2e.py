@@ -2163,7 +2163,7 @@ def further(a):
     g.wait_for_selector(".fu a")
     l = links()
     assert len(l) == 2 and l[0][0] == "https://es.wikipedia.org/wiki/Para_Elisa", l
-    assert "flauta" in l[1][0], l
+    assert "Für+Elise" in l[1][0] and l[1][0].endswith("+flute"), l
     assert g.evaluate(
         "[...document.querySelectorAll('.fu img')].every(x => x.complete && x.naturalWidth)"
     ), "a logo that is not seen"

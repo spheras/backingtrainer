@@ -45,6 +45,7 @@ export function gather(cards: PieceCard[], about: Record<string, string> = {}): 
         }),
         moves,
         about: about[w],
+        ...(a.was ? { was: [a.was[0].replace(NTH, ''), a.was[1]] as [string, string] } : {}),
         ...(a.en ? { en: moves.map((m) => m.en).join(' ') } : {}),
       } as PieceCard,
     ];

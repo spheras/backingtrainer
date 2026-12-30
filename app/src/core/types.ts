@@ -36,6 +36,7 @@ export interface PieceCard {
   /** two voices and no recording: one is for the player, the other is played on the spot */ duo?: boolean;
   /** in the language in use */ about?: string;
   /** when that is not English: how it is called in English */ en?: string;
+  /** and the same, its title and its subtitle apart */ was?: [title: string, subtitle: string];
   /** id of the library it comes from (core/libraries.ts); none, if it is ours */ library?: string;
   /** its name, as it is shown */ from?: string;
   /** bytes of each of its files */ files?: Record<string, number>;

@@ -15,7 +15,8 @@ export interface Page {
   lang: 'en' | 'es';
   href: string;
 }
-type Of = Pick<PieceCard, 'id' | 'title' | 'subtitle' | 'composer'> & Partial<Pick<PieceCard, 'made'>>;
+type Of = Pick<PieceCard, 'id' | 'title' | 'subtitle' | 'composer'> &
+  Partial<Pick<PieceCard, 'made' | 'was' | 'library'>>;
 const WORKS = pages.works as Record<string, (string | null)[]>,
   PEOPLE = pages.people as Record<string, string[]>,
   NOBODY = /^(traditional|anonymous|tutti academy)/i;
@@ -38,21 +39,35 @@ export function page(c: Of, lang: string): Page | null {
   };
 }
 
-/** What is asked for: how the work is known, who made it, and on what */
-export function search(c: Of, lang: string, on = ''): string | null {
+const plain = (s: string) => s.replace(/\s*\([^)]*\)/g, ''),
+  /** What stands under a title and is not the name of the work in its own language */
+  SAYS =
+    /\d{4}|\dth |^(from|the|op\.|hob\.|for|five) |traditional|carol|song|dance|jig|reel|hornpipe|polka|waltz|round|march|ballad|version|symphony|voices|reader|orchésographie|andalusia/i,
+  NUMBER = /\b(BWV|TWV|HWV|RV|K\.|D|Op\.|op\.|Hob\.)( Anh\.)? ?[\w:.]*\d[\w:]*( ?no\. ?\d+)?/i;
+
+/**
+ * What is asked for: how the work is known, who made it, and on what.
+ * Everything in English or in the language of the work, whoever asks: there are many more of those, and they are the same music. But a title that we
+ * translated is of no use: “Rice pudding” is found as “Arroz con leche”, which is under it.
+ */
+export function search(c: Of, on = ''): string | null {
   if (c.made || /^tutti academy/i.test(c.composer)) return null;
-  const p = page(c, lang),
-    plain = (s: string) => s.replace(/\s*\([^)]*\)/g, ''),
-    name = p?.kind === 'work' ? plain(p.title) : c.title,
+  const p = page(c, 'en'),
+    [title, subtitle] = c.was ?? [c.title, c.subtitle ?? ''],
     who = NOBODY.test(c.composer) ? '' : c.composer.replace(/^attributed to /i, ''),
-    // Under the title there is its name in its own language, and it is by that one that it is found
-    under = p?.kind === 'work' ? '' : (c.subtitle ?? '').split('·')[0].trim(),
-    surname = who.split(' ').at(-1)!;
-  const words = [
-    name,
-    who && under.includes(surname) ? '' : under,
-    name.includes(surname) && who ? '' : who,
-    on,
-  ];
-  return `https://www.youtube.com/results?${new URLSearchParams({ search_query: words.filter(Boolean).join(' ') })}`;
+    surname = who.split(' ').at(-1)!,
+    head = subtitle.split(' · ')[0].trim(),
+    from = p?.kind === 'from' && plain(p.title) === head,
+    called = title
+      .replace(/ · \d+$/, '')
+      .replace(/^Theme from (the )?/, '')
+      .replace(/,? (a round for two|for two|in canon|easy version|first part)$/, '');
+  let words: string[];
+  if (p?.kind === 'work') words = [plain(p.title)];
+  else if (c.library) words = [called, NUMBER.exec(called) ? '' : (NUMBER.exec(subtitle)?.[0] ?? '')];
+  else if (from) words = [called, head];
+  else if (head && !SAYS.test(head) && !(who && head.includes(surname))) words = [head];
+  else words = [called, who || called.includes(head) ? '' : head];
+  if (who && !words.join(' ').includes(surname)) words.push(who);
+  return `https://www.youtube.com/results?${new URLSearchParams({ search_query: [...words, on].filter(Boolean).join(' ') })}`;
 }
