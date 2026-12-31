@@ -395,6 +395,9 @@ describe('filters of the catalogue', () => {
       'b',
     );
     expect(ids(pick(l, { ...nothing(), kind: ['My own'] }, {}))).toBe('d');
+    const again = l.map((p, i) => Object.assign({}, p, { rounds: i === 1 }));
+    expect(ids(pick(again, { ...nothing(), band: ['rounds'] }, {}))).toBe('b');
+    expect(ids(pick(again, { ...nothing(), band: ['band'] }, {}))).toContain('b');
   });
   it('counterpoint is found as a whole and by its kinds, and a work has those of its movements', () => {
     const m = [

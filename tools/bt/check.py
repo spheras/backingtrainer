@@ -13,7 +13,7 @@ from concurrent.futures import ProcessPoolExecutor
 from fractions import Fraction as F
 from pathlib import Path
 
-from . import adapted, library
+from . import adapted, library, orchestra
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = Path(
@@ -638,6 +638,17 @@ def audio(m, d, say):
     peak = float(np.abs(x).max())
     if "round" in m:  # after the piece comes the link between two rounds
         r = m["round"]
+        if orchestra.rounds(m | {"round": None})[0] == "no":
+            say(
+                "ERROR",
+                "round",
+                "",
+                "it can be played round and round, and texts/no-rounds.txt says that it must not",
+            )
+        if r.get("coda") not in ("ours", "work"):
+            say("ERROR", "round", "", "it does not say whose is the ending that comes after the last round")
+        if r["to"] % (m["meter"][0] * 4 / m["meter"][1]) or r["until"] % (m["meter"][0] * 4 / m["meter"][1]):
+            say("ERROR", "round", "", "it goes round in the middle of a bar")
         ends = r["at"] + float(np.interp(r["until"], m["map"]["q"], m["map"]["t"]))
         if not 0 < r["until"] < r["to"] < m["end"] or ends > n or r["at"] < m["duration"] - 5:
             say("ERROR", "audio", "", f"the link between two rounds is not where the card says: {r}")

@@ -113,7 +113,9 @@ const phase = ref<'loading' | 'ready' | 'playing' | 'failed'>('loading'),
   error = ref(''),
   count = ref(0),
   counting = ref(false),
-  sheet = ref<'' | 'speed' | 'mix' | 'view' | 'speaker' | 'loop' | 'rounds' | 'ear' | 'taken' | 'print'>('');
+  sheet = ref<
+    '' | 'speed' | 'mix' | 'view' | 'speaker' | 'loop' | 'rounds' | 'signs' | 'ear' | 'taken' | 'print'
+  >('');
 const info = shallowRef<PieceInfo>(),
   parsed = shallowRef<Parsed>(),
   done = shallowRef<Session | null>(null);
@@ -279,6 +281,8 @@ interface Sys {
 let heads: { g: SVGElement; name: number; high: number }[] = [],
   pts: Point[] = [],
   sys: Sys[] = [],
+  /** how high the music goes in each bar */
+  over: number[] = [],
   W = 0,
   H = 0,
   lay = 0,
@@ -444,6 +448,12 @@ function measure() {
       x = Math.min(...l.map((r) => r.left)) - P.left;
     return { x, y: sys[s].t, w: Math.max(...l.map((r) => r.right)) - P.left - x, h: sys[s].b - sys[s].t, s };
   });
+  over = p.bars.map((b, i) =>
+    Math.min(
+      rects.value[i].y,
+      ...pts.filter((x) => x.q >= b.q - 1e-6 && x.q < b.end - 1e-6).map((x) => x.box[2]),
+    ),
+  );
   jot.lay(pts, sys, score.value!);
   cursor!.layout(pts, sys, p.end, beat.value);
   frame!.layout(pts, sys);
@@ -677,7 +687,12 @@ function draw(jump = false, dt = 0) {
   // At the pace of the player there has to be time to read what comes
   if (free) while (far < pts.length - 1 && map.sec(pts[far].q) < w!.media + 0.7 * w!.rate) far++;
   const c = pts[far];
-  const next = loop.value && w && c.q >= parsed.value!.bars[loop.value[1]].end ? a : c;
+  const back = loop.value
+      ? parsed.value!.bars[loop.value[1]].end
+      : left.value && more.value
+        ? round.value!.to
+        : Infinity,
+    next = w && c.q >= back - 1e-3 ? a : c;
   if ((jump || next.s !== lastSys) && performance.now() > manual) {
     lastSys = next.s;
     glide(paper.value!.offsetTop + sys[next.s].t - H * (H < 420 ? 0.26 : 0.3), jump && !w);
@@ -1326,7 +1341,9 @@ const rounds = ref(1),
   ending = ref(false),
   round = computed(() => {
     const r = info.value?.round;
-    return r && !hand && !only.value && r.until > 0 && r.until < r.to && r.to < parsed.value!.end ? r : null;
+    return r && !hand && !only.value && r.until > 0 && r.until < r.to && r.to < (parsed.value?.end ?? 0)
+      ? r
+      : null;
   }),
   more = computed(() => wish.value ?? (rounds.value === 0 || lap.value + 1 < rounds.value)),
   turning = computed(
@@ -1338,6 +1355,44 @@ const rounds = ref(1),
       !trailing.value &&
       !counting.value,
   );
+/* As on paper: a sign where the tune ends, with where to go from there, and another one where the ending begins. They are there only if they are going to
+   be used. And, because whoever plays is reading and not counting, the last bars before it say what comes, and show the beginning */
+const NEAR = 4,
+  /** bars until the end of this round, when they are few: from then on it is decided */
+  left = ref(0),
+  /** the beginning, as it is written, to read it before being there */
+  ahead = shallowRef<string[]>([]),
+  signs = computed(() => {
+    const r = round.value;
+    if (
+      !r ||
+      loop.value ||
+      (rounds.value === 1 && !(phase.value === 'playing' && (lap.value || wish.value))) ||
+      trailing.value ||
+      review.value
+    )
+      return [];
+    const z = barAt(parsed.value!.bars, r.to).i,
+      a = rects.value[z - 1],
+      b = rects.value[z];
+    return a?.w && b?.w
+      ? [
+          { x: a.x + a.w, y: over[z - 1], end: true },
+          { x: b.x, y: over[z], end: false },
+        ]
+      : [];
+  });
+watch(
+  () => left.value > 0 && more.value,
+  (on) => {
+    if (!on) return;
+    const s = rects.value[barAt(parsed.value!.bars, tuneQ()).i]?.s ?? 0,
+      all = [...score.value!.querySelectorAll('.sys')];
+    ahead.value = all
+      .slice(s, s + (W < 640 && H >= 700 ? 2 : 1))
+      .map((d) => d.innerHTML.replace(/(<g[^>]*?) id="[^"]*"/g, '$1'));
+  },
+);
 const roundsSaid = (n: number) => (n ? plural(n, 'round', 'rounds') : t('Until I stop'));
 /** The rounds as they were played: the end of the last one goes with it */
 const laps = () =>
@@ -1491,6 +1546,7 @@ async function play(at?: number) {
   if (!loop.value && from.i === p.bars.length - 1) from = p.bars[0];
   plans = [];
   wish.value = null;
+  left.value = 0;
   ending.value = false;
   lap.value = 0;
   const slow = rate.value !== 1 || (ramp.on && !!loop.value && rate.value < TARGET);
@@ -1532,7 +1588,8 @@ function roll(speed: number) {
   raf = requestAnimationFrame(tick);
 }
 /** Where the tune begins */
-const tuneQ = () => parsed.value!.events.find((x) => !x.rest)?.q ?? 0;
+const tuneQ = () => parsed.value!.events.find((x) => !x.rest)?.q ?? 0,
+  silentBars = computed(() => (parsed.value ? barAt(parsed.value.bars, tuneQ()).i : 0));
 function seek(q = map.pos(plans[lastPass]?.from ?? 0)) {
   bi = 0;
   si = 0;
@@ -1552,6 +1609,11 @@ function tick(t: number) {
     count.value =
       w.beat < 0 ? 0 : (w.beat % Math.max(1, Math.round(fullBar / Math.min(clicked.value, beat.value)))) + 1;
   } else counting.value = false;
+  const turn = turning.value && round.value && w.state === 'play' ? round.value.to : 0;
+  if (q < turn - 1e-3) {
+    const n = barAt(parsed.value!.bars, turn).i - barAt(parsed.value!.bars, q).i;
+    left.value = n <= NEAR ? n : 0;
+  } else left.value = 0;
   if (w.pass !== lastPass && plans[w.pass]?.join) {
     // Another round, or the end of this one: nothing stops
     const { join } = plans[w.pass]!;
@@ -2752,6 +2814,17 @@ const rated = (r: Rating) => {
               <text v-if="m.t" :x="m.x" :y="m.y">{{ tone(m.t) }}</text>
             </g>
           </svg>
+          <button
+            v-for="x in signs"
+            :key="`c${x.end}`"
+            class="sgn"
+            :class="{ end: x.end }"
+            :style="{ transform: `translate(${x.x}px,${x.y}px)` }"
+            :aria-label="t('What these signs mean')"
+            @click.stop="sheet = 'signs'"
+          >
+            <span><Icon name="coda" :size="22" />{{ x.end ? 'D.C. al Coda' : 'Coda' }}</span>
+          </button>
           <span v-if="saying" ref="said" class="tag now off" aria-hidden="true"><b /></span>
           <template v-if="!blind && (settings.names || kids)"
             ><span
@@ -2906,7 +2979,21 @@ const rated = (r: Rating) => {
       ><button :aria-label="t('Pause')" @click.stop="pause"><Icon name="pause" :size="26" /></button>
       <Hearing v-if="trailing && !hand" :ear="ear" />
     </div>
-    <div v-if="turning && !ending" class="turns">
+    <div v-if="turning && left && (more || rounds !== 1 || lap)" class="turns near" role="status">
+      <b class="num">{{
+        more
+          ? t('Back to the beginning in {0}', plural(left, 'bar', 'bars'))
+          : t('Last time: go on to the end')
+      }}</b>
+      <template v-if="more"
+        ><!-- eslint-disable-next-line vue/no-v-html -- the lines of the score, engraved here -->
+        <div v-for="(s, i) in ahead" :key="i" class="ahead" aria-hidden="true" v-html="s" />
+        <small v-if="silentBars">{{
+          t('Bars of the band before you come in: {0}', silentBars)
+        }}</small></template
+      >
+    </div>
+    <div v-else-if="turning && !ending && !left" class="turns">
       <span class="num">{{
         rounds > 1 && lap < rounds ? t('Round {0} of {1}', lap + 1, rounds) : t('Round {0}', lap + 1)
       }}</span><span class="seg" role="group" :aria-label="t('When this round ends')"
@@ -3421,6 +3508,35 @@ const rated = (r: Rating) => {
           @click="play()"
         >
           <Icon name="play" />{{ t('Play') }}
+        </button>
+      </div>
+    </Sheet>
+    <Sheet v-if="sheet === 'signs'" title="D.C. al Coda" @close="sheet = ''">
+      <p>
+        {{
+          t(
+            'D.C., “da capo”, is “from the beginning”: here the band and you go back to the first bar, without stopping.',
+          )
+        }}
+      </p>
+      <p class="cod">
+        <Icon name="coda" :size="30" /><span>{{
+          t(
+            'This is the sign of the coda, the ending that is played only once. The last time you do not go back: you go on from one sign to the other, and to the end.',
+          )
+        }}</span>
+      </p>
+      <p v-if="round?.coda" class="dim">
+        {{
+          round.coda === 'ours'
+            ? t('This ending is of our arrangement: the tune itself is over before it.')
+            : t('This ending is of the work itself.')
+        }}
+      </p>
+      <div class="row acts">
+        <button class="btn soft grow" @click="sheet = 'rounds'">
+          {{ t('Choose how many rounds') }}</button><button class="btn main grow" @click="sheet = ''">
+          {{ t('Got it') }}
         </button>
       </div>
     </Sheet>
@@ -4396,6 +4512,77 @@ button.pr {
   font-size: 16px;
   white-space: nowrap;
   box-shadow: 0 4px 16px #0003;
+}
+.turns.near {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+  padding: 12px 16px;
+  border-radius: 22px;
+  text-align: center;
+  font-size: 19px;
+  white-space: normal;
+}
+.near:has(.ahead) {
+  width: min(660px, 100% - 20px);
+}
+.near small {
+  font-size: 15px;
+  opacity: 0.8;
+}
+.ahead {
+  padding: 2px 8px;
+  border-radius: 10px;
+  background: #f3ead6;
+  color: #17120c;
+}
+/* Lying down there is no room: what is being played comes first */
+@media (max-height: 480px) {
+  .near:has(.ahead) {
+    width: auto;
+  }
+  .near .ahead,
+  .near small {
+    display: none;
+  }
+}
+.ahead :deep(svg) {
+  display: block;
+  width: 100%;
+  height: auto;
+  color: inherit;
+  fill: currentColor;
+}
+.sgn {
+  position: absolute;
+  left: 0;
+  top: -44px;
+  height: 0;
+  color: var(--mk);
+}
+.sgn span {
+  display: flex;
+  align-items: flex-end;
+  gap: 5px;
+  height: 44px;
+  min-width: 44px;
+  padding-bottom: 5px;
+  font:
+    italic 600 16px/22px Georgia,
+    serif;
+  white-space: nowrap;
+}
+.sgn.end span {
+  transform: translateX(-100%);
+}
+.playing .sgn {
+  pointer-events: none;
+}
+.cod {
+  margin: 14px 0;
+  display: flex;
+  gap: 14px;
+  align-items: center;
 }
 .night .turns {
   background: var(--key);

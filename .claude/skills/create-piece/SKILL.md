@@ -36,7 +36,7 @@ Read [sources.md](sources.md) before downloading anything. Without a clear sourc
 
 Copy a similar entry of the same file and change it. Do not invent notes nor “remember” a tune: they are copied from the source. The harmony of our own arrangements is ours; check it against the tune, note by note, on the strong beats.
 
-**An accompaniment worked out from the chords (`style`) sounds like an exercise**: it is only a draft, or for the tunes of the smallest children. For everything else it is written by hand: read `docs/design/orchestrations.md` whole before the first one, and take the next piece from its register.
+**An accompaniment worked out from the chords (`style`) sounds like an exercise**: it is only a draft, or for the tunes of the smallest children. For everything else it is written by hand: read `docs/design/orchestrations.md` whole before the first one, and take the next piece from its register. In the same work it is decided whether the piece can be played round and round (*Round and round*, there): `ROUND`, `WHY` and `CODA` in its file, or a line with the reason in `tools/texts/no-rounds.txt`.
 
 A copy made by hand is always compared with what a machine read (Audiveris, in `.tools/audiveris`), because each of them slips in different places.
 

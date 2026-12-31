@@ -55,6 +55,7 @@ For an arrangement (`scores/adapted/<id>.json`; what is asked of it, in the `cre
 - Is the speed the one it is really played at?
 - Is it idiomatic on the flute? Would you set it to a pupil, or play it for pleasure?
 - Does the comment say something useful and true?
+- If it is played round and round (`round` in `piece.json`; the reason, in `python -m bt.orchestra rounds`): is that place the end of a phrase, does the beginning follow from it, is there time to breathe, and is it true whose the ending is?
 
 ## 5. Report
 

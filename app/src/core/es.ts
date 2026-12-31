@@ -290,6 +290,8 @@ export const ES: Record<string, string> = {
   'Lap {0}': 'Vuelta {0}',
   round: 'vuelta',
   rounds: 'vueltas',
+  bar: 'compás',
+  bars: 'compases',
   Rounds: 'Vueltas',
   'Round {0}': 'Vuelta {0}',
   'Round {0} of {1}': 'Vuelta {0} de {1}',
@@ -300,6 +302,23 @@ export const ES: Record<string, string> = {
   'Only a passage': 'Solo un pasaje',
   'At the end of each round the band goes back to the beginning without stopping. While you play you can ask for another one, or for the end.':
     'Al acabar cada vuelta, la banda vuelve al principio sin parar. Mientras tocas puedes pedir otra, o pedir el final.',
+  'Back to the beginning in {0}': 'Vuelves al principio en {0}',
+  'Last time: go on to the end': 'Última vez: sigue hasta el final',
+  'Bars of the band before you come in: {0}': 'Compases de la banda antes de que entres: {0}',
+  'What these signs mean': 'Qué significan estos signos',
+  'D.C., “da capo”, is “from the beginning”: here the band and you go back to the first bar, without stopping.':
+    '«D.C.», «da capo», es «desde el principio»: aquí la banda y tú volvéis al primer compás, sin parar.',
+  'This is the sign of the coda, the ending that is played only once. The last time you do not go back: you go on from one sign to the other, and to the end.':
+    'Este es el signo de la coda, el final que solo se toca una vez. La última vez no vuelves: sigues de un signo al otro, y hasta el final.',
+  'This ending is of our arrangement: the tune itself is over before it.':
+    'Este final es de nuestro arreglo: la melodía en sí termina antes.',
+  'This ending is of the work itself.': 'Este final es de la propia obra.',
+  'What comes after it, only the last time, is an ending of our arrangement and not of the tune.':
+    'Lo que viene después, solo la última vez, es un final de nuestro arreglo y no de la melodía.',
+  'Choose how many rounds': 'Elegir cuántas vueltas',
+  'Round and round': 'Por vueltas',
+  'It can be played round and round: at the end of bar {0} the band goes back to the beginning, without stopping, as many times as you like.':
+    'Se puede tocar por vueltas: al acabar el compás {0}, la banda vuelve al principio sin parar, tantas veces como quieras.',
   Pause: 'Pausa',
   Slow: 'Despacio',
   Normal: 'Normal',

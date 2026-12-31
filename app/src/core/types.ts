@@ -34,6 +34,7 @@ export interface PieceCard {
   /** a score for one: nobody plays along */ alone?: boolean;
   /** an exercise that the app writes itself (core/drills.ts) */ made?: boolean;
   /** two voices and no recording: one is for the player, the other is played on the spot */ duo?: boolean;
+  /** it can be played round and round (`round`, in its page) */ rounds?: boolean;
   /** in the language in use */ about?: string;
   /** when that is not English: how it is called in English */ en?: string;
   /** and the same, its title and its subtitle apart */ was?: [title: string, subtitle: string];
@@ -72,6 +73,8 @@ export interface PieceInfo extends PieceCard {
     to: number;
     until: number;
     at: number;
+    /** whose is what comes after the last round: of our arrangement, or of the work itself */ coda?:
+      'ours' | 'work';
   };
   parts: string[];
   fire: number[];

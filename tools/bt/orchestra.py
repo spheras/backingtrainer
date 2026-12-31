@@ -4,13 +4,16 @@ out from the chords, and nothing else of the piece moves: neither its score nor 
     python -m bt.orchestra                 what is written, and what comes next
     python -m bt.orchestra try ID [...]    build/orchestra/ID.mp3 with the flute of the guide, ID.band.mp3 without it, and how it came out
     python -m bt.build ID                  puts it in the catalogue
+    python -m bt.orchestra rounds          which pieces can be played round and round, which must not and why, and which nobody has decided yet
 
 A file has `write(s, p)`: s is the Song, p the piece. `HALL`: seconds that it rings. `ROUND = (36, 4)`: it can be played round and round: when bar 36
-(the first is 0) is about to begin, instead of going to the end it goes back to bar 0, and from bar 4 on it is as it was the first time."""
+(the first is 0) is about to begin, instead of going to the end it goes back to bar 0, and from bar 4 on it is as it was the first time.
+Beside it, `WHY` it goes back there, and whose is what comes after: `CODA = "ours"`, of our arrangement, or `"work"`, of the work itself."""
 
 import contextlib
 import importlib.util
 import io
+import json
 import re
 import sys
 import tempfile
@@ -40,6 +43,23 @@ def load(id):
     m = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(m)
     return m
+
+
+def never():
+    """Those that are not played round and round, and why: `id|why`, or `collection: name|why` for all of one"""
+    f = render.ROOT / "texts" / "no-rounds.txt"
+    return dict(x.split("|") for x in f.read_text(encoding="utf-8").splitlines() if x)
+
+
+def rounds(m, no=None):
+    """Of a piece as the app has it (piece.json) -> yes, no or pending, and why"""
+    no = never() if no is None else no
+    if m.get("round"):
+        return "yes", load(m["id"]).WHY if source(m["id"]) else ""
+    why = no.get(m["id"]) or no.get("collection: " + m["collection"])
+    if not why and (m.get("alone") or m.get("duo")):
+        why = "It has no band to bring the player back."
+    return ("no", why) if why else ("pending", "")
 
 
 def song(p, sec):
@@ -119,7 +139,7 @@ def linked(p, sec):
     link[-SR // 2 :] *= np.linspace(1, 0, SR // 2, dtype="f4")[:, None]
     whole = np.concatenate([once, np.zeros((int(GAP * SR), 2), "f4"), link, np.zeros((2 * SR, 2), "f4")])
     at = (len(once) + int(GAP * SR) - a + int(turn * SR)) / SR
-    return whole, len(once), {"to": to, "until": until, "at": round(at, 4)}
+    return whole, len(once), {"to": to, "until": until, "at": round(at, 4), "coda": load(p.id).CODA}
 
 
 def perform(p, sec, solo):
@@ -224,6 +244,17 @@ def main():
     if sys.argv[1:2] == ["try"]:
         for i in sys.argv[2:]:
             rehearse(known[i])
+        return
+    if sys.argv[1:2] == ["rounds"]:
+        all, no = {}, never()
+        for f in sorted((render.ROOT.parent / "app/public/content").glob("*/piece.json")):
+            m = json.loads(f.read_text(encoding="utf-8"))
+            how, why = rounds(m, no)
+            all.setdefault((how, why if how == "no" else ""), []).append(
+                m["id"] + (f": {why}" if how == "yes" else "")
+            )
+        for (how, why), l in sorted(all.items(), reverse=True):
+            print(f"{how}, {len(l)}{': ' + why if why else ''}", *l, sep="\n    " if how == "yes" else " ")
         return
     done = {f.stem for f in HERE.glob("*.py")}
     print("written:", *sorted(done))

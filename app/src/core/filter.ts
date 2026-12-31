@@ -105,8 +105,8 @@ export const FACETS: Record<FacetId, Facet> = {
   },
   band: {
     name: 'Accompaniment',
-    of: (p) => [p.duo ? 'duo' : p.alone ? 'alone' : 'band'],
-    labels: { band: 'With a band', duo: 'Duet', alone: 'No band' },
+    of: (p) => [p.duo ? 'duo' : p.alone ? 'alone' : 'band', ...(p.rounds ? ['rounds'] : [])],
+    labels: { band: 'With a band', rounds: 'Round and round', duo: 'Duet', alone: 'No band' },
   },
   form: { name: 'Counterpoint', of: (p) => voices(p), labels: FORMS },
   time: {

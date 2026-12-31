@@ -331,6 +331,21 @@ async function remove() {
           <p v-if="card.alone && !card.made" class="dim">
             {{ t('A score to play on your own: no accompaniment, and a metronome if you want it.') }}
           </p>
+          <p v-if="info.round" class="dim rnd">
+            {{
+              t(
+                'It can be played round and round: at the end of bar {0} the band goes back to the beginning, without stopping, as many times as you like.',
+                Math.round(info.round.to / ((info.meter[0] * 4) / info.meter[1])),
+              )
+            }}
+            {{
+              info.round.coda === 'ours'
+                ? t(
+                    'What comes after it, only the last time, is an ending of our arrangement and not of the tune.',
+                  )
+                : ''
+            }}
+          </p>
           <p v-if="card.duo" class="dim">
             {{ t('For two: choose which part you play, and the other one plays along.') }}
           </p>

@@ -224,6 +224,7 @@ def index():
                 "words": digest(f),
             }
             | {x: True for x in ("alone", "duo") if m.get(x)}
+            | ({"rounds": True} if m.get("round") else {})
             | (
                 {"voices": [[min(n[2] for n in m[x]), max(n[2] for n in m[x])] for x in ("solo", "second")]}
                 if m.get("duo")

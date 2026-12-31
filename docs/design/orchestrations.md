@@ -28,6 +28,20 @@ A short piece ends when one begins to enjoy it. With `ROUND = (36, 4)` in its fi
 - The way back is recorded, not cut: `bt.orchestra` plays two rounds in a row and keeps their joint (the last two seconds of one and the beginning of the other, with what still rings) in the same file, after the piece. `piece.json` says where: `round: { to, until, at }`.
 - `to` is where the coda begins, and the bars from 0 to `until` must work after the last chord before it as well as after silence: the same key, and a bass that leads there. Enough bars for the longest tail to die away.
 - The introduction is a rest for the player: that is where they breathe between rounds.
+- Beside `ROUND` go `WHY` it goes back there, and `CODA`, whose is the ending that is left for the last time: `"ours"`, of our arrangement, or `"work"`, of the work. The page of the piece says so: nobody should take for the tune what is not in it.
+- Whoever plays has to know it is coming. The app writes on the score the signs of always (⊕, D.C. al Coda, ⊕ Coda), says it four bars before and shows the beginning. Nothing has to be done for that, but it only reads well if the place is a real end of a phrase.
+
+**Where to go back**, by how the piece is made. It is decided for each one, reading it, and somebody who did not decide it goes over it:
+
+| The piece | What is done |
+|---|---|
+| A tune with an ending of our arrangement (`greensleeves`) | Before the ending, once the tune has closed |
+| Verses that end with no coda (`amazing-grace`) | After the last note; the band needs a way back written for it, and perhaps an ending of its own for the last time |
+| Variations over the same chords (`canon-pachelbel`) | Perhaps to one variation, and not to the beginning. The app only knows how to go back to the first bar: this has to be made |
+| A dance of repeated parts | Where who plays it goes back: to its first part |
+| A whole work of a composer, a study, an exercise | Never. Only the repeats that are written |
+
+Three states, and `python -m bt.orchestra rounds` lists them: it **has** them; **must not**, and why, in `tools/texts/no-rounds.txt` (a piece, or a whole collection); and **pending**, that is, nobody has looked at it. `bt.check` complains if a piece has them and must not. When an accompaniment is written, the question is answered in the same commit: `ROUND`, or a line there.
 - Listen to the joint with `try`, and look at the loudness on both sides of it.
 
 ## Before anybody hears it
@@ -38,7 +52,7 @@ Then somebody listens to it, before it is published. A machine does not hear.
 
 ## Order
 
-First what is most known and most worth playing on a flute, in order of importance; the tunes for the smallest children stay as they are, because there the marimba is right. Works with the accompaniment of their composer are not touched.
+First what is most known and most worth playing on a flute, in order of importance; the tunes for the smallest children stay as they are, because there the marimba is right. Works with the accompaniment of their composer are not touched. Each piece that is done again is also asked whether it can go round (above).
 
 | | Pieces |
 |---|---|

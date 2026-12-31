@@ -2,6 +2,8 @@
 
 HALL = 2.3
 ROUND = (36, 4)
+WHY = "The tune ends in bar 36, on its own note; the four bars after it are a coda, for the last time only."
+CODA = "ours"  # the traditional tune does not have it
 
 
 def write(s, _):

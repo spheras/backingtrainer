@@ -1,0 +1,9 @@
+collection: Sonatas|A whole work: it is repeated where its composer wrote it, and nowhere else.
+collection: Studies|A study: a passage of it is what is repeated.
+collection: Solo flute|A whole work for a flute alone: nobody brings the player back.
+collection: Flute duets|A whole work for two flutes, as it was written.
+collection: Counterpoint|A whole work: its voices close together, once.
+collection: Concert songs|A song with the piano of its composer, who wrote how it begins, how it ends and how many verses it has.
+collection: With the teacher|A piece of a class, as long as the class needs.
+collection: Warm-ups|An exercise: its passages can be repeated.
+collection: Repertoire|A whole work, as its composer closed it.
