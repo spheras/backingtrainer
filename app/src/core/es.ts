@@ -245,6 +245,7 @@ export const ES: Record<string, string> = {
   Marimba: 'Marimba',
   Guitar: 'Guitarra',
   Trombone: 'Trombón',
+  Tuba: 'Tuba',
   Timpani: 'Timbales',
   Recording: 'Grabación',
   'Traditional, French': 'Tradicional francesa',
