@@ -323,6 +323,20 @@ export const ES: Record<string, string> = {
   'Complete version': 'Versión completa',
   ': only a part of the work': ': solo una parte de la obra',
   'Other versions of this work': 'Otras versiones de esta obra',
+  '{0} versions': '{0} versiones',
+  'What this work is like': 'Cómo es esta obra',
+  'Level {0} of 5: {1}.': 'Nivel {0} de 5: {1}.',
+  'It lasts {0}, played once from beginning to end.': 'Dura {0}, tocada una vez de principio a fin.',
+  'This is its speed. When you play it you can make it slower.':
+    'Esta es su velocidad. Al tocarla puedes ponerla más lenta.',
+  'Its notes are fast: {0}.': 'Sus notas son rápidas: {0}.',
+  'It is in {0}.': 'Está en {0}.',
+  Adaptation: 'Adaptación',
+  'What you want to see of it': 'Qué quieres ver de ella',
+  'The work': 'La obra',
+  'How you are doing': 'Tu avance',
+  'Here you will see how you are getting on with it, once you have played it.':
+    'Aquí verás cómo te va con ella, cuando la hayas tocado.',
   'It can be played round and round: at the end of bar {0} the band goes back to the beginning, without stopping, as many times as you like.':
     'Se puede tocar por vueltas: al acabar el compás {0}, la banda vuelve al principio sin parar, tantas veces como quieras.',
   Pause: 'Pausa',

@@ -1,14 +1,9 @@
 <script setup lang="ts">
 import { t } from '../core/i18n';
-import { computed, onBeforeUnmount, onMounted, ref, shallowRef } from 'vue';
+import { computed, onBeforeUnmount, onMounted, ref, shallowRef, watch } from 'vue';
 import type { PieceCard, PieceInfo } from '../core/types';
-import { hardest, LEVELS } from '../core/practice';
+import { hardest } from '../core/practice';
 import { folk } from '../core/catalog';
-import { first } from '../core/further';
-import { pace, pulses, signature, written } from '../core/filter';
-import { anatomy, fastest } from '../core/skills';
-import { mmss } from '../core/time';
-import { notable, others, VERSIONS } from '../core/versions';
 import { pieceInfo, sample, theirSample } from '../core/content';
 import { link } from '../core/guard';
 import { libraryOf, licenceName, writeTo } from '../core/libraries';
@@ -18,7 +13,6 @@ import {
   kids,
   offline,
   patchState,
-  pieces,
   profile,
   refreshPieces,
   sessions,
@@ -43,7 +37,6 @@ import { warmUp } from '../score/client';
 import { engine } from '../audio/engine';
 import { out } from '../audio/out';
 import Asks from '../ui/Asks.vue';
-import Beat from '../ui/Beat.vue';
 import Cover from '../ui/Cover.vue';
 import ForWhom from '../ui/ForWhom.vue';
 import Unsure from '../ui/Unsure.vue';
@@ -51,17 +44,13 @@ import DrillCover from '../ui/DrillCover.vue';
 import KidCover from '../ui/KidCover.vue';
 import GameCards from '../ui/GameCards.vue';
 import Further from '../ui/Further.vue';
+import Facts from '../ui/Facts.vue';
 import Faint from '../ui/Faint.vue';
 import Icon from '../ui/Icon.vue';
-import KeySignature from '../ui/KeySignature.vue';
-import Level from '../ui/Level.vue';
 import PrintSheet from '../ui/PrintSheet.vue';
 import Stars from '../ui/Stars.vue';
 import Sheet from '../ui/Sheet.vue';
 const p = defineProps<{ card: PieceCard }>();
-/** what it was written for, if it was not for this */
-const origin = computed(() => first(p.card, info.value?.rights));
-const alike = computed(() => others(p.card, pieces.value));
 const info = shallowRef<PieceInfo>(),
   asking = shallowRef(false),
   st = computed(() => stateOf(p.card.id));
@@ -72,12 +61,7 @@ onMounted(() => {
   void read();
 });
 const hard = computed(() => (info.value ? hardest(st.value.heat, info.value.bars) : null));
-/** What makes it easy or hard besides the notes: how fast they come */
-const rush = computed(() => (info.value?.solo?.length ? Math.round(fastest(anatomy(info.value).long)) : 0));
 const mine = computed(() => sessions.value.filter((s) => s.piece === p.card.id));
-/** The one of the score that will be read, which some instruments have transposed */
-const keyName = computed(() => written(p.card.keyName, profile.value?.transpose ?? 0));
-const fifths = computed(() => signature(keyName.value));
 const stand = (
   x: { loop?: [number, number] | null; rate?: number; hand?: Ladder; listen?: boolean } = {},
 ) => {
@@ -104,6 +88,13 @@ const examinable = computed(() => Ear.possible && !p.card.made && !!info.value?.
   mark = computed(() => markOfWork(p.card.id)),
   open = ref(false),
   printing = ref(false);
+/** What one comes to do with it. It opens on what is done with the instrument */
+const TABS = { practise: 'Practise', work: 'The work', yours: 'How you are doing' } as const,
+  part = ref<keyof typeof TABS>('practise');
+watch(
+  () => p.card.id,
+  () => (part.value = 'practise'),
+);
 function perform() {
   settings.ear = true;
   stand({ rate: 1 });
@@ -196,6 +187,13 @@ async function remove() {
       ><span class="grow" /><button
         v-if="!kids"
         class="btn round soft"
+        :aria-label="t('Print it or save it as a PDF')"
+        @click="printing = true"
+      >
+        <Icon name="print" /></button
+      ><button
+        v-if="!kids"
+        class="btn round soft"
         :aria-pressed="st.fav"
         :aria-label="st.fav ? t('Remove from favourites') : t('Add to favourites')"
         @click="patchState(card.id, { fav: !st.fav })"
@@ -213,13 +211,6 @@ async function remove() {
     <div class="body mid">
       <h1>{{ card.title }}</h1>
       <p class="sub">{{ [folk(card) ? '' : t(card.composer), card.subtitle].filter(Boolean).join(' · ') }}</p>
-      <p v-if="origin" class="origin">
-        <Icon name="music" :size="18" />{{ t('Adaptation: the original is for {0}', t(origin)) }}
-      </p>
-      <p v-if="notable(card)" class="origin ver">
-        <Icon name="file" :size="18" />{{ t(notable(card))
-        }}{{ card.version?.kind === 'short' ? t(': only a part of the work') : '' }}
-      </p>
       <Faint />
       <template v-if="kids"
         ><Stars :n="st.stars" :size="54" class="st" />
@@ -235,6 +226,7 @@ async function remove() {
         <GameCards v-if="playable(card)" class="gms" :card="card"
       /></template>
       <template v-else>
+        <Facts :card="card" :info="info" />
         <div class="acts">
           <button class="btn main big" @click="stand()">
             <Icon name="play" :size="30" />{{ t('Play')
@@ -243,11 +235,11 @@ async function remove() {
             ></button
           ><button
             v-if="!card.made && (!info || info.solo.length)"
-            class="btn big soft hk"
+            class="btn soft hk"
             @click="stand({ listen: true })"
           >
             <Icon name="ear" />{{ t('Just listen to it') }}</button
-          ><button v-if="taste" class="btn big soft" :aria-pressed="tasting" @click="listen">
+          ><button v-if="taste" class="btn soft" :aria-pressed="tasting" @click="listen">
             <Icon :name="tasting ? 'pause' : 'speaker'" />{{
               tasting ? t('Stop the sample') : t('Hear a sample')
             }}
@@ -265,135 +257,93 @@ async function remove() {
             {{ t('Lesson: {0}', beyond.lesson.title) }}
           </button>
         </p>
-        <button v-if="teaching && !card.made" class="btn soft hard" :disabled="chosen" @click="study">
-          <Icon :name="chosen ? 'check' : 'class'" />{{
-            chosen ? t('It is the work of your class') : t('Study it in class')
-          }}
-        </button>
-        <div v-if="alike.length" class="rd vs">
-          <p class="dim">{{ t('Other versions of this work') }}</p>
-          <button v-for="c in alike" :key="c.id" class="btn soft" @click="go({ piece: c.id })">
-            {{ t(VERSIONS[c.version!.kind]) || c.title }}<Level :n="c.level" /><small class="num">{{
-              mmss(c.duration)
-            }}</small>
+        <div class="seg" role="group" :aria-label="t('What you want to see of it')">
+          <button v-for="(name, k) in TABS" :key="k" :aria-pressed="part === k" @click="part = k">
+            {{ t(name) }}
           </button>
         </div>
-        <GameCards v-if="playable(card)" class="gms" :card="card" />
-        <div v-if="!card.moves && info?.solo.length" class="rd">
-          <p class="dim">{{ t('First you read it, and then you play it') }}</p>
-          <button class="btn soft" @click="stand({ hand: 'rhythm' })">
-            <Icon name="metronome" />{{ t('Its rhythm, on the drum') }}</button
-          ><button class="btn soft" @click="stand({ hand: 'reading' })">
-            <Icon name="music" />{{ t('Its notes, on the keyboard') }}
+        <template v-if="part === 'practise'">
+          <button v-if="teaching && !card.made" class="btn soft hard" :disabled="chosen" @click="study">
+            <Icon :name="chosen ? 'check' : 'class'" />{{
+              chosen ? t('It is the work of your class') : t('Study it in class')
+            }}
           </button>
-        </div>
-        <button v-if="examinable" class="btn soft hard" @click="perform">
-          <Icon name="pencil" />{{ mark ? t('Play it again for a better mark') : t('Play it for a mark') }}
-        </button>
-        <button v-if="hard" class="btn soft hard" @click="stand({ loop: hard })">
-          <Icon name="loop" />{{
-            t('Practise bars {0}–{1}, the ones you repeat most', hard[0] + 1, hard[1] + 1)
-          }}
-        </button>
-        <button class="btn soft hard" @click="printing = true">
-          <Icon name="file" />{{ t('Print it or save it as a PDF') }}
-        </button>
-        <dl>
-          <div>
-            <dt>{{ t('Level') }}</dt>
-            <dd><Level :n="card.level" /> {{ t(LEVELS[card.level]) }}</dd>
-          </div>
-          <div>
-            <dt>{{ t('Length') }}</dt>
-            <dd class="num">{{ mmss(card.duration) }}</dd>
-          </div>
-          <div v-if="card.bpm">
-            <dt>{{ t('Speed') }}</dt>
-            <dd><Beat :of="card" /> {{ t(pace(pulses(card))).split(',')[0] }}</dd>
-          </div>
-          <div v-if="rush && card.made">
-            <dt>{{ t('Fast notes') }}</dt>
-            <dd>{{ t('up to {0} a second', rush) }}</dd>
-          </div>
-          <div v-if="card.keyName">
-            <dt>{{ t('Key') }}</dt>
-            <dd>{{ t(keyName) }}</dd>
-            <KeySignature v-if="fifths !== null" :fifths="fifths" />
-          </div>
-          <div v-if="mark">
-            <dt>{{ t('Your best mark') }}</dt>
-            <dd>
-              <button class="btn soft mk num" @click="open = true">
-                {{ figure(mark.mark) }} · {{ t(said(mark.mark)) }}
-              </button>
-            </dd>
-          </div>
-          <div v-if="st.best">
-            <dt>{{ t('Your best speed') }}</dt>
-            <dd class="num">
-              {{ Math.round((st.clean || st.best) * 100) }} %{{ st.clean ? ' ' + t('clean') : '' }}
-            </dd>
-          </div>
-          <div v-if="mine.length">
-            <dt>{{ t('You have practised') }}</dt>
-            <dd class="num">{{ t('{0} min', Math.max(1, Math.round(st.seconds / 60))) }}</dd>
-          </div>
-        </dl>
-        <template v-if="info"
-          ><p v-if="card.about ?? info.about" class="about">{{ card.about ?? info.about }}</p>
-          <Further :card="card" :rights="info.rights" />
-          <Asks v-if="info.solo?.length && !card.made" :of="info" :up="profile?.transpose ?? 0" />
-          <p v-if="card.alone && !card.made" class="dim">
-            {{ t('A score to play on your own: no accompaniment, and a metronome if you want it.') }}
-          </p>
-          <p v-if="info.round" class="dim rnd">
-            {{
-              t(
-                'It can be played round and round: at the end of bar {0} the band goes back to the beginning, without stopping, as many times as you like.',
-                Math.round(info.round.to / ((info.meter[0] * 4) / info.meter[1])),
-              )
+          <button v-if="hard" class="btn soft hard" @click="stand({ loop: hard })">
+            <Icon name="loop" />{{
+              t('Practise bars {0}–{1}, the ones you repeat most', hard[0] + 1, hard[1] + 1)
             }}
-            {{
-              info.round.coda === 'ours'
-                ? t(
-                    'What comes after it, only the last time, is an ending of our arrangement and not of the tune.',
-                  )
-                : ''
-            }}
+          </button>
+          <div v-if="!card.moves && info?.solo.length" class="rd">
+            <p class="dim">{{ t('First you read it, and then you play it') }}</p>
+            <button class="btn soft" @click="stand({ hand: 'rhythm' })">
+              <Icon name="metronome" />{{ t('Its rhythm, on the drum') }}</button
+            ><button class="btn soft" @click="stand({ hand: 'reading' })">
+              <Icon name="music" />{{ t('Its notes, on the keyboard') }}
+            </button>
+          </div>
+          <button v-if="examinable" class="btn soft hard" @click="perform">
+            <Icon name="pencil" />{{ mark ? t('Play it again for a better mark') : t('Play it for a mark') }}
+          </button>
+          <GameCards v-if="playable(card)" class="gms" :card="card" />
+        </template>
+        <template v-else-if="part === 'work'">
+          <template v-if="info"
+            ><p v-if="card.about ?? info.about" class="about">{{ card.about ?? info.about }}</p>
+            <Further :card="card" :rights="info.rights" />
+            <Asks v-if="info.solo?.length && !card.made" :of="info" :up="profile?.transpose ?? 0" />
+            <p class="dim small end">
+              {{ offline.has(card.id) ? t('Saved to play without a connection. ') : '' }}{{ t(info.rights) }}
+              {{ t(info.credits) }}
+            </p></template
+          >
+          <aside v-if="library" class="panel lib" :aria-label="t('Library')">
+            <p>
+              {{ t('From the library') }} <b>{{ library.name }}</b>
+            </p>
+            <p class="dim small">
+              {{
+                t(
+                  '{0} answers for it. Licence: {1}.',
+                  library.by,
+                  licenceName(info?.licence ?? library.licence),
+                )
+              }}
+            </p>
+            <p class="links">
+              <a v-if="source" :href="source.href" target="_blank" rel="noopener noreferrer"
+                >{{ t('Where the music comes from') }} <small>{{ source.host }}</small></a
+              ><a v-if="writeTo(library)" :href="writeTo(library)!" target="_blank" rel="noopener noreferrer"
+                >{{ t('Say that something is wrong') }}
+                <small>{{ link(library.contact)?.host ?? library.contact }}</small></a
+              >
+            </p>
+          </aside>
+        </template>
+        <template v-else>
+          <dl v-if="mark || st.best || mine.length">
+            <div v-if="mark">
+              <dt>{{ t('Your best mark') }}</dt>
+              <dd>
+                <button class="btn soft mk num" @click="open = true">
+                  {{ figure(mark.mark) }} · {{ t(said(mark.mark)) }}
+                </button>
+              </dd>
+            </div>
+            <div v-if="st.best">
+              <dt>{{ t('Your best speed') }}</dt>
+              <dd class="num">
+                {{ Math.round((st.clean || st.best) * 100) }} %{{ st.clean ? ' ' + t('clean') : '' }}
+              </dd>
+            </div>
+            <div v-if="mine.length">
+              <dt>{{ t('You have practised') }}</dt>
+              <dd class="num">{{ t('{0} min', Math.max(1, Math.round(st.seconds / 60))) }}</dd>
+            </div>
+          </dl>
+          <p v-else class="dim">
+            {{ t('Here you will see how you are getting on with it, once you have played it.') }}
           </p>
-          <p v-if="card.duo" class="dim">
-            {{ t('For two: choose which part you play, and the other one plays along.') }}
-          </p>
-          <p v-else-if="info.parts?.length" class="dim">
-            {{ t('Playing with you: {0}.', info.parts.map((x) => t(x).toLowerCase()).join(', ')) }}
-          </p>
-          <p class="dim small end">
-            {{ offline.has(card.id) ? t('Saved to play without a connection. ') : '' }}{{ t(info.rights) }}
-            {{ t(info.credits) }}
-          </p></template
-        >
-        <aside v-if="library" class="panel lib" :aria-label="t('Library')">
-          <p>
-            {{ t('From the library') }} <b>{{ library.name }}</b>
-          </p>
-          <p class="dim small">
-            {{
-              t(
-                '{0} answers for it. Licence: {1}.',
-                library.by,
-                licenceName(info?.licence ?? library.licence),
-              )
-            }}
-          </p>
-          <p class="links">
-            <a v-if="source" :href="source.href" target="_blank" rel="noopener noreferrer"
-              >{{ t('Where the music comes from') }} <small>{{ source.host }}</small></a
-            ><a v-if="writeTo(library)" :href="writeTo(library)!" target="_blank" rel="noopener noreferrer"
-              >{{ t('Say that something is wrong') }}
-              <small>{{ link(library.contact)?.host ?? library.contact }}</small></a
-            >
-          </p>
-        </aside>
+        </template>
       </template>
     </div>
     <PrintSheet v-if="printing" :card="card" @close="printing = false" />
@@ -447,11 +397,23 @@ h1 {
 .acts {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
-  margin: 24px 0 14px;
+  gap: 10px;
+  margin: 18px 0 14px;
+}
+.acts .btn {
+  flex: 1 1 130px;
+  min-width: 0;
+  padding-inline: 10px;
+  white-space: normal;
 }
 .acts .big {
   flex: 1 1 190px;
+}
+:not(.kids) > .pc .acts .main {
+  flex-basis: 100%;
+}
+.seg {
+  margin: 22px 0 16px;
 }
 .at {
   font: 600 17px var(--body);
@@ -500,16 +462,6 @@ dd {
   display: flex;
   align-items: center;
   gap: 8px;
-}
-.origin {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  margin-top: 10px;
-  padding: 7px 14px;
-  border-radius: 14px;
-  background: var(--card2);
-  font-weight: 600;
 }
 .about {
   font-size: 18px;

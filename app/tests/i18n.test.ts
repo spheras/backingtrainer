@@ -93,7 +93,14 @@ describe('the two languages', () => {
   });
 });
 const C = 'public/content',
-  /** Words that both languages share */ SAME = new Set(['Sonatas', 'Piano', 'Oboe', 'Violas', 'Marimba', 'Tuba']);
+  /** Words that both languages share */ SAME = new Set([
+    'Sonatas',
+    'Piano',
+    'Oboe',
+    'Violas',
+    'Marimba',
+    'Tuba',
+  ]);
 describe.skipIf(!existsSync(`${C}/index.json`))('the pieces', () => {
   const index = JSON.parse(readFileSync(`${C}/index.json`, 'utf8')).pieces as {
       id: string;

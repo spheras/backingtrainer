@@ -353,8 +353,8 @@ def rounds(a):
     a.enter()
     a.open("Greensleeves", stand=False)
     g = a.g
-    assert "al acabar el compás 36" in g.inner_text(".rnd") and "nuestro arreglo" in g.inner_text(".rnd")
-    g.locator(".rnd").scroll_into_view_if_needed()
+    g.click(".fx .round")
+    assert "al acabar el compás 36" in g.inner_text(".say") and "nuestro arreglo" in g.inner_text(".say")
     a.shot("rounds-page")
     g.click(".acts .main")
     a.ready()
@@ -493,7 +493,7 @@ def everything(a):
         if no.isdigit():
             a.g.click(f'.it:has(b:text-is("{name}"))')
             a.g.click(f".mv >> nth={int(no) - 1}")
-            a.g.wait_for_selector("dl")
+            a.g.wait_for_selector(".fx")
         else:
             a.g.click(f'.it:has(b:text-is("{p["title"]}")):has-text("{p["subtitle"]}")')
         a.g.wait_for_selector(".pc h1")
@@ -522,7 +522,7 @@ def everything(a):
         if why:
             bad.append((p["id"], why, r))
         a.g.click(".top [aria-label=Volver]")
-        a.g.wait_for_selector(".pc dl")
+        a.g.wait_for_selector(".pc .fx")
         a.g.click(".pc [aria-label=Volver]")
         if no.isdigit():
             a.g.wait_for_selector(".mv")
@@ -819,6 +819,7 @@ def offline(a):
     a.enter()
     a.open("Martinillo")
     a.g.go_back()
+    a.g.click(".pc .seg >> text=La obra")
     a.g.wait_for_selector(".pc >> text=Guardada para tocar sin conexión")
     a.g.evaluate("navigator.serviceWorker.ready.then(() => 1)")
     time.sleep(4)
@@ -2264,19 +2265,32 @@ def versions(a):
     g = a.g
     g.set_viewport_size({"width": 390, "height": 780})
     a.open("Canon en Re", stand=False)
-    g.locator(".vs").scroll_into_view_if_needed()
+    g.wait_for_selector(".fx .versions")
+    time.sleep(0.8)  # the page is still coming in
+    says = g.locator(".fx .g button")
+    assert says.count() >= 7 and min(says.nth(k).bounding_box()["height"] for k in range(says.count())) >= 40
+    assert g.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    a.shot("versions-page")
+    for x in says.all():  # each one says what it is, and only one at a time
+        x.click()
+        assert len(g.inner_text(".fx .say")) > 10 and g.locator(".fx .say").count() == 1
     a.shot("versions-canon")
-    b = g.locator(".vs button")
+    b = g.locator(".say button")
     assert b.count() == 1 and "Versión fácil" in b.inner_text() and b.bounding_box()["height"] >= 40
     b.click()
     g.wait_for_selector("h1:has-text('Canon, versión fácil')")
-    assert "Canon en Re" in g.inner_text(".vs")
+    g.click(".fx .versions")
+    assert "Canon en Re" in g.inner_text(".say")
     g.click("[aria-label=Volver]")
     g.wait_for_selector("h1:has-text('Canon en Re')")
     g.click("[aria-label=Volver]")
     a.open("Largo del Nuevo Mundo", stand=False)
-    assert "solo una parte de la obra" in g.inner_text(".origin.ver") and not g.locator(".vs").count()
+    g.click(".fx .versions")
+    assert "solo una parte de la obra" in g.inner_text(".say") and not g.locator(".say button").count()
     a.shot("versions-largo")
+    for name in ("La obra", "Tu avance", "Practicar"):
+        g.click(f".pc .seg >> text={name}")
+        a.shot("versions-" + name.lower().replace(" ", "-"))
     g.click("[aria-label=Volver]")
     g.wait_for_selector("[data-id=largo-nuevo-mundo] .kind")
     a.shot("versions-list")
@@ -2438,11 +2452,11 @@ def work(a):
     g.wait_for_selector(".n.ok")
     assert "1 de 3" in g.inner_text("h2") and g.locator(".n.ok").count() == 1
     g.click(".mv >> nth=2")
-    g.wait_for_selector("dl")
+    g.wait_for_selector(".fx")
     g.click(".acts .main")
     a.ready()
     g.go_back()
-    g.wait_for_selector("dl")
+    g.wait_for_selector(".fx")
     g.go_back()
     g.wait_for_selector(".mv")
     g.click('[aria-label="Añadir a favoritas"]')
@@ -2537,6 +2551,7 @@ def further(a):
         "[...document.querySelectorAll('.fu a')].map(x => [decodeURIComponent(x.href), x.rel, x.target, x.getBoundingClientRect().height, x.innerText])"
     )
     a.open("Para Elisa", stand=False)
+    g.click(".pc .seg >> text=La obra")
     g.wait_for_selector(".fu a")
     l = links()
     assert len(l) == 2 and l[0][0] == "https://es.wikipedia.org/wiki/Para_Elisa", l
@@ -2553,6 +2568,7 @@ def further(a):
     a.shot("further-phone")
     g.evaluate("history.back()")
     a.open("Londonderry Air", stand=False)
+    g.click(".pc .seg >> text=La obra")
     g.wait_for_selector(".fu a")
     assert "en.wikipedia" in links()[0][0] and "en inglés" in links()[0][4], links()
     kid = App(PLAYWRIGHT, locale="es-ES")
@@ -2728,7 +2744,7 @@ def head(a, i):
 def paper(a):
     "a score on paper: as a PDF and to the printer, from its page and from the stand, with the marks and the names of the notes if they are wanted"
     g = a.g
-    ASK = "text=Imprimir o guardar en PDF"
+    ASK = '[aria-label="Imprimir o guardar en PDF"], button:has-text("Imprimir o guardar en PDF")'
 
     def made():
         g.wait_for_selector(
@@ -3424,6 +3440,7 @@ def libraries(a):
 
     def play(seconds=1):
         g.locator(f'section:has(h2:has-text("{NAME}")) .c:has-text("{TITLE}")').click()
+        g.click(".pc .seg >> text=La obra")
         g.wait_for_selector(".lib")
         a.shot("lib-piece")
         g.click(".acts .main")
@@ -3554,6 +3571,7 @@ def libraries(a):
     g.wait_for_selector(row)
     home()
     g.locator(f'section:has(h2:has-text("{NAME}")) .c:has-text("{TITLE}")').click()
+    g.click(".pc .seg >> text=Tu avance")
     g.wait_for_selector("text=Has practicado")
     g.go_back()
     g.wait_for_selector(".hero")
@@ -6310,7 +6328,7 @@ def private(a):
     a.g.mouse.click(*head(a, 4)[:2])
     a.g.click(".tray >> text=Listo")
     a.g.click(".top [aria-label=Volver]")
-    a.g.wait_for_selector(".pc dl")
+    a.g.wait_for_selector(".pc .fx")
     a.g.click(".acts .main")
     a.ready()
     time.sleep(0.4)

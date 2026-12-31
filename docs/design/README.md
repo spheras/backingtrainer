@@ -25,6 +25,7 @@ Research and proposals written before the code. They say what was considered and
 | [live-ear.md](live-ear.md) | Lighting up the right notes while playing | Proposed; after the repair of the ear |
 | [annotations.md](annotations.md) | Writing on the score | Step 1 (stamps) built; the rest, not started |
 | [repositories.md](repositories.md) | Libraries of pieces made by other people | Built, except the directory (step 3): see [make-a-library.md](../make-a-library.md) and “Libraries of other people” in [architecture.md](../architecture.md). They are called libraries, and `repository.json` became `library.json` |
+| [piece-page.md](piece-page.md) | The page of a piece: icons that say what it is like, and three parts | Built |
 | [further.md](further.md) | Reading about a work and hearing others play it, outside the app | Built |
 | [orchestrations.md](orchestrations.md) | Accompaniments written by hand instead of worked out from the chords: how, and the register of which come next | In progress, one by one |
 | [repertoire.md](repertoire.md) | Forty finds of free flute music, ranked | First batch chosen |
