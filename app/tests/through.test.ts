@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { apart, isLate } from '../src/core/through';
+import { apart, isLate, worthSaying } from '../src/core/through';
 import type { Speaker } from '../src/core/types';
 
 const device = (x: Partial<Speaker> = {}): Speaker => ({
@@ -9,6 +9,15 @@ const device = (x: Partial<Speaker> = {}): Speaker => ({
   ...x,
 });
 describe('which speaker is sounding', () => {
+  it('nobody who said that it sounds through the device itself is told that it is late', () => {
+    const own = device(),
+      far = { id: 'wireless', name: 'Bluetooth speaker', delay: 0.3 };
+    expect(worthSaying([own, far], own, 0.4, 0.04)).toBe(false);
+    expect(worthSaying([own, far], far, 0.4, 0.3)).toBe(true);
+    // Nobody has been asked: only what no device takes
+    expect(worthSaying([own], own, 0.12, 0.04)).toBe(false);
+    expect(worthSaying([own], own, 0.4, 0.04)).toBe(true);
+  });
   it('a long delay put down to the device goes to a speaker of its own, which stays chosen', () => {
     const x = apart([device({ delay: 0.2, byEar: true })], 'device');
     expect(x.speaker).toBe('wireless');

@@ -667,6 +667,8 @@ export const ES: Record<string, string> = {
     'Baja un poco y deja que las notas lleguen solas.',
   'Once more at the same speed is usually enough.': 'Una vuelta más a la misma velocidad suele bastar.',
   'Again at {0}%': 'Otra vez al {0} %',
+  'Back to the score': 'Volver a la partitura',
+  'More options': 'Más opciones',
   'See the slips on the score': 'Ver los fallos en la partitura',
   'Repeat bars {0}–{1}': 'Repetir los compases {0}–{1}',
   'Next: {0}': 'Siguiente: {0}',

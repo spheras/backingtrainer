@@ -29,7 +29,7 @@ import { lang, speak, t } from './i18n';
 import { weigh } from './latency';
 import { profileNow, speakerNow } from './once';
 import { home, route, tab } from './nav';
-import { apart, isLate } from './through';
+import { apart, isLate, worthSaying } from './through';
 
 const DEFAULTS: Settings = {
   lang: 'auto',
@@ -249,8 +249,9 @@ export function timeSpeaker(loop: number, lag: number, said: number, quiet = fal
     x = weigh({ loop, lag, said, byEar: !!s.byEar, mic: settings.micTakes });
   if (x.is === 'learnt') settings.micTakes = x.mic;
   if (quiet) return;
-  if (x.is === 'late') lateSpeaker(x.real, lag);
-  else if (x.is === 'doubt' && !s.doubted) {
+  if (x.is === 'late') {
+    if (worthSaying(settings.speakers, s, x.real, lag)) lateSpeaker(x.real, lag);
+  } else if (x.is === 'doubt' && !s.doubted && worthSaying(settings.speakers, s, loop - said, lag)) {
     s.doubted = true;
     toast(
       t('Your speaker may not go with the score. Set it once by ear, and from then on I will know'),

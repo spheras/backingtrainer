@@ -290,7 +290,18 @@ def finish(a):
     assert a.db("sessions")[0]["rating"] == "clean"
     st = a.db("states")[0]
     assert st["clean"] == 1.3 and st["stars"] == 3 or st["stars"] == 2, st
-    a.g.click(".res .quiet")
+    # From the end one can go back to the score, and play it again just as it was
+    texts = a.g.locator(".res .acts .btn").all_inner_texts()
+    assert [x.strip() for x in texts][:2] == ["Otra vez", "Volver a la partitura"] and len(texts) <= 3, texts
+    was = a.st()["rate"]
+    a.g.click('.res >> text="Otra vez"')
+    a.wait("__stand.s.phase === 'playing'", 14)
+    assert a.st()["rate"] == was
+    a.g.wait_for_selector(".res", timeout=60000)
+    a.g.keyboard.press("Escape")
+    a.g.wait_for_selector(".res", state="detached")
+    assert a.g.locator(".stand").count(), "it is still the score"
+    a.g.click("[aria-label=Volver]")
     a.g.wait_for_selector(".pc")
     a.g.click("[aria-label=Volver]")
     a.g.wait_for_selector("nav")
@@ -445,7 +456,7 @@ def rounds_held(a):
     "a tune whose last note is held over the place where it goes back comes round as well"
     a.enter()
     g = a.g
-    for name, last in (("Londonderry", 25), ("Noche de paz", 51), ("Adeste fideles", 41), ("La feria de Scarborough", 39)):
+    for name, last in (("Londonderry", 25), ("Noche de paz", 51), ("Adeste fideles", 41), ("La feria de Scarborough", 39), ("Oda a la alegría", 25), ("Minueto en Sol", 34)):
         a.open(name, stand=False)
         assert "Con orquesta" in g.inner_text(".fx") and "Por vueltas" in g.inner_text(".fx")
         g.click(".acts .main")
@@ -1370,12 +1381,14 @@ def ear(a):
     mark = a.g.inner_text(".res .mk b")
     assert 5 <= float(mark.replace(",", ".")) < 10, mark
     # Listening from there, one comes back there
+    a.g.click(".res >> text=Más opciones")
     a.g.click('.res >> text="Escucharme"')
     a.wait('__stand.s.where && __stand.s.where.state == "play"')
     a.g.evaluate("__stand.pause()")
     a.g.click('text="Ya me he escuchado"')
     a.g.wait_for_selector(".res .pc")
-    a.g.click("text=Ver los fallos")
+    a.g.click(".res .x")
+    a.g.wait_for_selector(".res", state="detached")
     a.wait(
         '__stand.told().filter(t => t.h.v == "wrong" || t.h.v == "missing").length == 4 && document.querySelectorAll(".pen path").length >= 4',
         8,
@@ -4048,6 +4061,7 @@ def teacher(a):
     a.shot("ask")
     g.click(".res >> text=Con algún fallo")
     a.shot("remark")
+    assert g.evaluate("(r => r.left >= 0 && r.right <= innerWidth)(document.querySelector('.res .box').getBoundingClientRect())"), "it is wider than the screen"
     # An exercise with slips is played again just the same; and one can always go on
     assert "Casi" in g.inner_text(".tch"), g.inner_text(".tch")
     assert "Otra vez al" in g.inner_text(".res .main")

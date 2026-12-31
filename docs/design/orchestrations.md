@@ -60,7 +60,7 @@ A short piece ends when one begins to enjoy it. With `ROUND = (36, 4)` in its fi
 | A tune with an ending of our arrangement (`greensleeves`) | Before the ending, once the tune has closed |
 | Verses that end with no coda (`amazing-grace`) | After the last note; the band needs a way back written for it, and perhaps an ending of its own for the last time |
 | Variations over a bass that never stops (`canon-pachelbel`) | After the last one, where the bass begins again: to the beginning, that grows again from the bass alone. Going back to one of the variations, and not to the beginning, is not made in the app |
-| A dance of repeated parts | Where who plays it goes back: to its first part |
+| A dance of repeated parts | Where who plays it goes back: to its first part. If the first part comes again at the end, that is the ending of the last time, and no bars are added (`minueto-sol`) |
 | A whole work of a composer, a study, an exercise | Never. Only the repeats that are written |
 
 **A song, a carol, a dance or a short tune goes round; a whole work of a composer, a study or a sonata does not.** When a piece is written again, that question is not left for later: `londonderry` was, and it was the only one of its kind that did not come back.
@@ -109,8 +109,8 @@ First what is most known and most worth playing on a flute, in order of importan
 
 | | Pieces |
 |---|---|
-| Written | `greensleeves`, `londonderry`, `canon-pachelbel`, `amazing-grace`, `la-manana`, `rey-montana`, `largo-nuevo-mundo`, `jesus-alegria`, `noche-de-paz`, `adeste`, `campana-sobre-campana`, `scarborough-fair` |
-| Next, in this order | `oda-alegria`, `nana-brahms`, `para-elisa`, `minueto-sol`, `when-the-saints`, `swan-lake-theme`, `habanera`, `blue-danube` |
+| Written | `greensleeves`, `londonderry`, `canon-pachelbel`, `amazing-grace`, `la-manana`, `rey-montana`, `largo-nuevo-mundo`, `jesus-alegria`, `noche-de-paz`, `adeste`, `campana-sobre-campana`, `scarborough-fair`, `oda-alegria`, `nana-brahms`, `minueto-sol` |
+| Next, in this order | `para-elisa`, `when-the-saints`, `swan-lake-theme`, `habanera`, `blue-danube` |
 | After them | the rest of *Great melodies* and *Songs of the world*; *Ireland and Scotland* and *Dances* (small bands, and not an orchestra); *Christmas*, before December; *Early music* (period instruments) |
 | At the end, if at all | *Party*, *Warm-ups*, *First steps* |
 
@@ -120,14 +120,14 @@ Of the next ones, these look shortened (bars here; what is missing, to be confir
 
 ## Recordings whose pulse still moves
 
-All the accompaniments of our own are going to be recorded again, little by little, and each one leaves with three things done: **a better band**, **the answer to whether it goes round**, and **a still pulse**. These 136 are the ones that still slow down in the middle; take each out of the list in the commit that records it again (`bt.check` knows them too: error `pulse`).
+All the accompaniments of our own are going to be recorded again, little by little, and each one leaves with three things done: **a better band**, **the answer to whether it goes round**, and **a still pulse**. These 134 are the ones that still slow down in the middle; take each out of the list in the commit that records it again (`bt.check` knows them too: error `pulse`).
 
 The *Concert songs* keep the piano of their composer and do not go round: they only have to be recorded again.
 
 - **Concert songs** (42): `a-la-musica`, `acorde-perdido`, `caminar`, `cancion-marinero`, `cancion-mayo`, `cancion-pastor`, `canto-caminante`, `dedicatoria`, `diva-imperio`, `domingo`, `doncella-lodi`, `eres-el-reposo`, `flor-de-loto`, `flores-primavera`, `golondrinas-brahms`, `habanera-viardot`, `herrero`, `je-te-veux`, `junto-al-mar`, `lorelei`, `marmota`, `nana-arroyo`, `nana-cornelius`, `nana-escocesa`, `no-guardo-rencor`, `noche-de-luna`, `nogal`, `nunca-dijo`, `organillero`, `pastoral-haydn`, `pescadora`, `rosas-palidas`, `saludo-manana`, `serenata-schubert`, `serenata-shakespeare`, `si-amas-belleza`, `suenos-wagner`, `tras-un-sueno`, `trucha`, `una-nota`, `venecia`, `violetas`
 - **Christmas** (39): `acebo-hiedra`, `angel-del-cielo`, `angeles-campos`, `antorcha`, `arbol-navidad`, `buey-burro`, `cabeza-jabali`, `cae-la-nieve`, `campanita`, `ciudad-david`, `deck-the-halls`, `ding-dong`, `dios-os-guarde`, `dulces-campanas`, `en-belen`, `estrella-belen`, `first-noel`, `gloucester`, `ha-brotado`, `ha-nacido`, `hator`, `hija-sion`, `in-dulci-jubilo`, `jose-querido`, `maria-espinos`, `mesias`, `nanita-nana`, `noel-holmes`, `o-du-frohliche`, `oh-salvador`, `quieto`, `song-of-the-birds`, `tannenbaum`, `todos-los-anos`, `tres-reyes`, `tu-bajas`, `venid-ninos`, `venid-pastores`, `virgen-lavando`
 - **Songs of the world** (24): `aguas-tyne`, `agur-jaunak`, `aloha-oe`, `anita`, `arirang`, `buena-luna`, `daisy`, `fado-coimbra`, `labrador`, `lavanda`, `llego-mayo`, `maitia`, `pensamientos`, `rosa-silvestre`, `sakura`, `santa-lucia`, `si-fuera-pajaro`, `taberna`, `tambor-rey`, `tierra-hermosa`, `trigueira`, `varmland`, `viento-primavera`, `viento-sur`
-- **Great melodies** (9): `allegretto-beethoven`, `barcarolle`, `emperor-hymn`, `habanera`, `minueto-sol`, `nana-brahms`, `para-elisa`, `pomp-and-circumstance`, `swan-lake-theme`
+- **Great melodies** (7): `allegretto-beethoven`, `barcarolle`, `emperor-hymn`, `habanera`, `para-elisa`, `pomp-and-circumstance`, `swan-lake-theme`
 - **Ireland and Scotland** (9): `auld-lang-syne`, `bonnie-dundee`, `camino-dundee`, `endearing`, `hector`, `kelvingrove`, `planxty-irwin`, `scots-wha-hae`, `ye-banks`
 - **Early music** (8): `agujero-muro`, `canon-easy`, `droemte-mig`, `greensleeves-easy`, `hombre-armado`, `mas-vale-trocar`, `santo-dios`, `sarabande-handel`
 - **Party** (3): `cucaracha`, `cumpleanos`, `mananitas`

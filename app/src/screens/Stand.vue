@@ -2700,6 +2700,11 @@ function key(ev: KeyboardEvent) {
     proceed();
     return;
   }
+  if (done.value && ev.key === 'Escape') {
+    ev.preventDefault();
+    done.value = null;
+    return;
+  }
   if (jot.on && !sheet.value && jot.key(ev)) {
     ev.preventDefault();
     return;

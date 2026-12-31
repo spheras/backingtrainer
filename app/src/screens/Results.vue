@@ -44,6 +44,8 @@ const pct = computed(() => Math.round(p.session.rate * 100)),
   stars = computed(() => starsFor(p.session)),
   mine = ref<Rating | null>(p.session.rating ?? null),
   yes = ref(false),
+  /** what is done less often is behind a button: they were so many that nobody found the way back to the score */ more =
+    ref(false),
   /** the microphone was on, and nothing says that anybody played */ silent = computed(
     () => !!p.report?.nobody && !yes.value && !mine.value,
   );
@@ -110,6 +112,18 @@ function obey() {
   } else if (o.do === 'bars') emit('again', o.rate, o.bars);
   else emit('again', o.rate);
 }
+/** The teacher asks for the same that the plain button does */
+const same = computed(() => said.value?.do === 'again' && Math.abs(said.value.rate - p.session.rate) < 0.005),
+  /** another speed, unless it is the one that the teacher asks for */ other = computed(
+    () =>
+      Math.abs(after.value - p.session.rate) >= 0.005 &&
+      !(said.value?.do === 'again' && Math.abs(said.value.rate - after.value) < 0.005),
+  ),
+  bars = computed(() => !!hard.value && mine.value !== 'clean' && said.value?.do !== 'bars'),
+  /** an exercise leads to the next one; from a piece, one goes on to another less often */ onward = computed(
+    () => !p.lesson && !!p.next && mine.value === 'clean' && p.lesson === undefined,
+  ),
+  extras = computed(() => other.value || bars.value || p.kept || !!p.taken || (onward.value && work.value));
 /** What the teacher makes of it, or what the app says without one */
 const advice = computed(() =>
   !mine.value
@@ -144,6 +158,14 @@ function follow() {
 <template>
   <div class="res" role="dialog" aria-modal="true" :aria-label="t('End of the piece')">
     <div class="box">
+      <button
+        v-if="!(kids && teaching && lesson !== undefined)"
+        class="x"
+        :aria-label="t('Back to the score')"
+        @click="emit('look')"
+      >
+        <Icon name="close" />
+      </button>
       <template v-if="kids && teaching && lesson !== undefined">
         <Stars :n="stars" :size="72" pop />
         <Teacher class="kt" :text="cheer" pose="clap" stage />
@@ -253,46 +275,51 @@ function follow() {
             <button v-if="said" class="btn main" @click="obey">
               <Icon :name="SIGNS[said.do]" />{{ command(said, lesson) }}
             </button>
-            <button
-              v-if="said?.do !== 'again'"
-              class="btn"
-              :class="said ? 'soft' : 'main'"
-              @click="emit('again', after)"
-            >
-              <Icon name="play" />{{ t('Again at {0}%', Math.round(after * 100)) }}
+            <button v-if="!same" class="btn" :class="said ? 'soft' : 'main'" @click="emit('again')">
+              <Icon name="play" />{{ t('Again') }}
             </button>
-            <button v-if="heard && heard.wrong + heard.missing" class="btn soft" @click="emit('look')">
-              <Icon name="text" />{{ t('See the slips on the score') }}
+            <button class="btn soft" @click="emit('look')">
+              <Icon name="copies" />{{
+                heard && heard.wrong + heard.missing
+                  ? t('See the slips on the score')
+                  : t('Back to the score')
+              }}
             </button>
-            <button v-if="kept" class="btn soft" @click="emit('listen')">
-              <Icon name="ear" />{{ t('Listen to myself') }}
+            <button v-if="onward && !work" class="btn soft" @click="follow">
+              {{ t('Next: {0}', next!.title) }}
             </button>
-            <button
-              v-if="hard && mine !== 'clean' && said?.do !== 'bars'"
-              class="btn soft"
-              @click="emit('again', undefined, hard)"
-            >
-              <Icon name="loop" />{{ t('Repeat bars {0}–{1}', hard[0] + 1, hard[1] + 1) }}
+            <button v-if="extras" class="btn quiet" :aria-expanded="more" @click="more = !more">
+              {{ more ? t('Less') : t('More options') }}
             </button>
-            <button v-if="lesson && said?.do !== 'on'" class="btn soft" @click="start(lesson, true)">
-              <Icon name="class" />{{ t('Go on with the class: {0}', lesson.title) }}
-            </button>
-            <button
-              v-else-if="next && mine === 'clean' && lesson === undefined"
-              class="btn soft"
-              @click="follow"
-            >
-              {{ t('Next: {0}', next.title) }}
-            </button>
+            <template v-if="more">
+              <button v-if="other" class="btn soft" @click="emit('again', after)">
+                <Icon name="play" />{{ t('Again at {0}%', Math.round(after * 100)) }}
+              </button>
+              <button v-if="bars" class="btn soft" @click="emit('again', undefined, hard!)">
+                <Icon name="loop" />{{ t('Repeat bars {0}–{1}', hard![0] + 1, hard![1] + 1) }}
+              </button>
+              <button v-if="kept" class="btn soft" @click="emit('listen')">
+                <Icon name="ear" />{{ t('Listen to myself') }}
+              </button>
+              <button v-if="taken" class="btn soft" @click="emit('save')">
+                <Icon name="download" />{{ t('Save the recording') }}
+              </button>
+              <button v-if="onward && work" class="btn soft" @click="follow">
+                {{ t('Next: {0}', next!.title) }}
+              </button>
+            </template>
           </div></template
         >
         <button v-if="kept && !mine" class="btn soft" @click="emit('listen')">
           <Icon name="ear" />{{ t('Listen to myself') }}
         </button>
-        <button v-if="taken" class="btn soft" @click="emit('save')">
+        <button v-if="taken && !mine" class="btn soft" @click="emit('save')">
           <Icon name="download" />{{ t('Save the recording') }}
         </button>
-        <button class="btn quiet" @click="emit('leave')">
+        <button v-if="lesson && said && said.do !== 'on'" class="btn quiet" @click="start(lesson, true)">
+          {{ t('Go on with the class: {0}', lesson.title) }}
+        </button>
+        <button v-else class="btn quiet" @click="emit('leave')">
           {{ lesson === undefined ? t('Leave') : t('Back to class') }}
         </button>
       </template>
@@ -304,6 +331,7 @@ function follow() {
   position: absolute;
   inset: 0;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   place-items: center;
   padding: 16px;
   background: #04101573;
@@ -311,7 +339,19 @@ function follow() {
   color: var(--ink);
   overflow: auto;
 }
+.x {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--dim);
+}
 .box {
+  position: relative;
   background: var(--bg2);
   border-radius: 32px;
   padding: 32px 28px 22px;
@@ -334,8 +374,14 @@ h2 {
   flex-direction: column;
   align-items: stretch;
 }
-.col .btn {
+.box > h2:first-of-type,
+.box > .pc {
+  padding-inline: 30px;
+}
+.col .btn,
+.box > .btn {
   white-space: normal;
+  height: auto;
   padding-block: 10px;
 }
 .res .btn.soft {
