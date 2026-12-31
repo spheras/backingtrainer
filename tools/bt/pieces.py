@@ -481,8 +481,8 @@ add(
     style="hymn",
     rubato=0,
     ritard=3,
-    subtitle="Symphony No. 9, arrangement",
-    about="The famous cor anglais solo, written in New York in 1893 while longing for Bohemia. Long notes and plenty of air.",
+    subtitle="Symphony No. 9 · its tune",
+    about="The famous cor anglais solo, written in New York in 1893 while longing for Bohemia. Long notes and plenty of air. Here is only the tune: the whole movement lasts eleven minutes.",
     melody=J(
         [
             rest(8),
@@ -490,10 +490,21 @@ add(
             "E5:1.5 G5:.5 G5:2 | F#5:1 D5 E5:2 | E5:1.5 G5:.5 F#5:1 D5 | E5:4",
             "E5:1.5 G5:.5 G5:2 | F#5:1 D5 E5:2 | E5:1.5 G5:.5 F#5:1 D5 | E5:2 D5",
             g1 + "G4:8",
+            rest(16),
         ]
     ),
-    chords=J(["G | D7", hA + "G", "C | D Em | C D | Em", "C | D Em | C D | Em D7", hA + "G", "G"]),
-    sections=[S(2, 0), S(8, 1), S(8, 3), S(8, 2), S(1, 1)],
+    chords=J(
+        [
+            "Eb | Cm",
+            hA + "G",
+            "C | D Em | C D | Em",
+            "C | D Em | C D | Em D7",
+            hA + "G",
+            "G",
+            "Bb | E | Eb Cm | G",
+        ]
+    ),
+    sections=[S(2, 0), S(8, 1), S(8, 3), S(8, 2), S(1, 1), S(4, 0)],
     palette=EARTH,
     ambience="fireflies",
     fire=(14,),

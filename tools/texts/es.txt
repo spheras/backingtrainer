@@ -184,7 +184,7 @@ reyes-magos-marcha|La marcha de los Reyes Magos|Popular de Provenza|Esta mañana
 venid-pastores|Venid, pastores|Kommet, ihr Hirten|Un villancico de Bohemia con aire de danza y sonido de gaita.
 tres-barcos|Vi venir tres barcos|I Saw Three Ships|Tres barcos entran a puerto la mañana de Navidad. Un villancico inglés que se mueve como el mar.
 when-the-saints|When the Saints|Con solo escrito|Tema, un solo escrito nota a nota y tema otra vez, como en un club. Las corcheas van con swing.
-largo-nuevo-mundo|Largo del Nuevo Mundo|Sinfonía n.º 9, adaptación|El famoso solo de corno inglés, escrito en Nueva York en 1893 con nostalgia de Bohemia. Notas largas y mucho aire.
+largo-nuevo-mundo|Largo del Nuevo Mundo|Sinfonía n.º 9 · su melodía|El famoso solo de corno inglés, escrito en Nueva York en 1893 con nostalgia de Bohemia. Notas largas y mucho aire. Aquí está solo la melodía: el movimiento entero dura once minutos.
 nana-brahms|Nana|Canción de cuna, op. 49 n.º 4|Brahms la escribió para el bebé de una amiga. Toca como si no quisieras despertar a nadie.
 oda-alegria|Oda a la alegría|De la Novena sinfonía|Beethoven estaba completamente sordo cuando la escribió. Hoy es el himno de Europa.
 canon-pachelbel|Canon en Re|El violín te imita|El bajo repite las mismas ocho notas de principio a fin. Un violín va cuatro compases por detrás tocando lo que tú acabas de tocar.

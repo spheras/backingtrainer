@@ -5,6 +5,9 @@ import type { Skill, Traits } from './skills';
 export type Ambience = 'fireflies' | 'stars' | 'snow' | 'petals' | 'bubbles' | 'confetti' | 'sparks' | 'none';
 
 /** What the library needs to know about a piece */
+/** Which one of the versions of a work it is (core/versions.ts) */
+export type Version = 'easy' | 'short' | 'main' | 'whole';
+
 export interface PieceCard {
   id: string;
   title: string;
@@ -35,6 +38,10 @@ export interface PieceCard {
   /** an exercise that the app writes itself (core/drills.ts) */ made?: boolean;
   /** two voices and no recording: one is for the player, the other is played on the spot */ duo?: boolean;
   /** it can be played round and round (`round`, in its page) */ rounds?: boolean;
+  /** if its work has several, or if it is only a part of it: `of` is the same in all of them */ version?: {
+    of: string;
+    kind: Version;
+  };
   /** in the language in use */ about?: string;
   /** when that is not English: how it is called in English */ en?: string;
   /** and the same, its title and its subtitle apart */ was?: [title: string, subtitle: string];

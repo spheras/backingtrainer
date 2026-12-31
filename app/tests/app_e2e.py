@@ -2258,6 +2258,30 @@ def narrow(a):
         g.click("nav >> text=Biblioteca")
 
 
+def versions(a):
+    "a work with several versions says which one is open, and leads to the others; one that is only a part of a work says so, also in the list"
+    a.enter()
+    g = a.g
+    g.set_viewport_size({"width": 390, "height": 780})
+    a.open("Canon en Re", stand=False)
+    g.locator(".vs").scroll_into_view_if_needed()
+    a.shot("versions-canon")
+    b = g.locator(".vs button")
+    assert b.count() == 1 and "Versión fácil" in b.inner_text() and b.bounding_box()["height"] >= 40
+    b.click()
+    g.wait_for_selector("h1:has-text('Canon, versión fácil')")
+    assert "Canon en Re" in g.inner_text(".vs")
+    g.click("[aria-label=Volver]")
+    g.wait_for_selector("h1:has-text('Canon en Re')")
+    g.click("[aria-label=Volver]")
+    a.open("Largo del Nuevo Mundo", stand=False)
+    assert "solo una parte de la obra" in g.inner_text(".origin.ver") and not g.locator(".vs").count()
+    a.shot("versions-largo")
+    g.click("[aria-label=Volver]")
+    g.wait_for_selector("[data-id=largo-nuevo-mundo] .kind")
+    a.shot("versions-list")
+
+
 def options(a):
     "all that the stand can do is in one panel, each thing with its name; what is on is seen on the score and goes away with a touch; also while the music sounds"
     g = a.g
@@ -7600,6 +7624,7 @@ ALL = [
     rounds,
     rounds_phone,
     options,
+    versions,
     everything,
     catalogue,
     bring,

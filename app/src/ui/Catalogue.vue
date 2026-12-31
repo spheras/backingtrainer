@@ -6,6 +6,7 @@ import { arrange, BAR, folk, SORTS, type Sort } from '../core/catalog';
 import { pulses, type FacetId, type Option } from '../core/filter';
 import { foreign, moved, possible } from '../core/instruments';
 import { mmss } from '../core/time';
+import { notable } from '../core/versions';
 import { settings, standing } from '../core/state';
 import Bar from './Bar.vue';
 import Cover from './Cover.vue';
@@ -119,6 +120,7 @@ const under = (c: PieceCard) =>
         <span class="tx"
           ><b>{{ c.title }}</b
           ><span>{{ under(c) }}</span
+          ><span v-if="notable(c)" class="kind">{{ t(notable(c)) }}</span
           ><span v-if="!possible(c)" class="never">{{ t('Impossible on your instrument') }}</span
           ><span v-else-if="whose(c)" class="whose">{{ whose(c) }}</span></span
         >
@@ -134,6 +136,9 @@ const under = (c: PieceCard) =>
   </section>
 </template>
 <style scoped>
+.tx .kind {
+  font-weight: 600;
+}
 .tx .whose {
   color: var(--gold);
 }

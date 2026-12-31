@@ -32,6 +32,8 @@ Most accompaniments of our own arrangements are worked out from the chords (`bt/
 4. **Make it with the length of the work**, with its repeats and its coda. What lies too high goes down an octave, and what the flute does not play goes to the band.
 5. If it cannot be (nothing free, or it does not suit one instrument), it stays as it is and the text of the piece says what part of the work it is. The reason goes in the note about it, below.
 
+6. **If the short one is needed as it is**, because beginners learn with it and the whole work is another thing (`largo-nuevo-mundo`: 27 bars of the first year, and a movement of eleven minutes), both stay: the short one with its id, and the whole one as a new piece. `tools/texts/versions.txt` says which is which (`easy`, `short`, `whole`, and `main` for the one that needs no label), and the app shows it: on the page of each one, with the way to the others, and in the lists. **It is the exception**: a second version is made only if somebody would play both, never by habit.
+
 A longer piece keeps its id. Look for what names its bars: the notes of the teachers, the lessons, its texts. `rey-montana` had 35 bars of 88: that is where this rule comes from.
 
 ## Time
@@ -82,14 +84,14 @@ First what is most known and most worth playing on a flute, in order of importan
 
 | | Pieces |
 |---|---|
-| Written | `greensleeves`, `londonderry`, `canon-pachelbel`, `amazing-grace`, `la-manana`, `rey-montana` |
-| Next, in this order | `largo-nuevo-mundo`, `jesus-alegria`, `noche-de-paz`, `scarborough-fair`, `oda-alegria`, `nana-brahms`, `para-elisa`, `minueto-sol`, `when-the-saints`, `swan-lake-theme`, `habanera`, `blue-danube` |
+| Written | `greensleeves`, `londonderry`, `canon-pachelbel`, `amazing-grace`, `la-manana`, `rey-montana`, `largo-nuevo-mundo` |
+| Next, in this order | `jesus-alegria`, `noche-de-paz`, `scarborough-fair`, `oda-alegria`, `nana-brahms`, `para-elisa`, `minueto-sol`, `when-the-saints`, `swan-lake-theme`, `habanera`, `blue-danube` |
 | After them | the rest of *Great melodies* and *Songs of the world*; *Ireland and Scotland* and *Dances* (small bands, and not an orchestra); *Christmas*, before December; *Early music* (period instruments) |
 | At the end, if at all | *Party*, *Warm-ups*, *First steps* |
 
 Move a piece to *Written* in the same commit that adds its file.
 
-Of the next ones, these look shortened (bars here; what is missing, to be confirmed when its turn comes): `jesus-alegria` (23; the chorale has some 70), `para-elisa` (42; its two middle episodes), `swan-lake-theme` (18; the scene grows and answers), `habanera` (36; its second verse and the choir), `blue-danube` (68; only the first of five waltzes), `largo-nuevo-mundo` (27; the middle of the movement).
+Of the next ones, these look shortened (bars here; what is missing, to be confirmed when its turn comes): `jesus-alegria` (23; the chorale has some 70), `para-elisa` (42; its two middle episodes), `swan-lake-theme` (18; the scene grows and answers), `habanera` (36; its second verse and the choir), `blue-danube` (68; only the first of five waltzes).
 
 ## Recordings whose pulse still moves
 

@@ -318,6 +318,11 @@ export const ES: Record<string, string> = {
     'Lo que viene después, solo la última vez, es un final de nuestro arreglo y no de la melodía.',
   'Choose how many rounds': 'Elegir cuántas vueltas',
   'Round and round': 'Por vueltas',
+  'Easy version': 'Versión fácil',
+  'Short version': 'Versión corta',
+  'Complete version': 'Versión completa',
+  ': only a part of the work': ': solo una parte de la obra',
+  'Other versions of this work': 'Otras versiones de esta obra',
   'It can be played round and round: at the end of bar {0} the band goes back to the beginning, without stopping, as many times as you like.':
     'Se puede tocar por vueltas: al acabar el compás {0}, la banda vuelve al principio sin parar, tantas veces como quieras.',
   Pause: 'Pausa',

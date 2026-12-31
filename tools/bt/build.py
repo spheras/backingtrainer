@@ -189,7 +189,7 @@ def index():
         "Repertoire",
         "Arrangements",
     ]
-    L, counted = [], forms()
+    L, counted, kinds = [], forms(), versions()
     for f in OUT.glob("*/piece.json"):
         m = json.loads(f.read_text(encoding="utf-8"))
         if m["collection"] in THEIRS and not m.get("private"):
@@ -230,6 +230,7 @@ def index():
                 if m.get("duo")
                 else {}
             )
+            | ({"version": kinds[m["id"]]} if m["id"] in kinds else {})
             | ({"forms": counted[m["id"]]} if m["id"] in counted else {})
         )
     L.sort(
@@ -267,6 +268,20 @@ def index():
 def forms():
     """Those of counterpoint, and how their voices go together: id|two voices, canon"""
     return {k: v.split(", ") for k, v in lines("forms.txt")} | adapted.forms()
+
+
+VERSIONS = ("easy", "short", "main", "whole")
+
+
+def versions():
+    """The works that have more than one version, or only a part of them here: id|the id that names the work|easy, short, main (that has no label) or whole.
+    One alone is told only if it is short: that is what nobody would guess"""
+    out = {k: {"of": of, "kind": kind} for k, of, kind in lines("versions.txt")}
+    for k, v in out.items():
+        same = [x["kind"] for x in out.values() if x["of"] == v["of"]]
+        assert v["kind"] in VERSIONS and len(same) == len(set(same)), f"versions.txt: {k}"
+        assert len(same) > 1 or v["kind"] == "short", f"versions.txt: {k} has no other version"
+    return out
 
 
 def lines(name):

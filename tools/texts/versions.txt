@@ -1,0 +1,11 @@
+greensleeves|greensleeves|main
+greensleeves-easy|greensleeves|easy
+canon-pachelbel|canon-pachelbel|main
+canon-easy|canon-pachelbel|easy
+la-manana|la-manana|main
+morning-easy|la-manana|easy
+noche-de-paz|noche-de-paz|main
+silent-night-easy|noche-de-paz|easy
+when-the-saints|when-the-saints|main
+santos-faciles|when-the-saints|easy
+largo-nuevo-mundo|largo-nuevo-mundo|short

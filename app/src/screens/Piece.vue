@@ -8,6 +8,7 @@ import { first } from '../core/further';
 import { pace, pulses, signature, written } from '../core/filter';
 import { anatomy, fastest } from '../core/skills';
 import { mmss } from '../core/time';
+import { notable, others, VERSIONS } from '../core/versions';
 import { pieceInfo, sample, theirSample } from '../core/content';
 import { link } from '../core/guard';
 import { libraryOf, licenceName, writeTo } from '../core/libraries';
@@ -17,6 +18,7 @@ import {
   kids,
   offline,
   patchState,
+  pieces,
   profile,
   refreshPieces,
   sessions,
@@ -59,6 +61,7 @@ import Sheet from '../ui/Sheet.vue';
 const p = defineProps<{ card: PieceCard }>();
 /** what it was written for, if it was not for this */
 const origin = computed(() => first(p.card, info.value?.rights));
+const alike = computed(() => others(p.card, pieces.value));
 const info = shallowRef<PieceInfo>(),
   asking = shallowRef(false),
   st = computed(() => stateOf(p.card.id));
@@ -213,6 +216,10 @@ async function remove() {
       <p v-if="origin" class="origin">
         <Icon name="music" :size="18" />{{ t('Adaptation: the original is for {0}', t(origin)) }}
       </p>
+      <p v-if="notable(card)" class="origin ver">
+        <Icon name="file" :size="18" />{{ t(notable(card))
+        }}{{ card.version?.kind === 'short' ? t(': only a part of the work') : '' }}
+      </p>
       <Faint />
       <template v-if="kids"
         ><Stars :n="st.stars" :size="54" class="st" />
@@ -263,6 +270,14 @@ async function remove() {
             chosen ? t('It is the work of your class') : t('Study it in class')
           }}
         </button>
+        <div v-if="alike.length" class="rd vs">
+          <p class="dim">{{ t('Other versions of this work') }}</p>
+          <button v-for="c in alike" :key="c.id" class="btn soft" @click="go({ piece: c.id })">
+            {{ t(VERSIONS[c.version!.kind]) || c.title }}<Level :n="c.level" /><small class="num">{{
+              mmss(c.duration)
+            }}</small>
+          </button>
+        </div>
         <GameCards v-if="playable(card)" class="gms" :card="card" />
         <div v-if="!card.moves && info?.solo.length" class="rd">
           <p class="dim">{{ t('First you read it, and then you play it') }}</p>
