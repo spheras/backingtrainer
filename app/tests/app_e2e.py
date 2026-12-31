@@ -445,7 +445,7 @@ def rounds_held(a):
     "a tune whose last note is held over the place where it goes back comes round as well"
     a.enter()
     g = a.g
-    for name, last in (("Londonderry", 25), ("Noche de paz", 51)):
+    for name, last in (("Londonderry", 25), ("Noche de paz", 51), ("Adeste fideles", 41), ("La feria de Scarborough", 39)):
         a.open(name, stand=False)
         assert "Con orquesta" in g.inner_text(".fx") and "Por vueltas" in g.inner_text(".fx")
         g.click(".acts .main")

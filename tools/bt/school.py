@@ -514,7 +514,7 @@ LIST = [
         104,
         "Parsley, sage, rosemary and thyme · England",
         "Scarborough is a town by the sea, and its fair lasted six weeks. The song sends impossible errands to an old love: a shirt without a seam, washed in a dry well.",
-        {},
+        dict(tail=4),
     ),
     (
         "surprise-haydn",
@@ -712,7 +712,7 @@ LIST = [
         100,
         "Campana sobre campana · Andalusia",
         "“Bell upon bell, and upon the bell, one more: come to the window and you will see the Child in the cradle.” Let the long notes ring.",
-        dict(kids=1),
+        dict(kids=1, tail=4),
     ),
     (
         "burra-a-belen",

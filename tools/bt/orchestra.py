@@ -241,9 +241,9 @@ def rehearse(p):
 
 
 def main():
-    from .pieces import ALL
+    from . import folk, pieces, school, world
 
-    known = {p.id: p for p in ALL}
+    known = {p.id: p for p in pieces.ALL + folk.pieces() + world.pieces() + school.pieces()}
     if sys.argv[1:2] == ["try"]:
         for i in sys.argv[2:]:
             rehearse(known[i])

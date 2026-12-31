@@ -1056,6 +1056,11 @@ def build(row, data=None, rights=RIGHTS):
                 S(min(g, n - j * g), max(1, min(4, round(1 + 3 * (r * c + j) / max(1, times * c - 1)))))
             )
     secs[-1].bars += rest
+    # Bars that the band has for itself after the last note, when somebody has written an ending for it
+    tail = o.get("tail", 0)
+    if tail:
+        mel.append(f"R:{tail * bar!r}")
+        secs.append(S(tail, 1))
     z = zlib.crc32(pid.encode())
     pal = PAL.get(style, PAL["reel"])
     key = (k[0].lower() + k[1:].replace("b", "-")) if minor else k.replace("b", "-")
@@ -1068,7 +1073,7 @@ def build(row, data=None, rights=RIGHTS):
         meter=meter,
         key=o.get("sign", key),
         melody=" ".join(mel),
-        chords=" | ".join(head + rows * times + [k1] * rest),
+        chords=" | ".join(head + rows * times + [k1] * (rest + tail)),
         sections=secs,
         style=style,
         beat=o.get("beat", 2.0 if meter == (3, 2) else beat),

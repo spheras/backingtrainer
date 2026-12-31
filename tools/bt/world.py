@@ -552,7 +552,7 @@ LIST = [
         104,
         "Adeste fideles",
         "One for when the whole family is there. A full sound, like an organ.",
-        {},
+        dict(tail=4),
     ),
     (
         "ha-brotado",

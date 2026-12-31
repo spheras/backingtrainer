@@ -109,8 +109,8 @@ First what is most known and most worth playing on a flute, in order of importan
 
 | | Pieces |
 |---|---|
-| Written | `greensleeves`, `londonderry`, `canon-pachelbel`, `amazing-grace`, `la-manana`, `rey-montana`, `largo-nuevo-mundo`, `jesus-alegria`, `noche-de-paz` |
-| Next, in this order | `scarborough-fair`, `oda-alegria`, `nana-brahms`, `para-elisa`, `minueto-sol`, `when-the-saints`, `swan-lake-theme`, `habanera`, `blue-danube` |
+| Written | `greensleeves`, `londonderry`, `canon-pachelbel`, `amazing-grace`, `la-manana`, `rey-montana`, `largo-nuevo-mundo`, `jesus-alegria`, `noche-de-paz`, `adeste`, `campana-sobre-campana`, `scarborough-fair` |
+| Next, in this order | `oda-alegria`, `nana-brahms`, `para-elisa`, `minueto-sol`, `when-the-saints`, `swan-lake-theme`, `habanera`, `blue-danube` |
 | After them | the rest of *Great melodies* and *Songs of the world*; *Ireland and Scotland* and *Dances* (small bands, and not an orchestra); *Christmas*, before December; *Early music* (period instruments) |
 | At the end, if at all | *Party*, *Warm-ups*, *First steps* |
 
@@ -120,13 +120,13 @@ Of the next ones, these look shortened (bars here; what is missing, to be confir
 
 ## Recordings whose pulse still moves
 
-All the accompaniments of our own are going to be recorded again, little by little, and each one leaves with three things done: **a better band**, **the answer to whether it goes round**, and **a still pulse**. These 138 are the ones that still slow down in the middle; take each out of the list in the commit that records it again (`bt.check` knows them too: error `pulse`).
+All the accompaniments of our own are going to be recorded again, little by little, and each one leaves with three things done: **a better band**, **the answer to whether it goes round**, and **a still pulse**. These 136 are the ones that still slow down in the middle; take each out of the list in the commit that records it again (`bt.check` knows them too: error `pulse`).
 
 The *Concert songs* keep the piano of their composer and do not go round: they only have to be recorded again.
 
 - **Concert songs** (42): `a-la-musica`, `acorde-perdido`, `caminar`, `cancion-marinero`, `cancion-mayo`, `cancion-pastor`, `canto-caminante`, `dedicatoria`, `diva-imperio`, `domingo`, `doncella-lodi`, `eres-el-reposo`, `flor-de-loto`, `flores-primavera`, `golondrinas-brahms`, `habanera-viardot`, `herrero`, `je-te-veux`, `junto-al-mar`, `lorelei`, `marmota`, `nana-arroyo`, `nana-cornelius`, `nana-escocesa`, `no-guardo-rencor`, `noche-de-luna`, `nogal`, `nunca-dijo`, `organillero`, `pastoral-haydn`, `pescadora`, `rosas-palidas`, `saludo-manana`, `serenata-schubert`, `serenata-shakespeare`, `si-amas-belleza`, `suenos-wagner`, `tras-un-sueno`, `trucha`, `una-nota`, `venecia`, `violetas`
-- **Christmas** (40): `acebo-hiedra`, `adeste`, `angel-del-cielo`, `angeles-campos`, `antorcha`, `arbol-navidad`, `buey-burro`, `cabeza-jabali`, `cae-la-nieve`, `campanita`, `ciudad-david`, `deck-the-halls`, `ding-dong`, `dios-os-guarde`, `dulces-campanas`, `en-belen`, `estrella-belen`, `first-noel`, `gloucester`, `ha-brotado`, `ha-nacido`, `hator`, `hija-sion`, `in-dulci-jubilo`, `jose-querido`, `maria-espinos`, `mesias`, `nanita-nana`, `noel-holmes`, `o-du-frohliche`, `oh-salvador`, `quieto`, `song-of-the-birds`, `tannenbaum`, `todos-los-anos`, `tres-reyes`, `tu-bajas`, `venid-ninos`, `venid-pastores`, `virgen-lavando`
-- **Songs of the world** (25): `aguas-tyne`, `agur-jaunak`, `aloha-oe`, `anita`, `arirang`, `buena-luna`, `daisy`, `fado-coimbra`, `labrador`, `lavanda`, `llego-mayo`, `maitia`, `pensamientos`, `rosa-silvestre`, `sakura`, `santa-lucia`, `scarborough-fair`, `si-fuera-pajaro`, `taberna`, `tambor-rey`, `tierra-hermosa`, `trigueira`, `varmland`, `viento-primavera`, `viento-sur`
+- **Christmas** (39): `acebo-hiedra`, `angel-del-cielo`, `angeles-campos`, `antorcha`, `arbol-navidad`, `buey-burro`, `cabeza-jabali`, `cae-la-nieve`, `campanita`, `ciudad-david`, `deck-the-halls`, `ding-dong`, `dios-os-guarde`, `dulces-campanas`, `en-belen`, `estrella-belen`, `first-noel`, `gloucester`, `ha-brotado`, `ha-nacido`, `hator`, `hija-sion`, `in-dulci-jubilo`, `jose-querido`, `maria-espinos`, `mesias`, `nanita-nana`, `noel-holmes`, `o-du-frohliche`, `oh-salvador`, `quieto`, `song-of-the-birds`, `tannenbaum`, `todos-los-anos`, `tres-reyes`, `tu-bajas`, `venid-ninos`, `venid-pastores`, `virgen-lavando`
+- **Songs of the world** (24): `aguas-tyne`, `agur-jaunak`, `aloha-oe`, `anita`, `arirang`, `buena-luna`, `daisy`, `fado-coimbra`, `labrador`, `lavanda`, `llego-mayo`, `maitia`, `pensamientos`, `rosa-silvestre`, `sakura`, `santa-lucia`, `si-fuera-pajaro`, `taberna`, `tambor-rey`, `tierra-hermosa`, `trigueira`, `varmland`, `viento-primavera`, `viento-sur`
 - **Great melodies** (9): `allegretto-beethoven`, `barcarolle`, `emperor-hymn`, `habanera`, `minueto-sol`, `nana-brahms`, `para-elisa`, `pomp-and-circumstance`, `swan-lake-theme`
 - **Ireland and Scotland** (9): `auld-lang-syne`, `bonnie-dundee`, `camino-dundee`, `endearing`, `hector`, `kelvingrove`, `planxty-irwin`, `scots-wha-hae`, `ye-banks`
 - **Early music** (8): `agujero-muro`, `canon-easy`, `droemte-mig`, `greensleeves-easy`, `hombre-armado`, `mas-vale-trocar`, `santo-dios`, `sarabande-handel`
