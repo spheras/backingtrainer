@@ -8,7 +8,8 @@ out from the chords, and nothing else of the piece moves: neither its score nor 
 
 A file has `write(s, p)`: s is the Song, p the piece. `HALL`: seconds that it rings. `ROUND = (36, 4)`: it can be played round and round: when bar 36
 (the first is 0) is about to begin, instead of going to the end it goes back to bar 0, and from bar 4 on it is as it was the first time.
-Beside it, `WHY` it goes back there, and whose is what comes after: `CODA = "ours"`, of our arrangement, or `"work"`, of the work itself."""
+Beside it, `WHY` it goes back there, and whose is what comes after: `CODA = "ours"`, of our arrangement, or `"work"`, of the work itself.
+And, if it is needed, `back(s, at)`: what sounds only when one comes back, over the first bars, that begin now at bar `at`: how the last phrase lands."""
 
 import contextlib
 import importlib.util
@@ -60,6 +61,32 @@ def rounds(m, no=None):
     if not why and (m.get("alone") or m.get("duo")):
         why = "It has no band to bring the player back."
     return ("no", why) if why else ("pending", "")
+
+
+def clock(p):
+    """The time of the piece. A phrase of four bars breathes in the last one only where the flute holds a note there, and is back at its speed when the
+    next one begins: a flute that runs towards the next phrase would seem to stumble."""
+    starts = np.cumsum([0] + [s.bars for s in p.sections])
+    longest = np.zeros(p.bars)
+    for q, d, _ in p.notes():
+        b = int(q / p.bar + 1e-6)
+        longest[b] = max(longest[b], d)
+
+    def tempo(q):
+        b = min(q / p.bar, p.bars - 1e-6)
+        i = min(len(p.sections) - 1, int(np.searchsorted(starts, b, "right")) - 1)
+        x = p.bpm * (1 + p.rubato * 0.03 * (p.sections[i].level - 2) / 2)
+        if p.sections[i].bars >= 4 and (b - starts[i]) % 4 > 3 and longest[int(b)] >= p.bar / 2 - 1e-6:
+            x *= 1 - p.rubato * 0.1 * np.sin(np.pi * (b % 1)) ** 2
+        if p.ritard and p.bars - b < p.ritard:
+            x *= 1 - 0.4 * (1 - (p.bars - b) / p.ritard) ** 1.3
+        return x
+
+    st = 0.05
+    grid = np.arange(0, p.end + st / 2, st)
+    t = 0.6 + np.concatenate([[0], np.cumsum([st * 60 / tempo(q + st / 2) for q in grid[:-1]])])
+    keep = np.isclose((grid + 1e-6) % 0.25, 0, atol=1e-4)
+    return render.Clock(np.round(grid[keep], 4), t[keep])
 
 
 def song(p, sec):
@@ -114,6 +141,8 @@ def twice(p, sec):
     s.pedals = [x for x in s.pedals if x[0] < z - 1e-6] + [(x[0] + z, *x[1:]) for x in s.pedals]
     s.bars += load(p.id).ROUND[0]
     s.end += z
+    if hasattr(load(p.id), "back"):
+        load(p.id).back(s, load(p.id).ROUND[0])
     return s, turn
 
 
@@ -217,7 +246,7 @@ def rubs(s, solo):
 def rehearse(p):
     out = render.BUILD / "orchestra"
     out.mkdir(parents=True, exist_ok=True)
-    sec, solo = render.clock(p), p.notes()
+    sec, solo = clock(p), p.notes()
     s = song(p, sec)
     apart = song(p, sec)
     apart.parts = type(apart.parts)(list, {(k, k.lstrip("*")): v for (k, _), v in apart.parts.items()})

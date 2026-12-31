@@ -74,6 +74,7 @@ import { back, guards, route, swap } from '../core/nav';
 import Beat from '../ui/Beat.vue';
 import Icon from '../ui/Icon.vue';
 import Hearing from '../ui/Hearing.vue';
+import Options, { type Option, type Way } from '../ui/Options.vue';
 import Sheet from '../ui/Sheet.vue';
 import ConcertA from '../ui/ConcertA.vue';
 import Overall from '../ui/Overall.vue';
@@ -114,7 +115,19 @@ const phase = ref<'loading' | 'ready' | 'playing' | 'failed'>('loading'),
   count = ref(0),
   counting = ref(false),
   sheet = ref<
-    '' | 'speed' | 'mix' | 'view' | 'speaker' | 'loop' | 'rounds' | 'signs' | 'ear' | 'taken' | 'print'
+    | ''
+    | 'speed'
+    | 'mix'
+    | 'view'
+    | 'speaker'
+    | 'loop'
+    | 'rounds'
+    | 'signs'
+    | 'ear'
+    | 'taken'
+    | 'print'
+    | 'options'
+    | 'help'
   >('');
 const info = shallowRef<PieceInfo>(),
   parsed = shallowRef<Parsed>(),
@@ -1752,7 +1765,7 @@ watch(phase, (x) => {
   if (x !== 'ready' || briefed || only.value || !p || !i) return;
   briefed = true;
   if (hand) return;
-  if (!kids.value && (settings.shown || !coarse)) void nextTick(() => guided(false));
+  if (!kids.value && (settings.shown || !coarse)) void nextTick(guided);
   measured(i.id, i.bars);
   if (teaching.value && kids.value) hint.value = route.lesson ? phrase('kidReady') : '';
   else if (teaching.value && (!loop.value || pending.value))
@@ -2031,43 +2044,13 @@ const upcoming = computed(() =>
   route.lesson ? (kids.value ? null : nextInClass(props.card.id)) : undefined,
 );
 
-/* ── What each button does, the first times ── */
+/* ── What each button does: the first times, and in the options for whoever asks ── */
 const STOPS: Stop[] = [
   {
-    id: 'follow',
-    at: '.solo .lead',
-    name: 'Follow me',
-    says: 'The score listens to you and goes where you go, at your own pace. Nothing else sounds: it is the best way to study something new.',
-  },
-  {
-    id: 'guide',
-    at: '.solo .gd',
-    name: 'The guide',
-    says: 'It plays your part, to learn how it goes. While it sounds I do not listen to you, so take it away when you know the tune.',
-  },
-  {
-    id: 'hark',
-    at: '.solo .hk',
-    name: 'Just listen',
-    says: 'The whole piece with your part, at its speed, while you follow it on the page. It is not written down as played.',
-  },
-  {
-    id: 'click',
-    at: '.solo .mt',
-    name: 'Metronome',
-    says: 'It marks the beat along with the music, also in the middle of the piece. How loud it is and how often it knocks, in the volumes.',
-  },
-  {
-    id: 'ear',
-    at: '.top .mic',
-    name: 'Listen to me play',
-    says: 'The microphone listens to you while you play. When you stop, the score shows which notes came out different, and you can hear yourself.',
-  },
-  {
-    id: 'loop',
-    at: '.ctl .lp1',
-    name: 'Repeat',
-    says: 'Choose the first bar and the last one of what resists you, and it goes round and round, also speeding up by itself.',
+    id: 'options',
+    at: '.ctl .mn1',
+    name: 'Options',
+    says: 'Everything else is here: that the score follows you, listening to the piece, repeating a passage, the guide, the metronome, the volumes and the microphone. What you turn on is seen on the score, and is turned off there with a touch.',
   },
   {
     id: 'speed',
@@ -2075,30 +2058,209 @@ const STOPS: Stop[] = [
     name: 'Speed',
     says: 'Slower or faster, without changing the pitch. Go down until it comes out, and climb from there.',
   },
-  {
-    id: 'mix',
-    at: '.ctl .mx1',
-    name: 'Volumes and metronome',
-    says: 'How loud each thing sounds, the metronome, how many clicks it gives in each bar, and the count before beginning.',
-  },
-  {
-    id: 'drone',
-    at: '.solo .dr',
-    name: 'Drone',
-    says: 'A held note under the exercise, to hear whether you are in tune.',
-  },
-  {
-    id: 'pencil',
-    at: '.top .pcl',
-    name: 'Write on the score',
-    says: 'Breaths, fingerings, circles and words, as on paper. They stay in this score.',
-  },
 ];
+const HELP: Record<string, string> = {
+  band: 'The band goes at the speed that you choose, and you go with it.',
+  follow:
+    'The score listens to you and goes where you go, at your own pace. Nothing else sounds: it is the best way to study something new.',
+  hark: 'The whole piece with your part, at its speed, while you follow it on the page. It is not written down as played.',
+  loop: 'Choose the first bar and the last one of what resists you, and it goes round and round, also speeding up by itself.',
+  guide:
+    'It plays your part, to learn how it goes. While it sounds I do not listen to you, so take it away when you know the tune.',
+  click:
+    'It marks the beat along with the music, also in the middle of the piece. How loud it is and how often it knocks, in the volumes.',
+  drone: 'A held note under the exercise, to hear whether you are in tune.',
+  mix: 'How loud each thing sounds, the metronome, how many clicks it gives in each bar, and the count before beginning.',
+  ear: 'The microphone listens to you while you play. When you stop, the score shows which notes came out different, and you can hear yourself.',
+  pencil: 'Breaths, fingerings, circles and words, as on paper. They stay in this score.',
+};
+/** The way of playing, of the three */
+const ways = computed<Way[]>(() =>
+  phase.value !== 'ready' || hand || !sings.value || only.value || review.value || done.value
+    ? []
+    : [
+        {
+          id: 'band',
+          icon: 'music',
+          name: e.hasBand && !props.card.made ? t('With the band') : t('At a set speed'),
+          on: !led.value,
+          go: () => shut(() => led.value && setLed(false)),
+        },
+        {
+          id: 'follow',
+          icon: 'follow',
+          name: t('Follow me'),
+          on: led.value,
+          go: () => shut(() => !led.value && setLed(true)),
+        },
+        ...(props.card.made
+          ? []
+          : [{ id: 'hark', icon: 'ear', name: t('Just listen'), on: false, go: () => shut(hark) }]),
+      ],
+);
+function shut(then: () => void) {
+  sheet.value = '';
+  then();
+}
+/** What else can be asked for now: what does not belong here is not in the list */
+const groups = computed(() => {
+  const ready = phase.value === 'ready' && !done.value,
+    own = !hand && !only.value && !review.value,
+    door = (id: typeof sheet.value, icon: string, name: string, value?: string): Option => ({
+      id,
+      icon,
+      name,
+      value,
+      go: () => (sheet.value = id),
+    }),
+    sound: (Option | false)[] = [
+      ready &&
+        !only.value &&
+        !review.value &&
+        !led.value &&
+        !f.trial && {
+          id: 'loop',
+          icon: 'loop',
+          name: t('Repeat'),
+          value: loop.value || (round.value && rounds.value !== 1) ? label.value : '',
+          go: again_and_again,
+        },
+      own &&
+        sings.value &&
+        !led.value && {
+          id: 'guide',
+          icon: solo.value ? 'music' : 'nomusic',
+          name: props.card.instrument === 'Solo' ? t('The guide') : t('{0} guide', t(leads.value)),
+          on: solo.value,
+          go: () => {
+            setSolo();
+            if (making.value) sheet.value = ''; // how it goes is told on the score
+          },
+        },
+      ready &&
+        own &&
+        !!props.card.duo && {
+          id: 'voice',
+          icon: 'swap',
+          name: t('Change parts'),
+          value: t('Part {0}', part.value),
+          go: () => void swapVoice(),
+        },
+      !led.value && {
+        id: 'click',
+        icon: 'metronome',
+        name: t('Metronome'),
+        on: settings.click,
+        go: () => (settings.click = !settings.click),
+      },
+      !!props.card.made &&
+        !led.value &&
+        own && {
+          id: 'drone',
+          icon: 'fork',
+          name: t('Drone'),
+          on: settings.drone,
+          go: () => setDrone(!settings.drone),
+        },
+      door('mix', 'volume', t('Volumes and count-in')),
+    ],
+    page: (Option | false)[] = [
+      own &&
+        !!info.value?.solo.length &&
+        door('ear', 'mic', t('Listen to me play'), settings.ear && !rests.value ? t('Yes') : ''),
+      own && !jot.on && { id: 'pencil', icon: 'pencil', name: t('Write on the score'), go: jots },
+      door('view', 'text', t('Size and look')),
+      !hand && door('print', 'file', t('Print it or save it as a PDF')),
+      door('speaker', 'speaker', t('Speaker and delay')),
+      !hand && door('help', 'help', t('What each button does')),
+    ];
+  return [
+    { title: t('How it sounds'), rows: sound.filter((x) => !!x) },
+    ...(ready ? [{ title: t('Microphone and score'), rows: page.filter((x) => !!x) }] : []),
+  ];
+});
+/** What is on, on the score: it is known without opening anything, and goes away with a touch */
+const chips = computed(() => {
+  const ready = phase.value === 'ready',
+    l: (Option | false)[] = [
+      ready &&
+        !led.value &&
+        !f.trial &&
+        !!(loop.value || (round.value && rounds.value !== 1)) && {
+          id: 'loop',
+          icon: 'loop',
+          name: label.value,
+          go: again_and_again,
+        },
+      led.value && {
+        id: 'follow',
+        icon: 'follow',
+        name: t('Follow me'),
+        on: true,
+        go: () => setLed(false),
+      },
+      solo.value &&
+        !led.value && {
+          id: 'guide',
+          icon: 'music',
+          name: t('Guide'),
+          on: true,
+          go: () => setSolo(false),
+        },
+      settings.click &&
+        !led.value && {
+          id: 'click',
+          icon: 'metronome',
+          name: t('Metronome'),
+          on: true,
+          go: () => (settings.click = false),
+        },
+      !!props.card.made &&
+        settings.drone &&
+        !led.value && {
+          id: 'drone',
+          icon: 'fork',
+          name: t('Drone'),
+          on: true,
+          go: () => setDrone(false),
+        },
+      ready &&
+        !!props.card.duo &&
+        part.value === 2 && {
+          id: 'voice',
+          icon: 'swap',
+          name: t('Part {0}', 2),
+          on: true,
+          go: () => void swapVoice(),
+        },
+      ready &&
+        settings.ear &&
+        !rests.value &&
+        !led.value && {
+          id: 'ear',
+          icon: 'mic',
+          name: t('I listen to you'),
+          go: () => (sheet.value = 'ear'),
+        },
+    ];
+  return l.filter((x) => !!x);
+});
+/** From the passage that is chosen, or how many rounds, or choosing one */
+function again_and_again() {
+  if (loop.value) sheet.value = 'loop';
+  else if (round.value) sheet.value = 'rounds';
+  else pick();
+}
+const helped = computed(() =>
+  [...ways.value, ...groups.value.flatMap((g) => g.rows)].flatMap((x) =>
+    HELP[x.id] ? [{ ...x, says: t(HELP[x.id]) }] : [],
+  ),
+);
 const stops = shallowRef<Stop[]>([]);
-/** One each time the stand is opened, until all have been told; or all in a row, for whoever asks */
-function guided(all: boolean) {
-  const l = STOPS.filter((s) => (all || !settings.told.includes(s.id)) && document.querySelector(s.at));
-  stops.value = (all ? l : l.slice(0, 1)).map((s) => ({ ...s, name: t(s.name), says: t(s.says) }));
+/** One each time the stand is opened, until all have been told */
+function guided() {
+  const l = STOPS.filter((s) => !settings.told.includes(s.id) && document.querySelector(s.at));
+  stops.value = l.slice(0, 1).map((s) => ({ ...s, name: t(s.name), says: t(s.says) }));
 }
 function seen(all: boolean) {
   const [now, ...rest] = stops.value;
@@ -2718,6 +2880,18 @@ const label = computed(() =>
       ? roundsSaid(rounds.value)
       : t('Repeat'),
 );
+/** The buttons of always are in sight */
+const controls = computed(
+  () =>
+    phase.value === 'ready' &&
+    !picking.value &&
+    !done.value &&
+    !coming.value &&
+    !f.result &&
+    !jot.on &&
+    !review.value &&
+    !(only.value && !making.value),
+);
 const rated = (r: Rating) => {
   if (done.value) ended.value = done.value = { ...done.value, unsure: undefined, rating: r };
   vouch();
@@ -2846,7 +3020,7 @@ const rated = (r: Rating) => {
     </div>
     <div
       v-if="
-        !hand &&
+        kids &&
         sings &&
         !review &&
         !only &&
@@ -2857,13 +3031,13 @@ const rated = (r: Rating) => {
         (phase === 'ready' || phase === 'playing')
       "
       class="solo"
-      :class="{ made: card.made, many: card.duo || !led, five: card.duo && !led }"
+      :class="{ made: card.made, five: card.duo }"
     >
-      <button v-if="!led" class="btn gd" :aria-pressed="solo" :aria-busy="making" @click="setSolo()">
+      <button class="btn gd" :aria-pressed="solo" :aria-busy="making" @click="setSolo()">
         <Icon :name="solo ? 'music' : 'nomusic'" :class="{ wait1: making }" />{{ solo ? t('With') : t('No') }}
         {{ card.instrument === 'Solo' ? t('guide') : t(leads).toLowerCase() }}</button
       ><button
-        v-if="!led && !card.made && phase === 'ready'"
+        v-if="!card.made && phase === 'ready'"
         class="btn hk"
         :aria-label="t('Just listen')"
         @click="hark"
@@ -2877,7 +3051,6 @@ const rated = (r: Rating) => {
       >
         <Icon name="swap" />{{ t('Part {0}', part) }}</button
       ><button
-        v-if="!led"
         class="btn round mt"
         :aria-label="t('Metronome')"
         :aria-pressed="settings.click"
@@ -2885,23 +3058,45 @@ const rated = (r: Rating) => {
       >
         <Icon name="metronome" /></button
       ><button
-        v-if="card.made && !led"
+        v-if="card.made"
         class="btn dr"
         :aria-pressed="settings.drone"
         @click="setDrone(!settings.drone)"
       >
-        <Icon name="fork" />{{ t('Drone') }}</button
-      ><button
-        v-if="!kids"
-        class="btn lead"
-        :aria-label="t('Follow me')"
-        :aria-pressed="led"
-        @click="setLed(!led)"
+        <Icon name="fork" />{{ t('Drone') }}
+      </button>
+    </div>
+    <div
+      v-else-if="
+        !kids &&
+        !hand &&
+        chips.length &&
+        !review &&
+        !only &&
+        !picking &&
+        !jot.on &&
+        !done &&
+        !coming &&
+        !trailing &&
+        !replaying &&
+        (phase === 'ready' || phase === 'playing')
+      "
+      class="solo chips"
+      role="group"
+      :aria-label="t('What is on')"
+    >
+      <button
+        v-for="c in chips"
+        :key="c.id"
+        class="btn"
+        :class="c.id"
+        :aria-label="c.on ? t('Turn off: {0}', c.name) : c.name"
+        @click.stop="c.go()"
       >
-        <Icon name="follow" /><span>{{ t('Follow me') }}</span></button
-      ><!-- It takes the place of the speed, the click and the passages, and is remembered: without this, a piece seemed not to have them -->
-      <button v-if="led && phase === 'ready'" class="btn" @click="setLed(false)">
-        <Icon name="speed" />{{ t('At a set speed') }}
+        <Icon :name="c.icon" :size="20" :class="{ wait1: making && c.id === 'guide' }" /><span class="num">{{
+          c.name
+        }}</span
+        ><Icon v-if="c.on" name="close" :size="16" />
       </button>
     </div>
 
@@ -2939,8 +3134,8 @@ const rated = (r: Rating) => {
         <p>{{ work ? moveName(card) : t(card.composer) || card.subtitle }}</p>
       </div>
       <button
-        v-if="phase === 'ready' && !done && !hand"
-        class="btn round soft pcl"
+        v-if="kids && phase === 'ready' && !done && !hand"
+        class="btn round soft"
         :class="{ sel: jot.on }"
         :aria-label="t('Write on the score')"
         :aria-pressed="jot.on"
@@ -2948,21 +3143,14 @@ const rated = (r: Rating) => {
       >
         <Icon name="pencil" />
       </button>
-      <template v-if="!kids"
-        ><button
-          v-if="info?.solo.length && !hand"
-          class="btn round soft mic"
-          :class="{ sel: settings.ear && !rests }"
-          :aria-label="t('Listen to me play')"
-          :aria-pressed="settings.ear && !rests"
-          @click="sheet = 'ear'"
-        >
-          <Icon name="mic" /></button
-        ><button class="btn round soft" :aria-label="t('Speaker')" @click="sheet = 'speaker'">
-          <Icon name="speaker" /></button
-        ><button class="btn round soft" :aria-label="t('Score and effects')" @click="sheet = 'view'">
-          <Icon name="text" /></button
-      ></template>
+      <button
+        v-if="!kids && phase === 'ready' && !controls && !jot.on && !done && !picking && !coming"
+        class="btn round soft"
+        :aria-label="t('Options')"
+        @click="sheet = 'options'"
+      >
+        <Icon name="filter" />
+      </button>
     </header>
 
     <div v-if="phase === 'playing'" class="live">
@@ -2976,6 +3164,12 @@ const rated = (r: Rating) => {
       }}</span
       ><span v-else-if="!kept?.steps && !only" class="num">{{ Math.round(live * 100) }} %</span
       ><span v-if="loop && !replaying && !trailing">{{ t('Lap {0}', lap + 1) }}</span
+      ><button
+        v-if="!kids && !hand && !only && !trailing && !replaying"
+        :aria-label="t('Options')"
+        @click.stop="sheet = 'options'"
+      >
+        <Icon name="filter" :size="24" /></button
       ><button :aria-label="t('Pause')" @click.stop="pause"><Icon name="pause" :size="26" /></button>
       <Hearing v-if="trailing && !hand" :ear="ear" />
     </div>
@@ -3040,7 +3234,7 @@ const rated = (r: Rating) => {
         <Icon name="music" />{{ t('Now I play it') }}
       </button>
     </footer>
-    <footer v-else-if="phase === 'ready' && !picking && !done && !coming && !f.result" class="ctl">
+    <footer v-else-if="controls" class="ctl">
       <template v-if="kids"
         ><button class="btn soft" :aria-pressed="rate < 1" :class="{ sel: rate < 1 }" @click="setRate(0.7)">
           {{ t('Slow') }}</button
@@ -3051,7 +3245,7 @@ const rated = (r: Rating) => {
       ></template>
       <template v-else>
         <button
-          class="btn round soft opt"
+          class="btn round soft"
           :aria-label="t('Go to the beginning')"
           :disabled="!pos"
           @click="step(-9999)"
@@ -3069,32 +3263,8 @@ const rated = (r: Rating) => {
         <button v-if="!hand" class="btn main go" :aria-label="t('Play')" @click="play()">
           <Icon name="play" :size="30" />
         </button>
-        <button
-          v-if="!led && !f.trial"
-          class="btn soft lp1"
-          :class="{ sel: loop || (round && rounds !== 1) }"
-          @click="loop ? (sheet = 'loop') : round ? (sheet = 'rounds') : pick()"
-        >
-          <Icon name="loop" /><span class="lbl">{{ label }}</span
-          ><span class="lbl sh num">{{
-            loop
-              ? loop[0] === loop[1]
-                ? loop[0] + 1
-                : `${loop[0] + 1}–${loop[1] + 1}`
-              : round && rounds !== 1
-                ? rounds
-                  ? `× ${rounds}`
-                  : '∞'
-                : t('Repeat')
-          }}</span>
-        </button>
-        <button
-          v-if="!led"
-          class="btn round soft mx1"
-          :aria-label="t('Volumes and metronome')"
-          @click="sheet = 'mix'"
-        >
-          <Icon name="volume" />
+        <button class="btn soft mn1" @click="sheet = 'options'">
+          <Icon name="filter" />{{ t('Options') }}
         </button>
       </template>
     </footer>
@@ -3341,6 +3511,15 @@ const rated = (r: Rating) => {
         @rung="swap({ piece: null, stand: false, hand: null, train: `${hand}.${climbOf(hand!).at}` })"
       />
     </template>
+    <Options v-if="sheet === 'options'" :ways="ways" :groups="groups" @close="sheet = ''" />
+    <Sheet v-if="sheet === 'help'" :title="t('What each button does')" @close="sheet = ''">
+      <p v-for="x in helped" :key="x.id" class="hlp">
+        <Icon :name="x.icon" /><span
+          ><b>{{ x.name }}</b
+          >{{ x.says }}</span
+        >
+      </p>
+    </Sheet>
     <Sheet v-if="sheet === 'speed'" :title="t('Speed')" @close="sheet = ''">
       <div class="spd">
         <button class="btn round soft" :aria-label="t('Slower')" @click="setRate(rate - 0.05)">
@@ -3592,10 +3771,6 @@ const rated = (r: Rating) => {
           :model-value="Math.round(settings.zoom * 100)"
           @update:model-value="settings.zoom = $event / 100"
       /></label>
-      <button class="btn soft wr" @click="jots"><Icon name="pencil" />{{ t('Write on the score') }}</button>
-      <button v-if="!hand" class="btn soft pr" @click="sheet = 'print'">
-        <Icon name="file" />{{ t('Print it or save it as a PDF') }}
-      </button>
       <template v-if="jot.marks.length">
         <Toggle v-model="settings.marks" :label="t('My marks')" />
         <button class="btn soft" @click="wipe"><Icon name="trash" />{{ t('Delete all my marks') }}</button>
@@ -3608,16 +3783,6 @@ const rated = (r: Rating) => {
         :note="t('Below the score, while you play')"
       />
       <Graphics brief />
-      <button
-        v-if="!kids"
-        class="btn soft wr"
-        @click="
-          sheet = '';
-          guided(true);
-        "
-      >
-        {{ t('What each button does') }}
-      </button>
     </Sheet>
     <Sheet v-if="sheet === 'ear'" :title="t('Listen to me play')" @close="sheet = ''">
       <Toggle
@@ -3767,24 +3932,6 @@ const rated = (r: Rating) => {
 /* While writing there is no cursor: its frame would look like something chosen */
 .jotting .curs {
   display: none;
-}
-button.pr {
-  width: 100%;
-  margin: 4px 0 8px;
-}
-/* On a phone there is no room for it in the bar: it is in the panel of the score */
-.wr {
-  display: none;
-  width: 100%;
-  margin: 4px 0 8px;
-}
-@media (max-width: 560px) {
-  .stand:not(.kids) .pcl {
-    display: none;
-  }
-  .wr {
-    display: flex;
-  }
 }
 /* The paper scrolls with the notes; the light and the ink stay on the glass, between the two */
 .roll {
@@ -4451,6 +4598,32 @@ button.pr {
   background: var(--amber);
   color: #2a1c04;
 }
+/* Smaller than a control of always: they say what is on, and they are only there when something is */
+.stand .chips {
+  flex-wrap: wrap;
+  right: 0;
+  width: max-content;
+  max-width: calc(100% - 36px);
+  gap: 8px;
+}
+.stand .chips .btn,
+.stand.night .chips .btn {
+  min-height: 44px;
+  padding: 0 14px;
+  gap: 7px;
+  font-size: 16px;
+  background: var(--amber);
+  color: #2a1c04;
+}
+.hlp {
+  display: flex;
+  gap: 14px;
+  margin: 0 0 14px;
+  line-height: 1.45;
+}
+.hlp b {
+  display: block;
+}
 .pick {
   background: #17212b;
   color: #f7f0e1;
@@ -4732,9 +4905,6 @@ h3 {
     opacity: 0;
   }
 }
-.sh {
-  display: none;
-}
 @media (max-width: 880px) {
   .stand .solo {
     bottom: calc(112px + var(--sb));
@@ -4747,20 +4917,11 @@ h3 {
   }
 }
 @media (max-width: 560px) {
-  .lbl {
-    display: none;
-  }
-  .sh {
-    display: inline;
-  }
   .ctl {
     gap: 7px;
   }
   .ctl .btn:not(.go, .big, .round) {
     padding: 0 15px;
-  }
-  .opt {
-    display: none;
   }
   .go {
     width: 76px;
@@ -4773,13 +4934,8 @@ h3 {
     padding: 0;
   }
 }
-/* Where there is no room for the words, the drawing */
+/* Where there is no room for the words, the drawing. Only children have these in a row */
 @media (max-width: 560px) {
-  .solo.many .lead {
-    width: 56px;
-    padding: 0;
-  }
-  .solo.many .lead span,
   .solo .hk span {
     display: none;
   }
@@ -4789,43 +4945,34 @@ h3 {
   }
 }
 @media (max-width: 400px) {
-  .stand:not(.kids) .solo {
-    gap: 7px;
-  }
-  .stand:not(.kids) .solo .btn:not(.round, .lead, .hk) {
-    padding: 0 14px 0 12px;
-  }
-  .solo:not(.many) .lead {
-    padding: 0 14px 0 12px;
-  }
-  /* Five of them, in a duet: the ones with words do without their drawing */
-  .solo.five .btn:not(.round, .lead, .hk) {
-    padding: 0 12px;
-  }
-  .solo.five .btn:not(.round, .lead, .hk) svg {
-    display: none;
-  }
-  /* Four of them, on the narrowest phone */
-  .stand:not(.kids) .solo.many {
-    left: calc(10px + var(--sl));
-    gap: 5px;
-  }
-  .stand:not(.kids) .solo.made .btn:not(.round, .lead) {
-    padding: 0 10px 0 9px;
+  .stand .chips {
     gap: 6px;
-    font-size: 15px;
   }
-  .stand:not(.kids) .solo.many .round,
-  .stand .solo.many .btn.hk,
-  .solo.many .lead {
-    width: 50px;
+  .stand .chips .btn {
+    padding: 0 10px;
   }
   .ctl {
     gap: 5px;
   }
   .ctl .btn:not(.go, .big, .round) {
     gap: 7px;
-    padding: 0 10px;
+    padding: 0 11px;
+  }
+  .stand:not(.kids) .ctl .btn:not(.go, .big) svg {
+    width: 20px;
+  }
+  .stand:not(.kids) .ctl .round {
+    width: 48px;
+  }
+}
+@media (max-width: 379px) {
+  .stand:not(.kids) .sp1 svg {
+    display: none;
+  }
+}
+@media (max-width: 340px) {
+  .stand:not(.kids) .mn1 svg {
+    display: none;
   }
 }
 @media (max-height: 480px) {

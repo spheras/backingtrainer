@@ -305,7 +305,7 @@ def loops(a):
     "picks a passage by touching the score, repeats it and speeds up by itself"
     a.enter()
     a.open("Greensleeves")
-    a.g.click('.ctl button:has-text("Repetir")')
+    option(a.g, "loop")
     a.g.click("text=Solo un pasaje")
     box = a.g.evaluate(
         "(() => { const p = __stand.parsed().bars, r = i => { const b = document.getElementById(p[i].id).querySelector('g.staff>path').getBoundingClientRect(); return [b.left + b.width / 2, b.top + 12] }; return [r(5), r(7)] })()"
@@ -315,7 +315,7 @@ def loops(a):
         time.sleep(0.25)
     assert a.st()["loop"] == [5, 7], a.st()
     a.shot("loop1")
-    a.g.click('.ctl button:has-text("Compases")')
+    a.g.click(".chips .loop")
     a.g.click("text=Subir la velocidad sola")
     a.g.click("text=Cada vuelta")
     a.shot("loop2")
@@ -358,12 +358,12 @@ def rounds(a):
     a.shot("rounds-page")
     g.click(".acts .main")
     a.ready()
-    g.click('.ctl button:has-text("Repetir")')
+    option(g, "loop")
     a.shot("rounds1")
     g.click(".seg button:has-text('2')")
     g.keyboard.press("Escape")
     time.sleep(0.4)
-    assert "2" in g.inner_text(".ctl .lp1")
+    assert "2" in g.inner_text(".chips .loop")
     # As on paper: where it goes back, and where the ending begins; whoever does not know the signs touches them
     g.locator(".sgn span").last.scroll_into_view_if_needed()
     assert g.locator(".sgn").count() == 2
@@ -411,7 +411,7 @@ def rounds(a):
     time.sleep(0.6)
     # Now the other way: it was going to end, and another one is asked for; and then the end
     g.evaluate("__stand.setRate(1.2)")
-    g.click(".ctl .lp1")
+    option(g, "loop")
     g.click(".seg button:has-text('1')")
     g.keyboard.press("Escape")
     time.sleep(0.4)
@@ -424,7 +424,7 @@ def rounds(a):
     g.evaluate("__stand.pause()")
     time.sleep(0.6)
     g.evaluate("__stand.setRate(1)")
-    g.click(".ctl .lp1")
+    option(g, "loop")
     g.click(".seg button:has-text('2')")
     g.keyboard.press("Escape")
     time.sleep(0.4)
@@ -447,13 +447,13 @@ def rounds_phone(a):
     a.open("Greensleeves")
     g = a.g
     bar = lambda i: g.evaluate(f"__stand.parsed().bars[{i}].q")  # noqa: E731
-    g.click('.ctl button:has-text("Repetir")')
+    option(g, "loop")
     g.click(".seg button:has-text('2')")
     g.keyboard.press("Escape")
     for w, h in ((390, 780), (780, 360), (320, 640)):
         g.set_viewport_size({"width": w, "height": h})
         time.sleep(1.5)
-        g.click(".ctl .lp1")
+        option(g, "loop")
         time.sleep(0.5)
         a.shot(f"rounds-{w}-how")
         g.keyboard.press("Escape")
@@ -764,8 +764,8 @@ def alone(a):
     assert g.evaluate(band)[:2] == [False, False]
 
     def hears():
-        if "Sin" in g.inner_text(".solo"):
-            g.click(".solo button >> nth=0")
+        if not chip(g, "guide"):
+            option(g, "guide")
             a.wait("__stand.e.hasSolo")
         g.evaluate("__stand.play(12)")
         a.wait('__stand.s.where&&__stand.s.where.state=="play"')
@@ -778,10 +778,9 @@ def alone(a):
     v.append(hears())
     print("   heard at 100 and 80 %:", [round(x, 3) for x in v])
     assert min(v) > 0.03
-    b = g.locator('.solo [aria-label="Metrónomo"]')
-    b.click()
-    assert b.get_attribute("aria-pressed") == "true"
-    g.click('[aria-label="Volúmenes y metrónomo"]')
+    option(g, "click")
+    assert chip(g, "click")
+    option(g, "mix")
     assert "Banda" not in g.inner_text("dialog")
     g.keyboard.press("Escape")
     time.sleep(0.4)
@@ -812,7 +811,7 @@ def alone(a):
     print("   one of mine:", [round(x, 3) for x in v])
     assert min(v) > 0.03
     a.shot("alone4")
-    assert g.locator(".solo").inner_text().strip().startswith("Con guía")
+    assert chip(g, "guide")
 
 
 def offline(a):
@@ -1035,7 +1034,7 @@ def name(a):
     g.wait_for_selector(".inv", state="detached")
     assert g.evaluate("window.__asked")
     a.open("Greensleeves")
-    g.click('[aria-label="Partitura y efectos"]')
+    option(g, "view")
     g.click("text=Nombre de la nota que suena")
     g.keyboard.press("Escape")
     time.sleep(1.2)
@@ -1142,7 +1141,7 @@ def smooth(a):
             )
             print("   marks:", a.g.locator(".jot .m").count())
         effect = "Ninguno" if name == "Marcas" else name
-        a.g.click('[aria-label="Partitura y efectos"]')
+        option(a.g, "view")
         [
             a.g.click("dialog .exp")
             for _ in "1"
@@ -1178,9 +1177,9 @@ def ear(a):
     a.c.add_init_script("addEventListener('DOMContentLoaded', () => { " + MIC + " })")
     a.enter()
     a.open("Cumpleaños")
-    a.g.click(".solo button >> nth=0")
+    option(a.g, "guide")
     a.wait("__stand.e.hasSolo")
-    a.g.click('[aria-label="Escucharme al tocar"]')
+    option(a.g, "ear")
     a.g.click("dialog [role=switch]")
     time.sleep(0.8)
     a.g.click("dialog [role=switch]:has-text('Poder guardar')")
@@ -1205,21 +1204,21 @@ def ear(a):
     a.g.evaluate("__stand.play(9)")
     a.wait('__stand.s.where&&__stand.s.where.state=="play"')
     q = a.g.evaluate(solo)
-    a.g.click(".solo .gd")
+    option(a.g, "guide")
     a.g.wait_for_selector("text=Mientras suena la guía, no te escucho")
     time.sleep(0.3)
     r = a.g.evaluate(solo)
     print("   guide:", round(q, 3), "and, when asked for,", round(r, 3))
     assert q < 0.001 and r > 0.03
-    assert not a.g.locator(".top .mic.sel").count()
+    assert not chip(a.g, "ear")
     time.sleep(3)
     a.g.evaluate("__stand.pause()")
     time.sleep(1)
     # With the guide in it, a take is nobody's: neither judged nor kept
     assert not a.g.evaluate("__stand.report()")
     assert not a.g.locator('text="Escucharme"').count()
-    a.g.click(".solo .gd")
-    assert a.g.locator(".top .mic.sel").count()
+    option(a.g, "guide")
+    assert chip(a.g, "ear")
     # With nobody playing, it says so, and gives no mark
     a.g.evaluate("__stand.play(0)")
     time.sleep(9)
@@ -1366,7 +1365,7 @@ def silence(a):
     a.flute()
     a.enter()
     a.open("Flauta para Hugo")
-    g.click('.solo >> text="Sígueme"')
+    option(g, "follow")
     a.wait("__stand.ear.on")
     g.click(".go")
     g.wait_for_selector(".live .level")
@@ -1392,8 +1391,8 @@ def silence(a):
     assert not g.locator(".deaf").count()
     # With music: it is proved before the first note, and not asked for again while it sounds
     g.evaluate("(__stand.pause(), __stand.ear.close(), __asked.length = 0, __good = 2)")
-    g.click('.solo >> text="Sígueme"')
-    g.click('[aria-label="Escucharme al tocar"]')
+    option(g, "band")
+    option(g, "ear")
     g.click("dialog [role=switch]")
     g.keyboard.press("Escape")
 
@@ -1489,15 +1488,15 @@ def follow(a):
     a.enter()
     a.open("Flauta para Hugo")
     # The guide is only a way of having a flute here; it is off again before starting
-    g.click(".solo button >> nth=0")
+    option(g, "guide")
     a.wait("__stand.e.hasSolo")
     g.evaluate("window.__solo = __stand.e.solo")
-    g.click(".solo button >> nth=0")
-    g.click('.solo >> text="Sígueme"')
+    option(g, "guide")
+    option(g, "follow")
     a.wait("__stand.ear.on")
     a.shot("follow1")
     assert (
-        g.locator(".ctl button").count() == 2 and g.locator(".solo button").count() == 2
+        g.locator(".ctl button").count() == 3 and g.locator(".chips button").count() == 1
     )
     g.click(".go")
     g.wait_for_selector('.live >> text="Toca cuando quieras"')
@@ -1598,12 +1597,12 @@ def follow(a):
     # Remembered; and without permission, it is said and everything is as always
     g.reload()
     a.open("Flauta para Hugo")
-    assert g.get_attribute(".solo .lead", "aria-pressed") == "true"
+    assert chip(g, "follow")
     g.evaluate("__deny = true")
     g.click(".go")
     g.wait_for_selector("text=Sin permiso para usar el micrófono")
     a.wait('__stand.s.where && __stand.s.where.state == "count"')
-    assert g.get_attribute(".solo .lead", "aria-pressed") == "false"
+    assert not chip(g, "follow")
 
 
 def touch(a):
@@ -1668,6 +1667,7 @@ def touch(a):
     assert any(x.get("volAll") == loud() / 100 for x in a.db("kv"))
     bar.fill("100")
     g.click("nav >> text=Biblioteca")
+    a.wait("document.querySelectorAll('section:has(.hs)').length > 1")
     audit("library")
     wide = {}
     side = lambda n: wide.setdefault(
@@ -1846,7 +1846,7 @@ def looks(a):
         and g.evaluate("__stand.fx().on") is not True
         and g.locator(".stand.night").count() == 1
     ), "settings of an older version"
-    g.click('[aria-label="Partitura y efectos"]')
+    option(g, "view")
     seen = set()
     for n in (
         "Crema",
@@ -1939,7 +1939,7 @@ def cursor(a):
     assert any(r["dot"] for r in still)  # the edge of the frame hid it
     # The other way: the whole bar that sounds, with the note inside
     g.evaluate("__stand.pause()")
-    g.click('[aria-label="Partitura y efectos"]')
+    option(g, "view")
     g.click('dialog >> text="Compás entero"')
     a.shot("cursor-choice")
     g.keyboard.press("Escape")
@@ -1968,8 +1968,8 @@ def solo(a):
     a.flute()
     a.enter()
     a.open("Greensleeves")
-    b = g.locator(".solo button >> nth=0")
-    assert b.inner_text() == "Sin flauta" and not g.evaluate("__stand.e.hasSolo")
+    assert not chip(g, "guide") and not g.evaluate("__stand.e.hasSolo")
+    option(g, "click")
     for w, h in (
         (360, 640),
         (390, 844),
@@ -1982,15 +1982,17 @@ def solo(a):
         time.sleep(0.5)
         a.shot(f"solo{w}")
         r = g.evaluate(
-            "(() => { const R = s => [...document.querySelectorAll(s)].map(e => e.getBoundingClientRect()).filter(r => r.width), b = R('.solo button')[0]; return { big: b.height >= 44 && b.width >= 100, inside: b.left >= 0 && b.right <= innerWidth && b.top > 0 && b.bottom <= innerHeight, hit: R('.ctl button,.top button,.said').some(r => r.left < b.right && r.right > b.left && r.top < b.bottom && r.bottom > b.top) } })()"
+            "(() => { const R = s => [...document.querySelectorAll(s)].map(e => e.getBoundingClientRect()).filter(r => r.width), b = R('.chips button')[0]; return { big: b.height >= 40 && b.width >= 80, inside: b.left >= 0 && b.right <= innerWidth && b.top > 0 && b.bottom <= innerHeight, hit: R('.ctl button,.top button,.said').some(r => r.left < b.right && r.right > b.left && r.top < b.bottom && r.bottom > b.top) } })()"
         )
         assert r["big"] and r["inside"] and not r["hit"], (w, h, r)
+    g.click(".chips .click")
+    assert not chip(g, "click")
     playing = lambda: a.wait('__stand.s.where&&__stand.s.where.state=="play"')
     level = lambda: g.evaluate(LEVEL)
 
     def ask():
         t = time.time()
-        b.click()
+        option(g, "guide")
         g.wait_for_selector(".mk")
         assert a.st()["phase"] == "ready"
         a.shot("solo-making")
@@ -2006,12 +2008,12 @@ def solo(a):
     off = level()
     took = ask()
     on = level()
-    assert a.st()["phase"] == "playing" and b.inner_text() == "Con flauta"
-    b.click()
+    assert a.st()["phase"] == "playing" and chip(g, "guide")
+    option(g, "guide")
     time.sleep(0.4)
     out = level()
     a.shot("solo-off")
-    b.click()
+    option(g, "guide")
     time.sleep(0.4)
     again = level()
     print(
@@ -2024,7 +2026,7 @@ def solo(a):
     g.wait_for_selector(".pc")
     g.click(".acts .main")
     a.ready()
-    assert b.inner_text() == "Sin flauta"
+    assert not chip(g, "guide")
     g.evaluate("__stand.setRate(.8)")
     g.evaluate("__stand.play(9)")
     playing()
@@ -2035,11 +2037,11 @@ def solo(a):
     print(f"   at 80 %, ready in {took:.1f} s:", [round(x, 3) for x in (off, on)])
     assert off < 0.001 and on > 0.03 and a.st()["phase"] == "playing"
     g.evaluate("__stand.pause()")
-    b.click()
-    g.click('[aria-label="Volúmenes y metrónomo"]')
+    option(g, "guide")
+    option(g, "mix")
     g.click('dialog >> text="Que suene"')
     g.keyboard.press("Escape")
-    assert b.inner_text() == "Con flauta"
+    assert chip(g, "guide")
 
 
 def phrasing(a):
@@ -2072,7 +2074,7 @@ def phrasing(a):
       for (let i = 0; i + n < x.length; i += n) { let s = 0; for (let k = i; k < i + n; k++) s += x[k] * x[k]; l.push(Math.sqrt(s / n)) } return l })()"""
     apart = lambda x, y: sum(abs(p - q) for p, q in zip(x, y)) / sum(x)
     t = time.time()
-    g.locator(".solo button >> nth=0").click()
+    option(g, "guide")
     a.wait("__stand.e.hasSolo")
     print(f"   ready in {time.time() - t:.1f} s")
     new = g.evaluate(HEARD)
@@ -2081,7 +2083,7 @@ def phrasing(a):
 
     def switch(name):
         g.evaluate("window.__was = __stand.e.solo")
-        g.click('[aria-label="Volúmenes y metrónomo"]')
+        option(g, "mix")
         g.click(f'dialog [role=switch]:has-text("{name}")')
         a.wait("__stand.e.solo !== __was")
         a.shot("phrasing-volumes")
@@ -2105,7 +2107,7 @@ def phrasing(a):
     assert g.evaluate(LEVEL) > 0.02
     g.evaluate("__stand.pause()")
     # Everything has a volume of its own, that reaches what is heard
-    g.click('[aria-label="Volúmenes y metrónomo"]')
+    option(g, "mix")
     g.locator('dialog input[aria-label="Volumen general"]').fill("20")
     time.sleep(0.6)
     assert any(x.get("volAll") == 0.2 for x in a.db("kv"))
@@ -2188,10 +2190,10 @@ def listening(a):
     # Their turn: everything as it was, without the guide
     g.click("text=Ahora la toco yo")
     g.wait_for_selector(".ctl .go")
-    assert "Sin" in g.inner_text(".solo .gd")
+    assert not chip(g, "guide")
     # And again from here, coming back to the speed that was chosen
     g.evaluate("__stand.setRate(1.3)")
-    g.click(".solo .hk")
+    option(g, "hark")
     a.wait('__stand.s.where&&__stand.s.where.state=="play"')
     assert a.st()["rate"] == 1
     g.keyboard.press("Space")
@@ -2242,18 +2244,78 @@ def narrow(a):
         a.ready()
         for led in (False, True):
             if led:
-                g.click(".solo .lead")
-                g.wait_for_selector("text=A velocidad fija")
+                option(g, "follow")
+                g.wait_for_selector(".chips .follow")
                 assert not g.locator(".sp1").count()
             for w, h in sizes:
                 g.set_viewport_size({"width": w, "height": h})
                 time.sleep(0.4)
                 a.shot(f"narrow-{title[:4]}-{int(led)}-{w}")
                 assert not g.evaluate(outside), (title, led, w, g.evaluate(outside))
-        g.click("text=A velocidad fija")
+        g.click(".chips .follow")
         g.wait_for_selector(".sp1")
         g.goto(URL)
         g.click("nav >> text=Biblioteca")
+
+
+def options(a):
+    "all that the stand can do is in one panel, each thing with its name; what is on is seen on the score and goes away with a touch; also while the music sounds"
+    g = a.g
+    a.flute()
+    a.enter()
+    a.open("Greensleeves")
+    assert g.locator(".top button").count() == 1 and g.locator(".ctl button").count() == 4
+    assert not g.locator(".chips").count()
+    for w, h in ((320, 640), (390, 780), (780, 360), (820, 1180), (1280, 800)):
+        g.set_viewport_size({"width": w, "height": h})
+        time.sleep(0.5)
+        g.click(".mn1")
+        time.sleep(0.3)
+        fits(a, f"options-{w}")
+        if w == 390:
+            assert g.evaluate("(d => d.scrollHeight <= d.clientHeight + 1)(document.querySelector('dialog'))"), "all of it is seen at once"
+        g.keyboard.press("Escape")
+        g.wait_for_selector("dialog", state="detached")
+    g.set_viewport_size({"width": 390, "height": 780})
+    # Each door leads somewhere, and nothing is lost on the way
+    for id, says in (
+        ("mix", "Volúmenes"),
+        ("view", "Partitura"),
+        ("print", "PDF"),
+        ("speaker", "altavoz"),
+        ("ear", "Escucharme"),
+        ("loop", "Repetir"),
+        ("help", "Qué hace"),
+    ):
+        option(g, id)
+        time.sleep(0.3)
+        assert says.lower() in g.inner_text("dialog").lower(), (id, g.inner_text("dialog")[:80])
+        g.keyboard.press("Escape")
+        g.wait_for_selector("dialog", state="detached")
+    # What is on is seen
+    option(g, "click")
+    option(g, "loop")
+    g.click(".seg button:has-text('2')")
+    g.keyboard.press("Escape")
+    g.wait_for_selector("dialog", state="detached")
+    assert chip(g, "click") and chip(g, "loop")
+    a.shot("options-on")
+    # While it sounds: the panel opens, the music goes on, and a touch on what is on puts it off without stopping
+    g.click(".go")
+    a.wait('__stand.s.where&&__stand.s.where.state=="play"')
+    assert chip(g, "click") and not chip(g, "loop")
+    g.click('.live [aria-label="Opciones"]')
+    time.sleep(0.4)
+    a.shot("options-playing")
+    assert not g.locator("dialog .follow, dialog .pencil").count()
+    g.click("dialog .click")
+    g.keyboard.press("Escape")
+    g.wait_for_selector("dialog", state="detached")
+    assert not chip(g, "click")
+    option(g, "click")
+    g.click(".chips .click")
+    assert not chip(g, "click") and a.st()["phase"] == "playing"
+    g.evaluate("__stand.pause()")
 
 
 def duet(a):
@@ -2267,7 +2329,6 @@ def duet(a):
     g.click(".acts .main")
     a.ready()
     other = LEVEL.replace("soloGain", "bandGain")
-    b = g.locator(".solo button:has-text('Voz')")
     first = lambda: g.evaluate("__stand.info().solo.slice(0, 40).map(n => n[2])")
 
     def level(js):
@@ -2280,15 +2341,15 @@ def duet(a):
 
     one, v = first(), [level(other), level(LEVEL)]
     a.shot("duet1")
-    assert b.inner_text() == "Voz 1"
-    b.click()
+    assert not chip(g, "voice")
+    option(g, "voice")
     a.wait("__stand.info().solo[2][2]!=" + str(one[2]))
     a.ready()
     two = first()
     v += [level(other)]
     a.shot("duet2")
-    assert b.inner_text() == "Voz 2" and one != two
-    g.locator(".solo button >> nth=0").click()
+    assert chip(g, "voice") and one != two
+    option(g, "guide")
     a.wait("__stand.e.hasSolo")
     v += [level(LEVEL)]
     print(
@@ -2302,7 +2363,7 @@ def duet(a):
     g.wait_for_selector(".pc")
     g.click(".acts .main")
     a.ready()
-    assert b.inner_text() == "Voz 2" and first() == two
+    assert chip(g, "voice") and first() == two
 
 
 def work(a):
@@ -2713,18 +2774,17 @@ def paper(a):
     g.click('.pc [aria-label="Volver"]')
     # From the stand, with what the player wrote; and the score that is open goes on being the same
     a.open("Greensleeves")
-    g.click('.top [aria-label="Escribir en la partitura"]')
+    option(g, "pencil")
     time.sleep(0.4)
     g.mouse.click(*head(a, 4)[:2])
     time.sleep(0.2)
     g.click('.tray [aria-label="Ojo"]')
     time.sleep(0.2)
-    g.click('.top [aria-label="Escribir en la partitura"]')
+    g.click(".tray .ok")
     time.sleep(0.3)
     ids = "__stand.parsed().events.map((e) => !!document.getElementById(e.ids[0])).every(Boolean)"
     assert g.evaluate(ids)
-    g.click('[aria-label="Partitura y efectos"]')
-    g.click("dialog >> " + ASK)
+    option(g, "print")
     ink = "() => document.querySelectorAll('.proof .jot .m').length"
     assert made() == 1 and g.evaluate(ink) == 1, g.evaluate(ink)
     whole = saved("Greensleeves - Tradicional inglesa.pdf")[1]
@@ -2750,7 +2810,6 @@ def marks(a):
     put = lambda i: g.mouse.click(*head(a, i)[:2])
     tray = lambda n: g.click(f'.tray [aria-label="{n}"]')
     seen = lambda: {m["kind"]: m for m in g.evaluate(MARKS)}
-    pen = '.top [aria-label="Escribir en la partitura"]'
 
     def kept(n, person=0):
         "how many marks are in the database"
@@ -2783,7 +2842,7 @@ def marks(a):
     )
     gap = "(() => { const s = document.querySelectorAll('.sys'); return s[1].getBoundingClientRect().top - s[0].getBoundingClientRect().bottom })()"
     was = g.evaluate(gap)
-    g.click(pen)
+    option(g, "pencil")
     time.sleep(0.4)
     assert (
         g.locator(".tray").count() == 1
@@ -2845,7 +2904,7 @@ def marks(a):
         assert {m["id"]: m["q"] for m in g.evaluate(MARKS)} == ids
         placed(w)
         a.shot(f"marks-{w}")
-    g.click('[aria-label="Partitura y efectos"]')
+    option(g, "view")
     g.fill('dialog [aria-label="Tamaño"]', "150")
     time.sleep(1.2)
     placed("bigger")
@@ -2865,7 +2924,7 @@ def marks(a):
     time.sleep(0.5)
     assert len(seen()) == 7 and kept(7)
     # the pedal leaves the mode and plays, with the marks in sight
-    g.click(pen)
+    option(g, "pencil")
     g.keyboard.press("PageDown")
     a.wait('__stand.s.where&&__stand.s.where.state=="play"')
     assert g.locator(".tray").count() == 0 and len(seen()) == 7
@@ -2893,7 +2952,7 @@ def marks(a):
     a.alone()
     a.open("Greensleeves")
     assert not seen()
-    g.click(pen)
+    option(g, "pencil")
     time.sleep(0.4)
     put(3)
     time.sleep(0.3)
@@ -2953,8 +3012,7 @@ def marks(a):
     # with fingers, on a phone: nothing too small, and scrolling or pinching leaves no marks
     g.set_viewport_size({"width": 360, "height": 740})
     time.sleep(1)
-    g.click('[aria-label="Partitura y efectos"]')
-    g.click('dialog >> text="Escribir en la partitura"')
+    option(g, "pencil")
     time.sleep(0.5)
     for n in ("Aire", "Digitación", "Ojo", "Alteración", "Matiz", "Gafas", "Texto"):
         g.click(f'.tray .tools [aria-label="{n}"]')
@@ -3016,7 +3074,7 @@ def pencils(a):
     a.open("Tres notas")
     g.set_viewport_size({"width": 390, "height": 844})
     time.sleep(1.2)
-    g.click('[aria-label="Escribir en la partitura"]')
+    g.click('.top [aria-label="Escribir en la partitura"]')
     time.sleep(0.5)
     for i, n in enumerate(("Aire", "¡Ojo!", "Estrella")):
         g.click(f".tray >> text={n}")
@@ -3083,7 +3141,7 @@ def upgrade(a):
     assert g.evaluate(
         "new Promise(ok => { const r = indexedDB.open('backingtrainer'); r.onsuccess = () => { const v = [r.result.version, r.result.objectStoreNames.contains('marks')]; r.result.close(); ok(v) } })"
     ) == [3, True]
-    g.click('[aria-label="Escribir en la partitura"]')
+    option(g, "pencil")
     time.sleep(0.4)
     g.mouse.click(*head(a, 4)[:2])
     time.sleep(0.3)
@@ -3538,6 +3596,22 @@ def hostile(a):
     fine = ("Failed to load resource", "CORS policy", "net::ERR")
     a.errors[:] = [e for e in a.errors if not any(f in e for f in fine)]
     site.server.shutdown()
+
+
+def option(g, id):
+    "one of the options of the stand, by its name in the code; a switch leaves the panel open, and it is closed"
+    if not g.locator("dialog .groups").count():
+        g.locator('.mn1, .live [aria-label="Opciones"], .top [aria-label="Opciones"]').first.click()
+    g.click(f"dialog .{id}")
+    time.sleep(0.1)
+    if g.locator("dialog .groups").count():
+        g.keyboard.press("Escape")
+        g.wait_for_selector("dialog .groups", state="detached")
+
+
+def chip(g, id):
+    "whether it says on the score that it is on"
+    return g.locator(f".chips .{id}").count() == 1
 
 
 def fits(a, where):
@@ -4013,25 +4087,22 @@ def leads(a):
         g.click(".tips .btn")
         stand()
     # The first time, what one button does; the next time, another one
-    g.wait_for_selector(".tour:has-text('Sígueme')")
+    g.wait_for_selector(".tour:has-text('Aquí está todo lo demás')")
     assert g.locator(".ring").count() == 1
     a.shot("leads-tour")
     g.click(".tour >> text=Entendido")
     g.wait_for_selector(".ad")
     stand()
-    g.wait_for_selector(".tour:has-text('La guía')")
+    g.wait_for_selector(".tour:has-text('Velocidad')")
     g.click(".tour >> text=Entendido")
-    g.click('[aria-label="Partitura y efectos"]')
-    g.click("dialog >> text=Qué hace cada botón")
-    names = []
-    while g.locator(".tour").count():
-        names.append(g.inner_text(".tour b"))
-        more = g.locator(".tour >> text=Y el siguiente")
-        (more if more.count() else g.locator(".tour >> text=Entendido")).click()
-        time.sleep(0.1)
-    assert len(names) >= 6 and "Repetir" in names, names
+    option(g, "help")
+    names = g.locator("dialog .hlp b").all_inner_texts()
+    assert len(names) >= 8 and "Repetir" in names, names
+    fits(a, "leads-help")
+    g.keyboard.press("Escape")
+    a.wait("!document.querySelector('dialog[open]')")
     # The clicks of the metronome
-    g.click(".mx1")
+    option(g, "mix")
     chips = g.locator("dialog .tk")
     full = g.evaluate("(p => p.meter[0] * 4 / p.meter[1])(__stand.parsed())")
     assert chips.count() >= 3, chips.count()
@@ -4042,18 +4113,18 @@ def leads(a):
     g.keyboard.press("Escape")
     a.wait("!document.querySelector('dialog[open]')")
     # The guide is a way of having a flute here: it is off again when the microphone is turned on
-    g.click(".solo .gd")
+    option(g, "guide")
     a.wait("__stand.e.hasSolo", 30)
     # The whole work, and not the part of it that is for today
     if g.evaluate("!!__stand.s.loop"):
-        g.click(".lp1")
+        option(g, "loop")
         g.click("dialog >> text=Tocar entera")
         a.wait("!document.querySelector('dialog[open]')")
     # With the microphone, a passage with slips
-    g.click(".top .mic")
+    option(g, "ear")
     g.click("dialog [role=switch] >> nth=0")
     g.wait_for_selector("text=La guía se calla")
-    assert g.get_attribute(".solo .gd", "aria-pressed") == "false"
+    assert not chip(g, "guide")
     time.sleep(0.8)
     g.keyboard.press("Escape")
     a.wait("!document.querySelector('dialog[open]')")
@@ -4483,9 +4554,9 @@ def memory(a):
         g.click(".tour >> text=Entendido")
     assert g.evaluate("[...__stand.s.loop]") == [2, 4]
     # Whoever plays here is the guide, by the microphone: it has to be made first
-    g.click(".solo .gd")
+    option(g, "guide")
     a.wait("__stand.e.hasSolo", 30)
-    g.click(".top .mic")
+    option(g, "ear")
     g.click("dialog [role=switch] >> nth=0")
     time.sleep(0.8)
     g.keyboard.press("Escape")
@@ -4995,7 +5066,7 @@ def lesson(a):
     g.click("nav >> text=Biblioteca")
     g.set_viewport_size({"width": 820, "height": 1180})
     a.open("Cumpleaños")
-    g.click('[aria-label="Escribir en la partitura"]')
+    option(g, "pencil")
     g.click('.tray [aria-label="Digitación"]')
     x, y, _ = head(a, 0)
     g.mouse.click(x, y)
@@ -5412,7 +5483,10 @@ def course(a):
     # Whole scores: one is failed, and it is another one the next time
     def read(slips=0):
         score(a)
-        assert not g.locator(".lp1").count()
+        g.click(".mn1")
+        assert not g.locator("dialog .loop").count()
+        g.keyboard.press("Escape")
+        g.wait_for_selector("dialog", state="detached")
         for i, n in enumerate(g.evaluate("__stand.info().solo.map(n => n[2])")):
             if i < slips:
                 key(g, n + 1)
@@ -6207,7 +6281,7 @@ def private(a):
     time.sleep(2)
     assert a.st()["phase"] == "playing"
     a.g.evaluate("__stand.pause()")
-    a.g.click('[aria-label="Escribir en la partitura"]')
+    option(a.g, "pencil")
     time.sleep(0.4)
     a.g.mouse.click(*head(a, 4)[:2])
     a.g.click(".tray >> text=Listo")
@@ -6290,26 +6364,25 @@ def drills(a):
     assert r, "the switches do not fit"
     g.set_viewport_size({"width": 1180, "height": 820})
     time.sleep(0.5)
-    drone = g.locator('.solo button:has-text("Bordón")')
-    assert drone.get_attribute("aria-pressed") == "true"
+    assert chip(g, "drone")
     v = [sounding(a)]
-    drone.click()
+    option(g, "drone")
     v.append(sounding(a))
-    g.click(".solo button >> nth=0")
+    option(g, "guide")
     a.wait("__stand.e.hasSolo", 30)
     v.append(sounding(a))
     g.evaluate("__stand.setRate(.7)")
     v.append(sounding(a))
-    g.click(".solo button >> nth=0")
-    drone.click()
+    option(g, "guide")
+    option(g, "drone")
     v.append(sounding(a))
     print(
         "   drone, nothing, guide, guide at 70 %, drone at 70 %:",
         [round(x, 3) for x in v],
     )
     assert v[1] < 0.003 and min(v[0], v[2], v[3], v[4]) > 0.02
-    g.click('.solo [aria-label="Metrónomo"]')
-    g.click('[aria-label="Volúmenes y metrónomo"]')
+    option(g, "click")
+    option(g, "mix")
     assert "Bordón" in g.inner_text("dialog") and "Banda" not in g.inner_text("dialog")
     a.shot("drills-mix")
     g.keyboard.press("Escape")
@@ -6446,7 +6519,7 @@ def tuning(a):
 
     seen = {}
     for a4 in (440, 446):
-        g.click('[aria-label="Volúmenes y metrónomo"]')
+        option(g, "mix")
         while g.inner_text("dialog .row b.num") != f"{a4} Hz":
             g.click('dialog [aria-label="Subir"]')
         a.shot(f"tuning-{a4}")
@@ -7526,6 +7599,7 @@ ALL = [
     loops,
     rounds,
     rounds_phone,
+    options,
     everything,
     catalogue,
     bring,

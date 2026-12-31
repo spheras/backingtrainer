@@ -21,6 +21,10 @@ Most accompaniments of our own arrangements are worked out from the chords (`bt/
 8. **Each one, what it can say.** A recorded bow or a breath needs a moment to speak: under a quarter of a second a note, a run sounds smeared. Runs are for harp, guitar, piano, plucked strings and mallets, while the bows hold.
 9. The colours of one piece are not those of the one before. Drums only if it is danced.
 
+## Time
+
+A phrase of four bars breathes a little in its last bar, **only if the flute holds a note there** (half a bar or more), and comes back to its speed before the next one: `clock` in `bt/orchestra.py`. If the flute runs towards the next phrase, a slowing sounds like a stumble. Look at every place where the speed changes with the notes that sound there, not only with the number of the bar.
+
 ## Round and round
 
 A short piece ends when one begins to enjoy it. With `ROUND = (36, 4)` in its file it can be played several times without stopping: where bar 36 (the first is 0) should begin, that is the coda, it goes back to bar 0, and from bar 4 on it is as it was the first time. Whoever plays chooses how many rounds, and changes their mind while playing.
@@ -28,6 +32,7 @@ A short piece ends when one begins to enjoy it. With `ROUND = (36, 4)` in its fi
 - The way back is recorded, not cut: `bt.orchestra` plays two rounds in a row and keeps their joint (the last two seconds of one and the beginning of the other, with what still rings) in the same file, after the piece. `piece.json` says where: `round: { to, until, at }`.
 - `to` is where the coda begins, and the bars from 0 to `until` must work after the last chord before it as well as after silence: the same key, and a bass that leads there. Enough bars for the longest tail to die away.
 - The introduction is a rest for the player: that is where they breathe between rounds.
+- If the last phrase of the flute ends on a note that belongs to the coda, somebody has to finish it: `back(s, at)` writes what sounds over the first bars only when one comes back (`canon-pachelbel`: the voices let go one by one).
 - Beside `ROUND` go `WHY` it goes back there, and `CODA`, whose is the ending that is left for the last time: `"ours"`, of our arrangement, or `"work"`, of the work. The page of the piece says so: nobody should take for the tune what is not in it.
 - Whoever plays has to know it is coming. The app writes on the score the signs of always (⊕, D.C. al Coda, ⊕ Coda), says it four bars before and shows the beginning. Nothing has to be done for that, but it only reads well if the place is a real end of a phrase.
 
@@ -37,7 +42,7 @@ A short piece ends when one begins to enjoy it. With `ROUND = (36, 4)` in its fi
 |---|---|
 | A tune with an ending of our arrangement (`greensleeves`) | Before the ending, once the tune has closed |
 | Verses that end with no coda (`amazing-grace`) | After the last note; the band needs a way back written for it, and perhaps an ending of its own for the last time |
-| Variations over the same chords (`canon-pachelbel`) | Perhaps to one variation, and not to the beginning. The app only knows how to go back to the first bar: this has to be made |
+| Variations over a bass that never stops (`canon-pachelbel`) | After the last one, where the bass begins again: to the beginning, that grows again from the bass alone. Going back to one of the variations, and not to the beginning, is not made in the app |
 | A dance of repeated parts | Where who plays it goes back: to its first part |
 | A whole work of a composer, a study, an exercise | Never. Only the repeats that are written |
 
@@ -56,8 +61,8 @@ First what is most known and most worth playing on a flute, in order of importan
 
 | | Pieces |
 |---|---|
-| Written | `greensleeves`, `londonderry` |
-| Next, in this order | `canon-pachelbel`, `amazing-grace`, `la-manana`, `rey-montana`, `largo-nuevo-mundo`, `jesus-alegria`, `noche-de-paz`, `scarborough-fair`, `oda-alegria`, `nana-brahms`, `para-elisa`, `minueto-sol`, `when-the-saints`, `swan-lake-theme`, `habanera`, `blue-danube` |
+| Written | `greensleeves`, `londonderry`, `canon-pachelbel` |
+| Next, in this order | `amazing-grace`, `la-manana`, `rey-montana`, `largo-nuevo-mundo`, `jesus-alegria`, `noche-de-paz`, `scarborough-fair`, `oda-alegria`, `nana-brahms`, `para-elisa`, `minueto-sol`, `when-the-saints`, `swan-lake-theme`, `habanera`, `blue-danube` |
 | After them | the rest of *Great melodies* and *Songs of the world*; *Ireland and Scotland* and *Dances* (small bands, and not an orchestra); *Christmas*, before December; *Early music* (period instruments) |
 | At the end, if at all | *Party*, *Warm-ups*, *First steps* |
 

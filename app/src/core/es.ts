@@ -509,6 +509,23 @@ export const ES: Record<string, string> = {
   /* What each button does */
   'And the next one': 'Y el siguiente',
   'What each button does': 'Qué hace cada botón',
+  Options: 'Opciones',
+  'How it is played': 'Cómo se toca',
+  'With the band': 'Con la banda',
+  'Change parts': 'Cambiar de voz',
+  'Volumes and count-in': 'Volúmenes y cuenta de entrada',
+  'Size and look': 'Tamaño y aspecto',
+  'Speaker and delay': 'Altavoz y retardo',
+  'How it sounds': 'Cómo suena',
+  'Microphone and score': 'Micrófono y partitura',
+  'What is on': 'Lo que está puesto',
+  'Turn off: {0}': 'Quitar: {0}',
+  Guide: 'Guía',
+  'I listen to you': 'Te escucho',
+  'The band goes at the speed that you choose, and you go with it.':
+    'La banda va a la velocidad que elijas, y tú vas con ella.',
+  'Everything else is here: that the score follows you, listening to the piece, repeating a passage, the guide, the metronome, the volumes and the microphone. What you turn on is seen on the score, and is turned off there with a touch.':
+    'Aquí está todo lo demás: que la partitura te siga, escuchar la pieza, repetir un pasaje, la guía, el metrónomo, los volúmenes y el micrófono. Lo que pongas se ve en la partitura, y ahí mismo se quita con un toque.',
   'The score listens to you and goes where you go, at your own pace. Nothing else sounds: it is the best way to study something new.':
     'La partitura te escucha y va por donde tú vas, a tu paso. No suena nada más: es la mejor manera de estudiar algo nuevo.',
   'The guide': 'La guía',

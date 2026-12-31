@@ -45,6 +45,7 @@ Each line here cost a mistake, some of them twice. Read it before any large piec
 - Never `python -m bt.build` without ids.
 - **A recording to judge a piece by is made with the flute of the app** (`python -m bt.taste`, `app/tests/guide.mjs`) and not with `voice.live`, which only repeats the samples: held notes sag a little, and it sounds out of tune.
 - **What an artificial intelligence composes says so** in its `rights`, under a name of its own that nobody takes for a person, and never under the trademark of a company.
+- **A slowing at the end of each phrase, by the number of the bar, stumbles where the tune runs on to the next one.** It breathes only where a note is held (`clock` in `bt/orchestra.py`).
 
 ## Screens
 
@@ -62,6 +63,7 @@ Each line here cost a mistake, some of them twice. Read it before any large piec
 - What is kept open “just in case” is heard: a tone for wireless speakers went on in the speaker of a phone, with a score that nobody was playing, and clicked. Sound and microphone are open only while something sounds or listens, and a guess about the device (what the browser says that it takes) is not a fact.
 - Bluetooth is late by some 200 ms, and a speaker falls asleep: the metronome keeps it awake. The delay that somebody sets by ear is respected.
 - A thing that is struck looks like one, and not like a button: the drum was a rounded rectangle until one was drawn. And **one thing is asked for at a time**: that the finger stayed on the drum for as long as the note lasted seemed right, and was frustrating once it was used.
+- **The stand has four buttons: to the beginning, the speed, play and Options.** Every new thing had brought its own button, until nobody found any. What is new goes in the panel (`ways` and `groups` in `Stand.vue`, drawn by `ui/Options.vue`), with its drawing *and* its name, and its explanation in `HELP`. What is on is said by a chip on the score, that a touch puts off: a panel that hides something that is on would be worse than the buttons.
 
 ## Building, testing, publishing
 
