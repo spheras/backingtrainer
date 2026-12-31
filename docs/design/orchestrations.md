@@ -19,7 +19,8 @@ Most accompaniments of our own arrangements are worked out from the chords (`bt/
 6. **No figure lasts more than eight bars**, and nobody plays all the time. After the highest point, a hush says more than another cymbal.
 7. **Delicacy.** Nobody comes in suddenly: an entrance is written *pp* and grows, under what already sounds; a leap goes inside a slur, and not with a new attack. What sounds false is most of the times an entrance. The engine helps (`gentle` in `bt/band.py`: it levels the notes of a line, whose recordings differ up to ten decibels, and lets bows and winds arrive little by little), but it does not replace writing it.
 8. **Each one, what it can say.** A recorded bow or a breath needs a moment to speak: under a quarter of a second a note, a run sounds smeared. Runs are for harp, guitar, piano, plucked strings and mallets, while the bows hold.
-9. The colours of one piece are not those of the one before. Drums only if it is danced.
+9. **Every instrument has a reason, and the reason is written** at the top of the file, one by one: because its composer gave it that, because it was sung or danced with it, because of the place and the time of the piece, because of what it has to do there. “It sounds nice” or “somebody had to play the quick notes” is not a reason: harp, guitar and piano are the easy answers. In a classical work, first look at what its composer wrote it for. An instrument that cannot be justified is taken out.
+10. The colours of one piece are not those of the one before. Drums only if it is danced.
 
 ## Time
 
