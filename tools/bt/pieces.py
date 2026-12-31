@@ -586,6 +586,11 @@ add(
 
 a = "B4:.5 C#5 D5 E5 F#5 D5 F#5:1 | F5:.5 C#5 F5:1 E5:.5 C5 E5:1 | B4:.5 C#5 D5 E5 F#5 D5 F#5 B5 | A5 F#5 D5 F#5 A5:2"
 b = "F#4:.5 G#4 A#4 B4 C#5 A#4 C#5:1 | D5:.5 A#4 D5:1 C#5:.5 A#4 C#5:1 | F#4:.5 G#4 A#4 B4 C#5 A#4 C#5:1 | D5:.5 A#4 D5:1 C#5:2"
+# How it comes home at the end of each round, the F sharp part an octave higher, and how it all falls down
+home = a.rsplit("|", 1)[0] + "| F#5:.5 D5 F#5 B5 "
+top = "F#5:.5 G#5 A#5 B5 C#6 A#5 C#6:1 | D6:.5 A#5 D6:1 C#6:.5 A#5 C#6:1 | F#5:.5 G#5 A#5 B5 C#6 A#5 C#6:1 | D6:.5 A#5 D6:1 C#6:2"
+shout, flee = "R:1 B5 R:2 | R:1 B5 R:2", "B4:.5 C#5 D5 E5 F#5 D5 F#5 B5 | A#5 F#5 A#5 C#6 B5:2"
+fall = [shout, flee, shout, flee, shout, "R:1 B5 B5 B5 | B5:1 B5 B5 B5", rest(8), "R:1 B5 R:2"]
 ha, hb = "Bm | C# C | Bm | D", "F# | F#aug F# | F# | F#aug F#"
 add(
     id="rey-montana",
@@ -601,12 +606,20 @@ add(
     accel=0.65,
     subtitle="From Peer Gynt: faster and faster!",
     about="It starts on tiptoe and ends in a stampede. To keep it under control, lower the speed and work it up little by little.",
-    melody=J([rest(8), a, b, a, b, a, b, a, a, "B4:1 R B5 R"]),
-    chords=J(["Bm | Bm", ha, hb, ha, hb, ha, hb, ha, ha, "Bm"]),
-    sections=[S(2, 0), S(8, 0), S(8, 1), S(8, 2), S(8, 3), S(1, 4)],
+    melody=J([rest(8), *[a, a, b, b, a, home + "B4:2"] * 2, a, a, top, top, a, home + "B5:2", *fall]),
+    chords=J(
+        ["Bm | Bm", *[ha, ha, hb, hb, ha, "Bm | C# C | Bm | Bm"] * 3]
+        + [
+            "Bdim | Bm | G Bm | F# Bm",
+            "Bdim | Bm | G Bm | F# Bm",
+            "Bdim | Bdim | Bdim | Bdim",
+            "Bm | Bm | Bm",
+        ]
+    ),
+    sections=[S(2, 0), S(24, 0), S(24, 1), S(16, 2), S(8, 3), S(15, 4)],
     palette=FIRE,
     ambience="sparks",
-    fire=(26, 30, 34),
+    fire=(50, 58, 66, 74, 78, 82, 88),
 )
 
 pk = "E5:.25 D#5"

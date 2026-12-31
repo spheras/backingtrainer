@@ -31,7 +31,7 @@ import soundfile as sf
 from scipy.ndimage import maximum_filter1d, uniform_filter1d
 from scipy.signal import butter, fftconvolve, lfilter, sosfilt
 
-from .players import DRUMS, SOUNDS, Sound, home
+from .players import DRUMS, RUNS, SOUNDS, Sound, home
 
 SR = 44100
 STEP = {"c": 0, "d": 2, "e": 4, "f": 5, "g": 7, "a": 9, "b": 11}
@@ -434,6 +434,8 @@ class Song:
                     b -= 0.02 if d < 1 or after >= 0.05 else -0.02
                 elif "t" in marks or "_" in marks:
                     b += 0.04
+                elif inst.endswith("_quick"):
+                    b += 0.05  # each note is still there when the next one speaks: otherwise the run is heard in slices
                 else:
                     b -= 0.01
                 way = "late slurred" if slur and about.get("late slurred") else "late"
@@ -478,15 +480,32 @@ class Song:
                 warn.append(
                     f"{inst}: {' '.join(map(name_of, far))} out of where it sounds well ({name_of(S.lo)}–{name_of(S.hi)})"
                 )
-            long, brief = [], []
+            long, brief, run = [], [], []
             for n in notes:
                 tied = "s" in n[3] or "t" in n[3]
-                fast = S.short and ("." in n[3] or not tied and sec(n[0] + n[1]) - sec(n[0]) < SHORT)
-                (brief if fast else long).append(n)
+                fast = sec(n[0] + n[1]) - sec(n[0]) < SHORT
+                if tied and fast and "." not in n[3] and inst in RUNS:
+                    run.append(n)
+                else:
+                    (brief if S.short and ("." in n[3] or not tied and fast) else long).append(n)
+            for _ in range(
+                2 if run else 0
+            ):  # and the ones around them, if they are not long: it is one line, and it does not change its voice halfway
+                ends = {round(n[0] + n[1], 4) for n in run}
+                begins = {round(n[0], 4) for n in run}
+                for n in [*long]:
+                    near = round(n[0], 4) in ends or round(n[0] + n[1], 4) in begins
+                    if near and sec(n[0] + n[1]) - sec(n[0]) < 0.5:
+                        long.remove(n)
+                        run.append(n)
             if long:
                 todo.append((stem, inst, S, long))
             if brief:
                 todo.append((stem, S.short, SOUNDS[S.short], brief))
+            for k, g in RUNS[inst].items() if run else ():
+                there = [(*n[:4], n[4] * g, n[5] * g) for n in run if n[2] <= SOUNDS[k].hi]
+                if there:
+                    todo.append((stem, k, SOUNDS[k], there))
         if not todo:
             raise ValueError("nobody plays")
         keys = sorted({t[1] for t in todo})
@@ -685,10 +704,7 @@ def clashes(s, sec):
             both = min(q + d, q2 + d2) - q2
             if both >= 0.95 and abs(m - m2) in (1, 13):
                 out.setdefault((int(q2 // s.bar) + 1, *sorted((name_of(m), name_of(m2)))), f"{k}/{k2}")
-    return [
-        f"a semitone that stays: bar {b}, {x} and {y} ({w})"
-        for (b, x, y), w in sorted(out.items())[:12]
-    ]
+    return [f"a semitone that stays: bar {b}, {x} and {y} ({w})" for (b, x, y), w in sorted(out.items())[:12]]
 
 
 class Struck(list):
@@ -935,7 +951,7 @@ def heard(root, S, ns, vel, tune, slur, gap):
         near = e[: int(0.6 * SR)]
         if near.max() < 1e-4:
             continue
-        t = float(np.argmax(near > 0.5 * near.max()) / SR)
+        t = float(np.argmax(near > (0.85 if plucked(S) else 0.5) * near.max()) / SR)
         db = 20 * math.log10(math.sqrt((e[int(t * SR) : int((t + 0.5) * SR)] ** 2).mean()) + 1e-9)
         out[i] = (t, db, tuning(w[int(0.25 * SR) :].mean(1), n) if tune else None)
     return out
@@ -998,6 +1014,12 @@ def mended(root, S, ns, tune):
                 if v in line
                 else 0
             )
+            if plucked(
+                S
+            ):  # every take waits the same before it is heard: a note may come from one or from another
+                wait = float(np.median([t for _, (t, _, _) in got])) - 0.045
+                at = max(0, round(float(o.get("offset", 0)) + wait * 48000))
+                out.append(f" offset={at} ampeg_attack={0.008 if at else 0.001}")
             out.append(
                 f" tune={round(float(o.get('tune', 0)) - off)} volume={float(o.get('volume', 0)) - float(np.clip(jump * 0.8, -9, 9)):.2f}\n"
             )
@@ -1016,6 +1038,11 @@ def ready(root, S, must=True):
     return f if f.exists() or not must else lined(root, S)
 
 
+def plucked(S):
+    """Many hands that pluck are never quite together: such a note is heard at its height and not where it begins"""
+    return "EnsPizz" in S.sfz
+
+
 def known(root, k):
     """What was learnt by listening to an instrument once: {late: seconds each note takes to be heard, bend: to be in tune, db: how loud it is}"""
     drum = k[0] == "*"
@@ -1023,7 +1050,12 @@ def known(root, k):
     f = (
         root
         / "known"
-        / (re.sub(r"\W", "", k) + "-" + hashlib.md5(f"10 {S}".encode()).hexdigest()[:8] + ".json")
+        / (
+            re.sub(r"\W", "", k)
+            + "-"
+            + hashlib.md5(f"{'12' if plucked(S) else '10'} {S}".encode()).hexdigest()[:8]
+            + ".json"
+        )
     )
     if f.exists():
         x = json.loads(f.read_text())
@@ -1037,6 +1069,10 @@ def known(root, k):
             mended(root, S, ns, k not in LOOSE)
     takes = listen(root, S, ns, 80, not drum and k not in LOOSE, times=1 if drum else turns(root, S))
     got = {n: x for one in reversed(takes) for n, x in one.items()}
+    if plucked(S):
+        got = {
+            n: (float(np.median([one[n][0] for one in takes if n in one])), *x[1:]) for n, x in got.items()
+        }
     if not got:
         raise RuntimeError(f"{k} is silent")
     cents = {}

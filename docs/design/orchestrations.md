@@ -18,9 +18,21 @@ Most accompaniments of our own arrangements are worked out from the chords (`bt/
 5. **Nobody doubles the tune.** It belongs to whoever plays. The band sings under it, against it, or in its silences.
 6. **No figure lasts more than eight bars**, and nobody plays all the time. After the highest point, a hush says more than another cymbal.
 7. **Delicacy.** Nobody comes in suddenly: an entrance is written *pp* and grows, under what already sounds; a leap goes inside a slur, and not with a new attack. What sounds false is most of the times an entrance. The engine helps (`gentle` in `bt/band.py`: it levels the notes of a line, whose recordings differ up to ten decibels, and lets bows and winds arrive little by little), but it does not replace writing it.
-8. **Each one, what it can say.** A recorded bow or a breath needs a moment to speak: under a quarter of a second a note, a run sounds smeared. Runs are for harp, guitar, piano, plucked strings and mallets, while the bows hold.
+8. **Each one, what it can say.** A recorded bow or a breath needs a moment to speak: under a quarter of a second a note, a run sounds smeared. Runs are for violins (*Notes that run*, below: write the slur, and the engine does the rest), harp, guitar, piano, plucked strings and mallets; the other bows and the winds hold, or play short notes.
 9. **Every instrument has a reason, and the reason is written** at the top of the file, one by one: because its composer gave it that, because it was sung or danced with it, because of the place and the time of the piece, because of what it has to do there. “It sounds nice” or “somebody had to play the quick notes” is not a reason: harp, guitar and piano are the easy answers. In a classical work, first look at what its composer wrote it for. An instrument that cannot be justified is taken out. If the right one sounds bad here (its recordings are poor, or cannot play that), another one is not put in its place in silence: it is said when the piece is given to be heard, and an alternative is looked for.
 10. The colours of one piece are not those of the one before. Drums only if it is danced.
+
+## Is it whole?
+
+**Before a piece is orchestrated, ask whether it is as long as the work it comes from.** Many of the first arrangements took the famous bars and stopped. Doing the piece again is the moment to put that right, because the orchestra has to be written for its real form.
+
+1. **Suspect first, from what is known**: the bars and the minutes that the work has, a part that everybody knows and is not there, repeats that were left out, an ending that is not its own. If nothing smells of that, go on: nobody starts by looking for scores.
+2. **If it smells of it, find out why**: its recipe, its history in git and its text usually say it (the source had only the tune, the rest does not fit a flute, it was cut on purpose for beginners).
+3. **Then look for the rest, the nearest first**: the sources already on disk, then the usual free ones (`.claude/skills/create-piece/sources.md`). Compare two versions before trusting one.
+4. **Make it with the length of the work**, with its repeats and its coda. What lies too high goes down an octave, and what the flute does not play goes to the band.
+5. If it cannot be (nothing free, or it does not suit one instrument), it stays as it is and the text of the piece says what part of the work it is. The reason goes in the note about it, below.
+
+A longer piece keeps its id. Look for what names its bars: the notes of the teachers, the lessons, its texts. `rey-montana` had 35 bars of 88: that is where this rule comes from.
 
 ## Time
 
@@ -52,6 +64,12 @@ A short piece ends when one begins to enjoy it. With `ROUND = (36, 4)` in its fi
 Three states, and `python -m bt.orchestra rounds` lists them: it **has** them; **must not**, and why, in `tools/texts/no-rounds.txt` (a piece, or a whole collection); and **pending**, that is, nobody has looked at it. `bt.check` complains if a piece has them and must not. When an accompaniment is written, the question is answered in the same commit: `ROUND`, or a line there.
 - Listen to the joint with `try`, and look at the loudness on both sides of it.
 
+## Notes that run
+
+A long bow needs a moment to speak, and a quick slurred run came out smeared. For `violins`, the slurred notes under a quarter of a second, and the ones beside them, are played by three layers at once (`RUNS` in `bt/players.py`): one violin and the section, both with their slow beginning cut off and each note reaching a little into the next one, and a bow that bounces, that says every note. Write the slur and nothing else. Other instruments do not have it yet.
+
+A section that plucks is not quite together either, and it is heard at the height of the note and not where it begins: the engine measures that (`plucked`), take by take, and starts it earlier.
+
 ## Before anybody hears it
 
 `try` prints it: nothing under `LOOK AT THIS`; **no entrance that startles**; every rub with the flute looked at (a leading note or a seventh is right; a held semitone is not); and the table of bars: the band a little under the flute, never more than four decibels over it, and only in the great moment. The sections must differ, and the loudest must be where the piece wants it.
@@ -64,12 +82,14 @@ First what is most known and most worth playing on a flute, in order of importan
 
 | | Pieces |
 |---|---|
-| Written | `greensleeves`, `londonderry`, `canon-pachelbel`, `amazing-grace`, `la-manana` |
-| Next, in this order | `rey-montana`, `largo-nuevo-mundo`, `jesus-alegria`, `noche-de-paz`, `scarborough-fair`, `oda-alegria`, `nana-brahms`, `para-elisa`, `minueto-sol`, `when-the-saints`, `swan-lake-theme`, `habanera`, `blue-danube` |
+| Written | `greensleeves`, `londonderry`, `canon-pachelbel`, `amazing-grace`, `la-manana`, `rey-montana` |
+| Next, in this order | `largo-nuevo-mundo`, `jesus-alegria`, `noche-de-paz`, `scarborough-fair`, `oda-alegria`, `nana-brahms`, `para-elisa`, `minueto-sol`, `when-the-saints`, `swan-lake-theme`, `habanera`, `blue-danube` |
 | After them | the rest of *Great melodies* and *Songs of the world*; *Ireland and Scotland* and *Dances* (small bands, and not an orchestra); *Christmas*, before December; *Early music* (period instruments) |
 | At the end, if at all | *Party*, *Warm-ups*, *First steps* |
 
 Move a piece to *Written* in the same commit that adds its file.
+
+Of the next ones, these look shortened (bars here; what is missing, to be confirmed when its turn comes): `jesus-alegria` (23; the chorale has some 70), `para-elisa` (42; its two middle episodes), `swan-lake-theme` (18; the scene grows and answers), `habanera` (36; its second verse and the choir), `blue-danube` (68; only the first of five waltzes), `largo-nuevo-mundo` (27; the middle of the movement).
 
 ## Recordings whose pulse still moves
 

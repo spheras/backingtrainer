@@ -11,7 +11,7 @@ What each module does is in `docs/catalogue.md`. Here is the order, and what was
 ## 1. Does it deserve a place?
 
 - A teacher would set it, or it is a pleasure to play. Transverse flute; intermediate level (3–4) first.
-- **Whole**: the complete work or movement, with all its verses and repeats. Never “the famous bit”.
+- **Whole**: the complete work or movement, with all its verses and repeats. Never “the famous bit”. When a piece that is already there is done again, ask it too: *Is it whole?* in `docs/design/orchestrations.md`.
 - Two minutes is the usual length, but a piece is not ruled out for being short if that is how it was written.
 - It is not there already: look for the title and the composer in `app/public/content/index.json`.
 - When in doubt, no. The catalogue is not there to be filled.

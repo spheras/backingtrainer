@@ -46,6 +46,9 @@ SOUNDS = {
     "violas": Sound(V + "ViolaEnsSusVib.sfz", -28, 0.15, 0.32, True, 50, 74, "violas_short"),
     "cellos": Sound(V + "CelloEnsSusVib.sfz", -26, 0.35, 0.28, True, 36, 64, "cellos_short"),
     "basses": Sound(V + "ContrabassSusVB.sfz", -28, 0.2, 0.2, True, 28, 48, "basses_short"),
+    # The same bows with their beginning cut off, for what runs: they speak at once (RUNS, bt/band.py)
+    "violins_quick": Sound(V + "ViolinEnsRun.sfz", -27, -0.4, 0.3, False, 57, 84, ring=0.4),
+    "violin_quick": Sound(V + "SViolinRun.sfz", -24, -0.25, 0.28, False, 57, 91, ring=0.4),
     "violins_short": Sound(V + "ViolinEnsSpic.sfz", -27, -0.4, 0.28, False, 57, 86, ring=1),
     "violas_short": Sound(V + "ViolaEnsSpic.sfz", -28, 0.15, 0.28, False, 50, 80, ring=1),
     "cellos_short": Sound(V + "CelloEnsSpic.sfz", -26, 0.35, 0.25, False, 36, 67, ring=1),
@@ -172,9 +175,26 @@ def called(k):
     return CALLED.get(k) or k.replace("_", " ").capitalize()
 
 
+# Who plays the slurred notes that are too fast for its own bow, and how loud each one is beside what is written: one violin draws the line, the section
+# gives it its body, and a bow that bounces says each note
+RUNS = {"violins": {"violin_quick": 0.92, "violins_quick": 0.67, "violins_short": 0.47}}
+RUN_OF = {"ViolinEnsRun.sfz": "ViolinEnsSusVib.sfz", "SViolinRun.sfz": "SViolinVib.sfz"}
+
+
+def cut(source, f):
+    """A long bow that begins inside its own sound, 0.2 s after its attack"""
+    t = source.read_text(encoding="utf-8", errors="replace")
+    t = re.sub(r"(?:amp|pitch|offset|delay|fil)_random=\S+|ampeg_(?:release|attack)=\S+", "", t)
+    t = t.replace("<region>", "<region>\noffset=9600 ampeg_attack=0.045 ampeg_release=0.15\n")
+    f.write_text(t, encoding="utf-8")
+
+
 def home():
     """Where the sounds are, outside git: `python -m bt.fetch` brings them"""
     root = Path(__file__).resolve().parent.parent / "samples" / "orchestra"
     if not root.exists():
         raise SystemExit("The sounds of the orchestra are not there:  python -m bt.fetch")
+    for f, source in RUN_OF.items():
+        if not (root / (V + f)).exists() and (root / (V + source)).exists():
+            cut(root / (V + source), root / (V + f))
     return root

@@ -6,7 +6,7 @@ out from the chords, and nothing else of the piece moves: neither its score nor 
     python -m bt.build ID                  puts it in the catalogue
     python -m bt.orchestra rounds          which pieces can be played round and round, which must not and why, and which nobody has decided yet
 
-A file has `write(s, p)`: s is the Song, p the piece. `HALL`: seconds that it rings. `ROUND = (36, 4)`: it can be played round and round: when bar 36
+A file has `write(s, p)`: s is the Song, p the piece. `HALL`: seconds that it rings. `LOUDNESS`: lower than -19 if its blows are pressed down. `ROUND = (36, 4)`: it can be played round and round: when bar 36
 (the first is 0) is about to begin, instead of going to the end it goes back to bar 0, and from bar 4 on it is as it was the first time.
 Beside it, `WHY` it goes back there, and whose is what comes after: `CODA = "ours"`, of our arrangement, or `"work"`, of the work itself.
 And, if it is needed, `back(s, at)`: what sounds only when one comes back, over the first bars, that begin now at bar `at`: how the last phrase lands."""
@@ -26,7 +26,7 @@ from scipy.ndimage import uniform_filter1d
 
 from . import render
 from .band import Song, lufs, name_of
-from .players import SOUNDS, called
+from .players import RUNS, SOUNDS, called
 
 SR = render.SR
 HERE = render.ROOT / "scores" / "orchestra"
@@ -72,7 +72,7 @@ def song(p, sec):
         p.bars,
         loop=False,
         hall=getattr(m, "HALL", 2.2),
-        loudness=-19,
+        loudness=getattr(m, "LOUDNESS", -19),
         clock=lambda q: sec(q) - LEAD,
     )
     m.write(s, p)
@@ -189,7 +189,7 @@ def hurried(s, sec):
     """Notes that a bow or a breath cannot say in time, one after the other: they are for what is struck or plucked"""
     out = []
     for (k, _), v in s.parts.items():
-        if k[0] == "*" or not SOUNDS[k].held:
+        if k[0] == "*" or not SOUNDS[k].held or k in RUNS:
             continue
         fast = sorted(
             {n[0] for n in v if ("s" in n[3] or "t" in n[3]) and sec(n[0] + n[1]) - sec(n[0]) < 0.26}
