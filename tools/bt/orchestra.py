@@ -105,7 +105,7 @@ def entrances(s, sec, layers):
             i, w = int(sec(q) * SR), int(0.35 * SR)
             top = mine[i : i + w].max()
             rise, over = (
-                top - max(mine[max(0, i - int(0.2 * SR)) : i + 1].min(), -60),
+                top - max(mine[max(0, i - int(0.25 * SR)) : i + 1].max(), -60),
                 top - rest[i : i + w].mean(),
             )
             if rise > 20 and over > -3 or rise > 9 and over > 2:
