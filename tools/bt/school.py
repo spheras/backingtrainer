@@ -426,7 +426,7 @@ LIST = [
         108,
         "From The Four Seasons",
         "Spring has come, and the violins dance to greet it. Nearly every phrase is said twice: play the first one loud, and the second one as its echo.",
-        dict(kids=1, by="Antonio Vivaldi"),
+        dict(kids=1, by="Antonio Vivaldi", tail=2),
     ),
     (
         "barcarolle",
@@ -459,7 +459,7 @@ LIST = [
         120,
         "Eine kleine Nachtmusik · first movement",
         "A serenade was music for an evening party, often in the open air. The beginning is a call: everybody plays the same notes, as if to say “be quiet, we are starting!”.",
-        dict(by="Wolfgang Amadeus Mozart"),
+        dict(by="Wolfgang Amadeus Mozart", tail=2),
     ),
     (
         "silent-night-easy",
@@ -524,8 +524,8 @@ LIST = [
         "kidsband",
         76,
         "Symphony no. 94 · second movement",
-        "It walks on tiptoe, very softly… and in the orchestra, at the end of the first part, everybody plays a tremendous chord. Here the surprise is yours: a stamp of the foot will do.",
-        dict(by="Joseph Haydn"),
+        "It walks on tiptoe, very softly… and at the end of the first part everybody plays a tremendous chord. When the tune comes back you will be waiting for it, and it does not come: put it there yourself, with a stamp of the foot.",
+        dict(by="Joseph Haydn", tail=4),
     ),
     (
         "greensleeves-easy",
@@ -591,7 +591,7 @@ LIST = [
         84,
         "Papageno’s song · The Magic Flute",
         "Papageno goes through the forest dressed in feathers and catches birds. The five quick notes that run upwards are his little pan pipes.",
-        dict(by="Wolfgang Amadeus Mozart"),
+        dict(by="Wolfgang Amadeus Mozart", tail=2),
     ),
     (
         "radetzky",
@@ -602,7 +602,7 @@ LIST = [
         184,
         "Johann Strauss, the father",
         "Every first of January an orchestra in Vienna ends its concert with it, and the audience claps the beat. Ask yours to do the same.",
-        dict(by="Johann Strauss I", beat=2.0),
+        dict(by="Johann Strauss I", beat=2.0, tail=2),
     ),
     (
         "turkish-march",
@@ -679,7 +679,7 @@ LIST = [
         69,
         "From Rigoletto",
         "They say Verdi asked the singer not to whistle it before the first night: he knew that the whole of Venice would be singing it the next day.",
-        dict(by="Giuseppe Verdi", level=3),
+        dict(by="Giuseppe Verdi", tail=4, level=3),
     ),
     (
         "funiculi",
@@ -756,7 +756,7 @@ LIST = [
         168,
         "Libiamo ne’ lieti calici · La traviata",
         "There is a party in Paris, and somebody is asked for a toast. The tune leaps up, falls back, and leaps again, like glasses that touch.",
-        dict(by="Giuseppe Verdi"),
+        dict(by="Giuseppe Verdi", tail=4),
     ),
     (
         "swan-lake-theme",
@@ -778,7 +778,7 @@ LIST = [
         160,
         "The first theme",
         "It is the princess’s birthday, and the villagers dance for her with garlands of flowers. Nobody has yet seen the old woman with the spindle.",
-        dict(by="Pyotr Ilyich Tchaikovsky"),
+        dict(by="Pyotr Ilyich Tchaikovsky", tail=4),
     ),
     (
         "toreador",
@@ -789,7 +789,7 @@ LIST = [
         108,
         "From Carmen · the refrain",
         "The bullfighter comes in and everybody knows it before seeing him. March with your back straight, and do not hurry the dotted notes.",
-        dict(by="Georges Bizet"),
+        dict(by="Georges Bizet", tail=2),
     ),
     (
         "wish-you-merry",
@@ -877,7 +877,7 @@ LIST = [
         132,
         "Johannes Brahms",
         "Brahms wrote it down as a folk tune, and it had an author: Béla Kéler. Make the long notes sing, and let the short ones run after them. The violins play it twice as fast: there is time.",
-        dict(by="Johannes Brahms"),
+        dict(by="Johannes Brahms", tail=4),
     ),
     (
         "emperor-hymn",
