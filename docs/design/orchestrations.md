@@ -34,7 +34,7 @@ Most accompaniments of our own arrangements are worked out from the chords (`bt/
 
 6. **If the short one is needed as it is**, because beginners learn with it and the whole work is another thing (`largo-nuevo-mundo`: 27 bars of the first year, and a movement of eleven minutes), both stay: the short one with its id, and the whole one as a new piece. `tools/texts/versions.txt` says which is which (`easy`, `short`, `whole`, and `main` for the one that needs no label), and the app shows it: on the page of each one, with the way to the others, and in the lists. **It is the exception**: a second version is made only if somebody would play both, never by habit.
 
-A longer piece keeps its id. Look for what names its bars: the notes of the teachers, the lessons, its texts. `rey-montana` had 35 bars of 88: that is where this rule comes from.
+A longer piece keeps its id. Look for what names its bars: the notes of the teachers, the lessons, its texts. And look at its **range**: what was left out may be too high or too low for an instrument that had it in its course (`jesus-alegria` goes up to C6, and left that of the recorder). With the `site` of each teacher built, `tests/lessons.test.ts` says so. `rey-montana` had 35 bars of 88: that is where this rule comes from.
 
 ## Time
 
@@ -70,7 +70,29 @@ Three states, and `python -m bt.orchestra rounds` lists them: it **has** them; *
 
 A long bow needs a moment to speak, and a quick slurred run came out smeared. For `violins`, the slurred notes under a quarter of a second, and the ones beside them, are played by three layers at once (`RUNS` in `bt/players.py`): one violin and the section, both with their slow beginning cut off and each note reaching a little into the next one, and a bow that bounces, that says every note. Write the slur and nothing else. Other instruments do not have it yet.
 
+**A section that accompanies is written in one line, from silence to silence.** Printed music has a slur for each beat, and whoever copies it gets an attack in each of them: the recorded section takes a second to open, so every beat sinks and comes back, and it is heard cut into pieces. Real sections change their bows without anybody noticing. `bowed` in `scores/orchestra/jesus-alegria.py` does it with a part that is copied. Inside a slur, the engine begins each note where the section is already open (`skip` in `bt/band.py`).
+
 A section that plucks is not quite together either, and it is heard at the height of the note and not where it begins: the engine measures that (`plucked`), take by take, and starts it earlier.
+
+## What sounded false, and what it was
+
+Everything that somebody has heard badly in these recordings, so that it is not done twice. **Read it before writing, and add a row in the same commit that mends a new one**; if a program can notice it, it becomes a warning of `try` as well.
+
+| What was heard | What it was | What is done now | Who watches |
+|---|---|---|---|
+| A violin that startles, seconds after the start | A new attack in the middle of a line, on a loud take | Entrances *pp* that grow, leaps inside a slur; `gentle` levels the takes | `try`: entrances (“rises … over the others”) |
+| Violins cut at every note | A slur for each beat, as printed, with samples that take a second to open | One slur from silence to silence (`bowed`), broken only where a note is repeated; each note begins where the section is already open (`skip`) | `try`: “heard in slices” |
+| A quick run smeared, or chopped | Long bows cannot speak so fast; and without overlap there is a hole between notes | Three layers for `violins` (`RUNS`), each note reaching into the next | The ear: only `violins` have it |
+| Plucked strings that come late | A section plucks a little apart, and is heard at the height of the note, not at its start | Measured take by take, and started earlier (`plucked`) | The engine |
+| Short notes of violas or cellos that are not there | The note is over before the section has opened | They begin inside their own sound | `try`: “cannot be heard” |
+| …and then they came in like a knock | That same quick beginning, after a silence | What answers after a silence is written *pp*, and the line goes on *p* (`coming_in`) | `try`: entrances |
+| A band louder than before, though nobody asked | Notes that are tied sound fuller than cut ones | After changing slurs or samples, the levels are looked at again (`trim`) | `try`: who is heard |
+| Winds that cover the flute | A trumpet or an oboe in the octave of the flute | Down with `trim`, or to another octave; a held melody comes in *pp* and grows (`sung`) | `try`: the table of bars |
+| A great ending with no air | The limiter held back four or five decibels | A lower `LOUDNESS` for that piece, instead of pressing it | `try`: “held back” |
+| A stumble where the tune runs on | A pulse that gives way at each phrase | It is still until the last bars | `bt.check`: `pulse` |
+| An odd instrument with no reason to be there | It was the easy one to write for | Rule 9: each one with its reason written; if the right one sounds bad, it is said | Whoever goes over it |
+
+A program without warnings does not mean that it sounds well: it only means that it does not have the faults of this table.
 
 ## Before anybody hears it
 
@@ -84,25 +106,25 @@ First what is most known and most worth playing on a flute, in order of importan
 
 | | Pieces |
 |---|---|
-| Written | `greensleeves`, `londonderry`, `canon-pachelbel`, `amazing-grace`, `la-manana`, `rey-montana`, `largo-nuevo-mundo` |
-| Next, in this order | `jesus-alegria`, `noche-de-paz`, `scarborough-fair`, `oda-alegria`, `nana-brahms`, `para-elisa`, `minueto-sol`, `when-the-saints`, `swan-lake-theme`, `habanera`, `blue-danube` |
+| Written | `greensleeves`, `londonderry`, `canon-pachelbel`, `amazing-grace`, `la-manana`, `rey-montana`, `largo-nuevo-mundo`, `jesus-alegria` |
+| Next, in this order | `noche-de-paz`, `scarborough-fair`, `oda-alegria`, `nana-brahms`, `para-elisa`, `minueto-sol`, `when-the-saints`, `swan-lake-theme`, `habanera`, `blue-danube` |
 | After them | the rest of *Great melodies* and *Songs of the world*; *Ireland and Scotland* and *Dances* (small bands, and not an orchestra); *Christmas*, before December; *Early music* (period instruments) |
 | At the end, if at all | *Party*, *Warm-ups*, *First steps* |
 
 Move a piece to *Written* in the same commit that adds its file.
 
-Of the next ones, these look shortened (bars here; what is missing, to be confirmed when its turn comes): `jesus-alegria` (23; the chorale has some 70), `para-elisa` (42; its two middle episodes), `swan-lake-theme` (18; the scene grows and answers), `habanera` (36; its second verse and the choir), `blue-danube` (68; only the first of five waltzes).
+Of the next ones, these look shortened (bars here; what is missing, to be confirmed when its turn comes): `para-elisa` (42; its two middle episodes), `swan-lake-theme` (18; the scene grows and answers), `habanera` (36; its second verse and the choir), `blue-danube` (68; only the first of five waltzes).
 
 ## Recordings whose pulse still moves
 
-All the accompaniments of our own are going to be recorded again, little by little, and each one leaves with three things done: **a better band**, **the answer to whether it goes round**, and **a still pulse**. These 141 are the ones that still slow down in the middle; take each out of the list in the commit that records it again (`bt.check` knows them too: error `pulse`).
+All the accompaniments of our own are going to be recorded again, little by little, and each one leaves with three things done: **a better band**, **the answer to whether it goes round**, and **a still pulse**. These 139 are the ones that still slow down in the middle; take each out of the list in the commit that records it again (`bt.check` knows them too: error `pulse`).
 
 The *Concert songs* keep the piano of their composer and do not go round: they only have to be recorded again.
 
 - **Concert songs** (42): `a-la-musica`, `acorde-perdido`, `caminar`, `cancion-marinero`, `cancion-mayo`, `cancion-pastor`, `canto-caminante`, `dedicatoria`, `diva-imperio`, `domingo`, `doncella-lodi`, `eres-el-reposo`, `flor-de-loto`, `flores-primavera`, `golondrinas-brahms`, `habanera-viardot`, `herrero`, `je-te-veux`, `junto-al-mar`, `lorelei`, `marmota`, `nana-arroyo`, `nana-cornelius`, `nana-escocesa`, `no-guardo-rencor`, `noche-de-luna`, `nogal`, `nunca-dijo`, `organillero`, `pastoral-haydn`, `pescadora`, `rosas-palidas`, `saludo-manana`, `serenata-schubert`, `serenata-shakespeare`, `si-amas-belleza`, `suenos-wagner`, `tras-un-sueno`, `trucha`, `una-nota`, `venecia`, `violetas`
 - **Christmas** (41): `acebo-hiedra`, `adeste`, `angel-del-cielo`, `angeles-campos`, `antorcha`, `arbol-navidad`, `buey-burro`, `cabeza-jabali`, `cae-la-nieve`, `campanita`, `ciudad-david`, `deck-the-halls`, `ding-dong`, `dios-os-guarde`, `dulces-campanas`, `en-belen`, `estrella-belen`, `first-noel`, `gloucester`, `ha-brotado`, `ha-nacido`, `hator`, `hija-sion`, `in-dulci-jubilo`, `jose-querido`, `maria-espinos`, `mesias`, `nanita-nana`, `noche-de-paz`, `noel-holmes`, `o-du-frohliche`, `oh-salvador`, `quieto`, `song-of-the-birds`, `tannenbaum`, `todos-los-anos`, `tres-reyes`, `tu-bajas`, `venid-ninos`, `venid-pastores`, `virgen-lavando`
 - **Songs of the world** (25): `aguas-tyne`, `agur-jaunak`, `aloha-oe`, `anita`, `arirang`, `buena-luna`, `daisy`, `fado-coimbra`, `labrador`, `lavanda`, `llego-mayo`, `maitia`, `pensamientos`, `rosa-silvestre`, `sakura`, `santa-lucia`, `scarborough-fair`, `si-fuera-pajaro`, `taberna`, `tambor-rey`, `tierra-hermosa`, `trigueira`, `varmland`, `viento-primavera`, `viento-sur`
-- **Great melodies** (11): `allegretto-beethoven`, `barcarolle`, `emperor-hymn`, `habanera`, `jesus-alegria`, `largo-nuevo-mundo`, `minueto-sol`, `nana-brahms`, `para-elisa`, `pomp-and-circumstance`, `swan-lake-theme`
+- **Great melodies** (9): `allegretto-beethoven`, `barcarolle`, `emperor-hymn`, `habanera`, `minueto-sol`, `nana-brahms`, `para-elisa`, `pomp-and-circumstance`, `swan-lake-theme`
 - **Ireland and Scotland** (9): `auld-lang-syne`, `bonnie-dundee`, `camino-dundee`, `endearing`, `hector`, `kelvingrove`, `planxty-irwin`, `scots-wha-hae`, `ye-banks`
 - **Early music** (8): `agujero-muro`, `canon-easy`, `droemte-mig`, `greensleeves-easy`, `hombre-armado`, `mas-vale-trocar`, `santo-dios`, `sarabande-handel`
 - **Party** (3): `cucaracha`, `cumpleanos`, `mananitas`

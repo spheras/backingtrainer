@@ -571,8 +571,7 @@ add(
     fire=(16, 18),
 )
 
-j1 = "B4:.5 D5 C5 C5 E5 D5 D5 G5 F#5 | G5 D5 B4 G4 A4 B4 C5 D5 E5 | D5 C5 B4 A4 B4 G4 F#4 G4 A4 | D4 F#4 A4 C5 B4 A4 B4 G4 A4 | B4 D5 C5 C5 E5 D5 D5 G5 F#5 | G5 D5 B4 G4 A4 B4 E4 D5 C5 | B4 A4 G4 D4 G4 F#4 "
-h = "G Am G | G Em C | G Am D | D7 D7 G | G Am G | G Em Am | G D7 G"
+# Violin I of Bach, whole, as it stands in his score: where the choir sings alone, it rests
 add(
     id="jesus-alegria",
     title="Jesu, Joy of Man’s Desiring",
@@ -585,14 +584,41 @@ add(
     style="ballad",
     rubato=0,
     ritard=2,
-    subtitle="From Cantata BWV 147",
-    about="Triplets that never stop. Find a short breath, always in the same place.",
-    melody=J(["R:3.5 G4:.5 A4", j1 + "G4:.5 G4 A4", j1 + "G4:.5 G4 A4", j1 + "G4:1.5", "G4:4.5"]),
-    chords=J(["G", h, h, h, "G"]),
-    sections=[S(1, 0), S(7, 1), S(7, 2), S(7, 4), S(1, 2)],
+    subtitle="Chorale from Cantata BWV 147",
+    about="Triplets that never stop, and between them a hymn comes in, phrase by phrase, as if it had always been there. You play the violins of Bach; the winds sing what his choir sang.",
+    melody=J(
+        [
+            "R:.5 G4 A4 B4 D5 C5 C5 E5 D5 | D5 G5 F#5 G5 D5 B4 G4 A4 B4 | C5 D5 E5 D5 C5 B4 A4 B4 G4 | F#4 G4 A4 D4 F#4 A4 C5 B4 A4 | B4 G4 A4 B4 D5 C5 C5 E5 D5 | D5 G5 F#5 G5 D5 B4 G4 A4 B4",
+            "E4 D5 C5 B4 A4 G4 D4 G4 F#4 | G4 B4 D5 G5 D5 B4 G4 B4 D5 | G5:1 R:3.5 | R:4.5 | R | R:.5 D4 E4 F#4 A4 G4 A4 C5 B4",
+            "C5 A4 F#4 D4 F#4 A4 C5 B4 A4 | B4 G4 A4 B4 D5 C5 C5 E5 D5 | D5 G5 F#5 G5 D5 B4 G4 A4 B4 | E4 D5 C5 B4 A4 G4 D4 G4 F#4 | G4 B4 A4 B4 D5 C5 C5 E5 D5 | D5 G5 F#5 G5 D5 B4 G4 A4 B4",
+            "C5 D5 E5 D5 C5 B4 A4 B4 G4 | F#4 G4 A4 D4 F#4 A4 C5 B4 A4 | B4 G4 A4 B4 D5 C5 C5 E5 D5 | D5 G5 F#5 G5 D5 B4 G4 A4 B4 | E4 D5 C5 B4 A4 G4 D4 G4 F#4 | G4:1 R:3.5",
+            "R:4.5 | R | R:.5 D4 E4 F#4 A4 G4 A4 C5 B4 | C5 A4 F#4 D4 F#4 A4 C5 B4 A4 | B4 G4 A4 B4 D5 C5 C5 E5 D5 | D5 G5 F#5 G5 D5 B4 G4 A4 B4",
+            "E4 D5 C5 B4 A4 G4 D4 G4 F#4 | G4 B4 A4 B4 D5 C5 C5 E5 D5 | D5 G5 F#5 G5 D5 B4 G4 A4 B4 | C5 D5 E5 D5 C5 B4 A4 B4 G4 | F#4 G4 A4 D4 F#4 A4 C5 B4 A4 | B4 G4 A4 B4 D5 C5 C5 E5 D5",
+            "D5 G5 F#5 G5 D5 B4 G4 A4 B4 | E4 D5 C5 B4 A4 G4 D4 G4 F#4 | G4 B4 D5 G5 D5 B4 G4 B4 C#5 | D5 D4 E4 F#4 A4 G#4 G#4 B4 A4 | A4 C5 B4 C5 A4 E4 C4 D4 E4 | F4 D5 C5 D5 B4 G#4 E4 F#4 G#4",
+            "A4 C5 B4 C5 E5 D5 D5 F5 E5 | E5 A5 G#5 A5 E5 C5 A4 B4 C5 | F5 E5 D5 C5 B4 A4 E4 A4 G#4 | A4 C5 E5 A5:1 R:1.5 R:.5 | R C5 D5 E5 G5 F5 G5 A#5 A5 | A5 C6 B5 C6 A5 F5 D5 E5 F5",
+            "E5 G5 F5 G5 E5 C5 G4 A4 A#4 | A4 C5 B4 C5 A4 F4 D4 E4 F4 | E4 C4 D4 E4 G4 F#4 G4 B4 A4 | B4 G4 A4 B4 D5 C5 C5 E5 D5 | D5 G5 F#5 G5 D5 B4 G4 A4 B4 | C5 D5 E5 D5 C5 B4 A4 B4 G4",
+            "F#4 D4 E4 F#4 A4 G4 A4 C5 B4 | C5 A4 F#4 D4 F#4 A4 C5 B4 A4 | B4 G4 A4 B4 D5 C5 C5 E5 D5 | D5 G5 F#5 G5 D5 B4 G4 A4 B4 | E4 D5 C5 B4 A4 G4 D4 G4 F#4 | G4 B4 D5 G5 D5 B4 G4 B4 D5",
+            "F5 D5 B4 G4 B4 D5 E5 C5 A4 | F#4 A4 C5 D5 B4 G4 E4 G4 B4 | C5 A4 F#4 D4 F#4 A4 C5 B4 A4 | B4 G4 A4 B4 D5 C5 C5 E5 D5 | D5 G5 F#5 G5 D5 B4 G4 A4 B4 | C5 D5 E5 D5 C5 B4 A4 B4 G4",
+            "F#4 G4 A4 D4 F#4 A4 C5 B4 A4 | B4 G4 A4 B4 D5 C5 C5 E5 D5 | D5 G5 F#5 G5 D5 B4 G4 A4 B4 | E4 D5 C5 B4 A4 G4 D4 G4 F#4 | G4:3 R:1.5",
+        ]
+    ),
+    chords=J(
+        [
+            "G G Am7 | G Em7 Em7 | Am G C | D7 D D7 | G Em7 C | G Em7 Em7 | Am C#dim D7 | G",
+            "G Bm C | D Em7 Bm | Em D7 G | D D D7 | D7 D D7 | G Bm Am7 | G G Em | Am7 Bm7 D7",
+            "G G Am7 | G Em7 Em7 | Am G C | D7 D D7 | G Em7 C | G Em7 Em7 | Am C#dim D7 | G Bm C",
+            "D Em7 Bm | Em D7 G | D D D7 | D7 D D7 | G Bm Am7 | G G Em | Am Bm7 D7 | G G Am7",
+            "G Em7 Em7 | Am G C | D7 D D7 | G Em7 C | G Em7 Em7 | Am C#dim D7 | G G Em7 | D D7 G#dim",
+            "Am Am7 F | Dm7 Bm7 E7 | Am F Dm | Am F Am | Dm Ebdim E7 | Am Am G | C Am7 C7 | Dm7 Dm7 G7",
+            "C C C7 | F Dm7 G7 | C C Bm7 | G G Am7 | G Em7 Em7 | Am7 G C | D7 D D7 | D7 D D7",
+            "G Bm Am7 | G G Em | Am7 Bm7 D7 | G | G7 G Am7 | Am7 G Em | Em D G | G G Am7",
+            "G Em7 Em7 | Am G C | D7 D D7 | G Em7 C | G Em7 Em7 | Am C#dim D7 | G",
+        ]
+    ),
+    sections=[S(8, 1), S(15, 2), S(16, 2), S(6, 3), S(6, 3), S(16, 4), S(4, 2)],
     palette=LILAC,
     ambience="petals",
-    fire=(15,),
+    fire=(46, 56),
 )
 
 a = "B4:.5 C#5 D5 E5 F#5 D5 F#5:1 | F5:.5 C#5 F5:1 E5:.5 C5 E5:1 | B4:.5 C#5 D5 E5 F#5 D5 F#5 B5 | A5 F#5 D5 F#5 A5:2"

@@ -399,7 +399,7 @@ class Song:
         weight = 0.05 if q % s.bar < 0.01 else 0.02 if q % s.beat_ < 0.01 else 0
         return float(np.interp(q, *zip(*s.curve))) * (0.95 + 0.07 * math.sin(math.pi * phrase) + weight)
 
-    def _hands(s, inst, notes, sec, about, held):
+    def _hands(s, inst, notes, sec, about, held, slow=False):
         """What is written -> [on, off, midi, velocity] in seconds, as somebody would play it"""
         rnd, ev = s.rnd, []
         at = defaultdict(list)
@@ -419,6 +419,7 @@ class Song:
             for k, (q0, d, m, marks, l0, l1) in enumerate(chord):
                 v = l0 * s._loud(q0) * form * (1.18 if ">" in marks else 1.07 if "_" in marks else 1)
                 slur, on = held and "s" in marks, held and "t" in marks
+                brief = slow and held and sec(q0 + d) - sec(q0) < 0.8  # over before the section has opened
                 v *= 0.95 if "s" in marks else 1  # inside a slur, the first one is the one that is said
                 if len(chord) > 1 and not held:
                     v *= 1.05 if k == len(chord) - 1 else 0.94 if k else 1  # the top is the one that sings
@@ -438,6 +439,7 @@ class Song:
                     b += 0.05  # each note is still there when the next one speaks: otherwise the run is heard in slices
                 else:
                     b -= 0.01
+                slur = slur or brief
                 way = "late slurred" if slur and about.get("late slurred") else "late"
                 late = about[way].get(m) or about[way][min(about[way], key=lambda x: abs(x - m))]
                 # While it is held, it follows what is written: how much stronger it is at a third, at two thirds and at its end
@@ -524,7 +526,7 @@ class Song:
         ir = hall(s.hall)
         jobs = []
         for stem, k, S, notes in todo:
-            ev = s._hands(k, notes, sec, about[k], S.held)
+            ev = s._hands(k, notes, sec, about[k], S.held, skip(S) > 0.2)
             jobs.append((stem, k, S, ev))
 
         def one(job):
@@ -544,7 +546,7 @@ class Song:
             for group in ([e for e in ev if e[0] < cut - 0.05], [e for e in ev if e[0] >= cut - 0.05]):
                 x = play(root, S, group, cc, about[k]["bend"], room) if group else np.zeros((1, 2), "f4")
                 gone = missing(x, group) if S.held and group else []
-                out.append((x, gone))
+                out.append((x, gone, slices(x, group) if skip(S) > 0.2 and group else ()))
             return stem, k, S, out
 
         with ThreadPoolExecutor(4) as ex:
@@ -558,10 +560,14 @@ class Song:
                 np.array([math.cos((S.pan + 1) * math.pi / 4), math.sin((S.pan + 1) * math.pi / 4)], "f4")
                 * 1.414
             )
-            for i, (x, gone) in enumerate(out):
+            for i, (x, gone, cuts) in enumerate(out):
                 if gone:
                     warn.append(
                         f"{k}: {len(gone)} notes cannot be heard, as {name_of(gone[0][1])} at {gone[0][0] - PRE:.1f} s"
+                    )
+                if len(cuts) >= SLICES and np.mean(cuts) > 0.4:
+                    warn.append(
+                        f"{k}: heard in slices, {sum(cuts)} of its {len(cuts)} joints sink: write its line in one slur"
                     )
                 if len(x) < 2:
                     continue
@@ -744,7 +750,16 @@ def player(root):
     return exe
 
 
-SKIP = 0.2  # seconds of the attack that a slurred note leaves out
+def skip(S):
+    """Seconds of the attack that a slurred note leaves out. A section takes a whole second to open: beginning sooner, every note of a line sinks and
+    comes back, and it is heard cut into pieces"""
+    return 0.5 if "EnsSusVib" in S.sfz else 0.2
+
+
+def beside(root, S, what):
+    """The name of what is made from an sfz, that is kept beside it"""
+    a = root / S.sfz
+    return a.with_name(f"{a.stem}{'~open' if skip(S) > 0.2 else ''}~{what}.sfz")
 
 
 ANY = r"(?:amp|pitch|offset|delay|fil)_random=\S+"
@@ -754,7 +769,7 @@ def lined(root, S):
     """The sfz as it is used here, beside the original. What bows or blows can tie one note to the next: with controller 20 a note begins inside its own
     sound, and each lets the other go. And nothing is left to chance: the same music is always the same recording."""
     a = root / S.sfz
-    f = a.with_name(a.stem + "~line.sfz")
+    f = beside(root, S, "line")
     if f.exists():
         return f
     t = a.read_text(encoding="utf-8", errors="replace")
@@ -772,7 +787,7 @@ def lined(root, S):
     t = re.sub(r"<(?:region|group)>[^<]*", by_turns, t)
     if S.held:
         t = re.sub(r"ampeg_release=\S+", "ampeg_release=0.32", t)
-        t = t.replace("<region>", f"<region>\noffset_cc20={int(SKIP * 48000)} ampeg_attack_oncc20=0.045\n")
+        t = t.replace("<region>", f"<region>\noffset_cc20={int(skip(S) * 48000)} ampeg_attack_oncc20=0.045\n")
     part = f.with_suffix(f".{random.random()}")
     part.write_text(t, encoding="utf-8")
     part.replace(f)
@@ -888,6 +903,28 @@ def gentle(x, ev):
             gain[i : i + len(r)] *= r
         end = max(end, b)
     return (x * gain[:, None]).astype("f4")
+
+
+SLICES = 12  # joints from which it can be said that a line is heard cut
+
+
+def slices(x, ev):
+    """For each note that follows another one without a silence: does the sound sink between them? Sections of bows, that open
+    slowly, are heard cut into pieces if every note is attacked, and no single note says so. A wind may say its notes one by one"""
+    n = int(0.03 * SR)
+    m = uniform_filter1d(x.mean(1).astype("f8") ** 2, n)
+    db, out = 10 * np.log10(np.maximum(m, 1e-12)), []
+    line = sorted((e[0], e[1], e[2]) for e in ev)
+    for (a0, b0, n0), (a, b, n1) in zip(line, line[1:]):
+        if n0 == n1 or a - a0 < 0.25 or b - a < 0.25 or a - b0 > 0.12:
+            continue
+        near, joint = (
+            db[max(0, int((a + u + PRE) * SR)) : int((a + v + PRE) * SR)]
+            for u, v in ((-0.35, 0.6), (-0.05, 0.35))
+        )
+        if len(joint):
+            out.append(bool(np.median(near) - joint.min() > 6))
+    return out
 
 
 def missing(x, ev):
@@ -1033,8 +1070,7 @@ def mended(root, S, ns, tune):
 
 
 def ready(root, S, must=True):
-    a = root / S.sfz
-    f = a.with_name(a.stem + "~band.sfz")
+    f = beside(root, S, "band")
     return f if f.exists() or not must else lined(root, S)
 
 
@@ -1053,7 +1089,9 @@ def known(root, k):
         / (
             re.sub(r"\W", "", k)
             + "-"
-            + hashlib.md5(f"{'12' if plucked(S) else '10'} {S}".encode()).hexdigest()[:8]
+            + hashlib.md5(
+                f"{'12' if plucked(S) else '11' if skip(S) > 0.2 else '10'} {S}".encode()
+            ).hexdigest()[:8]
             + ".json"
         )
     )

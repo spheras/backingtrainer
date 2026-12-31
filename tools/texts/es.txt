@@ -188,7 +188,7 @@ largo-nuevo-mundo|Largo del Nuevo Mundo|Sinfonía n.º 9 · su melodía|El famos
 nana-brahms|Nana|Canción de cuna, op. 49 n.º 4|Brahms la escribió para el bebé de una amiga. Toca como si no quisieras despertar a nadie.
 oda-alegria|Oda a la alegría|De la Novena sinfonía|Beethoven estaba completamente sordo cuando la escribió. Hoy es el himno de Europa.
 canon-pachelbel|Canon en Re|El violín te imita|El bajo repite las mismas ocho notas de principio a fin. Un violín va cuatro compases por detrás tocando lo que tú acabas de tocar.
-jesus-alegria|Jesús, alegría de los hombres|De la cantata BWV 147|Tresillos que nunca se paran. Busca una respiración corta y siempre en el mismo sitio.
+jesus-alegria|Jesús, alegría de los hombres|Coral de la cantata BWV 147|Tresillos que nunca se paran, y entre ellos entra un himno, frase a frase, como si siempre hubiera estado ahí. Tú tocas los violines de Bach; los instrumentos de viento cantan lo que cantaba su coro.
 rey-montana|En la gruta del rey de la montaña|De Peer Gynt: ¡cada vez más rápido!|Empieza de puntillas y acaba en estampida. Si quieres controlarla, bájale la velocidad y ve subiendo poco a poco.
 la-manana|La mañana|De Peer Gynt, adaptación|Un amanecer en el desierto, y el solo de flauta más famoso de la orquesta. Adaptación libre y abreviada del original.
 minueto-sol|Minueto en Sol|Del cuaderno de Anna Magdalena Bach|Durante siglos se creyó de Bach. Es un baile: apóyate en el primer tiempo y deja ligeros los otros dos.
