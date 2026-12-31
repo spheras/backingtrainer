@@ -37,6 +37,7 @@ export interface PieceCard {
   /** a score for one: nobody plays along */ alone?: boolean;
   /** an exercise that the app writes itself (core/drills.ts) */ made?: boolean;
   /** two voices and no recording: one is for the player, the other is played on the spot */ duo?: boolean;
+  /** its accompaniment is written by hand for an orchestra, and not worked out from its chords */ orchestra?: boolean;
   /** it can be played round and round (`round`, in its page) */ rounds?: boolean;
   /** if its work has several, or if it is only a part of it: `of` is the same in all of them */ version?: {
     of: string;

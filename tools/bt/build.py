@@ -225,6 +225,7 @@ def index():
             }
             | {x: True for x in ("alone", "duo") if m.get(x)}
             | ({"rounds": True} if m.get("round") else {})
+            | ({"orchestra": True} if (orchestra.HERE / f"{m['id']}.py").exists() else {})
             | (
                 {"voices": [[min(n[2] for n in m[x]), max(n[2] for n in m[x])] for x in ("solo", "second")]}
                 if m.get("duo")

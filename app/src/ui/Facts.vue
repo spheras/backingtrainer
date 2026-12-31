@@ -80,7 +80,7 @@ const facts = computed<Fact[]>(() => {
     add(
       'band',
       'people',
-      t('With a band'),
+      t(c.orchestra ? 'With an orchestra' : 'With a band'),
       info?.parts?.length
         ? [t('Playing with you: {0}.', info.parts.map((x) => t(x).toLowerCase()).join(', '))]
         : [],

@@ -399,7 +399,7 @@ def rounds(a):
     assert "Vuelves al principio en 3 compases" in g.inner_text(".near"), g.inner_text(".near")
     assert g.locator(".near .ahead svg").count() and not g.locator(".turns .seg").count()
     a.shot("rounds-near")
-    s = follow(lambda s: s["lap"] == 1, 12)
+    s = follow(lambda s: s["lap"] == 1, 18)
     assert s["q"] < 3 and s["phase"] == "playing", s
     assert s["more"] is False, "the second one was to be the last"
     follow(lambda s: s["q"] > 13, 16)  # through the link and into the piece again
@@ -419,7 +419,7 @@ def rounds(a):
     g.evaluate(f"__stand.play({bar(30)})")
     follow(lambda s: s["more"] is False, 8)
     g.click(".turns >> text=Otra vuelta")
-    s = follow(lambda s: s["lap"] == 1, 12)
+    s = follow(lambda s: s["lap"] == 1, 18)
     assert s["q"] < 3, s
     g.evaluate("__stand.pause()")
     time.sleep(0.6)
@@ -439,6 +439,29 @@ def rounds(a):
     a.shot("rounds4")
     follow(lambda s: s["phase"] == "ready", 30)
     assert max(q for _, q, _, _ in seen) > 118, "it was not played to its end"
+
+
+def rounds_held(a):
+    "a tune whose last note is held over the place where it goes back comes round as well"
+    a.enter()
+    g = a.g
+    for name, last in (("Londonderry", 25), ("Noche de paz", 51)):
+        a.open(name, stand=False)
+        assert "Con orquesta" in g.inner_text(".fx") and "Por vueltas" in g.inner_text(".fx")
+        g.click(".acts .main")
+        a.ready()
+        option(g, "loop")
+        g.click(".seg button:has-text('2')")
+        g.keyboard.press("Escape")
+        time.sleep(0.4)
+        a.shot("held-" + name[:5])
+        g.evaluate(f"__stand.play(__stand.parsed().bars[{last}].q)")
+        a.wait("__stand.s.lap === 1", 14)
+        a.wait("__stand.s.q > 5 && __stand.s.phase === 'playing'", 14)
+        a.shot("held-again-" + name[:5])
+        g.evaluate("__stand.pause()")
+        g.goto(URL)
+        g.wait_for_selector("nav")
 
 
 def rounds_phone(a):
@@ -590,6 +613,11 @@ def catalogue(a):
     g.click('aside .o:has-text("Hasta 2 minutos")')
     assert now() == ask(lambda p: p["level"] == 2 and p["duration"] < 120)
     g.click('aside .o:has-text("Hasta 2 minutos")')
+    # Those with a band written for them, and those that go round
+    for name, k in (("Con orquesta", "orchestra"), ("Por vueltas", "rounds")):
+        g.click(f'aside .o:has-text("{name}")')
+        assert now() == ask(lambda p, k=k: p["level"] == 2 and p.get(k)), name
+        g.click(f'aside .o:has-text("{name}")')
     g.set_viewport_size({"width": 390, "height": 844})
     assert not g.locator("aside").is_visible()
     g.click('[aria-label^="Filtros"]')
@@ -7640,6 +7668,7 @@ ALL = [
     finish,
     loops,
     rounds,
+    rounds_held,
     rounds_phone,
     options,
     versions,

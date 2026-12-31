@@ -1,7 +1,12 @@
 """Londonderry Air: a piano alone, strings that arrive without being noticed, and a hush after the highest note. One gesture goes through it, four notes
 that fall (mi re do si): the piano opens with it, the horn and the oboe answer with it while the flute holds, and it closes."""
 
+from bt.band import legato
+
 HALL = 2.4
+ROUND = (26, 2)
+WHY = "It is a song of several verses. The tune comes home in bar 26 over a chord that wants to go on, and the two bars of the piano lead into it again."
+CODA = "ours"  # the last bar is only the note of before, held
 
 
 def write(s, _):
@@ -27,19 +32,23 @@ def write(s, _):
     # 10-17: the refrain. The cellos sing against the flute; horn and oboe answer
     p(
         "cellos",
-        """pp < g3:1 (a3:.5 b3 c4:2 | p b3:1.5 a3:.5 g3:2)' | (g3:1 e3 f#3 a3) | > (c4:2 a3:1 f#3)'
- | mp (g3:1 d3 e3 g3 | b3:1 a3 g3:2)' | > g3:2 (e3:1 f#3) | p (e3:2 d3:1.8) r:.2""",
+        legato("""pp < g3:1 (a3:.5 b3 c4:2 | p b3:1.5 a3:.5 g3:2)' | (g3:1 e3 f#3 a3) | > (c4:2 a3:1 f#3)'
+ | mp (g3:1 d3 e3 g3 | b3:1 a3 g3:2)' | > g3:2 (e3:1 f#3) | p (e3:2 d3:1.8) r:.2"""),
         10,
     )
     p("basses", "p g2:2 c2 | b1 e2 | c2 b1 | a1 d2 | mp b1 c2 | d2 e2 | d2 a1:1 d2 | p g1:3.8 r:.2", 10)
     p(
         "violas",
-        "p (d4:2 e4) | (d4 b3) | (e4 d4) | (e4 d4) | mp (d4 e4) | (d4 b3) | > b3:2 (c4:1 a3) | p (c4:2 b3:1.8) r:.2",
+        legato(
+            "p (d4:2 e4) | (d4 b3) | (e4 d4) | (e4 d4) | mp (d4 e4) | (d4 b3) | > b3:2 (c4:1 a3) | p (c4:2 b3:1.8) r:.2"
+        ),
         10,
     )
     p(
         "violins",
-        "pp < (b4:2 g4) | p g4:4 | (g4:2 f#4) | (g4 f#4) | < (g4 c5) | mp b4:4 | > g4:3 f#4:1 | p g4:3.8 r:.2",
+        legato(
+            "pp < (b4:2 g4) | p g4:4 | (g4:2 f#4) | (g4 f#4) | < (g4 c5) | mp b4:4 | > g4:3 f#4:1 | p g4:3.8 r:.2"
+        ),
         10,
     )
     s.add(
@@ -62,18 +71,22 @@ def write(s, _):
     # 18-24: once more, wider: the violins above, the violas flow, the brass only holds
     p(
         "violins",
-        "mp < (b4:1 d5 e5:2) | mf (d5:2 b4:1 d5) | (e5:2 d5) | < (c5:1 e5 d5 f#5) | f g5:2 (e5:1 g5) | > (d5:2 b4)' | pp g4:3 f#4:1 | pp g4:4 | (g4:4)",
+        legato(
+            "mp < (b4:1 d5 e5:2) | mf (d5:2 b4:1 d5) | (e5:2 d5) | < (c5:1 e5 d5 f#5) | f g5:2 (e5:1 g5) | > (d5:2 b4)' | pp g4:3 f#4:1 | pp g4:4 | (g4:4)"
+        ),
         18,
     )
     p(
         "violas",
-        """mp (g3:.5 b3 d4 b3) (c4 e4 g4 e4) | (d4 g4 d4 b3) (b3 e4 b3 g3) | (g3 c4 e4 c4) (f#4 d4 b3 d4) | < (e4 c4 a3 c4) (d4 f#4 a4 f#4)
- | mf (g4 e4 b3 e4) (e4 g4 c4 e4) | > (d4:2 b3)' | pp b3:2 c4:1 c4 | c4:4 | b3:4""",
+        legato("""mp (g3:.5 b3 d4 b3) (c4 e4 g4 e4) | (d4 g4 d4 b3) (b3 e4 b3 g3) | (g3 c4 e4 c4) (f#4 d4 b3 d4) | < (e4 c4 a3 c4) (d4 f#4 a4 f#4)
+ | mf (g4 e4 b3 e4) (e4 g4 c4 e4) | > (d4:2 b3)' | pp b3:2 c4:1 c4 | c4:4 | b3:4"""),
         18,
     )
     p(
         "cellos",
-        "mf g2:2 c3 | b2 e3 | c3 b2 | < a2 d3 | f e3 c3 | > d3 e3' | pp d3:2 a2:1 d3 | (e3:2 eb3) | d3:4",
+        legato(
+            "mf g2:2 c3 | b2 e3 | c3 b2 | < a2 d3 | f e3 c3 | > d3 e3' | pp d3:2 a2:1 d3 | (e3:2 eb3) | d3:4"
+        ),
         18,
     )
     p(
@@ -114,7 +127,7 @@ def write(s, _):
     for b in (10, 12, 14, 16):
         s.pedals += [(b * 4, 2), (b * 4 + 2, 2)]
     s.trim |= {
-        "violins": -4,
+        "violins": -5.5,
         "basses": -2,
         "trombone": -5,
         "timpani": -4,
@@ -127,3 +140,10 @@ def write(s, _):
         "clarinet": -4,
     }
     s.dynamics([(0, 0.95), (10, 0.95), (18, 0.82), (22, 0.88), (24, 0.95), (27, 0.95)])
+
+
+def back(s, at):
+    """The strings let go over the piano, that begins again"""
+    s.play("violins", "pp > g4:2.8 r:1.2", at)
+    s.play("violas", "pp > b3:2.8 r:1.2", at)
+    s.play("cellos", "pp > d3:2.8 r:1.2", at)

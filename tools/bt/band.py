@@ -141,6 +141,33 @@ KINDS = {
 }  # fmt: skip
 
 
+def legato(text):
+    """The slurs that are written -> one from silence to silence, that lets go only at a breath, and where a note comes again: a section changes its bow
+    without anybody hearing it, and with a slur for each beat, as music is printed, what is recorded is heard in slices"""
+    words = re.sub(
+        r"\[[^\]]*\]", lambda m: m[0].replace(" ", "\0"), text.replace("(", "").replace(")", "")
+    ).split()
+    notes = [i for i, w in enumerate(words) if re.match(r"[a-gr]\d?[#b\d]*|\[", w) and w not in DYNAMICS]
+
+    def pitch(i):
+        return re.match(r"r|\[[^\]]*\]|[a-g][#b]*\d", words[i])[0]
+
+    inside = False
+    for i, after in zip(notes, [*notes[1:], None]):
+        on = (
+            pitch(i) != "r"
+            and after is not None
+            and pitch(after) not in ("r", pitch(i))
+            and not set("'.") & set(re.sub(r":[\d./]+", "", words[i]))
+        )
+        if on and not inside:
+            words[i] = "(" + words[i]
+        elif inside and not on:
+            words[i] += ")"
+        inside = on
+    return " ".join(words).replace("\0", " ")
+
+
 class Harmony:
     """Chords, and what an accompaniment does with them. Every pattern -> notes for `Song.add`."""
 
@@ -752,14 +779,16 @@ def player(root):
 
 def skip(S):
     """Seconds of the attack that a slurred note leaves out. A section takes a whole second to open: beginning sooner, every note of a line sinks and
-    comes back, and it is heard cut into pieces"""
-    return 0.5 if "EnsSusVib" in S.sfz else 0.2
+    comes back, and it is heard cut into pieces. The violas are the slowest"""
+    return 0.8 if "ViolaEnsSusVib" in S.sfz else 0.5 if "EnsSusVib" in S.sfz else 0.2
 
 
 def beside(root, S, what):
     """The name of what is made from an sfz, that is kept beside it"""
     a = root / S.sfz
-    return a.with_name(f"{a.stem}{'~open' if skip(S) > 0.2 else ''}~{what}.sfz")
+    return a.with_name(
+        f"{a.stem}{'~open8' if skip(S) > 0.5 else '~open' if skip(S) > 0.2 else ''}~{what}.sfz"
+    )
 
 
 ANY = r"(?:amp|pitch|offset|delay|fil)_random=\S+"
@@ -1090,7 +1119,7 @@ def known(root, k):
             re.sub(r"\W", "", k)
             + "-"
             + hashlib.md5(
-                f"{'12' if plucked(S) else '11' if skip(S) > 0.2 else '10'} {S}".encode()
+                f"{'12' if plucked(S) else '13' if skip(S) > 0.5 else '11' if skip(S) > 0.2 else '10'} {S}".encode()
             ).hexdigest()[:8]
             + ".json"
         )
