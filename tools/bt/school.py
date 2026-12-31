@@ -448,7 +448,7 @@ LIST = [
         66,
         "Love is a rebellious bird",
         "Carmen sings that love is a bird nobody can tame, and the tune slides down by the smallest steps there are. Bizet took it for a folk song: it was by Sebastián Yradier.",
-        dict(by="Georges Bizet"),
+        dict(by="Georges Bizet", tail=4),
     ),
     (
         "little-night-music",
@@ -767,7 +767,7 @@ LIST = [
         88,
         "The oboe’s tune",
         "A princess has been turned into a swan, and only at night is she herself again. In the ballet an oboe plays this while the swans cross the lake.",
-        dict(by="Pyotr Ilyich Tchaikovsky", times=1),
+        dict(by="Pyotr Ilyich Tchaikovsky", times=1, tail=4),
     ),
     (
         "sleeping-beauty-waltz",
