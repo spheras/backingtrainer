@@ -1078,7 +1078,7 @@ def build(row, data=None, rights=RIGHTS):
         about=about,
         palette=pal[z % len(pal)],
         ambience=AMB.get(style, "fireflies"),
-        rubato=0.5 if style in ("air", "slow_waltz") else 0.25 if style == "carol" else 0,
+        rubato=0,
         ritard=2 if style in ("air", "slow_waltz", "carol") else 1.5,
         rights=rights,
     )

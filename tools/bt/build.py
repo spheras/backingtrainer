@@ -115,7 +115,7 @@ def one(p):
     assert abs(end - p.end) < 1e-6 and len(bars) == p.bars, (
         f"{p.id}: the score lasts {end} quarters in {len(bars)} bars, the music {p.end} in {p.bars}"
     )
-    sec = orchestra.clock(p) if orchestra.source(p.id) else render.clock(p)
+    sec = render.clock(p)
     if orchestra.source(p.id):
         fl, acc, dry, parts, around = orchestra.perform(p, sec, solo)
     else:

@@ -800,7 +800,7 @@ def build(row):
         about=about,
         palette=pal,
         ambience=amb,
-        rubato=0.5,
+        rubato=0,
         ritard=1.5,
         level=o.get("level", 0),
         rights=RIGHTS.format(num),

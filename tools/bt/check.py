@@ -37,6 +37,7 @@ LOW, HIGH = 59, 98  # B3 (with the B foot) and D7
 REACH = {"With the teacher": (53, 84)}  # those of the melodica: F3 and C6
 LONG_SLUR = 6  # bars
 EXCUSED = {  # (id, rule): why
+    ("rey-montana", "pulse"): "it goes faster and faster until the end: that is the piece",
     ("telemann-fantasia-4-1", "beat"): "slow, with demisemiquavers: quavers are counted",
     ("telemann-fantasia-7-1", "beat"): "slow and solemn: quavers are counted, and they fit its 3/8 as well",
     ("telemann-fantasia-9-3", "beat"): "after four bars in 3/2 it is all in 2/4",
@@ -626,6 +627,31 @@ def keyboard(m, say):
         say("ERROR", "chord", str(k), f"{what} sounds where the chord is {c}")
 
 
+CLOSE = 4  # bars at the end of a piece where it may slow down
+
+
+def steady(m, say):
+    """The pulse of what we arrange does not move until the piece closes: it is studied with a metronome and played with in games of rhythm, and what is recorded
+    cannot be taken away. (The pieces with the time of their composer, or of an edition, do not come from here: what changes in them is in the score.)"""
+    if not str(m.get("recipe", "")).endswith("v"):
+        return
+    bar = m["meter"][0] * 4 / m["meter"][1]
+    q, t = m["map"]["q"], m["map"]["t"]
+    lasts, i, was = [], 0, t[0]
+    for b in range(1, round(q[-1] / bar) - CLOSE + 1):
+        while q[i + 1] < b * bar - 1e-6:
+            i += 1
+        now = t[i] + (t[i + 1] - t[i]) * (b * bar - q[i]) / (q[i + 1] - q[i])
+        lasts.append(now - was)
+        was = now
+    if not lasts:
+        return
+    usual = sorted(lasts)[len(lasts) // 2]
+    odd = [str(b + 1) for b, x in enumerate(lasts) if abs(x / usual - 1) > 0.01]
+    for b in odd:
+        say("ERROR", "pulse", b, "the pulse moves before the end of the piece")
+
+
 def audio(m, d, say):
     import numpy as np
     import soundfile as sf
@@ -688,6 +714,7 @@ def one(job):
             app_reads(d / f, m, k, say)
         if m["collection"] == "Sonatas":
             keyboard(m, say)
+        steady(m, say)
         if not quick:
             audio(m, d, say)
     except Exception as e:

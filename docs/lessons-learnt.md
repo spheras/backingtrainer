@@ -45,7 +45,7 @@ Each line here cost a mistake, some of them twice. Read it before any large piec
 - Never `python -m bt.build` without ids.
 - **A recording to judge a piece by is made with the flute of the app** (`python -m bt.taste`, `app/tests/guide.mjs`) and not with `voice.live`, which only repeats the samples: held notes sag a little, and it sounds out of tune.
 - **What an artificial intelligence composes says so** in its `rights`, under a name of its own that nobody takes for a person, and never under the trademark of a company.
-- **A slowing at the end of each phrase, by the number of the bar, stumbles where the tune runs on to the next one.** It breathes only where a note is held (`clock` in `bt/orchestra.py`).
+- **The pulse of a recorded accompaniment does not move, except in the last bars.** Our bands gave way at the end of each phrase, as people do: a metronome, a game of rhythm or somebody who studies slowly cannot use that, and where the tune ran on it seemed to stumble.
 
 ## Screens
 

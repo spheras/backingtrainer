@@ -465,3 +465,17 @@ with tempfile.TemporaryDirectory() as tmp:
 seen = [m % 12 for *_, m in notes]
 assert seen == [0, 6, 0, 6, 0, 6, 5, 0] + [1, 6] * 4, seen
 print("ok   a change of key in the middle of a tune")
+
+# the pulse of an arrangement of ours: still, and only the last bars close it. Of a work with the time of its composer, nothing is said
+for name, breath, recipe, want in (
+    ("still", 0, "0v", []),
+    ("gives way in each phrase", 0.04, "0v", ["4", "8"]),
+    ("of its composer", 0.04, "0r", []),
+):
+    said, t = [], [0.6]
+    for b in range(16):
+        t.append(t[-1] + 2 * (1 + (breath if b % 4 == 3 else 0) + (0.3 if b > 13 else 0)))
+    m = {"meter": [4, 4], "recipe": recipe, "map": {"q": [4 * i for i in range(17)], "t": t}}
+    check.steady(m, lambda kind, rule, bar, what, said=said: said.append(bar))
+    assert said[:2] == want, (name, said)
+print("ok   a pulse that moves before the end")

@@ -76,7 +76,7 @@ class Piece:
     palette: tuple = ("#12343b", "#2c7a7b", "#ffb454")
     ambience: str = "fireflies"
     fire: tuple = ()  # bars (0-based) where fireworks belong
-    rubato: float = 0.5
+    rubato: float = 0  # phrases that give way: always 0, a piece is studied with a metronome (docs/design/orchestrations.md)
     ritard: float = 2.0  # bars of final slowing
     accel: float = 0.0  # share of extra speed reached at the end
     swing: bool = False

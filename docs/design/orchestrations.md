@@ -23,7 +23,9 @@ Most accompaniments of our own arrangements are worked out from the chords (`bt/
 
 ## Time
 
-A phrase of four bars breathes a little in its last bar, **only if the flute holds a note there** (half a bar or more), and comes back to its speed before the next one: `clock` in `bt/orchestra.py`. If the flute runs towards the next phrase, a slowing sounds like a stumble. Look at every place where the speed changes with the notes that sound there, not only with the number of the bar.
+**The pulse does not move, except at the end of the piece** (`ritard`, the last bars, that close it). A piece is studied with a metronome and is what the games of rhythm are played with, and a slowing that is recorded cannot be taken away. So the recorded band never gives way at the end of a phrase, however natural it would be: that is what `rubato = 0` says, for every piece of ours. What breathes is written in the notes, the dynamics and the silences. The exceptions are in the score, where whoever plays reads them: a change of tempo that a composer wrote, or a piece whose joke is to go faster and faster (`accel`).
+
+The recipes are already still, and `bt.check` gives an error (`pulse`) for a recording that moves. The old recordings are not made again for this alone: each one is put right when its accompaniment is written again, in the order below, and until then the error says which are left.
 
 ## Round and round
 

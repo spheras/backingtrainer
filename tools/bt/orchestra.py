@@ -63,32 +63,6 @@ def rounds(m, no=None):
     return ("no", why) if why else ("pending", "")
 
 
-def clock(p):
-    """The time of the piece. A phrase of four bars breathes in the last one only where the flute holds a note there, and is back at its speed when the
-    next one begins: a flute that runs towards the next phrase would seem to stumble."""
-    starts = np.cumsum([0] + [s.bars for s in p.sections])
-    longest = np.zeros(p.bars)
-    for q, d, _ in p.notes():
-        b = int(q / p.bar + 1e-6)
-        longest[b] = max(longest[b], d)
-
-    def tempo(q):
-        b = min(q / p.bar, p.bars - 1e-6)
-        i = min(len(p.sections) - 1, int(np.searchsorted(starts, b, "right")) - 1)
-        x = p.bpm * (1 + p.rubato * 0.03 * (p.sections[i].level - 2) / 2)
-        if p.sections[i].bars >= 4 and (b - starts[i]) % 4 > 3 and longest[int(b)] >= p.bar / 2 - 1e-6:
-            x *= 1 - p.rubato * 0.1 * np.sin(np.pi * (b % 1)) ** 2
-        if p.ritard and p.bars - b < p.ritard:
-            x *= 1 - 0.4 * (1 - (p.bars - b) / p.ritard) ** 1.3
-        return x
-
-    st = 0.05
-    grid = np.arange(0, p.end + st / 2, st)
-    t = 0.6 + np.concatenate([[0], np.cumsum([st * 60 / tempo(q + st / 2) for q in grid[:-1]])])
-    keep = np.isclose((grid + 1e-6) % 0.25, 0, atol=1e-4)
-    return render.Clock(np.round(grid[keep], 4), t[keep])
-
-
 def song(p, sec):
     m = load(p.id)
     s = Song(
@@ -246,7 +220,7 @@ def rubs(s, solo):
 def rehearse(p):
     out = render.BUILD / "orchestra"
     out.mkdir(parents=True, exist_ok=True)
-    sec, solo = clock(p), p.notes()
+    sec, solo = render.clock(p), p.notes()
     s = song(p, sec)
     apart = song(p, sec)
     apart.parts = type(apart.parts)(list, {(k, k.lstrip("*")): v for (k, _), v in apart.parts.items()})
