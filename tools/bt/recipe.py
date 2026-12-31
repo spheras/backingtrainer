@@ -34,7 +34,9 @@ def meaning(name: str) -> str:
             and isinstance(body[0].value, ast.Constant)
         ):
             node.body = body[1:]
-    return ast.dump(tree)
+    # The bows of recital.py had an option that made a note pop now and then (`pops` in band.py). Without it not one note or level changes: what was
+    # recorded before is not stale, and the few that had it were recorded again
+    return ast.dump(tree).replace("ampeg_dynamic=0", "ampeg_dynamic=1")
 
 
 def fingerprint(

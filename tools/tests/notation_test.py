@@ -6,7 +6,9 @@ from fractions import Fraction as F
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from bt import abc, check, continuo, copied, duos, ly, recital, score, tidy
+import numpy as np
+
+from bt import abc, band, check, continuo, copied, duos, ly, players, recital, score, tidy
 
 
 def faults(path):
@@ -479,3 +481,16 @@ for name, breath, recipe, want in (
     check.steady(m, lambda kind, rule, bar, what, said=said: said.append(bar))
     assert said[:2] == want, (name, said)
 print("ok   a pulse that moves before the end")
+
+# a note that begins in the middle of its wave is a pop, and one that is plucked is not; and no sound file keeps the option that made them
+t = np.arange(int(0.5 * band.SR)) / band.SR
+wave = 0.2 * np.sin(2 * np.pi * 220 * t + 1.2) * np.exp(-4 * t)
+for name, x, want in (("cut", wave, 1), ("plucked", wave * np.minimum(1, t / 0.004), 0)):
+    x = np.concatenate([np.zeros(int((1 + band.PRE) * band.SR)), x])
+    assert len(band.pops(np.stack([x, x], 1), [(1, 1.4, 57, 80)])) == want, name
+with tempfile.TemporaryDirectory() as tmp:
+    (Path(tmp) / "a.sfz").write_text("<global>\nampeg_dynamic=1\n<region>\nsample=a.wav\n", encoding="utf-8")
+    for held in (True, False):
+        S = players.Sound("a.sfz", 0, 0, 0, held, 0, 127)
+        assert "ampeg_dynamic" not in band.lined(Path(tmp), S).read_text(encoding="utf-8")
+print("ok   a note that begins with a pop")

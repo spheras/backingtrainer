@@ -87,6 +87,14 @@ def recorded(s, stems=False):
         return sf.read(f"{d}/{s.id}.wav", dtype="float32")[0], say.getvalue(), layers
 
 
+def clean(s):
+    """What sounds, for the catalogue: nobody listens to every piece, so what a program is sure of does not go in"""
+    x, say, _ = recorded(s)
+    if bad := [l.strip() for l in say.splitlines() if "with a pop" in l]:
+        raise SystemExit(f"{s.id} is not put in the catalogue:\n" + "\n".join(bad))
+    return x
+
+
 def parts(s):
     """{name in the app: [[quarter, quarters, note]]}"""
     out = {}
@@ -128,7 +136,7 @@ def linked(p, sec):
     """The band once through, and after it the link: the end of a round with the beginning of the next one -> all of it, how long the piece is, and
     where the app finds the link (`at`: the second of the file that is the second 0 of the piece)"""
     s, turn = twice(p, sec)
-    x = recorded(s)[0]
+    x = clean(s)
     if sung := guest.beside(p, load(p.id), x, sec):
         x = guest.add(guest.add(guest.add(x, sung[0]), sung[0], turn), sung[1], turn)
     to, until = (b * p.bar for b in load(p.id).ROUND)
@@ -156,7 +164,7 @@ def perform(p, sec, solo):
         fl, acc = together(fl[:n], band)
         fl = fl[: max(n, int((sec(p.end) + 1.2) * SR))]
     else:
-        band = recorded(s)[0]
+        band = clean(s)
         for y in guest.beside(p, load(p.id), band, sec) or ():
             band = guest.add(band, y)
         fl, acc = together(fl, band)

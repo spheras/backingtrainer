@@ -424,7 +424,7 @@ def bows():
         text = src.read_text(encoding="utf-8", errors="replace")
         home = src.parent / re.search(r"default_path=(\S[^\n]*)", text)[1].strip().replace("\\", "/")
         top, *regions = text.split("<region>")
-        out = ["<control>\n\n<global>\nampeg_attack=0.03\nampeg_release=0.7\nampeg_dynamic=1\n"]
+        out = ["<control>\n\n<global>\nampeg_attack=0.03\nampeg_release=0.7\nampeg_dynamic=0\n"]
         for r in regions:
             name = re.search(r"sample=([^\n]+)", r)[1].strip().replace("\\", "/")
             x, sr = sf.read(home / name, always_2d=True, dtype="float32")

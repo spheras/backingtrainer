@@ -573,7 +573,8 @@ class Song:
             for group in ([e for e in ev if e[0] < cut - 0.05], [e for e in ev if e[0] >= cut - 0.05]):
                 x = play(root, S, group, cc, about[k]["bend"], room) if group else np.zeros((1, 2), "f4")
                 gone = missing(x, group) if S.held and group else []
-                out.append((x, gone, slices(x, group) if skip(S) > 0.2 and group else ()))
+                pop = pops(x, group) if group and k[0] != "*" else []  # a drum does begin at once
+                out.append((x, gone, slices(x, group) if skip(S) > 0.2 and group else (), pop))
             return stem, k, S, out
 
         with ThreadPoolExecutor(4) as ex:
@@ -587,7 +588,9 @@ class Song:
                 np.array([math.cos((S.pan + 1) * math.pi / 4), math.sin((S.pan + 1) * math.pi / 4)], "f4")
                 * 1.414
             )
-            for i, (x, gone, cuts) in enumerate(out):
+            for i, (x, gone, cuts, pop) in enumerate(out):
+                if pop:
+                    warn.append(f"{k}: {len(pop)} notes begin with a pop, as at {pop[0] - PRE:.1f} s")
                 if gone:
                     warn.append(
                         f"{k}: {len(gone)} notes cannot be heard, as {name_of(gone[0][1])} at {gone[0][0] - PRE:.1f} s"
@@ -802,9 +805,11 @@ def lined(root, S):
     if f.exists():
         return f
     t = a.read_text(encoding="utf-8", errors="replace")
-    if not S.held and not re.search(ANY + "|rand=", t):
+    if not S.held and not re.search(ANY + "|rand=|ampeg_dynamic=", t):
         return a
     t = re.sub(ANY, "", t)
+    # With it, sfizz begins some notes without their attack, that is in the middle of the wave: a pop, now and then, in whatever is plucked or slurred
+    t = re.sub(r"ampeg_dynamic=\S+", "", t)
 
     def by_turns(m):  # a take chosen at random -> one after the other
         lo, hi = (float((re.search(k + r"rand=(\S+)", m[0]) or [0, d])[1]) for k, d in (("lo", 0), ("hi", 1)))
@@ -953,6 +958,22 @@ def slices(x, ev):
         )
         if len(joint):
             out.append(bool(np.median(near) - joint.min() > 6))
+    return out
+
+
+def pops(x, ev):
+    """Notes that begin at once, in the middle of their wave, and are heard as a pop: [seconds]. Nothing that is plucked, bowed or blown does that"""
+    m, out = x.mean(1).astype("f8"), []
+    step = np.abs(np.diff(m))
+    for a in sorted({e[0] for e in ev}):
+        i, w = int((a + PRE) * SR), int(0.006 * SR)
+        near = step[max(0, i - w) : i + w]
+        if len(near) < w:
+            continue
+        k = int(near.argmax())
+        round_ = np.delete(near, slice(max(0, k - 1), k + 2))
+        if near[k] > 0.004 and near[k] > 4 * round_.max():
+            out.append(a + PRE)
     return out
 
 

@@ -437,7 +437,7 @@ LIST = [
         84,
         "From The Tales of Hoffmann",
         "A barcarolle is a song of the boatmen of Venice. The tune hardly moves, up a step and back, like a boat tied to its post.",
-        dict(by="Jacques Offenbach"),
+        dict(by="Jacques Offenbach", tail=4),
     ),
     (
         "habanera",
@@ -624,7 +624,7 @@ LIST = [
         72,
         "The Allegretto",
         "One rhythm, long, short, short, long, long, from beginning to end, and six notes are enough. At the first concert the audience asked to hear it again.",
-        dict(kids=1, by="Ludwig van Beethoven", times=2),
+        dict(kids=1, by="Ludwig van Beethoven", times=2, tail=4),
     ),
     (
         "pomp-and-circumstance",
@@ -635,7 +635,7 @@ LIST = [
         80,
         "March no. 1 · the slow tune",
         "In many schools of the United States the students walk in to this tune on the day they finish. Walk with it: one step for each beat.",
-        dict(by="Edward Elgar"),
+        dict(by="Edward Elgar", tail=4),
     ),
     (
         "blue-danube",
@@ -646,7 +646,7 @@ LIST = [
         168,
         "The first waltz",
         "The Danube is the great river of Vienna. The two repeated notes are a second group that answers: play them short and far away.",
-        dict(by="Johann Strauss II"),
+        dict(by="Johann Strauss II", tail=4),
     ),
     (
         "can-can",
@@ -888,7 +888,7 @@ LIST = [
         80,
         "Joseph Haydn · 1797",
         "Haydn wrote it for the birthday of the emperor of Austria, and liked it so much that he put it in a quartet. Today it is the anthem of Germany.",
-        dict(by="Joseph Haydn"),
+        dict(by="Joseph Haydn", tail=2),
     ),
     (
         "hava-nagila",
