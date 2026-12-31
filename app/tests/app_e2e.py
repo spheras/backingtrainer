@@ -306,6 +306,7 @@ def loops(a):
     a.enter()
     a.open("Greensleeves")
     a.g.click('.ctl button:has-text("Repetir")')
+    a.g.click("text=Solo un pasaje")
     box = a.g.evaluate(
         "(() => { const p = __stand.parsed().bars, r = i => { const b = document.getElementById(p[i].id).querySelector('g.staff>path').getBoundingClientRect(); return [b.left + b.width / 2, b.top + 12] }; return [r(5), r(7)] })()"
     )
@@ -345,6 +346,70 @@ def loops(a):
     assert "los que más repites" in a.g.inner_text(".pc")
     s = a.db("sessions")[0]
     assert not s["completed"] and s["loops"] == 3 and [s["from"], s["to"]] == [5, 7], s
+
+
+def rounds(a):
+    "a piece that has the way back recorded is played round and round without stopping: how many is chosen before, and changed while it sounds"
+    a.enter()
+    a.open("Greensleeves")
+    g = a.g
+    g.click('.ctl button:has-text("Repetir")')
+    a.shot("rounds1")
+    g.click(".seg button:has-text('2')")
+    g.keyboard.press("Escape")
+    time.sleep(0.4)
+    assert "2" in g.inner_text(".ctl .lp1")
+    # What sounds is written down, to look for holes and steps where one thing goes on as another
+    g.evaluate("""() => { const e = __stand.e, a = e.ctx.createAnalyser(); a.fftSize = 2048; e.output.connect(a); window.__lv = [];
+      const x = new Float32Array(2048); setInterval(() => { if (!e.playing) return; a.getFloatTimeDomainData(x); let s = 0; for (const v of x) s += v * v;
+      __lv.push([e.where().media, e.where().pass, Math.sqrt(s / 2048)]) }, 40) }""")
+    bar = lambda i: g.evaluate(f"__stand.parsed().bars[{i}].q")  # noqa: E731
+    seen = []
+
+    def follow(until, most):
+        t = time.time()
+        while time.time() - t < most:
+            s = a.st()
+            seen.append((s["lap"], round(s["q"], 1), s["more"], s["phase"]))
+            if until(s):
+                return s
+            time.sleep(0.1)
+        raise AssertionError(seen[-12:])
+
+    g.evaluate(f"__stand.play({bar(34)})")
+    follow(lambda s: s["more"] is True, 8)
+    assert "Vuelta 1 de 2" in g.inner_text(".turns"), g.inner_text(".turns")
+    a.shot("rounds2")
+    s = follow(lambda s: s["lap"] == 1, 12)
+    assert s["q"] < 3 and s["phase"] == "playing", s
+    assert s["more"] is False, "the second one was to be the last"
+    follow(lambda s: s["q"] > 13, 16)  # through the link and into the piece again
+    a.shot("rounds3")
+    lv = g.evaluate("__lv")
+    turn = [v for m, n, v in lv if n == 1 and m < 14 or n == 0 and m > 86]
+    assert min(turn) > 2e-4, f"a hole where it goes round: {min(turn)}"
+    g.evaluate("__stand.pause()")
+    time.sleep(0.6)
+    # Now the other way: it was going to end, and another one is asked for; and then the end
+    g.evaluate("__stand.setRate(1.2)")
+    g.click('.ctl .lp1')
+    g.click(".seg button:has-text('1')")
+    g.keyboard.press("Escape")
+    time.sleep(0.4)
+    g.evaluate(f"__stand.play({bar(34)})")
+    follow(lambda s: s["more"] is False, 8)
+    g.click(".turns >> text=Otra vuelta")
+    s = follow(lambda s: s["lap"] == 1, 12)
+    assert s["q"] < 3, s
+    g.evaluate("__stand.pause()")
+    time.sleep(0.6)
+    g.evaluate("__stand.setRate(1)")
+    g.evaluate(f"__stand.play({bar(35)})")
+    follow(lambda s: s["q"] > 109, 14)
+    assert not g.query_selector(".turns"), "the last round is ending"
+    a.shot("rounds4")
+    follow(lambda s: s["phase"] == "ready", 30)
+    assert max(q for _, q, _, _ in seen) > 118, "it was not played to its end"
 
 
 # A note may be 0.07 of a quarter from its recording: the old ones have a few late after a crushed note (docs/architecture.md)
@@ -7396,6 +7461,7 @@ ALL = [
     stats,
     finish,
     loops,
+    rounds,
     everything,
     catalogue,
     bring,

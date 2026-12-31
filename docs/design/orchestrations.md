@@ -18,7 +18,17 @@ Most accompaniments of our own arrangements are worked out from the chords (`bt/
 5. **Nobody doubles the tune.** It belongs to whoever plays. The band sings under it, against it, or in its silences.
 6. **No figure lasts more than eight bars**, and nobody plays all the time. After the highest point, a hush says more than another cymbal.
 7. **Delicacy.** Nobody comes in suddenly: an entrance is written *pp* and grows, under what already sounds; a leap goes inside a slur, and not with a new attack. What sounds false is most of the times an entrance. The engine helps (`gentle` in `bt/band.py`: it levels the notes of a line, whose recordings differ up to ten decibels, and lets bows and winds arrive little by little), but it does not replace writing it.
-8. The colours of one piece are not those of the one before. Drums only if it is danced.
+8. **Each one, what it can say.** A recorded bow or a breath needs a moment to speak: under a quarter of a second a note, a run sounds smeared. Runs are for harp, guitar, piano, plucked strings and mallets, while the bows hold.
+9. The colours of one piece are not those of the one before. Drums only if it is danced.
+
+## Round and round
+
+A short piece ends when one begins to enjoy it. With `ROUND = (36, 4)` in its file it can be played several times without stopping: where bar 36 (the first is 0) should begin, that is the coda, it goes back to bar 0, and from bar 4 on it is as it was the first time. Whoever plays chooses how many rounds, and changes their mind while playing.
+
+- The way back is recorded, not cut: `bt.orchestra` plays two rounds in a row and keeps their joint (the last two seconds of one and the beginning of the other, with what still rings) in the same file, after the piece. `piece.json` says where: `round: { to, until, at }`.
+- `to` is where the coda begins, and the bars from 0 to `until` must work after the last chord before it as well as after silence: the same key, and a bass that leads there. Enough bars for the longest tail to die away.
+- The introduction is a rest for the player: that is where they breathe between rounds.
+- Listen to the joint with `try`, and look at the loudness on both sides of it.
 
 ## Before anybody hears it
 

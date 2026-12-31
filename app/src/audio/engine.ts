@@ -17,6 +17,18 @@ export interface PassPlan {
   countLength: number;
   tail: number;
   clicks: { at: number; strong: boolean; /** between two beats */ soft?: boolean }[];
+  /** It does not begin: it goes on from the pass before without a seam. `on`: the recording simply continues. `link`: the band goes through what is recorded
+   *  `at` seconds later, until the second `until`, and from there on it is where it should be. */ join?:
+    'on' | { at: number; until: number };
+}
+/** A piece of a track: from the second `at` of the recording, at `a` of the clock, until it begins to fade at `b` and is gone at `c` */
+interface Stretch {
+  a: number;
+  b: number;
+  c: number;
+  at: number;
+  /** seconds to come in */ up: number;
+  /** from nothing, and not from what was already sounding */ zero: boolean;
 }
 interface Pass extends PassPlan {
   n: number;
@@ -25,6 +37,11 @@ interface Pass extends PassPlan {
   play: number;
   end: number;
   nodes: AudioScheduledSourceNode[];
+  /** the tracks at their own speed, to take one away when another goes on in its place */ voices: {
+    gain: GainNode;
+    of: GainNode;
+    node: AudioScheduledSourceNode;
+  }[];
   next: number;
 }
 interface Order {
@@ -45,6 +62,9 @@ export interface Where {
 }
 
 const EDGE = 0.07; // sampled notes start sounding a little before their beat
+/** One pass goes on as another this long before the bar (seconds of the recording: BEFORE, in tools/bt/orchestra.py), and how long they are crossed */
+const JOIN = 0.2,
+  CROSS = 0.06;
 /** The ticks are ordered this long before they sound (s): while a slow device is busy drawing, or the app is not in sight, nobody orders any, and
  *  one that is ordered late is lost or falls out of time. All of them at once would be hundreds of nodes in a long work. */
 const AHEAD = 4;
@@ -123,6 +143,13 @@ class Slow {
     this.orders.push({ output: from, active: true, input, rate, semitones }, { output: to, active: false });
     this.obey();
   }
+  /** What was about to stop goes on until later */
+  extend(to: number) {
+    this.orders = this.orders.filter((o) => o.active);
+    this.pending = null;
+    this.orders.push({ output: to, active: false });
+    this.obey();
+  }
   /** The stretcher only remembers one future order: a new one replaces whatever was still to come. So they are handed over one by one,
    *  and only once the previous one is well under way: in the very instant it begins, the next one would still wipe it out and the whole pass would be silent. */
   obey() {
@@ -181,6 +208,7 @@ export class Engine {
     to: number;
     rate: number;
     speed: number;
+    /** the pass before went on in this one */ on?: boolean;
   }[] = [];
   /**
    * The concert A that is wanted, against the 440 Hz of the recordings. At normal speed the recording runs a hair faster (0.5 % at 442),
@@ -332,38 +360,100 @@ export class Engine {
     const play = at + p.countLength,
       pace = p.rate === 1 ? this.tuning : p.rate,
       len = (p.to - p.from) / pace;
-    const x: Pass = { ...p, pace, n: this.n++, start: at, play, end: play + len, nodes: [], next: 0 };
+    const x: Pass = {
+      ...p,
+      pace,
+      n: this.n++,
+      start: at,
+      play,
+      end: play + len,
+      nodes: [],
+      voices: [],
+      next: 0,
+    };
+    if (p.join) this.leave(p, at, pace);
     if (this.backing) this.sound(x, this.backing, this.bandGain, this.bandSlow);
     if (this.solo) this.sound(x, this.solo, this.soloGain, this.soloSlow);
     p.count.forEach((c, k) => this.tick(at + c, k % p.accents === 0, 1.4));
     this.passes.push(x);
-    this.log.push({ n: x.n, start: at, play, from: p.from, to: p.to, rate: pace, speed: p.rate });
+    this.log.push({
+      n: x.n,
+      start: at,
+      play,
+      from: p.from,
+      to: p.to,
+      rate: pace,
+      speed: p.rate,
+      ...(p.join === 'on' ? { on: true } : {}),
+    });
+  }
+  /** The pass before makes room for the one that goes on from it */
+  private leave(next: PassPlan, at: number, pace: number) {
+    for (const { gain, of, node } of this.passes.at(-1)?.voices ?? []) {
+      const crossed = next.join === 'on' || of === this.bandGain,
+        t = Math.max(this.ctx.currentTime, crossed ? at - JOIN / pace : at - CROSS);
+      gain.gain.cancelScheduledValues(t);
+      gain.gain.setValueAtTime(1, t);
+      gain.gain.linearRampToValueAtTime(0, t + CROSS);
+      node.stop(t + CROSS + 0.02);
+    }
+  }
+  private stretches(p: Pass, g: GainNode): Stretch[] {
+    const end = { b: p.end, c: p.end + p.tail },
+      j = typeof p.join === 'object' && g === this.bandGain ? p.join : null;
+    if (j) {
+      const u = p.play + (j.until - JOIN - p.from) / p.pace;
+      return [
+        {
+          a: p.play - JOIN / p.pace,
+          b: u,
+          c: u + CROSS,
+          at: p.from - JOIN + j.at,
+          up: CROSS,
+          zero: true,
+        },
+        { a: u, ...end, at: j.until - JOIN, up: CROSS, zero: true },
+      ];
+    }
+    const pre = p.join === 'on' ? JOIN : Math.min(EDGE, p.from),
+      at = p.from - pre;
+    return [
+      {
+        a: p.play - pre / p.pace,
+        ...end,
+        at,
+        up: p.join === 'on' ? CROSS : 0.03,
+        zero: p.join === 'on' || at > 0.7,
+      },
+    ];
   }
 
   /** One track along one pass, from its beginning or, if that is gone, from a moment from now */
   private sound(p: Pass, buf: AudioBuffer, g: GainNode, slow: Slow) {
-    const pre = Math.min(EDGE, p.from),
-      t0 = p.play - pre / p.pace,
-      t1 = p.end + p.tail,
-      t = Math.max(t0, this.ctx.currentTime + (p.rate === 1 ? 0.03 : 0.3)),
-      at = p.from - pre + (t - t0) * p.pace;
-    if (t > t1 - 0.1) return;
-    if (p.rate !== 1) {
-      slow.play(t, t1, at, p.rate, 12 * Math.log2(this.tuning));
-      return;
+    // The stretcher only has to go on where it was
+    if (p.rate !== 1 && p.join === 'on' && this.passes.length) return slow.extend(p.end + p.tail);
+    for (const x of this.stretches(p, g)) {
+      const t = Math.max(x.a, this.ctx.currentTime + (p.rate === 1 ? 0.03 : 0.3)),
+        at = x.at + (t - x.a) * p.pace;
+      if (t > x.c - 0.05) continue;
+      if (p.rate !== 1) {
+        slow.play(t, x.c, at, p.rate, 12 * Math.log2(this.tuning));
+        continue;
+      }
+      const s = this.ctx.createBufferSource(),
+        e = this.ctx.createGain();
+      s.buffer = buf;
+      s.playbackRate.value = p.pace;
+      s.connect(e).connect(g);
+      e.gain.setValueAtTime(x.zero || at > 0.7 ? 0 : 1, t);
+      e.gain.linearRampToValueAtTime(1, t + x.up);
+      if (t + x.up < x.b) e.gain.setValueAtTime(1, x.b);
+      e.gain.linearRampToValueAtTime(0, x.c);
+      s.start(t, at);
+      s.stop(x.c + 0.01);
+      p.nodes.push(s);
+      if (x.b === p.end) p.voices.push({ gain: e, of: g, node: s });
     }
-    const s = this.ctx.createBufferSource(),
-      e = this.ctx.createGain();
-    s.buffer = buf;
-    s.playbackRate.value = p.pace;
-    s.connect(e).connect(g);
-    e.gain.setValueAtTime(at > 0.7 ? 0 : 1, t);
-    e.gain.linearRampToValueAtTime(1, t + 0.03);
-    if (t + 0.03 < p.end) e.gain.setValueAtTime(1, p.end);
-    e.gain.linearRampToValueAtTime(0, t1);
-    s.start(t, at);
-    s.stop(t1 + 0.01);
-    p.nodes.push(s);
   }
 
   /** Plays what the player played instead of the piece, and `where()` goes through the score with it.
@@ -409,6 +499,7 @@ export class Engine {
         play,
         end,
         nodes: [s],
+        voices: [],
         next: 0,
       },
     ];

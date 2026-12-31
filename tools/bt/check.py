@@ -636,7 +636,12 @@ def audio(m, d, say):
     x, sr = sf.read(f, always_2d=True, dtype="float32")
     n = len(x) / sr
     peak = float(np.abs(x).max())
-    if abs(n - m["duration"]) > 0.3:
+    if "round" in m:  # after the piece comes the link between two rounds
+        r = m["round"]
+        ends = r["at"] + float(np.interp(r["until"], m["map"]["q"], m["map"]["t"]))
+        if not 0 < r["until"] < r["to"] < m["end"] or ends > n or r["at"] < m["duration"] - 5:
+            say("ERROR", "audio", "", f"the link between two rounds is not where the card says: {r}")
+    elif abs(n - m["duration"]) > 0.3:
         say("ERROR", "audio", "", f"the backing lasts {n:.1f} s; the card says {m['duration']}")
     if m["map"]["t"][-1] > n + 0.05:
         say("ERROR", "audio", "", "the backing ends before the score")

@@ -117,8 +117,9 @@ def one(p):
     )
     sec = render.clock(p)
     if orchestra.source(p.id):
-        fl, acc, dry, parts = orchestra.perform(p, sec, solo)
+        fl, acc, dry, parts, around = orchestra.perform(p, sec, solo)
     else:
+        around = None
         parts = p.band or arrange(p)
         fl, acc, dry = render.perform(p, parts, sec, solo, p.id)
     err = render.onsets(dry, solo, sec)
@@ -128,7 +129,7 @@ def one(p):
         f"{p.id}: flute sounds {med:.0f} ms away from the score ({len(err)} notes measured)"
     )
     keep(d / "backing.mp3", acc)
-    sample(d, fl, acc, solo, sec)
+    sample(d, fl, acc[: len(fl)], solo, sec)
     band = {render.INST[k][6] if k in render.INST else k: 0 for k in parts}
     meta = dict(
         id=p.id,
@@ -155,6 +156,7 @@ def one(p):
         parts=list(band),
         band=[[k, round(q, 3), round(x, 3), n] for k, v in parts.items() for q, x, n in v],
         recipe=recipe(p),
+        **({"round": around} if around else {}),
     )
     m = package(d, meta, solo, fl, sec, p.end)
     return f"{p.id:20} level {m['level']} ({m['points']}) {m['duration']:.0f}s  flute {med:+.0f}±{p90:.0f} ms ({len(err)}/{len(solo)})  {sum(f.stat().st_size for f in d.iterdir()) / 1e6:.1f} MB  {time.time() - t0:.0f}s  {'; '.join(m['reasons'])}"

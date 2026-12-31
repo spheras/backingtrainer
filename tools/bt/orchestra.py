@@ -5,7 +5,8 @@ out from the chords, and nothing else of the piece moves: neither its score nor 
     python -m bt.orchestra try ID [...]    build/orchestra/ID.mp3 with the flute of the guide, ID.band.mp3 without it, and how it came out
     python -m bt.build ID                  puts it in the catalogue
 
-A file has `write(s, p)`: s is the Song, p the piece. `HALL`: seconds that it rings."""
+A file has `write(s, p)`: s is the Song, p the piece. `HALL`: seconds that it rings. `ROUND = (36, 4)`: it can be played round and round: when bar 36
+(the first is 0) is about to begin, instead of going to the end it goes back to bar 0, and from bar 4 on it is as it was the first time."""
 
 import contextlib
 import importlib.util
@@ -81,12 +82,57 @@ def together(fl, acc):
     return render.master(fl.astype("f4"), acc.astype("f4"))
 
 
-def perform(p, sec, solo):
-    """-> flute, band, dry flute, who plays"""
+def twice(p, sec):
+    """Two rounds, one after the other, as they are played: what still rings of the first is under the second"""
     s = song(p, sec)
+    z = load(p.id).ROUND[0] * p.bar
+    turn = sec(z) - sec(0)
+    s.clock = lambda q: (sec(q) if q < z else sec(q - z) + turn) - LEAD
+    for k, v in s.parts.items():
+        s.parts[k] = [n for n in v if n[0] < z - 1e-6] + [(n[0] + z, *n[1:]) for n in v]
+    s.curve = [(q, g) for q, g in s.curve if q < z] + [(q + z, g) for q, g in s.curve]
+    s.pedals = [x for x in s.pedals if x[0] < z - 1e-6] + [(x[0] + z, *x[1:]) for x in s.pedals]
+    s.bars += load(p.id).ROUND[0]
+    s.end += z
+    return s, turn
+
+
+BEFORE = 0.2  # seconds before a bar where one thing goes on as another: the notes of a bow begin a little before their beat
+GAP = 2.0  # of silence between the piece and its link
+
+
+def linked(p, sec):
+    """The band once through, and after it the link: the end of a round with the beginning of the next one -> all of it, how long the piece is, and
+    where the app finds the link (`at`: the second of the file that is the second 0 of the piece)"""
+    s, turn = twice(p, sec)
+    x = recorded(s)[0]
+    to, until = (b * p.bar for b in load(p.id).ROUND)
+    cut, n = int((sec(until) - BEFORE) * SR), int(0.06 * SR)
+    # Until the seam, the first round, that comes from the silence; then the second one, that goes to the end
+    once = x[int(turn * SR) :].copy()
+    up = np.linspace(0, 1, n, dtype="f4")[:, None]
+    once[:cut] = x[:cut]
+    once[cut : cut + n] = x[cut : cut + n] * (1 - up) + once[cut : cut + n] * up
+    a = int((sec(to) - 2) * SR)
+    link = x[a : int((turn + sec(until) + 2) * SR)].copy()
+    link[:n] *= up
+    link[-SR // 2 :] *= np.linspace(1, 0, SR // 2, dtype="f4")[:, None]
+    whole = np.concatenate([once, np.zeros((int(GAP * SR), 2), "f4"), link, np.zeros((2 * SR, 2), "f4")])
+    at = (len(once) + int(GAP * SR) - a + int(turn * SR)) / SR
+    return whole, len(once), {"to": to, "until": until, "at": round(at, 4)}
+
+
+def perform(p, sec, solo):
+    """-> flute, band, dry flute, who plays, and how it goes round"""
+    s, around = song(p, sec), None
     fl, _, dry = render.perform(p, {}, sec, solo, p.id)
-    fl, acc = together(fl, recorded(s)[0])
-    return fl, acc, dry, parts(s)
+    if hasattr(load(p.id), "ROUND"):
+        band, n, around = linked(p, sec)
+        fl, acc = together(fl[:n], band)
+        fl = fl[: max(n, int((sec(p.end) + 1.2) * SR))]
+    else:
+        fl, acc = together(fl, recorded(s)[0])
+    return fl, acc, dry, parts(s), around
 
 
 # ── Before anybody hears it ──────────────────────────────────────────────────
@@ -114,6 +160,20 @@ def entrances(s, sec, layers):
                     f"  {sec(q):6.1f} s, bar {int(q // s.bar)}: {k} {names} rises {rise:.0f} dB, {over:+.0f} over the others"
                 )
     return rows
+
+
+def hurried(s, sec):
+    """Notes that a bow or a breath cannot say in time, one after the other: they are for what is struck or plucked"""
+    out = []
+    for (k, _), v in s.parts.items():
+        if k[0] == "*" or not SOUNDS[k].held:
+            continue
+        fast = sorted(
+            {n[0] for n in v if ("s" in n[3] or "t" in n[3]) and sec(n[0] + n[1]) - sec(n[0]) < 0.26}
+        )
+        if len(fast) > 5:
+            out.append(f"  {k}: {len(fast)} notes, from {sec(fast[0]):.1f} s")
+    return out
 
 
 def rubs(s, solo):
@@ -153,6 +213,7 @@ def rehearse(p):
         a, z = (int(sec(x * p.bar) * SR) for x in (b, min(b + 4, p.bars)))
         print(f"{b:3} {sec(b * p.bar):4.0f}s {db(fl[a:z]):6.1f}{db(acc[a:z]):6.1f}")
     print("entrances that startle:", *(entrances(s, sec, layers) or ["none"]), sep="\n")
+    print("too fast for who plays them:", *(hurried(s, sec) or ["none"]), sep="\n")
     print("rubs with the flute:", *(rubs(s, solo) or ["none"]), sep="\n")
 
 

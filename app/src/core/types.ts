@@ -67,6 +67,12 @@ export interface PieceInfo extends PieceCard {
     v?: number,
   ][][];
   band: [string, number, number, number][];
+  /** it can be played round and round: when the quarter `to` arrives it goes back to the first one instead of going to the end. The way back is recorded
+   *  after the piece: its second `at` is the second 0, and from the quarter `until` on, the piece itself sounds again */ round?: {
+    to: number;
+    until: number;
+    at: number;
+  };
   parts: string[];
   fire: number[];
   reasons: string[];

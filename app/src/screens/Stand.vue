@@ -113,7 +113,7 @@ const phase = ref<'loading' | 'ready' | 'playing' | 'failed'>('loading'),
   error = ref(''),
   count = ref(0),
   counting = ref(false),
-  sheet = ref<'' | 'speed' | 'mix' | 'view' | 'speaker' | 'loop' | 'ear' | 'taken' | 'print'>('');
+  sheet = ref<'' | 'speed' | 'mix' | 'view' | 'speaker' | 'loop' | 'rounds' | 'ear' | 'taken' | 'print'>('');
 const info = shallowRef<PieceInfo>(),
   parsed = shallowRef<Parsed>(),
   done = shallowRef<Session | null>(null);
@@ -1041,7 +1041,7 @@ function drop() {
 async function saveTake() {
   const now = e.ctx.currentTime,
     id = ++takes,
-    runs = e.log.map((run) => ({
+    runs = laps().map((run) => ({
       run,
       end: Math.min(run.to, run.from + (now - e.lag - run.play) * run.rate),
     })),
@@ -1176,7 +1176,7 @@ async function assess(): Promise<Report | null> {
         : [];
     });
   const since = ear.since,
-    runs = e.log.map((l) => ({ l, x: of(l).filter((x) => x.n.t0 >= since) })),
+    runs = laps().map((l) => ({ l, x: of(l).filter((x) => x.n.t0 >= since) })),
     full = Math.max(0, ...runs.map((r) => r.x.length)),
     last = runs.reverse().find((r) => r.x.length >= full * 0.6);
   if (!last || last.x.length < 5) return null;
@@ -1316,13 +1316,85 @@ function rateOf(n: number) {
       )
     : rate.value;
 }
+/* A whole piece can be played round and round, if the way back was recorded (`round`, in core/types.ts). What happens at the end of a round is decided
+   just before it comes: until then the player may change their mind. */
+/** how many rounds; 0, until they say so */
+const rounds = ref(1),
+  /** what the player has said, while it sounds, about the end of this round */
+  wish = ref<boolean | null>(null),
+  /** the last one goes to its end already */
+  ending = ref(false),
+  round = computed(() => {
+    const r = info.value?.round;
+    return r && !hand && !only.value && r.until > 0 && r.until < r.to && r.to < parsed.value!.end ? r : null;
+  }),
+  more = computed(() => wish.value ?? (rounds.value === 0 || lap.value + 1 < rounds.value)),
+  turning = computed(
+    () =>
+      phase.value === 'playing' &&
+      !!round.value &&
+      !loop.value &&
+      !replaying.value &&
+      !trailing.value &&
+      !counting.value,
+  );
+const roundsSaid = (n: number) => (n ? plural(n, 'round', 'rounds') : t('Until I stop'));
+/** The rounds as they were played: the end of the last one goes with it */
+const laps = () =>
+  e.log.reduce<(typeof e.log)[number][]>((l, x) => {
+    if (x.on && l.length) l[l.length - 1] = { ...l[l.length - 1], to: x.to };
+    else l.push(x);
+    return l;
+  }, []);
 function plan(n: number): PassPlan | null {
   if (plans[n] !== undefined) return plans[n];
+  const x = laid(n),
+    r = loop.value ? null : round.value;
+  if (!r) return (plans[n] = x);
+  const Z = map.sec(r.to),
+    was = plans[n - 1];
+  if (n === 0) {
+    if (!x || x.from >= Z - 1.5) ending.value = true;
+    else {
+      x.to = Z;
+      x.tail = 0.3;
+      x.clicks = x.clicks.filter((c) => c.at < Z - 1e-3);
+    }
+    return (plans[0] = x);
+  }
+  if (!was || was.to > Z + 1e-3 || ending.value) return (plans[n] = null);
+  const on = more.value,
+    [a, z] = on ? [0, r.to] : [r.to, parsed.value!.end];
+  if (!on) ending.value = true;
+  return (plans[n] = {
+    from: map.sec(a),
+    to: map.sec(z),
+    rate: rateOf(n),
+    count: [],
+    accents: 1,
+    countLength: 0,
+    tail: on ? 0.3 : Math.max(0.3, (info.value!.duration - map.sec(z)) / rateOf(n) - 0.05),
+    clicks: knocks(map.sec(a), map.sec(z)),
+    join: on ? { at: r.at, until: map.sec(r.until) } : 'on',
+  });
+}
+/** The metronome between two seconds of the recording */
+const knocks = (from: number, to: number) =>
+  parsed
+    .value!.bars.flatMap((b) =>
+      clicksOf(b, fullBar, beat.value, clicked.value).map(({ q, soft }, k) => ({
+        at: map.sec(q),
+        soft,
+        strong: k === 0 && (b.i > 0 || b.end - b.q >= fullBar - 1e-6),
+      })),
+    )
+    .filter((c) => c.at >= from - 1e-3 && c.at < to - 1e-3);
+function laid(n: number): PassPlan | null {
   const p = parsed.value!,
     L = loop.value,
     a = L ? p.bars[L[0]] : from,
     z = L ? p.bars[L[1]].end : p.end;
-  if (!L && n > 0) return (plans[n] = null);
+  if (!L && n > 0) return null;
   const r = rateOf(n),
     first = p.events.find((x) => !x.rest)?.q ?? 0,
     intro = a.i === 0 && first >= fullBar - 1e-6,
@@ -1348,16 +1420,16 @@ function plan(n: number): PassPlan | null {
           strong: k === 0 && (b.i > 0 || b.end - b.q >= fullBar - 1e-6),
         })),
       );
-  return (plans[n] = {
+  return {
     from: Math.max(0, A),
     to: Z,
     rate: r,
     count: c.beats.map((b) => b.at),
     accents: Math.max(1, Math.round(fullBar / pulse)),
     countLength: c.length,
-    tail: L ? 0.3 : Math.max(0.3, (e.duration - Z) / r - 0.05),
+    tail: L ? 0.3 : Math.max(0.3, ((info.value!.round ? info.value!.duration : e.duration) - Z) / r - 0.05),
     clicks,
-  });
+  };
 }
 /** ms with nobody touching a score that does not sound */
 const DOZE = 12000;
@@ -1418,6 +1490,9 @@ async function play(at?: number) {
   from = barAt(p.bars, at ?? pos.value);
   if (!loop.value && from.i === p.bars.length - 1) from = p.bars[0];
   plans = [];
+  wish.value = null;
+  ending.value = false;
+  lap.value = 0;
   const slow = rate.value !== 1 || (ramp.on && !!loop.value && rate.value < TARGET);
   try {
     phase.value = 'playing';
@@ -1456,6 +1531,8 @@ function roll(speed: number) {
   cancelAnimationFrame(raf);
   raf = requestAnimationFrame(tick);
 }
+/** Where the tune begins */
+const tuneQ = () => parsed.value!.events.find((x) => !x.rest)?.q ?? 0;
 function seek(q = map.pos(plans[lastPass]?.from ?? 0)) {
   bi = 0;
   si = 0;
@@ -1475,7 +1552,24 @@ function tick(t: number) {
     count.value =
       w.beat < 0 ? 0 : (w.beat % Math.max(1, Math.round(fullBar / Math.min(clicked.value, beat.value)))) + 1;
   } else counting.value = false;
-  if (w.pass !== lastPass) {
+  if (w.pass !== lastPass && plans[w.pass]?.join) {
+    // Another round, or the end of this one: nothing stops
+    const { join } = plans[w.pass]!;
+    if (join !== 'on') {
+      noteLap(lastPass, parsed.value!.bars.length - 1, from.i <= barAt(parsed.value!.bars, tuneQ()).i);
+      from = parsed.value!.bars[0];
+      lap.value++;
+      wish.value = null;
+      sess.loops++;
+      idx = 0;
+      lastSys = -1;
+    }
+    lastPass = w.pass;
+    if (join !== 'on') {
+      seek();
+      ungone();
+    }
+  } else if (w.pass !== lastPass) {
     if (hand) {
       if (finger.lap()) return void conclude();
       finger.begin(plan(w.pass)!, w.rate);
@@ -2558,7 +2652,9 @@ const label = computed(() =>
     ? loop.value[0] === loop.value[1]
       ? t('Bar {0}', loop.value[0] + 1)
       : t('Bars {0}–{1}', loop.value[0] + 1, loop.value[1] + 1)
-    : t('Repeat'),
+    : round.value && rounds.value !== 1
+      ? roundsSaid(rounds.value)
+      : t('Repeat'),
 );
 const rated = (r: Rating) => {
   if (done.value) ended.value = done.value = { ...done.value, unsure: undefined, rating: r };
@@ -2573,6 +2669,8 @@ const rated = (r: Rating) => {
       where: phase.value === 'playing' ? where() : null,
       rate: live.value,
       loop: loop.value,
+      lap: lap.value,
+      more: turning.value ? more.value : null,
       systems: sys.length,
       points: pts.length,
       bars: parsed.value?.bars.length,
@@ -2808,6 +2906,14 @@ const rated = (r: Rating) => {
       ><button :aria-label="t('Pause')" @click.stop="pause"><Icon name="pause" :size="26" /></button>
       <Hearing v-if="trailing && !hand" :ear="ear" />
     </div>
+    <div v-if="turning && !ending" class="turns">
+      <span class="num">{{
+        rounds > 1 && lap < rounds ? t('Round {0} of {1}', lap + 1, rounds) : t('Round {0}', lap + 1)
+      }}</span><span class="seg" role="group" :aria-label="t('When this round ends')"
+        ><button :aria-pressed="more" @click.stop="wish = true">{{ t('Another round') }}</button
+        ><button :aria-pressed="!more" @click.stop="wish = false">{{ t('Finish') }}</button></span
+      >
+    </div>
     <div v-if="phase === 'playing' && trailing && deaf" class="deaf" role="alert">
       <b>{{ t('I cannot hear you') }}</b>
       <p>
@@ -2879,12 +2985,20 @@ const rated = (r: Rating) => {
         <button
           v-if="!led && !f.trial"
           class="btn soft lp1"
-          :class="{ sel: loop }"
-          @click="loop ? (sheet = 'loop') : pick()"
+          :class="{ sel: loop || (round && rounds !== 1) }"
+          @click="loop ? (sheet = 'loop') : round ? (sheet = 'rounds') : pick()"
         >
           <Icon name="loop" /><span class="lbl">{{ label }}</span
           ><span class="lbl sh num">{{
-            loop ? (loop[0] === loop[1] ? loop[0] + 1 : `${loop[0] + 1}–${loop[1] + 1}`) : t('Repeat')
+            loop
+              ? loop[0] === loop[1]
+                ? loop[0] + 1
+                : `${loop[0] + 1}–${loop[1] + 1}`
+              : round && rounds !== 1
+                ? rounds
+                  ? `× ${rounds}`
+                  : '∞'
+                : t('Repeat')
           }}</span>
         </button>
         <button
@@ -3284,6 +3398,31 @@ const rated = (r: Rating) => {
           </button>
         </div></template
       >
+    </Sheet>
+    <Sheet v-if="sheet === 'rounds'" :title="t('Repeat')" @close="sheet = ''">
+      <p>
+        <b>{{ t('The whole piece') }}</b>
+      </p>
+      <div class="seg num" role="group" :aria-label="t('Rounds')">
+        <button v-for="n in [1, 2, 3, 0]" :key="n" :aria-pressed="rounds === n" @click="rounds = n">
+          {{ n || t('Until I stop') }}
+        </button>
+      </div>
+      <p class="dim">
+        {{
+          t(
+            'At the end of each round the band goes back to the beginning without stopping. While you play you can ask for another one, or for the end.',
+          )
+        }}
+      </p>
+      <div class="row acts">
+        <button class="btn soft grow" @click="pick()">{{ t('Only a passage') }}</button><button
+          class="btn main grow"
+          @click="play()"
+        >
+          <Icon name="play" />{{ t('Play') }}
+        </button>
+      </div>
     </Sheet>
     <Sheet v-if="sheet === 'loop'" :title="label" @close="sheet = ''">
       <Toggle
@@ -4239,6 +4378,48 @@ button.pr {
 .deaf p {
   margin: 6px 0 12px;
   line-height: 1.4;
+}
+.turns {
+  position: absolute;
+  left: 50%;
+  bottom: calc(22px + var(--sb));
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  max-width: calc(100% - 20px);
+  padding: 5px 5px 5px 20px;
+  border-radius: 30px;
+  background: #17212b;
+  color: #f7f0e1;
+  font-weight: 600;
+  font-size: 16px;
+  white-space: nowrap;
+  box-shadow: 0 4px 16px #0003;
+}
+.night .turns {
+  background: var(--key);
+}
+.turns .seg {
+  background: #ffffff14;
+}
+.turns .seg button {
+  padding: 0 16px;
+  color: inherit;
+}
+.turns .seg [aria-pressed='true'] {
+  background: var(--amber);
+  color: #2a1c04;
+}
+@media (max-width: 420px) {
+  .turns {
+    gap: 8px;
+    padding-left: 14px;
+    font-size: 15px;
+  }
+  .turns .seg button {
+    padding: 0 11px;
+  }
 }
 .fps {
   opacity: 0.6;
