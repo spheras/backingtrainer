@@ -12,7 +12,7 @@ import numpy as np
 import soundfile as sf
 from scipy.signal import resample_poly
 
-from . import adapted, level, library, orchestra, render, score, tidy, voice
+from . import adapted, guest, level, library, orchestra, render, score, tidy, voice
 from .arrange import arrange
 from .recipe import fingerprint
 
@@ -96,6 +96,14 @@ def keep(path, x):
         render.save(path, x * (0.97 / top))
 
 
+def sounds(id):
+    """Whose are the sounds of a piece of ours"""
+    if not orchestra.source(id):
+        return CREDITS
+    more = guest.credits(orchestra.load(id))
+    return CREDITS_ORCHESTRA + (f" With {' and '.join(more)}." if more else "")
+
+
 def recipe(p):
     # v: the flute is played by the app
     written = orchestra.source(p.id)
@@ -152,7 +160,7 @@ def one(p):
         fire=[b * p.bar for b in p.fire],
         about=p.about,
         rights=p.rights,
-        credits=CREDITS_ORCHESTRA if orchestra.source(p.id) else CREDITS,
+        credits=sounds(p.id),
         parts=list(band),
         band=[[k, round(q, 3), round(x, 3), n] for k, v in parts.items() for q, x, n in v],
         recipe=recipe(p),

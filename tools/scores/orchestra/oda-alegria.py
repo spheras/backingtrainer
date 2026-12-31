@@ -4,7 +4,8 @@ says of its own is four steps that go up and four that come down, G A B D, C B A
 Who plays, and why. Piano: some fifteen years before the symphony, its composer tried a tune very like this one in his Choral Fantasy, which a piano
 begins alone and an orchestra joins little by little; that is the plan here. Then those of the symphony, in the order in which he gave them the tune:
 cellos and double basses, violas with a bassoon that goes against it, violins, and everybody. Horns, trumpet and timpani are those of the last time.
-Triangle and big drum: he keeps them for the variation that comes down the street like a band."""
+Triangle and big drum: he keeps them for the variation that comes down the street like a band. Choir: this tune was written to be sung by one, and it was the
+first time in a great symphony. Here it sings around the flute, with no words: first the men alone, and then everybody."""
 
 from bt.band import legato
 
@@ -12,6 +13,42 @@ HALL = 2.4
 ROUND = (26, 2)
 WHY = "It is a tune in verses, and in the symphony it comes round again and again, each time with more people. The last bar is for the last time only."
 CODA = "ours"
+GUESTS = {
+    "choir": dict(
+        at=14,
+        full=18,
+        under=3,
+        swell=[
+            (13.9, 0.25),
+            (14.5, 0.3),
+            (17, 0.42),
+            (18, 0.5),
+            (20, 0.62),
+            (22, 0.8),
+            (24, 0.95),
+            (25, 1),
+            (27, 0.9),
+        ],
+        lines=[
+            (
+                -0.35,
+                "r:4 | r:4 | r:4 | r:4 | d5:2 d5 | d5:2 d5 | d5:2 d#5 | e5:2 d5:1.8 r:.2 | d5:2 f#5:1 d5 | d5:4 | e5:2 f#5:1 d5 | f#5:1.5 d5:2.4 r:.1 | d5:3 r:1",
+            ),
+            (
+                0.35,
+                "r:4 | r:4 | r:4 | r:4 | f#4:2 g4 | f#4:2 g4 | a4:2 f#4 | g4:2 f#4:1.8 r:.2 | g4:2 a4:1 g4 | g4 f#4 g4 f#4 | g4:2 a4:1 g4 | f#4:1.5 g4:2.4 r:.1 | g4:3 r:1",
+            ),
+            (
+                -0.15,
+                "b3:2 c4:1 d4 | d4 c4 b3 a3 | b3 c4 c4 d4 | c4:1.5 b3:2.3 r:.2 | c4:2 b3 | c4:2 b3 | c4:2 b3 | b3:1 c#4 a3:1.8 r:.2 | b3:2 c4:1 d4 | d4 c4 b3 a3 | b3 c4 c4 d4 | c4:1.5 b3:2.4 r:.1 | b3:3 r:1",
+            ),
+            (
+                0.15,
+                "g3:2 a3:1 b3 | b3 a3 g3 f#3 | e3 c3 d3 g3 | d3:1.5 g3:2.3 r:.2 | d3:2 g3 | d3:2 g3 | d3:2 d#3 | e3:1 c#3 d3:1.8 r:.2 | g3:2 a3:1 b3 | b3 a3 g3 f#3 | e3 c3 d3 g3 | d3:1.5 g2:2.4 r:.1 | g2:3 r:1",
+            ),
+        ],
+    )
+}
 
 # The line under each of the two phrases: tenths with the tune where it comes down
 LOW_A = "g2:2 a2:1 b2 | b2:1 a2 g2 f#2 | e2:1 c2 d2 g2"
@@ -126,7 +163,9 @@ def write(s, _):
         "timpani": 0,
         "triangle": 4,
     }
-    s.dynamics([(0, 0.95), (10, 0.95), (18, 0.8), (25, 0.75), (26, 0.8)])
+    s.dynamics(
+        [(0, 0.95), (10, 0.95), (17.5, 0.92), (18, 0.7), (21.5, 0.68), (22, 0.58), (25.5, 0.56), (26, 0.68)]
+    )
 
 
 def back(s, at):

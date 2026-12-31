@@ -76,6 +76,16 @@ A long bow needs a moment to speak, and a quick slurred run came out smeared. Fo
 
 A section that plucks is not quite together either, and it is heard at the height of the note and not where it begins: the engine measures that (`plucked`), take by take, and starts it earlier.
 
+## Guests: what no free sound can play
+
+Nothing among the free sounds sings. `bt/guest.py` lets an instrument play that is only a plugin in the computer of whoever records, as one more of the band: a choir is the first one (`oda-alegria`). It is an exception, with these rules:
+
+- **Read its licence first**: it has to allow publishing the music that is made with it. The usual limits stay true here: its sounds are never copied, and never published alone.
+- In git there is only the music (`GUESTS` in the file of the piece) and its name, that goes in the credits of the piece. The plugin, its state and what it recorded live in `tools/samples/guests`, that is not in git.
+- Without them a piece with a guest is not recorded, and it says why: nobody publishes it without its choir by mistake.
+- Only for what the free sounds do not have, and with its reason, as any instrument (rule 9). Voices sing vowels around the tune, and never the tune.
+- Not one that is only a trial, that stops after some minutes.
+
 ## What sounded false, and what it was
 
 Everything that somebody has heard badly in these recordings, so that it is not done twice. **Read it before writing, and add a row in the same commit that mends a new one**; if a program can notice it, it becomes a warning of `try` as well.

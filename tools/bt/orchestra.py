@@ -24,7 +24,7 @@ import numpy as np
 import soundfile as sf
 from scipy.ndimage import uniform_filter1d
 
-from . import render
+from . import guest, render
 from .band import Song, lufs, name_of
 from .players import RUNS, SOUNDS, called
 
@@ -129,6 +129,8 @@ def linked(p, sec):
     where the app finds the link (`at`: the second of the file that is the second 0 of the piece)"""
     s, turn = twice(p, sec)
     x = recorded(s)[0]
+    if sung := guest.beside(p, load(p.id), x, sec):
+        x = guest.add(guest.add(guest.add(x, sung[0]), sung[0], turn), sung[1], turn)
     to, until = (b * p.bar for b in load(p.id).ROUND)
     cut, n = int((sec(until) - BEFORE) * SR), int(0.06 * SR)
     # Until the seam, the first round, that comes from the silence; then the second one, that goes to the end
@@ -154,8 +156,11 @@ def perform(p, sec, solo):
         fl, acc = together(fl[:n], band)
         fl = fl[: max(n, int((sec(p.end) + 1.2) * SR))]
     else:
-        fl, acc = together(fl, recorded(s)[0])
-    return fl, acc, dry, parts(s), around
+        band = recorded(s)[0]
+        for y in guest.beside(p, load(p.id), band, sec) or ():
+            band = guest.add(band, y)
+        fl, acc = together(fl, band)
+    return fl, acc, dry, parts(s) | guest.parts(p, load(p.id)), around
 
 
 # ── Before anybody hears it ──────────────────────────────────────────────────
@@ -225,6 +230,8 @@ def rehearse(p):
     apart = song(p, sec)
     apart.parts = type(apart.parts)(list, {(k, k.lstrip("*")): v for (k, _), v in apart.parts.items()})
     band, _, layers = recorded(apart, stems=True)
+    for y in guest.beside(p, load(p.id), band, sec) or ():
+        band = guest.add(band, y)
     fl, *_ = render.perform(p, {}, sec, solo, p.id)
     fl, acc = together(fl, band)
     render.save(out / f"{p.id}.mp3", acc + fl[:, None])
@@ -240,13 +247,17 @@ def rehearse(p):
     print("rubs with the flute:", *(rubs(s, solo) or ["none"]), sep="\n")
 
 
-def main():
+def known():
     from . import folk, pieces, school, world
 
-    known = {p.id: p for p in pieces.ALL + folk.pieces() + world.pieces() + school.pieces()}
+    return {p.id: p for p in pieces.ALL + folk.pieces() + world.pieces() + school.pieces()}
+
+
+def main():
+    all_ours = known()
     if sys.argv[1:2] == ["try"]:
         for i in sys.argv[2:]:
-            rehearse(known[i])
+            rehearse(all_ours[i])
         return
     if sys.argv[1:2] == ["rounds"]:
         all, no = {}, never()
@@ -261,7 +272,7 @@ def main():
         return
     done = {f.stem for f in HERE.glob("*.py")}
     print("written:", *sorted(done))
-    print("worked out from the chords:", *(i for i, p in known.items() if i not in done and not p.kids))
+    print("worked out from the chords:", *(i for i, p in all_ours.items() if i not in done and not p.kids))
 
 
 if __name__ == "__main__":

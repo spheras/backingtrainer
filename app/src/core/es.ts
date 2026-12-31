@@ -240,6 +240,7 @@ export const ES: Record<string, string> = {
   Bells: 'Campanas',
   Glockenspiel: 'Campanitas',
   Horn: 'Trompa',
+  Choir: 'Coro',
   Bassoon: 'Fagot',
   Harpsichord: 'Clave',
   'Lute stop': 'Clave con registro de laúd',
