@@ -9,3 +9,5 @@ silent-night-easy|noche-de-paz|easy
 when-the-saints|when-the-saints|main
 santos-faciles|when-the-saints|easy
 largo-nuevo-mundo|largo-nuevo-mundo|short
+para-elisa|para-elisa|short
+fur-elise|para-elisa|whole

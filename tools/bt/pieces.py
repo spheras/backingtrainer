@@ -688,6 +688,89 @@ add(
     fire=(41,),
 )
 
+# The whole work. What the first hand plays over the reach of a flute, or while it breathes, is in the band
+eb2 = "E5:.75 G4:.25 F5 E5 | D5:.75 F4:.25 E5 D5 | C5:.75 E4:.25 D5 C5 | B4:.5 R:.25 E4 E5 R | R:.25 E5 E6 D#5 E5 D#5 | E5 D#5 E5 D#5 E5 D#5"
+e_run = "C5:.125 G5 G4 G5 A4 G5 B4 G5 C5 G5 D5 G5 | E5 G5 C6 B5 A5 G5 F5 E5 D5 G5 F5 D5"
+e_sun = "C5:1 F5:.375 E5:.125 | E5:.5 D5 Bb5:.375 A5:.125 | A5:.25 G5 F5 E5 D5 C5 | Bb4:.5 A4 A4:.125 G4 A4 Bb4 | C5:1 D5:.25 D#5 | E5:.75 E5:.25 F5 A4 | C5:1 D5:.375 B4:.125"
+e_end = "E5:.125 F5 E5 D#5 E5 B4 E5 D#5 E5 B4 E5 D#5 | E5:.75 B4:.25 E5 D#5 | E5:.75 B4:.25 E5 D#5 | E5 D#5 E5 D#5 E5 D#5"
+e_dark = "C#5:1.5 | D5:1 E5:.25 F5 | F5:1 F5:.5 | E5:1.5 | D5:1 C5:.25 B4 | A4:1 A4:.5 | A4 C5 B4 | A4:1.5 | C#5:1.5 | D5:1 E5:.25 F5 | F5:1 F5:.5 | F5:1.5 | Eb5:1 D5:.25 C5 | Bb4:1 A4:.5 | G#4:1 G#4:.5 | A4:1 R:.5 | B4:.5 R:1"
+e_climb = f"R:1.5 | A4:{1 / 6!r} C5 E5 A5 C6 E6 D6 C6 B5 | A5:.5 R:1 | R:1.5 | C#6:{1 / 6!r} C6 B5 Bb5 A5 G#5 G5 F#5 F5"
+to_b2 = e1 + "A4:.5 R:.25 B4 C5 D5"
+hb2 = "C | G | Am | E | E | E"
+add(
+    id="fur-elise",
+    title="Für Elise, whole",
+    composer="Ludwig van Beethoven",
+    collection="Great melodies",
+    bpm=66,
+    meter=(3, 8),
+    beat=0.5,
+    key="a",
+    style="elise",
+    rubato=0,
+    ritard=3,
+    subtitle="Bagatelle WoO 59",
+    about="Everybody knows its first page. It has two more: one in the sun, with runs, and a dark one where the same low note beats like a heart. The left hand is Beethoven’s, and the climb of the end is shared between the flute and the piano.",
+    rights="Public domain. Copied from public domain transcriptions of the whole work in the PDMX collection, three of them compared. Our own arrangement, GPL-3.0.",
+    melody=J(
+        [
+            "R:1 " + pk,
+            e1 + "A4:.5 R:.5 " + pk,
+            to_b2,
+            eb2,
+            to_b2,
+            eb2,
+            e1 + "A4:.5 R:.25 C5 C5 C5",
+            e_sun,
+            e_run,
+            e_run,
+            e_end,
+        ]
+        + [to_b2, eb2, e1 + "A4:.5 R:1", e_dark, e_climb, to_b2, eb2, e1 + "A4:1.5"]
+    ),
+    chords=J(
+        [
+            "Am",
+            h,
+            h,
+            hb2,
+            h,
+            hb2,
+            h,
+            "F | Bb | C7 | F | F | Am Dm | C G7",
+            "C G7 | C G7 | C G7 | C G7",
+            "E | E | E | E",
+            h,
+            hb2,
+            h,
+        ]
+        + [
+            "Edim | Dm | G#dim | Am | Dm | D#dim | Am E | Am | Edim | Dm | Bb | Bb | Eb | Bb | G#dim | Am | E7"
+        ]
+        + ["Am | Am | Am | E | E", h, hb2, h]
+    ),
+    sections=[
+        S(1, 0),
+        S(16, 1),
+        S(6, 2),
+        S(8, 2),
+        S(6, 3),
+        S(8, 2),
+        S(15, 3),
+        S(8, 2),
+        S(6, 3),
+        S(8, 2),
+        S(17, 4),
+        S(5, 4),
+        S(8, 2),
+        S(6, 3),
+        S(8, 1),
+    ],
+    palette=LILAC,
+    ambience="petals",
+    fire=(100, 125),
+)
+
 
 # ───────────────────────────────── Calentar
 def X(*n):

@@ -1163,6 +1163,8 @@ export const ES: Record<string, string> = {
     'Obra de Eco, con licencia CC0. Eco no es una persona: esta música la compuso una inteligencia artificial.',
   'Work by José Amuedo, under the CC BY-SA licence.': 'Obra de José Amuedo, con licencia CC BY-SA.',
   'Original Tutti Academy exercise, GPL-3.0.': 'Ejercicio original de Tutti Academy, GPL-3.0.',
+  'Public domain. Copied from public domain transcriptions of the whole work in the PDMX collection, three of them compared. Our own arrangement, GPL-3.0.':
+    'Dominio público. Copiada de transcripciones de dominio público de la obra entera en la colección PDMX, tres de ellas comparadas. Arreglo propio, GPL-3.0.',
   'Original Tutti Academy piece, GPL-3.0.': 'Pieza original de Tutti Academy, GPL-3.0.',
   'Traditional or public domain tune, taken from the Nottingham Music Database (Eric Foxley; Jukedeck edition, GPL-3.0). Our own arrangement, GPL-3.0.':
     'Melodía tradicional o de dominio público, tomada de la Nottingham Music Database (Eric Foxley; edición de Jukedeck, GPL-3.0). Arreglo propio, GPL-3.0.',

@@ -269,7 +269,7 @@ LIST = [
         152,
         "Russian traditional",
         "The Russian dance everyone knows from a video game of falling blocks.",
-        dict(up=-9),
+        dict(up=-9, tail=2),
     ),
     (
         "Blow the Wind Southerly",

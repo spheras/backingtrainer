@@ -692,7 +692,7 @@ LIST = [
         126,
         "Teodoro Cottrau, 1849",
         "A boatman invites you for a trip round the bay of Naples by moonlight.",
-        dict(by="Teodoro Cottrau", times=1),
+        dict(by="Teodoro Cottrau", times=1, tail=4),
     ),
     (
         "arirang",
@@ -702,7 +702,7 @@ LIST = [
         104,
         "Korean traditional",
         "The song all Koreans share. It uses only five different notes.",
-        {},
+        dict(tail=2),
     ),
     (
         "viento-primavera",
@@ -742,7 +742,7 @@ LIST = [
         144,
         "Italian traditional",
         "One morning I woke up… Three quick notes and off you sing.",
-        {},
+        dict(tail=4),
     ),
     (
         "carmanola",

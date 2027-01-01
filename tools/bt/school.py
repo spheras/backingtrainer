@@ -690,7 +690,7 @@ LIST = [
         180,
         "Luigi Denza · Naples, 1880",
         "It was written to celebrate a railway that climbed to the top of Vesuvius, a volcano. The refrain is the train pulling: short, and always forward.",
-        dict(by="Luigi Denza"),
+        dict(by="Luigi Denza", tail=4),
     ),
     (
         "sakura",
@@ -701,7 +701,7 @@ LIST = [
         72,
         "Japan",
         "In spring the whole of Japan goes out to see the cherry trees in flower, which last only a few days. It uses only five notes, and none of the others is missed.",
-        dict(kids=1),
+        dict(kids=1, tail=2),
     ),
     (
         "campana-sobre-campana",
@@ -899,7 +899,7 @@ LIST = [
         116,
         "Let us rejoice · Jewish song",
         "It is danced in a ring at weddings, slowly at first and wildly at the end. Between F and G sharp there is a wide step: that is where its colour comes from.",
-        {},
+        dict(tail=2),
     ),
     (
         "over-the-waves",

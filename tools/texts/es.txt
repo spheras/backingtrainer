@@ -193,6 +193,7 @@ rey-montana|En la gruta del rey de la montaña|De Peer Gynt: ¡cada vez más rá
 la-manana|La mañana|De Peer Gynt, adaptación|Un amanecer en el desierto, y el solo de flauta más famoso de la orquesta. Adaptación libre y abreviada del original.
 minueto-sol|Minueto en Sol|Del cuaderno de Anna Magdalena Bach|Durante siglos se creyó de Bach. Es un baile: apóyate en el primer tiempo y deja ligeros los otros dos.
 para-elisa|Para Elisa|Bagatela WoO 59, adaptación|Nadie sabe con certeza quién era Elisa. La mano izquierda es la original; poco a poco se le une la cuerda.
+fur-elise|Para Elisa, entera|Bagatela WoO 59|Todo el mundo conoce su primera página. Tiene dos más: una al sol, con carreras, y otra oscura, donde la misma nota grave late como un corazón. La mano izquierda es la de Beethoven, y la gran subida del final se la reparten la flauta y el piano.
 violetas|Las violetas|Die Veilchen|Miniatura de una compositora que vivió de sus canciones y de sus clases en Hamburgo.
 golondrinas-brahms|Se van las golondrinas|Volkslied, Op. 7 n.º 4|Brahms joven imitando una canción del pueblo.
 una-nota|Una sola nota|Ein Ton, Op. 3 n.º 3|Tocas la misma nota de principio a fin. Todo lo demás lo hace el piano: escucha cómo cambia de color.
