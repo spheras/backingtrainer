@@ -828,7 +828,38 @@ def lined(root, S):
     return f
 
 
-def take(root, S, ev, cc, bend, tail):
+LIFT = 60  # dB that controller 21 can raise an instrument
+
+
+def lifted(root, S):
+    """The sfz that is played, with controller 21 to raise it: see `play`"""
+    a = ready(root, S)
+    f = a.with_name(f"{a.stem}~lift.sfz")
+    if f.exists() and f.stat().st_mtime >= a.stat().st_mtime:
+        return f
+    t = a.read_text(encoding="utf-8", errors="replace")
+    part = f.with_suffix(f".{random.random()}")
+    part.write_text(t.replace("<region>", f"<region>\nvolume_oncc21={LIFT}\n"), encoding="utf-8")
+    try:
+        part.replace(f)
+    except OSError:  # another one has just written the same, and is reading it
+        part.unlink()
+    return f
+
+
+def room_above(x):
+    """-> value of controller 21 that leaves a take a little under full scale"""
+    db = -3 - 20 * math.log10(max(1e-6, float(np.abs(x).max(initial=0))))
+    return int(np.clip(db / LIFT * 127, 0, 127)) if x.any() else 0
+
+
+def coarse(x):
+    """Whether a take was written with so few steps that, brought up, it hisses: a soft piano had five, and a whole scale has 32768"""
+    a = np.abs(x[x != 0])
+    return bool(len(a)) and a.max() / a.min() < 1000
+
+
+def take(root, S, ev, cc, bend, tail, lift=0):
     m = mido.MidiFile(ticks_per_beat=1000)  # 1000 ticks are one second
     tr = mido.MidiTrack()
     m.tracks.append(tr)
@@ -839,6 +870,7 @@ def take(root, S, ev, cc, bend, tail):
         (a, 2, mido.Message("note_on", note=n, velocity=v)) for a, b, n, v in ev
     ]
     l += [(t, 1, mido.Message("control_change", control=c, value=v)) for t, c, v in cc]
+    l.append((-PRE, 1, mido.Message("control_change", control=21, value=lift)))
     if S.held:  # who comes from a slur goes straight into the sound
         l += [
             (
@@ -858,20 +890,32 @@ def take(root, S, ev, cc, bend, tail):
         mid, wav = Path(d) / "a.mid", Path(d) / "a.wav"
         m.save(mid)
         r = subprocess.run(
-            [str(player(root)), "--sfz", str(ready(root, S)), "--midi", str(mid), "--wav", str(wav), "-s", str(SR), "-p", "256", "--use-eot"],
+            [str(player(root)), "--sfz", str(lifted(root, S)), "--midi", str(mid), "--wav", str(wav), "-s", str(SR), "-p", "256", "--use-eot"],
             capture_output=True, text=True,
         )  # fmt: skip
         if r.returncode or not wav.exists():
             raise RuntimeError(f"{S.sfz}: {r.stdout}{r.stderr}")
-        return sf.read(wav, always_2d=True, dtype="float32")[0]
+        x = sf.read(wav, always_2d=True, dtype="float32")[0]
+        if lift and np.abs(x).max() > 0.995:
+            raise OverflowError(S.sfz)
+        return x * np.float32(10 ** (-LIFT * lift / 127 / 20))
 
 
 def play(root, S, ev, cc, bend, tail):
-    """sfizz leaves notes out without a word when the disk is late, other ones each time: a take is good when two in a row are the same"""
+    """sfizz leaves notes out without a word when the disk is late, other ones each time: a take is good when two in a row are the same.
+    And it writes 16 bits: a soft note used five steps of them, and brought up in the mix it came with a hiss. So the first take says how loud it is,
+    and from the second on it plays close to full scale and is brought down afterwards."""
     x = take(root, S, ev, cc, bend, tail)
     for _ in range(6):
-        y = take(root, S, ev, cc, bend, tail)
+        lift = room_above(x)
+        try:
+            y = take(root, S, ev, cc, bend, tail, lift)
+        except OverflowError:  # the take before lacked its loudest note
+            x = take(root, S, ev, cc, bend, tail)
+            continue
         if x.shape == y.shape and np.abs(x - y).max() < 1e-4:
+            if coarse(y):
+                raise RuntimeError(f"{S.sfz}: too soft to be written without a hiss, even raised {LIFT} dB")
             return gentle(swell(y, ev), ev) if S.held else y
         x = y
     raise RuntimeError(

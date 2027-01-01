@@ -85,6 +85,7 @@ Each card keeps a `recipe`: a fingerprint of its musical fields and of the code 
 
 - In MIDI, letting go of a note silences all those of the same pitch, also the one that has just begun: `restrike` (`render.py`) lets each go before it is repeated.
 - sfizz skips notes without a word when the disk is late: `play` repeats the take until two come out identical.
+- sfizz writes 16 bits, and a soft note brought up afterwards hisses. `bt/band.py` raises each instrument before and lowers it after (`play`); `bt/render.py`, that makes the simple accompaniments, still does not, and some of them have a little of that hiss: it goes as each one gets a band of its own. Whoever touches `render.py` for another reason mends it then, because that expires them all.
 - `farewell` lets the last note ring until it is silent.
 
 ## Texts

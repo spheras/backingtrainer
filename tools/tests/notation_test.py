@@ -494,3 +494,12 @@ with tempfile.TemporaryDirectory() as tmp:
         S = players.Sound("a.sfz", 0, 0, 0, held, 0, 127)
         assert "ampeg_dynamic" not in band.lined(Path(tmp), S).read_text(encoding="utf-8")
 print("ok   a note that begins with a pop")
+
+# the sampler writes 16 bits: a soft note that is not raised before is made of a few steps, and hisses when the mix brings it up
+for name, peak, want in (("soft", 0.0002, True), ("raised", 0.0002 * 10 ** (band.LIFT / 20), False)):
+    x = np.round(wave / 0.2 * peak * 32768) / 32768
+    assert band.coarse(x) == want, name
+    lift = band.room_above(x)
+    assert 0.3 < np.abs(x).max() * 10 ** (band.LIFT * lift / 127 / 20) < 0.95 or lift == 127, name
+assert not band.coarse(np.zeros(9)) and band.room_above(np.zeros(9)) == 0
+print("ok   a soft note without a hiss")
