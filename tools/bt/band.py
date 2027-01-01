@@ -859,6 +859,27 @@ def coarse(x):
     return bool(len(a)) and a.max() / a.min() < 1000
 
 
+BLOCK = 256  # samples that sfizz works out at a time
+# What a sample should be, from the four on each side of it
+BETWEEN = np.array([-1, 8, -28, 56, 56, -28, 8, -1], "f4") / 70
+
+
+def whole(x, ev):
+    """sfizz says one sample twice in each note, always in the same place: the first one of the second block after the one where it begins. In a steep wave
+    that is heard as a tick. It is put back from its neighbours."""
+    x = x.copy()
+    for n in {(round((e[0] + PRE) * 1000) * SR // 1000 // BLOCK + 2) * BLOCK for e in ev}:
+        if 4 <= n < len(x) - 4:
+            x[n] = BETWEEN @ x[[n - 4, n - 3, n - 2, n - 1, n + 1, n + 2, n + 3, n + 4]]
+    return x
+
+
+def severed(x):
+    """Whether a take ends while it still sounds: in the mix that is a pop, wherever that instrument stops"""
+    top = np.abs(x).max()
+    return bool(top) and np.abs(x[-SR // 50 :]).max() > top * 10 ** (-40 / 20)
+
+
 def take(root, S, ev, cc, bend, tail, lift=0):
     m = mido.MidiFile(ticks_per_beat=1000)  # 1000 ticks are one second
     tr = mido.MidiTrack()
@@ -880,12 +901,14 @@ def take(root, S, ev, cc, bend, tail, lift=0):
             )
             for e in ev
         ]
+    # sfizz stops at the last message and does not look at where the track ends: something has to happen there, or the last note is cut dead
+    l.append((max(z[0] for z in l) + tail, 3, mido.Message("control_change", control=119, value=0)))
     was = 0
     for t, _, x in sorted(l, key=lambda z: (round((z[0] + PRE) * 1000), z[1])):
         k = max(0, round((t + PRE) * 1000))
         tr.append(x.copy(time=k - was))
         was = k
-    tr.append(mido.MetaMessage("end_of_track", time=int(tail * 1000)))
+    tr.append(mido.MetaMessage("end_of_track", time=0))
     with tempfile.TemporaryDirectory() as d:
         mid, wav = Path(d) / "a.mid", Path(d) / "a.wav"
         m.save(mid)
@@ -898,7 +921,7 @@ def take(root, S, ev, cc, bend, tail, lift=0):
         x = sf.read(wav, always_2d=True, dtype="float32")[0]
         if lift and np.abs(x).max() > 0.995:
             raise OverflowError(S.sfz)
-        return x * np.float32(10 ** (-LIFT * lift / 127 / 20))
+        return whole(x, ev) * np.float32(10 ** (-LIFT * lift / 127 / 20))
 
 
 def play(root, S, ev, cc, bend, tail):
@@ -916,6 +939,8 @@ def play(root, S, ev, cc, bend, tail):
         if x.shape == y.shape and np.abs(x - y).max() < 1e-4:
             if coarse(y):
                 raise RuntimeError(f"{S.sfz}: too soft to be written without a hiss, even raised {LIFT} dB")
+            if severed(y):
+                raise RuntimeError(f"{S.sfz}: it is cut while it still sounds, {tail} s after its last note")
             return gentle(swell(y, ev), ev) if S.held else y
         x = y
     raise RuntimeError(

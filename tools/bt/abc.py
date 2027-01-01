@@ -40,8 +40,12 @@ CHORD = re.compile(r"^([A-G][#b]?)(.*?)(?:/([A-Ga-g][#b+]?).*)?$")
 
 def tunes(path):
     """title -> [fields, ...] (some titles come more than once)"""
-    out = {}
-    for block in re.split(r"\n(?=X:)", path.read_text(encoding="latin-1").replace("\r", "")):
+    out, raw = {}, path.read_bytes()
+    try:
+        text = raw.decode("utf-8")
+    except UnicodeDecodeError:  # the old collections
+        text = raw.decode("latin-1")
+    for block in re.split(r"\n(?=X:)", text.replace("\r", "")):
         h, parts, part = {}, {}, ""
         for l in block.split("\n"):
             l = re.sub(r"(?<!\\)%.*", "", l).rstrip()

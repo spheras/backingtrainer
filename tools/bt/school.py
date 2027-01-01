@@ -822,7 +822,7 @@ LIST = [
         104,
         "Claude Joseph Rouget de Lisle · 1792",
         "An officer wrote it in Strasbourg in a single night. Volunteers from Marseille came into Paris singing it, and the name stayed; today it is the anthem of France.",
-        dict(by="Claude Joseph Rouget de Lisle", level=3),
+        dict(by="Claude Joseph Rouget de Lisle", level=3, tail=2),
     ),
     (
         "yankee-doodle",

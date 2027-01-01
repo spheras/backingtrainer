@@ -148,7 +148,7 @@ LIST = [
         92,
         "Stephen Foster, 1848",
         "I come from Alabama with my banjo on my knee. Light, and without rushing.",
-        dict(by="Stephen Foster", kids=1),
+        dict(by="Stephen Foster", kids=1, tail=4),
     ),
     (
         "Buffalo Gals",
@@ -258,7 +258,7 @@ LIST = [
         168,
         "A Bicycle Built for Two, 1892",
         "The first song ever sung by a computer, in 1961. A light waltz.",
-        dict(by="Harry Dacre"),
+        dict(by="Harry Dacre", tail=4),
     ),
     (
         "Korybushka",

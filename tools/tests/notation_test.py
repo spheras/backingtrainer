@@ -504,10 +504,22 @@ for name, peak, want in (("soft", 0.0002, True), ("raised", 0.0002 * 10 ** (band
 assert not band.coarse(np.zeros(9)) and band.room_above(np.zeros(9)) == 0
 print("ok   a soft note without a hiss")
 
+# sfizz repeats one sample in each note, and stops dead at the last message: both are heard as pops
+a = 1.0
+n = (round((a + band.PRE) * 1000) * band.SR // 1000 // band.BLOCK + 2) * band.BLOCK
+x = 0.2 * np.sin(2 * np.pi * 440 * np.arange(3 * band.SR) / band.SR).astype("f4")
+x = np.stack([x, x], 1)
+bad = x.copy()
+bad[n] = bad[n - 1]
+assert np.abs(bad - x).max() > 1e-3 > 100 * np.abs(band.whole(bad, [(a, 2, 69, 80)]) - x).max()
+assert band.severed(x) and not band.severed(x * np.linspace(1, 0, len(x))[:, None] ** 2)
+assert not band.severed(np.zeros((9000, 2)))
+print("ok   a sample said twice, and an instrument that is cut dead")
+
 # the first note of a phrase of bows is started long before, because it opens slowly: it still has to reach the next one
 song = band.Song("joined", bpm=120, meter=(4, 4), bars=2)
 song.play("violins", "(c5:2 d5 | e5:2 f5)", 0)
-slow = {"late": {m: 0.17 for m in range(40, 100)}, "late slurred": {m: 0.02 for m in range(40, 100)}}
+slow = {"late": dict.fromkeys(range(40, 100), 0.17), "late slurred": dict.fromkeys(range(40, 100), 0.02)}
 ev = song._hands("violins", song.parts["violins", "all"], lambda q: q / 2, slow, True)
 assert len(ev) == 4 and all(b[0] < a[1] for a, b in zip(ev, ev[1:])), ev
 print("ok   a phrase without a hole after its first note")

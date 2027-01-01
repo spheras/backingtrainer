@@ -672,7 +672,7 @@ LIST = [
         116,
         "Christina Macpherson, 1895",
         "The anthem Australia does not officially have: a swagman, a waterhole and a sheep.",
-        dict(by="Christina Macpherson"),
+        dict(by="Christina Macpherson", tail=2),
     ),
     (
         "wellerman",
@@ -682,7 +682,7 @@ LIST = [
         176,
         "Whalers’ song",
         "Soon may the ship come with sugar, tea and rum. Born in New Zealand, it went round the world in 2021.",
-        {},
+        dict(tail=2),
     ),
     (
         "santa-lucia",
