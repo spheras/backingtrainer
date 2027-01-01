@@ -256,9 +256,10 @@ def rehearse(p):
 
 
 def known():
-    from . import folk, pieces, school, world
+    from . import folk, lied, pieces, school, world
 
-    return {p.id: p for p in pieces.ALL + folk.pieces() + world.pieces() + school.pieces()}
+    songs = [p for p in lied.pieces() if source(p.id)]  # the others keep the piano of their composer
+    return {p.id: p for p in pieces.ALL + folk.pieces() + world.pieces() + school.pieces() + songs}
 
 
 def main():

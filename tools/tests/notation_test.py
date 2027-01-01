@@ -503,3 +503,11 @@ for name, peak, want in (("soft", 0.0002, True), ("raised", 0.0002 * 10 ** (band
     assert 0.3 < np.abs(x).max() * 10 ** (band.LIFT * lift / 127 / 20) < 0.95 or lift == 127, name
 assert not band.coarse(np.zeros(9)) and band.room_above(np.zeros(9)) == 0
 print("ok   a soft note without a hiss")
+
+# the first note of a phrase of bows is started long before, because it opens slowly: it still has to reach the next one
+song = band.Song("joined", bpm=120, meter=(4, 4), bars=2)
+song.play("violins", "(c5:2 d5 | e5:2 f5)", 0)
+slow = {"late": {m: 0.17 for m in range(40, 100)}, "late slurred": {m: 0.02 for m in range(40, 100)}}
+ev = song._hands("violins", song.parts["violins", "all"], lambda q: q / 2, slow, True)
+assert len(ev) == 4 and all(b[0] < a[1] for a, b in zip(ev, ev[1:])), ev
+print("ok   a phrase without a hole after its first note")

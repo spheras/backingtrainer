@@ -456,7 +456,7 @@ class Song:
                     b = a + max(0.08, (b - a) * 0.5)
                 elif "'" in marks:
                     b -= min(0.22, (b - a) * 0.3)  # a breath, that comes out of the note
-                elif on:
+                elif on:  # until the next one speaks, whatever it was early itself: the first of a phrase begins long before, and left a hole
                     b += 0.07
                 elif held:
                     b -= 0.02 if d < 1 or after >= 0.05 else -0.02
@@ -478,7 +478,7 @@ class Song:
                     Struck(
                         [
                             a - late,
-                            max(a - late + 0.07, b - late),
+                            max(a - late + 0.07, b - (0 if on else late)),
                             m,
                             int(np.clip(12 + v * 108 + rnd.gauss(0, 2.5), 8, 124)),
                         ],

@@ -3,6 +3,8 @@ end a harp and an oboe. Nobody has a figure of accompaniment for its own sake: w
 
 import re
 
+from bt.band import legato
+
 HALL = 2.4
 ROUND = (28, 4)
 WHY = "The ground never stops, and its first note is the one where the last variation lands; only the held chord of the end is left for the last time."
@@ -26,14 +28,14 @@ def write(s, _):
     p("cellos_pizz", "mp " + GROUND, 0, level=0.5)
     p("cellos_pizz", "p " + GROUND, 4, level=0.42)
     p("basses_pizz", "p d2:2 a1 | b1 f#1 | g1 d2 | g1 a1", 4, level=0.36)
-    p("cellos", "pp < (d3:2 a2) | (b2 f#2) | p (g2 d3) | > (g2 a2:1.9) r:.1", 8)
-    p("cellos", "p (d3:2 a2) | (b2 f#2) | (g2 d3) | (g2 a2:1.9) r:.1", 12)
+    p("cellos", legato("pp < (d3:2 a2) | (b2 f#2) | p (g2 d3) | > (g2 a2:1.9) r:.1"), 8)
+    p("cellos", legato("p (d3:2 a2) | (b2 f#2) | (g2 d3) | (g2 a2:1.9) r:.1"), 12)
     p("basses", "pp d2:2 a1 | b1 f#1 | g1 d2 | g1 a1:1.9 r:.1", 12)
-    p("cellos", "p < (d3:2 a2) | (b2 f#2) | mp (g2 d3) | (g2 a2:1.9) r:.1", 16)
+    p("cellos", legato("p < (d3:2 a2) | (b2 f#2) | mp (g2 d3) | (g2 a2:1.9) r:.1"), 16)
     p("basses", "p d2:2 a1 | b1 f#1 | g1 d2 | g1 a1:1.9 r:.1", 16)
     p("cellos_pizz", "mf " + GROUND, 20, level=0.5)
     p("basses", "p < d2:2 a1 | b1 f#1 | g1 d2 | mp g1 a1", 20)
-    p("cellos", "mf d3:2 a2 | b2 f#2 | > g2 d3 | g2 a2 | p d3:4", 24)
+    p("cellos", legato("mf d3:2 a2 | b2 f#2 | > g2 d3 | g2 a2 | p d3:4"), 24)
     p("basses", "mf d2:2 a1 | b1 f#1 | > g1 d2 | g1 a1 | p d2:4", 24)
 
     # What fills it: an organ far away, a lute, and later the harp
@@ -65,14 +67,14 @@ def write(s, _):
     p("harp", "p [d3 a3 d4 f#4 a4 d5]!:4", 28)
 
     # The canon. The violins, four bars behind the flute
-    p("violins", "pp < " + V1.replace("(b4 a4)", "p (b4 a4)"), 8)
-    p("violins", "p " + V2, 12)
-    p("violins", "p < " + V3.replace("(d5 b4)", "mp (d5 b4)"), 16)
+    p("violins", legato("pp < " + V1.replace("(b4 a4)", "p (b4 a4)")), 8)
+    p("violins", legato("p " + V2), 12)
+    p("violins", legato("p < " + V3.replace("(d5 b4)", "mp (d5 b4)")), 16)
     p("violins", "p " + V4.replace("(b4 a4", "> (b4 a4").replace(" e4)'", " pp e4)'"), 20)
     # Its semiquavers are too fast for the bows: they are plucked, by a harp and the violins, and the bows sing over them
     for k, l in (("harp", 0.4), ("violins_pizz", 0.38)):
         p(k, re.sub(r"[()]", "", V5), 24, level=l)
-    p("violins", "p < (a4:4 | f#4:2 a4) | mp (d5:4 | > d5:2 e5)", 24)
+    p("violins", legato("p < a4:4 | f#4:2 a4 | mp d5:4~ | > d5:2 e5"), 24)
     # …a clarinet, four more behind, an octave lower
     p("clarinet", "pp < " + V1.replace("(b4 a4)", "p (b4 a4)"), 12, shift=-12)
     p("clarinet", "p " + V2, 16, shift=-12)
@@ -84,8 +86,8 @@ def write(s, _):
     p("horn", "pp < (a3:2 c#4) | p (d4 c#4) | (b3 a3) | > (b3 c#4:1.8) r:.2", 16)
     p("horn", "p < (d4:2 c#4) | (b3 a3) | mp (b3 d4) | (d4 c#4:1.8) r:.2", 20)
     p("horn", "mf (d4:2 c#4) | (d4 c#4) | > (b3 a3) | (d4 c#4) | p a3:4", 24)
-    p("violas", "pp < (f#4:2 e4) | (d4 c#4) | p (d4 f#4) | > (d4 e4:1.8) r:.2", 16)
-    p("violas", "mp < (a3:2 e4) | mf (f#4 a4) | > (g4 f#4) | (d4 e4) | p f#4:4", 24)
+    p("violas", legato("pp < (f#4:2 e4) | (d4 c#4) | p (d4 f#4) | > (d4 e4:1.8) r:.2"), 16)
+    p("violas", legato("mp < (a3:2 e4) | mf (f#4 a4) | > (g4 f#4) | (d4 e4) | p f#4:4"), 24)
     p(
         "trombone",
         "p < [f#3 a3]:2 [e3 a3] | mp [f#3 b3] [f#3 a3] | > [d3 g3] [f#3 a3] | [d3 g3] [e3 a3]:1.8 r:.2",

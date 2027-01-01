@@ -30,6 +30,9 @@ PAL = {
 
 # The speed is the one the composer asks for with their word (“Bewegt”, “Sehr langsam”), checked with how long recordings last: never guessed.
 # number in the corpus | id | title | subtitle | composer | quarters a minute | colours | about | options: collection, dry (no pedal), minor, level (when the notes look easier than they are), order, staves, last (see `extract`)
+# The refrain, that the choir sings. The first time where the voice of the verse is; the second one, an octave higher, as the piano has it
+ALOHA = "Eb{0}:.5 F{0}:1 Ab{0}:1 Db{1}:1.5 F{0}:.5 Eb{0}:1 Ab{0}:1 C{1}:1 Ab{0}:1 G{0}:.75 F{0}:.25 G{0}:.5 Ab{0}:.5 Bb{0}:.5 Bb{0}:.5 Db{1}:.5 Db{1}:.5 C{1}:2 Ab{0}:1.5 Eb{0}:.5 F{0}:1 Ab{0}:1 Db{1}:1.5 F{0}:.5 Eb{0}:.5 Eb{0}:.5 Ab{0}:.5 Ab{0}:.5 C{1}:1.5 Ab{0}:.5 G{0}:1.5 Ab{0}:.5 C{1}:.5 Bb{0}:1 G{0}:.5 Ab{0}:3"  # fmt: skip
+
 LIST = [
     (
         6491461,
@@ -117,7 +120,14 @@ LIST = [
         84,
         "water",
         "The most famous farewell in the Pacific was written by the last queen of Hawaii.",
-        dict(coll=WORLD, staves=[0, 3, 4], order=[(0, 22), (0, 22)]),
+        dict(
+            coll=WORLD,
+            staves=[0, 3, 4],
+            order=[(0, 22), (0, 22)],
+            tail=2,
+            shift=-1,
+            sing=[(51.5, ALOHA.format(4, 5)), (131.5, ALOHA.format(5, 6))],
+        ),  # fmt: skip
     ),
     (
         6445119,
@@ -719,12 +729,21 @@ def pedal(band, end):
 
 
 def build(row):
+    """`sing`: (quarter, notes as the source writes them) of a tune that in the song passes from the voice to a choir, and here stays with who plays.
+    `shift`: semitones, where the key is not to be chosen again. `tail`: bars after the last one, for an ending of our own"""
     num, pid, title, subtitle, by, bpm, mood, about, o = row
     d = json.loads((SRC / f"{pid}.json").read_text(encoding="utf-8"))
     num_, den = d["meter"]
     bar = num_ * 4 / den
+    d["bars"] += o.get("tail", 0)
     end = d["bars"] * bar
     solo = [[float(F(a)), float(F(b)), n] for a, b, n in d["solo"]]
+    for q, line in o.get("sing", ()):
+        for x in line.split():
+            n, long = x.split(":")
+            solo.append([q, float(long), n])
+            q += float(long)
+    solo.sort(key=lambda x: x[0])
     band = [[float(F(a)), float(F(b)), n] for a, b, n in d["band"]]
     ms = [pitch(n) for *_, n in solo]
     tonic = (7 * d["sharps"]) % 12
@@ -744,7 +763,7 @@ def build(row):
         return mkey.Key(k).relative.tonicPitchNameWithCase if minor else k
 
     for oct_ in (0, 12):
-        for sh in range(-6, 8):
+        for sh in [o["shift"]] if "shift" in o else range(-6, 8):
             lo, hi = min(ms) + sh + oct_, max(ms) + sh + oct_
             if lo < 60 or hi > 90:
                 continue

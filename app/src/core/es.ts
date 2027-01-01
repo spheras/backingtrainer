@@ -242,6 +242,8 @@ export const ES: Record<string, string> = {
   Horn: 'Trompa',
   Choir: 'Coro',
   Bassoon: 'Fagot',
+  Xylophone: 'Xilófono',
+  Strumstick: 'Strumstick, un banjo pequeño',
   Harpsichord: 'Clave',
   'Lute stop': 'Clave con registro de laúd',
   Organ: 'Órgano',
