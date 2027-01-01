@@ -227,7 +227,7 @@ LIST = [
         84,
         "Drømte mig en drøm i nat · Denmark, about 1300",
         "Somebody wrote it seven hundred years ago, in runes, on the last page of a book of laws. It is the oldest song of the North whose tune we know.",
-        dict(by="Anonymous", times=4),
+        dict(tail=4, by="Anonymous", times=4),
     ),
     (
         "arroz-con-leche",
@@ -304,7 +304,7 @@ LIST = [
         96,
         "Arroyo claro, fuente serena · Spain",
         "“Clear stream, calm spring, who washes your handkerchief?” Two short questions, and a long answer that leaps up and comes down again.",
-        K,
+        dict(kids=1, tail=4),
     ),
     (
         "pirolito",
@@ -326,7 +326,7 @@ LIST = [
         88,
         "Peixe vivo · Brazil",
         "How can the fish live out of the cold water, and how could I live without you? All of Brazil can sing it. The two very quick notes at the beginning are only an ornament: learn it first without them.",
-        K,
+        dict(kids=1, tail=4),
     ),
     (
         "pollitos",
@@ -370,7 +370,7 @@ LIST = [
         92,
         "La Virgen está lavando · Spain",
         "She washes the clothes and hangs them on the rosemary, while the birds sing and the water goes by laughing. The strange note, E sharp, is only a step on the way back to F sharp.",
-        dict(minor=1),
+        dict(tail=4, minor=1),
     ),
     (
         "gaudete",
@@ -381,7 +381,7 @@ LIST = [
         152,
         "Piae Cantiones · Finland and Sweden, 1582",
         "“Rejoice!”, sang the pupils of the schools of Finland and Sweden. The refrain dances, and the verse tells the story: play them as two different people.",
-        dict(by="Anonymous", minor=1, times=1, beat=2.0),
+        dict(tail=4, by="Anonymous", minor=1, times=1, beat=2.0),
     ),
     (
         "canaries",
@@ -392,7 +392,7 @@ LIST = [
         132,
         "Orchésographie · 1589",
         "A dance that was said to come from the Canary Islands. One dancer goes up to the other, stamping, and back; then the other one answers. Tap the beat with your foot before you begin.",
-        dict(by="Thoinot Arbeau", beat=2.0),
+        dict(tail=4, by="Thoinot Arbeau", beat=2.0),
     ),
     (
         "branle-chevaux",
@@ -403,7 +403,7 @@ LIST = [
         138,
         "Branle des chevaux · Orchésographie, 1589",
         "In the second part the dancers paw the ground like horses that cannot wait to run. Give every note there a small clear tongue, like hooves.",
-        dict(by="Thoinot Arbeau", sign="C", beat=2.0),
+        dict(tail=4, by="Thoinot Arbeau", sign="C", beat=2.0),
     ),
     # The works that everybody plays at school, in a key that fits a school recorder
     (
@@ -415,7 +415,7 @@ LIST = [
         112,
         "Santa Maria, strela do dia · Cantiga 100",
         "One of more than four hundred songs that King Alfonso the Wise had collected in Spain, nearly eight hundred years ago. Beat time with a tambourine the first time through.",
-        dict(by="Alfonso X"),
+        dict(tail=4, by="Alfonso X"),
     ),
     (
         "spring-vivaldi",
@@ -470,7 +470,7 @@ LIST = [
         84,
         "Stille Nacht · in C major",
         "First sung on Christmas Eve of 1818 in a village church in Austria, with a guitar. Here it has no sharps and no flats.",
-        dict(kids=1, by="Franz Xaver Gruber"),
+        dict(tail=4, kids=1, by="Franz Xaver Gruber"),
     ),
     (
         "minuet-g-easy",
@@ -481,7 +481,7 @@ LIST = [
         112,
         "From Anna Magdalena Bach’s notebook",
         "Bach’s family kept it in a notebook of music for the house, and for a very long time everybody thought it was his. It is by Christian Petzold.",
-        dict(kids=1, by="Christian Petzold"),
+        dict(tail=4, kids=1, by="Christian Petzold"),
     ),
     (
         "canon-easy",
@@ -492,7 +492,7 @@ LIST = [
         76,
         "Adapted, in C major",
         "In the original, three violins play one and the same tune, each starting when the one before has played eight notes. Try it with two friends.",
-        dict(by="Johann Pachelbel", level=3),
+        dict(tail=4, by="Johann Pachelbel", level=3),
     ),
     (
         "morning-easy",
@@ -503,7 +503,7 @@ LIST = [
         84,
         "From Peer Gynt · in C major",
         "The sun rises over the desert. The flute says the tune first and the oboe answers, so play each phrase in a different colour.",
-        dict(by="Edvard Grieg"),
+        dict(tail=4, by="Edvard Grieg"),
     ),
     (
         "scarborough-fair",
@@ -536,7 +536,7 @@ LIST = [
         88,
         "England, 16th century · in A minor",
         "A song about a lady with green sleeves, already famous when Shakespeare wrote his plays, which name it twice. Rock it: long, short, long, short.",
-        {},
+        dict(tail=4),
     ),
     (
         "te-deum",
@@ -547,7 +547,7 @@ LIST = [
         100,
         "The refrain of the rondeau, with trumpets",
         "It was written with trumpets and drums, in the days of King Louis XIV. Today it announces the Eurovision Song Contest, more than three hundred years later.",
-        dict(kids=1, by="Marc-Antoine Charpentier"),
+        dict(tail=4, kids=1, by="Marc-Antoine Charpentier"),
     ),
     (
         "sarabande-handel",
@@ -558,7 +558,7 @@ LIST = [
         80,
         "From the suite in D minor",
         "A slow dance that leans on the second beat, not on the first. Nearly every note comes twice, and the second one is the one that weighs.",
-        dict(by="George Frideric Handel"),
+        dict(tail=4, by="George Frideric Handel"),
     ),
     (
         "gaudeamus",
@@ -569,7 +569,7 @@ LIST = [
         104,
         "The song of the students",
         "“Let us rejoice while we are young”, it says in Latin. Universities all over the world sing it at their great ceremonies, standing up.",
-        {},
+        dict(tail=2),
     ),
     (
         "marcha-real",
@@ -580,7 +580,7 @@ LIST = [
         84,
         "The anthem of Spain",
         "It was already in a book of marches for the army in 1761, for fifes and drums. It is one of the few anthems in the world without words.",
-        {},
+        dict(tail=2),
     ),
     (
         "papageno",
@@ -723,7 +723,7 @@ LIST = [
         138,
         "Hacia Belén va una burra · Spain",
         "The donkey is loaded with chocolate, and the one who rides it mends his own clothes on the way. At the “rin, rin” of the verse, the bells shake.",
-        dict(kids=1),
+        dict(tail=4, kids=1),
     ),
     (
         "gatatumba",
@@ -734,7 +734,7 @@ LIST = [
         108,
         "Andalusia",
         "The words are the noise of the instruments: “gatatumba, tumba, tumba, with tambourines and rattles”. Three persons can play it with a tambourine, a bottle and a flute.",
-        dict(kids=1),
+        dict(tail=4, kids=1),
     ),
     (
         "kalinka",
@@ -800,7 +800,7 @@ LIST = [
         144,
         "England",
         "Singers went from door to door on the last nights of the year, and they would not go away without their pudding: a later verse says so.",
-        dict(kids=1),
+        dict(tail=4, kids=1),
     ),
     (
         "first-noel",
@@ -811,7 +811,7 @@ LIST = [
         96,
         "England",
         "The first two phrases are the same. The third begins like them, and in its second bar it takes another way: do not let your fingers get lost.",
-        dict(kids=1),
+        dict(tail=4, kids=1),
     ),
     (
         "marseillaise",
@@ -833,7 +833,7 @@ LIST = [
         132,
         "United States",
         "The British soldiers sang it to laugh at the Americans, who had no uniforms. The Americans liked it, learnt it, and kept it for themselves.",
-        dict(kids=1),
+        dict(kids=1, tail=2),
     ),
     (
         "tres-hojitas",
@@ -844,7 +844,7 @@ LIST = [
         88,
         "Tres hojitas, madre · Spain",
         "“The tree has three little leaves, mother: one on the branch and two at the foot.” Listen to G sharp: it always wants to go home to A.",
-        {},
+        dict(tail=4),
     ),
     (
         "cuncti-simus",
@@ -855,7 +855,7 @@ LIST = [
         90,
         "Cuncti simus concanentes · Montserrat, 14th century",
         "The pilgrims who slept in the church of Montserrat wanted to sing and dance, so the monks copied songs for them in a book. This one is danced in a ring.",
-        {},
+        dict(tail=4),
     ),
     (
         "mas-vale-trocar",
@@ -866,7 +866,7 @@ LIST = [
         120,
         "Más vale trocar · Spain, about 1500",
         "He wrote plays, and the songs to go with them. This one says that it is better to suffer for love than to live without it.",
-        dict(by="Juan del Encina"),
+        dict(tail=4, by="Juan del Encina"),
     ),
     (
         "hungarian-dance",
@@ -921,7 +921,7 @@ LIST = [
         80,
         "El cant dels ocells · Catalonia",
         "The birds sing because a child has been born. Far from his country, the cellist Pau Casals ended his concerts with it.",
-        {},
+        dict(tail=4),
     ),
     (
         "nanita-nana",
@@ -932,7 +932,7 @@ LIST = [
         92,
         "A carol that is a lullaby · Spain",
         "It begins in the minor, like somebody who sings very low so as not to wake the child. In the middle the light comes in: F sharp, C sharp and B natural.",
-        dict(by="José Ramón Gomis"),
+        dict(tail=4, by="José Ramón Gomis"),
     ),
 ]
 

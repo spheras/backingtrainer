@@ -1,14 +1,16 @@
 """python tests/notation_test.py     the reviewer sees each fault when it is put there on purpose, and the engraver leaves none"""
 
+import re
 import sys
 import tempfile
 from fractions import Fraction as F
 from pathlib import Path
+from types import SimpleNamespace
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import numpy as np
 
-from bt import abc, band, check, continuo, copied, duos, ly, players, recital, score, tidy
+from bt import abc, band, check, continuo, copied, duos, ly, patterns, players, recital, score, tidy
 
 
 def faults(path):
@@ -542,3 +544,35 @@ slow = {"late": dict.fromkeys(range(40, 100), 0.17), "late slurred": dict.fromke
 ev = song._hands("violins", song.parts["violins", "all"], lambda q: q / 2, slow, True)
 assert len(ev) == 4 and all(b[0] < a[1] for a, b in zip(ev, ev[1:])), ev
 print("ok   a phrase without a hole after its first note")
+
+# the patterns that the bands share fill the bar in every metre, and no low note goes under the double basses
+for metre, bar in (
+    ((2, 4), 2),
+    ((3, 4), 3),
+    ((4, 4), 4),
+    ((2, 2), 4),
+    ((6, 8), 3),
+    ((3, 8), 1.5),
+    ((3, 2), 6),
+):
+    said = []
+    fake = SimpleNamespace(play=lambda inst, text, a, level=None, said=said: said.append((inst, text)))
+    piece = SimpleNamespace(bar=bar, meter=metre, chords="G | Em | G Em | G | Em")
+    V = {"G": ("g2", "d3", "[g3 b3 d4]"), "Em": ("e3", "b2", "[g3 b3 e4]")}
+    *_, feet, off, wave, hold = patterns.patterns(fake, piece, V)
+    feet("basses_pizz", 0, 5, 0.4)
+    off("guitar", 0, 5, 0.4)
+    wave("harp", 0, 5, 0.4)
+    hold("cellos", 0, "g2 | e3 | g2 e3 | g2 | e3")
+    for inst, text in said:
+        song = band.Song("patterns", bpm=100, meter=metre, bars=5)
+        song.play(inst, text, 0)
+        for line in text.split("|"):
+            much, last = 0, None
+            for x in re.sub(r"\[[^]]*\]", "c4", line).split():
+                if re.match(r"[a-gr]", x.strip("()~")):
+                    last = float(x.strip("()~").rstrip(".").split(":")[1].rstrip(".")) if ":" in x else last
+                    much += last
+            assert abs(much - bar) < 1e-6 or last is None, (metre, inst, line, much)
+    assert "e2" in said[0][1], said[0]
+print("ok   the patterns that the bands share, in every metre")

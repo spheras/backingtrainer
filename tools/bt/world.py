@@ -312,7 +312,7 @@ LIST = [
         92,
         "O Tannenbaum",
         "Green in summer and green in winter. One of the best-known Christmas songs in the world.",
-        K,
+        dict(K, tail=4),
     ),
     (
         "campanita",
@@ -322,7 +322,7 @@ LIST = [
         100,
         "Kling, Glöckchen, klingelingeling",
         "Let me in, children, it is so cold outside. Little bells in every chorus.",
-        K,
+        dict(K, tail=4),
     ),
     (
         "cae-la-nieve",
@@ -332,7 +332,7 @@ LIST = [
         84,
         "Leise rieselt der Schnee · Eduard Ebel, 1895",
         "The snow falls slowly and the lake is still. Play as if you did not want to wake it.",
-        dict(by="Eduard Ebel"),
+        dict(tail=4, by="Eduard Ebel"),
     ),
     (
         "o-du-frohliche",
@@ -342,7 +342,7 @@ LIST = [
         104,
         "Sicilian hymn",
         "It began in Sicily as a hymn to the Virgin and ended up closing Christmas services in Germany.",
-        {},
+        dict(tail=4),
     ),
     (
         "venid-ninos",
@@ -352,7 +352,7 @@ LIST = [
         96,
         "Ihr Kinderlein, kommet · 1794",
         "Come, all of you, to the manger. Five notes nearly all the time and one leap to reach the top.",
-        dict(by="Johann A. P. Schulz", kids=1),
+        dict(tail=4, by="Johann A. P. Schulz", kids=1),
     ),
     (
         "todos-los-anos",
@@ -362,7 +362,7 @@ LIST = [
         96,
         "Alle Jahre wieder · 1842",
         "Every year the Child comes back to earth. Calm and very easy.",
-        dict(by="Friedrich Silcher", kids=1),
+        dict(tail=4, by="Friedrich Silcher", kids=1),
     ),
     (
         "venid-pastores",
@@ -372,7 +372,7 @@ LIST = [
         132,
         "Kommet, ihr Hirten",
         "A Bohemian carol with a dancing step and the sound of bagpipes.",
-        K,
+        dict(K, tail=4),
     ),
     (
         "san-nicolas",
@@ -382,7 +382,7 @@ LIST = [
         138,
         "Lasst uns froh und munter sein",
         "Sung on the eve of Saint Nicholas, with a plate put out for the presents.",
-        K,
+        dict(K, tail=4),
     ),
     (
         "dulces-campanas",
@@ -392,7 +392,7 @@ LIST = [
         100,
         "Süßer die Glocken nie klingen",
         "The bells never ring so sweetly as at Christmas. It rocks in threes.",
-        {},
+        dict(tail=4),
     ),
     (
         "quieto",
@@ -402,7 +402,7 @@ LIST = [
         88,
         "Carol from Salzburg",
         "A Christmas lullaby: hush, the Child wants to sleep.",
-        {},
+        dict(tail=4),
     ),
     (
         "jose-querido",
@@ -412,7 +412,7 @@ LIST = [
         108,
         "Joseph, lieber Joseph mein · 14th century",
         "Mary asks Joseph to help her rock the Child. It is more than six hundred years old.",
-        dict(by="Anonymous"),
+        dict(tail=4, by="Anonymous"),
     ),
     (
         "maria-espinos",
@@ -422,7 +422,7 @@ LIST = [
         88,
         "Maria durch ein Dornwald ging",
         "Mary walks through a thorn wood that has not bloomed for seven years… and roses appear.",
-        {},
+        dict(tail=4),
     ),
     (
         "angeles-campos",
@@ -432,7 +432,7 @@ LIST = [
         126,
         "Les anges dans nos campagnes",
         "With the longest “Gloria” in France. Save some air for it.",
-        {},
+        dict(tail=4),
     ),
     (
         "ha-nacido",
@@ -442,7 +442,7 @@ LIST = [
         116,
         "Il est né le divin enfant",
         "Play, oboes; sound, bagpipes. A French carol to dance to.",
-        K,
+        dict(K, tail=4),
     ),
     (
         "antorcha",
@@ -452,7 +452,7 @@ LIST = [
         176,
         "Un flambeau, Jeannette, Isabelle",
         "From seventeenth-century Provence. Two milkmaids run to the village with torches to spread the news.",
-        {},
+        dict(tail=4),
     ),
     (
         "buey-burro",
@@ -462,7 +462,7 @@ LIST = [
         84,
         "Entre le bœuf et l’âne gris",
         "The Child sleeps, with a thousand angels all around. In a minor key and very hushed.",
-        {},
+        dict(tail=4),
     ),
     (
         "tres-barcos",
@@ -472,7 +472,7 @@ LIST = [
         138,
         "English carol",
         "Three ships come sailing in on Christmas morning. A carol that moves like the sea.",
-        K,
+        dict(K, tail=4),
     ),
     (
         "gloucester",
@@ -482,7 +482,7 @@ LIST = [
         160,
         "English carol",
         "From door to door, drinking to everyone’s health, cows included.",
-        {},
+        dict(tail=4),
     ),
     (
         "ciudad-david",
@@ -492,7 +492,7 @@ LIST = [
         88,
         "English carol, 1849",
         "Every Christmas Eve it opens the service at King’s College, Cambridge, with a single voice.",
-        dict(by="Henry John Gauntlett"),
+        dict(tail=4, by="Henry John Gauntlett"),
     ),
     (
         "hija-sion",
@@ -502,7 +502,7 @@ LIST = [
         116,
         "George Frideric Handel, 1747",
         "Handel wrote it to welcome a hero; later it moved into Christmas and stayed.",
-        dict(by="George Frideric Handel"),
+        dict(tail=4, by="George Frideric Handel"),
     ),
     (
         "en-belen",
@@ -512,7 +512,7 @@ LIST = [
         92,
         "Zu Bethlehem geboren · 1638",
         "A simple tune, almost a lullaby, printed in Cologne in 1638.",
-        dict(by="Anonymous"),
+        dict(tail=4, by="Anonymous"),
     ),
     (
         "angel-del-cielo",
@@ -522,7 +522,7 @@ LIST = [
         104,
         "Mennyből az angyal",
         "The carol Hungary sings around the tree.",
-        K,
+        dict(K, tail=4),
     ),
     (
         "oh-salvador",
@@ -532,7 +532,7 @@ LIST = [
         120,
         "O Heiland, reiß die Himmel auf · 1666",
         "An Advent song in an ancient mode, the Dorian. Firm, with long phrases.",
-        dict(by="Anonymous"),
+        dict(tail=4, by="Anonymous"),
     ),
     (
         "reyes-magos-marcha",
@@ -542,7 +542,7 @@ LIST = [
         112,
         "Provençal traditional",
         "This morning I met the procession of three great kings. Bizet used it in L’Arlésienne.",
-        {},
+        dict(tail=4),
     ),
     (
         "adeste",
@@ -572,7 +572,7 @@ LIST = [
         108,
         "Tu scendi dalle stelle · 1754",
         "Italy’s best-loved carol, with the sway of the pipers who come down from the mountains.",
-        dict(by="Alphonsus Liguori"),
+        dict(tail=4, by="Alphonsus Liguori"),
     ),
     (
         "mesias",
@@ -582,7 +582,7 @@ LIST = [
         92,
         "Basque carol",
         "The Messiah, so often promised. One of the loveliest Christmas tunes of the Basque Country.",
-        {},
+        dict(tail=4),
     ),
     (
         "hator",
@@ -592,7 +592,7 @@ LIST = [
         120,
         "Basque carol",
         "Come, come home, lad, to eat roast chestnuts and spend Christmas Eve with father and mother.",
-        {},
+        dict(tail=4),
     ),
     (
         "goiko-mendian",
@@ -602,7 +602,7 @@ LIST = [
         126,
         "Basque traditional",
         "Up there on the mountain there is snow. Cheerful, with one leap worth preparing.",
-        {},
+        dict(tail=4),
     ),
     (
         "pello-joxepe",
@@ -612,7 +612,7 @@ LIST = [
         104,
         "Basque traditional",
         "Pello Joxepe is at the tavern when he is told he has become a father. He is not so sure about it.",
-        {},
+        dict(tail=4),
     ),
     (
         "taberna",
@@ -622,7 +622,7 @@ LIST = [
         160,
         "Basque traditional",
         "Father and sons are at the tavern; mother and daughters are playing cards.",
-        {},
+        dict(tail=4),
     ),
     (
         "agur-jaunak",
@@ -632,7 +632,7 @@ LIST = [
         92,
         "Basque traditional",
         "The solemn greeting of the Basque Country. People stand up to hear it.",
-        {},
+        dict(tail=4),
     ),
     (
         "maitia",
@@ -642,7 +642,7 @@ LIST = [
         100,
         "Love song from Soule",
         "My love, where are you, that I cannot see you? A conversation between two lovers, all in long phrases.",
-        {},
+        dict(tail=4),
     ),
     (
         "mananitas",
@@ -652,7 +652,7 @@ LIST = [
         112,
         "Mexican traditional",
         "This is the morning song King David used to sing. In Mexico it wakes you up on your birthday.",
-        K,
+        dict(K, tail=4),
     ),
     (
         "cucaracha",
@@ -662,7 +662,7 @@ LIST = [
         156,
         "Mexican traditional",
         "The cockroach can no longer walk: it has lost its two back legs. Mind the three notes that lead in.",
-        K,
+        dict(K, tail=4),
     ),
     (
         "matilda",
@@ -712,7 +712,7 @@ LIST = [
         84,
         "Tavaszi szél vizet áraszt",
         "The spring wind makes the rivers overflow, and every bird looks for a mate. From Hungary.",
-        {},
+        dict(tail=4),
     ),
     (
         "varmland",
@@ -722,7 +722,7 @@ LIST = [
         100,
         "Ack Värmeland, du sköna",
         "A Swedish tune very like the one in Smetana’s Moldau. Miles Davis played it too.",
-        dict(times=1),
+        dict(times=1, tail=2),
     ),
     (
         "hevenu",
@@ -732,7 +732,7 @@ LIST = [
         132,
         "Hebrew song",
         "We bring you peace. It climbs one step with every phrase.",
-        {},
+        dict(tail=4),
     ),
     (
         "bella-ciao",
@@ -752,7 +752,7 @@ LIST = [
         168,
         "Paris, 1792",
         "Sung and danced in a ring during the French Revolution.",
-        {},
+        dict(tail=4),
     ),
     (
         "tambor-rey",
@@ -762,7 +762,7 @@ LIST = [
         108,
         "Le roi a fait battre tambour",
         "A story of kings, jealousy and a poisoned bunch of flowers. French, and very sad.",
-        {},
+        dict(tail=4),
     ),
     (
         "lobo",
@@ -772,7 +772,7 @@ LIST = [
         138,
         "Ai vist lo lop · Occitan traditional",
         "I have seen the wolf, the fox and the hare dancing. In a minor key, for flute and drum.",
-        dict(by="Anonymous"),
+        dict(tail=4, by="Anonymous"),
     ),
     (
         "stella-splendens",
@@ -782,7 +782,7 @@ LIST = [
         132,
         "Llibre Vermell de Montserrat, 14th century",
         "Pilgrims keeping vigil at Montserrat danced it in a ring. It is more than six centuries old.",
-        dict(by="Anonymous", times=1),
+        dict(tail=4, by="Anonymous", times=1),
     ),
     (
         "hombre-armado",
@@ -792,7 +792,7 @@ LIST = [
         168,
         "L’homme armé, 15th century",
         "The armed man is to be feared. Dozens of composers wrote masses on this song.",
-        dict(by="Anonymous"),
+        dict(tail=4, by="Anonymous"),
     ),
     (
         "granaderos",
@@ -802,7 +802,7 @@ LIST = [
         144,
         "18th-century march",
         "A march for fife and drum: the flute is at home here.",
-        {},
+        dict(tail=4),
     ),
     (
         "chica-atras",
@@ -812,7 +812,7 @@ LIST = [
         168,
         "Traditional march",
         "The fifes played it as the regiment marched out of town.",
-        {},
+        dict(tail=4),
     ),
     (
         "auld-lang-syne",
@@ -822,7 +822,7 @@ LIST = [
         72,
         "Scottish traditional",
         "The song that sees the old year out, with words by Robert Burns. The short notes come before the long ones.",
-        {},
+        dict(tail=4),
     ),
     (
         "lavanda",
@@ -832,7 +832,7 @@ LIST = [
         126,
         "English traditional",
         "Lavender’s blue, lavender’s green: when I am king, you shall be queen. From the seventeenth century.",
-        K,
+        dict(kids=1, tail=4),
     ),
     (
         "rosa-silvestre",
@@ -842,7 +842,7 @@ LIST = [
         88,
         "Heidenröslein · 1829",
         "A boy saw a rose on the heath. The words are by Goethe.",
-        dict(by="Heinrich Werner"),
+        dict(by="Heinrich Werner", tail=4),
     ),
     (
         "tengo-que-irme",
@@ -852,7 +852,7 @@ LIST = [
         120,
         "Muss i denn · Swabian traditional",
         "And you, my darling, stay here. Elvis sang it his own way as Wooden Heart.",
-        {},
+        dict(tail=4),
     ),
     (
         "pensamientos",
@@ -862,7 +862,7 @@ LIST = [
         138,
         "Die Gedanken sind frei",
         "Nobody can guess them: they fly past like shadows in the night.",
-        {},
+        dict(tail=4),
     ),
     (
         "llego-mayo",
@@ -872,7 +872,7 @@ LIST = [
         126,
         "Der Mai ist gekommen",
         "The trees are budding; whoever likes may stay at home. A walkers’ song.",
-        dict(by="Justus Wilhelm Lyra"),
+        dict(by="Justus Wilhelm Lyra", tail=4),
     ),
     (
         "labrador",
@@ -882,7 +882,7 @@ LIST = [
         144,
         "Im Märzen der Bauer",
         "The farmer harnesses the horses and gets the land ready. A folk song from Moravia.",
-        K,
+        dict(kids=1, tail=4),
     ),
     (
         "tierra-hermosa",
@@ -902,7 +902,7 @@ LIST = [
         84,
         "Guter Mond, du gehst so stille",
         "Someone tells their sorrows to the moon, passing calmly between the clouds.",
-        {},
+        dict(tail=4),
     ),
     (
         "si-fuera-pajaro",
@@ -912,7 +912,7 @@ LIST = [
         108,
         "Wenn ich ein Vöglein wär",
         "And had two wings, I would fly to you.",
-        K,
+        dict(kids=1, tail=4),
     ),
     (
         "anita",
@@ -922,7 +922,7 @@ LIST = [
         116,
         "Ännchen von Tharau · 1827",
         "A declaration of love for a whole lifetime.",
-        dict(by="Friedrich Silcher"),
+        dict(by="Friedrich Silcher", tail=4),
     ),
     (
         "santo-dios",
@@ -932,7 +932,7 @@ LIST = [
         116,
         "Großer Gott, wir loben dich · Vienna, 1774",
         "A hymn to play with the broadest sound you have.",
-        dict(by="Anonymous"),
+        dict(tail=4, by="Anonymous"),
     ),
 ]
 

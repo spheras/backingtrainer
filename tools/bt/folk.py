@@ -159,7 +159,7 @@ LIST = [
         160,
         "American traditional",
         "Won’t you come out tonight and dance by the light of the moon?",
-        {},
+        dict(tail=4),
     ),
     (
         "Little Brown Jug",
@@ -170,7 +170,7 @@ LIST = [
         168,
         "Joseph Winner, 1869",
         "A drinking song that Glenn Miller turned into a dance hit.",
-        dict(by="Joseph Winner", order="AB"),
+        dict(by="Joseph Winner", order="AB", tail=4),
     ),
     (
         "Drunken Sailor",
@@ -192,7 +192,7 @@ LIST = [
         168,
         "James A. Bland, 1879",
         "One of the tunes you hear most at American barn dances.",
-        dict(by="James A. Bland"),
+        dict(by="James A. Bland", tail=4),
     ),
     (
         "Turkey in the Straw",
@@ -203,7 +203,7 @@ LIST = [
         160,
         "American traditional",
         "You have heard it in a thousand cartoons. Non-stop quavers: begin slowly.",
-        {},
+        dict(tail=4),
     ),
     (
         "Old Joe Clark 1",
@@ -214,7 +214,7 @@ LIST = [
         168,
         "Appalachian traditional",
         "An American fiddle classic with a slightly ancient flavour.",
-        {},
+        dict(tail=4),
     ),
     (
         "Boil 'Em Cabbage Down",
@@ -225,7 +225,7 @@ LIST = [
         96,
         "American traditional",
         "Usually the first thing a square-dance fiddler learns.",
-        {},
+        dict(tail=4),
     ),
     (
         "Cripple Creek",
@@ -236,7 +236,7 @@ LIST = [
         160,
         "Appalachian traditional",
         "Short and catchy. Mark the syncopations clearly.",
-        {},
+        dict(tail=4),
     ),
     (
         "Marching Through Georgia",
@@ -247,7 +247,7 @@ LIST = [
         176,
         "Henry Clay Work, 1865",
         "A march from the American Civil War that went round the world.",
-        dict(by="Henry Clay Work", n=1),
+        dict(tail=4, by="Henry Clay Work", n=1),
     ),
     (
         "Daisy Daisy",
@@ -280,7 +280,7 @@ LIST = [
         126,
         "Northumbrian traditional",
         "A girl asks the wind to bring back her sailor. Long phrases.",
-        dict(order="AB"),
+        dict(order="AB", tail=4),
     ),
     (
         "Waters of Tyne",
@@ -291,7 +291,7 @@ LIST = [
         92,
         "Northumbrian traditional",
         "I cannot get to my love: the river keeps us apart. Make it sing.",
-        {},
+        dict(tail=2),
     ),
     (
         "Blaydon Races",
@@ -302,7 +302,7 @@ LIST = [
         168,
         "George Ridley, 1862",
         "The unofficial anthem of Newcastle. Full of humour.",
-        dict(by="George Ridley"),
+        dict(by="George Ridley", tail=4),
     ),
     (
         "Keel Row",
@@ -313,7 +313,7 @@ LIST = [
         138,
         "Northumbrian traditional",
         "It sounds like dancing feet: keep the dotted rhythms really crisp.",
-        dict(n=1),
+        dict(n=1, tail=4),
     ),
     (
         "The Leaving of Liverpool",
@@ -324,7 +324,7 @@ LIST = [
         104,
         "Sailors’ song",
         "The farewell of those who set sail for California.",
-        {},
+        dict(tail=4),
     ),
     (
         "Rosin The Beau",
@@ -335,7 +335,7 @@ LIST = [
         150,
         "Irish traditional",
         "A tune so well loved that it has had dozens of sets of words.",
-        {},
+        dict(tail=4),
     ),
     (
         "Rattling Bog",
@@ -346,7 +346,7 @@ LIST = [
         176,
         "Irish traditional",
         "In the bog there is a tree, on the tree a branch, on the branch a nest… faster every time.",
-        {},
+        dict(tail=4),
     ),
     (
         "Ye Banks and Braes",
@@ -357,7 +357,7 @@ LIST = [
         96,
         "Scottish traditional",
         "Words by Robert Burns to a Scottish air. Calm, with a round sound.",
-        {},
+        dict(tail=4),
     ),
     (
         "Mairie's Wedding",
@@ -368,7 +368,7 @@ LIST = [
         176,
         "Scottish traditional",
         "Step we gaily, on we go, all the way to the wedding. A very happy march.",
-        {},
+        dict(tail=4),
     ),
     (
         "The Minstrel Boy",
@@ -390,7 +390,7 @@ LIST = [
         150,
         "Scottish traditional",
         "Sir Walter Scott gave it words. It rides along like a horseman.",
-        {},
+        dict(tail=4),
     ),
     (
         "Scotland the Brave",
@@ -401,7 +401,7 @@ LIST = [
         160,
         "Pipe march",
         "The most famous pipe march of all. Give the dotted rhythms character.",
-        dict(times=1),
+        dict(times=1, tail=4),
     ),
     (
         "Scots Wha Hae",
@@ -412,7 +412,7 @@ LIST = [
         104,
         "Scottish traditional",
         "For a long time it was Scotland’s anthem. Solemn, unhurried.",
-        dict(times=1),
+        dict(tail=4, times=1),
     ),
     (
         "All Those Endearing Young Charms",
@@ -423,7 +423,7 @@ LIST = [
         96,
         "Irish traditional",
         "A love song by Thomas Moore to an Irish tune.",
-        {},
+        dict(tail=4),
     ),
     (
         "Planxty Irwin",
@@ -445,7 +445,7 @@ LIST = [
         126,
         "Scottish traditional",
         "Let us walk to Kelvingrove. A calm waltz with few notes.",
-        {},
+        dict(tail=4),
     ),
     (
         "Road to Dundee",
@@ -467,7 +467,7 @@ LIST = [
         116,
         "James Scott Skinner, 1903",
         "A lament for a friend, a general, by the great Scottish fiddler.",
-        dict(by="James Scott Skinner", order="AB", times=1),
+        dict(tail=4, by="James Scott Skinner", order="AB", times=1),
     ),
     (
         "Bonny Lass of Fyfie",
@@ -478,7 +478,7 @@ LIST = [
         160,
         "Scottish traditional",
         "A troop of Irish dragoons and a captain in love.",
-        {},
+        dict(tail=4),
     ),
     (
         "Haste To The Wedding",
@@ -489,7 +489,7 @@ LIST = [
         168,
         "Jig",
         "The jig played at every wedding. A good way into the style.",
-        {},
+        dict(tail=4),
     ),
     (
         "Irish Washerwoman",
@@ -500,7 +500,7 @@ LIST = [
         156,
         "Jig",
         "The best-known jig in the world. Plenty of leaps: slow and light.",
-        {},
+        dict(tail=4),
     ),
     (
         "Swallowtail",
@@ -511,7 +511,7 @@ LIST = [
         156,
         "Jig",
         "In a minor key, mysterious, and played at every session.",
-        {},
+        dict(tail=4),
     ),
     (
         "Off She Goes",
@@ -522,7 +522,7 @@ LIST = [
         162,
         "Jig",
         "A bouncy jig that is easy to love from the first day.",
-        {},
+        dict(tail=4),
     ),
     (
         "Garry Owen",
@@ -544,7 +544,7 @@ LIST = [
         162,
         "Scottish jig",
         "A pipers’ classic that children know too.",
-        {},
+        dict(tail=4),
     ),
     (
         "Lannigan's Ball",
@@ -555,7 +555,7 @@ LIST = [
         156,
         "Jig",
         "A ball that ends the way it had to end. In a minor key.",
-        {},
+        dict(tail=4),
     ),
     (
         "Tenpenny Bit",
@@ -577,7 +577,7 @@ LIST = [
         156,
         "Jig",
         "A bright jig that suits the flute very well.",
-        {},
+        dict(tail=4),
     ),
     (
         "The Lark In The Morning",
@@ -599,7 +599,7 @@ LIST = [
         150,
         "Hornpipe",
         "It was danced when the harvest was in. Clean arpeggios.",
-        {},
+        dict(tail=4),
     ),
     (
         "Sailor's Hornpipe",
@@ -610,7 +610,7 @@ LIST = [
         150,
         "College Hornpipe",
         "The one Popeye whistles. A finger study dressed up as a party.",
-        {},
+        dict(tail=4),
     ),
     (
         "Soldiers' Joy",
@@ -621,7 +621,7 @@ LIST = [
         152,
         "Reel",
         "One of the oldest in the repertoire: people were already dancing to it in 1760.",
-        {"mend": ('"E7"GE', '"Em"GE')},  # a G sharp under the G of the tune
+        {"mend": ('"E7"GE', '"Em"GE'), "tail": 4},  # a G sharp under the G of the tune
     ),
     (
         "Fisher's Hornpipe",
@@ -632,7 +632,7 @@ LIST = [
         144,
         "Hornpipe",
         "Arpeggios and scales in D, without a rest.",
-        {},
+        dict(tail=4),
     ),
     (
         "Staten Island",
@@ -643,7 +643,7 @@ LIST = [
         156,
         "Hornpipe",
         "Scottish by birth, with a New York name.",
-        {},
+        dict(tail=4),
     ),
     (
         "Flowers of Edinburgh",
@@ -654,7 +654,7 @@ LIST = [
         152,
         "Scottish reel",
         "Played just the same in Scotland, Ireland and America.",
-        {},
+        dict(tail=4),
     ),
     (
         "Red Haired Boy",
@@ -665,7 +665,7 @@ LIST = [
         152,
         "Reel",
         "One of the queens of the session, on both sides of the Atlantic.",
-        {},
+        dict(tail=4),
     ),
     (
         "King of the Fairies",
@@ -676,7 +676,7 @@ LIST = [
         144,
         "Irish set dance",
         "They say that if you play it three times, the king appears. In a minor key.",
-        {},
+        dict(tail=4),
     ),
     (
         "Drowsy Maggie",
@@ -698,7 +698,7 @@ LIST = [
         168,
         "Polka",
         "Simple and very rhythmic: perfect for a first party.",
-        {},
+        dict(tail=4),
     ),
     (
         "The White Cockade",
@@ -720,7 +720,7 @@ LIST = [
         152,
         "Country dance",
         "A figure dance from 1820 that is still danced the same way.",
-        {},
+        dict(tail=4),
     ),
     (
         "John Peel",
@@ -731,7 +731,7 @@ LIST = [
         144,
         "Cumbrian traditional",
         "The hunting mornings of a Cumbrian neighbour.",
-        {},
+        dict(tail=4),
     ),
     (
         "Jenny Lind",
@@ -742,7 +742,7 @@ LIST = [
         160,
         "Polka",
         "Dedicated to the soprano they called the Swedish Nightingale.",
-        {"level": 3},  # the naturals of its second half are only G major
+        {"level": 3, "tail": 4},  # the naturals of its second half are only G major
     ),
     (
         "The Swiss Boy",
@@ -753,7 +753,7 @@ LIST = [
         160,
         "Polka",
         "A breath of the Alps to dance to.",
-        {},
+        dict(tail=4),
     ),
     (
         "Nonesuch",
@@ -764,7 +764,7 @@ LIST = [
         132,
         "John Playford, 1651",
         "From the first English book of dances. It sounds like a candlelit ballroom.",
-        dict(by="Anonymous"),
+        dict(tail=4, by="Anonymous"),
     ),
     (
         "Staines Morris",
@@ -775,7 +775,7 @@ LIST = [
         138,
         "Morris dance, 16th century",
         "For dancing in May, with bells around your ankles.",
-        dict(by="Anonymous"),
+        dict(tail=4, by="Anonymous"),
     ),
     (
         "Hole in the Wall",
@@ -786,7 +786,7 @@ LIST = [
         104,
         "Henry Purcell, 1695",
         "A slow hornpipe by Purcell that became a ballroom dance.",
-        dict(by="Henry Purcell", order="AABB"),
+        dict(tail=4, by="Henry Purcell", order="AABB"),
     ),
     (
         "Jig from the Water Music",
@@ -797,7 +797,7 @@ LIST = [
         156,
         "George Frideric Handel, 1717",
         "First heard on a barge on the Thames, for the king.",
-        dict(by="George Frideric Handel", order="AABB"),
+        dict(tail=4, by="George Frideric Handel", order="AABB"),
     ),
     (
         "O'Carolan's Concerto",
@@ -808,7 +808,7 @@ LIST = [
         138,
         "Turlough O’Carolan",
         "The Irish harper wanted to write like the Italians he admired.",
-        dict(by="Turlough O’Carolan", times=1),
+        dict(tail=4, by="Turlough O’Carolan", times=1),
     ),
     (
         "Huntsman's Chorus",
@@ -819,7 +819,7 @@ LIST = [
         152,
         "Carl Maria von Weber, Der Freischütz",
         "The most famous chorus from the first great German Romantic opera.",
-        dict(by="Carl Maria von Weber"),
+        dict(tail=4, by="Carl Maria von Weber"),
     ),
     (
         "The Holly and the Ivy",
@@ -831,7 +831,7 @@ LIST = [
         "English carol",
         "Of all the trees that are in the wood, the holly bears the crown.",
         # The database puts it in F with chords in D, and an F natural in the upbeat: it is the turn of its third bar
-        {"mend": ("![K:F]! =Fde", "Ade"), "up": -2},
+        {"mend": ("![K:F]! =Fde", "Ade"), "up": -2, "tail": 4},
     ),
     (
         "God rest you, merry gentlemen",
@@ -842,7 +842,7 @@ LIST = [
         132,
         "English carol",
         "The carol they sing at Scrooge’s door. In a minor key.",
-        {},
+        dict(tail=4),
     ),
     (
         "Good Christian Men Rejoice",
@@ -853,7 +853,7 @@ LIST = [
         132,
         "German carol, 14th century",
         "Legend has it that dancing angels taught it.",
-        {},
+        dict(tail=4),
     ),
     (
         "Nos Galan",
@@ -864,7 +864,7 @@ LIST = [
         152,
         "Welsh carol",
         "Fa la la la la. It started life as a Welsh New Year’s Eve song.",
-        dict(mend=('A/2B/2c "Bb"', 'A/2=B/2c "Bb"')),
+        dict(tail=4, mend=('A/2B/2c "Bb"', 'A/2=B/2c "Bb"')),
     ),
     (
         "Ding Dong",
@@ -875,7 +875,7 @@ LIST = [
         152,
         "Branle de l’Official, 1589",
         "A French dance from 1589 with the longest “gloria” in the world: take a good breath.",
-        {},
+        dict(tail=4),
     ),
     (
         "The Boar's Head",
@@ -886,7 +886,7 @@ LIST = [
         126,
         "English carol, 15th century",
         "Still sung in Oxford as the dinner is carried in.",
-        {},
+        dict(tail=4),
     ),
     (
         "Wassail 2",
@@ -897,7 +897,7 @@ LIST = [
         138,
         "English carol",
         "From house to house, with a big cup and a wish to sing.",
-        {},
+        dict(tail=4),
     ),
 ]
 MAJOR = {
