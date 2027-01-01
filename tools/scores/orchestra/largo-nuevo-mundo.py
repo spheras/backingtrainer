@@ -82,7 +82,7 @@ def write(s, _):
         "pp < f3:4 | p g#3:4 | > g3:4 | pp > b3:4",
         "pp < [d3 f3]:4 | p [b2 e3]:4 | > [eb3 g3]:4 | pp > [d3 g3]:4",
         "pp < f2:4 | p e2:4 | > (bb2:2 g2) | pp > d2:4",
-        "pp < bb1:4 | p g#1:4 | > (eb2:2 c2) | pp > g1:4",
+        "pp < bb1:4 | p g#1:4 | > (eb2:2 c2) | pp > g2:4",
     )  # fmt: skip
     p("cellos", "ppp < g2:4", 30)
     p("violas", "ppp < b3:4", 30)

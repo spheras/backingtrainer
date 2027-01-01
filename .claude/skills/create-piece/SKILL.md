@@ -38,6 +38,8 @@ Copy a similar entry of the same file and change it. Do not invent notes nor “
 
 **An accompaniment worked out from the chords (`style`) sounds like an exercise**: it is only a draft, or for the tunes of the smallest children. For everything else it is written by hand: read `docs/design/orchestrations.md` whole before the first one, and take the next piece from its register. In the same work it is decided whether the piece can be played round and round (*Round and round*, there): `ROUND`, `WHY` and `CODA` in its file, or a line with the reason in `tools/texts/no-rounds.txt`.
 
+**No recording is made again and again.** Before any change in how things sound (`bt/band.py`, `players.py`, the sounds), and before recording more than five pieces, follow *Before recording many* in `docs/design/orchestrations.md`: a few very different pieces first, gone over whole, and the rest only when those are clean.
+
 **The pulse of what we arrange is still until the last bars** (`rubato=0`; only `ritard` closes it): a piece is studied with a metronome. `bt.check` gives an error (`pulse`) if it moves before. If a piece has to speed up, that is in its score, and it goes in `EXCUSED` with the reason.
 
 A copy made by hand is always compared with what a machine read (Audiveris, in `.tools/audiveris`), because each of them slips in different places.

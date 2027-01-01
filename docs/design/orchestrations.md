@@ -110,9 +110,13 @@ Everything that somebody has heard badly in these recordings, so that it is not 
 | A hiss, “fff”, as of an old tape, while a soft instrument plays, that goes with its last note. The piano has it most; also harp, guitar, bassoon, plucked bows | sfizz writes 16 bits. A soft note reached it so low that it used five of their 32768 steps, and the mix, bringing it up by more than thirty decibels, brought up the roughness of those steps. The sample was clean, and so was the mp3 | Every instrument plays close to full scale and is brought down afterwards, in numbers that lose nothing (`play`, `lifted`, `room_above`): the notes are as loud as before, and the hiss some 28 dB lower | The engine refuses a take with so few steps (`coarse`), so that neither `try` nor `bt.build` finishes; `tests/notation_test.py` |
 | A pop where an instrument stops, above all near the end, when the others are already silent | sfizz stops at the last message that it is given and does not look at where the track ends: each instrument was cut dead at its last note, with no time to die away. Three that stop together before the coda were three pops. It was in every orchestra, and nobody saw it because the detector of pops looked only at how notes begin | A last message, nine seconds later, that does nothing (`take`) | The engine refuses a take that ends while it still sounds (`severed`); `tests/notation_test.py` |
 | A tiny tick, now and then, just after a note begins | sfizz says one sample twice in each note, always at the same place (the first of the second block of 256 after the one where it begins), and in a steep wave it is heard | That sample is put back from its neighbours (`whole`) | `tests/notation_test.py` |
+| A pop when a bow or a wind comes in again after a breath, in lines with many short phrases | The engine made that entrance gentle by bringing the sound down to a sixteenth at once, and what still rang of the phrase before was cut with it | It goes down in a tenth of a second (`gentle`) | `leaps`: each instrument, alone and whole; `try` says it and `bt.build` refuses the piece |
+| Soft timpani, and the lowest soft notes of plucked double basses, that crackle while they die | Their softest samples were recorded with some hundreds of the 32768 steps, and the sound file raises them by up to 27 dB | Those samples are not used: the next ones are played softly (`CRACKLES`, `without_crackle`). Long low notes of the plucked basses marked `pp` or `p` can still do it in the samples next to those: write them `mf` with a lower `level`, which plays the good sample | `leaps` |
+| A note under the range of its instrument (a tuba at G1) that breaks off after three seconds | The sample is short and its end is heard; an octave higher it holds | It is written where the instrument is at home | `leaps` |
+| “no two takes are alike”, in a piece that was fine | The computer is doing too much at once, and the disk gives the samples late | It is recorded again with fewer things at once: four builds and nothing else | `play` |
 | An odd instrument with no reason to be there | It was the easy one to write for | Rule 9: each one with its reason written; if the right one sounds bad, it is said | Whoever goes over it |
 
-**Still to be recorded again.** The 48 orchestras before `oh-susana` were recorded while instruments were cut dead at their last note: some 35 of them have a pop or a few. They are done all together, and not one by one. The simple accompaniments (`bt/render.py`) have the same fault, since they also end at the last message (`midi`); mending it there expires all of them, so they lose it when each one gets its orchestra.
+**All the orchestras were recorded again with these cures**, once, and every one has passed the check in `bt.build`. The simple accompaniments (`bt/render.py`) still are cut dead at their last message (`midi`); mending it there expires all of them, so they lose it when each one gets its orchestra.
 
 A program without warnings does not mean that it sounds well: it only means that it does not have the faults of this table.
 
@@ -121,6 +125,17 @@ A program without warnings does not mean that it sounds well: it only means that
 `try` prints it: nothing under `LOOK AT THIS`; **no entrance that startles**; every rub with the flute looked at (a leading note or a seventh is right; a held semitone is not); and the table of bars: the band a little under the flute, never more than four decibels over it, and only in the great moment. The sections must differ, and the loudest must be where the piece wants it.
 
 Then somebody listens to it, before it is published. A machine does not hear.
+
+## Before recording many
+
+The same works were recorded four times in two days: for a pop, for a hiss, for a hole and for another pop. Each time the fault that had been heard was mended, everything was recorded, and the next one was waiting. So, **before changing the engine or recording more than five pieces again**:
+
+1. **Mend the cause, and look for its relatives**: the beginning, the middle and the end of each note, of each take, of the round and of the file; and each instrument alone, since in the mix the others hide it.
+2. **Record the fewest pieces that use every instrument between them** (some fifteen do; quick and slow) and go over each instrument of them **from the first second to the last**, and not only where the fault was (`leaps`, `pops`, `severed`, `coarse`, `slices`, `missing`). Look also at what stays just below each limit, and at the wave itself before saying what it is.
+3. **Let somebody hear one of them**, with the seconds where it was before.
+4. Only then all the others, once; and the check stays in `bt.build`, that refuses what does not pass it.
+5. Compare the new recordings with the ones before: the loudness of each stretch has to be the same, or the change has to be wanted.
+6. Small faults that nobody hears do not make a catalogue be recorded again: they are noted in the table above, and wait for the next time that it has to be done.
 
 ## Order
 

@@ -28,7 +28,7 @@ from pathlib import Path
 import mido
 import numpy as np
 import soundfile as sf
-from scipy.ndimage import maximum_filter1d, uniform_filter1d
+from scipy.ndimage import maximum_filter1d, median_filter, uniform_filter1d
 from scipy.signal import butter, fftconvolve, lfilter, sosfilt
 
 from .players import DRUMS, RUNS, SOUNDS, Sound, home
@@ -574,7 +574,9 @@ class Song:
                 x = play(root, S, group, cc, about[k]["bend"], room) if group else np.zeros((1, 2), "f4")
                 gone = missing(x, group) if S.held and group else []
                 pop = pops(x, group) if group and k[0] != "*" else []  # a drum does begin at once
-                out.append((x, gone, slices(x, group) if skip(S) > 0.2 and group else (), pop))
+                # an instrument alone: in the mix, the others hide it
+                leap = leaps(x, [e[0] + PRE for e in group]) if group and k[0] != "*" else []
+                out.append((x, gone, slices(x, group) if skip(S) > 0.2 and group else (), pop, leap))
             return stem, k, S, out
 
         with ThreadPoolExecutor(4) as ex:
@@ -588,9 +590,13 @@ class Song:
                 np.array([math.cos((S.pan + 1) * math.pi / 4), math.sin((S.pan + 1) * math.pi / 4)], "f4")
                 * 1.414
             )
-            for i, (x, gone, cuts, pop) in enumerate(out):
+            for i, (x, gone, cuts, pop, leap) in enumerate(out):
                 if pop:
                     warn.append(f"{k}: {len(pop)} notes begin with a pop, as at {pop[0] - PRE:.1f} s")
+                if leap:
+                    warn.append(
+                        f"{k}: leaps {len(leap)} times with a pop where no note begins, as at {leap[0][0] - PRE:.1f} s"
+                    )
                 if gone:
                     warn.append(
                         f"{k}: {len(gone)} notes cannot be heard, as {name_of(gone[0][1])} at {gone[0][0] - PRE:.1f} s"
@@ -797,6 +803,26 @@ def beside(root, S, what):
 ANY = r"(?:amp|pitch|offset|delay|fil)_random=\S+"
 
 
+# The softest hits of these were recorded with so few steps that they crackle while they die: the next ones are played softly instead
+CRACKLES = {"Timpani": "_v1_", "ContrabassPizz": "_Pizz_(?:E|F|F#|G|G#)0_v1_"}
+
+
+def without_crackle(t, what):
+    """The regions of an sfz without the samples that are called `what`; the ones that came after them answer also to the softest touch"""
+    parts = re.split(r"(?=<(?:region|group|global|control)>)", t)
+    kept = [m for m in parts if not (m.startswith("<region>") and re.search(what, m))]
+    said = lambda m, k: (re.search(k + r"=(\d+)", m) or [0, "0"])[1]  # noqa: E731
+    low = {}
+    for m in kept:
+        if m.startswith("<region>"):
+            k = said(m, "lokey")
+            low[k] = min(low.get(k, 127), int(said(m, "lovel")))
+    for i, m in enumerate(kept):
+        if m.startswith("<region>") and int(said(m, "lovel")) == low[said(m, "lokey")]:
+            kept[i] = re.sub(r"lovel=\d+", "lovel=0", m)
+    return "".join(kept)
+
+
 def lined(root, S):
     """The sfz as it is used here, beside the original. What bows or blows can tie one note to the next: with controller 20 a note begins inside its own
     sound, and each lets the other go. And nothing is left to chance: the same music is always the same recording."""
@@ -810,6 +836,10 @@ def lined(root, S):
     t = re.sub(ANY, "", t)
     # With it, sfizz begins some notes without their attack, that is in the middle of the wave: a pop, now and then, in whatever is plucked or slurred
     t = re.sub(r"ampeg_dynamic=\S+", "", t)
+    if a.stem in CRACKLES:
+        t = without_crackle(t, CRACKLES[a.stem])
+        # and whoever plays the timpani puts a hand on them: twelve seconds of ringing end in the noise of the recording
+        t = re.sub(r"ampeg_release=(\S+)", lambda m: f"ampeg_release={min(3.0, float(m[1])):g}", t)
 
     def by_turns(m):  # a take chosen at random -> one after the other
         lo, hi = (float((re.search(k + r"rand=(\S+)", m[0]) or [0, d])[1]) for k, d in (("lo", 0), ("hi", 1)))
@@ -1004,6 +1034,9 @@ def gentle(x, ev):
             i, n = max(0, int((a + PRE - 0.02) * SR)), int(min(0.38, 0.15 + 0.2 * d, 0.6 * d) * SR)
             r = (0.06 + 0.94 * np.sin(np.linspace(0, np.pi / 2, n)) ** 2)[: len(x) - i]
             gain[i : i + len(r)] *= r
+            # What still rings of the phrase before goes down to there little by little: all at once, each breath was a pop
+            w = min(i, int(0.09 * SR))
+            gain[i - w : i] *= 1 - 0.94 * np.sin(np.linspace(0, np.pi / 2, w, endpoint=False)) ** 2
         end = max(end, b)
     return (x * gain[:, None]).astype("f4")
 
@@ -1043,6 +1076,35 @@ def pops(x, ev):
         round_ = np.delete(near, slice(max(0, k - 1), k + 2))
         if near[k] > 0.004 and near[k] > 4 * round_.max():
             out.append(a + PRE)
+    return out
+
+
+def leaps(x, starts, much=40):
+    """Where the wave leaps and no note begins: an instrument that is cut, a voice that is thrown away, two pieces badly joined. It looks at the whole
+    take, and not only where a fault is expected. -> [(seconds, how many times what is usual there)]"""
+    m, near = x.mean(1).astype("f8"), 900
+    d = np.abs(np.diff(m, 4))  # what is smooth almost disappears, and a leap stays
+    if len(d) < 4 * near or not d.any():
+        return []
+    bits = np.median(d[: len(d) // 50 * 50].reshape(-1, 50), 1)
+    usual = median_filter(bits, 2 * near // 50, mode="nearest")
+    loud = np.sqrt(uniform_filter1d(m**2, 2 * near))
+    usual = np.append(usual.repeat(50), np.full(50, usual[-1]))[: len(d)]
+    floor = np.maximum(usual, 2e-3 * loud[: len(d)] + 1e-4 * np.abs(m).max())
+    over = d / floor
+    starts = np.array(sorted(starts) or [-9.0])
+    out = []
+    for k in np.nonzero(over > much)[0]:
+        t = k / SR
+        last = starts[max(0, np.searchsorted(starts, t + 0.012) - 1)]
+        if -0.012 <= t - last < 0.05 or out and t - out[-1][0] < 0.02:
+            continue
+        step = np.abs(np.diff(m[max(0, k - 60) : k + 60]))
+        if step.max() < 0.15 * loud[k] or step.max() < 5 * np.percentile(
+            step, 90
+        ):  # a corner, and not a leap
+            continue
+        out.append((t, float(over[k])))
     return out
 
 

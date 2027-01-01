@@ -90,7 +90,9 @@ def recorded(s, stems=False):
 def clean(s):
     """What sounds, for the catalogue: nobody listens to every piece, so what a program is sure of does not go in"""
     x, say, _ = recorded(s)
-    if bad := [l.strip() for l in say.splitlines() if "with a pop" in l]:
+    if bad := [
+        l.strip() for l in say.splitlines() if "with a pop" in l
+    ]:  # at the beginning of a note, or anywhere else (`leaps`)
         raise SystemExit(f"{s.id} is not put in the catalogue:\n" + "\n".join(bad))
     return x
 

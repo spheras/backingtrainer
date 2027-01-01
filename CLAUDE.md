@@ -24,6 +24,7 @@ Read before touching:
 ## Rules
 
 - Never `bt.build` without ids: it records every stale piece again. Changing the code of `arrange.py` or `render.py` expires them all; comments, layout and texts do not (`bt/recipe.py`).
+- **Nothing is recorded in bulk until a few very different pieces, that use every instrument between them, are clean from the first second to the last**: *Before recording many* in `docs/design/orchestrations.md`. A noise that somebody hears becomes a check that stops `bt.build`, a test, and a row in the table of that document, in the same commit.
 - An instrument appears only with its teacher. The app is the base, and each teacher lives in a repository of their own, as data and never as code: `docs/design/teachers.md`. Nothing in the app may know the name, the course or the instrument of one of them.
 - Theory is one course for everybody, in the app; the teacher of an instrument uses it and does not explain it. The app has the mechanisms of teaching, and the teachers what is taught with them.
 - Two sentences do not teach: a class explains, explains again in another way, compares, asks to do, to judge and to make. Whoever writes a lesson, a question or a piece does not see its faults: somebody else always goes over it.

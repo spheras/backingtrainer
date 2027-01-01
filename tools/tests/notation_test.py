@@ -516,6 +516,25 @@ assert band.severed(x) and not band.severed(x * np.linspace(1, 0, len(x))[:, Non
 assert not band.severed(np.zeros((9000, 2)))
 print("ok   a sample said twice, and an instrument that is cut dead")
 
+# an instrument is gone over from end to end: a cut in the middle of what it holds is a leap, and the beginning of a note is not
+t = np.arange(6 * band.SR) / band.SR
+x = 0.1 * np.sin(2 * np.pi * 330 * t) + 0.02 * np.sin(2 * np.pi * 1900 * t)
+x[: band.SR] = 0
+assert not band.leaps(np.stack([x, x], 1), [1.0])
+x[int(4.3008 * band.SR) :] *= 0.06
+got = band.leaps(np.stack([x, x], 1), [1.0])
+assert len(got) == 1 and abs(got[0][0] - 4.3) < 0.01, got
+# and who comes in again after a breath does not cut what still rings
+t = np.arange(5 * band.SR) / band.SR
+x = 0.1 * np.sin(2 * np.pi * 330 * t)
+ev = [band.Struck([0.2, 2.0, 64, 80]), band.Struck([2.3, 3.6, 64, 80])]
+assert not band.leaps(band.gentle(np.stack([x, x], 1), ev), [e[0] + band.PRE for e in ev])
+t = "<region>\nsample=a_v1_.wav\nlokey=1\nlovel=0\nhivel=60\n<region>\nsample=a_v2_.wav\nlokey=1\nlovel=61\nhivel=127\n"
+assert (
+    band.without_crackle(t, "_v1_").split() == "<region> sample=a_v2_.wav lokey=1 lovel=0 hivel=127".split()
+)
+print("ok   an instrument that is cut in the middle of what it holds")
+
 # the first note of a phrase of bows is started long before, because it opens slowly: it still has to reach the next one
 song = band.Song("joined", bpm=120, meter=(4, 4), bars=2)
 song.play("violins", "(c5:2 d5 | e5:2 f5)", 0)

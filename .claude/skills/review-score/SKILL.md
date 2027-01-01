@@ -57,6 +57,8 @@ For an arrangement (`scores/adapted/<id>.json`; what is asked of it, in the `cre
 - Does the comment say something useful and true?
 - If it is played round and round (`round` in `piece.json`; the reason, in `python -m bt.orchestra rounds`): is that place the end of a phrase, does the beginning follow from it, is there time to breathe, and is it true whose the ending is?
 
+- An accompaniment of ours that was recorded: `python -m bt.orchestra try <id>` without anything under `LOOK AT THIS`, or each line of it explained. It listens to each instrument alone and from beginning to end (leaps, notes cut dead, hiss, holes), and that is what a person cannot do for the whole catalogue.
+
 ## 5. Report
 
 One line for each piece: **fit**, **fit with remarks** or **not fit**. Below, only what has to change: bar, what happens and how to fix it. Always say what was looked at and what was not: nobody has heard the piece until a person does.

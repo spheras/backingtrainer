@@ -57,7 +57,7 @@ def write(s, _):
         20,
     )
     p("cellos", legato("pp < g2:3 | d3:3 | b2:3 | p d3:3 | a2:3 | d3:2 c3:1 | a2:2 d3:1 | > g2:2.8 r:.2"), 20)
-    p("basses_pizz", "pp g1:3 | r | g1:3 | r | a1:3 | r | d2:3 | g1:3", 20)
+    p("basses_pizz", "mf g1:3 | r | g1:3 | r | a1:3 | r | d2:3 | g1:3", 20, level=0.24)
     p(
         "clarinet",
         "pp < (g4:3 | p b3:2 d4:1 | d4:3 | c4:2 f#4:1 | > f#4:2 d4:1) | pp < (d4:1 e4 f#4 | p a4:2 c5:1 | > b4:2.7) r:.3",
