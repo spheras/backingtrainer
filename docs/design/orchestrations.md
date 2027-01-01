@@ -122,8 +122,8 @@ First what is most known and most worth playing on a flute, in order of importan
 
 | | Pieces |
 |---|---|
-| Written | `greensleeves`, `londonderry`, `canon-pachelbel`, `amazing-grace`, `la-manana`, `rey-montana`, `largo-nuevo-mundo`, `jesus-alegria`, `noche-de-paz`, `adeste`, `campana-sobre-campana`, `scarborough-fair`, `oda-alegria`, `nana-brahms`, `minueto-sol`, `when-the-saints`, `swan-lake-theme`, `habanera`, `blue-danube`, `allegretto-beethoven`, `emperor-hymn`, `barcarolle`, `pomp-and-circumstance`, `spring-vivaldi`, `sleeping-beauty-waltz`, `la-donna-e-mobile`, `surprise-haydn`, `toreador`, `radetzky`, `libiamo`, `papageno`, `little-night-music`, `hungarian-dance` |
-| Next, in this order | `william-tell`, `turkish-march`, `can-can`, `over-the-waves`, `kalinka`, `para-elisa` |
+| Written | `greensleeves`, `londonderry`, `canon-pachelbel`, `amazing-grace`, `la-manana`, `rey-montana`, `largo-nuevo-mundo`, `jesus-alegria`, `noche-de-paz`, `adeste`, `campana-sobre-campana`, `scarborough-fair`, `oda-alegria`, `nana-brahms`, `minueto-sol`, `when-the-saints`, `swan-lake-theme`, `habanera`, `blue-danube`, `allegretto-beethoven`, `emperor-hymn`, `barcarolle`, `pomp-and-circumstance`, `spring-vivaldi`, `sleeping-beauty-waltz`, `la-donna-e-mobile`, `surprise-haydn`, `toreador`, `radetzky`, `libiamo`, `papageno`, `little-night-music`, `hungarian-dance`, `william-tell`, `turkish-march`, `can-can`, `over-the-waves`, `kalinka` |
+| Next, in this order | `para-elisa`, `funiculi`, `santa-lucia`, `sakura`, `hava-nagila` |
 | After them | the rest of *Great melodies* and *Songs of the world*; *Ireland and Scotland* and *Dances* (small bands, and not an orchestra); *Christmas*, before December; *Early music* (period instruments) |
 | At the end, if at all | *Party*, *Warm-ups*, *First steps* |
 

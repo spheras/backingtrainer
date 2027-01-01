@@ -613,7 +613,7 @@ LIST = [
         100,
         "Rondo alla turca · piano sonata K. 331",
         "In Mozart’s Vienna, bands with drums, cymbals and bells in the Turkish manner were all the fashion. The groups of four quick notes are the flourish: learn them slowly.",
-        dict(by="Wolfgang Amadeus Mozart"),
+        dict(by="Wolfgang Amadeus Mozart", tail=4),
     ),
     (
         "allegretto-beethoven",
@@ -657,7 +657,7 @@ LIST = [
         144,
         "From Orpheus in the Underworld",
         "The gods get bored on their mountain, go down to hell and dance this. Saint-Saëns made his tortoises dance it too, very, very slowly: try both.",
-        dict(by="Jacques Offenbach"),
+        dict(by="Jacques Offenbach", tail=4),
     ),
     (
         "william-tell",
@@ -668,7 +668,7 @@ LIST = [
         144,
         "The gallop of the overture",
         "William Tell is the archer who shot an apple from his son’s head. The horses gallop with two short notes and one long: say “ta-ka-ta” with the tongue.",
-        dict(by="Gioachino Rossini"),
+        dict(by="Gioachino Rossini", tail=2),
     ),
     (
         "la-donna-e-mobile",
@@ -745,7 +745,7 @@ LIST = [
         108,
         "Ivan Larionov · Russia, 1860",
         "Kalinka is a bush with red berries. The verse is slow and wide, and the refrain is danced faster and faster until nobody can go on: begin slowly, and turn up the speed each time.",
-        dict(by="Ivan Larionov"),
+        dict(by="Ivan Larionov", tail=2),
     ),
     (
         "libiamo",
@@ -910,7 +910,7 @@ LIST = [
         176,
         "Sobre las olas · Juventino Rosas, 1888",
         "The most famous waltz of Mexico. Many people believed that it came from Vienna, and it was by a young Otomí violinist.",
-        dict(by="Juventino Rosas"),
+        dict(by="Juventino Rosas", tail=4),
     ),
     (
         "song-of-the-birds",
