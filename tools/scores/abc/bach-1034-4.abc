@@ -1,0 +1,38 @@
+X:1
+T:Sonata BWV 1034, 4
+M:3/4
+L:1/16
+K:Em
+% From a copy of flute and bass on one pair of staves; the trills it writes out note by note are signs again, and the long notes that go on over the bar line are tied.
+V:1
+ z2e^d e2B2 EFGA | B2!,!e^d e2B2 EFGA | B4z2GA B2e2 | e2^d2z2de f2a2 | a2!,!gf g2e2 cdea | fgfe dcBA Bcdg |
+ ecA^G ABcd ecBA | e!,!BGF GAB^d eBAG | ceFE FGAB cAGF | ^dfBA B^cde fdcB!,! | a6b2 g4 | g2f2 Tf6e2 |
+ e2B2 B2B2 B2B2 | B!,!edc BcAB GAFG | E2e2 e2e2 e2e2 | e!,!a^gf efde ^cdBc | A2a2 a2a2 a2a2 | a!,!d'^c'b abga fgef |
+ d2d'c' d'2=f2zefd | e2c'b c'2e2zdec | d2!,!ba b2d2zcdB | c2ag a2c2zBcA | B2gf g2z6 | z2gf g2z6 |
+ z2gf g2z6 | z2gf g2z6 | z2GF GABc de=fb | e!,!dcB ABcd efgc' | fedc Bcde fgad' | geac' fdgb ecfa |
+ d!,!Beg cAdf BGce | AFBd GEAc FDGB | EAGF GFED c3c | c4!,! cBAB cdef | gf/e/dc B4 TA3G | G2!,!gf g2d2 GABc |
+ d2GA Bcd2 GABc | d4!,! dcBA ^GFGB | e4 ed^cB ^A^GAc | g4!,! gfed ^cBc^a | b3e d4 T^c3B |[1 B12 :|[2 B12 |]|: z2Bc B2f2 d'c'ba |
+ ^gdBd gbge cc'a=g | =f!,!afe dc'ba eba^g | a2AB A2e2 c'bag | fcAc fafd Bbgf | e!,!ged cbag dagf | g4z2Bc d2g2 |
+ g2f2z2FG A2d2 | d2c2z2cd e2a2 | a2g2 E2GA B2e2 | e2d2z2f2 gfed | g2e'2z2g2 agfe | f2d'2z2d2 ed^cB |
+ e2^c'2z2e2 fed^c | dbag fgef de^cd | B2B2 B2B2 B2B2 | B!,!e^d^c B=cAB GAFG | E2e2 e2e2 e2e2 | e!,!a^gf efde ^cdBc |
+ A2a2 a2a2 a2a2 | a!,!d'^c'b abga fgef | d2d'2 d'2d'2 d'2d'2 | d'c'ba gafg efde | c!,!bag fgef decd | Bagf efde cdBc |
+ Agfe ^de^cd B=cAB | G2!,!e^d e2z6 | z2e^d e2z6 | z2e^d e2z6 | z2e^d e2z6 | z2E^D EFGA Bcd=f |
+ ecA^G ABcd efgb | a!,!f^d^c defg ab^c'^d' | e'c'fa d'beg c'adf | bgce afB^d geAc | f!,!dGB ecFA dBEG | cA^DF BGDE A3A |
+ A4 AGFG AB^c^d | e!,!^d/^c/Ba g4 Tf3e | e2e'^d' e'2b2 efga | b2!,!ef gab2 ef^ga | b4 bdcB cBce | a4!,! aG=FE FEFA |
+ ^D4 DEFG AcB^A | B3!,!g G4 TF3E | E12 :|
+V:2
+ E,4z8 | E,,4z8 | z2E,^D, E,2B,,2 E,,F,,G,,A,, | B,,2B,A, B,2F,2 E,^D,^C,B,, | E,4z2G,2 A,2C,2 | D,4z2F,2 G,2B,,2 |
+ C,4z2A,,2 F,,2A,,2 | B,,4z2G,,2 E,,2G,,2 | A,,2B,,2 A,,2G,,2 F,,2G,,A,, | B,,2^C,2 ^D,2E,2 D,2E,2 | ^D,2B,A, B,2D,2 E,G,A,B, | C2A,2 B,2A,2 B,2B,,2 |
+ E,4z8 | z2E,2 E,2E,2 E,2E,2 | E,A,^G,F, E,F,D,E, ^C,D,B,,C, | A,,2A,2 A,2A,2 A,2A,2 | A,D^CB, A,B,G,A, F,G,E,F, | D,2D2 D2D2 D2D2 |
+ DGFE DECD B,CA,B, | C=FED CDB,C A,B,G,A, | B,EDC B,CA,B, G,A,F,G, | A,DCB, A,B,G,A, F,G,E,F, | G,2z4F,2 G,F,E,D, | E,2C2z2E,2 =F,E,D,C, |
+ D,2B,2z2B,,2 C,B,,A,,G,, | C,2A,2z2C,2 D,C,B,,A,, | B,,2G,2z2D,2 B,,2G,,2 | C,2A,2z2E,2 C,2A,,2 | D,2B,2z2F,2 D,2B,,2 | E,2C2 D2B,2 C2A,2 |
+ B,2G,2 A,2F,2 G,2E,2 | F,2D,2 E,2C,2 D,2B,,2 | C,2A,,2 B,,2G,,2 A,,G,,F,,E,, | D,,2A,G, A,2F,2 D,2C,2 | B,,2C,2 D,2C,2 D,2D,,2 | G,,4z8 |
+ F,,4z8 | E,,2B,A, B,2^G,2 E,2D,2 | ^C,2G,F, G,2E,2 C,2B,,2 | ^A,,2E,D, E,2^C,2 A,,2F,,2 | D,2B,,2 F,4 F,,4 |[1 B,,12 :|[2 B,,2B,A, B,2G,2 F,E,D,^C, |]|: B,,4z2D,2 B,,2D,2 |
+ E,2^G,2 E,2G,2 A,2C2 | A,2C2 =F2D2 E2E,2 | A,4z2C2 A,2C2 | D2F,2 D,2F,2 G,2B,2 | G,2B,2 E2C2 D2D,2 | z2G,F, G,2D,2 G,,A,,B,,C, |
+ D,2DC D2A,2 D,E,F,G, | A,2A,^G, A,2E,2 A,,B,,C,D, | E,2E^Dz2B,2 E,F,G,A, | B,2B,^A, B,2z6 | z2B,^A, B,2z6 | z2B,^A, B,2z6 |
+ z2B,^A, B,2z6 | z2B,,2 B,,2B,,2 B,,2B,,2 | B,,E,^D,^C, B,,=C,A,,B,, G,,A,,F,,G,, | E,,2E,2 E,2E,2 E,2E,2 | E,A,^G,F, E,F,D,E, ^C,D,B,,C, | A,,2A,2 A,2A,2 A,2A,2 |
+ A,D^CB, A,B,G,A, F,G,E,F, | D,2D2 D2D2 D2D2 | DGFE DECD B,CA,B, | G,2GF E2z4G,2 | A,2FE D2z4F,2 | G,2ED C2z4E,2 |
+ F,2^D^C B,2z4^D,2 | E,2z4B,,2 C,B,,A,,G,, | C,2A,2z2C,2 D,C,B,,A,, | B,,2G,2z2G,,2 A,,G,,F,,E,, | A,,2F,2z2A,,2 B,,A,,G,,F,, | G,,2E,2z2E,2 ^G,,2B,,2 |
+ C,2A,2z2A,2 C,2E,2 | F,2A,,2z2^D,2 F,2A,2 | G,2A,2 B,2C2 A,2B,2 | G,2A,2 F,2G,2 E,2F,2 | D,2E,2 C,2D,2 B,,2C,2 | A,,2B,,2 G,,2A,,G,, F,,E,,^D,,E,, |
+ ^D,,2B,A, B,2^D,2 F,2A,,2 | G,,2A,,2 B,,2A,,2 B,,2B,,2 | E,,4z8 | D,,4z8 | C,,2A,^G, A,2z6 | =F,,2A,^G, A,2z6 |
+ A,,2F,E, F,2^D,2 B,,2F,,2 | G,,2E,,2 B,,4 B,,4 | E,,12 :|

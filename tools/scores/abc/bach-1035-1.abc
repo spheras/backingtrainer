@@ -1,0 +1,16 @@
+X:1
+T:Sonata BWV 1035, 1
+M:4/4
+L:1/16
+K:E
+% From a copy of flute and bass on one pair of staves; the trills it writes out note by note are signs again.
+V:1
+ B4 Bc/d/e/f/g f{e}d{c}B2z4 | B4 B/c/d/e/f/g/a g/f/ee2z=d2c/B/ | cfde AG/F/Ge TG2F2zBdf | a/g/f{f}g2 g/f/e/d/cd/e/ B2^A2zdf^a | {b}c'/b/^a{a}b2!,! b/a/g/f/e/d/e e2TF2 F/^A/G/F/G/A/B/c/ | d/B/c/d/e/g/f/e/ b2b/^a/b (3bed(3efg {=a}(3gfe(3ede |
+ (3c'ed(3efg (3gfe(3ede {f}d'2!,!d'/c'/b/^a/ {a}g3a/b/ | ^ef/c/d/^A/B/=e/ {d}c3B B4z4 | f4!,! f/a/g/f/e/d/c/B/ B/A/G/A/G2zB2c/=d/ | E4 E/A/G/F/G/A/B/c/ =d/c/B{B}c2z4 | g4!,! g/b/^a/g/f/^e/d/c/ B^A/B/A2zc2d/=e/ | F4 F/B/^A/G/A/B/c/d/ e/d/c{c}d2z^a2b/c'/ |
+ b^^f^^fg gbb=d {e}d/c/^B{B}c2zb2a/g/ | a^eef faac {d}c/^B/^A{A}B2z/f/g/a/g3/2f/ | (3ec^B(3cde {f}(3ecB(3c=BA (3fAG(3ABc {d}(3cBA(3BAG | (3ged(3efg (3gfe(3edc ^abB2!,! B/d/c/B/c/d/e/f/ | g/b/a/g/f/e/a/f/ Td3e e4z2=c2 | =c/B/^A{A}B2z2B2 g3/2a//b//b2z2=f2 |
+ =f/e/de2z2e2 c'3/2d'//e'//e'2 e'/d'/c'/b/^a/g/^f/e/ | d/f/a/c'/b3/2A/ G2F/G/F/E/ HE8 |]
+V:2
+ E,2F,2 G,2E,2 B,3A,/G,/ F,E,D,C, | D,2B,,2 C,2D,2 E,3G,/F,/ G,2E,2 | A,2G,2 F,2E,2 B,3B,,/C,/ D,2B,,2 | E,3E,,/D,,/ E,,2E,2 F,3F,,/E,,/ F,,2F,2 | G,3G,,/F,,/ G,,2G,2 ^A,3^A,,/G,,/ A,,2F,,2 | B,,2G,2 F,2F,,2 G,,2G,2z2G,,2 |
+ ^A,,2^A,2z2A,,2 B,,2B,2 E,2^E,2 | F,2E,2 F,2F,,2 B,,3D,/C,/ D,E,F,G, | A,2F,2 D,2B,,2 E,3B,/C/ =D2B,2 | G,A,B,A, G,2E,2 A,3B,/C/ B,A,G,F, | ^E,2G,2 E,2C,2 F,3C/D/ E2C2 | ^A,B,CB, A,2G,2 ^^F,3G,/A,/ D,2^^F,2 |
+ G,4z2F,2 ^E,3F,/G,/ C,2E,2 | F,4z2E,2 D,3E,/F,/ ^B,,2G,,2 | C,2C2z2C,2 D,2D2z2D,2 | E,2E2z2E,2 E,2D,3/2C,/ D,2B,,2 | E,2A,2 B,2B,,2 E,3E/D/ E2E,2 | D,3D/C/ D2D,2 =D,3=D/C/ D2D,2 |
+ C,3C/B,/ C2G,2 ^A,3^A,,/G,,/ A,,2C,2 | F,2G,3/2A,/ B,2B,,2 E,8 |]

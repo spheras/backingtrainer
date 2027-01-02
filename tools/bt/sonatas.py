@@ -221,6 +221,121 @@ LIST += [
     ]
 ]
 
+BACH2 = "Work in the public domain. Flute and bass from the copy of BWV 1034 in the PDMX collection (CC0). Our own keyboard part, CC BY-SA 4.0."
+LIST += [
+    dict(
+        composer="Johann Sebastian Bach",
+        collection="Sonatas",
+        rights=BACH2,
+        palette=("#2b2440", "#b06a4a", "#f3e3cf"),
+        ambience="stars",
+        id=f"bach-1034-{k}",
+        abc=f"bach-1034-{k}",
+        title=f"Sonata in E minor · {k}",
+        subtitle=f"BWV 1034 · {name}",
+        bpm=bpm,
+        beat=1,
+        light=light,
+        about=about,
+        levels=levels,
+        low="vc",
+        key="G" if k == 3 else "e",
+    )
+    for k, name, bpm, light, levels, about in [
+        (
+            1,
+            "Adagio ma non tanto",
+            50,
+            0,
+            [(4, 2), (4, 1), (4, 2), (4, 3), (4, 2), (5, 3), (5, 2)],
+            "Two voices that never stop: you, and a bass that walks underneath with the same seriousness. Most notes are semiquavers, but slow ones, and each has somewhere to go: look for the one that every group leans towards. In the long notes the cello has the tune.",
+        ),
+        (
+            2,
+            "Allegro",
+            92,
+            1,
+            [(14, 2), (9, 3), (9, 2), (8, 2), (8, 3), (10, 2), (12, 3)],
+            "The flute and the bass chase each other with the same theme. From bar 16 come broken chords with one note that stays still: let it be quiet, and the others will draw the line. It is long and there is little room for air, so learn where to breathe along with the notes.",
+        ),
+        (
+            3,
+            "Andante",
+            63,
+            0,
+            [(6, 2), (6, 1), (12, 2), (18, 3), (6, 1), (7, 2)],
+            "One of the most beautiful slow movements there are for the flute. The bass repeats the same calm steps again and again, and over them you sing without hurry. The first note lasts a whole bar: start it softly and let it grow until it turns into the next.",
+        ),
+        (
+            4,
+            "Allegro",
+            112,
+            1,
+            [(12, 2), (30, 3), (12, 2), (30, 3), (16, 2), (30, 3), (16, 2), (40, 3)],
+            "A fiery ending, with repeats. When your note is repeated over and over, the tune has gone down to the bass: play lightly and listen to it, and when the bass stays still it is your turn. Short scales, clear tongue, and never louder than comfortable.",
+        ),
+    ]
+]
+
+LIST += [
+    dict(
+        composer="Johann Sebastian Bach",
+        collection="Sonatas",
+        rights=BACH2.replace("1034", "1035"),
+        palette=("#4b2f1a", "#cf9a52", "#fbeed6"),
+        ambience="petals",
+        id=f"bach-1035-{k}",
+        abc=f"bach-1035-{k}",
+        title=f"Sonata in E · {k}",
+        subtitle=f"BWV 1035 · {name}",
+        bpm=bpm,
+        beat=beat,
+        light=light,
+        about=about,
+        levels=levels,
+        low="vc",
+        key="c#" if k == 3 else "E",
+    )
+    for k, name, bpm, beat, light, levels, about in [
+        (
+            1,
+            "Adagio ma non tanto",
+            44,
+            1,
+            0,
+            [(4, 2), (4, 3), (4, 2), (2, 1), (4, 2), (2, 3)],
+            "A slow song covered in ornaments, all written out. Say first only the long notes, with the pulse, and you will hear how simple the tune is; then let the quick ones hang from them like ribbons. The small notes lean on the beat and melt into the next.",
+        ),
+        (
+            2,
+            "Allegro",
+            108,
+            1,
+            1,
+            [(33, 2), (32, 3), (24, 2), (24, 3), (24, 2), (60, 3)],
+            "A cheerful country dance in two parts, each played twice. The repeated note at the beginning is the call: short, and with a smile. The second part wanders through other keys and comes home to the opening tune.",
+        ),
+        (
+            3,
+            "Siciliano",
+            66,
+            1.5,
+            0,
+            [(12, 1), (12, 2), (16, 1), (20, 2)],
+            "A shepherds’ dance in C sharp minor, and a secret: the bass plays your tune one bar after you. Rock gently, long and short, and wait for the cello as if somebody were answering you from the other side of the valley.",
+        ),
+        (
+            4,
+            "Allegro assai",
+            96,
+            1,
+            1,
+            [(27, 2), (27, 3), (27, 2), (40, 3)],
+            "The farewell, lively and full of sudden turns: semiquavers, quavers and little trills that push one another. In bars 6, 7 and 8 the bass plays alone: count and come in on time, on the second half of the bar.",
+        ),
+    ]
+]
+
 
 def one(o):
     head, raw = copied.read(HERE / f"{o['abc']}.abc")

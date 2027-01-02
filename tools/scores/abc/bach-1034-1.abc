@@ -1,0 +1,18 @@
+X:1
+T:Sonata BWV 1034, 1
+M:4/4
+L:1/16
+K:Em
+% From a copy of flute and bass on one pair of staves; the trills it writes out note by note are signs again, and the long notes that go on over the bar line are tied.
+V:1
+ z2BG EGc2 c^DEB FAGF | G!,!EGB eBg2 gBce Agfe | ^d2B2z2ge ceA2 Acde | fBa2 agaf g3!,!a Ta3g/a/ | b16- | b2bg afge B2af gef^d |
+ A2!,!c'a bgaf ^dfge fdec | ^GAcA B=GAF ^deEA TF3E | E2!,!BG EGc2 cEFA DcBA | B2dB GBe2 eB^ce Fedc | d2!,!B2 g3d e^cA4dF | GE^A2 ABAB ^cde2 ecdB |
+ ^c2F2!,! f12- | f2^A^c Bdce gfce dfeg | b^ad'f geA^c GFbd ecF^A | E!,!Dge fde^c ^abBe Tc3B | B2DE GFca cB^de AE^DF | A!,!FGB dc=fd' fe^ga dA^GB |
+ dBce Ac=f2 fABd Gfed | e2!,!ge cea2 aefa Bagf | g2g'b c'adf cBe'g afBd | AGc'e =fd^GB d!,!c^DF E=GFA | cBFA GBAc e^dAc Bedf | a!,!fge c'3g afd2 d2gB |
+ cA^d2 dede fga2 afge | f!,!^dB2z2b2 b8 | b2^df egfa cBfa gbac' | e!,!^dc'a bgaf dege =f=dec | ^GAcA B=GAF ^deEA TF3E | HE8z8 |]
+V:2
+ E,,2F,,2 G,,2A,,2 B,,2^C,2 ^D,2B,,2 | E,2F,2 G,2E,2 A,2B,2 C2A,2 | B,2A,2 G,2E,2 A,2G,2 F,2E,2 | ^D,2F,2 D,2B,,2 E,2=D,2 C,4 | B,,2B,G, A,F,G,E, B,,2A,F, G,E,F,^D, | A,,2G,,2 F,,2E,,2 ^D,,2B,,2 E,,2A,,2 |
+ F,,2^D,2 G,,2C,2 B,,2B,G, A,F,G,E, | C2A,2 ^D,2B,,2 G,,2C,2 A,,2B,,2 | E,,4z2E,2 F,2A,2 F,2D,2 | G,4z2G,2 ^C,2E,2 ^A,,2F,2 | B,,2B,G, E,G,^C2 CE,F,A, D,F,B,2 | B,2G,E, ^C,E,G,2 G,B,,C,E, ^A,,C,F,2 |
+ F,2F,,^A,, ^G,,B,,A,,^C, E,D,A,,C, B,,D,C,E, | G,F,E,2 D,2E,2 ^C,2G,2 F,2G,2 | F,,2B,,2 E,,2^C,2 D,,2D,2 C,2^A,2 | B,2E,2 D,2^C,2 D,2E,2 F,2F,,2 | B,,2B,4A,2 G,2G,,4F,,2 | E,,2E4D2 C2C,4B,,2 |
+ A,,4z2A,2 B,2D2 B,2G,2 | C4z2C2 F,2A,2 ^D,2B,2 | E,2E,,2 A,,2F,2 G,,2G,2 F,2D,2 | E,2A,2 D,2E,2 A,,2F,,2 G,,2A,,2 | ^D,,2^D,2 E,2F,2 B,,2F,2 G,2A,2 | ^D,2EC A,CF2 FA,B,D G,B,E2 |
+ E2CA, F,A,C2 CE,F,A, ^D,F,B,2 | B,2B,,^D, ^C,E,D,F, A,G,D,F, E,G,F,A, | CB,A,2 G,2A,2 ^D,2C2 B,2C2 | B,,2F,2 ^D,2B,,2 G,,2E,2 A,2^G,2 | C2A,2 ^D2B,2 G,2C,2 A,,2B,,2 | E,,8z8 |]
