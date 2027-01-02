@@ -1,0 +1,20 @@
+{
+  "format": "tutti-library",
+  "schema": 1,
+  "id": "tutti",
+  "name": "Tutti Academy",
+  "about": "The pieces that come with Tutti Academy, which any instrument can play.",
+  "by": "Tutti Academy",
+  "contact": "https://github.com/tutti-academy/tutti-academy.github.io/issues",
+  "languages": [
+    "en",
+    "es"
+  ],
+  "licence": "GPL-3.0-only",
+  "instruments": [
+    "Flute"
+  ],
+  "updated": "2027-01-02",
+  "revision": "aaf3d72c16a8",
+  "pieces": 333
+}

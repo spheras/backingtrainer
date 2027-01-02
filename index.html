@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta http-equiv="Content-Security-Policy" content="default-src &#39;self&#39;; script-src &#39;self&#39; &#39;wasm-unsafe-eval&#39; blob:; style-src &#39;self&#39; &#39;unsafe-inline&#39;; font-src &#39;self&#39; data:; img-src &#39;self&#39; data: blob:; media-src &#39;self&#39; blob:; connect-src &#39;self&#39; https: http://localhost:* http://127.0.0.1:*; object-src &#39;none&#39;; base-uri &#39;none&#39;; form-action &#39;none&#39;">
+
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no" />
+    <meta name="theme-color" content="#0f1424" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <link rel="icon" href="./icons/favicon.png" type="image/png" />
+    <link rel="apple-touch-icon" href="./icons/icon-180.png" />
+    <link rel="preload" as="image" href="./icons/splash-stand.webp" fetchpriority="high" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Tutti Academy</title>
+    <meta
+      name="description"
+      content="An academy in your pocket: choose a teacher, read the score, and the band plays with you. For the flute, and more instruments to come. Free, open source, no account, works offline."
+    />
+    <style>html,body{background:#0f1424;margin:0}#splash{z-index:1000;background:#0f1424;flex-direction:column;justify-content:center;align-items:center;transition:opacity .45s;display:flex;position:fixed;inset:0;overflow:hidden}#splash:before{content:"";background:radial-gradient(75vmax 60vmax at 50% 42%,#3d5599 0%,#232f5e 38%,#0f1424 78%);animation:.6s both sp-in;position:absolute;inset:0}#splash .pic{width:min(68vw,38vh,380px);position:relative}#splash .pic:after{content:"";padding-top:128.75%;display:block}#splash img{height:auto;position:absolute}#splash .st{width:99.72%;animation:.6s cubic-bezier(.2,.8,.2,1) both sp-up;top:20.5%;left:0%}#splash .bo{width:82.36%;animation:.55s cubic-bezier(.3,1.3,.5,1) .4s both sp-book;top:24.81%;left:8.75%}#splash .pl{width:30.14%;animation:.45s cubic-bezier(.3,1.7,.5,1) .9s both sp-play;top:34.41%;left:37.36%}#splash .ca{width:78.06%;animation:.6s cubic-bezier(.3,1.2,.5,1) 1.25s both sp-cap;top:.65%;left:10.97%}#splash .word{fill:#f7f0e1;width:min(44vw,27vh,236px);margin-top:min(3vh,26px);animation:.8s cubic-bezier(.2,.8,.2,1) .25s both sp-up;position:relative}#splash .staff{width:min(46vw,34vh,250px);margin-top:min(3.4vh,26px);animation:.6s .3s both sp-in;position:relative;overflow:visible}#splash .staff path{stroke:#f7f0e152;stroke-width:1px}#splash .staff g{fill:#ff7a59;animation:sp-note 2.6s calc(.45s + var(--n) * .2s) cubic-bezier(.3, 0, .3, 1) infinite both}#splash.gone{opacity:0}@keyframes sp-in{0%{opacity:0}}@keyframes sp-up{0%{opacity:0;transform:translateY(26px)}}@keyframes sp-book{0%{opacity:0;transform:translateY(-34%)}50%{opacity:1}}@keyframes sp-play{0%{opacity:0;transform:scale(.3)}50%{opacity:1}}@keyframes sp-cap{0%{opacity:0;transform:translateY(-46%)rotate(-9deg)}45%{opacity:1}}@keyframes sp-note{0%{opacity:0;transform:translateY(-7px)}14%,68%{opacity:1;transform:none}82%,to{opacity:0;transform:none}}@media (prefers-reduced-motion:reduce){#splash *{animation:none!important}}#late{z-index:1001;color:#f7f0e1;text-align:center;visibility:hidden;background:#0f1424;padding:30vh 8% 0;font:18px/1.5 sans-serif;animation:0s 20s forwards late;position:fixed;inset:0}#app:not(:empty)+#late{display:none}@keyframes late{to{visibility:visible}}</style>
+    <script type="module" crossorigin src="./assets/index-MZMCItj0.js"></script>
+  <link rel="manifest" href="./manifest.webmanifest"></head>
+  <body>
+    <div id="splash" role="img" aria-label="Tutti Academy">
+      <!-- Four pieces that come together (tools/bt/icon.py says where each one goes) -->
+      <div class="pic">
+        <img class="st" src="./icons/splash-stand.webp" width="718" height="691" alt="" decoding="sync" />
+        <img class="bo" src="./icons/splash-book.webp" width="593" height="391" alt="" decoding="sync" />
+        <img class="pl" src="./icons/splash-play.webp" width="217" height="236" alt="" decoding="sync" />
+        <img class="ca" src="./icons/splash-cap.webp" width="562" height="306" alt="" decoding="sync" />
+      </div>
+      <!-- The name in Gabarito, already drawn: the font would come later -->
+      <svg class="word" viewBox="0 0 436 226" aria-hidden="true">
+        <path
+          transform="scale(2)"
+          d="M21.1 80V18.8H35.8V80ZM0.9 26V11.9H56.4V26ZM79.1 81.2Q73.7 81.2 70.3 79.6Q67 78 65.1 75.1Q63.3 72.3 62.7 68.7Q62 65 62 60.9V31.1H76.6V60.1Q76.6 64.2 78.3 65.6Q80 66.9 82.5 66.9Q84.7 66.9 86.8 66.2Q88.9 65.4 90.9 63.9Q92.9 62.5 94.5 60.4L97 67.8H92.9V31.1H107.6V80H96.7L93.7 70.3L98.7 70.7Q96.3 73.5 93.2 75.9Q90 78.4 86.5 79.8Q83 81.2 79.1 81.2ZM139.9 80.8Q131.8 80.8 127.1 76.8Q122.5 72.8 122.5 63.7V31.7L122.3 31.1L125.3 19.3H137.1V60.5Q137.1 63.9 138.7 65.4Q140.3 66.8 142.9 66.8Q144.4 66.8 145.7 66.6Q147.1 66.3 148 66V79.7Q146.3 80.2 144.3 80.5Q142.4 80.8 139.9 80.8ZM114.9 44.5V31.1H148V44.5ZM179.6 80.8Q171.5 80.8 166.8 76.8Q162.2 72.8 162.2 63.7V31.7L162 31.1L165 19.3H176.8V60.5Q176.8 63.9 178.4 65.4Q180 66.8 182.6 66.8Q184.1 66.8 185.4 66.6Q186.8 66.3 187.7 66V79.7Q186 80.2 184 80.5Q182.1 80.8 179.6 80.8ZM154.6 44.5V31.1H187.7V44.5ZM212.2 80H197.6V31.1H212.2ZM196.3 15.7Q196.3 11.8 198.6 9.4Q201 7 204.9 7Q208.8 7 211.1 9.4Q213.5 11.8 213.5 15.7Q213.5 19.5 211.1 21.8Q208.8 24.2 204.9 24.2Q201 24.2 198.6 21.8Q196.3 19.5 196.3 15.7Z"
+        />
+        <path
+          transform="translate(0 172) scale(0.649)"
+          d="M15.6 54.1H49.2V66.3H15.6ZM1.4 80 25.6 11.9H40.9L64.3 80H51.1L31.4 20.9H35.2L14.6 80ZM136.6 81.2Q126.1 81.2 118.4 76.6Q110.6 72.1 106.3 64.1Q102.1 56.2 102.1 46Q102.1 38.3 104.6 31.9Q107.2 25.4 111.8 20.7Q116.5 16 122.8 13.4Q129.1 10.8 136.6 10.8Q148.5 10.8 156.1 15.9Q163.7 21 168 30.1L155.8 34.5Q152.1 28.5 147.4 26Q142.7 23.5 136.6 23.5Q130.5 23.5 125.8 26.3Q121 29.2 118.2 34.2Q115.5 39.3 115.5 46Q115.5 52.6 118.2 57.7Q121 62.8 125.8 65.6Q130.5 68.5 136.6 68.5Q142.7 68.5 147.4 66Q152.1 63.5 155.8 57.5L168 61.9Q163.7 71 156.1 76.1Q148.5 81.2 136.6 81.2ZM219.3 54.1H252.9V66.3H219.3ZM205.1 80 229.3 11.9H244.6L268 80H254.8L235.1 20.9H238.9L218.3 80ZM310.2 80V11.9H333.6Q343.9 11.9 351.6 16Q359.2 20.1 363.5 27.7Q367.7 35.3 367.7 46Q367.7 56.8 363.4 64.4Q359.2 72 351.5 76Q343.8 80 333.5 80ZM323.3 71.9 318.4 67.5H332.6Q338.9 67.5 343.7 65.2Q348.6 62.9 351.4 58.2Q354.2 53.5 354.2 46Q354.2 38.8 351.5 34Q348.7 29.2 343.8 26.8Q339 24.4 332.7 24.4H317.7L323.3 20.4ZM420.1 52.1V39.6H447.9V52.1ZM419.8 24.3 424 19.3V72.1L419.3 67.5H453.6V80H410.9V11.9H453.6V24.3ZM494.8 80 507 11.9H518.7L535.8 59.5H535.4L552.5 11.9H564.2L576.4 80H563.1L558.2 48.9Q557.1 42.6 556.4 36.2Q555.6 29.9 555.2 23.6H558.8Q557.1 30.7 555.4 36.7Q553.8 42.6 551.6 48.8L540.7 79.1H530.5L519.6 48.8Q517.4 42.6 515.7 36.6Q514 30.7 512.4 23.6H515.9Q515.6 29.9 514.8 36.2Q514.1 42.6 513 48.9L508.1 80ZM645.8 48.8H639L657.6 11.9H671.9L647.7 58.2L648.9 49.8V80H635.8V49.8L636.8 58.2L612.8 11.9H627.3Z"
+        />
+      </svg>
+      <svg class="staff" viewBox="0 0 200 48" aria-hidden="true">
+        <path d="M0 8.5h200M0 16.5h200M0 24.5h200M0 32.5h200M0 40.5h200" />
+        <g style="--n: 0">
+          <ellipse cx="22" cy="40.5" rx="5.4" ry="4" transform="rotate(-20 22 40.5)" />
+          <rect x="25.7" y="15.5" width="1.6" height="24" />
+        </g>
+        <g style="--n: 1">
+          <ellipse cx="61" cy="32.5" rx="5.4" ry="4" transform="rotate(-20 61 32.5)" />
+          <rect x="64.7" y="7.5" width="1.6" height="24" />
+        </g>
+        <g style="--n: 2">
+          <ellipse cx="100" cy="36.5" rx="5.4" ry="4" transform="rotate(-20 100 36.5)" />
+          <rect x="103.7" y="11.5" width="1.6" height="24" />
+        </g>
+        <g style="--n: 3">
+          <ellipse cx="139" cy="28.5" rx="5.4" ry="4" transform="rotate(-20 139 28.5)" />
+          <rect x="142.7" y="3.5" width="1.6" height="24" />
+        </g>
+        <g style="--n: 4">
+          <ellipse cx="178" cy="24.5" rx="5.4" ry="4" transform="rotate(-20 178 24.5)" />
+          <rect x="181.7" y="-0.5" width="1.6" height="24" />
+        </g>
+      </svg>
+    </div>
+    <link rel="stylesheet" crossorigin href="./assets/index-tGWS9mfD.css">
+    <div id="app"></div>
+    <div id="late">
+      <p lang="en">
+        Tutti Academy cannot open here. This browser is probably too old: it needs Chrome 95, Firefox 114 or
+        Safari 15.4, or a newer one. Updating the browser is usually enough, also on old tablets.
+      </p>
+      <p lang="es">
+        Tutti Academy no se puede abrir aquí. Es probable que este navegador sea demasiado antiguo: hace falta
+        Chrome 95, Firefox 114 o Safari 15.4, o uno más nuevo. Suele bastar con actualizar el navegador,
+        también en tablets viejas.
+      </p>
+    </div>
+  </body>
+</html>
