@@ -160,6 +160,67 @@ LIST = [
 ]
 LIST += shann.LIST
 
+BACH = "Work in the public domain. Flute and bass from the copy of BWV 1033 in E flat, for the recorder, in the PDMX collection (CC0), put back in its own key. Our own keyboard part, CC BY-SA 4.0."
+LIST += [
+    dict(
+        composer="Johann Sebastian Bach",
+        collection="Sonatas",
+        rights=BACH,
+        palette=("#16324a", "#c9953f", "#f4ead0"),
+        ambience="fireflies",
+        id=f"bach-1033-{k}",
+        abc=f"bach-1033-{k}",
+        title=f"Sonata in C · {k}",
+        subtitle=f"BWV 1033 · {name}",
+        bpm=bpm,
+        beat=1,
+        light=light,
+        about=about,
+        levels=levels,
+        low="vc",
+        key="a" if k == 3 else "C",
+        **more,
+    )
+    for k, name, bpm, light, levels, more, about in [
+        (
+            1,
+            "Andante – Presto",
+            58,
+            0,
+            [(9, 2), (1, 3), (8, 2), (6, 3), (2, 2)],
+            dict(tempo={(10, 2): 120, (25, 2): 66}),
+            "It begins as an improvisation, strolling up and down the chords, and in bar 10 it breaks into a run over a single bass note that lasts sixteen bars. In the Presto the tune hides in the notes that change: let the repeated ones go by lightly.",
+        ),
+        (
+            2,
+            "Allegro",
+            92,
+            1,
+            [(8, 2), (4, 3), (8, 2), (12, 2), (4, 3), (4, 2), (8, 3)],
+            {},
+            "Semiquavers from the first bar to the last, over a bass that swings from side to side: as good as any study, and much more fun. The turns around one note, as in the opening bar, have to come out as even as the steps. Learn it slowly, two bars at a time, up to the first note of the next one.",
+        ),
+        (
+            3,
+            "Adagio",
+            52,
+            0,
+            [(4, 1), (5, 2), (2, 1), (3, 2)],
+            {},
+            "The slow movement, in A minor, written out with all the ornaments that other composers left to the player. Find first the long notes, which carry the tune, and then let the quick ones fall between them without hurrying.",
+        ),
+        (
+            4,
+            "Minuets I and II",
+            126,
+            1,
+            [(16, 2), (16, 3), (16, 1), (20, 2), (20, 3), (16, 2)],
+            {},
+            "Two minuets to close: the first sunny, the second beginning in the shade of A minor, and then the first once more, without repeats. One long step to the bar. In the second, lean a little on the first quaver of each pair.",
+        ),
+    ]
+]
+
 
 def one(o):
     head, raw = copied.read(HERE / f"{o['abc']}.abc")

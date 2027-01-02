@@ -1,0 +1,24 @@
+X:1
+T:Sonata BWV 1033, 2
+M:3/4
+L:1/16
+K:C
+% From a copy in E flat for the recorder, three semitones lower. Bar 44: the e lasts until the f; the copy has a hole there.
+V:1
+ cGAB cBcd edce | dcBA GABc defd | eGAB cBcd edce | dcBA G4z4 | gfef gfed c_BAG | A_BcA F4z4 |
+ ag^fg agfe dcBA | BcdB G4z4 | ba^ga bag^f edcB | cBAB cded cBAG | AG^FE FAdc BAGB | AG^FE D4z4 |
+ dedc Bcde ^fgaf | gag^f efgf edcB | c!,!dcB ABcd e^fge | ^fgfe defg abc'a | b!,!g^fg c'gfg d'gfg | egc'g dgbg cgag |
+ d!,!gbg ag^fe dcBA | G2!,!AB cde^f g4 :|: gde^f gfga bagb | ag^fe defg abc'a | bde^f gfga bagb | ag^fe d4!,! def^g | ae^f^g agab c'bac' |
+ ba^g^f efga bc'd'b | c'e^f^g agab c'bac' | ba^g^f e4z4 | za^ga eag^f edcB | Acd^f ac'af dc'ba | b!,!g^fg dgfe dcBA |
+ GBce gbge cba^g | a8 agfe | dad'a eac'a faba | eac'a ba^g^f ed=fe | dcBA c8!,! | ca^fd Adfa c'bc'a |
+ bc'd'b f8!,! | fdBG DGBd fefd | ecde fdef ga_bg | a!,!gfg ac'ba d'c'ba | gfef gbag c'bag | fedc BAGA Bcde |
+ fde2- efef f3e/f/ | g!,!ece Acfc ecGc | dcAc ecGc fcFc | ecGc def4ed | cGce gc'ge c4!,! :|
+V:2
+ C,2G,2 E,2G,2 C,2G,2 | B,,2G,2 D,2G,2 B,,2G,2 | C,2G,2 E,2G,2 C,2G,2 | G,,2G,2 F,2G,2 D,2F,2 | E,2C,2 C,,2C,2 E,,2C,2 | F,,2C,2 A,,2C,2 G,,2C,2 |
+ ^F,,2D,2 D,,2D,2 F,,2D,2 | G,,2D,2 B,,2D,2 A,,2D,2 | ^G,,2B,,2 E,,2B,,2 =G,,2B,,2 | A,,2C,2 E,,2C,2 G,,2C,2 | ^F,,2A,,2 D,2^F,2 G,2G,,2 | D,2C,2 D,2E,2 D,2C,2 |
+ B,,2B,2 D,2B,2 B,,2B,2 | E,2B,2 G,2B,2 E,2B,2 | A,,2A,2 C,2A,2 A,,2A,2 | D,2A,2 ^F,2A,2 D,2A,2 | G,,2G,2 A,,2G,2 B,,2G,2 | C,2G,2 D,2G,2 E,2G,2 |
+ D,2G,2 C,2G,2 D,2^F,2 | G,,2G,2 D,2B,,2 G,,4 :|: G,,2D,2 B,,2D,2 G,,2D,2 | ^F,,2D,2 A,,2D,2 F,,2D,2 | G,,2D,2 B,,2D,2 G,,2D,2 | D,,2D,2 C,2D,2 B,,2D,2 | A,,2E,2 C,2E,2 A,,2E,2 |
+ ^G,,2E,2 B,,2E,2 G,,2E,2 | A,,2E,2 C,2E,2 A,,2E,2 | E,,2E,2 B,,2E,2 D,2E,2 | C,2E,2 A,,2E,2 G,,2E,2 | ^F,,2D,2 D,,2D,2 F,,2D,2 | G,,2D,2 B,,2D,2 G,,2D,2 |
+ E,,2C,2 C,,2C,2 E,,2C,2 | F,,2C,2 A,,2C,2 G,,2C,2 | F,,2A,,2 E,,2A,,2 D,,2A,,2 | E,,2A,,2 D,,2A,,2 E,,2^G,,2 | A,,2A,2 E,2C,2 A,,2G,2 | ^F,2A,2 D,2A,2 F,2A,2 |
+ G,2B,2 G,2D,2 B,,2D,2 | G,,2G,2 A,,2G,2 B,,2G,2 | C,2G,2 D,2G,2 E,2G,2 | F,2A,2 F,2D,2 B,,2D,2 | E,2G,2 E,2C,2 A,,2C,2 | D,2F,2 D,2B,,2 G,,2B,,2 |
+ C,2G,,2 C,,2C,2 D,,2C,2 | E,,2C,2 F,,2C,2 G,,2C,2 | F,,2C,2 G,,2C,2 A,,2C,2 | G,,2C,2 F,,2C,2 G,,2B,,2 | C,2C,,2 E,,2G,,2 C,4 :|

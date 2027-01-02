@@ -1,0 +1,14 @@
+X:1
+T:Sonata BWV 1033, 3
+M:4/4
+L:1/16
+K:Am
+% From a copy in E flat for the recorder, three semitones lower; the bass of bars 1-8 and 14 an octave higher, where a cello has all of it.
+V:1
+ e4 a8 ^g2ab | ea^ga d3c/d/ c2A2 f4 | {e}fG/A/B/c/d e2c2 A2fd c2TBc | c4 !turn!c8 B2!,!cd | GcBc TF3E/F/ E2e2 e^fga | {g}d4 dg^fg c8 |
+ c2BA Bdef ge^cd d4 | d/e/d/^c/de !prall!^c3d d4 !turn!!^!d4 | dE/^F/^G/A/B c2!,!c'2 c'dcd b4 | b/d/c/B/ce a8 ^g2ab | ea^ga Td3c/d/ c2A2 f4 | {e}fG/A/B/c/d e4 e^gaf d4 |
+ {e}d^gab cea^d e/=d/c/B/ca !prall!B3A | A16 |]
+V:2
+ A,,2B,,2 C,2D,2 E,2F,2 E,2D,2 | C,6B,,2 A,,2A,2 D,2E,F, | G,2G,,2 C,2D,E, F,2D,2 G,2G,,2 | C,2D,2 E,2F,2 G,2A,2 G,2F,2 | E,6D,2 C,2CB, A,2G,2 | ^F,2D,2 G,4 G,2F,E, F,2D,2 |
+ G,2G,,2 G,2F,2 E,4 F,2_B,2 | A,2G,2 A,2A,,2 D,2E,2 F,2G,2 | A,2A,,2 A,2G,2 ^F,2E,F, ^G,2F,G, | A,2A,,B,, C,2D,2 E,2F,2 E,2D,2 | C,6B,,2 A,,2A,2 D,2E,F, | G,2G,,2 C,2D,E, F,E,D,C, B,,C,D,B,, |
+ E,8 E,,8 | A,,16 |]

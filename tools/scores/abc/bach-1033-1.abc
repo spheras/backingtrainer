@@ -1,0 +1,18 @@
+X:1
+T:Sonata BWV 1033, 1
+M:4/4
+L:1/16
+K:C
+% From a copy in E flat for the recorder: three semitones lower, and the bass an octave higher, where a cello has all of it.
+V:1
+ ecBc dGBd fdcd eAce | a!,!fef dc'bf egeB cedc | fcfg afef d^cdf _bgfe | d^cBA fcd^G Acdg !prall!e3d | d!,!efA _BdGf e=BcG AcFA | defA G_Bfe fcAc Fcde |
+ f!,!adc Bdef gdeB cefg | ac'fe fadf edc_B AGFA | G!,!fed egBd cAce abc'2 | c'b/a/gf e2Tdc c2ed e2c2 | A2f2 B2f2 e2cB c2G2 | E2g2 F2a2 g2ed e2c2!,! |
+ A2c'2 f2a2 d2fe f2d2 | B2d'2 g2b2 e2gf g2e2!,! | cc'gc' ec'gc' cgeg c'geg | _Bece gece A2fe f2c'2 | A2f2 F2d2 G2ed e2c'2!,! | G2e2 E2c2 F2dc d2b2 |
+ F2d2 D2B2!,! EGAB cBAG | edcB gfed ecde fedc | agfe c'_bag agfe fedc | B!,!fdf afdf gfed edcB | Aece gece fedc dcBA | GdBd fdBd e2cB c2e2!,! |
+ A2c'2 G2e2 ^F4 G4 | G4 ^F4 HG8 |]
+V:2
+ C,4 G,4 D,4 A,4 | F,4 G,4 C,4 C4 | A,4 F,4 _B,4 G,4 | A,4 D,4 A,4 A,,4 | D,4 G,4 C,4 F,4 | _B,4 C4 F,4 F4 |
+ D4 G4 E4 A4 | F4 D4 A4 F4 | C4 G,4 A,4 F,4 | G,4 G,,4 C,8 | C,16 | C,16 |
+ C,16 | C,16 | C,16 | C,16 | C,16 | C,16 |
+ C,16 | C,16 | C,16 | C,16 | C,16 | C,16 |
+ C,12 B,,4 | A,,8 HG,,8 |]
