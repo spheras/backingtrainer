@@ -8,11 +8,11 @@
   "palette": ["#3c2f4a", "#c79a86", "#f6e7d2"],
   "ambience": "petals",
   "trim": {"flute": 1},
-  "about": "Fauré already gave this tune to a flute, in its low register, over strings that are plucked. Here you begin exactly as he wrote it, and then you take over what oboes, violins and voices sing, while the piano keeps the plucked bass. Each long note is only waiting for the short one after it: do not hurry it. Three times the piano sings alone and you can rest. In the middle comes a storm of four gusts, the last two each a step lower; at the end, the run of triplets goes up almost two octaves in a single breath.",
-  "rights": "Work in the public domain. Arranged for flute and piano for this app from transcriptions of the MuseScore community in the PDMX dataset, given to the public domain (CC0) or marked as in it.",
+  "about": "Fauré already gave this tune to a flute, in its low register, over strings that are plucked. Here you begin exactly as he wrote it, and then you take over what oboes, violins and voices sing, while cellos and violas pluck without stopping. Each long note is only waiting for the short one after it: do not hurry it. Three times the orchestra sings alone and you can rest. In the middle comes a storm of four gusts, the last two each a step lower; at the end, the run of triplets goes up almost two octaves in a single breath.",
+  "rights": "Work in the public domain. Arranged for flute and a band for this app from transcriptions of the MuseScore community in the PDMX dataset, given to the public domain (CC0) or marked as in it.",
   "es": {
     "title": "Pavana",
     "subtitle": "Op. 50 · original para orquesta, con coro a voluntad",
-    "about": "Fauré ya le dio esta melodía a una flauta, en su registro grave, sobre cuerdas pellizcadas. Aquí empiezas exactamente como él la escribió, y después haces lo que cantan los oboes, los violines y las voces, mientras el piano guarda el bajo pellizcado. Cada nota larga solo está esperando a la corta que viene detrás: no la apresures. Tres veces canta el piano solo y puedes descansar. En el centro llega una tormenta de cuatro ráfagas, las dos últimas cada una un tono más grave; al final, los tresillos suben casi dos octavas en una sola respiración."
+    "about": "Fauré ya le dio esta melodía a una flauta, en su registro grave, sobre cuerdas pellizcadas. Aquí empiezas exactamente como él la escribió, y después haces lo que cantan los oboes, los violines y las voces, mientras violonchelos y violas pellizcan sin parar. Cada nota larga solo está esperando a la corta que viene detrás: no la apresures. Tres veces canta la orquesta sola y puedes descansar. En el centro llega una tormenta de cuatro ráfagas, las dos últimas cada una un tono más grave; al final, los tresillos suben casi dos octavas en una sola respiración."
   }
 }

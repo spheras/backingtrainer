@@ -61,4 +61,5 @@ Everything runs in `tools/`, with `.venv/Scripts/python` and `PYTHONIOENCODING=u
   - DCML corpora: `Work in the public domain. Arranged for flute and piano for this app from the edition of the Digital and Cognitive Musicology Lab (DCML), under CC BY-NC-SA 4.0, not to be sold; the arrangement has the same licence.`
   - ASAP dataset: the same with `from the score of the ASAP dataset (Foscarin and others, 2020), under CC BY-NC-SA 4.0`.
   - PDMX: `Work in the public domain. Arranged for flute and piano for this app from a transcription of the MuseScore community in the PDMX dataset, given to the public domain (CC0).` If `index.txt` says `publicdomain` instead of `cc-zero`: `marked as in the public domain`.
+  - One that was written for an orchestra, for strings or for a guitar gets a band of its own after its piano (`scores/orchestra/ID.py` and `python -m bt.reband ID`: `docs/design/orchestrations.md`): then `for flute and a band` here, and the texts name who plays instead of the piano.
   - If the source is itself an arrangement (an orchestral work put on the piano), say so: the work, and that the reduction is of that community.

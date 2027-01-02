@@ -171,7 +171,7 @@ def called(k):
     """The name that is shown: all the drums are percussion, and an ensemble is the same whether it bows or plucks"""
     if k[0] == "*":
         return "Percussion"
-    k = re.sub("_(short|tremolo|pizz)$", "", k) if k not in CALLED else k
+    k = re.sub("_(short|tremolo|pizz|quick)$", "", k) if k not in CALLED else k
     return CALLED.get(k) or k.replace("_", " ").capitalize()
 
 

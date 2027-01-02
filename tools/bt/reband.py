@@ -65,37 +65,47 @@ class Given:
         return voice.live([x for x in lines[0] if x[1] > 0], sec, sec(p.end) + 4)
 
 
-def joined(s, *who):
-    """The bows that hold go from one note to the next without a new attack, and a note that comes again is one that goes on"""
+def joined(s, *who, most=1e9):
+    """The bows that hold go from one note to the next without a new attack, and a note that comes again is one that goes on, up to `most` quarters: no bow is endless"""
     for (k, _), line in s.parts.items():
         if k not in (who or ("violins", "violas", "cellos", "basses")):
             continue
-        out = []
+        out, last = [], []  # of a chord, each voice goes to the nearest one of the next
+        at = {}
         for n in sorted(line):
             n = [n[0], n[1], n[2] - 12 if k == "basses" and n[2] > 48 else n[2], *n[3:]]
-            last = out[-1] if out else None
-            if (
-                last
-                and not set(".'") & set(last[3] + n[3])
-                and 0 < n[0] - last[0]
-                and n[0] - last[0] - last[1] < 0.21
-            ):
-                last[1] = n[0] - last[0]
-                if last[2] == n[2]:
-                    last[1] += n[1]
-                    last[5] = n[5]
-                    continue
-                last[3], n[3] = last[3].replace("t", "") + "t", n[3] + "s"
-            out.append(n)
+            at.setdefault(n[0], []).append(n)
+        for now in at.values():
+            free = [x for x in last if 0 < now[0][0] - x[0] and abs(now[0][0] - x[0] - x[1]) < 0.21]
+            last = [x for x in last if x[0] + x[1] > now[0][0] + 0.21]
+            pairs = sorted((abs(x[2] - n[2]), i, j) for i, x in enumerate(free) for j, n in enumerate(now))
+            went, came = {}, set()
+            for _, i, j in pairs:
+                if i not in came and j not in went and not set(".'") & set(free[i][3] + now[j][3]):
+                    went[j] = free[i]
+                    came.add(i)
+            for j, n in enumerate(now):
+                x = went.get(j)
+                if x:
+                    x[1] = n[0] - x[0]
+                    if x[2] == n[2] and x[1] + n[1] <= most:
+                        x[1] += n[1]
+                        x[5] = n[5]
+                        last.append(x)
+                        continue
+                    if x[2] != n[2]:
+                        x[3], n[3] = x[3].replace("t", "") + "t", n[3] + "s"
+                out.append(n)
+                last.append(n)
         line[:] = [tuple(n) for n in out]
 
 
 def texts():
     """What is said of them is in their recipes"""
-    from . import legacy, recital
+    from . import adapted, legacy, recital
     from .firsts import WITH
 
-    return {o["id"]: o for o in [*legacy.OLD, *recital.LIST, *WITH]}
+    return {o["id"]: o for o in [*legacy.OLD, *recital.LIST, *WITH]} | adapted.cards()
 
 
 def one(id, said):
@@ -114,6 +124,7 @@ def one(id, said):
     m.pop("round", None)
     m |= dict(
         about=said["about"],
+        rights=said.get("rights") or m["rights"],
         duration=round(len(new) / render.SR, 2),
         credits=build.sounds(id),
         parts=list({render.INST[k][6] if k in render.INST else k: 0 for k in band}),

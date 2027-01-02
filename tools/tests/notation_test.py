@@ -645,3 +645,24 @@ assert [(n[0], n[1], n[2], n[3]) for n in bows.parts["violas", "all"]] == [
 ], bows.parts
 assert bows.parts["basses", "all"][0][2] == 38
 print("ok   the bows that hold, in one line")
+
+# a line for bows never holds one note for ever
+bows = SimpleNamespace(parts={("violas", "all"): [(q, 1, 60, "", 0.5, 0.5) for q in range(6)]})
+joined(bows, most=4)
+assert [(n[0], n[1], n[3]) for n in bows.parts["violas", "all"]] == [(0, 4, ""), (4, 2, "")], bows.parts
+print("ok   a note that comes again and again gets a new bow")
+
+# the hands of a reduction, handed over to instruments: [quarter, quarters, midi, marks, strength, strength]
+from bt import hands  # noqa: E402
+
+chords = [[q, 0.25, m, "", 0.5, 0.5] for q in (0, 1, 3) for m in (48, 55, 64)]
+assert [n[2] for n in hands.line(chords, 0)] == [48] * 3 and [n[2] for n in hands.line(chords, -1)] == [
+    64
+] * 3
+assert [n[2] for n in hands.line(chords[:1], 0, 1)] == [48], "of one note, one"
+assert [n[:2] for n in hands.held(hands.line(chords, 0))] == [[0, 1], [1, 2], [3, 0.25]]
+assert [n[2] for n in hands.within(chords[:3], 50, 60)] == [60, 55, 52]
+assert [n[:3] for n in hands.gathered(chords[:3], 2, 1.5)] == [[0, 1.5, m] for m in (48, 55, 64)]
+quick = [[0, 1, 60, "", 0.5, 0.5], [1, 0.25, 62, "", 0.5, 0.5], [1.25, 0.75, 64, "", 0.5, 0.5]]
+assert [n[:3] for n in hands.steady(quick)] == [[0, 1.25, 60], [1.25, 0.75, 64]]
+print("ok   the hands of a reduction, handed over")

@@ -9,12 +9,12 @@
   "ambience": "confetti",
   "pedal": false,
   "trim": {"flute": 0.5},
-  "about": "Gossec wrote operas, symphonies and marches for the Revolution, and what everybody remembers of him is this small dance from Rosine, an opera of 1786. It came out of the theatre as a piece for violin, and since then all who learn an instrument play it. The flute has the whole tune, in its usual key, and the piano plucks the chords. The secret is in the short notes: they are light and round, never dry, and two slurred notes lean on the first. Play the leaps from A to A without moving the head, and do not hurry when the semiquavers come.",
-  "rights": "Work in the public domain. Arranged for flute and piano for this app from two transcriptions of the MuseScore community in the PDMX dataset, given to the public domain (CC0).",
+  "about": "Gossec wrote operas, symphonies and marches for the Revolution, and what everybody remembers of him is this small dance from Rosine, an opera of 1786. It came out of the theatre as a piece for violin, and since then all who learn an instrument play it. The flute has the whole tune, in its usual key, and the strings pluck the chords. The secret is in the short notes: they are light and round, never dry, and two slurred notes lean on the first. Play the leaps from A to A without moving the head, and do not hurry when the semiquavers come.",
+  "rights": "Work in the public domain. Arranged for flute and a band for this app from two transcriptions of the MuseScore community in the PDMX dataset, given to the public domain (CC0).",
   "es": {
     "title": "Gavota en re",
     "subtitle": "De la ópera Rosine · original para orquesta",
-    "about": "Gossec escribió óperas, sinfonías y marchas para la Revolución, y lo que todo el mundo recuerda de él es esta pequeña danza de Rosine, una ópera de 1786. Salió del teatro como pieza para violín, y desde entonces la toca todo el que aprende un instrumento. La flauta lleva la melodía entera, en su tono de siempre, y el piano pellizca los acordes. El secreto está en las notas cortas: son ligeras y redondas, nunca secas, y cuando hay dos ligadas el peso va en la primera. Haz los saltos de octava, de un la a otro, sin mover la cabeza, y no corras cuando lleguen las semicorcheas."
+    "about": "Gossec escribió óperas, sinfonías y marchas para la Revolución, y lo que todo el mundo recuerda de él es esta pequeña danza de Rosine, una ópera de 1786. Salió del teatro como pieza para violín, y desde entonces la toca todo el que aprende un instrumento. La flauta lleva la melodía entera, en su tono de siempre, y las cuerdas pellizcan los acordes. El secreto está en las notas cortas: son ligeras y redondas, nunca secas, y cuando hay dos ligadas el peso va en la primera. Haz los saltos de octava, de un la a otro, sin mover la cabeza, y no corras cuando lleguen las semicorcheas."
   },
   "excused": {}
 }

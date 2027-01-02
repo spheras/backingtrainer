@@ -278,7 +278,7 @@ musica-acuatica|Giga de la Música acuática|Georg Friedrich Händel, 1717|Se es
 concierto-carolan|El concierto de O’Carolan|Turlough O’Carolan|El arpista irlandés quiso escribir como los italianos que admiraba.
 ave-maria|Ave María|Op. 52 n.º 6|Notas largas sobre el arpegio constante del piano. Todo está en el aire y en el sonido.
 misty|Misty|Balada de jazz|La balada de Garner, con la grabación de acompañamiento del catálogo antiguo.
-mozart-andante|Andante en Do|KV 315|Escrito para flauta y orquesta hacia 1778. Aquí te acompaña el piano, con la obra entera.
+mozart-andante|Andante en Do|KV 315|Escrito para flauta y orquesta hacia 1778. Aquí te acompaña la orquesta, con la obra entera.
 aus-liebe|Aus Liebe|Pasión según san Mateo, n.º 49|Una de las arias con flauta más hermosas que existen. Frases larguísimas sobre un acompañamiento que apenas pisa.
 canon-cuerda|Canon de Pachelbel|En Re, completo y con cuerda|El canon entero: cada voz repite lo que tú tocas dos compases después, sobre las ocho notas del violonchelo.
 concierto-sol-2|Concierto en Sol · 2|BWV 986 · Adagio|El movimiento lento, muy breve, sobre acordes arpegiados que las cuerdas sostienen: tiempo para cantar cada nota.

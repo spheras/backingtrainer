@@ -34,7 +34,7 @@ OLD = [
         tracks={1: "piano", 2: "piano"},
         palette=("#174a3a", "#7a9b57", "#ffe9b0"),
         ambience="petals",
-        about="Written for flute and orchestra around 1778. Here the piano accompanies you, and the work is complete.",
+        about="Written for flute and orchestra around 1778. The orchestra accompanies you, and the work is complete.",
     ),
     dict(
         n="00006",

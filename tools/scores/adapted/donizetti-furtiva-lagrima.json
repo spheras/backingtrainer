@@ -8,11 +8,11 @@
   "palette": ["#1f2a44", "#d49a8a", "#f6e9dc"],
   "ambience": "stars",
   "trim": {"flute": 1},
-  "about": "Nemorino has seen a secret tear in the eyes of Adina, and that is how he knows that she loves him. In the opera a bassoon begins alone over the plucked strings; here the piano begins and you finish its phrase. The first verse is almost spoken, low and close; the second goes an octave up, as one who dares to believe it. At the end the minor turns into major: open the sound there. The small run at the end is a cadenza: the piano is silent there, so sing it freely.",
-  "rights": "Work in the public domain. Arranged for flute and piano for this app from a transcription of the reduction for voice and piano by the MuseScore community in the PDMX dataset, marked as in the public domain.",
+  "about": "Nemorino has seen a secret tear in the eyes of Adina, and that is how he knows that she loves him. As in the opera, a bassoon begins alone over the harp, and you finish its phrase. The first verse is almost spoken, low and close; the second goes an octave up, as one who dares to believe it. At the end the minor turns into major: open the sound there. The small run at the end is a cadenza: the orchestra is silent there, so sing it freely.",
+  "rights": "Work in the public domain. Arranged for flute and a band for this app from a transcription of the reduction for voice and piano by the MuseScore community in the PDMX dataset, marked as in the public domain.",
   "es": {
     "title": "Una furtiva lagrima",
     "subtitle": "L’elisir d’amore · original para tenor y orquesta, en si bemol menor",
-    "about": "Nemorino ha visto una lágrima secreta en los ojos de Adina, y por eso sabe que ella le quiere. En la ópera empieza un fagot solo sobre las cuerdas pulsadas; aquí empieza el piano y tú terminas su frase. La primera estrofa es casi hablada, grave y cercana; la segunda sube una octava, como quien se atreve a creérselo. Al final el modo menor se vuelve mayor: abre ahí el sonido. La pequeña carrera del final es una cadencia: el piano calla ahí, así que cántala con libertad."
+    "about": "Nemorino ha visto una lágrima secreta en los ojos de Adina, y por eso sabe que ella le quiere. Como en la ópera, empieza un fagot solo sobre el arpa, y tú terminas su frase. La primera estrofa es casi hablada, grave y cercana; la segunda sube una octava, como quien se atreve a creérselo. Al final el modo menor se vuelve mayor: abre ahí el sonido. La pequeña carrera del final es una cadencia: la orquesta calla ahí, así que cántala con libertad."
   }
 }

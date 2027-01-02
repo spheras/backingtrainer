@@ -8,12 +8,12 @@
   "palette": ["#2c2f52", "#a99bc9", "#fbeed8"],
   "ambience": "fireflies",
   "trim": {"flute": 0.5},
-  "about": "Forty-six bars that Mozart wrote in June 1791, six months before his death, for a friend who directed the choir of the church in Baden. He put almost no dynamics: only “sotto voce”, half aloud. The flute sings the part of the sopranos an octave higher, and the piano has the strings and the other voices. There is nothing quick here, so everything is in the air: long notes that do not fade, no accents, and phrases that breathe where the choir breathes. Listen to the accidentals; each of them opens a door to another key.",
-  "rights": "Work in the public domain. Arranged for flute and piano for this app from two transcriptions of the MuseScore community in the PDMX dataset, one given to the public domain (CC0) and the other marked as in the public domain; the reduction for the piano is ours.",
+  "about": "Forty-six bars that Mozart wrote in June 1791, six months before his death, for a friend who directed the choir of the church in Baden. He put almost no dynamics: only “sotto voce”, half aloud. The flute sings the part of the sopranos an octave higher, and the strings and an organ have the other voices. There is nothing quick here, so everything is in the air: long notes that do not fade, no accents, and phrases that breathe where the choir breathes. Listen to the accidentals; each of them opens a door to another key.",
+  "rights": "Work in the public domain. Arranged for flute and a band for this app from two transcriptions of the MuseScore community in the PDMX dataset, one given to the public domain (CC0) and the other marked as in the public domain; the reduction for the piano is ours.",
   "es": {
     "title": "Ave verum corpus",
     "subtitle": "K. 618 · original para coro, cuerda y órgano",
-    "about": "Son cuarenta y seis compases que Mozart escribió en junio de 1791, seis meses antes de morir, para un amigo que dirigía el coro de la iglesia de Baden. Casi no puso matices: solo «sotto voce», a media voz. La flauta canta la parte de las sopranos una octava más arriba, y el piano hace de cuerda y de las demás voces. Aquí no hay nada rápido, así que todo está en el aire: notas largas que no se apagan, sin acentos, y frases que respiran donde respira el coro. Escucha las alteraciones: cada una abre una puerta a otro tono."
+    "about": "Son cuarenta y seis compases que Mozart escribió en junio de 1791, seis meses antes de morir, para un amigo que dirigía el coro de la iglesia de Baden. Casi no puso matices: solo «sotto voce», a media voz. La flauta canta la parte de las sopranos una octava más arriba, y las cuerdas y un órgano llevan las demás voces. Aquí no hay nada rápido, así que todo está en el aire: notas largas que no se apagan, sin acentos, y frases que respiran donde respira el coro. Escucha las alteraciones: cada una abre una puerta a otro tono."
   },
   "excused": {}
 }

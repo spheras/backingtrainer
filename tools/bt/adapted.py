@@ -71,6 +71,9 @@ def main(ids):
 
                 bad += 1
                 print("FAILED", id, type(e).__name__, e, traceback.format_exc()[-900:], flush=True)
+    from . import reband
+
+    reband.written(ids or cards())
     build.index()
     return bad or check.main(ids or list(cards()))
 
