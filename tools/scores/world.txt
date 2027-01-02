@@ -199,7 +199,7 @@ Bb | Cm | F7 | Bb | Bb | Cm | F7 | Bb | F7 | Bb | F7 | Bb | Bb | Cm | F7 | Bb
 tierra-hermosa
 de:Kein schöner Land in dieser Zeit
 3/4 A 1.5
-E4:.5 E4 E4 | A4:1 C#5 B4:.5 A4 | B4:1 R:.5 E4 E4 E4 | A4:1 C#5 B4:.5 A4 | B4:1 R:.5 C#5 A4 B4 | C#5 E5 D5 C#5 B4 A4 | B4 D5 C#5 B4 A4 B4 | C#5:1 R:.5 C#5 A4 B4 | C#5 E5 D5 C#5 B4 A4 | B4 D5 C#5 B4 A4 G#4 | A4:1 R:.5 E4 E4
+E4:.5 E4 E4 | A4:1 C#5 B4:.5 A4 | B4:1 R:.5 E4 E4 E4 | A4:1 C#5 B4:.5 A4 | B4:1 R:.5 C#5 A4 B4 | C#5 E5 D5 C#5 B4 A4 | B4 D5 C#5 B4 A4 B4 | C#5:1 R:.5 C#5 A4 B4 | C#5 E5 D5 C#5 B4 A4 | B4 D5 C#5 B4 A4 G#4 | A4:1.5
 A | E | A | E | A | E7 | A | A | E7 | A
 
 buena-luna
@@ -284,7 +284,7 @@ ha-brotado
 de:Es ist ein Ros entsprungen
 4/4 F 2
 C5:2 | C5:1 C5 D5 C5 | C5:2 A4 | Bb4 A4:1 G4:2 | F4 E4:1 | F4:2 C5 | C5:1 C5 D5 C5 | C5:2 A4 | Bb4 A4:1 G4:2 | F4 E4:1 | F4:2 R:1 A4 | G4 E4 F4 D4 | C4:2 R:1 C5 | C5 C5 D5 C5 | C5:2 A4 | Bb4 A4:1 G4:2 | F4 E4:1 | F4:2
-F F Bb F | F Dm | Bb Bb F C | C F F C | F | F F Bb F | F Dm | Bb Bb F C | C F F C | F | C C F Bb | C F | F F Bb F | F Dm | Bb Bb F C | C F F C | F
+F F Bb F | C Dm | Bb Bb F C | Gm Dm F C | F | F F Bb F | C Dm | Bb Bb F C | Gm Dm F C | F | Gm Am F G | C | C F Bb F | C D | Gm Gm F Gm | C F C C | F
 
 campanita
 de:Kling, Glöckchen, klingelingeling
@@ -549,3 +549,9 @@ de:Auld Lang Syne
 2/4 F 0.5
 C4:.5 | F4:.75 F4:.25 F4:.5 A4 | G4:.75 F4:.25 G4:.75 A4:.25 | F4 F4:.75 A4:.5 C5 | D5:1.5 F5:.5 | C5:.75 A4:.25 A4:.5 F4 | G4:.75 F4:.25 G4:.75 A4:.25 | F4:.75 D4:.25 D4:.5 C4 | F4:1.5 D5:.5 | C5:.25 A4:.75 A4 F4:.25 | G4:.75 F4:.25 G4:.75 A4:.25 | C5 A4:.75 A4 C5:.25 | D5:1.75 F5:.25 | C5:.5 A4 A4 F4 | G4:.75 F4:.25 G4:.75 A4:.25 | F4 D4:.75 D4 C4:.25 | F4:1.5
 F | C7 | F | Bb | F | C7 | Bb C7 | F | F | C7 | F | Bb | F | C7 | Bb C7 | F
+
+marinero-borracho
+de:Drunken Sailor
+4/4 D minor 0
+A4:1 A4:.5 A4 A4:1 A4:.5 A4 | A4:1 D4 F4 A4 | G4:1 G4:.5 G4 G4:1 G4:.5 G4 | G4:1 C4 E4 G4 | A4:1 A4:.5 A4 A4:1 A4:.5 A4 | A4:1 B4 C5 D5 | C5:1 A4 G4 E4 | D4:2 D4 | A4:2 A4:1.5 A4:.5 | A4:1 D4 F4 A4 | G4:2 G4:1.5 G4:.5 | G4:1 C4 E4 G4 | A4:2 A4:1.5 A4:.5 | A4:1 B4 C5 D5 | C5:1 A4 G4 E4 | D4:2 D4
+Dm | Dm | C | C | Dm | Dm | C | Dm | Dm | Dm | C | C | Dm | Dm | C | Dm

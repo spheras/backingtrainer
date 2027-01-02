@@ -108,7 +108,14 @@ def recipe(p):
     # v: the flute is played by the app
     written = orchestra.source(p.id)
     if written:
-        shared = ("patterns.py",) if "bt.patterns" in written.read_text(encoding="utf-8") else ()
+        text = written.read_text(encoding="utf-8")
+        shared = (
+            ("patterns.py",)
+            if "bt.patterns" in text
+            else ("patterns.py", "small.py")
+            if "bt.small" in text
+            else ()
+        )
         return fingerprint(vars(p), ("band.py", "players.py", "render.py", *shared, str(written)), kind="v")
     return fingerprint(vars(p), ("arrange.py", "render.py"), kind="v")
 

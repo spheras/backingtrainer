@@ -10,7 +10,22 @@ from types import SimpleNamespace
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import numpy as np
 
-from bt import abc, band, check, continuo, copied, duos, ly, patterns, players, recital, score, tidy
+from bt import (
+    abc,
+    band,
+    check,
+    continuo,
+    copied,
+    duos,
+    ly,
+    orchestra,
+    patterns,
+    players,
+    recital,
+    score,
+    tidy,
+)
+from bt import small as nursery
 
 
 def faults(path):
@@ -576,3 +591,34 @@ for metre, bar in (
             assert abs(much - bar) < 1e-6 or last is None, (metre, inst, line, much)
     assert "e2" in said[0][1], said[0]
 print("ok   the patterns that the bands share, in every metre")
+
+# the chords that the tunes for the smallest work out by themselves: the bass below, no root twice when there are four notes, and nobody out of their reach
+assert nursery.voicing("G") == ("g2", "d3", "[g3 b3 d4]"), nursery.voicing("G")
+assert nursery.voicing("D7") == ("d3", "a2", "[f#3 a3 c4]"), nursery.voicing("D7")
+assert nursery.voicing("G/B")[0] == "b2" and nursery.voicing("Bb")[0] == "bb2"
+print("ok   the chords of the tunes for the smallest")
+
+# a tune ends at home: its last note is of the chord of its key, and that is the chord under it. Who does not do so has a reason, and a band that takes it home
+ELSEWHERE = {
+    "greensleeves", "nana-brahms", "fur-elise", "aloha-oe",  # what comes last is an ending of the work or of the arrangement
+    "dios-os-guarde", "maria-espinos",  # the last bar has several chords, and the band plays the one that is left
+    "boda-mairi", "connacht", "jenny-lind", "branle-chevaux",  # dances that end where they begin again: the bars after them close
+}  # fmt: skip
+
+
+def pitch(x):
+    return (abc.STEP[x[0].upper()] + x.count("#") - x[1:].count("b") - x.count("-")) % 12
+
+
+for i, p in orchestra.known().items():
+    if i in ELSEWHERE or not orchestra.source(i):
+        continue
+    q, _, last, *_ = p.notes()[-1]
+    bar = int(q / p.bar + 1e-6)
+    inside = p.chords.split("|")[bar].split()
+    chord = inside[min(len(inside) - 1, int((q / p.bar - bar) * len(inside) + 1e-6))]
+    home = pitch(p.key)
+    assert pitch(re.match("[A-G][#b]?", chord)[0]) == home, f"{i}: it ends over {chord}, in {p.key}"
+    third = 3 if p.key[0].islower() else 4
+    assert (last - home) % 12 in (0, third, 7), f"{i}: its last note is not of the chord of {p.key}"
+print("ok   every tune with a band of its own ends at home")

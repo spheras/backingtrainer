@@ -60,7 +60,7 @@ KIDS, WORLD, CELT, DANCE, XMAS, OLD = (
     "Early music",
 )
 
-# title in the database | id | title | collection | style | bpm (quarters) | subtitle | about | options: n (which one of that title), order (parts to play), key (fixed), kids, times, mend (a slip of the database, and what it should say)
+# title in the database | id | title | collection | style | bpm (quarters) | subtitle | about | options: n (which one of that title), order (parts to play), key (fixed), kids, times, mend (a slip of the database, and what it should say; or several), close (the last note is the pick-up of another verse, and is left out at the end), home (it ends where it begins again: one bar more, with the note where it comes to rest)
 LIST = [
     (
         "Polly Put the Kettle on",
@@ -71,7 +71,7 @@ LIST = [
         116,
         "English traditional",
         "A singing game for five o’clock tea. Short, cheerful notes.",
-        dict(kids=1, order="A"),
+        dict(tail=4, kids=1, order="A"),
     ),
     (
         "Nick Nack Paddy Whack",
@@ -82,7 +82,7 @@ LIST = [
         132,
         "English traditional",
         "The counting song every English school knows. Few notes, close together.",
-        dict(kids=1),
+        dict(tail=4, kids=1, mend=('"G""C"G/2A/2B/2c/2 "G""A7/c+"d2', '"G"G/2A/2B/2c/2 d2')),
     ),
     (
         "Grand Old Duke of York",
@@ -93,7 +93,7 @@ LIST = [
         120,
         "English traditional",
         "Ten thousand men march up the hill and down again. The tune does the same.",
-        dict(kids=1),
+        dict(tail=4, kids=1, order="ABA"),
     ),
     (
         "Pop Goes the Wheezle",
@@ -104,7 +104,7 @@ LIST = [
         108,
         "English traditional",
         "The tune of the jack-in-the-box. Wait for the “pop”.",
-        dict(kids=1),
+        dict(tail=4, kids=1),
     ),
     (
         "She'll be Coming Round the Mountain",
@@ -115,7 +115,7 @@ LIST = [
         168,
         "American traditional",
         "She’ll be driving six white horses when she comes. Ideal for playing in a group.",
-        dict(kids=1),
+        dict(tail=4, kids=1),
     ),
     (
         "John Brown's Body",
@@ -126,7 +126,7 @@ LIST = [
         120,
         "John Brown’s Body",
         "A hymn, a march and a hiking song, all on the same tune.",
-        dict(kids=1),
+        dict(tail=4, kids=1),
     ),
     (
         "Saints",
@@ -137,7 +137,7 @@ LIST = [
         160,
         "When the Saints, easy version",
         "Just the tune, with no frills. Once you have it, try the version with swing.",
-        dict(kids=1),
+        dict(tail=4, kids=1),
     ),
     (
         "Oh Susanna",
@@ -171,17 +171,6 @@ LIST = [
         "Joseph Winner, 1869",
         "A drinking song that Glenn Miller turned into a dance hit.",
         dict(by="Joseph Winner", order="AB", tail=4),
-    ),
-    (
-        "Drunken Sailor",
-        "marinero-borracho",
-        "Drunken Sailor",
-        WORLD,
-        "reel",
-        168,
-        "Sea shanty",
-        "What shall we do with the drunken sailor? It was sung while hauling the ship’s ropes.",
-        dict(minor=1),
     ),
     (
         "Golden Slippers",
@@ -379,7 +368,7 @@ LIST = [
         144,
         "Irish traditional",
         "The minstrel goes to war with his harp on his back.",
-        {},
+        dict(tail=4, mend=('"D7"A4| G3||', '"D7"A4| "G"G3||')),
     ),
     (
         "Bonnie Dundee",
@@ -434,7 +423,7 @@ LIST = [
         132,
         "Turlough O’Carolan",
         "By Ireland’s most famous blind harper, for Colonel John Irwin.",
-        dict(by="Turlough O’Carolan"),
+        dict(tail=4, by="Turlough O’Carolan", close=1),
     ),
     (
         "Kelvingrove",
@@ -456,7 +445,7 @@ LIST = [
         132,
         "Scottish traditional",
         "A meeting on the road, one winter’s night.",
-        dict(times=1),
+        dict(tail=4, times=1, mend=('"D7"cAF|G2:|', '"D7"cAF|"G"G2:|')),
     ),
     (
         "Hector the Hero",
@@ -533,7 +522,7 @@ LIST = [
         162,
         "Jig from Limerick",
         "From drinking song to cavalry march.",
-        {},
+        dict(tail=4, home=69),
     ),
     (
         "Cock of the North",
@@ -566,7 +555,16 @@ LIST = [
         156,
         "Jig",
         "A jig from the Irish sessions, with an old-time flavour.",
-        {},
+        dict(
+            tail=4,
+            mend=[
+                ('"C""Am"de^f', '"Am"de^f'),
+                ('"Am""F"', '"Am"'),
+                ('"C""F"', '"C"'),
+                ('"G/b""F"', '"G/b"'),
+                ('"Am""G"', '"Am"'),
+            ],
+        ),
     ),
     (
         "The Connaught Man's Rambles",
@@ -588,7 +586,7 @@ LIST = [
         150,
         "Jig in four parts",
         "They say two musician friends learned it from a lark.",
-        dict(times=1),
+        dict(tail=4, times=1, home=74),
     ),
     (
         "Harvest Home",
@@ -687,7 +685,7 @@ LIST = [
         152,
         "Irish reel",
         "There is nothing drowsy about her. Round and round the note E.",
-        {},
+        dict(tail=4, home=64),
     ),
     (
         "Rigs O' Mallow",
@@ -709,7 +707,7 @@ LIST = [
         160,
         "Scottish reel",
         "The badge of the Jacobites, turned into a dance.",
-        {},
+        dict(tail=4, mend=('"Em"dB "D7"B:|', '"Em"dB "G"B:|')),
     ),
     (
         "Petronella",
@@ -939,9 +937,9 @@ def build(row, data=None, rights=RIGHTS):
     if not data:
         t = abc.tunes(SRC)[title][o.get("n", 0)]
         if o.get("mend"):
-            was, now = o["mend"]
-            assert was in "".join(t["parts"].values()), f"{pid}: there is nothing to mend"
-            t = {**t, "parts": {k: v.replace(was, now) for k, v in t["parts"].items()}}
+            for was, now in [o["mend"]] if isinstance(o["mend"][0], str) else o["mend"]:
+                assert was in "".join(t["parts"].values()), f"{pid}: there is nothing to mend"
+                t = {**t, "parts": {k: v.replace(was, now) for k, v in t["parts"].items()}}
         data = abc.read({**t, "Y": o["order"]} if o.get("order") else t)
     notes, chords, total, meter, (tonic, minor), u, square = data
     bar = meter[0] * 4 / meter[1]
@@ -1038,15 +1036,22 @@ def build(row, data=None, rights=RIGHTS):
 
     base = intro * bar
     for r in range(times):
-        for i, (a, d, m) in enumerate(notes):
+        last = len(notes) - 1 - (1 if o.get("close") and r + 1 == times else 0)
+        for i, (a, d, m) in enumerate(notes[: last + 1]):
             a += base + r * L
             end = base + (r + 1) * L - (u if r + 1 < times else 0)
-            if i == len(notes) - 1 and r + 1 == times:
+            if i == last and r + 1 == times:
                 d = end - a + rest * bar  # the last one stays
             else:
                 d = min(d, end - a)
             if d > 1e-6:
                 put(a, d, m)
+    home = bool(o.get("home"))
+    if home:
+        mel.append(f"{nm(o['home'] + sh)}:{bar!r}")
+    rows = rows * times
+    if o.get("close"):
+        rows[-1] = k1
     secs = [S(intro, 0)]
     for r in range(times):
         g = min(8, n) if n % 8 == 0 or n > 12 else n
@@ -1055,7 +1060,7 @@ def build(row, data=None, rights=RIGHTS):
             secs.append(
                 S(min(g, n - j * g), max(1, min(4, round(1 + 3 * (r * c + j) / max(1, times * c - 1)))))
             )
-    secs[-1].bars += rest
+    secs[-1].bars += rest + home
     # Bars that the band has for itself after the last note, when somebody has written an ending for it
     tail = o.get("tail", 0)
     if tail:
@@ -1073,7 +1078,7 @@ def build(row, data=None, rights=RIGHTS):
         meter=meter,
         key=o.get("sign", key),
         melody=" ".join(mel),
-        chords=" | ".join(head + rows * times + [k1] * (rest + tail)),
+        chords=" | ".join(head + rows + [k1] * (rest + home + tail)),
         sections=secs,
         style=style,
         beat=o.get("beat", 2.0 if meter == (3, 2) else beat),

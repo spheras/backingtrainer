@@ -40,7 +40,7 @@ LIST = [
         92,
         "Luther W. Mason’s school reader · 1886",
         "Two bells, one lower and one higher. The rests are silences to be counted: whisper them.",
-        dict(kids=1, by="Luther Whiting Mason", times=6),
+        dict(tail=4, kids=1, by="Luther Whiting Mason", times=6),
     ),
     (
         "flowers-fair",
@@ -51,7 +51,7 @@ LIST = [
         96,
         "Luther W. Mason’s school reader · 1886",
         "Two songs with the same three notes, one after the other. Each breath lasts four bars.",
-        dict(kids=1, by="Luther Whiting Mason", times=4),
+        dict(tail=4, kids=1, by="Luther Whiting Mason", times=4),
     ),
     (
         "bom-bam-beieren",
@@ -62,7 +62,7 @@ LIST = [
         100,
         "Bom, bam, beieren · Netherlands",
         "The bells ring, and the bell-ringer does not want an egg: he wants bacon in the pan. Three notes that rock like a bell.",
-        K,
+        dict(kids=1, tail=4),
     ),
     (
         "eia-popeia",
@@ -73,7 +73,7 @@ LIST = [
         76,
         "Eia, popeia · Netherlands",
         "A lullaby with three notes: with no milk in the house, one milks the cat; and with no cat, the mouse.",
-        dict(kids=1, times=2),
+        dict(tail=4, kids=1, times=2),
     ),
     (
         "morgens-frueh",
@@ -84,7 +84,7 @@ LIST = [
         108,
         "Morgens früh um sechs · Germany",
         "At six comes the little witch, at seven she peels the carrots… and at the end everybody runs to the table. The last four bars climb up to high G: keep some air for them.",
-        K,
+        dict(kids=1, tail=4),
     ),
     (
         "come-to-the-grove",
@@ -95,7 +95,7 @@ LIST = [
         120,
         "Luther W. Mason’s school reader · 1886",
         "Four notes, close together. Begin softly, as if from far away, come near in the middle, and go away again.",
-        dict(kids=1, by="Luther Whiting Mason"),
+        dict(tail=4, kids=1, by="Luther Whiting Mason"),
     ),
     (
         "carillon-vendome",
@@ -106,7 +106,7 @@ LIST = [
         104,
         "Le carillon de Vendôme · France",
         "It counts the few towns that a French prince had left, six hundred years ago, one stroke of the bell for each. When you know it, let a friend begin two bars later: it is a round.",
-        K,
+        dict(kids=1, tail=4),
     ),
     (
         "capucine",
@@ -117,7 +117,7 @@ LIST = [
         116,
         "Dansons la capucine · France",
         "A round for turning hand in hand: at home there is no bread, but next door there is. At the end, everybody crouches down!",
-        K,
+        dict(kids=1, tail=4),
     ),
     (
         "canto-madre",
@@ -128,7 +128,7 @@ LIST = [
         84,
         "El canto de la madre · Puerto Rico",
         "“Go to sleep, my child, and do not cry.” The same four notes climb three times, and the fourth time they come home.",
-        dict(kids=1, times=2),
+        dict(tail=4, kids=1, times=2),
     ),
     (
         "gegant-pi",
@@ -139,7 +139,7 @@ LIST = [
         100,
         "El gegant del pi · Catalonia",
         "In the feasts of Catalonia the giants come out to dance in the street. This one is made of cardboard, and he goes round and round.",
-        K,
+        dict(kids=1, tail=4),
     ),
     (
         "matarile",
@@ -150,7 +150,7 @@ LIST = [
         104,
         "Ambos a dos · Spain and Puerto Rico",
         "One comes forward singing, and the ones in front answer. Play the first half to somebody, and the second as if you were those in front.",
-        dict(kids=1, times=4),
+        dict(tail=4, kids=1, times=4),
     ),
     (
         "joys-of-summer",
@@ -161,7 +161,7 @@ LIST = [
         92,
         "Luther W. Mason’s school reader · 1886",
         "Your first tune in which nearly everything is quavers. They go two by two, hand in hand, and none of them runs.",
-        dict(kids=1, by="A. Reisman"),
+        dict(tail=4, kids=1, by="A. Reisman"),
     ),
     (
         "hoedje-papier",
@@ -172,7 +172,7 @@ LIST = [
         116,
         "Eén, twee, drie, vier, hoedje van papier · Netherlands",
         "No hat? Fold one out of paper, and march. Walk round the room while you play it.",
-        K,
+        dict(kids=1, tail=4),
     ),
     (
         "dagobert",
@@ -183,7 +183,7 @@ LIST = [
         114,
         "Le bon roi Dagobert · France",
         "The king has put his breeches on inside out, and Saint Eligius has to tell him. It sounds like a hunting horn: short notes, and light.",
-        K,
+        dict(kids=1, tail=4),
     ),
     (
         "bon-tabac",
@@ -194,7 +194,7 @@ LIST = [
         120,
         "J’ai du bon tabac · France",
         "Whoever sings it has something good in a box, and has not the least intention of sharing it. The middle part begins high up: breathe before it.",
-        K,
+        dict(kids=1, tail=4),
     ),
     (
         "dodo-colas",
@@ -205,7 +205,7 @@ LIST = [
         90,
         "Fais dodo, Colas · France",
         "A sister sings to her little brother: mother is upstairs making a cake, and father is downstairs making chocolate.",
-        dict(kids=1, times=2),
+        dict(tail=4, kids=1, times=2),
     ),
     (
         "schlaf-kindlein",
@@ -216,7 +216,7 @@ LIST = [
         80,
         "Schlaf, Kindlein, schlaf · Germany",
         "Father minds the sheep, and mother shakes the little tree until a dream falls down. The phrases are not all equally long: look where you will breathe. In bar 6 there are two quick notes, as light as one.",
-        dict(kids=1, times=2),
+        dict(tail=4, kids=1, times=2),
     ),
     (
         "droemte-mig",
@@ -238,7 +238,7 @@ LIST = [
         138,
         "Arroz con leche · Spain and Latin America",
         "“Rice pudding, I want to get married.” Nearly every note is repeated: the tongue does the work, and the fingers can rest.",
-        K,
+        dict(kids=1, tail=4),
     ),
     (
         "pajara-pinta",
@@ -249,7 +249,7 @@ LIST = [
         108,
         "Estaba la pájara pinta · Spain and Latin America",
         "A speckled bird sits in the shade of a green lemon tree. In the middle there is one leap from the high D to the low one: while you hold the high one, think of the low one.",
-        K,
+        dict(kids=1, tail=4),
     ),
     (
         "san-serenin",
@@ -260,7 +260,7 @@ LIST = [
         112,
         "San Serenín del Monte · Spain and Puerto Rico",
         "The first time everybody kneels, then sits down, then gets up… and at last makes a deep bow. The second half hardly moves: let it march.",
-        K,
+        dict(kids=1, tail=4),
     ),
     (
         "viudita",
@@ -271,7 +271,7 @@ LIST = [
         112,
         "La viudita y el conde de Cabra · Spain and Puerto Rico",
         "The ring wants to marry her to the Count of Cabra, and she answers: not the Count, but you. The tune climbs a stair, stays a moment at the top, and comes down step by step.",
-        K,
+        dict(kids=1, tail=4),
     ),
     (
         "vibora",
@@ -282,7 +282,7 @@ LIST = [
         104,
         "A la víbora del amor · Spain and Puerto Rico",
         "Two children make a bridge with their arms, and the others go through in a line until the last one is caught. Three notes in one beat at the start: say “ví-bo-ra”.",
-        dict(kids=1, times=1),
+        dict(tail=4, kids=1, times=1),
     ),
     (
         "barquero",
@@ -293,7 +293,7 @@ LIST = [
         108,
         "Al pasar la barca · Spain",
         "A song for the skipping rope: the boatman says that whoever smiles goes across for nothing. Low D comes three times each time round: be there in time.",
-        K,
+        dict(kids=1, tail=4),
     ),
     (
         "arroyo-claro",
@@ -315,7 +315,7 @@ LIST = [
         114,
         "Pirolito que bate, que bate · Portugal",
         "A song for clapping hands in twos. Many notes repeat, quick and light, and the high E has a rest behind it to breathe.",
-        K,
+        dict(kids=1, tail=4),
     ),
     (
         "peixe-vivo",
@@ -337,7 +337,7 @@ LIST = [
         108,
         "Los pollitos dicen · Words by Ismael Parraguez, Chile, 1907",
         "Peep, peep, peep: they are hungry, and they are cold. Six notes, and each one is a step beside the one before.",
-        dict(kids=1, times=5),
+        dict(tail=4, kids=1, times=5),
     ),
     (
         "bobby-shafto",
@@ -348,7 +348,7 @@ LIST = [
         126,
         "English traditional",
         "Bobby Shafto has gone to sea, with silver buckles at his knee, and he will come back. All by steps, up and down.",
-        K,
+        dict(kids=1, tail=4),
     ),
     (
         "row-your-boat",
@@ -359,7 +359,7 @@ LIST = [
         114,
         "American round",
         "Gently down the stream: life is but a dream. When you know it, let a friend begin two bars later, and another two bars after that.",
-        dict(kids=1, by="Eliphalet Oram Lyte", times=4),
+        dict(tail=4, kids=1, by="Eliphalet Oram Lyte", times=4),
     ),
     (
         "virgen-lavando",

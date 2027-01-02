@@ -22,7 +22,7 @@ LIST = [
         112,
         "Alle meine Entchen",
         "The ducklings swim on the lake with their heads in the water. It begins by climbing the scale, note by note.",
-        K,
+        dict(kids=1, tail=4),
     ),
     (
         "hans",
@@ -32,7 +32,7 @@ LIST = [
         100,
         "Hänschen klein",
         "Little Hans sets off alone to see the world with his stick and his hat… and comes back because Mum is crying.",
-        K,
+        dict(kids=1, tail=4),
     ),
     (
         "abejita",
@@ -42,7 +42,7 @@ LIST = [
         92,
         "Summ, summ, summ",
         "A bee buzzing all around. Five notes and plenty of cheer.",
-        K,
+        dict(kids=1, tail=4),
     ),
     (
         "cucu",
@@ -52,7 +52,7 @@ LIST = [
         132,
         "Kuckuck, Kuckuck",
         "The cuckoo announces spring with its two notes. Can you hear them at the start?",
-        K,
+        dict(kids=1, tail=4),
     ),
     (
         "pajaros",
@@ -62,7 +62,7 @@ LIST = [
         126,
         "Alle Vögel sind schon da",
         "Blackbirds, thrushes, finches and starlings: they are all back.",
-        K,
+        dict(kids=1, tail=4),
     ),
     (
         "zorro",
@@ -72,7 +72,7 @@ LIST = [
         138,
         "Fuchs, du hast die Gans gestohlen",
         "Fox, you have stolen the goose! Give it back or the hunter will come.",
-        K,
+        dict(kids=1, tail=4),
     ),
     (
         "hansel-gretel",
@@ -82,7 +82,7 @@ LIST = [
         132,
         "Hänsel und Gretel",
         "They got lost in the forest and found a little gingerbread house. Only five notes.",
-        K,
+        dict(kids=1, tail=4),
     ),
     (
         "corderito",
@@ -92,7 +92,7 @@ LIST = [
         120,
         "American traditional",
         "The first song Edison recorded on his phonograph. With three notes you nearly have it.",
-        K,
+        dict(kids=1, tail=4),
     ),
     (
         "avinon",
@@ -102,7 +102,7 @@ LIST = [
         100,
         "Sur le pont d’Avignon",
         "On the bridge at Avignon everyone dances. The gentlemen bow like this, and the ladies too.",
-        K,
+        dict(kids=1, tail=4),
     ),
     (
         "fuente-clara",
@@ -112,7 +112,7 @@ LIST = [
         92,
         "À la claire fontaine",
         "A very old French song: I have loved you for so long, I will never forget you.",
-        K,
+        dict(kids=1, tail=4),
     ),
     (
         "chinche",
@@ -122,7 +122,7 @@ LIST = [
         116,
         "Auf der Mauer, auf der Lauer",
         "There is a bug lying in wait on the wall. Each time round you sing one letter fewer.",
-        K,
+        dict(kids=1, tail=4),
     ),
     (
         "copo",
@@ -132,7 +132,7 @@ LIST = [
         112,
         "Schneeflöckchen, Weißröckchen",
         "Little snowflake in your white skirt, when will you fall?",
-        K,
+        dict(kids=1, tail=4),
     ),
     (
         "ratoncito",
@@ -142,7 +142,7 @@ LIST = [
         126,
         "English nursery rhyme",
         "The mouse runs up the clock, the clock strikes one… and down it runs.",
-        K,
+        dict(kids=1, tail=4),
     ),
     (
         "humpty",
@@ -152,7 +152,7 @@ LIST = [
         108,
         "English nursery rhyme",
         "The egg that fell off the wall and nobody could put together again.",
-        K,
+        dict(kids=1, tail=4),
     ),
     (
         "aranita",
@@ -162,7 +162,7 @@ LIST = [
         132,
         "Nursery rhyme",
         "The spider climbs up the spout, the rain comes and washes it out. And up it goes again.",
-        K,
+        dict(kids=1, tail=4),
     ),
     (
         "duende",
@@ -172,7 +172,7 @@ LIST = [
         108,
         "Es tanzt ein Bi-Ba-Butzemann",
         "He shakes, he wiggles and throws his little sack over his shoulder. Leaps and quavers.",
-        K,
+        dict(kids=1, tail=4),
     ),
     (
         "cuco-burro",
@@ -182,7 +182,7 @@ LIST = [
         132,
         "Carl Friedrich Zelter, 1810",
         "They argue over who sings best. In the end they both sing at once.",
-        dict(by="Carl Friedrich Zelter", kids=1),
+        dict(tail=4, by="Carl Friedrich Zelter", kids=1),
     ),
     (
         "adios-invierno",
@@ -192,7 +192,7 @@ LIST = [
         138,
         "Winter, ade!",
         "Parting is sad, but winter, I say goodbye to you with a smile.",
-        K,
+        dict(kids=1, tail=4),
     ),
     (
         "pajarito",
@@ -202,7 +202,7 @@ LIST = [
         116,
         "Kommt ein Vogel geflogen",
         "It lands on my foot with a letter from Mum in its beak.",
-        K,
+        dict(kids=1, tail=4),
     ),
     (
         "farolillo",
@@ -212,7 +212,7 @@ LIST = [
         120,
         "Laterne, Laterne",
         "Sung in November, out in the street, with paper lanterns. Up there the stars are shining, and down here so are we.",
-        K,
+        dict(kids=1, tail=4),
     ),
     (
         "mambru",
@@ -222,7 +222,7 @@ LIST = [
         144,
         "Malbrough s’en va-t-en guerre",
         "An eighteenth-century French tune that half of Europe sings. In English it is For He’s a Jolly Good Fellow.",
-        K,
+        dict(kids=1, tail=4),
     ),
     (
         "alouette",
@@ -232,7 +232,7 @@ LIST = [
         138,
         "French Canadian traditional",
         "Skylark, gentle skylark. Every verse adds one more part.",
-        K,
+        dict(kids=1, tail=4),
     ),
     (
         "copa-arbol",
@@ -242,7 +242,7 @@ LIST = [
         96,
         "Lullaby",
         "A lullaby rocked by the wind. Very soft, so nobody wakes up.",
-        K,
+        dict(kids=1, tail=4),
     ),
     (
         "naranjas",
@@ -252,7 +252,7 @@ LIST = [
         160,
         "English traditional",
         "The church bells of London talk to one another.",
-        K,
+        dict(kids=1, tail=4),
     ),
     (
         "hejo",
@@ -262,7 +262,7 @@ LIST = [
         126,
         "Traditional round",
         "The wind brings rain and the wheat must be gathered in. It is sung as a round, and it sounds like a storm.",
-        K,
+        dict(kids=1, tail=4),
     ),
     (
         "atardecer",
@@ -272,7 +272,7 @@ LIST = [
         116,
         "O wie wohl ist mir am Abend",
         "The bells ring for bedtime. At the end you play them yourself.",
-        K,
+        dict(kids=1, tail=4),
     ),
     (
         "gallo-muerto",
@@ -282,7 +282,7 @@ LIST = [
         132,
         "Le coq est mort",
         "No more cock-a-doodle-doo. A sad round that makes everyone laugh.",
-        K,
+        dict(kids=1, tail=4),
     ),
     (
         "llueve-pastora",
@@ -292,7 +292,7 @@ LIST = [
         120,
         "Il pleut, il pleut, bergère · 1780",
         "Gather your white sheep and come to my cottage: the thunder is near.",
-        dict(by="Louis-Victor Simon", kids=1),
+        dict(tail=4, by="Louis-Victor Simon", kids=1),
     ),
     (
         "trencito-suabo",
@@ -302,7 +302,7 @@ LIST = [
         108,
         "Auf de schwäbsche Eisebahne",
         "Trulla, trulla, trullala: a train with many stops and a goat tied to the last carriage.",
-        K,
+        dict(kids=1, tail=4),
     ),
     (
         "tannenbaum",
@@ -562,7 +562,7 @@ LIST = [
         92,
         "Es ist ein Ros entsprungen",
         "A rose in the middle of winter. Best known in Michael Praetorius’s harmony of 1609.",
-        dict(by="Anonymous"),
+        dict(tail=4, by="Anonymous"),
     ),
     (
         "tu-bajas",
@@ -885,6 +885,16 @@ LIST = [
         dict(kids=1, tail=4),
     ),
     (
+        "marinero-borracho",
+        "Drunken Sailor",
+        WORLD,
+        "reel",
+        168,
+        "Sea shanty",
+        "What shall we do with the drunken sailor? It was sung while hauling the ship’s ropes.",
+        dict(tail=4),
+    ),
+    (
         "tierra-hermosa",
         "No land more lovely",
         WORLD,
@@ -892,7 +902,7 @@ LIST = [
         80,
         "Kein schöner Land",
         "For the end of the day, under the lime trees, when friends get together.",
-        {},
+        dict(tail=4),
     ),
     (
         "buena-luna",
