@@ -5,10 +5,10 @@ L:1/16
 K:C#m
 % From a copy of flute and bass on one pair of staves; the trills it writes out note by note are signs again. The long notes it cuts in two at the middle of a bar are tied.
 V:1
- z6 z4g2 |: c3ed2 e2f2g2 | fag4 g4^B2 | c!,!fedec F^Bced2 | G6- G4f2 | {f}d'3^bc'2 bagf^ef | {f}^e3!,!gf2 g2c2=e2 |
- {e}c'3^ab2 agfedc | {c}d3!,!fe2 f2B2{f}a2 | {a}g3!,!f/e/f2 B2e2d2 | {e}=g6- g2fedc | Bdec^AB {f}g3aTf2 |[1 e6- e4g2 :|[2 e6- e4b2 |]|: e3gf2 g2a2b2 | {a}c'2b4 b3agf | ^efg=dcB cegBAG | A6- A4!,!f2 | =d'b=gfg^a bg^edef | g=dB^ABc dBGFG^e |
- {^e}f3ba2 aga/g/fg/f/e | {^e}f6- f4!,!c2 | a3c'b2 {b}c'2bagf | edb4 b4a2 | {a}g3!,!ef2 efg^abc' | f6- f4a2 |
- ^B3dc2 defgaf | g!,!fedc^B c=BAGA=G | G3fe2 ededc^B |[1 c6- c4b2 :|[2 c6- c4z2 |]
+ z6 z4g2 |: c3ed2 e2f2g2 | fag4 g4^B2 | c!,!fedec F^Bced2 | G6- G4!,!f2 | {f}d'3^bc'2 bagf^ef | {f}^e3gf2!,! g2c2=e2 |
+ {e}c'3^ab2 agfedc | {c}d3fe2!,! f2B2{f}a2 | {a}g3f/e/f2!,! B2e2d2 | {e}=g6- g2fedc | Bdec^AB {f}g3aTf2 |[1 e6- e4!,!g2 :|[2 e6- e4!,!b2 |]|: e3gf2 g2a2b2 | {a}c'2b4 b3agf | ^efg=dcB cegBAG | A6- A4!,!f2 | =d'b=gfg^a bg^edef | g=dB^ABc dBGFG^e |
+ {^e}f3ba2 aga/g/fg/f/e | {^e}f6- f4!,!c2 | a3c'b2 {b}c'2bagf | edb4 b4a2 | {a}g3ef2!,! efg^abc' | f6- f4a2 |
+ ^B3dc2 defgaf | g!,!fedc^B c=BAGA^^F | G3fe2 ededc^B |[1 c6- c4b2 :|[2 c6- c4z2 |]
 V:2
  z12 |: z8z2G,2 | C,3E,D,2 E,2F,2G,2 | F,A,G,4- G,4^B,,2 | C,F,E,D,E,C, F,,^B,,C,E,D,2 | G,,6- G,,4G,2 | C3B,=D2 CB,^A,G,A,C |
  F,6- F,4F,,2 | B,,3A,,C,2 B,,A,,G,,F,,E,,D,, | E,,2C,2A,,2 B,,4B,2 | ^A,B,CDEC F,4E,2 | D,2G,2E,2 B,4B,,2 |[1 E,3B,,G,,2 E,,4z2 :|[2 E,3B,,G,,2 E,,4z2 |]|: z8z2B,2 | E,3G,F,2 G,2A,2B,2 | C2B,4 B,4^E,2 | F,G,A,E,=D,C, D,F,A,C,B,,A,, | B,,3=D,C,2 D,2B,2z2 | ^E,3F,G,2 B,,2E,2z2 |

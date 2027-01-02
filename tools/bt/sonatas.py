@@ -304,7 +304,7 @@ LIST += [
             1,
             0,
             [(4, 2), (4, 3), (4, 2), (2, 1), (4, 2), (2, 3)],
-            "A slow song covered in ornaments, all written out. Say first only the long notes, with the pulse, and you will hear how simple the tune is; then let the quick ones hang from them like ribbons. The small notes lean on the beat and melt into the next.",
+            "A slow song covered in ornaments, all written out. Play first only the long notes, with the pulse, and you will hear how simple the tune is; then let the quick ones hang from them like ribbons. The small notes are quick and melt into the one they lead to.",
         ),
         (
             2,
