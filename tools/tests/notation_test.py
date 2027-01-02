@@ -622,3 +622,26 @@ for i, p in orchestra.known().items():
     third = 3 if p.key[0].islower() else 4
     assert (last - home) % 12 in (0, third, 7), f"{i}: its last note is not of the chord of {p.key}"
 print("ok   every tune with a band of its own ends at home")
+
+# a line of bows that holds: what comes again goes on, what changes is slurred, and a short note, a breath or a silence lets go
+from types import SimpleNamespace  # noqa: E402
+
+from bt.reband import joined  # noqa: E402
+
+line = [
+    (0, 0.9, 60, "", 0.5, 0.5),
+    (1, 0.9, 60, "", 0.5, 0.5),
+    (2, 1, 62, "", 0.5, 0.5),
+    (3, 1, 62, ".", 0.5, 0.5),
+    (5, 1, 64, "", 0.5, 0.5),
+]
+bows = SimpleNamespace(parts={("violas", "all"): list(line), ("basses", "all"): [(0, 1, 50, "", 0.5, 0.5)]})
+joined(bows)
+assert [(n[0], n[1], n[2], n[3]) for n in bows.parts["violas", "all"]] == [
+    (0, 2, 60, "t"),
+    (2, 1, 62, "s"),
+    (3, 1, 62, "."),
+    (5, 1, 64, ""),
+], bows.parts
+assert bows.parts["basses", "all"][0][2] == 38
+print("ok   the bows that hold, in one line")

@@ -99,7 +99,7 @@ OLD = [
         tracks={1: "harp", 2: "harp"},
         palette=("#0b3350", "#3d7fa6", "#fff0c8"),
         ambience="snow",
-        about="The oboe theme that opens the swans’ act, over the harp’s arpeggios.",
+        about="The whole scene by the lake, with its orchestra. You have the tune of the oboe, over a harp and bows that tremble; when it comes back the horns are behind you, and after the storm you go down the stairs with everybody.",
     ),
     dict(
         n="00002",
@@ -280,7 +280,7 @@ OLD = [
                 (4, 4),
                 1,
                 None,
-                "The first movement of the concerto Bach arranged for keyboard. Here the harp plays the guitar part of the arrangement.",
+                "A concerto for strings that Bach arranged to play alone at the keyboard. Here it goes back to the strings: the harpsichord keeps his left hand, and everybody comes in when the tune returns. Be proud there, and light in between.",
             ),
             (
                 2,
@@ -290,7 +290,7 @@ OLD = [
                 (4, 4),
                 1,
                 None,
-                "The slow movement, very brief: time to make every note sing.",
+                "The slow movement, very brief, over rolled chords that the strings hold: time to make every note sing.",
             ),
             (
                 3,
@@ -656,4 +656,7 @@ if __name__ == "__main__":
             except Exception as e:
                 print("FAILED", o["id"], type(e).__name__, e, flush=True)
     build.index()
+    from . import reband
+
+    reband.written(sys.argv[2:] or [o["id"] for o in OLD])
     sys.exit(check.main(sys.argv[2:] or [o["id"] for o in OLD]))

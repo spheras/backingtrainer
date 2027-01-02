@@ -157,20 +157,23 @@ def linked(p, sec):
     return whole, len(once), {"to": to, "until": until, "at": round(at, 4), "coda": load(p.id).CODA}
 
 
-def perform(p, sec, solo):
-    """-> flute, band, dry flute, who plays, and how it goes round"""
-    s, around = song(p, sec), None
-    fl, _, dry = render.perform(p, {}, sec, solo, p.id)
+def beside(p, sec, fl):
+    """The band beside a flute that is already played -> flute, band, and how it goes round"""
     if hasattr(load(p.id), "ROUND"):
         band, n, around = linked(p, sec)
         fl, acc = together(fl[:n], band)
-        fl = fl[: max(n, int((sec(p.end) + 1.2) * SR))]
-    else:
-        band = clean(s)
-        for y in guest.beside(p, load(p.id), band, sec) or ():
-            band = guest.add(band, y)
-        fl, acc = together(fl, band)
-    return fl, acc, dry, parts(s) | guest.parts(p, load(p.id)), around
+        return fl[: max(n, int((sec(p.end) + 1.2) * SR))], acc, around
+    band = clean(song(p, sec))
+    for y in guest.beside(p, load(p.id), band, sec) or ():
+        band = guest.add(band, y)
+    return *together(fl, band), None
+
+
+def perform(p, sec, solo):
+    """-> flute, band, dry flute, who plays, and how it goes round"""
+    fl, _, dry = render.perform(p, {}, sec, solo, p.id)
+    fl, acc, around = beside(p, sec, fl)
+    return fl, acc, dry, parts(song(p, sec)) | guest.parts(p, load(p.id)), around
 
 
 # ── Before anybody hears it ──────────────────────────────────────────────────
@@ -235,14 +238,15 @@ def rubs(s, solo):
 def rehearse(p):
     out = render.BUILD / "orchestra"
     out.mkdir(parents=True, exist_ok=True)
-    sec, solo = render.clock(p), p.notes()
+    given = hasattr(p, "guide")  # the piece is made, and only its band is new (bt/reband.py)
+    sec, solo = p.clock() if given else render.clock(p), p.notes()
     s = song(p, sec)
     apart = song(p, sec)
     apart.parts = type(apart.parts)(list, {(k, k.lstrip("*")): v for (k, _), v in apart.parts.items()})
     band, _, layers = recorded(apart, stems=True)
     for y in guest.beside(p, load(p.id), band, sec) or ():
         band = guest.add(band, y)
-    fl, *_ = render.perform(p, {}, sec, solo, p.id)
+    fl = p.guide(sec) if given else render.perform(p, {}, sec, solo, p.id)[0]
     fl, acc = together(fl, band)
     render.save(out / f"{p.id}.mp3", acc + fl[:, None])
     render.save(out / f"{p.id}.band.mp3", acc)
@@ -267,8 +271,10 @@ def known():
 def main():
     all_ours = known()
     if sys.argv[1:2] == ["try"]:
+        from .reband import Given
+
         for i in sys.argv[2:]:
-            rehearse(all_ours[i])
+            rehearse(all_ours.get(i) or Given(i))
         return
     if sys.argv[1:2] == ["rounds"]:
         all, no = {}, never()

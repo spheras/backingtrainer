@@ -11,6 +11,8 @@ import shutil
 import sys
 from pathlib import Path
 
+import soundfile as sf
+
 from . import adapted
 from . import build as factory
 from .library import ABOUT_LIBRARY, Fault, build, notes_of
@@ -123,6 +125,11 @@ def main(args):
             for a, b in FILES.items():
                 if (d / a).exists():
                     shutil.copy(d / a, f"{at}{b}")
+            if p.get(
+                "round"
+            ):  # only the app goes round: after the piece its recording has the way back, that a library does not have
+                x, sr = sf.read(d / "backing.mp3", always_2d=True, dtype="float32")
+                factory.keep(Path(f"{at}.mp3"), x[: int(p["duration"] * sr)])
             Path(f"{at}.txt").write_text(
                 page(p, es.get(d.name, {}), said.get("instrument", "Flute"), counted.get(d.name, ())),
                 "utf-8",

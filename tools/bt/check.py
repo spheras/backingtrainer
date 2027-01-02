@@ -673,7 +673,10 @@ def audio(m, d, say):
             )
         if r.get("coda") not in ("ours", "work"):
             say("ERROR", "round", "", "it does not say whose is the ending that comes after the last round")
-        if r["to"] % (m["meter"][0] * 4 / m["meter"][1]) or r["until"] % (m["meter"][0] * 4 / m["meter"][1]):
+        starts = spots(
+            read(d / "score.musicxml")[1]
+        )  # as they are written: there are tunes with a bar that is longer
+        if any(min(abs(q - float(x)) for x in starts) > 1e-3 for q in (r["to"], r["until"])):
             say("ERROR", "round", "", "it goes round in the middle of a bar")
         ends = r["at"] + float(np.interp(r["until"], m["map"]["q"], m["map"]["t"]))
         if not 0 < r["until"] < r["to"] < m["end"] or ends > n or r["at"] < m["duration"] - 5:

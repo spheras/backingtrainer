@@ -81,7 +81,7 @@ LIST = [
         beat=1,
         palette=("#1f3550", "#6f8fae", "#f6d9a8"),
         ambience="stars",
-        about="The most famous flute solo of French opera: night in the mountains, over a harp that here is a piano. Take real breaths where the slurs end, float the high notes without pushing, and from the thirteenth bar let the piano sing the tune while you weave above it.",
+        about="The most famous flute solo of French opera: night in the mountains, over a harp. Take real breaths where the slurs end, float the high notes without pushing, and from the thirteenth bar let the clarinet sing the tune while you weave above it.",
     ),
     dict(
         id="bizet-arlesienne",
@@ -1044,7 +1044,9 @@ if __name__ == "__main__":
 
                 bad += 1
                 print("FAILED", o["id"], type(e).__name__, e, traceback.format_exc()[-900:], flush=True)
+    from . import check, reband
+
+    reband.written([o["id"] for o in todo])
     build.index()
-    from . import check
 
     sys.exit(bad or check.main([o["id"] for o in todo]))
